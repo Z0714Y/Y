@@ -1,17 +1,16 @@
 # NAME: Direct.txt
 # AUTHOR: Z0714Y
 # REPO: https://github.com/Z0714Y/Y
-# UPDATED: 2026-12-03 22:22:31
+# UPDATED: 2026-12-05 01:22:37
 # DOMAIN: 22
-# DOMAIN-SUFFIX: 6789
+# DOMAIN-SUFFIX: 6792
 # DOMAIN-KEYWORD: 20
 # IP-CIDR: 25
 # IP-CIDR6: 6
 # GEOIP: 1
 # URL-REGEX: 3
-# ADDED: 15
-# REMOVED: 1
-# TOTAL: 6866
+# ADDED: 3
+# TOTAL: 6869
 
 # Apple  24条
 DOMAIN-SUFFIX,apple.co
@@ -39,7 +38,7 @@ IP-CIDR,205.180.175.0/24
 IP-CIDR6,2620:149:af1::10/128
 IP-CIDR6,2620:149:af6::10/128
 
-# Others  37条
+# Others  40条
 DOMAIN-SUFFIX,appraven.net
 DOMAIN-SUFFIX,app-measurement.com
 DOMAIN-SUFFIX,chimpstatic.com
@@ -49,8 +48,11 @@ DOMAIN-SUFFIX,esmchina.com
 DOMAIN-SUFFIX,ednchina.com
 DOMAIN-SUFFIX,eet-china.com
 DOMAIN-SUFFIX,gizmochina.com
+DOMAIN-SUFFIX,hsforms.com
 DOMAIN-SUFFIX,huaweicentral.com
 DOMAIN-SUFFIX,iconfinder.com
+DOMAIN-SUFFIX,mmapiws.com
+DOMAIN-SUFFIX,maxmind.com
 DOMAIN-SUFFIX,pages.dev
 DOMAIN-SUFFIX,phonearena.com
 DOMAIN-SUFFIX,quad9.net
