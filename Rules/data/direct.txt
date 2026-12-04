@@ -45,8 +45,11 @@ DOMAIN-SUFFIX,esmchina.com
 DOMAIN-SUFFIX,ednchina.com
 DOMAIN-SUFFIX,eet-china.com
 DOMAIN-SUFFIX,gizmochina.com
+DOMAIN-SUFFIX,hsforms.com
 DOMAIN-SUFFIX,huaweicentral.com
 DOMAIN-SUFFIX,iconfinder.com
+DOMAIN-SUFFIX,mmapiws.com
+DOMAIN-SUFFIX,maxmind.com
 DOMAIN-SUFFIX,phonearena.com
 DOMAIN-SUFFIX,quad9.net
 DOMAIN-SUFFIX,qtlcdn.com
