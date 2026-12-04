@@ -1,0 +1,87 @@
+{
+  "input": [
+    {
+      "group": "Direct",
+      "type": "v2fly",
+      "enabled": true,
+      "args": {
+        "uri": "https://github.com/v2fly/domain-list-community.git"
+      }
+    },
+    {
+      "group": "Direct",
+      "type": "blackmatrix7",
+      "enabled": true,
+      "args": {
+        "uri": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/China/China_Domain.list"
+      }
+    },
+    {
+      "group": "Direct",
+      "type": "custom_direct",
+      "enabled": true,
+      "args": {
+        "path": "Rules/data/direct.txt"
+      }
+    },
+    {
+      "group": "Proxy",
+      "type": "greatfire",
+      "enabled": true,
+      "args": {
+        "uri": "https://en.greatfire.org/api/tags"
+      }
+    },
+    {
+      "group": "Proxy",
+      "type": "gfwlist",
+      "enabled": true,
+      "args": {
+        "uri": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
+      }
+    },
+    {
+      "group": "Proxy",
+      "type": "telegram_cidr",
+      "enabled": true,
+      "args": {
+        "uri": "https://core.telegram.org/resources/cidr.txt"
+      }
+    },
+    {
+      "group": "Proxy",
+      "type": "custom_proxy",
+      "enabled": true,
+      "args": {
+        "path": "Rules/data/proxy.txt"
+      }
+    }
+  ],
+  "output": [
+    {
+      "type": "proxy",
+      "enabled": true,
+      "args": {
+        "path": "Rules/Proxy.txt",
+        "sources": [
+          "gfwlist",
+          "greatfire",
+          "telegram_cidr",
+          "custom_proxy"
+        ]
+      }
+    },
+    {
+      "type": "direct",
+      "enabled": true,
+      "args": {
+        "path": "Rules/Direct.txt",
+        "sources": [
+          "v2fly",
+          "blackmatrix7",
+          "custom_direct"
+        ]
+      }
+    }
+  ]
+}

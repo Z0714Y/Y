@@ -1,0 +1,118 @@
+# 工作流说明
+#
+# 1. 功能目标
+#  使用 Renovate 集中检查 Z0714Y 名下非 Fork 仓库的依赖更新，并自动创建和合并更新 PR。
+# 2. 扫描范围
+#  通过 Version/config.js 自动发现 Z0714Y/* 仓库；跳过 Fork，并忽略 node_modules、vendor 目录。
+# 3. 处理流程
+#  运行 Renovate，按统一配置检查依赖并创建更新 PR。
+#  Renovate 自身负责常规自动合并；启用额外合并扫描时，再检查所有仓库中符合条件的开放 Renovate PR。
+#  额外扫描仅处理非草稿、分支名以 renovate/ 开头且 GitHub 已确认可以合并的 PR。
+#  使用 Squash 合并；确认 PR 已实际合并后，再单独删除源分支。
+# 4. 并发控制
+#  使用 repository-main-writes 并发组，与其他主分支写入工作流共用排队机制。
+#  最多排队 100 个运行，不取消正在执行的任务。
+# 5. 触发方式
+#  每天北京时间 03:00 自动运行。
+#  支持手动运行；手动运行时可启用 force_merge 执行额外合并扫描，也可通过 FORCE_MERGE 仓库或组织变量长期启用。
+#
+# 注意事项：
+#  Renovate 的自动合并由 Version/config.js 控制；额外合并扫描不会绕过 GitHub 的合并权限、分支保护或必需检查。
+#  mergeable 状态尚未计算完成或存在冲突的 PR 会被跳过，下一次运行可再次检查。
+#  合并命令成功后还会检查 mergedAt；只有确认实际合并才删除源分支。
+#  删除分支失败只记录提示，不会将已成功的 PR 合并判定为失败。
+#  VERSION_SYNC_TOKEN 需要具备跨仓库读取、创建/合并 PR 及删除分支所需的权限。
+
+name: version-sync.yml
+
+on:
+  schedule:
+    - cron: '0 19 * * *' # UTC 19:00，即北京时间次日 03:00
+  workflow_dispatch:
+    inputs:
+      force_merge:
+        description: '启用额外合并扫描'
+        type: boolean
+        default: false
+
+# 与其他主分支写入工作流共用并发组，排队执行且不取消运行中的任务。
+concurrency:
+  group: repository-main-writes
+  queue: max
+  cancel-in-progress: false
+
+# 工作流本身只需读取主控仓库；跨仓库操作使用 VERSION_SYNC_TOKEN。
+permissions:
+  contents: read
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      # 获取主控仓库中的 Renovate 配置文件。
+      - uses: actions/checkout@v7.0.1
+
+      # 扫描 Z0714Y 名下符合配置条件的仓库，并创建或自动合并依赖更新 PR。
+      - uses: renovatebot/github-action@v48.0.1
+        with:
+          configurationFile: Version/config.js
+          token: ${{ secrets.VERSION_SYNC_TOKEN }}
+
+      # 仅在手动勾选 force_merge 或 FORCE_MERGE 变量为 true 时执行补充合并扫描。
+      - name: Merge open Renovate PRs
+        if: ${{ inputs.force_merge == true || vars.FORCE_MERGE == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.VERSION_SYNC_TOKEN }}
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          # 等待 GitHub 异步计算新建 PR 的 mergeable 状态。
+          sleep 60
+          fail=0
+
+          # 获取账号名下所有非 Fork、非归档仓库。
+          repos=$(gh repo list Z0714Y --source --no-archived --limit 1000 \
+            --json nameWithOwner --jq '.[].nameWithOwner') \
+            || { echo "::error::cannot list repos"; exit 1; }
+
+          [ -n "$repos" ] || { echo "::error::no repos found"; exit 1; }
+
+          for repo in $repos; do
+            # 只筛选开放、非草稿、无合并冲突且来自 Renovate 分支的 PR。
+            prs=$(gh pr list --repo "$repo" --state open --limit 100 \
+              --json number,headRefName,isDraft,mergeable \
+              --jq '.[] | select((.headRefName | startswith("renovate/")) and (.isDraft == false) and (.mergeable == "MERGEABLE")) | "\(.number) \(.headRefName)"') \
+              || { echo "::error::cannot list PRs in $repo"; fail=1; continue; }
+
+            while read -r num branch; do
+              [ -n "${num:-}" ] || continue
+
+              # 统一使用 Squash 合并，保持各仓库提交历史一致。
+              if gh pr merge "$num" --repo "$repo" --squash </dev/null; then
+                # 再次查询 PR，确认已经实际合并，而不是仍在等待合并。
+                merged=$(gh pr view "$num" --repo "$repo" \
+                  --json mergedAt --jq '.mergedAt != null') || merged=false
+
+                if [ "$merged" = true ]; then
+                  echo "merged $repo#$num"
+
+                  # 合并确认后单独删除源分支；删除失败不影响合并结果。
+                  gh api -X DELETE "repos/$repo/git/refs/heads/$branch" \
+                    </dev/null >/dev/null 2>&1 \
+                    || echo "note: could not delete branch $branch in $repo"
+                else
+                  # 例如进入合并队列或仍在等待必需检查时，不提前删除分支。
+                  echo "note: merge pending $repo#$num"
+                fi
+              else
+                echo "::warning::failed $repo#$num"
+                fail=1
+              fi
+            done <<< "$prs"
+          done
+
+          # 任一仓库查询或 PR 合并失败时，让整个工作流以失败状态结束。
+          exit "$fail"

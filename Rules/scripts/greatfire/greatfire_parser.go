@@ -1,0 +1,281 @@
+// 文件说明
+// 1. 功能目标
+//  分页获取 GreatFire API 返回的域名数据，校验并标准化后返回唯一域名集合，供主流程转换为域名后缀规则。
+// 2. 数据来源
+//  从配置提供的 GreatFire API 地址读取分页 JSON，提取 items[].registrable 字段。
+// 3. 处理流程
+//  检查分页总数、处理请求重试、过滤 IP 和非法域名，并将国际化域名转换为 ASCII/Punycode。
+// 4. 转换示例
+//  主流程转换示例：example.com -> DOMAIN-SUFFIX,example.com
+//  国际化域名转换示例：例子.测试 -> xn--fsqu00a.xn--0zwm56d
+// 5. 输出格式
+//  返回标准化且去重的域名集合；DOMAIN-SUFFIX 规则转换及文件写出由主流程完成。
+
+package greatfire
+
+import (
+  "io"
+  "encoding/json"
+  "fmt"
+  "net"
+  "net/http"
+  "net/url"
+  "strconv"
+  "strings"
+  "sync"
+  "time"
+
+  "golang.org/x/net/idna"
+)
+
+// GreatFire API 每次请求的分页条目数。
+const greatFirePageSize = 200
+const greatFireMaxRetryDelay = 30 * time.Second
+
+// 保存 GreatFire API 单页响应中的总数和域名条目。
+type greatFirePage struct {
+  // API 返回的数据总条数。
+  Total int `json:"total"`
+  // 当前分页中的可注册域名条目。
+  Items []struct {
+    // 可注册域名，后续转换为 DOMAIN-SUFFIX 规则。
+    Registrable string `json:"registrable"`
+  } `json:"items"`
+}
+
+// 校验并标准化 GreatFire 返回的域名，过滤 IP 和不支持的字符。
+func normalizeGreatFireDomain(value string) string {
+  domain := strings.TrimSpace(value)
+  if domain == "" || strings.ContainsAny(domain, "/*_") {
+    return ""
+  }
+  if net.ParseIP(domain) != nil {
+    return ""
+  }
+  domain = strings.TrimSuffix(domain, ".")
+  ascii, err := idna.Lookup.ToASCII(domain)
+  if err != nil {
+    return ""
+  }
+  ascii = strings.ToLower(ascii)
+  if len(ascii) == 0 || len(ascii) > 253 {
+    return ""
+  }
+  labels := strings.Split(ascii, ".")
+  for _, label := range labels {
+    if label == "" || len(label) > 63 {
+      return ""
+    }
+    for i, r := range label {
+      if !(r >= 'a' && r <= 'z' || r >= '0' && r <= '9' || r == '-' && i > 0 && i < len(label)-1) {
+        return ""
+      }
+    }
+  }
+  last := labels[len(labels)-1]
+  allDigits := true
+  for _, r := range last {
+    if r < '0' || r > '9' {
+      allDigits = false
+      break
+    }
+  }
+  if allDigits {
+    return ""
+  }
+  return ascii
+}
+
+// 根据响应头和重试次数计算下一次请求前的等待时间。
+func greatFireRetryDelay(resp *http.Response, attempt int) time.Duration {
+  if resp != nil {
+    value := strings.TrimSpace(resp.Header.Get("Retry-After"))
+    if seconds, err := strconv.ParseFloat(value, 64); err == nil && seconds >= 0 {
+      if seconds >= greatFireMaxRetryDelay.Seconds() {
+        return greatFireMaxRetryDelay
+      }
+      return time.Duration(seconds * float64(time.Second))
+    }
+    if target, err := http.ParseTime(value); err == nil {
+      if delay := time.Until(target); delay > 0 {
+        if delay > greatFireMaxRetryDelay {
+          return greatFireMaxRetryDelay
+        }
+        return delay
+      }
+      return 0
+    }
+  }
+  delay := time.Second << attempt
+  if delay > 8*time.Second {
+    return 8 * time.Second
+  }
+  return delay
+}
+
+// 请求指定分页，校验响应并提取该页域名。
+func fetchGreatFirePage(apiURL string, offset int, client *http.Client) (int, []string, error) {
+  u, err := url.Parse(apiURL)
+  if err != nil {
+    return 0, nil, err
+  }
+  q := u.Query()
+  q.Set("status", "blocked")
+  q.Set("limit", strconv.Itoa(greatFirePageSize))
+  q.Set("offset", strconv.Itoa(offset))
+  u.RawQuery = q.Encode()
+
+  var lastErr error
+  for attempt := 0; attempt <= 3; attempt++ {
+    req, err := http.NewRequest(http.MethodGet, u.String(), nil)
+    if err != nil {
+      return 0, nil, err
+    }
+    req.Header.Set("Accept", "application/json")
+    req.Header.Set("User-Agent", "Mozilla/5.0")
+    resp, err := client.Do(req)
+    if err != nil {
+      lastErr = err
+    } else {
+      var data greatFirePage
+      if resp.StatusCode == http.StatusOK {
+        body, readErr := io.ReadAll(resp.Body)
+        closeErr := resp.Body.Close()
+        if readErr != nil {
+          err = readErr
+        } else if closeErr != nil {
+          err = closeErr
+        } else {
+          err = json.Unmarshal(body, &data)
+        }
+        if err == nil {
+          if data.Total < 0 || data.Items == nil {
+            return 0, nil, fmt.Errorf("invalid API response at offset %d: total=%d", offset, data.Total)
+          }
+          if offset > 0 && offset >= data.Total {
+            return 0, nil, fmt.Errorf("offset %d is outside total %d", offset, data.Total)
+          }
+          expected := data.Total - offset
+          if expected > greatFirePageSize {
+            expected = greatFirePageSize
+          }
+          if len(data.Items) != expected {
+            return 0, nil, fmt.Errorf("incomplete API page at offset %d: got %d, expected %d", offset, len(data.Items), expected)
+          }
+          domains := make([]string, 0, len(data.Items))
+          for _, item := range data.Items {
+            domain := normalizeGreatFireDomain(item.Registrable)
+            if domain != "" {
+              domains = append(domains, domain)
+            }
+          }
+          return data.Total, domains, nil
+        }
+        lastErr = err
+      } else {
+        lastErr = fmt.Errorf("HTTP %d", resp.StatusCode)
+        retryable := resp.StatusCode == http.StatusTooManyRequests ||
+          resp.StatusCode >= http.StatusInternalServerError
+        delay := greatFireRetryDelay(resp, attempt)
+        resp.Body.Close()
+        if !retryable {
+          return 0, nil, lastErr
+        }
+        if attempt < 3 {
+          time.Sleep(delay)
+          continue
+        }
+      }
+    }
+    if attempt < 3 {
+      time.Sleep(time.Second << attempt)
+    }
+  }
+  return 0, nil, fmt.Errorf("greatFire request failed at offset %d: %w", offset, lastErr)
+}
+
+// 验证 GreatFire API 地址；HTTP 仅允许本机模拟测试服务。
+func validGreatFireURL(raw string) bool {
+  parsed, err := url.Parse(strings.TrimSpace(raw))
+  if err != nil || parsed.Host == "" || parsed.User != nil {
+    return false
+  }
+  host := strings.Trim(parsed.Hostname(), "[]")
+  ip := net.ParseIP(host)
+  if parsed.Scheme == "https" {
+    if strings.EqualFold(host, "localhost") {
+      return false
+    }
+    return ip == nil || !ip.IsLoopback() && !ip.IsPrivate() &&
+      !ip.IsLinkLocalUnicast() && !ip.IsUnspecified() && !ip.IsMulticast()
+  }
+  return parsed.Scheme == "http" && (strings.EqualFold(host, "localhost") || ip != nil && ip.IsLoopback())
+}
+
+// ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
+func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
+  parsed, err := url.Parse(strings.TrimSpace(apiURL))
+  if err != nil || !validGreatFireURL(apiURL) {
+    return nil, fmt.Errorf("invalid GreatFire HTTPS API URL: %q", apiURL)
+  }
+  client := &http.Client{
+    Timeout: 15 * time.Second,
+    CheckRedirect: func(req *http.Request, via []*http.Request) error {
+      if !validGreatFireURL(req.URL.String()) ||
+        parsed.Scheme == "https" && req.URL.Scheme != "https" {
+        return fmt.Errorf("refusing unsafe GreatFire redirect")
+      }
+      if len(via) >= 5 {
+        return fmt.Errorf("too many GreatFire redirects")
+      }
+      return nil
+    },
+  }
+  total, first, err := fetchGreatFirePage(apiURL, 0, client)
+  if err != nil {
+    return nil, err
+  }
+  domains := make(map[string]struct{}, len(first))
+  for _, domain := range first {
+    domains[domain] = struct{}{}
+  }
+  if total <= greatFirePageSize {
+    return domains, nil
+  }
+  offsets := make([]int, 0, (total-1)/greatFirePageSize)
+  for offset := greatFirePageSize; offset < total; offset += greatFirePageSize {
+    offsets = append(offsets, offset)
+  }
+  type result struct {
+    total   int
+    domains []string
+    err     error
+  }
+  results := make(chan result, len(offsets))
+  sem := make(chan struct{}, 10)
+  var wg sync.WaitGroup
+  for _, offset := range offsets {
+    wg.Add(1)
+    go func(offset int) {
+      defer wg.Done()
+      sem <- struct{}{}
+      defer func() { <-sem }()
+      pageTotal, pageDomains, pageErr := fetchGreatFirePage(apiURL, offset, client)
+      results <- result{pageTotal, pageDomains, pageErr}
+    }(offset)
+  }
+  go func() { wg.Wait(); close(results) }()
+  for item := range results {
+    if item.err != nil {
+      return nil, item.err
+    }
+    if item.total != total {
+      return nil, fmt.Errorf("greatFire total changed during pagination")
+    }
+    for _, domain := range item.domains {
+      domains[domain] = struct{}{}
+    }
+  }
+  return domains, nil
+}
+

@@ -1,0 +1,535 @@
+// GFWList domain-list downloader and converter.
+// Downloads, decodes, validates, and converts the official GFWList source.
+//
+// Copyright (c) 2026 ZY714IU
+// SPDX-License-Identifier: MIT
+
+package main
+
+import (
+  "encoding/base64"
+  "errors"
+  "flag"
+  "fmt"
+  "io"
+  "net"
+  "net/http"
+  "net/url"
+  "os"
+  "path/filepath"
+  "sort"
+  "strings"
+  "time"
+
+  "golang.org/x/net/idna"
+)
+
+const (
+  defaultGFWListURL = "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
+  maxGFWListSize = 16 << 20
+)
+
+var idnaProfile = idna.Lookup
+
+func hasAutoProxyHeader(source string) bool {
+  source = strings.TrimPrefix(source, "\uFEFF")
+  firstLine := strings.SplitN(source, "\n", 2)[0]
+  firstLine = strings.TrimSpace(strings.TrimSuffix(firstLine, "\r"))
+  return strings.HasPrefix(firstLine, "[AutoProxy ") && strings.HasSuffix(firstLine, "]")
+}
+
+func appendRuleCounts(header, entries []string) []string {
+  counts := make(map[string]int)
+  total := 0
+  for _, entry := range entries {
+    line := strings.TrimSpace(entry)
+    if line == "" {
+      continue
+    }
+    ruleType := "DOMAIN"
+    if comma := strings.IndexByte(line, ','); comma > 0 {
+      ruleType = strings.ToUpper(strings.TrimSpace(line[:comma]))
+    }
+    counts[ruleType]++
+    total++
+  }
+
+  order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "IP-CIDR", "IP-CIDR6", "IP-ASN"}
+  written := make(map[string]bool)
+  for _, ruleType := range order {
+    if count := counts[ruleType]; count > 0 {
+      header = append(header, fmt.Sprintf("# %s: %d", ruleType, count))
+      written[ruleType] = true
+    }
+  }
+  extraTypes := make([]string, 0)
+  for ruleType, count := range counts {
+    if count > 0 && !written[ruleType] {
+      extraTypes = append(extraTypes, ruleType)
+    }
+  }
+  sort.Strings(extraTypes)
+  for _, ruleType := range extraTypes {
+    header = append(header, fmt.Sprintf("# %s: %d", ruleType, counts[ruleType]))
+  }
+  header = append(header, fmt.Sprintf("# TOTAL: %d", total), "")
+  return append(header, entries...)
+}
+
+func decodeGFWList(content string) (string, error) {
+  encoded := strings.TrimPrefix(content, "\uFEFF")
+  encoded = strings.Join(strings.Fields(encoded), "")
+  decoded, err := base64.StdEncoding.DecodeString(encoded)
+  if err != nil {
+    decoded, err = base64.RawStdEncoding.DecodeString(encoded)
+  }
+  if err != nil {
+    return "", fmt.Errorf("decode GFWList Base64: %w", err)
+  }
+
+  result := strings.TrimPrefix(string(decoded), "\uFEFF")
+  if !hasAutoProxyHeader(result) {
+    return "", errors.New("decoded GFWList has an invalid or missing AutoProxy header")
+  }
+  return result, nil
+}
+
+func fetchGFWList(sourceURL string) (string, error) {
+  parsedURL, err := url.ParseRequestURI(sourceURL)
+  if err != nil || (parsedURL.Scheme != "https" && parsedURL.Scheme != "http") ||
+    parsedURL.Host == "" || parsedURL.User != nil {
+    return "", errors.New("GFWList source URL is invalid")
+  }
+
+  client := &http.Client{Timeout: 30 * time.Second}
+  request, err := http.NewRequest(http.MethodGet, sourceURL, nil)
+  if err != nil {
+    return "", err
+  }
+  request.Header.Set("User-Agent", "Mozilla/5.0")
+
+  response, err := client.Do(request)
+  if err != nil {
+    return "", err
+  }
+  defer response.Body.Close()
+
+  if response.StatusCode != http.StatusOK {
+    return "", fmt.Errorf("GFWList request failed: HTTP %s", response.Status)
+  }
+
+  data, err := io.ReadAll(io.LimitReader(response.Body, maxGFWListSize+1))
+  if err != nil {
+    return "", err
+  }
+  if len(data) == 0 {
+    return "", errors.New("GFWList response is empty")
+  }
+  if len(data) > maxGFWListSize {
+    return "", fmt.Errorf("GFWList response exceeds the %d-byte size limit", maxGFWListSize)
+  }
+  return string(data), nil
+}
+
+func normalizeComment(line string) string {
+  line = strings.TrimSpace(strings.TrimLeft(line, "!"))
+  line = strings.Trim(line, "-# \t")
+  return strings.ToLower(strings.TrimSpace(line))
+}
+
+func normalizeDomain(host string) (string, bool) {
+  host = strings.TrimSuffix(strings.TrimSpace(host), ".")
+  if host == "" || strings.ContainsAny(host, " \t\r\n") {
+    return "", false
+  }
+
+  labels := strings.Split(host, ".")
+  if len(labels) < 2 {
+    return "", false
+  }
+
+  asciiLabels := make([]string, 0, len(labels))
+  for index, label := range labels {
+    if label == "" || strings.Count(label, "*") > 1 {
+      return "", false
+    }
+    if strings.Contains(label, "*") {
+      if index == len(labels)-1 {
+        return "", false
+      }
+      if label != "*" && !strings.HasPrefix(label, "*") && !strings.HasSuffix(label, "*") {
+        return "", false
+      }
+      if label == "*" {
+        asciiLabels = append(asciiLabels, "*")
+        continue
+      }
+      parts := strings.Split(label, "*")
+      for partIndex, part := range parts {
+        if part == "" {
+          continue
+        }
+        asciiPart, err := idnaProfile.ToASCII(part)
+        if err != nil {
+          return "", false
+        }
+        parts[partIndex] = strings.ToLower(asciiPart)
+      }
+      label = strings.Join(parts, "*")
+    } else {
+      asciiLabel, err := idnaProfile.ToASCII(label)
+      if err != nil {
+        return "", false
+      }
+      label = strings.ToLower(asciiLabel)
+    }
+
+    if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {
+      return "", false
+    }
+    for _, char := range label {
+      if (char >= 'a' && char <= 'z') ||
+        (char >= '0' && char <= '9') ||
+        char == '-' || char == '*' {
+        continue
+      }
+      return "", false
+    }
+    asciiLabels = append(asciiLabels, label)
+  }
+
+  normalized := strings.Join(asciiLabels, ".")
+  if len(normalized) > 253 || net.ParseIP(normalized) != nil {
+    return "", false
+  }
+  return normalized, true
+}
+
+func extractDomain(line string) string {
+  line = strings.TrimSpace(line)
+  if line == "" || strings.HasPrefix(line, "@@") {
+    return ""
+  }
+
+  var host string
+  switch {
+  case strings.HasPrefix(line, "||"):
+    host = strings.TrimPrefix(line, "||")
+    if index := strings.IndexAny(host, "/^?#|"); index >= 0 {
+      host = host[:index]
+    }
+  case strings.HasPrefix(line, "|"):
+    rawURL := strings.TrimPrefix(line, "|")
+    parsed, err := url.Parse(rawURL)
+    if err != nil || parsed.Hostname() == "" ||
+      (parsed.Scheme != "http" && parsed.Scheme != "https") ||
+      parsed.User != nil || parsed.Opaque != "" {
+      return ""
+    }
+    host = parsed.Hostname()
+  default:
+    if !strings.Contains(line, "*") {
+      return ""
+    }
+    host = line
+  }
+
+  domain, ok := normalizeDomain(host)
+  if !ok {
+    return ""
+  }
+  return domain
+}
+
+func transformGFWList(source string, updated time.Time) (string, error) {
+  source = strings.TrimPrefix(source, "\uFEFF")
+  if !hasAutoProxyHeader(source) {
+    return "", errors.New("source has an invalid or missing AutoProxy header")
+  }
+
+  entries := make([]string, 0, 5000)
+  seen := make(map[string]struct{}, 5000)
+  inWhitelist := false
+  whitelistStarts := 0
+  whitelistEnds := 0
+
+  source = strings.ReplaceAll(source, "\r\n", "\n")
+  source = strings.ReplaceAll(source, "\r", "\n")
+
+  for _, raw := range strings.Split(source, "\n") {
+    line := strings.TrimSpace(raw)
+    if line == "" || strings.HasPrefix(line, "[AutoProxy ") {
+      continue
+    }
+    if strings.HasPrefix(line, "!") {
+      label := normalizeComment(line)
+      isStart := strings.Contains(label, "whitelist start")
+      isEnd := strings.Contains(label, "whitelist end")
+      if isStart && isEnd {
+        return "", errors.New("GFWList contains an ambiguous whitelist marker")
+      }
+      if isStart {
+        if inWhitelist {
+          return "", errors.New("GFWList contains a nested whitelist start marker")
+        }
+        inWhitelist = true
+        whitelistStarts++
+      } else if isEnd {
+        if !inWhitelist {
+          return "", errors.New("GFWList contains a whitelist end marker without a start")
+        }
+        inWhitelist = false
+        whitelistEnds++
+      }
+      continue
+    }
+    if inWhitelist {
+      continue
+    }
+
+    domain := extractDomain(line)
+    if domain == "" {
+      continue
+    }
+    if _, exists := seen[domain]; exists {
+      continue
+    }
+    seen[domain] = struct{}{}
+    entries = append(entries, domain)
+  }
+
+  if inWhitelist || whitelistStarts != whitelistEnds {
+    return "", errors.New("GFWList contains an unterminated whitelist section")
+  }
+  if len(entries) == 0 {
+    return "", errors.New("GFWList conversion produced no valid domains; refusing to generate an empty list")
+  }
+
+  location := time.FixedZone("UTC+8", 8*60*60)
+  header := []string{
+    "# NAME: GFWList.txt",
+    "# SOURCE: https://github.com/gfwlist/gfwlist",
+    "# UPDATED: " + updated.In(location).Format("2006-01-02 15:04:05"),
+  }
+  output := appendRuleCounts(header, entries)
+  return strings.Join(output, "\n") + "\n", nil
+}
+
+func writeFile(path, content string) error {
+  directory := filepath.Dir(path)
+  if err := os.MkdirAll(directory, 0o755); err != nil {
+    return err
+  }
+
+  file, err := os.CreateTemp(directory, ".gfwlist-*.tmp")
+  if err != nil {
+    return err
+  }
+  tempPath := file.Name()
+  defer os.Remove(tempPath)
+
+  if err := file.Chmod(0o644); err != nil {
+    _ = file.Close()
+    return err
+  }
+  if _, err := io.WriteString(file, content); err != nil {
+    _ = file.Close()
+    return err
+  }
+  if err := file.Sync(); err != nil {
+    _ = file.Close()
+    return err
+  }
+  if err := file.Close(); err != nil {
+    return err
+  }
+  return os.Rename(tempPath, path)
+}
+
+func selfTest() error {
+  source := "\uFEFF[AutoProxy 0.2.9]\r\n" +
+    "! Title: test\r\n" +
+    "!---------General List---------\r\n" +
+    "||Example.com^\r\n" +
+    "||example.com/path\r\n" +
+    "|https://www.example.net/path?query=1\r\n" +
+    "|http://sub.example.org/\r\n" +
+    "*.wild.example\r\n" +
+    "cdn*.assets.example\r\n" +
+    "||bücher.example^\r\n" +
+    "@@||allowed.example^\r\n" +
+    "!################Whitelist Start################\r\n" +
+    "||whitelist.example^\r\n" +
+    "!################Whitelist End##################\r\n" +
+    "! --- Digital Currency Exchange (CRYPTO) ---\r\n" +
+    "||coin.example^\r\n" +
+    "||bad..example^\r\n" +
+    "||-bad.example^\r\n" +
+    "||bad-.example^\r\n" +
+    "||" + strings.Repeat("a", 64) + ".example^\r\n" +
+    "||127.0.0.1^\r\n" +
+    "||localhost^\r\n" +
+    "|ftp://invalid.example/path\r\n" +
+    "|https://user@example.com/path\r\n" +
+    "plain text that is not a domain\r\n"
+
+  encoded := base64.StdEncoding.EncodeToString([]byte(source))
+  decoded, err := decodeGFWList(encoded)
+  if err != nil {
+    return err
+  }
+  if decoded != strings.TrimPrefix(source, "\uFEFF") {
+    return errors.New("GFWList Base64 decode result does not match the source")
+  }
+
+  fixedTime := time.Date(2026, 11, 28, 15, 23, 0, 0, time.FixedZone("UTC+8", 8*60*60))
+  converted, err := transformGFWList(decoded, fixedTime)
+  if err != nil {
+    return err
+  }
+
+  expectedDomains := []string{
+    "example.com",
+    "www.example.net",
+    "sub.example.org",
+    "*.wild.example",
+    "cdn*.assets.example",
+    "xn--bcher-kva.example",
+    "coin.example",
+  }
+  for _, expected := range expectedDomains {
+    if !strings.Contains(converted, "\n"+expected+"\n") {
+      return fmt.Errorf("converted GFWList is missing expected domain: %s", expected)
+    }
+  }
+
+  if strings.Count(converted, "\nexample.com\n") != 1 {
+    return errors.New("duplicate domains were not removed")
+  }
+
+  forbidden := []string{
+    "allowed.example",
+    "whitelist.example",
+    "bad..example",
+    "-bad.example",
+    "bad-.example",
+    "127.0.0.1",
+    "localhost",
+    "invalid.example",
+    "user@example.com",
+    "plain text",
+    "||",
+    "^",
+    "[AutoProxy",
+    "General List",
+    "Digital Currency",
+    "# AUTHOR:",
+    "Checksum:",
+    "# LICENSE:",
+  }
+  for _, item := range forbidden {
+    if strings.Contains(converted, item) {
+      return fmt.Errorf("converted GFWList contains forbidden content: %s", item)
+    }
+  }
+
+  if !strings.Contains(converted, "# DOMAIN: 7\n# TOTAL: 7\n") {
+    return errors.New("domain metadata count is incorrect")
+  }
+  if !strings.HasPrefix(converted, "# NAME: GFWList.txt\n") ||
+    !strings.Contains(converted, "# UPDATED: 2026-11-28 15:23:00\n") ||
+    strings.Contains(converted, "# REPO:") {
+    return errors.New("output header is incorrect")
+  }
+  if !strings.HasSuffix(converted, "\n") {
+    return errors.New("output is missing its final newline")
+  }
+
+  if _, err := decodeGFWList("not-valid-base64"); err == nil {
+    return errors.New("invalid Base64 input was accepted")
+  }
+  if _, err := transformGFWList("not-an-autoproxy-list", fixedTime); err == nil {
+    return errors.New("invalid source header was accepted")
+  }
+  if _, err := transformGFWList("[AutoProxy 0.2.9]\n! only comments", fixedTime); err == nil {
+    return errors.New("empty conversion result was accepted")
+  }
+  for _, malformed := range []string{
+    "[AutoProxy 0.2.9]\n! Whitelist End\n||example.com^",
+    "[AutoProxy 0.2.9]\n! Whitelist Start\n||example.com^",
+    "[AutoProxy 0.2.9]\n! Whitelist Start\n! Whitelist Start\n! Whitelist End",
+  } {
+    if _, err := transformGFWList(malformed, fixedTime); err == nil {
+      return errors.New("malformed whitelist markers were accepted")
+    }
+  }
+
+  for _, test := range []struct {
+    input string
+    want string
+  }{
+    {"||example.com^", "example.com"},
+    {"||example.com/path", "example.com"},
+    {"|https://example.com/path", "example.com"},
+    {"|http://example.com:8080/", "example.com"},
+    {"||bücher.example^", "xn--bcher-kva.example"},
+    {"*.wild.example", "*.wild.example"},
+    {"cdn*.assets.example", "cdn*.assets.example"},
+    {"@@||example.com^", ""},
+    {"example.com", ""},
+    {"foo.example", ""},
+    {"||bad..example^", ""},
+    {"||**.example^", ""},
+    {"||foo*bar.example^", ""},
+    {"||-bad.example^", ""},
+    {"||bad-.example^", ""},
+    {"||127.0.0.1^", ""},
+    {"||localhost^", ""},
+    {"|ftp://example.com/", ""},
+    {"|https://user@example.com/", ""},
+    {"|https://127.0.0.1/", ""},
+  } {
+    if got := extractDomain(test.input); got != test.want {
+      return fmt.Errorf("extractDomain(%q) = %q, want %q", test.input, got, test.want)
+    }
+  }
+
+  return nil
+}
+
+func main() {
+  input := flag.String("input", "../data/gfwlist/gfwlist.txt", "path to save the converted GFWList domain list")
+  sourceURL := flag.String("url", defaultGFWListURL, "official GFWList source URL")
+  test := flag.Bool("self-test", false, "run downloader and converter tests without network access")
+  flag.Parse()
+
+  if *test {
+    if err := selfTest(); err != nil {
+      fmt.Fprintln(os.Stderr, "GFWList self-test failed:", err)
+      os.Exit(1)
+    }
+    fmt.Println("GFWList self-test passed")
+    return
+  }
+
+  content, err := fetchGFWList(*sourceURL)
+  if err != nil {
+    fmt.Fprintln(os.Stderr, err)
+    os.Exit(1)
+  }
+  content, err = decodeGFWList(content)
+  if err != nil {
+    fmt.Fprintln(os.Stderr, err)
+    os.Exit(1)
+  }
+  content, err = transformGFWList(content, time.Now())
+  if err != nil {
+    fmt.Fprintln(os.Stderr, err)
+    os.Exit(1)
+  }
+  if err := writeFile(*input, content); err != nil {
+    fmt.Fprintln(os.Stderr, err)
+    os.Exit(1)
+  }
+  fmt.Println("GFWList domain list saved:", *input)
+}

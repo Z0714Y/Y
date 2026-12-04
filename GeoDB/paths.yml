@@ -1,0 +1,358 @@
+name: paths.yml
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_update:
+        description: "Force a full update"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repository-main-writes
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  update-repository-paths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v5.0.0
+        with:
+          ref: master
+          token: ${{ secrets.TOKEN }}
+          persist-credentials: true
+
+      - name: Set up Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: '1.27.3'
+          check-latest: true
+          cache-dependency-path: go.sum
+
+      - name: Check runner tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Go: $(go version)"
+          echo "Python: $(python3 --version)"
+          echo "Git: $(git --version)"
+          echo "curl: $(curl --version | sed -n '1p')"
+          echo "jq: $(jq --version)"
+          echo "unzip: $(unzip -v | sed -n '1p')"
+          echo "tar: $(tar --version | sed -n '1p')"
+          echo "GitHub CLI: $(gh --version | sed -n '1p')"
+          echo "Runner image: ${ImageOS:-unknown} / ${ImageVersion:-unknown}"
+
+      - name: Replace and verify repository paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 <<'PY'
+          from pathlib import Path
+          import re
+
+          upstream = re.compile(r"Loyalsoldier/geoip(?![\w-])", re.IGNORECASE)
+          module = re.compile(r"github\.com/Z0714Y/GeoIP(?=/(?:lib|plugin/))")
+          remaining = re.compile(r"Loyalsoldier/geoip(?![\w-])|github\.com/Z0714Y/GeoIP(?=/(?:lib|plugin/))", re.IGNORECASE)
+          new = "Z0714Y/GeoDB"
+          excluded_paths = {
+              Path(".github/workflows/build.yml"),
+              Path(".github/workflows/paths.yml"),
+              Path("README.md"),
+              Path("config.json"),
+          }
+
+          updated_files = 0
+          replaced_references = 0
+          remaining_references = []
+
+          for path in sorted(Path(".").rglob("*")):
+              if not path.is_file() or path.is_symlink() or ".git" in path.parts:
+                  continue
+
+              relative_path = path.relative_to(".")
+              if relative_path in excluded_paths:
+                  continue
+
+              try:
+                  content = path.read_bytes().decode("utf-8")
+              except UnicodeDecodeError:
+                  continue
+              except OSError as error:
+                  raise RuntimeError(f"Unable to read {relative_path}: {error}") from error
+
+              updated, count = upstream.subn(new, content)
+              updated, module_count = module.subn("github.com/Z0714Y/GeoDB", updated)
+              count += module_count
+              if count:
+                  path.write_text(updated, encoding="utf-8")
+                  updated_files += 1
+                  replaced_references += count
+
+          for path in sorted(Path(".").rglob("*")):
+              if not path.is_file() or path.is_symlink() or ".git" in path.parts:
+                  continue
+
+              relative_path = path.relative_to(".")
+              if relative_path in excluded_paths:
+                  continue
+
+              try:
+                  content = path.read_bytes().decode("utf-8")
+              except UnicodeDecodeError:
+                  continue
+              except OSError as error:
+                  raise RuntimeError(f"Unable to read {relative_path}: {error}") from error
+
+              count = len(remaining.findall(content))
+              if count:
+                  remaining_references.append((str(relative_path), count))
+
+          print(f"Files updated: {updated_files}")
+          print(f"References replaced: {replaced_references}")
+          print(f"Remaining references: {sum(count for _, count in remaining_references)}")
+
+          if remaining_references:
+              for path, count in remaining_references:
+                  print(f"Unresolved references: {path} ({count})")
+              raise SystemExit("Repository path replacement verification failed.")
+
+          print("Repository path replacement verification passed.")
+          PY
+
+      - name: Set up Protoc
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROTOC_TAG=$(gh api repos/protocolbuffers/protobuf/releases/latest --jq '.tag_name')
+          PROTOC_VERSION="${PROTOC_TAG#v}"
+          [[ "$PROTOC_VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || {
+            echo "Unable to determine a valid stable Protoc version: $PROTOC_TAG"
+            exit 1
+          }
+          echo "Latest stable Protoc version: $PROTOC_VERSION"
+          gh release download "$PROTOC_TAG" \
+            --repo protocolbuffers/protobuf \
+            --pattern "protoc-${PROTOC_VERSION}-linux-x86_64.zip" \
+            --dir /tmp
+          unzip -tq "/tmp/protoc-${PROTOC_VERSION}-linux-x86_64.zip" > /dev/null
+          sudo unzip -o "/tmp/protoc-${PROTOC_VERSION}-linux-x86_64.zip" -d /usr/local
+          protoc --version
+
+      - name: Set up MMDB verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          go install github.com/maxmind/mmdbverify@latest
+          MMDBVERIFY="$(go env GOPATH)/bin/mmdbverify"
+          test -x "$MMDBVERIFY"
+          go version -m "$MMDBVERIFY"
+
+      - name: Generate Protobuf
+        shell: bash
+        run: |
+          set -euo pipefail
+          go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          protoc-gen-go --version
+          cd plugin/v2ray
+          protoc --go_out=. --go_opt=paths=source_relative geoip.proto
+
+      - name: Update and audit Go dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          module_updates="$RUNNER_TEMP/module-updates.json"
+          used_modules="$RUNNER_TEMP/used-modules.txt"
+          module_requirements="$RUNNER_TEMP/module-requirements.json"
+          audit_script="$RUNNER_TEMP/audit-go-dependencies.py"
+
+          cat > "$audit_script" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          mode, updates_path, used_path, requirements_path = sys.argv[1:]
+          raw = Path(updates_path).read_text()
+          requirements = json.loads(Path(requirements_path).read_text())
+          main_module = requirements.get("Module", {}).get("Path")
+          used = {
+              line
+              for line in Path(used_path).read_text().splitlines()
+              if line and line != main_module
+          }
+          direct = set()
+          indirect = set()
+          tools = {item["Path"] for item in requirements.get("Tool", [])}
+
+          for item in requirements.get("Require", []):
+              target = indirect if item.get("Indirect", False) else direct
+              target.add(item["Path"])
+
+          decoder = json.JSONDecoder()
+          modules = []
+          position = 0
+
+          while position < len(raw):
+              while position < len(raw) and raw[position].isspace():
+                  position += 1
+              if position >= len(raw):
+                  break
+              item, position = decoder.raw_decode(raw, position)
+              if not item.get("Main"):
+                  modules.append(item)
+
+          graph = {item["Path"] for item in modules}
+          missing = sorted((direct | indirect | used) - graph)
+
+          if missing:
+              print("Error: dependencies are missing from the module graph:")
+              for path in missing:
+                  print(f"  {path}")
+              sys.exit(1)
+
+          if mode == "before":
+              counts = {"direct": 0, "indirect": 0, "graph-only": 0}
+              print("Compatible dependency updates before upgrade:")
+
+              for module in modules:
+                  update = module.get("Update")
+                  if not update:
+                      continue
+
+                  path = module["Path"]
+                  if path in direct:
+                      category = "direct"
+                  elif path in indirect or path in used:
+                      category = "indirect"
+                  else:
+                      category = "graph-only"
+
+                  counts[category] += 1
+                  status = "used" if path in used else "unused"
+                  print(f'{category}: {path} {module.get("Version", "unknown")} -> {update.get("Version", "unknown")} ({status})')
+
+              print(f"Direct requirements: {len(direct)}")
+              print(f"Indirect requirements: {len(indirect)}")
+              print(f"Tool directives: {len(tools)}")
+              print(f"Declared Go tool packages: {len(tools)}")
+              print(f"Used modules: {len(used)}")
+              print(f"Update candidates: {sum(counts.values())}")
+              sys.exit(0)
+
+          remaining = {"direct": [], "indirect-used": [], "used-unrequired": []}
+          deferred = {"indirect-unused": [], "graph-only": []}
+
+          for module in modules:
+              update = module.get("Update")
+              if not update:
+                  continue
+
+              path = module["Path"]
+              item = (
+                  path,
+                  module.get("Version", "unknown"),
+                  update.get("Version", "unknown"),
+              )
+
+              if path in direct:
+                  remaining["direct"].append(item)
+              elif path in indirect:
+                  target = "indirect-used" if path in used else "indirect-unused"
+                  (remaining if target == "indirect-used" else deferred)[target].append(item)
+              elif path in used:
+                  remaining["used-unrequired"].append(item)
+              else:
+                  deferred["graph-only"].append(item)
+
+          print(f"Direct requirements: {len(direct)}")
+          print(f"Indirect requirements: {len(indirect)}")
+          print(f"Tool directives: {len(tools)}")
+          print(f"Used modules, including tool dependencies: {len(used)}")
+
+          for category, items in remaining.items():
+              print(f"Remaining {category} updates: {len(items)}")
+              for path, current, target in items:
+                  print(f"  {path}: {current} -> {target}")
+
+          for category, items in deferred.items():
+              print(f"Deferred {category} update candidates: {len(items)}")
+              for path, current, target in items:
+                  print(f"  {path}: {current} -> {target}")
+
+          if any(remaining.values()):
+              print("Error: compatible updates remain for declared or used dependencies.")
+              sys.exit(1)
+
+          print("Dependency update audit passed.")
+          PY
+
+          collect_used_modules() {
+            go list -deps -test -f '{{if .Module}}{{.Module.Path}}{{end}}' ./... > "$1"
+            if go mod edit -json | jq -e '(.Tool // []) | length > 0' > /dev/null; then
+              go list -deps -test -f '{{if .Module}}{{.Module.Path}}{{end}}' tool >> "$1"
+            fi
+            sort -u -o "$1" "$1"
+          }
+
+          go list -m -u -json all > "$module_updates"
+          collect_used_modules "$used_modules"
+          go mod edit -json > "$module_requirements"
+          python3 "$audit_script" before "$module_updates" "$used_modules" "$module_requirements"
+
+          go get -u -t ./...
+          if go mod edit -json | jq -e '(.Tool // []) | length > 0' > /dev/null; then
+            go get -u tool
+          fi
+          go mod tidy
+          go mod verify
+
+          go list -m -u -json all > "$module_updates"
+          collect_used_modules "$used_modules"
+          go mod edit -json > "$module_requirements"
+          python3 "$audit_script" after "$module_updates" "$used_modules" "$module_requirements"
+
+
+      - name: Check changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check
+          git diff --stat
+          git diff
+
+      - name: Validate updates
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test ./...
+          go vet ./...
+          go build ./...
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+
+          FORCE_UPDATE="${{ inputs.force_update }}"
+
+          if git diff --cached --quiet && [[ "$FORCE_UPDATE" != "true" ]]; then
+            echo "No path changes; skip commit."
+            exit 0
+          fi
+
+          git commit --allow-empty -m "Update repository paths [ZY-AUTO] [skip ci]"
+          git pull --rebase origin master
+          git push origin HEAD:master

@@ -1,0 +1,90 @@
+# 工作流说明
+# 1. 功能目标
+#  根据配置的上游数据和本地自定义规则，生成独立的代理规则、直连规则及规则冲突报告。
+# 2. 数据来源
+#  以 Rules/script/config.json 中启用且被输出引用的输入源为准。
+# 3. 处理流程
+#  使用 Go 运行 Rules/script/rule-proc.go；GreatFire、GFWList、V2Fly 使用各自专用解析器，其他远程规则源统一使用 rule_parser.go 自动识别格式。
+#  上游规则优先于自定义规则；保留自定义分组结构，并记录重复、覆盖及无效规则。
+# 4. 输出结果
+#  生成 Rules/Proxy.txt、Rules/Direct.txt 和 Rules/report/rule_conflicts.md；仅在文件内容变化时提交并推送到 Y/main。
+# 5. 触发方式
+#  仅支持 GitHub Actions 手动运行；force_update=true 强制重新写入生成文件并刷新报告时间。
+
+name: rule-proc.yml
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_update:
+        description: "true：强制更新全部；false：仅更新有变化的数据，无变化则不提交。"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repository-main-writes
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      FORCE_UPDATE: ${{ inputs.force_update || 'false' }}
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5.0.0
+
+      - name: Set up Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: '1.27.3'
+          check-latest: true
+          cache-dependency-path: Rules/script/go.sum
+
+      - name: Update Go dependencies to latest compatible versions
+        working-directory: Rules/script
+        run: |
+          go get -u ./...
+          go mod tidy
+
+      - name: Verify Go modules
+        working-directory: Rules/script
+        run: |
+          go mod tidy -diff
+          go mod verify
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.x"
+          check-latest: true
+
+      - name: Install Python reference parser dependency
+        run: python -m pip install --upgrade pip idna
+
+      - name: Test, build and compare Python reference output
+        working-directory: Rules/script
+        run: |
+          go test ./...
+          go build -o /tmp/rule-generator .
+          python rule_parity_test.py /tmp/rule-generator
+
+      - name: Generate rules
+        run: /tmp/rule-generator
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all -- Rules/
+          if git diff --cached --quiet; then
+            echo "Rules unchanged, nothing to commit."
+          else
+            git commit -m "update rules and reports"
+            git pull --rebase origin main
+            git push origin main
+          fi

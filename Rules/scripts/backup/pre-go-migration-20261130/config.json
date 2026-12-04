@@ -1,0 +1,103 @@
+{
+  "input": [
+    {
+      "type": "gfwlist",
+      "enabled": false,
+      "description": "获取并解析 GFWList",
+      "args": {
+        "uri_description": "规则源地址",
+        "uri": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt",
+        "parser_description": "解析器",
+        "parser": "gfwlist_parser"
+      }
+    },
+    {
+      "type": "greatfire",
+      "enabled": true,
+      "description": "获取并解析 GreatFire",
+      "args": {
+        "uri_description": "规则源地址",
+        "uri": "https://en.greatfire.org/api/tags",
+        "parser_description": "解析器",
+        "parser": "greatfire_parser"
+      }
+    },
+    {
+      "type": "telegram_cidr",
+      "enabled": true,
+      "label": "Telegram CIDR",
+      "description": "获取并解析 Telegram 官方 CIDR",
+      "args": {
+        "uri_description": "官方 CIDR 列表",
+        "uri": "https://core.telegram.org/resources/cidr.txt",
+        "parser_description": "通用规则解析器",
+        "parser": "rule_parser",
+        "format_description": "输入格式",
+        "format": "standard"
+      }
+    },
+    {
+      "type": "blackmatrix7",
+      "enabled": true,
+      "description": "获取并解析 BlackMatrix7",
+      "args": {
+        "uri_description": "规则源地址",
+        "uri": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/China/China_Domain.list",
+        "parser_description": "通用规则解析器",
+        "parser": "rule_parser",
+        "format_description": "输入格式",
+        "format": "loon"
+      }
+    },
+    {
+      "type": "custom_proxy",
+      "enabled": true,
+      "description": "读取自定义代理规则",
+      "args": {
+        "path_description": "输入路径",
+        "path": "Rules/data/proxy.txt"
+      }
+    },
+    {
+      "type": "custom_direct",
+      "enabled": true,
+      "description": "读取自定义直连规则",
+      "args": {
+        "path_description": "输入路径",
+        "path": "Rules/data/direct.txt"
+      }
+    }
+  ],
+  "output": [
+    {
+      "type": "proxy",
+      "enabled": true,
+      "description": "生成代理规则",
+      "args": {
+        "path_description": "输出路径",
+        "path": "Rules/Proxy.txt",
+        "sources_description": "规则来源",
+        "sources": [
+          "gfwlist",
+          "greatfire",
+          "telegram_cidr",
+          "custom_proxy"
+        ]
+      }
+    },
+    {
+      "type": "direct",
+      "enabled": true,
+      "description": "生成直连规则",
+      "args": {
+        "path_description": "输出路径",
+        "path": "Rules/Direct.txt",
+        "sources_description": "规则来源",
+        "sources": [
+          "blackmatrix7",
+          "custom_direct"
+        ]
+      }
+    }
+  ]
+}

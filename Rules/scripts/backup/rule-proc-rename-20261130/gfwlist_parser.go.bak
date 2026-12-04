@@ -1,0 +1,181 @@
+// 文件说明
+// 1. 功能目标
+//  解码并解析 GFWList，将黑名单转换为统一规则，并单独保留白名单供主流程过滤。
+// 2. 数据来源
+//  从配置提供的远程地址读取 GFWList 文本；内容为 Base64 时先尝试解码。
+// 3. 处理流程
+//  识别域名和 IP 黑白名单，清理规则分隔符，过滤无法识别的条目并去重。
+// 4. 转换示例
+//  黑名单：||example.com^ -> DOMAIN-SUFFIX,example.com
+//  IP 黑名单：192.0.2.1 -> IP-CIDR,192.0.2.1/32,no-resolve
+//  白名单：@@||example.com^ -> 白名单域名，交由 rule.go 过滤匹配规则，不直接输出。
+// 5. 输出格式
+//  黑名单域名输出 DOMAIN-SUFFIX 规则，IP 黑名单输出 IP-CIDR 或 IP-CIDR6 规则。
+
+package main
+
+import (
+  "encoding/base64"
+  "fmt"
+  "net/netip"
+  "regexp"
+  "sort"
+  "strings"
+)
+
+// 判断字符串是否为有效 IP 地址。
+func gfwIsIP(value string) bool {
+  value = strings.TrimSuffix(value, "^")
+  addr, err := netip.ParseAddr(value)
+  return err == nil && addr.IsValid()
+}
+
+// 判断字符串是否为有效 IP 网段。
+func gfwIsCIDR(value string) bool {
+  prefix, err := netip.ParsePrefix(value)
+  return err == nil && prefix.IsValid()
+}
+
+// 清理并校验 GFWList 中的 IP 或 CIDR 条目。
+func gfwNormalizeIPRule(value string) string {
+  value = strings.TrimSpace(strings.TrimSuffix(value, "^"))
+  if gfwIsIP(value) || gfwIsCIDR(value) {
+    return value
+  }
+  return ""
+}
+
+// 将单个 IP 转换为带主机掩码的 CIDR 表示。
+func gfwNormalizeIPForClash(value string) string {
+  if gfwIsCIDR(value) {
+    return value
+  }
+  addr, err := netip.ParseAddr(value)
+  if err != nil {
+    return ""
+  }
+  if addr.Is4() {
+    return value + "/32"
+  }
+  return value + "/128"
+}
+
+// 从 GFWList 条目中提取可识别的域名。
+func gfwExtractDomainFromURL(value string) string {
+  value = strings.TrimSpace(strings.TrimSuffix(value, "^"))
+  value = strings.TrimRight(value, "/")
+  re := regexp.MustCompile(`(?i)(?:https?://)?(?:www\.)?([^/:]+)`)
+  match := re.FindStringSubmatch(value)
+  if len(match) < 2 {
+    return ""
+  }
+  domain := match[1]
+  if gfwIsIP(domain) || gfwIsCIDR(domain) {
+    return ""
+  }
+  return domain
+}
+
+// ParseGFWList 解码并解析 GFWList，分别返回域名和 IP 的黑名单、白名单。
+func ParseGFWList(content string) ([]string, []string, []string, []string) {
+  decoded, err := base64.StdEncoding.DecodeString(strings.TrimSpace(content))
+  if err == nil {
+    content = string(decoded)
+  }
+  var domainBlack, domainWhite, ipBlack, ipWhite []string
+  for _, raw := range strings.Split(content, "\n") {
+    line := strings.TrimSpace(raw)
+    if line == "" || strings.HasPrefix(line, "!") || strings.HasPrefix(line, "[") {
+      continue
+    }
+    if line == "||addons.mozilla.org/*-*/firefox/addon/ublock-origin/*" ||
+      line == "||addons.mozilla.org/firefox/downloads/file/*/ublock_origin-*.xpi" {
+      continue
+    }
+    switch {
+    case strings.HasPrefix(line, "@@||"):
+      rule := strings.TrimSuffix(line[4:], "^")
+      if normalized := gfwNormalizeIPRule(rule); normalized != "" {
+        ipWhite = append(ipWhite, normalized)
+      } else {
+        domainWhite = append(domainWhite, rule)
+      }
+    case strings.HasPrefix(line, "||"):
+      rule := strings.TrimSuffix(line[2:], "^")
+      if normalized := gfwNormalizeIPRule(rule); normalized != "" {
+        ipBlack = append(ipBlack, normalized)
+      } else {
+        domainBlack = append(domainBlack, rule)
+      }
+    case strings.HasPrefix(line, "@@|") && len(line) > 3:
+      if domain := gfwExtractDomainFromURL(line[3:]); domain != "" {
+        domainWhite = append(domainWhite, domain)
+      }
+    case strings.HasPrefix(line, "|") && len(line) > 1:
+      if domain := gfwExtractDomainFromURL(line[1:]); domain != "" {
+        domainBlack = append(domainBlack, domain)
+      }
+    }
+  }
+  for i, domain := range domainBlack {
+    domainBlack[i] = strings.TrimPrefix(domain, "*.")
+  }
+  return domainBlack, domainWhite, ipBlack, ipWhite
+}
+
+// FormatGFWIPCIDRRules 将 IP 黑名单转换为 IP-CIDR 规则。
+func FormatGFWIPCIDRRules(values []string) []string {
+  set := make(map[string]struct{})
+  for _, value := range values {
+    if normalized := gfwNormalizeIPForClash(value); normalized != "" {
+      kind := "IP-CIDR"
+      if strings.Contains(normalized, ":") {
+        kind = "IP-CIDR6"
+      }
+      set[kind+","+normalized+",no-resolve"] = struct{}{}
+    }
+  }
+  result := make([]string, 0, len(set))
+  for rule := range set {
+    result = append(result, rule)
+  }
+  sort.Strings(result)
+  return result
+}
+
+// 将 IP 白名单转换为便于后续过滤的 ACL 条目。
+func formatGFWIPACLRules(values []string) []string {
+  set := make(map[string]struct{})
+  for _, value := range values {
+    if value = strings.TrimSpace(value); value != "" {
+      set[value] = struct{}{}
+    }
+  }
+  result := make([]string, 0, len(set))
+  for value := range set {
+    result = append(result, value)
+  }
+  sort.Strings(result)
+  return result
+}
+
+
+// 获取并解析 GFWList，封装规则及白名单数据。
+func parseGFWListSource(source sourceData) (parsedSource, error) {
+  content, err := fetchSource(source.Config.Args.URI)
+  if err != nil { return parsedSource{}, err }
+  domainBlack, domainWhite, ipBlack, ipWhite := ParseGFWList(content)
+  domains := map[string]bool{}
+  for _, original := range domainBlack {
+    fixed := stripWildcard(original)
+    if strings.Contains(original, "*") && original != "*."+fixed {
+      if fixed == "" { fmt.Printf("[WILDCARD] GFWList %s -> (dropped)\n", original)
+      } else { fmt.Printf("[WILDCARD] GFWList %s -> %s\n", original, fixed) }
+    }
+    if fixed != "" { domains["DOMAIN-SUFFIX,"+fixed] = true }
+  }
+  for _, rule := range FormatGFWIPCIDRRules(ipBlack) { domains[rule] = true }
+  result := parsedSource{Rules: make([]string, 0, len(domains)), WhitelistDomains: domainWhite, WhitelistIPs: ipWhite}
+  for rule := range domains { result.Rules = append(result.Rules, rule) }
+  return result, nil
+}

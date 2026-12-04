@@ -1,0 +1,146 @@
+name: rule-proc-test.yml
+
+# 仅允许手动运行。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rule-proc-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: '1.27.4'
+          check-latest: true
+          cache-dependency-path: Rules/scripts/go.sum
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15.2"
+          check-latest: true
+
+      - name: Install Python reference parser dependency
+        run: python -m pip install --upgrade pip idna
+
+      - name: Update Go dependencies to latest compatible versions
+        if: github.event_name != 'pull_request'
+        working-directory: Rules/scripts
+        run: |
+          go get -u ./...
+          go mod tidy
+
+      - name: Verify Go modules
+        working-directory: Rules/scripts
+        run: |
+          go mod tidy -diff
+          go mod verify
+
+      - name: Run Go unit tests
+        working-directory: Rules/scripts
+        run: go test -race -timeout 5m ./...
+
+      - name: Run Go vet
+        working-directory: Rules/scripts
+        run: go vet ./...
+
+      - name: Run Staticcheck
+        working-directory: Rules/scripts
+        run: go run honnef.co/go/tools/cmd/staticcheck@latest ./...
+
+      - name: Build Go generator
+        working-directory: Rules/scripts
+        run: go build -o /tmp/rule-generator .
+
+      - name: Test current V2Fly CN source
+        if: github.event_name != 'pull_request'
+        working-directory: Rules/scripts
+        env:
+          RUN_V2FLY_INTEGRATION: "1"
+        run: go test -run TestParseV2FlyCurrentCN -count=1 -v
+
+      - name: Test all current V2Fly categories
+        if: github.event_name != 'pull_request'
+        working-directory: Rules/scripts
+        env:
+          RUN_V2FLY_CATEGORIES_INTEGRATION: "1"
+        run: go test ./v2fly -run TestProcessV2FlyCategoriesCurrentSource -count=1 -v -timeout 5m
+
+      - name: Count current GFWList and GreatFire rules
+        if: github.event_name != 'pull_request'
+        working-directory: Rules/scripts
+        env:
+          RUN_SOURCE_COUNTS: "1"
+        run: go test -run TestParseCurrentGFWListAndGreatFire -count=1 -v
+
+      - name: Compare Python and Go using simulated sources
+        working-directory: Rules/scripts
+        run: python rule_parity_test.py /tmp/rule-generator
+
+      - name: Run production rule generator
+        if: github.event_name != 'pull_request'
+        working-directory: Rules/scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/rule-generator
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          scripts_dir = Path.cwd()
+          repo_root = scripts_dir.parents[1]
+          config = json.loads((scripts_dir / "config.json").read_text(encoding="utf-8"))
+
+          required = set()
+          for output in config["output"]:
+            if output.get("enabled"):
+              required.update(output["args"]["sources"])
+
+          failed = []
+          for source in config["input"]:
+            if not source.get("enabled") or source["type"] not in required:
+              continue
+            report = repo_root / "Rules" / "reports" / f'{source["type"]}.md'
+            if not report.is_file():
+              failed.append(f'{source["type"]}: report missing')
+              continue
+            if "状态：成功" not in report.read_text(encoding="utf-8"):
+              failed.append(f'{source["type"]}: source processing failed')
+
+          for output in config["output"]:
+            if not output.get("enabled"):
+              continue
+            path = repo_root / output["args"]["path"]
+            if not path.is_file() or path.stat().st_size == 0:
+              failed.append(f'{output["type"]}: output missing or empty')
+
+          v2fly_enabled = any(
+            source.get("enabled") and source["type"] == "v2fly" and source["type"] in required
+            for source in config["input"]
+          )
+          if v2fly_enabled:
+            category_report = repo_root / "Rules" / "reports" / "v2fly_categories.md"
+            if not category_report.is_file():
+              failed.append("V2Fly categories: report missing")
+            else:
+              content = category_report.read_text(encoding="utf-8")
+              if "失败 0 个" not in content:
+                failed.append("V2Fly categories: one or more categories failed")
+
+          if failed:
+            raise SystemExit("Production generation validation failed:\\n- " + "\\n- ".join(failed))
+          print("Production rule generation and all source/category reports passed.")
+          PY

@@ -1,0 +1,445 @@
+// 文件说明：rule-proc_test.go
+// 1. 测试目标
+//  验证规则解析、标准化、排序、去重、覆盖判断及各专用解析器的行为。
+// 2. 测试范围
+//  覆盖通用格式识别、GreatFire 分页与域名校验、GFWList 黑白名单，以及 V2Fly include 和规则映射。
+// 3. 测试原则
+//  使用固定输入和本地 HTTP 测试服务验证边界条件；另有独立测试会读取当前 V2Fly CN 上游数据。
+// 4. 结果要求
+//  检查解析结果、错误处理和排序结果符合预期，不在测试中修改生产规则文件。
+
+package main
+
+import (
+  "fmt"
+  "net/http"
+  "net/http/httptest"
+  "net/netip"
+  "os"
+  "path/filepath"
+  "reflect"
+  "regexp"
+  "strings"
+  "sync/atomic"
+  "testing"
+)
+
+// TestDomainCoverageUsesLabelBoundary 验证域名后缀覆盖必须符合标签边界。
+func TestDomainCoverageUsesLabelBoundary(t *testing.T) {
+  if !domainCovered("DOMAIN", "api.example.com", "example.com") {
+    t.Fatal("child domain should be covered by parent suffix")
+  }
+  if domainCovered("DOMAIN-SUFFIX", "example.com", "example.com") {
+    t.Fatal("a suffix rule must not cover itself")
+  }
+  if domainCovered("DOMAIN", "notexample.com", "example.com") {
+    t.Fatal("suffix matching must respect DNS label boundaries")
+  }
+}
+
+// TestIPCoverageRequiresSameOptions 验证 IP 网段覆盖判断同时要求规则选项一致。
+func TestIPCoverageRequiresSameOptions(t *testing.T) {
+  child := ipInfo{Prefix: netip.MustParsePrefix("10.1.0.0/16"), Options: "no-resolve"}
+  parent := ipInfo{Prefix: netip.MustParsePrefix("10.0.0.0/8"), Options: "no-resolve"}
+  if !ipCovered(child, parent) {
+    t.Fatal("parent network should cover child network")
+  }
+  parent.Options = ""
+  if ipCovered(child, parent) {
+    t.Fatal("different rule options must not be considered equivalent")
+  }
+}
+
+// TestCanonicalRuleKey 验证规范化规则键能够识别等价规则。
+func TestCanonicalRuleKey(t *testing.T) {
+  if canonical("DOMAIN-SUFFIX,Example.COM.") != canonical("DOMAIN-SUFFIX,example.com") {
+    t.Fatal("domain keys should be normalized")
+  }
+  if canonical("IP-CIDR,10.1.2.3/24,no-resolve") != canonical("IP-CIDR,10.1.2.0/24,no-resolve") {
+    t.Fatal("IP network keys should use normalized network addresses")
+  }
+}
+
+// TestRuleSortOrder 验证规则类型及规则值的排序顺序。
+func TestRuleSortOrder(t *testing.T) {
+  rules := []string{
+    "DOMAIN-SUFFIX,item10.example",
+    "DOMAIN-SUFFIX,item2.example",
+    "DOMAIN,1.example",
+    "DOMAIN,a.example",
+  }
+  sortRuleList(rules)
+  want := []string{
+    "DOMAIN,1.example",
+    "DOMAIN,a.example",
+    "DOMAIN-SUFFIX,item2.example",
+    "DOMAIN-SUFFIX,item10.example",
+  }
+  if !reflect.DeepEqual(rules, want) {
+    t.Fatalf("unexpected order: %#v", rules)
+  }
+}
+
+// TestParseSectionsPreservesInvalidLines 验证分组解析不会丢失无效规则行。
+func TestParseSectionsPreservesInvalidLines(t *testing.T) {
+  sections := parseSections([]string{"# group", "DOMAIN-SUFFIX,example.com", "not a rule", "# DOMAIN,commented.example"}, "custom_proxy")
+  if len(sections) != 1 || len(sections[0].Rules) != 2 || len(sections[0].Comments) != 1 {
+    t.Fatalf("unexpected section parsing: %#v", sections)
+  }
+  if validRule(sections[0].Rules[1]) {
+    t.Fatal("invalid custom line should remain invalid and be preserved")
+  }
+}
+
+// TestGoRuleParserIntegration 验证通用解析器与主处理流程的集成。
+func TestGoRuleParserIntegration(t *testing.T) {
+  got, err := ParseRuleList("example.com\n", "loon")
+  if err != nil {
+    t.Fatal(err)
+  }
+  want := []string{"DOMAIN,example.com"}
+  if !reflect.DeepEqual(got, want) {
+    t.Fatalf("got %#v, want %#v", got, want)
+  }
+}
+
+// TestGFWListParserKeepsBlacklistAndWhitelistSeparate 验证 GFWList 黑白名单保持分离。
+func TestGFWListParserKeepsBlacklistAndWhitelistSeparate(t *testing.T) {
+  blackDomains, whiteDomains, blackIPs, whiteIPs := ParseGFWList("||example.com^\n@@||allowed.example^\n||192.0.2.1^\n@@||198.51.100.1^\n")
+  if !reflect.DeepEqual(blackDomains, []string{"example.com"}) {
+    t.Fatalf("unexpected domain blacklist: %#v", blackDomains)
+  }
+  if !reflect.DeepEqual(whiteDomains, []string{"allowed.example"}) {
+    t.Fatalf("unexpected domain whitelist: %#v", whiteDomains)
+  }
+  if !reflect.DeepEqual(blackIPs, []string{"192.0.2.1"}) {
+    t.Fatalf("unexpected IP blacklist: %#v", blackIPs)
+  }
+  if !reflect.DeepEqual(whiteIPs, []string{"198.51.100.1"}) {
+    t.Fatalf("unexpected IP whitelist: %#v", whiteIPs)
+  }
+}
+
+// TestGreatFireDomainNormalization 验证 GreatFire 域名标准化及无效值过滤。
+func TestGreatFireDomainNormalization(t *testing.T) {
+  if got := normalizeGreatFireDomain(" Example.COM. "); got != "example.com" {
+    t.Fatalf("unexpected normalized domain: %q", got)
+  }
+  if got := normalizeGreatFireDomain("192.0.2.1"); got != "" {
+    t.Fatalf("IP address should be rejected: %q", got)
+  }
+  if got := normalizeGreatFireDomain("example.123"); got != "" {
+    t.Fatalf("numeric top-level label should be rejected: %q", got)
+  }
+}
+
+// TestUpstreamCountUsesReducedRules 验证上游规则统计使用去重和覆盖处理后的数量。
+func TestUpstreamCountUsesReducedRules(t *testing.T) {
+  d := &dataSet{
+    Upstream: []string{
+      "DOMAIN-SUFFIX,example.com",
+      "DOMAIN,api.example.com",
+      "DOMAIN,other.example.net",
+    },
+    Events: []event{},
+  }
+  deduplicate(d)
+  if d.UpstreamCount != 2 {
+    t.Fatalf("expected reduced upstream count 2, got %d", d.UpstreamCount)
+  }
+}
+
+// TestAlphabeticDomainGroupSortsByInitialLetterFirst 验证字母域名分组先按首字母排序。
+func TestAlphabeticDomainGroupSortsByInitialLetterFirst(t *testing.T) {
+  rules := []string{
+    "DOMAIN-SUFFIX,z.example",
+    "DOMAIN-SUFFIX,a.verylong.example",
+  }
+  sortRuleList(rules)
+  want := []string{
+    "DOMAIN-SUFFIX,a.verylong.example",
+    "DOMAIN-SUFFIX,z.example",
+  }
+  if !reflect.DeepEqual(rules, want) {
+    t.Fatalf("unexpected alphabetic domain order: %#v", rules)
+  }
+}
+
+// TestIPRuleSortUsesOriginalValueAsTieBreaker 验证 IP 规则在主要排序条件相同时使用原始值确定顺序。
+func TestIPRuleSortUsesOriginalValueAsTieBreaker(t *testing.T) {
+  rules := []string{
+    "IP-CIDR,10.0.0.2/24",
+    "IP-CIDR,10.0.0.1/24",
+  }
+  sortRuleList(rules)
+  want := []string{
+    "IP-CIDR,10.0.0.1/24",
+    "IP-CIDR,10.0.0.2/24",
+  }
+  if !reflect.DeepEqual(rules, want) {
+    t.Fatalf("unexpected IP rule order: %#v", rules)
+  }
+}
+
+// TestLoadConfigDefersRemoteParsingToParser 验证配置加载阶段只登记远程来源，不提前解析内容。
+func TestLoadConfigDefersRemoteParsingToParser(t *testing.T) {
+  server:=httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter,_ *http.Request){_,_=w.Write([]byte("||example.com^"))}));defer server.Close()
+  root:=t.TempDir();configDir:=filepath.Join(root,"Rules","script");if err:=os.MkdirAll(configDir,0755);err!=nil{t.Fatal(err)}
+  config:=fmt.Sprintf(`{"input":[{"type":"gfwlist","enabled":true,"args":{"uri":%q}}],"output":[{"type":"proxy","enabled":true,"args":{"path":"Rules/Proxy.txt","sources":["gfwlist"]}}]}`,server.URL)
+  if err:=os.WriteFile(filepath.Join(configDir,"config.json"),[]byte(config),0644);err!=nil{t.Fatal(err)}
+  _,loaded,outputs,err:=loadConfig(root);if err!=nil{t.Fatal(err)}
+  if len(outputs)!=1||loaded["gfwlist"].Config.Type!="gfwlist"{t.Fatalf("unexpected loaded config: %#v %#v",outputs,loaded)}
+  if loaded["gfwlist"].Content!=""{t.Fatal("loadConfig should not fetch remote content")}
+  parsed,err:=parseGFWListSource(loaded["gfwlist"]);if err!=nil{t.Fatal(err)}
+  if len(parsed.Rules)!=1||parsed.Rules[0]!="DOMAIN-SUFFIX,example.com"{t.Fatalf("unexpected GFWList rules: %#v",parsed.Rules)}
+}
+
+// TestParseRuleListAutoDetectsDomainAndCIDRLists 验证自动识别能够区分纯域名列表和 CIDR 列表。
+func TestParseRuleListAutoDetectsDomainAndCIDRLists(t *testing.T) {
+  domains,err:=ParseRuleListAuto("example.com\n.sub.example.net\n");if err!=nil{t.Fatal(err)}
+  wantDomains:=[]string{"DOMAIN,example.com","DOMAIN-SUFFIX,sub.example.net"};if !reflect.DeepEqual(domains,wantDomains){t.Fatalf("unexpected domain rules: %#v",domains)}
+  networks,err:=ParseRuleListAuto("192.0.2.0/24\n2001:db8::/32\n");if err!=nil{t.Fatal(err)}
+  wantNetworks:=[]string{"IP-CIDR,192.0.2.0/24","IP-CIDR6,2001:db8::/32"};if !reflect.DeepEqual(networks,wantNetworks){t.Fatalf("unexpected CIDR rules: %#v",networks)}
+  suffixes,err:=ParseRuleListAuto("+.example.org\n");if err!=nil{t.Fatal(err)}
+  if !reflect.DeepEqual(suffixes,[]string{"DOMAIN-SUFFIX,example.org"}){t.Fatalf("unexpected auto-detected Mihomo domain rules: %#v",suffixes)}
+}
+
+// TestV2FlyParserExpandsIncludesAndFiltersAttributes 验证 V2Fly include 展开及属性筛选。
+func TestV2FlyParserExpandsIncludesAndFiltersAttributes(t *testing.T) {
+  root := t.TempDir()
+  files := map[string]string{
+    "base": "Example.COM\nsub.example.com\nfull:login.example.net\nkeyword:SearchTerm\nregexp:^r[0-9]+\\.test$\nkeep.example @cn\nnot-cn.example @!cn\nads.example @ads\n",
+    "tagged": "only-cn.example @cn\nnot-cn.example @!cn\ncn-ad.example @cn @ads\nunlabelled.example\n",
+    "cn": "include:base\ninclude:tagged @cn @-ads\ninclude:tagged @-!cn\n",
+    "affiliate-source": "affiliate.example &cn\n",
+  }
+  for name, content := range files {
+    if err := os.WriteFile(filepath.Join(root, name), []byte(content), 0644); err != nil {
+      t.Fatal(err)
+    }
+  }
+  rules, err := parseV2FlyData(root, "cn")
+  if err != nil {
+    t.Fatal(err)
+  }
+  got := map[string]bool{}
+  for _, rule := range rules {
+    got[rule] = true
+  }
+  for _, expected := range []string{
+    "DOMAIN-SUFFIX,example.com",
+    "DOMAIN,login.example.net",
+    "DOMAIN-KEYWORD,searchterm",
+    "URL-REGEX,^https?://r[0-9]+\\.test(?::[0-9]+)?(?:[/?#]|$)",
+    "DOMAIN-SUFFIX,keep.example",
+    "DOMAIN-SUFFIX,only-cn.example",
+    "DOMAIN-SUFFIX,unlabelled.example",
+    "DOMAIN-SUFFIX,affiliate.example",
+  } {
+    if !got[expected] {
+      t.Fatalf("missing %s in %#v", expected, rules)
+    }
+  }
+  for _, excluded := range []string{
+    "DOMAIN-SUFFIX,sub.example.com",
+    "DOMAIN-SUFFIX,not-cn.example",
+    "DOMAIN-SUFFIX,ads.example",
+    "DOMAIN-SUFFIX,cn-ad.example",
+  } {
+    if got[excluded] {
+      t.Fatalf("unexpected excluded or redundant rule %s in %#v", excluded, rules)
+    }
+  }
+}
+
+// TestV2FlyParserIncludeNegativeFilterKeepsUnlabelledRules 验证 include 的排除属性不会误删未标记规则。
+func TestV2FlyParserIncludeNegativeFilterKeepsUnlabelledRules(t *testing.T) {
+  include := v2flyInclude{name: "SOURCE", banAttrs: []string{"!cn"}}
+  if !v2flyMatchesInclude(v2flyRule{value: "plain.example"}, include) {
+    t.Fatal("a negative-only filter should keep unlabelled entries")
+  }
+  if v2flyMatchesInclude(v2flyRule{value: "foreign.example", attrs: []string{"!cn"}}, include) {
+    t.Fatal("a negative-only filter should reject entries with the banned attribute")
+  }
+  if !v2flyMatchesInclude(v2flyRule{value: "local.example", attrs: []string{"cn"}}, include) {
+    t.Fatal("a negative-only filter should keep entries without the banned attribute")
+  }
+}
+
+// TestV2FlyParserRejectsIncludeCycles 验证 V2Fly include 循环引用会被拒绝。
+func TestV2FlyParserRejectsIncludeCycles(t *testing.T) {
+  lists := map[string]*v2flyList{
+    "A": {name: "A", includes: []v2flyInclude{{name: "B"}}},
+    "B": {name: "B", includes: []v2flyInclude{{name: "A"}}},
+  }
+  if _, err := resolveV2FlyList("A", lists, map[string]uint8{}); err == nil {
+    t.Fatal("expected include cycle error")
+  }
+}
+
+// TestV2FlyDomainRegexConvertsToLoonURLRegex 验证 V2Fly 域名正则转换为限定 URL 主机部分的 Loon 正则。
+func TestV2FlyDomainRegexConvertsToLoonURLRegex(t *testing.T) {
+  got := v2flyDomainRegexToURLRegex("^example\\.com$")
+  want := "^https?://example\\.com(?::[0-9]+)?(?:[/?#]|$)"
+  if got != want {
+    t.Fatalf("got %q, want %q", got, want)
+  }
+  if _, err := regexp.Compile(got); err != nil {
+    t.Fatalf("converted URL regex is invalid: %v", err)
+  }
+}
+
+// TestParseV2FlyCurrentCN 验证当前 V2Fly CN 列表能够正常解析。
+func TestParseV2FlyCurrentCN(t *testing.T) {
+  if os.Getenv("RUN_V2FLY_INTEGRATION") != "1" {
+    t.Skip("set RUN_V2FLY_INTEGRATION=1 to test the live V2Fly repository")
+  }
+  rules, err := ParseV2Fly("https://github.com/v2fly/domain-list-community.git")
+  if err != nil {
+    t.Fatal(err)
+  }
+  if len(rules) < 1000 {
+    t.Fatalf("V2Fly CN output is unexpectedly small: %d rules", len(rules))
+  }
+  foundCN := false
+  for _, rule := range rules {
+    if !validRule(rule) {
+      t.Fatalf("V2Fly emitted an unsupported Loon rule: %q", rule)
+    }
+    if rule == "DOMAIN-SUFFIX,cn" {
+      foundCN = true
+    }
+  }
+  if !foundCN {
+    t.Fatal("V2Fly CN output is missing the cn TLD rule")
+  }
+  t.Logf("V2Fly live CN parser produced %d valid rules", len(rules))
+}
+
+// Tests guard Python-compatible ordering and GFWList loading.
+
+// TestUpstreamSortBreaksEqualKeysDeterministically 验证上游规则在排序键相同时仍有确定的输出顺序。
+func TestUpstreamSortBreaksEqualKeysDeterministically(t *testing.T) {
+  rules := []string{
+    "DOMAIN-SUFFIX,1ys.cc",
+    "DOMAIN-SUFFIX,1td.eu",
+  }
+  sortUpstreamRuleList(rules)
+  want := []string{
+    "DOMAIN-SUFFIX,1td.eu",
+    "DOMAIN-SUFFIX,1ys.cc",
+  }
+  if !reflect.DeepEqual(rules, want) {
+    t.Fatalf("unexpected deterministic upstream order: %#v", rules)
+  }
+}
+
+// TestIPASNSortUsesPythonSuffixOrdering 验证 IP-ASN 排序与原 Python 实现的顺序一致。
+func TestIPASNSortUsesPythonSuffixOrdering(t *testing.T) {
+  rules := []string{"IP-ASN,AS1 z", "IP-ASN,AS1 aa"}
+  sortRuleList(rules)
+  want := []string{"IP-ASN,AS1 aa", "IP-ASN,AS1 z"}
+  if !reflect.DeepEqual(rules, want) {
+    t.Fatalf("unexpected ASN order: %#v", rules)
+  }
+}
+
+// TestIPSortPlacesValidNetworksBeforeInvalidValues 验证有效 IP 网段排在无效 IP 值之前。
+func TestIPSortPlacesValidNetworksBeforeInvalidValues(t *testing.T) {
+  rules := []string{"IP-CIDR,1", "IP-CIDR,10.0.0.0/8"}
+  sortRuleList(rules)
+  want := []string{"IP-CIDR,10.0.0.0/8", "IP-CIDR,1"}
+  if !reflect.DeepEqual(rules, want) {
+    t.Fatalf("unexpected IP order: %#v", rules)
+  }
+}
+
+// TestOtherRuleSortUsesDigitPrefixGroup 验证其他规则按数字前缀分组排序。
+func TestOtherRuleSortUsesDigitPrefixGroup(t *testing.T) {
+  rules := []string{"CUSTOM,-a", "CUSTOM,1a"}
+  sortRuleList(rules)
+  want := []string{"CUSTOM,1a", "CUSTOM,-a"}
+  if !reflect.DeepEqual(rules, want) {
+    t.Fatalf("unexpected generic rule order: %#v", rules)
+  }
+}
+
+
+// TestGoRuleParserCoversConfiguredProductionFormats 验证通用解析器覆盖配置中使用的生产格式。
+func TestGoRuleParserCoversConfiguredProductionFormats(t *testing.T) {
+  loon, err := ParseRuleList("example.com\n.sub.example.net\nEXAMPLE.COM.\n", "loon")
+  if err != nil {
+    t.Fatal(err)
+  }
+  wantLoon := []string{"DOMAIN,example.com", "DOMAIN-SUFFIX,sub.example.net"}
+  if !reflect.DeepEqual(loon, wantLoon) {
+    t.Fatalf("unexpected Loon rules: got %#v, want %#v", loon, wantLoon)
+  }
+
+  standard, err := ParseRuleList("192.0.2.0/24\n2001:db8::/32\n", "standard")
+  if err != nil {
+    t.Fatal(err)
+  }
+  wantStandard := []string{"IP-CIDR,192.0.2.0/24", "IP-CIDR6,2001:db8::/32"}
+  if !reflect.DeepEqual(standard, wantStandard) {
+    t.Fatalf("unexpected standard CIDR rules: got %#v, want %#v", standard, wantStandard)
+  }
+}
+
+// 生成 GreatFire 分页测试用的模拟 API 响应。
+func greatFireTestPayload(total, start, end int) string {
+  var b strings.Builder
+  fmt.Fprintf(&b, "{\"total\":%d,\"items\":[", total)
+  for i := start; i < end; i++ {
+    if i > start {
+      b.WriteByte(',')
+    }
+    fmt.Fprintf(&b, "{\"registrable\":\"gf%03d.example\"}", i)
+  }
+  b.WriteString("]}")
+  return b.String()
+}
+
+// TestFetchGreatFirePageRetries429 验证 GreatFire 请求遇到 HTTP 429 时会按策略重试。
+func TestFetchGreatFirePageRetries429(t *testing.T) {
+  var requests int32
+  server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+    if atomic.AddInt32(&requests, 1) == 1 {
+      w.Header().Set("Retry-After", "0")
+      w.WriteHeader(http.StatusTooManyRequests)
+      return
+    }
+    w.Header().Set("Content-Type", "application/json")
+    _, _ = w.Write([]byte(greatFireTestPayload(1, 0, 1)))
+  }))
+  defer server.Close()
+
+  total, domains, err := fetchGreatFirePage(server.URL, 0, server.Client())
+  if err != nil {
+    t.Fatal(err)
+  }
+  if total != 1 || !reflect.DeepEqual(domains, []string{"gf000.example"}) {
+    t.Fatalf("unexpected GreatFire result: total=%d domains=%#v", total, domains)
+  }
+  if got := atomic.LoadInt32(&requests); got != 2 {
+    t.Fatalf("expected one retry after 429, got %d requests", got)
+  }
+}
+
+// TestParseGreatFireRejectsChangingPaginationTotal 验证分页过程中总条目数变化时解析会失败。
+func TestParseGreatFireRejectsChangingPaginationTotal(t *testing.T) {
+  server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    w.Header().Set("Content-Type", "application/json")
+    if r.URL.Query().Get("offset") == "0" {
+      _, _ = w.Write([]byte(greatFireTestPayload(201, 0, 200)))
+      return
+    }
+    _, _ = w.Write([]byte(greatFireTestPayload(202, 200, 202)))
+  }))
+  defer server.Close()
+
+  _, err := ParseGreatFire(server.URL)
+  if err == nil || !strings.Contains(err.Error(), "total changed") {
+    t.Fatalf("expected pagination total-change error, got %v", err)
+  }
+}

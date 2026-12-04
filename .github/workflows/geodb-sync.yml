@@ -1,0 +1,572 @@
+# 工作流说明
+#
+# 主要作用：
+# 定期检查 Loyalsoldier/geoip 的 master 分支是否有新提交。
+# 上游有更新时，将公开仓库 Z0714Y/GeoDB 的 master 分支同步到上游最新版本。
+# 同步完成后，重新放入私库维护的四个文件，再执行路径检查和数据库构建。
+#
+# 执行步骤：
+# 1. 获取私有仓库代码。
+# 2. 检查原作者仓库是否有新提交。
+# 3. 有新提交时，将公开仓库 master 分支同步到上游最新版本。
+# 4. 检查公开仓库、私库文件和上游版本是否发生变化。
+# 5. 将私库维护的四个文件同步到公开仓库。
+# 6. 每次运行都执行路径检查。
+# 7. 手动运行强制执行路径检查、配置同步和数据库构建；自动运行按变化检测执行。
+# 8. 所有步骤成功后，保存本次同步记录。
+#
+# 注意事项：
+# 上游有更新时，会覆盖公开仓库 master 分支上不同于上游的提交。
+# 该操作只处理 master 分支，不会删除其他分支、标签或 Release。
+# 每天北京时间 05:00 自动运行。
+# 手动运行强制完整更新并允许空提交；定时及其他自动运行仅在内容变化时更新。
+
+name: geodb-sync.yml
+
+on:
+  schedule:
+    - cron: "0 21 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repository-main-writes
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 检查上游并同步 GeoDB
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # 1. 获取私有仓库代码
+      - name: 获取私有仓库代码
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            .github
+            GeoDB
+
+      # 2. 检查原作者仓库是否有新提交
+      - name: 检查上游版本
+        id: upstream
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          UPSTREAM_REPO="Loyalsoldier/geoip"
+          UPSTREAM_CHECKPOINT="GeoDB/upstream.sha"
+
+          UPSTREAM_SHA=$(gh api "repos/$UPSTREAM_REPO/commits/master" --jq '.sha')
+
+          if [[ ! "$UPSTREAM_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "无法获取有效的上游提交记录。"
+            exit 1
+          fi
+
+          if [ -f "$UPSTREAM_CHECKPOINT" ]; then
+            OLD_UPSTREAM_SHA=$(tr -d '[:space:]' < "$UPSTREAM_CHECKPOINT")
+          else
+            OLD_UPSTREAM_SHA=""
+          fi
+
+          echo "上游最新提交：$UPSTREAM_SHA"
+          echo "上次成功同步的上游提交：${OLD_UPSTREAM_SHA:-不存在}"
+
+          if [ "$UPSTREAM_SHA" = "$OLD_UPSTREAM_SHA" ]; then
+            UPSTREAM_CHANGED=false
+            echo "上游没有新提交。"
+          else
+            UPSTREAM_CHANGED=true
+            echo "检测到上游更新。"
+          fi
+
+          {
+            echo "sha=$UPSTREAM_SHA"
+            echo "changed=$UPSTREAM_CHANGED"
+          } >> "$GITHUB_OUTPUT"
+
+      # 3. 上游有更新时，将公开仓库 master 同步到上游版本
+      - name: 同步公开仓库到上游版本
+        if: steps.upstream.outputs.changed == 'true'
+        env:
+          TOKEN: ${{ secrets.TOKEN }}
+          UPSTREAM_SHA: ${{ steps.upstream.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PUBLIC_REPO="Z0714Y/GeoDB"
+          UPSTREAM_REPO="Loyalsoldier/geoip"
+          UPSTREAM_DIR="$RUNNER_TEMP/geodb-upstream"
+          PUBLIC_URL="https://github.com/$PUBLIC_REPO.git"
+
+          # 使用临时凭据脚本访问公开仓库，避免把令牌写入仓库地址
+          ASKPASS="$RUNNER_TEMP/git-askpass.sh"
+          cat > "$ASKPASS" <<'EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' "x-access-token" ;;
+            *Password*) printf '%s\n' "$TOKEN" ;;
+          esac
+          EOF
+          chmod 700 "$ASKPASS"
+
+          export GIT_ASKPASS="$ASKPASS"
+          export GIT_TERMINAL_PROMPT=0
+
+          # 获取公开仓库当前 master 提交
+          PUBLIC_SHA=$(git ls-remote "$PUBLIC_URL" refs/heads/master | awk '{print $1}')
+
+          if [[ ! "$PUBLIC_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "无法获取公开仓库 master 分支的提交记录。"
+            exit 1
+          fi
+
+          # 下载上游 master，并确认下载期间上游没有继续变化
+          git init "$UPSTREAM_DIR"
+          git -C "$UPSTREAM_DIR" remote add origin "https://github.com/$UPSTREAM_REPO.git"
+          git -C "$UPSTREAM_DIR" fetch --no-tags origin master
+
+          FETCHED_SHA=$(git -C "$UPSTREAM_DIR" rev-parse FETCH_HEAD)
+          LATEST_SHA=$(git ls-remote "https://github.com/$UPSTREAM_REPO.git" refs/heads/master | awk '{print $1}')
+
+          if [ "$FETCHED_SHA" != "$UPSTREAM_SHA" ] || [ "$LATEST_SHA" != "$UPSTREAM_SHA" ]; then
+            echo "同步期间上游又有新提交，本次停止并等待下次检查。"
+            exit 1
+          fi
+
+          # 只有公开仓库与上游不一致时才执行强制同步
+          if [ "$PUBLIC_SHA" != "$UPSTREAM_SHA" ]; then
+            git -C "$UPSTREAM_DIR" push \
+              --force-with-lease="refs/heads/master:$PUBLIC_SHA" \
+              "$PUBLIC_URL" \
+              "$UPSTREAM_SHA:refs/heads/master"
+          else
+            echo "公开仓库 master 已经是上游最新版本，无需推送。"
+          fi
+
+          # 再次确认公开仓库 master 已经指向目标提交
+          FINAL_SHA=$(git ls-remote "$PUBLIC_URL" refs/heads/master | awk '{print $1}')
+
+          if [ "$FINAL_SHA" != "$UPSTREAM_SHA" ]; then
+            echo "公开仓库 master 未能同步到上游版本。"
+            echo "请检查 master 分支保护规则，以及 TOKEN 是否具有强制推送权限。"
+            exit 1
+          fi
+
+          echo "公开仓库 master 已同步到上游：$FINAL_SHA"
+
+      # 4. 检查公开仓库和私库文件是否发生变化
+      - name: 检查仓库文件变化
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+          UPSTREAM_CHANGED: ${{ steps.upstream.outputs.changed }}
+          UPSTREAM_SHA: ${{ steps.upstream.outputs.sha }}
+          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PUBLIC_REPO="Z0714Y/GeoDB"
+
+          # 获取公开仓库最新的有效提交，排除自动同步产生的提交
+          SOURCE_SHA=$(gh api --paginate \
+            "repos/$PUBLIC_REPO/commits?sha=master&per_page=100" \
+            --jq '
+              .[]
+              | select(
+                  (.commit.message | startswith("Sync custom files from ZY [ZY-AUTO]")) | not
+                )
+              | select(
+                  (.commit.message | startswith("Update repository paths [ZY-AUTO]")) | not
+                )
+              | .sha
+            ' | sed -n '1p')
+
+          if [[ ! "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "无法获取公开仓库有效的提交记录。"
+            exit 1
+          fi
+
+          SOURCE_CHECKPOINT=".github/geodb-source.sha"
+
+          if [ -f "$SOURCE_CHECKPOINT" ]; then
+            OLD_SOURCE_SHA=$(tr -d '[:space:]' < "$SOURCE_CHECKPOINT")
+          else
+            OLD_SOURCE_SHA=""
+          fi
+
+          if [ "$SOURCE_SHA" = "$OLD_SOURCE_SHA" ]; then
+            SOURCE_CHANGED=false
+            echo "公开仓库没有新的有效提交。"
+          else
+            SOURCE_CHANGED=true
+            echo "检测到公开仓库有新提交。"
+          fi
+
+          # 确认私库维护的四个文件都存在
+          PRIVATE_FILES=(
+            "GeoDB/build.yml"
+            "GeoDB/paths.yml"
+            "GeoDB/config.json"
+            "GeoDB/README.md"
+          )
+
+          for file in "${PRIVATE_FILES[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "缺少私库文件：$file"
+              exit 1
+            fi
+          done
+
+          # 计算四个文件的综合 SHA-256
+          PRIVATE_FILES_SHA=$(
+            sha256sum "${PRIVATE_FILES[@]}" | sha256sum | awk '{print $1}'
+          )
+
+          PRIVATE_CHECKPOINT=".github/geodb-files.sha"
+
+          if [ -f "$PRIVATE_CHECKPOINT" ]; then
+            OLD_PRIVATE_SHA=$(tr -d '[:space:]' < "$PRIVATE_CHECKPOINT")
+          else
+            OLD_PRIVATE_SHA=""
+          fi
+
+          if [ "$PRIVATE_FILES_SHA" = "$OLD_PRIVATE_SHA" ]; then
+            PRIVATE_CHANGED=false
+            echo "私库四个文件没有变化。"
+          else
+            PRIVATE_CHANGED=true
+            echo "检测到私库四个文件有变化。"
+          fi
+
+          # 手动运行强制同步配置并执行完整构建；自动运行仅处理实际变化。
+          if [ "$FORCE_UPDATE" = "true" ] || \
+            [ "$UPSTREAM_CHANGED" = "true" ] || \
+            [ "$SOURCE_CHANGED" = "true" ] || \
+            [ "$PRIVATE_CHANGED" = "true" ]; then
+            CHANGED=true
+          else
+            CHANGED=false
+          fi
+
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+          echo "source_changed=$SOURCE_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "private_changed=$PRIVATE_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+          echo "private_files_sha=$PRIVATE_FILES_SHA" >> "$GITHUB_OUTPUT"
+          echo "upstream_sha=$UPSTREAM_SHA" >> "$GITHUB_OUTPUT"
+
+          echo "上游有更新：$UPSTREAM_CHANGED"
+          echo "公开仓库有变化：$SOURCE_CHANGED"
+          echo "私库文件有变化：$PRIVATE_CHANGED"
+          echo "是否执行同步和构建：$CHANGED"
+
+      # 5. 将私库维护的四个文件同步到公开仓库
+      - name: 同步私库配置文件
+        if: steps.check.outputs.changed == 'true'
+        env:
+          TOKEN: ${{ secrets.TOKEN }}
+          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PUBLIC_REPO="Z0714Y/GeoDB"
+          PUBLIC_DIR="$RUNNER_TEMP/geodb-public"
+
+          # 使用临时凭据脚本访问公开仓库
+          ASKPASS="$RUNNER_TEMP/git-askpass.sh"
+          cat > "$ASKPASS" <<'EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' "x-access-token" ;;
+            *Password*) printf '%s\n' "$TOKEN" ;;
+          esac
+          EOF
+          chmod 700 "$ASKPASS"
+
+          export GIT_ASKPASS="$ASKPASS"
+          export GIT_TERMINAL_PROMPT=0
+
+          # 确认四个源文件都存在
+          for file in \
+            "GeoDB/build.yml" \
+            "GeoDB/paths.yml" \
+            "GeoDB/config.json" \
+            "GeoDB/README.md"
+          do
+            if [ ! -f "$file" ]; then
+              echo "缺少私库文件：$file"
+              exit 1
+            fi
+          done
+
+          # 获取公开仓库 master 分支
+          git clone --branch master --single-branch \
+            "https://github.com/$PUBLIC_REPO.git" "$PUBLIC_DIR"
+
+          mkdir -p "$PUBLIC_DIR/.github/workflows"
+
+          # 将私库维护的文件放到公开仓库对应位置
+          cp "GeoDB/build.yml" "$PUBLIC_DIR/.github/workflows/build.yml"
+          cp "GeoDB/paths.yml" "$PUBLIC_DIR/.github/workflows/paths.yml"
+          cp "GeoDB/config.json" "$PUBLIC_DIR/config.json"
+          cp "GeoDB/README.md" "$PUBLIC_DIR/README.md"
+
+          # 删除已经废弃的旧路径工作流
+          rm -f "$PUBLIC_DIR/.github/workflows/update-paths.yml"
+
+          git -C "$PUBLIC_DIR" config user.name "github-actions[bot]"
+          git -C "$PUBLIC_DIR" config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git -C "$PUBLIC_DIR" add -A
+
+          if git -C "$PUBLIC_DIR" diff --cached --quiet && [ "$FORCE_UPDATE" != "true" ]; then
+            echo "公开仓库中的四个文件已经一致，无需提交。"
+            exit 0
+          fi
+
+          git -C "$PUBLIC_DIR" commit --allow-empty \
+            -m "Sync custom files from ZY [ZY-AUTO] [skip ci]"
+
+          git -C "$PUBLIC_DIR" push origin master
+          echo "四个文件已经同步到公开仓库并提交。"
+
+
+      # 6. 每次执行路径检查；有变化时再执行数据库构建
+      - name: 执行路径检查和数据库构建
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+          RUN_BUILD: ${{ steps.check.outputs.changed }}
+          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          REPO="Z0714Y/GeoDB"
+
+          # 启动下游工作流，并确认本次运行已经完成
+          run_workflow() {
+            local workflow="$1"
+            local force_update="$2"
+            local dispatch_result
+            local run_id
+            local run_data
+            local status
+            local conclusion
+            local deadline
+
+            echo "开始执行：$workflow"
+
+            # 启动工作流，并直接获取本次运行编号
+            dispatch_result=$(jq -cn \
+              --arg ref "master" \
+              --arg force_update "$force_update" \
+              '{ref:$ref,inputs:{force_update:$force_update}}' \
+              | gh api --method POST \
+                "repos/$REPO/actions/workflows/$workflow/dispatches" \
+                -H "Accept: application/vnd.github+json" \
+                -H "X-GitHub-Api-Version: 2026-03-10" \
+                --input -)
+
+            run_id=$(printf '%s' "$dispatch_result" | jq -r '.workflow_run_id // empty')
+
+            if [[ ! "$run_id" =~ ^[0-9]+$ ]]; then
+              echo "未能获取本次工作流的运行编号：$workflow"
+              echo "$dispatch_result"
+              return 1
+            fi
+
+            echo "运行编号：$run_id"
+            deadline=$((SECONDS + 3000))
+
+            # 使用绝对截止时间，避免 API 重试时间叠加后超过 50 分钟。
+            while (( SECONDS < deadline )); do
+              run_data=""
+              for retry in 1 2 3 4 5 6; do
+                if (( SECONDS >= deadline )); then
+                  break
+                fi
+                if run_data=$(gh api "repos/$REPO/actions/runs/$run_id" 2>/dev/null); then
+                  break
+                fi
+                echo "暂时无法查询运行状态，第 $retry 次重试。"
+                sleep 5
+              done
+
+              if [ -z "$run_data" ]; then
+                echo "连续查询失败或等待时间已耗尽：$run_id"
+                return 1
+              fi
+
+              status=$(printf '%s' "$run_data" | jq -r '.status // empty')
+              conclusion=$(printf '%s' "$run_data" | jq -r '.conclusion // empty')
+
+              if [ -z "$status" ]; then
+                echo "无法识别工作流运行状态：$run_id"
+                return 1
+              fi
+
+              if [ "$status" = "completed" ]; then
+                if [ "$conclusion" = "success" ]; then
+                  echo "$workflow 执行成功。"
+                  return 0
+                fi
+
+                echo "$workflow 执行失败：$conclusion"
+                return 1
+              fi
+
+              echo "$workflow 正在运行：$status"
+              sleep 10
+            done
+
+            echo "$workflow 等待超过 50 分钟。"
+            return 1
+          }
+
+          # 每次运行都检查工具、依赖和仓库路径。
+          # 若路径检查更新了公开仓库代码，也需要重新构建数据库。
+          PATHS_SHA_BEFORE=$(gh api "repos/$REPO/commits/master" --jq '.sha')
+          if [[ ! "$PATHS_SHA_BEFORE" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "无法获取路径检查前的 GeoDB master 提交记录。"
+            exit 1
+          fi
+
+          run_workflow "paths.yml" "$FORCE_UPDATE"
+
+          PATHS_SHA_AFTER=$(gh api "repos/$REPO/commits/master" --jq '.sha')
+          if [[ ! "$PATHS_SHA_AFTER" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "无法获取路径检查后的 GeoDB master 提交记录。"
+            exit 1
+          fi
+
+          if [ "$PATHS_SHA_BEFORE" != "$PATHS_SHA_AFTER" ]; then
+            RUN_BUILD=true
+            echo "路径检查更新了 GeoDB master，本次需要重新构建数据库。"
+          fi
+
+          # 手动运行无条件构建；自动运行在上一次构建失败或取消时自动重试。
+          if [ "$FORCE_UPDATE" = "true" ]; then
+            RUN_BUILD=true
+            echo "手动运行：强制执行数据库构建。"
+          fi
+
+          # 上一次构建失败或取消时，即使输入没有变化也自动重试。
+          LATEST_BUILD=$(gh api \
+            "repos/$REPO/actions/workflows/build.yml/runs?branch=master&per_page=1" \
+            --jq '.workflow_runs[0] // {} | [.status // "", .conclusion // ""] | join("|")')
+          IFS='|' read -r LAST_BUILD_STATUS LAST_BUILD_CONCLUSION <<< "$LATEST_BUILD"
+
+          if [ "$LAST_BUILD_STATUS" = "completed" ] &&
+            [ "$LAST_BUILD_CONCLUSION" != "success" ]; then
+            RUN_BUILD=true
+            echo "上一次数据库构建未成功，本次自动重试。"
+          fi
+
+          # 仅在数据来源、私有配置、路径检查结果变化或上次构建失败时重新构建。
+          if [ "$RUN_BUILD" = "true" ]; then
+            run_workflow "build.yml" "$FORCE_UPDATE"
+            echo "路径检查和数据库构建均已成功完成。"
+          else
+            echo "数据和构建依赖均无变化，跳过数据库构建。"
+          fi
+
+      # 7. 所有下游步骤成功后，保存本次同步记录
+      - name: 保存同步记录
+        if: steps.check.outputs.changed == 'true'
+        env:
+          SOURCE_SHA: ${{ steps.check.outputs.source_sha }}
+          PRIVATE_FILES_SHA: ${{ steps.check.outputs.private_files_sha }}
+          UPSTREAM_SHA: ${{ steps.check.outputs.upstream_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SOURCE_CHECKPOINT=".github/geodb-source.sha"
+          PRIVATE_CHECKPOINT=".github/geodb-files.sha"
+          UPSTREAM_CHECKPOINT="GeoDB/upstream.sha"
+
+          mkdir -p .github GeoDB
+
+          # 仅在版本值变化时写入对应记录，避免刷新未变化文件的时间。
+          write_checkpoint() {
+            local path="$1"
+            local value="$2"
+
+            if [ -f "$path" ] && [ "$(tr -d '[:space:]' < "$path")" = "$value" ]; then
+              return 0
+            fi
+
+            printf '%s\n' "$value" > "$path"
+          }
+
+          write_checkpoints() {
+            write_checkpoint "$SOURCE_CHECKPOINT" "$SOURCE_SHA"
+            write_checkpoint "$PRIVATE_CHECKPOINT" "$PRIVATE_FILES_SHA"
+            write_checkpoint "$UPSTREAM_CHECKPOINT" "$UPSTREAM_SHA"
+          }
+
+          write_checkpoints
+
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add "$SOURCE_CHECKPOINT" "$PRIVATE_CHECKPOINT" "$UPSTREAM_CHECKPOINT"
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update GeoDB sync records"
+          else
+            echo "同步记录没有变化，无需提交。"
+          fi
+
+          # 推送失败时重新获取 main，并重新整理本次同步记录
+          PUSHED=false
+
+          for i in $(seq 1 5); do
+            echo "推送同步记录，第 $i 次尝试。"
+
+            git fetch origin main
+
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              git reset --hard origin/main
+              write_checkpoints
+              git add "$SOURCE_CHECKPOINT" "$PRIVATE_CHECKPOINT" "$UPSTREAM_CHECKPOINT"
+              if ! git diff --cached --quiet; then
+                git commit -m "Update GeoDB sync records"
+              fi
+            fi
+
+            if git push origin HEAD:main; then
+              PUSHED=true
+              echo "同步记录已保存。"
+              break
+            fi
+
+            if [ "$i" -lt 5 ]; then
+              sleep 3
+            fi
+          done
+
+          if [ "$PUSHED" != "true" ]; then
+            echo "同步记录连续推送失败 5 次。"
+            exit 1
+          fi
+
+          echo "公开仓库有效提交：$SOURCE_SHA"
+          echo "私库四个文件：$PRIVATE_FILES_SHA"
+          echo "上游版本：$UPSTREAM_SHA"

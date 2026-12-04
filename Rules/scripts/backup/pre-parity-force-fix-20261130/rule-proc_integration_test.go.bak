@@ -1,0 +1,440 @@
+// 文件说明：rule-proc_integration_test.go
+// 1. 测试目标
+//  验证规则处理主流程的配置边界、禁用项、输出幂等性和报告生成。
+// 2. 测试原则
+//  使用临时目录和固定数据，不访问生产数据源或修改正式规则文件。
+
+package main
+
+import (
+  "encoding/json"
+  "fmt"
+  "os"
+  "path/filepath"
+  "strings"
+  "testing"
+)
+
+// 在临时仓库中写入规则处理配置。
+func writeConfigFixture(t *testing.T, root string, cfg configFile) {
+  t.Helper()
+  dir := filepath.Join(root, "Rules", "scripts")
+  if err := os.MkdirAll(dir, 0755); err != nil {
+    t.Fatal(err)
+  }
+  content, err := json.Marshal(cfg)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if err := os.WriteFile(filepath.Join(dir, "config.json"), content, 0644); err != nil {
+    t.Fatal(err)
+  }
+}
+
+// 创建引用单个输入源的最小有效配置。
+func validConfigFixture(input inputConfig, output outputConfig) configFile {
+  return configFile{
+    Input: []inputConfig{input},
+    Output: []outputConfig{output},
+  }
+}
+
+// TestLoadConfigRejectsInvalidConfigurations 验证配置校验拒绝无效输入和输出关系。
+func TestLoadConfigRejectsInvalidConfigurations(t *testing.T) {
+  validInput := inputConfig{
+    Type: "source",
+    Enabled: true,
+    Args: configArgs{URI: "https://example.com/source"},
+  }
+  validOutput := outputConfig{
+    Type: "proxy",
+    Enabled: true,
+    Args: configArgs{Path: "Rules/Proxy.txt", Sources: []string{"source"}},
+  }
+  tests := []struct {
+    name string
+    cfg configFile
+    raw string
+  }{
+    {
+      name: "missing output array",
+      raw: `{"input":[]}`,
+    },
+    {
+      name: "empty input type",
+      cfg: validConfigFixture(inputConfig{Enabled: true}, validOutput),
+    },
+    {
+      name: "duplicate input type",
+      cfg: configFile{
+        Input: []inputConfig{validInput, validInput},
+        Output: []outputConfig{validOutput},
+      },
+    },
+    {
+      name: "invalid input group",
+      cfg: validConfigFixture(
+        inputConfig{Type: "source", Group: "Other", Enabled: true, Args: validInput.Args},
+        validOutput,
+      ),
+    },
+    {
+      name: "input defines both path and uri",
+      cfg: validConfigFixture(
+        inputConfig{
+          Type: "source",
+          Enabled: true,
+          Args: configArgs{Path: "Rules/data/source.txt", URI: validInput.Args.URI},
+        },
+        validOutput,
+      ),
+    },
+    {
+      name: "unsupported output type",
+      cfg: validConfigFixture(validInput, outputConfig{
+        Type: "other",
+        Enabled: true,
+        Args: validOutput.Args,
+      }),
+    },
+    {
+      name: "duplicate output type",
+      cfg: configFile{
+        Input: []inputConfig{validInput},
+        Output: []outputConfig{
+          validOutput,
+          {Type: "PROXY", Enabled: true, Args: configArgs{Path: "Rules/Proxy2.txt", Sources: []string{"source"}}},
+        },
+      },
+    },
+    {
+      name: "output path escapes repository",
+      cfg: validConfigFixture(validInput, outputConfig{
+        Type: "proxy",
+        Enabled: true,
+        Args: configArgs{Path: "../Proxy.txt", Sources: []string{"source"}},
+      }),
+    },
+    {
+      name: "duplicate output path",
+      cfg: configFile{
+        Input: []inputConfig{
+          validInput,
+          {Type: "second", Enabled: true, Args: configArgs{URI: "https://example.com/second"}},
+        },
+        Output: []outputConfig{
+          validOutput,
+          {Type: "direct", Enabled: true, Args: configArgs{Path: "Rules/Proxy.txt", Sources: []string{"second"}}},
+        },
+      },
+    },
+    {
+      name: "duplicate source reference",
+      cfg: validConfigFixture(validInput, outputConfig{
+        Type: "proxy",
+        Enabled: true,
+        Args: configArgs{Path: "Rules/Proxy.txt", Sources: []string{"source", "source"}},
+      }),
+    },
+    {
+      name: "unknown source reference",
+      cfg: validConfigFixture(validInput, outputConfig{
+        Type: "proxy",
+        Enabled: true,
+        Args: configArgs{Path: "Rules/Proxy.txt", Sources: []string{"missing"}},
+      }),
+    },
+    {
+      name: "source assigned to multiple outputs",
+      cfg: configFile{
+        Input: []inputConfig{validInput},
+        Output: []outputConfig{
+          validOutput,
+          {Type: "direct", Enabled: true, Args: configArgs{Path: "Rules/Direct.txt", Sources: []string{"source"}}},
+        },
+      },
+    },
+    {
+      name: "input group differs from output",
+      cfg: validConfigFixture(
+        inputConfig{Type: "source", Group: "Direct", Enabled: true, Args: validInput.Args},
+        validOutput,
+      ),
+    },
+    {
+      name: "input not assigned to output",
+      cfg: configFile{
+        Input: []inputConfig{validInput, {Type: "unused", Enabled: false}},
+        Output: []outputConfig{validOutput},
+      },
+    },
+    {
+      name: "enabled source has invalid uri",
+      cfg: validConfigFixture(
+        inputConfig{Type: "source", Enabled: true, Args: configArgs{URI: "file:///source"}},
+        validOutput,
+      ),
+    },
+    {
+      name: "required local file is missing",
+      cfg: validConfigFixture(
+        inputConfig{Type: "source", Enabled: true, Args: configArgs{Path: "Rules/data/missing.txt"}},
+        validOutput,
+      ),
+    },
+  }
+
+  for _, test := range tests {
+    t.Run(test.name, func(t *testing.T) {
+      root := t.TempDir()
+      cfg := test.cfg
+      if test.raw != "" {
+        dir := filepath.Join(root, "Rules", "scripts")
+        if err := os.MkdirAll(dir, 0755); err != nil {
+          t.Fatal(err)
+        }
+        if err := os.WriteFile(filepath.Join(dir, "config.json"), []byte(test.raw), 0644); err != nil {
+          t.Fatal(err)
+        }
+      } else {
+        writeConfigFixture(t, root, cfg)
+      }
+      if _, _, _, err := loadConfig(root); err == nil {
+        t.Fatal("expected invalid configuration to be rejected")
+      }
+    })
+  }
+}
+
+// TestLoadConfigSkipsDisabledInputsAndOutputs 验证禁用输入和输出不会触发数据加载。
+func TestLoadConfigSkipsDisabledInputsAndOutputs(t *testing.T) {
+  tests := []struct {
+    name string
+    inputEnabled bool
+    outputEnabled bool
+  }{
+    {name: "disabled input", inputEnabled: false, outputEnabled: true},
+    {name: "disabled output", inputEnabled: true, outputEnabled: false},
+  }
+  for _, test := range tests {
+    t.Run(test.name, func(t *testing.T) {
+      root := t.TempDir()
+      cfg := validConfigFixture(
+        inputConfig{
+          Type: "source",
+          Enabled: test.inputEnabled,
+          Args: configArgs{URI: "not-a-valid-uri"},
+        },
+        outputConfig{
+          Type: "proxy",
+          Enabled: test.outputEnabled,
+          Args: configArgs{Path: "Rules/Proxy.txt", Sources: []string{"source"}},
+        },
+      )
+      writeConfigFixture(t, root, cfg)
+      _, loaded, outputs, err := loadConfig(root)
+      if err != nil {
+        t.Fatal(err)
+      }
+      if len(loaded) != 0 {
+        t.Fatalf("disabled source should not be loaded: %#v", loaded)
+      }
+      wantOutputs := 0
+      if test.outputEnabled {
+        wantOutputs = 1
+      }
+      if len(outputs) != wantOutputs {
+        t.Fatalf("got %d enabled outputs, want %d", len(outputs), wantOutputs)
+      }
+    })
+  }
+}
+
+// TestWriteOutputAddsDirectFallbackAndSkipsUnchangedContent 验证 Direct 回退规则和无变化跳写。
+func TestWriteOutputAddsDirectFallbackAndSkipsUnchangedContent(t *testing.T) {
+  root := t.TempDir()
+  path := filepath.Join(root, "Rules", "Direct.txt")
+  t.Setenv("FORCE_UPDATE", "")
+  t.Setenv("GITHUB_OUTPUT", "")
+  data := &dataSet{
+    Output: outputConfig{Type: "direct"},
+    Path: path,
+    Body: []string{"# Upstream", "DOMAIN,example.cn"},
+    UpstreamCount: 1,
+    Removed: map[int]bool{},
+  }
+  if err := writeOutput(data); err != nil {
+    t.Fatal(err)
+  }
+  first, err := os.ReadFile(path)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !strings.HasSuffix(string(first), "GEOIP,CN\n") {
+    t.Fatalf("Direct output must end with GEOIP,CN: %s", first)
+  }
+  data.Old, err = linesFromFile(path)
+  if err != nil {
+    t.Fatal(err)
+  }
+  t.Setenv("FORCE_UPDATE", "true")
+  if err := writeOutput(data); err != nil {
+    t.Fatal(err)
+  }
+  second, err := os.ReadFile(path)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if string(second) != string(first) {
+    t.Fatal("unchanged output was rewritten")
+  }
+}
+
+// TestWriteReportIncludesConflictWhitelistAndInvalidEntries 验证报告汇总冲突、白名单和无效规则。
+func TestWriteReportIncludesConflictWhitelistAndInvalidEntries(t *testing.T) {
+  root := t.TempDir()
+  path := filepath.Join(root, "Rules", "Proxy.txt")
+  summary := filepath.Join(root, "summary.md")
+  t.Setenv("GITHUB_STEP_SUMMARY", summary)
+  data := &dataSet{
+    Path: path,
+    Events: []event{
+      {"DUPLICATE", "DOMAIN,duplicate.example", "DOMAIN,duplicate.example", "custom_proxy", "Upstream", "duplicate"},
+    },
+    WhiteRemoved: []pair{
+      {"DOMAIN-SUFFIX,blocked.example", "blocked.example"},
+    },
+    WhiteConflicts: []pair{
+      {"DOMAIN-SUFFIX,child.example", "example"},
+    },
+    Sections: []section{
+      {
+        Source: "custom_proxy",
+        HasHeader: true,
+        Header: "# Custom proxy group",
+        Rules: []string{"invalid rule"},
+      },
+    },
+  }
+  if err := writeReport(root, []*dataSet{data}); err != nil {
+    t.Fatal(err)
+  }
+  report, err := os.ReadFile(filepath.Join(root, "Rules", "reports", "rule_conflicts.md"))
+  if err != nil {
+    t.Fatal(err)
+  }
+  for _, expected := range []string{
+    "完全重复",
+    "白名单过滤",
+    "白名单未生效",
+    "格式无效",
+    "请从 Rules/data/proxy.txt 删除此规则",
+  } {
+    if !strings.Contains(string(report), expected) {
+      t.Errorf("report is missing %q", expected)
+    }
+  }
+  content, err := os.ReadFile(summary)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !strings.Contains(string(content), "白名单未生效") {
+    t.Fatal("GitHub step summary is missing whitelist review items")
+  }
+}
+
+
+// TestBuildDataContinuesAfterSourceFailure 验证单个来源失败后仍处理其他来源。
+func TestBuildDataContinuesAfterSourceFailure(t *testing.T) {
+  dedicatedParserRegistry["test_failure"] = func(source sourceData) (parsedSource, error) {
+    return parsedSource{}, fmt.Errorf("simulated source failure")
+  }
+  dedicatedParserRegistry["test_success"] = func(source sourceData) (parsedSource, error) {
+    return parsedSource{Rules: []string{"DOMAIN,success.example"}}, nil
+  }
+  defer delete(dedicatedParserRegistry, "test_failure")
+  defer delete(dedicatedParserRegistry, "test_success")
+
+  loaded := map[string]sourceData{
+    "test_failure": {Config: inputConfig{Type: "test_failure", Args: configArgs{URI: "https://example.com/fail"}}},
+    "test_success": {Config: inputConfig{Type: "test_success", Args: configArgs{URI: "https://example.com/success"}}},
+  }
+  output := outputConfig{Type: "proxy", Args: configArgs{
+    Path: "Rules/Proxy.txt",
+    Sources: []string{"test_failure", "test_success"},
+  }}
+  data, err := buildData(t.TempDir(), output, loaded)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if len(data.Active) != 1 || data.Active[0] != "test_success" {
+    t.Fatalf("unexpected active sources: %#v", data.Active)
+  }
+  if len(data.Upstream) != 1 || data.Upstream[0] != "DOMAIN,success.example" {
+    t.Fatalf("successful source rules were not retained: %#v", data.Upstream)
+  }
+  if len(data.SourceReports) != 2 || data.SourceReports[0].Status != "失败" || data.SourceReports[1].Count != 1 {
+    t.Fatalf("unexpected source reports: %#v", data.SourceReports)
+  }
+}
+
+// TestBuildDataKeepsOutputWhenAllSourcesFail 验证所有来源失败时不覆盖已有规则文件。
+func TestBuildDataKeepsOutputWhenAllSourcesFail(t *testing.T) {
+  dedicatedParserRegistry["test_failure"] = func(source sourceData) (parsedSource, error) {
+    return parsedSource{}, fmt.Errorf("simulated source failure")
+  }
+  defer delete(dedicatedParserRegistry, "test_failure")
+
+  root := t.TempDir()
+  outputPath := filepath.Join(root, "Rules", "Proxy.txt")
+  if err := os.MkdirAll(filepath.Dir(outputPath), 0755); err != nil {
+    t.Fatal(err)
+  }
+  original := "# existing rules\nDOMAIN,old.example\n"
+  if err := os.WriteFile(outputPath, []byte(original), 0644); err != nil {
+    t.Fatal(err)
+  }
+  loaded := map[string]sourceData{
+    "test_failure": {Config: inputConfig{Type: "test_failure", Args: configArgs{URI: "https://example.com/fail"}}},
+  }
+  output := outputConfig{Type: "proxy", Args: configArgs{
+    Path: "Rules/Proxy.txt",
+    Sources: []string{"test_failure"},
+  }}
+  data, err := buildData(root, output, loaded)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if len(data.Active) != 0 || len(data.SourceReports) != 1 || data.SourceReports[0].Status != "失败" {
+    t.Fatalf("unexpected failed-source state: %#v", data)
+  }
+  current, err := os.ReadFile(outputPath)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if string(current) != original {
+    t.Fatal("existing output changed after all sources failed")
+  }
+}
+
+// TestWriteSourceReportsCreatesIndividualReports 验证三个专用解析器分别生成报告。
+func TestWriteSourceReportsCreatesIndividualReports(t *testing.T) {
+  root := t.TempDir()
+  data := &dataSet{SourceReports: []sourceReport{
+    {Type: "gfwlist", Count: 12, Status: "成功"},
+    {Type: "greatfire", Count: 34, Status: "成功"},
+    {Type: "v2fly", Count: 56, Status: "成功"},
+  }}
+  if err := writeSourceReports(root, []*dataSet{data}); err != nil {
+    t.Fatal(err)
+  }
+  for _, name := range []string{"gfwlist", "greatfire", "v2fly"} {
+    content, err := os.ReadFile(filepath.Join(root, "Rules", "reports", name+".md"))
+    if err != nil {
+      t.Fatalf("%s report was not created: %v", name, err)
+    }
+    if !strings.Contains(string(content), "状态：成功") || !strings.Contains(string(content), "解析规则：") {
+      t.Errorf("%s report is incomplete: %s", name, content)
+    }
+  }
+}

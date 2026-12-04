@@ -1,0 +1,362 @@
+## 规则冲突报告
+更新：2026-12-02 17:48:56（北京时间）
+总计：339 项
+
+### Proxy · 256 项
+
+#### 自定义规则被覆盖 · 1
+- `DOMAIN,api.abc.com` → `DOMAIN-SUFFIX,abc.com`（# Opensubtitles）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+
+#### 完全重复 · 40
+- `DOMAIN-SUFFIX,actionnetwork.org` → `DOMAIN-SUFFIX,actionnetwork.org`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,asiafinancial.com` → `DOMAIN-SUFFIX,asiafinancial.com`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,asiatimes.com` → `DOMAIN-SUFFIX,asiatimes.com`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,buff.ly` → `DOMAIN-SUFFIX,buff.ly`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,duckduckgo.com` → `DOMAIN-SUFFIX,duckduckgo.com`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,forbes.com` → `DOMAIN-SUFFIX,forbes.com`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,gsmarena.com` → `DOMAIN-SUFFIX,gsmarena.com`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,huobi.com` → `DOMAIN-SUFFIX,huobi.com`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,ncloud.com` → `DOMAIN-SUFFIX,ncloud.com`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,restofworld.org` → `DOMAIN-SUFFIX,restofworld.org`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,sentry.io` → `DOMAIN-SUFFIX,sentry.io`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,theglobeandmail.com` → `DOMAIN-SUFFIX,theglobeandmail.com`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,vercel.app` → `DOMAIN-SUFFIX,vercel.app`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,wsj.com` → `DOMAIN-SUFFIX,wsj.com`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,comments.app` → `DOMAIN-SUFFIX,comments.app`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR,91.108.56.0/22` → `IP-CIDR,91.108.56.0/22`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR,91.108.4.0/22` → `IP-CIDR,91.108.4.0/22`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR,91.108.8.0/22` → `IP-CIDR,91.108.8.0/22`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR,91.108.16.0/22` → `IP-CIDR,91.108.16.0/22`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR,91.108.12.0/22` → `IP-CIDR,91.108.12.0/22`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR,149.154.160.0/20` → `IP-CIDR,149.154.160.0/20`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR,91.105.192.0/23` → `IP-CIDR,91.105.192.0/23`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR,91.108.20.0/22` → `IP-CIDR,91.108.20.0/22`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR,185.76.151.0/24` → `IP-CIDR,185.76.151.0/24`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR6,2001:b28:f23d::/48` → `IP-CIDR6,2001:b28:f23d::/48`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR6,2001:b28:f23f::/48` → `IP-CIDR6,2001:b28:f23f::/48`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR6,2001:67c:4e8::/48` → `IP-CIDR6,2001:67c:4e8::/48`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `IP-CIDR6,2001:b28:f23c::/48` → `IP-CIDR6,2001:b28:f23c::/48`（# Telegram）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,buzzsprout.com` → `DOMAIN-SUFFIX,buzzsprout.com`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,cloudcone.com` → `DOMAIN-SUFFIX,cloudcone.com`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,dubox.com` → `DOMAIN-SUFFIX,dubox.com`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,hoyolab.com` → `DOMAIN-SUFFIX,hoyolab.com`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,linkedin.com` → `DOMAIN-SUFFIX,linkedin.com`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,inoreader.com` → `DOMAIN-SUFFIX,inoreader.com`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,notion.so` → `DOMAIN-SUFFIX,notion.so`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,reddit.com` → `DOMAIN-SUFFIX,reddit.com`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,teddysun.com` → `DOMAIN-SUFFIX,teddysun.com`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,tumbex.com` → `DOMAIN-SUFFIX,tumbex.com`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-SUFFIX,twdvd.com` → `DOMAIN-SUFFIX,twdvd.com`（# 补充规则 自定义域名）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+- `DOMAIN-KEYWORD,subconverter` → `DOMAIN-KEYWORD,subconverter`（# 自定义代理规则）；该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则
+
+#### 上游内部覆盖 · 194
+- `DOMAIN-SUFFIX,app.box.com` → `DOMAIN-SUFFIX,box.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,about.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,app.element.io` → `DOMAIN-SUFFIX,element.io`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,apps.evozi.com` → `DOMAIN-SUFFIX,evozi.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,akamai.tvb.com` → `DOMAIN-SUFFIX,tvb.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,api.pureapk.com` → `DOMAIN-SUFFIX,pureapk.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,about.gitlab.com` → `DOMAIN-SUFFIX,gitlab.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,app.cloudcone.com` → `DOMAIN-SUFFIX,cloudcone.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,a248.e.akamai.net` → `DOMAIN-SUFFIX,akamai.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,api.themoviedb.org` → `DOMAIN-SUFFIX,themoviedb.org`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,anthropic.auth0.com` → `DOMAIN-SUFFIX,auth0.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,api.steampowered.com` → `DOMAIN-SUFFIX,steampowered.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,auctions.yahoo.co.jp` → `DOMAIN-SUFFIX,yahoo.co.jp`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,abematv.akamaized.net` → `DOMAIN-SUFFIX,akamaized.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,adult.friendfinder.com` → `DOMAIN-SUFFIX,friendfinder.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,bbs.mychat.to` → `DOMAIN-SUFFIX,mychat.to`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,bbs.naixi.net` → `DOMAIN-SUFFIX,naixi.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,b.hatena.ne.jp` → `DOMAIN-SUFFIX,hatena.ne.jp`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,blog.reimu.net` → `DOMAIN-SUFFIX,reimu.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,bbs.mikocon.com` → `DOMAIN-SUFFIX,mikocon.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,blog.fizzik.com` → `DOMAIN-SUFFIX,fizzik.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,blog.jackjia.com` → `DOMAIN-SUFFIX,jackjia.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,blog.ranxiang.com` → `DOMAIN-SUFFIX,ranxiang.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,bbs.cantonese.asia` → `DOMAIN-SUFFIX,cantonese.asia`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,basemaps.arcgis.com` → `DOMAIN-SUFFIX,arcgis.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,blog.cryptographyengineering.com` → `DOMAIN-SUFFIX,cryptographyengineering.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,c.gle` → `DOMAIN-SUFFIX,gle`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn.fmnnow.com` → `DOMAIN-SUFFIX,fmnnow.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cloud.dify.ai` → `DOMAIN-SUFFIX,dify.ai`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cloud.mail.ru` → `DOMAIN-SUFFIX,mail.ru`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cbs.ntu.edu.tw` → `DOMAIN-SUFFIX,ntu.edu.tw`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn.shafaqna.com` → `DOMAIN-SUFFIX,shafaqna.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,chromeos.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cdn.jwplayer.com` → `DOMAIN-SUFFIX,jwplayer.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cdn.statically.io` → `DOMAIN-SUFFIX,statically.io`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,china.ucanews.com` → `DOMAIN-SUFFIX,ucanews.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cnnews.chosun.com` → `DOMAIN-SUFFIX,chosun.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cdn.arstechnica.net` → `DOMAIN-SUFFIX,arstechnica.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,contests.twilio.com` → `DOMAIN-SUFFIX,twilio.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,connect.facebook.net` → `DOMAIN-SUFFIX,facebook.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cdn.printfriendly.com` → `DOMAIN-SUFFIX,printfriendly.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,copilot.microsoft.com` → `DOMAIN-SUFFIX,microsoft.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,casino.williamhill.com` → `DOMAIN-SUFFIX,williamhill.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cnbbnews.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn.theaustralian.com.au` → `DOMAIN-SUFFIX,theaustralian.com.au`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,chinaview.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn.sandscotaicentral.com` → `DOMAIN-SUFFIX,sandscotaicentral.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cdn-images.mailchimp.com` → `DOMAIN-SUFFIX,mailchimp.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,chenshan20042005.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,dl.box.net` → `DOMAIN-SUFFIX,box.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,design.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,disk.yandex.ru` → `DOMAIN-SUFFIX,yandex.ru`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,disk.yandex.com` → `DOMAIN-SUFFIX,yandex.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,deepmind.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,dns.cloudflare.com` → `DOMAIN-SUFFIX,cloudflare.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,danbooru.donmai.us` → `DOMAIN-SUFFIX,donmai.us`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,developers.box.net` → `DOMAIN-SUFFIX,box.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,esg.t91y.com` → `DOMAIN-SUFFIX,t91y.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,en.favotter.net` → `DOMAIN-SUFFIX,favotter.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,evchk.wikia.com` → `DOMAIN-SUFFIX,wikia.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,esim.redteago.com` → `DOMAIN-SUFFIX,redteago.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ebook.hyread.com.tw` → `DOMAIN-SUFFIX,hyread.com.tw`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,experience.arcgis.com` → `DOMAIN-SUFFIX,arcgis.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,forms.gle` → `DOMAIN-SUFFIX,gle`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,fnc.ebc.net.tw` → `DOMAIN-SUFFIX,ebc.net.tw`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,forum.cyberctm.com` → `DOMAIN-SUFFIX,cyberctm.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,freetls.fastly.net` → `DOMAIN-SUFFIX,fastly.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,freedominfonetweb.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,goo.gle` → `DOMAIN-SUFFIX,gle`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ga.jspm.io` → `DOMAIN-SUFFIX,jspm.io`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,grow.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,glass.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,gemini.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,global.bing.com` → `DOMAIN-SUFFIX,bing.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,googlebook.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,global.ssl.fastly.net` → `DOMAIN-SUFFIX,fastly.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,greatfire.us7.list-manage.com` → `DOMAIN-SUFFIX,list-manage.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,hey.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,hka8964.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,hkanews.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,hqsbnet.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,hqsbonline.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ifan.cz.cc` → `DOMAIN-SUFFIX,cz.cc`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,i.lithium.com` → `DOMAIN-SUFFIX,lithium.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,id.heroku.com` → `DOMAIN-SUFFIX,heroku.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ipfs.4everland.io` → `DOMAIN-SUFFIX,4everland.io`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,images.prismic.io` → `DOMAIN-SUFFIX,prismic.io`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,inews-api.tvb.com` → `DOMAIN-SUFFIX,tvb.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,issues.chromium.org` → `DOMAIN-SUFFIX,chromium.org`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ifreechina.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,investigating.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,jmsc.hku.hk` → `DOMAIN-SUFFIX,hku.hk`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,jpl.nasa.gov` → `DOMAIN-SUFFIX,nasa.gov`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,jigsaw.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,jobnewera.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,lt.sntp.uk` → `DOMAIN-SUFFIX,sntp.uk`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,lab.skk.moe` → `DOMAIN-SUFFIX,skk.moe`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,line.naver.jp` → `DOMAIN-SUFFIX,naver.jp`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,livingatlas.arcgis.com` → `DOMAIN-SUFFIX,arcgis.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,library.usc.cuhk.edu.hk` → `DOMAIN-SUFFIX,cuhk.edu.hk`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,linear-abematv.akamaized.net` → `DOMAIN-SUFFIX,akamaized.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,me.ns.ci` → `DOMAIN-SUFFIX,ns.ci`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,mike.cz.cc` → `DOMAIN-SUFFIX,cz.cc`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,mc.yandex.ru` → `DOMAIN-SUFFIX,yandex.ru`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,m.moegirl.org` → `DOMAIN-SUFFIX,moegirl.org`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,my.pcloud.com` → `DOMAIN-SUFFIX,pcloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,music.amazon.com` → `DOMAIN-SUFFIX,amazon.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,movie.eroterest.net` → `DOMAIN-SUFFIX,eroterest.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,mjlsh.usc.cuhk.edu.hk` → `DOMAIN-SUFFIX,cuhk.edu.hk`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,minghuiyw.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,matthewdgreen.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,main-ecnpaper-economist.content.pugpig.com` → `DOMAIN-SUFFIX,pugpig.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,nic.goog` → `DOMAIN-SUFFIX,goog`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,nic.cz.cc` → `DOMAIN-SUFFIX,cz.cc`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,news.mt.co.kr` → `DOMAIN-SUFFIX,mt.co.kr`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,news.ebc.net.tw` → `DOMAIN-SUFFIX,ebc.net.tw`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,news.seehua.com` → `DOMAIN-SUFFIX,seehua.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,notebook.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,news.tvbs.com.tw` → `DOMAIN-SUFFIX,tvbs.com.tw`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,notebooklm.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,news.ycombinator.com` → `DOMAIN-SUFFIX,ycombinator.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,nytimes.map.fastly.net` → `DOMAIN-SUFFIX,fastly.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,nakedsecurity.sophos.com` → `DOMAIN-SUFFIX,sophos.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ordns.he.net` → `DOMAIN-SUFFIX,he.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,one.one.one.one` → `DOMAIN-SUFFIX,one.one`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,old.honeynet.org` → `DOMAIN-SUFFIX,honeynet.org`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,open.firstory.me` → `DOMAIN-SUFFIX,firstory.me`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,onedrive.live.com` → `DOMAIN-SUFFIX,live.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,online.recoveryversion.org` → `DOMAIN-SUFFIX,recoveryversion.org`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,pki.goog` → `DOMAIN-SUFFIX,goog`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,play.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,pds.nasa.gov` → `DOMAIN-SUFFIX,nasa.gov`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,purpose.nike.com` → `DOMAIN-SUFFIX,nike.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,posts.careerengine.us` → `DOMAIN-SUFFIX,careerengine.us`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,payments-jp.amazon.com` → `DOMAIN-SUFFIX,amazon.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,phosphation13.rssing.com` → `DOMAIN-SUFFIX,rssing.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,quote.longbridge.global` → `DOMAIN-SUFFIX,longbridge.global`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,raw.githack.com` → `DOMAIN-SUFFIX,githack.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,registry.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,research.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,relay.firefox.com` → `DOMAIN-SUFFIX,firefox.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,sbti.unun.dev` → `DOMAIN-SUFFIX,unun.dev`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,suche.gmx.net` → `DOMAIN-SUFFIX,gmx.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,safety.google` → `DOMAIN-SUFFIX,google`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,search.aol.com` → `DOMAIN-SUFFIX,aol.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,sydney.bing.com` → `DOMAIN-SUFFIX,bing.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,scratch.mit.edu` → `DOMAIN-SUFFIX,mit.edu`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,southpark.cc.com` → `DOMAIN-SUFFIX,cc.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,share.america.gov` → `DOMAIN-SUFFIX,america.gov`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,search.yahoo.co.jp` → `DOMAIN-SUFFIX,yahoo.co.jp`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,secure.hustler.com` → `DOMAIN-SUFFIX,hustler.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,secure.logmein.com` → `DOMAIN-SUFFIX,logmein.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,storage.yandex.net` → `DOMAIN-SUFFIX,yandex.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,spaces.hightail.com` → `DOMAIN-SUFFIX,hightail.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,static.shemalez.com` → `DOMAIN-SUFFIX,shemalez.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,shopping.yahoo.co.jp` → `DOMAIN-SUFFIX,yahoo.co.jp`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,solarsystem.nasa.gov` → `DOMAIN-SUFFIX,nasa.gov`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,secure.shadowsocks.nu` → `DOMAIN-SUFFIX,shadowsocks.nu`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,social.datalabour.com` → `DOMAIN-SUFFIX,datalabour.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,sing-box.sagernet.org` → `DOMAIN-SUFFIX,sagernet.org`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,store.steampowered.com` → `DOMAIN-SUFFIX,steampowered.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,sports.williamhill.com` → `DOMAIN-SUFFIX,williamhill.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,sujiatun.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,softwaredownload.gitbooks.io` → `DOMAIN-SUFFIX,gitbooks.io`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,s3-ap-northeast-1.amazonaws.com` → `DOMAIN-SUFFIX,amazonaws.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,s3.dualstack.us-west-2.amazonaws.com` → `DOMAIN-SUFFIX,amazonaws.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,tor.eff.org` → `DOMAIN-SUFFIX,eff.org`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,translate.goog` → `DOMAIN-SUFFIX,goog`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,tn1.shemalez.com` → `DOMAIN-SUFFIX,shemalez.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,tn2.shemalez.com` → `DOMAIN-SUFFIX,shemalez.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,tn3.shemalez.com` → `DOMAIN-SUFFIX,shemalez.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,tv.jtbc.joins.com` → `DOMAIN-SUFFIX,joins.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,thecenter.mit.edu` → `DOMAIN-SUFFIX,mit.edu`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,tosh.comedycentral.com` → `DOMAIN-SUFFIX,comedycentral.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,tunein.streamguys1.com` → `DOMAIN-SUFFIX,streamguys1.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,timesofindia.indiatimes.com` → `DOMAIN-SUFFIX,indiatimes.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,unblock.cn.com` → `DOMAIN-SUFFIX,cn.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,uygur.fc2web.com` → `DOMAIN-SUFFIX,fc2web.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,usercontent.goog` → `DOMAIN-SUFFIX,goog`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,updates.tdesktop.com` → `DOMAIN-SUFFIX,tdesktop.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,umap.openstreetmap.fr` → `DOMAIN-SUFFIX,openstreetmap.fr`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,video.aol.com` → `DOMAIN-SUFFIX,aol.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,vegas.williamhill.com` → `DOMAIN-SUFFIX,williamhill.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,vod-abematv.akamaized.net` → `DOMAIN-SUFFIX,akamaized.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,wego.here.com` → `DOMAIN-SUFFIX,here.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,wo3ttt.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,xijie.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,zhao.1984.city` → `DOMAIN-SUFFIX,1984.city`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,zenmate.com.ru` → `DOMAIN-SUFFIX,com.ru`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,zh.wikiquote.org` → `DOMAIN-SUFFIX,wikiquote.org`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,zh.ecdm.wikia.com` → `DOMAIN-SUFFIX,wikia.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,zensur.freerk.com` → `DOMAIN-SUFFIX,freerk.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,zh-hans.cfsh99.com` → `DOMAIN-SUFFIX,cfsh99.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,zh.pokerstrategy.com` → `DOMAIN-SUFFIX,pokerstrategy.com`（上游）；被上游域名后缀规则覆盖，已移除
+
+#### 白名单过滤 · 5
+- `DOMAIN-SUFFIX,ampproject.org` → `ampproject.org`（上游）；被白名单覆盖，已从上游规则中排除
+- `DOMAIN-SUFFIX,gov.tw` → `gov.tw`（上游）；被白名单覆盖，已从上游规则中排除
+- `DOMAIN-SUFFIX,gstatic.com` → `gstatic.com`（上游）；被白名单覆盖，已从上游规则中排除
+- `DOMAIN-SUFFIX,typepad.com` → `typepad.com`（上游）；被白名单覆盖，已从上游规则中排除
+- `DOMAIN-SUFFIX,tokenplus.app` → `tokenplus.app`（上游）；被白名单覆盖，已从上游规则中排除
+
+#### 白名单未生效 · 16
+- `adservice.google.com` → `DOMAIN-SUFFIX,google.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `c.pki.goog` → `DOMAIN-SUFFIX,pki.goog`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `ci.android.com` → `DOMAIN-SUFFIX,android.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `clientservices.googleapis.com` → `DOMAIN-SUFFIX,googleapis.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `crl.pki.goog` → `DOMAIN-SUFFIX,pki.goog`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `dl.google.com` → `DOMAIN-SUFFIX,google.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `firebase-settings.crashlytics.com` → `DOMAIN-SUFFIX,crashlytics.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `fonts.googleapis.com` → `DOMAIN-SUFFIX,googleapis.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `i.pki.goog` → `DOMAIN-SUFFIX,pki.goog`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `imasdk.googleapis.com` → `DOMAIN-SUFFIX,googleapis.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `o.pki.goog` → `DOMAIN-SUFFIX,pki.goog`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `ocsp.pki.goog` → `DOMAIN-SUFFIX,pki.goog`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `redirector.gvt1.com` → `DOMAIN-SUFFIX,gvt1.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `safebrowsing.googleapis.com` → `DOMAIN-SUFFIX,googleapis.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `tools.google.com` → `DOMAIN-SUFFIX,google.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+- `update.googleapis.com` → `DOMAIN-SUFFIX,googleapis.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
+
+### Direct · 83 项
+
+#### 自定义规则被覆盖 · 13
+- `DOMAIN-SUFFIX,apple.cn` → `DOMAIN-SUFFIX,cn`（# Apple）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN-SUFFIX,apple.com.cn` → `DOMAIN-SUFFIX,cn`（# Apple）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN-SUFFIX,icloud.com.cn` → `DOMAIN-SUFFIX,cn`（# Apple）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN-SUFFIX,betahub.cn` → `DOMAIN-SUFFIX,cn`（# Others）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN,testflight.apple.com` → `DOMAIN-SUFFIX,apple.com`（# Apple）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `IP-CIDR,10.10.10.0/24` → `IP-CIDR,10.0.0.0/8`（# Lan）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `IP-CIDR,192.168.1.0/24` → `IP-CIDR,192.168.0.0/16`（# Lan）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `IP-CIDR,239.255.255.250/32` → `IP-CIDR,224.0.0.0/4`（# Lan）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `IP-CIDR,255.255.255.255/32` → `IP-CIDR,240.0.0.0/4`（# Lan）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `IP-CIDR6,ff02::c/128` → `IP-CIDR6,ff00::/8`（# Lan）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `IP-CIDR6,ff05::c/128` → `IP-CIDR6,ff00::/8`（# Lan）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `IP-CIDR6,ff08::c/128` → `IP-CIDR6,ff00::/8`（# Lan）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `IP-CIDR6,ff0e::c/128` → `IP-CIDR6,ff00::/8`（# Lan）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+
+#### 完全重复 · 8
+- `DOMAIN-SUFFIX,akadns.net` → `DOMAIN-SUFFIX,akadns.net`（# Apple）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN-SUFFIX,aaplimg.com` → `DOMAIN-SUFFIX,aaplimg.com`（# Apple）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN-SUFFIX,me.com` → `DOMAIN-SUFFIX,me.com`（# Apple）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN-SUFFIX,mzstatic.com` → `DOMAIN-SUFFIX,mzstatic.com`（# Apple）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN-SUFFIX,caiyuncdn.com` → `DOMAIN-SUFFIX,caiyuncdn.com`（# Others）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN-SUFFIX,deepseek.com` → `DOMAIN-SUFFIX,deepseek.com`（# Others）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN-SUFFIX,qtlcdn.com` → `DOMAIN-SUFFIX,qtlcdn.com`（# Others）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+- `DOMAIN-SUFFIX,snssdk.com` → `DOMAIN-SUFFIX,snssdk.com`（# Others）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
+
+#### 上游内部覆盖 · 62
+- `DOMAIN,api.alibabacloud.com` → `DOMAIN-SUFFIX,alibabacloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,account-cn.alibabacloud.com` → `DOMAIN-SUFFIX,alibabacloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,cn.alibabacloud.com` → `DOMAIN-SUFFIX,alibabacloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,kc.kexinshe.com` → `DOMAIN-SUFFIX,kexinshe.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,status.alibabacloud.com` → `DOMAIN-SUFFIX,alibabacloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,weixin.com` → `DOMAIN-SUFFIX,weixin.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,www.libvideo.com` → `DOMAIN-SUFFIX,libvideo.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,af-south-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ap-southeast-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ap-southeast-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ap-southeast-3.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-beijing.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-chengdu.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-hangzhou.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-shanghai.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-guangzhou.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-east-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-east-3.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-north-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-north-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-north-3.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-north-4.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-north-5.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-north-6.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-north-9.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-south-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-south-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-south-4.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-northeast-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,cn-southwest-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,dig.bdurl.net` → `DOMAIN-SUFFIX,bdurl.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ex.puata.info` → `DOMAIN-SUFFIX,puata.info`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,eu-west-0.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,hz.tbusergw.taobao.net` → `DOMAIN-SUFFIX,taobao.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,hotfix-api.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,hz.pre.tbusergw.taobao.net` → `DOMAIN-SUFFIX,taobao.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,log-global.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,lf-rc1.yhgfb-cn-static.com` → `DOMAIN-SUFFIX,yhgfb-cn-static.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,la-north-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,la-south-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,na-mexico-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-enet.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-heyuan.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-beijing.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-chengdu.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-nanjing.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-qingdao.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-hangzhou.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-shanghai.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-shenzhen.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-guangzhou.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-huhehaote.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-wulanchabu.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,oss-cn-zhangjiakou.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,qq.xn--fiqs8s` → `DOMAIN-SUFFIX,xn--fiqs8s`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,registry.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,ru-northwest-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,sa-brazil-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,xn--r70as2s.xn--fiqs8s` → `DOMAIN-SUFFIX,xn--fiqs8s`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s` → `DOMAIN-SUFFIX,xn--fiqs8s`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s` → `DOMAIN-SUFFIX,xn--fiqs8s`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,yiliao.hupan.com` → `DOMAIN-SUFFIX,hupan.com`（上游）；被上游域名后缀规则覆盖，已移除

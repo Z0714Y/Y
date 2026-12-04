@@ -1,0 +1,728 @@
+// GreatFire blocked-domain parser.
+
+package main
+
+import (
+  "bytes"
+  "context"
+  "encoding/json"
+  "errors"
+  "flag"
+  "fmt"
+  "io"
+  "log"
+  "net/http"
+  "net/url"
+  "os"
+  "os/signal"
+  "path/filepath"
+  "sort"
+  "strconv"
+  "strings"
+  "sync"
+  "time"
+
+  "golang.org/x/net/idna"
+)
+
+const (
+  apiURL       = "https://en.greatfire.org/api/tags"
+  pageSize     = 200
+  maxWorkers   = 20
+  requestLimit = 8 << 20
+  retryCount   = 3
+  maxEntries   = 1_000_000
+)
+
+type apiItem struct {
+  Registrable string `json:"registrable"`
+}
+
+type apiPage struct {
+  Total int       `json:"total"`
+  Items []apiItem `json:"items"`
+}
+
+type requestScheduler struct {
+  mu             sync.Mutex
+  active         int
+  workers        int
+  interval       time.Duration
+  nextStart      time.Time
+  pauseUntil     time.Time
+  successStreak  int
+  rateLimitCount int
+}
+
+func newRequestScheduler(parallel int) *requestScheduler {
+  if parallel < 1 {
+    parallel = 1
+  }
+  if parallel > maxWorkers {
+    parallel = maxWorkers
+  }
+  return &requestScheduler{
+    workers:  parallel,
+    interval: 100 * time.Millisecond,
+  }
+}
+
+func (s *requestScheduler) acquire(ctx context.Context) error {
+  for {
+    s.mu.Lock()
+    now := time.Now()
+    wait := 50 * time.Millisecond
+    switch {
+    case now.Before(s.pauseUntil):
+      wait = time.Until(s.pauseUntil)
+    case s.active < s.workers && !now.Before(s.nextStart):
+      s.active++
+      s.nextStart = now.Add(s.interval)
+      s.mu.Unlock()
+      return nil
+    case s.active < s.workers && now.Before(s.nextStart):
+      wait = time.Until(s.nextStart)
+    }
+    s.mu.Unlock()
+
+    timer := time.NewTimer(wait)
+    select {
+    case <-ctx.Done():
+      if !timer.Stop() {
+        select {
+        case <-timer.C:
+        default:
+        }
+      }
+      return ctx.Err()
+    case <-timer.C:
+    }
+  }
+}
+
+func (s *requestScheduler) release() {
+  s.mu.Lock()
+  s.active--
+  s.mu.Unlock()
+}
+
+func (s *requestScheduler) success() {
+  s.mu.Lock()
+  defer s.mu.Unlock()
+  s.successStreak++
+  s.rateLimitCount = 0
+  if s.successStreak >= 20 {
+    s.successStreak = 0
+    if s.workers < maxWorkers {
+      s.workers++
+    }
+    if s.interval > 50*time.Millisecond {
+      s.interval -= 5 * time.Millisecond
+    }
+  }
+}
+
+func (s *requestScheduler) failure() {
+  s.mu.Lock()
+  s.successStreak = 0
+  s.interval = minDuration(time.Second, s.interval*3/2)
+  s.mu.Unlock()
+}
+
+func (s *requestScheduler) rateLimited(retryAfter time.Duration) {
+  s.mu.Lock()
+  defer s.mu.Unlock()
+  s.successStreak = 0
+  s.rateLimitCount++
+  s.workers = maxInt(1, s.workers/2)
+  s.interval = minDuration(time.Second, maxDuration(200*time.Millisecond, s.interval*2))
+  if retryAfter <= 0 {
+    retryAfter = time.Duration(1<<minInt(s.rateLimitCount, 6)) * time.Second
+  }
+  until := time.Now().Add(retryAfter)
+  if until.After(s.pauseUntil) {
+    s.pauseUntil = until
+  }
+}
+
+func minDuration(a, b time.Duration) time.Duration {
+  if a < b {
+    return a
+  }
+  return b
+}
+
+func maxDuration(a, b time.Duration) time.Duration {
+  if a > b {
+    return a
+  }
+  return b
+}
+
+func minInt(a, b int) int {
+  if a < b {
+    return a
+  }
+  return b
+}
+
+func maxInt(a, b int) int {
+  if a > b {
+    return a
+  }
+  return b
+}
+
+type greatFireClient struct {
+  httpClient *http.Client
+  scheduler  *requestScheduler
+}
+
+func newGreatFireClient(parallel int) *greatFireClient {
+  transport := http.DefaultTransport.(*http.Transport).Clone()
+  transport.MaxIdleConns = maxWorkers * 2
+  transport.MaxIdleConnsPerHost = maxWorkers
+  transport.MaxConnsPerHost = maxWorkers
+  return &greatFireClient{
+    httpClient: &http.Client{
+      Timeout:   20 * time.Second,
+      Transport: transport,
+    },
+    scheduler: newRequestScheduler(parallel),
+  }
+}
+
+func retryAfterDuration(value string) time.Duration {
+  value = strings.TrimSpace(value)
+  if value == "" {
+    return 0
+  }
+  if seconds, err := strconv.ParseFloat(value, 64); err == nil {
+    if seconds <= 0 || seconds != seconds {
+      return 0
+    }
+    maxSeconds := float64(time.Duration(1<<63-1)) / float64(time.Second)
+    if seconds >= maxSeconds {
+      return time.Duration(1<<63 - 1)
+    }
+    return time.Duration(seconds * float64(time.Second))
+  }
+  if target, err := http.ParseTime(value); err == nil {
+    if delay := time.Until(target); delay > 0 {
+      return delay
+    }
+  }
+  return 0
+}
+
+func waitContext(ctx context.Context, delay time.Duration) error {
+  timer := time.NewTimer(delay)
+  defer timer.Stop()
+  select {
+  case <-ctx.Done():
+    return ctx.Err()
+  case <-timer.C:
+    return nil
+  }
+}
+
+func decodeAPIPage(body []byte, offset, expectedTotal int) (apiPage, error) {
+  var page apiPage
+  decoder := json.NewDecoder(bytes.NewReader(body))
+  if err := decoder.Decode(&page); err != nil {
+    return apiPage{}, fmt.Errorf("decode GreatFire JSON at offset %d: %w", offset, err)
+  }
+  var extra any
+  if err := decoder.Decode(&extra); err != io.EOF {
+    if err == nil {
+      return apiPage{}, fmt.Errorf("unexpected trailing JSON at offset %d", offset)
+    }
+    return apiPage{}, fmt.Errorf("invalid trailing data at offset %d: %w", offset, err)
+  }
+  if page.Total < 0 || page.Total > maxEntries || page.Items == nil {
+    return apiPage{}, fmt.Errorf("invalid GreatFire page at offset %d: total=%d", offset, page.Total)
+  }
+  if offset < 0 || (offset > 0 && offset >= page.Total) {
+    return apiPage{}, fmt.Errorf("offset %d is outside total %d", offset, page.Total)
+  }
+  if want := minInt(pageSize, page.Total-offset); len(page.Items) != want {
+    return apiPage{}, fmt.Errorf("incomplete page at offset %d: got %d items, want %d", offset, len(page.Items), want)
+  }
+  if expectedTotal >= 0 && page.Total != expectedTotal {
+    return apiPage{}, fmt.Errorf("GreatFire total changed: got %d, expected %d", page.Total, expectedTotal)
+  }
+  return page, nil
+}
+
+func (c *greatFireClient) fetchPage(ctx context.Context, offset, expectedTotal int) (apiPage, error) {
+  query := url.Values{}
+  query.Set("status", "blocked")
+  query.Set("limit", strconv.Itoa(pageSize))
+  query.Set("offset", strconv.Itoa(offset))
+  requestURL := apiURL + "?" + query.Encode()
+
+  var lastErr error
+  for attempt := 0; attempt <= retryCount; attempt++ {
+    if err := c.scheduler.acquire(ctx); err != nil {
+      return apiPage{}, err
+    }
+
+    req, err := http.NewRequestWithContext(ctx, http.MethodGet, requestURL, nil)
+    if err != nil {
+      c.scheduler.release()
+      return apiPage{}, err
+    }
+    req.Header.Set("Accept", "application/json")
+    req.Header.Set("User-Agent", "Mozilla/5.0")
+
+    resp, requestErr := c.httpClient.Do(req)
+    var body []byte
+    var status int
+    var retryAfter string
+    if requestErr == nil {
+      status = resp.StatusCode
+      retryAfter = resp.Header.Get("Retry-After")
+      body, requestErr = io.ReadAll(io.LimitReader(resp.Body, requestLimit+1))
+      closeErr := resp.Body.Close()
+      if requestErr == nil && closeErr != nil {
+        requestErr = closeErr
+      }
+      if len(body) > requestLimit {
+        requestErr = errors.New("GreatFire response exceeds size limit")
+      }
+    }
+    c.scheduler.release()
+
+    if status == http.StatusTooManyRequests {
+      c.scheduler.rateLimited(retryAfterDuration(retryAfter))
+      if requestErr != nil {
+        lastErr = fmt.Errorf("HTTP 429 at offset %d (read response: %w)", offset, requestErr)
+      } else {
+        lastErr = fmt.Errorf("HTTP 429 at offset %d", offset)
+      }
+      if attempt == retryCount {
+        return apiPage{}, lastErr
+      }
+      continue
+    }
+
+    if requestErr == nil && status != http.StatusOK {
+      requestErr = fmt.Errorf("unexpected HTTP status %d at offset %d", status, offset)
+    }
+    if requestErr == nil {
+      page, decodeErr := decodeAPIPage(body, offset, expectedTotal)
+      if decodeErr != nil {
+        requestErr = decodeErr
+      } else {
+        c.scheduler.success()
+        return page, nil
+      }
+    }
+
+    lastErr = requestErr
+    c.scheduler.failure()
+    if attempt < retryCount {
+      if err := waitContext(ctx, time.Duration(1<<attempt)*time.Second); err != nil {
+        return apiPage{}, err
+      }
+    }
+  }
+  return apiPage{}, fmt.Errorf("fetch GreatFire offset %d after retries: %w", offset, lastErr)
+}
+
+func (c *greatFireClient) fetchAll(ctx context.Context) ([]string, error) {
+  first, err := c.fetchPage(ctx, 0, -1)
+  if err != nil {
+    return nil, err
+  }
+  entries := make([]string, 0, first.Total)
+  for _, item := range first.Items {
+    entries = append(entries, item.Registrable)
+  }
+
+  pageCount := first.Total / pageSize
+  if first.Total%pageSize != 0 {
+    pageCount++
+  }
+  if pageCount <= 1 {
+    return entries, nil
+  }
+
+  type pageResult struct {
+    page apiPage
+    err  error
+  }
+
+  workCtx, cancel := context.WithCancel(ctx)
+  defer cancel()
+
+  workerCount := minInt(maxWorkers, pageCount-1)
+  jobs := make(chan int)
+  results := make(chan pageResult, workerCount)
+  var workers sync.WaitGroup
+
+  for i := 0; i < workerCount; i++ {
+    workers.Add(1)
+    go func() {
+      defer workers.Done()
+      for offset := range jobs {
+        page, fetchErr := c.fetchPage(workCtx, offset, first.Total)
+        select {
+        case results <- pageResult{page: page, err: fetchErr}:
+        case <-workCtx.Done():
+          return
+        }
+      }
+    }()
+  }
+
+  go func() {
+    defer close(jobs)
+    for page := 1; page < pageCount; page++ {
+      select {
+      case jobs <- page * pageSize:
+      case <-workCtx.Done():
+        return
+      }
+    }
+  }()
+  go func() {
+    workers.Wait()
+    close(results)
+  }()
+
+  var fetchErr error
+  for result := range results {
+    if result.err != nil {
+      if fetchErr == nil {
+        fetchErr = result.err
+        cancel()
+      }
+      continue
+    }
+    if fetchErr == nil {
+      for _, item := range result.page.Items {
+        entries = append(entries, item.Registrable)
+      }
+    }
+  }
+  if fetchErr != nil {
+    return nil, fetchErr
+  }
+  if err := ctx.Err(); err != nil {
+    return nil, err
+  }
+  if len(entries) != first.Total {
+    return nil, fmt.Errorf("incomplete GreatFire download: got %d entries, expected %d", len(entries), first.Total)
+  }
+  return entries, nil
+}
+
+// normalizeDomain follows the upstream IDNA Lookup -> Registration conversion.
+func normalizeDomain(value string) (string, bool) {
+  decoded, err := idna.Lookup.ToUnicode(strings.TrimSpace(value))
+  if err != nil {
+    return "", false
+  }
+  domain, err := idna.Registration.ToASCII(strings.TrimSuffix(decoded, "."))
+  if err != nil {
+    return "", false
+  }
+  domain = strings.ToLower(domain)
+  if domain == "" || len(domain) > 253 {
+    return "", false
+  }
+  labels := strings.Split(domain, ".")
+  if len(labels) < 2 {
+    return "", false
+  }
+  for _, label := range labels {
+    if !validLabel(label) {
+      return "", false
+    }
+  }
+  if isNumeric(labels[len(labels)-1]) {
+    return "", false
+  }
+  return domain, true
+}
+
+func validLabel(label string) bool {
+  if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {
+    return false
+  }
+  for i := 0; i < len(label); i++ {
+    ch := label[i]
+    if !((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '-') {
+      return false
+    }
+  }
+  return true
+}
+
+func isNumeric(value string) bool {
+  if value == "" {
+    return false
+  }
+  for i := 0; i < len(value); i++ {
+    if value[i] < '0' || value[i] > '9' {
+      return false
+    }
+  }
+  return true
+}
+
+func deduplicateDomains(domains []string) (kept, removed []string) {
+  set := make(map[string]struct{}, len(domains))
+  for _, domain := range domains {
+    set[domain] = struct{}{}
+  }
+  for domain := range set {
+    if hasParent(domain, set) {
+      removed = append(removed, domain)
+    } else {
+      kept = append(kept, domain)
+    }
+  }
+  sort.Strings(kept)
+  sort.Slice(removed, func(i, j int) bool {
+    return reverseString(removed[i]) < reverseString(removed[j])
+  })
+  return kept, removed
+}
+
+func hasParent(domain string, set map[string]struct{}) bool {
+  for {
+    index := strings.IndexByte(domain, '.')
+    if index < 0 {
+      return false
+    }
+    domain = domain[index+1:]
+    if _, exists := set[domain]; exists {
+      return true
+    }
+  }
+}
+
+func reverseString(value string) string {
+  reversed := []byte(value)
+  for left, right := 0, len(reversed)-1; left < right; left, right = left+1, right-1 {
+    reversed[left], reversed[right] = reversed[right], reversed[left]
+  }
+  return string(reversed)
+}
+
+func appendRuleCounts(header, entries []string) []string {
+  counts := make(map[string]int)
+  total := 0
+  for _, entry := range entries {
+    line := strings.TrimSpace(entry)
+    if line == "" {
+      continue
+    }
+    ruleType := "DOMAIN"
+    if comma := strings.IndexByte(line, ','); comma > 0 {
+      ruleType = strings.ToUpper(strings.TrimSpace(line[:comma]))
+    }
+    counts[ruleType]++
+    total++
+  }
+
+  order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "IP-CIDR", "IP-CIDR6", "IP-ASN"}
+  written := make(map[string]bool)
+  for _, ruleType := range order {
+    if count := counts[ruleType]; count > 0 {
+      header = append(header, fmt.Sprintf("# %s: %d", ruleType, count))
+      written[ruleType] = true
+    }
+  }
+  extraTypes := make([]string, 0)
+  for ruleType, count := range counts {
+    if count > 0 && !written[ruleType] {
+      extraTypes = append(extraTypes, ruleType)
+    }
+  }
+  sort.Strings(extraTypes)
+  for _, ruleType := range extraTypes {
+    header = append(header, fmt.Sprintf("# %s: %d", ruleType, counts[ruleType]))
+  }
+  header = append(header, fmt.Sprintf("# TOTAL: %d", total), "")
+  return append(header, entries...)
+}
+
+func writeLines(path string, lines []string) error {
+  var content strings.Builder
+  for _, line := range lines {
+    content.WriteString(line)
+    content.WriteByte('\n')
+  }
+  temporary := path + ".tmp"
+  if err := os.WriteFile(temporary, []byte(content.String()), 0o644); err != nil {
+    return err
+  }
+  if err := os.Rename(temporary, path); err != nil {
+    _ = os.Remove(temporary)
+    return err
+  }
+  return nil
+}
+
+func processEntries(entries []string, outDir string) error {
+  var domains []string
+
+  for _, entry := range entries {
+    if domain, ok := normalizeDomain(entry); ok {
+      domains = append(domains, domain)
+    }
+  }
+
+  kept, _ := deduplicateDomains(domains)
+  if len(kept) == 0 {
+    return errors.New("GreatFire conversion produced no valid domains; refusing to overwrite output")
+  }
+  if err := os.MkdirAll(outDir, 0o755); err != nil {
+    return err
+  }
+  location := time.FixedZone("UTC+8", 8*60*60)
+  header := []string{
+    "# NAME: GreatFire.txt",
+    "# SOURCE: https://en.greatfire.org/",
+    "# UPDATED: " + time.Now().In(location).Format("2006-01-02 15:04:05"),
+  }
+  output := appendRuleCounts(header, kept)
+  if err := writeLines(filepath.Join(outDir, "greatfire.txt"), output); err != nil {
+    return fmt.Errorf("write GreatFire.txt: %w", err)
+  }
+
+  log.Printf("Fetched entries: %d", len(entries))
+  log.Printf("Domains kept: %d", len(kept))
+  return nil
+}
+
+func selfTest() error {
+  tests := []struct {
+    input string
+    want  string
+  }{
+    {input: " Example.COM. ", want: "example.com"},
+    {input: "例子.com", want: "xn--fsqu00a.com"},
+  }
+  for _, test := range tests {
+    got, ok := normalizeDomain(test.input)
+    if !ok || got != test.want {
+      return fmt.Errorf("domain normalization failed for %q: got %q, valid=%t", test.input, got, ok)
+    }
+  }
+  if _, ok := normalizeDomain("127.0.0.1"); ok {
+    return errors.New("IP address incorrectly accepted as a domain")
+  }
+
+  for _, invalid := range []string{"localhost", "example"} {
+    if _, ok := normalizeDomain(invalid); ok {
+      return fmt.Errorf("single-label domain %q was accepted", invalid)
+    }
+  }
+
+  kept, removed := deduplicateDomains([]string{
+    "www.example.com", "example.com", "api.example.com", "other.net", "example.com",
+  })
+  if strings.Join(kept, ",") != "example.com,other.net" || len(removed) != 2 {
+    return fmt.Errorf("domain deduplication failed: kept=%v removed=%v", kept, removed)
+  }
+
+  tempDir, err := os.MkdirTemp("", "greatfire-self-test-")
+  if err != nil {
+    return err
+  }
+  defer os.RemoveAll(tempDir)
+  if err := processEntries([]string{
+    "", "   ", "example.com", "www.example.com", "bad..domain",
+  }, tempDir); err != nil {
+    return fmt.Errorf("entry processing test failed: %w", err)
+  }
+  domainOutput, err := os.ReadFile(filepath.Join(tempDir, "greatfire.txt"))
+  if err != nil {
+    return err
+  }
+  outputText := string(domainOutput)
+  if !strings.HasPrefix(outputText, "# NAME: GreatFire.txt\n") ||
+    !strings.Contains(outputText, "# SOURCE: https://en.greatfire.org/\n") ||
+    strings.Contains(outputText, "# REPO:") ||
+    !strings.Contains(outputText, "# DOMAIN: 1\n# TOTAL: 1\n\nexample.com\n") {
+    return fmt.Errorf("unexpected domains output: %q", domainOutput)
+  }
+  existingPath := filepath.Join(tempDir, "greatfire.txt")
+  if err := os.WriteFile(existingPath, []byte("existing rules\n"), 0644); err != nil {
+    return err
+  }
+  if err := processEntries([]string{"localhost", "bad..domain"}, tempDir); err == nil {
+    return errors.New("empty GreatFire conversion was accepted")
+  }
+  preserved, err := os.ReadFile(existingPath)
+  if err != nil {
+    return err
+  }
+  if string(preserved) != "existing rules\n" {
+    return errors.New("empty GreatFire conversion overwrote existing output")
+  }
+  if err := os.WriteFile(existingPath, domainOutput, 0644); err != nil {
+    return err
+  }
+
+  entries, err := os.ReadDir(tempDir)
+  if err != nil {
+    return err
+  }
+  if len(entries) != 1 || entries[0].Name() != "greatfire.txt" {
+    return fmt.Errorf("unexpected output files: %v", entries)
+  }
+
+  validPage := []byte(`{"total":1,"items":[{"registrable":"example.com"}]}`)
+  if _, err := decodeAPIPage(validPage, 0, 1); err != nil {
+    return fmt.Errorf("valid API page rejected: %w", err)
+  }
+  if _, err := decodeAPIPage(append(validPage, []byte(` {}`)...), 0, 1); err == nil {
+    return errors.New("trailing JSON was accepted")
+  }
+  if _, err := decodeAPIPage([]byte(`{"total":1000001,"items":[]}`), 0, -1); err == nil {
+    return errors.New("excessive API total was accepted")
+  }
+  if retryAfterDuration("2.5") != 2500*time.Millisecond {
+    return errors.New("Retry-After seconds parsing failed")
+  }
+  if retryAfterDuration("-1") != 0 {
+    return errors.New("negative Retry-After was accepted")
+  }
+
+  log.Print("GreatFire parser self-test passed")
+  return nil
+}
+
+func main() {
+  parallel := flag.Int("parallel", 10, "maximum concurrent page requests (adaptive, maximum 20)")
+  outDir := flag.String("outdir", "../data/greatfire", "directory for the GreatFire domains output file")
+  testOnly := flag.Bool("self-test", false, "run local parser tests without network access")
+  flag.Parse()
+
+  if *parallel < 1 {
+    log.Fatal("-parallel must be at least 1")
+  }
+  if *testOnly {
+    if err := selfTest(); err != nil {
+      log.Fatal(err)
+    }
+    return
+  }
+
+  ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+  defer stop()
+
+  client := newGreatFireClient(*parallel)
+  entries, err := client.fetchAll(ctx)
+  if err != nil {
+    log.Fatal(err)
+  }
+  if err := processEntries(entries, *outDir); err != nil {
+    log.Fatal(err)
+  }
+}

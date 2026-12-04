@@ -1,0 +1,305 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"net/netip"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"sync/atomic"
+	"testing"
+)
+
+func TestDomainCoverageUsesLabelBoundary(t *testing.T) {
+	if !domainCovered("DOMAIN", "api.example.com", "example.com") {
+		t.Fatal("child domain should be covered by parent suffix")
+	}
+	if domainCovered("DOMAIN-SUFFIX", "example.com", "example.com") {
+		t.Fatal("a suffix rule must not cover itself")
+	}
+	if domainCovered("DOMAIN", "notexample.com", "example.com") {
+		t.Fatal("suffix matching must respect DNS label boundaries")
+	}
+}
+
+func TestIPCoverageRequiresSameOptions(t *testing.T) {
+	child := ipInfo{Prefix: netip.MustParsePrefix("10.1.0.0/16"), Options: "no-resolve"}
+	parent := ipInfo{Prefix: netip.MustParsePrefix("10.0.0.0/8"), Options: "no-resolve"}
+	if !ipCovered(child, parent) {
+		t.Fatal("parent network should cover child network")
+	}
+	parent.Options = ""
+	if ipCovered(child, parent) {
+		t.Fatal("different rule options must not be considered equivalent")
+	}
+}
+
+func TestCanonicalRuleKey(t *testing.T) {
+	if canonical("DOMAIN-SUFFIX,Example.COM.") != canonical("DOMAIN-SUFFIX,example.com") {
+		t.Fatal("domain keys should be normalized")
+	}
+	if canonical("IP-CIDR,10.1.2.3/24,no-resolve") != canonical("IP-CIDR,10.1.2.0/24,no-resolve") {
+		t.Fatal("IP network keys should use normalized network addresses")
+	}
+}
+
+func TestRuleSortOrder(t *testing.T) {
+	rules := []string{
+		"DOMAIN-SUFFIX,item10.example",
+		"DOMAIN-SUFFIX,item2.example",
+		"DOMAIN,1.example",
+		"DOMAIN,a.example",
+	}
+	sortRuleList(rules)
+	want := []string{
+		"DOMAIN,1.example",
+		"DOMAIN,a.example",
+		"DOMAIN-SUFFIX,item2.example",
+		"DOMAIN-SUFFIX,item10.example",
+	}
+	if !reflect.DeepEqual(rules, want) {
+		t.Fatalf("unexpected order: %#v", rules)
+	}
+}
+
+func TestParseSectionsPreservesInvalidLines(t *testing.T) {
+	sections := parseSections([]string{"# group", "DOMAIN-SUFFIX,example.com", "not a rule", "# DOMAIN,commented.example"}, "custom_proxy")
+	if len(sections) != 1 || len(sections[0].Rules) != 2 || len(sections[0].Comments) != 1 {
+		t.Fatalf("unexpected section parsing: %#v", sections)
+	}
+	if validRule(sections[0].Rules[1]) {
+		t.Fatal("invalid custom line should remain invalid and be preserved")
+	}
+}
+
+func TestGoRuleParserIntegration(t *testing.T) {
+	got, err := ParseRuleList("example.com\n", "loon")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"DOMAIN,example.com"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %#v, want %#v", got, want)
+	}
+}
+
+func TestGFWListParserKeepsBlacklistAndWhitelistSeparate(t *testing.T) {
+	blackDomains, whiteDomains, blackIPs, whiteIPs := ParseGFWList("||example.com^\n@@||allowed.example^\n||192.0.2.1^\n@@||198.51.100.1^\n")
+	if !reflect.DeepEqual(blackDomains, []string{"example.com"}) {
+		t.Fatalf("unexpected domain blacklist: %#v", blackDomains)
+	}
+	if !reflect.DeepEqual(whiteDomains, []string{"allowed.example"}) {
+		t.Fatalf("unexpected domain whitelist: %#v", whiteDomains)
+	}
+	if !reflect.DeepEqual(blackIPs, []string{"192.0.2.1"}) {
+		t.Fatalf("unexpected IP blacklist: %#v", blackIPs)
+	}
+	if !reflect.DeepEqual(whiteIPs, []string{"198.51.100.1"}) {
+		t.Fatalf("unexpected IP whitelist: %#v", whiteIPs)
+	}
+}
+
+func TestGreatFireDomainNormalization(t *testing.T) {
+	if got := normalizeGreatFireDomain(" Example.COM. "); got != "example.com" {
+		t.Fatalf("unexpected normalized domain: %q", got)
+	}
+	if got := normalizeGreatFireDomain("192.0.2.1"); got != "" {
+		t.Fatalf("IP address should be rejected: %q", got)
+	}
+	if got := normalizeGreatFireDomain("example.123"); got != "" {
+		t.Fatalf("numeric top-level label should be rejected: %q", got)
+	}
+}
+
+func TestUpstreamCountUsesReducedRules(t *testing.T) {
+	d := &dataSet{
+		Upstream: []string{
+			"DOMAIN-SUFFIX,example.com",
+			"DOMAIN,api.example.com",
+			"DOMAIN,other.example.net",
+		},
+		Events: []event{},
+	}
+	deduplicate(d)
+	if d.UpstreamCount != 2 {
+		t.Fatalf("expected reduced upstream count 2, got %d", d.UpstreamCount)
+	}
+}
+
+func TestAlphabeticDomainGroupSortsByInitialLetterFirst(t *testing.T) {
+	rules := []string{
+		"DOMAIN-SUFFIX,z.example",
+		"DOMAIN-SUFFIX,a.verylong.example",
+	}
+	sortRuleList(rules)
+	want := []string{
+		"DOMAIN-SUFFIX,a.verylong.example",
+		"DOMAIN-SUFFIX,z.example",
+	}
+	if !reflect.DeepEqual(rules, want) {
+		t.Fatalf("unexpected alphabetic domain order: %#v", rules)
+	}
+}
+
+func TestIPRuleSortUsesOriginalValueAsTieBreaker(t *testing.T) {
+	rules := []string{
+		"IP-CIDR,10.0.0.2/24",
+		"IP-CIDR,10.0.0.1/24",
+	}
+	sortRuleList(rules)
+	want := []string{
+		"IP-CIDR,10.0.0.1/24",
+		"IP-CIDR,10.0.0.2/24",
+	}
+	if !reflect.DeepEqual(rules, want) {
+		t.Fatalf("unexpected IP rule order: %#v", rules)
+	}
+}
+
+func TestLoadConfigUsesGoGFWListParser(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte("||example.com^"))
+	}))
+	defer server.Close()
+
+	root := t.TempDir()
+	configDir := filepath.Join(root, "Rules", "script")
+	if err := os.MkdirAll(configDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	config := fmt.Sprintf(`{"input":[{"type":"gfwlist","enabled":true,"args":{"uri":%q,"parser":"gfwlist_parser"}}],"output":[{"type":"proxy","enabled":true,"args":{"path":"Rules/Proxy.txt","sources":["gfwlist"]}}]}`, server.URL)
+	if err := os.WriteFile(filepath.Join(configDir, "config.json"), []byte(config), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	_, loaded, outputs, err := loadConfig(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(outputs) != 1 || loaded["gfwlist"].Content != "||example.com^" {
+		t.Fatalf("GFWList was not loaded through the Go parser path: outputs=%#v loaded=%#v", outputs, loaded)
+	}
+}
+
+// Tests guard Python-compatible ordering and GFWList loading.
+
+func TestUpstreamSortBreaksEqualKeysDeterministically(t *testing.T) {
+	rules := []string{
+		"DOMAIN-SUFFIX,1ys.cc",
+		"DOMAIN-SUFFIX,1td.eu",
+	}
+	sortUpstreamRuleList(rules)
+	want := []string{
+		"DOMAIN-SUFFIX,1td.eu",
+		"DOMAIN-SUFFIX,1ys.cc",
+	}
+	if !reflect.DeepEqual(rules, want) {
+		t.Fatalf("unexpected deterministic upstream order: %#v", rules)
+	}
+}
+
+func TestIPASNSortUsesPythonSuffixOrdering(t *testing.T) {
+	rules := []string{"IP-ASN,AS1 z", "IP-ASN,AS1 aa"}
+	sortRuleList(rules)
+	want := []string{"IP-ASN,AS1 aa", "IP-ASN,AS1 z"}
+	if !reflect.DeepEqual(rules, want) {
+		t.Fatalf("unexpected ASN order: %#v", rules)
+	}
+}
+
+func TestIPSortPlacesValidNetworksBeforeInvalidValues(t *testing.T) {
+	rules := []string{"IP-CIDR,1", "IP-CIDR,10.0.0.0/8"}
+	sortRuleList(rules)
+	want := []string{"IP-CIDR,10.0.0.0/8", "IP-CIDR,1"}
+	if !reflect.DeepEqual(rules, want) {
+		t.Fatalf("unexpected IP order: %#v", rules)
+	}
+}
+
+func TestOtherRuleSortUsesDigitPrefixGroup(t *testing.T) {
+	rules := []string{"CUSTOM,-a", "CUSTOM,1a"}
+	sortRuleList(rules)
+	want := []string{"CUSTOM,1a", "CUSTOM,-a"}
+	if !reflect.DeepEqual(rules, want) {
+		t.Fatalf("unexpected generic rule order: %#v", rules)
+	}
+}
+
+
+func TestGoRuleParserCoversConfiguredProductionFormats(t *testing.T) {
+	loon, err := ParseRuleList("example.com\n.sub.example.net\nEXAMPLE.COM.\n", "loon")
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantLoon := []string{"DOMAIN,example.com", "DOMAIN-SUFFIX,sub.example.net"}
+	if !reflect.DeepEqual(loon, wantLoon) {
+		t.Fatalf("unexpected Loon rules: got %#v, want %#v", loon, wantLoon)
+	}
+
+	standard, err := ParseRuleList("192.0.2.0/24\n2001:db8::/32\n", "standard")
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantStandard := []string{"IP-CIDR,192.0.2.0/24", "IP-CIDR6,2001:db8::/32"}
+	if !reflect.DeepEqual(standard, wantStandard) {
+		t.Fatalf("unexpected standard CIDR rules: got %#v, want %#v", standard, wantStandard)
+	}
+}
+
+func greatFireTestPayload(total, start, end int) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "{\"total\":%d,\"items\":[", total)
+	for i := start; i < end; i++ {
+		if i > start {
+			b.WriteByte(',')
+		}
+		fmt.Fprintf(&b, "{\"registrable\":\"gf%03d.example\"}", i)
+	}
+	b.WriteString("]}")
+	return b.String()
+}
+
+func TestFetchGreatFirePageRetries429(t *testing.T) {
+	var requests int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		if atomic.AddInt32(&requests, 1) == 1 {
+			w.Header().Set("Retry-After", "0")
+			w.WriteHeader(http.StatusTooManyRequests)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(greatFireTestPayload(1, 0, 1)))
+	}))
+	defer server.Close()
+
+	total, domains, err := fetchGreatFirePage(server.URL, 0, server.Client())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if total != 1 || !reflect.DeepEqual(domains, []string{"gf000.example"}) {
+		t.Fatalf("unexpected GreatFire result: total=%d domains=%#v", total, domains)
+	}
+	if got := atomic.LoadInt32(&requests); got != 2 {
+		t.Fatalf("expected one retry after 429, got %d requests", got)
+	}
+}
+
+func TestParseGreatFireRejectsChangingPaginationTotal(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.URL.Query().Get("offset") == "0" {
+			_, _ = w.Write([]byte(greatFireTestPayload(201, 0, 200)))
+			return
+		}
+		_, _ = w.Write([]byte(greatFireTestPayload(202, 200, 202)))
+	}))
+	defer server.Close()
+
+	_, err := ParseGreatFire(server.URL)
+	if err == nil || !strings.Contains(err.Error(), "total changed") {
+		t.Fatalf("expected pagination total-change error, got %v", err)
+	}
+}
