@@ -1,6 +1,6 @@
 ## 规则冲突报告
-更新：2026-12-02 17:48:56（北京时间）
-总计：339 项
+更新：2026-12-05 01:53:36（北京时间）
+总计：371 项
 
 ### Proxy · 256 项
 
@@ -270,7 +270,7 @@
 - `tools.google.com` → `DOMAIN-SUFFIX,google.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `update.googleapis.com` → `DOMAIN-SUFFIX,googleapis.com`（GFWList 白名单）；白名单条目位于保留的上游父规则之下，无法完全排除
 
-### Direct · 83 项
+### Direct · 115 项
 
 #### 自定义规则被覆盖 · 13
 - `DOMAIN-SUFFIX,apple.cn` → `DOMAIN-SUFFIX,cn`（# Apple）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
@@ -297,18 +297,38 @@
 - `DOMAIN-SUFFIX,qtlcdn.com` → `DOMAIN-SUFFIX,qtlcdn.com`（# Others）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
 - `DOMAIN-SUFFIX,snssdk.com` → `DOMAIN-SUFFIX,snssdk.com`（# Others）；该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则
 
-#### 上游内部覆盖 · 62
+#### 上游内部覆盖 · 94
+- `DOMAIN,auth.wosms.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,api.alibabacloud.com` → `DOMAIN-SUFFIX,alibabacloud.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,account-cn.alibabacloud.com` → `DOMAIN-SUFFIX,alibabacloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,csgo.wmsj.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,cn.alibabacloud.com` → `DOMAIN-SUFFIX,alibabacloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,config.cmpassport.com` → `DOMAIN-SUFFIX,cmpassport.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,dota2.wmsj.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,enrichgw.10010.com` → `DOMAIN-SUFFIX,10010.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,hmrz.wo.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,id.mail.wo.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,kc.kexinshe.com` → `DOMAIN-SUFFIX,kexinshe.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,log.cmpassport.com` → `DOMAIN-SUFFIX,cmpassport.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,log1.cmpassport.com` → `DOMAIN-SUFFIX,cmpassport.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,mdn.open.wo.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,nishub1.10010.com` → `DOMAIN-SUFFIX,10010.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,opencloud.wostore.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,status.alibabacloud.com` → `DOMAIN-SUFFIX,alibabacloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,steamstatic.com.8686c.com` → `DOMAIN-SUFFIX,8686c.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,steampowered.com.8686c.com` → `DOMAIN-SUFFIX,8686c.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,weixin.com` → `DOMAIN-SUFFIX,weixin.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,www.libvideo.com` → `DOMAIN-SUFFIX,libvideo.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN,ye.dun.163yun.com` → `DOMAIN-SUFFIX,163yun.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,auth.wo.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,af-south-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,ap-southeast-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,ap-southeast-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,ap-southeast-3.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,bigfun.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,bigfunapp.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,bilivideo.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,click.qianqian.com` → `DOMAIN-SUFFIX,qianqian.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,cn-beijing.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,cn-chengdu.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,cn-hangzhou.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
@@ -328,9 +348,13 @@
 - `DOMAIN-SUFFIX,cn-south-4.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,cn-northeast-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,cn-southwest-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,doh.360.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,douyucdn.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,dig.bdurl.net` → `DOMAIN-SUFFIX,bdurl.net`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,dns.alidns.com` → `DOMAIN-SUFFIX,alidns.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,ex.puata.info` → `DOMAIN-SUFFIX,puata.info`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,eu-west-0.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,feelgood.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,hz.tbusergw.taobao.net` → `DOMAIN-SUFFIX,taobao.net`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,hotfix-api.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,hz.pre.tbusergw.taobao.net` → `DOMAIN-SUFFIX,taobao.net`（上游）；被上游域名后缀规则覆盖，已移除
@@ -339,6 +363,7 @@
 - `DOMAIN-SUFFIX,la-north-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,la-south-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,na-mexico-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,open.e.189.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,oss-enet.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,oss-cn-heyuan.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,oss-cn-beijing.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
@@ -355,7 +380,14 @@
 - `DOMAIN-SUFFIX,qq.xn--fiqs8s` → `DOMAIN-SUFFIX,xn--fiqs8s`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,registry.aliyuncs.com` → `DOMAIN-SUFFIX,aliyuncs.com`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,ru-northwest-2.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,sina.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,sinaapp.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,sinaimg.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,sina.com.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,sa-brazil-1.myhuaweicloud.com` → `DOMAIN-SUFFIX,myhuaweicloud.com`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,tbcdn.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,weibo.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
+- `DOMAIN-SUFFIX,weibocdn.cn` → `DOMAIN-SUFFIX,cn`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,xn--r70as2s.xn--fiqs8s` → `DOMAIN-SUFFIX,xn--fiqs8s`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s` → `DOMAIN-SUFFIX,xn--fiqs8s`（上游）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s` → `DOMAIN-SUFFIX,xn--fiqs8s`（上游）；被上游域名后缀规则覆盖，已移除
