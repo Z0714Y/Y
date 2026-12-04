@@ -21,7 +21,7 @@
 #  mergeable 状态尚未计算完成或存在冲突的 PR 会被跳过，下一次运行可再次检查。
 #  合并命令成功后还会检查 mergedAt；只有确认实际合并才删除源分支。
 #  删除分支失败只记录提示，不会将已成功的 PR 合并判定为失败。
-#  VERSION_SYNC_TOKEN 需要具备跨仓库读取、创建/合并 PR 及删除分支所需的权限。
+#  TOKEN 需要具备跨仓库读取、创建/合并 PR 及删除分支所需的权限。
 
 name: version-sync.yml
 
@@ -41,7 +41,7 @@ concurrency:
   queue: max
   cancel-in-progress: false
 
-# 工作流本身只需读取主控仓库；跨仓库操作使用 VERSION_SYNC_TOKEN。
+# 工作流本身只需读取主控仓库；跨仓库操作使用 TOKEN。
 permissions:
   contents: read
 
@@ -58,13 +58,13 @@ jobs:
       - uses: renovatebot/github-action@v48.0.1
         with:
           configurationFile: Version/config.js
-          token: ${{ secrets.VERSION_SYNC_TOKEN }}
+          token: ${{ secrets.TOKEN }}
 
       # 仅在手动勾选 force_merge 或 FORCE_MERGE 变量为 true 时执行补充合并扫描。
       - name: Merge open Renovate PRs
         if: ${{ inputs.force_merge == true || vars.FORCE_MERGE == 'true' }}
         env:
-          GH_TOKEN: ${{ secrets.VERSION_SYNC_TOKEN }}
+          GH_TOKEN: ${{ secrets.TOKEN }}
         shell: bash
         run: |
           set -uo pipefail
