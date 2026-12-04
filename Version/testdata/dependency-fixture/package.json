@@ -1,0 +1,9 @@
+{
+  "name": "renovate-version-sync-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Temporary fixture for testing version-sync.yml",
+  "dependencies": {
+    "lodash": "4.17.20"
+  }
+}
