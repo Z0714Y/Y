@@ -1,0 +1,9 @@
+module example.com/renovate-version-sync-fixture/service
+
+go 1.20
+
+require (
+  github.com/google/uuid v1.3.0
+  golang.org/x/text v0.3.7
+  golang.org/x/net v0.7.0
+)
