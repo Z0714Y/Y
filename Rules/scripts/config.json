@@ -18,6 +18,14 @@
     },
     {
       "group": "Direct",
+      "type": "acl4ssr_china_domain",
+      "enabled": true,
+      "args": {
+        "uri": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list"
+      }
+    },
+    {
+      "group": "Direct",
       "type": "custom_direct",
       "enabled": true,
       "args": {
@@ -79,6 +87,7 @@
         "sources": [
           "v2fly",
           "blackmatrix7",
+          "acl4ssr_china_domain",
           "custom_direct"
         ]
       }
