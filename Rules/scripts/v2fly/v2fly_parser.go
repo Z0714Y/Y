@@ -9,9 +9,9 @@
 //  domain:example.com -> DOMAIN-SUFFIX,example.com
 //  full:example.com -> DOMAIN,example.com
 //  keyword:google -> DOMAIN-KEYWORD,google
-//  regexp:example\.com -> URL-REGEX,^https?://[^/?#]*example\.com[^/?#]*(?::[0-9]+)?(?:[/?#]|$)
+//  regexp 类型无法安全映射到当前支持的五种规则类型，因此跳过。
 // 5. 输出格式
-//  输出统一使用通用规则类型；regexp 会包装为限定 HTTP/HTTPS 主机部分的 URL 正则，不是原样复制。
+//  输出统一使用 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD 等通用规则类型。
 
 package v2fly
 
@@ -355,6 +355,7 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
 
   rules := make([]string, 0, len(polished))
   seen := make(map[string]bool, len(polished))
+  skippedRegexp := 0
   for _, entry := range polished {
     value := strings.TrimSpace(entry.value)
     kind := ""
@@ -378,13 +379,8 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
       }
       kind = "DOMAIN-KEYWORD"
     case "regexp":
-      if _, err := regexp.Compile(value); err != nil {
-        return nil, fmt.Errorf("invalid V2Fly regular expression %q: %w", value, err)
-      }
-      kind, value = "URL-REGEX", v2flyDomainRegexToURLRegex(value)
-      if _, err := regexp.Compile(value); err != nil {
-        return nil, fmt.Errorf("converted V2Fly URL regular expression %q is invalid: %w", value, err)
-      }
+      skippedRegexp++
+      continue
     default:
       return nil, fmt.Errorf("unsupported V2Fly rule kind: %s", entry.kind)
     }
@@ -393,6 +389,9 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
       seen[rule] = true
       rules = append(rules, rule)
     }
+  }
+  if skippedRegexp > 0 {
+    fmt.Printf("[V2Fly] %s skipped %d regexp entries because they cannot be safely mapped to the supported rule types.\\n", listName, skippedRegexp)
   }
   if len(rules) == 0 {
     return nil, fmt.Errorf("V2Fly list %s contains no usable rules", listName)
