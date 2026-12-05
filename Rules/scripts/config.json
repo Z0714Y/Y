@@ -87,7 +87,7 @@
         "sources": [
           "v2fly",
           "blackmatrix7",
-          "acl4ssr_china_domain",
+          "acl4ssr",
           "custom_direct"
         ]
       }
