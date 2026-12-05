@@ -739,7 +739,7 @@ func parseDomainListRule(line string, lineNumber int, client string) (string, er
   if !ok {
     return "", fmt.Errorf("invalid %s domain at line %d: %s", client, lineNumber, line)
   }
-  return "DOMAIN," + domain, nil
+  return "DOMAIN-SUFFIX," + domain, nil
 }
 
 // 将纯 IP/CIDR 列表中的一行转换为统一 IP 规则。
@@ -785,7 +785,7 @@ func parseLoonRule(line string, lineNumber int) (string, error) {
     if !ok {
       return "", fmt.Errorf("invalid Loon domain at line %d: %s", lineNumber, line)
     }
-    return "DOMAIN," + domain, nil
+    return "DOMAIN-SUFFIX," + domain, nil
   }
   parts, err := splitRuleFields(line, lineNumber)
   if err != nil {
