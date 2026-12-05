@@ -224,7 +224,6 @@ type dataSet struct {
   Events         []event
   WhiteRemoved   []pair
   WhiteConflicts []pair
-  UpstreamCount  int
   Active         []string
   SourceReports  []sourceReport
   UpstreamLabel  string
@@ -1081,7 +1080,6 @@ func logRemoved(rule, source, reason, cover, coverSource string) {
 // 统一处理自定义规则与上游规则的重复、覆盖、白名单过滤和冲突记录。
 func deduplicate(d *dataSet) {
   d.Upstream = reduceUpstream(d.Upstream, &d.Events)
-  d.UpstreamCount = len(d.Upstream)
   upKeys := map[string]string{}
   suffixes := []string{}
   upNets := []ipInfo{}
@@ -1480,7 +1478,7 @@ func writeOutput(d *dataSet) error {
         }
       }
       if !isHeader {
-        formatted = append(formatted, fmt.Sprintf("%s  %d条", line, d.UpstreamCount))
+        formatted = append(formatted, fmt.Sprintf("%s  %d条", line, stats.UpstreamCount))
       } else {
         formatted = append(formatted, line)
       }
