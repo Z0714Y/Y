@@ -154,31 +154,12 @@ func parseGFWListSource(source sourceData, root string) (parsedSource, error) {
   if err != nil {
     return parsedSource{}, err
   }
-  domainBlack, domainWhite, ipBlack, ipWhite := gfwlist.ParseGFWList(content)
-  domains := map[string]bool{}
-  for _, original := range domainBlack {
-    fixed := stripWildcard(original)
-    if fixed == "" {
-      if strings.Contains(original, "*") {
-        fmt.Printf("[WILDCARD] GFWList %s -> (dropped)\n", original)
-      }
-      continue
-    }
-    normalized, ok := custom.NormalizeDomain(fixed)
-    if !ok {
-      fmt.Printf("[INVALID] GFWList domain dropped: %s\n", original)
-      continue
-    }
-    domains["DOMAIN-SUFFIX,"+strings.ToLower(normalized)] = true
-  }
-  for _, rule := range gfwlist.FormatGFWIPCIDRRules(ipBlack) {
-    domains[rule] = true
-  }
-  result := parsedSource{Rules: make([]string, 0, len(domains)), WhitelistDomains: domainWhite, WhitelistIPs: ipWhite}
-  for rule := range domains {
-    result.Rules = append(result.Rules, rule)
-  }
-  return result, nil
+  result := gfwlist.ParseGFWListRules(content)
+  return parsedSource{
+    Rules: result.Rules,
+    WhitelistDomains: result.WhitelistDomains,
+    WhitelistIPs: result.WhitelistIPs,
+  }, nil
 }
 
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
@@ -874,29 +855,6 @@ func parseSections(lines []string, source string) []section {
     out[i].Source = source
   }
   return out
-}
-// 从通配域名中提取可用于后缀判断的固定域名部分。
-func stripWildcard(d string) string {
-  if !strings.Contains(d, "*") {
-    return d
-  }
-  parts := strings.Split(strings.TrimSpace(d), ".")
-  last := -1
-  for i, part := range parts {
-    if strings.Contains(part, "*") {
-      last = i
-    }
-  }
-  suffix := parts[last+1:]
-  if len(suffix) < 2 {
-    return ""
-  }
-  for _, part := range suffix {
-    if part == "" {
-      return ""
-    }
-  }
-  return strings.Join(suffix, ".")
 }
 // 将白名单域名和 IP 转换为便于匹配的集合及网段列表。
 func makeWhitelist(ds, ips []string) (map[string]bool, []netip.Prefix) {
