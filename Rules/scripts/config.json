@@ -28,7 +28,7 @@
       }
     },
     {
-      "name": "telegram_cidr",
+      "name": "telegram",
       "parser": "custom_parser.go",
       "output": "proxy",
       "enabled": true,
