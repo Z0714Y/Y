@@ -44,6 +44,8 @@ import (
 
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "URL-REGEX", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
+// 专用域名解析器允许输出的通用规则类型。
+var dedicatedRuleTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
 // 最终规则文件中各规则类型的固定排序优先级。
 var typeOrder = map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "URL-REGEX": 4, "USER-AGENT": 5, "IP-CIDR": 6, "IP-CIDR6": 7, "IP-ASN": 8, "GEOIP": 9}
 // 匹配规则值开头的连续数字，用于数字分组排序。
@@ -504,6 +506,17 @@ func splitRule(r string) (string, string, bool) {
 func validRule(r string) bool {
   kind, value, ok := splitRule(r)
   return ok && value != "" && knownTypes[kind]
+}
+// 按解析器限制规则类型，Custom 保留完整通用规则能力。
+func validSourceRule(parser, rule string) bool {
+  if !validRule(rule) {
+    return false
+  }
+  if parser == "custom_parser.go" {
+    return true
+  }
+  kind, _, _ := splitRule(rule)
+  return dedicatedRuleTypes[kind]
 }
 // 提取并标准化 DOMAIN 或 DOMAIN-SUFFIX 规则中的域名。
 func domainOf(r string) string {
@@ -1312,13 +1325,44 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       continue
     }
     result, err := parseSource(source, root)
+    if err == nil && source.Config.Parser != "custom_parser.go" {
+      filtered := make([]string, 0, len(result.Rules))
+      skipped := map[string]int{}
+      for _, rule := range result.Rules {
+        if !validRule(rule) {
+          filtered = append(filtered, rule)
+          continue
+        }
+        if !validSourceRule(source.Config.Parser, rule) {
+          kind, _, _ := splitRule(rule)
+          skipped[kind]++
+          continue
+        }
+        filtered = append(filtered, rule)
+      }
+      result.Rules = filtered
+      if len(skipped) > 0 {
+        kinds := make([]string, 0, len(skipped))
+        for kind := range skipped {
+          kinds = append(kinds, kind)
+        }
+        sort.Strings(kinds)
+        details := make([]string, 0, len(kinds))
+        total := 0
+        for _, kind := range kinds {
+          details = append(details, fmt.Sprintf("%s: %d", kind, skipped[kind]))
+          total += skipped[kind]
+        }
+        fmt.Printf("::warning title=跳过不支持的规则类型::%s 跳过 %d 条不支持的规则：%s\\n", sourceType, total, strings.Join(details, ", "))
+      }
+    }
     if err == nil && len(result.Rules) == 0 {
-      err = fmt.Errorf("parser returned no rules")
+      err = fmt.Errorf("parser returned no supported rules")
     }
     if err == nil {
       for index, rule := range result.Rules {
-        if !validRule(rule) {
-          err = fmt.Errorf("parser returned invalid rule at index %d: %q", index, rule)
+        if !validSourceRule(source.Config.Parser, rule) {
+          err = fmt.Errorf("parser returned invalid or unsupported rule at index %d: %q", index, rule)
           break
         }
       }
