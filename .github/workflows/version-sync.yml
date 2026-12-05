@@ -7,7 +7,8 @@
 # 3. 处理流程
 #  运行 Renovate，按统一配置检查依赖并创建更新 PR。
 #  Renovate 自身负责常规自动合并；启用额外合并扫描时，再检查所有仓库中符合条件的开放 Renovate PR。
-#  额外扫描仅处理非草稿、分支名以 renovate/ 开头且 GitHub 已确认可以合并的 PR。
+#  额外扫描仅处理非草稿、正文包含 Renovate 标识且没有 major-update 标签的 PR。
+#  每个仓库最多扫描 30 轮，每轮只合并一个 PR；GitHub 的 UNKNOWN 状态最多等待约 2 分钟。
 #  使用 Squash 合并；确认 PR 已实际合并后，再单独删除源分支。
 # 4. 并发控制
 #  使用 repository-main-writes 并发组，与其他主分支写入工作流共用排队机制。
@@ -18,7 +19,7 @@
 #
 # 注意事项：
 #  Renovate 的自动合并由 Version/config.js 控制；额外合并扫描不会绕过 GitHub 的合并权限、分支保护或必需检查。
-#  mergeable 状态尚未计算完成或存在冲突的 PR 会被跳过，下一次运行可再次检查。
+#  mergeable 状态仍为 UNKNOWN 的 PR 会等待计算；冲突或合并失败的 PR 会在本次运行中跳过。
 #  合并命令成功后还会检查 mergedAt；只有确认实际合并才删除源分支。
 #  删除分支失败只记录提示，不会将已成功的 PR 合并判定为失败。
 #  TOKEN 需要具备跨仓库读取、创建/合并 PR 及删除分支所需的权限。
@@ -31,30 +32,26 @@ on:
   workflow_dispatch:
     inputs:
       force_merge:
-        description: '启用额外合并扫描'
+        description: '启用额外合并扫描（循环合并 patch/minor，跳过 major）'
         type: boolean
         default: false
 
-# 与其他主分支写入工作流共用并发组，排队执行且不取消运行中的任务。
 concurrency:
   group: repository-main-writes
   queue: max
   cancel-in-progress: false
 
-# 工作流本身只需读取主控仓库；跨仓库操作使用 TOKEN。
 permissions:
   contents: read
 
 jobs:
   renovate:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
 
     steps:
-      # 获取主控仓库中的 Renovate 配置文件。
       - uses: actions/checkout@v7.0.1
 
-      # 扫描 Z0714Y 名下符合配置条件的仓库，并创建或自动合并依赖更新 PR。
       - uses: renovatebot/github-action@v48.0.1
         with:
           configurationFile: Version/config.js
@@ -62,59 +59,100 @@ jobs:
         env:
           LOG_LEVEL: debug
 
-      # 仅在手动勾选 force_merge 或 FORCE_MERGE 变量为 true 时执行补充合并扫描。
-      - name: Merge open Renovate PRs
+      - name: Merge Renovate PRs in a loop (patch/minor only)
         if: ${{ inputs.force_merge == true || vars.FORCE_MERGE == 'true' }}
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
         shell: bash
         run: |
           set -uo pipefail
-
-          # 等待 GitHub 异步计算新建 PR 的 mergeable 状态。
           sleep 60
           fail=0
+          MAX_ROUNDS=30
 
-          # 获取账号名下所有非 Fork、非归档仓库。
           repos=$(gh repo list Z0714Y --source --no-archived --limit 1000 \
             --json nameWithOwner --jq '.[].nameWithOwner') \
             || { echo "::error::cannot list repos"; exit 1; }
-
           [ -n "$repos" ] || { echo "::error::no repos found"; exit 1; }
 
+          # 列出可处理的 Renovate PR：开放、非草稿、分支名以 renovate/ 开头、正文含 renovate，
+          # 且没有 major-update 标签（major 更新由 Renovate 自己逐个处理）。
+          # 输出格式：编号 分支名 mergeable状态。
+          list_prs() {
+            gh pr list --repo "$1" --state open --limit 100 \
+              --json number,headRefName,isDraft,mergeable,body,labels \
+              --jq '.[] | select((.headRefName | startswith("renovate/")) and (.isDraft == false) and ((.body // "") | test("renovate";"i")) and ([.labels[].name] | index("major-update") | not)) | "\(.number) \(.headRefName) \(.mergeable)"'
+          }
+
           for repo in $repos; do
-            # 只筛选开放、非草稿、无合并冲突且来自 Renovate 分支的 PR。
-            prs=$(gh pr list --repo "$repo" --state open --limit 100 \
-              --json number,headRefName,isDraft,mergeable \
-              --jq '.[] | select((.headRefName | startswith("renovate/")) and (.isDraft == false) and (.mergeable == "MERGEABLE")) | "\(.number) \(.headRefName)"') \
-              || { echo "::error::cannot list PRs in $repo"; fail=1; continue; }
+            skipped=" " # 合并失败或仍未结束的 PR 编号，本仓库后续轮次不再处理。
+            echo "::group::扫描仓库 $repo"
 
-            while read -r num branch; do
-              [ -n "${num:-}" ] || continue
+            for ((round = 1; round <= MAX_ROUNDS; round++)); do
+              pick=""
+              rows=""
 
-              # 统一使用 Squash 合并，保持各仓库提交历史一致。
+              # 等待 GitHub 算出 mergeable 状态，最多约 2 分钟。
+              for try in 1 2 3 4 5 6; do
+                all=$(list_prs "$repo") || {
+                  echo "::error::cannot list PRs in $repo"
+                  fail=1
+                  break 2
+                }
+
+                rows=$(awk -v s="$skipped" 'NF == 3 && index(s, " " $1 " ") == 0' <<< "$all")
+                [ -n "$rows" ] || break
+
+                pick=$(awk '$3 == "MERGEABLE" { print; exit }' <<< "$rows")
+                [ -n "$pick" ] && break
+
+                # 只有仍在计算中的 UNKNOWN 才继续等待；其他状态不反复等待。
+                if grep -q ' UNKNOWN$' <<< "$rows"; then
+                  echo "等待 $repo 的 UNKNOWN PR 状态（第 $try/6 次，轮次 $round/$MAX_ROUNDS）"
+                  [ "$try" -lt 6 ] && sleep 20
+                else
+                  break
+                fi
+              done
+
+              # 没有可合并 PR 时，输出剩余 PR 的状态并结束本仓库扫描。
+              if [ -z "$pick" ]; then
+                if [ -n "$rows" ]; then
+                  echo "仓库 $repo 没有可合并的 patch/minor PR，剩余状态："
+                  while read -r num branch status; do
+                    [ -n "${num:-}" ] || continue
+                    echo "跳过 $repo#$num ($status)"
+                  done <<< "$rows"
+                else
+                  echo "仓库 $repo 没有符合条件的开放 Renovate PR"
+                fi
+                break
+              fi
+
+              read -r num branch status <<< "$pick"
+              echo "准备合并 $repo#$num ($branch)，轮次 $round/$MAX_ROUNDS"
+
               if gh pr merge "$num" --repo "$repo" --squash </dev/null; then
-                # 再次查询 PR，确认已经实际合并，而不是仍在等待合并。
                 merged=$(gh pr view "$num" --repo "$repo" \
                   --json mergedAt --jq '.mergedAt != null') || merged=false
 
                 if [ "$merged" = true ]; then
                   echo "merged $repo#$num"
-
-                  # 合并确认后单独删除源分支；删除失败不影响合并结果。
                   gh api -X DELETE "repos/$repo/git/refs/heads/$branch" \
                     </dev/null >/dev/null 2>&1 \
                     || echo "note: could not delete branch $branch in $repo"
                 else
-                  # 例如进入合并队列或仍在等待必需检查时，不提前删除分支。
                   echo "note: merge pending $repo#$num"
+                  skipped="$skipped$num "
                 fi
               else
                 echo "::warning::failed $repo#$num"
+                skipped="$skipped$num "
                 fail=1
               fi
-            done <<< "$prs"
+            done
+
+            echo "::endgroup::"
           done
 
-          # 任一仓库查询或 PR 合并失败时，让整个工作流以失败状态结束。
           exit "$fail"
