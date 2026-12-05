@@ -767,11 +767,90 @@ func ParseRuleList(content string, formats ...string) ([]string, error) {
   return rules, nil
 }
 
-// ParseRuleListAuto 根据规则内容自动判断格式并解析整个规则列表。
+// ParseRuleListAuto 自动识别并逐行解析混合格式规则列表。
 func ParseRuleListAuto(content string) ([]string, error) {
-  format, err := detectRuleFormat(content)
-  if err != nil { return nil, err }
-  return ParseRuleList(content, format)
+  content = strings.TrimPrefix(content, "\ufeff")
+  seen := make(map[string]bool)
+  rules := make([]string, 0)
+  hasRules := false
+
+  for lineNumber, raw := range splitLines(content) {
+    line := pythonTrimSpace(raw)
+    if line == "" || strings.HasPrefix(line, "#") ||
+      strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") {
+      continue
+    }
+    hasRules = true
+    rule, err := parseAutoRuleLine(line, lineNumber+1)
+    if err != nil {
+      return nil, err
+    }
+    kind, value, _ := strings.Cut(rule, ",")
+    key := rule
+    if domainRuleTypes[kind] {
+      key = kind + "," + ruleCaseFold.String(value)
+    }
+    if !seen[key] {
+      seen[key] = true
+      rules = append(rules, rule)
+    }
+  }
+  if !hasRules {
+    return nil, fmt.Errorf("source contains no rules")
+  }
+  return rules, nil
+}
+
+// 根据单行规则的结构选择解析方式，不要求整个文件使用同一种格式。
+func parseAutoRuleLine(line string, lineNumber int) (string, error) {
+  if !strings.Contains(line, ",") {
+    if strings.HasPrefix(line, ".") {
+      return parseLoonRule(line, lineNumber)
+    }
+    if _, err := netip.ParseAddr(line); err == nil {
+      return parseStandardRule(line, lineNumber)
+    }
+    if _, err := netip.ParsePrefix(line); err == nil {
+      return parseStandardRule(line, lineNumber)
+    }
+    if _, ok := NormalizeDomain(line); ok {
+      return parseLoonRule(line, lineNumber)
+    }
+    return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
+  }
+
+  parts := strings.SplitN(line, ",", 2)
+  sourceType := ruleUpper.String(pythonTrimSpace(parts[0]))
+  if sourceType == "HOST" || sourceType == "HOST-SUFFIX" ||
+    sourceType == "HOST-KEYWORD" || sourceType == "HOST-WILDCARD" ||
+    sourceType == "IP6-CIDR" {
+    return parseClientRule(line, lineNumber, "quantumult-x")
+  }
+
+  parsers := []struct {
+    format string
+    parse  func(string, int) (string, error)
+  }{
+    {"standard", parseStandardRule},
+    {"surge", func(value string, number int) (string, error) {
+      return parseSurgeCompatibleRule(value, number, "surge")
+    }},
+    {"loon", parseLoonRule},
+    {"mihomo", func(value string, number int) (string, error) {
+      return parseClientRule(value, number, "mihomo")
+    }},
+  }
+  var firstErr error
+  for _, parser := range parsers {
+    rule, err := parser.parse(line, lineNumber)
+    if err == nil {
+      return rule, nil
+    }
+    if firstErr == nil {
+      firstErr = err
+    }
+  }
+  return "", fmt.Errorf("unrecognized rule at line %d: %w", lineNumber, firstErr)
 }
 
 // 根据规则行特征判断输入内容所属的规则格式。
