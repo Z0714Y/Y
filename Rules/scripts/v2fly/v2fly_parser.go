@@ -22,7 +22,6 @@ import (
   "encoding/hex"
   "encoding/json"
   "fmt"
-  "net/netip"
   "os"
   "os/exec"
   "path/filepath"
@@ -308,9 +307,6 @@ func normalizeV2FlyDomain(value string) (string, bool) {
   if domain == "" || strings.HasPrefix(domain, ".") || strings.HasSuffix(domain, ".") || strings.Contains(domain, "..") {
     return "", false
   }
-  if _, err := netip.ParseAddr(domain); err == nil {
-    return "", false
-  }
   encoded, err := v2flyDomainIDNA.ToASCII(domain)
   if err != nil {
     return "", false
@@ -332,9 +328,6 @@ func normalizeV2FlyDomain(value string) (string, bool) {
     if label == "" || len(label) > 63 {
       return "", false
     }
-  }
-  if _, err := netip.ParseAddr(encoded); err == nil {
-    return "", false
   }
   return encoded, true
 }
