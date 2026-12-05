@@ -191,14 +191,14 @@ func ParseGFWListRules(content string) RuleResult {
     domain := gfwStripWildcard(original)
     if domain == "" {
       if strings.Contains(original, "*") {
-        fmt.Printf("[WILDCARD] GFWList %s -> (dropped)\\n", original)
+        fmt.Printf("[WILDCARD] GFWList %s -> (dropped)\n", original)
       }
       continue
     }
 
     normalized, ok := custom.NormalizeDomain(domain)
     if !ok {
-      fmt.Printf("[INVALID] GFWList domain dropped: %s\\n", original)
+      fmt.Printf("[INVALID] GFWList domain dropped: %s\n", original)
       continue
     }
     rules["DOMAIN-SUFFIX,"+strings.ToLower(normalized)] = struct{}{}
