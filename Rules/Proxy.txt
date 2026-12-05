@@ -1,15 +1,13 @@
 # NAME: Proxy.txt
 # AUTHOR: Z0714Y
 # REPO: https://github.com/Z0714Y/Y
-# UPDATED: 2026-12-05 19:54:53
+# UPDATED: 2026-12-05 20:42:47
 # DOMAIN: 3
 # DOMAIN-SUFFIX: 37084
 # DOMAIN-KEYWORD: 64
 # IP-CIDR: 14
 # IP-CIDR6: 6
 # IP-ASN: 5
-# ADDED: 38
-# REMOVED: 22
 # TOTAL: 37176
 
 # 自定义代理规则  42条
@@ -158,7 +156,7 @@ DOMAIN-KEYWORD,twitter
 DOMAIN-KEYWORD,whatsapp
 DOMAIN-KEYWORD,youtube
 
-# telegram_cidr + greatfire + gfwlist  37048条
+# telegram + greatfire + gfwlist  37048条
 DOMAIN-SUFFIX,4.gp
 DOMAIN-SUFFIX,7g.tv
 DOMAIN-SUFFIX,15.ai
