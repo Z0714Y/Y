@@ -1,0 +1,12 @@
+{
+  "name": "renovate-major-version-jumps",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixtures for testing major-version dependency updates",
+  "dependencies": {
+    "tailwindcss": "3.0.0"
+  },
+  "devDependencies": {
+    "webpack": "3.0.0"
+  }
+}
