@@ -852,7 +852,13 @@ func parseSections(lines []string, source string) []section {
       out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
       continue
     }
-    if strings.HasPrefix(t, "#") {
+    if strings.HasPrefix(t, "//") || strings.HasPrefix(t, ";") {
+      if idx < 0 {
+        out = append(out, section{Source: source})
+        idx = len(out) - 1
+      }
+      out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
+    } else if strings.HasPrefix(t, "#") {
       out = append(out, section{Header: strings.TrimRight(line, " \t\r\n"), HasHeader: true, Source: source})
       idx = len(out) - 1
     } else if t != "" {
