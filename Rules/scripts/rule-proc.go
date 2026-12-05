@@ -511,17 +511,6 @@ func validRule(r string) bool {
   rules, err := custom.ParseRuleListAuto(r)
   return err == nil && len(rules) == 1 && rules[0] == strings.TrimSpace(r)
 }
-// 按解析器限制规则类型，Custom 保留完整通用规则能力。
-func validSourceRule(parser, rule string) bool {
-  if !validRule(rule) {
-    return false
-  }
-  if parser == "custom_parser.go" {
-    return true
-  }
-  kind, _, _ := splitRule(rule)
-  return dedicatedRuleTypes[kind]
-}
 // 提取并标准化 DOMAIN 或 DOMAIN-SUFFIX 规则中的域名。
 func domainOf(r string) string {
   k, v, ok := splitRule(r)
@@ -1359,22 +1348,24 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       continue
     }
     result, err := parseSource(source, root)
-    if err == nil && source.Config.Parser != "custom_parser.go" {
+    if err == nil {
       filtered := make([]string, 0, len(result.Rules))
       skipped := map[string]int{}
-      for _, rule := range result.Rules {
+      for index, rule := range result.Rules {
         if !validRule(rule) {
-          filtered = append(filtered, rule)
-          continue
+          err = fmt.Errorf("parser returned invalid rule at index %d: %q", index, rule)
+          break
         }
-        if !validSourceRule(source.Config.Parser, rule) {
-          kind, _, _ := splitRule(rule)
+        kind, _, _ := splitRule(rule)
+        if source.Config.Parser != "custom_parser.go" && !dedicatedRuleTypes[kind] {
           skipped[kind]++
           continue
         }
         filtered = append(filtered, rule)
       }
-      result.Rules = filtered
+      if err == nil {
+        result.Rules = filtered
+      }
       if len(skipped) > 0 {
         kinds := make([]string, 0, len(skipped))
         for kind := range skipped {
@@ -1392,14 +1383,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     if err == nil && len(result.Rules) == 0 {
       err = fmt.Errorf("parser returned no supported rules")
-    }
-    if err == nil {
-      for index, rule := range result.Rules {
-        if !validSourceRule(source.Config.Parser, rule) {
-          err = fmt.Errorf("parser returned invalid or unsupported rule at index %d: %q", index, rule)
-          break
-        }
-      }
     }
     if err != nil {
       data.SourceReports = append(data.SourceReports, sourceReport{
