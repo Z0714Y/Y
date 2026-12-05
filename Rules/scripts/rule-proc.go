@@ -183,15 +183,11 @@ func parseGFWListSource(source sourceData) (parsedSource, error) {
 
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
 func parseGreatFireSource(source sourceData) (parsedSource, error) {
-  domains, err := greatfire.ParseGreatFire(source.Config.Args.URI)
+  rules, err := greatfire.ParseGreatFireRules(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
   }
-  result := parsedSource{Rules: make([]string, 0, len(domains))}
-  for domain := range domains {
-    result.Rules = append(result.Rules, "DOMAIN-SUFFIX,"+domain)
-  }
-  return result, nil
+  return parsedSource{Rules: rules}, nil
 }
 
 // 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
