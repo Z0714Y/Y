@@ -46,13 +46,8 @@ var (
   reGeoIP    = regexp.MustCompile("^[A-Z]{2}$")
 )
 
-// 保存不同客户端格式解析时使用的兼容选项。
+// 保存统一规则解析时使用的兼容选项。
 type clientOptions struct {
-  types                 map[string]bool
-  errorName             string
-  missingName           string
-  wildcardErrorName     string
-  rejectWildcardClasses map[string]bool
   allowWildcardNegation bool
   allowGeoIPLAN         bool
   allowGeoIPUnknown     bool
@@ -61,11 +56,25 @@ type clientOptions struct {
   allowASNNames         bool
 }
 
-// 通用客户端格式可使用的标准规则类型集合。
+// 统一规则类型集合。
 var commonRuleTypes = typeSet(
-  "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "URL-REGEX",
+  "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
   "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP",
 )
+
+// Quantumult X 使用的规则类型别名。
+var quantumultXRuleTypes = typeSet(
+  "HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD", "IP6-CIDR",
+)
+
+// 统一规则校验选项。
+var commonOptions = clientOptions{
+  allowWildcardNegation: true,
+  allowGeoIPLAN:         true,
+  allowGeoIPUnknown:     true,
+  allowASNUnknown:       true,
+  allowASPrefix:         true,
+}
 
 // 可作为域名规则处理的规则类型集合。
 var domainRuleTypes = typeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD")
@@ -616,33 +625,18 @@ func splitSurgeRuleFields(line string, lineNumber int) ([]string, error) {
   return fields, nil
 }
 
-// 按指定客户端的字段约定转换并校验规则字段。
-func normalizeClientFields(parts []string, lineNumber int, client string) (string, error) {
-  options := clientConfigs[client]
-  sourceType := ruleUpper.String(parts[0])
-  if !options.types[sourceType] {
-    return "", fmt.Errorf("unsupported %s rule type at line %d: %s", options.errorName, lineNumber, sourceType)
-  }
+// 将规则字段转换为统一类型并校验规则内容。
+func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
   if len(parts) < 2 || parts[1] == "" {
-    if options.missingName != "" {
-      return "", fmt.Errorf("invalid %s at line %d: expected type,value[,policy][,parameters]", options.missingName, lineNumber)
-    }
     return "", fmt.Errorf("missing rule value at line %d", lineNumber)
   }
-  if len(parts) > 2 {
-    for _, field := range strings.Split(strings.Join(parts[2:], ","), ",") {
-      if pythonTrimSpace(field) == "" {
-        return "", fmt.Errorf("empty policy or parameter at line %d", lineNumber)
-      }
+  for _, field := range parts[2:] {
+    if pythonTrimSpace(field) == "" {
+      return "", fmt.Errorf("empty policy or parameter at line %d", lineNumber)
     }
   }
-  if options.rejectWildcardClasses[sourceType] && strings.ContainsAny(parts[1], "[]") {
-    errorName := options.wildcardErrorName
-    if errorName == "" {
-      errorName = options.errorName
-    }
-    return "", fmt.Errorf("unsupported %s domain wildcard syntax at line %d: %s", errorName, lineNumber, parts[1])
-  }
+
+  sourceType := ruleUpper.String(parts[0])
   mapped := sourceType
   switch sourceType {
   case "HOST":
@@ -656,118 +650,81 @@ func normalizeClientFields(parts []string, lineNumber int, client string) (strin
   case "IP6-CIDR":
     mapped = "IP-CIDR6"
   }
-  return normalizeRule(mapped, parts[1], lineNumber, options)
+
+  if !commonRuleTypes[mapped] {
+    return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
+  }
+  if sourceType == "HOST-WILDCARD" && strings.ContainsAny(parts[1], "[]") {
+    return "", fmt.Errorf("unsupported Quantumult X domain wildcard syntax at line %d: %s", lineNumber, parts[1])
+  }
+  return normalizeRule(mapped, parts[1], lineNumber, commonOptions)
 }
 
-// 解析指定客户端格式的一条规则。
-func parseClientRule(line string, lineNumber int, client string) (string, error) {
-  parts, err := splitRuleFields(line, lineNumber)
-  if err != nil {
-    return "", err
-  }
-  return normalizeClientFields(parts, lineNumber, client)
-}
-
-// 解析与 Surge 语法兼容的单条规则。
-func parseSurgeCompatibleRule(line string, lineNumber int, client string) (string, error) {
-  line = stripSurgeInlineComment(line)
-  parts, err := splitSurgeRuleFields(line, lineNumber)
-  if err != nil {
-    return "", err
-  }
-  return normalizeClientFields(parts, lineNumber, client)
-}
-
-// 解析一条 Loon 规则。
-func parseLoonRule(line string, lineNumber int) (string, error) {
-  if !strings.Contains(line, ",") {
-    if strings.HasPrefix(line, ".") {
-      domain, ok := NormalizeDomain(line[1:])
-      if !ok {
-        return "", fmt.Errorf("invalid Loon domain suffix at line %d: %s", lineNumber, line)
-      }
-      return "DOMAIN-SUFFIX," + domain, nil
-    }
-    domain, ok := NormalizeDomain(line)
-    if !ok {
-      return "", fmt.Errorf("invalid Loon domain at line %d: %s", lineNumber, line)
-    }
-    return "DOMAIN," + domain, nil
-  }
-  parts, err := splitRuleFields(line, lineNumber)
-  if err != nil {
-    return "", err
-  }
-  return normalizeClientFields(parts, lineNumber, "loon")
-}
-
-// 解析一条 Standard 格式规则。
-func parseStandardRule(line string, lineNumber int) (string, error) {
-  if !strings.Contains(line, ",") {
-    if domain, ok := NormalizeDomain(line); ok {
-      return "DOMAIN-SUFFIX," + domain, nil
-    }
-    if network, ok := normalizeIP(line, 4); ok {
-      return "IP-CIDR," + network, nil
-    }
-    if network, ok := normalizeIP(line, 6); ok {
-      return "IP-CIDR6," + network, nil
-    }
-    return "", fmt.Errorf("invalid standalone domain or IP at line %d: %s", lineNumber, line)
-  }
+// 解析带规则类型的一行规则。
+func parseTypedRule(line string, lineNumber int) (string, error) {
   parts, err := splitStandardRuleFields(line, lineNumber)
   if err != nil {
     return "", err
   }
-  if len(parts) != 2 {
-    return "", fmt.Errorf("standard rules must contain exactly two fields at line %d", lineNumber)
-  }
-  return normalizeClientFields(parts, lineNumber, "standard")
+  return normalizeRuleFields(parts, lineNumber)
 }
 
-// ParseRuleList 按指定格式解析规则列表；未提供格式时使用默认格式。
+// 解析一条 Loon 简写域名规则。
+func parseLoonRule(line string, lineNumber int) (string, error) {
+  if strings.HasPrefix(line, ".") {
+    domain, ok := NormalizeDomain(line[1:])
+    if !ok {
+      return "", fmt.Errorf("invalid domain suffix at line %d: %s", lineNumber, line)
+    }
+    return "DOMAIN-SUFFIX," + domain, nil
+  }
+  domain, ok := NormalizeDomain(line)
+  if !ok {
+    return "", fmt.Errorf("invalid domain at line %d: %s", lineNumber, line)
+  }
+  return "DOMAIN," + domain, nil
+}
+
+// 解析没有显式规则类型的域名、IP 地址或网段。
+func parseStandaloneRule(line string, lineNumber int) (string, error) {
+  if strings.HasPrefix(line, ".") {
+    return parseLoonRule(line, lineNumber)
+  }
+  if prefix, err := netip.ParsePrefix(line); err == nil {
+    ruleType := "IP-CIDR6"
+    if prefix.Addr().Is4() {
+      ruleType = "IP-CIDR"
+    }
+    return normalizeRule(ruleType, line, lineNumber, commonOptions)
+  }
+  if address, err := netip.ParseAddr(line); err == nil {
+    ruleType := "IP-CIDR6"
+    if address.Is4() {
+      ruleType = "IP-CIDR"
+    }
+    return normalizeRule(ruleType, line, lineNumber, commonOptions)
+  }
+  if _, ok := NormalizeDomain(line); ok {
+    return parseLoonRule(line, lineNumber)
+  }
+  return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
+}
+
+// ParseRuleList 解析规则列表，自动兼容通用规则类型和 Quantumult X 类型别名。
 func ParseRuleList(content string, formats ...string) ([]string, error) {
-  format := "standard"
   if len(formats) > 1 {
-    return nil, fmt.Errorf("parseRuleList accepts at most one format")
+    return nil, fmt.Errorf("ParseRuleList accepts at most one legacy format argument")
   }
   if len(formats) == 1 {
-    format = formats[0]
-  }
-  format = strings.ToLower(pythonTrimSpace(format))
-  if _, ok := parserFormats[format]; !ok {
-    return nil, fmt.Errorf("unsupported input format: %s", format)
-  }
-  content = strings.TrimPrefix(content, "\ufeff")
-  seen := make(map[string]bool)
-  rules := make([]string, 0)
-  for lineNumber, raw := range splitLines(content) {
-    line := pythonTrimSpace(raw)
-    if line == "" || strings.HasPrefix(line, "#") {
-      continue
-    }
-    if (format == "quantumult-x" || format == "surge") &&
-      (strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";")) {
-      continue
-    }
-    rule, err := parseByFormat(line, lineNumber+1, format)
-    if err != nil {
-      return nil, err
-    }
-    kind, value, _ := strings.Cut(rule, ",")
-    key := rule
-    if domainRuleTypes[kind] {
-      key = kind + "," + ruleCaseFold.String(value)
-    }
-    if !seen[key] {
-      seen[key] = true
-      rules = append(rules, rule)
+    format := strings.ToLower(pythonTrimSpace(formats[0]))
+    if format != "" && format != "common" && format != "quantumult-x" {
+      return nil, fmt.Errorf("unsupported legacy input format: %s", format)
     }
   }
-  return rules, nil
+  return ParseRuleListAuto(content)
 }
 
-// ParseRuleListAuto 自动识别并逐行解析混合格式规则列表。
+// ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
 func ParseRuleListAuto(content string) ([]string, error) {
   content = strings.TrimPrefix(content, "\ufeff")
   seen := make(map[string]bool)
@@ -781,10 +738,18 @@ func ParseRuleListAuto(content string) ([]string, error) {
       continue
     }
     hasRules = true
-    rule, err := parseAutoRuleLine(line, lineNumber+1)
+
+    var rule string
+    var err error
+    if strings.Contains(line, ",") {
+      rule, err = parseTypedRule(line, lineNumber+1)
+    } else {
+      rule, err = parseStandaloneRule(line, lineNumber+1)
+    }
     if err != nil {
       return nil, err
     }
+
     kind, value, _ := strings.Cut(rule, ",")
     key := rule
     if domainRuleTypes[kind] {
@@ -801,140 +766,9 @@ func ParseRuleListAuto(content string) ([]string, error) {
   return rules, nil
 }
 
-// 根据单行规则的结构选择解析方式，不要求整个文件使用同一种格式。
-func parseAutoRuleLine(line string, lineNumber int) (string, error) {
-  if !strings.Contains(line, ",") {
-    if strings.HasPrefix(line, ".") {
-      return parseLoonRule(line, lineNumber)
-    }
-    if _, err := netip.ParseAddr(line); err == nil {
-      return parseStandardRule(line, lineNumber)
-    }
-    if _, err := netip.ParsePrefix(line); err == nil {
-      return parseStandardRule(line, lineNumber)
-    }
-    if _, ok := NormalizeDomain(line); ok {
-      return parseLoonRule(line, lineNumber)
-    }
-    return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
-  }
-
-  parts := strings.SplitN(line, ",", 2)
-  sourceType := ruleUpper.String(pythonTrimSpace(parts[0]))
-  if sourceType == "HOST" || sourceType == "HOST-SUFFIX" ||
-    sourceType == "HOST-KEYWORD" || sourceType == "HOST-WILDCARD" ||
-    sourceType == "IP6-CIDR" {
-    return parseClientRule(line, lineNumber, "quantumult-x")
-  }
-
-  parsers := []struct {
-    format string
-    parse  func(string, int) (string, error)
-  }{
-    {"standard", parseStandardRule},
-    {"surge", func(value string, number int) (string, error) {
-      return parseSurgeCompatibleRule(value, number, "surge")
-    }},
-    {"loon", parseLoonRule},
-    {"mihomo", func(value string, number int) (string, error) {
-      return parseClientRule(value, number, "mihomo")
-    }},
-  }
-  var firstErr error
-  for _, parser := range parsers {
-    rule, err := parser.parse(line, lineNumber)
-    if err == nil {
-      return rule, nil
-    }
-    if firstErr == nil {
-      firstErr = err
-    }
-  }
-  return "", fmt.Errorf("unrecognized rule at line %d: %w", lineNumber, firstErr)
-}
-
-// 根据规则行特征判断输入内容所属的规则格式。
-func detectRuleFormat(content string) (string, error) {
-  hasRules, allIP, allDomainList, hasLoonSuffix := false, true, true, false
-  for _, raw := range splitLines(content) {
-    line := pythonTrimSpace(raw)
-    if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") {
-      continue
-    }
-    hasRules = true
-    if strings.Contains(line, ",") {
-      allIP, allDomainList = false, false
-      continue
-    }
-    if _, err := netip.ParseAddr(line); err == nil {
-      allDomainList = false
-      continue
-    }
-    if _, err := netip.ParsePrefix(line); err == nil {
-      allDomainList = false
-      continue
-    }
-    domain := line
-    if strings.HasPrefix(line, ".") {
-      hasLoonSuffix = true
-      domain = line[1:]
-    }
-    if _, ok := NormalizeDomain(domain); !ok {
-      allIP, allDomainList = false, false
-      continue
-    }
-    allIP = false
-  }
-  if !hasRules {
-    return "", fmt.Errorf("source contains no rules")
-  }
-  if allIP {
-    return "standard", nil
-  }
-  if allDomainList {
-    return "loon", nil
-  }
-  if hasLoonSuffix {
-    return "loon", nil
-  }
-  candidates := []string{"standard", "loon", "quantumult-x", "surge", "mihomo"}
-  var firstErr error
-  for _, format := range candidates {
-    if _, err := ParseRuleList(content, format); err == nil {
-      return format, nil
-    } else if firstErr == nil {
-      firstErr = err
-    }
-  }
-  return "", fmt.Errorf("no supported rule format matched: %w", firstErr)
-}
-
-// ParseDomainList 解析纯域名列表，并保留旧解析入口的兼容性。
+// ParseDomainList 保留旧解析入口，并按统一规则格式输出。
 func ParseDomainList(content string) ([]string, error) {
-  return ParseRuleList(content, "loon")
-}
-
-// 自动识别和显式解析支持的格式名称集合。
-var parserFormats = typeSet(
-  "loon", "quantumult-x", "surge", "mihomo", "standard",
-)
-
-// 根据格式名称分派单行规则解析器。
-func parseByFormat(line string, lineNumber int, format string) (string, error) {
-  switch format {
-  case "loon":
-    return parseLoonRule(line, lineNumber)
-  case "quantumult-x":
-    return parseClientRule(line, lineNumber, "quantumult-x")
-  case "surge":
-    return parseSurgeCompatibleRule(line, lineNumber, "surge")
-  case "standard":
-    return parseStandardRule(line, lineNumber)
-  case "mihomo":
-    return parseClientRule(line, lineNumber, "mihomo")
-  default:
-    return "", fmt.Errorf("unsupported input format: %s", format)
-  }
+  return ParseRuleListAuto(content)
 }
 
 // 拆分文本行并统一处理换行边界。
