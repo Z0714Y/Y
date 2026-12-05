@@ -1399,12 +1399,12 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
   }
   labels := []string{}
-  for _, source := range loaded {
-    if source.Config.Output == output.Name && source.Config.Args.Path == "" {
+  for _, sourceName := range sourceNames {
+    source := loaded[sourceName]
+    if source.Config.Args.Path == "" {
       labels = append(labels, source.Config.Name)
     }
   }
-  sort.Strings(labels)
   data.UpstreamLabel = "Upstream"
   if len(labels) > 0 {
     data.UpstreamLabel = strings.Join(labels, " + ")
