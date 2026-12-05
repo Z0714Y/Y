@@ -1,7 +1,7 @@
 # NAME: Direct.txt
 # AUTHOR: Z0714Y
 # REPO: https://github.com/Z0714Y/Y
-# UPDATED: 2026-12-05 01:53:36
+# UPDATED: 2026-12-05 19:54:53
 # DOMAIN: 32
 # DOMAIN-SUFFIX: 6860
 # DOMAIN-KEYWORD: 36
@@ -9,8 +9,6 @@
 # IP-CIDR6: 10
 # GEOIP: 1
 # URL-REGEX: 3
-# ADDED: 104
-# REMOVED: 1
 # TOTAL: 6972
 
 # Apple  24条
@@ -107,7 +105,7 @@ IP-CIDR6,fc00::/7
 IP-CIDR6,fe80::/10
 IP-CIDR6,ff00::/8
 
-# v2fly + BlackMatrix7 + acl4ssr_china_domain  6884条
+# blackmatrix7 + acl4ssr + v2fly  6884条
 DOMAIN,api.blipsandchitz.me
 DOMAIN,analytics.strava.com
 DOMAIN,blzddist1-a.akamaihd.net
