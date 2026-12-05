@@ -1299,13 +1299,30 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     if source.Config.Args.Path != "" {
       sections := parseSections(source.Lines, sourceType)
+      invalidRules := []string{}
       for sectionIndex := range sections {
         for ruleIndex, rule := range sections[sectionIndex].Rules {
           normalized, parseErr := custom.ParseRuleListAuto(rule)
-          if parseErr == nil && len(normalized) == 1 {
-            sections[sectionIndex].Rules[ruleIndex] = normalized[0]
+          if parseErr != nil || len(normalized) != 1 {
+            if parseErr == nil {
+              parseErr = fmt.Errorf("expected exactly one normalized rule, got %d", len(normalized))
+            }
+            invalidRules = append(invalidRules, fmt.Sprintf("%q: %v", rule, parseErr))
+            continue
           }
+          sections[sectionIndex].Rules[ruleIndex] = normalized[0]
         }
+      }
+      if len(invalidRules) > 0 {
+        message := fmt.Sprintf("local source contains %d invalid rules: %s", len(invalidRules), strings.Join(invalidRules, "; "))
+        data.SourceReports = append(data.SourceReports, sourceReport{
+          Type: sourceType,
+          Kind: "本地",
+          Status: "失败",
+          Error: message,
+        })
+        fmt.Printf("::warning title=本地规则规范化失败::%s 包含无法解析的规则，已跳过整个来源：%s\n", sourceType, message)
+        continue
       }
       count := 0
       for _, item := range sections {
