@@ -519,7 +519,25 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
   if !commonRuleTypes[mapped] {
     return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
   }
-  return normalizeRule(mapped, parts[1], lineNumber, commonOptions)
+
+  preserveNoResolve := false
+  for _, field := range parts[2:] {
+    if strings.EqualFold(pythonTrimSpace(field), "no-resolve") {
+      if mapped != "IP-CIDR" && mapped != "IP-CIDR6" {
+        return "", fmt.Errorf("no-resolve is only valid for IP-CIDR rules at line %d", lineNumber)
+      }
+      preserveNoResolve = true
+    }
+  }
+
+  rule, err := normalizeRule(mapped, parts[1], lineNumber, commonOptions)
+  if err != nil {
+    return "", err
+  }
+  if preserveNoResolve {
+    rule += ",no-resolve"
+  }
+  return rule, nil
 }
 
 // 解析带规则类型的一行规则。
