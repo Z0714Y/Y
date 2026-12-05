@@ -4,7 +4,7 @@
   "private": true,
   "description": "Deeply nested fixture for testing Renovate dependency discovery and version updates",
   "dependencies": {
-    "lodash": "4.17.20",
+    "lodash": "4.18.1",
     "axios": "0.21.1",
     "dayjs": "1.11.23"
   },
