@@ -1,96 +1,88 @@
 {
   "input": [
     {
-      "group": "Direct",
-      "type": "v2fly",
-      "enabled": true,
-      "args": {
-        "uri": "https://github.com/v2fly/domain-list-community.git"
-      }
-    },
-    {
-      "group": "Direct",
-      "type": "blackmatrix7",
+      "name": "blackmatrix7",
+      "parser": "custom_parser.go",
+      "output": "direct",
       "enabled": true,
       "args": {
         "uri": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/China/China_Domain.list"
       }
     },
     {
-      "group": "Direct",
-      "type": "acl4ssr",
+      "name": "acl4ssr",
+      "parser": "custom_parser.go",
+      "output": "direct",
       "enabled": true,
       "args": {
         "uri": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list"
       }
     },
     {
-      "group": "Direct",
-      "type": "custom_direct",
+      "name": "custom_direct",
+      "parser": "custom_parser.go",
+      "output": "direct",
       "enabled": true,
       "args": {
         "path": "Rules/data/direct.txt"
       }
     },
     {
-      "group": "Proxy",
-      "type": "greatfire",
-      "enabled": true,
-      "args": {
-        "uri": "https://en.greatfire.org/api/tags"
-      }
-    },
-    {
-      "group": "Proxy",
-      "type": "gfwlist",
-      "enabled": true,
-      "args": {
-        "uri": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
-      }
-    },
-    {
-      "group": "Proxy",
-      "type": "telegram_cidr",
+      "name": "telegram_cidr",
+      "parser": "custom_parser.go",
+      "output": "proxy",
       "enabled": true,
       "args": {
         "uri": "https://core.telegram.org/resources/cidr.txt"
       }
     },
     {
-      "group": "Proxy",
-      "type": "custom_proxy",
+      "name": "custom_proxy",
+      "parser": "custom_parser.go",
+      "output": "proxy",
       "enabled": true,
       "args": {
         "path": "Rules/data/proxy.txt"
+      }
+    },
+    {
+      "name": "v2fly",
+      "parser": "v2fly_parser.go",
+      "output": "direct",
+      "enabled": true,
+      "args": {
+        "uri": "https://github.com/v2fly/domain-list-community.git"
+      }
+    },
+    {
+      "name": "greatfire",
+      "parser": "greatfire_parser.go",
+      "output": "proxy",
+      "enabled": true,
+      "args": {
+        "uri": "https://en.greatfire.org/api/tags"
+      }
+    },
+    {
+      "name": "gfwlist",
+      "parser": "gfwlist_parser.go",
+      "output": "proxy",
+      "enabled": true,
+      "args": {
+        "uri": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
       }
     }
   ],
   "output": [
     {
-      "type": "proxy",
-      "enabled": true,
-      "args": {
-        "path": "Rules/Proxy.txt",
-        "sources": [
-          "gfwlist",
-          "greatfire",
-          "telegram_cidr",
-          "custom_proxy"
-        ]
-      }
+      "name": "proxy",
+      "path": "Rules/Proxy.txt",
+      "enabled": true
     },
     {
-      "type": "direct",
-      "enabled": true,
-      "args": {
-        "path": "Rules/Direct.txt",
-        "sources": [
-          "v2fly",
-          "blackmatrix7",
-          "acl4ssr",
-          "custom_direct"
-        ]
-      }
+      "name": "direct",
+      "path": "Rules/Direct.txt",
+      "enabled": true
     }
   ]
 }
