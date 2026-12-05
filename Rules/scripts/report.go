@@ -30,6 +30,7 @@ type outputStatistics struct {
   Added         int
   Removed       int
   TypeCounts    map[string]int
+  UpstreamCount int
 }
 
 // 统计本地分组中的有效规则数量。
@@ -47,6 +48,7 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
     SectionCounts: map[int]int{},
     NewRules:      map[string]bool{},
     TypeCounts:    map[string]int{},
+    UpstreamCount: len(d.Upstream),
   }
   for i, entry := range d.Entries {
     if entry.Valid && !d.Removed[i] {
