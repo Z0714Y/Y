@@ -137,7 +137,7 @@ func sourceKind(source inputConfig) string {
   return "远程"
 }
 // 统一专用解析器的函数签名。
-type sourceParser func(sourceData) (parsedSource, error)
+type sourceParser func(sourceData, string) (parsedSource, error)
 
 // 按配置中的解析器文件名注册解析能力，不绑定具体数据源名称。
 var parserRegistry = map[string]sourceParser{
@@ -149,7 +149,7 @@ var parserRegistry = map[string]sourceParser{
 
 
 // 将 GFWList 解析结果转换为主流程使用的统一来源数据。
-func parseGFWListSource(source sourceData) (parsedSource, error) {
+func parseGFWListSource(source sourceData, root string) (parsedSource, error) {
   content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
@@ -182,7 +182,7 @@ func parseGFWListSource(source sourceData) (parsedSource, error) {
 }
 
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
-func parseGreatFireSource(source sourceData) (parsedSource, error) {
+func parseGreatFireSource(source sourceData, root string) (parsedSource, error) {
   rules, err := greatfire.ParseGreatFireRules(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
@@ -191,8 +191,8 @@ func parseGreatFireSource(source sourceData) (parsedSource, error) {
 }
 
 // 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
-func parseV2FlySource(source sourceData) (parsedSource, error) {
-  rules, err := v2fly.ParseV2Fly(source.Config.Args.URI)
+func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
+  rules, err := v2fly.RunV2Fly(source.Config.Args.URI, root)
   if err != nil {
     return parsedSource{}, err
   }
@@ -200,7 +200,7 @@ func parseV2FlySource(source sourceData) (parsedSource, error) {
 }
 
 // 使用通用解析器自动识别规则格式。
-func parseCustomSource(source sourceData) (parsedSource, error) {
+func parseCustomSource(source sourceData, root string) (parsedSource, error) {
   content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
@@ -213,12 +213,12 @@ func parseCustomSource(source sourceData) (parsedSource, error) {
 }
 
 // 根据配置指定的解析器文件名调用对应解析能力。
-func parseSource(source sourceData) (parsedSource, error) {
+func parseSource(source sourceData, root string) (parsedSource, error) {
   parser, ok := parserRegistry[source.Config.Parser]
   if !ok {
     return parsedSource{}, fmt.Errorf("unsupported parser: %s", source.Config.Parser)
   }
-  return parser(source)
+  return parser(source, root)
 }
 // 保存规则文件中的一个分组，包括标题、注释、规则和来源。
 type section struct {
@@ -1340,7 +1340,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       })
       continue
     }
-    result, err := parseSource(source)
+    result, err := parseSource(source, root)
     if err == nil && len(result.Rules) == 0 {
       err = fmt.Errorf("parser returned no rules")
     }
@@ -1880,24 +1880,6 @@ func main() {
     }
   }
 
-  // V2Fly 全量分类处理由解析器能力触发，不依赖数据源名称。
-  for _, source := range loaded {
-    if source.Config.Parser != "v2fly_parser.go" || source.Config.Args.URI == "" {
-      continue
-    }
-    if err := v2fly.ProcessV2FlyCategories(source.Config.Args.URI, root); err != nil {
-      reportPath := filepath.Join(root, "Rules", "reports", "v2fly_categories.md")
-      report := "## V2Fly 全量分类处理报告\n状态：失败\n错误：" + strings.Join(strings.Fields(err.Error()), " ") + "\n"
-      if old, readErr := os.ReadFile(reportPath); readErr == nil && string(old) == report {
-        fmt.Println("V2Fly failure report unchanged; skip writing.")
-      } else if readErr != nil && !os.IsNotExist(readErr) {
-        fmt.Printf("::warning title=V2Fly 分类报告读取失败::%s\n", readErr)
-      } else if writeErr := writeAtomicFile(reportPath, []byte(report)); writeErr != nil {
-        fmt.Printf("::warning title=V2Fly 分类报告写入失败::%s\n", writeErr)
-      }
-      fmt.Printf("::warning title=V2Fly 分类处理失败::%s\n", err)
-    }
-  }
 }
 // 输出错误信息并以失败状态终止程序。
 func fatal(e error) { fmt.Fprintln(os.Stderr, e); os.Exit(1) }
