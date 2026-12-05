@@ -59,6 +59,8 @@ jobs:
         with:
           configurationFile: Version/config.js
           token: ${{ secrets.TOKEN }}
+        env:
+          LOG_LEVEL: debug
 
       # 仅在手动勾选 force_merge 或 FORCE_MERGE 变量为 true 时执行补充合并扫描。
       - name: Merge open Renovate PRs
