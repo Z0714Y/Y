@@ -25,7 +25,6 @@ import (
   "os"
   "os/exec"
   "path/filepath"
-  "regexp"
   "sort"
   "strings"
   "time"
@@ -398,32 +397,6 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
   }
   sort.Strings(rules)
   return rules, nil
-}
-
-// 将仅匹配域名的 V2Fly 正则包装为限定 URL 主机部分的表达式。
-func v2flyDomainRegexToURLRegex(pattern string) string {
-  startAnchored := strings.HasPrefix(pattern, "^")
-  endAnchored := strings.HasSuffix(pattern, "$")
-  pattern = strings.TrimPrefix(pattern, "^")
-  pattern = strings.TrimSuffix(pattern, "$")
-
-  var result strings.Builder
-  result.WriteString("^https?://")
-  if !startAnchored {
-    result.WriteString("[^/?#]*")
-  }
-  if strings.Contains(pattern, "|") {
-    result.WriteString("(?:")
-    result.WriteString(pattern)
-    result.WriteString(")")
-  } else {
-    result.WriteString(pattern)
-  }
-  if !endAnchored {
-    result.WriteString("[^/?#]*")
-  }
-  result.WriteString("(?::[0-9]+)?(?:[/?#]|$)")
-  return result.String()
 }
 
 // 去除重复条目及被父级 domain 规则覆盖的冗余条目。
