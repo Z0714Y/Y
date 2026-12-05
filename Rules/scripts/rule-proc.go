@@ -1353,7 +1353,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
           details = append(details, fmt.Sprintf("%s: %d", kind, skipped[kind]))
           total += skipped[kind]
         }
-        fmt.Printf("::warning title=跳过不支持的规则类型::%s 跳过 %d 条不支持的规则：%s\\n", sourceType, total, strings.Join(details, ", "))
+        fmt.Printf("::warning title=跳过不支持的规则类型::%s 跳过 %d 条不支持的规则：%s\n", sourceType, total, strings.Join(details, ", "))
       }
     }
     if err == nil && len(result.Rules) == 0 {
