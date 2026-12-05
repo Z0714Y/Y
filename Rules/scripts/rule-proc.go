@@ -43,11 +43,11 @@ import (
 )
 
 // 支持写入最终规则文件的规则类型集合。
-var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "URL-REGEX", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
+var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
 // 专用域名解析器允许输出的通用规则类型。
 var dedicatedRuleTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
 // 最终规则文件中各规则类型的固定排序优先级。
-var typeOrder = map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "URL-REGEX": 4, "USER-AGENT": 5, "IP-CIDR": 6, "IP-CIDR6": 7, "IP-ASN": 8, "GEOIP": 9}
+var typeOrder = map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5, "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8}
 // 匹配规则值开头的连续数字，用于数字分组排序。
 var digitPrefix = regexp.MustCompile("^[0-9]+")
 // 提取 ASN 编号及其后缀文本，供 IP-ASN 排序使用。
