@@ -937,3 +937,24 @@ func v2flySHA256(content []byte) string {
   sum := sha256.Sum256(content)
   return hex.EncodeToString(sum[:])
 }
+
+// 统一执行 CN 规则解析和 V2Fly 全量分类处理。
+func RunV2Fly(uri, root string) ([]string, error) {
+  rules, err := ParseV2Fly(uri)
+  if err != nil {
+    return nil, err
+  }
+
+  if err := ProcessV2FlyCategories(uri, root); err != nil {
+    reportPath := filepath.Join(root, "Rules", "reports", "v2fly_categories.md")
+    report := "## V2Fly 全量分类处理报告\n状态：失败\n错误：" + strings.Join(strings.Fields(err.Error()), " ") + "\n"
+    if mkdirErr := os.MkdirAll(filepath.Dir(reportPath), 0755); mkdirErr != nil {
+      fmt.Printf("::warning title=V2Fly 分类报告目录创建失败::%s\n", mkdirErr)
+    } else if writeErr := writeV2FlyFile(reportPath, []byte(report)); writeErr != nil {
+      fmt.Printf("::warning title=V2Fly 分类报告写入失败::%s\n", writeErr)
+    }
+    fmt.Printf("::warning title=V2Fly 分类处理失败::%s\n", err)
+  }
+
+  return rules, nil
+}
