@@ -39,7 +39,7 @@ var (
     idna.Transitional(false),
   )
   reASN      = regexp.MustCompile("^[0-9]+$")
-  reASPrefix = regexp.MustCompile("^AS[0-9]+$")
+  reASPrefix = regexp.MustCompile("^AS\\s*[0-9]+$")
   reGeoIP    = regexp.MustCompile("^[A-Z]{2}$")
 )
 
@@ -318,7 +318,7 @@ func normalizeASN(value string, allowPrefix, allowUnknown, allowName bool) (stri
     if !allowPrefix {
       return "", false
     }
-    asn = asn[2:]
+    asn = strings.TrimSpace(asn[2:])
   }
   if reASN.MatchString(asn) {
     asn = strings.TrimLeft(asn, "0")
