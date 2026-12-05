@@ -18,7 +18,7 @@
     },
     {
       "group": "Direct",
-      "type": "acl4ssr_china_domain",
+      "type": "acl4ssr",
       "enabled": true,
       "args": {
         "uri": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list"
