@@ -1699,7 +1699,7 @@ func writeReport(root string, ds []*dataSet) error {
   }
   all := []item{}
   for _, d := range ds {
-    name := filepath.Base(d.Path)
+    name := d.Output.Name
     for _, e := range d.Events {
       all = append(all, item{name, e})
     }
@@ -1722,7 +1722,7 @@ func writeReport(root string, ds []*dataSet) error {
   types := map[string]string{"DUPLICATE": "完全重复", "COVERED": "自定义规则被覆盖", "UPSTREAM_DUPLICATE": "上游内部重复", "UPSTREAM_COVERED": "上游内部覆盖", "WHITELIST_FILTER": "白名单过滤", "WHITELIST_NOT_EFFECTIVE": "白名单未生效", "INVALID": "格式无效"}
   lines := []string{"## 规则冲突报告", "更新：" + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05") + "（北京时间）", fmt.Sprintf("总计：%d 项", len(all))}
   for _, d := range ds {
-    name := filepath.Base(d.Path)
+    name := d.Output.Name
     selected := []item{}
     count := map[string]int{}
     for _, x := range all {
