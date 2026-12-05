@@ -1732,8 +1732,9 @@ func writeReport(root string, ds []*dataSet) error {
     }
     for _, e := range d.Entries {
       if !e.Valid {
-        label := "自定义来源 " + e.Source
-        all = append(all, item{name, event{"INVALID", e.Rule, "分组：" + sectionName(d.Sections[e.Section]), label, "", "格式无效；来源校验失败，不应进入最终输出"}})
+        section := d.Sections[e.Section]
+        label := "自定义来源 " + section.Source
+        all = append(all, item{name, event{"INVALID", e.Rule, "分组：" + sectionName(section), label, "", "格式无效；来源校验失败，不应进入最终输出"}})
       }
     }
   }
