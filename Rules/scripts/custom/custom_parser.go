@@ -534,8 +534,8 @@ func parseTypedRule(line string, lineNumber int) (string, error) {
   return normalizeRuleFields(parts, lineNumber)
 }
 
-// 解析一条 Loon 简写域名规则。
-func parseLoonRule(line string, lineNumber int) (string, error) {
+// 解析点号后缀或裸域名简写。
+func parseBareDomainRule(line string, lineNumber int) (string, error) {
   if strings.HasPrefix(line, ".") {
     domain, ok := NormalizeDomain(line[1:])
     if !ok {
@@ -553,7 +553,7 @@ func parseLoonRule(line string, lineNumber int) (string, error) {
 // 解析没有显式规则类型的域名、IP 地址或网段。
 func parseStandaloneRule(line string, lineNumber int) (string, error) {
   if strings.HasPrefix(line, ".") {
-    return parseLoonRule(line, lineNumber)
+    return parseBareDomainRule(line, lineNumber)
   }
   if prefix, err := netip.ParsePrefix(line); err == nil {
     ruleType := "IP-CIDR6"
@@ -570,7 +570,7 @@ func parseStandaloneRule(line string, lineNumber int) (string, error) {
     return normalizeRule(ruleType, line, lineNumber, commonOptions)
   }
   if _, ok := NormalizeDomain(line); ok {
-    return parseLoonRule(line, lineNumber)
+    return parseBareDomainRule(line, lineNumber)
   }
   return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
 }
