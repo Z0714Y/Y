@@ -2,8 +2,7 @@
 // 1. 功能目标
 //  自动识别并解析常见代理客户端规则及纯域名、IP/CIDR 列表，统一转换为通用规则格式。
 // 2. 支持格式
-//  Loon、Quantumult X、Egern、Shadowrocket、Surge、Stash、Clash、Mihomo、Standard。
-//  同时支持纯域名列表和纯 IP/CIDR 列表；具体语法以解析器实际校验范围为准。
+//  Loon、Quantumult X、Surge、Mihomo Classical 和 Standard。
 // 3. 转换示例
 //  HOST-SUFFIX,example.com -> DOMAIN-SUFFIX,example.com
 //  DOMAIN,example.com -> DOMAIN,example.com
@@ -90,49 +89,19 @@ var clientConfigs = map[string]clientOptions{
     errorName: "Quantumult X", missingName: "Quantumult X rule",
     rejectWildcardClasses: typeSet("HOST-WILDCARD"),
   },
-  "egern": {
-    types: commonRuleTypes, errorName: "Egern", missingName: "Egern rule",
-    allowASNNames: true, allowASPrefix: true,
-  },
-  "shadowrocket": {
-    types: commonRuleTypes, errorName: "Shadowrocket", missingName: "Shadowrocket rule",
-    rejectWildcardClasses: typeSet("DOMAIN-WILDCARD"),
-  },
   "surge": {
     types: commonRuleTypes, errorName: "Surge", missingName: "Surge rule",
     allowGeoIPUnknown: true, allowASNUnknown: true, allowASPrefix: true,
   },
-  "stash": {
-    types: commonRuleTypes, errorName: "Stash", missingName: "Stash classical rule",
-    rejectWildcardClasses: typeSet("DOMAIN-WILDCARD"),
-    allowGeoIPLAN:         true, allowGeoIPUnknown: true, allowASNUnknown: true,
-  },
   "standard": {
     types: commonRuleTypes, errorName: "standard",
     allowGeoIPUnknown: true, allowASNUnknown: true, allowASPrefix: true,
-  },
-  "clash": {
-    types:     typeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6", "GEOIP"),
-    errorName: "Clash", missingName: "Clash classical rule",
   },
   "mihomo": {
     types:     typeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"),
     errorName: "Mihomo classical", missingName: "Mihomo classical rule",
     wildcardErrorName: "Mihomo", rejectWildcardClasses: typeSet("DOMAIN-WILDCARD"),
   },
-}
-
-// 保存纯域名列表解析时使用的格式选项。
-type domainListOptions struct {
-  suffixPrefix    string
-  rejectDotPrefix bool
-  dotPrefix       bool
-}
-
-// 纯域名列表格式对应的前缀和校验选项。
-var domainListConfigs = map[string]domainListOptions{
-  "Stash":  {suffixPrefix: "+.", rejectDotPrefix: true},
-  "Mihomo": {suffixPrefix: "+.", dotPrefix: true},
 }
 
 // 校验域名并转换为标准 ASCII/IDNA 表示。
@@ -699,69 +668,6 @@ func parseClientRule(line string, lineNumber int, client string) (string, error)
   return normalizeClientFields(parts, lineNumber, client)
 }
 
-// 将纯域名列表中的一行转换为统一域名规则。
-func parseDomainListRule(line string, lineNumber int, client string) (string, error) {
-  options := domainListConfigs[client]
-  if options.rejectDotPrefix && strings.HasPrefix(line, ".") {
-    return "", fmt.Errorf("invalid %s domain rule at line %d: use +. for suffix matching", client, lineNumber)
-  }
-  if strings.Contains(line, ",") {
-    message := "one domain or wildcard per line"
-    if client == "Mihomo" {
-      message = "one domain per line"
-    }
-    return "", fmt.Errorf("invalid %s domain rule at line %d: expected %s", client, lineNumber, message)
-  }
-  if strings.HasPrefix(line, options.suffixPrefix) {
-    domain, ok := NormalizeDomain(line[2:])
-    if !ok {
-      return "", fmt.Errorf("invalid %s domain suffix at line %d: %s", client, lineNumber, line)
-    }
-    return "DOMAIN-SUFFIX," + domain, nil
-  }
-  if options.dotPrefix && strings.HasPrefix(line, ".") {
-    domain, ok := NormalizeDomain(line[1:])
-    if !ok {
-      return "", fmt.Errorf("invalid Mihomo subdomain rule at line %d: %s", lineNumber, line)
-    }
-    return "DOMAIN-WILDCARD,*." + domain, nil
-  }
-  if strings.ContainsAny(line, "*?") {
-    if strings.ContainsAny(line, "[]") {
-      return "", fmt.Errorf("unsupported %s domain wildcard syntax at line %d: %s", client, lineNumber, line)
-    }
-    pattern, ok := normalizeDomainWildcard(line, false)
-    if !ok {
-      return "", fmt.Errorf("invalid %s domain wildcard at line %d: %s", client, lineNumber, line)
-    }
-    return "DOMAIN-WILDCARD," + pattern, nil
-  }
-  domain, ok := NormalizeDomain(line)
-  if !ok {
-    return "", fmt.Errorf("invalid %s domain at line %d: %s", client, lineNumber, line)
-  }
-  return "DOMAIN-SUFFIX," + domain, nil
-}
-
-// 将纯 IP/CIDR 列表中的一行转换为统一 IP 规则。
-func parseIPCIDRListRule(line string, lineNumber int, client string) (string, error) {
-  if !strings.Contains(line, "/") {
-    return "", fmt.Errorf("invalid %s IP-CIDR rule at line %d: CIDR prefix is required", client, lineNumber)
-  }
-  if strings.Contains(line, ",") {
-    return "", fmt.Errorf("invalid %s IP-CIDR rule at line %d: expected one IP address or network per line", client, lineNumber)
-  }
-  version, kind := 4, "IP-CIDR"
-  if strings.Contains(line, ":") {
-    version, kind = 6, "IP-CIDR6"
-  }
-  network, ok := normalizeIP(line, version)
-  if !ok {
-    return "", fmt.Errorf("invalid %s IP-CIDR address or network at line %d: %s", client, lineNumber, line)
-  }
-  return kind + "," + network, nil
-}
-
 // 解析与 Surge 语法兼容的单条规则。
 func parseSurgeCompatibleRule(line string, lineNumber int, client string) (string, error) {
   line = stripSurgeInlineComment(line)
@@ -840,11 +746,6 @@ func ParseRuleList(content string, formats ...string) ([]string, error) {
     if line == "" || strings.HasPrefix(line, "#") {
       continue
     }
-    if (format == "quantumult-x" || format == "surge" || format == "egern") &&
-      (strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";")) {
-      continue
-    }
-    rule, err := parseByFormat(line, lineNumber+1, format)
     if err != nil {
       return nil, err
     }
@@ -912,7 +813,7 @@ func detectRuleFormat(content string) (string, error) {
   if hasLoonSuffix {
     return "loon", nil
   }
-  candidates := []string{"standard", "loon", "clash", "mihomo", "mihomo-domain", "stash-domain", "surge", "stash", "egern", "quantumult-x", "shadowrocket"}
+  candidates := []string{"standard", "loon", "quantumult-x", "surge", "mihomo"}
   var firstErr error
   for _, format := range candidates {
     if _, err := ParseRuleList(content, format); err == nil {
@@ -931,9 +832,7 @@ func ParseDomainList(content string) ([]string, error) {
 
 // 自动识别和显式解析支持的格式名称集合。
 var parserFormats = typeSet(
-  "loon", "quantumult-x", "egern", "shadowrocket", "surge", "stash",
-  "standard", "clash", "mihomo", "mihomo-domain", "mihomo-ipcidr",
-  "stash-domain", "stash-ipcidr",
+  "loon", "quantumult-x", "surge", "mihomo", "standard",
 )
 
 // 根据格式名称分派单行规则解析器。
@@ -943,28 +842,12 @@ func parseByFormat(line string, lineNumber int, format string) (string, error) {
     return parseLoonRule(line, lineNumber)
   case "quantumult-x":
     return parseClientRule(line, lineNumber, "quantumult-x")
-  case "egern":
-    return parseSurgeCompatibleRule(line, lineNumber, "egern")
-  case "shadowrocket":
-    return parseClientRule(line, lineNumber, "shadowrocket")
   case "surge":
     return parseSurgeCompatibleRule(line, lineNumber, "surge")
-  case "stash":
-    return parseClientRule(line, lineNumber, "stash")
   case "standard":
     return parseStandardRule(line, lineNumber)
-  case "clash":
-    return parseClientRule(line, lineNumber, "clash")
   case "mihomo":
     return parseClientRule(line, lineNumber, "mihomo")
-  case "mihomo-domain":
-    return parseDomainListRule(line, lineNumber, "Mihomo")
-  case "mihomo-ipcidr":
-    return parseIPCIDRListRule(line, lineNumber, "Mihomo")
-  case "stash-domain":
-    return parseDomainListRule(line, lineNumber, "Stash")
-  case "stash-ipcidr":
-    return parseIPCIDRListRule(line, lineNumber, "Stash")
   default:
     return "", fmt.Errorf("unsupported input format: %s", format)
   }
