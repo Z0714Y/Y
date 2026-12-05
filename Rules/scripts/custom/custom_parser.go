@@ -7,7 +7,8 @@
 // 3. 转换示例
 //  HOST-SUFFIX,example.com -> DOMAIN-SUFFIX,example.com
 //  DOMAIN,example.com -> DOMAIN,example.com
-//  example.com -> DOMAIN-SUFFIX,example.com
+//  .example.com -> DOMAIN-SUFFIX,example.com
+//  www.example.com -> DOMAIN,www.example.com
 //  192.0.2.0/24 -> IP-CIDR,192.0.2.0/24
 // 4. 输出格式
 //  统一通用规则类型包括 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD、DOMAIN-WILDCARD、URL-REGEX、USER-AGENT、
@@ -785,7 +786,7 @@ func parseLoonRule(line string, lineNumber int) (string, error) {
     if !ok {
       return "", fmt.Errorf("invalid Loon domain at line %d: %s", lineNumber, line)
     }
-    return "DOMAIN-SUFFIX," + domain, nil
+    return "DOMAIN," + domain, nil
   }
   parts, err := splitRuleFields(line, lineNumber)
   if err != nil {
@@ -869,25 +870,56 @@ func ParseRuleListAuto(content string) ([]string, error) {
 
 // 根据规则行特征判断输入内容所属的规则格式。
 func detectRuleFormat(content string) (string, error) {
-  hasRules, allIP, hasLoonSuffix := false, true, false
+  hasRules, allIP, allDomainList, hasLoonSuffix := false, true, true, false
   for _, raw := range splitLines(content) {
     line := pythonTrimSpace(raw)
-    if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") { continue }
-    hasRules = true
-    if strings.HasPrefix(line, ".") { hasLoonSuffix = true }
-    if strings.Contains(line, ",") { allIP = false; continue }
-    if _, err := netip.ParseAddr(line); err != nil {
-      if _, err := netip.ParsePrefix(line); err != nil { allIP = false }
+    if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") {
+      continue
     }
+    hasRules = true
+    if strings.Contains(line, ",") {
+      allIP, allDomainList = false, false
+      continue
+    }
+    if _, err := netip.ParseAddr(line); err == nil {
+      allDomainList = false
+      continue
+    }
+    if _, err := netip.ParsePrefix(line); err == nil {
+      allDomainList = false
+      continue
+    }
+    domain := line
+    if strings.HasPrefix(line, ".") {
+      hasLoonSuffix = true
+      domain = line[1:]
+    }
+    if _, ok := NormalizeDomain(domain); !ok {
+      allIP, allDomainList = false, false
+      continue
+    }
+    allIP = false
   }
-  if !hasRules { return "", fmt.Errorf("source contains no rules") }
-  if allIP { return "standard", nil }
-  if hasLoonSuffix { return "loon", nil }
+  if !hasRules {
+    return "", fmt.Errorf("source contains no rules")
+  }
+  if allIP {
+    return "standard", nil
+  }
+  if allDomainList {
+    return "loon", nil
+  }
+  if hasLoonSuffix {
+    return "loon", nil
+  }
   candidates := []string{"standard", "loon", "clash", "mihomo", "mihomo-domain", "stash-domain", "surge", "stash", "egern", "quantumult-x", "shadowrocket"}
   var firstErr error
   for _, format := range candidates {
-    if _, err := ParseRuleList(content, format); err == nil { return format, nil
-    } else if firstErr == nil { firstErr = err }
+    if _, err := ParseRuleList(content, format); err == nil {
+      return format, nil
+    } else if firstErr == nil {
+      firstErr = err
+    }
   }
   return "", fmt.Errorf("no supported rule format matched: %w", firstErr)
 }
