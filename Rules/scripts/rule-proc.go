@@ -158,7 +158,6 @@ func parseGFWListSource(source sourceData, root string) (parsedSource, error) {
   return parsedSource{
     Rules: result.Rules,
     WhitelistDomains: result.WhitelistDomains,
-    WhitelistIPs: result.WhitelistIPs,
   }, nil
 }
 
@@ -877,10 +876,24 @@ func makeWhitelist(ds, ips []string) (map[string]bool, []netip.Prefix) {
     }
   }
   nets := []netip.Prefix{}
-  for _, r := range gfwlist.FormatGFWIPCIDRRules(ips) {
-    if n, ok := ipOf(r); ok {
-      nets = append(nets, n.Prefix)
+  for _, raw := range ips {
+    raw = strings.TrimSpace(raw)
+    if raw == "" {
+      continue
     }
+    if prefix, err := netip.ParsePrefix(raw); err == nil && prefix.IsValid() {
+      nets = append(nets, prefix.Masked())
+      continue
+    }
+    if addr, err := netip.ParseAddr(raw); err == nil && addr.IsValid() {
+      bits := 128
+      if addr.Is4() {
+        bits = 32
+      }
+      nets = append(nets, netip.PrefixFrom(addr, bits))
+      continue
+    }
+    fmt.Printf("::warning title=白名单 IP 无效::白名单条目 %s 不是合法 IP 或网段，已跳过。\n", raw)
   }
   sort.Slice(nets, func(i, j int) bool {
     if cmp := nets[i].Addr().Compare(nets[j].Addr()); cmp != 0 {
