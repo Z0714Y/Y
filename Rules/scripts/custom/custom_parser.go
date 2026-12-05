@@ -519,9 +519,6 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
   if !commonRuleTypes[mapped] {
     return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
   }
-  if sourceType == "HOST-WILDCARD" && strings.ContainsAny(parts[1], "[]") {
-    return "", fmt.Errorf("unsupported Quantumult X domain wildcard syntax at line %d: %s", lineNumber, parts[1])
-  }
   return normalizeRule(mapped, parts[1], lineNumber, commonOptions)
 }
 
