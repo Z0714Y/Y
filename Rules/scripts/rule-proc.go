@@ -104,6 +104,8 @@ type configFile struct {
 type sourceData struct {
   // 当前输入源的配置项。
   Config inputConfig
+  // 输入源在配置文件中的顺序。
+  Order int
   // 从本地输入文件读取的文本行。
   Lines []string
   // 读取输入源时发生的错误。
@@ -489,11 +491,11 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
   }
 
   loaded := make(map[string]sourceData, len(required))
-  for _, in := range cfg.Input {
+  for index, in := range cfg.Input {
     if !required[in.Name] {
       continue
     }
-    source := sourceData{Config: in}
+    source := sourceData{Config: in, Order: index}
     if in.Args.Path != "" {
       path, err := safePath(root, in.Args.Path)
       if err != nil {
@@ -1301,12 +1303,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
   }
   sort.Slice(sourceNames, func(i, j int) bool {
-    for left, right := range sourceNames {
-      if left == i && right == j {
-        return false
-      }
-    }
-    return sourceNames[i] < sourceNames[j]
+    return loaded[sourceNames[i]].Order < loaded[sourceNames[j]].Order
   })
   for _, sourceType := range sourceNames {
     source := loaded[sourceType]
