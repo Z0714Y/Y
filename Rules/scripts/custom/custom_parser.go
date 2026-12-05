@@ -746,6 +746,11 @@ func ParseRuleList(content string, formats ...string) ([]string, error) {
     if line == "" || strings.HasPrefix(line, "#") {
       continue
     }
+    if (format == "quantumult-x" || format == "surge") &&
+      (strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";")) {
+      continue
+    }
+    rule, err := parseByFormat(line, lineNumber+1, format)
     if err != nil {
       return nil, err
     }
