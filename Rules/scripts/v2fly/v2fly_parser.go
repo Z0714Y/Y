@@ -11,7 +11,7 @@
 //  keyword:google -> DOMAIN-KEYWORD,google
 //  regexp:example\.com -> URL-REGEX,^https?://[^/?#]*example\.com[^/?#]*(?::[0-9]+)?(?:[/?#]|$)
 // 5. 输出格式
-//  输出统一使用 Loon 规则格式；regexp 会包装为限定 HTTP/HTTPS 主机部分的 URL 正则，不是原样复制。
+//  输出统一使用通用规则类型；regexp 会包装为限定 HTTP/HTTPS 主机部分的 URL 正则，不是原样复制。
 
 package v2fly
 
@@ -349,7 +349,7 @@ func v2flyIsASCII(value string) bool {
   return true
 }
 
-// 按指定属性过滤规则，并转换为统一 Loon 格式。
+// 按指定属性过滤规则，并转换为通用规则格式。
 func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, excludedAttrs map[string]bool) ([]string, error) {
   filtered := make([]v2flyRule, 0, len(entries))
   for _, entry := range entries {
@@ -588,7 +588,7 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
   return formatV2FlyRules(name, resolved)
 }
 
-// 过滤不需要的属性，将 V2Fly 规则映射为统一格式并去重排序。
+// 过滤不需要的属性，将 V2Fly 规则映射为通用规则格式并去重排序。
 func formatV2FlyRules(listName string, entries []v2flyRule) ([]string, error) {
   return formatV2FlyRulesWithExcludedAttrs(listName, entries, map[string]bool{"ads": true, "!cn": true})
 }
