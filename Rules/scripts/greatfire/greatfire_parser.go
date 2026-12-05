@@ -4,7 +4,7 @@
 // 2. 数据来源
 //  从配置提供的 GreatFire API 地址读取分页 JSON，提取 items[].registrable 字段。
 // 3. 处理流程
-//  检查分页总数、处理请求重试、过滤 IP 和非法域名，并将国际化域名转换为 ASCII/Punycode。
+//  检查分页总数、处理请求重试、过滤非法域名，并将国际化域名转换为 ASCII/Punycode。
 // 4. 转换示例
 //  主流程转换示例：example.com -> DOMAIN-SUFFIX,example.com
 //  国际化域名转换示例：例子.测试 -> xn--fsqu00a.xn--0zwm56d
@@ -44,13 +44,10 @@ type greatFirePage struct {
   } `json:"items"`
 }
 
-// 校验并标准化 GreatFire 返回的域名，过滤 IP 和不支持的字符。
+// 校验并标准化 GreatFire 返回的域名，过滤不支持的字符。
 func normalizeGreatFireDomain(value string) string {
   domain := strings.TrimSpace(value)
   if domain == "" || strings.ContainsAny(domain, "/*_") {
-    return ""
-  }
-  if net.ParseIP(domain) != nil {
     return ""
   }
   domain = strings.TrimSuffix(domain, ".")
