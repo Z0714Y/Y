@@ -1299,6 +1299,14 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     if source.Config.Args.Path != "" {
       sections := parseSections(source.Lines, sourceType)
+      for sectionIndex := range sections {
+        for ruleIndex, rule := range sections[sectionIndex].Rules {
+          normalized, parseErr := custom.ParseRuleListAuto(rule)
+          if parseErr == nil && len(normalized) == 1 {
+            sections[sectionIndex].Rules[ruleIndex] = normalized[0]
+          }
+        }
+      }
       count := 0
       for _, item := range sections {
         count += len(item.Rules)
