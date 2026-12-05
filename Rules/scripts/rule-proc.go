@@ -1237,7 +1237,7 @@ func findNetRule(rules []string, n ipInfo) string {
   return ""
 }
 // 整理最终输出内容，合并规则分组并完成排序和统计。
-func prepareBody(d *dataSet) {
+func prepareBody(d *dataSet) error {
   body := []string{}
   cursor := 0
   for _, s := range d.Sections {
@@ -1248,19 +1248,17 @@ func prepareBody(d *dataSet) {
       body = append(body, s.Header)
     }
     body = append(body, s.Comments...)
-    bad, good := []string{}, []string{}
+    good := []string{}
     for _, r := range s.Rules {
+      if !validRule(r) {
+        return fmt.Errorf("invalid rule reached output preparation in %s: %q", sectionName(s), r)
+      }
       if !d.Removed[cursor] {
-        if validRule(r) {
-          good = append(good, r)
-        } else {
-          bad = append(bad, r)
-        }
+        good = append(good, r)
       }
       cursor++
     }
     sortRuleList(good)
-    body = append(body, bad...)
     body = append(body, good...)
   }
   if len(body) > 0 {
@@ -1271,6 +1269,7 @@ func prepareBody(d *dataSet) {
   sortUpstreamRuleList(up)
   body = append(body, up...)
   d.Body = body
+  return nil
 }
 // 根据输出配置加载来源、解析规则并构建待输出数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
@@ -1755,7 +1754,7 @@ func writeReport(root string, ds []*dataSet) error {
       for _, r := range s.Rules {
         if !validRule(r) {
           label := "自定义来源 " + s.Source
-          all = append(all, item{name, event{"INVALID", r, "分组：" + sectionName(s), label, "", "格式无效；原样保留在分组顶部，不参与排序、去重、覆盖判断和统计"}})
+          all = append(all, item{name, event{"INVALID", r, "分组：" + sectionName(s), label, "", "格式无效；来源校验失败，不应进入最终输出"}})
         }
       }
     }
@@ -1898,7 +1897,9 @@ func main() {
       continue
     }
     deduplicate(d)
-    prepareBody(d)
+    if e := prepareBody(d); e != nil {
+      fatal(e)
+    }
     prepared = append(prepared, d)
   }
   if len(prepared) > 0 {
