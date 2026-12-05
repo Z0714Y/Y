@@ -1451,42 +1451,7 @@ func writeOutput(d *dataSet) error {
   name := filepath.Base(d.Path)
   body := append([]string{}, d.Body...)
   stats := calculateOutputStatistics(d)
-  headers := []struct {
-    i int
-    h string
-  }{}
-  for i, s := range d.Sections {
-    if s.HasHeader {
-      headers = append(headers, struct {
-        i int
-        h string
-      }{i, s.Header})
-    }
-  }
-  formatted := []string{}
-  cursor := 0
-  for _, line := range body {
-    if cursor < len(headers) && line == headers[cursor].h {
-      h := headers[cursor]
-      formatted = append(formatted, fmt.Sprintf("%s  %d条", h.h, stats.SectionCounts[h.i]))
-      cursor++
-    } else if strings.HasPrefix(line, "# ") && !commentedRule.MatchString(line) {
-      isHeader := false
-      for _, h := range headers {
-        if line == h.h {
-          isHeader = true
-        }
-      }
-      if !isHeader {
-        formatted = append(formatted, fmt.Sprintf("%s  %d条", line, stats.UpstreamCount))
-      } else {
-        formatted = append(formatted, line)
-      }
-    } else {
-      formatted = append(formatted, line)
-    }
-  }
-  body = formatted
+  body = formatOutputSections(body, d.Sections, stats)
   if d.Output.Name == "direct" {
     x := []string{}
     for _, l := range body {
@@ -1522,40 +1487,12 @@ func writeOutput(d *dataSet) error {
     fmt.Println(name + " unchanged; skip writing.")
     return nil
   }
-  typeCounts := stats.TypeCounts
-  header := []string{"# NAME: " + name, "# AUTHOR: Z0714Y", "# REPO: https://github.com/Z0714Y/Y", "# UPDATED: " + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")}
-  order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"}
-  extra := []string{}
-  for k := range typeCounts {
-    found := false
-    for _, x := range order {
-      if x == k {
-        found = true
-      }
-    }
-    if !found {
-      extra = append(extra, k)
-    }
-  }
-  sort.Strings(extra)
-  order = append(order, extra...)
-  for _, k := range order {
-    if typeCounts[k] > 0 {
-      header = append(header, fmt.Sprintf("# %s: %d", k, typeCounts[k]))
-    }
-  }
-  if added > 0 {
-    header = append(header, fmt.Sprintf("# ADDED: %d", added))
-  }
-  if removed > 0 {
-    header = append(header, fmt.Sprintf("# REMOVED: %d", removed))
-  }
-  header = append(header, fmt.Sprintf("# TOTAL: %d", len(newRules)), "")
+  header := buildOutputHeader(name, stats)
   content := strings.TrimRight(strings.Join(append(header, body...), "\n"), "\n") + "\n"
   if err := writeAtomicFile(d.Path, []byte(content)); err != nil {
     return err
   }
-  fmt.Printf("Output: %s\nAdded rules: %d\nRemoved rules: %d\nTotal unique rules: %d\n", d.Path, added, removed, len(newRules))
+  fmt.Printf("Output: %s\nAdded rules: %d\nRemoved rules: %d\nTotal unique rules: %d\n", d.Path, stats.Added, stats.Removed, len(stats.NewRules))
   return nil
 }
 // 选择来源全部成功的输出；不完整输出保留已有文件。
