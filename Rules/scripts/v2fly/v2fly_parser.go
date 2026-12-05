@@ -391,7 +391,7 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
     }
   }
   if skippedRegexp > 0 {
-    fmt.Printf("[V2Fly] %s skipped %d regexp entries because they cannot be safely mapped to the supported rule types.\\n", listName, skippedRegexp)
+    fmt.Printf("[V2Fly] %s skipped %d regexp entries because they cannot be safely mapped to the supported rule types.\n", listName, skippedRegexp)
   }
   if len(rules) == 0 {
     return nil, fmt.Errorf("V2Fly list %s contains no usable rules", listName)
