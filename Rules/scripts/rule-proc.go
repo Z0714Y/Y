@@ -13,7 +13,7 @@
 //  V2Fly 条目：domain:example.com -> DOMAIN-SUFFIX,example.com
 //  通用规则：HOST-SUFFIX,example.com -> DOMAIN-SUFFIX,example.com
 // 5. 输出格式
-//  输出使用 Loon 规则格式，例如 DOMAIN,example.com、DOMAIN-SUFFIX,example.com、IP-CIDR,192.0.2.0/24,no-resolve。
+//  输出统一使用 类型,值 两字段格式，例如 DOMAIN,example.com、DOMAIN-SUFFIX,example.com、IP-CIDR,192.0.2.0/24。
 //  具体输出路径由 config.json 决定；同时生成规则统计信息和冲突报告。
 
 package main
