@@ -63,10 +63,6 @@ var commonRuleTypes = typeSet(
 )
 
 // Quantumult X 使用的规则类型别名。
-var quantumultXRuleTypes = typeSet(
-  "HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD", "IP6-CIDR",
-)
-
 // 统一规则校验选项。
 var commonOptions = clientOptions{
   allowWildcardNegation: true,
@@ -86,31 +82,6 @@ func typeSet(values ...string) map[string]bool {
     result[value] = true
   }
   return result
-}
-
-// 各客户端规则格式对应的类型映射和兼容性选项。
-var clientConfigs = map[string]clientOptions{
-  "loon": {
-    types: commonRuleTypes, errorName: "Loon", allowWildcardNegation: true,
-  },
-  "quantumult-x": {
-    types:     typeSet("HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD", "USER-AGENT", "IP-CIDR", "IP6-CIDR", "IP-ASN", "GEOIP"),
-    errorName: "Quantumult X", missingName: "Quantumult X rule",
-    rejectWildcardClasses: typeSet("HOST-WILDCARD"),
-  },
-  "surge": {
-    types: commonRuleTypes, errorName: "Surge", missingName: "Surge rule",
-    allowGeoIPUnknown: true, allowASNUnknown: true, allowASPrefix: true,
-  },
-  "standard": {
-    types: commonRuleTypes, errorName: "standard",
-    allowGeoIPUnknown: true, allowASNUnknown: true, allowASPrefix: true,
-  },
-  "mihomo": {
-    types:     typeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"),
-    errorName: "Mihomo classical", missingName: "Mihomo classical rule",
-    wildcardErrorName: "Mihomo", rejectWildcardClasses: typeSet("DOMAIN-WILDCARD"),
-  },
 }
 
 // 校验域名并转换为标准 ASCII/IDNA 表示。
@@ -468,11 +439,6 @@ func pythonTrimSpace(value string) string {
   return strings.TrimFunc(value, isPythonSpace)
 }
 
-// 按 Python 的空白字符规则去除字符串右侧空白。
-func pythonTrimRightSpace(value string) string {
-  return strings.TrimRightFunc(value, isPythonSpace)
-}
-
 // 检查字符串中是否包含空白字符。
 func containsWhitespace(value string) bool {
   for _, r := range value {
@@ -481,48 +447,6 @@ func containsWhitespace(value string) bool {
     }
   }
   return false
-}
-
-// 按通用规则语法拆分字段，并检查字段结构。
-func splitRuleFields(line string, lineNumber int) ([]string, error) {
-  parts := strings.Split(line, ",")
-  for i := range parts {
-    parts[i] = pythonTrimSpace(parts[i])
-  }
-  if len(parts) > 1 && (strings.Contains(parts[1], "\"") || strings.Contains(parts[1], "'")) {
-    return nil, fmt.Errorf("quoted rule values are not supported at line %d", lineNumber)
-  }
-  return parts, nil
-}
-
-// 移除 Surge 规则行中位于规则内容之后的行内注释。
-func stripSurgeInlineComment(line string) string {
-  var quote rune
-  atFieldStart := true
-  runes := []rune(line)
-  for i := 0; i < len(runes); i++ {
-    char := runes[i]
-    if quote != 0 {
-      if char == quote {
-        if i+1 < len(runes) && runes[i+1] == quote {
-          i++
-        } else {
-          quote = 0
-        }
-      }
-    } else if char == ',' {
-      atFieldStart = true
-    } else if isPythonSpace(char) && atFieldStart {
-    } else if (char == '"' || char == '\'') && atFieldStart {
-      quote = char
-      atFieldStart = false
-    } else if char == '#' || char == ';' || (char == '/' && i+1 < len(runes) && runes[i+1] == '/') {
-      return pythonTrimRightSpace(string(runes[:i]))
-    } else {
-      atFieldStart = false
-    }
-  }
-  return pythonTrimRightSpace(line)
 }
 
 // 按 Standard 规则语法拆分字段。
@@ -637,6 +561,9 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
   }
 
   sourceType := ruleUpper.String(parts[0])
+  if !commonRuleTypes[sourceType] && !quantumultXRuleTypes[sourceType] {
+    return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
+  }
   mapped := sourceType
   switch sourceType {
   case "HOST":
