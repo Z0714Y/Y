@@ -502,10 +502,14 @@ func splitRule(r string) (string, string, bool) {
   }
   return strings.TrimSpace(r[:i]), strings.TrimSpace(r[i+1:]), true
 }
-// 检查规则是否包含已知类型及非空值。
+// 检查规则类型、规则值及统一输出格式是否有效。
 func validRule(r string) bool {
-  kind, value, ok := splitRule(r)
-  return ok && value != "" && knownTypes[kind]
+  kind, _, ok := splitRule(r)
+  if !ok || !knownTypes[kind] {
+    return false
+  }
+  rules, err := custom.ParseRuleListAuto(r)
+  return err == nil && len(rules) == 1 && rules[0] == strings.TrimSpace(r)
 }
 // 按解析器限制规则类型，Custom 保留完整通用规则能力。
 func validSourceRule(parser, rule string) bool {
