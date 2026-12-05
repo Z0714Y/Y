@@ -23,12 +23,6 @@ on:
     paths:
       - "Rules/data/proxy.txt"
       - "Rules/data/direct.txt"
-      - "Rules/scripts/config.json"
-      - "Rules/scripts/rule-proc.go"
-      - "Rules/scripts/*.go"
-      - "Rules/scripts/**/*.go"
-      - "Rules/scripts/go.mod"
-      - "Rules/scripts/go.sum"
   workflow_dispatch:
 
 permissions:
