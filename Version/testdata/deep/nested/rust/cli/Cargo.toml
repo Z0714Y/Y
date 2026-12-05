@@ -5,7 +5,7 @@ edition = "2021"
 
 [dependencies]
 serde = "=1.0.229"
-regex = "=1.7.0"
+regex = "=1.13.2"
 thiserror = "=1.0.37"
 
 [dev-dependencies]
