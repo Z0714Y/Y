@@ -59,7 +59,6 @@ var commonRuleTypes = typeSet(
   "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP",
 )
 
-// Quantumult X 使用的规则类型别名。
 // Quantumult X 专用规则类型别名。
 var quantumultXRuleTypes = typeSet(
   "HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD", "IP6-CIDR",
@@ -576,16 +575,10 @@ func parseStandaloneRule(line string, lineNumber int) (string, error) {
   return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
 }
 
-// ParseRuleList 解析规则列表，自动兼容通用规则类型和 Quantumult X 类型别名。
-func ParseRuleList(content string, formats ...string) ([]string, error) {
-  if len(formats) > 1 {
+// ParseRuleList 保留旧解析入口，旧格式参数不再参与规则分派。
+func ParseRuleList(content string, legacyFormats ...string) ([]string, error) {
+  if len(legacyFormats) > 1 {
     return nil, fmt.Errorf("ParseRuleList accepts at most one legacy format argument")
-  }
-  if len(formats) == 1 {
-    format := strings.ToLower(pythonTrimSpace(formats[0]))
-    if format != "" && format != "common" && format != "quantumult-x" {
-      return nil, fmt.Errorf("unsupported legacy input format: %s", format)
-    }
   }
   return ParseRuleListAuto(content)
 }
