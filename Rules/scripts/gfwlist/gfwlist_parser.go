@@ -16,10 +16,13 @@ package gfwlist
 
 import (
   "encoding/base64"
+  "fmt"
   "net/netip"
   "net/url"
   "sort"
   "strings"
+
+  "rules.local/parsers/custom"
 )
 
 // 判断字符串是否为有效 IP 地址。
@@ -146,6 +149,74 @@ func ParseGFWList(content string) ([]string, []string, []string, []string) {
     domainBlack[i] = strings.TrimPrefix(domain, "*.")
   }
   return domainBlack, domainWhite, ipBlack, ipWhite
+}
+
+// 保存 GFWList 转换后的通用规则和白名单信息。
+type RuleResult struct {
+  Rules            []string
+  WhitelistDomains []string
+  WhitelistIPs     []string
+}
+
+// 按 GFWList 的通配符规则提取可转换的域名后缀。
+func gfwStripWildcard(domain string) string {
+  if !strings.Contains(domain, "*") {
+    return domain
+  }
+  parts := strings.Split(strings.TrimSpace(domain), ".")
+  last := -1
+  for index, part := range parts {
+    if strings.Contains(part, "*") {
+      last = index
+    }
+  }
+  suffix := parts[last+1:]
+  if len(suffix) < 2 {
+    return ""
+  }
+  for _, part := range suffix {
+    if part == "" {
+      return ""
+    }
+  }
+  return strings.Join(suffix, ".")
+}
+
+// ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
+func ParseGFWListRules(content string) RuleResult {
+  domainBlack, domainWhite, ipBlack, ipWhite := ParseGFWList(content)
+  rules := make(map[string]struct{})
+
+  for _, original := range domainBlack {
+    domain := gfwStripWildcard(original)
+    if domain == "" {
+      if strings.Contains(original, "*") {
+        fmt.Printf("[WILDCARD] GFWList %s -> (dropped)\\n", original)
+      }
+      continue
+    }
+
+    normalized, ok := custom.NormalizeDomain(domain)
+    if !ok {
+      fmt.Printf("[INVALID] GFWList domain dropped: %s\\n", original)
+      continue
+    }
+    rules["DOMAIN-SUFFIX,"+strings.ToLower(normalized)] = struct{}{}
+  }
+
+  for _, rule := range FormatGFWIPCIDRRules(ipBlack) {
+    rules[rule] = struct{}{}
+  }
+
+  result := RuleResult{
+    Rules:            make([]string, 0, len(rules)),
+    WhitelistDomains: domainWhite,
+    WhitelistIPs:     ipWhite,
+  }
+  for rule := range rules {
+    result.Rules = append(result.Rules, rule)
+  }
+  return result
 }
 
 // FormatGFWIPCIDRRules 将 IP 黑名单转换为 IP-CIDR 规则。
