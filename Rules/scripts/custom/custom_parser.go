@@ -883,7 +883,7 @@ func detectRuleFormat(content string) (string, error) {
   if !hasRules { return "", fmt.Errorf("source contains no rules") }
   if allIP { return "standard", nil }
   if hasLoonSuffix { return "loon", nil }
-  candidates := []string{"loon", "standard", "clash", "mihomo", "mihomo-domain", "stash-domain", "surge", "stash", "egern", "quantumult-x", "shadowrocket"}
+  candidates := []string{"standard", "loon", "clash", "mihomo", "mihomo-domain", "stash-domain", "surge", "stash", "egern", "quantumult-x", "shadowrocket"}
   var firstErr error
   for _, format := range candidates {
     if _, err := ParseRuleList(content, format); err == nil { return format, nil
