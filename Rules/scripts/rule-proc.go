@@ -1546,10 +1546,13 @@ func writeOutput(d *dataSet) error {
     return a
   }
   newRules, oldRules := map[string]bool{}, map[string]bool{}
-  for _, r := range rules(body) {
-    if validRule(r) {
-      newRules[r] = true
+  for i, e := range d.Entries {
+    if e.Valid && !d.Removed[i] {
+      newRules[e.Rule] = true
     }
+  }
+  for _, r := range d.Upstream {
+    newRules[r] = true
   }
   for _, r := range rules(d.Old) {
     if validRule(r) {
