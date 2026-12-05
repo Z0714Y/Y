@@ -1,6 +1,6 @@
 // 文件说明：custom_parser.go
 // 1. 功能目标
-//  自动识别并解析常见代理客户端规则及纯域名、IP/CIDR 列表，统一转换为 Loon 规则格式。
+//  自动识别并解析常见代理客户端规则及纯域名、IP/CIDR 列表，统一转换为通用规则格式。
 // 2. 支持格式
 //  Loon、Quantumult X、Egern、Shadowrocket、Surge、Stash、Clash、Mihomo、Standard。
 //  同时支持纯域名列表和纯 IP/CIDR 列表；具体语法以解析器实际校验范围为准。
@@ -10,7 +10,7 @@
 //  example.com -> DOMAIN-SUFFIX,example.com
 //  192.0.2.0/24 -> IP-CIDR,192.0.2.0/24
 // 4. 输出格式
-//  统一规则类型包括 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD、DOMAIN-WILDCARD、URL-REGEX、USER-AGENT、
+//  统一通用规则类型包括 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD、DOMAIN-WILDCARD、URL-REGEX、USER-AGENT、
 //  IP-CIDR、IP-CIDR6、IP-ASN 和 GEOIP。
 // 5. 处理边界
 //  只负责格式识别、字段解析、校验和标准化；不负责下载数据、合并规则或写入文件。
