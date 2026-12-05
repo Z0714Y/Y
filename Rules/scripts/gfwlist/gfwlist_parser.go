@@ -1,6 +1,6 @@
 // 文件说明
 // 1. 功能目标
-//  解码并解析 GFWList，提取黑白名单条目，供主流程过滤、去重和转换。
+//  解码并解析 GFWList，提取域名黑白名单，供主流程过滤和去重。
 // 2. 数据来源
 //  接收调用方获取的 GFWList 文本；内容为 Base64 时先尝试解码。
 // 3. 处理流程
@@ -53,7 +53,7 @@ func gfwExtractDomainFromURL(value string) string {
 }
 
 // ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
-func ParseGFWList(content string) ([]string, []string, []string, []string) {
+func ParseGFWList(content string) ([]string, []string) {
   decoded, err := base64.StdEncoding.DecodeString(strings.TrimSpace(content))
   if err == nil {
     content = string(decoded)
