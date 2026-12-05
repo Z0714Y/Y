@@ -1414,16 +1414,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     for _, rule := range result.Rules { upstream[rule] = true }
   }
   for rule := range upstream { data.Upstream = append(data.Upstream, rule) }
-  for _, section := range data.Sections {
-    for _, rule := range section.Rules {
-      if !validRule(rule) {
-        fmt.Printf("::warning title=无效规则::%s 中的 %q 不是合法的 “类型,值” 格式，已原样置于该分组顶部，不参与排序、去重和统计。\n", sectionName(section), rule)
-      }
-    }
-  }
   for sectionIndex, section := range data.Sections {
     for ruleIndex, rule := range section.Rules {
-      data.Entries = append(data.Entries, entry{rule, sectionName(section), sectionIndex, ruleIndex, validRule(rule)})
+      data.Entries = append(data.Entries, entry{rule, sectionName(section), sectionIndex, ruleIndex, true})
     }
   }
   labels := []string{}
@@ -1737,12 +1730,10 @@ func writeReport(root string, ds []*dataSet) error {
     for _, p := range d.WhiteConflicts {
       all = append(all, item{name, event{"WHITELIST_NOT_EFFECTIVE", p.Rule, p.Cover, "GFWList 白名单", "上游", "白名单条目位于保留的上游父规则之下，无法完全排除"}})
     }
-    for _, s := range d.Sections {
-      for _, r := range s.Rules {
-        if !validRule(r) {
-          label := "自定义来源 " + s.Source
-          all = append(all, item{name, event{"INVALID", r, "分组：" + sectionName(s), label, "", "格式无效；来源校验失败，不应进入最终输出"}})
-        }
+    for _, e := range d.Entries {
+      if !e.Valid {
+        label := "自定义来源 " + e.Source
+        all = append(all, item{name, event{"INVALID", e.Rule, "分组：" + sectionName(d.Sections[e.Section]), label, "", "格式无效；来源校验失败，不应进入最终输出"}})
       }
     }
   }
