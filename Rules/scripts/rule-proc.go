@@ -66,34 +66,34 @@ func ruleTypeSet(values ...string) map[string]bool {
   return result
 }
 
-// 保存数据源或输出项的路径、地址及关联来源配置。
+// 保存数据源的远程地址或本地文件路径。
 type configArgs struct {
   // 远程数据源地址。
   URI string
-  // 本地输入文件或输出文件路径。
+  // 本地输入文件路径。
   Path string
-  // 当前输出项引用的输入源类型。
-  Sources []string
 }
-// 定义一个输入源及其启用状态、分组和读取参数。
+// 定义一个输入源及其解析器、输出目标和读取参数。
 type inputConfig struct {
-  // 输入源类型，对应 config.json 中的 type。
-  Type string
-  // 输入源所属的 Direct 或 Proxy 分组。
-  Group string
-  // 是否启用该输入源。
+  // 数据源唯一名称。
+  Name string
+  // 对应的 Go 解析器文件名。
+  Parser string
+  // 所属输出项名称。
+  Output string
+  // 是否启用该数据源。
   Enabled bool
-  // 输入源的地址或本地路径参数。
+  // 数据源地址或本地路径参数。
   Args configArgs
 }
-// 定义一个规则输出项及其启用状态和生成参数。
+// 定义一个输出项及其生成路径和启用状态。
 type outputConfig struct {
-  // 输出类型，当前为 direct 或 proxy。
-  Type string
+  // 输出项唯一名称。
+  Name string
+  // 生成文件路径。
+  Path string
   // 是否生成该输出文件。
   Enabled bool
-  // 输出路径及关联的输入源。
-  Args configArgs
 }
 // 承载 config.json 中的输入源和输出配置。
 type configFile struct {
@@ -137,11 +137,12 @@ func sourceKind(source inputConfig) string {
 // 统一专用解析器的函数签名。
 type sourceParser func(sourceData) (parsedSource, error)
 
-// 按来源类型注册三个需要专用解析流程的数据源解析器。
-var dedicatedParserRegistry = map[string]sourceParser{
-  "greatfire": parseGreatFireSource,
-  "gfwlist": parseGFWListSource,
-  "v2fly": parseV2FlySource,
+// 按配置中的解析器文件名注册解析能力，不绑定具体数据源名称。
+var parserRegistry = map[string]sourceParser{
+  "custom_parser.go": parseCustomSource,
+  "greatfire_parser.go": parseGreatFireSource,
+  "gfwlist_parser.go": parseGFWListSource,
+  "v2fly_parser.go": parseV2FlySource,
 }
 
 
@@ -200,14 +201,26 @@ func parseV2FlySource(source sourceData) (parsedSource, error) {
   return parsedSource{Rules: rules}, nil
 }
 
-// 按来源类型调用专用解析器；未注册专用解析器时自动识别规则格式。
-func parseSource(source sourceData) (parsedSource, error) {
-  if parser, ok := dedicatedParserRegistry[source.Config.Type]; ok { return parser(source) }
+// 使用通用解析器自动识别规则格式。
+func parseCustomSource(source sourceData) (parsedSource, error) {
   content, err := fetchSource(source.Config.Args.URI)
-  if err != nil { return parsedSource{}, err }
+  if err != nil {
+    return parsedSource{}, err
+  }
   rules, err := custom.ParseRuleListAuto(content)
-  if err != nil { return parsedSource{}, fmt.Errorf("automatic rule format detection failed: %w", err) }
+  if err != nil {
+    return parsedSource{}, fmt.Errorf("automatic rule format detection failed: %w", err)
+  }
   return parsedSource{Rules: rules}, nil
+}
+
+// 根据配置指定的解析器文件名调用对应解析能力。
+func parseSource(source sourceData) (parsedSource, error) {
+  parser, ok := parserRegistry[source.Config.Parser]
+  if !ok {
+    return parsedSource{}, fmt.Errorf("unsupported parser: %s", source.Config.Parser)
+  }
+  return parser(source)
 }
 // 保存规则文件中的一个分组，包括标题、注释、规则和来源。
 type section struct {
@@ -413,66 +426,79 @@ func fetchSource(raw string) (string, error) {
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
   var cfg configFile
   b, err := os.ReadFile(filepath.Join(root, "Rules/scripts/config.json"))
-  if err != nil { return cfg, nil, nil, err }
-  if err = json.Unmarshal(b, &cfg); err != nil { return cfg, nil, nil, err }
-  if cfg.Input == nil || cfg.Output == nil { return cfg, nil, nil, fmt.Errorf("config.json must contain input and output arrays") }
+  if err != nil {
+    return cfg, nil, nil, err
+  }
+  if err = json.Unmarshal(b, &cfg); err != nil {
+    return cfg, nil, nil, err
+  }
+  if cfg.Input == nil || cfg.Output == nil {
+    return cfg, nil, nil, fmt.Errorf("config.json must contain input and output arrays")
+  }
+
+  outputsByName := make(map[string]outputConfig, len(cfg.Output))
+  outputPaths := make(map[string]bool, len(cfg.Output))
+  outputs := make([]outputConfig, 0, len(cfg.Output))
+  for _, output := range cfg.Output {
+    if !sourceTypePattern.MatchString(output.Name) {
+      return cfg, nil, nil, fmt.Errorf("invalid output name: %q", output.Name)
+    }
+    if _, exists := outputsByName[output.Name]; exists {
+      return cfg, nil, nil, fmt.Errorf("duplicate output name: %s", output.Name)
+    }
+    path, err := safePath(root, output.Path)
+    if err != nil {
+      return cfg, nil, nil, err
+    }
+    if outputPaths[path] {
+      return cfg, nil, nil, fmt.Errorf("multiple outputs target the same path: %s", path)
+    }
+    outputPaths[path] = true
+    outputsByName[output.Name] = output
+    if output.Enabled {
+      outputs = append(outputs, output)
+    }
+  }
 
   inputs := make(map[string]inputConfig, len(cfg.Input))
   for _, in := range cfg.Input {
-    if !sourceTypePattern.MatchString(in.Type) { return cfg, nil, nil, fmt.Errorf("invalid input type: %q", in.Type) }
-    if _, exists := inputs[in.Type]; exists { return cfg, nil, nil, fmt.Errorf("duplicate input type: %s", in.Type) }
-    if in.Group != "" && !strings.EqualFold(in.Group, "direct") && !strings.EqualFold(in.Group, "proxy") {
-      return cfg, nil, nil, fmt.Errorf("input %s has invalid group %q", in.Type, in.Group)
+    if !sourceTypePattern.MatchString(in.Name) {
+      return cfg, nil, nil, fmt.Errorf("invalid input name: %q", in.Name)
     }
-    if in.Args.Path != "" && in.Args.URI != "" { return cfg, nil, nil, fmt.Errorf("input %s cannot define both args.path and args.uri", in.Type) }
-    inputs[in.Type] = in
-  }
-
-  outputs := make([]outputConfig, 0, len(cfg.Output))
-  outputTypes, outputPaths, sourceOwners := map[string]bool{}, map[string]bool{}, map[string]string{}
-  for _, output := range cfg.Output {
-    outType := strings.ToLower(output.Type)
-    if strings.TrimSpace(output.Type) == "" || output.Type != strings.TrimSpace(output.Type) || outputTypes[outType] { return cfg, nil, nil, fmt.Errorf("invalid or duplicate output type: %s", output.Type) }
-    if outType != "proxy" && outType != "direct" { return cfg, nil, nil, fmt.Errorf("unsupported output type: %s", output.Type) }
-    outputTypes[outType] = true
-    if strings.TrimSpace(output.Args.Path) == "" || len(output.Args.Sources) == 0 { return cfg, nil, nil, fmt.Errorf("output %s has invalid path or empty sources", output.Type) }
-    path, err := safePath(root, output.Args.Path)
-    if err != nil { return cfg, nil, nil, err }
-    if outputPaths[path] { return cfg, nil, nil, fmt.Errorf("multiple outputs target the same path: %s", path) }
-    outputPaths[path] = true
-    seen := map[string]bool{}
-    for _, sourceType := range output.Args.Sources {
-      if seen[sourceType] { return cfg, nil, nil, fmt.Errorf("output %s contains duplicate source: %s", output.Type, sourceType) }
-      seen[sourceType] = true
-      input, exists := inputs[sourceType]
-      if !exists { return cfg, nil, nil, fmt.Errorf("output %s references unknown input: %s", output.Type, sourceType) }
-      if owner, exists := sourceOwners[sourceType]; exists {
-        return cfg, nil, nil, fmt.Errorf("input %s is assigned to multiple outputs: %s and %s", sourceType, owner, output.Type)
-      }
-      sourceOwners[sourceType] = output.Type
-      if input.Group != "" && !strings.EqualFold(input.Group, output.Type) {
-        return cfg, nil, nil, fmt.Errorf("input %s group %s does not match output %s", sourceType, input.Group, output.Type)
-      }
+    if _, exists := inputs[in.Name]; exists {
+      return cfg, nil, nil, fmt.Errorf("duplicate input name: %s", in.Name)
     }
-    if output.Enabled { outputs = append(outputs, output) }
-  }
-  for _, in := range cfg.Input {
-    if _, exists := sourceOwners[in.Type]; !exists { return cfg, nil, nil, fmt.Errorf("input %s is not assigned to an output source list", in.Type) }
+    if _, exists := parserRegistry[in.Parser]; !exists {
+      return cfg, nil, nil, fmt.Errorf("input %s references unknown parser: %s", in.Name, in.Parser)
+    }
+    if _, exists := outputsByName[in.Output]; !exists {
+      return cfg, nil, nil, fmt.Errorf("input %s references unknown output: %s", in.Name, in.Output)
+    }
+    if (in.Args.Path == "") == (in.Args.URI == "") {
+      return cfg, nil, nil, fmt.Errorf("input %s must define exactly one of args.path or args.uri", in.Name)
+    }
+    inputs[in.Name] = in
   }
 
   required := map[string]bool{}
-  for _, output := range outputs {
-    for _, sourceType := range output.Args.Sources {
-      if inputs[sourceType].Enabled { required[sourceType] = true }
+  for _, in := range cfg.Input {
+    output, exists := outputsByName[in.Output]
+    if in.Enabled && exists && output.Enabled {
+      required[in.Name] = true
     }
   }
+
   loaded := make(map[string]sourceData, len(required))
   for _, in := range cfg.Input {
-    if !required[in.Type] { continue }
+    if !required[in.Name] {
+      continue
+    }
     source := sourceData{Config: in}
     if in.Args.Path != "" {
       path, err := safePath(root, in.Args.Path)
-      if err != nil { return cfg, nil, nil, err }
+      if err != nil {
+        return cfg, nil, nil, err
+      }
       source.Lines, err = linesFromFile(path)
       if err != nil {
         source.Error = fmt.Sprintf("required input file not found: %s: %v", path, err)
@@ -480,11 +506,12 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     } else {
       uri := strings.TrimSpace(in.Args.URI)
       if !validSourceURL(uri) {
-        source.Error = fmt.Sprintf("input %s requires HTTPS or a loopback test URI: %q", in.Type, uri)
+        source.Error = fmt.Sprintf("input %s requires HTTPS or a loopback test URI: %q", in.Name, uri)
       }
     }
-    loaded[in.Type] = source
+    loaded[in.Name] = source
   }
+
   return cfg, loaded, outputs, nil
 }
 // 将一条规则拆分为类型和值。
@@ -1259,15 +1286,30 @@ func prepareBody(d *dataSet) {
 }
 // 根据输出配置加载来源、解析规则并构建待输出数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
-  path, err := safePath(root, output.Args.Path)
-  if err != nil { return nil, err }
+  path, err := safePath(root, output.Path)
+  if err != nil {
+    return nil, err
+  }
   data := &dataSet{Output: output, Path: path, Removed: map[int]bool{}}
   if old, err := linesFromFile(path); err == nil { data.Old = old } else if !os.IsNotExist(err) { return nil, err }
 
   upstream := map[string]bool{}
-  for _, sourceType := range output.Args.Sources {
-    source, ok := loaded[sourceType]
-    if !ok { continue }
+  sourceNames := make([]string, 0, len(loaded))
+  for name, source := range loaded {
+    if source.Config.Output == output.Name {
+      sourceNames = append(sourceNames, name)
+    }
+  }
+  sort.Slice(sourceNames, func(i, j int) bool {
+    for left, right := range sourceNames {
+      if left == i && right == j {
+        return false
+      }
+    }
+    return sourceNames[i] < sourceNames[j]
+  })
+  for _, sourceType := range sourceNames {
+    source := loaded[sourceType]
     if source.Error != "" {
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
@@ -1360,18 +1402,16 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
   }
   labels := []string{}
-  defaults := map[string]string{"gfwlist": "GFWList", "greatfire": "GreatFire", "blackmatrix7": "BlackMatrix7", "telegram_cidr": "Telegram CIDR"}
-  for _, sourceType := range output.Args.Sources {
-    if source, ok := loaded[sourceType]; ok && source.Config.Args.Path == "" {
-      label := defaults[sourceType]
-      if label == "" {
-        label = sourceType
-      }
-      labels = append(labels, label)
+  for _, source := range loaded {
+    if source.Config.Output == output.Name && source.Config.Args.Path == "" {
+      labels = append(labels, source.Config.Name)
     }
   }
+  sort.Strings(labels)
   data.UpstreamLabel = "Upstream"
-  if len(labels) > 0 { data.UpstreamLabel = strings.Join(labels, " + ") }
+  if len(labels) > 0 {
+    data.UpstreamLabel = strings.Join(labels, " + ")
+  }
   return data, nil
 }
 // 确定规则分组的显示名称。
@@ -1465,7 +1505,7 @@ func writeOutput(d *dataSet) error {
     }
   }
   body = formatted
-  if name == "Direct.txt" {
+  if d.Output.Name == "direct" {
     x := []string{}
     for _, l := range body {
       if strings.TrimSpace(l) != "GEOIP,CN" {
@@ -1675,19 +1715,13 @@ func writeReport(root string, ds []*dataSet) error {
     for _, s := range d.Sections {
       for _, r := range s.Rules {
         if !validRule(r) {
-          label := "自定义"
-          if s.Source == "custom_proxy" {
-            label = "自定义代理"
-          }
-          if s.Source == "custom_direct" {
-            label = "自定义直连"
-          }
+          label := "自定义来源 " + s.Source
           all = append(all, item{name, event{"INVALID", r, "分组：" + sectionName(s), label, "", "格式无效；原样保留在分组顶部，不参与排序、去重、覆盖判断和统计"}})
         }
       }
     }
   }
-  labels := map[string]string{"Proxy.txt": "Proxy", "Direct.txt": "Direct"}
+  labels := map[string]string{}
   types := map[string]string{"DUPLICATE": "完全重复", "COVERED": "自定义规则被覆盖", "UPSTREAM_DUPLICATE": "上游内部重复", "UPSTREAM_COVERED": "上游内部覆盖", "WHITELIST_FILTER": "白名单过滤", "WHITELIST_NOT_EFFECTIVE": "白名单未生效", "INVALID": "格式无效"}
   lines := []string{"## 规则冲突报告", "更新：" + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05") + "（北京时间）", fmt.Sprintf("总计：%d 项", len(all))}
   for _, d := range ds {
@@ -1700,10 +1734,7 @@ func writeReport(root string, ds []*dataSet) error {
         count[x.e.Type]++
       }
     }
-    label := labels[name]
-    if label == "" {
-      label = name
-    }
+    label := d.Output.Name
     lines = append(lines, "", fmt.Sprintf("### %s · %d 项", label, len(selected)))
     if len(selected) == 0 {
       lines = append(lines, "- 无冲突或无效项")
@@ -1727,11 +1758,7 @@ func writeReport(root string, ds []*dataSet) error {
         other := strings.Join(strings.Fields(e.Other), " ")
         action := strings.Join(strings.Fields(e.Action), " ")
         if k == "DUPLICATE" || k == "COVERED" {
-          if name == "Proxy.txt" {
-            action = "该自定义规则已从输出中移除，请从 Rules/data/proxy.txt 删除此规则"
-          } else if name == "Direct.txt" {
-            action = "该自定义规则已从输出中移除，请从 Rules/data/direct.txt 删除此规则"
-          }
+          action = "该自定义规则已从输出中移除，请检查对应的自定义输入来源"
         }
         detail := code(e.Rule)
         if k == "INVALID" {
@@ -1768,10 +1795,7 @@ func writeReport(root string, ds []*dataSet) error {
     rows := []string{}
     for _, x := range all {
       if x.e.Type == "WHITELIST_NOT_EFFECTIVE" {
-        label := labels[x.name]
-        if label == "" {
-          label = x.name
-        }
+        label := x.name
         rows = append(rows, fmt.Sprintf("- %s：\x60%s\x60 ← \x60%s\x60", label, x.e.Rule, x.e.Other))
       }
     }
@@ -1832,7 +1856,7 @@ func main() {
       if len(d.SourceReports) > 0 {
         prepared = append(prepared, d)
       }
-      fmt.Printf("No successful input sources for %s; existing output is left unchanged.\n", o.Type)
+      fmt.Printf("No successful input sources for %s; existing output is left unchanged.\n", o.Name)
       continue
     }
     deduplicate(d)
@@ -1864,8 +1888,11 @@ func main() {
     }
   }
 
-  // 全量分类处理独立运行，失败时不影响 Direct 和 Proxy 输出。
-  if source, ok := loaded["v2fly"]; ok && source.Config.Enabled && source.Config.Args.URI != "" {
+  // V2Fly 全量分类处理由解析器能力触发，不依赖数据源名称。
+  for _, source := range loaded {
+    if source.Config.Parser != "v2fly_parser.go" || source.Config.Args.URI == "" {
+      continue
+    }
     if err := v2fly.ProcessV2FlyCategories(source.Config.Args.URI, root); err != nil {
       reportPath := filepath.Join(root, "Rules", "reports", "v2fly_categories.md")
       report := "## V2Fly 全量分类处理报告\n状态：失败\n错误：" + strings.Join(strings.Fields(err.Error()), " ") + "\n"
