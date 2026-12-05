@@ -88,6 +88,80 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
   return stats
 }
 
+// 为规则分组标题添加规则数量。
+func formatOutputSections(body []string, sections []section, stats outputStatistics) []string {
+  headers := []struct {
+    i int
+    h string
+  }{}
+  for i, item := range sections {
+    if item.HasHeader {
+      headers = append(headers, struct {
+        i int
+        h string
+      }{i, item.Header})
+    }
+  }
+  formatted := []string{}
+  cursor := 0
+  for _, line := range body {
+    if cursor < len(headers) && line == headers[cursor].h {
+      header := headers[cursor]
+      formatted = append(formatted, fmt.Sprintf("%s  %d条", header.h, stats.SectionCounts[header.i]))
+      cursor++
+    } else if strings.HasPrefix(line, "# ") && !commentedRule.MatchString(line) {
+      isHeader := false
+      for _, header := range headers {
+        if line == header.h {
+          isHeader = true
+        }
+      }
+      if !isHeader {
+        formatted = append(formatted, fmt.Sprintf("%s  %d条", line, stats.UpstreamCount))
+      } else {
+        formatted = append(formatted, line)
+      }
+    } else {
+      formatted = append(formatted, line)
+    }
+  }
+  return formatted
+}
+
+// 生成规则文件头部的分类、增删和总量统计。
+func buildOutputHeader(name string, stats outputStatistics) []string {
+  typeCounts := stats.TypeCounts
+  header := []string{"# NAME: " + name, "# AUTHOR: Z0714Y", "# REPO: https://github.com/Z0714Y/Y", "# UPDATED: " + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")}
+  order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"}
+  extra := []string{}
+  for kind := range typeCounts {
+    found := false
+    for _, item := range order {
+      if item == kind {
+        found = true
+      }
+    }
+    if !found {
+      extra = append(extra, kind)
+    }
+  }
+  sort.Strings(extra)
+  order = append(order, extra...)
+  for _, kind := range order {
+    if typeCounts[kind] > 0 {
+      header = append(header, fmt.Sprintf("# %s: %d", kind, typeCounts[kind]))
+    }
+  }
+  if stats.Added > 0 {
+    header = append(header, fmt.Sprintf("# ADDED: %d", stats.Added))
+  }
+  if stats.Removed > 0 {
+    header = append(header, fmt.Sprintf("# REMOVED: %d", stats.Removed))
+  }
+  header = append(header, fmt.Sprintf("# TOTAL: %d", len(stats.NewRules)), "")
+  return header
+}
+
 // 汇总不支持规则类型的数量并生成稳定排序的提示文本。
 func formatSkippedRuleCounts(skipped map[string]int) (int, string) {
   kinds := make([]string, 0, len(skipped))
