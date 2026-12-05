@@ -1,19 +1,16 @@
 // 文件说明：custom_parser.go
 // 1. 功能目标
-//  自动识别并解析常见代理客户端规则及纯域名、IP/CIDR 列表，统一转换为通用规则格式。
-// 2. 支持格式
-//  Loon、Quantumult X、Surge、Mihomo Classical 和 Standard。
-// 3. 转换示例
-//  HOST-SUFFIX,example.com -> DOMAIN-SUFFIX,example.com
-//  DOMAIN,example.com -> DOMAIN,example.com
+//  识别统一规则类型及 Quantumult X 类型别名，转换为统一规则格式。
+// 2. 支持规则类型
+//  DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD、DOMAIN-WILDCARD、USER-AGENT、
+//  IP-CIDR、IP-CIDR6、IP-ASN 和 GEOIP。
+// 3. 简写规则
 //  .example.com -> DOMAIN-SUFFIX,example.com
 //  www.example.com -> DOMAIN,www.example.com
-//  192.0.2.0/24 -> IP-CIDR,192.0.2.0/24
-// 4. 输出格式
-//  统一通用规则类型包括 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD、DOMAIN-WILDCARD、URL-REGEX、USER-AGENT、
-//  IP-CIDR、IP-CIDR6、IP-ASN 和 GEOIP。
-// 5. 处理边界
-//  只负责格式识别、字段解析、校验和标准化；不负责下载数据、合并规则或写入文件。
+//  HOST-SUFFIX,example.com -> DOMAIN-SUFFIX,example.com
+//  IP6-CIDR,2001:db8::/32 -> IP-CIDR6,2001:db8::/32
+// 4. 处理边界
+//  只负责规则字段解析、校验和标准化；不负责下载数据、合并规则或写入文件。
 
 package custom
 import (
@@ -47,7 +44,7 @@ var (
 )
 
 // 保存统一规则解析时使用的兼容选项。
-type clientOptions struct {
+type ruleOptions struct {
   allowWildcardNegation bool
   allowGeoIPLAN         bool
   allowGeoIPUnknown     bool
@@ -63,8 +60,13 @@ var commonRuleTypes = typeSet(
 )
 
 // Quantumult X 使用的规则类型别名。
+// Quantumult X 专用规则类型别名。
+var quantumultXRuleTypes = typeSet(
+  "HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD", "IP6-CIDR",
+)
+
 // 统一规则校验选项。
-var commonOptions = clientOptions{
+var commonOptions = ruleOptions{
   allowWildcardNegation: true,
   allowGeoIPLAN:         true,
   allowGeoIPUnknown:     true,
@@ -357,7 +359,7 @@ func containsLetter(value string) bool {
 }
 
 // 按规则类型校验字段，并生成统一格式的规则。
-func normalizeRule(ruleType, value string, line int, options clientOptions) (string, error) {
+func normalizeRule(ruleType, value string, line int, options ruleOptions) (string, error) {
   if value == "" {
     return "", fmt.Errorf("missing rule value at line %d", line)
   }
@@ -380,15 +382,6 @@ func normalizeRule(ruleType, value string, line int, options clientOptions) (str
       return "", fmt.Errorf("invalid domain keyword at line %d: %s", line, value)
     }
     return ruleType + "," + keyword, nil
-  case "URL-REGEX":
-    pattern := pythonTrimSpace(value)
-    if pattern == "" {
-      return "", fmt.Errorf("invalid URL regular expression at line %d: empty pattern", line)
-    }
-    if _, err := regexp.Compile(pattern); err != nil {
-      return "", fmt.Errorf("invalid URL regular expression at line %d: %w", line, err)
-    }
-    return ruleType + "," + pattern, nil
   case "USER-AGENT":
     ua := pythonTrimSpace(value)
     if ua == "" || strings.ContainsAny(ua, "\\\n\r") {
@@ -449,8 +442,8 @@ func containsWhitespace(value string) bool {
   return false
 }
 
-// 按 Standard 规则语法拆分字段。
-func splitStandardRuleFields(line string, lineNumber int) ([]string, error) {
+// 按统一规则语法拆分字段。
+func splitRuleFields(line string, lineNumber int) ([]string, error) {
   var fields []string
   var field strings.Builder
   quoted, closedQuote := false, false
@@ -489,60 +482,6 @@ func splitStandardRuleFields(line string, lineNumber int) ([]string, error) {
     }
   }
   if quoted {
-    return nil, fmt.Errorf("unclosed quoted field at line %d", lineNumber)
-  }
-  fields = append(fields, pythonTrimSpace(field.String()))
-  return fields, nil
-}
-
-// 按 Surge 规则语法拆分字段，并处理其专用注释规则。
-func splitSurgeRuleFields(line string, lineNumber int) ([]string, error) {
-  var fields []string
-  var field strings.Builder
-  var quote rune
-  closedQuote := false
-  runes := []rune(line)
-  for i := 0; i < len(runes); i++ {
-    char := runes[i]
-    if quote != 0 {
-      if char == quote {
-        if i+1 < len(runes) && runes[i+1] == quote {
-          field.WriteRune(char)
-          i++
-        } else {
-          quote = 0
-          closedQuote = true
-        }
-      } else {
-        field.WriteRune(char)
-      }
-    } else if closedQuote {
-      if char == ',' {
-        fields = append(fields, pythonTrimSpace(field.String()))
-        fields = append(fields, pythonTrimSpace(string(runes[i+1:])))
-        return fields, nil
-      } else if !isPythonSpace(char) {
-        return nil, fmt.Errorf("invalid quoted field at line %d", lineNumber)
-      }
-    } else if (char == '"' || char == '\'') && pythonTrimSpace(field.String()) == "" {
-      quote = char
-      field.Reset()
-    } else if char == '"' {
-      return nil, fmt.Errorf("unexpected quote at line %d", lineNumber)
-    } else if char == '\'' {
-      field.WriteRune(char)
-    } else if char == ',' {
-      fields = append(fields, pythonTrimSpace(field.String()))
-      field.Reset()
-      if len(fields) == 2 {
-        fields = append(fields, pythonTrimSpace(string(runes[i+1:])))
-        return fields, nil
-      }
-    } else {
-      field.WriteRune(char)
-    }
-  }
-  if quote != 0 {
     return nil, fmt.Errorf("unclosed quoted field at line %d", lineNumber)
   }
   fields = append(fields, pythonTrimSpace(field.String()))
@@ -589,7 +528,7 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
 
 // 解析带规则类型的一行规则。
 func parseTypedRule(line string, lineNumber int) (string, error) {
-  parts, err := splitStandardRuleFields(line, lineNumber)
+  parts, err := splitRuleFields(line, lineNumber)
   if err != nil {
     return "", err
   }
