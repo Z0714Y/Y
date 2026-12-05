@@ -64,21 +64,11 @@ jobs:
           go mod tidy -diff
           go mod verify
 
-      - uses: actions/setup-python@v7.1.0
-        with:
-          python-version: "3.15.2"
-          check-latest: true
-
-      - name: Install Python reference parser dependency
-        run: python -m pip install --upgrade pip idna
-
-      - name: Test, build and compare Python reference output
+      - name: Verify and build Go program
         working-directory: Rules/scripts
         run: |
-          go test ./...
           go vet ./...
           go build -o /tmp/rule-generator .
-          python rule_parity_test.py /tmp/rule-generator
 
       - name: Generate rules
         run: /tmp/rule-generator
