@@ -1,6 +1,6 @@
 // 文件说明
 // 1. 功能目标
-//  分页获取 GreatFire API 返回的域名数据，校验并标准化后返回唯一域名集合，供主流程转换为域名后缀规则。
+//  分页获取 GreatFire API 返回的域名数据，校验、标准化并转换为统一 DOMAIN-SUFFIX 规则。
 // 2. 数据来源
 //  从配置提供的 GreatFire API 地址读取分页 JSON，提取 items[].registrable 字段。
 // 3. 处理流程
@@ -9,7 +9,7 @@
 //  主流程转换示例：example.com -> DOMAIN-SUFFIX,example.com
 //  国际化域名转换示例：例子.测试 -> xn--fsqu00a.xn--0zwm56d
 // 5. 输出格式
-//  返回标准化且去重的域名集合；DOMAIN-SUFFIX 规则转换及文件写出由主流程完成。
+//  ParseGreatFireRules 返回标准化且去重的 DOMAIN-SUFFIX 规则；ParseGreatFire 暂时保留旧接口供主流程过渡调用。
 
 package greatfire
 
@@ -20,6 +20,7 @@ import (
   "net"
   "net/http"
   "net/url"
+  "sort"
   "strconv"
   "strings"
   "sync"
@@ -279,3 +280,19 @@ func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
   return domains, nil
 }
 
+
+
+// ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
+func ParseGreatFireRules(apiURL string) ([]string, error) {
+  domains, err := ParseGreatFire(apiURL)
+  if err != nil {
+    return nil, err
+  }
+
+  rules := make([]string, 0, len(domains))
+  for domain := range domains {
+    rules = append(rules, "DOMAIN-SUFFIX,"+domain)
+  }
+  sort.Strings(rules)
+  return rules, nil
+}
