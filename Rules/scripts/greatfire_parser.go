@@ -14,10 +14,10 @@
 package main
 
 import (
-  "io"
+  "context"
   "encoding/json"
+  "io"
   "fmt"
-  "net"
   "net/http"
   "net/url"
   "sort"
@@ -32,6 +32,8 @@ import (
 // GreatFire API 每次请求的分页条目数。
 const greatFirePageSize = 200
 const greatFireMaxRetryDelay = 30 * time.Second
+const greatFireMaxResponseSize = 8 << 20
+const greatFireMaxTotal = 2000000
 
 // 保存 GreatFire API 单页响应中的总数和域名条目。
 type greatFirePage struct {
@@ -112,7 +114,7 @@ func greatFireRetryDelay(resp *http.Response, attempt int) time.Duration {
 }
 
 // 请求指定分页，校验响应并提取该页域名。
-func fetchGreatFirePage(apiURL string, offset int, client *http.Client) (int, []string, error) {
+func fetchGreatFirePage(ctx context.Context, apiURL string, offset int, client *http.Client) (int, []string, error) {
   u, err := url.Parse(apiURL)
   if err != nil {
     return 0, nil, err
@@ -125,7 +127,7 @@ func fetchGreatFirePage(apiURL string, offset int, client *http.Client) (int, []
 
   var lastErr error
   for attempt := 0; attempt <= 3; attempt++ {
-    req, err := http.NewRequest(http.MethodGet, u.String(), nil)
+    req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
     if err != nil {
       return 0, nil, err
     }
@@ -137,8 +139,11 @@ func fetchGreatFirePage(apiURL string, offset int, client *http.Client) (int, []
     } else {
       var data greatFirePage
       if resp.StatusCode == http.StatusOK {
-        body, readErr := io.ReadAll(resp.Body)
+        body, readErr := io.ReadAll(io.LimitReader(resp.Body, greatFireMaxResponseSize+1))
         closeErr := resp.Body.Close()
+        if readErr == nil && len(body) > greatFireMaxResponseSize {
+          return 0, nil, fmt.Errorf("GreatFire response exceeds %d bytes at offset %d", greatFireMaxResponseSize, offset)
+        }
         if readErr != nil {
           err = readErr
         } else if closeErr != nil {
@@ -192,34 +197,16 @@ func fetchGreatFirePage(apiURL string, offset int, client *http.Client) (int, []
   return 0, nil, fmt.Errorf("greatFire request failed at offset %d: %w", offset, lastErr)
 }
 
-// 验证 GreatFire API 地址；HTTP 仅允许本机模拟测试服务。
-func validGreatFireURL(raw string) bool {
-  parsed, err := url.Parse(strings.TrimSpace(raw))
-  if err != nil || parsed.Host == "" || parsed.User != nil {
-    return false
-  }
-  host := strings.Trim(parsed.Hostname(), "[]")
-  ip := net.ParseIP(host)
-  if parsed.Scheme == "https" {
-    if strings.EqualFold(host, "localhost") {
-      return false
-    }
-    return ip == nil || !ip.IsLoopback() && !ip.IsPrivate() &&
-      !ip.IsLinkLocalUnicast() && !ip.IsUnspecified() && !ip.IsMulticast()
-  }
-  return parsed.Scheme == "http" && (strings.EqualFold(host, "localhost") || ip != nil && ip.IsLoopback())
-}
-
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
 func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
   parsed, err := url.Parse(strings.TrimSpace(apiURL))
-  if err != nil || !validGreatFireURL(apiURL) {
+  if err != nil || !validSourceURL(apiURL) {
     return nil, fmt.Errorf("invalid GreatFire HTTPS API URL: %q", apiURL)
   }
   client := &http.Client{
     Timeout: 15 * time.Second,
     CheckRedirect: func(req *http.Request, via []*http.Request) error {
-      if !validGreatFireURL(req.URL.String()) ||
+      if !validSourceURL(req.URL.String()) ||
         parsed.Scheme == "https" && req.URL.Scheme != "https" {
         return fmt.Errorf("refusing unsafe GreatFire redirect")
       }
@@ -229,7 +216,9 @@ func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
       return nil
     },
   }
-  total, first, err := fetchGreatFirePage(apiURL, 0, client)
+  ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+  defer cancel()
+  total, first, err := fetchGreatFirePage(ctx, apiURL, 0, client)
   if err != nil {
     return nil, err
   }
@@ -237,42 +226,78 @@ func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
   for _, domain := range first {
     domains[domain] = struct{}{}
   }
+  if total > greatFireMaxTotal {
+    return nil, fmt.Errorf("GreatFire total %d exceeds the %d record limit", total, greatFireMaxTotal)
+  }
   if total <= greatFirePageSize {
     return domains, nil
-  }
-  offsets := make([]int, 0, (total-1)/greatFirePageSize)
-  for offset := greatFirePageSize; offset < total; offset += greatFirePageSize {
-    offsets = append(offsets, offset)
   }
   type result struct {
     total   int
     domains []string
     err     error
   }
-  results := make(chan result, len(offsets))
-  sem := make(chan struct{}, 10)
+  pageCount := (total - 1) / greatFirePageSize
+  workerCount := min(10, pageCount)
+  offsets := make(chan int)
+  results := make(chan result, workerCount)
   var wg sync.WaitGroup
-  for _, offset := range offsets {
+  for range workerCount {
     wg.Add(1)
-    go func(offset int) {
+    go func() {
       defer wg.Done()
-      sem <- struct{}{}
-      defer func() { <-sem }()
-      pageTotal, pageDomains, pageErr := fetchGreatFirePage(apiURL, offset, client)
-      results <- result{pageTotal, pageDomains, pageErr}
-    }(offset)
+      for offset := range offsets {
+        if ctx.Err() != nil {
+          return
+        }
+        pageTotal, pageDomains, pageErr := fetchGreatFirePage(ctx, apiURL, offset, client)
+        select {
+        case results <- result{pageTotal, pageDomains, pageErr}:
+        case <-ctx.Done():
+          return
+        }
+      }
+    }()
   }
-  go func() { wg.Wait(); close(results) }()
+  go func() {
+    defer close(offsets)
+    for offset := greatFirePageSize; offset < total; offset += greatFirePageSize {
+      select {
+      case offsets <- offset:
+      case <-ctx.Done():
+        return
+      }
+    }
+  }()
+  go func() {
+    wg.Wait()
+    close(results)
+  }()
+  var firstErr error
   for item := range results {
     if item.err != nil {
-      return nil, item.err
+      if firstErr == nil {
+        firstErr = item.err
+        cancel()
+      }
+      continue
     }
     if item.total != total {
-      return nil, fmt.Errorf("greatFire total changed during pagination")
+      if firstErr == nil {
+        firstErr = fmt.Errorf("greatFire total changed during pagination")
+        cancel()
+      }
+      continue
     }
     for _, domain := range item.domains {
       domains[domain] = struct{}{}
     }
+  }
+  if firstErr != nil {
+    return nil, firstErr
+  }
+  if err := ctx.Err(); err != nil {
+    return nil, err
   }
   return domains, nil
 }
