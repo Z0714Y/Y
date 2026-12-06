@@ -496,9 +496,6 @@ func formatV2FlyRules(listName string, entries []v2flyRule) ([]string, error) {
 // 使用已同步的官方 data 目录更新全量分类文件。
 func processV2FlyCategories(sourceDir, root, workDir string) error {
   baseDir := filepath.Join(root, "Rules", "data", "v2fly")
-  if err := os.MkdirAll(baseDir, 0755); err != nil {
-    return err
-  }
   nextSource := filepath.Join(workDir, "source")
   if err := copyV2FlyDirectory(sourceDir, nextSource); err != nil {
     return fmt.Errorf("copy V2Fly source: %w", err)
