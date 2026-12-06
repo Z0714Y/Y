@@ -338,8 +338,15 @@ func validSourceURL(raw string) bool {
     if strings.EqualFold(host, "localhost") {
       return false
     }
+    if ip != nil {
+      address, err := netip.ParseAddr(host)
+      if err != nil || sharedAddressRange.Contains(address.Unmap()) {
+        return false
+      }
+    }
     return ip == nil || !ip.IsLoopback() && !ip.IsPrivate() &&
-      !ip.IsLinkLocalUnicast() && !ip.IsUnspecified() && !ip.IsMulticast()
+      !ip.IsLinkLocalUnicast() && !ip.IsLinkLocalMulticast() &&
+      !ip.IsUnspecified() && !ip.IsMulticast()
   }
   if parsed.Scheme != "http" {
     return false
