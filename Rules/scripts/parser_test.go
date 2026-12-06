@@ -99,9 +99,9 @@ func TestWriteSourceReportsPreservesConfiguredSourceOrder(t *testing.T) {
   data := &dataSet{
     Output: outputConfig{Name: "proxy"},
     SourceReports: []sourceReport{
-      {Type: "z_source", Order: 0, Kind: "远程", Status: "成功"},
-      {Type: "a_source", Order: 1, Kind: "远程", Status: "成功"},
-      {Type: "new_source", Order: 2, Kind: "远程", Status: "成功"},
+      {Type: "z_source", Kind: "远程", Status: "成功"},
+      {Type: "a_source", Kind: "远程", Status: "成功"},
+      {Type: "new_source", Kind: "远程", Status: "成功"},
     },
   }
   if err := writeSourceReports(root, []*dataSet{data}); err != nil {
