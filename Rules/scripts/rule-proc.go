@@ -1207,55 +1207,6 @@ func prepareBody(d *dataSet) error {
 // ------ 数据构建 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
-  // 模块一：处理来源类型和本地规则分组
-  sourceKind := func(source inputConfig) string {
-    if source.Args.Path != "" {
-      return "本地"
-    }
-    return "远程"
-  }
-  parseSections := func(lines []string) []section {
-  out := []section{}
-  idx := -1
-  for _, line := range lines {
-    t := strings.TrimSpace(line)
-    m := commentedRule.FindStringSubmatch(t)
-    if len(m) > 1 && knownTypes[m[1]] {
-      if idx < 0 {
-        out = append(out, section{})
-        idx = len(out) - 1
-      }
-      out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
-      continue
-    }
-    if strings.HasPrefix(t, "//") || strings.HasPrefix(t, ";") {
-      if idx < 0 {
-        out = append(out, section{})
-        idx = len(out) - 1
-      }
-      out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
-    } else if strings.HasPrefix(t, "#") {
-      out = append(out, section{Header: strings.TrimRight(line, " \t\r\n"), HasHeader: true})
-      idx = len(out) - 1
-    } else if t != "" {
-      if idx < 0 {
-        out = append(out, section{})
-        idx = len(out) - 1
-      }
-      out[idx].Rules = append(out[idx].Rules, t)
-    }
-  }
-   return out
-}
-  sectionName := func(s section) string {
-  if s.HasHeader {
-    return s.Header
-  }
-  return "(未分组)"
-}
-
-  // 模块二：注册并调度来源解析器
-
   path, err := safePath(root, output.Path)
   if err != nil {
     return nil, err
@@ -1268,7 +1219,54 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     SourceTypes: map[string]string{},
   }
 
-  // 模块一：注册并调度来源解析器
+    // 模块一：处理来源类型和本地规则分组
+    sourceKind := func(source inputConfig) string {
+      if source.Args.Path != "" {
+        return "本地"
+      }
+      return "远程"
+    }
+    parseSections := func(lines []string) []section {
+    out := []section{}
+    idx := -1
+    for _, line := range lines {
+      t := strings.TrimSpace(line)
+      m := commentedRule.FindStringSubmatch(t)
+      if len(m) > 1 && knownTypes[m[1]] {
+        if idx < 0 {
+          out = append(out, section{})
+          idx = len(out) - 1
+        }
+        out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
+        continue
+      }
+      if strings.HasPrefix(t, "//") || strings.HasPrefix(t, ";") {
+        if idx < 0 {
+          out = append(out, section{})
+          idx = len(out) - 1
+        }
+        out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
+      } else if strings.HasPrefix(t, "#") {
+        out = append(out, section{Header: strings.TrimRight(line, " \t\r\n"), HasHeader: true})
+        idx = len(out) - 1
+      } else if t != "" {
+        if idx < 0 {
+          out = append(out, section{})
+          idx = len(out) - 1
+        }
+        out[idx].Rules = append(out[idx].Rules, t)
+      }
+    }
+     return out
+  }
+    sectionName := func(s section) string {
+    if s.HasHeader {
+      return s.Header
+    }
+    return "(未分组)"
+  }
+
+  // 模块二：注册并调度来源解析器
   parserRegistry := map[string]sourceParser{
     "custom_parser.go": parseCustomSource,
     "greatfire_parser.go": parseGreatFireSource,
@@ -1283,7 +1281,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     return parser(source, root)
   }
 
-  // 模块二：校验解析器输出
+  // 模块三：校验解析器输出
   validateRules := func(source sourceData, rules []string) ([]string, map[string]int, error) {
     filtered := make([]string, 0, len(rules))
     skipped := map[string]int{}
@@ -1301,7 +1299,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     return filtered, skipped, nil
   }
 
-  // 模块三：执行白名单过滤并记录冲突
+  // 模块四：执行白名单过滤并记录冲突
   filterRules := func(rules, whitelistDomains, whitelistIPs []string) ([]string, []pair, []pair) {
     // 步骤一：标准化白名单
     domains := map[string]bool{}
