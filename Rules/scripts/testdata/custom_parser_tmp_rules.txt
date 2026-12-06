@@ -1,0 +1,12 @@
+DOMAIN,abc.com	DOMAIN,abc.com
+DOMAIN,abc.com,policy	DOMAIN,abc.com
+DOMAIN,abc.com,"unclosed	DOMAIN,abc.com
+DOMAIN,"abc.com",policy	DOMAIN,abc.com
+USER-AGENT,A	USER-AGENT,A
+USER-AGENT,"A"	USER-AGENT,A
+USER-AGENT,"A,B"	!
+USER-AGENT,"A,B",policy	!
+USER-AGENT,A,B	!
+USER-AGENT,"A",policy	!
+USER-AGENT,"A"junk	!
+DOMAIN,abc.com"bad	!
