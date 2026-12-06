@@ -317,7 +317,7 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
   return domains, nil
 }
 // ------ GreatFire 规则转换模块 ------
-// ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
+// 将域名集合转换为统一 DOMAIN-SUFFIX 规则。
 func greatFireRules(domains map[string]struct{}) []string {
   rules := make([]string, 0, len(domains))
   for domain := range domains {
@@ -327,6 +327,7 @@ func greatFireRules(domains map[string]struct{}) []string {
   return rules
 }
 
+// ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
 func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]string, error) {
   domains, err := ParseGreatFire(apiURL, validSourceURL)
   if err != nil {
