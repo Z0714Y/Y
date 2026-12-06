@@ -129,50 +129,6 @@ func sourceKind(source inputConfig) string {
 // 统一专用解析器的函数签名。
 type sourceParser func(sourceData, string) (parsedSource, error)
 
-// 将 GFWList 解析结果转换为主流程使用的统一来源数据。
-func parseGFWListSource(source sourceData, root string) (parsedSource, error) {
-  content, err := fetchSource(source.Config.Args.URI)
-  if err != nil {
-    return parsedSource{}, err
-  }
-  result := ParseGFWListRules(content)
-  return parsedSource{
-    Rules: result.Rules,
-    WhitelistDomains: result.WhitelistDomains,
-  }, nil
-}
-
-// 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
-func parseGreatFireSource(source sourceData, root string) (parsedSource, error) {
-  rules, err := ParseGreatFireRules(source.Config.Args.URI)
-  if err != nil {
-    return parsedSource{}, err
-  }
-  return parsedSource{Rules: rules}, nil
-}
-
-// 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
-func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
-  rules, err := RunV2Fly(source.Config.Args.URI, root)
-  if err != nil {
-    return parsedSource{}, err
-  }
-  return parsedSource{Rules: rules}, nil
-}
-
-// 使用通用解析器自动识别规则格式。
-func parseCustomSource(source sourceData, root string) (parsedSource, error) {
-  content, err := fetchSource(source.Config.Args.URI)
-  if err != nil {
-    return parsedSource{}, err
-  }
-  rules, err := ParseRuleListAuto(content)
-  if err != nil {
-    return parsedSource{}, fmt.Errorf("automatic rule format detection failed: %w", err)
-  }
-  return parsedSource{Rules: rules}, nil
-}
-
 // 保存规则文件中的一个分组，包括标题、注释、规则和来源。
 type section struct {
   Header    string
