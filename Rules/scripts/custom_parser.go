@@ -463,10 +463,6 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
     if pythonTrimSpace(field) == "" {
       return "", fmt.Errorf("empty policy or parameter at line %d", lineNumber)
     }
-    if strings.EqualFold(pythonTrimSpace(field), "no-resolve") &&
-      mapped != "IP-CIDR" && mapped != "IP-CIDR6" {
-      return "", fmt.Errorf("no-resolve is only valid for IP-CIDR rules at line %d", lineNumber)
-    }
   }
 
   return normalizeRule(mapped, parts[1], lineNumber)
