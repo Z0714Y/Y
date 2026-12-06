@@ -56,6 +56,7 @@ var commentedRule = regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
 // 限定来源标识符，避免报告文件路径逃逸。
 var sourceTypePattern = regexp.MustCompile("^[a-z][a-z0-9_]*$")
 // 将规则类型列表转换为便于查询的集合。
+// ------ 基础定义 ------
 func ruleTypeSet(values ...string) map[string]bool {
   result := make(map[string]bool, len(values))
   for _, value := range values {
@@ -163,6 +164,7 @@ type ipInfo struct {
 }
 
 // 从当前目录向上查找仓库根目录。
+// ------ 运行环境与文件访问 ------
 func rootDir() (string, error) {
   d, err := os.Getwd()
   if err != nil {
@@ -261,6 +263,7 @@ func linesFromFile(path string) ([]string, error) {
   return a, nil
 }
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
+// ------ 远程来源访问 ------
 func validSourceURL(raw string) bool {
   parsed, err := url.Parse(strings.TrimSpace(raw))
   if err != nil || parsed.Host == "" || parsed.User != nil {
@@ -541,6 +544,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
   return cfg, loaded, outputs, nil
 }
 // 将一条规则拆分为类型和值。
+// ------ 规则基础处理 ------
 func splitRule(r string) (string, string, bool) {
   i := strings.IndexByte(r, ',')
   if i < 0 {
@@ -847,6 +851,7 @@ func sortRules(rules []string) {
     return rules[i] < rules[j]
   })
 }
+// ------ 规则去重 ------
 // 查找能够覆盖指定域名规则的最宽后缀规则。
 func suffixCoverRule(rule string, suffixes map[string]string) string {
   kind, _, _ := splitRule(rule)
@@ -930,7 +935,6 @@ func reduceUpstream(rules []string, events *[]event) []string {
 func logRemoved(rule, source, reason, cover, coverSource string) {
   fmt.Printf("[%s] custom %s: %s -> %s: %s; custom rule removed.\n", reason, source, rule, coverSource, cover)
 }
-// ------ 规则去重 ------
 // deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
   // 模块一：按配置顺序处理远程来源
@@ -1582,6 +1586,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   return data, nil
 }
 // 在目标目录内写入临时文件并原子替换，避免中断时留下半截文件。
+// ------ 文件输出 ------
 func writeAtomicFile(path string, content []byte) error {
   dir := filepath.Dir(path)
   if err := os.MkdirAll(dir, 0755); err != nil {
@@ -1624,7 +1629,6 @@ func normalizeOutputTimestamp(content string) string {
   return strings.Join(lines, "\n")
 }
 
-// ------ 文件输出 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
   name := filepath.Base(d.Path)
@@ -1646,6 +1650,7 @@ func writeOutput(d *dataSet) error {
   return nil
 }
 
+// ------ 主流程辅助 ------
 // 选择来源全部成功的输出；不完整输出保留已有文件。
 func selectCompleteDataSets(dataSets []*dataSet) ([]*dataSet, bool) {
   successful := []*dataSet{}
