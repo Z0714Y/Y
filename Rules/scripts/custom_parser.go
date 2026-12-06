@@ -561,7 +561,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
 
 
 // ------ 自定义来源适配模块 ------
-func parseCustomSource(source sourceData, root string, fetchSource func(string) (string, error)) (parsedSource, error) {
+func parseCustomSource(source sourceData, root string, fetchSource func(string) (string, error), report *sourceReport) (parsedSource, error) {
   content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
@@ -584,8 +584,9 @@ func parseCustomSource(source sourceData, root string, fetchSource func(string) 
     }
     rules = append(rules, parsed[0])
   }
+  report.Warnings = append(report.Warnings, warnings...)
   if len(rules) == 0 {
-    return parsedSource{Warnings: warnings}, fmt.Errorf("automatic rule format detection found no valid rules")
+    return parsedSource{}, fmt.Errorf("automatic rule format detection found no valid rules")
   }
-  return parsedSource{Rules: rules, Warnings: warnings}, nil
+  return parsedSource{Rules: rules}, nil
 }
