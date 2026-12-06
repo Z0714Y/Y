@@ -102,14 +102,20 @@ func writeSourceReports(root string, ds []*dataSet) error {
     }
     previousSource := ""
     sourceTitle := "### 来源：" + strings.ToUpper(name)
-    if index := strings.Index(previous, sourceTitle); index >= 0 {
-      previousSource = previous[index:]
-      if next := strings.Index(previousSource[len(sourceTitle):], "\n### 来源："); next >= 0 {
-        previousSource = previousSource[:len(sourceTitle)+next]
+    previousLines := strings.Split(previous, "\n")
+    for index, line := range previousLines {
+      if line != sourceTitle {
+        continue
       }
-      if next := strings.Index(previousSource, "\n"+marker); next >= 0 {
-        previousSource = previousSource[:next]
+      end := len(previousLines)
+      for next := index + 1; next < len(previousLines); next++ {
+        if strings.HasPrefix(previousLines[next], "### 来源：") || previousLines[next] == marker {
+          end = next
+          break
+        }
       }
+      previousSource = strings.Join(previousLines[index:end], "\n")
+      break
     }
     lines = append(lines, "", sourceTitle, "来源类型："+kind, "状态："+report.Status)
     if report.Summary != "" {
