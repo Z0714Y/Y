@@ -163,6 +163,9 @@ type ipInfo struct {
   Prefix netip.Prefix
 }
 
+// ------ 公共定义 ------
+
+var sharedAddressRange = netip.MustParsePrefix("100.64.0.0/10")
 
 // 解析仓库内路径，并阻止路径越界及符号链接逃逸。
 func safePath(root, p string) (string, error) {
@@ -204,6 +207,7 @@ func safePath(root, p string) (string, error) {
   }
   return out, nil
 }
+
 // 按指定上限读取文件，避免不受控的内存分配。
 func readLimitedFile(path string, limit int64) ([]byte, error) {
   file, err := os.Open(path)
@@ -244,8 +248,8 @@ func linesFromFile(path string) ([]string, error) {
   }
   return a, nil
 }
+
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
-// ------ 远程来源访问 ------
 func validSourceURL(raw string) bool {
   parsed, err := url.Parse(strings.TrimSpace(raw))
   if err != nil || parsed.Host == "" || parsed.User != nil {
@@ -275,8 +279,6 @@ func validSourceURL(raw string) bool {
   }
   return ip != nil && ip.IsLoopback()
 }
-
-var sharedAddressRange = netip.MustParsePrefix("100.64.0.0/10")
 
 // 解析并固定远程主机 IP，阻止 DNS 将请求重定向到内网地址。
 func safeDialContext(ctx context.Context, network, address string) (net.Conn, error) {
@@ -393,7 +395,145 @@ func fetchSource(raw string) (string, error) {
   }
   return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
 }
-// ------ 配置加载 ------
+
+// 将一条规则拆分为类型和值。
+func splitRule(r string) (string, string, bool) {
+  i := strings.IndexByte(r, ',')
+  if i < 0 {
+    return "", "", false
+  }
+  return strings.TrimSpace(r[:i]), strings.TrimSpace(r[i+1:]), true
+}
+
+// 检查规则类型、规则值及统一输出格式是否有效。
+func validRule(r string) bool {
+  kind, _, ok := splitRule(r)
+  if !ok || !knownTypes[kind] {
+    return false
+  }
+  normalized, err := ParseRuleListAuto(strings.TrimSpace(r))
+  return err == nil && len(normalized) == 1 && normalized[0] == strings.TrimSpace(r)
+}
+
+// 提取并标准化 DOMAIN 或 DOMAIN-SUFFIX 规则中的域名。
+func domainOf(r string) string {
+  k, v, ok := splitRule(r)
+  if !ok || (k != "DOMAIN" && k != "DOMAIN-SUFFIX") {
+    return ""
+  }
+  v = strings.ToLower(v)
+  v = strings.TrimSuffix(v, ".")
+  if v == "" || strings.ContainsAny(v, "*_") {
+    return ""
+  }
+  d, ok := NormalizeDomain(v)
+  if !ok {
+    return ""
+  }
+  return strings.ToLower(d)
+}
+
+// 解析 IP-CIDR/IP-CIDR6 规则，并标准化网段。
+func ipOf(rule string) (ipInfo, bool) {
+  kind, value, ok := splitRule(rule)
+  if !ok || kind != "IP-CIDR" && kind != "IP-CIDR6" {
+    return ipInfo{}, false
+  }
+  prefix, err := netip.ParsePrefix(value)
+  if err != nil {
+    address, addressErr := netip.ParseAddr(value)
+    if addressErr != nil {
+      return ipInfo{}, false
+    }
+    prefix = netip.PrefixFrom(address, address.BitLen())
+  }
+  prefix = prefix.Masked()
+  if kind == "IP-CIDR" && !prefix.Addr().Is4() ||
+    kind == "IP-CIDR6" && !prefix.Addr().Is6() {
+    return ipInfo{}, false
+  }
+  return ipInfo{Prefix: prefix}, true
+}
+
+// 生成规则的规范化键，用于识别等价规则。
+func canonical(r string) string {
+  k, v, ok := splitRule(r)
+  if !ok {
+    return "raw|" + r
+  }
+  switch k {
+  case "DOMAIN", "DOMAIN-SUFFIX":
+    if d := domainOf(r); d != "" {
+      return k + "|" + d
+    }
+  case "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "GEOIP":
+    return k + "|" + strings.ToLower(v)
+  case "IP-CIDR", "IP-CIDR6":
+    if n, ok := ipOf(r); ok {
+      return k + "|" + n.Prefix.String()
+    }
+  case "IP-ASN":
+    if m := asnPattern.FindStringSubmatch(v); len(m) > 1 {
+      n := strings.TrimLeft(m[1], "0")
+      if n == "" {
+        n = "0"
+      }
+      return k + "|" + n
+    }
+  }
+  return k + "|" + v
+}
+
+// 判断域名规则是否被指定后缀覆盖；域名相同时仅精确规则视为被覆盖。
+func domainCovered(kind, d, s string) bool {
+  if d == s {
+    return kind == "DOMAIN"
+  }
+  return strings.HasSuffix(d, "."+s)
+}
+
+// 按层级生成域名自身及其父级域名。
+func ancestors(d string) []string {
+  p := strings.Split(d, ".")
+  a := []string{}
+  for i := range p {
+    a = append(a, strings.Join(p[i:], "."))
+  }
+  return a
+}
+
+// 在目标目录内写入临时文件并原子替换，避免中断时留下半截文件。
+func writeAtomicFile(path string, content []byte) error {
+  dir := filepath.Dir(path)
+  if err := os.MkdirAll(dir, 0755); err != nil {
+    return err
+  }
+  file, err := os.CreateTemp(dir, "."+filepath.Base(path)+".tmp-*")
+  if err != nil {
+    return err
+  }
+  tempPath := file.Name()
+  defer os.Remove(tempPath)
+
+  if err := file.Chmod(0644); err != nil {
+    file.Close()
+    return err
+  }
+  if _, err := file.Write(content); err != nil {
+    file.Close()
+    return err
+  }
+  if err := file.Sync(); err != nil {
+    file.Close()
+    return err
+  }
+  if err := file.Close(); err != nil {
+    return err
+  }
+  return os.Rename(tempPath, path)
+}
+
+// ------ 配置加载模块 ------
 // loadConfig 读取配置并校验输入、输出来源。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
   var cfg configFile
@@ -525,680 +665,8 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 
   return cfg, loaded, outputs, nil
 }
-// 将一条规则拆分为类型和值。
-// ------ 规则基础处理 ------
-func splitRule(r string) (string, string, bool) {
-  i := strings.IndexByte(r, ',')
-  if i < 0 {
-    return "", "", false
-  }
-  return strings.TrimSpace(r[:i]), strings.TrimSpace(r[i+1:]), true
-}
-// 检查规则类型、规则值及统一输出格式是否有效。
-func validRule(r string) bool {
-  kind, _, ok := splitRule(r)
-  if !ok || !knownTypes[kind] {
-    return false
-  }
-  normalized, err := ParseRuleListAuto(strings.TrimSpace(r))
-  return err == nil && len(normalized) == 1 && normalized[0] == strings.TrimSpace(r)
-}
-// 提取并标准化 DOMAIN 或 DOMAIN-SUFFIX 规则中的域名。
-func domainOf(r string) string {
-  k, v, ok := splitRule(r)
-  if !ok || (k != "DOMAIN" && k != "DOMAIN-SUFFIX") {
-    return ""
-  }
-  v = strings.ToLower(v)
-  v = strings.TrimSuffix(v, ".")
-  if v == "" || strings.ContainsAny(v, "*_") {
-    return ""
-  }
-  d, ok := NormalizeDomain(v)
-  if !ok {
-    return ""
-  }
-  return strings.ToLower(d)
-}
-// 解析 IP-CIDR/IP-CIDR6 规则，并标准化网段。
-func ipOf(rule string) (ipInfo, bool) {
-  kind, value, ok := splitRule(rule)
-  if !ok || kind != "IP-CIDR" && kind != "IP-CIDR6" {
-    return ipInfo{}, false
-  }
-  prefix, err := netip.ParsePrefix(value)
-  if err != nil {
-    address, addressErr := netip.ParseAddr(value)
-    if addressErr != nil {
-      return ipInfo{}, false
-    }
-    prefix = netip.PrefixFrom(address, address.BitLen())
-  }
-  prefix = prefix.Masked()
-  if kind == "IP-CIDR" && !prefix.Addr().Is4() ||
-    kind == "IP-CIDR6" && !prefix.Addr().Is6() {
-    return ipInfo{}, false
-  }
-  return ipInfo{Prefix: prefix}, true
-}
 
-// 生成规则的规范化键，用于识别等价规则。
-func canonical(r string) string {
-  k, v, ok := splitRule(r)
-  if !ok {
-    return "raw|" + r
-  }
-  switch k {
-  case "DOMAIN", "DOMAIN-SUFFIX":
-    if d := domainOf(r); d != "" {
-      return k + "|" + d
-    }
-  case "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "GEOIP":
-    return k + "|" + strings.ToLower(v)
-  case "IP-CIDR", "IP-CIDR6":
-    if n, ok := ipOf(r); ok {
-      return k + "|" + n.Prefix.String()
-    }
-  case "IP-ASN":
-    if m := asnPattern.FindStringSubmatch(v); len(m) > 1 {
-      n := strings.TrimLeft(m[1], "0")
-      if n == "" {
-        n = "0"
-      }
-      return k + "|" + n
-    }
-  }
-  return k + "|" + v
-}
-// 判断域名规则是否被指定后缀覆盖；域名相同时仅精确规则视为被覆盖。
-func domainCovered(kind, d, s string) bool {
-  if d == s {
-    return kind == "DOMAIN"
-  }
-  return strings.HasSuffix(d, "."+s)
-}
-// 按层级生成域名自身及其父级域名。
-func ancestors(d string) []string {
-  p := strings.Split(d, ".")
-  a := []string{}
-  for i := range p {
-    a = append(a, strings.Join(p[i:], "."))
-  }
-  return a
-}
-
-// ------ 规则排序 ------
-// sortRules 按规则类型和规则内容进行自然数值稳定排序。
-func sortRules(rules []string) {
-  // 模块一：自然数值比较
-  naturalLess := func(a, b string) bool {
-    a = strings.ToLower(a)
-    b = strings.ToLower(b)
-    i, j := 0, 0
-    for i < len(a) && j < len(b) {
-      if a[i] >= '0' && a[i] <= '9' && b[j] >= '0' && b[j] <= '9' {
-        x, y := i, j
-        for x < len(a) && a[x] >= '0' && a[x] <= '9' {
-          x++
-        }
-        for y < len(b) && b[y] >= '0' && b[y] <= '9' {
-          y++
-        }
-        na, nb := strings.TrimLeft(a[i:x], "0"), strings.TrimLeft(b[j:y], "0")
-        if len(na) != len(nb) {
-          return len(na) < len(nb)
-        }
-        if na != nb {
-          return na < nb
-        }
-        i = x
-        j = y
-        continue
-      }
-      if a[i] != b[j] {
-        return a[i] < b[j]
-      }
-      i++
-      j++
-    }
-    return len(a)-i < len(b)-j
-  }
-  // 模块二：规则类型优先级
-  lessRule := func(a, b string) bool {
-    ka, va, oka := splitRule(a)
-    kb, vb, okb := splitRule(b)
-    if !oka {
-      if okb {
-        return true
-      }
-      if len(a) != len(b) {
-        return len(a) < len(b)
-      }
-      if naturalLess(a, b) {
-        return true
-      }
-      if naturalLess(b, a) {
-        return false
-      }
-      if !strings.EqualFold(a, b) {
-        return strings.ToLower(a) < strings.ToLower(b)
-      }
-      return a < b
-    }
-    if !okb {
-      return true
-    }
-    oa, oka := typeOrder[ka]
-    ob, okb := typeOrder[kb]
-    if !oka {
-      oa = 98
-    }
-    if !okb {
-      ob = 98
-    }
-    if oa != ob {
-      return oa < ob
-    }
-    // 模块三：域名规则排序
-    if domainSortTypes[ka] {
-      a, b = va, vb
-      pa := digitPrefix.FindString(a)
-      pb := digitPrefix.FindString(b)
-      ga, gb := 2, 2
-      if pa != "" {
-        ga = 0
-      } else if len(a) > 0 && ((a[0] >= 'a' && a[0] <= 'z') || (a[0] >= 'A' && a[0] <= 'Z')) {
-        ga = 1
-      }
-      if pb != "" {
-        gb = 0
-      } else if len(b) > 0 && ((b[0] >= 'a' && b[0] <= 'z') || (b[0] >= 'A' && b[0] <= 'Z')) {
-        gb = 1
-      }
-      if ga != gb {
-        return ga < gb
-      }
-      if ga == 1 && !strings.EqualFold(a[:1], b[:1]) {
-        return strings.ToLower(a[:1]) < strings.ToLower(b[:1])
-      }
-      if len(a) != len(b) {
-        return len(a) < len(b)
-      }
-      if ga == 0 && len(pa) != len(pb) {
-        return len(pa) < len(pb)
-      }
-      if ga == 0 && pa != pb {
-        return naturalLess(pa, pb)
-      }
-      return len(strings.Split(a, ".")[0]) < len(strings.Split(b, ".")[0])
-    }
-    // 模块四：IP-CIDR 和 IP-CIDR6 排序
-    if ka == "IP-CIDR" || ka == "IP-CIDR6" {
-      ia, validA := ipOf(ka + "," + va)
-      ib, validB := ipOf(kb + "," + vb)
-      if validA != validB {
-        return validA
-      }
-      if validA {
-        if c := ia.Prefix.Addr().Compare(ib.Prefix.Addr()); c != 0 {
-          return c < 0
-        }
-        if ia.Prefix.Bits() != ib.Prefix.Bits() {
-          return ia.Prefix.Bits() < ib.Prefix.Bits()
-        }
-        if !strings.EqualFold(va, vb) {
-          return strings.ToLower(va) < strings.ToLower(vb)
-        }
-        return va < vb
-      }
-      if len(va) != len(vb) {
-        return len(va) < len(vb)
-      }
-      if naturalLess(va, vb) {
-        return true
-      }
-      if naturalLess(vb, va) {
-        return false
-      }
-      if !strings.EqualFold(va, vb) {
-        return strings.ToLower(va) < strings.ToLower(vb)
-      }
-      return va < vb
-    }
-    // 模块五：IP-ASN 排序
-    if ka == "IP-ASN" {
-      ma := asnSortPattern.FindStringSubmatch(va)
-      mb := asnSortPattern.FindStringSubmatch(vb)
-      matchA, matchB := len(ma) > 2, len(mb) > 2
-      if matchA != matchB {
-        return matchA
-      }
-      if matchA {
-        na := strings.TrimLeft(ma[1], "0")
-        nb := strings.TrimLeft(mb[1], "0")
-        if len(na) != len(nb) {
-          return len(na) < len(nb)
-        }
-        if na != nb {
-          return na < nb
-        }
-        if !strings.EqualFold(ma[2], mb[2]) {
-          return strings.ToLower(ma[2]) < strings.ToLower(mb[2])
-        }
-      } else {
-        if naturalLess(va, vb) {
-          return true
-        }
-        if naturalLess(vb, va) {
-          return false
-        }
-      }
-      if !strings.EqualFold(va, vb) {
-        return strings.ToLower(va) < strings.ToLower(vb)
-      }
-      return va < vb
-    }
-    // 模块六：其他规则排序
-    if len(va) != len(vb) {
-      return len(va) < len(vb)
-    }
-    firstA, _ := utf8.DecodeRuneInString(va)
-    firstB, _ := utf8.DecodeRuneInString(vb)
-    if unicode.IsDigit(firstA) != unicode.IsDigit(firstB) {
-      return unicode.IsDigit(firstA)
-    }
-    if naturalLess(va, vb) {
-      return true
-    }
-    if naturalLess(vb, va) {
-      return false
-    }
-    if !strings.EqualFold(va, vb) {
-      return strings.ToLower(va) < strings.ToLower(vb)
-    }
-    return va < vb
-  }
-  // 模块七：统一稳定排序
-  sort.SliceStable(rules, func(i, j int) bool {
-    if lessRule(rules[i], rules[j]) {
-      return true
-    }
-    if lessRule(rules[j], rules[i]) {
-      return false
-    }
-    ai, aj := strings.ToLower(rules[i]), strings.ToLower(rules[j])
-    if ai != aj {
-      return ai < aj
-    }
-    return rules[i] < rules[j]
-  })
-}
-
-
-
-// deduplicate 处理重复规则、覆盖规则并记录冲突。
-func deduplicate(d *dataSet) {
-  // ------ 规则去重 ------
-  // 查找能够覆盖指定域名规则的最宽后缀规则。
-  suffixCoverRule := func(rule string, suffixes map[string]string) string {
-    kind, _, _ := splitRule(rule)
-    domain := domainOf(rule)
-    if domain == "" || kind != "DOMAIN" && kind != "DOMAIN-SUFFIX" {
-      return ""
-    }
-    parents := ancestors(domain)
-    for i := len(parents) - 1; i >= 0; i-- {
-      suffix := parents[i]
-      if domainCovered(kind, domain, suffix) {
-        if cover := suffixes[suffix]; cover != "" {
-          return cover
-        }
-      }
-    }
-    return ""
-  }
-
-  // 记录一条规则被移除的原因及其覆盖来源。
-  logRemoved := func(rule, source, reason, cover, coverSource string) {
-    fmt.Printf("[%s] custom %s: %s -> %s: %s; custom rule removed.\n", reason, source, rule, coverSource, cover)
-  }
-
-  // 移除上游规则中的重复项和被覆盖项，并记录处理事件。
-  reduceUpstream := func(rules []string, events *[]event) []string {
-    sortRules(rules)
-    seen := map[string]string{}
-    uniq := []string{}
-    for _, r := range rules {
-      k := canonical(r)
-      if old, ok := seen[k]; ok {
-        *events = append(*events, event{"UPSTREAM_DUPLICATE", r, old, "上游", "上游", "重复规则已移除，保留首次出现的规则"})
-      } else {
-        seen[k] = r
-        uniq = append(uniq, r)
-      }
-    }
-    suffixes := make(map[string]string)
-    for _, rule := range uniq {
-      if kind, _, _ := splitRule(rule); kind == "DOMAIN-SUFFIX" {
-        if domain := domainOf(rule); domain != "" {
-          suffixes[domain] = rule
-        }
-      }
-    }
-    kept := make([]string, 0, len(uniq))
-    for _, rule := range uniq {
-      if cover := suffixCoverRule(rule, suffixes); cover != "" {
-        *events = append(*events, event{"UPSTREAM_COVERED", rule, cover, "上游", "上游", "被上游域名后缀规则覆盖，已移除"})
-      } else {
-        kept = append(kept, rule)
-      }
-    }
-    type pairNet struct {
-      rule string
-      info ipInfo
-    }
-    networks := make([]pairNet, 0)
-    networkRules := make(map[string]string)
-    for _, rule := range kept {
-      if info, ok := ipOf(rule); ok {
-        networks = append(networks, pairNet{rule, info})
-        networkRules[info.Prefix.String()] = rule
-      }
-    }
-    rm := make(map[string]bool)
-    for _, child := range networks {
-      for bits := child.info.Prefix.Bits() - 1; bits >= 0; bits-- {
-        parent := netip.PrefixFrom(child.info.Prefix.Addr(), bits).Masked()
-        if cover := networkRules[parent.String()]; cover != "" {
-          rm[child.rule] = true
-          *events = append(*events, event{"UPSTREAM_COVERED", child.rule, cover, "上游", "上游", "被上游 IP 网段覆盖，已移除"})
-          break
-        }
-      }
-    }
-    out := []string{}
-    for _, r := range kept {
-      if !rm[r] {
-        out = append(out, r)
-      }
-    }
-    return out
-  }
-
-  // remoteSourceForRule 返回远程规则所属的数据源名称。
-  remoteSourceForRule := func(entries []entry, rule string) string {
-    for _, item := range entries {
-      if item.Rule == rule {
-        return item.Source
-      }
-    }
-    return "远程"
-  }
-
-  // 模块一：按配置顺序处理远程来源
-  type sourceRules struct {
-    name  string
-    rules []string
-  }
-  groups := []sourceRules{}
-  groupIndex := map[string]int{}
-  for _, item := range d.OrderedEntries {
-    if item.Source == "自定义" || item.Source == "系统" {
-      continue
-    }
-    index, exists := groupIndex[item.Source]
-    if !exists {
-      index = len(groups)
-      groupIndex[item.Source] = index
-      groups = append(groups, sourceRules{name: item.Source})
-    }
-    groups[index].rules = append(groups[index].rules, item.Rule)
-  }
-
-  remoteEntries := []entry{}
-  for _, group := range groups {
-    groupEvents := []event{}
-    rules := reduceUpstream(group.rules, &groupEvents)
-    for _, item := range groupEvents {
-      item.Source = group.name
-      item.OtherSource = group.name
-      d.Events = append(d.Events, item)
-    }
-
-    suffixes := map[string]string{}
-    networkRules := map[string]string{}
-    keys := map[string]string{}
-    for _, item := range remoteEntries {
-      keys[canonical(item.Rule)] = item.Rule
-      if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
-        if domain := domainOf(item.Rule); domain != "" {
-          suffixes[domain] = item.Rule
-        }
-      }
-      if network, ok := ipOf(item.Rule); ok {
-        networkRules[network.Prefix.String()] = item.Rule
-      }
-    }
-    for _, rule := range rules {
-      if cover, exists := keys[canonical(rule)]; exists {
-        d.Events = append(d.Events, event{"UPSTREAM_DUPLICATE", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "与较早远程来源重复，已移除"})
-        continue
-      }
-      if cover := suffixCoverRule(rule, suffixes); cover != "" {
-        d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "被较早远程来源的域名后缀规则覆盖，已移除"})
-        continue
-      }
-      if network, ok := ipOf(rule); ok {
-        cover := ""
-        for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
-          parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
-          if networkRules[parent.String()] != "" {
-            cover = networkRules[parent.String()]
-            break
-          }
-        }
-        if cover != "" {
-          d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "被较早远程来源的 IP 网段覆盖，已移除"})
-          continue
-        }
-      }
-      remoteEntries = append(remoteEntries, entry{Rule: rule, Source: group.name})
-    }
-  }
-
-  // 模块二：整理远程规则并保留系统规则
-  d.Upstream = make([]string, 0, len(remoteEntries)+1)
-  for _, item := range remoteEntries {
-    d.Upstream = append(d.Upstream, item.Rule)
-  }
-  for _, item := range d.OrderedEntries {
-    if item.Source == "系统" {
-      d.Upstream = append(d.Upstream, item.Rule)
-    }
-  }
-
-  // 模块三：远程规则优先过滤本地规则
-  upKeys := make(map[string]entry, len(remoteEntries))
-  suffixes := make(map[string]string)
-  upNetRules := make(map[string]string)
-  for _, item := range remoteEntries {
-    upKeys[canonical(item.Rule)] = item
-    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
-      if domain := domainOf(item.Rule); domain != "" {
-        suffixes[domain] = item.Rule
-      }
-    }
-    if network, ok := ipOf(item.Rule); ok {
-      upNetRules[network.Prefix.String()] = item.Rule
-    }
-  }
-  rm := map[int]bool{}
-  for i, item := range d.Entries {
-    if cover, exists := upKeys[canonical(item.Rule)]; exists {
-      logRemoved(item.Rule, item.Source, "DUPLICATE", cover.Rule, cover.Source)
-      d.Events = append(d.Events, event{"DUPLICATE", item.Rule, cover.Rule, item.Source, cover.Source, "与远程规则重复，已移除本地规则；请检查并清理本地输入"})
-      rm[i] = true
-      continue
-    }
-    if cover := suffixCoverRule(item.Rule, suffixes); cover != "" {
-      source := remoteSourceForRule(remoteEntries, cover)
-      logRemoved(item.Rule, item.Source, "COVERED", cover, source)
-      d.Events = append(d.Events, event{"COVERED", item.Rule, cover, item.Source, source, "被远程域名后缀规则覆盖，已移除本地规则；请检查并清理本地输入"})
-      rm[i] = true
-      continue
-    }
-    if network, ok := ipOf(item.Rule); ok {
-      for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
-        parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
-        if cover := upNetRules[parent.String()]; cover != "" {
-          source := remoteSourceForRule(remoteEntries, cover)
-          logRemoved(item.Rule, item.Source, "COVERED", cover, source)
-          d.Events = append(d.Events, event{"COVERED", item.Rule, cover, item.Source, source, "被远程 IP 网段覆盖，已移除本地规则；请检查并清理本地输入"})
-          rm[i] = true
-          break
-        }
-      }
-    }
-  }
-
-  // 模块四：处理本地规则之间的域名和 IP 覆盖
-  suffixEntries := make(map[string]entry)
-  netEntries := make(map[string]entry)
-  for i, item := range d.Entries {
-    if rm[i] {
-      continue
-    }
-    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
-      if domain := domainOf(item.Rule); domain != "" {
-        if _, exists := suffixEntries[domain]; !exists {
-          suffixEntries[domain] = item
-        }
-      }
-    }
-    if network, ok := ipOf(item.Rule); ok {
-      key := network.Prefix.String()
-      if _, exists := netEntries[key]; !exists {
-        netEntries[key] = item
-      }
-    }
-  }
-  for i, item := range d.Entries {
-    if rm[i] {
-      continue
-    }
-    kind, _, _ := splitRule(item.Rule)
-    domain := domainOf(item.Rule)
-    if domain != "" && (kind == "DOMAIN" || kind == "DOMAIN-SUFFIX") {
-      parents := ancestors(domain)
-      for j := len(parents) - 1; j >= 0; j-- {
-        parentDomain := parents[j]
-        if !domainCovered(kind, domain, parentDomain) {
-          continue
-        }
-        parent, exists := suffixEntries[parentDomain]
-        if !exists || parent.Section == item.Section && parent.Index == item.Index {
-          continue
-        }
-        logRemoved(item.Rule, item.Source, "COVERED", parent.Rule, "custom "+parent.Source)
-        d.Events = append(d.Events, event{"COVERED", item.Rule, parent.Rule, item.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
-        rm[i] = true
-        break
-      }
-      if rm[i] {
-        continue
-      }
-    }
-    if network, ok := ipOf(item.Rule); ok {
-      for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
-        parentPrefix := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
-        parent, exists := netEntries[parentPrefix.String()]
-        if !exists || parent.Section == item.Section && parent.Index == item.Index {
-          continue
-        }
-        logRemoved(item.Rule, item.Source, "COVERED", parent.Rule, "custom "+parent.Source)
-        d.Events = append(d.Events, event{"COVERED", item.Rule, parent.Rule, item.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
-        rm[i] = true
-        break
-      }
-    }
-  }
-
-  // 模块五：处理本地规则之间的完全重复
-  seen := map[string]entry{}
-  for i, item := range d.Entries {
-    if rm[i] {
-      continue
-    }
-    key := canonical(item.Rule)
-    if previous, exists := seen[key]; exists {
-      logRemoved(item.Rule, item.Source, "DUPLICATE", previous.Rule, "custom "+previous.Source)
-      d.Events = append(d.Events, event{"DUPLICATE", item.Rule, previous.Rule, item.Source, "custom " + previous.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
-      rm[i] = true
-    } else {
-      seen[key] = item
-    }
-  }
-  d.Removed = rm
-
-  // 模块六：统计各来源最终保留的规则数量
-  sourceCounts := map[string]int{}
-  for _, item := range remoteEntries {
-    if sourceType := d.SourceTypes[item.Source]; sourceType != "" {
-      sourceCounts[sourceType]++
-    }
-  }
-  sectionSources := map[int]string{}
-  for sourceType, sections := range d.SourceSections {
-    for _, sectionIndex := range sections {
-      sectionSources[sectionIndex] = sourceType
-    }
-  }
-  for index, item := range d.Entries {
-    if rm[index] {
-      continue
-    }
-    if sourceType := sectionSources[item.Section]; sourceType != "" {
-      sourceCounts[sourceType]++
-    }
-  }
-  for index := range d.SourceReports {
-    if d.SourceReports[index].Status == "成功" {
-      d.SourceReports[index].Count = sourceCounts[d.SourceReports[index].Type]
-    }
-  }
-}
-
-
-// ------ 输出整理 ------
-// prepareBody 整理规则内容并生成待输出数据。
-func prepareBody(d *dataSet) error {
-  // 模块一：保留自定义来源中的普通注释
-  body := []string{}
-  for _, section := range d.Sections {
-    body = append(body, section.Comments...)
-  }
-
-  // 模块二：合并本地和远程规则
-  rules := make([]string, 0, len(d.Entries)+len(d.Upstream))
-  for index, item := range d.Entries {
-    if !d.Removed[index] {
-      rules = append(rules, item.Rule)
-    }
-  }
-  rules = append(rules, d.Upstream...)
-
-  // 模块三：统一排序并整理系统规则间距
-  sortRules(rules)
-  for _, rule := range rules {
-    if rule == "GEOIP,CN" && len(body) > 0 && body[len(body)-1] != "" {
-      body = append(body, "")
-    }
-    body = append(body, rule)
-  }
-  d.Body = body
-  return nil
-}
-// ------ 数据构建 ------
+// ------ 数据构建模块 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
   path, err := safePath(root, output.Path)
@@ -1575,40 +1043,578 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   }
   return data, nil
 }
-// 在目标目录内写入临时文件并原子替换，避免中断时留下半截文件。
-// ------ 文件输出 ------
-func writeAtomicFile(path string, content []byte) error {
-  dir := filepath.Dir(path)
-  if err := os.MkdirAll(dir, 0755); err != nil {
-    return err
-  }
-  file, err := os.CreateTemp(dir, "."+filepath.Base(path)+".tmp-*")
-  if err != nil {
-    return err
-  }
-  tempPath := file.Name()
-  defer os.Remove(tempPath)
 
-  if err := file.Chmod(0644); err != nil {
-    file.Close()
-    return err
+// ------ 规则排序模块 ------
+// sortRules 按规则类型和规则内容进行自然数值稳定排序。
+func sortRules(rules []string) {
+  // 模块一：自然数值比较
+  naturalLess := func(a, b string) bool {
+    a = strings.ToLower(a)
+    b = strings.ToLower(b)
+    i, j := 0, 0
+    for i < len(a) && j < len(b) {
+      if a[i] >= '0' && a[i] <= '9' && b[j] >= '0' && b[j] <= '9' {
+        x, y := i, j
+        for x < len(a) && a[x] >= '0' && a[x] <= '9' {
+          x++
+        }
+        for y < len(b) && b[y] >= '0' && b[y] <= '9' {
+          y++
+        }
+        na, nb := strings.TrimLeft(a[i:x], "0"), strings.TrimLeft(b[j:y], "0")
+        if len(na) != len(nb) {
+          return len(na) < len(nb)
+        }
+        if na != nb {
+          return na < nb
+        }
+        i = x
+        j = y
+        continue
+      }
+      if a[i] != b[j] {
+        return a[i] < b[j]
+      }
+      i++
+      j++
+    }
+    return len(a)-i < len(b)-j
   }
-  if _, err := file.Write(content); err != nil {
-    file.Close()
-    return err
+  // 模块二：规则类型优先级
+  lessRule := func(a, b string) bool {
+    ka, va, oka := splitRule(a)
+    kb, vb, okb := splitRule(b)
+    if !oka {
+      if okb {
+        return true
+      }
+      if len(a) != len(b) {
+        return len(a) < len(b)
+      }
+      if naturalLess(a, b) {
+        return true
+      }
+      if naturalLess(b, a) {
+        return false
+      }
+      if !strings.EqualFold(a, b) {
+        return strings.ToLower(a) < strings.ToLower(b)
+      }
+      return a < b
+    }
+    if !okb {
+      return true
+    }
+    oa, oka := typeOrder[ka]
+    ob, okb := typeOrder[kb]
+    if !oka {
+      oa = 98
+    }
+    if !okb {
+      ob = 98
+    }
+    if oa != ob {
+      return oa < ob
+    }
+    // 模块三：域名规则排序
+    if domainSortTypes[ka] {
+      a, b = va, vb
+      pa := digitPrefix.FindString(a)
+      pb := digitPrefix.FindString(b)
+      ga, gb := 2, 2
+      if pa != "" {
+        ga = 0
+      } else if len(a) > 0 && ((a[0] >= 'a' && a[0] <= 'z') || (a[0] >= 'A' && a[0] <= 'Z')) {
+        ga = 1
+      }
+      if pb != "" {
+        gb = 0
+      } else if len(b) > 0 && ((b[0] >= 'a' && b[0] <= 'z') || (b[0] >= 'A' && b[0] <= 'Z')) {
+        gb = 1
+      }
+      if ga != gb {
+        return ga < gb
+      }
+      if ga == 1 && !strings.EqualFold(a[:1], b[:1]) {
+        return strings.ToLower(a[:1]) < strings.ToLower(b[:1])
+      }
+      if len(a) != len(b) {
+        return len(a) < len(b)
+      }
+      if ga == 0 && len(pa) != len(pb) {
+        return len(pa) < len(pb)
+      }
+      if ga == 0 && pa != pb {
+        return naturalLess(pa, pb)
+      }
+      return len(strings.Split(a, ".")[0]) < len(strings.Split(b, ".")[0])
+    }
+    // 模块四：IP-CIDR 和 IP-CIDR6 排序
+    if ka == "IP-CIDR" || ka == "IP-CIDR6" {
+      ia, validA := ipOf(ka + "," + va)
+      ib, validB := ipOf(kb + "," + vb)
+      if validA != validB {
+        return validA
+      }
+      if validA {
+        if c := ia.Prefix.Addr().Compare(ib.Prefix.Addr()); c != 0 {
+          return c < 0
+        }
+        if ia.Prefix.Bits() != ib.Prefix.Bits() {
+          return ia.Prefix.Bits() < ib.Prefix.Bits()
+        }
+        if !strings.EqualFold(va, vb) {
+          return strings.ToLower(va) < strings.ToLower(vb)
+        }
+        return va < vb
+      }
+      if len(va) != len(vb) {
+        return len(va) < len(vb)
+      }
+      if naturalLess(va, vb) {
+        return true
+      }
+      if naturalLess(vb, va) {
+        return false
+      }
+      if !strings.EqualFold(va, vb) {
+        return strings.ToLower(va) < strings.ToLower(vb)
+      }
+      return va < vb
+    }
+    // 模块五：IP-ASN 排序
+    if ka == "IP-ASN" {
+      ma := asnSortPattern.FindStringSubmatch(va)
+      mb := asnSortPattern.FindStringSubmatch(vb)
+      matchA, matchB := len(ma) > 2, len(mb) > 2
+      if matchA != matchB {
+        return matchA
+      }
+      if matchA {
+        na := strings.TrimLeft(ma[1], "0")
+        nb := strings.TrimLeft(mb[1], "0")
+        if len(na) != len(nb) {
+          return len(na) < len(nb)
+        }
+        if na != nb {
+          return na < nb
+        }
+        if !strings.EqualFold(ma[2], mb[2]) {
+          return strings.ToLower(ma[2]) < strings.ToLower(mb[2])
+        }
+      } else {
+        if naturalLess(va, vb) {
+          return true
+        }
+        if naturalLess(vb, va) {
+          return false
+        }
+      }
+      if !strings.EqualFold(va, vb) {
+        return strings.ToLower(va) < strings.ToLower(vb)
+      }
+      return va < vb
+    }
+    // 模块六：其他规则排序
+    if len(va) != len(vb) {
+      return len(va) < len(vb)
+    }
+    firstA, _ := utf8.DecodeRuneInString(va)
+    firstB, _ := utf8.DecodeRuneInString(vb)
+    if unicode.IsDigit(firstA) != unicode.IsDigit(firstB) {
+      return unicode.IsDigit(firstA)
+    }
+    if naturalLess(va, vb) {
+      return true
+    }
+    if naturalLess(vb, va) {
+      return false
+    }
+    if !strings.EqualFold(va, vb) {
+      return strings.ToLower(va) < strings.ToLower(vb)
+    }
+    return va < vb
   }
-  if err := file.Sync(); err != nil {
-    file.Close()
-    return err
-  }
-  if err := file.Close(); err != nil {
-    return err
-  }
-  return os.Rename(tempPath, path)
+  // 模块七：统一稳定排序
+  sort.SliceStable(rules, func(i, j int) bool {
+    if lessRule(rules[i], rules[j]) {
+      return true
+    }
+    if lessRule(rules[j], rules[i]) {
+      return false
+    }
+    ai, aj := strings.ToLower(rules[i]), strings.ToLower(rules[j])
+    if ai != aj {
+      return ai < aj
+    }
+    return rules[i] < rules[j]
+  })
 }
 
+// ------ 规则去重模块 ------
+// deduplicate 处理重复规则、覆盖规则并记录冲突。
+func deduplicate(d *dataSet) {
+  // ------ 规则去重 ------
+  // 查找能够覆盖指定域名规则的最宽后缀规则。
+  suffixCoverRule := func(rule string, suffixes map[string]string) string {
+    kind, _, _ := splitRule(rule)
+    domain := domainOf(rule)
+    if domain == "" || kind != "DOMAIN" && kind != "DOMAIN-SUFFIX" {
+      return ""
+    }
+    parents := ancestors(domain)
+    for i := len(parents) - 1; i >= 0; i-- {
+      suffix := parents[i]
+      if domainCovered(kind, domain, suffix) {
+        if cover := suffixes[suffix]; cover != "" {
+          return cover
+        }
+      }
+    }
+    return ""
+  }
 
+  // 记录一条规则被移除的原因及其覆盖来源。
+  logRemoved := func(rule, source, reason, cover, coverSource string) {
+    fmt.Printf("[%s] custom %s: %s -> %s: %s; custom rule removed.\n", reason, source, rule, coverSource, cover)
+  }
 
+  // 移除上游规则中的重复项和被覆盖项，并记录处理事件。
+  reduceUpstream := func(rules []string, events *[]event) []string {
+    sortRules(rules)
+    seen := map[string]string{}
+    uniq := []string{}
+    for _, r := range rules {
+      k := canonical(r)
+      if old, ok := seen[k]; ok {
+        *events = append(*events, event{"UPSTREAM_DUPLICATE", r, old, "上游", "上游", "重复规则已移除，保留首次出现的规则"})
+      } else {
+        seen[k] = r
+        uniq = append(uniq, r)
+      }
+    }
+    suffixes := make(map[string]string)
+    for _, rule := range uniq {
+      if kind, _, _ := splitRule(rule); kind == "DOMAIN-SUFFIX" {
+        if domain := domainOf(rule); domain != "" {
+          suffixes[domain] = rule
+        }
+      }
+    }
+    kept := make([]string, 0, len(uniq))
+    for _, rule := range uniq {
+      if cover := suffixCoverRule(rule, suffixes); cover != "" {
+        *events = append(*events, event{"UPSTREAM_COVERED", rule, cover, "上游", "上游", "被上游域名后缀规则覆盖，已移除"})
+      } else {
+        kept = append(kept, rule)
+      }
+    }
+    type pairNet struct {
+      rule string
+      info ipInfo
+    }
+    networks := make([]pairNet, 0)
+    networkRules := make(map[string]string)
+    for _, rule := range kept {
+      if info, ok := ipOf(rule); ok {
+        networks = append(networks, pairNet{rule, info})
+        networkRules[info.Prefix.String()] = rule
+      }
+    }
+    rm := make(map[string]bool)
+    for _, child := range networks {
+      for bits := child.info.Prefix.Bits() - 1; bits >= 0; bits-- {
+        parent := netip.PrefixFrom(child.info.Prefix.Addr(), bits).Masked()
+        if cover := networkRules[parent.String()]; cover != "" {
+          rm[child.rule] = true
+          *events = append(*events, event{"UPSTREAM_COVERED", child.rule, cover, "上游", "上游", "被上游 IP 网段覆盖，已移除"})
+          break
+        }
+      }
+    }
+    out := []string{}
+    for _, r := range kept {
+      if !rm[r] {
+        out = append(out, r)
+      }
+    }
+    return out
+  }
+
+  // remoteSourceForRule 返回远程规则所属的数据源名称。
+  remoteSourceForRule := func(entries []entry, rule string) string {
+    for _, item := range entries {
+      if item.Rule == rule {
+        return item.Source
+      }
+    }
+    return "远程"
+  }
+
+  // 模块一：按配置顺序处理远程来源
+  type sourceRules struct {
+    name  string
+    rules []string
+  }
+  groups := []sourceRules{}
+  groupIndex := map[string]int{}
+  for _, item := range d.OrderedEntries {
+    if item.Source == "自定义" || item.Source == "系统" {
+      continue
+    }
+    index, exists := groupIndex[item.Source]
+    if !exists {
+      index = len(groups)
+      groupIndex[item.Source] = index
+      groups = append(groups, sourceRules{name: item.Source})
+    }
+    groups[index].rules = append(groups[index].rules, item.Rule)
+  }
+
+  remoteEntries := []entry{}
+  for _, group := range groups {
+    groupEvents := []event{}
+    rules := reduceUpstream(group.rules, &groupEvents)
+    for _, item := range groupEvents {
+      item.Source = group.name
+      item.OtherSource = group.name
+      d.Events = append(d.Events, item)
+    }
+
+    suffixes := map[string]string{}
+    networkRules := map[string]string{}
+    keys := map[string]string{}
+    for _, item := range remoteEntries {
+      keys[canonical(item.Rule)] = item.Rule
+      if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+        if domain := domainOf(item.Rule); domain != "" {
+          suffixes[domain] = item.Rule
+        }
+      }
+      if network, ok := ipOf(item.Rule); ok {
+        networkRules[network.Prefix.String()] = item.Rule
+      }
+    }
+    for _, rule := range rules {
+      if cover, exists := keys[canonical(rule)]; exists {
+        d.Events = append(d.Events, event{"UPSTREAM_DUPLICATE", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "与较早远程来源重复，已移除"})
+        continue
+      }
+      if cover := suffixCoverRule(rule, suffixes); cover != "" {
+        d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "被较早远程来源的域名后缀规则覆盖，已移除"})
+        continue
+      }
+      if network, ok := ipOf(rule); ok {
+        cover := ""
+        for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
+          parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
+          if networkRules[parent.String()] != "" {
+            cover = networkRules[parent.String()]
+            break
+          }
+        }
+        if cover != "" {
+          d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "被较早远程来源的 IP 网段覆盖，已移除"})
+          continue
+        }
+      }
+      remoteEntries = append(remoteEntries, entry{Rule: rule, Source: group.name})
+    }
+  }
+
+  // 模块二：整理远程规则并保留系统规则
+  d.Upstream = make([]string, 0, len(remoteEntries)+1)
+  for _, item := range remoteEntries {
+    d.Upstream = append(d.Upstream, item.Rule)
+  }
+  for _, item := range d.OrderedEntries {
+    if item.Source == "系统" {
+      d.Upstream = append(d.Upstream, item.Rule)
+    }
+  }
+
+  // 模块三：远程规则优先过滤本地规则
+  upKeys := make(map[string]entry, len(remoteEntries))
+  suffixes := make(map[string]string)
+  upNetRules := make(map[string]string)
+  for _, item := range remoteEntries {
+    upKeys[canonical(item.Rule)] = item
+    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(item.Rule); domain != "" {
+        suffixes[domain] = item.Rule
+      }
+    }
+    if network, ok := ipOf(item.Rule); ok {
+      upNetRules[network.Prefix.String()] = item.Rule
+    }
+  }
+  rm := map[int]bool{}
+  for i, item := range d.Entries {
+    if cover, exists := upKeys[canonical(item.Rule)]; exists {
+      logRemoved(item.Rule, item.Source, "DUPLICATE", cover.Rule, cover.Source)
+      d.Events = append(d.Events, event{"DUPLICATE", item.Rule, cover.Rule, item.Source, cover.Source, "与远程规则重复，已移除本地规则；请检查并清理本地输入"})
+      rm[i] = true
+      continue
+    }
+    if cover := suffixCoverRule(item.Rule, suffixes); cover != "" {
+      source := remoteSourceForRule(remoteEntries, cover)
+      logRemoved(item.Rule, item.Source, "COVERED", cover, source)
+      d.Events = append(d.Events, event{"COVERED", item.Rule, cover, item.Source, source, "被远程域名后缀规则覆盖，已移除本地规则；请检查并清理本地输入"})
+      rm[i] = true
+      continue
+    }
+    if network, ok := ipOf(item.Rule); ok {
+      for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
+        parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
+        if cover := upNetRules[parent.String()]; cover != "" {
+          source := remoteSourceForRule(remoteEntries, cover)
+          logRemoved(item.Rule, item.Source, "COVERED", cover, source)
+          d.Events = append(d.Events, event{"COVERED", item.Rule, cover, item.Source, source, "被远程 IP 网段覆盖，已移除本地规则；请检查并清理本地输入"})
+          rm[i] = true
+          break
+        }
+      }
+    }
+  }
+
+  // 模块四：处理本地规则之间的域名和 IP 覆盖
+  suffixEntries := make(map[string]entry)
+  netEntries := make(map[string]entry)
+  for i, item := range d.Entries {
+    if rm[i] {
+      continue
+    }
+    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(item.Rule); domain != "" {
+        if _, exists := suffixEntries[domain]; !exists {
+          suffixEntries[domain] = item
+        }
+      }
+    }
+    if network, ok := ipOf(item.Rule); ok {
+      key := network.Prefix.String()
+      if _, exists := netEntries[key]; !exists {
+        netEntries[key] = item
+      }
+    }
+  }
+  for i, item := range d.Entries {
+    if rm[i] {
+      continue
+    }
+    kind, _, _ := splitRule(item.Rule)
+    domain := domainOf(item.Rule)
+    if domain != "" && (kind == "DOMAIN" || kind == "DOMAIN-SUFFIX") {
+      parents := ancestors(domain)
+      for j := len(parents) - 1; j >= 0; j-- {
+        parentDomain := parents[j]
+        if !domainCovered(kind, domain, parentDomain) {
+          continue
+        }
+        parent, exists := suffixEntries[parentDomain]
+        if !exists || parent.Section == item.Section && parent.Index == item.Index {
+          continue
+        }
+        logRemoved(item.Rule, item.Source, "COVERED", parent.Rule, "custom "+parent.Source)
+        d.Events = append(d.Events, event{"COVERED", item.Rule, parent.Rule, item.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+        rm[i] = true
+        break
+      }
+      if rm[i] {
+        continue
+      }
+    }
+    if network, ok := ipOf(item.Rule); ok {
+      for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
+        parentPrefix := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
+        parent, exists := netEntries[parentPrefix.String()]
+        if !exists || parent.Section == item.Section && parent.Index == item.Index {
+          continue
+        }
+        logRemoved(item.Rule, item.Source, "COVERED", parent.Rule, "custom "+parent.Source)
+        d.Events = append(d.Events, event{"COVERED", item.Rule, parent.Rule, item.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+        rm[i] = true
+        break
+      }
+    }
+  }
+
+  // 模块五：处理本地规则之间的完全重复
+  seen := map[string]entry{}
+  for i, item := range d.Entries {
+    if rm[i] {
+      continue
+    }
+    key := canonical(item.Rule)
+    if previous, exists := seen[key]; exists {
+      logRemoved(item.Rule, item.Source, "DUPLICATE", previous.Rule, "custom "+previous.Source)
+      d.Events = append(d.Events, event{"DUPLICATE", item.Rule, previous.Rule, item.Source, "custom " + previous.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+      rm[i] = true
+    } else {
+      seen[key] = item
+    }
+  }
+  d.Removed = rm
+
+  // 模块六：统计各来源最终保留的规则数量
+  sourceCounts := map[string]int{}
+  for _, item := range remoteEntries {
+    if sourceType := d.SourceTypes[item.Source]; sourceType != "" {
+      sourceCounts[sourceType]++
+    }
+  }
+  sectionSources := map[int]string{}
+  for sourceType, sections := range d.SourceSections {
+    for _, sectionIndex := range sections {
+      sectionSources[sectionIndex] = sourceType
+    }
+  }
+  for index, item := range d.Entries {
+    if rm[index] {
+      continue
+    }
+    if sourceType := sectionSources[item.Section]; sourceType != "" {
+      sourceCounts[sourceType]++
+    }
+  }
+  for index := range d.SourceReports {
+    if d.SourceReports[index].Status == "成功" {
+      d.SourceReports[index].Count = sourceCounts[d.SourceReports[index].Type]
+    }
+  }
+}
+
+// ------ 输出整理模块 ------
+// prepareBody 整理规则内容并生成待输出数据。
+func prepareBody(d *dataSet) error {
+  // 模块一：保留自定义来源中的普通注释
+  body := []string{}
+  for _, section := range d.Sections {
+    body = append(body, section.Comments...)
+  }
+
+  // 模块二：合并本地和远程规则
+  rules := make([]string, 0, len(d.Entries)+len(d.Upstream))
+  for index, item := range d.Entries {
+    if !d.Removed[index] {
+      rules = append(rules, item.Rule)
+    }
+  }
+  rules = append(rules, d.Upstream...)
+
+  // 模块三：统一排序并整理系统规则间距
+  sortRules(rules)
+  for _, rule := range rules {
+    if rule == "GEOIP,CN" && len(body) > 0 && body[len(body)-1] != "" {
+      body = append(body, "")
+    }
+    body = append(body, rule)
+  }
+  d.Body = body
+  return nil
+}
+
+// ------ 文件输出模块 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
     type outputStatistics struct {
@@ -1763,8 +1769,7 @@ func writeOutput(d *dataSet) error {
   return nil
 }
 
-
-
+// ------ 主流程模块 ------
 // main 调度配置加载、规则处理、报告生成和文件输出。
 func main() {
   // 从当前目录向上查找仓库根目录。
@@ -1868,4 +1873,3 @@ func main() {
   }
 
 }
-
