@@ -329,7 +329,11 @@ func writeReport(root string, ds []*dataSet) error {
         } else {
           detail += " → " + code(other)
           if e.Source != "" {
-            detail += "（" + e.Source + "）"
+            source := e.Source
+            if e.OtherSource != "" && e.OtherSource != e.Source {
+              source += " ↔ " + e.OtherSource
+            }
+            detail += "（" + source + "）"
           }
           if action != "" {
             detail += "；" + action
