@@ -847,7 +847,6 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
       categorySummary = "全量分类同步未完成"
     }
     categoryWarnings = append(categoryWarnings, "分类处理异常："+strings.Join(strings.Fields(err.Error()), " "))
-    writeGitHubWarning("V2Fly 分类处理失败", err.Error())
   }
   return rules, categorySummary, categoryWarnings, nil
 }
