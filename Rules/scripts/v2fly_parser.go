@@ -463,6 +463,31 @@ func parseV2FlyData(dataPath, listName string) ([]string, []string, error) {
 // 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
 
 
+// 确保快照目录是普通目录，拒绝文件和符号链接。
+func ensureV2FlyDirectory(path string) error {
+  info, err := os.Lstat(path)
+  if err == nil {
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("V2Fly snapshot path is not a regular directory: %s", path)
+    }
+    return nil
+  }
+  if !os.IsNotExist(err) {
+    return err
+  }
+  if err := os.MkdirAll(path, 0755); err != nil {
+    return err
+  }
+  info, err = os.Lstat(path)
+  if err != nil {
+    return err
+  }
+  if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+    return fmt.Errorf("V2Fly snapshot path is not a regular directory: %s", path)
+  }
+  return nil
+}
+
 // ------ V2Fly 分类文件构建模块 ------
 func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (v2flyManifest, v2flyCategoryReport) {
   // 计算文件内容的 SHA-256。
@@ -542,7 +567,7 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
       }
     }
   }
-  if err := os.MkdirAll(parsedDir, 0755); err != nil {
+  if err := ensureV2FlyDirectory(parsedDir); err != nil {
     report.Failed = true
     report.Error = err.Error()
     return previous, report
@@ -656,6 +681,7 @@ func validV2FlyURI(raw string) bool {
 
 
 // ------ V2Fly 来源同步模块 ------
+// RunV2Fly 获取并解析 CN 规则；分类数据快照由内部独立输出模块维护。
 func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   categorySummary := ""
   categoryWarnings := []string{}
@@ -703,7 +729,8 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
     }
     return nil
   }
-  // 使用已同步的官方 data 目录更新全量分类文件。
+  // ------ 独立原始数据输出模块 ------
+  // 独立更新 Rules/data/v2fly/source、parsed 和 manifest；失败仅作为警告，不影响 CN 规则返回。
   processV2FlyCategories := func(sourceDir, root, workDir string) error {
   // 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
     readV2FlyManifest := func(path string) v2flyManifest {
@@ -728,7 +755,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
     }
     // 复制官方目录中的普通文件，拒绝符号链接和其他特殊文件。
     copyV2FlyDirectory := func(source, target string) error {
-      if err := os.MkdirAll(target, 0755); err != nil {
+      if err := ensureV2FlyDirectory(target); err != nil {
         return err
       }
       entries, err := os.ReadDir(source)
@@ -758,7 +785,10 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
         return err
       }
       hadTarget := false
-      if _, err := os.Stat(target); err == nil {
+      if info, err := os.Lstat(target); err == nil {
+        if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+          return fmt.Errorf("V2Fly target is not a regular directory: %s", target)
+        }
         if err := os.Rename(target, backup); err != nil {
           return err
         }
@@ -788,6 +818,9 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
       return writeV2FlyFile(path, append(content, '\n'))
     }
     baseDir := filepath.Join(root, "Rules", "data", "v2fly")
+    if err := ensureV2FlyDirectory(baseDir); err != nil {
+      return err
+    }
     nextSource := filepath.Join(workDir, "source")
     if err := copyV2FlyDirectory(sourceDir, nextSource); err != nil {
       return fmt.Errorf("copy V2Fly source: %w", err)
@@ -817,11 +850,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   }
   ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
   defer cancel()
-  baseDir := filepath.Join(root, "Rules", "data", "v2fly")
-  if err := os.MkdirAll(baseDir, 0755); err != nil {
-    return nil, "", nil, err
-  }
-  workDir, err := os.MkdirTemp(baseDir, ".v2fly-sync-")
+  workDir, err := os.MkdirTemp("", "v2fly-sync-")
   if err != nil {
     return nil, "", nil, err
   }

@@ -11,6 +11,68 @@ import (
 )
 
 
+// ------ GreatFire 原始数据快照测试 ------
+func TestParseGreatFireSourceKeepsRawPages(t *testing.T) {
+  raw := `{"total":2,"items":[{"registrable":"a.example"},{"registrable":"b.example"}]}`
+  server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    _, _ = w.Write([]byte(raw))
+  }))
+  defer server.Close()
+  source := sourceData{
+    Config: inputConfig{
+      Name: "greatfire",
+      Parser: "greatfire_parser.go",
+      Output: "proxy",
+      Args: configArgs{URI: server.URL},
+    },
+  }
+  root := t.TempDir()
+  result, err := parseGreatFireSource(source, root, buildHTTPHelpers().validSourceURL)
+  if err != nil {
+    t.Fatal(err)
+  }
+  saved, err := os.ReadFile(filepath.Join(root, "Rules", "data", "greatfire", "source", "000000.json"))
+  if err != nil || string(saved) != raw {
+    t.Fatalf("GreatFire raw page mismatch: %q, %v", saved, err)
+  }
+  if _, err := os.Stat(filepath.Join(root, "Rules", "data", "greatfire", "parsed", "greatfire.txt")); err != nil {
+    t.Fatalf("GreatFire parsed snapshot missing: %v", err)
+  }
+  if len(result.Rules) != 2 {
+    t.Fatalf("unexpected GreatFire rules: %#v", result.Rules)
+  }
+}
+
+
+func TestParseGreatFireSourceContinuesWhenSnapshotWriteFails(t *testing.T) {
+  server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    _, _ = w.Write([]byte(`{"total":1,"items":[{"registrable":"a.example"}]}`))
+  }))
+  defer server.Close()
+  root := t.TempDir()
+  if err := os.MkdirAll(filepath.Join(root, "Rules", "data"), 0755); err != nil {
+    t.Fatal(err)
+  }
+  if err := os.WriteFile(filepath.Join(root, "Rules", "data", "greatfire"), []byte("blocked"), 0644); err != nil {
+    t.Fatal(err)
+  }
+  source := sourceData{
+    Config: inputConfig{
+      Name: "greatfire",
+      Parser: "greatfire_parser.go",
+      Output: "proxy",
+      Args: configArgs{URI: server.URL},
+    },
+  }
+  result, err := parseGreatFireSource(source, root, buildHTTPHelpers().validSourceURL)
+  if err != nil {
+    t.Fatalf("snapshot failure affected rule parsing: %v", err)
+  }
+  if len(result.Rules) != 1 || result.Rules[0] != "DOMAIN-SUFFIX,a.example" {
+    t.Fatalf("unexpected rules after snapshot failure: %#v", result.Rules)
+  }
+}
+
 // ------ 数据构建测试 ------
 func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
   server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -41,6 +103,13 @@ func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
   }
   if len(data.Active) != 1 || data.Active[0] != "gfwlist" {
     t.Fatalf("unexpected active sources: %#v", data.Active)
+  }
+  raw, err := os.ReadFile(filepath.Join(root, "Rules", "data", "gfwlist", "source", "gfwlist.txt"))
+  if err != nil || string(raw) != "||api.example.com^\n@@||example.com^\n" {
+    t.Fatalf("GFWList raw snapshot mismatch: %q, %v", raw, err)
+  }
+  if _, err := os.Stat(filepath.Join(root, "Rules", "data", "gfwlist", "parsed", "gfwlist.txt")); err != nil {
+    t.Fatalf("GFWList parsed snapshot missing: %v", err)
   }
 }
 
@@ -284,6 +353,32 @@ func TestResolveV2FlyListResetsFailedTraversalState(t *testing.T) {
   }
   if states["A"] != 0 || states["B"] != 0 {
     t.Fatalf("failed traversal left stale states: %#v", states)
+  }
+}
+
+func TestEnsureV2FlyDirectoryRejectsFilesAndSymlinks(t *testing.T) {
+  root := t.TempDir()
+  file := filepath.Join(root, "file")
+  if err := os.WriteFile(file, []byte("blocked"), 0644); err != nil {
+    t.Fatal(err)
+  }
+  if err := ensureV2FlyDirectory(file); err == nil {
+    t.Fatal("snapshot directory accepted a regular file")
+  }
+  link := filepath.Join(root, "link")
+  if err := os.Symlink(root, link); err != nil {
+    t.Fatal(err)
+  }
+  if err := ensureV2FlyDirectory(link); err == nil {
+    t.Fatal("snapshot directory accepted a symlink")
+  }
+  dir := filepath.Join(root, "created", "nested")
+  if err := ensureV2FlyDirectory(dir); err != nil {
+    t.Fatalf("valid snapshot directory creation failed: %v", err)
+  }
+  info, err := os.Lstat(dir)
+  if err != nil || !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+    t.Fatalf("invalid snapshot directory: %#v, %v", info, err)
   }
 }
 
