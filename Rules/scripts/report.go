@@ -15,6 +15,14 @@ import (
 )
 
 
+// 注册可选报告功能；移除此文件不会影响规则处理。
+func init() {
+  reportWarning = writeGitHubWarning
+  reportSourceWarning = writeSourceWarnings
+  reportSourceReports = writeSourceReports
+  reportConflictReport = writeReport
+}
+
 // 输出统一格式的 GitHub Actions 警告。
 func writeGitHubWarning(title, message string) {
   fmt.Printf("::warning title=%s::%s\n", title, message)
