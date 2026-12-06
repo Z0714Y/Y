@@ -1629,6 +1629,127 @@ func writeAtomicFile(path string, content []byte) error {
 
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
+    type outputStatistics struct {
+      NewRules map[string]bool
+      Added int
+      Removed int
+      TypeCounts map[string]int
+      SourceSummary string
+    }
+
+  // ------ 输出统计与格式化 ------
+  // 统计规则文件的新增、删除、分组和类型数量。
+  calculateOutputStatistics := func(d *dataSet) outputStatistics {
+    stats := outputStatistics{
+      NewRules:      map[string]bool{},
+      TypeCounts:    map[string]int{},
+    }
+    // 按配置顺序汇总各来源最终保留的规则数量
+    sourceLabels := []string{}
+    customCount := 0
+    customAdded := false
+    for _, report := range d.SourceReports {
+      if report.Status != "成功" {
+        continue
+      }
+      if report.Kind == "本地" {
+        customCount += report.Count
+        if !customAdded {
+          sourceLabels = append(sourceLabels, "")
+          customAdded = true
+        }
+        continue
+      }
+      sourceLabels = append(sourceLabels, fmt.Sprintf("%s(%d条)", report.Type, report.Count))
+    }
+    if customAdded {
+      for index, label := range sourceLabels {
+        if label == "" {
+          sourceLabels[index] = fmt.Sprintf("自定义(%d条)", customCount)
+          break
+        }
+      }
+    }
+    stats.SourceSummary = strings.Join(sourceLabels, " + ")
+    for i, entry := range d.Entries {
+      if !d.Removed[i] {
+        stats.NewRules[entry.Rule] = true
+      }
+    }
+    for _, rule := range d.Upstream {
+      stats.NewRules[rule] = true
+    }
+    oldRules := map[string]bool{}
+    for _, rule := range d.Old {
+      rule = strings.TrimSpace(rule)
+      if rule != "" && !strings.HasPrefix(rule, "#") && validRule(rule) {
+        oldRules[rule] = true
+      }
+    }
+    for rule := range stats.NewRules {
+      if !oldRules[rule] {
+        stats.Added++
+      }
+      kind, _, _ := splitRule(rule)
+      stats.TypeCounts[kind]++
+    }
+    for rule := range oldRules {
+      if !stats.NewRules[rule] {
+        stats.Removed++
+      }
+    }
+    return stats
+  }
+
+  // 为系统规则 GEOIP,CN 添加必要的前置空行。
+  formatOutputBody := func(body []string) []string {
+    formatted := make([]string, 0, len(body))
+    for _, line := range body {
+      if line == "GEOIP,CN" && len(formatted) > 0 && formatted[len(formatted)-1] != "" {
+        formatted = append(formatted, "")
+      }
+      formatted = append(formatted, line)
+    }
+    return formatted
+  }
+
+  // 生成规则文件头部的分类、增删和总量统计。
+  buildOutputHeader := func(name string, stats outputStatistics) []string {
+    typeCounts := stats.TypeCounts
+    header := []string{"# NAME: " + name, "# AUTHOR: Z0714Y", "# REPO: https://github.com/Z0714Y/Y", "# UPDATED: " + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")}
+    if stats.SourceSummary != "" {
+      header = append(header, "# "+stats.SourceSummary)
+    }
+    order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"}
+    extra := []string{}
+    for kind := range typeCounts {
+      found := false
+      for _, item := range order {
+        if item == kind {
+          found = true
+        }
+      }
+      if !found {
+        extra = append(extra, kind)
+      }
+    }
+    sort.Strings(extra)
+    order = append(order, extra...)
+    for _, kind := range order {
+      if typeCounts[kind] > 0 {
+        header = append(header, fmt.Sprintf("# %s: %d", kind, typeCounts[kind]))
+      }
+    }
+    if stats.Added > 0 {
+      header = append(header, fmt.Sprintf("# ADDED: %d", stats.Added))
+    }
+    if stats.Removed > 0 {
+      header = append(header, fmt.Sprintf("# REMOVED: %d", stats.Removed))
+    }
+    header = append(header, fmt.Sprintf("# TOTAL: %d", len(stats.NewRules)), "")
+    return header
+  }
+
   // 比较规则文件内容时忽略更新时间，避免无变化时重复写入。
   normalizeOutputTimestamp := func(content string) string {
     lines := strings.Split(content, "\n")
