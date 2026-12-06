@@ -292,6 +292,9 @@ func linesFromFile(path string) ([]string, error) {
   if e != nil {
     return nil, e
   }
+  if !utf8.Valid(b) {
+    return nil, fmt.Errorf("file is not valid UTF-8: %s", path)
+  }
   s := strings.TrimPrefix(string(b), "\ufeff")
   s = strings.ReplaceAll(strings.ReplaceAll(s, "\r\n", "\n"), "\r", "\n")
   if s == "" {
