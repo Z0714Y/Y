@@ -350,6 +350,8 @@ func validSourceURL(raw string) bool {
   return ip != nil && ip.IsLoopback()
 }
 
+var sharedAddressRange = netip.MustParsePrefix("100.64.0.0/10")
+
 // 解析并固定远程主机 IP，阻止 DNS 将请求重定向到内网地址。
 func safeDialContext(ctx context.Context, network, address string) (net.Conn, error) {
   host, port, err := net.SplitHostPort(address)
@@ -372,7 +374,9 @@ func safeDialContext(ctx context.Context, network, address string) (net.Conn, er
   }
   for _, address := range addresses {
     ip := address.IP
-    if ip == nil || ip.IsPrivate() ||
+    parsedIP, validIP := netip.AddrFromSlice(ip)
+    if !validIP || sharedAddressRange.Contains(parsedIP.Unmap()) ||
+      ip.IsPrivate() ||
       ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
       ip.IsUnspecified() || ip.IsMulticast() ||
       loopbackHost && !ip.IsLoopback() ||
