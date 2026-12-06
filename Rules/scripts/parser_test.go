@@ -2,6 +2,8 @@ package main
 
 import (
   "net/http"
+  "os"
+  "path/filepath"
   "net/http/httptest"
   "reflect"
   "strings"
@@ -79,12 +81,21 @@ func TestBuildDataAllowsCustomParserRuleTypes(t *testing.T) {
   }
 }
 
-func TestFormatOutputBodySeparatesGEOIPCN(t *testing.T) {
-  body := []string{"IP-CIDR6,2a0b:b583::/48", "GEOIP,CN"}
-  got := formatOutputBody(body)
-  want := []string{"IP-CIDR6,2a0b:b583::/48", "", "GEOIP,CN"}
-  if !reflect.DeepEqual(got, want) {
-    t.Fatalf("got %#v, want %#v", got, want)
+func TestWriteOutputSeparatesGEOIPCN(t *testing.T) {
+  path := filepath.Join(t.TempDir(), "output.txt")
+  data := &dataSet{
+    Path: path,
+    Body: []string{"# Apple", "DOMAIN,a.example.com", "GEOIP,CN"},
+  }
+  if err := writeOutput(data); err != nil {
+    t.Fatal(err)
+  }
+  content, err := os.ReadFile(path)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !strings.Contains(string(content), "DOMAIN,a.example.com\n\nGEOIP,CN\n") {
+    t.Fatalf("GEOIP,CN was not separated from the preceding rule: %s", content)
   }
 }
 
@@ -151,24 +162,25 @@ func TestNormalizeDomainLowercasesASCII(t *testing.T) {
   }
 }
 
-func TestReduceUpstreamRemovesCoveredRules(t *testing.T) {
-  rules := []string{
-    "DOMAIN,api.example.com",
-    "DOMAIN-SUFFIX,example.com",
-    "IP-CIDR,192.0.2.128/25",
-    "IP-CIDR,192.0.2.0/24",
+func TestDeduplicateRemovesCoveredRemoteRules(t *testing.T) {
+  data := &dataSet{
+    OrderedEntries: []entry{
+      {Rule: "DOMAIN,api.example.com", Source: "v2fly"},
+      {Rule: "DOMAIN-SUFFIX,example.com", Source: "v2fly"},
+      {Rule: "IP-CIDR,192.0.2.128/25", Source: "v2fly"},
+      {Rule: "IP-CIDR,192.0.2.0/24", Source: "v2fly"},
+    },
   }
-  events := []event{}
-  got := reduceUpstream(rules, &events)
+  deduplicate(data)
   expected := []string{
     "DOMAIN-SUFFIX,example.com",
     "IP-CIDR,192.0.2.0/24",
   }
-  if !reflect.DeepEqual(got, expected) {
-    t.Fatalf("got %#v, want %#v", got, expected)
+  if !reflect.DeepEqual(data.Upstream, expected) {
+    t.Fatalf("got %#v, want %#v", data.Upstream, expected)
   }
-  if len(events) != 2 {
-    t.Fatalf("got %d coverage events, want 2", len(events))
+  if len(data.Events) != 2 {
+    t.Fatalf("got %d coverage events, want 2", len(data.Events))
   }
 }
 
@@ -336,14 +348,7 @@ func TestPrepareBodyMergesAndSortsLocalAndRemoteRules(t *testing.T) {
   }
 }
 
-func TestFormatOutputBodySeparatesGEOIPCN(t *testing.T) {
-  body := []string{"# Apple", "DOMAIN,a.example.com", "GEOIP,CN"}
-  got := formatOutputBody(body)
-  want := []string{"# Apple", "DOMAIN,a.example.com", "", "GEOIP,CN"}
-  if !reflect.DeepEqual(got, want) {
-    t.Fatalf("formatted body %#v, want %#v", got, want)
-  }
-}
+
 
 
 func TestDeduplicateCountsRulesRetainedPerSource(t *testing.T) {
@@ -386,8 +391,10 @@ func TestDeduplicateCountsRulesRetainedPerSource(t *testing.T) {
 }
 
 
-func TestCalculateOutputStatisticsSummarizesRetainedSourceCounts(t *testing.T) {
+func TestWriteOutputSummarizesRetainedSourceCounts(t *testing.T) {
+  path := filepath.Join(t.TempDir(), "Direct.txt")
   data := &dataSet{
+    Path: path,
     SourceReports: []sourceReport{
       {Type: "custom_direct", Kind: "本地", Count: 18, Status: "成功"},
       {Type: "v2fly", Kind: "远程", Count: 1200, Status: "成功"},
@@ -395,20 +402,15 @@ func TestCalculateOutputStatisticsSummarizesRetainedSourceCounts(t *testing.T) {
       {Type: "acl4ssr", Kind: "远程", Count: 320, Status: "成功"},
     },
   }
-  stats := calculateOutputStatistics(data)
-  want := "自定义(25条) + v2fly(1200条) + acl4ssr(320条)"
-  if stats.SourceSummary != want {
-    t.Fatalf("source summary %q, want %q", stats.SourceSummary, want)
+  if err := writeOutput(data); err != nil {
+    t.Fatal(err)
   }
-  header := buildOutputHeader("Direct.txt", stats)
-  found := false
-  for _, line := range header {
-    if line == "# "+want {
-      found = true
-      break
-    }
+  content, err := os.ReadFile(path)
+  if err != nil {
+    t.Fatal(err)
   }
-  if !found {
-    t.Fatalf("source summary missing from output header: %#v", header)
+  want := "# 自定义(25条) + v2fly(1200条) + acl4ssr(320条)"
+  if !strings.Contains(string(content), want) {
+    t.Fatalf("source summary %q missing from output: %s", want, content)
   }
 }
