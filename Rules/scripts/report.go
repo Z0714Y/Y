@@ -31,6 +31,7 @@ type outputStatistics struct {
   Removed       int
   TypeCounts    map[string]int
   UpstreamCount int
+  SourceSummary string
 }
 
 // 统计本地分组中的有效规则数量。
@@ -50,6 +51,19 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
     TypeCounts:    map[string]int{},
     UpstreamCount: len(d.Upstream),
   }
+  // 按配置顺序汇总各来源最终保留的规则数量
+  sourceLabels := []string{}
+  for _, report := range d.SourceReports {
+    if report.Status != "成功" {
+      continue
+    }
+    label := report.Type
+    if report.Kind == "本地" {
+      label = "自定义"
+    }
+    sourceLabels = append(sourceLabels, fmt.Sprintf("%s(%d条)", label, report.Count))
+  }
+  stats.SourceSummary = strings.Join(sourceLabels, " + ")
   for i, entry := range d.Entries {
     if !d.Removed[i] {
       stats.SectionCounts[entry.Section]++
@@ -104,6 +118,9 @@ func formatOutputSections(body []string, _ []section, _ outputStatistics) []stri
 func buildOutputHeader(name string, stats outputStatistics) []string {
   typeCounts := stats.TypeCounts
   header := []string{"# NAME: " + name, "# AUTHOR: Z0714Y", "# REPO: https://github.com/Z0714Y/Y", "# UPDATED: " + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")}
+  if stats.SourceSummary != "" {
+    header = append(header, "# "+stats.SourceSummary)
+  }
   order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"}
   extra := []string{}
   for kind := range typeCounts {
