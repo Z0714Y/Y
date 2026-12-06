@@ -394,7 +394,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     }
     return a, nil
   }
-
+  // 加载并解析配置文件。
   var cfg configFile
   b, err := readLimitedFile(filepath.Join(root, "Rules/scripts/config.json"), 1<<20)
   if err != nil {
@@ -414,7 +414,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
   if cfg.Input == nil || cfg.Output == nil {
     return cfg, nil, nil, fmt.Errorf("config.json must contain input and output arrays")
   }
-
+  // 校验输出名称、路径并收集启用的输出项。
   outputsByName := make(map[string]outputConfig, len(cfg.Output))
   outputPaths := make(map[string]bool, len(cfg.Output))
   outputs := make([]outputConfig, 0, len(cfg.Output))
@@ -438,7 +438,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       outputs = append(outputs, output)
     }
   }
-
+  // 校验输入名称、解析器、输出关联和来源路径。
   inputNames := make(map[string]bool, len(cfg.Input))
   inputPaths := make(map[string]bool, len(cfg.Input))
   for _, in := range cfg.Input {
@@ -466,6 +466,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       inputPaths[path] = true
     }
   }
+  // 检查输出路径是否与输入、配置文件或受保护目录冲突。
   configPath, err := safePath(root, "Rules/scripts/config.json")
   if err != nil {
     return cfg, nil, nil, err
@@ -489,7 +490,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       }
     }
   }
-
+  // 确定需要加载的输入来源。
   required := map[string]bool{}
   for _, in := range cfg.Input {
     output, exists := outputsByName[in.Output]
@@ -497,7 +498,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       required[in.Name] = true
     }
   }
-
+  // 加载所需来源的数据并保留配置顺序。
   loaded := make(map[string]sourceData, len(required))
   for index, in := range cfg.Input {
     if !required[in.Name] {
