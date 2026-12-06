@@ -88,6 +88,14 @@ func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
 
 func TestWriteSourceReportsPreservesConfiguredSourceOrder(t *testing.T) {
   root := t.TempDir()
+  reportPath := filepath.Join(root, "Rules", "reports", "report.md")
+  if err := os.MkdirAll(filepath.Dir(reportPath), 0755); err != nil {
+    t.Fatal(err)
+  }
+  previous := "# 规则处理报告\n\n### 来源：REMOVED_SOURCE\n状态：成功\n\n## 规则冲突与白名单问题\n旧冲突报告\n"
+  if err := os.WriteFile(reportPath, []byte(previous), 0644); err != nil {
+    t.Fatal(err)
+  }
   data := &dataSet{
     Output: outputConfig{Name: "proxy"},
     SourceReports: []sourceReport{
@@ -107,6 +115,12 @@ func TestWriteSourceReportsPreservesConfiguredSourceOrder(t *testing.T) {
   if !(strings.Index(value, "### 来源：Z_SOURCE") < strings.Index(value, "### 来源：A_SOURCE") &&
     strings.Index(value, "### 来源：A_SOURCE") < strings.Index(value, "### 来源：NEW_SOURCE")) {
     t.Fatalf("source report does not preserve configured order: %s", value)
+  }
+  if strings.Contains(value, "REMOVED_SOURCE") {
+    t.Fatalf("removed source remains in the report: %s", value)
+  }
+  if !strings.Contains(value, "旧冲突报告") {
+    t.Fatalf("previous conflict report was not preserved: %s", value)
   }
 }
 
