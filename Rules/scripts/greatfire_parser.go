@@ -318,7 +318,6 @@ func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]str
   if err != nil {
     return nil, err
   }
-
   rules := make([]string, 0, len(domains))
   for domain := range domains {
     rules = append(rules, "DOMAIN-SUFFIX,"+domain)
