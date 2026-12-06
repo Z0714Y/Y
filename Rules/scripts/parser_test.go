@@ -367,3 +367,35 @@ func TestDeduplicateRemoteSuffixCoversLocalRule(t *testing.T) {
     t.Fatalf("unexpected coverage events: %#v", data.Events)
   }
 }
+
+
+func TestPrepareBodyMergesAndSortsLocalAndRemoteRules(t *testing.T) {
+  data := &dataSet{
+    Sections: []section{
+      {Header: "# Apple", HasHeader: true},
+      {Comments: []string{"// retained comment"}},
+    },
+    Entries: []entry{
+      {Rule: "DOMAIN,z.example.com", Source: "Apple"},
+      {Rule: "DOMAIN,a.example.com", Source: "Others"},
+    },
+    Removed: map[int]bool{1: true},
+    Upstream: []string{"DOMAIN,m.example.com"},
+  }
+  if err := prepareBody(data); err != nil {
+    t.Fatal(err)
+  }
+  want := []string{"// retained comment", "DOMAIN,m.example.com", "DOMAIN,z.example.com"}
+  if !reflect.DeepEqual(data.Body, want) {
+    t.Fatalf("body %#v, want %#v", data.Body, want)
+  }
+}
+
+func TestFormatOutputSectionsDoesNotAddLegacyGroupCounts(t *testing.T) {
+  body := []string{"# Apple", "DOMAIN,a.example.com", "GEOIP,CN"}
+  got := formatOutputSections(body, nil, outputStatistics{UpstreamCount: 99})
+  want := []string{"# Apple", "DOMAIN,a.example.com", "", "GEOIP,CN"}
+  if !reflect.DeepEqual(got, want) {
+    t.Fatalf("formatted body %#v, want %#v", got, want)
+  }
+}
