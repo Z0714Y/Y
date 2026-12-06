@@ -847,8 +847,7 @@ func sortRules(rules []string) {
         }
         return va < vb
       }
-      // 模块六：其他规则排序
-    if len(va) != len(vb) {
+      if len(va) != len(vb) {
         return len(va) < len(vb)
       }
       if naturalLess(va, vb) {
@@ -895,6 +894,7 @@ func sortRules(rules []string) {
       }
       return va < vb
     }
+    // 模块六：其他规则排序
     if len(va) != len(vb) {
       return len(va) < len(vb)
     }
