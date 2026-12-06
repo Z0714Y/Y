@@ -31,7 +31,7 @@ import (
 
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
 // ------ GreatFire 解析模块 ------
-func ParseGreatFire(apiURL string, validSourceURL func(string) bool, safeHTTPTransport func() *http.Transport) (map[string]struct{}, error) {
+func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string]struct{}, error) {
   const greatFirePageSize = 200
   const greatFireMaxRetryDelay = 30 * time.Second
   const greatFireMaxResponseSize = 8 << 20
@@ -215,7 +215,6 @@ func ParseGreatFire(apiURL string, validSourceURL func(string) bool, safeHTTPTra
     return nil, fmt.Errorf("invalid GreatFire HTTPS API URL: %q", apiURL)
   }
   client := &http.Client{
-    Transport: safeHTTPTransport(),
     Timeout: 15 * time.Second,
     CheckRedirect: func(req *http.Request, via []*http.Request) error {
       if !validSourceURL(req.URL.String()) ||
@@ -316,8 +315,8 @@ func ParseGreatFire(apiURL string, validSourceURL func(string) bool, safeHTTPTra
 
 // ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
 // ------ GreatFire 规则转换模块 ------
-func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool, safeHTTPTransport func() *http.Transport) ([]string, error) {
-  domains, err := ParseGreatFire(apiURL, validSourceURL, safeHTTPTransport)
+func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]string, error) {
+  domains, err := ParseGreatFire(apiURL, validSourceURL)
   if err != nil {
     return nil, err
   }
@@ -332,8 +331,8 @@ func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool, safeHT
 
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
 // ------ GreatFire 来源适配模块 ------
-func parseGreatFireSource(source sourceData, root string, validSourceURL func(string) bool, safeHTTPTransport func() *http.Transport) (parsedSource, error) {
-  rules, err := ParseGreatFireRules(source.Config.Args.URI, validSourceURL, safeHTTPTransport)
+func parseGreatFireSource(source sourceData, root string, validSourceURL func(string) bool) (parsedSource, error) {
+  rules, err := ParseGreatFireRules(source.Config.Args.URI, validSourceURL)
   if err != nil {
     return parsedSource{}, err
   }
