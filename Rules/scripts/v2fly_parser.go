@@ -815,7 +815,11 @@ func RunV2Fly(uri, root string) ([]string, error) {
 
   ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
   defer cancel()
-  workDir, err := os.MkdirTemp("", "v2fly-run-")
+  baseDir := filepath.Join(root, "Rules", "data", "v2fly")
+  if err := os.MkdirAll(baseDir, 0755); err != nil {
+    return nil, err
+  }
+  workDir, err := os.MkdirTemp(baseDir, ".v2fly-sync-")
   if err != nil {
     return nil, err
   }
