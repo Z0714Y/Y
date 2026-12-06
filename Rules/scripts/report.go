@@ -152,7 +152,7 @@ func formatSkippedRuleCounts(skipped map[string]int) (int, string) {
 
 // 根据上次成功记录提示规则数量的大幅变化，但不阻止更新。
 func sourceCountWarning(previous string, current int) string {
-  match := regexp.MustCompile(`(?m)^(?:解析规则|读取规则)：\s*([0-9]+)\s*条`).FindStringSubmatch(previous)
+  match := regexp.MustCompile(`(?m)^(?:最终保留规则|解析规则|读取规则)：\s*([0-9]+)\s*条`).FindStringSubmatch(previous)
   if len(match) < 2 {
     return ""
   }
@@ -207,11 +207,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
     }
     lines := []string{"## " + strings.ToUpper(name) + " 数据源处理报告", "更新时间：" + timestamp + "（北京时间）", "来源类型：" + kind, "状态：" + report.Status}
     if report.Status == "成功" {
-      label := "解析规则"
-      if kind == "本地" {
-        label = "读取规则"
-      }
-      lines = append(lines, fmt.Sprintf("%s：%d 条", label, report.Count))
+      lines = append(lines, fmt.Sprintf("最终保留规则：%d 条", report.Count))
     } else {
       lines = append(lines, "规则数量：未完成", "错误："+strings.Join(strings.Fields(report.Error), " "))
     }
