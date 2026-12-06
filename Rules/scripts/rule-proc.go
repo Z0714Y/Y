@@ -20,11 +20,9 @@ package main
 
 import (
   "bytes"
-  "context"
   "encoding/json"
   "fmt"
   "io"
-  "net"
   "net/http"
   "net/netip"
   "net/url"
@@ -137,8 +135,6 @@ type dataSet struct {
 type ipInfo struct {
   Prefix netip.Prefix
 }
-// 保留共享地址空间，避免将其作为普通公网地址处理。
-var sharedAddressRange = netip.MustParsePrefix("100.64.0.0/10")
 // 三、公共辅助函数
 // 路径安全
 // 解析仓库内路径，并阻止路径越界及符号链接逃逸。
@@ -180,35 +176,21 @@ func safePath(root, p string) (string, error) {
 }
 
 // ------ HTTP 传输模块 ------
-// 网络访问安全
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
-// buildHTTPHelpers 构建 HTTP 访问模块及其内部处理步骤。
+// buildHTTPHelpers 构建远程来源校验和内容获取能力。
 func buildHTTPHelpers() (
   validSourceURL func(string) bool,
-  safeHTTPTransport func() *http.Transport,
   fetchSource func(string) (string, error),
 ) {
-  // 模块一：校验远程来源 URL。
+  // 校验远程来源 URL。
   validSourceURL = func(raw string) bool {
     parsed, err := url.Parse(strings.TrimSpace(raw))
     if err != nil || parsed.Host == "" || parsed.User != nil {
       return false
     }
     host := strings.Trim(parsed.Hostname(), "[]")
-    ip := net.ParseIP(host)
     if parsed.Scheme == "https" {
-      if strings.EqualFold(host, "localhost") {
-        return false
-      }
-      if ip != nil {
-        address, err := netip.ParseAddr(host)
-        if err != nil || sharedAddressRange.Contains(address.Unmap()) {
-          return false
-        }
-      }
-      return ip == nil || !ip.IsLoopback() && !ip.IsPrivate() &&
-        !ip.IsLinkLocalUnicast() && !ip.IsLinkLocalMulticast() &&
-        !ip.IsUnspecified() && !ip.IsMulticast()
+      return !strings.EqualFold(host, "localhost")
     }
     if parsed.Scheme != "http" {
       return false
@@ -216,58 +198,11 @@ func buildHTTPHelpers() (
     if strings.EqualFold(host, "localhost") {
       return true
     }
+    ip := net.ParseIP(host)
     return ip != nil && ip.IsLoopback()
   }
-  // 模块二：创建限制目标 IP 的安全 HTTP Transport。
-  safeHTTPTransport = func() *http.Transport {
-    safeDialContext := func(ctx context.Context, network, address string) (net.Conn, error) {
-      host, port, err := net.SplitHostPort(address)
-      if err != nil {
-        return nil, err
-      }
-      literal := net.ParseIP(host)
-      loopbackHost := strings.EqualFold(host, "localhost") || literal != nil && literal.IsLoopback()
-      var addresses []net.IPAddr
-      if literal != nil {
-        addresses = []net.IPAddr{{IP: literal}}
-      } else {
-        addresses, err = net.DefaultResolver.LookupIPAddr(ctx, host)
-        if err != nil {
-          return nil, err
-        }
-      }
-      if len(addresses) == 0 {
-        return nil, fmt.Errorf("host has no IP addresses: %s", host)
-      }
-      for _, address := range addresses {
-        ip := address.IP
-        parsedIP, validIP := netip.AddrFromSlice(ip)
-        if !validIP || sharedAddressRange.Contains(parsedIP.Unmap()) ||
-          ip.IsPrivate() ||
-          ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
-          ip.IsUnspecified() || ip.IsMulticast() ||
-          loopbackHost && !ip.IsLoopback() ||
-          !loopbackHost && (!ip.IsGlobalUnicast() || ip.IsLoopback()) {
-          return nil, fmt.Errorf("host resolves to a disallowed IP address: %s", ip)
-        }
-      }
-      dialer := net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}
-      var last error
-      for _, address := range addresses {
-        conn, dialErr := dialer.DialContext(ctx, network, net.JoinHostPort(address.IP.String(), port))
-        if dialErr == nil {
-          return conn, nil
-        }
-        last = dialErr
-      }
-      return nil, last
-    }
-    transport := http.DefaultTransport.(*http.Transport).Clone()
-    transport.Proxy = nil
-    transport.DialContext = safeDialContext
-    return transport
-  }
-  // 模块三：请求远程来源并处理重定向、重试和响应内容。
+
+  // 获取远程来源，处理重定向、重试和响应内容。
   fetchSource = func(raw string) (string, error) {
     raw = strings.TrimSpace(raw)
     parsed, err := url.Parse(raw)
@@ -275,7 +210,6 @@ func buildHTTPHelpers() (
       return "", fmt.Errorf("invalid source URL: %q", raw)
     }
     client := http.Client{
-      Transport: safeHTTPTransport(),
       Timeout: 30 * time.Second,
       CheckRedirect: func(req *http.Request, via []*http.Request) error {
         if !validSourceURL(req.URL.String()) ||
@@ -329,7 +263,7 @@ func buildHTTPHelpers() (
     }
     return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
   }
-  return validSourceURL, safeHTTPTransport, fetchSource
+  return validSourceURL, fetchSource
 }
 
 // ------ 规则解析模块 ------
@@ -407,7 +341,7 @@ func buildRuleHelpers() ruleHelpers {
 // ------ 配置加载模块 ------
 // loadConfig 读取配置并校验输入、输出来源。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
-  validSourceURL, _, _ := buildHTTPHelpers()
+  validSourceURL, _ := buildHTTPHelpers()
   sourceTypePattern := regexp.MustCompile("^[a-z][a-z0-9_]*$")
   // 按指定上限读取文件，避免不受控的内存分配。
   readLimitedFile := func(path string, limit int64) ([]byte, error) {
@@ -582,7 +516,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 // ------ 数据构建模块 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
-  validSourceURL, safeHTTPTransport, fetchSource := buildHTTPHelpers()
+  validSourceURL, fetchSource := buildHTTPHelpers()
   helpers := buildRuleHelpers()
   dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
   commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
@@ -652,7 +586,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       return parseCustomSource(source, root, fetchSource)
     },
     "greatfire_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseGreatFireSource(source, root, validSourceURL, safeHTTPTransport)
+      return parseGreatFireSource(source, root, validSourceURL)
     },
     "gfwlist_parser.go": func(source sourceData, root string) (parsedSource, error) {
       return parseGFWListSource(source, root, fetchSource)
