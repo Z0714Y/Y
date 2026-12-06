@@ -1,15 +1,15 @@
 // 文件说明
 // 1. 功能目标
-//  解码并解析 GFWList，提取域名黑白名单，供主流程过滤和去重。
+//  解码 GFWList，提取域名黑白名单并转换为通用规则。
 // 2. 数据来源
 //  接收调用方获取的 GFWList 文本；内容为 Base64 时先尝试解码。
 // 3. 处理流程
-//  识别域名黑白名单，将域名黑名单转换为通用规则，并保留白名单供统一流程过滤。
+//  解析器内部完成白名单校验、去重和对本来源黑名单的过滤。
 // 4. 转换示例
 //  ||example.com^ -> DOMAIN-SUFFIX,example.com
-//  @@||example.com^ -> 白名单域名，不直接输出。
+//  @@||example.com^ -> 在解析器内过滤匹配的黑名单。
 // 5. 输出格式
-//  返回域名规则及白名单信息；跨来源去重和最终输出由 rule-proc.go 负责。
+//  返回过滤后的规则及白名单处理报告数据；跨来源去重和最终输出由 rule-proc.go 负责。
 
 package main
 
@@ -24,11 +24,12 @@ import (
 
 
 // ------ 公共定义 ------
-// 保存 GFWList 转换后的通用规则和白名单信息。
+// 保存 GFWList 转换后的规则及白名单处理结果。
 type RuleResult struct {
-  Rules            []string
-  WhitelistDomains []string
-  Warnings         []string
+  Rules          []string
+  WhiteRemoved   []pair
+  WhiteConflicts []pair
+  Warnings       []string
 }
 
 
@@ -118,7 +119,7 @@ func gfwStripWildcard(domain string) string {
   return suffix
 }
 
-// ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
+// ParseGFWListRules 将 GFWList 转换为规则，并在解析器内完成白名单过滤。
 func ParseGFWListRules(content string) RuleResult {
   domainBlack, domainWhite := ParseGFWList(content)
   rules := make(map[string]struct{})
@@ -138,16 +139,77 @@ func ParseGFWListRules(content string) RuleResult {
     }
     rules["DOMAIN-SUFFIX,"+normalized] = struct{}{}
   }
-  result := RuleResult{
-    Rules:            make([]string, 0, len(rules)),
-    WhitelistDomains: domainWhite,
-    Warnings:         warnings,
-  }
+  result := RuleResult{Rules: make([]string, 0, len(rules)), Warnings: warnings}
   for rule := range rules {
     result.Rules = append(result.Rules, rule)
   }
+  result.Rules, result.WhiteRemoved, result.WhiteConflicts, result.Warnings = gfwFilterWhitelist(result.Rules, domainWhite, result.Warnings)
   sortRules(result.Rules)
   return result
+}
+
+// 在 GFWList 解析器内部标准化白名单并过滤本来源规则。
+func gfwFilterWhitelist(rules, whitelist []string, warnings []string) ([]string, []pair, []pair, []string) {
+  _, domainOf, _, ancestors := buildRuleHelpers()
+  domains := map[string]bool{}
+  for _, raw := range whitelist {
+    raw = strings.TrimSpace(raw)
+    if strings.HasPrefix(raw, "*.") && strings.Count(raw, "*") == 1 {
+      raw = raw[2:]
+    } else if strings.Contains(raw, "*") {
+      warnings = append(warnings, fmt.Sprintf("白名单域名 %q 含非标准通配符，已跳过", raw))
+      continue
+    }
+    domain, ok := NormalizeDomain(raw)
+    if !ok {
+      warnings = append(warnings, fmt.Sprintf("白名单域名 %q 无效，已跳过", raw))
+      continue
+    }
+    domains[domain] = true
+  }
+  kept := make([]string, 0, len(rules))
+  removed := []pair{}
+  for _, rule := range rules {
+    domain := domainOf(rule)
+    cover := ""
+    if domain != "" {
+      for _, ancestor := range ancestors(domain) {
+        if domains[ancestor] {
+          cover = ancestor
+          break
+        }
+      }
+    }
+    if cover != "" {
+      removed = append(removed, pair{Rule: rule, Cover: cover})
+      continue
+    }
+    kept = append(kept, rule)
+  }
+  suffixRules := map[string]string{}
+  for _, rule := range kept {
+    if kind, _, ok := strings.Cut(rule, ","); ok && kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(rule); domain != "" {
+        suffixRules[domain] = rule
+      }
+    }
+  }
+  conflicts := []pair{}
+  domainKeys := make([]string, 0, len(domains))
+  for domain := range domains {
+    domainKeys = append(domainKeys, domain)
+  }
+  sort.Strings(domainKeys)
+  for _, whitelistDomain := range domainKeys {
+    parents := ancestors(whitelistDomain)
+    for i := len(parents)-1; i >= 0; i-- {
+      if rule := suffixRules[parents[i]]; rule != "" {
+        conflicts = append(conflicts, pair{Rule: whitelistDomain, Cover: rule})
+        break
+      }
+    }
+  }
+  return kept, removed, conflicts, warnings
 }
 
 
@@ -166,9 +228,10 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
     reportLog(fmt.Sprintf("GFWList 原始数据独立输出失败：%v；规则处理继续。", err))
   }
   return parsedSource{
-    Rules:            result.Rules,
-    Warnings:         result.Warnings,
-    WhitelistDomains: result.WhitelistDomains,
+    Rules:          result.Rules,
+    Warnings:       result.Warnings,
+    WhiteRemoved:   result.WhiteRemoved,
+    WhiteConflicts: result.WhiteConflicts,
   }, nil
 }
 
