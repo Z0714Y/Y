@@ -403,11 +403,6 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
 
 // ------ V2Fly CN 数据构建模块 ------
 func parseV2FlyData(dataPath, listName string) ([]string, []string, error) {
-  // 过滤不需要的属性，将 V2Fly 规则映射为通用规则格式并去重排序。
-  formatV2FlyRules := func(listName string, entries []v2flyRule) ([]string, error) {
-    rules, _, err := formatV2FlyRulesWithExcludedAttrs(listName, entries, map[string]bool{"ads": true, "!cn": true})
-    return rules, err
-  }
   lists := make(map[string]*v2flyList)
   parseErrors := []string{}
   err := filepath.WalkDir(dataPath, func(path string, entry os.DirEntry, walkErr error) error {
