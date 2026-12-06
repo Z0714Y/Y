@@ -79,6 +79,27 @@ func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
 }
 
 
+func TestWriteSourceReportsEscapesUntrustedWarning(t *testing.T) {
+  root := t.TempDir()
+  data := &dataSet{
+    SourceReports: []sourceReport{{
+      Type: "remote",
+      Status: "部分成功",
+      Warnings: []string{"<img src=x>\n::error::injected"},
+    }},
+  }
+  if err := writeSourceReports(root, []*dataSet{data}); err != nil {
+    t.Fatal(err)
+  }
+  content, err := os.ReadFile(filepath.Join(root, "Rules", "reports", "report.md"))
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !strings.Contains(string(content), "- `<img src=x> ::error::injected`") {
+    t.Fatalf("untrusted warning was not rendered as code: %s", content)
+  }
+}
+
 func TestWriteSourceReportsIncludesV2FlyCategoryResults(t *testing.T) {
   root := t.TempDir()
   data := &dataSet{
@@ -107,8 +128,8 @@ func TestWriteSourceReportsIncludesV2FlyCategoryResults(t *testing.T) {
     "状态：部分成功",
     "全量分类处理：状态：完成；成功 1559 个，失败 2 个；官方分类：1561 个",
     "异常项：2 条",
-    "- 失败：category-a",
-    "- 失败：category-b",
+    "- `失败：category-a`",
+    "- `失败：category-b`",
   } {
     if !strings.Contains(value, want) {
       t.Errorf("report does not contain %q: %s", want, value)

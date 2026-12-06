@@ -141,6 +141,7 @@ var reportConflictReport = func(string, []*dataSet) error { return nil }
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
 // 提取 IP-ASN 规则中的 ASN 编号。
 var asnPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)$`)
+// 运营商级 NAT 地址段，禁止作为 HTTPS 目标。
 var carrierGradeNAT = netip.MustParsePrefix("100.64.0.0/10")
 // 将规则类型列表转换为便于查询的集合。
 func ruleTypeSet(values ...string) map[string]bool {
