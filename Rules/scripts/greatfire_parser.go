@@ -351,18 +351,15 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
   if err != nil {
     return parsedSource{}, err
   }
+  rules := greatFireRules(domains)
+  // ------ 独立原始数据输出模块 ------
+  // 仅将已完整获取的分页原文和解析结果写入 Rules/data/greatfire，不参与主规则处理。
   rawFiles := make(map[string][]byte, len(rawPages))
   for offset, content := range rawPages {
     rawFiles[fmt.Sprintf("%06d.json", offset)] = content
   }
-  rules := greatFireRules(domains)
-  return parsedSource{
-    Rules: rules,
-    Snapshot: &sourceSnapshot{
-      Directory: "greatfire",
-      RawFiles: rawFiles,
-      ParsedName: "greatfire.txt",
-      Parsed: []byte(strings.Join(rules, "\n") + "\n"),
-    },
-  }, nil
+  if err := writeSourceData(root, "greatfire", rawFiles, "greatfire.txt", []byte(strings.Join(rules, "\n")+"\n")); err != nil {
+    reportLog(fmt.Sprintf("GreatFire 原始数据独立输出失败：%v；规则处理继续。", err))
+  }
+  return parsedSource{Rules: rules}, nil
 }
