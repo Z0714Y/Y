@@ -285,3 +285,85 @@ func TestParseRuleListAutoRejectsEmptyInput(t *testing.T) {
     t.Fatal("empty rule source should fail")
   }
 }
+
+
+func TestDeduplicateKeepsRemoteDuplicateAndReportsLocalRule(t *testing.T) {
+  data := &dataSet{
+    OrderedEntries: []entry{
+      {Rule: "DOMAIN,www.abc.com", Source: "自定义"},
+      {Rule: "DOMAIN,www.abc.com", Source: "v2fly"},
+    },
+    Entries: []entry{
+      {Rule: "DOMAIN,www.abc.com", Source: "Apple", Section: 0, Index: 0},
+    },
+  }
+  deduplicate(data)
+  if !reflect.DeepEqual(data.Upstream, []string{"DOMAIN,www.abc.com"}) {
+    t.Fatalf("remote rules %#v, want the remote rule retained", data.Upstream)
+  }
+  if !data.Removed[0] {
+    t.Fatal("duplicate local rule was not removed")
+  }
+  if len(data.Events) != 1 {
+    t.Fatalf("got %d events, want 1", len(data.Events))
+  }
+  event := data.Events[0]
+  if event.Type != "DUPLICATE" || event.Rule != "DOMAIN,www.abc.com" ||
+    event.Other != "DOMAIN,www.abc.com" || event.Source != "Apple" ||
+    event.OtherSource != "v2fly" {
+    t.Fatalf("unexpected duplicate event: %#v", event)
+  }
+}
+
+func TestDeduplicateUsesConfiguredRemoteSourceOrder(t *testing.T) {
+  data := &dataSet{
+    OrderedEntries: []entry{
+      {Rule: "DOMAIN,api.example.com", Source: "v2fly"},
+      {Rule: "DOMAIN,api.example.com", Source: "greatfire"},
+    },
+  }
+  deduplicate(data)
+  if !reflect.DeepEqual(data.Upstream, []string{"DOMAIN,api.example.com"}) {
+    t.Fatalf("remote rules %#v, want first source rule only", data.Upstream)
+  }
+  if len(data.Events) != 1 {
+    t.Fatalf("got %d events, want 1", len(data.Events))
+  }
+  event := data.Events[0]
+  if event.Type != "UPSTREAM_DUPLICATE" || event.Source != "greatfire" ||
+    event.OtherSource != "v2fly" {
+    t.Fatalf("unexpected source-priority event: %#v", event)
+  }
+}
+
+func TestDeduplicateDoesNotLetLaterRemoteSourceReplaceEarlierRule(t *testing.T) {
+  data := &dataSet{
+    OrderedEntries: []entry{
+      {Rule: "DOMAIN,api.example.com", Source: "v2fly"},
+      {Rule: "DOMAIN-SUFFIX,example.com", Source: "greatfire"},
+    },
+  }
+  deduplicate(data)
+  want := []string{"DOMAIN,api.example.com", "DOMAIN-SUFFIX,example.com"}
+  if !reflect.DeepEqual(data.Upstream, want) {
+    t.Fatalf("remote rules %#v, want %#v", data.Upstream, want)
+  }
+}
+
+func TestDeduplicateRemoteSuffixCoversLocalRule(t *testing.T) {
+  data := &dataSet{
+    OrderedEntries: []entry{
+      {Rule: "DOMAIN-SUFFIX,example.com", Source: "v2fly"},
+    },
+    Entries: []entry{
+      {Rule: "DOMAIN,api.example.com", Source: "Others", Section: 0, Index: 0},
+    },
+  }
+  deduplicate(data)
+  if !data.Removed[0] {
+    t.Fatal("local domain rule covered by remote suffix was not removed")
+  }
+  if len(data.Events) != 1 || data.Events[0].OtherSource != "v2fly" {
+    t.Fatalf("unexpected coverage events: %#v", data.Events)
+  }
+}
