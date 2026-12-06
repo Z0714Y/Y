@@ -408,7 +408,7 @@ func TestWriteOutputSummarizesRetainedSourceCounts(t *testing.T) {
   if err != nil {
     t.Fatal(err)
   }
-  want := "# TOTAL: 0  (自定义: 25条 + v2fly: 1200条 + acl4ssr: 320条)"
+  want := "# TOTAL: 0 (自定义:25条 + v2fly:1200条 + acl4ssr:320条)"
   if !strings.Contains(string(content), want) {
     t.Fatalf("source summary %q missing from output: %s", want, content)
   }
