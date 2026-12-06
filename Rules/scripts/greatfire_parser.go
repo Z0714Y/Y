@@ -33,6 +33,10 @@ import (
 
 // ------ GreatFire 解析模块 ------
 func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string]struct{}, error) {
+  return parseGreatFire(apiURL, validSourceURL, nil)
+}
+
+func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture func(int, []byte)) (map[string]struct{}, error) {
   const greatFirePageSize = 200
   const greatFireMaxRetryDelay = 30 * time.Second
   const greatFireMaxResponseSize = 8 << 20
@@ -170,6 +174,9 @@ func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string
             }
             if len(data.Items) != expected {
               return 0, nil, fmt.Errorf("incomplete API page at offset %d: got %d, expected %d", offset, len(data.Items), expected)
+            }
+            if capture != nil {
+              capture(offset, body)
             }
             domains := make([]string, 0, len(data.Items))
             for _, item := range data.Items {
@@ -313,26 +320,49 @@ func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string
 
 
 // ------ GreatFire 规则转换模块 ------
-func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]string, error) {
-  domains, err := ParseGreatFire(apiURL, validSourceURL)
-  if err != nil {
-    return nil, err
-  }
+func greatFireRules(domains map[string]struct{}) []string {
   rules := make([]string, 0, len(domains))
   for domain := range domains {
     rules = append(rules, "DOMAIN-SUFFIX,"+domain)
   }
   sort.Strings(rules)
-  return rules, nil
+  return rules
+}
+
+func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]string, error) {
+  domains, err := ParseGreatFire(apiURL, validSourceURL)
+  if err != nil {
+    return nil, err
+  }
+  return greatFireRules(domains), nil
 }
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
 
 
 // ------ GreatFire 来源适配模块 ------
 func parseGreatFireSource(source sourceData, root string, validSourceURL func(string) bool) (parsedSource, error) {
-  rules, err := ParseGreatFireRules(source.Config.Args.URI, validSourceURL)
+  rawPages := map[int][]byte{}
+  var rawMu sync.Mutex
+  domains, err := parseGreatFire(source.Config.Args.URI, validSourceURL, func(offset int, content []byte) {
+    rawMu.Lock()
+    rawPages[offset] = append([]byte(nil), content...)
+    rawMu.Unlock()
+  })
   if err != nil {
     return parsedSource{}, err
   }
-  return parsedSource{Rules: rules}, nil
+  rawFiles := make(map[string][]byte, len(rawPages))
+  for offset, content := range rawPages {
+    rawFiles[fmt.Sprintf("%06d.json", offset)] = content
+  }
+  rules := greatFireRules(domains)
+  return parsedSource{
+    Rules: rules,
+    Snapshot: &sourceSnapshot{
+      Directory: "greatfire",
+      RawFiles: rawFiles,
+      ParsedName: "greatfire.txt",
+      Parsed: []byte(strings.Join(rules, "\n") + "\n"),
+    },
+  }, nil
 }
