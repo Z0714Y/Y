@@ -310,13 +310,13 @@ func normalizeRule(ruleType, value string, line int) (string, error) {
     return ruleType + "," + pattern, nil
   case "DOMAIN-KEYWORD":
     keyword := pythonTrimSpace(value)
-    if keyword == "" || strings.ContainsAny(keyword, ",\\") || containsWhitespace(keyword) {
+    if keyword == "" || strings.ContainsAny(keyword, ",\\") || containsWhitespace(keyword) || containsControl(keyword) {
       return "", fmt.Errorf("invalid domain keyword at line %d: %s", line, value)
     }
     return ruleType + "," + strings.ToLower(keyword), nil
   case "USER-AGENT":
     ua := pythonTrimSpace(value)
-    if ua == "" || strings.ContainsAny(ua, "\\\n\r") {
+    if ua == "" || strings.ContainsAny(ua, "\\\n\r") || containsControl(ua) {
       return "", fmt.Errorf("invalid user-agent at line %d: %s", line, value)
     }
     if strings.ContainsAny(ua, ",\"") {
@@ -364,6 +364,16 @@ func pythonTrimSpace(value string) string {
 func containsWhitespace(value string) bool {
   for _, r := range value {
     if isPythonSpace(r) {
+      return true
+    }
+  }
+  return false
+}
+
+// 检查字符串中是否包含控制字符。
+func containsControl(value string) bool {
+  for _, r := range value {
+    if unicode.IsControl(r) {
       return true
     }
   }
@@ -515,6 +525,9 @@ func parseStandaloneRule(line string, lineNumber int) (string, error) {
 
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
 func ParseRuleListAuto(content string) ([]string, error) {
+  if !utf8.ValidString(content) {
+    return nil, fmt.Errorf("source is not valid UTF-8")
+  }
   content = strings.TrimPrefix(content, "\ufeff")
   seen := make(map[string]bool)
   rules := make([]string, 0)
