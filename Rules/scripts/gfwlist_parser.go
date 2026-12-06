@@ -20,39 +20,41 @@ import (
   "strings"
 )
 
-// 从 GFWList 条目中提取主机名。
-// ------ GFWList 解析模块 ------
-func gfwExtractDomainFromURL(value string) string {
-  value = strings.TrimSpace(value)
-  if index := strings.IndexByte(value, '$'); index >= 0 {
-    value = value[:index]
-  }
-  value = strings.TrimSuffix(value, "^")
-  var host string
-  if strings.Contains(value, "://") {
-    parsed, err := url.Parse(value)
-    if err != nil {
-      return ""
-    }
-    host = parsed.Hostname()
-  } else {
-    parsed, err := url.Parse("//" + strings.TrimLeft(value, "|"))
-    if err == nil && parsed.Hostname() != "" {
-      host = parsed.Hostname()
-    } else {
-      host = value
-      if index := strings.IndexAny(host, "/^?#"); index >= 0 {
-        host = host[:index]
-      }
-      host = strings.Trim(host, "[]")
-    }
-  }
 
-  return strings.ToLower(host)
-}
 
 // ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
 func ParseGFWList(content string) ([]string, []string) {
+  // 从 GFWList 条目中提取主机名。
+  // ------ GFWList 解析模块 ------
+  gfwExtractDomainFromURL := func(value string) string {
+    value = strings.TrimSpace(value)
+    if index := strings.IndexByte(value, '$'); index >= 0 {
+      value = value[:index]
+    }
+    value = strings.TrimSuffix(value, "^")
+    var host string
+    if strings.Contains(value, "://") {
+      parsed, err := url.Parse(value)
+      if err != nil {
+        return ""
+      }
+      host = parsed.Hostname()
+    } else {
+      parsed, err := url.Parse("//" + strings.TrimLeft(value, "|"))
+      if err == nil && parsed.Hostname() != "" {
+        host = parsed.Hostname()
+      } else {
+        host = value
+        if index := strings.IndexAny(host, "/^?#"); index >= 0 {
+          host = host[:index]
+        }
+        host = strings.Trim(host, "[]")
+      }
+    }
+  
+    return strings.ToLower(host)
+  }
+
   decoded, err := base64.StdEncoding.DecodeString(strings.TrimSpace(content))
   if err == nil {
     content = string(decoded)
@@ -102,32 +104,34 @@ type RuleResult struct {
   WhitelistDomains []string
 }
 
-// 按 GFWList 的通配符规则提取可转换的域名后缀。
-func gfwStripWildcard(domain string) string {
-  if !strings.Contains(domain, "*") {
-    return domain
-  }
-  parts := strings.Split(strings.TrimSpace(domain), ".")
-  last := -1
-  for index, part := range parts {
-    if strings.Contains(part, "*") {
-      last = index
-    }
-  }
-  suffix := parts[last+1:]
-  if len(suffix) < 2 {
-    return ""
-  }
-  for _, part := range suffix {
-    if part == "" {
-      return ""
-    }
-  }
-  return strings.Join(suffix, ".")
-}
+
 
 // ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
 func ParseGFWListRules(content string) RuleResult {
+  // 按 GFWList 的通配符规则提取可转换的域名后缀。
+  gfwStripWildcard := func(domain string) string {
+    if !strings.Contains(domain, "*") {
+      return domain
+    }
+    parts := strings.Split(strings.TrimSpace(domain), ".")
+    last := -1
+    for index, part := range parts {
+      if strings.Contains(part, "*") {
+        last = index
+      }
+    }
+    suffix := parts[last+1:]
+    if len(suffix) < 2 {
+      return ""
+    }
+    for _, part := range suffix {
+      if part == "" {
+        return ""
+      }
+    }
+    return strings.Join(suffix, ".")
+  }
+
   domainBlack, domainWhite := ParseGFWList(content)
   rules := make(map[string]struct{})
 
