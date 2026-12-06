@@ -162,11 +162,12 @@ func ParseGFWListRules(content string) RuleResult {
 
 
 // ------ GFWList 来源适配模块 ------
-func parseGFWListSource(source sourceData, root string, fetchSource func(string) (string, error)) (parsedSource, error) {
-  content, err := fetchSource(source.Config.Args.URI)
+func parseGFWListSource(source sourceData, root string, fetchSource func(string) ([]byte, error)) (parsedSource, error) {
+  raw, err := fetchSource(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
   }
+  content := strings.TrimPrefix(string(raw), "\ufeff")
   result := ParseGFWListRules(content)
   return parsedSource{
     Rules: result.Rules,
@@ -174,7 +175,7 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
     WhitelistDomains: result.WhitelistDomains,
     Snapshot: &sourceSnapshot{
       Directory: "gfwlist",
-      RawFiles: map[string][]byte{"gfwlist.txt": []byte(content)},
+      RawFiles: map[string][]byte{"gfwlist.txt": raw},
       ParsedName: "gfwlist.txt",
       Parsed: []byte(strings.Join(result.Rules, "\n") + "\n"),
     },
