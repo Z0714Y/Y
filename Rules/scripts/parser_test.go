@@ -65,7 +65,7 @@ func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
   if err != nil {
     t.Fatal(err)
   }
-  for _, want := range []string{"状态：部分成功", "最终保留规则：2 条", "异常规则：1 条已跳过", "invalid..example.com"} {
+  for _, want := range []string{"状态：部分成功", "最终保留规则：2 条", "异常项：1 条已跳过", "invalid..example.com"} {
     if !strings.Contains(string(content), want) {
       t.Errorf("report does not contain %q: %s", want, content)
     }
