@@ -107,6 +107,9 @@ func formatOutputSections(body []string, sections []section, stats outputStatist
   formatted := make([]string, 0, len(body))
   cursor := 0
   for _, line := range body {
+    if line == "GEOIP,CN" && len(formatted) > 0 && formatted[len(formatted)-1] != "" {
+      formatted = append(formatted, "")
+    }
     if cursor < len(headers) && line == headers[cursor].h {
       header := headers[cursor]
       formatted = append(formatted, fmt.Sprintf("%s  %d条", header.h, stats.SectionCounts[header.i]))
