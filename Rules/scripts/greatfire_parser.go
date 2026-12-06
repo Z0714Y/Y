@@ -336,3 +336,12 @@ func ParseGreatFireRules(apiURL string) ([]string, error) {
   sort.Strings(rules)
   return rules, nil
 }
+
+// 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
+func parseGreatFireSource(source sourceData, root string) (parsedSource, error) {
+  rules, err := ParseGreatFireRules(source.Config.Args.URI)
+  if err != nil {
+    return parsedSource{}, err
+  }
+  return parsedSource{Rules: rules}, nil
+}
