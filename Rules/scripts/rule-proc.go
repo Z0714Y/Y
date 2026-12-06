@@ -452,8 +452,12 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     return cfg, nil, nil, fmt.Errorf("config.json must contain input and output arrays")
   }
   // 校验输出名称、路径并收集启用的输出项。
+  pathContains := func(parent, child string) bool {
+    relative, err := filepath.Rel(parent, child)
+    return err == nil && (relative == "." || relative != ".." && !strings.HasPrefix(relative, ".."+string(os.PathSeparator)))
+  }
   outputsByName := make(map[string]outputConfig, len(cfg.Output))
-  outputPaths := make(map[string]bool, len(cfg.Output))
+  outputPaths := make([]string, 0, len(cfg.Output))
   outputs := make([]outputConfig, 0, len(cfg.Output))
   for _, output := range cfg.Output {
     if !sourceTypePattern.MatchString(output.Name) {
@@ -466,10 +470,12 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     if err != nil {
       return cfg, nil, nil, err
     }
-    if outputPaths[path] {
-      return cfg, nil, nil, fmt.Errorf("multiple outputs target the same path: %s", path)
+    for _, existing := range outputPaths {
+      if pathContains(existing, path) || pathContains(path, existing) {
+        return cfg, nil, nil, fmt.Errorf("output paths overlap: %s and %s", existing, path)
+      }
     }
-    outputPaths[path] = true
+    outputPaths = append(outputPaths, path)
     outputsByName[output.Name] = output
     if output.Enabled {
       outputs = append(outputs, output)
@@ -516,14 +522,18 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     }
     protectedDirs = append(protectedDirs, protected)
   }
-  for path := range outputPaths {
-    if inputPaths[path] || path == configPath {
-      return cfg, nil, nil, fmt.Errorf("output path conflicts with an input or configuration file: %s", path)
+  for _, path := range outputPaths {
+    if pathContains(path, configPath) || pathContains(configPath, path) {
+      return cfg, nil, nil, fmt.Errorf("output path conflicts with the configuration file: %s", path)
+    }
+    for inputPath := range inputPaths {
+      if pathContains(path, inputPath) || pathContains(inputPath, path) {
+        return cfg, nil, nil, fmt.Errorf("output path conflicts with an input file: %s", path)
+      }
     }
     for _, protected := range protectedDirs {
-      relative, err := filepath.Rel(protected, path)
-      if err == nil && (relative == "." || relative != ".." && !strings.HasPrefix(relative, ".."+string(os.PathSeparator))) {
-        return cfg, nil, nil, fmt.Errorf("output path targets a protected directory: %s", path)
+      if pathContains(protected, path) || pathContains(path, protected) {
+        return cfg, nil, nil, fmt.Errorf("output path overlaps a protected directory: %s", path)
       }
     }
   }
@@ -1289,15 +1299,6 @@ func deduplicate(d *dataSet) {
     }
     return out
   }
-  // remoteSourceForRule 返回远程规则所属的数据源名称。
-  remoteSourceForRule := func(entries []entry, rule string) string {
-    for _, item := range entries {
-      if item.Rule == rule {
-        return item.Source
-      }
-    }
-    return "远程"
-  }
   // 模块一：按配置顺序处理远程来源
   type sourceRules struct {
     name  string
@@ -1318,6 +1319,10 @@ func deduplicate(d *dataSet) {
     groups[index].rules = append(groups[index].rules, item.Rule)
   }
   remoteEntries := []entry{}
+  remoteKeys := map[string]entry{}
+  remoteSources := map[string]string{}
+  remoteSuffixes := map[string]string{}
+  remoteNetworks := map[string]string{}
   for _, group := range groups {
     groupEvents := []event{}
     rules := reduceUpstream(group.rules, &groupEvents)
@@ -1326,44 +1331,41 @@ func deduplicate(d *dataSet) {
       item.OtherSource = group.name
       d.Events = append(d.Events, item)
     }
-    suffixes := map[string]string{}
-    networkRules := map[string]string{}
-    keys := map[string]string{}
-    for _, item := range remoteEntries {
-      keys[canonical(item.Rule)] = item.Rule
-      if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
-        if domain := domainOf(item.Rule); domain != "" {
-          suffixes[domain] = item.Rule
-        }
-      }
-      if network, ok := ipOf(item.Rule); ok {
-        networkRules[network.Prefix.String()] = item.Rule
-      }
-    }
     for _, rule := range rules {
-      if cover, exists := keys[canonical(rule)]; exists {
-        d.Events = append(d.Events, event{"UPSTREAM_DUPLICATE", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "与较早远程来源重复，已移除"})
+      if cover, exists := remoteKeys[canonical(rule)]; exists {
+        d.Events = append(d.Events, event{"UPSTREAM_DUPLICATE", rule, cover.Rule, group.name, cover.Source, "与较早远程来源重复，已移除"})
         continue
       }
-      if cover := suffixCoverRule(rule, suffixes); cover != "" {
-        d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "被较早远程来源的域名后缀规则覆盖，已移除"})
+      if cover := suffixCoverRule(rule, remoteSuffixes); cover != "" {
+        d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSources[cover], "被较早远程来源的域名后缀规则覆盖，已移除"})
         continue
       }
       if network, ok := ipOf(rule); ok {
         cover := ""
         for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
           parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
-          if networkRules[parent.String()] != "" {
-            cover = networkRules[parent.String()]
+          if remoteNetworks[parent.String()] != "" {
+            cover = remoteNetworks[parent.String()]
             break
           }
         }
         if cover != "" {
-          d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "被较早远程来源的 IP 网段覆盖，已移除"})
+          d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSources[cover], "被较早远程来源的 IP 网段覆盖，已移除"})
           continue
         }
       }
-      remoteEntries = append(remoteEntries, entry{Rule: rule, Source: group.name})
+      item := entry{Rule: rule, Source: group.name}
+      remoteEntries = append(remoteEntries, item)
+      remoteKeys[canonical(rule)] = item
+      remoteSources[rule] = group.name
+      if kind, _, _ := splitRule(rule); kind == "DOMAIN-SUFFIX" {
+        if domain := domainOf(rule); domain != "" {
+          remoteSuffixes[domain] = rule
+        }
+      }
+      if network, ok := ipOf(rule); ok {
+        remoteNetworks[network.Prefix.String()] = rule
+      }
     }
   }
   // 模块二：整理远程规则并保留系统规则
@@ -1377,20 +1379,9 @@ func deduplicate(d *dataSet) {
     }
   }
   // 模块三：远程规则优先过滤本地规则
-  upKeys := make(map[string]entry, len(remoteEntries))
-  suffixes := make(map[string]string)
-  upNetRules := make(map[string]string)
-  for _, item := range remoteEntries {
-    upKeys[canonical(item.Rule)] = item
-    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
-      if domain := domainOf(item.Rule); domain != "" {
-        suffixes[domain] = item.Rule
-      }
-    }
-    if network, ok := ipOf(item.Rule); ok {
-      upNetRules[network.Prefix.String()] = item.Rule
-    }
-  }
+  upKeys := remoteKeys
+  suffixes := remoteSuffixes
+  upNetRules := remoteNetworks
   rm := map[int]bool{}
   for i, item := range d.Entries {
     if cover, exists := upKeys[canonical(item.Rule)]; exists {
