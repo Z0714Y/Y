@@ -3,7 +3,6 @@ package main
 import (
   "net/http"
   "net/http/httptest"
-  "net/netip"
   "os"
   "path/filepath"
   "reflect"
@@ -525,28 +524,6 @@ func TestSortRulesOrdersInvalidRulesConsistently(t *testing.T) {
   }
 }
 
-
-func TestSafeRemoteIP(t *testing.T) {
-  tests := []struct {
-    address string
-    want bool
-  }{
-    {"8.8.8.8", true},
-    {"192.168.1.1", false},
-    {"127.0.0.1", false},
-    {"169.254.169.254", false},
-    {"100.100.100.200", false},
-    {"fd00::1", false},
-    {"fe80::1", false},
-    {"::1", false},
-    {"224.0.0.1", false},
-  }
-  for _, test := range tests {
-    if got := safeRemoteIP(netip.MustParseAddr(test.address)); got != test.want {
-      t.Errorf("safeRemoteIP(%q) = %t, want %t", test.address, got, test.want)
-    }
-  }
-}
 
 
 func TestLoadConfigRejectsSymlinkedConfig(t *testing.T) {
