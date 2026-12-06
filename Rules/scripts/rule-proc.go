@@ -288,9 +288,20 @@ func safePath(root, p string) (string, error) {
 }
 // 读取文本文件，统一换行符并移除 UTF-8 BOM。
 func linesFromFile(path string) ([]string, error) {
-  b, e := os.ReadFile(path)
-  if e != nil {
-    return nil, e
+  file, err := os.Open(path)
+  if err != nil {
+    return nil, err
+  }
+  b, readErr := io.ReadAll(io.LimitReader(file, (64<<20)+1))
+  closeErr := file.Close()
+  if readErr != nil {
+    return nil, readErr
+  }
+  if closeErr != nil {
+    return nil, closeErr
+  }
+  if len(b) > 64<<20 {
+    return nil, fmt.Errorf("file exceeds 64 MiB limit: %s", path)
   }
   if !utf8.Valid(b) {
     return nil, fmt.Errorf("file is not valid UTF-8: %s", path)
