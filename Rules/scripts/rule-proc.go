@@ -522,7 +522,6 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     }
     loaded[in.Name] = source
   }
-
   return cfg, loaded, outputs, nil
 }
 
@@ -533,7 +532,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   splitRule, domainOf, ipOf, ancestors := buildRuleHelpers()
   dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
   commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
-
   path, err := safePath(root, output.Path)
   if err != nil {
     return nil, err
@@ -767,7 +765,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     return kept, removed, conflicts
   }
   if old, err := linesFromFile(path); err == nil { data.Old = old } else if !os.IsNotExist(err) { return nil, err }
-
   upstream := map[string]bool{}
   nextSection := 0
   sourceNames := make([]string, 0, len(loaded))
@@ -1284,7 +1281,6 @@ func deduplicate(d *dataSet) {
     }
     groups[index].rules = append(groups[index].rules, item.Rule)
   }
-
   remoteEntries := []entry{}
   for _, group := range groups {
     groupEvents := []event{}
@@ -1294,7 +1290,6 @@ func deduplicate(d *dataSet) {
       item.OtherSource = group.name
       d.Events = append(d.Events, item)
     }
-
     suffixes := map[string]string{}
     networkRules := map[string]string{}
     keys := map[string]string{}
@@ -1537,7 +1532,6 @@ func writeOutput(d *dataSet) error {
     }
     tempPath := file.Name()
     defer os.Remove(tempPath)
-
     if err := file.Chmod(0644); err != nil {
       file.Close()
       return err
@@ -1691,13 +1685,11 @@ func writeOutput(d *dataSet) error {
     }
     return strings.Join(lines, "\n")
   }
-
   name := filepath.Base(d.Path)
   stats := calculateOutputStatistics(d)
   body := formatOutputBody(append([]string{}, d.Body...))
   header := buildOutputHeader(name, stats)
   content := strings.TrimRight(strings.Join(append(header, body...), "\n"), "\n") + "\n"
-
   oldContent := strings.Join(d.Old, "\n")
   newContent := strings.TrimSuffix(content, "\n")
   if len(d.Old) > 0 && normalizeOutputTimestamp(oldContent) == normalizeOutputTimestamp(newContent) {
@@ -1753,7 +1745,6 @@ func main() {
   }
   // 输出错误信息并以失败状态终止程序。
   fatal := func(e error) { fmt.Fprintln(os.Stderr, e); os.Exit(1) }
-
   root, e := rootDir()
   if e != nil {
     fatal(e)
@@ -1790,7 +1781,6 @@ func main() {
       fatal(e)
     }
   }
-
   successful, incomplete := selectCompleteDataSets(prepared)
   if incomplete {
     fmt.Println("At least one input source failed; affected outputs and the conflict report are preserved.")
@@ -1809,5 +1799,4 @@ func main() {
       }
     }
   }
-
 }
