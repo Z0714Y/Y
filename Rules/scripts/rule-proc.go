@@ -190,6 +190,9 @@ func buildHTTPHelpers() (
       return false
     }
     host := strings.Trim(parsed.Hostname(), "[]")
+    if host == "" {
+      return false
+    }
     if parsed.Scheme == "https" {
       ip := net.ParseIP(host)
       return !strings.EqualFold(host, "localhost") && (ip == nil || !ip.IsLoopback())
