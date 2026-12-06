@@ -35,6 +35,7 @@ import (
 // 公共数据结构
 
 // 保存一条 V2Fly 规则的类型、值、属性和归属列表。
+// ------ V2Fly 数据结构 ------
 type v2flyRule struct {
   // V2Fly 规则类型，如 full、domain、keyword 或 regexp。
   kind string
@@ -77,6 +78,7 @@ type v2flyManifest struct {
 // 公用基础解析模块
 
 // 在指定目录执行 Git 命令，并返回包含命令输出的错误信息。
+// ------ V2Fly 列表解析与展开 ------
 func runV2FlyGit(ctx context.Context, dir string, args ...string) error {
   command := exec.CommandContext(ctx, "git", args...)
   if dir != "" {
@@ -258,6 +260,7 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
 }
 
 // 判断规则是否满足 include 声明中的属性条件。
+// ------ V2Fly 规则筛选与格式化 ------
 func v2flyMatchesInclude(entry v2flyRule, include v2flyInclude) bool {
   for _, wanted := range include.mustAttrs {
     if !containsString(entry.attrs, wanted) {
@@ -494,6 +497,7 @@ func formatV2FlyRules(listName string, entries []v2flyRule) ([]string, error) {
 // 新增全量分类模块
 
 // 使用已同步的官方 data 目录更新全量分类文件。
+// ------ V2Fly 分类文件构建 ------
 func processV2FlyCategories(sourceDir, root, workDir string) error {
   baseDir := filepath.Join(root, "Rules", "data", "v2fly")
   nextSource := filepath.Join(workDir, "source")
@@ -768,6 +772,7 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
 }
 
 // 原子写入分类结果，避免中断时留下不完整文件。
+// ------ V2Fly 文件与版本记录 ------
 func writeV2FlyFile(path string, content []byte) error {
   old, err := os.ReadFile(path)
   if err == nil && string(old) == string(content) {
@@ -817,6 +822,7 @@ func v2flySHA256(content []byte) string {
 }
 
 // 仅允许从 GitHub HTTPS 仓库同步 V2Fly 数据。
+// ------ V2Fly 来源同步入口 ------
 func validV2FlyURI(raw string) bool {
   parsed, err := url.Parse(strings.TrimSpace(raw))
   if err != nil || parsed.Scheme != "https" ||
