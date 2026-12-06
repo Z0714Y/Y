@@ -967,10 +967,12 @@ func parseSections(lines []string) []section {
   }
    return out
 }
-// 将白名单域名和 IP 转换为便于匹配的集合及网段列表。
-func makeWhitelist(ds, ips []string) (map[string]bool, []netip.Prefix) {
+// ------ 白名单过滤 ------
+// filterRules 根据域名和 IP 白名单过滤规则，并记录移除项及未生效冲突。
+func filterRules(rules, whitelistDomains, whitelistIPs []string) ([]string, []pair, []pair) {
+  // 模块一：标准化白名单
   domains := map[string]bool{}
-  for _, raw := range ds {
+  for _, raw := range whitelistDomains {
     raw = strings.TrimSpace(raw)
     if raw == "" {
       continue
@@ -978,109 +980,112 @@ func makeWhitelist(ds, ips []string) (map[string]bool, []netip.Prefix) {
     if strings.HasPrefix(raw, "*.") && !strings.Contains(raw[2:], "*") {
       raw = raw[2:]
     } else if strings.Contains(raw, "*") {
-      fmt.Printf("::warning title=白名单通配符::白名单条目 %s 含非标准通配符，已跳过。\n", raw)
+      fmt.Printf("::warning title=白名单通配符::白名单条目 %s 含非标准通配符，已跳过。\\n", raw)
       continue
     }
-    if d := domainOf("DOMAIN-SUFFIX," + raw); d != "" {
-      domains[d] = true
+    if domain := domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
+      domains[domain] = true
     } else {
-      fmt.Printf("::warning title=白名单无效::白名单条目 %s 不是合法域名，已跳过。\n", raw)
+      fmt.Printf("::warning title=白名单无效::白名单条目 %s 不是合法域名，已跳过。\\n", raw)
     }
   }
-  nets := []netip.Prefix{}
-  for _, raw := range ips {
+  networks := []netip.Prefix{}
+  for _, raw := range whitelistIPs {
     raw = strings.TrimSpace(raw)
     if raw == "" {
       continue
     }
     if prefix, err := netip.ParsePrefix(raw); err == nil && prefix.IsValid() {
-      nets = append(nets, prefix.Masked())
+      networks = append(networks, prefix.Masked())
       continue
     }
-    if addr, err := netip.ParseAddr(raw); err == nil && addr.IsValid() {
-      bits := 128
-      if addr.Is4() {
-        bits = 32
-      }
-      nets = append(nets, netip.PrefixFrom(addr, bits))
+    if address, err := netip.ParseAddr(raw); err == nil && address.IsValid() {
+      networks = append(networks, netip.PrefixFrom(address, address.BitLen()))
       continue
     }
-    fmt.Printf("::warning title=白名单 IP 无效::白名单条目 %s 不是合法 IP 或网段，已跳过。\n", raw)
+    fmt.Printf("::warning title=白名单 IP 无效::白名单条目 %s 不是合法 IP 或网段，已跳过。\\n", raw)
   }
-  sort.Slice(nets, func(i, j int) bool {
-    if cmp := nets[i].Addr().Compare(nets[j].Addr()); cmp != 0 {
+  sort.Slice(networks, func(i, j int) bool {
+    if cmp := networks[i].Addr().Compare(networks[j].Addr()); cmp != 0 {
       return cmp < 0
     }
-    return nets[i].Bits() < nets[j].Bits()
+    return networks[i].Bits() < networks[j].Bits()
   })
-  return domains, nets
-}
-// 根据白名单过滤规则，并记录被移除及未生效的条目。
-func filterWhitelist(rules []string, ds map[string]bool, nets []netip.Prefix) ([]string, []pair, []pair) {
+
+  // 模块二：过滤白名单覆盖的规则
   kept := []string{}
   removed := []pair{}
   sortRules(rules)
-  for _, r := range rules {
-    k, _, _ := splitRule(r)
-    d := domainOf(r)
-    if d != "" && (k == "DOMAIN" || k == "DOMAIN-SUFFIX") {
+  for _, rule := range rules {
+    kind, _, _ := splitRule(rule)
+    domain := domainOf(rule)
+    if domain != "" && (kind == "DOMAIN" || kind == "DOMAIN-SUFFIX") {
       cover := ""
-      for _, a := range ancestors(d) {
-        if ds[a] {
-          cover = a
+      for _, ancestor := range ancestors(domain) {
+        if domains[ancestor] {
+          cover = ancestor
           break
         }
       }
       if cover != "" {
-        removed = append(removed, pair{r, cover})
+        removed = append(removed, pair{rule, cover})
         continue
       }
-      kept = append(kept, r)
+      kept = append(kept, rule)
       continue
     }
-    if n, ok := ipOf(r); ok {
+    if network, ok := ipOf(rule); ok {
       cover := ""
-      for _, w := range nets {
-        if n.Prefix.Addr().Is4() == w.Addr().Is4() && w.Bits() <= n.Prefix.Bits() && w.Contains(n.Prefix.Addr()) {
-          cover = w.String()
+      for _, whitelist := range networks {
+        if network.Prefix.Addr().Is4() == whitelist.Addr().Is4() &&
+          whitelist.Bits() <= network.Prefix.Bits() &&
+          whitelist.Contains(network.Prefix.Addr()) {
+          cover = whitelist.String()
           break
         }
       }
       if cover != "" {
-        removed = append(removed, pair{r, cover})
+        removed = append(removed, pair{rule, cover})
         continue
       }
     }
-    kept = append(kept, r)
+    kept = append(kept, rule)
   }
+
+  // 模块三：记录域名白名单与保留规则的冲突
   conflicts := []pair{}
-  suffix := map[string]string{}
-  for _, r := range kept {
-    k, _, _ := splitRule(r)
-    if k == "DOMAIN-SUFFIX" {
-      if d := domainOf(r); d != "" {
-        suffix[d] = r
+  suffixRules := map[string]string{}
+  for _, rule := range kept {
+    kind, _, _ := splitRule(rule)
+    if kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(rule); domain != "" {
+        suffixRules[domain] = rule
       }
     }
   }
-  keys := []string{}
-  for d := range ds {
-    keys = append(keys, d)
+  domainKeys := []string{}
+  for domain := range domains {
+    domainKeys = append(domainKeys, domain)
   }
-  sort.Strings(keys)
-  for _, w := range keys {
-    a := ancestors(w)
-    for _, p := range a[1:] {
-      if r, ok := suffix[p]; ok {
-        conflicts = append(conflicts, pair{w, r})
+  sort.Strings(domainKeys)
+  for _, whitelist := range domainKeys {
+    for _, parent := range ancestors(whitelist)[1:] {
+      if rule, exists := suffixRules[parent]; exists {
+        conflicts = append(conflicts, pair{whitelist, rule})
         break
       }
     }
   }
-  for _, w := range nets {
-    for _, r := range kept {
-      if n, ok := ipOf(r); ok && n.Prefix != w && n.Prefix.Addr().Is4() == w.Addr().Is4() && n.Prefix.Bits() <= w.Bits() && n.Prefix.Contains(w.Addr()) {
-        conflicts = append(conflicts, pair{w.String(), r})
+
+  // 模块四：记录 IP 白名单与保留网段的冲突
+  for _, whitelist := range networks {
+    for _, rule := range kept {
+      if network, ok := ipOf(rule); ok &&
+        network.Prefix != whitelist &&
+        network.Prefix.Addr().Is4() == whitelist.Addr().Is4() &&
+        network.Prefix.Bits() <= whitelist.Bits() &&
+        network.Prefix.Contains(whitelist.Addr()) {
+        conflicts = append(conflicts, pair{whitelist.String(), rule})
         break
       }
     }
@@ -1433,8 +1438,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       Status: "成功",
     })
     if len(result.WhitelistDomains) > 0 || len(result.WhitelistIPs) > 0 {
-      whiteDomains, whiteNetworks := makeWhitelist(result.WhitelistDomains, result.WhitelistIPs)
-      kept, removed, conflicts := filterWhitelist(result.Rules, whiteDomains, whiteNetworks)
+      kept, removed, conflicts := filterRules(result.Rules, result.WhitelistDomains, result.WhitelistIPs)
       for _, item := range removed {
         fmt.Printf("[WHITELIST] upstream %s -> whitelist: %s; upstream rule excluded.\n", item.Rule, item.Cover)
       }
