@@ -537,18 +537,10 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       }
     }
   }
-  // 确定需要加载的输入来源。
-  required := map[string]bool{}
-  for _, in := range cfg.Input {
-    output, exists := outputsByName[in.Output]
-    if in.Enabled && exists && output.Enabled {
-      required[in.Name] = true
-    }
-  }
-  // 加载所需来源的数据并保留配置顺序。
-  loaded := make(map[string]sourceData, len(required))
+  // 加载启用的来源并保留配置顺序。
+  loaded := make(map[string]sourceData, len(cfg.Input))
   for index, in := range cfg.Input {
-    if !required[in.Name] {
+    if !in.Enabled || !outputsByName[in.Output].Enabled {
       continue
     }
     source := sourceData{Config: in, Order: index}
@@ -1318,11 +1310,11 @@ func deduplicate(d *dataSet) {
     }
     groups[index].rules = append(groups[index].rules, item.Rule)
   }
-  remoteEntries := []entry{}
-  remoteKeys := map[string]entry{}
-  remoteSources := map[string]string{}
-  remoteSuffixes := map[string]string{}
-  remoteNetworks := map[string]string{}
+  remoteEntries := make([]entry, 0, len(d.OrderedEntries))
+  remoteKeys := make(map[string]entry, len(d.OrderedEntries))
+  remoteSources := make(map[string]string, len(d.OrderedEntries))
+  remoteSuffixes := make(map[string]string)
+  remoteNetworks := make(map[string]string)
   for _, group := range groups {
     groupEvents := []event{}
     rules := reduceUpstream(group.rules, &groupEvents)
@@ -1543,13 +1535,14 @@ func prepareBody(d *dataSet) error {
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
   splitRule, _, _, _ := buildRuleHelpers()
-  validRule := func(r string) bool {
-    kind, _, ok := splitRule(r)
+  validRule := func(rule string) bool {
+    rule = strings.TrimSpace(rule)
+    kind, _, ok := splitRule(rule)
     if !ok || !knownTypes[kind] {
       return false
     }
-    normalized, err := ParseRuleListAuto(strings.TrimSpace(r))
-    return err == nil && len(normalized) == 1 && normalized[0] == strings.TrimSpace(r)
+    normalized, err := ParseRuleListAuto(rule)
+    return err == nil && len(normalized) == 1 && normalized[0] == rule
   }
   type outputStatistics struct {
     NewRules map[string]bool
@@ -1680,7 +1673,7 @@ func writeOutput(d *dataSet) error {
   }
   name := filepath.Base(d.Path)
   stats := calculateOutputStatistics(d)
-  body := formatOutputBody(append([]string{}, d.Body...))
+  body := formatOutputBody(d.Body)
   header := buildOutputHeader(name, stats)
   content := strings.TrimRight(strings.Join(append(header, body...), "\n"), "\n") + "\n"
   oldContent := strings.Join(d.Old, "\n")
