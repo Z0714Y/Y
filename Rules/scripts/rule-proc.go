@@ -1583,6 +1583,8 @@ func prepareBody(d *dataSet) error {
 // ------ 文件输出模块 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
+  // 文件写入
+  // 在目标目录内写入临时文件并原子替换，避免中断时留下半截文件。
   writeAtomicFile := func(path string, content []byte) error {
     dir := filepath.Dir(path)
     if err := os.MkdirAll(dir, 0755); err != nil {
@@ -1594,7 +1596,7 @@ func writeOutput(d *dataSet) error {
     }
     tempPath := file.Name()
     defer os.Remove(tempPath)
-  
+
     if err := file.Chmod(0644); err != nil {
       file.Close()
       return err
