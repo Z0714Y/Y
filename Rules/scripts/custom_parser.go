@@ -353,10 +353,10 @@ func ParseRuleListAuto(content string) ([]string, error) {
       return ruleType + "," + strings.ToLower(keyword), nil
     case "USER-AGENT":
       ua := pythonTrimSpace(value)
-      if ua == "" || strings.ContainsRune(ua, '\\') || containsControl(ua) {
+      if ua == "" || strings.ContainsAny(ua, ",\\") || containsControl(ua) {
         return "", fmt.Errorf("invalid user-agent at line %d: %s", line, value)
       }
-      if strings.ContainsAny(ua, ",\"") {
+      if strings.ContainsRune(ua, '"') {
         ua = "\"" + strings.ReplaceAll(ua, "\"", "\"\"") + "\""
       }
       return ruleType + "," + ua, nil
@@ -386,7 +386,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
       return "", fmt.Errorf("unsupported rule type at line %d: %s", line, ruleType)
     }
   }
-  // 只解析规则类型和第二字段，忽略后续字段。
+  // 普通规则只解析前两个字段；USER-AGENT 必须恰好包含两个字段。
   splitRuleFields := func(line string, lineNumber int) ([]string, error) {
     comma := strings.IndexByte(line, ',')
     if comma < 0 {
@@ -396,6 +396,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
     if ruleType == "" || strings.ContainsRune(ruleType, '"') {
       return nil, fmt.Errorf("invalid rule type at line %d", lineNumber)
     }
+    isUserAgent := strings.EqualFold(ruleType, "USER-AGENT")
     value := strings.TrimLeftFunc(line[comma+1:], isPythonSpace)
     if strings.HasPrefix(value, "\"") {
       var field strings.Builder
@@ -416,6 +417,9 @@ func ParseRuleListAuto(content string) ([]string, error) {
         for i < len(runes) && isPythonSpace(runes[i]) {
           i++
         }
+        if i < len(runes) && runes[i] == ',' && isUserAgent {
+          return nil, fmt.Errorf("unexpected trailing field at line %d", lineNumber)
+        }
         if i < len(runes) && runes[i] != ',' {
           return nil, fmt.Errorf("invalid quoted field at line %d", lineNumber)
         }
@@ -427,6 +431,9 @@ func ParseRuleListAuto(content string) ([]string, error) {
       return []string{ruleType, pythonTrimSpace(field.String())}, nil
     }
     if end := strings.IndexByte(value, ','); end >= 0 {
+      if isUserAgent {
+        return nil, fmt.Errorf("unexpected trailing field at line %d", lineNumber)
+      }
       value = value[:end]
     }
     if strings.ContainsRune(value, '"') {
