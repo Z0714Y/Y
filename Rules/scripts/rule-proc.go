@@ -153,7 +153,6 @@ func safePath(root, p string) (string, error) {
   if err != nil {
     return "", fmt.Errorf("resolve repository root: %w", err)
   }
-
   out := filepath.Clean(filepath.Join(rootReal, p))
   rel, err := filepath.Rel(rootReal, out)
   if err != nil || rel == "." || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
