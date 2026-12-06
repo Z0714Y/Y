@@ -726,6 +726,7 @@ func ancestors(d string) []string {
 // 按自然数值顺序比较字符串中的数字段和普通字符。
 // 按统一规则顺序稳定排序，并为相同排序键提供确定性次序。
 func sortRules(rules []string) {
+  // 模块一：自然数值比较
   naturalLess := func(a, b string) bool {
     a = strings.ToLower(a)
     b = strings.ToLower(b)
@@ -758,6 +759,7 @@ func sortRules(rules []string) {
     }
     return len(a)-i < len(b)-j
   }
+  // 模块二：规则类型优先级
   lessRule := func(a, b string) bool {
     ka, va, oka := splitRule(a)
     kb, vb, okb := splitRule(b)
@@ -793,6 +795,7 @@ func sortRules(rules []string) {
     if oa != ob {
       return oa < ob
     }
+    // 模块三：域名规则排序
     if domainSortTypes[ka] {
       a, b = va, vb
       pa := digitPrefix.FindString(a)
@@ -825,6 +828,7 @@ func sortRules(rules []string) {
       }
       return len(strings.Split(a, ".")[0]) < len(strings.Split(b, ".")[0])
     }
+    // 模块四：IP-CIDR 和 IP-CIDR6 排序
     if ka == "IP-CIDR" || ka == "IP-CIDR6" {
       ia, validA := ipOf(ka + "," + va)
       ib, validB := ipOf(kb + "," + vb)
@@ -843,7 +847,8 @@ func sortRules(rules []string) {
         }
         return va < vb
       }
-      if len(va) != len(vb) {
+      // 模块六：其他规则排序
+    if len(va) != len(vb) {
         return len(va) < len(vb)
       }
       if naturalLess(va, vb) {
@@ -857,6 +862,7 @@ func sortRules(rules []string) {
       }
       return va < vb
     }
+    // 模块五：IP-ASN 排序
     if ka == "IP-ASN" {
       ma := asnSortPattern.FindStringSubmatch(va)
       mb := asnSortPattern.FindStringSubmatch(vb)
@@ -908,6 +914,7 @@ func sortRules(rules []string) {
     }
     return va < vb
   }
+  // 模块七：统一稳定排序
   sort.SliceStable(rules, func(i, j int) bool {
     if lessRule(rules[i], rules[j]) {
       return true
