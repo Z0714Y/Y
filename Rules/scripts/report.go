@@ -23,19 +23,6 @@ type sourceReport struct {
   Error string
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 // 写入所有远程和本地来源的规则数量及执行状态报告。
 // ------ 来源执行报告 ------
 func writeSourceReports(root string, ds []*dataSet) error {
@@ -116,8 +103,6 @@ func writeSourceReports(root string, ds []*dataSet) error {
   }
   return nil
 }
-
-
 
 // 汇总各输出文件的冲突和白名单处理结果，生成 Markdown 报告。
 // ------ 规则冲突报告 ------
