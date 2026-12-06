@@ -839,7 +839,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       }
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
-          Order: source.Order,
+        Order: source.Order,
         Kind: kind,
         Status: "失败",
         Error: source.Error,
@@ -912,7 +912,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       }
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
-          Order: source.Order,
+        Order: source.Order,
         Kind: "本地",
         Count: count,
         Status: status,
@@ -938,7 +938,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     if err != nil {
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
-          Order: source.Order,
+        Order: source.Order,
         Kind: "远程",
         Status: "失败",
         Error: err.Error(),
@@ -961,7 +961,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     data.SourceReports = append(data.SourceReports, sourceReport{
       Type: sourceType,
-          Order: source.Order,
+      Order: source.Order,
       Kind: "远程",
       Count: len(result.Rules),
       Status: status,
