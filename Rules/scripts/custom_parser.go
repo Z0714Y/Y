@@ -585,7 +585,7 @@ func parseCustomSource(source sourceData, root string, fetchSource func(string) 
     rules = append(rules, parsed[0])
   }
   if len(rules) == 0 {
-    return parsedSource{}, fmt.Errorf("automatic rule format detection found no valid rules")
+    return parsedSource{Warnings: warnings}, fmt.Errorf("automatic rule format detection found no valid rules")
   }
   return parsedSource{Rules: rules, Warnings: warnings}, nil
 }
