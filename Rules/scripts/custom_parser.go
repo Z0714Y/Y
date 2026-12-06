@@ -19,6 +19,7 @@ import (
   "regexp"
   "strconv"
   "strings"
+  "unicode"
   "unicode/utf8"
 
   "golang.org/x/net/idna"
