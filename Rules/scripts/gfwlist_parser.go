@@ -22,7 +22,6 @@ import (
   "strings"
 )
 
-
 // ------ 公共定义 ------
 // 保存 GFWList 转换后的通用规则和白名单信息。
 type RuleResult struct {
@@ -30,10 +29,8 @@ type RuleResult struct {
   WhitelistDomains []string
   Warnings         []string
 }
-// ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
-
-
 // ------ GFWList 解析模块 ------
+// ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
 func ParseGFWList(content string) ([]string, []string) {
   // 从 GFWList 条目中提取主机名。
   gfwExtractDomainFromURL := func(value string) string {
@@ -102,10 +99,8 @@ func ParseGFWList(content string) ([]string, []string) {
   }
   return domainBlack, domainWhite
 }
-// ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
-
-
 // ------ GFWList 规则转换模块 ------
+// ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
 func ParseGFWListRules(content string) RuleResult {
   // 按 GFWList 的通配符规则提取可转换的域名后缀。
   gfwStripWildcard := func(domain string) string {
@@ -161,10 +156,8 @@ func ParseGFWListRules(content string) RuleResult {
   return result
 }
 
-// 将 GFWList 解析结果转换为主流程使用的统一来源数据。
-
-
 // ------ GFWList 来源适配模块 ------
+// 将 GFWList 解析结果转换为主流程使用的统一来源数据。
 func parseGFWListSource(source sourceData, root string, fetchSource func(string) ([]byte, error)) (parsedSource, error) {
   raw, err := fetchSource(source.Config.Args.URI)
   if err != nil {
