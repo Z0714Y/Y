@@ -24,8 +24,19 @@ func init() {
 }
 
 // 输出统一格式的 GitHub Actions 警告。
+func escapeWorkflowCommand(value string, property bool) string {
+  value = strings.ReplaceAll(value, "%", "%25")
+  value = strings.ReplaceAll(value, "\r", "%0D")
+  value = strings.ReplaceAll(value, "\n", "%0A")
+  if property {
+    value = strings.ReplaceAll(value, ":", "%3A")
+    value = strings.ReplaceAll(value, ",", "%2C")
+  }
+  return value
+}
+
 func writeGitHubWarning(title, message string) {
-  fmt.Printf("::warning title=%s::%s\n", title, message)
+  fmt.Printf("::warning title=%s::%s\n", escapeWorkflowCommand(title, true), escapeWorkflowCommand(message, false))
 }
 
 // 输出指定来源的异常警告。
@@ -35,8 +46,29 @@ func writeSourceWarnings(title, sourceType string, warnings []string) {
   }
 }
 
-// 写入所有远程和本地来源的规则数量及执行状态报告。
+var sourceCountPattern = regexp.MustCompile(`(?m)^最终保留规则：\s*([0-9]+)\s*条`)
 
+func reportFilePath(root string) (string, error) {
+  return safePath(root, filepath.Join("Rules", "reports", "report.md"))
+}
+
+// 将不可信文本安全地放入 Markdown 行内代码。
+func markdownCode(value string) string {
+  value = strings.Join(strings.Fields(value), " ")
+  maxRun, currentRun := 0, 0
+  for _, char := range value {
+    if char == '`' {
+      currentRun++
+      if currentRun > maxRun {
+        maxRun = currentRun
+      }
+    } else {
+      currentRun = 0
+    }
+  }
+  delimiter := strings.Repeat("`", maxRun+1)
+  return delimiter + value + delimiter
+}
 
 // ------ 来源执行报告 ------
 // 将所有来源的状态和异常集中写入一个 Markdown 文件。
@@ -57,7 +89,10 @@ func writeSourceReports(root string, ds []*dataSet) error {
       }
     }
   }
-  path := filepath.Join(root, "Rules", "reports", "report.md")
+  path, err := reportFilePath(root)
+  if err != nil {
+    return err
+  }
   old, err := os.ReadFile(path)
   if err != nil && !os.IsNotExist(err) {
     return err
@@ -65,13 +100,14 @@ func writeSourceReports(root string, ds []*dataSet) error {
   previous := string(old)
   conflictSection := ""
   marker := "## 规则冲突与白名单问题"
+  previousLines := strings.Split(previous, "\n")
   if index := strings.Index(previous, marker); index >= 0 {
     conflictSection = strings.TrimSpace(previous[index:])
   }
   timestamp := time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")
   lines := []string{"# 规则处理报告", "更新时间：" + timestamp + "（北京时间）", "", "## 数据源处理情况"}
   sourceCountWarning := func(previous string, current int) string {
-    match := regexp.MustCompile(`(?m)^最终保留规则：\s*([0-9]+)\s*条`).FindStringSubmatch(previous)
+    match := sourceCountPattern.FindStringSubmatch(previous)
     if len(match) < 2 {
       return ""
     }
@@ -102,7 +138,6 @@ func writeSourceReports(root string, ds []*dataSet) error {
     }
     previousSource := ""
     sourceTitle := "### 来源：" + strings.ToUpper(name)
-    previousLines := strings.Split(previous, "\n")
     for index, line := range previousLines {
       if line != sourceTitle {
         continue
@@ -124,12 +159,12 @@ func writeSourceReports(root string, ds []*dataSet) error {
     if report.Status != "失败" {
       lines = append(lines, fmt.Sprintf("最终保留规则：%d 条", report.Count))
     } else {
-      lines = append(lines, "规则数量：未完成", "错误："+strings.Join(strings.Fields(report.Error), " "))
+      lines = append(lines, "规则数量：未完成", "错误："+markdownCode(report.Error))
     }
-    if report.Skipped > 0 {
-      lines = append(lines, fmt.Sprintf("异常项：%d 条已跳过", report.Skipped))
+    if len(report.Warnings) > 0 {
+      lines = append(lines, fmt.Sprintf("异常项：%d 条", len(report.Warnings)))
       for _, warning := range report.Warnings {
-        lines = append(lines, "- "+strings.Join(strings.Fields(warning), " "))
+        lines = append(lines, "- "+markdownCode(warning))
       }
     }
     if warning := sourceCountWarning(previousSource, report.Count); warning != "" && report.Status != "失败" {
@@ -149,25 +184,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
 
 
 // ------ 规则冲突报告 ------
-func writeReport(root string, ds []*dataSet) error {
-  // 将内容安全地包装为 Markdown 行内代码。
-  markdownCode := func(value string) string {
-    value = strings.Join(strings.Fields(value), " ")
-    maxRun, currentRun := 0, 0
-    for _, char := range value {
-      if char == '`' {
-        currentRun++
-        if currentRun > maxRun {
-          maxRun = currentRun
-        }
-      } else {
-        currentRun = 0
-      }
-    }
-    delimiter := strings.Repeat("`", maxRun+1)
-    return delimiter + value + delimiter
-  }
-  type item struct {
+func writeReport(root string, ds []*dataSet) error {  type item struct {
     name string
     e    event
   }
@@ -238,7 +255,10 @@ func writeReport(root string, ds []*dataSet) error {
       }
     }
   }
-  path := filepath.Join(root, "Rules", "reports", "report.md")
+  path, err := reportFilePath(root)
+  if err != nil {
+    return err
+  }
   content := strings.Join(lines, "\n") + "\n"
   old, err := os.ReadFile(path)
   if err != nil && !os.IsNotExist(err) {

@@ -9,6 +9,35 @@ import (
   "testing"
 )
 
+func TestEscapeWorkflowCommand(t *testing.T) {
+  got := escapeWorkflowCommand("title: x,y%\n::error::bad", true)
+  want := "title%3A x%2Cy%25%0A::error::bad"
+  if got != want {
+    t.Fatalf("got %q, want %q", got, want)
+  }
+}
+
+func TestReportRejectsSymlinkedDirectory(t *testing.T) {
+  root := t.TempDir()
+  outside := t.TempDir()
+  if err := os.MkdirAll(filepath.Join(root, "Rules"), 0755); err != nil {
+    t.Fatal(err)
+  }
+  if err := os.Symlink(outside, filepath.Join(root, "Rules", "reports")); err != nil {
+    t.Fatal(err)
+  }
+  data := &dataSet{Output: outputConfig{Name: "proxy"}}
+  if err := writeSourceReports(root, []*dataSet{data}); err == nil {
+    t.Fatal("source report accepted a symlinked report directory")
+  }
+  if err := writeReport(root, []*dataSet{data}); err == nil {
+    t.Fatal("conflict report accepted a symlinked report directory")
+  }
+  if _, err := os.Stat(filepath.Join(outside, "report.md")); !os.IsNotExist(err) {
+    t.Fatalf("report escaped repository root: %v", err)
+  }
+}
+
 func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
   root := t.TempDir()
   data := &dataSet{
@@ -19,7 +48,6 @@ func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
         Kind: "本地",
         Count: 2,
         Status: "部分成功",
-        Skipped: 1,
         Warnings: []string{`"DOMAIN,invalid..example.com"：invalid domain`},
       },
       {
@@ -43,7 +71,7 @@ func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
   if err != nil {
     t.Fatal(err)
   }
-  for _, want := range []string{"## 数据源处理情况", "### 来源：CUSTOM_PROXY", "### 来源：V2FLY", "状态：部分成功", "最终保留规则：2 条", "异常项：1 条已跳过", "invalid..example.com", "## 规则冲突与白名单问题"} {
+  for _, want := range []string{"## 数据源处理情况", "### 来源：CUSTOM_PROXY", "### 来源：V2FLY", "状态：部分成功", "最终保留规则：2 条", "异常项：1 条", "invalid..example.com", "## 规则冲突与白名单问题"} {
     if !strings.Contains(string(content), want) {
       t.Errorf("report does not contain %q: %s", want, content)
     }
@@ -63,7 +91,6 @@ func TestWriteSourceReportsIncludesV2FlyCategoryResults(t *testing.T) {
         Status: "部分成功",
         Summary: "状态：完成；成功 1559 个，失败 2 个；官方分类：1561 个",
         Warnings: []string{"失败：category-a；invalid rule", "失败：category-b；include target not found"},
-        Skipped: 2,
       },
     },
   }
@@ -79,7 +106,7 @@ func TestWriteSourceReportsIncludesV2FlyCategoryResults(t *testing.T) {
     "### 来源：V2FLY",
     "状态：部分成功",
     "全量分类处理：状态：完成；成功 1559 个，失败 2 个；官方分类：1561 个",
-    "异常项：2 条已跳过",
+    "异常项：2 条",
     "- 失败：category-a",
     "- 失败：category-b",
   } {

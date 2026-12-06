@@ -100,7 +100,7 @@ func TestBuildDataSkipsInvalidLocalRulesAndKeepsValidRules(t *testing.T) {
     t.Fatalf("got %d valid rules, want 2", len(data.OrderedEntries))
   }
   if len(data.SourceReports) != 1 || data.SourceReports[0].Status != "部分成功" ||
-    data.SourceReports[0].Skipped != 1 || len(data.SourceReports[0].Warnings) != 1 {
+    len(data.SourceReports[0].Warnings) != 1 {
     t.Fatalf("unexpected local source report: %#v", data.SourceReports)
   }
 }
@@ -129,7 +129,7 @@ func TestBuildDataSkipsInvalidCustomRemoteRulesAndKeepsValidRules(t *testing.T) 
     t.Fatalf("got %d valid rules, want 2", len(data.OrderedEntries))
   }
   if len(data.SourceReports) != 1 || data.SourceReports[0].Status != "部分成功" ||
-    data.SourceReports[0].Skipped != 1 || len(data.SourceReports[0].Warnings) != 1 {
+    len(data.SourceReports[0].Warnings) != 1 {
     t.Fatalf("unexpected remote source report: %#v", data.SourceReports)
   }
 }
@@ -311,11 +311,12 @@ func TestValidSourceURL(t *testing.T) {
     ok  bool
   }{
     {"https://example.com/rules.txt", true},
+    {"https://8.8.8.8/rules.txt", true},
     {"http://localhost:8080/test", true},
     {"http://127.0.0.1:8080/test", true},
     {"https://127.0.0.1/rules.txt", false},
-    {"https://192.168.1.1/rules.txt", true},
-    {"https://100.100.100.200/metadata", true},
+    {"https://192.168.1.1/rules.txt", false},
+    {"https://100.100.100.200/metadata", false},
     {"http://example.com/rules.txt", false},
     {"https://user@example.com/rules.txt", false},
     {"file:///etc/passwd", false},

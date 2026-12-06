@@ -23,7 +23,6 @@ import (
   "encoding/json"
   "fmt"
   "io"
-  "net"
   "net/http"
   "net/netip"
   "net/url"
@@ -47,7 +46,6 @@ type sourceReport struct {
   Error string
   Summary string
   Warnings []string
-  Skipped int
 }
 
 // 汇总被跳过的规则类型及数量。
@@ -78,7 +76,6 @@ func appendSourceReport(data *dataSet, report sourceReport) {
 
 // 根据来源处理结果统一设置状态、数量和异常信息。
 func setSourceReportResult(report *sourceReport, count int, err error) {
-  report.Skipped = len(report.Warnings)
   if err != nil {
     report.Status = "失败"
     report.Error = err.Error()
@@ -97,7 +94,6 @@ func addSourceReportWarnings(report *sourceReport, warnings []string) {
     return
   }
   report.Warnings = append(report.Warnings, warnings...)
-  report.Skipped = len(report.Warnings)
   if report.Status == "成功" {
     report.Status = "部分成功"
   }
@@ -143,7 +139,149 @@ var reportConflictReport = func(string, []*dataSet) error { return nil }
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
 // 提取 IP-ASN 规则中的 ASN 编号。
-var asnPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)$`)
+var asnPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)// 文件说明：rule-proc.go
+// 1. 功能目标
+//  读取配置并调度规则源，统一完成规则过滤、合并、去重、排序和文件输出。
+// 2. 数据来源
+//  以 Rules/scripts/config.json 中启用且被输出项引用的输入源为准。
+//  GreatFire、GFWList、V2Fly 使用专用解析器；其他远程规则源交由 custom_parser.go 自动识别格式。
+// 3. 处理流程
+//  读取上游规则和本地自定义规则，保留自定义分组，并按 Direct、Proxy 输出配置分别处理。
+//  上游规则与自定义规则进行覆盖判断、白名单过滤、重复清理和冲突记录。
+// 4. 转换示例
+//  GreatFire 域名：example.com -> DOMAIN-SUFFIX,example.com
+//  GFWList 条目：||example.com^ -> DOMAIN-SUFFIX,example.com
+//  V2Fly 条目：domain:example.com -> DOMAIN-SUFFIX,example.com
+//  通用规则：HOST-SUFFIX,example.com -> DOMAIN-SUFFIX,example.com
+// 5. 输出格式
+//  输出统一使用 类型,值 两字段格式，例如 DOMAIN,example.com、DOMAIN-SUFFIX,example.com、IP-CIDR,192.0.2.0/24。
+//  具体输出路径由 config.json 决定；同时生成规则统计信息和冲突报告。
+
+package main
+
+import (
+  "bytes"
+  "encoding/json"
+  "fmt"
+  "io"
+  "net/http"
+  "net/netip"
+  "net/url"
+  "os"
+  "path/filepath"
+  "regexp"
+  "sort"
+  "strings"
+  "time"
+  "unicode"
+  "unicode/utf8"
+)
+
+
+// 保存单个来源的处理状态、统计结果及异常信息。
+type sourceReport struct {
+  Type string
+  Kind string
+  Count int
+  Status string
+  Error string
+  Summary string
+  Warnings []string
+}
+
+// 汇总被跳过的规则类型及数量。
+func formatSkippedRuleCounts(skipped map[string]int) (int, string) {
+  kinds := make([]string, 0, len(skipped))
+  total := 0
+  for kind, count := range skipped {
+    kinds = append(kinds, kind)
+    total += count
+  }
+  sort.Strings(kinds)
+  details := make([]string, 0, len(kinds))
+  for _, kind := range kinds {
+    details = append(details, fmt.Sprintf("%s: %d", kind, skipped[kind]))
+  }
+  return total, strings.Join(details, ", ")
+}
+
+// 创建来源报告并设置来源标识。
+func newSourceReport(sourceType, kind string) sourceReport {
+  return sourceReport{Type: sourceType, Kind: kind}
+}
+
+// 将来源报告加入当前输出数据集。
+func appendSourceReport(data *dataSet, report sourceReport) {
+  data.SourceReports = append(data.SourceReports, report)
+}
+
+// 根据来源处理结果统一设置状态、数量和异常信息。
+func setSourceReportResult(report *sourceReport, count int, err error) {
+  if err != nil {
+    report.Status = "失败"
+    report.Error = err.Error()
+    return
+  }
+  report.Count = count
+  report.Status = "成功"
+  if len(report.Warnings) > 0 {
+    report.Status = "部分成功"
+  }
+}
+
+// 追加报告异常并同步更新异常数量和来源状态。
+func addSourceReportWarnings(report *sourceReport, warnings []string) {
+  if len(warnings) == 0 {
+    return
+  }
+  report.Warnings = append(report.Warnings, warnings...)
+  if report.Status == "成功" {
+    report.Status = "部分成功"
+  }
+}
+
+// 统计去重后各来源最终保留的规则数量。
+func updateSourceReportCounts(data *dataSet, remoteEntries []entry, removed map[int]bool) {
+  sourceCounts := map[string]int{}
+  for _, item := range remoteEntries {
+    if sourceType := data.SourceTypes[item.Source]; sourceType != "" {
+      sourceCounts[sourceType]++
+    }
+  }
+  sectionSources := map[int]string{}
+  for sourceType, sections := range data.SourceSections {
+    for _, sectionIndex := range sections {
+      sectionSources[sectionIndex] = sourceType
+    }
+  }
+  for index, item := range data.Entries {
+    if removed[index] {
+      continue
+    }
+    if sourceType := sectionSources[item.Section]; sourceType != "" {
+      sourceCounts[sourceType]++
+    }
+  }
+  for index := range data.SourceReports {
+    if data.SourceReports[index].Status != "失败" {
+      data.SourceReports[index].Count = sourceCounts[data.SourceReports[index].Type]
+    }
+  }
+}
+
+// 报告模块回调；未启用报告模块时保持空操作。
+var reportWarning = func(string, string) {}
+var reportSourceWarning = func(string, string, []string) {}
+var reportSourceReports = func(string, []*dataSet) error { return nil }
+var reportConflictReport = func(string, []*dataSet) error { return nil }
+
+// ------ 公共定义 ------
+// 一、公共规则常量与匹配器
+// 支持写入最终规则文件的规则类型集合。
+var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
+// 提取 IP-ASN 规则中的 ASN 编号。
+)
+var carrierGradeNAT = netip.MustParsePrefix("100.64.0.0/10")
 // 将规则类型列表转换为便于查询的集合。
 func ruleTypeSet(values ...string) map[string]bool {
   result := make(map[string]bool, len(values))
@@ -372,9 +510,17 @@ func buildHTTPHelpers() (
     if host == "" {
       return nil, false
     }
+    host = strings.TrimSuffix(host, ".")
     if parsed.Scheme == "https" {
-      ip := net.ParseIP(host)
-      return parsed, !strings.EqualFold(host, "localhost") && (ip == nil || !ip.IsLoopback())
+      if address, err := netip.ParseAddr(host); err == nil {
+        address = address.Unmap()
+        if !address.IsGlobalUnicast() || address.IsPrivate() || address.IsLoopback() ||
+          address.IsLinkLocalUnicast() || address.IsMulticast() ||
+          carrierGradeNAT.Contains(address) {
+          return nil, false
+        }
+      }
+      return parsed, !strings.EqualFold(host, "localhost")
     }
     if parsed.Scheme != "http" {
       return nil, false
@@ -382,8 +528,8 @@ func buildHTTPHelpers() (
     if strings.EqualFold(host, "localhost") {
       return parsed, true
     }
-    ip := net.ParseIP(host)
-    return parsed, ip != nil && ip.IsLoopback()
+    address, err := netip.ParseAddr(host)
+    return parsed, err == nil && address.Unmap().IsLoopback()
   }
   validSourceURL = func(raw string) bool {
     _, valid := parseSourceURL(raw)
