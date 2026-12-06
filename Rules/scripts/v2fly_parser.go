@@ -279,9 +279,6 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
 }
 
 
-// ------ V2Fly 共享规则处理模块 ------
-
-
 // ------ V2Fly 共享规则键工具 ------
 // 生成 V2Fly 规则的去重键。
 func v2flyRuleKey(rule v2flyRule) string {
