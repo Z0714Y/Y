@@ -95,34 +95,35 @@ func NormalizeDomain(value string) (string, bool) {
 
 // ------ 规则列表解析模块 ------
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
-func ParseRuleListAuto(content string) ([]string, error) {
-  // 拆分文本行并统一处理换行边界。
-  splitLines := func(content string) []string {
-    if content == "" {
-      return nil
-    }
-    var lines []string
-    start := 0
-    for index := 0; index < len(content); {
-      r, size := utf8.DecodeRuneInString(content[index:])
-      if r != '\n' && r != '\r' && r != '\v' && r != '\f' &&
-        r != '\u001c' && r != '\u001d' && r != '\u001e' &&
-        r != '\u0085' && r != '\u2028' && r != '\u2029' {
-        index += size
-        continue
-      }
-      lines = append(lines, content[start:index])
-      index += size
-      if r == '\r' && index < len(content) && content[index] == '\n' {
-        index++
-      }
-      start = index
-    }
-    if start < len(content) {
-      lines = append(lines, content[start:])
-    }
-    return lines
+// 按统一规则支持的换行符拆分文本。
+func splitRuleLines(content string) []string {
+  if content == "" {
+    return nil
   }
+  var lines []string
+  start := 0
+  for index := 0; index < len(content); {
+    r, size := utf8.DecodeRuneInString(content[index:])
+    if r != '\n' && r != '\r' && r != '\v' && r != '\f' &&
+      r != '\u001c' && r != '\u001d' && r != '\u001e' &&
+      r != '\u0085' && r != '\u2028' && r != '\u2029' {
+      index += size
+      continue
+    }
+    lines = append(lines, content[start:index])
+    index += size
+    if r == '\r' && index < len(content) && content[index] == '\n' {
+      index++
+    }
+    start = index
+  }
+  if start < len(content) {
+    lines = append(lines, content[start:])
+  }
+  return lines
+}
+
+func ParseRuleListAuto(content string) ([]string, error) {
   // 判断字符是否为 ASCII 数字。
   isASCIIDigit := func(r rune) bool        { return r >= '0' && r <= '9' }
   // 判断字符是否为 ASCII 字母。
@@ -176,8 +177,11 @@ func ParseRuleListAuto(content string) ([]string, error) {
     if zone != "" && !prefix.Addr().Is6() {
       return "", false
     }
-    // IPv6 区域标识仅在主机地址 /128 时保留。
-    if zone != "" && prefix.Bits() == 128 {
+    // IPv6 区域标识仅允许用于主机地址 /128。
+    if zone != "" {
+      if prefix.Bits() != 128 {
+        return "", false
+      }
       return prefix.Addr().String() + "%" + zone + "/128", true
     }
     return prefix.String(), true
@@ -311,15 +315,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return "", false
   }
-  // 检查字符串中是否包含空白字符。
-  containsWhitespace := func(value string) bool {
-    for _, r := range value {
-      if isPythonSpace(r) {
-        return true
-      }
-    }
-    return false
-  }
   // 检查字符串中是否包含控制字符。
   containsControl := func(value string) bool {
     for _, r := range value {
@@ -349,7 +344,14 @@ func ParseRuleListAuto(content string) ([]string, error) {
       return ruleType + "," + pattern, nil
     case "DOMAIN-KEYWORD":
       keyword := pythonTrimSpace(value)
-      if keyword == "" || strings.ContainsAny(keyword, ",\\") || containsWhitespace(keyword) || containsControl(keyword) {
+      hasWhitespace := false
+      for _, r := range keyword {
+        if isPythonSpace(r) {
+          hasWhitespace = true
+          break
+        }
+      }
+      if keyword == "" || strings.ContainsAny(keyword, ",\\") || hasWhitespace || containsControl(keyword) {
         return "", fmt.Errorf("invalid domain keyword at line %d: %s", line, value)
       }
       return ruleType + "," + strings.ToLower(keyword), nil
@@ -471,33 +473,14 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return normalizeRule(mapped, parts[1], lineNumber)
   }
-  // 解析带规则类型的一行规则。
-  parseTypedRule := func(line string, lineNumber int) (string, error) {
-    parts, err := splitRuleFields(line, lineNumber)
-    if err != nil {
-      return "", err
-    }
-    return normalizeRuleFields(parts, lineNumber)
-  }
-  // 解析点号后缀或裸域名简写。
-  parseBareDomainRule := func(line string, lineNumber int) (string, error) {
+  // 解析没有显式规则类型的域名、IP 地址或网段。
+  parseStandaloneRule := func(line string, lineNumber int) (string, error) {
     if strings.HasPrefix(line, ".") {
       domain, ok := NormalizeDomain(line[1:])
       if !ok {
         return "", fmt.Errorf("invalid domain suffix at line %d: %s", lineNumber, line)
       }
       return "DOMAIN-SUFFIX," + domain, nil
-    }
-    domain, ok := NormalizeDomain(line)
-    if !ok {
-      return "", fmt.Errorf("invalid domain at line %d: %s", lineNumber, line)
-    }
-    return "DOMAIN," + domain, nil
-  }
-  // 解析没有显式规则类型的域名、IP 地址或网段。
-  parseStandaloneRule := func(line string, lineNumber int) (string, error) {
-    if strings.HasPrefix(line, ".") {
-      return parseBareDomainRule(line, lineNumber)
     }
     if prefix, err := netip.ParsePrefix(line); err == nil {
       ruleType := "IP-CIDR6"
@@ -513,8 +496,8 @@ func ParseRuleListAuto(content string) ([]string, error) {
       }
       return normalizeRule(ruleType, line, lineNumber)
     }
-    if _, ok := NormalizeDomain(line); ok {
-      return parseBareDomainRule(line, lineNumber)
+    if domain, ok := NormalizeDomain(line); ok {
+      return "DOMAIN," + domain, nil
     }
     return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
   }
@@ -525,7 +508,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
   seen := make(map[string]bool)
   rules := make([]string, 0)
   hasRules := false
-  for lineNumber, raw := range splitLines(content) {
+  for lineNumber, raw := range splitRuleLines(content) {
     line := pythonTrimSpace(raw)
     if line == "" || strings.HasPrefix(line, "#") ||
       strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") {
@@ -535,7 +518,12 @@ func ParseRuleListAuto(content string) ([]string, error) {
     var rule string
     var err error
     if strings.Contains(line, ",") {
-      rule, err = parseTypedRule(line, lineNumber+1)
+      parts, parseErr := splitRuleFields(line, lineNumber+1)
+      if parseErr == nil {
+        rule, err = normalizeRuleFields(parts, lineNumber+1)
+      } else {
+        err = parseErr
+      }
     } else {
       rule, err = parseStandaloneRule(line, lineNumber+1)
     }
@@ -561,14 +549,14 @@ func ParseRuleListAuto(content string) ([]string, error) {
 
 // ------ 自定义来源适配模块 ------
 // 使用通用解析器自动识别规则格式。
-func parseCustomSource(source sourceData, root string, fetchSource func(string) (string, error)) (parsedSource, error) {
+func parseCustomSource(source sourceData, fetchSource func(string) (string, error)) (parsedSource, error) {
   content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
   }
   rules := []string{}
   warnings := []string{}
-  for lineNumber, line := range strings.Split(content, "\n") {
+  for lineNumber, line := range splitRuleLines(content) {
     line = strings.TrimSpace(line)
     if line == "" || strings.HasPrefix(line, "#") ||
       strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") {
