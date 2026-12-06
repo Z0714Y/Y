@@ -43,25 +43,20 @@ var (
   reASPrefix = regexp.MustCompile("^AS\\s*[0-9]+$")
   reGeoIP    = regexp.MustCompile("^[A-Z]{2}$")
 )
-
 // Quantumult X 专用规则类型别名。
 var quantumultXRuleTypes = ruleTypeSet(
   "HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD", "IP6-CIDR",
 )
-
 // 可作为域名规则处理的规则类型集合。
 var domainRuleTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD")
-
 // 判断字符是否属于 Python 兼容的空白字符。
 func isPythonSpace(r rune) bool {
   return unicode.IsSpace(r) || r >= '\u001c' && r <= '\u001f'
 }
-
 // 按 Python 的空白字符规则去除字符串两端空白。
 func pythonTrimSpace(value string) string {
   return strings.TrimFunc(value, isPythonSpace)
 }
-
 // 校验域名并转换为标准 ASCII/IDNA 表示。
 // ------ 域名标准化模块 ------
 func NormalizeDomain(value string) (string, bool) {
@@ -94,7 +89,6 @@ func NormalizeDomain(value string) (string, bool) {
   }
   return strings.ToLower(encoded), true
 }
-
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
 // ------ 规则列表解析模块 ------
 func ParseRuleListAuto(content string) ([]string, error) {
@@ -125,19 +119,14 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return lines
   }
-
   // 判断字符是否为 ASCII 数字。
   isASCIIDigit := func(r rune) bool        { return r >= '0' && r <= '9' }
-
   // 判断字符是否为 ASCII 字母。
   isASCIIAlpha := func(r rune) bool        { return r >= 'A' && r <= 'Z' || r >= 'a' && r <= 'z' }
-
   // 判断字符是否为 ASCII 大写字母。
   isASCIIUpper := func(r rune) bool        { return r >= 'A' && r <= 'Z' }
-
   // 判断字符是否为 ASCII 字母或数字。
   isASCIIAlphaNumeric := func(r rune) bool { return isASCIIAlpha(r) || isASCIIDigit(r) }
-
   // 校验并标准化 IPv4 或 IPv6 地址及网段。
   normalizeIP := func(value string, version int) (string, bool) {
     value = pythonTrimSpace(value)
@@ -189,7 +178,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return prefix.String(), true
   }
-
   // 校验并标准化域名通配表达式。
   normalizeDomainWildcard := func(value string) (string, bool) {
     source := pythonTrimSpace(value)
@@ -291,7 +279,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return strings.ToLower(pattern), true
   }
-
   // 校验并标准化 ASN 编号或允许的 ASN 表达形式。
   normalizeASN := func(value string) (string, bool) {
     original := pythonTrimSpace(value)
@@ -321,7 +308,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return "", false
   }
-
   // 检查字符串中是否包含空白字符。
   containsWhitespace := func(value string) bool {
     for _, r := range value {
@@ -331,7 +317,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return false
   }
-
   // 检查字符串中是否包含控制字符。
   containsControl := func(value string) bool {
     for _, r := range value {
@@ -341,7 +326,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return false
   }
-
   // 按规则类型校验字段，并生成统一格式的规则。
   normalizeRule := func(ruleType, value string, line int) (string, error) {
     if value == "" {
@@ -401,7 +385,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
       return "", fmt.Errorf("unsupported rule type at line %d: %s", line, ruleType)
     }
   }
-
   // 按统一规则语法拆分字段。
   splitRuleFields := func(line string, lineNumber int) ([]string, error) {
     var fields []string
@@ -447,7 +430,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     fields = append(fields, pythonTrimSpace(field.String()))
     return fields, nil
   }
-
   // 将规则字段转换为统一类型并校验规则内容。
   normalizeRuleFields := func(parts []string, lineNumber int) (string, error) {
     if len(parts) < 2 {
@@ -489,7 +471,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
   
     return normalizeRule(mapped, parts[1], lineNumber)
   }
-
   // 解析带规则类型的一行规则。
   parseTypedRule := func(line string, lineNumber int) (string, error) {
     parts, err := splitRuleFields(line, lineNumber)
@@ -498,7 +479,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return normalizeRuleFields(parts, lineNumber)
   }
-
   // 解析点号后缀或裸域名简写。
   parseBareDomainRule := func(line string, lineNumber int) (string, error) {
     if strings.HasPrefix(line, ".") {
@@ -514,7 +494,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return "DOMAIN," + domain, nil
   }
-
   // 解析没有显式规则类型的域名、IP 地址或网段。
   parseStandaloneRule := func(line string, lineNumber int) (string, error) {
     if strings.HasPrefix(line, ".") {
@@ -582,7 +561,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
   }
   return rules, nil
 }
-
 // 使用通用解析器自动识别规则格式。
 // ------ 自定义来源适配模块 ------
 func parseCustomSource(source sourceData, root string, fetchSource func(string) (string, error)) (parsedSource, error) {
