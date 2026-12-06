@@ -15,17 +15,6 @@ import (
 )
 
 
-// ------ 报告数据结构 ------
-type sourceReport struct {
-  Type string
-  Kind string
-  Count int
-  Status string
-  Error string
-  Summary string
-  Warnings []string
-  Skipped int
-}
 // 写入所有远程和本地来源的规则数量及执行状态报告。
 
 
