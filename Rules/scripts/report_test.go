@@ -293,3 +293,16 @@ func TestWriteReportSummarizesRemoteEventsAndKeepsCustomDetails(t *testing.T) {
     }
   }
 }
+
+
+func TestWriteReportReturnsStepSummaryWriteError(t *testing.T) {
+  root := t.TempDir()
+  t.Setenv("GITHUB_STEP_SUMMARY", root)
+  data := &dataSet{
+    Output: outputConfig{Name: "proxy"},
+    WhiteConflicts: []pair{{Rule: "192.0.2.1", Cover: "192.0.2.0/24"}},
+  }
+  if err := writeReport(root, []*dataSet{data}); err == nil {
+    t.Fatal("writeReport ignored a GitHub step summary write error")
+  }
+}

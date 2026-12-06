@@ -20,10 +20,12 @@ package main
 
 import (
   "bytes"
+  "context"
   "encoding/json"
   "errors"
   "fmt"
   "io"
+  "net"
   "net/http"
   "net/netip"
   "net/url"
@@ -143,6 +145,16 @@ var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAI
 var asnPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)$`)
 // 运营商级 NAT 地址段，禁止作为 HTTPS 目标。
 var carrierGradeNAT = netip.MustParsePrefix("100.64.0.0/10")
+
+// 判断远程目标地址是否为可公开访问的单播地址。
+func safeRemoteIP(address netip.Addr) bool {
+  address = address.Unmap()
+  return address.IsValid() && address.IsGlobalUnicast() && !address.IsPrivate() &&
+    !address.IsLoopback() && !address.IsLinkLocalUnicast() &&
+    !address.IsLinkLocalMulticast() && !address.IsMulticast() &&
+    !carrierGradeNAT.Contains(address)
+}
+
 // 将规则类型列表转换为便于查询的集合。
 func ruleTypeSet(values ...string) map[string]bool {
   result := make(map[string]bool, len(values))
@@ -396,11 +408,53 @@ func buildHTTPHelpers() (
     _, valid := parseSourceURL(raw)
     return valid
   }
+  transport := http.DefaultTransport.(*http.Transport).Clone()
+  transport.Proxy = nil
+  transport.DialContext = func(ctx context.Context, network, address string) (net.Conn, error) {
+    host, port, err := net.SplitHostPort(address)
+    if err != nil {
+      return nil, err
+    }
+    host = strings.TrimSuffix(host, ".")
+    addresses, err := net.DefaultResolver.LookupNetIP(ctx, "ip", host)
+    if err != nil {
+      return nil, err
+    }
+    if len(addresses) == 0 {
+      return nil, fmt.Errorf("source host has no IP addresses: %s", host)
+    }
+    localHost := strings.EqualFold(host, "localhost")
+    if ip, err := netip.ParseAddr(host); err == nil && ip.Unmap().IsLoopback() {
+      localHost = true
+    }
+    for _, ip := range addresses {
+      ip = ip.Unmap()
+      if localHost && ip.IsLoopback() {
+        continue
+      }
+      if !safeRemoteIP(ip) {
+        return nil, fmt.Errorf("refusing non-public source address: %s", ip)
+      }
+    }
+    dialer := net.Dialer{Timeout: 10 * time.Second}
+    var lastErr error
+    for _, ip := range addresses {
+      conn, err := dialer.DialContext(ctx, network, net.JoinHostPort(ip.Unmap().String(), port))
+      if err == nil {
+        return conn, nil
+      }
+      lastErr = err
+    }
+    return nil, lastErr
+  }
   client := http.Client{
     Timeout: 30 * time.Second,
+    Transport: transport,
     CheckRedirect: func(req *http.Request, via []*http.Request) error {
-      if _, valid := parseSourceURL(req.URL.String()); !valid ||
-        via[0].URL.Scheme == "https" && req.URL.Scheme != "https" {
+      if len(via) == 0 || func() bool {
+        _, valid := parseSourceURL(req.URL.String())
+        return !valid || via[0].URL.Scheme == "https" && req.URL.Scheme != "https"
+      }() {
         return fmt.Errorf("refusing unsafe source redirect")
       }
       if len(via) > 5 {

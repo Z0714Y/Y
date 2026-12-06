@@ -297,12 +297,16 @@ func writeReport(root string, ds []*dataSet) error {
       }
     }
     if len(rows) > 0 {
-      f, e := os.OpenFile(summary, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
-      if e == nil {
-        fmt.Fprintln(f, "## 白名单未生效（需人工复核）")
-        fmt.Fprintln(f, strings.Join(rows, "\n"))
-        fmt.Fprintln(f)
+      f, err := os.OpenFile(summary, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
+      if err != nil {
+        return fmt.Errorf("open GitHub step summary: %w", err)
+      }
+      if _, err = fmt.Fprintf(f, "## 白名单未生效（需人工复核）\n%s\n\n", strings.Join(rows, "\n")); err != nil {
         f.Close()
+        return fmt.Errorf("write GitHub step summary: %w", err)
+      }
+      if err = f.Close(); err != nil {
+        return fmt.Errorf("close GitHub step summary: %w", err)
       }
     }
   }
