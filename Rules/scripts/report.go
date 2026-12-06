@@ -266,7 +266,17 @@ func writeSourceReports(root string, ds []*dataSet) error {
   return nil
 }
 
-// 汇总各输出文件的冲突和无效规则，生成 Markdown 报告。
+// 将内容安全地包装为 Markdown 行内代码。
+func markdownCode(value string) string {
+  value = strings.Join(strings.Fields(value), " ")
+  delimiter := "`"
+  for strings.Contains(value, delimiter) {
+    delimiter += "`"
+  }
+  return delimiter + value + delimiter
+}
+
+// 汇总各输出文件的冲突和白名单处理结果，生成 Markdown 报告。
 func writeReport(root string, ds []*dataSet) error {
   type item struct {
     name string
@@ -315,29 +325,21 @@ func writeReport(root string, ds []*dataSet) error {
         if e.Type != k {
           continue
         }
-        code := func(s string) string {
-          return "\x60" + strings.ReplaceAll(strings.Join(strings.Fields(s), " "), "\x60", "\\\x60") + "\x60"
-        }
         other := strings.Join(strings.Fields(e.Other), " ")
         action := strings.Join(strings.Fields(e.Action), " ")
         if k == "DUPLICATE" || k == "COVERED" {
           action = "该自定义规则已从输出中移除，请检查对应的自定义输入来源"
         }
-        detail := code(e.Rule)
-        if k == "INVALID" {
-          detail += fmt.Sprintf("（%s；%s；%s）", e.Source, other, action)
-        } else {
-          detail += " → " + code(other)
-          if e.Source != "" {
-            source := e.Source
-            if e.OtherSource != "" && e.OtherSource != e.Source {
-              source += " ↔ " + e.OtherSource
-            }
-            detail += "（" + source + "）"
+        detail := markdownCode(e.Rule) + " → " + markdownCode(other)
+        if e.Source != "" {
+          source := e.Source
+          if e.OtherSource != "" && e.OtherSource != e.Source {
+            source += " ↔ " + e.OtherSource
           }
-          if action != "" {
-            detail += "；" + action
-          }
+          detail += "（" + source + "）"
+        }
+        if action != "" {
+          detail += "；" + action
         }
         lines = append(lines, "- "+detail)
       }
