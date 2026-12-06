@@ -27,8 +27,8 @@ import (
   "golang.org/x/text/language"
 )
 
-// 规则标准化使用的大小写转换器、IDNA 配置和字段校验表达式。
 // ------ 自定义规则解析器 ------
+// 规则标准化使用的大小写转换器、IDNA 配置和字段校验表达式。
 var (
   ruleCaseFold = cases.Fold()
   ruleUpper    = cases.Upper(language.Und)
