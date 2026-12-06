@@ -656,6 +656,8 @@ func validV2FlyURI(raw string) bool {
 
 
 // ------ V2Fly 来源同步模块 ------
+// ------ 独立原始数据输出模块 ------
+// 本模块独立同步 Rules/data/v2fly/source、parsed 和 manifest，不参与主规则处理。
 func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   categorySummary := ""
   categoryWarnings := []string{}
@@ -818,10 +820,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
   defer cancel()
   baseDir := filepath.Join(root, "Rules", "data", "v2fly")
-  if err := os.MkdirAll(baseDir, 0755); err != nil {
-    return nil, "", nil, err
-  }
-  workDir, err := os.MkdirTemp(baseDir, ".v2fly-sync-")
+  workDir, err := os.MkdirTemp("", "v2fly-sync-")
   if err != nil {
     return nil, "", nil, err
   }
