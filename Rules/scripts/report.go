@@ -22,6 +22,7 @@ type sourceReport struct {
   Count int
   Status string
   Error string
+  Summary string
   Warnings []string
   Skipped int
 }
@@ -102,6 +103,9 @@ func writeSourceReports(root string, ds []*dataSet) error {
       }
     }
     lines = append(lines, "", sourceTitle, "来源类型："+kind, "状态："+report.Status)
+    if report.Summary != "" {
+      lines = append(lines, "全量分类处理："+strings.Join(strings.Fields(report.Summary), " "))
+    }
     if report.Status != "失败" {
       lines = append(lines, fmt.Sprintf("最终保留规则：%d 条", report.Count))
     } else {
