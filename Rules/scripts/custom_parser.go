@@ -428,7 +428,7 @@ func splitRuleFields(line string, lineNumber int) ([]string, error) {
 
 // 将规则字段转换为统一类型并校验规则内容。
 func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
-  if len(parts) < 2 || parts[1] == "" {
+  if len(parts) < 2 {
     return "", fmt.Errorf("missing rule value at line %d", lineNumber)
   }
   sourceType := ruleUpper.String(parts[0])
@@ -452,6 +452,12 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
   if !commonRuleTypes[mapped] {
     return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
   }
+  if mapped == "USER-AGENT" {
+    return normalizeRule(mapped, strings.Join(parts[1:], ","), lineNumber)
+  }
+  if parts[1] == "" {
+    return "", fmt.Errorf("missing rule value at line %d", lineNumber)
+  }
 
   if mapped != "USER-AGENT" {
     for _, field := range parts[2:] {
@@ -465,11 +471,7 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
     }
   }
 
-  value := parts[1]
-  if mapped == "USER-AGENT" && len(parts) > 2 {
-    value = strings.Join(parts[1:], ",")
-  }
-  return normalizeRule(mapped, value, lineNumber)
+  return normalizeRule(mapped, parts[1], lineNumber)
 }
 
 // 解析带规则类型的一行规则。
