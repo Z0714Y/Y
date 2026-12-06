@@ -191,7 +191,8 @@ func buildHTTPHelpers() (
     }
     host := strings.Trim(parsed.Hostname(), "[]")
     if parsed.Scheme == "https" {
-      return !strings.EqualFold(host, "localhost")
+      ip := net.ParseIP(host)
+      return !strings.EqualFold(host, "localhost") && (ip == nil || !ip.IsLoopback())
     }
     if parsed.Scheme != "http" {
       return false
@@ -241,14 +242,14 @@ func buildHTTPHelpers() (
         }
       } else {
         const defaultMaxSize int64 = 64 << 20
-        const absoluteMaxSize int64 = 256 << 20
+        const absoluteMaxSize int64 = 128 << 20
         maxSize := resp.ContentLength
         if maxSize <= 0 {
           maxSize = defaultMaxSize
         }
         if maxSize > absoluteMaxSize {
           resp.Body.Close()
-          return "", fmt.Errorf("remote source exceeds 256 MiB limit: %s", raw)
+          return "", fmt.Errorf("remote source exceeds 128 MiB limit: %s", raw)
         }
         body, readErr := io.ReadAll(io.LimitReader(resp.Body, maxSize+1))
         closeErr := resp.Body.Close()
