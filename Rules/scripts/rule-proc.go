@@ -37,7 +37,6 @@ import (
   "unicode"
   "unicode/utf8"
 )
-
 // ------ 公共定义 ------
 // 一、公共规则常量与匹配器
 // 支持写入最终规则文件的规则类型集合。
@@ -179,7 +178,6 @@ func safePath(root, p string) (string, error) {
   }
   return out, nil
 }
-
 // ------ HTTP 传输模块 ------
 // 网络访问安全
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
@@ -338,7 +336,6 @@ func buildHTTPHelpers() httpHelpers {
     fetchSource: fetchSource,
   }
 }
-
 // ------ 规则解析模块 ------
 // 汇总供各功能模块共同使用的规则解析能力。
 type ruleHelpers struct {
@@ -410,7 +407,6 @@ func buildRuleHelpers() ruleHelpers {
     ancestors: ancestors,
   }
 }
-
 // 文件写入
 // 在目标目录内写入临时文件并原子替换，避免中断时留下半截文件。
 func writeAtomicFile(path string, content []byte) error {
@@ -442,13 +438,11 @@ func writeAtomicFile(path string, content []byte) error {
   }
   return os.Rename(tempPath, path)
 }
-
 // ------ 配置加载模块 ------
 // loadConfig 读取配置并校验输入、输出来源。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
   http := buildHTTPHelpers()
   sourceTypePattern := regexp.MustCompile("^[a-z][a-z0-9_]*$")
-
   // 按指定上限读取文件，避免不受控的内存分配。
   readLimitedFile := func(path string, limit int64) ([]byte, error) {
     file, err := os.Open(path)
@@ -468,7 +462,6 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     }
     return content, nil
   }
-
   // 读取文本文件，统一换行符并移除 UTF-8 BOM。
   linesFromFile := func(path string) ([]string, error) {
     b, err := readLimitedFile(path, 64<<20)
@@ -619,7 +612,6 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 
   return cfg, loaded, outputs, nil
 }
-
 // ------ 数据构建模块 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
@@ -639,7 +631,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     SourceSections: map[string][]int{},
     SourceTypes: map[string]string{},
   }
-
   // 模块一：处理来源类型和本地规则分组
   sourceKind := func(source inputConfig) string {
     if source.Args.Path != "" {
@@ -686,10 +677,8 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     return "(未分组)"
   }
-
   // 专用解析器的统一调用签名。
   type sourceParser func(sourceData, string) (parsedSource, error)
-
   // 模块二：注册并调度来源解析器
   parserRegistry := map[string]sourceParser{
     "custom_parser.go": func(source sourceData, root string) (parsedSource, error) {
@@ -710,7 +699,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     return parser(source, root)
   }
-
   // 模块三：校验解析器输出
   validateRules := func(source sourceData, rules []string) ([]string, map[string]int, error) {
     filtered := make([]string, 0, len(rules))
@@ -728,7 +716,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     return filtered, skipped, nil
   }
-
   // 汇总被跳过的规则类型及数量。
   formatSkippedRuleCounts := func(skipped map[string]int) (int, string) {
     kinds := make([]string, 0, len(skipped))
@@ -744,7 +731,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     return total, strings.Join(details, ", ")
   }
-
   // 模块四：执行白名单过滤并记录冲突
   filterRules := func(rules, whitelistDomains, whitelistIPs []string) ([]string, []pair, []pair) {
     // 步骤一：标准化白名单
@@ -788,7 +774,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       }
       return networks[i].Bits() < networks[j].Bits()
     })
-
     // 步骤二：过滤白名单覆盖的规则
     kept := []string{}
     removed := []pair{}
@@ -828,7 +813,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       }
       kept = append(kept, rule)
     }
-
     // 步骤三：记录域名白名单与保留规则的冲突
     conflicts := []pair{}
     suffixRules := map[string]string{}
@@ -853,7 +837,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         }
       }
     }
-
     // 步骤四：记录 IP 白名单与保留网段的冲突
     for _, whitelist := range networks {
       for _, rule := range kept {
@@ -1027,7 +1010,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   }
   return data, nil
 }
-
 // ------ 规则排序模块 ------
 // sortRules 按规则类型和规则内容进行自然数值稳定排序。
 func sortRules(rules []string) {
@@ -1035,7 +1017,6 @@ func sortRules(rules []string) {
   typeOrder := map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5, "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8}
   digitPrefix := regexp.MustCompile("^[0-9]+")
   domainSortTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
-
   // 模块一：自然数值比较
   naturalLess := func(a, b string) bool {
     a = strings.ToLower(a)
@@ -1239,7 +1220,6 @@ func sortRules(rules []string) {
     return rules[i] < rules[j]
   })
 }
-
 // ------ 规则去重模块 ------
 // deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
@@ -1295,12 +1275,10 @@ func deduplicate(d *dataSet) {
     }
     return ""
   }
-
   // 记录一条规则被移除的原因及其覆盖来源。
   logRemoved := func(rule, source, reason, cover, coverSource string) {
     fmt.Printf("[%s] custom %s: %s -> %s: %s; custom rule removed.\n", reason, source, rule, coverSource, cover)
   }
-
   // 移除上游规则中的重复项和被覆盖项，并记录处理事件。
   reduceUpstream := func(rules []string, events *[]event) []string {
     sortRules(rules)
@@ -1362,7 +1340,6 @@ func deduplicate(d *dataSet) {
     }
     return out
   }
-
   // remoteSourceForRule 返回远程规则所属的数据源名称。
   remoteSourceForRule := func(entries []entry, rule string) string {
     for _, item := range entries {
@@ -1372,7 +1349,6 @@ func deduplicate(d *dataSet) {
     }
     return "远程"
   }
-
   // 模块一：按配置顺序处理远程来源
   type sourceRules struct {
     name  string
@@ -1443,7 +1419,6 @@ func deduplicate(d *dataSet) {
       remoteEntries = append(remoteEntries, entry{Rule: rule, Source: group.name})
     }
   }
-
   // 模块二：整理远程规则并保留系统规则
   d.Upstream = make([]string, 0, len(remoteEntries)+1)
   for _, item := range remoteEntries {
@@ -1454,7 +1429,6 @@ func deduplicate(d *dataSet) {
       d.Upstream = append(d.Upstream, item.Rule)
     }
   }
-
   // 模块三：远程规则优先过滤本地规则
   upKeys := make(map[string]entry, len(remoteEntries))
   suffixes := make(map[string]string)
@@ -1498,7 +1472,6 @@ func deduplicate(d *dataSet) {
       }
     }
   }
-
   // 模块四：处理本地规则之间的域名和 IP 覆盖
   suffixEntries := make(map[string]entry)
   netEntries := make(map[string]entry)
@@ -1560,7 +1533,6 @@ func deduplicate(d *dataSet) {
       }
     }
   }
-
   // 模块五：处理本地规则之间的完全重复
   seen := map[string]entry{}
   for i, item := range d.Entries {
@@ -1577,7 +1549,6 @@ func deduplicate(d *dataSet) {
     }
   }
   d.Removed = rm
-
   // 模块六：统计各来源最终保留的规则数量
   sourceCounts := map[string]int{}
   for _, item := range remoteEntries {
@@ -1605,7 +1576,6 @@ func deduplicate(d *dataSet) {
     }
   }
 }
-
 // ------ 输出整理模块 ------
 // prepareBody 整理规则内容并生成待输出数据。
 func prepareBody(d *dataSet) error {
@@ -1614,7 +1584,6 @@ func prepareBody(d *dataSet) error {
   for _, section := range d.Sections {
     body = append(body, section.Comments...)
   }
-
   // 模块二：合并本地和远程规则
   rules := make([]string, 0, len(d.Entries)+len(d.Upstream))
   for index, item := range d.Entries {
@@ -1623,7 +1592,6 @@ func prepareBody(d *dataSet) error {
     }
   }
   rules = append(rules, d.Upstream...)
-
   // 模块三：统一排序并整理系统规则间距
   sortRules(rules)
   for _, rule := range rules {
@@ -1635,7 +1603,6 @@ func prepareBody(d *dataSet) error {
   d.Body = body
   return nil
 }
-
 // ------ 文件输出模块 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
@@ -1655,7 +1622,6 @@ func writeOutput(d *dataSet) error {
     TypeCounts map[string]int
     SourceSummary string
   }
-
     // 统计规则文件的新增、删除、分组和类型数量。
   calculateOutputStatistics := func(d *dataSet) outputStatistics {
     stats := outputStatistics{
@@ -1718,7 +1684,6 @@ func writeOutput(d *dataSet) error {
     }
     return stats
   }
-
   // 为系统规则 GEOIP,CN 添加必要的前置空行。
   formatOutputBody := func(body []string) []string {
     formatted := make([]string, 0, len(body))
@@ -1730,7 +1695,6 @@ func writeOutput(d *dataSet) error {
     }
     return formatted
   }
-
   // 生成规则文件头部的分类、增删和总量统计。
   buildOutputHeader := func(name string, stats outputStatistics) []string {
     typeCounts := stats.TypeCounts
@@ -1767,7 +1731,6 @@ func writeOutput(d *dataSet) error {
     header = append(header, fmt.Sprintf("# TOTAL: %d", len(stats.NewRules)), "")
     return header
   }
-
   // 比较规则文件内容时忽略更新时间，避免无变化时重复写入。
   normalizeOutputTimestamp := func(content string) string {
     lines := strings.Split(content, "\n")
@@ -1798,7 +1761,6 @@ func writeOutput(d *dataSet) error {
   fmt.Printf("Output: %s\nAdded rules: %d\nRemoved rules: %d\nTotal unique rules: %d\n", d.Path, stats.Added, stats.Removed, len(stats.NewRules))
   return nil
 }
-
 // ------ 主流程模块 ------
 // main 调度配置加载、规则处理、报告生成和文件输出。
 func main() {
@@ -1820,7 +1782,6 @@ func main() {
     }
     return "", fmt.Errorf("cannot find repository root")
   }
-
     // 选择来源全部成功的输出；不完整输出保留已有文件。
   selectCompleteDataSets := func(dataSets []*dataSet) ([]*dataSet, bool) {
     successful := []*dataSet{}
@@ -1840,7 +1801,6 @@ func main() {
     }
     return successful, incomplete
   }
-
   // 输出错误信息并以失败状态终止程序。
   fatal := func(e error) { fmt.Fprintln(os.Stderr, e); os.Exit(1) }
 
