@@ -39,10 +39,15 @@ import (
 )
 
 // ------ 公共定义 ------
+
 // 一、公共规则常量与匹配器
+
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
-var asnPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)$`)
+
+// 提取 IP-ASN 规则中的 ASN 编号。
+var asnPattern = regexp.MustCompile(`(?i)^AS\\s*([0-9]+)$`)
+
 // 将规则类型列表转换为便于查询的集合。
 func ruleTypeSet(values ...string) map[string]bool {
   result := make(map[string]bool, len(values))
@@ -53,79 +58,80 @@ func ruleTypeSet(values ...string) map[string]bool {
 }
 
 // 二、公共数据结构
-// 配置与来源数据结构
+
+// 配置结构
+
 // 保存数据源的远程地址或本地文件路径。
 type configArgs struct {
-  // 远程数据源地址。
-  URI string
-  // 本地输入文件路径。
+  URI  string
   Path string
 }
+
 // 定义一个输入源及其解析器、输出目标和读取参数。
 type inputConfig struct {
-  // 数据源唯一名称。
-  Name string
-  // 对应的 Go 解析器文件名。
-  Parser string
-  // 所属输出项名称。
-  Output string
-  // 是否启用该数据源。
+  Name    string
+  Parser  string
+  Output  string
   Enabled bool
-  // 数据源地址或本地路径参数。
-  Args configArgs
+  Args    configArgs
 }
+
 // 定义一个输出项及其生成路径和启用状态。
 type outputConfig struct {
-  // 输出项唯一名称。
-  Name string
-  // 生成文件路径。
-  Path string
-  // 是否生成该输出文件。
+  Name    string
+  Path    string
   Enabled bool
 }
+
 // 承载 config.json 中的输入源和输出配置。
 type configFile struct {
   Input  []inputConfig
   Output []outputConfig
 }
+
+// 来源数据结构
+
 // 保存输入源配置、远程原始文本和本地文件行数据。
 type sourceData struct {
-  // 当前输入源的配置项。
   Config inputConfig
-  // 输入源在配置文件中的顺序。
-  Order int
-  // 从本地输入文件读取的文本行。
-  Lines []string
-  // 读取输入源时发生的错误。
-  Error string
-}
-// 保存解析后的规则，以及供后续过滤使用的白名单。
-type parsedSource struct {
-  // 转换后的 Loon 规则。
-  Rules []string
-  // 从来源中提取、用于过滤规则的白名单域名。
-  WhitelistDomains []string
-  // 从来源中提取、用于过滤规则的白名单 IP 或网段。
-  WhitelistIPs []string
+  Order  int
+  Lines  []string
+  Error  string
 }
 
-// 规则处理与输出数据结构
-// 保存规则文件中的一个分组，包括标题、注释、规则和来源。
+// 保存解析后的规则，以及供后续过滤使用的白名单。
+type parsedSource struct {
+  Rules            []string
+  WhitelistDomains []string
+  WhitelistIPs     []string
+}
+
+// 规则处理数据结构
+
+// 保存规则文件中的一个分组，包括标题、注释和规则。
 type section struct {
   Header    string
   HasHeader bool
   Rules     []string
   Comments  []string
- }
+}
+
 // 记录单条规则及其来源、所在分组和位置。
 type entry struct {
   Rule, Source   string
   Section, Index int
 }
+
 // 记录规则重复、覆盖和白名单过滤事件。
-type event struct{ Type, Rule, Other, Source, OtherSource, Action string }
+type event struct {
+  Type, Rule, Other, Source, OtherSource, Action string
+}
+
 // 记录一条规则及与之重复或覆盖的关联规则。
-type pair struct{ Rule, Cover string }
+type pair struct {
+  Rule, Cover string
+}
+
 // 保存单个输出文件从读取到生成所需的完整处理状态。
 type dataSet struct {
   Output         outputConfig
@@ -145,7 +151,9 @@ type dataSet struct {
   SourceSections map[string][]int
   SourceTypes    map[string]string
 }
+
 // IP 处理数据结构
+
 // 保存标准化后的 IP 网段。
 type ipInfo struct {
   Prefix netip.Prefix
