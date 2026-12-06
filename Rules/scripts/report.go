@@ -30,6 +30,7 @@ type v2flyCategoryReport struct {
   FailedCount int
   Total int
   Issues []v2flyCategoryIssue
+  Warnings []string
 }
 
 // 格式化 V2Fly 分类处理摘要。
@@ -42,7 +43,7 @@ func formatV2FlyCategorySummary(report v2flyCategoryReport) string {
 
 // 格式化 V2Fly 分类处理异常。
 func formatV2FlyCategoryWarnings(report v2flyCategoryReport) []string {
-  warnings := make([]string, 0, len(report.Issues))
+  warnings := append([]string{}, report.Warnings...)
   for _, issue := range report.Issues {
     prefix := "失败："
     if issue.Cleanup {
