@@ -18,6 +18,8 @@ import (
   "fmt"
   "net/url"
   "strings"
+  "os"
+  "path/filepath"
 )
 
 
@@ -158,6 +160,90 @@ func ParseGFWListRules(content string) RuleResult {
   }
   return result
 }
+
+// ------ 独立原始数据输出模块 ------
+// 仅将 gfwlist 原始响应和解析结果写入 Rules/data/gfwlist，不参与主规则处理。
+func writeGFWListData(root string, rawFiles map[string][]byte, parsedName string, parsed []byte) error {
+  parent := filepath.Join(root, "Rules", "data")
+  if err := os.MkdirAll(parent, 0755); err != nil {
+    return err
+  }
+  target := filepath.Join(parent, "gfwlist")
+  if info, err := os.Lstat(target); err == nil {
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("gfwlist snapshot target is not a regular directory")
+    }
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  staging, err := os.MkdirTemp(parent, ".gfwlist.tmp-*")
+  if err != nil {
+    return err
+  }
+  defer os.RemoveAll(staging)
+  sourceDir := filepath.Join(staging, "source")
+  parsedDir := filepath.Join(staging, "parsed")
+  if err := os.MkdirAll(sourceDir, 0755); err != nil {
+    return err
+  }
+  if err := os.MkdirAll(parsedDir, 0755); err != nil {
+    return err
+  }
+  for filename, content := range rawFiles {
+    if filename == "" || filepath.Base(filename) != filename || strings.ContainsAny(filename, "/\\") {
+      return fmt.Errorf("invalid gfwlist snapshot filename: %q", filename)
+    }
+    if err := os.WriteFile(filepath.Join(sourceDir, filename), content, 0644); err != nil {
+      return err
+    }
+  }
+  if err := os.WriteFile(filepath.Join(parsedDir, parsedName), parsed, 0644); err != nil {
+    return err
+  }
+  backup := target + ".backup"
+  if info, err := os.Lstat(backup); err == nil {
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("gfwlist snapshot backup is not a regular directory")
+    }
+    if _, targetErr := os.Lstat(target); os.IsNotExist(targetErr) {
+      if err := os.Rename(backup, target); err != nil {
+        return err
+      }
+    } else if targetErr == nil {
+      if err := os.RemoveAll(backup); err != nil {
+        return err
+      }
+    } else {
+      return targetErr
+    }
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  hadOld := false
+  if _, err := os.Lstat(target); err == nil {
+    if err := os.Rename(target, backup); err != nil {
+      return err
+    }
+    hadOld = true
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  if err := os.Rename(staging, target); err != nil {
+    if hadOld {
+      if restoreErr := os.Rename(backup, target); restoreErr != nil {
+        return fmt.Errorf("replace gfwlist snapshot: %v; restore previous snapshot: %w", err, restoreErr)
+      }
+    }
+    return err
+  }
+  if hadOld {
+    if err := os.RemoveAll(backup); err != nil {
+      return fmt.Errorf("gfwlist snapshot updated but backup cleanup failed: %w", err)
+    }
+  }
+  return nil
+}
+
 // 将 GFWList 解析结果转换为主流程使用的统一来源数据。
 
 
@@ -172,7 +258,7 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
   sortRules(result.Rules)
   // ------ 独立原始数据输出模块 ------
   // 仅将上游原始响应和解析结果写入 Rules/data/gfwlist，不参与主规则处理。
-  if err := writeSourceData(root, "gfwlist", map[string][]byte{"gfwlist.txt": raw}, "gfwlist.txt", []byte(strings.Join(result.Rules, "\n")+"\n")); err != nil {
+  if err := writeGFWListData(root, map[string][]byte{"gfwlist.txt": raw}, "gfwlist.txt", []byte(strings.Join(result.Rules, "\n")+"\n")); err != nil {
     reportLog(fmt.Sprintf("GFWList 原始数据独立输出失败：%v；规则处理继续。", err))
   }
   return parsedSource{
