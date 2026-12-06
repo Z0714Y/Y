@@ -61,11 +61,11 @@ func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
   if err := writeSourceReports(root, []*dataSet{data}); err != nil {
     t.Fatal(err)
   }
-  content, err := os.ReadFile(filepath.Join(root, "Rules", "reports", "custom_proxy.md"))
+  content, err := os.ReadFile(filepath.Join(root, "Rules", "reports", "report.md"))
   if err != nil {
     t.Fatal(err)
   }
-  for _, want := range []string{"状态：部分成功", "最终保留规则：2 条", "异常项：1 条已跳过", "invalid..example.com"} {
+  for _, want := range []string{"## 数据源处理情况", "### 来源：CUSTOM_PROXY", "状态：部分成功", "最终保留规则：2 条", "异常项：1 条已跳过", "invalid..example.com"} {
     if !strings.Contains(string(content), want) {
       t.Errorf("report does not contain %q: %s", want, content)
     }
