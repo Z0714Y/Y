@@ -129,7 +129,7 @@ func TestBuildDataSkipsInvalidCustomRemoteRulesAndKeepsValidRules(t *testing.T) 
     t.Fatalf("got %d valid rules, want 2", len(data.OrderedEntries))
   }
   if len(data.SourceReports) != 1 || data.SourceReports[0].Status != "部分成功" ||
-    len(data.SourceReports[0].Warnings) != 1 {
+    data.SourceReports[0].Skipped != 1 || len(data.SourceReports[0].Warnings) != 1 {
     t.Fatalf("unexpected remote source report: %#v", data.SourceReports)
   }
 }

@@ -46,7 +46,7 @@ func writeSourceWarnings(title, sourceType string, warnings []string) {
   }
 }
 
-var sourceCountPattern = regexp.MustCompile(`(?m)^最终保留规则：\s*([0-9]+)\s*条`)
+var sourceCountPattern = regexp.MustCompile(`(?m)^最终保留规则：\s*([0-9]+)\s*条$`)
 
 func reportFilePath(root string) (string, error) {
   return safePath(root, filepath.Join("Rules", "reports", "report.md"))
@@ -184,7 +184,8 @@ func writeSourceReports(root string, ds []*dataSet) error {
 
 
 // ------ 规则冲突报告 ------
-func writeReport(root string, ds []*dataSet) error {  type item struct {
+func writeReport(root string, ds []*dataSet) error {
+  type item struct {
     name string
     e    event
   }
