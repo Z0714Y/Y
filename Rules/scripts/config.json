@@ -1,12 +1,21 @@
 {
   "input": [
     {
-      "name": "blackmatrix7",
+      "name": "custom_direct",
       "parser": "custom_parser.go",
       "output": "direct",
       "enabled": true,
       "args": {
-        "uri": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/China/China_Domain.list"
+        "path": "Rules/data/direct.txt"
+      }
+    },
+    {
+      "name": "v2fly",
+      "parser": "v2fly_parser.go",
+      "output": "direct",
+      "enabled": true,
+      "args": {
+        "uri": "https://github.com/v2fly/domain-list-community.git"
       }
     },
     {
@@ -19,21 +28,12 @@
       }
     },
     {
-      "name": "custom_direct",
+      "name": "blackmatrix7",
       "parser": "custom_parser.go",
       "output": "direct",
       "enabled": true,
       "args": {
-        "path": "Rules/data/direct.txt"
-      }
-    },
-    {
-      "name": "telegram",
-      "parser": "custom_parser.go",
-      "output": "proxy",
-      "enabled": true,
-      "args": {
-        "uri": "https://core.telegram.org/resources/cidr.txt"
+        "uri": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/China/China_Domain.list"
       }
     },
     {
@@ -43,15 +43,6 @@
       "enabled": true,
       "args": {
         "path": "Rules/data/proxy.txt"
-      }
-    },
-    {
-      "name": "v2fly",
-      "parser": "v2fly_parser.go",
-      "output": "direct",
-      "enabled": true,
-      "args": {
-        "uri": "https://github.com/v2fly/domain-list-community.git"
       }
     },
     {
@@ -71,6 +62,15 @@
       "args": {
         "uri": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
       }
+    },
+    {
+      "name": "telegram",
+      "parser": "custom_parser.go",
+      "output": "proxy",
+      "enabled": true,
+      "args": {
+        "uri": "https://core.telegram.org/resources/cidr.txt"
+      }
     }
   ],
   "output": [
@@ -86,4 +86,3 @@
     }
   ]
 }
-
