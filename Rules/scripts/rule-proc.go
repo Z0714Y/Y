@@ -510,9 +510,27 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       inputPaths[path] = true
     }
   }
+  configPath, err := safePath(root, "Rules/scripts/config.json")
+  if err != nil {
+    return cfg, nil, nil, err
+  }
+  protectedDirs := make([]string, 0, 3)
+  for _, relative := range []string{"Rules/scripts", "Rules/reports", "Rules/data/v2fly"} {
+    protected, err := safePath(root, relative)
+    if err != nil {
+      return cfg, nil, nil, err
+    }
+    protectedDirs = append(protectedDirs, protected)
+  }
   for path := range outputPaths {
-    if inputPaths[path] || path == filepath.Join(root, "Rules", "scripts", "config.json") {
+    if inputPaths[path] || path == configPath {
       return cfg, nil, nil, fmt.Errorf("output path conflicts with an input or configuration file: %s", path)
+    }
+    for _, protected := range protectedDirs {
+      relative, err := filepath.Rel(protected, path)
+      if err == nil && (relative == "." || relative != ".." && !strings.HasPrefix(relative, ".."+string(os.PathSeparator))) {
+        return cfg, nil, nil, fmt.Errorf("output path targets a protected directory: %s", path)
+      }
     }
   }
 
