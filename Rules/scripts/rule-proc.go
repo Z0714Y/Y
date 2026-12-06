@@ -691,14 +691,14 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         raw = raw[2:]
       } else if strings.Contains(raw, "*") {
         warnings = append(warnings, fmt.Sprintf("白名单域名 %q 含非标准通配符，已跳过", raw))
-        fmt.Printf("::warning title=白名单通配符::白名单条目 %s 含非标准通配符，已跳过。\n", raw)
+        writeGitHubWarning("白名单通配符", fmt.Sprintf("白名单条目 %s 含非标准通配符，已跳过。", raw))
         continue
       }
       if domain := domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
         domains[domain] = true
       } else {
         warnings = append(warnings, fmt.Sprintf("白名单域名 %q 无效，已跳过", raw))
-        fmt.Printf("::warning title=白名单无效::白名单条目 %s 不是合法域名，已跳过。\n", raw)
+        writeGitHubWarning("白名单无效", fmt.Sprintf("白名单条目 %s 不是合法域名，已跳过。", raw))
       }
     }
     networks := []netip.Prefix{}
@@ -716,7 +716,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         continue
       }
       warnings = append(warnings, fmt.Sprintf("白名单 IP %q 不是合法 IP 或网段，已跳过", raw))
-      fmt.Printf("::warning title=白名单 IP 无效::白名单条目 %s 不是合法 IP 或网段，已跳过。\n", raw)
+      writeGitHubWarning("白名单 IP 无效", fmt.Sprintf("白名单条目 %s 不是合法 IP 或网段，已跳过。", raw))
     }
     sort.Slice(networks, func(i, j int) bool {
       if cmp := networks[i].Addr().Compare(networks[j].Addr()); cmp != 0 {
@@ -824,7 +824,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       sourceReport := newSourceReport(sourceType, kind)
       setSourceReportResult(&sourceReport, 0, fmt.Errorf("%s", source.Error))
       appendSourceReport(data, sourceReport)
-      fmt.Printf("::warning title=数据源读取失败::%s 读取失败，已跳过该来源并继续处理其他来源：%s\n", sourceType, source.Error)
+      writeGitHubWarning("数据源读取失败", fmt.Sprintf("%s 读取失败，已跳过该来源并继续处理其他来源：%s", sourceType, source.Error))
       continue
     }
     if source.Config.Args.Path != "" {
@@ -855,10 +855,8 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         sourceReport.Warnings = warnings
         setSourceReportResult(&sourceReport, 0, fmt.Errorf("%s", message))
         appendSourceReport(data, sourceReport)
-        for _, warning := range warnings {
-          fmt.Printf("::warning title=本地规则异常::%s：%s\n", sourceType, warning)
-        }
-        fmt.Printf("::warning title=本地数据源无有效规则::%s 没有可用规则，已跳过该来源并继续处理其他来源。\n", sourceType)
+        writeSourceWarnings("本地规则异常", sourceType, warnings)
+        writeGitHubWarning("本地数据源无有效规则", fmt.Sprintf("%s 没有可用规则，已跳过该来源并继续处理其他来源。", sourceType))
         continue
       }
       data.Active = append(data.Active, sourceType)
@@ -878,9 +876,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       for sectionIndex := range sections {
         data.SourceSections[sourceType] = append(data.SourceSections[sourceType], sectionStart+sectionIndex)
       }
-      for _, warning := range warnings {
-        fmt.Printf("::warning title=本地规则异常::%s：%s\n", sourceType, warning)
-      }
+      writeSourceWarnings("本地规则异常", sourceType, warnings)
       sourceReport := newSourceReport(sourceType, "本地")
       sourceReport.Warnings = warnings
       setSourceReportResult(&sourceReport, count, nil)
@@ -896,7 +892,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       warnings = append(warnings, ruleWarnings...)
       if len(skipped) > 0 {
         total, details := formatSkippedRuleCounts(skipped)
-        fmt.Printf("::warning title=跳过不支持的规则类型::%s 跳过 %d 条不支持的规则：%s\n", sourceType, total, details)
+        writeGitHubWarning("跳过不支持的规则类型", fmt.Sprintf("%s 跳过 %d 条不支持的规则：%s", sourceType, total, details))
       }
     }
     sourceReport.Warnings = warnings
@@ -906,24 +902,18 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     setSourceReportResult(&sourceReport, len(result.Rules), err)
     if err != nil {
       appendSourceReport(data, sourceReport)
-      fmt.Printf("::warning title=数据源解析失败::%s 解析失败或数据无效，已跳过该来源并继续处理其他来源：%s\n", sourceType, err)
-      for _, warning := range warnings {
-        fmt.Printf("::warning title=远程规则异常::%s：%s\n", sourceType, warning)
-      }
+      writeGitHubWarning("数据源解析失败", fmt.Sprintf("%s 解析失败或数据无效，已跳过该来源并继续处理其他来源：%s", sourceType, err))
+      writeSourceWarnings("远程规则异常", sourceType, warnings)
       continue
     }
     data.Active = append(data.Active, sourceType)
-    for _, warning := range warnings {
-      fmt.Printf("::warning title=远程规则异常::%s：%s\n", sourceType, warning)
-    }
+    writeSourceWarnings("远程规则异常", sourceType, warnings)
     appendSourceReport(data, sourceReport)
     if len(result.WhitelistDomains) > 0 || len(result.WhitelistIPs) > 0 {
       kept, removed, conflicts, filterWarnings := filterRules(result.Rules, result.WhitelistDomains, result.WhitelistIPs)
       if len(filterWarnings) > 0 {
         addSourceReportWarnings(&data.SourceReports[len(data.SourceReports)-1], filterWarnings)
-        for _, warning := range filterWarnings {
-          fmt.Printf("::warning title=白名单条目异常::%s：%s\n", sourceType, warning)
-        }
+        writeSourceWarnings("白名单条目异常", sourceType, filterWarnings)
       }
       for _, item := range removed {
         fmt.Printf("[WHITELIST] upstream %s -> whitelist: %s; upstream rule excluded.\n", item.Rule, item.Cover)
