@@ -476,6 +476,7 @@ func ensureV2FlyDirectory(path string) error {
 }
 
 // ------ V2Fly 分类文件构建模块 ------
+// 解析官方分类并生成独立规则文件及 manifest。
 func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (v2flyManifest, v2flyCategoryReport) {
   // 计算文件内容的 SHA-256。
   v2flySHA256 := func(content []byte) string {
@@ -661,8 +662,7 @@ func validV2FlyURI(raw string) bool {
   return len(parts) == 2 && parts[0] != "" && parts[1] != ""
 }
 // ------ V2Fly 来源同步模块 ------
-// 统一同步一次 V2Fly 仓库，并生成 CN 规则和全部分类。
-// RunV2Fly 获取并解析 CN 规则；分类数据快照由内部独立输出模块维护。
+// RunV2Fly 同步仓库并生成 CN 规则；分类快照由独立输出模块维护。
 func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   categorySummary := ""
   categoryWarnings := []string{}
