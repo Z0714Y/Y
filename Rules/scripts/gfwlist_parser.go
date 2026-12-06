@@ -143,8 +143,8 @@ func ParseGFWListRules(content string) RuleResult {
   for rule := range rules {
     result.Rules = append(result.Rules, rule)
   }
-  result.Rules, result.WhiteRemoved, result.WhiteConflicts, result.Warnings = gfwFilterWhitelist(result.Rules, domainWhite, result.Warnings)
   sortRules(result.Rules)
+  result.Rules, result.WhiteRemoved, result.WhiteConflicts, result.Warnings = gfwFilterWhitelist(result.Rules, domainWhite, result.Warnings)
   return result
 }
 
@@ -201,9 +201,8 @@ func gfwFilterWhitelist(rules, whitelist []string, warnings []string) ([]string,
   }
   sort.Strings(domainKeys)
   for _, whitelistDomain := range domainKeys {
-    parents := ancestors(whitelistDomain)
-    for i := len(parents)-1; i >= 0; i-- {
-      if rule := suffixRules[parents[i]]; rule != "" {
+    for _, parent := range ancestors(whitelistDomain)[1:] {
+      if rule := suffixRules[parent]; rule != "" {
         conflicts = append(conflicts, pair{Rule: whitelistDomain, Cover: rule})
         break
       }
