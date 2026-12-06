@@ -95,7 +95,6 @@ func parseV2FlyList(path string) (*v2flyList, error) {
     if len(fields) == 0 {
       return v2flyRule{}, fmt.Errorf("empty rule")
     }
-  
     kind, value, hasType := strings.Cut(fields[0], ":")
     if !hasType {
       kind, value = "domain", fields[0]
@@ -113,7 +112,6 @@ func parseV2FlyList(path string) (*v2flyList, error) {
     if value == "" {
       return v2flyRule{}, fmt.Errorf("empty V2Fly rule value")
     }
-  
     rule := v2flyRule{kind: kind, value: value}
     for _, field := range fields[1:] {
       if len(field) < 2 {
@@ -166,20 +164,15 @@ func parseV2FlyList(path string) (*v2flyList, error) {
     include.banAttrs = compactStrings(include.banAttrs)
     return include, nil
   }
-
-  
-
   file, err := os.Open(path)
   if err != nil {
     return nil, err
   }
   defer file.Close()
-
   name := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
   list := &v2flyList{name: strings.ToUpper(name)}
   scanner := bufio.NewScanner(file)
   scanner.Buffer(make([]byte, 4096), 4<<20)
-
   for lineNumber := 1; scanner.Scan(); lineNumber++ {
     line := strings.TrimSpace(scanner.Text())
     if !utf8.ValidString(line) {
@@ -242,7 +235,6 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
     }
     return true
   }
-
   list := lists[name]
   if list == nil {
     return nil, fmt.Errorf("V2Fly included list not found: %s", name)
@@ -260,7 +252,6 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
       states[name] = 0
     }
   }()
-
   entries := make(map[string]v2flyRule, len(list.entries))
   for _, entry := range list.entries {
     entries[v2flyEntryKey(entry)] = entry
@@ -276,7 +267,6 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
       }
     }
   }
-
   list.resolved = make([]v2flyRule, 0, len(entries))
   for _, entry := range entries {
     list.resolved = append(list.resolved, entry)
@@ -310,7 +300,6 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
         parents[entry.value] = true
       }
     }
-  
     seen := make(map[string]bool, len(entries))
     result := make([]v2flyRule, 0, len(entries))
     for _, entry := range entries {
@@ -357,7 +346,6 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
     }
     return false
   }
-
   filtered := make([]v2flyRule, 0, len(entries))
   for _, entry := range entries {
     if v2flyHasExcludedAttr(entry, excludedAttrs) {
@@ -366,7 +354,6 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
     filtered = append(filtered, entry)
   }
   polished := polishV2FlyEntries(filtered)
-
   rules := make([]string, 0, len(polished))
   seen := make(map[string]bool, len(polished))
   skippedRegexp := 0
@@ -423,7 +410,6 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
   formatV2FlyRules := func(listName string, entries []v2flyRule) ([]string, error) {
     return formatV2FlyRulesWithExcludedAttrs(listName, entries, map[string]bool{"ads": true, "!cn": true})
   }
-
   lists := make(map[string]*v2flyList)
   parseErrors := []string{}
   err := filepath.WalkDir(dataPath, func(path string, entry os.DirEntry, walkErr error) error {
@@ -468,7 +454,6 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
       }
     }
   }
-
   name := strings.ToUpper(strings.TrimSpace(listName))
   resolved, err := resolveV2FlyList(name, lists, make(map[string]uint8))
   if err != nil {
@@ -487,7 +472,6 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
     sum := sha256.Sum256(content)
     return hex.EncodeToString(sum[:])
   }
-
   manifest := v2flyManifest{
     SourceFiles: map[string]string{},
     ParsedFiles: map[string]string{},
@@ -556,7 +540,6 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
       }
     }
   }
-
   if err := os.MkdirAll(parsedDir, 0755); err != nil {
     report = append(report, "状态：失败", "错误："+err.Error())
     return previous, report
@@ -625,7 +608,6 @@ func writeV2FlyFile(path string, content []byte) error {
   if err != nil && !os.IsNotExist(err) {
     return err
   }
-
   temp, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".tmp-*")
   if err != nil {
     return err
@@ -797,7 +779,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
       }
       return writeV2FlyFile(path, append(content, '\n'))
     }
-  
     baseDir := filepath.Join(root, "Rules", "data", "v2fly")
     nextSource := filepath.Join(workDir, "source")
     if err := copyV2FlyDirectory(sourceDir, nextSource); err != nil {
@@ -807,7 +788,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
     if err := replaceV2FlyDirectory(nextSource, targetSource); err != nil {
       return fmt.Errorf("update V2Fly source directory: %w", err)
     }
-  
     manifestPath := filepath.Join(baseDir, "manifest.json")
     previous := readV2FlyManifest(manifestPath)
     parsedDir := filepath.Join(baseDir, "parsed")
@@ -825,16 +805,13 @@ func RunV2Fly(uri, root string) ([]string, error) {
     if len(report) > 2 && strings.HasPrefix(report[2], "状态：失败") {
       return fmt.Errorf("process V2Fly categories: %s", strings.Join(report[3:], "; "))
     }
-  
     fmt.Printf("V2Fly categories: %d source files, %d parsed files\n", len(manifest.SourceFiles), len(manifest.ParsedFiles))
     return nil
   }
-
   uri = strings.TrimSpace(uri)
   if !validV2FlyURI(uri) {
     return nil, fmt.Errorf("invalid V2Fly GitHub repository URI: %q", uri)
   }
-
   ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
   defer cancel()
   baseDir := filepath.Join(root, "Rules", "data", "v2fly")
@@ -846,7 +823,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
     return nil, err
   }
   defer os.RemoveAll(workDir)
-
   repositoryDir := filepath.Join(workDir, "repository")
   if err := runV2FlyGit(ctx, "", "clone", "--depth=1", "--filter=blob:none", "--sparse", uri, repositoryDir); err != nil {
     return nil, err
@@ -854,7 +830,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
   if err := runV2FlyGit(ctx, repositoryDir, "sparse-checkout", "set", "data"); err != nil {
     return nil, err
   }
-
   sourceDir := filepath.Join(repositoryDir, "data")
   if err := validateV2FlySource(sourceDir); err != nil {
     return nil, fmt.Errorf("validate V2Fly source: %w", err)
