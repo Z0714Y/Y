@@ -1,10 +1,8 @@
 // custom_parser.go：统一规则解析及自定义来源适配。
-//
 // 规则解析：
 // - 支持 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD、DOMAIN-WILDCARD、USER-AGENT、IP-CIDR、IP-CIDR6、IP-ASN 和 GEOIP。
 // - 兼容 Quantumult X 的 HOST、HOST-SUFFIX、HOST-KEYWORD、HOST-WILDCARD 和 IP6-CIDR 别名。
 // - 支持无类型域名、IP 地址及网段简写，并负责字段拆分、校验和标准化。
-//
 // 自定义来源适配：
 // - 调用传入的 fetchSource 获取内容，并逐行解析。
 // - 记录无效行，保留有效规则。
