@@ -58,15 +58,12 @@ func ParseGFWList(content string) ([]string, []string) {
         host = strings.Trim(host, "[]")
       }
     }
-  
     return strings.ToLower(host)
   }
-
   decoded, err := base64.StdEncoding.DecodeString(strings.TrimSpace(content))
   if err == nil {
     content = string(decoded)
   }
-
   var domainBlack, domainWhite []string
   for _, raw := range strings.Split(content, "\n") {
     line := strings.TrimSpace(raw)
@@ -77,7 +74,6 @@ func ParseGFWList(content string) ([]string, []string) {
       line == "||addons.mozilla.org/firefox/downloads/file/*/ublock_origin-*.xpi" {
       continue
     }
-
     switch {
     case strings.HasPrefix(line, "@@||"):
       rule := gfwExtractDomainFromURL(line[4:])
@@ -101,7 +97,6 @@ func ParseGFWList(content string) ([]string, []string) {
       }
     }
   }
-
   return domainBlack, domainWhite
 }
 // ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
@@ -132,10 +127,8 @@ func ParseGFWListRules(content string) RuleResult {
     }
     return strings.Join(suffix, ".")
   }
-
   domainBlack, domainWhite := ParseGFWList(content)
   rules := make(map[string]struct{})
-
   for _, original := range domainBlack {
     domain := gfwStripWildcard(original)
     if domain == "" {
@@ -144,7 +137,6 @@ func ParseGFWListRules(content string) RuleResult {
       }
       continue
     }
-
     normalized, ok := NormalizeDomain(domain)
     if !ok {
       fmt.Printf("[INVALID] GFWList domain dropped: %s\n", original)
@@ -152,7 +144,6 @@ func ParseGFWListRules(content string) RuleResult {
     }
     rules["DOMAIN-SUFFIX,"+strings.ToLower(normalized)] = struct{}{}
   }
-
   result := RuleResult{
     Rules:            make([]string, 0, len(rules)),
     WhitelistDomains: domainWhite,
