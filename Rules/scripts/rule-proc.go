@@ -851,92 +851,108 @@ func sortRules(rules []string) {
     return rules[i] < rules[j]
   })
 }
-// ------ 规则去重 ------
-// 查找能够覆盖指定域名规则的最宽后缀规则。
-func suffixCoverRule(rule string, suffixes map[string]string) string {
-  kind, _, _ := splitRule(rule)
-  domain := domainOf(rule)
-  if domain == "" || kind != "DOMAIN" && kind != "DOMAIN-SUFFIX" {
-    return ""
-  }
-  parents := ancestors(domain)
-  for i := len(parents) - 1; i >= 0; i-- {
-    suffix := parents[i]
-    if domainCovered(kind, domain, suffix) {
-      if cover := suffixes[suffix]; cover != "" {
-        return cover
-      }
-    }
-  }
-  return ""
-}
-// 移除上游规则中的重复项和被覆盖项，并记录处理事件。
-func reduceUpstream(rules []string, events *[]event) []string {
-  sortRules(rules)
-  seen := map[string]string{}
-  uniq := []string{}
-  for _, r := range rules {
-    k := canonical(r)
-    if old, ok := seen[k]; ok {
-      *events = append(*events, event{"UPSTREAM_DUPLICATE", r, old, "上游", "上游", "重复规则已移除，保留首次出现的规则"})
-    } else {
-      seen[k] = r
-      uniq = append(uniq, r)
-    }
-  }
-  suffixes := make(map[string]string)
-  for _, rule := range uniq {
-    if kind, _, _ := splitRule(rule); kind == "DOMAIN-SUFFIX" {
-      if domain := domainOf(rule); domain != "" {
-        suffixes[domain] = rule
-      }
-    }
-  }
-  kept := make([]string, 0, len(uniq))
-  for _, rule := range uniq {
-    if cover := suffixCoverRule(rule, suffixes); cover != "" {
-      *events = append(*events, event{"UPSTREAM_COVERED", rule, cover, "上游", "上游", "被上游域名后缀规则覆盖，已移除"})
-    } else {
-      kept = append(kept, rule)
-    }
-  }
-  type pairNet struct {
-    rule string
-    info ipInfo
-  }
-  networks := make([]pairNet, 0)
-  networkRules := make(map[string]string)
-  for _, rule := range kept {
-    if info, ok := ipOf(rule); ok {
-      networks = append(networks, pairNet{rule, info})
-      networkRules[info.Prefix.String()] = rule
-    }
-  }
-  rm := make(map[string]bool)
-  for _, child := range networks {
-    for bits := child.info.Prefix.Bits() - 1; bits >= 0; bits-- {
-      parent := netip.PrefixFrom(child.info.Prefix.Addr(), bits).Masked()
-      if cover := networkRules[parent.String()]; cover != "" {
-        rm[child.rule] = true
-        *events = append(*events, event{"UPSTREAM_COVERED", child.rule, cover, "上游", "上游", "被上游 IP 网段覆盖，已移除"})
-        break
-      }
-    }
-  }
-  out := []string{}
-  for _, r := range kept {
-    if !rm[r] {
-      out = append(out, r)
-    }
-  }
-  return out
-}
-// 记录一条规则被移除的原因及其覆盖来源。
-func logRemoved(rule, source, reason, cover, coverSource string) {
-  fmt.Printf("[%s] custom %s: %s -> %s: %s; custom rule removed.\n", reason, source, rule, coverSource, cover)
-}
+
+
+
 // deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
+  // ------ 规则去重 ------
+  // 查找能够覆盖指定域名规则的最宽后缀规则。
+  suffixCoverRule := func(rule string, suffixes map[string]string) string {
+    kind, _, _ := splitRule(rule)
+    domain := domainOf(rule)
+    if domain == "" || kind != "DOMAIN" && kind != "DOMAIN-SUFFIX" {
+      return ""
+    }
+    parents := ancestors(domain)
+    for i := len(parents) - 1; i >= 0; i-- {
+      suffix := parents[i]
+      if domainCovered(kind, domain, suffix) {
+        if cover := suffixes[suffix]; cover != "" {
+          return cover
+        }
+      }
+    }
+    return ""
+  }
+
+  // 记录一条规则被移除的原因及其覆盖来源。
+  logRemoved := func(rule, source, reason, cover, coverSource string) {
+    fmt.Printf("[%s] custom %s: %s -> %s: %s; custom rule removed.\n", reason, source, rule, coverSource, cover)
+  }
+
+  // 移除上游规则中的重复项和被覆盖项，并记录处理事件。
+  reduceUpstream := func(rules []string, events *[]event) []string {
+    sortRules(rules)
+    seen := map[string]string{}
+    uniq := []string{}
+    for _, r := range rules {
+      k := canonical(r)
+      if old, ok := seen[k]; ok {
+        *events = append(*events, event{"UPSTREAM_DUPLICATE", r, old, "上游", "上游", "重复规则已移除，保留首次出现的规则"})
+      } else {
+        seen[k] = r
+        uniq = append(uniq, r)
+      }
+    }
+    suffixes := make(map[string]string)
+    for _, rule := range uniq {
+      if kind, _, _ := splitRule(rule); kind == "DOMAIN-SUFFIX" {
+        if domain := domainOf(rule); domain != "" {
+          suffixes[domain] = rule
+        }
+      }
+    }
+    kept := make([]string, 0, len(uniq))
+    for _, rule := range uniq {
+      if cover := suffixCoverRule(rule, suffixes); cover != "" {
+        *events = append(*events, event{"UPSTREAM_COVERED", rule, cover, "上游", "上游", "被上游域名后缀规则覆盖，已移除"})
+      } else {
+        kept = append(kept, rule)
+      }
+    }
+    type pairNet struct {
+      rule string
+      info ipInfo
+    }
+    networks := make([]pairNet, 0)
+    networkRules := make(map[string]string)
+    for _, rule := range kept {
+      if info, ok := ipOf(rule); ok {
+        networks = append(networks, pairNet{rule, info})
+        networkRules[info.Prefix.String()] = rule
+      }
+    }
+    rm := make(map[string]bool)
+    for _, child := range networks {
+      for bits := child.info.Prefix.Bits() - 1; bits >= 0; bits-- {
+        parent := netip.PrefixFrom(child.info.Prefix.Addr(), bits).Masked()
+        if cover := networkRules[parent.String()]; cover != "" {
+          rm[child.rule] = true
+          *events = append(*events, event{"UPSTREAM_COVERED", child.rule, cover, "上游", "上游", "被上游 IP 网段覆盖，已移除"})
+          break
+        }
+      }
+    }
+    out := []string{}
+    for _, r := range kept {
+      if !rm[r] {
+        out = append(out, r)
+      }
+    }
+    return out
+  }
+
+  // remoteSourceForRule 返回远程规则所属的数据源名称。
+  remoteSourceForRule := func(entries []entry, rule string) string {
+    for _, item := range entries {
+      if item.Rule == rule {
+        return item.Source
+      }
+    }
+    return "远程"
+  }
+
   // 模块一：按配置顺序处理远程来源
   type sourceRules struct {
     name  string
@@ -1170,15 +1186,7 @@ func deduplicate(d *dataSet) {
   }
 }
 
-// remoteSourceForRule 返回远程规则所属的数据源名称。
-func remoteSourceForRule(entries []entry, rule string) string {
-  for _, item := range entries {
-    if item.Rule == rule {
-      return item.Source
-    }
-  }
-  return "远程"
-}
+
 // ------ 输出整理 ------
 // prepareBody 整理规则内容并生成待输出数据。
 func prepareBody(d *dataSet) error {
@@ -1617,20 +1625,22 @@ func writeAtomicFile(path string, content []byte) error {
   return os.Rename(tempPath, path)
 }
 
-// 比较规则文件内容时忽略更新时间，避免无变化时重复写入。
-func normalizeOutputTimestamp(content string) string {
-  lines := strings.Split(content, "\n")
-  for i, line := range lines {
-    if strings.HasPrefix(line, "# UPDATED: ") {
-      lines[i] = "# UPDATED: <timestamp>"
-      break
-    }
-  }
-  return strings.Join(lines, "\n")
-}
+
 
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
+  // 比较规则文件内容时忽略更新时间，避免无变化时重复写入。
+  normalizeOutputTimestamp := func(content string) string {
+    lines := strings.Split(content, "\n")
+    for i, line := range lines {
+      if strings.HasPrefix(line, "# UPDATED: ") {
+        lines[i] = "# UPDATED: <timestamp>"
+        break
+      }
+    }
+    return strings.Join(lines, "\n")
+  }
+
   name := filepath.Base(d.Path)
   stats := calculateOutputStatistics(d)
   body := formatOutputBody(append([]string{}, d.Body...))
@@ -1650,29 +1660,34 @@ func writeOutput(d *dataSet) error {
   return nil
 }
 
-// ------ 主流程 ------
-// 选择来源全部成功的输出；不完整输出保留已有文件。
-func selectCompleteDataSets(dataSets []*dataSet) ([]*dataSet, bool) {
-  successful := []*dataSet{}
-  incomplete := false
-  for _, data := range dataSets {
-    failed := false
-    for _, report := range data.SourceReports {
-      if report.Status != "成功" {
-        failed = true
-        incomplete = true
-        break
-      }
-    }
-    if !failed && len(data.Active) > 0 {
-      successful = append(successful, data)
-    }
-  }
-  return successful, incomplete
-}
+
 
 // main 调度配置加载、规则处理、报告生成和文件输出。
 func main() {
+  // ------ 主流程 ------
+  // 选择来源全部成功的输出；不完整输出保留已有文件。
+  selectCompleteDataSets := func(dataSets []*dataSet) ([]*dataSet, bool) {
+    successful := []*dataSet{}
+    incomplete := false
+    for _, data := range dataSets {
+      failed := false
+      for _, report := range data.SourceReports {
+        if report.Status != "成功" {
+          failed = true
+          incomplete = true
+          break
+        }
+      }
+      if !failed && len(data.Active) > 0 {
+        successful = append(successful, data)
+      }
+    }
+    return successful, incomplete
+  }
+
+  // 输出错误信息并以失败状态终止程序。
+  fatal := func(e error) { fmt.Fprintln(os.Stderr, e); os.Exit(1) }
+
   root, e := rootDir()
   if e != nil {
     fatal(e)
@@ -1730,5 +1745,4 @@ func main() {
   }
 
 }
-// 输出错误信息并以失败状态终止程序。
-func fatal(e error) { fmt.Fprintln(os.Stderr, e); os.Exit(1) }
+
