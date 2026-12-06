@@ -236,8 +236,9 @@ func validSourceURL(raw string) bool {
 
 
 
-// 创建使用受限 DNS 解析和 IP 固定的 HTTP 传输层。
-func safeHTTPTransport() *http.Transport {
+// 通过 HTTPS 获取远程规则内容并仅重试临时错误。
+func fetchSource(raw string) (string, error) {
+  safeHTTPTransport := func() *http.Transport {
   // 解析并固定远程主机 IP，阻止 DNS 将请求重定向到内网地址。
   safeDialContext := func(ctx context.Context, network, address string) (net.Conn, error) {
     host, port, err := net.SplitHostPort(address)
@@ -286,10 +287,7 @@ func safeHTTPTransport() *http.Transport {
   transport.Proxy = nil
   transport.DialContext = safeDialContext
   return transport
-}
-
-// 通过 HTTPS 获取远程规则内容并仅重试临时错误。
-func fetchSource(raw string) (string, error) {
+  }
   raw = strings.TrimSpace(raw)
   parsed, err := url.Parse(raw)
   if err != nil || !validSourceURL(raw) {
@@ -361,16 +359,6 @@ func splitRule(r string) (string, string, bool) {
   return strings.TrimSpace(r[:i]), strings.TrimSpace(r[i+1:]), true
 }
 
-// 检查规则类型、规则值及统一输出格式是否有效。
-func validRule(r string) bool {
-  kind, _, ok := splitRule(r)
-  if !ok || !knownTypes[kind] {
-    return false
-  }
-  normalized, err := ParseRuleListAuto(strings.TrimSpace(r))
-  return err == nil && len(normalized) == 1 && normalized[0] == strings.TrimSpace(r)
-}
-
 // 提取并标准化 DOMAIN 或 DOMAIN-SUFFIX 规则中的域名。
 func domainOf(r string) string {
   k, v, ok := splitRule(r)
@@ -409,43 +397,6 @@ func ipOf(rule string) (ipInfo, bool) {
     return ipInfo{}, false
   }
   return ipInfo{Prefix: prefix}, true
-}
-
-// 生成规则的规范化键，用于识别等价规则。
-func canonical(r string) string {
-  k, v, ok := splitRule(r)
-  if !ok {
-    return "raw|" + r
-  }
-  switch k {
-  case "DOMAIN", "DOMAIN-SUFFIX":
-    if d := domainOf(r); d != "" {
-      return k + "|" + d
-    }
-  case "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "GEOIP":
-    return k + "|" + strings.ToLower(v)
-  case "IP-CIDR", "IP-CIDR6":
-    if n, ok := ipOf(r); ok {
-      return k + "|" + n.Prefix.String()
-    }
-  case "IP-ASN":
-    if m := asnPattern.FindStringSubmatch(v); len(m) > 1 {
-      n := strings.TrimLeft(m[1], "0")
-      if n == "" {
-        n = "0"
-      }
-      return k + "|" + n
-    }
-  }
-  return k + "|" + v
-}
-
-// 判断域名规则是否被指定后缀覆盖；域名相同时仅精确规则视为被覆盖。
-func domainCovered(kind, d, s string) bool {
-  if d == s {
-    return kind == "DOMAIN"
-  }
-  return strings.HasSuffix(d, "."+s)
 }
 
 // 按层级生成域名自身及其父级域名。
@@ -761,6 +712,22 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       filtered = append(filtered, rule)
     }
     return filtered, skipped, nil
+  }
+
+  // 汇总被跳过的规则类型及数量。
+  formatSkippedRuleCounts := func(skipped map[string]int) (int, string) {
+    kinds := make([]string, 0, len(skipped))
+    total := 0
+    for kind, count := range skipped {
+      kinds = append(kinds, kind)
+      total += count
+    }
+    sort.Strings(kinds)
+    details := make([]string, 0, len(kinds))
+    for _, kind := range kinds {
+      details = append(details, fmt.Sprintf("%s: %d", kind, skipped[kind]))
+    }
+    return total, strings.Join(details, ", ")
   }
 
   // 模块四：执行白名单过滤并记录冲突
@@ -1261,6 +1228,39 @@ func sortRules(rules []string) {
 // ------ 规则去重模块 ------
 // deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
+  canonical := func(r string) string {
+  k, v, ok := splitRule(r)
+  if !ok {
+    return "raw|" + r
+  }
+  switch k {
+  case "DOMAIN", "DOMAIN-SUFFIX":
+    if d := domainOf(r); d != "" {
+      return k + "|" + d
+    }
+  case "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "GEOIP":
+    return k + "|" + strings.ToLower(v)
+  case "IP-CIDR", "IP-CIDR6":
+    if n, ok := ipOf(r); ok {
+      return k + "|" + n.Prefix.String()
+    }
+  case "IP-ASN":
+    if m := asnPattern.FindStringSubmatch(v); len(m) > 1 {
+      n := strings.TrimLeft(m[1], "0")
+      if n == "" {
+        n = "0"
+      }
+      return k + "|" + n
+    }
+  }
+  return k + "|" + v
+  }
+  domainCovered := func(kind, d, suffix string) bool {
+  if d == s {
+    return kind == "DOMAIN"
+  }
+  return strings.HasSuffix(d, "."+s)
+  }
     // 查找能够覆盖指定域名规则的最宽后缀规则。
   suffixCoverRule := func(rule string, suffixes map[string]string) string {
     kind, _, _ := splitRule(rule)
@@ -1623,6 +1623,14 @@ func prepareBody(d *dataSet) error {
 // ------ 文件输出模块 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
+  validRule := func(r string) bool {
+  kind, _, ok := splitRule(r)
+  if !ok || !knownTypes[kind] {
+    return false
+  }
+  normalized, err := ParseRuleListAuto(strings.TrimSpace(r))
+  return err == nil && len(normalized) == 1 && normalized[0] == strings.TrimSpace(r)
+  }
   type outputStatistics struct {
     NewRules map[string]bool
     Added int
