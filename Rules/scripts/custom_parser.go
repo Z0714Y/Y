@@ -28,6 +28,7 @@ import (
 )
 
 // 规则标准化使用的大小写转换器、IDNA 配置和字段校验表达式。
+// ------ 自定义规则解析器 ------
 var (
   ruleCaseFold = cases.Fold()
   ruleUpper    = cases.Upper(language.Und)
@@ -67,6 +68,7 @@ func typeSet(values ...string) map[string]bool {
 }
 
 // 校验域名并转换为标准 ASCII/IDNA 表示。
+// ------ 规则值标准化 ------
 func NormalizeDomain(value string) (string, bool) {
   domain := pythonTrimSpace(value)
   if domain == "" || strings.ContainsAny(domain, "/\\:*_,") {
@@ -291,6 +293,7 @@ func normalizeASN(value string) (string, bool) {
 }
 
 // 按规则类型校验字段，并生成统一格式的规则。
+// ------ 规则语法解析 ------
 func normalizeRule(ruleType, value string, line int) (string, error) {
   if value == "" {
     return "", fmt.Errorf("missing rule value at line %d", line)
@@ -592,6 +595,7 @@ func splitLines(content string) []string {
 }
 
 // 使用通用解析器自动识别规则格式。
+// ------ 自定义来源适配 ------
 func parseCustomSource(source sourceData, root string) (parsedSource, error) {
   content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
