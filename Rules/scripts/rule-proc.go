@@ -257,151 +257,168 @@ func safePath(root, p string) (string, error) {
 
 // 网络访问安全
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
-func validSourceURL(raw string) bool {
-  parsed, err := url.Parse(strings.TrimSpace(raw))
-  if err != nil || parsed.Host == "" || parsed.User != nil {
-    return false
-  }
-  host := strings.Trim(parsed.Hostname(), "[]")
-  ip := net.ParseIP(host)
-  if parsed.Scheme == "https" {
-    if strings.EqualFold(host, "localhost") {
-      return false
-    }
-    if ip != nil {
-      address, err := netip.ParseAddr(host)
-      if err != nil || sharedAddressRange.Contains(address.Unmap()) {
-        return false
-      }
-    }
-    return ip == nil || !ip.IsLoopback() && !ip.IsPrivate() &&
-      !ip.IsLinkLocalUnicast() && !ip.IsLinkLocalMulticast() &&
-      !ip.IsUnspecified() && !ip.IsMulticast()
-  }
-  if parsed.Scheme != "http" {
-    return false
-  }
-  if strings.EqualFold(host, "localhost") {
-    return true
-  }
-  return ip != nil && ip.IsLoopback()
+// ------ HTTP 传输模块 ------
+
+// 汇总远程来源校验和安全请求能力。
+type httpHelpers struct {
+  validSourceURL func(string) bool
+  safeHTTPTransport func() *http.Transport
+  fetchSource func(string) (string, error)
 }
 
-
-// 创建使用受限 DNS 解析和 IP 固定的 HTTP 传输层。
-func safeHTTPTransport() *http.Transport {
-  // 解析并固定远程主机 IP，阻止 DNS 将请求重定向到内网地址。
-  safeDialContext := func(ctx context.Context, network, address string) (net.Conn, error) {
-    host, port, err := net.SplitHostPort(address)
-    if err != nil {
-      return nil, err
+// buildHTTPHelpers 构建 HTTP 访问模块及其内部处理步骤。
+func buildHTTPHelpers() httpHelpers {
+  // 模块一：校验远程来源 URL。
+  validSourceURL := func(raw string) bool {
+    parsed, err := url.Parse(strings.TrimSpace(raw))
+    if err != nil || parsed.Host == "" || parsed.User != nil {
+      return false
     }
-    literal := net.ParseIP(host)
-    loopbackHost := strings.EqualFold(host, "localhost") || literal != nil && literal.IsLoopback()
-    var addresses []net.IPAddr
-    if literal != nil {
-      addresses = []net.IPAddr{{IP: literal}}
-    } else {
-      addresses, err = net.DefaultResolver.LookupIPAddr(ctx, host)
+    host := strings.Trim(parsed.Hostname(), "[]")
+    ip := net.ParseIP(host)
+    if parsed.Scheme == "https" {
+      if strings.EqualFold(host, "localhost") {
+        return false
+      }
+      if ip != nil {
+        address, err := netip.ParseAddr(host)
+        if err != nil || sharedAddressRange.Contains(address.Unmap()) {
+          return false
+        }
+      }
+      return ip == nil || !ip.IsLoopback() && !ip.IsPrivate() &&
+        !ip.IsLinkLocalUnicast() && !ip.IsLinkLocalMulticast() &&
+        !ip.IsUnspecified() && !ip.IsMulticast()
+    }
+    if parsed.Scheme != "http" {
+      return false
+    }
+    if strings.EqualFold(host, "localhost") {
+      return true
+    }
+    return ip != nil && ip.IsLoopback()
+  }
+
+  // 模块二：创建限制目标 IP 的安全 HTTP Transport。
+  safeHTTPTransport := func() *http.Transport {
+    safeDialContext := func(ctx context.Context, network, address string) (net.Conn, error) {
+      host, port, err := net.SplitHostPort(address)
       if err != nil {
         return nil, err
       }
-    }
-    if len(addresses) == 0 {
-      return nil, fmt.Errorf("host has no IP addresses: %s", host)
-    }
-    for _, address := range addresses {
-      ip := address.IP
-      parsedIP, validIP := netip.AddrFromSlice(ip)
-      if !validIP || sharedAddressRange.Contains(parsedIP.Unmap()) ||
-        ip.IsPrivate() ||
-        ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
-        ip.IsUnspecified() || ip.IsMulticast() ||
-        loopbackHost && !ip.IsLoopback() ||
-        !loopbackHost && (!ip.IsGlobalUnicast() || ip.IsLoopback()) {
-        return nil, fmt.Errorf("host resolves to a disallowed IP address: %s", ip)
-      }
-    }
-    dialer := net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}
-    var last error
-    for _, address := range addresses {
-      conn, dialErr := dialer.DialContext(ctx, network, net.JoinHostPort(address.IP.String(), port))
-      if dialErr == nil {
-        return conn, nil
-      }
-      last = dialErr
-    }
-    return nil, last
-  }
-
-  transport := http.DefaultTransport.(*http.Transport).Clone()
-  transport.Proxy = nil
-  transport.DialContext = safeDialContext
-  return transport
-}
-
-// 通过 HTTPS 获取远程规则内容并仅重试临时错误。
-func fetchSource(raw string) (string, error) {
-  raw = strings.TrimSpace(raw)
-  parsed, err := url.Parse(raw)
-  if err != nil || !validSourceURL(raw) {
-    return "", fmt.Errorf("invalid source URL: %q", raw)
-  }
-
-  client := http.Client{
-    Transport: safeHTTPTransport(),
-    Timeout: 30 * time.Second,
-    CheckRedirect: func(req *http.Request, via []*http.Request) error {
-      if !validSourceURL(req.URL.String()) ||
-        parsed.Scheme == "https" && req.URL.Scheme != "https" {
-        return fmt.Errorf("refusing unsafe source redirect")
-      }
-      if len(via) >= 5 {
-        return fmt.Errorf("too many redirects")
-      }
-      return nil
-    },
-  }
-  var last error
-  for attempt := 0; attempt < 3; attempt++ {
-    req, err := http.NewRequest(http.MethodGet, parsed.String(), nil)
-    if err != nil {
-      return "", err
-    }
-    req.Header.Set("User-Agent", "Mozilla/5.0")
-    req.Header.Set("Accept", "*/*")
-    resp, requestErr := client.Do(req)
-    if requestErr != nil {
-      last = requestErr
-    } else if resp.StatusCode != http.StatusOK {
-      last = fmt.Errorf("HTTP %d", resp.StatusCode)
-      resp.Body.Close()
-      if resp.StatusCode >= 400 && resp.StatusCode < 500 && resp.StatusCode != http.StatusTooManyRequests {
-        return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
-      }
-    } else {
-      body, readErr := io.ReadAll(io.LimitReader(resp.Body, (64<<20)+1))
-      closeErr := resp.Body.Close()
-      if readErr == nil && len(body) > 64<<20 {
-        return "", fmt.Errorf("remote source exceeds 64 MiB limit: %s", raw)
-      }
-      if readErr != nil {
-        last = readErr
-      } else if closeErr != nil {
-        last = closeErr
+      literal := net.ParseIP(host)
+      loopbackHost := strings.EqualFold(host, "localhost") || literal != nil && literal.IsLoopback()
+      var addresses []net.IPAddr
+      if literal != nil {
+        addresses = []net.IPAddr{{IP: literal}}
       } else {
-        content := strings.TrimPrefix(string(body), "\ufeff")
-        if strings.TrimSpace(content) != "" {
-          return content, nil
+        addresses, err = net.DefaultResolver.LookupIPAddr(ctx, host)
+        if err != nil {
+          return nil, err
         }
-        last = fmt.Errorf("remote source is empty: %s", raw)
+      }
+      if len(addresses) == 0 {
+        return nil, fmt.Errorf("host has no IP addresses: %s", host)
+      }
+      for _, address := range addresses {
+        ip := address.IP
+        parsedIP, validIP := netip.AddrFromSlice(ip)
+        if !validIP || sharedAddressRange.Contains(parsedIP.Unmap()) ||
+          ip.IsPrivate() ||
+          ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
+          ip.IsUnspecified() || ip.IsMulticast() ||
+          loopbackHost && !ip.IsLoopback() ||
+          !loopbackHost && (!ip.IsGlobalUnicast() || ip.IsLoopback()) {
+          return nil, fmt.Errorf("host resolves to a disallowed IP address: %s", ip)
+        }
+      }
+      dialer := net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}
+      var last error
+      for _, address := range addresses {
+        conn, dialErr := dialer.DialContext(ctx, network, net.JoinHostPort(address.IP.String(), port))
+        if dialErr == nil {
+          return conn, nil
+        }
+        last = dialErr
+      }
+      return nil, last
+    }
+
+    transport := http.DefaultTransport.(*http.Transport).Clone()
+    transport.Proxy = nil
+    transport.DialContext = safeDialContext
+    return transport
+  }
+
+  // 模块三：请求远程来源并处理重定向、重试和响应内容。
+  fetchSource := func(raw string) (string, error) {
+    raw = strings.TrimSpace(raw)
+    parsed, err := url.Parse(raw)
+    if err != nil || !validSourceURL(raw) {
+      return "", fmt.Errorf("invalid source URL: %q", raw)
+    }
+
+    client := http.Client{
+      Transport: safeHTTPTransport(),
+      Timeout: 30 * time.Second,
+      CheckRedirect: func(req *http.Request, via []*http.Request) error {
+        if !validSourceURL(req.URL.String()) ||
+          parsed.Scheme == "https" && req.URL.Scheme != "https" {
+          return fmt.Errorf("refusing unsafe source redirect")
+        }
+        if len(via) >= 5 {
+          return fmt.Errorf("too many redirects")
+        }
+        return nil
+      },
+    }
+    var last error
+    for attempt := 0; attempt < 3; attempt++ {
+      req, err := http.NewRequest(http.MethodGet, parsed.String(), nil)
+      if err != nil {
+        return "", err
+      }
+      req.Header.Set("User-Agent", "Mozilla/5.0")
+      req.Header.Set("Accept", "*/*")
+      resp, requestErr := client.Do(req)
+      if requestErr != nil {
+        last = requestErr
+      } else if resp.StatusCode != http.StatusOK {
+        last = fmt.Errorf("HTTP %d", resp.StatusCode)
+        resp.Body.Close()
+        if resp.StatusCode >= 400 && resp.StatusCode < 500 && resp.StatusCode != http.StatusTooManyRequests {
+          return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
+        }
+      } else {
+        body, readErr := io.ReadAll(io.LimitReader(resp.Body, (64<<20)+1))
+        closeErr := resp.Body.Close()
+        if readErr == nil && len(body) > 64<<20 {
+          return "", fmt.Errorf("remote source exceeds 64 MiB limit: %s", raw)
+        }
+        if readErr != nil {
+          last = readErr
+        } else if closeErr != nil {
+          last = closeErr
+        } else {
+          content := strings.TrimPrefix(string(body), "\ufeff")
+          if strings.TrimSpace(content) != "" {
+            return content, nil
+          }
+          last = fmt.Errorf("remote source is empty: %s", raw)
+        }
+      }
+      if attempt < 2 {
+        time.Sleep(time.Duration(attempt+1) * time.Second)
       }
     }
-    if attempt < 2 {
-      time.Sleep(time.Duration(attempt+1) * time.Second)
-    }
+    return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
   }
-  return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
+
+  return httpHelpers{
+    validSourceURL: validSourceURL,
+    safeHTTPTransport: safeHTTPTransport,
+    fetchSource: fetchSource,
+  }
 }
 
 // ------ 规则解析模块 ------
@@ -517,6 +534,7 @@ func writeAtomicFile(path string, content []byte) error {
 // ------ 配置加载模块 ------
 // loadConfig 读取配置并校验输入、输出来源。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
+  http := buildHTTPHelpers()
   sourceTypePattern := regexp.MustCompile("^[a-z][a-z0-9_]*$")
 
   // 按指定上限读取文件，避免不受控的内存分配。
@@ -680,7 +698,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       }
     } else {
       uri := strings.TrimSpace(in.Args.URI)
-      if !validSourceURL(uri) {
+      if !http.validSourceURL(uri) {
         source.Error = fmt.Sprintf("input %s requires HTTPS or a loopback test URI: %q", in.Name, uri)
       }
     }
@@ -693,6 +711,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 // ------ 数据构建模块 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
+  http := buildHTTPHelpers()
   helpers := buildRuleHelpers()
   dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
   commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
