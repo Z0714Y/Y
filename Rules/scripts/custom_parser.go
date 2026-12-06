@@ -27,6 +27,7 @@ import (
   "golang.org/x/text/language"
 )
 
+
 // ------ 公共定义 ------
 // 规则标准化使用的大小写转换器、IDNA 配置和字段校验表达式。
 var (
@@ -58,6 +59,8 @@ func pythonTrimSpace(value string) string {
   return strings.TrimFunc(value, isPythonSpace)
 }
 // 校验域名并转换为标准 ASCII/IDNA 表示。
+
+
 // ------ 域名标准化模块 ------
 func NormalizeDomain(value string) (string, bool) {
   domain := pythonTrimSpace(value)
@@ -90,6 +93,8 @@ func NormalizeDomain(value string) (string, bool) {
   return strings.ToLower(encoded), true
 }
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
+
+
 // ------ 规则列表解析模块 ------
 func ParseRuleListAuto(content string) ([]string, error) {
   // 拆分文本行并统一处理换行边界。
@@ -562,6 +567,8 @@ func ParseRuleListAuto(content string) ([]string, error) {
   return rules, nil
 }
 // 使用通用解析器自动识别规则格式。
+
+
 // ------ 自定义来源适配模块 ------
 func parseCustomSource(source sourceData, root string, fetchSource func(string) (string, error)) (parsedSource, error) {
   
