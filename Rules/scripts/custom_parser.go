@@ -557,7 +557,7 @@ func parseCustomSource(source sourceData, fetchSource func(string) (string, erro
   rules := []string{}
   warnings := []string{}
   for lineNumber, line := range splitRuleLines(content) {
-    line = strings.TrimSpace(line)
+    line = pythonTrimSpace(line)
     if line == "" || strings.HasPrefix(line, "#") ||
       strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") {
       continue
