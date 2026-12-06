@@ -339,30 +339,6 @@ func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]str
   return greatFireRules(domains), nil
 }
 
-// ------ 独立原始数据输出模块 ------
-// 仅保存 GreatFire 原始分页和解析结果，不参与主规则处理。
-func writeGreatFireData(root string, pages map[int][]byte, rules []string) error {
-  base := filepath.Join(root, "Rules", "data", "greatfire")
-  sourceDir := filepath.Join(base, "source")
-  parsedDir := filepath.Join(base, "parsed")
-  if err := os.RemoveAll(sourceDir); err != nil {
-    return err
-  }
-  if err := os.MkdirAll(sourceDir, 0755); err != nil {
-    return err
-  }
-  for offset, content := range pages {
-    name := fmt.Sprintf("%06d.json", offset)
-    if err := os.WriteFile(filepath.Join(sourceDir, name), content, 0644); err != nil {
-      return err
-    }
-  }
-  if err := os.MkdirAll(parsedDir, 0755); err != nil {
-    return err
-  }
-  return os.WriteFile(filepath.Join(parsedDir, "greatfire.txt"), []byte(strings.Join(rules, "\n")+"\n"), 0644)
-}
-
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
 
 
@@ -385,4 +361,28 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
     reportLog(fmt.Sprintf("GreatFire 原始数据独立输出失败：%v；规则处理继续。", err))
   }
   return parsedSource{Rules: rules}, nil
+}
+
+// ------ 独立原始数据输出模块 ------
+// 仅保存 GreatFire 原始分页和解析结果，不参与主规则处理。
+func writeGreatFireData(root string, pages map[int][]byte, rules []string) error {
+  base := filepath.Join(root, "Rules", "data", "greatfire")
+  sourceDir := filepath.Join(base, "source")
+  parsedDir := filepath.Join(base, "parsed")
+  if err := os.RemoveAll(sourceDir); err != nil {
+    return err
+  }
+  if err := os.MkdirAll(sourceDir, 0755); err != nil {
+    return err
+  }
+  for offset, content := range pages {
+    name := fmt.Sprintf("%06d.json", offset)
+    if err := os.WriteFile(filepath.Join(sourceDir, name), content, 0644); err != nil {
+      return err
+    }
+  }
+  if err := os.MkdirAll(parsedDir, 0755); err != nil {
+    return err
+  }
+  return os.WriteFile(filepath.Join(parsedDir, "greatfire.txt"), []byte(strings.Join(rules, "\n")+"\n"), 0644)
 }
