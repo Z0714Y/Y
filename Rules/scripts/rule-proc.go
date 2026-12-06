@@ -113,9 +113,6 @@ type parsedSource struct {
   WhitelistIPs []string
 }
 
-// 统一专用解析器的函数签名。
-type sourceParser func(sourceData, string) (parsedSource, error)
-
 // 保存规则文件中的一个分组，包括标题、注释、规则和来源。
 type section struct {
   Header    string
@@ -682,6 +679,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     return "(未分组)"
   }
+
+  // 专用解析器的统一调用签名。
+  type sourceParser func(sourceData, string) (parsedSource, error)
 
   // 模块二：注册并调度来源解析器
   parserRegistry := map[string]sourceParser{
