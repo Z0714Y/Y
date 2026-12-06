@@ -878,6 +878,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
           Warnings: warnings,
           Skipped: len(warnings),
         })
+        for _, warning := range warnings {
+          fmt.Printf("::warning title=本地规则异常::%s：%s\n", sourceType, warning)
+        }
         fmt.Printf("::warning title=本地数据源无有效规则::%s 没有可用规则，已跳过该来源并继续处理其他来源。\n", sourceType)
         continue
       }
@@ -939,6 +942,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         Skipped: len(warnings),
       })
       fmt.Printf("::warning title=数据源解析失败::%s 解析失败或数据无效，已跳过该来源并继续处理其他来源：%s\n", sourceType, err)
+      for _, warning := range warnings {
+        fmt.Printf("::warning title=远程规则异常::%s：%s\n", sourceType, warning)
+      }
       continue
     }
     data.Active = append(data.Active, sourceType)
@@ -1756,7 +1762,7 @@ func main() {
     }
     return "", fmt.Errorf("cannot find repository root")
   }
-  // 选择来源全部成功的输出；不完整输出保留已有文件。
+  // 选择没有整源失败的输出；存在整源失败时保留已有文件。
   selectCompleteDataSets := func(dataSets []*dataSet) ([]*dataSet, bool) {
     successful := []*dataSet{}
     incomplete := false
