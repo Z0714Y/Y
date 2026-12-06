@@ -680,9 +680,9 @@ func validV2FlyURI(raw string) bool {
 // ------ V2Fly 独立原始数据输出模块 ------
 // 仅维护 V2Fly 原始分类快照及解析结果，不参与 CN 主规则处理。
 func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, error) {
-categorySummary := ""
-categoryWarnings := []string{}
-// 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
+  categorySummary := ""
+  categoryWarnings := []string{}
+  // 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
   readV2FlyManifest := func(path string) v2flyManifest {
     manifest := v2flyManifest{
       SourceFiles: map[string]string{},
@@ -792,7 +792,7 @@ categoryWarnings := []string{}
     return categorySummary, categoryWarnings, fmt.Errorf("process V2Fly categories: %s", report.Error)
   }
   reportLog(fmt.Sprintf("V2Fly categories: %d source files, %d parsed files", len(manifest.SourceFiles), len(manifest.ParsedFiles)))
-    return categorySummary, categoryWarnings, nil
+  return categorySummary, categoryWarnings, nil
 }
 
 // 统一同步一次 V2Fly 仓库，并生成 CN 规则和全部分类。
