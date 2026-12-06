@@ -134,6 +134,8 @@ type parsedSource struct {
   Rules            []string
   WhitelistDomains []string
   WhitelistIPs     []string
+  Summary          string
+  Warnings         []string
 }
 // 规则处理数据结构
 // 保存规则文件中的一个分组，包括标题、注释和规则。
