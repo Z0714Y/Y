@@ -113,33 +113,33 @@ func NormalizeDomain(value string) (string, bool) {
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
 // ------ 规则列表解析模块 ------
 func ParseRuleListAuto(content string) ([]string, error) {
-  // 拆分文本行并统一处理换行边界。
-    splitLines := func(content string) []string {
-      if content == "" {
-        return nil
-      }
-      var lines []string
-      start := 0
-      for index := 0; index < len(content); {
-        r, size := utf8.DecodeRuneInString(content[index:])
-        if r != '\n' && r != '\r' && r != '\v' && r != '\f' &&
-          r != '\u001c' && r != '\u001d' && r != '\u001e' &&
-          r != '\u0085' && r != '\u2028' && r != '\u2029' {
-          index += size
-          continue
-        }
-        lines = append(lines, content[start:index])
-        index += size
-        if r == '\r' && index < len(content) && content[index] == '\n' {
-          index++
-        }
-        start = index
-      }
-      if start < len(content) {
-        lines = append(lines, content[start:])
-      }
-      return lines
+// 拆分文本行并统一处理换行边界。
+  splitLines := func(content string) []string {
+    if content == "" {
+      return nil
     }
+    var lines []string
+    start := 0
+    for index := 0; index < len(content); {
+      r, size := utf8.DecodeRuneInString(content[index:])
+      if r != '\n' && r != '\r' && r != '\v' && r != '\f' &&
+        r != '\u001c' && r != '\u001d' && r != '\u001e' &&
+        r != '\u0085' && r != '\u2028' && r != '\u2029' {
+        index += size
+        continue
+      }
+      lines = append(lines, content[start:index])
+      index += size
+      if r == '\r' && index < len(content) && content[index] == '\n' {
+        index++
+      }
+      start = index
+    }
+    if start < len(content) {
+      lines = append(lines, content[start:])
+    }
+    return lines
+  }
 
   // 判断字符是否为 ASCII 数字。
   isASCIIDigit := func(r rune) bool        { return r >= '0' && r <= '9' }
