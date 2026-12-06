@@ -669,7 +669,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
   dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
-    commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
+  commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
 
   path, err := safePath(root, output.Path)
   if err != nil {
@@ -1050,9 +1050,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
 // sortRules 按规则类型和规则内容进行自然数值稳定排序。
 func sortRules(rules []string) {
   typeOrder := map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5, "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8}
-    digitPrefix := regexp.MustCompile("^[0-9]+")
-    asnSortPattern := regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)$`)
-    domainSortTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
+  digitPrefix := regexp.MustCompile("^[0-9]+")
+  asnSortPattern := regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)$`)
+  domainSortTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
 
   // 模块一：自然数值比较
   naturalLess := func(a, b string) bool {
@@ -1623,13 +1623,13 @@ func prepareBody(d *dataSet) error {
 // ------ 文件输出模块 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
-    type outputStatistics struct {
-      NewRules map[string]bool
-      Added int
-      Removed int
-      TypeCounts map[string]int
-      SourceSummary string
-    }
+  type outputStatistics struct {
+    NewRules map[string]bool
+    Added int
+    Removed int
+    TypeCounts map[string]int
+    SourceSummary string
+  }
 
     // 统计规则文件的新增、删除、分组和类型数量。
   calculateOutputStatistics := func(d *dataSet) outputStatistics {
@@ -1778,7 +1778,7 @@ func writeOutput(d *dataSet) error {
 // main 调度配置加载、规则处理、报告生成和文件输出。
 func main() {
   // 从当前目录向上查找仓库根目录。
-    rootDir := func() (string, error) {
+  rootDir := func() (string, error) {
     d, err := os.Getwd()
     if err != nil {
       return "", err
