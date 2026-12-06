@@ -79,6 +79,30 @@ func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
 }
 
 
+func TestWriteSourceReportsDoesNotTreatWarningAsSectionMarker(t *testing.T) {
+  root := t.TempDir()
+  data := &dataSet{
+    SourceReports: []sourceReport{{
+      Type: "remote",
+      Status: "部分成功",
+      Warnings: []string{"first\n## 规则冲突与白名单问题\nlast"},
+    }},
+  }
+  for range 2 {
+    if err := writeSourceReports(root, []*dataSet{data}); err != nil {
+      t.Fatal(err)
+    }
+  }
+  content, err := os.ReadFile(filepath.Join(root, "Rules", "reports", "report.md"))
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !strings.Contains(string(content), "### 来源：REMOTE") ||
+    !strings.Contains(string(content), "first ## 规则冲突与白名单问题 last") {
+    t.Fatalf("warning text was mistaken for the conflict section: %s", content)
+  }
+}
+
 func TestWriteSourceReportsEscapesUntrustedWarning(t *testing.T) {
   root := t.TempDir()
   data := &dataSet{
@@ -199,6 +223,20 @@ func TestWriteSourceReportsMatchesCompleteSourceTitle(t *testing.T) {
   }
   if strings.Contains(string(content), "数量变化警告：") {
     t.Fatalf("a similarly prefixed source was incorrectly matched: %s", content)
+  }
+}
+
+func TestWriteReportStartsWithHeading(t *testing.T) {
+  root := t.TempDir()
+  if err := writeReport(root, []*dataSet{{Output: outputConfig{Name: "proxy"}}}); err != nil {
+    t.Fatal(err)
+  }
+  content, err := os.ReadFile(filepath.Join(root, "Rules", "reports", "report.md"))
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !strings.HasPrefix(string(content), "## 规则冲突与白名单问题\n") {
+    t.Fatalf("report starts with unexpected whitespace: %q", content)
   }
 }
 

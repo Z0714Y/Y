@@ -101,8 +101,11 @@ func writeSourceReports(root string, ds []*dataSet) error {
   conflictSection := ""
   marker := "## 规则冲突与白名单问题"
   previousLines := strings.Split(previous, "\n")
-  if index := strings.Index(previous, marker); index >= 0 {
-    conflictSection = strings.TrimSpace(previous[index:])
+  for index, line := range previousLines {
+    if line == marker {
+      conflictSection = strings.TrimSpace(strings.Join(previousLines[index:], "\n"))
+      break
+    }
   }
   timestamp := time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")
   lines := []string{"# 规则处理报告", "更新时间：" + timestamp + "（北京时间）", "", "## 数据源处理情况"}
@@ -120,10 +123,10 @@ func writeSourceReports(root string, ds []*dataSet) error {
     if absolute < 0 {
       absolute = -absolute
     }
-    if absolute < 100 || absolute*2 < oldCount {
+    if absolute < 100 || float64(absolute)*2 < float64(oldCount) {
       return ""
     }
-    percentage := (absolute*100 + oldCount/2) / oldCount
+    percentage := int(float64(absolute)*100/float64(oldCount) + 0.5)
     direction := "增加"
     if difference < 0 {
       direction = "减少"
@@ -204,15 +207,16 @@ func writeReport(root string, ds []*dataSet) error {
    }
   types := map[string]string{"DUPLICATE": "完全重复", "COVERED": "自定义规则被覆盖", "UPSTREAM_DUPLICATE": "远程规则重复", "UPSTREAM_COVERED": "远程规则覆盖", "WHITELIST_FILTER": "白名单过滤", "WHITELIST_NOT_EFFECTIVE": "白名单未生效"}
   lines := []string{"## 规则冲突与白名单问题", "更新时间：" + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05") + "（北京时间）", fmt.Sprintf("总计：%d 项", len(all))}
+  byOutput := make(map[string][]item, len(ds))
+  for _, x := range all {
+    byOutput[x.name] = append(byOutput[x.name], x)
+  }
   for _, d := range ds {
     name := d.Output.Name
-    selected := []item{}
-    count := map[string]int{}
-    for _, x := range all {
-      if x.name == name {
-        selected = append(selected, x)
-        count[x.e.Type]++
-      }
+    selected := byOutput[name]
+    count := make(map[string]int, len(selected))
+    for _, x := range selected {
+      count[x.e.Type]++
     }
     label := d.Output.Name
     lines = append(lines, "", fmt.Sprintf("### %s · %d 项", label, len(selected)))
@@ -268,10 +272,18 @@ func writeReport(root string, ds []*dataSet) error {
   previous := string(old)
   marker := "## 规则冲突与白名单问题"
   sourceSection := previous
-  if index := strings.Index(previous, marker); index >= 0 {
-    sourceSection = strings.TrimRight(previous[:index], "\n")
+  previousLines := strings.Split(previous, "\n")
+  for index, line := range previousLines {
+    if line == marker {
+      sourceSection = strings.TrimRight(strings.Join(previousLines[:index], "\n"), "\n")
+      break
+    }
   }
-  content = strings.TrimRight(sourceSection, "\n") + "\n\n" + strings.TrimRight(content, "\n") + "\n"
+  if strings.TrimSpace(sourceSection) == "" {
+    content = strings.TrimRight(content, "\n") + "\n"
+  } else {
+    content = strings.TrimRight(sourceSection, "\n") + "\n\n" + strings.TrimRight(content, "\n") + "\n"
+  }
   if strings.TrimSpace(previous) != strings.TrimSpace(content) {
     if err := writeAtomicFile(path, []byte(content)); err != nil {
       return err
