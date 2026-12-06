@@ -1645,10 +1645,7 @@ func writeOutput(d *dataSet) error {
   // 生成规则文件头部的分类、增删和总量统计。
   buildOutputHeader := func(name string, stats outputStatistics) []string {
     typeCounts := stats.TypeCounts
-    header := []string{"# NAME: " + name, "# AUTHOR: Z0714Y", "# REPO: https://github.com/Z0714Y/Y", "# UPDATED: " + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")}
-    if stats.SourceSummary != "" {
-      header = append(header, "# "+stats.SourceSummary)
-    }
+    header := []string{"# NAME: " + name, "# UPDATED: " + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05"), "# REPO: https://github.com/Z0714Y/Y"}
     order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"}
     extra := []string{}
     for kind := range typeCounts {
@@ -1675,7 +1672,11 @@ func writeOutput(d *dataSet) error {
     if stats.Removed > 0 {
       header = append(header, fmt.Sprintf("# REMOVED: %d", stats.Removed))
     }
-    header = append(header, fmt.Sprintf("# TOTAL: %d", len(stats.NewRules)), "")
+    total := fmt.Sprintf("# TOTAL: %d", len(stats.NewRules))
+    if stats.SourceSummary != "" {
+      total += "  " + stats.SourceSummary
+    }
+    header = append(header, total, "")
     return header
   }
   // 比较规则文件内容时忽略更新时间，避免无变化时重复写入。
