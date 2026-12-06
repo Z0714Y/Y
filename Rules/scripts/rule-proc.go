@@ -94,7 +94,6 @@ func addSourceReportWarnings(report *sourceReport, warnings []string) {
     return
   }
   report.Warnings = append(report.Warnings, warnings...)
-  report.Skipped = len(report.Warnings)
   if report.Status == "成功" {
     report.Status = "部分成功"
   }
