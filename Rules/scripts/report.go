@@ -365,7 +365,7 @@ func writeReport(root string, ds []*dataSet) error {
     for _, x := range all {
       if x.e.Type == "WHITELIST_NOT_EFFECTIVE" {
         label := x.name
-        rows = append(rows, fmt.Sprintf("- %s：\x60%s\x60 ← \x60%s\x60", label, x.e.Rule, x.e.Other))
+        rows = append(rows, fmt.Sprintf("- %s：%s ← %s", label, markdownCode(x.e.Rule), markdownCode(x.e.Other)))
       }
     }
     if len(rows) > 0 {
