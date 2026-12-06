@@ -694,8 +694,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     return total, strings.Join(details, ", ")
   }
   // 模块四：执行白名单过滤并记录冲突
-  filterRules := func(rules, whitelistDomains, whitelistIPs []string) ([]string, []pair, []pair) {
+  filterRules := func(rules, whitelistDomains, whitelistIPs []string) ([]string, []pair, []pair, []string) {
     // 步骤一：标准化白名单
+    warnings := []string{}
     domains := map[string]bool{}
     for _, raw := range whitelistDomains {
       raw = strings.TrimSpace(raw)
@@ -705,12 +706,14 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       if strings.HasPrefix(raw, "*.") && !strings.Contains(raw[2:], "*") {
         raw = raw[2:]
       } else if strings.Contains(raw, "*") {
+        warnings = append(warnings, fmt.Sprintf("白名单域名 %q 含非标准通配符，已跳过", raw))
         fmt.Printf("::warning title=白名单通配符::白名单条目 %s 含非标准通配符，已跳过。\n", raw)
         continue
       }
       if domain := domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
         domains[domain] = true
       } else {
+        warnings = append(warnings, fmt.Sprintf("白名单域名 %q 无效，已跳过", raw))
         fmt.Printf("::warning title=白名单无效::白名单条目 %s 不是合法域名，已跳过。\n", raw)
       }
     }
@@ -728,6 +731,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         networks = append(networks, netip.PrefixFrom(address, address.BitLen()))
         continue
       }
+      warnings = append(warnings, fmt.Sprintf("白名单 IP %q 不是合法 IP 或网段，已跳过", raw))
       fmt.Printf("::warning title=白名单 IP 无效::白名单条目 %s 不是合法 IP 或网段，已跳过。\n", raw)
     }
     sort.Slice(networks, func(i, j int) bool {
@@ -812,7 +816,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         }
       }
     }
-    return kept, removed, conflicts
+    return kept, removed, conflicts, warnings
   }
   if old, err := linesFromFile(path); err == nil { data.Old = old } else if !os.IsNotExist(err) { return nil, err }
   nextSection := 0
@@ -954,7 +958,16 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       Skipped: len(warnings),
     })
     if len(result.WhitelistDomains) > 0 || len(result.WhitelistIPs) > 0 {
-      kept, removed, conflicts := filterRules(result.Rules, result.WhitelistDomains, result.WhitelistIPs)
+      kept, removed, conflicts, filterWarnings := filterRules(result.Rules, result.WhitelistDomains, result.WhitelistIPs)
+      if len(filterWarnings) > 0 {
+        report := &data.SourceReports[len(data.SourceReports)-1]
+        report.Status = "部分成功"
+        report.Warnings = append(report.Warnings, filterWarnings...)
+        report.Skipped += len(filterWarnings)
+        for _, warning := range filterWarnings {
+          fmt.Printf("::warning title=白名单条目异常::%s：%s\n", sourceType, warning)
+        }
+      }
       for _, item := range removed {
         fmt.Printf("[WHITELIST] upstream %s -> whitelist: %s; upstream rule excluded.\n", item.Rule, item.Cover)
       }
