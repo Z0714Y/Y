@@ -4,7 +4,7 @@
 # 2. 数据来源
 #  以 Rules/scripts/config.json 中启用且被输出引用的输入源为准。
 # 3. 处理流程
-#  使用 Go 运行 Rules/scripts/rule-proc.go；GFWList、GreatFire、V2Fly 分别由对应子包解析，其他远程规则源由 custom 子包自动识别格式。
+#  使用 Go 构建 Rules/scripts 目录；GFWList、GreatFire、V2Fly 分别由根目录中的专用解析器处理，其他远程规则源由 custom_parser.go 自动识别格式。
 #  上游规则优先于自定义规则；保留自定义分组结构，并记录重复、覆盖及无效规则。
 # 4. 输出结果
 #  生成 Rules/Proxy.txt、Rules/Direct.txt、V2Fly 全量分类数据及 Rules/reports/ 下的处理报告；内容变化时提交并推送到 Y/main，随后同步两个规则文件到 R/Rules。
