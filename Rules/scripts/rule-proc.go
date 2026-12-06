@@ -202,7 +202,6 @@ func buildHTTPHelpers() (
     ip := net.ParseIP(host)
     return ip != nil && ip.IsLoopback()
   }
-
   // 获取远程来源，处理重定向、重试和响应内容。
   fetchSource = func(raw string) (string, error) {
     raw = strings.TrimSpace(raw)
@@ -241,10 +240,20 @@ func buildHTTPHelpers() (
           return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
         }
       } else {
-        body, readErr := io.ReadAll(io.LimitReader(resp.Body, (64<<20)+1))
+        const defaultMaxSize int64 = 64 << 20
+        const absoluteMaxSize int64 = 256 << 20
+        maxSize := resp.ContentLength
+        if maxSize <= 0 {
+          maxSize = defaultMaxSize
+        }
+        if maxSize > absoluteMaxSize {
+          resp.Body.Close()
+          return "", fmt.Errorf("remote source exceeds 256 MiB limit: %s", raw)
+        }
+        body, readErr := io.ReadAll(io.LimitReader(resp.Body, maxSize+1))
         closeErr := resp.Body.Close()
-        if readErr == nil && len(body) > 64<<20 {
-          return "", fmt.Errorf("remote source exceeds 64 MiB limit: %s", raw)
+        if readErr == nil && int64(len(body)) > maxSize {
+          return "", fmt.Errorf("remote source exceeds size limit: %s", raw)
         }
         if readErr != nil {
           last = readErr
