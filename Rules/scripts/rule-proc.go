@@ -706,118 +706,165 @@ func ancestors(d string) []string {
   return a
 }
 // 按自然数值顺序比较字符串中的数字段和普通字符。
-func naturalLess(a, b string) bool {
-  a = strings.ToLower(a)
-  b = strings.ToLower(b)
-  i, j := 0, 0
-  for i < len(a) && j < len(b) {
-    if a[i] >= '0' && a[i] <= '9' && b[j] >= '0' && b[j] <= '9' {
-      x, y := i, j
-      for x < len(a) && a[x] >= '0' && a[x] <= '9' {
-        x++
+// 按统一规则顺序稳定排序，并为相同排序键提供确定性次序。
+func sortRules(rules []string) {
+  naturalLess := func(a, b string) bool {
+    a = strings.ToLower(a)
+    b = strings.ToLower(b)
+    i, j := 0, 0
+    for i < len(a) && j < len(b) {
+      if a[i] >= '0' && a[i] <= '9' && b[j] >= '0' && b[j] <= '9' {
+        x, y := i, j
+        for x < len(a) && a[x] >= '0' && a[x] <= '9' {
+          x++
+        }
+        for y < len(b) && b[y] >= '0' && b[y] <= '9' {
+          y++
+        }
+        na, nb := strings.TrimLeft(a[i:x], "0"), strings.TrimLeft(b[j:y], "0")
+        if len(na) != len(nb) {
+          return len(na) < len(nb)
+        }
+        if na != nb {
+          return na < nb
+        }
+        i = x
+        j = y
+        continue
       }
-      for y < len(b) && b[y] >= '0' && b[y] <= '9' {
-        y++
+      if a[i] != b[j] {
+        return a[i] < b[j]
       }
-      na, nb := strings.TrimLeft(a[i:x], "0"), strings.TrimLeft(b[j:y], "0")
-      if len(na) != len(nb) {
-        return len(na) < len(nb)
-      }
-      if na != nb {
-        return na < nb
-      }
-      i = x
-      j = y
-      continue
+      i++
+      j++
     }
-    if a[i] != b[j] {
-      return a[i] < b[j]
-    }
-    i++
-    j++
+    return len(a)-i < len(b)-j
   }
-  return len(a)-i < len(b)-j
-}
-// 按规则类型及各类型的专用排序条件比较两条规则。
-func lessRule(a, b string) bool {
-  ka, va, oka := splitRule(a)
-  kb, vb, okb := splitRule(b)
-  if !oka {
-    if okb {
+  lessRule := func(a, b string) bool {
+    ka, va, oka := splitRule(a)
+    kb, vb, okb := splitRule(b)
+    if !oka {
+      if okb {
+        return true
+      }
+      if len(a) != len(b) {
+        return len(a) < len(b)
+      }
+      if naturalLess(a, b) {
+        return true
+      }
+      if naturalLess(b, a) {
+        return false
+      }
+      if !strings.EqualFold(a, b) {
+        return strings.ToLower(a) < strings.ToLower(b)
+      }
+      return a < b
+    }
+    if !okb {
       return true
     }
-    if len(a) != len(b) {
-      return len(a) < len(b)
+    oa, oka := typeOrder[ka]
+    ob, okb := typeOrder[kb]
+    if !oka {
+      oa = 98
     }
-    if naturalLess(a, b) {
-      return true
+    if !okb {
+      ob = 98
     }
-    if naturalLess(b, a) {
-      return false
+    if oa != ob {
+      return oa < ob
     }
-    if !strings.EqualFold(a, b) {
-      return strings.ToLower(a) < strings.ToLower(b)
-    }
-    return a < b
-  }
-  if !okb {
-    return true
-  }
-  oa, oka := typeOrder[ka]
-  ob, okb := typeOrder[kb]
-  if !oka {
-    oa = 98
-  }
-  if !okb {
-    ob = 98
-  }
-  if oa != ob {
-    return oa < ob
-  }
-  if domainSortTypes[ka] {
-    a, b = va, vb
-    pa := digitPrefix.FindString(a)
-    pb := digitPrefix.FindString(b)
-    ga, gb := 2, 2
-    if pa != "" {
-      ga = 0
-    } else if len(a) > 0 && ((a[0] >= 'a' && a[0] <= 'z') || (a[0] >= 'A' && a[0] <= 'Z')) {
-      ga = 1
-    }
-    if pb != "" {
-      gb = 0
-    } else if len(b) > 0 && ((b[0] >= 'a' && b[0] <= 'z') || (b[0] >= 'A' && b[0] <= 'Z')) {
-      gb = 1
-    }
-    if ga != gb {
-      return ga < gb
-    }
-    if ga == 1 && !strings.EqualFold(a[:1], b[:1]) {
-      return strings.ToLower(a[:1]) < strings.ToLower(b[:1])
-    }
-    if len(a) != len(b) {
-      return len(a) < len(b)
-    }
-    if ga == 0 && len(pa) != len(pb) {
-      return len(pa) < len(pb)
-    }
-    if ga == 0 && pa != pb {
-      return naturalLess(pa, pb)
-    }
-    return len(strings.Split(a, ".")[0]) < len(strings.Split(b, ".")[0])
-  }
-  if ka == "IP-CIDR" || ka == "IP-CIDR6" {
-    ia, validA := ipOf(ka + "," + va)
-    ib, validB := ipOf(kb + "," + vb)
-    if validA != validB {
-      return validA
-    }
-    if validA {
-      if c := ia.Prefix.Addr().Compare(ib.Prefix.Addr()); c != 0 {
-        return c < 0
+    if domainSortTypes[ka] {
+      a, b = va, vb
+      pa := digitPrefix.FindString(a)
+      pb := digitPrefix.FindString(b)
+      ga, gb := 2, 2
+      if pa != "" {
+        ga = 0
+      } else if len(a) > 0 && ((a[0] >= 'a' && a[0] <= 'z') || (a[0] >= 'A' && a[0] <= 'Z')) {
+        ga = 1
       }
-      if ia.Prefix.Bits() != ib.Prefix.Bits() {
-        return ia.Prefix.Bits() < ib.Prefix.Bits()
+      if pb != "" {
+        gb = 0
+      } else if len(b) > 0 && ((b[0] >= 'a' && b[0] <= 'z') || (b[0] >= 'A' && b[0] <= 'Z')) {
+        gb = 1
+      }
+      if ga != gb {
+        return ga < gb
+      }
+      if ga == 1 && !strings.EqualFold(a[:1], b[:1]) {
+        return strings.ToLower(a[:1]) < strings.ToLower(b[:1])
+      }
+      if len(a) != len(b) {
+        return len(a) < len(b)
+      }
+      if ga == 0 && len(pa) != len(pb) {
+        return len(pa) < len(pb)
+      }
+      if ga == 0 && pa != pb {
+        return naturalLess(pa, pb)
+      }
+      return len(strings.Split(a, ".")[0]) < len(strings.Split(b, ".")[0])
+    }
+    if ka == "IP-CIDR" || ka == "IP-CIDR6" {
+      ia, validA := ipOf(ka + "," + va)
+      ib, validB := ipOf(kb + "," + vb)
+      if validA != validB {
+        return validA
+      }
+      if validA {
+        if c := ia.Prefix.Addr().Compare(ib.Prefix.Addr()); c != 0 {
+          return c < 0
+        }
+        if ia.Prefix.Bits() != ib.Prefix.Bits() {
+          return ia.Prefix.Bits() < ib.Prefix.Bits()
+        }
+        if !strings.EqualFold(va, vb) {
+          return strings.ToLower(va) < strings.ToLower(vb)
+        }
+        return va < vb
+      }
+      if len(va) != len(vb) {
+        return len(va) < len(vb)
+      }
+      if naturalLess(va, vb) {
+        return true
+      }
+      if naturalLess(vb, va) {
+        return false
+      }
+      if !strings.EqualFold(va, vb) {
+        return strings.ToLower(va) < strings.ToLower(vb)
+      }
+      return va < vb
+    }
+    if ka == "IP-ASN" {
+      ma := asnSortPattern.FindStringSubmatch(va)
+      mb := asnSortPattern.FindStringSubmatch(vb)
+      matchA, matchB := len(ma) > 2, len(mb) > 2
+      if matchA != matchB {
+        return matchA
+      }
+      if matchA {
+        na := strings.TrimLeft(ma[1], "0")
+        nb := strings.TrimLeft(mb[1], "0")
+        if len(na) != len(nb) {
+          return len(na) < len(nb)
+        }
+        if na != nb {
+          return na < nb
+        }
+        if !strings.EqualFold(ma[2], mb[2]) {
+          return strings.ToLower(ma[2]) < strings.ToLower(mb[2])
+        }
+      } else {
+        if naturalLess(va, vb) {
+          return true
+        }
+        if naturalLess(vb, va) {
+          return false
+        }
       }
       if !strings.EqualFold(va, vb) {
         return strings.ToLower(va) < strings.ToLower(vb)
@@ -826,6 +873,11 @@ func lessRule(a, b string) bool {
     }
     if len(va) != len(vb) {
       return len(va) < len(vb)
+    }
+    firstA, _ := utf8.DecodeRuneInString(va)
+    firstB, _ := utf8.DecodeRuneInString(vb)
+    if unicode.IsDigit(firstA) != unicode.IsDigit(firstB) {
+      return unicode.IsDigit(firstA)
     }
     if naturalLess(va, vb) {
       return true
@@ -838,75 +890,18 @@ func lessRule(a, b string) bool {
     }
     return va < vb
   }
-  if ka == "IP-ASN" {
-    ma := asnSortPattern.FindStringSubmatch(va)
-    mb := asnSortPattern.FindStringSubmatch(vb)
-    matchA, matchB := len(ma) > 2, len(mb) > 2
-    if matchA != matchB {
-      return matchA
-    }
-    if matchA {
-      na := strings.TrimLeft(ma[1], "0")
-      nb := strings.TrimLeft(mb[1], "0")
-      if len(na) != len(nb) {
-        return len(na) < len(nb)
-      }
-      if na != nb {
-        return na < nb
-      }
-      if !strings.EqualFold(ma[2], mb[2]) {
-        return strings.ToLower(ma[2]) < strings.ToLower(mb[2])
-      }
-    } else {
-      if naturalLess(va, vb) {
-        return true
-      }
-      if naturalLess(vb, va) {
-        return false
-      }
-    }
-    if !strings.EqualFold(va, vb) {
-      return strings.ToLower(va) < strings.ToLower(vb)
-    }
-    return va < vb
-  }
-  if len(va) != len(vb) {
-    return len(va) < len(vb)
-  }
-  firstA, _ := utf8.DecodeRuneInString(va)
-  firstB, _ := utf8.DecodeRuneInString(vb)
-  if unicode.IsDigit(firstA) != unicode.IsDigit(firstB) {
-    return unicode.IsDigit(firstA)
-  }
-  if naturalLess(va, vb) {
-    return true
-  }
-  if naturalLess(vb, va) {
-    return false
-  }
-  if !strings.EqualFold(va, vb) {
-    return strings.ToLower(va) < strings.ToLower(vb)
-  }
-  return va < vb
-}
-// 按统一规则顺序稳定排序。
-func sortRuleList(a []string) {
-  sort.SliceStable(a, func(i, j int) bool { return lessRule(a[i], a[j]) })
-}
-// 按规则顺序排序，并为相同排序键提供确定性次序。
-func sortUpstreamRuleList(a []string) {
-  sort.SliceStable(a, func(i, j int) bool {
-    if lessRule(a[i], a[j]) {
+  sort.SliceStable(rules, func(i, j int) bool {
+    if lessRule(rules[i], rules[j]) {
       return true
     }
-    if lessRule(a[j], a[i]) {
+    if lessRule(rules[j], rules[i]) {
       return false
     }
-    ai, aj := strings.ToLower(a[i]), strings.ToLower(a[j])
+    ai, aj := strings.ToLower(rules[i]), strings.ToLower(rules[j])
     if ai != aj {
       return ai < aj
     }
-    return a[i] < a[j]
+    return rules[i] < rules[j]
   })
 }
 // 根据注释标题和规则内容恢复输入文件的分组结构。
@@ -995,7 +990,7 @@ func makeWhitelist(ds, ips []string) (map[string]bool, []netip.Prefix) {
 func filterWhitelist(rules []string, ds map[string]bool, nets []netip.Prefix) ([]string, []pair, []pair) {
   kept := []string{}
   removed := []pair{}
-  sortUpstreamRuleList(rules)
+  sortRules(rules)
   for _, r := range rules {
     k, _, _ := splitRule(r)
     d := domainOf(r)
@@ -1083,7 +1078,7 @@ func suffixCoverRule(rule string, suffixes map[string]string) string {
 }
 // 移除上游规则中的重复项和被覆盖项，并记录处理事件。
 func reduceUpstream(rules []string, events *[]event) []string {
-  sortUpstreamRuleList(rules)
+  sortRules(rules)
   seen := map[string]string{}
   uniq := []string{}
   for _, r := range rules {
@@ -1284,7 +1279,7 @@ func prepareBody(d *dataSet) error {
       }
       cursor++
     }
-    sortRuleList(good)
+    sortRules(good)
     body = append(body, good...)
   }
   if len(body) > 0 {
@@ -1292,7 +1287,7 @@ func prepareBody(d *dataSet) error {
   }
   body = append(body, "# "+d.UpstreamLabel)
   up := append([]string{}, d.Upstream...)
-  sortUpstreamRuleList(up)
+  sortRules(up)
   body = append(body, up...)
   d.Body = body
   return nil
