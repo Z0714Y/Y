@@ -839,6 +839,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       }
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
+          Order: source.Order,
         Kind: kind,
         Status: "失败",
         Error: source.Error,
@@ -872,6 +873,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         message := "local source contains no valid rules"
         data.SourceReports = append(data.SourceReports, sourceReport{
           Type: sourceType,
+          Order: source.Order,
           Kind: "本地",
           Status: "失败",
           Error: message,
@@ -910,6 +912,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       }
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
+          Order: source.Order,
         Kind: "本地",
         Count: count,
         Status: status,
@@ -935,6 +938,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     if err != nil {
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
+          Order: source.Order,
         Kind: "远程",
         Status: "失败",
         Error: err.Error(),
@@ -957,6 +961,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     data.SourceReports = append(data.SourceReports, sourceReport{
       Type: sourceType,
+          Order: source.Order,
       Kind: "远程",
       Count: len(result.Rules),
       Status: status,
