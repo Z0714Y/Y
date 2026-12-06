@@ -24,6 +24,7 @@ import (
   "fmt"
   "os"
   "os/exec"
+  "net/url"
   "path/filepath"
   "sort"
   "strings"
@@ -816,11 +817,24 @@ func v2flySHA256(content []byte) string {
   return hex.EncodeToString(sum[:])
 }
 
+// 仅允许从 GitHub HTTPS 仓库同步 V2Fly 数据。
+func validV2FlyURI(raw string) bool {
+  parsed, err := url.Parse(strings.TrimSpace(raw))
+  if err != nil || parsed.Scheme != "https" ||
+    !strings.EqualFold(parsed.Hostname(), "github.com") ||
+    parsed.Port() != "" || parsed.User != nil ||
+    parsed.RawQuery != "" || parsed.Fragment != "" {
+    return false
+  }
+  parts := strings.Split(strings.Trim(parsed.Path, "/"), "/")
+  return len(parts) == 2 && parts[0] != "" && parts[1] != ""
+}
+
 // 统一同步一次 V2Fly 仓库，并生成 CN 规则和全部分类。
 func RunV2Fly(uri, root string) ([]string, error) {
   uri = strings.TrimSpace(uri)
-  if !strings.HasPrefix(uri, "https://") {
-    return nil, fmt.Errorf("invalid V2Fly repository URI: %q", uri)
+  if !validV2FlyURI(uri) {
+    return nil, fmt.Errorf("invalid V2Fly GitHub repository URI: %q", uri)
   }
 
   ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
