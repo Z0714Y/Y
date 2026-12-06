@@ -43,6 +43,36 @@ func TestParseGreatFireSourceKeepsRawPages(t *testing.T) {
   }
 }
 
+
+func TestParseGreatFireSourceContinuesWhenSnapshotWriteFails(t *testing.T) {
+  server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    _, _ = w.Write([]byte(`{"total":1,"items":[{"registrable":"a.example"}]}`))
+  }))
+  defer server.Close()
+  root := t.TempDir()
+  if err := os.MkdirAll(filepath.Join(root, "Rules", "data"), 0755); err != nil {
+    t.Fatal(err)
+  }
+  if err := os.WriteFile(filepath.Join(root, "Rules", "data", "greatfire"), []byte("blocked"), 0644); err != nil {
+    t.Fatal(err)
+  }
+  source := sourceData{
+    Config: inputConfig{
+      Name: "greatfire",
+      Parser: "greatfire_parser.go",
+      Output: "proxy",
+      Args: configArgs{URI: server.URL},
+    },
+  }
+  result, err := parseGreatFireSource(source, root, buildHTTPHelpers().validSourceURL)
+  if err != nil {
+    t.Fatalf("snapshot failure affected rule parsing: %v", err)
+  }
+  if len(result.Rules) != 1 || result.Rules[0] != "DOMAIN-SUFFIX,a.example" {
+    t.Fatalf("unexpected rules after snapshot failure: %#v", result.Rules)
+  }
+}
+
 // ------ 数据构建测试 ------
 func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
   server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
