@@ -143,7 +143,7 @@ func normalizeIP(value string, version int) (string, bool) {
   if zone != "" && !prefix.Addr().Is6() {
     return "", false
   }
-  // Python ipaddress preserves an IPv6 scope ID only for a host-sized /128.
+  // IPv6 区域标识仅在主机地址 /128 时保留。
   if zone != "" && prefix.Bits() == 128 {
     return prefix.Addr().String() + "%" + zone + "/128", true
   }
