@@ -161,24 +161,6 @@ func ParseGFWListRules(content string) RuleResult {
   return result
 }
 
-// ------ 独立原始数据输出模块 ------
-// 仅保存 GFWList 原始响应和解析结果，不参与主规则处理。
-func writeGFWListData(root string, raw []byte, rules []string) error {
-  base := filepath.Join(root, "Rules", "data", "gfwlist")
-  sourceDir := filepath.Join(base, "source")
-  parsedDir := filepath.Join(base, "parsed")
-  if err := os.MkdirAll(sourceDir, 0755); err != nil {
-    return err
-  }
-  if err := os.WriteFile(filepath.Join(sourceDir, "gfwlist.txt"), raw, 0644); err != nil {
-    return err
-  }
-  if err := os.MkdirAll(parsedDir, 0755); err != nil {
-    return err
-  }
-  return os.WriteFile(filepath.Join(parsedDir, "gfwlist.txt"), []byte(strings.Join(rules, "\n")+"\n"), 0644)
-}
-
 // 将 GFWList 解析结果转换为主流程使用的统一来源数据。
 
 
@@ -201,4 +183,22 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
     Warnings: result.Warnings,
     WhitelistDomains: result.WhitelistDomains,
   }, nil
+}
+
+// ------ 独立原始数据输出模块 ------
+// 仅保存 GFWList 原始响应和解析结果，不参与主规则处理。
+func writeGFWListData(root string, raw []byte, rules []string) error {
+  base := filepath.Join(root, "Rules", "data", "gfwlist")
+  sourceDir := filepath.Join(base, "source")
+  parsedDir := filepath.Join(base, "parsed")
+  if err := os.MkdirAll(sourceDir, 0755); err != nil {
+    return err
+  }
+  if err := os.WriteFile(filepath.Join(sourceDir, "gfwlist.txt"), raw, 0644); err != nil {
+    return err
+  }
+  if err := os.MkdirAll(parsedDir, 0755); err != nil {
+    return err
+  }
+  return os.WriteFile(filepath.Join(parsedDir, "gfwlist.txt"), []byte(strings.Join(rules, "\n")+"\n"), 0644)
 }
