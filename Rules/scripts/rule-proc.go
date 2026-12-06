@@ -104,7 +104,7 @@ func addSourceReportWarnings(report *sourceReport, warnings []string) {
 }
 
 // 统计去重后各来源最终保留的规则数量。
-func updateSourceReportCounts(data *dataSet, remoteEntries []entry, removed []bool) {
+func updateSourceReportCounts(data *dataSet, remoteEntries []entry, removed map[int]bool) {
   sourceCounts := map[string]int{}
   for _, item := range remoteEntries {
     if sourceType := data.SourceTypes[item.Source]; sourceType != "" {
