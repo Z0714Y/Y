@@ -23,6 +23,7 @@ on:
     paths:
       - "Rules/data/proxy.txt"
       - "Rules/data/direct.txt"
+      - "Rules/scripts/**"
   workflow_dispatch:
 
 permissions:
