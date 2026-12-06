@@ -356,6 +356,32 @@ func TestResolveV2FlyListResetsFailedTraversalState(t *testing.T) {
   }
 }
 
+func TestEnsureV2FlyDirectoryRejectsFilesAndSymlinks(t *testing.T) {
+  root := t.TempDir()
+  file := filepath.Join(root, "file")
+  if err := os.WriteFile(file, []byte("blocked"), 0644); err != nil {
+    t.Fatal(err)
+  }
+  if err := ensureV2FlyDirectory(file); err == nil {
+    t.Fatal("snapshot directory accepted a regular file")
+  }
+  link := filepath.Join(root, "link")
+  if err := os.Symlink(root, link); err != nil {
+    t.Fatal(err)
+  }
+  if err := ensureV2FlyDirectory(link); err == nil {
+    t.Fatal("snapshot directory accepted a symlink")
+  }
+  dir := filepath.Join(root, "created", "nested")
+  if err := ensureV2FlyDirectory(dir); err != nil {
+    t.Fatalf("valid snapshot directory creation failed: %v", err)
+  }
+  info, err := os.Lstat(dir)
+  if err != nil || !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+    t.Fatalf("invalid snapshot directory: %#v, %v", info, err)
+  }
+}
+
 func TestValidV2FlyURI(t *testing.T) {
   if !validV2FlyURI("https://github.com/v2fly/domain-list-community.git") {
     t.Fatal("official V2Fly GitHub URL should be accepted")
