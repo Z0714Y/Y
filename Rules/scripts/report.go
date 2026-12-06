@@ -27,6 +27,22 @@ type sourceReport struct {
   Skipped int
 }
 
+// 汇总被跳过的规则类型及数量。
+func formatSkippedRuleCounts(skipped map[string]int) (int, string) {
+  kinds := make([]string, 0, len(skipped))
+  total := 0
+  for kind, count := range skipped {
+    kinds = append(kinds, kind)
+    total += count
+  }
+  sort.Strings(kinds)
+  details := make([]string, 0, len(kinds))
+  for _, kind := range kinds {
+    details = append(details, fmt.Sprintf("%s: %d", kind, skipped[kind]))
+  }
+  return total, strings.Join(details, ", ")
+}
+
 // 创建来源报告并设置来源标识。
 func newSourceReport(sourceType, kind string) sourceReport {
   return sourceReport{Type: sourceType, Kind: kind}
