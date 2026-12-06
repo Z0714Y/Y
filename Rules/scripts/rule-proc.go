@@ -233,6 +233,7 @@ type dataSet struct {
   Old            []string
   Sections       []section
   Entries        []entry
+  OrderedEntries []entry
   Upstream       []string
   Removed        map[int]bool
   Body           []string
@@ -1339,6 +1340,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   if old, err := linesFromFile(path); err == nil { data.Old = old } else if !os.IsNotExist(err) { return nil, err }
 
   upstream := map[string]bool{}
+  nextSection := 0
   sourceNames := make([]string, 0, len(loaded))
   for name, source := range loaded {
     if source.Config.Output == output.Name {
@@ -1400,6 +1402,17 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         continue
       }
       data.Active = append(data.Active, sourceType)
+      for _, section := range sections {
+        for ruleIndex, rule := range section.Rules {
+          data.OrderedEntries = append(data.OrderedEntries, entry{
+            Rule: rule,
+            Source: "自定义",
+            Section: nextSection,
+            Index: ruleIndex,
+          })
+        }
+        nextSection++
+      }
       data.Sections = append(data.Sections, sections...)
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
@@ -1446,10 +1459,25 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       data.WhiteConflicts = append(data.WhiteConflicts, conflicts...)
       result.Rules = kept
     }
-    for _, rule := range result.Rules { upstream[rule] = true }
+    for ruleIndex, rule := range result.Rules {
+      upstream[rule] = true
+      data.OrderedEntries = append(data.OrderedEntries, entry{
+        Rule: rule,
+        Source: source.Config.Name,
+        Section: nextSection,
+        Index: ruleIndex,
+      })
+    }
+    nextSection++
   }
   if output.Name == "direct" {
     upstream["GEOIP,CN"] = true
+    data.OrderedEntries = append(data.OrderedEntries, entry{
+      Rule: "GEOIP,CN",
+      Source: "系统",
+      Section: nextSection,
+      Index: 0,
+    })
   }
   for rule := range upstream { data.Upstream = append(data.Upstream, rule) }
   for sectionIndex, section := range data.Sections {
