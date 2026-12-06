@@ -801,7 +801,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
       }
       for _, line := range report[3:] {
         if strings.HasPrefix(line, "- 失败：") || strings.HasPrefix(line, "- 清理失败：") {
-          categoryWarnings = append(categoryWarnings, line)
+          categoryWarnings = append(categoryWarnings, strings.TrimPrefix(line, "- "))
         }
       }
     }
