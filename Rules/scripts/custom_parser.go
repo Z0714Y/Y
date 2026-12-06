@@ -590,3 +590,16 @@ func splitLines(content string) []string {
   }
   return lines
 }
+
+// 使用通用解析器自动识别规则格式。
+func parseCustomSource(source sourceData, root string) (parsedSource, error) {
+  content, err := fetchSource(source.Config.Args.URI)
+  if err != nil {
+    return parsedSource{}, err
+  }
+  rules, err := ParseRuleListAuto(content)
+  if err != nil {
+    return parsedSource{}, fmt.Errorf("automatic rule format detection failed: %w", err)
+  }
+  return parsedSource{Rules: rules}, nil
+}
