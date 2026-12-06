@@ -113,7 +113,7 @@ func NormalizeDomain(value string) (string, bool) {
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
 // ------ 规则列表解析模块 ------
 func ParseRuleListAuto(content string) ([]string, error) {
-// 拆分文本行并统一处理换行边界。
+  // 拆分文本行并统一处理换行边界。
   splitLines := func(content string) []string {
     if content == "" {
       return nil
