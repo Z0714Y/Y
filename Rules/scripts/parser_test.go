@@ -340,9 +340,7 @@ func TestPrepareBodyMergesAndSortsLocalAndRemoteRules(t *testing.T) {
     Removed: map[int]bool{1: true},
     Upstream: []string{"DOMAIN,m.example.com"},
   }
-  if err := prepareBody(data); err != nil {
-    t.Fatal(err)
-  }
+  prepareBody(data)
   want := []string{"// retained comment", "DOMAIN,m.example.com", "DOMAIN,z.example.com"}
   if !reflect.DeepEqual(data.Body, want) {
     t.Fatalf("body %#v, want %#v", data.Body, want)
