@@ -1458,6 +1458,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     for _, rule := range result.Rules { upstream[rule] = true }
   }
+  if output.Name == "direct" {
+    upstream["GEOIP,CN"] = true
+  }
   for rule := range upstream { data.Upstream = append(data.Upstream, rule) }
   for sectionIndex, section := range data.Sections {
     for ruleIndex, rule := range section.Rules {
@@ -1521,18 +1524,6 @@ func writeOutput(d *dataSet) error {
   body := append([]string{}, d.Body...)
   stats := calculateOutputStatistics(d)
   body = formatOutputSections(body, d.Sections, stats)
-  if d.Output.Name == "direct" {
-    x := []string{}
-    for _, l := range body {
-      if strings.TrimSpace(l) != "GEOIP,CN" {
-        x = append(x, l)
-      }
-    }
-    for len(x) > 0 && strings.TrimSpace(x[len(x)-1]) == "" {
-      x = x[:len(x)-1]
-    }
-    body = append(x, "", "GEOIP,CN")
-  }
   newRules := stats.NewRules
   added, removed := stats.Added, stats.Removed
   total := -1
