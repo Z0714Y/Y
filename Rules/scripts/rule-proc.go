@@ -444,7 +444,7 @@ func fetchSource(raw string) (string, error) {
       body, readErr := io.ReadAll(io.LimitReader(resp.Body, (64<<20)+1))
       closeErr := resp.Body.Close()
       if readErr == nil && len(body) > 64<<20 {
-        readErr = fmt.Errorf("remote source exceeds 64 MiB limit")
+        return "", fmt.Errorf("remote source exceeds 64 MiB limit: %s", raw)
       }
       if readErr != nil {
         last = readErr
