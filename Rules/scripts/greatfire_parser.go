@@ -315,6 +315,7 @@ func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
 }
 
 // ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
+// ------ GreatFire 规则转换模块 ------
 func ParseGreatFireRules(apiURL string) ([]string, error) {
   domains, err := ParseGreatFire(apiURL)
   if err != nil {
@@ -330,6 +331,7 @@ func ParseGreatFireRules(apiURL string) ([]string, error) {
 }
 
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
+// ------ GreatFire 来源适配模块 ------
 func parseGreatFireSource(source sourceData, root string) (parsedSource, error) {
   rules, err := ParseGreatFireRules(source.Config.Args.URI)
   if err != nil {
