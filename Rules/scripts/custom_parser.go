@@ -456,7 +456,11 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
     }
   }
 
-  return normalizeRule(mapped, parts[1], lineNumber)
+  value := parts[1]
+  if mapped == "USER-AGENT" && len(parts) > 2 {
+    value = strings.Join(parts[1:], ",")
+  }
+  return normalizeRule(mapped, value, lineNumber)
 }
 
 // 解析带规则类型的一行规则。
