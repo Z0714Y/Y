@@ -28,7 +28,6 @@ import (
 
   "golang.org/x/net/idna"
 )
-
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
 // ------ GreatFire 解析模块 ------
 func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string]struct{}, error) {
@@ -42,7 +41,6 @@ func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string
       Registrable string `json:"registrable"`
     } `json:"items"`
   }
-
   // 校验并标准化 GreatFire 返回的域名，过滤不支持的字符。
   normalizeGreatFireDomain := func(value string) string {
     domain := strings.TrimSpace(value)
@@ -82,7 +80,6 @@ func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string
     }
     return ascii
   }
-
   // 根据响应头和重试次数计算下一次请求前的等待时间。
   greatFireRetryDelay := func(resp *http.Response, attempt int) time.Duration {
     if resp != nil {
@@ -109,7 +106,6 @@ func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string
     }
     return delay
   }
-
   // 等待重试间隔，同时允许整体任务及时取消。
   waitGreatFire := func(ctx context.Context, delay time.Duration) error {
     timer := time.NewTimer(delay)
@@ -121,7 +117,6 @@ func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string
       return ctx.Err()
     }
   }
-
   // 请求指定分页，校验响应并提取该页域名。
   fetchGreatFirePage := func(ctx context.Context, apiURL string, offset int, client *http.Client) (int, []string, error) {
     u, err := url.Parse(apiURL)
@@ -312,7 +307,6 @@ func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string
   }
   return domains, nil
 }
-
 // ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
 // ------ GreatFire 规则转换模块 ------
 func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]string, error) {
@@ -328,7 +322,6 @@ func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]str
   sort.Strings(rules)
   return rules, nil
 }
-
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
 // ------ GreatFire 来源适配模块 ------
 func parseGreatFireSource(source sourceData, root string, validSourceURL func(string) bool) (parsedSource, error) {
