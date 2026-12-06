@@ -164,15 +164,15 @@ func ParseGFWListRules(content string) RuleResult {
 
 
 // ------ GFWList 来源适配模块 ------
-func parseGFWListSource(source sourceData, root string, fetchSource func(string) (string, error)) (parsedSource, error) {
+func parseGFWListSource(source sourceData, root string, fetchSource func(string) (string, error), report *sourceReport) (parsedSource, error) {
   content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
   }
   result := ParseGFWListRules(content)
+  report.Warnings = append(report.Warnings, result.Warnings...)
   return parsedSource{
     Rules: result.Rules,
     WhitelistDomains: result.WhitelistDomains,
-    Warnings: result.Warnings,
   }, nil
 }
