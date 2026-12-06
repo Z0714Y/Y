@@ -15,6 +15,44 @@ import (
 )
 
 
+// 保存 V2Fly 分类处理中的单项异常。
+type v2flyCategoryIssue struct {
+  Name string
+  Error string
+  Cleanup bool
+}
+
+// 保存 V2Fly 全量分类处理的结构化结果。
+type v2flyCategoryReport struct {
+  Failed bool
+  Error string
+  Succeeded int
+  FailedCount int
+  Total int
+  Issues []v2flyCategoryIssue
+}
+
+// 格式化 V2Fly 分类处理摘要。
+func formatV2FlyCategorySummary(report v2flyCategoryReport) string {
+  if report.Failed {
+    return "状态：失败"
+  }
+  return fmt.Sprintf("状态：完成；成功 %d 个，失败 %d 个；官方分类：%d 个", report.Succeeded, report.FailedCount, report.Total)
+}
+
+// 格式化 V2Fly 分类处理异常。
+func formatV2FlyCategoryWarnings(report v2flyCategoryReport) []string {
+  warnings := make([]string, 0, len(report.Issues))
+  for _, issue := range report.Issues {
+    prefix := "失败："
+    if issue.Cleanup {
+      prefix = "清理失败："
+    }
+    warnings = append(warnings, prefix+issue.Name+"；"+issue.Error)
+  }
+  return warnings
+}
+
 // 保存单个来源的处理状态、统计结果及异常信息。
 type sourceReport struct {
   Type string
