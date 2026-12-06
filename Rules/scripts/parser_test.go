@@ -415,3 +415,22 @@ func TestWriteOutputSummarizesRetainedSourceCounts(t *testing.T) {
     t.Fatalf("source summary %q missing from output: %s", want, content)
   }
 }
+
+func TestSortRulesOrdersInvalidRulesConsistently(t *testing.T) {
+  rules := []string{
+    "DOMAIN,example.com",
+    "invalid",
+    "IP-CIDR,192.0.2.0/24",
+    "bad",
+  }
+  sortRules(rules)
+  expected := []string{
+    "bad",
+    "invalid",
+    "DOMAIN,example.com",
+    "IP-CIDR,192.0.2.0/24",
+  }
+  if !reflect.DeepEqual(rules, expected) {
+    t.Fatalf("got %#v, want %#v", rules, expected)
+  }
+}
