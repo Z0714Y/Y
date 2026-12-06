@@ -93,14 +93,13 @@ func writeSourceReports(root string, ds []*dataSet) error {
   if err != nil {
     return err
   }
-  old, err := os.ReadFile(path)
+  previousLines, err := linesFromFile(path)
   if err != nil && !os.IsNotExist(err) {
     return err
   }
-  previous := string(old)
+  previous := strings.Join(previousLines, "\n")
   conflictSection := ""
   marker := "## 规则冲突与白名单问题"
-  previousLines := strings.Split(previous, "\n")
   for index, line := range previousLines {
     if line == marker {
       conflictSection = strings.TrimSpace(strings.Join(previousLines[index:], "\n"))
@@ -265,14 +264,13 @@ func writeReport(root string, ds []*dataSet) error {
     return err
   }
   content := strings.Join(lines, "\n") + "\n"
-  old, err := os.ReadFile(path)
+  previousLines, err := linesFromFile(path)
   if err != nil && !os.IsNotExist(err) {
     return err
   }
-  previous := string(old)
+  previous := strings.Join(previousLines, "\n")
   marker := "## 规则冲突与白名单问题"
   sourceSection := previous
-  previousLines := strings.Split(previous, "\n")
   for index, line := range previousLines {
     if line == marker {
       sourceSection = strings.TrimRight(strings.Join(previousLines[:index], "\n"), "\n")
