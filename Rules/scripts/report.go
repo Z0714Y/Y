@@ -53,6 +53,18 @@ func formatV2FlyCategoryWarnings(report v2flyCategoryReport) []string {
   return warnings
 }
 
+// 输出统一格式的 GitHub Actions 警告。
+func writeGitHubWarning(title, message string) {
+  fmt.Printf("::warning title=%s::%s\n", title, message)
+}
+
+// 输出指定来源的异常警告。
+func writeSourceWarnings(title, sourceType string, warnings []string) {
+  for _, warning := range warnings {
+    writeGitHubWarning(title, sourceType+"："+warning)
+  }
+}
+
 // 保存单个来源的处理状态、统计结果及异常信息。
 type sourceReport struct {
   Type string
