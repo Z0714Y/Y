@@ -89,7 +89,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
       lines = append(lines, "规则数量：未完成", "错误："+strings.Join(strings.Fields(report.Error), " "))
     }
     if report.Skipped > 0 {
-      lines = append(lines, fmt.Sprintf("异常规则：%d 条已跳过", report.Skipped))
+      lines = append(lines, fmt.Sprintf("异常项：%d 条已跳过", report.Skipped))
       for _, warning := range report.Warnings {
         lines = append(lines, "- "+strings.Join(strings.Fields(warning), " "))
       }
