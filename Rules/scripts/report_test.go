@@ -127,6 +127,33 @@ func TestWriteSourceReportsPreservesConfiguredSourceOrder(t *testing.T) {
   }
 }
 
+func TestWriteSourceReportsMatchesCompleteSourceTitle(t *testing.T) {
+  root := t.TempDir()
+  reportPath := filepath.Join(root, "Rules", "reports", "report.md")
+  if err := os.MkdirAll(filepath.Dir(reportPath), 0755); err != nil {
+    t.Fatal(err)
+  }
+  previous := "# 规则处理报告\n\n### 来源：FOOBAR\n状态：成功\n最终保留规则：1000 条\n\n## 规则冲突与白名单问题\n"
+  if err := os.WriteFile(reportPath, []byte(previous), 0644); err != nil {
+    t.Fatal(err)
+  }
+  data := &dataSet{
+    SourceReports: []sourceReport{
+      {Type: "foo", Kind: "远程", Count: 200, Status: "成功"},
+    },
+  }
+  if err := writeSourceReports(root, []*dataSet{data}); err != nil {
+    t.Fatal(err)
+  }
+  content, err := os.ReadFile(reportPath)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if strings.Contains(string(content), "数量变化警告：") {
+    t.Fatalf("a similarly prefixed source was incorrectly matched: %s", content)
+  }
+}
+
 func TestWriteReportSummarizesRemoteEventsAndKeepsCustomDetails(t *testing.T) {
   root := t.TempDir()
   data := &dataSet{
