@@ -33,15 +33,15 @@ import (
 // ------ GreatFire 解析模块 ------
 func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
   const greatFirePageSize = 200
-    const greatFireMaxRetryDelay = 30 * time.Second
-    const greatFireMaxResponseSize = 8 << 20
-    const greatFireMaxTotal = 2000000
-    type greatFirePage struct {
-      Total int `json:"total"`
-      Items []struct {
-        Registrable string `json:"registrable"`
-      } `json:"items"`
-    }
+  const greatFireMaxRetryDelay = 30 * time.Second
+  const greatFireMaxResponseSize = 8 << 20
+  const greatFireMaxTotal = 2000000
+  type greatFirePage struct {
+    Total int `json:"total"`
+    Items []struct {
+      Registrable string `json:"registrable"`
+    } `json:"items"`
+  }
 
   // 校验并标准化 GreatFire 返回的域名，过滤不支持的字符。
   normalizeGreatFireDomain := func(value string) string {
