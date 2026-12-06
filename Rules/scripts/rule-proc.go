@@ -39,16 +39,10 @@ import (
 )
 
 // ------ 公共定义 ------
+// 一、公共规则常量与匹配器
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
-// 专用域名解析器允许输出的通用规则类型。
-// 最终规则文件中各规则类型的固定排序优先级。
-// 匹配规则值开头的连续数字，用于数字分组排序。
-// 提取 ASN 编号及其后缀文本，供 IP-ASN 排序使用。
 var asnPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)$`)
-// 使用域名排序规则处理的规则类型。
-// 识别被注释掉的规则行，以便保留其规则类型信息。
-// 限定来源标识符，避免报告文件路径逃逸。
 // 将规则类型列表转换为便于查询的集合。
 func ruleTypeSet(values ...string) map[string]bool {
   result := make(map[string]bool, len(values))
@@ -58,6 +52,8 @@ func ruleTypeSet(values ...string) map[string]bool {
   return result
 }
 
+// 二、公共数据结构
+// 配置与来源数据结构
 // 保存数据源的远程地址或本地文件路径。
 type configArgs struct {
   // 远程数据源地址。
@@ -113,6 +109,7 @@ type parsedSource struct {
   WhitelistIPs []string
 }
 
+// 规则处理与输出数据结构
 // 保存规则文件中的一个分组，包括标题、注释、规则和来源。
 type section struct {
   Header    string
@@ -148,6 +145,7 @@ type dataSet struct {
   SourceSections map[string][]int
   SourceTypes    map[string]string
 }
+// IP 处理数据结构
 // 保存标准化后的 IP 网段。
 type ipInfo struct {
   Prefix netip.Prefix
@@ -155,6 +153,8 @@ type ipInfo struct {
 
 var sharedAddressRange = netip.MustParsePrefix("100.64.0.0/10")
 
+// 三、公共辅助函数
+// 路径安全
 // 解析仓库内路径，并阻止路径越界及符号链接逃逸。
 func safePath(root, p string) (string, error) {
   if filepath.IsAbs(p) || strings.TrimSpace(p) == "" {
@@ -197,9 +197,7 @@ func safePath(root, p string) (string, error) {
 }
 
 
-
-
-
+// 网络访问安全
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
 func validSourceURL(raw string) bool {
   parsed, err := url.Parse(strings.TrimSpace(raw))
@@ -230,7 +228,6 @@ func validSourceURL(raw string) bool {
   }
   return ip != nil && ip.IsLoopback()
 }
-
 
 
 // 创建使用受限 DNS 解析和 IP 固定的 HTTP 传输层。
@@ -283,7 +280,7 @@ func safeHTTPTransport() *http.Transport {
   transport.Proxy = nil
   transport.DialContext = safeDialContext
   return transport
-  }
+}
 
 // 通过 HTTPS 获取远程规则内容并仅重试临时错误。
 func fetchSource(raw string) (string, error) {
@@ -349,6 +346,7 @@ func fetchSource(raw string) (string, error) {
   return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
 }
 
+// 规则解析
 // 将一条规则拆分为类型和值。
 func splitRule(r string) (string, string, bool) {
   i := strings.IndexByte(r, ',')
@@ -408,6 +406,7 @@ func ancestors(d string) []string {
   return a
 }
 
+// 文件写入
 // 在目标目录内写入临时文件并原子替换，避免中断时留下半截文件。
 func writeAtomicFile(path string, content []byte) error {
   dir := filepath.Dir(path)
