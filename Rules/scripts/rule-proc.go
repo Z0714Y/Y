@@ -135,17 +135,6 @@ type parsedSource struct {
   WhitelistDomains []string
   WhitelistIPs     []string
 }
-// 保存单个来源的处理状态、统计结果及异常信息。
-type sourceReport struct {
-  Type string
-  Kind string
-  Count int
-  Status string
-  Error string
-  Summary string
-  Warnings []string
-  Skipped int
-}
 // 规则处理数据结构
 // 保存规则文件中的一个分组，包括标题、注释和规则。
 type section struct {
