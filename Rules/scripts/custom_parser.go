@@ -44,28 +44,13 @@ var (
   reGeoIP    = regexp.MustCompile("^[A-Z]{2}$")
 )
 
-// 统一规则类型集合。
-var commonRuleTypes = typeSet(
-  "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
-  "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP",
-)
-
 // Quantumult X 专用规则类型别名。
-var quantumultXRuleTypes = typeSet(
+var quantumultXRuleTypes = ruleTypeSet(
   "HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD", "IP6-CIDR",
 )
 
 // 可作为域名规则处理的规则类型集合。
-var domainRuleTypes = typeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD")
-
-// 将规则类型列表转换为便于查询的集合。
-func typeSet(values ...string) map[string]bool {
-  result := make(map[string]bool, len(values))
-  for _, value := range values {
-    result[value] = true
-  }
-  return result
-}
+var domainRuleTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD")
 
 // 判断字符是否属于 Python 兼容的空白字符。
 func isPythonSpace(r rune) bool {
@@ -469,7 +454,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
       return "", fmt.Errorf("missing rule value at line %d", lineNumber)
     }
     sourceType := ruleUpper.String(parts[0])
-    if !commonRuleTypes[sourceType] && !quantumultXRuleTypes[sourceType] {
+    if !knownTypes[sourceType] && !quantumultXRuleTypes[sourceType] {
       return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
     }
     mapped := sourceType
@@ -486,7 +471,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
       mapped = "IP-CIDR6"
     }
   
-    if !commonRuleTypes[mapped] {
+    if !knownTypes[mapped] {
       return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
     }
     if mapped == "USER-AGENT" {
