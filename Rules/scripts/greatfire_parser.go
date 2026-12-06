@@ -9,7 +9,7 @@
 //  主流程转换示例：example.com -> DOMAIN-SUFFIX,example.com
 //  国际化域名转换示例：例子.测试 -> xn--fsqu00a.xn--0zwm56d
 // 5. 输出格式
-//  ParseGreatFireRules 返回标准化且去重的 DOMAIN-SUFFIX 规则；ParseGreatFire 暂时保留旧接口供主流程过渡调用。
+//  ParseGreatFire 返回标准化域名集合；ParseGreatFireRules 将其转换为统一 DOMAIN-SUFFIX 规则。
 
 package main
 
