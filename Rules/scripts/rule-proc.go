@@ -1397,33 +1397,32 @@ func remoteSourceForRule(entries []entry, rule string) string {
 // ------ 输出整理 ------
 // prepareBody 整理规则内容并生成待输出数据。
 func prepareBody(d *dataSet) error {
+  // 模块一：保留自定义来源中的普通注释
   body := []string{}
-  cursor := 0
-  for _, s := range d.Sections {
-    if s.HasHeader {
-      if len(body) > 0 {
-        body = append(body, "")
-      }
-      body = append(body, s.Header)
+  for _, section := range d.Sections {
+    if section.HasHeader {
+      continue
     }
-    body = append(body, s.Comments...)
-    good := []string{}
-    for _, r := range s.Rules {
-      if !d.Removed[cursor] {
-        good = append(good, r)
-      }
-      cursor++
+    body = append(body, section.Comments...)
+  }
+
+  // 模块二：合并本地和远程规则
+  rules := make([]string, 0, len(d.Entries)+len(d.Upstream))
+  for index, item := range d.Entries {
+    if !d.Removed[index] {
+      rules = append(rules, item.Rule)
     }
-    sortRules(good)
-    body = append(body, good...)
   }
-  if len(body) > 0 {
-    body = append(body, "")
+  rules = append(rules, d.Upstream...)
+
+  // 模块三：统一排序并整理系统规则间距
+  sortRules(rules)
+  for _, rule := range rules {
+    if rule == "GEOIP,CN" && len(body) > 0 && body[len(body)-1] != "" {
+      body = append(body, "")
+    }
+    body = append(body, rule)
   }
-  body = append(body, "# "+d.UpstreamLabel)
-  up := append([]string{}, d.Upstream...)
-  sortRules(up)
-  body = append(body, up...)
   d.Body = body
   return nil
 }
