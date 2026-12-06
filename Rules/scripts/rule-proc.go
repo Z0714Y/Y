@@ -349,11 +349,11 @@ func safeDialContext(ctx context.Context, network, address string) (net.Conn, er
   }
   for _, address := range addresses {
     ip := address.IP
-    if ip == nil || !ip.IsGlobalUnicast() || ip.IsPrivate() ||
+    if ip == nil || ip.IsPrivate() ||
       ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
       ip.IsUnspecified() || ip.IsMulticast() ||
-      ip.IsLoopback() && !loopbackHost ||
-      loopbackHost && !ip.IsLoopback() {
+      loopbackHost && !ip.IsLoopback() ||
+      !loopbackHost && (!ip.IsGlobalUnicast() || ip.IsLoopback()) {
       return nil, fmt.Errorf("host resolves to a disallowed IP address: %s", ip)
     }
   }
