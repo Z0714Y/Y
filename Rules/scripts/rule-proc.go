@@ -1518,43 +1518,39 @@ func writeAtomicFile(path string, content []byte) error {
   return os.Rename(tempPath, path)
 }
 
-// 生成规则文件及统计信息；内容无变化时保留原文件。
-func writeOutput(d *dataSet) error {
-  name := filepath.Base(d.Path)
-  body := append([]string{}, d.Body...)
-  stats := calculateOutputStatistics(d)
-  body = formatOutputSections(body, d.Sections, stats)
-  newRules := stats.NewRules
-  added, removed := stats.Added, stats.Removed
-  total := -1
-  for i, l := range d.Old {
-    if strings.HasPrefix(l, "# TOTAL:") {
-      total = i
+// 比较规则文件内容时忽略更新时间，避免无变化时重复写入。
+func normalizeOutputTimestamp(content string) string {
+  lines := strings.Split(content, "\n")
+  for i, line := range lines {
+    if strings.HasPrefix(line, "# UPDATED: ") {
+      lines[i] = "# UPDATED: <timestamp>"
       break
     }
   }
-  oldBody := []string{}
-  if total >= 0 && total+1 < len(d.Old) {
-    oldBody = d.Old[total+2:]
-  }
-  hasName := false
-  for i, l := range d.Old {
-    if i < 15 && l == "# NAME: "+name {
-      hasName = true
-    }
-  }
-  if strings.Join(oldBody, "\n") == strings.Join(body, "\n") && hasName {
+  return strings.Join(lines, "\n")
+}
+
+// 生成规则文件及统计信息；内容无变化时保留原文件。
+func writeOutput(d *dataSet) error {
+  name := filepath.Base(d.Path)
+  stats := calculateOutputStatistics(d)
+  body := formatOutputSections(append([]string{}, d.Body...), d.Sections, stats)
+  header := buildOutputHeader(name, stats)
+  content := strings.TrimRight(strings.Join(append(header, body...), "\n"), "\n") + "\n"
+
+  oldContent := strings.Join(d.Old, "\n")
+  newContent := strings.TrimSuffix(content, "\n")
+  if len(d.Old) > 0 && normalizeOutputTimestamp(oldContent) == normalizeOutputTimestamp(newContent) {
     fmt.Println(name + " unchanged; skip writing.")
     return nil
   }
-  header := buildOutputHeader(name, stats)
-  content := strings.TrimRight(strings.Join(append(header, body...), "\n"), "\n") + "\n"
   if err := writeAtomicFile(d.Path, []byte(content)); err != nil {
     return err
   }
   fmt.Printf("Output: %s\nAdded rules: %d\nRemoved rules: %d\nTotal unique rules: %d\n", d.Path, stats.Added, stats.Removed, len(stats.NewRules))
   return nil
 }
+
 // 选择来源全部成功的输出；不完整输出保留已有文件。
 func selectCompleteDataSets(dataSets []*dataSet) ([]*dataSet, bool) {
   successful := []*dataSet{}
