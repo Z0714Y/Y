@@ -31,10 +31,8 @@ import (
   "time"
   "unicode/utf8"
 )
-// 保存一条 V2Fly 规则的类型、值、属性和归属列表。
-
-
 // ------ 公共定义 ------
+// 保存一条 V2Fly 规则的类型、值、属性和归属列表。
 type v2flyRule struct {
   // V2Fly 规则类型，如 full、domain、keyword 或 regexp。
   kind string
@@ -71,10 +69,8 @@ type v2flyManifest struct {
   ParsedFiles map[string]string `json:"parsed_files"`
 }
 // 公用基础解析模块
-// 读取单个列表文件，解析规则行和 include 声明。
-
-
 // ------ V2Fly 列表解析模块 ------
+// 读取单个列表文件，解析规则行和 include 声明。
 func parseV2FlyList(path string) (*v2flyList, error) {
   // 压缩已排序字符串切片中的连续重复项。
   compactStrings := func(values []string) []string {
@@ -203,10 +199,8 @@ func parseV2FlyList(path string) (*v2flyList, error) {
   }
   return list, nil
 }
-// 递归展开 include，按属性筛选并检测循环引用。
-
-
 // ------ V2Fly 规则展开模块 ------
+// 递归展开 include，按属性筛选并检测循环引用。
 func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[string]uint8) ([]v2flyRule, error) {
   // 生成包含归属信息的解析条目键，避免重复规则覆盖不同分类归属。
   v2flyEntryKey := func(rule v2flyRule) string {
@@ -276,17 +270,13 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
   return list.resolved, nil
 }
 // 共用规则处理模块
-// 生成 V2Fly 规则的去重键。
-
-
 // ------ V2Fly 共享规则键工具 ------
+// 生成 V2Fly 规则的去重键。
 func v2flyRuleKey(rule v2flyRule) string {
   return rule.kind + "\x00" + rule.value + "\x00" + strings.Join(rule.attrs, "\x00")
 }
-// 按指定属性过滤规则，并转换为通用规则格式。
-
-
 // ------ V2Fly 规则格式化模块 ------
+// 按指定属性过滤规则，并转换为通用规则格式。
 func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, excludedAttrs map[string]bool) ([]string, int, error) {
   // 使用通用解析器校验并标准化 V2Fly 域名。
   normalizeV2FlyDomain := func(value string) (string, bool) {
@@ -398,10 +388,8 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
   return rules, skippedRegexp, nil
 }
 // V2Fly 分类解析模块
-// 读取数据目录中的列表，处理归属关系和 include 后生成目标列表。
-
-
 // ------ V2Fly CN 数据构建模块 ------
+// 读取数据目录中的列表，处理归属关系和 include 后生成目标列表。
 func parseV2FlyData(dataPath, listName string) ([]string, []string, error) {
   lists := make(map[string]*v2flyList)
   parseErrors := []string{}
@@ -461,7 +449,6 @@ func parseV2FlyData(dataPath, listName string) ([]string, []string, error) {
 }
 // 新增全量分类模块
 // 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
-
 
 // 确保快照目录是普通目录，拒绝文件和符号链接。
 func ensureV2FlyDirectory(path string) error {
@@ -627,10 +614,8 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
   }
   return manifest, report
 }
-// 原子写入分类结果，避免中断时留下不完整文件。
-
-
 // ------ V2Fly 公共文件写入工具 ------
+// 原子写入分类结果，避免中断时留下不完整文件。
 func writeV2FlyFile(path string, content []byte) error {
   old, err := os.ReadFile(path)
   if err == nil && string(old) == string(content) {
@@ -662,10 +647,8 @@ func writeV2FlyFile(path string, content []byte) error {
   }
   return os.Rename(tempPath, path)
 }
-// 仅允许从 GitHub HTTPS 仓库同步 V2Fly 数据。
-
-
 // ------ V2Fly 仓库地址校验模块 ------
+// 仅允许从 GitHub HTTPS 仓库同步 V2Fly 数据。
 func validV2FlyURI(raw string) bool {
   parsed, err := url.Parse(strings.TrimSpace(raw))
   if err != nil || parsed.Scheme != "https" ||
@@ -677,10 +660,8 @@ func validV2FlyURI(raw string) bool {
   parts := strings.Split(strings.Trim(parsed.Path, "/"), "/")
   return len(parts) == 2 && parts[0] != "" && parts[1] != ""
 }
-// 统一同步一次 V2Fly 仓库，并生成 CN 规则和全部分类。
-
-
 // ------ V2Fly 来源同步模块 ------
+// 统一同步一次 V2Fly 仓库，并生成 CN 规则和全部分类。
 // RunV2Fly 获取并解析 CN 规则；分类数据快照由内部独立输出模块维护。
 func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   categorySummary := ""
@@ -805,10 +786,8 @@ func formatV2FlyCategoryWarnings(report v2flyCategoryReport) []string {
   return warnings
 }
 
-// 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
-
-
 // ------ V2Fly 来源适配模块 ------
+// 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
 func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
   rules, summary, warnings, err := RunV2Fly(source.Config.Args.URI, root)
   if err != nil {
