@@ -26,6 +26,7 @@ import (
 type RuleResult struct {
   Rules            []string
   WhitelistDomains []string
+  Warnings         []string
 }
 // ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
 
@@ -129,16 +130,21 @@ func ParseGFWListRules(content string) RuleResult {
   }
   domainBlack, domainWhite := ParseGFWList(content)
   rules := make(map[string]struct{})
+  warnings := []string{}
   for _, original := range domainBlack {
     domain := gfwStripWildcard(original)
     if domain == "" {
       if strings.Contains(original, "*") {
+        warning := fmt.Sprintf("通配域名 %q 无法安全转换，已跳过", original)
+        warnings = append(warnings, warning)
         fmt.Printf("[WILDCARD] GFWList %s -> (dropped)\n", original)
       }
       continue
     }
     normalized, ok := NormalizeDomain(domain)
     if !ok {
+      warning := fmt.Sprintf("域名 %q 无效，已跳过", original)
+      warnings = append(warnings, warning)
       fmt.Printf("[INVALID] GFWList domain dropped: %s\n", original)
       continue
     }
@@ -147,6 +153,7 @@ func ParseGFWListRules(content string) RuleResult {
   result := RuleResult{
     Rules:            make([]string, 0, len(rules)),
     WhitelistDomains: domainWhite,
+    Warnings:         warnings,
   }
   for rule := range rules {
     result.Rules = append(result.Rules, rule)
@@ -166,5 +173,6 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
   return parsedSource{
     Rules: result.Rules,
     WhitelistDomains: result.WhitelistDomains,
+    Warnings: result.Warnings,
   }, nil
 }
