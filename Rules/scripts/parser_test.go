@@ -44,6 +44,33 @@ func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
   }
 }
 
+func TestBuildDataKeepsWarningsWhenRemoteParserFails(t *testing.T) {
+  server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    _, _ = w.Write([]byte("DOMAIN,invalid..example.com\n"))
+  }))
+  defer server.Close()
+  source := sourceData{
+    Config: inputConfig{
+      Name: "custom_proxy",
+      Parser: "custom_parser.go",
+      Output: "proxy",
+      Args: configArgs{URI: server.URL},
+    },
+  }
+  data, err := buildData(t.TempDir(), outputConfig{Name: "proxy", Path: "output/proxy.txt"}, map[string]sourceData{
+    "custom_proxy": source,
+  })
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !data.Incomplete {
+    t.Fatal("failed remote source did not mark output incomplete")
+  }
+  if len(data.SourceReports) != 1 || len(data.SourceReports[0].Warnings) == 0 {
+    t.Fatalf("parser warnings were lost: %#v", data.SourceReports)
+  }
+}
+
 func TestBuildDataSkipsInvalidLocalRulesAndKeepsValidRules(t *testing.T) {
   root := t.TempDir()
   inputPath := filepath.Join(root, "local.txt")
