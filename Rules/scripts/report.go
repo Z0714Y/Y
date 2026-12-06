@@ -38,10 +38,15 @@ func writeSourceReports(root string, ds []*dataSet) error {
     }
   }
   names := make([]string, 0, len(reports))
-  for name := range reports {
-    names = append(names, name)
+  seenNames := make(map[string]bool, len(reports))
+  for _, data := range ds {
+    for _, report := range data.SourceReports {
+      if !seenNames[report.Type] {
+        names = append(names, report.Type)
+        seenNames[report.Type] = true
+      }
+    }
   }
-  sort.Strings(names)
   path := filepath.Join(root, "Rules", "reports", "report.md")
   old, err := os.ReadFile(path)
   if err != nil && !os.IsNotExist(err) {
@@ -185,6 +190,10 @@ func writeReport(root string, ds []*dataSet) error {
     sort.Strings(keys)
     for _, k := range keys {
       lines = append(lines, "", fmt.Sprintf("#### %s · %d", types[k], count[k]))
+      if k == "UPSTREAM_DUPLICATE" || k == "UPSTREAM_COVERED" {
+        lines = append(lines, fmt.Sprintf("- 共移除 %d 条远程规则，不展开明细。", count[k]))
+        continue
+      }
       for _, x := range selected {
         e := x.e
         if e.Type != k {
