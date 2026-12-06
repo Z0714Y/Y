@@ -1,4 +1,4 @@
-// Built at: 2026/12/3 19:32:34
+// Built at: 2026/12/4 22:47:47
 var xe = Object.defineProperty;
 var S = (t, e, r) => () => {
   if (r) throw r[0];
@@ -18,7 +18,7 @@ var X = {};
 O(X, {
   default: () => Ae
 });
-var Ae, G = S(() => {
+var Ae, K = S(() => {
   "use strict";
   Ae = {
     live: "\u76F4\u64AD",
@@ -49,8 +49,8 @@ var Ae, G = S(() => {
     settings: "\u8BBE\u7F6E"
   }
 });
-var K = {};
-O(K, {
+var G = {};
+O(G, {
   default: () => Me
 });
 var Me, Q = S(() => {
@@ -166,7 +166,7 @@ function k(t) {
   return t instanceof Uint8Array
 }
 
-function B(t) {
+function q(t) {
   return typeof t != "object" || t === null ? String(t) : t instanceof Error ? `${t.toString()} ${JSON.stringify({stack:t.stack})}` : Array.isArray(t) ? JSON.stringify(t) : typeof t.toString == "function" && t.toString !== Object.prototype.toString ? t.toString() : JSON.stringify(t)
 }
 var z = (s => (s[s.DEBUG = 1] = "DEBUG", s[s.INFO = 2] = "INFO", s[s.WARN = 3] = "WARN", s[s.ERROR = 4] = "ERROR", s[s.OFF = 5] = "OFF", s))(z || {}),
@@ -176,7 +176,7 @@ var z = (s => (s[s.DEBUG = 1] = "DEBUG", s[s.INFO = 2] = "INFO", s[s.WARN = 3] =
       this.level = Number(e) || z[e.toUpperCase()] || 4
     }
     static log(...e) {
-      console.log(e.map(r => B(r)).join(" "))
+      console.log(e.map(r => q(r)).join(" "))
     }
     static debug(...e) {
       this.level > 1 || this.log("[DEBUG]", ...e)
@@ -326,11 +326,11 @@ var A = class {
           body: i,
           "binary-mode": k(i),
           timeout: o
-        }, (m, _, y) => {
+        }, (m, y, _) => {
           if (m) return g(m);
           a(this.createResponse({
-            ..._,
-            body: y
+            ...y,
+            body: _
           }))
         })
       })
@@ -341,15 +341,15 @@ var A = class {
         clipboard: a,
         mediaUrl: g,
         dismiss: m,
-        sound: _ = !0
-      } = o, y = {
+        sound: y = !0
+      } = o, _ = {
         url: s,
         text: a,
         "media-url": g,
         "auto-dismiss": m,
-        sound: _
+        sound: y
       };
-      s ? y.action = "open-url" : a && (y.action = "clipboard"), $notification.post(e, r, i, y)
+      s ? _.action = "open-url" : a && (_.action = "clipboard"), $notification.post(e, r, i, _)
     }
     done(e) {
       $done({
@@ -395,12 +395,12 @@ var A = class {
         mediaUrl: a,
         clipboard: g,
         delay: m
-      } = o, _ = {
+      } = o, y = {
         openUrl: s,
         mediaUrl: a,
         clipboard: g
       };
-      $notification.post(e, r, i, _, m)
+      $notification.post(e, r, i, y, m)
     }
     abort() {
       $done()
@@ -422,12 +422,14 @@ var V = (t, e) => e().then(() => {
 var J = async (t, e) => {
   t.state.message = JSON.parse(t.response.body), await e(), t.response.body = JSON.stringify(t.state.message)
 };
-var W = t => (e, r) => (e.setupArgument(t), d.setLevel(String(e.argument.logLevel)), d.debug("[Argument]", e.argument), r());
+var W = (t, e) => (r, i) => (r.setupArgument(t), e?.switchKeys && e.switchKeys.forEach(o => {
+  r.argument[o] = !!(r.argument[o] && r.argument[o] !== "#")
+}), d.setLevel(String(r.argument.logLevel)), d.debug("[Argument]", r.argument), i());
 
 function re(t) {
   let e = {
-    "zh-Hans_CN": () => Promise.resolve().then(() => (G(), X)),
-    "zh-Hant_HK": () => Promise.resolve().then(() => (Q(), K)),
+    "zh-Hans_CN": () => Promise.resolve().then(() => (K(), X)),
+    "zh-Hant_HK": () => Promise.resolve().then(() => (Q(), G)),
     en: () => Promise.resolve().then(() => (Z(), Y)),
     ja: () => Promise.resolve().then(() => (te(), ee))
   };
@@ -437,6 +439,8 @@ var N = W({
     showCreatorHub: !1,
     optimizeCdn: !1,
     cdnHost: ""
+  }, {
+    switchKeys: ["optimizeCdn"]
   }),
   F = async (t, e) => {
     let r = t.url.searchParams.get("s_locale") || "";
@@ -533,13 +537,13 @@ function Pe() {
     return n.protocol = "http:", n.port = "", n.host = c, n.href
   }
 
-  function _(n) {
+  function y(n) {
     let c = new URL("http://proxy-tf-all-ws.bilivideo.com/");
     return c.searchParams.set("url", n.href), c.href
   }
 
-  function y(n, c, u) {
-    return c === "PCDN" || c === "MIRROR" && s.test(n.hostname) ? m(n, u) : c === "MCDN" ? _(n) : n.href
+  function _(n, c, u) {
+    return c === "PCDN" || c === "MIRROR" && s.test(n.hostname) ? m(n, u) : c === "MCDN" ? y(n) : n.href
   }
 
   function x(n, c) {
@@ -549,7 +553,7 @@ function Pe() {
         let v = new URL(b),
           p = g(v);
         return {
-          url: y(v, p, c),
+          url: _(v, p, c),
           priority: a[p]
         }
       }).sort((b, v) => b.priority - v.priority).map(({
@@ -558,7 +562,7 @@ function Pe() {
     u ? (n.base_url = f, n.backup_url = R) : (n.baseUrl = f, n.backupUrl = R)
   }
 
-  function _e(n) {
+  function ye(n) {
     let c = n.searchParams.get("player_preload");
     if (!c) return null;
     try {
@@ -568,10 +572,10 @@ function Pe() {
     }
   }
 
-  function ye(n, c) {
+  function _e(n, c) {
     if (!n?.startsWith("bilibili:")) return n;
     let u = new URL(n),
-      h = _e(u);
+      h = ye(u);
     if (!h?.dash) return n;
     let {
       video: f,
@@ -584,7 +588,7 @@ function Pe() {
     }), u.searchParams.set("player_preload", JSON.stringify(h)), u.href
   }
   return {
-    optimizeMediaUri: ye,
+    optimizeMediaUri: _e,
     optimizeMediaResource: x
   }
 }
@@ -1024,6 +1028,6 @@ l.get("/account/myinfo", me);
 l.get("/index/feed", he);
 l.get("/index/getInfoByRoom", be);
 l.get("/index/getInfoByUser", ge);
-var q = new U;
-q.use(V).use(ie).use(J).use(l.routes()).use(l.notFound());
-q.run();
+var B = new U;
+B.use(V).use(ie).use(J).use(l.routes()).use(l.notFound());
+B.run();
