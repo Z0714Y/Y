@@ -666,4 +666,3 @@ DOMAIN-SUFFIX,yogalayout.com
 DOMAIN-SUFFIX,youtrack.cloud
 DOMAIN-SUFFIX,ziglang.org
 DOMAIN-SUFFIX,zsh.org
-URL-REGEX,^https?://[^/?#]*.+\.dkr\.ecr\.[^\.]+\.amazonaws\.com(?::[0-9]+)?(?:[/?#]|$)

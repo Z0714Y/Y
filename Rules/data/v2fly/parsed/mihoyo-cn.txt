@@ -13,4 +13,3 @@ DOMAIN-SUFFIX,mihoyomall.com
 DOMAIN-SUFFIX,miyoushe.com
 DOMAIN-SUFFIX,themisweeps.com
 DOMAIN-SUFFIX,yuanshen.com
-URL-REGEX,^https?://.+-mihayo\.akamaized\.net(?::[0-9]+)?(?:[/?#]|$)

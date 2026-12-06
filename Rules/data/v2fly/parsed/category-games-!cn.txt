@@ -877,6 +877,3 @@ DOMAIN-SUFFIX,zenlesszonezero.com
 DOMAIN-SUFFIX,zynga.com
 DOMAIN-SUFFIX,zyngaplayersupport.com
 DOMAIN-SUFFIX,zyngapoker.com
-URL-REGEX,^https?://cdn\d-epicgames-\d+\.file\.myqcloud\.com(?::[0-9]+)?(?:[/?#]|$)
-URL-REGEX,^https?://epicgames-download\d-\d+\.file\.myqcloud\.com(?::[0-9]+)?(?:[/?#]|$)
-URL-REGEX,^https?://epicgames-download\d\.akamaized\.net(?::[0-9]+)?(?:[/?#]|$)

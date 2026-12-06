@@ -27,4 +27,3 @@ DOMAIN-SUFFIX,theclub.com.hk
 DOMAIN-SUFFIX,uhub.com
 DOMAIN-SUFFIX,viu.com
 DOMAIN-SUFFIX,viu.tv
-URL-REGEX,^https?://ewcdn[0-9]+\.nowe\.com(?::[0-9]+)?(?:[/?#]|$)

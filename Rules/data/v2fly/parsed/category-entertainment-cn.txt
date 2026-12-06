@@ -886,4 +886,3 @@ DOMAIN-SUFFIX,zongheng.com
 DOMAIN-SUFFIX,zt-g.com
 DOMAIN-SUFFIX,ztgame.com
 DOMAIN-SUFFIX,zx.com
-URL-REGEX,^https?://.+-mihayo\.akamaized\.net(?::[0-9]+)?(?:[/?#]|$)

@@ -16,4 +16,3 @@ DOMAIN-SUFFIX,srvkp.com
 DOMAIN-SUFFIX,support-kp.com
 DOMAIN-SUFFIX,teleos.club
 DOMAIN-SUFFIX,tsx.ovh
-URL-REGEX,^https?://[^/?#]*(\w+)-static-[0-9]+\.cdntogo\.net(?::[0-9]+)?(?:[/?#]|$)

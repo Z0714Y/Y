@@ -22,7 +22,3 @@ DOMAIN-SUFFIX,nflximg.net
 DOMAIN-SUFFIX,nflxsearch.net
 DOMAIN-SUFFIX,nflxso.net
 DOMAIN-SUFFIX,nflxvideo.net
-URL-REGEX,^https?://[^/?#]*(?:(^|\.)apiproxy-device-prod-nlb-.+\.amazonaws\.com)(?::[0-9]+)?(?:[/?#]|$)
-URL-REGEX,^https?://[^/?#]*(?:(^|\.)apiproxy-website-nlb-prod-.+\.amazonaws\.com)(?::[0-9]+)?(?:[/?#]|$)
-URL-REGEX,^https?://[^/?#]*(?:(^|\.)dualstack\.apiproxy-.+\.amazonaws\.com)(?::[0-9]+)?(?:[/?#]|$)
-URL-REGEX,^https?://[^/?#]*(?:(^|\.)dualstack\.ichnaea-web-.+\.amazonaws\.com)(?::[0-9]+)?(?:[/?#]|$)

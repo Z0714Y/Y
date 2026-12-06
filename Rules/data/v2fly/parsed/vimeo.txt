@@ -14,4 +14,3 @@ DOMAIN-SUFFIX,vimeocdn.com
 DOMAIN-SUFFIX,vimeogoods.com
 DOMAIN-SUFFIX,vimeoondemand.com
 DOMAIN-SUFFIX,vimeostatus.com
-URL-REGEX,^https?://[0-9]+vod-adaptive\.akamaized\.net(?::[0-9]+)?(?:[/?#]|$)

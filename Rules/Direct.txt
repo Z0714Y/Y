@@ -1,15 +1,14 @@
 # NAME: Direct.txt
 # AUTHOR: Z0714Y
 # REPO: https://github.com/Z0714Y/Y
-# UPDATED: 2026-12-05 19:54:53
+# UPDATED: 2026-12-06 08:37:51
 # DOMAIN: 32
 # DOMAIN-SUFFIX: 6860
 # DOMAIN-KEYWORD: 36
 # IP-CIDR: 30
 # IP-CIDR6: 10
 # GEOIP: 1
-# URL-REGEX: 3
-# TOTAL: 6972
+# TOTAL: 6969
 
 # Apple  24条
 DOMAIN-SUFFIX,apple.co
@@ -105,7 +104,7 @@ IP-CIDR6,fc00::/7
 IP-CIDR6,fe80::/10
 IP-CIDR6,ff00::/8
 
-# blackmatrix7 + acl4ssr + v2fly  6884条
+# blackmatrix7 + acl4ssr + v2fly  6882条
 DOMAIN,api.blipsandchitz.me
 DOMAIN,analytics.strava.com
 DOMAIN,blzddist1-a.akamaihd.net
@@ -6978,9 +6977,6 @@ DOMAIN-KEYWORD,qhimg
 DOMAIN-KEYWORD,vpimg
 DOMAIN-KEYWORD,xiami
 DOMAIN-KEYWORD,xiaomi
-URL-REGEX,^https?://.+-mihayo\.akamaized\.net(?::[0-9]+)?(?:[/?#]|$)
-URL-REGEX,^https?://[^/?#]*.+\.awsdns-cn-[0-9][a-e0-9]\.cn(?::[0-9]+)?(?:[/?#]|$)
-URL-REGEX,^https?://[^/?#]*(?:.+\.awsdns-cn-[0-9][0-9]\.(biz|com|net|top))(?::[0-9]+)?(?:[/?#]|$)
 IP-CIDR,1.12.12.12/32
 IP-CIDR,139.220.243.27/32
 IP-CIDR,172.16.102.56/32
@@ -6990,5 +6986,4 @@ IP-CIDR6,2a0b:b580::/48
 IP-CIDR6,2a0b:b581::/48
 IP-CIDR6,2a0b:b582::/48
 IP-CIDR6,2a0b:b583::/48
-
 GEOIP,CN

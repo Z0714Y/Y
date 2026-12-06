@@ -18,4 +18,3 @@ DOMAIN-SUFFIX,speedtest.ng
 DOMAIN-SUFFIX,speedtest.tv
 DOMAIN-SUFFIX,speedtestcustom.com
 DOMAIN-SUFFIX,webtest.net
-URL-REGEX,^https?://(?:speed\.(coe|open)\.ad\.[a-z]{2,6}\.prod\.hosts\.ooklaserver\.net)(?::[0-9]+)?(?:[/?#]|$)
