@@ -202,7 +202,7 @@ type entry struct {
   Rule, Source   string
   Section, Index int
 }
-// 记录规则重复、覆盖、过滤或无效等处理事件。
+// 记录规则重复、覆盖和白名单过滤事件。
 type event struct{ Type, Rule, Other, Source, OtherSource, Action string }
 // 记录一条规则及与之重复或覆盖的关联规则。
 type pair struct{ Rule, Cover string }
