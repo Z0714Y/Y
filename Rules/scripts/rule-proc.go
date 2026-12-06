@@ -119,13 +119,6 @@ type parsedSource struct {
   WhitelistIPs []string
 }
 
-// 根据输入参数判断来源属于远程数据还是本地文件。
-func sourceKind(source inputConfig) string {
-  if source.Args.Path != "" {
-    return "本地"
-  }
-  return "远程"
-}
 // 统一专用解析器的函数签名。
 type sourceParser func(sourceData, string) (parsedSource, error)
 
@@ -854,40 +847,6 @@ func sortRules(rules []string) {
     return rules[i] < rules[j]
   })
 }
-// 根据注释标题和规则内容恢复输入文件的分组结构。
-func parseSections(lines []string) []section {
-  out := []section{}
-  idx := -1
-  for _, line := range lines {
-    t := strings.TrimSpace(line)
-    m := commentedRule.FindStringSubmatch(t)
-    if len(m) > 1 && knownTypes[m[1]] {
-      if idx < 0 {
-        out = append(out, section{})
-        idx = len(out) - 1
-      }
-      out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
-      continue
-    }
-    if strings.HasPrefix(t, "//") || strings.HasPrefix(t, ";") {
-      if idx < 0 {
-        out = append(out, section{})
-        idx = len(out) - 1
-      }
-      out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
-    } else if strings.HasPrefix(t, "#") {
-      out = append(out, section{Header: strings.TrimRight(line, " \t\r\n"), HasHeader: true})
-      idx = len(out) - 1
-    } else if t != "" {
-      if idx < 0 {
-        out = append(out, section{})
-        idx = len(out) - 1
-      }
-      out[idx].Rules = append(out[idx].Rules, t)
-    }
-  }
-   return out
-}
 // 查找能够覆盖指定域名规则的最宽后缀规则。
 func suffixCoverRule(rule string, suffixes map[string]string) string {
   kind, _, _ := splitRule(rule)
@@ -1248,6 +1207,55 @@ func prepareBody(d *dataSet) error {
 // ------ 数据构建 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
+  // 模块一：处理来源类型和本地规则分组
+  sourceKind := func(source inputConfig) string {
+    if source.Args.Path != "" {
+      return "本地"
+    }
+    return "远程"
+  }
+  parseSections := func(lines []string) []section {
+  out := []section{}
+  idx := -1
+  for _, line := range lines {
+    t := strings.TrimSpace(line)
+    m := commentedRule.FindStringSubmatch(t)
+    if len(m) > 1 && knownTypes[m[1]] {
+      if idx < 0 {
+        out = append(out, section{})
+        idx = len(out) - 1
+      }
+      out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
+      continue
+    }
+    if strings.HasPrefix(t, "//") || strings.HasPrefix(t, ";") {
+      if idx < 0 {
+        out = append(out, section{})
+        idx = len(out) - 1
+      }
+      out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
+    } else if strings.HasPrefix(t, "#") {
+      out = append(out, section{Header: strings.TrimRight(line, " \t\r\n"), HasHeader: true})
+      idx = len(out) - 1
+    } else if t != "" {
+      if idx < 0 {
+        out = append(out, section{})
+        idx = len(out) - 1
+      }
+      out[idx].Rules = append(out[idx].Rules, t)
+    }
+  }
+   return out
+}
+  sectionName := func(s section) string {
+  if s.HasHeader {
+    return s.Header
+  }
+  return "(未分组)"
+}
+
+  // 模块二：注册并调度来源解析器
+
   path, err := safePath(root, output.Path)
   if err != nil {
     return nil, err
@@ -1470,7 +1478,10 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         fmt.Printf("::warning title=本地规则规范化失败::%s 包含无法解析的规则，已跳过整个来源：%s\n", sourceType, message)
         continue
       }
-      count := countSectionRules(sections)
+      count := 0
+      for _, section := range sections {
+        count += len(section.Rules)
+      }
       if count == 0 {
         message := "local source contains no rules"
         data.SourceReports = append(data.SourceReports, sourceReport{
@@ -1571,13 +1582,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
   }
   return data, nil
-}
-// 确定规则分组的显示名称。
-func sectionName(s section) string {
-  if s.HasHeader {
-    return s.Header
-  }
-  return "(未分组)"
 }
 // 在目标目录内写入临时文件并原子替换，避免中断时留下半截文件。
 func writeAtomicFile(path string, content []byte) error {
