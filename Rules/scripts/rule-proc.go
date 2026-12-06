@@ -6,7 +6,7 @@
 //  GreatFire、GFWList、V2Fly 使用专用解析器；其他远程规则源交由 custom_parser.go 自动识别格式。
 // 3. 处理流程
 //  读取上游规则和本地自定义规则，保留自定义分组，并按 Direct、Proxy 输出配置分别处理。
-//  上游规则与自定义规则进行覆盖判断、白名单过滤、重复清理和冲突记录。
+//  各专用解析器完成来源内部处理；主流程负责规则合并、去重和冲突记录。
 // 4. 转换示例
 //  GreatFire 域名：example.com -> DOMAIN-SUFFIX,example.com
 //  GFWList 条目：||example.com^ -> DOMAIN-SUFFIX,example.com
