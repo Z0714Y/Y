@@ -1,16 +1,14 @@
-// 文件说明：custom_parser.go
-// 1. 功能目标
-//  识别统一规则类型及 Quantumult X 类型别名，转换为统一规则格式。
-// 2. 支持规则类型
-//  DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD、DOMAIN-WILDCARD、USER-AGENT、
-//  IP-CIDR、IP-CIDR6、IP-ASN 和 GEOIP。
-// 3. 简写规则
-//  .example.com -> DOMAIN-SUFFIX,example.com
-//  www.example.com -> DOMAIN,www.example.com
-//  HOST-SUFFIX,example.com -> DOMAIN-SUFFIX,example.com
-//  IP6-CIDR,2001:db8::/32 -> IP-CIDR6,2001:db8::/32
-// 4. 处理边界
-//  只负责规则字段解析、校验和标准化；不负责下载数据、合并规则或写入文件。
+// custom_parser.go：统一规则解析及自定义来源适配。
+//
+// 规则解析：
+// - 支持 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD、DOMAIN-WILDCARD、USER-AGENT、IP-CIDR、IP-CIDR6、IP-ASN 和 GEOIP。
+// - 兼容 Quantumult X 的 HOST、HOST-SUFFIX、HOST-KEYWORD、HOST-WILDCARD 和 IP6-CIDR 别名。
+// - 支持无类型域名、IP 地址及网段简写，并负责字段拆分、校验和标准化。
+//
+// 自定义来源适配：
+// - 调用传入的 fetchSource 获取内容，并逐行解析。
+// - 记录无效行，保留有效规则。
+// - 不实现 HTTP 请求，也不负责规则合并、排序或文件写入。
 
 package main
 import (
