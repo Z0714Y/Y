@@ -18,7 +18,6 @@ import (
 // ------ 报告数据结构 ------
 type sourceReport struct {
   Type string
-  Order int
   Kind string
   Count int
   Status string
@@ -39,12 +38,15 @@ func writeSourceReports(root string, ds []*dataSet) error {
     }
   }
   names := make([]string, 0, len(reports))
-  for name := range reports {
-    names = append(names, name)
+  seen := make(map[string]bool, len(reports))
+  for _, data := range ds {
+    for _, report := range data.SourceReports {
+      if !seen[report.Type] {
+        names = append(names, report.Type)
+        seen[report.Type] = true
+      }
+    }
   }
-  sort.Slice(names, func(i, j int) bool {
-    return reports[names[i]].Order < reports[names[j]].Order
-  })
   path := filepath.Join(root, "Rules", "reports", "report.md")
   old, err := os.ReadFile(path)
   if err != nil && !os.IsNotExist(err) {
