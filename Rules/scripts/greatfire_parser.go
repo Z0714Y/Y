@@ -27,6 +27,8 @@ import (
   "time"
 
   "golang.org/x/net/idna"
+  "os"
+  "path/filepath"
 )
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
 
@@ -336,6 +338,90 @@ func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]str
   }
   return greatFireRules(domains), nil
 }
+
+// ------ 独立原始数据输出模块 ------
+// 仅将 greatfire 原始响应和解析结果写入 Rules/data/greatfire，不参与主规则处理。
+func writeGreatFireData(root string, rawFiles map[string][]byte, parsedName string, parsed []byte) error {
+  parent := filepath.Join(root, "Rules", "data")
+  if err := os.MkdirAll(parent, 0755); err != nil {
+    return err
+  }
+  target := filepath.Join(parent, "greatfire")
+  if info, err := os.Lstat(target); err == nil {
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("greatfire snapshot target is not a regular directory")
+    }
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  staging, err := os.MkdirTemp(parent, ".greatfire.tmp-*")
+  if err != nil {
+    return err
+  }
+  defer os.RemoveAll(staging)
+  sourceDir := filepath.Join(staging, "source")
+  parsedDir := filepath.Join(staging, "parsed")
+  if err := os.MkdirAll(sourceDir, 0755); err != nil {
+    return err
+  }
+  if err := os.MkdirAll(parsedDir, 0755); err != nil {
+    return err
+  }
+  for filename, content := range rawFiles {
+    if filename == "" || filepath.Base(filename) != filename || strings.ContainsAny(filename, "/\\") {
+      return fmt.Errorf("invalid greatfire snapshot filename: %q", filename)
+    }
+    if err := os.WriteFile(filepath.Join(sourceDir, filename), content, 0644); err != nil {
+      return err
+    }
+  }
+  if err := os.WriteFile(filepath.Join(parsedDir, parsedName), parsed, 0644); err != nil {
+    return err
+  }
+  backup := target + ".backup"
+  if info, err := os.Lstat(backup); err == nil {
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("greatfire snapshot backup is not a regular directory")
+    }
+    if _, targetErr := os.Lstat(target); os.IsNotExist(targetErr) {
+      if err := os.Rename(backup, target); err != nil {
+        return err
+      }
+    } else if targetErr == nil {
+      if err := os.RemoveAll(backup); err != nil {
+        return err
+      }
+    } else {
+      return targetErr
+    }
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  hadOld := false
+  if _, err := os.Lstat(target); err == nil {
+    if err := os.Rename(target, backup); err != nil {
+      return err
+    }
+    hadOld = true
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  if err := os.Rename(staging, target); err != nil {
+    if hadOld {
+      if restoreErr := os.Rename(backup, target); restoreErr != nil {
+        return fmt.Errorf("replace greatfire snapshot: %v; restore previous snapshot: %w", err, restoreErr)
+      }
+    }
+    return err
+  }
+  if hadOld {
+    if err := os.RemoveAll(backup); err != nil {
+      return fmt.Errorf("greatfire snapshot updated but backup cleanup failed: %w", err)
+    }
+  }
+  return nil
+}
+
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
 
 
@@ -358,7 +444,7 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
   for offset, content := range rawPages {
     rawFiles[fmt.Sprintf("%06d.json", offset)] = content
   }
-  if err := writeSourceData(root, "greatfire", rawFiles, "greatfire.txt", []byte(strings.Join(rules, "\n")+"\n")); err != nil {
+  if err := writeGreatFireData(root, rawFiles, "greatfire.txt", []byte(strings.Join(rules, "\n")+"\n")); err != nil {
     reportLog(fmt.Sprintf("GreatFire 原始数据独立输出失败：%v；规则处理继续。", err))
   }
   return parsedSource{Rules: rules}, nil
