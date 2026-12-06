@@ -83,16 +83,6 @@ func NormalizeDomain(value string) (string, bool) {
   if err != nil {
     return "", false
   }
-  originalLabels := strings.Split(domain, ".")
-  encodedLabels := strings.Split(encoded, ".")
-  if len(originalLabels) == len(encodedLabels) {
-    for i, label := range originalLabels {
-      if isASCII(label) {
-        encodedLabels[i] = label
-      }
-    }
-    encoded = strings.Join(encodedLabels, ".")
-  }
   if encoded == "" || len(encoded) > 253 {
     return "", false
   }
@@ -105,16 +95,6 @@ func NormalizeDomain(value string) (string, bool) {
     return "", false
   }
   return strings.ToLower(encoded), true
-}
-
-// 判断字符串是否只包含 ASCII 字符。
-func isASCII(value string) bool {
-  for _, r := range value {
-    if r > unicode.MaxASCII {
-      return false
-    }
-  }
-  return true
 }
 
 // 校验并标准化 IPv4 或 IPv6 地址及网段。
