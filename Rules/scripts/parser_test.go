@@ -230,6 +230,7 @@ func TestValidSourceURL(t *testing.T) {
     {"http://example.com/rules.txt", false},
     {"https://user@example.com/rules.txt", false},
     {"file:///etc/passwd", false},
+    {"https://:443/rules.txt", false},
   }
   for _, test := range tests {
     if got := validSourceURL(test.url); got != test.ok {
