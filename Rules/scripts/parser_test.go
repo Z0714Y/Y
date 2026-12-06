@@ -216,7 +216,7 @@ func TestValidV2FlyURI(t *testing.T) {
 }
 
 func TestValidSourceURL(t *testing.T) {
-  http := buildHTTPHelpers()
+  validSourceURL, _, _ := buildHTTPHelpers()
   tests := []struct {
     url string
     ok  bool
@@ -232,7 +232,7 @@ func TestValidSourceURL(t *testing.T) {
     {"file:///etc/passwd", false},
   }
   for _, test := range tests {
-    if got := http.validSourceURL(test.url); got != test.ok {
+    if got := validSourceURL(test.url); got != test.ok {
       t.Errorf("validSourceURL(%q) = %t, want %t", test.url, got, test.ok)
     }
   }
