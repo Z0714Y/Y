@@ -391,7 +391,7 @@ func TestPrepareBodyMergesAndSortsLocalAndRemoteRules(t *testing.T) {
   }
 }
 
-func TestFormatOutputSectionsDoesNotAddLegacyGroupCounts(t *testing.T) {
+func TestFormatOutputBodySeparatesGEOIPCN(t *testing.T) {
   body := []string{"# Apple", "DOMAIN,a.example.com", "GEOIP,CN"}
   got := formatOutputBody(body)
   want := []string{"# Apple", "DOMAIN,a.example.com", "", "GEOIP,CN"}
