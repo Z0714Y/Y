@@ -113,6 +113,18 @@ func greatFireRetryDelay(resp *http.Response, attempt int) time.Duration {
   return delay
 }
 
+// 等待重试间隔，同时允许整体任务及时取消。
+func waitGreatFire(ctx context.Context, delay time.Duration) error {
+  timer := time.NewTimer(delay)
+  defer timer.Stop()
+  select {
+  case <-timer.C:
+    return nil
+  case <-ctx.Done():
+    return ctx.Err()
+  }
+}
+
 // 请求指定分页，校验响应并提取该页域名。
 func fetchGreatFirePage(ctx context.Context, apiURL string, offset int, client *http.Client) (int, []string, error) {
   u, err := url.Parse(apiURL)
@@ -185,13 +197,17 @@ func fetchGreatFirePage(ctx context.Context, apiURL string, offset int, client *
           return 0, nil, lastErr
         }
         if attempt < 3 {
-          time.Sleep(delay)
+          if err := waitGreatFire(ctx, delay); err != nil {
+            return 0, nil, err
+          }
           continue
         }
       }
     }
     if attempt < 3 {
-      time.Sleep(time.Second << attempt)
+      if err := waitGreatFire(ctx, time.Second<<attempt); err != nil {
+        return 0, nil, err
+      }
     }
   }
   return 0, nil, fmt.Errorf("greatFire request failed at offset %d: %w", offset, lastErr)
