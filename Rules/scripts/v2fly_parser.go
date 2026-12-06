@@ -826,15 +826,15 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   }
   workDir, err := os.MkdirTemp(baseDir, ".v2fly-sync-")
   if err != nil {
-    return nil, err
+    return nil, "", nil, err
   }
   defer os.RemoveAll(workDir)
   repositoryDir := filepath.Join(workDir, "repository")
   if err := runV2FlyGit(ctx, "", "clone", "--depth=1", "--filter=blob:none", "--sparse", uri, repositoryDir); err != nil {
-    return nil, err
+    return nil, "", nil, err
   }
   if err := runV2FlyGit(ctx, repositoryDir, "sparse-checkout", "set", "data"); err != nil {
-    return nil, err
+    return nil, "", nil, err
   }
   sourceDir := filepath.Join(repositoryDir, "data")
   if err := validateV2FlySource(sourceDir); err != nil {
@@ -842,7 +842,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   }
   rules, err := parseV2FlyData(sourceDir, "CN")
   if err != nil {
-    return nil, err
+    return nil, "", nil, err
   }
   if err := processV2FlyCategories(sourceDir, root, workDir); err != nil {
     if categorySummary == "" {
