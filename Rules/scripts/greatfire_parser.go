@@ -31,15 +31,8 @@ import (
 
 // ------ GreatFire 解析模块 ------
 
-
-
-
-
-
-
-
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
-func ParseGreatFire(apiURL string) (map[string]struct{
+func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
   const greatFirePageSize = 200
     const greatFireMaxRetryDelay = 30 * time.Second
     const greatFireMaxResponseSize = 8 << 20
@@ -217,7 +210,6 @@ func ParseGreatFire(apiURL string) (map[string]struct{
     }
     return 0, nil, fmt.Errorf("greatFire request failed at offset %d: %w", offset, lastErr)
   }
-}, error) {
   apiURL = strings.TrimSpace(apiURL)
   parsed, err := url.Parse(apiURL)
   if err != nil || !validSourceURL(apiURL) {
