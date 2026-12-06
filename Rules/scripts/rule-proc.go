@@ -134,6 +134,7 @@ type parsedSource struct {
   Rules            []string
   WhitelistDomains []string
   WhitelistIPs     []string
+  Summary          string
   Warnings         []string
 }
 // 规则处理数据结构
@@ -938,6 +939,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         Kind: "远程",
         Status: "失败",
         Error: err.Error(),
+        Summary: result.Summary,
         Warnings: warnings,
         Skipped: len(warnings),
       })
@@ -960,6 +962,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       Kind: "远程",
       Count: len(result.Rules),
       Status: status,
+      Summary: result.Summary,
       Warnings: warnings,
       Skipped: len(warnings),
     })
