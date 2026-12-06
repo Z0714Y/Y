@@ -1,0 +1,120 @@
+package main
+
+import (
+  "reflect"
+  "strings"
+  "testing"
+)
+
+func TestParseRuleListAutoNormalization(t *testing.T) {
+  input := strings.Join([]string{
+    ".Example.COM",
+    "www.Example.COM",
+    "HOST-SUFFIX,EXAMPLE.com",
+    "HOST,Api.Example.COM",
+    "IP6-CIDR,2001:db8::1/64,no-resolve",
+    "DOMAIN-KEYWORD,Google",
+    "USER-AGENT,Example,Agent",
+  }, "\n")
+  expected := []string{
+    "DOMAIN-SUFFIX,example.com",
+    "DOMAIN,www.example.com",
+    "DOMAIN,api.example.com",
+    "IP-CIDR6,2001:db8::/64",
+    "DOMAIN-KEYWORD,google",
+    "USER-AGENT,\"Example,Agent\"",
+  }
+  got, err := ParseRuleListAuto(input)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !reflect.DeepEqual(got, expected) {
+    t.Fatalf("unexpected rules:\n got: %#v\nwant: %#v", got, expected)
+  }
+}
+
+func TestParseRuleListAutoPreservesUserAgentCommas(t *testing.T) {
+  got, err := ParseRuleListAuto("USER-AGENT,foo,,bar,")
+  if err != nil {
+    t.Fatal(err)
+  }
+  expected := []string{"USER-AGENT,\"foo,,bar,\""}
+  if !reflect.DeepEqual(got, expected) {
+    t.Fatalf("got %#v, want %#v", got, expected)
+  }
+}
+
+func TestParseRuleListAutoRejectsInvalidInput(t *testing.T) {
+  tests := []string{
+    "UNKNOWN,example.com",
+    "DOMAIN,example..com",
+    "IP-CIDR,2001:db8::/32",
+    "DOMAIN-KEYWORD,foo\x00bar",
+    "USER-AGENT,foo\x00bar",
+    string([]byte{0xff}),
+  }
+  for _, input := range tests {
+    if _, err := ParseRuleListAuto(input); err == nil {
+      t.Errorf("expected invalid input to fail: %q", input)
+    }
+  }
+}
+
+func TestNormalizeDomainLowercasesASCII(t *testing.T) {
+  got, ok := NormalizeDomain("EXAMPLE.COM.")
+  if !ok || got != "example.com" {
+    t.Fatalf("got %q, valid=%t", got, ok)
+  }
+}
+
+func TestReduceUpstreamRemovesCoveredRules(t *testing.T) {
+  rules := []string{
+    "DOMAIN,api.example.com",
+    "DOMAIN-SUFFIX,example.com",
+    "IP-CIDR,192.0.2.128/25",
+    "IP-CIDR,192.0.2.0/24",
+  }
+  events := []event{}
+  got := reduceUpstream(rules, &events)
+  expected := []string{
+    "DOMAIN-SUFFIX,example.com",
+    "IP-CIDR,192.0.2.0/24",
+  }
+  if !reflect.DeepEqual(got, expected) {
+    t.Fatalf("got %#v, want %#v", got, expected)
+  }
+  if len(events) != 2 {
+    t.Fatalf("got %d coverage events, want 2", len(events))
+  }
+}
+
+func TestResolveV2FlyListResetsFailedTraversalState(t *testing.T) {
+  lists := map[string]*v2flyList{
+    "A": {name: "A", includes: []v2flyInclude{{name: "B"}}},
+    "B": {name: "B", includes: []v2flyInclude{{name: "A"}}},
+  }
+  states := make(map[string]uint8)
+  if _, err := resolveV2FlyList("A", lists, states); err == nil {
+    t.Fatal("expected cyclic include to fail")
+  }
+  if states["A"] != 0 || states["B"] != 0 {
+    t.Fatalf("failed traversal left stale states: %#v", states)
+  }
+}
+
+func TestValidV2FlyURI(t *testing.T) {
+  if !validV2FlyURI("https://github.com/v2fly/domain-list-community.git") {
+    t.Fatal("official V2Fly GitHub URL should be accepted")
+  }
+  for _, uri := range []string{
+    "http://github.com/v2fly/domain-list-community.git",
+    "https://127.0.0.1/owner/repo",
+    "https://github.com.evil.example/owner/repo",
+    "https://user@github.com/owner/repo",
+    "https://github.com/owner/repo?redirect=1",
+  } {
+    if validV2FlyURI(uri) {
+      t.Errorf("unsafe V2Fly URL accepted: %s", uri)
+    }
+  }
+}
