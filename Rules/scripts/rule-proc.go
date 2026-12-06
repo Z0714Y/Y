@@ -223,10 +223,9 @@ type dataSet struct {
   SourceReports  []sourceReport
   UpstreamLabel  string
 }
-// 保存标准化后的 IP 网段及规则选项。
+// 保存标准化后的 IP 网段。
 type ipInfo struct {
-  Prefix  netip.Prefix
-  Options string
+  Prefix netip.Prefix
 }
 
 // 从当前目录向上查找仓库根目录。
@@ -637,44 +636,27 @@ func stripOptions(v string) string {
   return strings.TrimSpace(v)
 }
 // 解析 IP-CIDR/IP-CIDR6 规则，并标准化网段和选项。
-func ipOf(r string) (ipInfo, bool) {
-  k, v, ok := splitRule(r)
-  if !ok || (k != "IP-CIDR" && k != "IP-CIDR6") {
+func ipOf(rule string) (ipInfo, bool) {
+  kind, value, ok := splitRule(rule)
+  if !ok || kind != "IP-CIDR" && kind != "IP-CIDR6" {
     return ipInfo{}, false
   }
-  p := strings.Split(v, ",")
-  a := strings.TrimSpace(p[0])
-  var n netip.Prefix
-  var e error
-  if strings.Contains(a, "/") {
-    n, e = netip.ParsePrefix(a)
-  } else {
-    var ip netip.Addr
-    ip, e = netip.ParseAddr(a)
-    if e == nil {
-      bits := 128
-      if ip.Is4() {
-        bits = 32
-      }
-      n = netip.PrefixFrom(ip, bits)
+  prefix, err := netip.ParsePrefix(value)
+  if err != nil {
+    address, addressErr := netip.ParseAddr(value)
+    if addressErr != nil {
+      return ipInfo{}, false
     }
+    prefix = netip.PrefixFrom(address, address.BitLen())
   }
-  if e != nil {
+  prefix = prefix.Masked()
+  if kind == "IP-CIDR" && !prefix.Addr().Is4() ||
+    kind == "IP-CIDR6" && !prefix.Addr().Is6() {
     return ipInfo{}, false
   }
-  n = n.Masked()
-  if k == "IP-CIDR" && !n.Addr().Is4() || k == "IP-CIDR6" && !n.Addr().Is6() {
-    return ipInfo{}, false
-  }
-  opts := []string{}
-  for _, x := range p[1:] {
-    if x = strings.TrimSpace(x); x != "" {
-      opts = append(opts, strings.ToLower(x))
-    }
-  }
-  sort.Strings(opts)
-  return ipInfo{n, strings.Join(opts, "|")}, true
+  return ipInfo{Prefix: prefix}, true
 }
+
 // 生成规则的规范化键，用于识别等价规则。
 func canonical(r string) string {
   k, v, ok := splitRule(r)
@@ -690,7 +672,7 @@ func canonical(r string) string {
     return k + "|" + strings.ToLower(v)
   case "IP-CIDR", "IP-CIDR6":
     if n, ok := ipOf(r); ok {
-      return k + "|" + n.Prefix.String() + "|" + n.Options
+      return k + "|" + n.Prefix.String()
     }
   case "IP-ASN":
     if m := asnPattern.FindStringSubmatch(v); len(m) > 1 {
@@ -712,7 +694,7 @@ func domainCovered(kind, d, s string) bool {
 }
 // 判断一个 IP 网段是否被另一个网段覆盖，并比较规则选项。
 func ipCovered(c, p ipInfo) bool {
-  return c.Prefix.Addr().Is4() == p.Prefix.Addr().Is4() && c.Options == p.Options && p.Prefix.Bits() <= c.Prefix.Bits() && p.Prefix.Contains(c.Prefix.Addr())
+  return c.Prefix.Addr().Is4() == p.Prefix.Addr().Is4() && p.Prefix.Bits() <= c.Prefix.Bits() && p.Prefix.Contains(c.Prefix.Addr())
 }
 // 按层级生成域名自身及其父级域名。
 func ancestors(d string) []string {
@@ -1145,14 +1127,14 @@ func reduceUpstream(rules []string, events *[]event) []string {
   for _, rule := range kept {
     if info, ok := ipOf(rule); ok {
       networks = append(networks, pairNet{rule, info})
-      networkRules[info.Prefix.String()+"|"+info.Options] = rule
+      networkRules[info.Prefix.String()] = rule
     }
   }
   rm := make(map[string]bool)
   for _, child := range networks {
     for bits := child.info.Prefix.Bits() - 1; bits >= 0; bits-- {
       parent := netip.PrefixFrom(child.info.Prefix.Addr(), bits).Masked()
-      if cover := networkRules[parent.String()+"|"+child.info.Options]; cover != "" {
+      if cover := networkRules[parent.String()]; cover != "" {
         rm[child.rule] = true
         *events = append(*events, event{"UPSTREAM_COVERED", child.rule, cover, "上游", "上游", "被上游 IP 网段覆盖，已移除"})
         break
@@ -1185,7 +1167,7 @@ func deduplicate(d *dataSet) {
       }
     }
     if network, ok := ipOf(rule); ok {
-      upNetRules[network.Prefix.String()+"|"+network.Options] = rule
+      upNetRules[network.Prefix.String()] = rule
     }
   }
   rm := map[int]bool{}
@@ -1263,7 +1245,7 @@ func deduplicate(d *dataSet) {
     if network, ok := ipOf(e.Rule); ok {
       for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
         parentPrefix := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
-        parent, exists := netEntries[parentPrefix.String()+"|"+network.Options]
+        parent, exists := netEntries[parentPrefix.String()]
         if !exists || parent.Section == e.Section && parent.Index == e.Index {
           continue
         }
