@@ -66,10 +66,6 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
   for _, rule := range d.Upstream {
     stats.NewRules[rule] = true
   }
-  if d.Output.Name == "direct" && !stats.NewRules["GEOIP,CN"] {
-    stats.NewRules["GEOIP,CN"] = true
-    stats.UpstreamCount++
-  }
   oldRules := map[string]bool{}
   for _, rule := range d.Old {
     rule = strings.TrimSpace(rule)
