@@ -1089,30 +1089,26 @@ func reduceUpstream(rules []string, events *[]event) []string {
     }
   }
   type pairNet struct {
-    r string
-    n ipInfo
+    rule string
+    info ipInfo
   }
-  ns := []pairNet{}
-  for _, r := range kept {
-    if n, ok := ipOf(r); ok {
-      ns = append(ns, pairNet{r, n})
+  networks := make([]pairNet, 0)
+  networkRules := make(map[string]string)
+  for _, rule := range kept {
+    if info, ok := ipOf(rule); ok {
+      networks = append(networks, pairNet{rule, info})
+      networkRules[info.Prefix.String()+"|"+info.Options] = rule
     }
   }
-  rm := map[string]bool{}
-  for _, child := range ns {
-    var best *pairNet
-    for i := range ns {
-      parent := ns[i]
-      if child.r != parent.r && ipCovered(child.n, parent.n) && (child.n.Prefix != parent.n.Prefix || canonical(child.r) != canonical(parent.r)) {
-        if best == nil || parent.n.Prefix.Bits() > best.n.Prefix.Bits() {
-          copy := parent
-          best = &copy
-        }
+  rm := make(map[string]bool)
+  for _, child := range networks {
+    for bits := child.info.Prefix.Bits() - 1; bits >= 0; bits-- {
+      parent := netip.PrefixFrom(child.info.Prefix.Addr(), bits).Masked()
+      if cover := networkRules[parent.String()+"|"+child.info.Options]; cover != "" {
+        rm[child.rule] = true
+        *events = append(*events, event{"UPSTREAM_COVERED", child.rule, cover, "上游", "上游", "被上游 IP 网段覆盖，已移除"})
+        break
       }
-    }
-    if best != nil {
-      rm[child.r] = true
-      *events = append(*events, event{"UPSTREAM_COVERED", child.r, best.r, "上游", "上游", "被上游 IP 网段覆盖，已移除"})
     }
   }
   out := []string{}
@@ -1170,17 +1166,24 @@ func deduplicate(d *dataSet) {
       }
     }
   }
-  suffixEntries := []entry{}
-  netEntries := []entry{}
+  suffixEntries := make(map[string]entry)
+  netEntries := make(map[string]entry)
   for i, e := range d.Entries {
     if rm[i] {
       continue
     }
-    if k, _, _ := splitRule(e.Rule); k == "DOMAIN-SUFFIX" && domainOf(e.Rule) != "" {
-      suffixEntries = append(suffixEntries, e)
+    if kind, _, _ := splitRule(e.Rule); kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(e.Rule); domain != "" {
+        if _, exists := suffixEntries[domain]; !exists {
+          suffixEntries[domain] = e
+        }
+      }
     }
-    if _, ok := ipOf(e.Rule); ok {
-      netEntries = append(netEntries, e)
+    if network, ok := ipOf(e.Rule); ok {
+      key := network.Prefix.String()+"|"+network.Options
+      if _, exists := netEntries[key]; !exists {
+        netEntries[key] = e
+      }
     }
   }
   for i, e := range d.Entries {
@@ -1190,46 +1193,36 @@ func deduplicate(d *dataSet) {
     k, _, _ := splitRule(e.Rule)
     dom := domainOf(e.Rule)
     if dom != "" && (k == "DOMAIN" || k == "DOMAIN-SUFFIX") {
-      var best *entry
-      bestDomain := ""
-      for j := range suffixEntries {
-        p := suffixEntries[j]
-        pd := domainOf(p.Rule)
-        if p.Section == e.Section && p.Index == e.Index {
+      parents := ancestors(dom)
+      for j := len(parents) - 1; j >= 0; j-- {
+        parentDomain := parents[j]
+        if !domainCovered(k, dom, parentDomain) {
           continue
         }
-        if domainCovered(k, dom, pd) && (best == nil || len(pd) < len(bestDomain) || len(pd) == len(bestDomain) && (p.Section < best.Section || p.Section == best.Section && p.Index < best.Index)) {
-          x := p
-          best = &x
-          bestDomain = pd
+        parent, exists := suffixEntries[parentDomain]
+        if !exists || parent.Section == e.Section && parent.Index == e.Index {
+          continue
         }
-      }
-      if best != nil {
-        logRemoved(e.Rule, e.Source, "COVERED", best.Rule, "custom "+best.Source)
-        d.Events = append(d.Events, event{"COVERED", e.Rule, best.Rule, e.Source, "custom " + best.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+        logRemoved(e.Rule, e.Source, "COVERED", parent.Rule, "custom "+parent.Source)
+        d.Events = append(d.Events, event{"COVERED", e.Rule, parent.Rule, e.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
         rm[i] = true
+        break
+      }
+      if rm[i] {
         continue
       }
     }
-    if n, ok := ipOf(e.Rule); ok {
-      var best *entry
-      var bestBits int
-      for j := range netEntries {
-        p := netEntries[j]
-        pn, _ := ipOf(p.Rule)
-        if p.Section == e.Section && p.Index == e.Index || n.Prefix == pn.Prefix || !ipCovered(n, pn) {
+    if network, ok := ipOf(e.Rule); ok {
+      for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
+        parentPrefix := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
+        parent, exists := netEntries[parentPrefix.String()+"|"+network.Options]
+        if !exists || parent.Section == e.Section && parent.Index == e.Index {
           continue
         }
-        if best == nil || pn.Prefix.Bits() > bestBits || pn.Prefix.Bits() == bestBits && (p.Section < best.Section || p.Section == best.Section && p.Index < best.Index) {
-          x := p
-          best = &x
-          bestBits = pn.Prefix.Bits()
-        }
-      }
-      if best != nil {
-        logRemoved(e.Rule, e.Source, "COVERED", best.Rule, "custom "+best.Source)
-        d.Events = append(d.Events, event{"COVERED", e.Rule, best.Rule, e.Source, "custom " + best.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+        logRemoved(e.Rule, e.Source, "COVERED", parent.Rule, "custom "+parent.Source)
+        d.Events = append(d.Events, event{"COVERED", e.Rule, parent.Rule, e.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
         rm[i] = true
+        break
       }
     }
   }
