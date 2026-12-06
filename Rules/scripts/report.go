@@ -89,40 +89,13 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
 }
 
 // 为规则分组标题添加规则数量。
-func formatOutputSections(body []string, sections []section, stats outputStatistics) []string {
-  headers := make([]struct {
-    i int
-    h string
-  }, 0, len(sections))
-  headerSet := make(map[string]bool, len(sections))
-  for i, item := range sections {
-    if item.HasHeader {
-      headers = append(headers, struct {
-        i int
-        h string
-      }{i, item.Header})
-      headerSet[item.Header] = true
-    }
-  }
+func formatOutputSections(body []string, _ []section, _ outputStatistics) []string {
   formatted := make([]string, 0, len(body))
-  cursor := 0
   for _, line := range body {
     if line == "GEOIP,CN" && len(formatted) > 0 && formatted[len(formatted)-1] != "" {
       formatted = append(formatted, "")
     }
-    if cursor < len(headers) && line == headers[cursor].h {
-      header := headers[cursor]
-      formatted = append(formatted, fmt.Sprintf("%s  %d条", header.h, stats.SectionCounts[header.i]))
-      cursor++
-    } else if strings.HasPrefix(line, "# ") && !commentedRule.MatchString(line) {
-      if !headerSet[line] {
-        formatted = append(formatted, fmt.Sprintf("%s  %d条", line, stats.UpstreamCount))
-      } else {
-        formatted = append(formatted, line)
-      }
-    } else {
-      formatted = append(formatted, line)
-    }
+    formatted = append(formatted, line)
   }
   return formatted
 }
