@@ -1391,7 +1391,7 @@ func deduplicate(d *dataSet) {
       continue
     }
     if cover := suffixCoverRule(item.Rule, suffixes); cover != "" {
-      source := remoteSourceForRule(remoteEntries, cover)
+      source := remoteSources[cover]
       logRemoved(item.Rule, item.Source, "COVERED", cover, source)
       d.Events = append(d.Events, event{"COVERED", item.Rule, cover, item.Source, source, "被远程域名后缀规则覆盖，已移除本地规则；请检查并清理本地输入"})
       rm[i] = true
@@ -1401,7 +1401,7 @@ func deduplicate(d *dataSet) {
       for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
         parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
         if cover := upNetRules[parent.String()]; cover != "" {
-          source := remoteSourceForRule(remoteEntries, cover)
+          source := remoteSources[cover]
           logRemoved(item.Rule, item.Source, "COVERED", cover, source)
           d.Events = append(d.Events, event{"COVERED", item.Rule, cover, item.Source, source, "被远程 IP 网段覆盖，已移除本地规则；请检查并清理本地输入"})
           rm[i] = true
