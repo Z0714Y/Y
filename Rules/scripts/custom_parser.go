@@ -431,12 +431,6 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
   if len(parts) < 2 || parts[1] == "" {
     return "", fmt.Errorf("missing rule value at line %d", lineNumber)
   }
-  for _, field := range parts[2:] {
-    if pythonTrimSpace(field) == "" {
-      return "", fmt.Errorf("empty policy or parameter at line %d", lineNumber)
-    }
-  }
-
   sourceType := ruleUpper.String(parts[0])
   if !commonRuleTypes[sourceType] && !quantumultXRuleTypes[sourceType] {
     return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
@@ -459,10 +453,15 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
     return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
   }
 
-  for _, field := range parts[2:] {
-    if strings.EqualFold(pythonTrimSpace(field), "no-resolve") &&
-      mapped != "IP-CIDR" && mapped != "IP-CIDR6" {
-      return "", fmt.Errorf("no-resolve is only valid for IP-CIDR rules at line %d", lineNumber)
+  if mapped != "USER-AGENT" {
+    for _, field := range parts[2:] {
+      if pythonTrimSpace(field) == "" {
+        return "", fmt.Errorf("empty policy or parameter at line %d", lineNumber)
+      }
+      if strings.EqualFold(pythonTrimSpace(field), "no-resolve") &&
+        mapped != "IP-CIDR" && mapped != "IP-CIDR6" {
+        return "", fmt.Errorf("no-resolve is only valid for IP-CIDR rules at line %d", lineNumber)
+      }
     }
   }
 
