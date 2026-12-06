@@ -404,64 +404,82 @@ func fetchSource(raw string) (string, error) {
   return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
 }
 
-// 规则解析
-// 将一条规则拆分为类型和值。
-func splitRule(r string) (string, string, bool) {
-  i := strings.IndexByte(r, ',')
-  if i < 0 {
-    return "", "", false
-  }
-  return strings.TrimSpace(r[:i]), strings.TrimSpace(r[i+1:]), true
+// ------ 规则解析模块 ------
+
+// 汇总供各功能模块共同使用的规则解析能力。
+type ruleHelpers struct {
+  splitRule func(string) (string, string, bool)
+  domainOf  func(string) string
+  ipOf      func(string) (ipInfo, bool)
+  ancestors func(string) []string
 }
 
-// 提取并标准化 DOMAIN 或 DOMAIN-SUFFIX 规则中的域名。
-func domainOf(r string) string {
-  k, v, ok := splitRule(r)
-  if !ok || (k != "DOMAIN" && k != "DOMAIN-SUFFIX") {
-    return ""
+// buildRuleHelpers 构建规则解析模块及其内部处理步骤。
+func buildRuleHelpers() ruleHelpers {
+  // 模块一：拆分规则类型和值。
+  splitRule := func(rule string) (string, string, bool) {
+    index := strings.IndexByte(rule, ',')
+    if index < 0 {
+      return "", "", false
+    }
+    return strings.TrimSpace(rule[:index]), strings.TrimSpace(rule[index+1:]), true
   }
-  v = strings.ToLower(v)
-  v = strings.TrimSuffix(v, ".")
-  if v == "" || strings.ContainsAny(v, "*_") {
-    return ""
-  }
-  d, ok := NormalizeDomain(v)
-  if !ok {
-    return ""
-  }
-  return strings.ToLower(d)
-}
 
-// 解析 IP-CIDR/IP-CIDR6 规则，并标准化网段。
-func ipOf(rule string) (ipInfo, bool) {
-  kind, value, ok := splitRule(rule)
-  if !ok || kind != "IP-CIDR" && kind != "IP-CIDR6" {
-    return ipInfo{}, false
+  // 模块二：提取并标准化域名规则。
+  domainOf := func(rule string) string {
+    kind, value, ok := splitRule(rule)
+    if !ok || kind != "DOMAIN" && kind != "DOMAIN-SUFFIX" {
+      return ""
+    }
+    value = strings.ToLower(strings.TrimSuffix(value, "."))
+    if value == "" || strings.ContainsAny(value, "*_") {
+      return ""
+    }
+    domain, ok := NormalizeDomain(value)
+    if !ok {
+      return ""
+    }
+    return strings.ToLower(domain)
   }
-  prefix, err := netip.ParsePrefix(value)
-  if err != nil {
-    address, addressErr := netip.ParseAddr(value)
-    if addressErr != nil {
+
+  // 模块三：解析并标准化 IP 网段规则。
+  ipOf := func(rule string) (ipInfo, bool) {
+    kind, value, ok := splitRule(rule)
+    if !ok || kind != "IP-CIDR" && kind != "IP-CIDR6" {
       return ipInfo{}, false
     }
-    prefix = netip.PrefixFrom(address, address.BitLen())
+    prefix, err := netip.ParsePrefix(value)
+    if err != nil {
+      address, addressErr := netip.ParseAddr(value)
+      if addressErr != nil {
+        return ipInfo{}, false
+      }
+      prefix = netip.PrefixFrom(address, address.BitLen())
+    }
+    prefix = prefix.Masked()
+    if kind == "IP-CIDR" && !prefix.Addr().Is4() ||
+      kind == "IP-CIDR6" && !prefix.Addr().Is6() {
+      return ipInfo{}, false
+    }
+    return ipInfo{Prefix: prefix}, true
   }
-  prefix = prefix.Masked()
-  if kind == "IP-CIDR" && !prefix.Addr().Is4() ||
-    kind == "IP-CIDR6" && !prefix.Addr().Is6() {
-    return ipInfo{}, false
-  }
-  return ipInfo{Prefix: prefix}, true
-}
 
-// 按层级生成域名自身及其父级域名。
-func ancestors(d string) []string {
-  p := strings.Split(d, ".")
-  a := []string{}
-  for i := range p {
-    a = append(a, strings.Join(p[i:], "."))
+  // 模块四：生成域名自身及其父级域名。
+  ancestors := func(domain string) []string {
+    parts := strings.Split(domain, ".")
+    result := make([]string, 0, len(parts))
+    for index := range parts {
+      result = append(result, strings.Join(parts[index:], "."))
+    }
+    return result
   }
-  return a
+
+  return ruleHelpers{
+    splitRule: splitRule,
+    domainOf:  domainOf,
+    ipOf:      ipOf,
+    ancestors: ancestors,
+  }
 }
 
 // 文件写入
@@ -675,6 +693,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 // ------ 数据构建模块 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
+  helpers := buildRuleHelpers()
   dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
   commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
 
@@ -763,7 +782,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       if !validRule(rule) {
         return nil, skipped, fmt.Errorf("parser returned invalid rule at index %d: %q", index, rule)
       }
-      kind, _, _ := splitRule(rule)
+      kind, _, _ := helpers.splitRule(rule)
       if source.Config.Parser != "custom_parser.go" && !dedicatedRuleTypes[kind] {
         skipped[kind]++
         continue
@@ -804,7 +823,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         fmt.Printf("::warning title=白名单通配符::白名单条目 %s 含非标准通配符，已跳过。\n", raw)
         continue
       }
-      if domain := domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
+      if domain := helpers.domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
         domains[domain] = true
       } else {
         fmt.Printf("::warning title=白名单无效::白名单条目 %s 不是合法域名，已跳过。\n", raw)
@@ -838,11 +857,11 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     removed := []pair{}
     sortRules(rules)
     for _, rule := range rules {
-      kind, _, _ := splitRule(rule)
-      domain := domainOf(rule)
+      kind, _, _ := helpers.splitRule(rule)
+      domain := helpers.domainOf(rule)
       if domain != "" && (kind == "DOMAIN" || kind == "DOMAIN-SUFFIX") {
         cover := ""
-        for _, ancestor := range ancestors(domain) {
+        for _, ancestor := range helpers.ancestors(domain) {
           if domains[ancestor] {
             cover = ancestor
             break
@@ -855,7 +874,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         kept = append(kept, rule)
         continue
       }
-      if network, ok := ipOf(rule); ok {
+      if network, ok := helpers.ipOf(rule); ok {
         cover := ""
         for _, whitelist := range networks {
           if network.Prefix.Addr().Is4() == whitelist.Addr().Is4() &&
@@ -877,9 +896,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     conflicts := []pair{}
     suffixRules := map[string]string{}
     for _, rule := range kept {
-      kind, _, _ := splitRule(rule)
+      kind, _, _ := helpers.splitRule(rule)
       if kind == "DOMAIN-SUFFIX" {
-        if domain := domainOf(rule); domain != "" {
+        if domain := helpers.domainOf(rule); domain != "" {
           suffixRules[domain] = rule
         }
       }
@@ -890,7 +909,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     sort.Strings(domainKeys)
     for _, whitelist := range domainKeys {
-      for _, parent := range ancestors(whitelist)[1:] {
+      for _, parent := range helpers.ancestors(whitelist)[1:] {
         if rule, exists := suffixRules[parent]; exists {
           conflicts = append(conflicts, pair{whitelist, rule})
           break
@@ -901,7 +920,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     // 步骤四：记录 IP 白名单与保留网段的冲突
     for _, whitelist := range networks {
       for _, rule := range kept {
-        if network, ok := ipOf(rule); ok &&
+        if network, ok := helpers.ipOf(rule); ok &&
           network.Prefix != whitelist &&
           network.Prefix.Addr().Is4() == whitelist.Addr().Is4() &&
           network.Prefix.Bits() <= whitelist.Bits() &&
@@ -1075,6 +1094,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
 // ------ 规则排序模块 ------
 // sortRules 按规则类型和规则内容进行自然数值稳定排序。
 func sortRules(rules []string) {
+  helpers := buildRuleHelpers()
   typeOrder := map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5, "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8}
   digitPrefix := regexp.MustCompile("^[0-9]+")
   asnSortPattern := regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)$`)
@@ -1115,8 +1135,8 @@ func sortRules(rules []string) {
   }
   // 模块二：规则类型优先级
   lessRule := func(a, b string) bool {
-    ka, va, oka := splitRule(a)
-    kb, vb, okb := splitRule(b)
+    ka, va, oka := helpers.splitRule(a)
+    kb, vb, okb := helpers.splitRule(b)
     if !oka {
       if okb {
         return true
@@ -1184,8 +1204,8 @@ func sortRules(rules []string) {
     }
     // 模块四：IP-CIDR 和 IP-CIDR6 排序
     if ka == "IP-CIDR" || ka == "IP-CIDR6" {
-      ia, validA := ipOf(ka + "," + va)
-      ib, validB := ipOf(kb + "," + vb)
+      ia, validA := helpers.ipOf(ka + "," + va)
+      ib, validB := helpers.ipOf(kb + "," + vb)
       if validA != validB {
         return validA
       }
@@ -1287,20 +1307,21 @@ func sortRules(rules []string) {
 // ------ 规则去重模块 ------
 // deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
+  helpers := buildRuleHelpers()
   canonical := func(r string) string {
-    k, v, ok := splitRule(r)
+    k, v, ok := helpers.splitRule(r)
     if !ok {
       return "raw|" + r
     }
     switch k {
     case "DOMAIN", "DOMAIN-SUFFIX":
-      if d := domainOf(r); d != "" {
+      if d := helpers.domainOf(r); d != "" {
         return k + "|" + d
       }
     case "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "GEOIP":
       return k + "|" + strings.ToLower(v)
     case "IP-CIDR", "IP-CIDR6":
-      if n, ok := ipOf(r); ok {
+      if n, ok := helpers.ipOf(r); ok {
         return k + "|" + n.Prefix.String()
       }
     case "IP-ASN":
@@ -1322,12 +1343,12 @@ func deduplicate(d *dataSet) {
     }
     // 查找能够覆盖指定域名规则的最宽后缀规则。
   suffixCoverRule := func(rule string, suffixes map[string]string) string {
-    kind, _, _ := splitRule(rule)
-    domain := domainOf(rule)
+    kind, _, _ := helpers.splitRule(rule)
+    domain := helpers.domainOf(rule)
     if domain == "" || kind != "DOMAIN" && kind != "DOMAIN-SUFFIX" {
       return ""
     }
-    parents := ancestors(domain)
+    parents := helpers.ancestors(domain)
     for i := len(parents) - 1; i >= 0; i-- {
       suffix := parents[i]
       if domainCovered(kind, domain, suffix) {
@@ -1360,8 +1381,8 @@ func deduplicate(d *dataSet) {
     }
     suffixes := make(map[string]string)
     for _, rule := range uniq {
-      if kind, _, _ := splitRule(rule); kind == "DOMAIN-SUFFIX" {
-        if domain := domainOf(rule); domain != "" {
+      if kind, _, _ := helpers.splitRule(rule); kind == "DOMAIN-SUFFIX" {
+        if domain := helpers.domainOf(rule); domain != "" {
           suffixes[domain] = rule
         }
       }
@@ -1381,7 +1402,7 @@ func deduplicate(d *dataSet) {
     networks := make([]pairNet, 0)
     networkRules := make(map[string]string)
     for _, rule := range kept {
-      if info, ok := ipOf(rule); ok {
+      if info, ok := helpers.ipOf(rule); ok {
         networks = append(networks, pairNet{rule, info})
         networkRules[info.Prefix.String()] = rule
       }
@@ -1451,12 +1472,12 @@ func deduplicate(d *dataSet) {
     keys := map[string]string{}
     for _, item := range remoteEntries {
       keys[canonical(item.Rule)] = item.Rule
-      if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
-        if domain := domainOf(item.Rule); domain != "" {
+      if kind, _, _ := helpers.splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+        if domain := helpers.domainOf(item.Rule); domain != "" {
           suffixes[domain] = item.Rule
         }
       }
-      if network, ok := ipOf(item.Rule); ok {
+      if network, ok := helpers.ipOf(item.Rule); ok {
         networkRules[network.Prefix.String()] = item.Rule
       }
     }
@@ -1469,7 +1490,7 @@ func deduplicate(d *dataSet) {
         d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "被较早远程来源的域名后缀规则覆盖，已移除"})
         continue
       }
-      if network, ok := ipOf(rule); ok {
+      if network, ok := helpers.ipOf(rule); ok {
         cover := ""
         for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
           parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
@@ -1504,12 +1525,12 @@ func deduplicate(d *dataSet) {
   upNetRules := make(map[string]string)
   for _, item := range remoteEntries {
     upKeys[canonical(item.Rule)] = item
-    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
-      if domain := domainOf(item.Rule); domain != "" {
+    if kind, _, _ := helpers.splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+      if domain := helpers.domainOf(item.Rule); domain != "" {
         suffixes[domain] = item.Rule
       }
     }
-    if network, ok := ipOf(item.Rule); ok {
+    if network, ok := helpers.ipOf(item.Rule); ok {
       upNetRules[network.Prefix.String()] = item.Rule
     }
   }
@@ -1528,7 +1549,7 @@ func deduplicate(d *dataSet) {
       rm[i] = true
       continue
     }
-    if network, ok := ipOf(item.Rule); ok {
+    if network, ok := helpers.ipOf(item.Rule); ok {
       for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
         parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
         if cover := upNetRules[parent.String()]; cover != "" {
@@ -1549,14 +1570,14 @@ func deduplicate(d *dataSet) {
     if rm[i] {
       continue
     }
-    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
-      if domain := domainOf(item.Rule); domain != "" {
+    if kind, _, _ := helpers.splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+      if domain := helpers.domainOf(item.Rule); domain != "" {
         if _, exists := suffixEntries[domain]; !exists {
           suffixEntries[domain] = item
         }
       }
     }
-    if network, ok := ipOf(item.Rule); ok {
+    if network, ok := helpers.ipOf(item.Rule); ok {
       key := network.Prefix.String()
       if _, exists := netEntries[key]; !exists {
         netEntries[key] = item
@@ -1567,10 +1588,10 @@ func deduplicate(d *dataSet) {
     if rm[i] {
       continue
     }
-    kind, _, _ := splitRule(item.Rule)
-    domain := domainOf(item.Rule)
+    kind, _, _ := helpers.splitRule(item.Rule)
+    domain := helpers.domainOf(item.Rule)
     if domain != "" && (kind == "DOMAIN" || kind == "DOMAIN-SUFFIX") {
-      parents := ancestors(domain)
+      parents := helpers.ancestors(domain)
       for j := len(parents) - 1; j >= 0; j-- {
         parentDomain := parents[j]
         if !domainCovered(kind, domain, parentDomain) {
@@ -1589,7 +1610,7 @@ func deduplicate(d *dataSet) {
         continue
       }
     }
-    if network, ok := ipOf(item.Rule); ok {
+    if network, ok := helpers.ipOf(item.Rule); ok {
       for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
         parentPrefix := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
         parent, exists := netEntries[parentPrefix.String()]
@@ -1682,8 +1703,9 @@ func prepareBody(d *dataSet) error {
 // ------ 文件输出模块 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
+  helpers := buildRuleHelpers()
   validRule := func(r string) bool {
-    kind, _, ok := splitRule(r)
+    kind, _, ok := helpers.splitRule(r)
     if !ok || !knownTypes[kind] {
       return false
     }
@@ -1750,7 +1772,7 @@ func writeOutput(d *dataSet) error {
       if !oldRules[rule] {
         stats.Added++
       }
-      kind, _, _ := splitRule(rule)
+      kind, _, _ := helpers.splitRule(rule)
       stats.TypeCounts[kind]++
     }
     for rule := range oldRules {
