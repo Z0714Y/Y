@@ -37,6 +37,7 @@ import (
   "unicode"
   "unicode/utf8"
 )
+
 // ------ 公共定义 ------
 // 一、公共规则常量与匹配器
 // 支持写入最终规则文件的规则类型集合。
@@ -177,6 +178,7 @@ func safePath(root, p string) (string, error) {
   }
   return out, nil
 }
+
 // ------ HTTP 传输模块 ------
 // 网络访问安全
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
@@ -335,6 +337,7 @@ func buildHTTPHelpers() httpHelpers {
     fetchSource: fetchSource,
   }
 }
+
 // ------ 规则解析模块 ------
 // 汇总供各功能模块共同使用的规则解析能力。
 type ruleHelpers struct {
@@ -437,6 +440,7 @@ func writeAtomicFile(path string, content []byte) error {
   }
   return os.Rename(tempPath, path)
 }
+
 // ------ 配置加载模块 ------
 // loadConfig 读取配置并校验输入、输出来源。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
@@ -611,6 +615,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 
   return cfg, loaded, outputs, nil
 }
+
 // ------ 数据构建模块 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
@@ -1009,6 +1014,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   }
   return data, nil
 }
+
 // ------ 规则排序模块 ------
 // sortRules 按规则类型和规则内容进行自然数值稳定排序。
 func sortRules(rules []string) {
@@ -1219,6 +1225,7 @@ func sortRules(rules []string) {
     return rules[i] < rules[j]
   })
 }
+
 // ------ 规则去重模块 ------
 // deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
@@ -1575,6 +1582,7 @@ func deduplicate(d *dataSet) {
     }
   }
 }
+
 // ------ 输出整理模块 ------
 // prepareBody 整理规则内容并生成待输出数据。
 func prepareBody(d *dataSet) error {
@@ -1602,6 +1610,7 @@ func prepareBody(d *dataSet) error {
   d.Body = body
   return nil
 }
+
 // ------ 文件输出模块 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
@@ -1760,6 +1769,7 @@ func writeOutput(d *dataSet) error {
   fmt.Printf("Output: %s\nAdded rules: %d\nRemoved rules: %d\nTotal unique rules: %d\n", d.Path, stats.Added, stats.Removed, len(stats.NewRules))
   return nil
 }
+
 // ------ 主流程模块 ------
 // main 调度配置加载、规则处理、报告生成和文件输出。
 func main() {
