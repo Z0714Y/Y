@@ -90,19 +90,21 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
 
 // 为规则分组标题添加规则数量。
 func formatOutputSections(body []string, sections []section, stats outputStatistics) []string {
-  headers := []struct {
+  headers := make([]struct {
     i int
     h string
-  }{}
+  }, 0, len(sections))
+  headerSet := make(map[string]bool, len(sections))
   for i, item := range sections {
     if item.HasHeader {
       headers = append(headers, struct {
         i int
         h string
       }{i, item.Header})
+      headerSet[item.Header] = true
     }
   }
-  formatted := []string{}
+  formatted := make([]string, 0, len(body))
   cursor := 0
   for _, line := range body {
     if cursor < len(headers) && line == headers[cursor].h {
@@ -110,13 +112,7 @@ func formatOutputSections(body []string, sections []section, stats outputStatist
       formatted = append(formatted, fmt.Sprintf("%s  %d条", header.h, stats.SectionCounts[header.i]))
       cursor++
     } else if strings.HasPrefix(line, "# ") && !commentedRule.MatchString(line) {
-      isHeader := false
-      for _, header := range headers {
-        if line == header.h {
-          isHeader = true
-        }
-      }
-      if !isHeader {
+      if !headerSet[line] {
         formatted = append(formatted, fmt.Sprintf("%s  %d条", line, stats.UpstreamCount))
       } else {
         formatted = append(formatted, line)
