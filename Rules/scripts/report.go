@@ -14,6 +14,7 @@ import (
   "time"
 )
 
+// ------ 报告数据结构 ------
 type sourceReport struct {
   Type string
   Kind string
@@ -34,6 +35,7 @@ type outputStatistics struct {
 
 
 // 统计规则文件的新增、删除、分组和类型数量。
+// ------ 输出统计与格式化 ------
 func calculateOutputStatistics(d *dataSet) outputStatistics {
   stats := outputStatistics{
     NewRules:      map[string]bool{},
@@ -188,6 +190,7 @@ func sourceCountWarning(previous string, current int) string {
 }
 
 // 写入所有远程和本地来源的规则数量及执行状态报告。
+// ------ 来源执行报告 ------
 func writeSourceReports(root string, ds []*dataSet) error {
   reports := map[string]sourceReport{}
   for _, data := range ds {
@@ -260,6 +263,7 @@ func markdownCode(value string) string {
 }
 
 // 汇总各输出文件的冲突和白名单处理结果，生成 Markdown 报告。
+// ------ 规则冲突报告 ------
 func writeReport(root string, ds []*dataSet) error {
   type item struct {
     name string
