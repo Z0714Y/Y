@@ -439,3 +439,30 @@ func TestDeduplicateCountsRulesRetainedPerSource(t *testing.T) {
     }
   }
 }
+
+
+func TestCalculateOutputStatisticsSummarizesRetainedSourceCounts(t *testing.T) {
+  data := &dataSet{
+    SourceReports: []sourceReport{
+      {Type: "custom_direct", Kind: "本地", Count: 18, Status: "成功"},
+      {Type: "v2fly", Kind: "远程", Count: 1200, Status: "成功"},
+      {Type: "acl4ssr", Kind: "远程", Count: 320, Status: "成功"},
+    },
+  }
+  stats := calculateOutputStatistics(data)
+  want := "自定义(18条) + v2fly(1200条) + acl4ssr(320条)"
+  if stats.SourceSummary != want {
+    t.Fatalf("source summary %q, want %q", stats.SourceSummary, want)
+  }
+  header := buildOutputHeader("Direct.txt", stats)
+  found := false
+  for _, line := range header {
+    if line == "# "+want {
+      found = true
+      break
+    }
+  }
+  if !found {
+    t.Fatalf("source summary missing from output header: %#v", header)
+  }
+}
