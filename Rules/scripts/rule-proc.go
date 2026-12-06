@@ -195,8 +195,7 @@ type section struct {
   HasHeader bool
   Rules     []string
   Comments  []string
-  Source    string
-}
+ }
 // 记录单条规则及其来源、所在分组、位置和有效性。
 type entry struct {
   Rule, Source   string
@@ -838,7 +837,7 @@ func sortUpstreamRuleList(a []string) {
   })
 }
 // 根据注释标题和规则内容恢复输入文件的分组结构。
-func parseSections(lines []string, source string) []section {
+func parseSections(lines []string) []section {
   out := []section{}
   idx := -1
   for _, line := range lines {
@@ -854,12 +853,12 @@ func parseSections(lines []string, source string) []section {
     }
     if strings.HasPrefix(t, "//") || strings.HasPrefix(t, ";") {
       if idx < 0 {
-        out = append(out, section{Source: source})
+        out = append(out, section{})
         idx = len(out) - 1
       }
       out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
     } else if strings.HasPrefix(t, "#") {
-      out = append(out, section{Header: strings.TrimRight(line, " \t\r\n"), HasHeader: true, Source: source})
+      out = append(out, section{Header: strings.TrimRight(line, " \t\r\n"), HasHeader: true})
       idx = len(out) - 1
     } else if t != "" {
       if idx < 0 {
@@ -869,10 +868,7 @@ func parseSections(lines []string, source string) []section {
       out[idx].Rules = append(out[idx].Rules, t)
     }
   }
-  for i := range out {
-    out[i].Source = source
-  }
-  return out
+   return out
 }
 // 将白名单域名和 IP 转换为便于匹配的集合及网段列表。
 func makeWhitelist(ds, ips []string) (map[string]bool, []netip.Prefix) {
@@ -1246,9 +1242,6 @@ func prepareBody(d *dataSet) error {
     body = append(body, s.Comments...)
     good := []string{}
     for _, r := range s.Rules {
-      if !validRule(r) {
-        return fmt.Errorf("invalid rule reached output preparation in %s: %q", sectionName(s), r)
-      }
       if !d.Removed[cursor] {
         good = append(good, r)
       }
@@ -1299,7 +1292,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       continue
     }
     if source.Config.Args.Path != "" {
-      sections := parseSections(source.Lines, sourceType)
+      sections := parseSections(source.Lines)
       invalidRules := []string{}
       for sectionIndex := range sections {
         for ruleIndex, rule := range sections[sectionIndex].Rules {
