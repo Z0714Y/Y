@@ -78,7 +78,7 @@ type v2flyManifest struct {
 // 读取单个列表文件，解析规则行和 include 声明。
 // ------ V2Fly 列表解析模块 ------
 func parseV2FlyList(path string) (*v2flyList, error) {
-// 压缩已排序字符串切片中的连续重复项。
+  // 压缩已排序字符串切片中的连续重复项。
   compactStrings := func(values []string) []string {
     if len(values) == 0 {
       return values
@@ -746,7 +746,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
       }
       return manifest
     }
-
 
     // 复制官方目录中的普通文件，拒绝符号链接和其他特殊文件。
     copyV2FlyDirectory := func(source, target string) error {
