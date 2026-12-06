@@ -11,6 +11,33 @@ import (
 )
 
 
+// ------ GreatFire 原始数据快照测试 ------
+func TestParseGreatFireSourceKeepsRawPages(t *testing.T) {
+  raw := `{"total":2,"items":[{"registrable":"a.example"},{"registrable":"b.example"}]}`
+  server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    _, _ = w.Write([]byte(raw))
+  }))
+  defer server.Close()
+  source := sourceData{
+    Config: inputConfig{
+      Name: "greatfire",
+      Parser: "greatfire_parser.go",
+      Output: "proxy",
+      Args: configArgs{URI: server.URL},
+    },
+  }
+  result, err := parseGreatFireSource(source, t.TempDir(), buildHTTPHelpers().validSourceURL)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if got := string(result.Snapshot.RawFiles["000000.json"]); got != raw {
+    t.Fatalf("GreatFire raw page mismatch: %q", got)
+  }
+  if len(result.Rules) != 2 {
+    t.Fatalf("unexpected GreatFire rules: %#v", result.Rules)
+  }
+}
+
 // ------ 数据构建测试 ------
 func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
   server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -41,6 +68,13 @@ func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
   }
   if len(data.Active) != 1 || data.Active[0] != "gfwlist" {
     t.Fatalf("unexpected active sources: %#v", data.Active)
+  }
+  raw, err := os.ReadFile(filepath.Join(root, "Rules", "data", "gfwlist", "source", "gfwlist.txt"))
+  if err != nil || string(raw) != "||api.example.com^\n@@||example.com^\n" {
+    t.Fatalf("GFWList raw snapshot mismatch: %q, %v", raw, err)
+  }
+  if _, err := os.Stat(filepath.Join(root, "Rules", "data", "gfwlist", "parsed", "gfwlist.txt")); err != nil {
+    t.Fatalf("GFWList parsed snapshot missing: %v", err)
   }
 }
 
