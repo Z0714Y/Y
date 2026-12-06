@@ -47,7 +47,7 @@ func gfwExtractDomainFromURL(value string) string {
     }
   }
 
-  return strings.TrimPrefix(strings.ToLower(host), "www.")
+  return strings.ToLower(host)
 }
 
 // ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
