@@ -1650,7 +1650,7 @@ func writeOutput(d *dataSet) error {
   return nil
 }
 
-// ------ 主流程辅助 ------
+// ------ 主流程 ------
 // 选择来源全部成功的输出；不完整输出保留已有文件。
 func selectCompleteDataSets(dataSets []*dataSet) ([]*dataSet, bool) {
   successful := []*dataSet{}
@@ -1671,7 +1671,6 @@ func selectCompleteDataSets(dataSets []*dataSet) ([]*dataSet, bool) {
   return successful, incomplete
 }
 
-// ------ 主流程 ------
 // main 调度配置加载、规则处理、报告生成和文件输出。
 func main() {
   root, e := rootDir()
