@@ -692,10 +692,6 @@ func domainCovered(kind, d, s string) bool {
   }
   return strings.HasSuffix(d, "."+s)
 }
-// 判断一个 IP 网段是否被另一个网段覆盖，并比较规则选项。
-func ipCovered(c, p ipInfo) bool {
-  return c.Prefix.Addr().Is4() == p.Prefix.Addr().Is4() && p.Prefix.Bits() <= c.Prefix.Bits() && p.Prefix.Contains(c.Prefix.Addr())
-}
 // 按层级生成域名自身及其父级域名。
 func ancestors(d string) []string {
   p := strings.Split(d, ".")
@@ -822,9 +818,6 @@ func lessRule(a, b string) bool {
       }
       if ia.Prefix.Bits() != ib.Prefix.Bits() {
         return ia.Prefix.Bits() < ib.Prefix.Bits()
-      }
-      if ia.Options != ib.Options {
-        return ia.Options < ib.Options
       }
       if !strings.EqualFold(va, vb) {
         return strings.ToLower(va) < strings.ToLower(vb)
@@ -1187,7 +1180,7 @@ func deduplicate(d *dataSet) {
     if network, ok := ipOf(e.Rule); ok {
       for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
         parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
-        if cover := upNetRules[parent.String()+"|"+network.Options]; cover != "" {
+        if cover := upNetRules[parent.String()]; cover != "" {
           logRemoved(e.Rule, e.Source, "COVERED", cover, "Upstream")
           d.Events = append(d.Events, event{"COVERED", e.Rule, cover, e.Source, "Upstream", "冲突规则已移除，保留覆盖规则或先出现规则"})
           rm[i] = true
@@ -1210,7 +1203,7 @@ func deduplicate(d *dataSet) {
       }
     }
     if network, ok := ipOf(e.Rule); ok {
-      key := network.Prefix.String()+"|"+network.Options
+      key := network.Prefix.String()
       if _, exists := netEntries[key]; !exists {
         netEntries[key] = e
       }
