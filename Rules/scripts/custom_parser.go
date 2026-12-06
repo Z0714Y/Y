@@ -139,7 +139,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
       addressText, prefixText := value[:slash], value[slash+1:]
       if percent := strings.IndexByte(addressText, '%'); percent >= 0 {
         zone = addressText[percent+1:]
-        if zone == "" || strings.Contains(zone, "%") || strings.Contains(zone, "/") {
+        if zone == "" || strings.Contains(zone, "%") {
           return "", false
         }
         addressText = addressText[:percent]
@@ -165,19 +165,18 @@ func ParseRuleListAuto(content string) ([]string, error) {
       }
       prefix = netip.PrefixFrom(addr, bits)
     }
-    if version == 4 && !prefix.Addr().Is4() {
+    if version == 4 && !prefix.Addr().Is4() || version == 6 && !prefix.Addr().Is6() {
       return "", false
     }
-    if version == 6 && !prefix.Addr().Is6() {
-      return "", false
-    }
-    if zone != "" && !prefix.Addr().Is6() {
-      return "", false
-    }
-    // IPv6 区域标识仅允许用于主机地址 /128。
     if zone != "" {
-      if prefix.Bits() != 128 {
+      if !prefix.Addr().Is6() || prefix.Bits() != 128 {
         return "", false
+      }
+      for _, r := range zone {
+        if !(r >= 'A' && r <= 'Z' || r >= 'a' && r <= 'z' || r >= '0' && r <= '9') &&
+          !strings.ContainsRune("_.-", r) {
+          return "", false
+        }
       }
       return prefix.Addr().String() + "%" + zone + "/128", true
     }
@@ -387,50 +386,53 @@ func ParseRuleListAuto(content string) ([]string, error) {
       return "", fmt.Errorf("unsupported rule type at line %d: %s", line, ruleType)
     }
   }
-  // 按统一规则语法拆分字段。
+  // 只解析规则类型和第二字段，忽略后续字段。
   splitRuleFields := func(line string, lineNumber int) ([]string, error) {
-    var fields []string
-    var field strings.Builder
-    quoted, closedQuote := false, false
-    runes := []rune(line)
-    for i := 0; i < len(runes); i++ {
-      char := runes[i]
-      if quoted {
-        if char == '"' {
-          if i+1 < len(runes) && runes[i+1] == '"' {
-            field.WriteRune('"')
-            i++
-          } else {
-            quoted, closedQuote = false, true
-          }
-        } else {
-          field.WriteRune(char)
+    comma := strings.IndexByte(line, ',')
+    if comma < 0 {
+      return nil, fmt.Errorf("missing rule value at line %d", lineNumber)
+    }
+    ruleType := pythonTrimSpace(line[:comma])
+    if ruleType == "" || strings.ContainsRune(ruleType, '"') {
+      return nil, fmt.Errorf("invalid rule type at line %d", lineNumber)
+    }
+    value := strings.TrimLeftFunc(line[comma+1:], isPythonSpace)
+    if strings.HasPrefix(value, "\"") {
+      var field strings.Builder
+      runes := []rune(value)
+      closed := false
+      for i := 1; i < len(runes); i++ {
+        if runes[i] != '"' {
+          field.WriteRune(runes[i])
+          continue
         }
-      } else if closedQuote {
-        if char == ',' {
-          fields = append(fields, pythonTrimSpace(field.String()))
-          field.Reset()
-          closedQuote = false
-        } else if !isPythonSpace(char) {
+        if i+1 < len(runes) && runes[i+1] == '"' {
+          field.WriteRune('"')
+          i++
+          continue
+        }
+        closed = true
+        i++
+        for i < len(runes) && isPythonSpace(runes[i]) {
+          i++
+        }
+        if i < len(runes) && runes[i] != ',' {
           return nil, fmt.Errorf("invalid quoted field at line %d", lineNumber)
         }
-      } else if char == '"' && pythonTrimSpace(field.String()) == "" {
-        quoted = true
-        field.Reset()
-      } else if char == '"' {
-        return nil, fmt.Errorf("unexpected quote at line %d", lineNumber)
-      } else if char == ',' {
-        fields = append(fields, pythonTrimSpace(field.String()))
-        field.Reset()
-      } else {
-        field.WriteRune(char)
+        break
       }
+      if !closed {
+        return nil, fmt.Errorf("unclosed quoted field at line %d", lineNumber)
+      }
+      return []string{ruleType, pythonTrimSpace(field.String())}, nil
     }
-    if quoted {
-      return nil, fmt.Errorf("unclosed quoted field at line %d", lineNumber)
+    if end := strings.IndexByte(value, ','); end >= 0 {
+      value = value[:end]
     }
-    fields = append(fields, pythonTrimSpace(field.String()))
-    return fields, nil
+    if strings.ContainsRune(value, '"') {
+      return nil, fmt.Errorf("unexpected quote at line %d", lineNumber)
+    }
+    return []string{ruleType, pythonTrimSpace(value)}, nil
   }
   // 将规则字段转换为统一类型并校验规则内容。
   normalizeRuleFields := func(parts []string, lineNumber int) (string, error) {
@@ -456,17 +458,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     if !knownTypes[mapped] {
       return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
-    }
-    if mapped == "USER-AGENT" {
-      return normalizeRule(mapped, strings.Join(parts[1:], ","), lineNumber)
-    }
-    if parts[1] == "" {
-      return "", fmt.Errorf("missing rule value at line %d", lineNumber)
-    }
-    for _, field := range parts[2:] {
-      if pythonTrimSpace(field) == "" {
-        return "", fmt.Errorf("empty policy or parameter at line %d", lineNumber)
-      }
     }
     return normalizeRule(mapped, parts[1], lineNumber)
   }
@@ -550,6 +541,9 @@ func parseCustomSource(source sourceData, fetchSource func(string) (string, erro
   content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
+  }
+  if !utf8.ValidString(content) {
+    return parsedSource{}, fmt.Errorf("source is not valid UTF-8")
   }
   rules := []string{}
   warnings := []string{}
