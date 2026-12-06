@@ -44,6 +44,34 @@ func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
   }
 }
 
+func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
+  root := t.TempDir()
+  data := &dataSet{
+    SourceReports: []sourceReport{
+      {
+        Type: "custom_proxy",
+        Kind: "本地",
+        Count: 2,
+        Status: "部分成功",
+        Skipped: 1,
+        Warnings: []string{`"DOMAIN,invalid..example.com"：invalid domain`},
+      },
+    },
+  }
+  if err := writeSourceReports(root, []*dataSet{data}); err != nil {
+    t.Fatal(err)
+  }
+  content, err := os.ReadFile(filepath.Join(root, "Rules", "reports", "custom_proxy.md"))
+  if err != nil {
+    t.Fatal(err)
+  }
+  for _, want := range []string{"状态：部分成功", "最终保留规则：2 条", "异常规则：1 条已跳过", "invalid..example.com"} {
+    if !strings.Contains(string(content), want) {
+      t.Errorf("report does not contain %q: %s", want, content)
+    }
+  }
+}
+
 func TestBuildDataSkipsInvalidLocalRulesAndKeepsValidRules(t *testing.T) {
   root := t.TempDir()
   inputPath := filepath.Join(root, "local.txt")
