@@ -44,6 +44,69 @@ func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
   }
 }
 
+func TestBuildDataSkipsInvalidLocalRulesAndKeepsValidRules(t *testing.T) {
+  root := t.TempDir()
+  inputPath := filepath.Join(root, "local.txt")
+  content := "DOMAIN,valid.example.com\nDOMAIN,invalid..example.com\nDOMAIN,other.example.com\n"
+  if err := os.WriteFile(inputPath, []byte(content), 0644); err != nil {
+    t.Fatal(err)
+  }
+  source := sourceData{
+    Config: inputConfig{
+      Name: "custom_proxy",
+      Parser: "custom_parser.go",
+      Output: "proxy",
+      Args: configArgs{Path: "local.txt"},
+    },
+    Lines: strings.Split(strings.TrimSuffix(content, "\n"), "\n"),
+  }
+  data, err := buildData(root, outputConfig{Name: "proxy", Path: "output/proxy.txt"}, map[string]sourceData{
+    "custom_proxy": source,
+  })
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !reflect.DeepEqual(data.Active, []string{"custom_proxy"}) {
+    t.Fatalf("active sources %#v, want custom_proxy", data.Active)
+  }
+  if len(data.OrderedEntries) != 2 {
+    t.Fatalf("got %d valid rules, want 2", len(data.OrderedEntries))
+  }
+  if len(data.SourceReports) != 1 || data.SourceReports[0].Status != "部分成功" ||
+    data.SourceReports[0].Skipped != 1 || len(data.SourceReports[0].Warnings) != 1 {
+    t.Fatalf("unexpected local source report: %#v", data.SourceReports)
+  }
+}
+
+func TestBuildDataSkipsInvalidCustomRemoteRulesAndKeepsValidRules(t *testing.T) {
+  server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    _, _ = w.Write([]byte("DOMAIN,valid.example.com\nDOMAIN,invalid..example.com\nDOMAIN,other.example.com\n"))
+  }))
+  defer server.Close()
+  root := t.TempDir()
+  source := sourceData{
+    Config: inputConfig{
+      Name: "custom_remote",
+      Parser: "custom_parser.go",
+      Output: "proxy",
+      Args: configArgs{URI: server.URL},
+    },
+  }
+  data, err := buildData(root, outputConfig{Name: "proxy", Path: "output/proxy.txt"}, map[string]sourceData{
+    "custom_remote": source,
+  })
+  if err != nil {
+    t.Fatal(err)
+  }
+  if len(data.OrderedEntries) != 2 {
+    t.Fatalf("got %d valid rules, want 2", len(data.OrderedEntries))
+  }
+  if len(data.SourceReports) != 1 || data.SourceReports[0].Status != "部分成功" ||
+    data.SourceReports[0].Skipped != 1 || len(data.SourceReports[0].Warnings) != 1 {
+    t.Fatalf("unexpected remote source report: %#v", data.SourceReports)
+  }
+}
+
 func TestBuildDataAllowsCustomParserRuleTypes(t *testing.T) {
   server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
     _, _ = w.Write([]byte("DOMAIN,example.com\nIP-CIDR,192.0.2.0/24\nGEOIP,CN\n"))
