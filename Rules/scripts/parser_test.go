@@ -2,10 +2,10 @@ package main
 
 import (
   "net/http"
+  "net/http/httptest"
   "net/netip"
   "os"
   "path/filepath"
-  "net/http/httptest"
   "reflect"
   "strings"
   "testing"

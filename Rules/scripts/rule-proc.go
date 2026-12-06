@@ -451,10 +451,11 @@ func buildHTTPHelpers() (
     Timeout: 30 * time.Second,
     Transport: transport,
     CheckRedirect: func(req *http.Request, via []*http.Request) error {
-      if len(via) == 0 || func() bool {
-        _, valid := parseSourceURL(req.URL.String())
-        return !valid || via[0].URL.Scheme == "https" && req.URL.Scheme != "https"
-      }() {
+      if len(via) == 0 {
+        return fmt.Errorf("refusing unsafe source redirect")
+      }
+      _, valid := parseSourceURL(req.URL.String())
+      if !valid || via[0].URL.Scheme == "https" && req.URL.Scheme != "https" {
         return fmt.Errorf("refusing unsafe source redirect")
       }
       if len(via) > 5 {
