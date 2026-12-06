@@ -775,7 +775,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
   // 模块二：注册并调度来源解析器
   parserRegistry := map[string]sourceParser{
     "custom_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseCustomSource(source, root, http.fetchSource)
+      return parseCustomSource(source, http.fetchSource)
     },
     "greatfire_parser.go": func(source sourceData, root string) (parsedSource, error) {
       return parseGreatFireSource(source, root, http.validSourceURL)
