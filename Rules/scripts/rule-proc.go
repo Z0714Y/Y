@@ -1541,15 +1541,9 @@ func prepareBody(d *dataSet) error {
     }
   }
   rules = append(rules, d.Upstream...)
-  // 模块三：统一排序并整理系统规则间距
+  // 模块三：统一排序并合并规则
   sortRules(rules)
-  for _, rule := range rules {
-    if rule == "GEOIP,CN" && len(body) > 0 && body[len(body)-1] != "" {
-      body = append(body, "")
-    }
-    body = append(body, rule)
-  }
-  d.Body = body
+  d.Body = append(body, rules...)
   return nil
 }
 
@@ -1635,6 +1629,17 @@ func writeOutput(d *dataSet) error {
     }
     return stats
   }
+  // 为系统规则 GEOIP,CN 添加必要的前置空行。
+  formatOutputBody := func(body []string) []string {
+    formatted := make([]string, 0, len(body))
+    for _, line := range body {
+      if line == "GEOIP,CN" && len(formatted) > 0 && formatted[len(formatted)-1] != "" {
+        formatted = append(formatted, "")
+      }
+      formatted = append(formatted, line)
+    }
+    return formatted
+  }
   // 生成规则文件头部的分类、增删和总量统计。
   buildOutputHeader := func(name string, stats outputStatistics) []string {
     typeCounts := stats.TypeCounts
@@ -1684,7 +1689,7 @@ func writeOutput(d *dataSet) error {
   }
   name := filepath.Base(d.Path)
   stats := calculateOutputStatistics(d)
-  body := d.Body
+  body := formatOutputBody(append([]string{}, d.Body...))
   header := buildOutputHeader(name, stats)
   content := strings.TrimRight(strings.Join(append(header, body...), "\n"), "\n") + "\n"
   oldContent := strings.Join(d.Old, "\n")
