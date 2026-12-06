@@ -62,7 +62,6 @@ type configArgs struct {
   URI  string
   Path string
 }
-
 // 定义一个输入源及其解析器、输出目标和读取参数。
 type inputConfig struct {
   Name    string
@@ -71,20 +70,17 @@ type inputConfig struct {
   Enabled bool
   Args    configArgs
 }
-
 // 定义一个输出项及其生成路径和启用状态。
 type outputConfig struct {
   Name    string
   Path    string
   Enabled bool
 }
-
 // 承载 config.json 中的输入源和输出配置。
 type configFile struct {
   Input  []inputConfig
   Output []outputConfig
 }
-
 // 来源数据结构
 // 保存输入源配置、远程原始文本和本地文件行数据。
 type sourceData struct {
@@ -93,14 +89,12 @@ type sourceData struct {
   Lines  []string
   Error  string
 }
-
 // 保存解析后的规则，以及供后续过滤使用的白名单。
 type parsedSource struct {
   Rules            []string
   WhitelistDomains []string
   WhitelistIPs     []string
 }
-
 // 规则处理数据结构
 // 保存规则文件中的一个分组，包括标题、注释和规则。
 type section struct {
@@ -109,23 +103,19 @@ type section struct {
   Rules     []string
   Comments  []string
 }
-
 // 记录单条规则及其来源、所在分组和位置。
 type entry struct {
   Rule, Source   string
   Section, Index int
 }
-
 // 记录规则重复、覆盖和白名单过滤事件。
 type event struct {
   Type, Rule, Other, Source, OtherSource, Action string
 }
-
 // 记录一条规则及与之重复或覆盖的关联规则。
 type pair struct {
   Rule, Cover string
 }
-
 // 保存单个输出文件从读取到生成所需的完整处理状态。
 type dataSet struct {
   Output         outputConfig
@@ -145,16 +135,13 @@ type dataSet struct {
   SourceSections map[string][]int
   SourceTypes    map[string]string
 }
-
 // IP 处理数据结构
 // 保存标准化后的 IP 网段。
 type ipInfo struct {
   Prefix netip.Prefix
 }
-
 // 保留共享地址空间，避免将其作为普通公网地址处理。
 var sharedAddressRange = netip.MustParsePrefix("100.64.0.0/10")
-
 // 三、公共辅助函数
 // 路径安全
 // 解析仓库内路径，并阻止路径越界及符号链接逃逸。
