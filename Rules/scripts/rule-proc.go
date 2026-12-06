@@ -1334,7 +1334,8 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       }
       filtered = append(filtered, rule)
     }
-    return filtered, skipped, nil  }
+    return filtered, skipped, nil
+  }
 
   // 模块三：执行白名单过滤并记录冲突
   filterRules := func(rules, whitelistDomains, whitelistIPs []string) ([]string, []pair, []pair) {
