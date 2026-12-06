@@ -760,7 +760,10 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
         return err
       }
       hadTarget := false
-      if _, err := os.Stat(target); err == nil {
+      if info, err := os.Lstat(target); err == nil {
+        if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+          return fmt.Errorf("V2Fly target is not a regular directory: %s", target)
+        }
         if err := os.Rename(target, backup); err != nil {
           return err
         }
@@ -822,7 +825,6 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   }
   ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
   defer cancel()
-  baseDir := filepath.Join(root, "Rules", "data", "v2fly")
   workDir, err := os.MkdirTemp("", "v2fly-sync-")
   if err != nil {
     return nil, "", nil, err
