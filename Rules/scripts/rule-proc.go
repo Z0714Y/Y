@@ -636,26 +636,26 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     return out
   }
   // 专用解析器的统一调用签名。
-  type sourceParser func(sourceData, string, *sourceReport) (parsedSource, error)
+  type sourceParser func(sourceData, string) (parsedSource, error)
   // 模块二：注册并调度来源解析器
   parserRegistry := map[string]sourceParser{
-    "custom_parser.go": func(source sourceData, root string, report *sourceReport) (parsedSource, error) {
-      return parseCustomSource(source, root, fetchSource, report)
+    "custom_parser.go": func(source sourceData, root string) (parsedSource, error) {
+      return parseCustomSource(source, root, fetchSource)
     },
-    "greatfire_parser.go": func(source sourceData, root string, report *sourceReport) (parsedSource, error) {
-      return parseGreatFireSource(source, root, validSourceURL, report)
+    "greatfire_parser.go": func(source sourceData, root string) (parsedSource, error) {
+      return parseGreatFireSource(source, root, validSourceURL)
     },
-    "gfwlist_parser.go": func(source sourceData, root string, report *sourceReport) (parsedSource, error) {
-      return parseGFWListSource(source, root, fetchSource, report)
+    "gfwlist_parser.go": func(source sourceData, root string) (parsedSource, error) {
+      return parseGFWListSource(source, root, fetchSource)
     },
     "v2fly_parser.go": parseV2FlySource,
   }
-  parseSource := func(source sourceData, report *sourceReport) (parsedSource, error) {
+  parseSource := func(source sourceData) (parsedSource, error) {
     parser, ok := parserRegistry[source.Config.Parser]
     if !ok {
       return parsedSource{}, fmt.Errorf("unsupported parser: %s", source.Config.Parser)
     }
-    return parser(source, root, report)
+    return parser(source, root)
   }
   // 模块三：校验解析器输出
   validateRules := func(source sourceData, rules []string) ([]string, map[string]int, []string) {
@@ -884,7 +884,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       continue
     }
     sourceReport := newSourceReport(sourceType, "远程")
-    result, err := parseSource(source, &sourceReport)
+    result, err := parseSource(source)
+    sourceReport.Summary = result.Summary
+    sourceReport.Warnings = append(sourceReport.Warnings, result.Warnings...)
     warnings := sourceReport.Warnings
     if err == nil {
       rules, skipped, ruleWarnings := validateRules(source, result.Rules)
