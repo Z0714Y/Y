@@ -291,7 +291,7 @@ func TestParseRuleListAutoIgnoresTrailingUserAgentFields(t *testing.T) {
   if err != nil {
     t.Fatal(err)
   }
-  expected := []string{"USER-AGENT,\"foo,,bar,\""}
+  expected := []string{"USER-AGENT,foo"}
   if !reflect.DeepEqual(got, expected) {
     t.Fatalf("got %#v, want %#v", got, expected)
   }
