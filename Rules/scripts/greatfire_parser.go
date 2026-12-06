@@ -31,7 +31,7 @@ import (
 
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
 // ------ GreatFire 解析模块 ------
-func ParseGreatFire(apiURL string, httpHelpers httpHelpers) (map[string]struct{}, error) {
+func ParseGreatFire(apiURL string, helpers httpHelpers) (map[string]struct{}, error) {
   const greatFirePageSize = 200
   const greatFireMaxRetryDelay = 30 * time.Second
   const greatFireMaxResponseSize = 8 << 20
@@ -211,11 +211,11 @@ func ParseGreatFire(apiURL string, httpHelpers httpHelpers) (map[string]struct{}
   }
   apiURL = strings.TrimSpace(apiURL)
   parsed, err := url.Parse(apiURL)
-  if err != nil || !httpHelpers.validSourceURL(apiURL) {
+  if err != nil || !helpers.validSourceURL(apiURL) {
     return nil, fmt.Errorf("invalid GreatFire HTTPS API URL: %q", apiURL)
   }
   client := &http.Client{
-    Transport: httpHelpers.safeHTTPTransport(),
+    Transport: helpers.safeHTTPTransport(),
     Timeout: 15 * time.Second,
     CheckRedirect: func(req *http.Request, via []*http.Request) error {
       if !httpHelpers.validSourceURL(req.URL.String()) ||
@@ -316,8 +316,8 @@ func ParseGreatFire(apiURL string, httpHelpers httpHelpers) (map[string]struct{}
 
 // ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
 // ------ GreatFire 规则转换模块 ------
-func ParseGreatFireRules(apiURL string, httpHelpers httpHelpers) ([]string, error) {
-  domains, err := ParseGreatFire(apiURL, httpHelpers)
+func ParseGreatFireRules(apiURL string, helpers httpHelpers) ([]string, error) {
+  domains, err := ParseGreatFire(apiURL, helpers)
   if err != nil {
     return nil, err
   }
