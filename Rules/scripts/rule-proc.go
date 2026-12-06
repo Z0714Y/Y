@@ -614,11 +614,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       t := strings.TrimSpace(line)
       m := commentedRule.FindStringSubmatch(t)
       if len(m) > 1 && knownTypes[m[1]] {
-        if idx < 0 {
-          out = append(out, section{})
-          idx = len(out) - 1
-        }
-        out[idx].Comments = append(out[idx].Comments, strings.TrimRight(line, " \t\r\n"))
         continue
       }
       if strings.HasPrefix(t, "//") || strings.HasPrefix(t, ";") {
