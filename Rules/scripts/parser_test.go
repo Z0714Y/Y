@@ -47,6 +47,7 @@ func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
 func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
   root := t.TempDir()
   data := &dataSet{
+    Output: outputConfig{Name: "proxy"},
     SourceReports: []sourceReport{
       {
         Type: "custom_proxy",
@@ -56,7 +57,19 @@ func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
         Skipped: 1,
         Warnings: []string{`"DOMAIN,invalid..example.com"：invalid domain`},
       },
+      {
+        Type: "v2fly",
+        Kind: "远程",
+        Count: 4,
+        Status: "成功",
+      },
     },
+  }
+  if err := writeSourceReports(root, []*dataSet{data}); err != nil {
+    t.Fatal(err)
+  }
+  if err := writeReport(root, []*dataSet{data}); err != nil {
+    t.Fatal(err)
   }
   if err := writeSourceReports(root, []*dataSet{data}); err != nil {
     t.Fatal(err)
@@ -65,7 +78,7 @@ func TestWriteSourceReportsIncludesSkippedRuleDetails(t *testing.T) {
   if err != nil {
     t.Fatal(err)
   }
-  for _, want := range []string{"## 数据源处理情况", "### 来源：CUSTOM_PROXY", "状态：部分成功", "最终保留规则：2 条", "异常项：1 条已跳过", "invalid..example.com"} {
+  for _, want := range []string{"## 数据源处理情况", "### 来源：CUSTOM_PROXY", "### 来源：V2FLY", "状态：部分成功", "最终保留规则：2 条", "异常项：1 条已跳过", "invalid..example.com", "## 规则冲突与白名单问题"} {
     if !strings.Contains(string(content), want) {
       t.Errorf("report does not contain %q: %s", want, content)
     }
