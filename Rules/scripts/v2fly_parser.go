@@ -73,9 +73,6 @@ type v2flyManifest struct {
 
 
 // ------ V2Fly 列表解析模块 ------
-
-
-// ------ V2Fly 列表解析模块 ------
 // 读取单个列表文件，解析规则行和 include 声明。
 func parseV2FlyList(path string) (*v2flyList, error) {
   // 压缩已排序字符串切片中的连续重复项。
@@ -398,9 +395,6 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
   sort.Strings(rules)
   return rules, skippedRegexp, nil
 }
-
-
-// ------ V2Fly CN 数据构建模块 ------
 
 
 // ------ V2Fly CN 数据构建模块 ------
