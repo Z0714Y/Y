@@ -31,6 +31,8 @@ import (
   "time"
   "unicode/utf8"
 )
+
+
 // ------ 公共定义 ------
 // 保存一条 V2Fly 规则的类型、值、属性和归属列表。
 type v2flyRule struct {
@@ -68,7 +70,11 @@ type v2flyManifest struct {
   SourceFiles map[string]string `json:"source_files"`
   ParsedFiles map[string]string `json:"parsed_files"`
 }
-// 公用基础解析模块
+
+
+// ------ V2Fly 列表解析模块 ------
+
+
 // ------ V2Fly 列表解析模块 ------
 // 读取单个列表文件，解析规则行和 include 声明。
 func parseV2FlyList(path string) (*v2flyList, error) {
@@ -199,6 +205,8 @@ func parseV2FlyList(path string) (*v2flyList, error) {
   }
   return list, nil
 }
+
+
 // ------ V2Fly 规则展开模块 ------
 // 递归展开 include，按属性筛选并检测循环引用。
 func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[string]uint8) ([]v2flyRule, error) {
@@ -269,12 +277,18 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
   resolvedOK = true
   return list.resolved, nil
 }
-// 共用规则处理模块
+
+
+// ------ V2Fly 共享规则处理模块 ------
+
+
 // ------ V2Fly 共享规则键工具 ------
 // 生成 V2Fly 规则的去重键。
 func v2flyRuleKey(rule v2flyRule) string {
   return rule.kind + "\x00" + rule.value + "\x00" + strings.Join(rule.attrs, "\x00")
 }
+
+
 // ------ V2Fly 规则格式化模块 ------
 // 按指定属性过滤规则，并转换为通用规则格式。
 func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, excludedAttrs map[string]bool) ([]string, int, error) {
@@ -387,7 +401,11 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
   sort.Strings(rules)
   return rules, skippedRegexp, nil
 }
-// V2Fly 分类解析模块
+
+
+// ------ V2Fly CN 数据构建模块 ------
+
+
 // ------ V2Fly CN 数据构建模块 ------
 // 读取数据目录中的列表，处理归属关系和 include 后生成目标列表。
 func parseV2FlyData(dataPath, listName string) ([]string, []string, error) {
@@ -449,7 +467,6 @@ func parseV2FlyData(dataPath, listName string) ([]string, []string, error) {
 }
 // 新增全量分类模块
 // 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
-
 // 确保快照目录是普通目录，拒绝文件和符号链接。
 func ensureV2FlyDirectory(path string) error {
   info, err := os.Lstat(path)
@@ -474,6 +491,7 @@ func ensureV2FlyDirectory(path string) error {
   }
   return nil
 }
+
 
 // ------ V2Fly 分类文件构建模块 ------
 // 解析官方分类并生成独立规则文件及 manifest。
@@ -615,6 +633,8 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
   }
   return manifest, report
 }
+
+
 // ------ V2Fly 公共文件写入工具 ------
 // 原子写入分类结果，避免中断时留下不完整文件。
 func writeV2FlyFile(path string, content []byte) error {
@@ -648,6 +668,8 @@ func writeV2FlyFile(path string, content []byte) error {
   }
   return os.Rename(tempPath, path)
 }
+
+
 // ------ V2Fly 仓库地址校验模块 ------
 // 仅允许从 GitHub HTTPS 仓库同步 V2Fly 数据。
 func validV2FlyURI(raw string) bool {
@@ -661,6 +683,8 @@ func validV2FlyURI(raw string) bool {
   parts := strings.Split(strings.Trim(parsed.Path, "/"), "/")
   return len(parts) == 2 && parts[0] != "" && parts[1] != ""
 }
+
+
 // ------ V2Fly 来源同步模块 ------
 // RunV2Fly 同步仓库并生成 CN 规则；分类快照由独立输出模块维护。
 func RunV2Fly(uri, root string) ([]string, string, []string, error) {
@@ -753,7 +777,6 @@ type v2flyCategoryIssue struct {
   Error string
   Cleanup bool
 }
-
 // 保存 V2Fly 全量分类处理的结构化结果。
 type v2flyCategoryReport struct {
   Failed bool
@@ -764,7 +787,6 @@ type v2flyCategoryReport struct {
   Issues []v2flyCategoryIssue
   Warnings []string
 }
-
 // 格式化 V2Fly 分类处理摘要。
 func formatV2FlyCategorySummary(report v2flyCategoryReport) string {
   if report.Failed {
@@ -772,7 +794,6 @@ func formatV2FlyCategorySummary(report v2flyCategoryReport) string {
   }
   return fmt.Sprintf("状态：完成；成功 %d 个，失败 %d 个；官方分类：%d 个", report.Succeeded, report.FailedCount, report.Total)
 }
-
 // 格式化 V2Fly 分类处理异常。
 func formatV2FlyCategoryWarnings(report v2flyCategoryReport) []string {
   warnings := append([]string{}, report.Warnings...)
@@ -786,6 +807,7 @@ func formatV2FlyCategoryWarnings(report v2flyCategoryReport) []string {
   return warnings
 }
 
+
 // ------ V2Fly 来源适配模块 ------
 // 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
 func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
@@ -795,6 +817,7 @@ func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
   }
   return parsedSource{Rules: rules, Summary: summary, Warnings: warnings}, nil
 }
+
 
 // ------ V2Fly 独立原始数据输出模块 ------
 // 仅维护 V2Fly 原始分类快照及解析结果，不参与 CN 主规则处理。
