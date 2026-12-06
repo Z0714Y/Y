@@ -97,7 +97,7 @@ func TestWriteSourceReportsIncludesV2FlyCategoryResults(t *testing.T) {
         Count: 1200,
         Status: "部分成功",
         Summary: "状态：完成；成功 1559 个，失败 2 个；官方分类：1561 个",
-        Warnings: []string{"- 失败：category-a；invalid rule", "- 失败：category-b；include target not found"},
+        Warnings: []string{"失败：category-a；invalid rule", "失败：category-b；include target not found"},
         Skipped: 2,
       },
     },
@@ -115,8 +115,8 @@ func TestWriteSourceReportsIncludesV2FlyCategoryResults(t *testing.T) {
     "状态：部分成功",
     "全量分类处理：状态：完成；成功 1559 个，失败 2 个；官方分类：1561 个",
     "异常项：2 条已跳过",
-    "category-a",
-    "category-b",
+    "- 失败：category-a",
+    "- 失败：category-b",
   } {
     if !strings.Contains(value, want) {
       t.Errorf("report does not contain %q: %s", want, value)
