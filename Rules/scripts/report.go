@@ -104,7 +104,7 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
   return stats
 }
 
-// 为规则分组标题添加规则数量。
+// 为系统规则 GEOIP,CN 添加必要的前置空行。
 func formatOutputBody(body []string) []string {
   formatted := make([]string, 0, len(body))
   for _, line := range body {
