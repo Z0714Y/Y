@@ -11,6 +11,7 @@
 // - 不实现 HTTP 请求，也不负责规则合并、排序或文件写入。
 
 package main
+
 import (
   "fmt"
   "net/netip"
@@ -123,11 +124,11 @@ func splitRuleLines(content string) []string {
 
 func ParseRuleListAuto(content string) ([]string, error) {
   // 判断字符是否为 ASCII 数字。
-  isASCIIDigit := func(r rune) bool        { return r >= '0' && r <= '9' }
+  isASCIIDigit := func(r rune) bool { return r >= '0' && r <= '9' }
   // 判断字符是否为 ASCII 字母。
-  isASCIIAlpha := func(r rune) bool        { return r >= 'A' && r <= 'Z' || r >= 'a' && r <= 'z' }
+  isASCIIAlpha := func(r rune) bool { return r >= 'A' && r <= 'Z' || r >= 'a' && r <= 'z' }
   // 判断字符是否为 ASCII 大写字母。
-  isASCIIUpper := func(r rune) bool        { return r >= 'A' && r <= 'Z' }
+  isASCIIUpper := func(r rune) bool { return r >= 'A' && r <= 'Z' }
   // 判断字符是否为 ASCII 字母或数字。
   isASCIIAlphaNumeric := func(r rune) bool { return isASCIIAlpha(r) || isASCIIDigit(r) }
   // 校验并标准化 IPv4 或 IPv6 地址及网段。
