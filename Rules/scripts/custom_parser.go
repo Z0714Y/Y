@@ -27,8 +27,8 @@ import (
   "golang.org/x/text/language"
 )
 
-// ------ 自定义规则解析器 ------
 // 规则标准化使用的大小写转换器、IDNA 配置和字段校验表达式。
+// ------ 公共定义 ------
 var (
   ruleCaseFold = cases.Fold()
   ruleUpper    = cases.Upper(language.Und)
@@ -68,7 +68,7 @@ func typeSet(values ...string) map[string]bool {
 }
 
 // 校验域名并转换为标准 ASCII/IDNA 表示。
-// ------ 规则值标准化 ------
+// ------ 域名标准化模块 ------
 func NormalizeDomain(value string) (string, bool) {
   domain := pythonTrimSpace(value)
   if domain == "" || strings.ContainsAny(domain, "/\\:*_,") {
@@ -100,18 +100,6 @@ func NormalizeDomain(value string) (string, bool) {
   return strings.ToLower(encoded), true
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 // 判断字符是否属于 Python 兼容的空白字符。
 func isPythonSpace(r rune) bool {
   return unicode.IsSpace(r) || r >= '\u001c' && r <= '\u001f'
@@ -122,21 +110,8 @@ func pythonTrimSpace(value string) string {
   return strings.TrimFunc(value, isPythonSpace)
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
+// ------ 规则列表解析模块 ------
 func ParseRuleListAuto(content string) ([]string, error) {
   // 判断字符是否为 ASCII 字母或数字。
   isASCIIAlphaNumeric := func(r rune) bool { return isASCIIAlpha(r) || isASCIIDigit(r) }
@@ -596,10 +571,8 @@ func ParseRuleListAuto(content string) ([]string, error) {
   return rules, nil
 }
 
-
-
 // 使用通用解析器自动识别规则格式。
-// ------ 自定义来源适配 ------
+// ------ 自定义来源适配模块 ------
 func parseCustomSource(source sourceData, root string) (parsedSource, error) {
   // 拆分文本行并统一处理换行边界。
   splitLines := func(content string) []string {
