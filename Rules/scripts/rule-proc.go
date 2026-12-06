@@ -21,6 +21,7 @@ package main
 import (
   "bytes"
   "encoding/json"
+  "errors"
   "fmt"
   "io"
   "net/http"
@@ -931,7 +932,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         kind = "本地"
       }
       sourceReport := newSourceReport(sourceType, kind)
-      setSourceReportResult(&sourceReport, 0, fmt.Errorf("%s", source.Error))
+      setSourceReportResult(&sourceReport, 0, errors.New(source.Error))
       data.Incomplete = true
       appendSourceReport(data, sourceReport)
       reportWarning("数据源读取失败", fmt.Sprintf("%s 读取失败，已跳过该来源并继续处理其他来源：%s", sourceType, source.Error))
@@ -963,7 +964,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         message := "local source contains no valid rules"
         sourceReport := newSourceReport(sourceType, "本地")
         sourceReport.Warnings = warnings
-        setSourceReportResult(&sourceReport, 0, fmt.Errorf("%s", message))
+        setSourceReportResult(&sourceReport, 0, errors.New(message))
         data.Incomplete = true
         appendSourceReport(data, sourceReport)
         reportSourceWarning("本地规则异常", sourceType, warnings)
