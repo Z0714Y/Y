@@ -896,7 +896,7 @@ func formatV2FlyCategoryWarnings(report v2flyCategoryReport) []string {
 func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
   rules, summary, warnings, err := RunV2Fly(source.Config.Args.URI, root)
   if err != nil {
-    return parsedSource{}, err
+    return parsedSource{Summary: summary, Warnings: warnings}, err
   }
   return parsedSource{Rules: rules, Summary: summary, Warnings: warnings}, nil
 }
