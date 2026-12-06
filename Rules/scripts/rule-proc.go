@@ -132,6 +132,12 @@ func updateSourceReportCounts(data *dataSet, remoteEntries []entry, removed []bo
   }
 }
 
+// 报告模块回调；未启用报告模块时保持空操作。
+var reportWarning = func(string, string) {}
+var reportSourceWarning = func(string, string, []string) {}
+var reportSourceReports = func(string, []*dataSet) error { return nil }
+var reportConflictReport = func(string, []*dataSet) error { return nil }
+
 // ------ 公共定义 ------
 // 一、公共规则常量与匹配器
 // 支持写入最终规则文件的规则类型集合。
@@ -787,14 +793,14 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         raw = raw[2:]
       } else if strings.Contains(raw, "*") {
         warnings = append(warnings, fmt.Sprintf("白名单域名 %q 含非标准通配符，已跳过", raw))
-        writeGitHubWarning("白名单通配符", fmt.Sprintf("白名单条目 %s 含非标准通配符，已跳过。", raw))
+        reportWarning("白名单通配符", fmt.Sprintf("白名单条目 %s 含非标准通配符，已跳过。", raw))
         continue
       }
       if domain := domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
         domains[domain] = true
       } else {
         warnings = append(warnings, fmt.Sprintf("白名单域名 %q 无效，已跳过", raw))
-        writeGitHubWarning("白名单无效", fmt.Sprintf("白名单条目 %s 不是合法域名，已跳过。", raw))
+        reportWarning("白名单无效", fmt.Sprintf("白名单条目 %s 不是合法域名，已跳过。", raw))
       }
     }
     networks := []netip.Prefix{}
@@ -812,7 +818,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         continue
       }
       warnings = append(warnings, fmt.Sprintf("白名单 IP %q 不是合法 IP 或网段，已跳过", raw))
-      writeGitHubWarning("白名单 IP 无效", fmt.Sprintf("白名单条目 %s 不是合法 IP 或网段，已跳过。", raw))
+      reportWarning("白名单 IP 无效", fmt.Sprintf("白名单条目 %s 不是合法 IP 或网段，已跳过。", raw))
     }
     sort.Slice(networks, func(i, j int) bool {
       if cmp := networks[i].Addr().Compare(networks[j].Addr()); cmp != 0 {
@@ -920,7 +926,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       sourceReport := newSourceReport(sourceType, kind)
       setSourceReportResult(&sourceReport, 0, fmt.Errorf("%s", source.Error))
       appendSourceReport(data, sourceReport)
-      writeGitHubWarning("数据源读取失败", fmt.Sprintf("%s 读取失败，已跳过该来源并继续处理其他来源：%s", sourceType, source.Error))
+      reportWarning("数据源读取失败", fmt.Sprintf("%s 读取失败，已跳过该来源并继续处理其他来源：%s", sourceType, source.Error))
       continue
     }
     if source.Config.Args.Path != "" {
@@ -951,8 +957,8 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         sourceReport.Warnings = warnings
         setSourceReportResult(&sourceReport, 0, fmt.Errorf("%s", message))
         appendSourceReport(data, sourceReport)
-        writeSourceWarnings("本地规则异常", sourceType, warnings)
-        writeGitHubWarning("本地数据源无有效规则", fmt.Sprintf("%s 没有可用规则，已跳过该来源并继续处理其他来源。", sourceType))
+        reportSourceWarning("本地规则异常", sourceType, warnings)
+        reportWarning("本地数据源无有效规则", fmt.Sprintf("%s 没有可用规则，已跳过该来源并继续处理其他来源。", sourceType))
         continue
       }
       data.Active = append(data.Active, sourceType)
@@ -972,7 +978,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       for sectionIndex := range sections {
         data.SourceSections[sourceType] = append(data.SourceSections[sourceType], sectionStart+sectionIndex)
       }
-      writeSourceWarnings("本地规则异常", sourceType, warnings)
+      reportSourceWarning("本地规则异常", sourceType, warnings)
       sourceReport := newSourceReport(sourceType, "本地")
       sourceReport.Warnings = warnings
       setSourceReportResult(&sourceReport, count, nil)
@@ -990,7 +996,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       warnings = append(warnings, ruleWarnings...)
       if len(skipped) > 0 {
         total, details := formatSkippedRuleCounts(skipped)
-        writeGitHubWarning("跳过不支持的规则类型", fmt.Sprintf("%s 跳过 %d 条不支持的规则：%s", sourceType, total, details))
+        reportWarning("跳过不支持的规则类型", fmt.Sprintf("%s 跳过 %d 条不支持的规则：%s", sourceType, total, details))
       }
     }
     sourceReport.Warnings = warnings
@@ -1000,18 +1006,18 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     setSourceReportResult(&sourceReport, len(result.Rules), err)
     if err != nil {
       appendSourceReport(data, sourceReport)
-      writeGitHubWarning("数据源解析失败", fmt.Sprintf("%s 解析失败或数据无效，已跳过该来源并继续处理其他来源：%s", sourceType, err))
-      writeSourceWarnings("远程规则异常", sourceType, warnings)
+      reportWarning("数据源解析失败", fmt.Sprintf("%s 解析失败或数据无效，已跳过该来源并继续处理其他来源：%s", sourceType, err))
+      reportSourceWarning("远程规则异常", sourceType, warnings)
       continue
     }
     data.Active = append(data.Active, sourceType)
-    writeSourceWarnings("远程规则异常", sourceType, warnings)
+    reportSourceWarning("远程规则异常", sourceType, warnings)
     appendSourceReport(data, sourceReport)
     if len(result.WhitelistDomains) > 0 || len(result.WhitelistIPs) > 0 {
       kept, removed, conflicts, filterWarnings := filterRules(result.Rules, result.WhitelistDomains, result.WhitelistIPs)
       if len(filterWarnings) > 0 {
         addSourceReportWarnings(&data.SourceReports[len(data.SourceReports)-1], filterWarnings)
-        writeSourceWarnings("白名单条目异常", sourceType, filterWarnings)
+        reportSourceWarning("白名单条目异常", sourceType, filterWarnings)
       }
       for _, item := range removed {
         fmt.Printf("[WHITELIST] upstream %s -> whitelist: %s; upstream rule excluded.\n", item.Rule, item.Cover)
@@ -1829,8 +1835,8 @@ func main() {
     prepared = append(prepared, d)
   }
   if len(prepared) > 0 {
-    if e := writeSourceReports(root, prepared); e != nil {
-      fatal(e)
+    if e := reportSourceReports(root, prepared); e != nil {
+      fmt.Fprintf(os.Stderr, "Source report: %v\\n", e)
     }
   }
   successful, incomplete := selectCompleteDataSets(prepared)
@@ -1839,8 +1845,8 @@ func main() {
   }
   if len(successful) > 0 {
     if !incomplete {
-      if e := writeReport(root, successful); e != nil {
-        fatal(e)
+      if e := reportConflictReport(root, successful); e != nil {
+        fmt.Fprintf(os.Stderr, "Conflict report: %v\\n", e)
       }
     } else {
       fmt.Println("Conflict report unchanged because the current source set is incomplete.")
