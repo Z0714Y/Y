@@ -552,7 +552,11 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
   }
   // 加载并解析配置文件。
   var cfg configFile
-  b, err := readLimitedFile(filepath.Join(root, "Rules/scripts/config.json"), 1<<20)
+  configPath, err := safePath(root, "Rules/scripts/config.json")
+  if err != nil {
+    return cfg, nil, nil, err
+  }
+  b, err := readLimitedFile(configPath, 1<<20)
   if err != nil {
     return cfg, nil, nil, err
   }
@@ -632,10 +636,6 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     }
   }
   // 检查输出路径是否与输入、配置文件或受保护目录冲突。
-  configPath, err := safePath(root, "Rules/scripts/config.json")
-  if err != nil {
-    return cfg, nil, nil, err
-  }
   protectedDirs := make([]string, 0, 3)
   for _, relative := range []string{"Rules/scripts", "Rules/reports", "Rules/data/v2fly"} {
     protected, err := safePath(root, relative)

@@ -547,3 +547,22 @@ func TestSafeRemoteIP(t *testing.T) {
     }
   }
 }
+
+
+func TestLoadConfigRejectsSymlinkedConfig(t *testing.T) {
+  root := t.TempDir()
+  scripts := filepath.Join(root, "Rules", "scripts")
+  if err := os.MkdirAll(scripts, 0755); err != nil {
+    t.Fatal(err)
+  }
+  outside := filepath.Join(t.TempDir(), "config.json")
+  if err := os.WriteFile(outside, []byte("{\"input\":[],\"output\":[]}"), 0644); err != nil {
+    t.Fatal(err)
+  }
+  if err := os.Symlink(outside, filepath.Join(scripts, "config.json")); err != nil {
+    t.Fatal(err)
+  }
+  if _, _, _, err := loadConfig(root); err == nil {
+    t.Fatal("loadConfig accepted a symlinked config file")
+  }
+}
