@@ -284,6 +284,7 @@ func buildHTTPHelpers() (
   return validSourceURL, fetchSource
 }
 
+
 // ------ 规则解析模块 ------
 // buildRuleHelpers 构建各功能模块共同使用的规则解析能力。
 func buildRuleHelpers() (
