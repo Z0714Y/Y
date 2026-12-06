@@ -489,27 +489,7 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
 // 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
 // ------ V2Fly 分类文件构建模块 ------
 func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (v2flyManifest, []string) {
-  // 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
-  readV2FlyManifest := func(path string) v2flyManifest {
-    manifest := v2flyManifest{
-      SourceFiles: map[string]string{},
-      ParsedFiles: map[string]string{},
-    }
-    content, err := os.ReadFile(path)
-    if err != nil {
-      return manifest
-    }
-    if err := json.Unmarshal(content, &manifest); err != nil {
-      return v2flyManifest{SourceFiles: map[string]string{}, ParsedFiles: map[string]string{}}
-    }
-    if manifest.SourceFiles == nil {
-      manifest.SourceFiles = map[string]string{}
-    }
-    if manifest.ParsedFiles == nil {
-      manifest.ParsedFiles = map[string]string{}
-    }
-    return manifest
-  }
+  
 
   // 计算文件内容的 SHA-256。
   v2flySHA256 := func(content []byte) string {
@@ -745,6 +725,29 @@ func RunV2Fly(uri, root string) ([]string, error) {
 
   // 使用已同步的官方 data 目录更新全量分类文件。
   processV2FlyCategories := func(sourceDir, root, workDir string) error {
+  // 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
+    readV2FlyManifest := func(path string) v2flyManifest {
+      manifest := v2flyManifest{
+        SourceFiles: map[string]string{},
+        ParsedFiles: map[string]string{},
+      }
+      content, err := os.ReadFile(path)
+      if err != nil {
+        return manifest
+      }
+      if err := json.Unmarshal(content, &manifest); err != nil {
+        return v2flyManifest{SourceFiles: map[string]string{}, ParsedFiles: map[string]string{}}
+      }
+      if manifest.SourceFiles == nil {
+        manifest.SourceFiles = map[string]string{}
+      }
+      if manifest.ParsedFiles == nil {
+        manifest.ParsedFiles = map[string]string{}
+      }
+      return manifest
+    }
+
+
     // 复制官方目录中的普通文件，拒绝符号链接和其他特殊文件。
     copyV2FlyDirectory := func(source, target string) error {
       if err := os.MkdirAll(target, 0755); err != nil {
