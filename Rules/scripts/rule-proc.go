@@ -582,7 +582,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 // ------ 数据构建模块 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
-  _, safeHTTPTransport, fetchSource := buildHTTPHelpers()
+  validSourceURL, safeHTTPTransport, fetchSource := buildHTTPHelpers()
   helpers := buildRuleHelpers()
   dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
   commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
