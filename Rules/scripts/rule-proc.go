@@ -485,14 +485,16 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     }
   }
 
+  inputNames := make(map[string]bool, len(cfg.Input))
   inputPaths := make(map[string]bool, len(cfg.Input))
   for _, in := range cfg.Input {
     if !sourceTypePattern.MatchString(in.Name) {
       return cfg, nil, nil, fmt.Errorf("invalid input name: %q", in.Name)
     }
-    if _, exists := inputs[in.Name]; exists {
+    if inputNames[in.Name] {
       return cfg, nil, nil, fmt.Errorf("duplicate input name: %s", in.Name)
     }
+    inputNames[in.Name] = true
     if _, exists := parserRegistry[in.Parser]; !exists {
       return cfg, nil, nil, fmt.Errorf("input %s references unknown parser: %s", in.Name, in.Parser)
     }
@@ -1147,9 +1149,9 @@ func logRemoved(rule, source, reason, cover, coverSource string) {
 // 统一处理自定义规则与上游规则的重复、覆盖、白名单过滤和冲突记录。
 func deduplicate(d *dataSet) {
   d.Upstream = reduceUpstream(d.Upstream, &d.Events)
-  upKeys := map[string]string{}
+  upKeys := make(map[string]string, len(d.Upstream))
   suffixes := make(map[string]string)
-  upNets := []ipInfo{}
+  upNetRules := make(map[string]string)
   for _, rule := range d.Upstream {
     upKeys[canonical(rule)] = rule
     if kind, _, _ := splitRule(rule); kind == "DOMAIN-SUFFIX" {
@@ -1158,7 +1160,7 @@ func deduplicate(d *dataSet) {
       }
     }
     if network, ok := ipOf(rule); ok {
-      upNets = append(upNets, network)
+      upNetRules[network.Prefix.String()+"|"+network.Options] = rule
     }
   }
   rm := map[int]bool{}
@@ -1175,10 +1177,10 @@ func deduplicate(d *dataSet) {
       rm[i] = true
       continue
     }
-    if n, ok := ipOf(e.Rule); ok {
-      for _, p := range upNets {
-        if ipCovered(n, p) {
-          cover := findNetRule(d.Upstream, p)
+    if network, ok := ipOf(e.Rule); ok {
+      for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
+        parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
+        if cover := upNetRules[parent.String()+"|"+network.Options]; cover != "" {
           logRemoved(e.Rule, e.Source, "COVERED", cover, "Upstream")
           d.Events = append(d.Events, event{"COVERED", e.Rule, cover, e.Source, "Upstream", "冲突规则已移除，保留覆盖规则或先出现规则"})
           rm[i] = true
@@ -1262,15 +1264,6 @@ func deduplicate(d *dataSet) {
     }
   }
   d.Removed = rm
-}
-// 查找能够覆盖指定 IP 网段的现有规则。
-func findNetRule(rules []string, n ipInfo) string {
-  for _, r := range rules {
-    if x, ok := ipOf(r); ok && x.Prefix == n.Prefix && x.Options == n.Options {
-      return r
-    }
-  }
-  return ""
 }
 // 整理最终输出内容，合并规则分组并完成排序和统计。
 func prepareBody(d *dataSet) error {
