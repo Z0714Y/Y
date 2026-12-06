@@ -318,72 +318,6 @@ func buildHTTPHelpers() (
 }
 
 
-// ------ 规则解析模块 ------
-// buildRuleHelpers 构建各功能模块共同使用的规则解析能力。
-func buildRuleHelpers() (
-  splitRule func(string) (string, string, bool),
-  domainOf func(string) string,
-  ipOf func(string) (ipInfo, bool),
-  ancestors func(string) []string,
-) {
-  // 模块一：拆分规则类型和值。
-  splitRule = func(rule string) (string, string, bool) {
-    index := strings.IndexByte(rule, ',')
-    if index < 0 {
-      return "", "", false
-    }
-    return strings.TrimSpace(rule[:index]), strings.TrimSpace(rule[index+1:]), true
-  }
-  // 模块二：提取并标准化域名规则。
-  domainOf = func(rule string) string {
-    kind, value, ok := splitRule(rule)
-    if !ok || kind != "DOMAIN" && kind != "DOMAIN-SUFFIX" {
-      return ""
-    }
-    value = strings.ToLower(strings.TrimSuffix(value, "."))
-    if value == "" || strings.ContainsAny(value, "*_") {
-      return ""
-    }
-    domain, ok := NormalizeDomain(value)
-    if !ok {
-      return ""
-    }
-    return strings.ToLower(domain)
-  }
-  // 模块三：解析并标准化 IP 网段规则。
-  ipOf = func(rule string) (ipInfo, bool) {
-    kind, value, ok := splitRule(rule)
-    if !ok || kind != "IP-CIDR" && kind != "IP-CIDR6" {
-      return ipInfo{}, false
-    }
-    prefix, err := netip.ParsePrefix(value)
-    if err != nil {
-      address, addressErr := netip.ParseAddr(value)
-      if addressErr != nil {
-        return ipInfo{}, false
-      }
-      prefix = netip.PrefixFrom(address, address.BitLen())
-    }
-    prefix = prefix.Masked()
-    if kind == "IP-CIDR" && !prefix.Addr().Is4() ||
-      kind == "IP-CIDR6" && !prefix.Addr().Is6() {
-      return ipInfo{}, false
-    }
-    return ipInfo{Prefix: prefix}, true
-  }
-  // 模块四：生成域名自身及其父级域名。
-  ancestors = func(domain string) []string {
-    parts := strings.Split(domain, ".")
-    result := make([]string, 0, len(parts))
-    for index := range parts {
-      result = append(result, strings.Join(parts[index:], "."))
-    }
-    return result
-  }
-  return splitRule, domainOf, ipOf, ancestors
-}
-
-
 // ------ 配置加载模块 ------
 // loadConfig 读取配置并校验输入、输出来源。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
@@ -562,6 +496,72 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     loaded[in.Name] = source
   }
   return cfg, loaded, outputs, nil
+}
+
+
+// ------ 规则解析模块 ------
+// buildRuleHelpers 构建各功能模块共同使用的规则解析能力。
+func buildRuleHelpers() (
+  splitRule func(string) (string, string, bool),
+  domainOf func(string) string,
+  ipOf func(string) (ipInfo, bool),
+  ancestors func(string) []string,
+) {
+  // 模块一：拆分规则类型和值。
+  splitRule = func(rule string) (string, string, bool) {
+    index := strings.IndexByte(rule, ',')
+    if index < 0 {
+      return "", "", false
+    }
+    return strings.TrimSpace(rule[:index]), strings.TrimSpace(rule[index+1:]), true
+  }
+  // 模块二：提取并标准化域名规则。
+  domainOf = func(rule string) string {
+    kind, value, ok := splitRule(rule)
+    if !ok || kind != "DOMAIN" && kind != "DOMAIN-SUFFIX" {
+      return ""
+    }
+    value = strings.ToLower(strings.TrimSuffix(value, "."))
+    if value == "" || strings.ContainsAny(value, "*_") {
+      return ""
+    }
+    domain, ok := NormalizeDomain(value)
+    if !ok {
+      return ""
+    }
+    return strings.ToLower(domain)
+  }
+  // 模块三：解析并标准化 IP 网段规则。
+  ipOf = func(rule string) (ipInfo, bool) {
+    kind, value, ok := splitRule(rule)
+    if !ok || kind != "IP-CIDR" && kind != "IP-CIDR6" {
+      return ipInfo{}, false
+    }
+    prefix, err := netip.ParsePrefix(value)
+    if err != nil {
+      address, addressErr := netip.ParseAddr(value)
+      if addressErr != nil {
+        return ipInfo{}, false
+      }
+      prefix = netip.PrefixFrom(address, address.BitLen())
+    }
+    prefix = prefix.Masked()
+    if kind == "IP-CIDR" && !prefix.Addr().Is4() ||
+      kind == "IP-CIDR6" && !prefix.Addr().Is6() {
+      return ipInfo{}, false
+    }
+    return ipInfo{Prefix: prefix}, true
+  }
+  // 模块四：生成域名自身及其父级域名。
+  ancestors = func(domain string) []string {
+    parts := strings.Split(domain, ".")
+    result := make([]string, 0, len(parts))
+    for index := range parts {
+      result = append(result, strings.Join(parts[index:], "."))
+    }
+    return result
+  }
+  return splitRule, domainOf, ipOf, ancestors
 }
 
 
@@ -955,228 +955,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
 }
 
 
-// ------ 规则排序模块 ------
-// sortRules 按规则类型和规则内容进行自然数值稳定排序。
-func sortRules(rules []string) {
-  splitRule, _, ipOf, _ := buildRuleHelpers()
-  typeOrder := map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5, "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8}
-  digitPrefix := func(value string) string {
-    index := 0
-    for index < len(value) && value[index] >= '0' && value[index] <= '9' {
-      index++
-    }
-    return value[:index]
-  }
-  domainSortTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
-  // 模块一：自然数值比较
-  naturalLess := func(a, b string) bool {
-    a = strings.ToLower(a)
-    b = strings.ToLower(b)
-    i, j := 0, 0
-    for i < len(a) && j < len(b) {
-      if a[i] >= '0' && a[i] <= '9' && b[j] >= '0' && b[j] <= '9' {
-        x, y := i, j
-        for x < len(a) && a[x] >= '0' && a[x] <= '9' {
-          x++
-        }
-        for y < len(b) && b[y] >= '0' && b[y] <= '9' {
-          y++
-        }
-        na, nb := strings.TrimLeft(a[i:x], "0"), strings.TrimLeft(b[j:y], "0")
-        if len(na) != len(nb) {
-          return len(na) < len(nb)
-        }
-        if na != nb {
-          return na < nb
-        }
-        i = x
-        j = y
-        continue
-      }
-      if a[i] != b[j] {
-        return a[i] < b[j]
-      }
-      i++
-      j++
-    }
-    return len(a)-i < len(b)-j
-  }
-  // 模块二：规则类型优先级
-  lessRule := func(a, b string) bool {
-    ka, va, oka := splitRule(a)
-    kb, vb, okb := splitRule(b)
-    if oka != okb {
-      return !oka
-    }
-    if !oka {
-      if len(a) != len(b) {
-        return len(a) < len(b)
-      }
-      if naturalLess(a, b) {
-        return true
-      }
-      if naturalLess(b, a) {
-        return false
-      }
-      if !strings.EqualFold(a, b) {
-        return strings.ToLower(a) < strings.ToLower(b)
-      }
-      return a < b
-    }
-    oa, oka := typeOrder[ka]
-    ob, okb := typeOrder[kb]
-    if !oka {
-      oa = 98
-    }
-    if !okb {
-      ob = 98
-    }
-    if oa != ob {
-      return oa < ob
-    }
-    // 模块三：域名规则排序
-    if domainSortTypes[ka] {
-      a, b = va, vb
-      pa := digitPrefix(a)
-      pb := digitPrefix(b)
-      ga, gb := 2, 2
-      if pa != "" {
-        ga = 0
-      } else if len(a) > 0 && ((a[0] >= 'a' && a[0] <= 'z') || (a[0] >= 'A' && a[0] <= 'Z')) {
-        ga = 1
-      }
-      if pb != "" {
-        gb = 0
-      } else if len(b) > 0 && ((b[0] >= 'a' && b[0] <= 'z') || (b[0] >= 'A' && b[0] <= 'Z')) {
-        gb = 1
-      }
-      if ga != gb {
-        return ga < gb
-      }
-      if ga == 1 && !strings.EqualFold(a[:1], b[:1]) {
-        return strings.ToLower(a[:1]) < strings.ToLower(b[:1])
-      }
-      if len(a) != len(b) {
-        return len(a) < len(b)
-      }
-      if ga == 0 && len(pa) != len(pb) {
-        return len(pa) < len(pb)
-      }
-      if ga == 0 && pa != pb {
-        return naturalLess(pa, pb)
-      }
-      labelA, labelB := a, b
-      if index := strings.IndexByte(labelA, '.'); index >= 0 {
-        labelA = labelA[:index]
-      }
-      if index := strings.IndexByte(labelB, '.'); index >= 0 {
-        labelB = labelB[:index]
-      }
-      return len(labelA) < len(labelB)
-    }
-    // 模块四：IP-CIDR 和 IP-CIDR6 排序
-    if ka == "IP-CIDR" || ka == "IP-CIDR6" {
-      ia, validA := ipOf(ka + "," + va)
-      ib, validB := ipOf(kb + "," + vb)
-      if validA != validB {
-        return validA
-      }
-      if validA {
-        if c := ia.Prefix.Addr().Compare(ib.Prefix.Addr()); c != 0 {
-          return c < 0
-        }
-        if ia.Prefix.Bits() != ib.Prefix.Bits() {
-          return ia.Prefix.Bits() < ib.Prefix.Bits()
-        }
-        if !strings.EqualFold(va, vb) {
-          return strings.ToLower(va) < strings.ToLower(vb)
-        }
-        return va < vb
-      }
-      if len(va) != len(vb) {
-        return len(va) < len(vb)
-      }
-      if naturalLess(va, vb) {
-        return true
-      }
-      if naturalLess(vb, va) {
-        return false
-      }
-      if !strings.EqualFold(va, vb) {
-        return strings.ToLower(va) < strings.ToLower(vb)
-      }
-      return va < vb
-    }
-    // 模块五：IP-ASN 排序
-    if ka == "IP-ASN" {
-      ma := asnPattern.FindStringSubmatch(va)
-      mb := asnPattern.FindStringSubmatch(vb)
-      matchA, matchB := len(ma) > 2, len(mb) > 2
-      if matchA != matchB {
-        return matchA
-      }
-      if matchA {
-        na := strings.TrimLeft(ma[1], "0")
-        nb := strings.TrimLeft(mb[1], "0")
-        if len(na) != len(nb) {
-          return len(na) < len(nb)
-        }
-        if na != nb {
-          return na < nb
-        }
-        if !strings.EqualFold(ma[2], mb[2]) {
-          return strings.ToLower(ma[2]) < strings.ToLower(mb[2])
-        }
-      } else {
-        if naturalLess(va, vb) {
-          return true
-        }
-        if naturalLess(vb, va) {
-          return false
-        }
-      }
-      if !strings.EqualFold(va, vb) {
-        return strings.ToLower(va) < strings.ToLower(vb)
-      }
-      return va < vb
-    }
-    // 模块六：其他规则排序
-    if len(va) != len(vb) {
-      return len(va) < len(vb)
-    }
-    firstA, _ := utf8.DecodeRuneInString(va)
-    firstB, _ := utf8.DecodeRuneInString(vb)
-    if unicode.IsDigit(firstA) != unicode.IsDigit(firstB) {
-      return unicode.IsDigit(firstA)
-    }
-    if naturalLess(va, vb) {
-      return true
-    }
-    if naturalLess(vb, va) {
-      return false
-    }
-    if !strings.EqualFold(va, vb) {
-      return strings.ToLower(va) < strings.ToLower(vb)
-    }
-    return va < vb
-  }
-  // 模块七：统一稳定排序
-  sort.SliceStable(rules, func(i, j int) bool {
-    if lessRule(rules[i], rules[j]) {
-      return true
-    }
-    if lessRule(rules[j], rules[i]) {
-      return false
-    }
-    ai, aj := strings.ToLower(rules[i]), strings.ToLower(rules[j])
-    if ai != aj {
-      return ai < aj
-    }
-    return rules[i] < rules[j]
-  })
-}
-
-
 // ------ 规则去重模块 ------
 // deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
@@ -1508,6 +1286,228 @@ func deduplicate(d *dataSet) {
       d.SourceReports[index].Count = sourceCounts[d.SourceReports[index].Type]
     }
   }
+}
+
+
+// ------ 规则排序模块 ------
+// sortRules 按规则类型和规则内容进行自然数值稳定排序。
+func sortRules(rules []string) {
+  splitRule, _, ipOf, _ := buildRuleHelpers()
+  typeOrder := map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5, "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8}
+  digitPrefix := func(value string) string {
+    index := 0
+    for index < len(value) && value[index] >= '0' && value[index] <= '9' {
+      index++
+    }
+    return value[:index]
+  }
+  domainSortTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
+  // 模块一：自然数值比较
+  naturalLess := func(a, b string) bool {
+    a = strings.ToLower(a)
+    b = strings.ToLower(b)
+    i, j := 0, 0
+    for i < len(a) && j < len(b) {
+      if a[i] >= '0' && a[i] <= '9' && b[j] >= '0' && b[j] <= '9' {
+        x, y := i, j
+        for x < len(a) && a[x] >= '0' && a[x] <= '9' {
+          x++
+        }
+        for y < len(b) && b[y] >= '0' && b[y] <= '9' {
+          y++
+        }
+        na, nb := strings.TrimLeft(a[i:x], "0"), strings.TrimLeft(b[j:y], "0")
+        if len(na) != len(nb) {
+          return len(na) < len(nb)
+        }
+        if na != nb {
+          return na < nb
+        }
+        i = x
+        j = y
+        continue
+      }
+      if a[i] != b[j] {
+        return a[i] < b[j]
+      }
+      i++
+      j++
+    }
+    return len(a)-i < len(b)-j
+  }
+  // 模块二：规则类型优先级
+  lessRule := func(a, b string) bool {
+    ka, va, oka := splitRule(a)
+    kb, vb, okb := splitRule(b)
+    if oka != okb {
+      return !oka
+    }
+    if !oka {
+      if len(a) != len(b) {
+        return len(a) < len(b)
+      }
+      if naturalLess(a, b) {
+        return true
+      }
+      if naturalLess(b, a) {
+        return false
+      }
+      if !strings.EqualFold(a, b) {
+        return strings.ToLower(a) < strings.ToLower(b)
+      }
+      return a < b
+    }
+    oa, oka := typeOrder[ka]
+    ob, okb := typeOrder[kb]
+    if !oka {
+      oa = 98
+    }
+    if !okb {
+      ob = 98
+    }
+    if oa != ob {
+      return oa < ob
+    }
+    // 模块三：域名规则排序
+    if domainSortTypes[ka] {
+      a, b = va, vb
+      pa := digitPrefix(a)
+      pb := digitPrefix(b)
+      ga, gb := 2, 2
+      if pa != "" {
+        ga = 0
+      } else if len(a) > 0 && ((a[0] >= 'a' && a[0] <= 'z') || (a[0] >= 'A' && a[0] <= 'Z')) {
+        ga = 1
+      }
+      if pb != "" {
+        gb = 0
+      } else if len(b) > 0 && ((b[0] >= 'a' && b[0] <= 'z') || (b[0] >= 'A' && b[0] <= 'Z')) {
+        gb = 1
+      }
+      if ga != gb {
+        return ga < gb
+      }
+      if ga == 1 && !strings.EqualFold(a[:1], b[:1]) {
+        return strings.ToLower(a[:1]) < strings.ToLower(b[:1])
+      }
+      if len(a) != len(b) {
+        return len(a) < len(b)
+      }
+      if ga == 0 && len(pa) != len(pb) {
+        return len(pa) < len(pb)
+      }
+      if ga == 0 && pa != pb {
+        return naturalLess(pa, pb)
+      }
+      labelA, labelB := a, b
+      if index := strings.IndexByte(labelA, '.'); index >= 0 {
+        labelA = labelA[:index]
+      }
+      if index := strings.IndexByte(labelB, '.'); index >= 0 {
+        labelB = labelB[:index]
+      }
+      return len(labelA) < len(labelB)
+    }
+    // 模块四：IP-CIDR 和 IP-CIDR6 排序
+    if ka == "IP-CIDR" || ka == "IP-CIDR6" {
+      ia, validA := ipOf(ka + "," + va)
+      ib, validB := ipOf(kb + "," + vb)
+      if validA != validB {
+        return validA
+      }
+      if validA {
+        if c := ia.Prefix.Addr().Compare(ib.Prefix.Addr()); c != 0 {
+          return c < 0
+        }
+        if ia.Prefix.Bits() != ib.Prefix.Bits() {
+          return ia.Prefix.Bits() < ib.Prefix.Bits()
+        }
+        if !strings.EqualFold(va, vb) {
+          return strings.ToLower(va) < strings.ToLower(vb)
+        }
+        return va < vb
+      }
+      if len(va) != len(vb) {
+        return len(va) < len(vb)
+      }
+      if naturalLess(va, vb) {
+        return true
+      }
+      if naturalLess(vb, va) {
+        return false
+      }
+      if !strings.EqualFold(va, vb) {
+        return strings.ToLower(va) < strings.ToLower(vb)
+      }
+      return va < vb
+    }
+    // 模块五：IP-ASN 排序
+    if ka == "IP-ASN" {
+      ma := asnPattern.FindStringSubmatch(va)
+      mb := asnPattern.FindStringSubmatch(vb)
+      matchA, matchB := len(ma) > 2, len(mb) > 2
+      if matchA != matchB {
+        return matchA
+      }
+      if matchA {
+        na := strings.TrimLeft(ma[1], "0")
+        nb := strings.TrimLeft(mb[1], "0")
+        if len(na) != len(nb) {
+          return len(na) < len(nb)
+        }
+        if na != nb {
+          return na < nb
+        }
+        if !strings.EqualFold(ma[2], mb[2]) {
+          return strings.ToLower(ma[2]) < strings.ToLower(mb[2])
+        }
+      } else {
+        if naturalLess(va, vb) {
+          return true
+        }
+        if naturalLess(vb, va) {
+          return false
+        }
+      }
+      if !strings.EqualFold(va, vb) {
+        return strings.ToLower(va) < strings.ToLower(vb)
+      }
+      return va < vb
+    }
+    // 模块六：其他规则排序
+    if len(va) != len(vb) {
+      return len(va) < len(vb)
+    }
+    firstA, _ := utf8.DecodeRuneInString(va)
+    firstB, _ := utf8.DecodeRuneInString(vb)
+    if unicode.IsDigit(firstA) != unicode.IsDigit(firstB) {
+      return unicode.IsDigit(firstA)
+    }
+    if naturalLess(va, vb) {
+      return true
+    }
+    if naturalLess(vb, va) {
+      return false
+    }
+    if !strings.EqualFold(va, vb) {
+      return strings.ToLower(va) < strings.ToLower(vb)
+    }
+    return va < vb
+  }
+  // 模块七：统一稳定排序
+  sort.SliceStable(rules, func(i, j int) bool {
+    if lessRule(rules[i], rules[j]) {
+      return true
+    }
+    if lessRule(rules[j], rules[i]) {
+      return false
+    }
+    ai, aj := strings.ToLower(rules[i]), strings.ToLower(rules[j])
+    if ai != aj {
+      return ai < aj
+    }
+    return rules[i] < rules[j]
+  })
 }
 
 
