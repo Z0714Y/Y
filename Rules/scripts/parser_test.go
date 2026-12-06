@@ -6,6 +6,57 @@ import (
   "testing"
 )
 
+func TestValidateRulesFiltersDedicatedParserTypes(t *testing.T) {
+  source := sourceData{Config: inputConfig{Parser: "gfwlist_parser.go"}}
+  rules := []string{
+    "DOMAIN-SUFFIX,example.com",
+    "IP-CIDR,192.0.2.0/24",
+    "GEOIP,CN",
+  }
+  got, skipped, err := validateRules(source, rules)
+  if err != nil {
+    t.Fatal(err)
+  }
+  want := []string{"DOMAIN-SUFFIX,example.com"}
+  if !reflect.DeepEqual(got, want) {
+    t.Fatalf("got %#v, want %#v", got, want)
+  }
+  wantSkipped := map[string]int{"IP-CIDR": 1, "GEOIP": 1}
+  if !reflect.DeepEqual(skipped, wantSkipped) {
+    t.Fatalf("skipped %#v, want %#v", skipped, wantSkipped)
+  }
+}
+
+func TestValidateRulesAllowsCustomParserTypes(t *testing.T) {
+  source := sourceData{Config: inputConfig{Parser: "custom_parser.go"}}
+  rules := []string{"DOMAIN,example.com", "IP-CIDR,192.0.2.0/24", "GEOIP,CN"}
+  got, skipped, err := validateRules(source, rules)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !reflect.DeepEqual(got, rules) {
+    t.Fatalf("got %#v, want %#v", got, rules)
+  }
+  if len(skipped) != 0 {
+    t.Fatalf("unexpected skipped rules: %#v", skipped)
+  }
+}
+
+func TestValidateRulesRejectsInvalidRule(t *testing.T) {
+  source := sourceData{Config: inputConfig{Parser: "custom_parser.go"}}
+  rules := []string{"DOMAIN,example.com", "UNKNOWN,example.com"}
+  got, _, err := validateRules(source, rules)
+  if err == nil {
+    t.Fatal("expected invalid parser output to fail")
+  }
+  if got != nil {
+    t.Fatalf("invalid source returned partial rules: %#v", got)
+  }
+  if !strings.Contains(err.Error(), "index 1") {
+    t.Fatalf("unexpected error: %v", err)
+  }
+}
+
 func TestFormatOutputSectionsSeparatesGEOIPCN(t *testing.T) {
   body := []string{"IP-CIDR6,2a0b:b583::/48", "GEOIP,CN"}
   got := formatOutputSections(body, nil, outputStatistics{})
