@@ -38,6 +38,7 @@ import (
   "unicode/utf8"
 )
 
+// ------ 基础定义 ------
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
 // 专用域名解析器允许输出的通用规则类型。
@@ -56,7 +57,6 @@ var commentedRule = regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
 // 限定来源标识符，避免报告文件路径逃逸。
 var sourceTypePattern = regexp.MustCompile("^[a-z][a-z0-9_]*$")
 // 将规则类型列表转换为便于查询的集合。
-// ------ 基础定义 ------
 func ruleTypeSet(values ...string) map[string]bool {
   result := make(map[string]bool, len(values))
   for _, value := range values {
