@@ -170,15 +170,14 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
   content := strings.TrimPrefix(string(raw), "\ufeff")
   result := ParseGFWListRules(content)
   sortRules(result.Rules)
+  // ------ 独立原始数据输出模块 ------
+  // 仅将上游原始响应和解析结果写入 Rules/data/gfwlist，不参与主规则处理。
+  if err := writeSourceData(root, "gfwlist", map[string][]byte{"gfwlist.txt": raw}, "gfwlist.txt", []byte(strings.Join(result.Rules, "\n")+"\n")); err != nil {
+    reportLog(fmt.Sprintf("GFWList 原始数据独立输出失败：%v；规则处理继续。", err))
+  }
   return parsedSource{
     Rules: result.Rules,
     Warnings: result.Warnings,
     WhitelistDomains: result.WhitelistDomains,
-    Snapshot: &sourceSnapshot{
-      Directory: "gfwlist",
-      RawFiles: map[string][]byte{"gfwlist.txt": raw},
-      ParsedName: "gfwlist.txt",
-      Parsed: []byte(strings.Join(result.Rules, "\n") + "\n"),
-    },
   }, nil
 }
