@@ -236,9 +236,8 @@ func validSourceURL(raw string) bool {
 
 
 
-// 通过 HTTPS 获取远程规则内容并仅重试临时错误。
-func fetchSource(raw string) (string, error) {
-  safeHTTPTransport := func() *http.Transport {
+// 创建使用受限 DNS 解析和 IP 固定的 HTTP 传输层。
+func safeHTTPTransport() *http.Transport {
   // 解析并固定远程主机 IP，阻止 DNS 将请求重定向到内网地址。
   safeDialContext := func(ctx context.Context, network, address string) (net.Conn, error) {
     host, port, err := net.SplitHostPort(address)
@@ -288,6 +287,9 @@ func fetchSource(raw string) (string, error) {
   transport.DialContext = safeDialContext
   return transport
   }
+
+// 通过 HTTPS 获取远程规则内容并仅重试临时错误。
+func fetchSource(raw string) (string, error) {
   raw = strings.TrimSpace(raw)
   parsed, err := url.Parse(raw)
   if err != nil || !validSourceURL(raw) {
