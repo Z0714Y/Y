@@ -1231,38 +1231,38 @@ func sortRules(rules []string) {
 // deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
   canonical := func(r string) string {
-  k, v, ok := splitRule(r)
-  if !ok {
-    return "raw|" + r
-  }
-  switch k {
-  case "DOMAIN", "DOMAIN-SUFFIX":
-    if d := domainOf(r); d != "" {
-      return k + "|" + d
+    k, v, ok := splitRule(r)
+    if !ok {
+      return "raw|" + r
     }
-  case "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "GEOIP":
-    return k + "|" + strings.ToLower(v)
-  case "IP-CIDR", "IP-CIDR6":
-    if n, ok := ipOf(r); ok {
-      return k + "|" + n.Prefix.String()
-    }
-  case "IP-ASN":
-    if m := asnPattern.FindStringSubmatch(v); len(m) > 1 {
-      n := strings.TrimLeft(m[1], "0")
-      if n == "" {
-        n = "0"
+    switch k {
+    case "DOMAIN", "DOMAIN-SUFFIX":
+      if d := domainOf(r); d != "" {
+        return k + "|" + d
       }
-      return k + "|" + n
+    case "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "GEOIP":
+      return k + "|" + strings.ToLower(v)
+    case "IP-CIDR", "IP-CIDR6":
+      if n, ok := ipOf(r); ok {
+        return k + "|" + n.Prefix.String()
+      }
+    case "IP-ASN":
+      if m := asnPattern.FindStringSubmatch(v); len(m) > 1 {
+        n := strings.TrimLeft(m[1], "0")
+        if n == "" {
+          n = "0"
+        }
+        return k + "|" + n
+      }
     }
-  }
-  return k + "|" + v
-  }
+    return k + "|" + v
+    }
   domainCovered := func(kind, d, s string) bool {
-  if d == s {
-    return kind == "DOMAIN"
-  }
-  return strings.HasSuffix(d, "."+s)
-  }
+    if d == s {
+      return kind == "DOMAIN"
+    }
+    return strings.HasSuffix(d, "."+s)
+    }
     // 查找能够覆盖指定域名规则的最宽后缀规则。
   suffixCoverRule := func(rule string, suffixes map[string]string) string {
     kind, _, _ := splitRule(rule)
@@ -1626,13 +1626,13 @@ func prepareBody(d *dataSet) error {
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
   validRule := func(r string) bool {
-  kind, _, ok := splitRule(r)
-  if !ok || !knownTypes[kind] {
-    return false
-  }
-  normalized, err := ParseRuleListAuto(strings.TrimSpace(r))
-  return err == nil && len(normalized) == 1 && normalized[0] == strings.TrimSpace(r)
-  }
+    kind, _, ok := splitRule(r)
+    if !ok || !knownTypes[kind] {
+      return false
+    }
+    normalized, err := ParseRuleListAuto(strings.TrimSpace(r))
+    return err == nil && len(normalized) == 1 && normalized[0] == strings.TrimSpace(r)
+    }
   type outputStatistics struct {
     NewRules map[string]bool
     Added int
