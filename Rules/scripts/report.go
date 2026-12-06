@@ -17,6 +17,7 @@ import (
 
 // 注册可选报告功能；移除此文件不会影响规则处理。
 func init() {
+  reportLog = writeLog
   reportWarning = writeGitHubWarning
   reportSourceWarning = writeSourceWarnings
   reportSourceReports = writeSourceReports

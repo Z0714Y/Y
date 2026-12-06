@@ -130,6 +130,7 @@ func updateSourceReportCounts(data *dataSet, remoteEntries []entry, removed map[
 }
 
 // 报告模块回调；未启用报告模块时保持空操作。
+var reportLog = func(string) {}
 var reportWarning = func(string, string) {}
 var reportSourceWarning = func(string, string, []string) {}
 var reportSourceReports = func(string, []*dataSet) error { return nil }
@@ -358,11 +359,14 @@ func safePath(root, p string) (string, error) {
 // ------ HTTP 传输模块 ------
 // 来源地址由 config.json 固定配置，HTTP 模块仅负责 URL 校验、安全请求和内容获取，不负责动态发现或筛选来源。
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
+// HTTP 访问能力由主流程构建一次，并供配置校验和来源解析共用。
+type httpHelpers struct {
+  validSourceURL func(string) bool
+  fetchSource func(string) (string, error)
+}
+
 // buildHTTPHelpers 构建远程来源校验和内容获取能力。
-func buildHTTPHelpers() (
-  validSourceURL func(string) bool,
-  fetchSource func(string) (string, error),
-) {
+func buildHTTPHelpers() httpHelpers {
   // 解析并校验远程来源 URL。
   parseSourceURL := func(raw string) (*url.URL, bool) {
     parsed, err := url.Parse(strings.TrimSpace(raw))
@@ -472,14 +476,18 @@ func buildHTTPHelpers() (
     }
     return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
   }
-  return validSourceURL, fetchSource
+  return httpHelpers{validSourceURL: validSourceURL, fetchSource: fetchSource}
 }
 
 
 // ------ 配置加载模块 ------
-// loadConfig 读取配置并校验输入、输出来源。
+// loadConfig 保留独立调用入口；主流程通过 loadConfigWithHTTP 复用 HTTP 能力。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
-  validSourceURL, _ := buildHTTPHelpers()
+  return loadConfigWithHTTP(root, buildHTTPHelpers())
+}
+
+// loadConfigWithHTTP 读取配置并校验输入、输出来源。
+func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]sourceData, []outputConfig, error) {
   sourceTypePattern := regexp.MustCompile("^[a-z][a-z0-9_]*$")
   // 按指定上限读取文件，避免不受控的内存分配。
   readLimitedFile := func(path string, limit int64) ([]byte, error) {
@@ -627,7 +635,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       }
     } else {
       uri := strings.TrimSpace(in.Args.URI)
-      if !validSourceURL(uri) {
+      if !http.validSourceURL(uri) {
         source.Error = fmt.Sprintf("input %s requires HTTPS or a loopback test URI: %q", in.Name, uri)
       }
     }
@@ -704,9 +712,13 @@ func buildRuleHelpers() (
 
 
 // ------ 数据构建模块 ------
-// buildData 加载指定输出的来源并构建规则数据集。
+// buildData 保留独立调用入口；主流程通过 buildDataWithHTTP 复用 HTTP 能力。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
-  validSourceURL, fetchSource := buildHTTPHelpers()
+  return buildDataWithHTTP(root, output, loaded, buildHTTPHelpers())
+}
+
+// buildDataWithHTTP 加载指定输出的来源并构建规则数据集。
+func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourceData, http httpHelpers) (*dataSet, error) {
   splitRule, domainOf, ipOf, ancestors := buildRuleHelpers()
   dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
   commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
@@ -755,13 +767,13 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   // 模块二：注册并调度来源解析器
   parserRegistry := map[string]sourceParser{
     "custom_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseCustomSource(source, root, fetchSource)
+      return parseCustomSource(source, root, http.fetchSource)
     },
     "greatfire_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseGreatFireSource(source, root, validSourceURL)
+      return parseGreatFireSource(source, root, http.validSourceURL)
     },
     "gfwlist_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseGFWListSource(source, root, fetchSource)
+      return parseGFWListSource(source, root, http.fetchSource)
     },
     "v2fly_parser.go": parseV2FlySource,
   }
@@ -1036,7 +1048,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         reportSourceWarning("白名单条目异常", sourceType, filterWarnings)
       }
       for _, item := range removed {
-        fmt.Printf("[WHITELIST] upstream %s -> whitelist: %s; upstream rule excluded.\n", item.Rule, item.Cover)
+        reportLog(fmt.Sprintf("[WHITELIST] upstream %s -> whitelist: %s; upstream rule excluded.", item.Rule, item.Cover))
       }
       data.WhiteRemoved = append(data.WhiteRemoved, removed...)
       data.WhiteConflicts = append(data.WhiteConflicts, conflicts...)
@@ -1130,7 +1142,7 @@ func deduplicate(d *dataSet) {
   }
   // 记录一条规则被移除的原因及其覆盖来源。
   logRemoved := func(rule, source, reason, cover, coverSource string) {
-    fmt.Printf("[%s] custom %s: %s -> %s: %s; custom rule removed.\n", reason, source, rule, coverSource, cover)
+    reportLog(fmt.Sprintf("[%s] custom %s: %s -> %s: %s; custom rule removed.", reason, source, rule, coverSource, cover))
   }
   // 移除上游规则中的重复项和被覆盖项，并记录处理事件。
   reduceUpstream := func(rules []string, events *[]event) []string {
@@ -1768,13 +1780,13 @@ func writeOutput(d *dataSet) error {
   oldContent := strings.Join(d.Old, "\n")
   newContent := strings.TrimSuffix(content, "\n")
   if len(d.Old) > 0 && normalizeOutputTimestamp(oldContent) == normalizeOutputTimestamp(newContent) {
-    fmt.Println(name + " unchanged; skip writing.")
+    reportLog(name + " unchanged; skip writing.")
     return nil
   }
   if err := writeAtomicFile(d.Path, []byte(content)); err != nil {
     return err
   }
-  fmt.Printf("Output: %s\nAdded rules: %d\nRemoved rules: %d\nTotal unique rules: %d\n", d.Path, stats.Added, stats.Removed, len(stats.NewRules))
+  reportLog(fmt.Sprintf("Output: %s; added rules: %d; removed rules: %d; total unique rules: %d", d.Path, stats.Added, stats.Removed, len(stats.NewRules)))
   return nil
 }
 
@@ -1814,22 +1826,23 @@ func main() {
     return successful, incomplete
   }
   // 输出错误信息并以失败状态终止程序。
-  fatal := func(e error) { fmt.Fprintln(os.Stderr, e); os.Exit(1) }
+  fatal := func(e error) { reportLog(e.Error()); os.Exit(1) }
   root, e := rootDir()
   if e != nil {
     fatal(e)
   }
-  _, loaded, outputs, e := loadConfig(root)
+  http := buildHTTPHelpers()
+  _, loaded, outputs, e := loadConfigWithHTTP(root, http)
   if e != nil {
     fatal(e)
   }
   if len(outputs) == 0 {
-    fmt.Println("No enabled output; nothing to do.")
+    reportLog("No enabled output; nothing to do.")
     return
   }
   prepared := []*dataSet{}
   for _, o := range outputs {
-    d, e := buildData(root, o, loaded)
+    d, e := buildDataWithHTTP(root, o, loaded, http)
     if e != nil {
       fatal(e)
     }
@@ -1837,7 +1850,7 @@ func main() {
       if len(d.SourceReports) > 0 {
         prepared = append(prepared, d)
       }
-      fmt.Printf("No successful input sources for %s; existing output is left unchanged.\n", o.Name)
+      reportLog(fmt.Sprintf("No successful input sources for %s; existing output is left unchanged.", o.Name))
       continue
     }
     deduplicate(d)
@@ -1846,12 +1859,12 @@ func main() {
   }
   if len(prepared) > 0 {
     if e := reportSourceReports(root, prepared); e != nil {
-      fmt.Fprintf(os.Stderr, "Source report: %v\n", e)
+      reportLog(fmt.Sprintf("Source report: %v", e))
     }
   }
   successful, incomplete := selectCompleteDataSets(prepared)
   if incomplete {
-    fmt.Println("At least one input source failed; affected outputs and the conflict report are preserved.")
+    reportLog("At least one input source failed; affected outputs and the conflict report are preserved.")
   }
   if len(successful) > 0 {
     for _, d := range successful {
@@ -1861,10 +1874,10 @@ func main() {
     }
     if !incomplete {
       if e := reportConflictReport(root, successful); e != nil {
-        fmt.Fprintf(os.Stderr, "Conflict report: %v\n", e)
+        reportLog(fmt.Sprintf("Conflict report: %v", e))
       }
     } else {
-      fmt.Println("Conflict report unchanged because the current source set is incomplete.")
+      reportLog("Conflict report unchanged because the current source set is incomplete.")
     }
   }
 }

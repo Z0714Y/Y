@@ -808,7 +808,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
     if report.Failed {
       return fmt.Errorf("process V2Fly categories: %s", report.Error)
     }
-    fmt.Printf("V2Fly categories: %d source files, %d parsed files\n", len(manifest.SourceFiles), len(manifest.ParsedFiles))
+    reportLog(fmt.Sprintf("V2Fly categories: %d source files, %d parsed files", len(manifest.SourceFiles), len(manifest.ParsedFiles)))
     return nil
   }
   uri = strings.TrimSpace(uri)

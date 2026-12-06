@@ -137,7 +137,6 @@ func ParseGFWListRules(content string) RuleResult {
       if strings.Contains(original, "*") {
         warning := fmt.Sprintf("通配域名 %q 无法安全转换，已跳过", original)
         warnings = append(warnings, warning)
-        fmt.Printf("[WILDCARD] GFWList %s -> (dropped)\n", original)
       }
       continue
     }
@@ -145,7 +144,6 @@ func ParseGFWListRules(content string) RuleResult {
     if !ok {
       warning := fmt.Sprintf("域名 %q 无效，已跳过", original)
       warnings = append(warnings, warning)
-      fmt.Printf("[INVALID] GFWList domain dropped: %s\n", original)
       continue
     }
     rules["DOMAIN-SUFFIX,"+strings.ToLower(normalized)] = struct{}{}
