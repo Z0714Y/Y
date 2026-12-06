@@ -726,6 +726,7 @@ func ancestors(d string) []string {
   }
   return a
 }
+
 // ------ 规则排序 ------
 // sortRules 按规则类型和规则内容进行自然数值稳定排序。
 func sortRules(rules []string) {
