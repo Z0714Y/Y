@@ -324,100 +324,6 @@ func writeAtomicFile(path string, content []byte) error {
   return os.Rename(tempPath, path)
 }
 
-// writeSourceSnapshot 在完整解析成功后原子更新来源原始数据和解析结果。
-func writeSourceSnapshot(root string, snapshot *sourceSnapshot) error {
-  if snapshot == nil || snapshot.Directory != "greatfire" && snapshot.Directory != "gfwlist" ||
-    len(snapshot.RawFiles) == 0 || snapshot.ParsedName == "" {
-    return fmt.Errorf("invalid source snapshot")
-  }
-  target, err := safePath(root, filepath.Join("Rules", "data", snapshot.Directory))
-  if err != nil {
-    return err
-  }
-  parent := filepath.Dir(target)
-  if err := os.MkdirAll(parent, 0755); err != nil {
-    return err
-  }
-  if info, err := os.Lstat(target); err == nil {
-    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
-      return fmt.Errorf("snapshot target is not a regular directory: %s", target)
-    }
-  } else if !os.IsNotExist(err) {
-    return err
-  }
-  backup := target + ".backup"
-  if info, err := os.Lstat(backup); err == nil {
-    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
-      return fmt.Errorf("snapshot backup is not a regular directory: %s", backup)
-    }
-    if _, targetErr := os.Lstat(target); os.IsNotExist(targetErr) {
-      if err := os.Rename(backup, target); err != nil {
-        return err
-      }
-    } else if targetErr == nil {
-      if err := os.RemoveAll(backup); err != nil {
-        return err
-      }
-    } else {
-      return targetErr
-    }
-  } else if !os.IsNotExist(err) {
-    return err
-  }
-  staging, err := os.MkdirTemp(parent, "."+snapshot.Directory+".tmp-*")
-  if err != nil {
-    return err
-  }
-  defer os.RemoveAll(staging)
-  sourceDir := filepath.Join(staging, "source")
-  parsedDir := filepath.Join(staging, "parsed")
-  if err := os.MkdirAll(sourceDir, 0755); err != nil {
-    return err
-  }
-  if err := os.MkdirAll(parsedDir, 0755); err != nil {
-    return err
-  }
-  for name, content := range snapshot.RawFiles {
-    if name == "" || filepath.Base(name) != name || strings.ContainsAny(name, "/\\") {
-      return fmt.Errorf("invalid snapshot filename: %q", name)
-    }
-    if err := writeAtomicFile(filepath.Join(sourceDir, name), content); err != nil {
-      return err
-    }
-  }
-  if err := writeAtomicFile(filepath.Join(parsedDir, snapshot.ParsedName), snapshot.Parsed); err != nil {
-    return err
-  }
-  if _, err := os.Lstat(backup); err == nil {
-    return fmt.Errorf("snapshot backup already exists: %s", backup)
-  } else if !os.IsNotExist(err) {
-    return err
-  }
-  hadOld := false
-  if _, err := os.Lstat(target); err == nil {
-    if err := os.Rename(target, backup); err != nil {
-      return err
-    }
-    hadOld = true
-  } else if !os.IsNotExist(err) {
-    return err
-  }
-  if err := os.Rename(staging, target); err != nil {
-    if hadOld {
-      if restoreErr := os.Rename(backup, target); restoreErr != nil {
-        return fmt.Errorf("replace snapshot: %v; restore previous snapshot: %w", err, restoreErr)
-      }
-    }
-    return err
-  }
-  if hadOld {
-    if err := os.RemoveAll(backup); err != nil {
-      return fmt.Errorf("snapshot updated but old backup cleanup failed: %w", err)
-    }
-  }
-  return nil
-}
-
 // 路径安全
 // 解析仓库内路径，并阻止路径越界及符号链接逃逸。
 func safePath(root, p string) (string, error) {
@@ -1866,6 +1772,99 @@ func buildOutputHeader(name string, stats outputStatistics) []string {
 }
 
 // ------ 文件输出模块 ------
+// writeSourceSnapshot 在完整解析成功后原子更新来源原始数据和解析结果。
+func writeSourceSnapshot(root string, snapshot *sourceSnapshot) error {
+  if snapshot == nil || snapshot.Directory != "greatfire" && snapshot.Directory != "gfwlist" ||
+    len(snapshot.RawFiles) == 0 || snapshot.ParsedName == "" {
+    return fmt.Errorf("invalid source snapshot")
+  }
+  target, err := safePath(root, filepath.Join("Rules", "data", snapshot.Directory))
+  if err != nil {
+    return err
+  }
+  parent := filepath.Dir(target)
+  if err := os.MkdirAll(parent, 0755); err != nil {
+    return err
+  }
+  if info, err := os.Lstat(target); err == nil {
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("snapshot target is not a regular directory: %s", target)
+    }
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  backup := target + ".backup"
+  if info, err := os.Lstat(backup); err == nil {
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("snapshot backup is not a regular directory: %s", backup)
+    }
+    if _, targetErr := os.Lstat(target); os.IsNotExist(targetErr) {
+      if err := os.Rename(backup, target); err != nil {
+        return err
+      }
+    } else if targetErr == nil {
+      if err := os.RemoveAll(backup); err != nil {
+        return err
+      }
+    } else {
+      return targetErr
+    }
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  staging, err := os.MkdirTemp(parent, "."+snapshot.Directory+".tmp-*")
+  if err != nil {
+    return err
+  }
+  defer os.RemoveAll(staging)
+  sourceDir := filepath.Join(staging, "source")
+  parsedDir := filepath.Join(staging, "parsed")
+  if err := os.MkdirAll(sourceDir, 0755); err != nil {
+    return err
+  }
+  if err := os.MkdirAll(parsedDir, 0755); err != nil {
+    return err
+  }
+  for name, content := range snapshot.RawFiles {
+    if name == "" || filepath.Base(name) != name || strings.ContainsAny(name, "/\\") {
+      return fmt.Errorf("invalid snapshot filename: %q", name)
+    }
+    if err := writeAtomicFile(filepath.Join(sourceDir, name), content); err != nil {
+      return err
+    }
+  }
+  if err := writeAtomicFile(filepath.Join(parsedDir, snapshot.ParsedName), snapshot.Parsed); err != nil {
+    return err
+  }
+  if _, err := os.Lstat(backup); err == nil {
+    return fmt.Errorf("snapshot backup already exists: %s", backup)
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  hadOld := false
+  if _, err := os.Lstat(target); err == nil {
+    if err := os.Rename(target, backup); err != nil {
+      return err
+    }
+    hadOld = true
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  if err := os.Rename(staging, target); err != nil {
+    if hadOld {
+      if restoreErr := os.Rename(backup, target); restoreErr != nil {
+        return fmt.Errorf("replace snapshot: %v; restore previous snapshot: %w", err, restoreErr)
+      }
+    }
+    return err
+  }
+  if hadOld {
+    if err := os.RemoveAll(backup); err != nil {
+      return fmt.Errorf("snapshot updated but old backup cleanup failed: %w", err)
+    }
+  }
+  return nil
+}
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
   // 为系统规则 GEOIP,CN 添加必要的前置空行。
