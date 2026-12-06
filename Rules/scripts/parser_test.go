@@ -393,7 +393,7 @@ func TestPrepareBodyMergesAndSortsLocalAndRemoteRules(t *testing.T) {
 
 func TestFormatOutputSectionsDoesNotAddLegacyGroupCounts(t *testing.T) {
   body := []string{"# Apple", "DOMAIN,a.example.com", "GEOIP,CN"}
-  got := formatOutputSections(body, nil, outputStatistics{UpstreamCount: 99})
+  got := formatOutputBody(body)
   want := []string{"# Apple", "DOMAIN,a.example.com", "", "GEOIP,CN"}
   if !reflect.DeepEqual(got, want) {
     t.Fatalf("formatted body %#v, want %#v", got, want)
@@ -446,11 +446,12 @@ func TestCalculateOutputStatisticsSummarizesRetainedSourceCounts(t *testing.T) {
     SourceReports: []sourceReport{
       {Type: "custom_direct", Kind: "本地", Count: 18, Status: "成功"},
       {Type: "v2fly", Kind: "远程", Count: 1200, Status: "成功"},
+      {Type: "custom_proxy", Kind: "本地", Count: 7, Status: "成功"},
       {Type: "acl4ssr", Kind: "远程", Count: 320, Status: "成功"},
     },
   }
   stats := calculateOutputStatistics(data)
-  want := "自定义(18条) + v2fly(1200条) + acl4ssr(320条)"
+  want := "自定义(25条) + v2fly(1200条) + acl4ssr(320条)"
   if stats.SourceSummary != want {
     t.Fatalf("source summary %q, want %q", stats.SourceSummary, want)
   }
