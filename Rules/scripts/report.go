@@ -29,10 +29,34 @@ type sourceReport struct {
 
 
 // ------ 来源执行报告 ------
+// 将所有来源的状态和异常集中写入一个 Markdown 文件。
 func writeSourceReports(root string, ds []*dataSet) error {
-  // 根据上次成功记录提示规则数量的大幅变化，但不阻止更新。
+  reports := map[string]sourceReport{}
+  for _, data := range ds {
+    for _, report := range data.SourceReports {
+      reports[report.Type] = report
+    }
+  }
+  names := make([]string, 0, len(reports))
+  for name := range reports {
+    names = append(names, name)
+  }
+  sort.Strings(names)
+  path := filepath.Join(root, "Rules", "reports", "report.md")
+  old, err := os.ReadFile(path)
+  if err != nil && !os.IsNotExist(err) {
+    return err
+  }
+  previous := string(old)
+  conflictSection := ""
+  marker := "## 规则冲突与白名单问题"
+  if index := strings.Index(previous, marker); index >= 0 {
+    conflictSection = strings.TrimSpace(previous[index:])
+  }
+  timestamp := time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")
+  lines := []string{"# 规则处理报告", "更新时间：" + timestamp + "（北京时间）", "", "## 数据源处理情况"}
   sourceCountWarning := func(previous string, current int) string {
-    match := regexp.MustCompile(`(?m)^(?:最终保留规则|解析规则|读取规则)：\s*([0-9]+)\s*条`).FindStringSubmatch(previous)
+    match := regexp.MustCompile(`(?m)^最终保留规则：\s*([0-9]+)\s*条`).FindStringSubmatch(previous)
     if len(match) < 2 {
       return ""
     }
@@ -55,34 +79,24 @@ func writeSourceReports(root string, ds []*dataSet) error {
     }
     return fmt.Sprintf("较上次成功记录%s %d 条（%d%%，%d → %d）；仅提示，不阻止更新。", direction, absolute, percentage, oldCount, current)
   }
-  reports := map[string]sourceReport{}
-  for _, data := range ds {
-    for _, report := range data.SourceReports {
-      reports[report.Type] = report
-    }
-  }
-  names := make([]string, 0, len(reports))
-  for name := range reports {
-    names = append(names, name)
-  }
-  sort.Strings(names)
-  timestamp := time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")
   for _, name := range names {
     report := reports[name]
     kind := report.Kind
     if kind == "" {
       kind = "远程"
     }
-    path := filepath.Join(root, "Rules", "reports", name+".md")
-    old, err := os.ReadFile(path)
-    if err != nil && !os.IsNotExist(err) {
-      return err
+    previousSource := ""
+    sourceTitle := "### 来源：" + strings.ToUpper(name)
+    if index := strings.Index(previous, sourceTitle); index >= 0 {
+      previousSource = previous[index:]
+      if next := strings.Index(previousSource[len(sourceTitle):], "\n### 来源："); next >= 0 {
+        previousSource = previousSource[:len(sourceTitle)+next]
+      }
+      if next := strings.Index(previousSource, "\n"+marker); next >= 0 {
+        previousSource = previousSource[:next]
+      }
     }
-    warning := ""
-    if err == nil && report.Status != "失败" {
-      warning = sourceCountWarning(string(old), report.Count)
-    }
-    lines := []string{"## " + strings.ToUpper(name) + " 数据源处理报告", "更新时间：" + timestamp + "（北京时间）", "来源类型：" + kind, "状态：" + report.Status}
+    lines = append(lines, "", sourceTitle, "来源类型："+kind, "状态："+report.Status)
     if report.Status != "失败" {
       lines = append(lines, fmt.Sprintf("最终保留规则：%d 条", report.Count))
     } else {
@@ -94,21 +108,16 @@ func writeSourceReports(root string, ds []*dataSet) error {
         lines = append(lines, "- "+strings.Join(strings.Fields(warning), " "))
       }
     }
-    if warning != "" {
+    if warning := sourceCountWarning(previousSource, report.Count); warning != "" && report.Status != "失败" {
       lines = append(lines, "数量变化警告："+warning)
     }
-    content := strings.Join(lines, "\n") + "\n"
-    if err == nil {
-      pattern := regexp.MustCompile("(?m)^更新时间：.*$")
-      if pattern.ReplaceAllString(string(old), "更新时间：<timestamp>") == pattern.ReplaceAllString(content, "更新时间：<timestamp>") {
-        content = string(old)
-      }
-    }
-    if err != nil || string(old) != content {
-      if err := writeAtomicFile(path, []byte(content)); err != nil {
-        return err
-      }
-    }
+  }
+  if conflictSection != "" {
+    lines = append(lines, "", conflictSection)
+  }
+  content := strings.Join(lines, "\n") + "\n"
+  if strings.TrimSpace(previous) != strings.TrimSpace(content) {
+    return writeAtomicFile(path, []byte(content))
   }
   return nil
 }
@@ -152,7 +161,7 @@ func writeReport(root string, ds []*dataSet) error {
     }
    }
   types := map[string]string{"DUPLICATE": "完全重复", "COVERED": "自定义规则被覆盖", "UPSTREAM_DUPLICATE": "远程来源重复", "UPSTREAM_COVERED": "远程来源覆盖", "WHITELIST_FILTER": "白名单过滤", "WHITELIST_NOT_EFFECTIVE": "白名单未生效"}
-  lines := []string{"## 规则冲突报告", "更新：" + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05") + "（北京时间）", fmt.Sprintf("总计：%d 项", len(all))}
+  lines := []string{"## 规则冲突与白名单问题", "更新时间：" + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05") + "（北京时间）", fmt.Sprintf("总计：%d 项", len(all))}
   for _, d := range ds {
     name := d.Output.Name
     selected := []item{}
@@ -201,18 +210,22 @@ func writeReport(root string, ds []*dataSet) error {
       }
     }
   }
-  path := filepath.Join(root, "Rules", "reports", "rule_conflicts.md")
+  path := filepath.Join(root, "Rules", "reports", "report.md")
   content := strings.Join(lines, "\n") + "\n"
-  if old, e := os.ReadFile(path); e == nil {
-    re := regexp.MustCompile("更新：.*?（北京时间）")
-    if re.ReplaceAllString(string(old), "更新：<timestamp>（北京时间）") == re.ReplaceAllString(content, "更新：<timestamp>（北京时间）") {
-      content = string(old)
-    }
+  old, err := os.ReadFile(path)
+  if err != nil && !os.IsNotExist(err) {
+    return err
   }
-  old, e := os.ReadFile(path)
-  if e != nil || string(old) != content {
-    if e = writeAtomicFile(path, []byte(content)); e != nil {
-      return e
+  previous := string(old)
+  marker := "## 规则冲突与白名单问题"
+  sourceSection := previous
+  if index := strings.Index(previous, marker); index >= 0 {
+    sourceSection = strings.TrimRight(previous[:index], "\n")
+  }
+  content = strings.TrimRight(sourceSection, "\n") + "\n\n" + strings.TrimRight(content, "\n") + "\n"
+  if strings.TrimSpace(previous) != strings.TrimSpace(content) {
+    if err := writeAtomicFile(path, []byte(content)); err != nil {
+      return err
     }
   }
   summary := os.Getenv("GITHUB_STEP_SUMMARY")
