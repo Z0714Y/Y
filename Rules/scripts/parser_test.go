@@ -42,6 +42,17 @@ func TestValidateRulesAllowsCustomParserTypes(t *testing.T) {
   }
 }
 
+func TestValidateRulesAcceptsEmptyInput(t *testing.T) {
+  source := sourceData{Config: inputConfig{Parser: "custom_parser.go"}}
+  got, skipped, err := validateRules(source, nil)
+  if err != nil {
+    t.Fatal(err)
+  }
+  if len(got) != 0 || len(skipped) != 0 {
+    t.Fatalf("got rules %#v and skipped counts %#v, want empty results", got, skipped)
+  }
+}
+
 func TestValidateRulesRejectsInvalidRule(t *testing.T) {
   source := sourceData{Config: inputConfig{Parser: "custom_parser.go"}}
   rules := []string{"DOMAIN,example.com", "UNKNOWN,example.com"}
