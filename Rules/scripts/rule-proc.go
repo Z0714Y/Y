@@ -38,7 +38,7 @@ import (
   "unicode/utf8"
 )
 
-// ------ 基础定义 ------
+// ------ 公共定义 ------
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
 // 专用域名解析器允许输出的通用规则类型。
@@ -162,8 +162,6 @@ type dataSet struct {
 type ipInfo struct {
   Prefix netip.Prefix
 }
-
-// ------ 公共定义 ------
 
 var sharedAddressRange = netip.MustParsePrefix("100.64.0.0/10")
 
@@ -1254,8 +1252,7 @@ func sortRules(rules []string) {
 // ------ 规则去重模块 ------
 // deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
-  // ------ 规则去重 ------
-  // 查找能够覆盖指定域名规则的最宽后缀规则。
+    // 查找能够覆盖指定域名规则的最宽后缀规则。
   suffixCoverRule := func(rule string, suffixes map[string]string) string {
     kind, _, _ := splitRule(rule)
     domain := domainOf(rule)
@@ -1625,8 +1622,7 @@ func writeOutput(d *dataSet) error {
       SourceSummary string
     }
 
-  // ------ 输出统计与格式化 ------
-  // 统计规则文件的新增、删除、分组和类型数量。
+    // 统计规则文件的新增、删除、分组和类型数量。
   calculateOutputStatistics := func(d *dataSet) outputStatistics {
     stats := outputStatistics{
       NewRules:      map[string]bool{},
@@ -1773,8 +1769,7 @@ func writeOutput(d *dataSet) error {
 // main 调度配置加载、规则处理、报告生成和文件输出。
 func main() {
   // 从当前目录向上查找仓库根目录。
-  // ------ 运行环境与文件访问 ------
-  rootDir := func() (string, error) {
+    rootDir := func() (string, error) {
     d, err := os.Getwd()
     if err != nil {
       return "", err
@@ -1792,8 +1787,7 @@ func main() {
     return "", fmt.Errorf("cannot find repository root")
   }
 
-  // ------ 主流程 ------
-  // 选择来源全部成功的输出；不完整输出保留已有文件。
+    // 选择来源全部成功的输出；不完整输出保留已有文件。
   selectCompleteDataSets := func(dataSets []*dataSet) ([]*dataSet, bool) {
     successful := []*dataSet{}
     incomplete := false
