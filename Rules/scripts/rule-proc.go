@@ -1003,10 +1003,10 @@ func sortRules(rules []string) {
   lessRule := func(a, b string) bool {
     ka, va, oka := splitRule(a)
     kb, vb, okb := splitRule(b)
+    if oka != okb {
+      return !oka
+    }
     if !oka {
-      if okb {
-        return true
-      }
       if len(a) != len(b) {
         return len(a) < len(b)
       }
@@ -1020,9 +1020,6 @@ func sortRules(rules []string) {
         return strings.ToLower(a) < strings.ToLower(b)
       }
       return a < b
-    }
-    if !okb {
-      return true
     }
     oa, oka := typeOrder[ka]
     ob, okb := typeOrder[kb]
