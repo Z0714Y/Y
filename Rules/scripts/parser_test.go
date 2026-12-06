@@ -399,3 +399,43 @@ func TestFormatOutputSectionsDoesNotAddLegacyGroupCounts(t *testing.T) {
     t.Fatalf("formatted body %#v, want %#v", got, want)
   }
 }
+
+
+func TestDeduplicateCountsRulesRetainedPerSource(t *testing.T) {
+  data := &dataSet{
+    OrderedEntries: []entry{
+      {Rule: "DOMAIN,shared.example.com", Source: "v2fly"},
+      {Rule: "DOMAIN,unique.example.com", Source: "greatfire"},
+    },
+    Entries: []entry{
+      {Rule: "DOMAIN,shared.example.com", Source: "Apple", Section: 0, Index: 0},
+      {Rule: "DOMAIN,local.example.com", Source: "Others", Section: 1, Index: 0},
+    },
+    SourceTypes: map[string]string{
+      "v2fly": "v2fly",
+      "greatfire": "greatfire",
+    },
+    SourceSections: map[string][]int{
+      "custom_direct": {0},
+      "custom_proxy": {1},
+    },
+    SourceReports: []sourceReport{
+      {Type: "v2fly", Kind: "远程", Count: 1, Status: "成功"},
+      {Type: "greatfire", Kind: "远程", Count: 1, Status: "成功"},
+      {Type: "custom_direct", Kind: "本地", Count: 1, Status: "成功"},
+      {Type: "custom_proxy", Kind: "本地", Count: 1, Status: "成功"},
+    },
+  }
+  deduplicate(data)
+  want := map[string]int{
+    "v2fly": 1,
+    "greatfire": 1,
+    "custom_direct": 0,
+    "custom_proxy": 1,
+  }
+  for _, report := range data.SourceReports {
+    if report.Count != want[report.Type] {
+      t.Errorf("%s count = %d, want %d", report.Type, report.Count, want[report.Type])
+    }
+  }
+}
