@@ -551,7 +551,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       }
       source.Lines, err = linesFromFile(path)
       if err != nil {
-        source.Error = fmt.Sprintf("required input file not found: %s: %v", path, err)
+        source.Error = fmt.Sprintf("failed to read required input file: %s: %v", path, err)
       }
     } else {
       uri := strings.TrimSpace(in.Args.URI)
