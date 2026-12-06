@@ -29,9 +29,8 @@ import (
   "golang.org/x/net/idna"
 )
 
-// ------ GreatFire 解析模块 ------
-
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
+// ------ GreatFire 解析模块 ------
 func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
   const greatFirePageSize = 200
     const greatFireMaxRetryDelay = 30 * time.Second
@@ -314,8 +313,6 @@ func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
   }
   return domains, nil
 }
-
-
 
 // ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
 func ParseGreatFireRules(apiURL string) ([]string, error) {
