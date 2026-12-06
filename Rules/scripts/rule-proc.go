@@ -248,11 +248,10 @@ func buildHTTPHelpers() (
             return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
           }
         } else {
-          const defaultMaxSize int64 = 64 << 20
           const absoluteMaxSize int64 = 128 << 20
           maxSize := resp.ContentLength
           if maxSize <= 0 {
-            maxSize = defaultMaxSize
+            maxSize = absoluteMaxSize
           }
           if maxSize > absoluteMaxSize {
             resp.Body.Close()
