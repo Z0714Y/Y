@@ -1179,86 +1179,172 @@ func logRemoved(rule, source, reason, cover, coverSource string) {
 // ------ 规则去重 ------
 // deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
-  d.Upstream = reduceUpstream(d.Upstream, &d.Events)
-  upKeys := make(map[string]string, len(d.Upstream))
-  suffixes := make(map[string]string)
-  upNetRules := make(map[string]string)
-  for _, rule := range d.Upstream {
-    upKeys[canonical(rule)] = rule
-    if kind, _, _ := splitRule(rule); kind == "DOMAIN-SUFFIX" {
-      if domain := domainOf(rule); domain != "" {
-        suffixes[domain] = rule
+  // 模块一：按配置顺序处理远程来源
+  type sourceRules struct {
+    name  string
+    rules []string
+  }
+  groups := []sourceRules{}
+  groupIndex := map[string]int{}
+  for _, item := range d.OrderedEntries {
+    if item.Source == "自定义" || item.Source == "系统" {
+      continue
+    }
+    index, exists := groupIndex[item.Source]
+    if !exists {
+      index = len(groups)
+      groupIndex[item.Source] = index
+      groups = append(groups, sourceRules{name: item.Source})
+    }
+    groups[index].rules = append(groups[index].rules, item.Rule)
+  }
+
+  remoteEntries := []entry{}
+  for _, group := range groups {
+    groupEvents := []event{}
+    rules := reduceUpstream(group.rules, &groupEvents)
+    for _, item := range groupEvents {
+      item.Source = group.name
+      item.OtherSource = group.name
+      d.Events = append(d.Events, item)
+    }
+
+    suffixes := map[string]string{}
+    networkRules := map[string]string{}
+    keys := map[string]string{}
+    for _, item := range remoteEntries {
+      keys[canonical(item.Rule)] = item.Rule
+      if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+        if domain := domainOf(item.Rule); domain != "" {
+          suffixes[domain] = item.Rule
+        }
+      }
+      if network, ok := ipOf(item.Rule); ok {
+        networkRules[network.Prefix.String()] = item.Rule
       }
     }
-    if network, ok := ipOf(rule); ok {
-      upNetRules[network.Prefix.String()] = rule
+    for _, rule := range rules {
+      if cover, exists := keys[canonical(rule)]; exists {
+        d.Events = append(d.Events, event{"UPSTREAM_DUPLICATE", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "与较早远程来源重复，已移除"})
+        continue
+      }
+      if cover := suffixCoverRule(rule, suffixes); cover != "" {
+        d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "被较早远程来源的域名后缀规则覆盖，已移除"})
+        continue
+      }
+      if network, ok := ipOf(rule); ok {
+        cover := ""
+        for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
+          parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
+          if networkRules[parent.String()] != "" {
+            cover = networkRules[parent.String()]
+            break
+          }
+        }
+        if cover != "" {
+          d.Events = append(d.Events, event{"UPSTREAM_COVERED", rule, cover, group.name, remoteSourceForRule(remoteEntries, cover), "被较早远程来源的 IP 网段覆盖，已移除"})
+          continue
+        }
+      }
+      remoteEntries = append(remoteEntries, entry{Rule: rule, Source: group.name})
+    }
+  }
+
+  // 模块二：整理远程规则并保留系统规则
+  d.Upstream = make([]string, 0, len(remoteEntries)+1)
+  for _, item := range remoteEntries {
+    d.Upstream = append(d.Upstream, item.Rule)
+  }
+  for _, item := range d.OrderedEntries {
+    if item.Source == "系统" {
+      d.Upstream = append(d.Upstream, item.Rule)
+    }
+  }
+
+  // 模块三：远程规则优先过滤本地规则
+  upKeys := make(map[string]entry, len(remoteEntries))
+  suffixes := make(map[string]string)
+  upNetRules := make(map[string]string)
+  for _, item := range remoteEntries {
+    upKeys[canonical(item.Rule)] = item
+    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(item.Rule); domain != "" {
+        suffixes[domain] = item.Rule
+      }
+    }
+    if network, ok := ipOf(item.Rule); ok {
+      upNetRules[network.Prefix.String()] = item.Rule
     }
   }
   rm := map[int]bool{}
-  for i, e := range d.Entries {
-    if c, ok := upKeys[canonical(e.Rule)]; ok {
-      logRemoved(e.Rule, e.Source, "DUPLICATE", c, "Upstream")
-      d.Events = append(d.Events, event{"DUPLICATE", e.Rule, c, e.Source, "Upstream", "冲突规则已移除，保留覆盖规则或先出现规则"})
+  for i, item := range d.Entries {
+    if cover, exists := upKeys[canonical(item.Rule)]; exists {
+      logRemoved(item.Rule, item.Source, "DUPLICATE", cover.Rule, cover.Source)
+      d.Events = append(d.Events, event{"DUPLICATE", item.Rule, cover.Rule, item.Source, cover.Source, "与远程规则重复，已移除本地规则；请检查并清理本地输入"})
       rm[i] = true
       continue
     }
-    if cover := suffixCoverRule(e.Rule, suffixes); cover != "" {
-      logRemoved(e.Rule, e.Source, "COVERED", cover, "Upstream")
-      d.Events = append(d.Events, event{"COVERED", e.Rule, cover, e.Source, "Upstream", "冲突规则已移除，保留覆盖规则或先出现规则"})
+    if cover := suffixCoverRule(item.Rule, suffixes); cover != "" {
+      source := remoteSourceForRule(remoteEntries, cover)
+      logRemoved(item.Rule, item.Source, "COVERED", cover, source)
+      d.Events = append(d.Events, event{"COVERED", item.Rule, cover, item.Source, source, "被远程域名后缀规则覆盖，已移除本地规则；请检查并清理本地输入"})
       rm[i] = true
       continue
     }
-    if network, ok := ipOf(e.Rule); ok {
+    if network, ok := ipOf(item.Rule); ok {
       for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
         parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
         if cover := upNetRules[parent.String()]; cover != "" {
-          logRemoved(e.Rule, e.Source, "COVERED", cover, "Upstream")
-          d.Events = append(d.Events, event{"COVERED", e.Rule, cover, e.Source, "Upstream", "冲突规则已移除，保留覆盖规则或先出现规则"})
+          source := remoteSourceForRule(remoteEntries, cover)
+          logRemoved(item.Rule, item.Source, "COVERED", cover, source)
+          d.Events = append(d.Events, event{"COVERED", item.Rule, cover, item.Source, source, "被远程 IP 网段覆盖，已移除本地规则；请检查并清理本地输入"})
           rm[i] = true
           break
         }
       }
     }
   }
+
+  // 模块四：处理本地规则之间的域名和 IP 覆盖
   suffixEntries := make(map[string]entry)
   netEntries := make(map[string]entry)
-  for i, e := range d.Entries {
+  for i, item := range d.Entries {
     if rm[i] {
       continue
     }
-    if kind, _, _ := splitRule(e.Rule); kind == "DOMAIN-SUFFIX" {
-      if domain := domainOf(e.Rule); domain != "" {
+    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(item.Rule); domain != "" {
         if _, exists := suffixEntries[domain]; !exists {
-          suffixEntries[domain] = e
+          suffixEntries[domain] = item
         }
       }
     }
-    if network, ok := ipOf(e.Rule); ok {
+    if network, ok := ipOf(item.Rule); ok {
       key := network.Prefix.String()
       if _, exists := netEntries[key]; !exists {
-        netEntries[key] = e
+        netEntries[key] = item
       }
     }
   }
-  for i, e := range d.Entries {
+  for i, item := range d.Entries {
     if rm[i] {
       continue
     }
-    k, _, _ := splitRule(e.Rule)
-    dom := domainOf(e.Rule)
-    if dom != "" && (k == "DOMAIN" || k == "DOMAIN-SUFFIX") {
-      parents := ancestors(dom)
+    kind, _, _ := splitRule(item.Rule)
+    domain := domainOf(item.Rule)
+    if domain != "" && (kind == "DOMAIN" || kind == "DOMAIN-SUFFIX") {
+      parents := ancestors(domain)
       for j := len(parents) - 1; j >= 0; j-- {
         parentDomain := parents[j]
-        if !domainCovered(k, dom, parentDomain) {
+        if !domainCovered(kind, domain, parentDomain) {
           continue
         }
         parent, exists := suffixEntries[parentDomain]
-        if !exists || parent.Section == e.Section && parent.Index == e.Index {
+        if !exists || parent.Section == item.Section && parent.Index == item.Index {
           continue
         }
-        logRemoved(e.Rule, e.Source, "COVERED", parent.Rule, "custom "+parent.Source)
-        d.Events = append(d.Events, event{"COVERED", e.Rule, parent.Rule, e.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+        logRemoved(item.Rule, item.Source, "COVERED", parent.Rule, "custom "+parent.Source)
+        d.Events = append(d.Events, event{"COVERED", item.Rule, parent.Rule, item.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
         rm[i] = true
         break
       }
@@ -1266,35 +1352,47 @@ func deduplicate(d *dataSet) {
         continue
       }
     }
-    if network, ok := ipOf(e.Rule); ok {
+    if network, ok := ipOf(item.Rule); ok {
       for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
         parentPrefix := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
         parent, exists := netEntries[parentPrefix.String()]
-        if !exists || parent.Section == e.Section && parent.Index == e.Index {
+        if !exists || parent.Section == item.Section && parent.Index == item.Index {
           continue
         }
-        logRemoved(e.Rule, e.Source, "COVERED", parent.Rule, "custom "+parent.Source)
-        d.Events = append(d.Events, event{"COVERED", e.Rule, parent.Rule, e.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+        logRemoved(item.Rule, item.Source, "COVERED", parent.Rule, "custom "+parent.Source)
+        d.Events = append(d.Events, event{"COVERED", item.Rule, parent.Rule, item.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
         rm[i] = true
         break
       }
     }
   }
+
+  // 模块五：处理本地规则之间的完全重复
   seen := map[string]entry{}
-  for i, e := range d.Entries {
+  for i, item := range d.Entries {
     if rm[i] {
       continue
     }
-    k := canonical(e.Rule)
-    if p, ok := seen[k]; ok {
-      logRemoved(e.Rule, e.Source, "DUPLICATE", p.Rule, "custom "+p.Source)
-      d.Events = append(d.Events, event{"DUPLICATE", e.Rule, p.Rule, e.Source, "custom " + p.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+    key := canonical(item.Rule)
+    if previous, exists := seen[key]; exists {
+      logRemoved(item.Rule, item.Source, "DUPLICATE", previous.Rule, "custom "+previous.Source)
+      d.Events = append(d.Events, event{"DUPLICATE", item.Rule, previous.Rule, item.Source, "custom " + previous.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
       rm[i] = true
     } else {
-      seen[k] = e
+      seen[key] = item
     }
   }
   d.Removed = rm
+}
+
+// remoteSourceForRule 返回远程规则所属的数据源名称。
+func remoteSourceForRule(entries []entry, rule string) string {
+  for _, item := range entries {
+    if item.Rule == rule {
+      return item.Source
+    }
+  }
+  return "远程"
 }
 // ------ 输出整理 ------
 // prepareBody 整理规则内容并生成待输出数据。
