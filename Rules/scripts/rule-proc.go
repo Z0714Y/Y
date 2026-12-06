@@ -242,6 +242,8 @@ type dataSet struct {
   WhiteConflicts []pair
   Active         []string
   SourceReports  []sourceReport
+  SourceSections map[string][]int
+  SourceTypes    map[string]string
   UpstreamLabel  string
 }
 // 保存标准化后的 IP 网段。
@@ -1383,6 +1385,33 @@ func deduplicate(d *dataSet) {
     }
   }
   d.Removed = rm
+
+  // 模块六：统计各来源最终保留的规则数量
+  sourceCounts := map[string]int{}
+  for _, item := range remoteEntries {
+    if sourceType := d.SourceTypes[item.Source]; sourceType != "" {
+      sourceCounts[sourceType]++
+    }
+  }
+  sectionSources := map[int]string{}
+  for sourceType, sections := range d.SourceSections {
+    for _, sectionIndex := range sections {
+      sectionSources[sectionIndex] = sourceType
+    }
+  }
+  for index, item := range d.Entries {
+    if rm[index] {
+      continue
+    }
+    if sourceType := sectionSources[item.Section]; sourceType != "" {
+      sourceCounts[sourceType]++
+    }
+  }
+  for index := range d.SourceReports {
+    if d.SourceReports[index].Status == "成功" {
+      d.SourceReports[index].Count = sourceCounts[d.SourceReports[index].Type]
+    }
+  }
 }
 
 // remoteSourceForRule 返回远程规则所属的数据源名称。
@@ -1430,7 +1459,13 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   if err != nil {
     return nil, err
   }
-  data := &dataSet{Output: output, Path: path, Removed: map[int]bool{}}
+  data := &dataSet{
+    Output: output,
+    Path: path,
+    Removed: map[int]bool{},
+    SourceSections: map[string][]int{},
+    SourceTypes: map[string]string{},
+  }
   if old, err := linesFromFile(path); err == nil { data.Old = old } else if !os.IsNotExist(err) { return nil, err }
 
   upstream := map[string]bool{}
@@ -1446,6 +1481,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   })
   for _, sourceType := range sourceNames {
     source := loaded[sourceType]
+    data.SourceTypes[source.Config.Name] = sourceType
     if source.Error != "" {
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
@@ -1507,7 +1543,11 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         }
         nextSection++
       }
+      sectionStart := len(data.Sections)
       data.Sections = append(data.Sections, sections...)
+      for sectionIndex := range sections {
+        data.SourceSections[sourceType] = append(data.SourceSections[sourceType], sectionStart+sectionIndex)
+      }
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
         Kind: "本地",
