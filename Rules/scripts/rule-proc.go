@@ -748,8 +748,11 @@ func lessRule(a, b string) bool {
     return oa < ob
   }
   if domainSortTypes[ka] {
-    a = stripOptions(va)
-    b = stripOptions(vb)
+    a, b = va, vb
+    if ka != "USER-AGENT" {
+      a = stripOptions(a)
+      b = stripOptions(b)
+    }
     pa := digitPrefix.FindString(a)
     pb := digitPrefix.FindString(b)
     ga, gb := 2, 2
