@@ -266,7 +266,7 @@ func TestParseRuleListAutoNormalization(t *testing.T) {
     "IP6-CIDR,2001:db8::1/64,no-resolve",
     "DOMAIN-KEYWORD,Google",
     "DOMAIN,NoResolve.Example,no-resolve",
-    `USER-AGENT,"Example,Agent"`,
+    `USER-AGENT,"ExampleAgent"`,
   }, "\n")
   expected := []string{
     "DOMAIN-SUFFIX,example.com",
@@ -286,14 +286,30 @@ func TestParseRuleListAutoNormalization(t *testing.T) {
   }
 }
 
-func TestParseRuleListAutoIgnoresTrailingUserAgentFields(t *testing.T) {
-  got, err := ParseRuleListAuto("USER-AGENT,foo,,bar,")
-  if err != nil {
-    t.Fatal(err)
+func TestParseRuleListAutoRejectsTrailingUserAgentFields(t *testing.T) {
+  for _, input := range []string{
+    `USER-AGENT,"A,B",policy`,
+    "USER-AGENT,A,B",
+    `USER-AGENT,"A",policy`,
+  } {
+    if _, err := ParseRuleListAuto(input); err == nil {
+      t.Errorf("expected trailing USER-AGENT fields to fail: %q", input)
+    }
   }
-  expected := []string{"USER-AGENT,foo"}
-  if !reflect.DeepEqual(got, expected) {
-    t.Fatalf("got %#v, want %#v", got, expected)
+}
+
+func TestParseRuleListAutoAcceptsQuotedUserAgent(t *testing.T) {
+  for _, input := range []string{
+    "USER-AGENT,A",
+    `USER-AGENT,"A"`,
+  } {
+    got, err := ParseRuleListAuto(input)
+    if err != nil {
+      t.Fatalf("ParseRuleListAuto(%q): %v", input, err)
+    }
+    if !reflect.DeepEqual(got, []string{"USER-AGENT,A"}) {
+      t.Errorf("ParseRuleListAuto(%q) = %#v, want USER-AGENT,A", input, got)
+    }
   }
 }
 
