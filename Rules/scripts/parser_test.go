@@ -136,7 +136,7 @@ func TestFilterRulesAcceptsEmptyWhitelists(t *testing.T) {
 
 func TestFormatOutputSectionsSeparatesGEOIPCN(t *testing.T) {
   body := []string{"IP-CIDR6,2a0b:b583::/48", "GEOIP,CN"}
-  got := formatOutputSections(body, nil, outputStatistics{})
+  got := formatOutputBody(body)
   want := []string{"IP-CIDR6,2a0b:b583::/48", "", "GEOIP,CN"}
   if !reflect.DeepEqual(got, want) {
     t.Fatalf("got %#v, want %#v", got, want)
