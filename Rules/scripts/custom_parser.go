@@ -19,7 +19,6 @@ import (
   "regexp"
   "strconv"
   "strings"
-  "unicode"
   "unicode/utf8"
 
   "golang.org/x/net/idna"
@@ -43,16 +42,6 @@ var (
   reGeoIP    = regexp.MustCompile("^[A-Z]{2}$")
 )
 
-// 保存统一规则解析时使用的兼容选项。
-type ruleOptions struct {
-  allowWildcardNegation bool
-  allowGeoIPLAN         bool
-  allowGeoIPUnknown     bool
-  allowASNUnknown       bool
-  allowASPrefix         bool
-  allowASNNames         bool
-}
-
 // 统一规则类型集合。
 var commonRuleTypes = typeSet(
   "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
@@ -63,15 +52,6 @@ var commonRuleTypes = typeSet(
 var quantumultXRuleTypes = typeSet(
   "HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD", "IP6-CIDR",
 )
-
-// 统一规则校验选项。
-var commonOptions = ruleOptions{
-  allowWildcardNegation: true,
-  allowGeoIPLAN:         true,
-  allowGeoIPUnknown:     true,
-  allowASNUnknown:       true,
-  allowASPrefix:         true,
-}
 
 // 可作为域名规则处理的规则类型集合。
 var domainRuleTypes = typeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD")
@@ -189,7 +169,7 @@ func normalizeIP(value string, version int) (string, bool) {
   return prefix.String(), true
 }
 // 校验并标准化域名通配表达式。
-func normalizeDomainWildcard(value string, allowNegation bool) (string, bool) {
+func normalizeDomainWildcard(value string) (string, bool) {
   source := pythonTrimSpace(value)
   if source == "" {
     return "", false
@@ -226,9 +206,7 @@ func normalizeDomainWildcard(value string, allowNegation bool) (string, bool) {
     return "", false
   }
   allowed := "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_*?[]"
-  if allowNegation {
-    allowed += "!^"
-  }
+  allowed += "!^"
   for _, r := range pattern {
     if !strings.ContainsRune(allowed, r) {
       return "", false
@@ -254,9 +232,6 @@ func normalizeDomainWildcard(value string, allowNegation bool) (string, bool) {
       return "", false
     }
     if strings.HasPrefix(expression, "!") || strings.HasPrefix(expression, "^") {
-      if !allowNegation {
-        return "", false
-      }
       expression = expression[1:]
     }
     if expression == "" || strings.ContainsAny(expression, "!^") {
@@ -305,19 +280,16 @@ func isASCIIAlpha(r rune) bool        { return r >= 'A' && r <= 'Z' || r >= 'a' 
 func isASCIIUpper(r rune) bool        { return r >= 'A' && r <= 'Z' }
 
 // 校验并标准化 ASN 编号或允许的 ASN 表达形式。
-func normalizeASN(value string, allowPrefix, allowUnknown, allowName bool) (string, bool) {
+func normalizeASN(value string) (string, bool) {
   original := pythonTrimSpace(value)
   asn := ruleUpper.String(original)
   if asn == "UNKNOWN" {
-    return "UNKNOWN", allowUnknown
+    return "UNKNOWN", true
   }
   if asn == "AS" {
     return "", false
   }
   if reASPrefix.MatchString(asn) {
-    if !allowPrefix {
-      return "", false
-    }
     asn = strings.TrimSpace(asn[2:])
   }
   if reASN.MatchString(asn) {
@@ -334,31 +306,11 @@ func normalizeASN(value string, allowPrefix, allowUnknown, allowName bool) (stri
     }
     return strconv.FormatUint(number, 10), true
   }
-  if allowName && original != "" && isAlphaNumericRune([]rune(original)[0]) && containsLetter(original) {
-    for _, r := range original {
-      if !(unicode.IsLetter(r) || unicode.IsNumber(r) || strings.ContainsRune(" .,&()'/_-+", r)) {
-        return "", false
-      }
-    }
-    return original, true
-  }
   return "", false
 }
 
-// 判断 Unicode 字符是否为字母或数字。
-func isAlphaNumericRune(r rune) bool { return unicode.IsLetter(r) || unicode.IsNumber(r) }
-// 检查字符串中是否包含字母字符。
-func containsLetter(value string) bool {
-  for _, r := range value {
-    if unicode.IsLetter(r) {
-      return true
-    }
-  }
-  return false
-}
-
 // 按规则类型校验字段，并生成统一格式的规则。
-func normalizeRule(ruleType, value string, line int, options ruleOptions) (string, error) {
+func normalizeRule(ruleType, value string, line int) (string, error) {
   if value == "" {
     return "", fmt.Errorf("missing rule value at line %d", line)
   }
@@ -370,7 +322,7 @@ func normalizeRule(ruleType, value string, line int, options ruleOptions) (strin
     }
     return ruleType + "," + domain, nil
   case "DOMAIN-WILDCARD":
-    pattern, ok := normalizeDomainWildcard(value, options.allowWildcardNegation)
+    pattern, ok := normalizeDomainWildcard(value)
     if !ok {
       return "", fmt.Errorf("invalid domain wildcard at line %d: %s", line, value)
     }
@@ -401,19 +353,15 @@ func normalizeRule(ruleType, value string, line int, options ruleOptions) (strin
     }
     return ruleType + "," + network, nil
   case "IP-ASN":
-    asn, ok := normalizeASN(value, options.allowASPrefix, options.allowASNUnknown, options.allowASNNames)
+    asn, ok := normalizeASN(value)
     if !ok {
       return "", fmt.Errorf("invalid ASN at line %d: %s", line, value)
     }
     return ruleType + "," + asn, nil
   case "GEOIP":
     region := ruleUpper.String(pythonTrimSpace(value))
-    if region != "LAN" || !options.allowGeoIPLAN {
-      if region != "UNKNOWN" || !options.allowGeoIPUnknown {
-        if !reGeoIP.MatchString(region) {
-          return "", fmt.Errorf("invalid GeoIP country or region code at line %d: %s", line, value)
-        }
-      }
+    if region != "LAN" && region != "UNKNOWN" && !reGeoIP.MatchString(region) {
+      return "", fmt.Errorf("invalid GeoIP country or region code at line %d: %s", line, value)
     }
     return ruleType + "," + region, nil
   default:
@@ -527,7 +475,7 @@ func normalizeRuleFields(parts []string, lineNumber int) (string, error) {
     }
   }
 
-  return normalizeRule(mapped, parts[1], lineNumber, commonOptions)
+  return normalizeRule(mapped, parts[1], lineNumber)
 }
 
 // 解析带规则类型的一行规则。
@@ -565,27 +513,19 @@ func parseStandaloneRule(line string, lineNumber int) (string, error) {
     if prefix.Addr().Is4() {
       ruleType = "IP-CIDR"
     }
-    return normalizeRule(ruleType, line, lineNumber, commonOptions)
+    return normalizeRule(ruleType, line, lineNumber)
   }
   if address, err := netip.ParseAddr(line); err == nil {
     ruleType := "IP-CIDR6"
     if address.Is4() {
       ruleType = "IP-CIDR"
     }
-    return normalizeRule(ruleType, line, lineNumber, commonOptions)
+    return normalizeRule(ruleType, line, lineNumber)
   }
   if _, ok := NormalizeDomain(line); ok {
     return parseBareDomainRule(line, lineNumber)
   }
   return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
-}
-
-// ParseRuleList 保留旧解析入口，旧格式参数不再参与规则分派。
-func ParseRuleList(content string, legacyFormats ...string) ([]string, error) {
-  if len(legacyFormats) > 1 {
-    return nil, fmt.Errorf("ParseRuleList accepts at most one legacy format argument")
-  }
-  return ParseRuleListAuto(content)
 }
 
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
@@ -628,11 +568,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     return nil, fmt.Errorf("source contains no rules")
   }
   return rules, nil
-}
-
-// ParseDomainList 保留旧解析入口，并按统一规则格式输出。
-func ParseDomainList(content string) ([]string, error) {
-  return ParseRuleListAuto(content)
 }
 
 // 拆分文本行并统一处理换行边界。
