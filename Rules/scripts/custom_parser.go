@@ -74,7 +74,6 @@ func NormalizeDomain(value string) (string, bool) {
   if _, err := netip.ParseAddr(domain); err == nil {
     return "", false
   }
-
   encoded, err := domainIDNA.ToASCII(domain)
   if err != nil {
     return "", false
@@ -227,7 +226,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
         return "", false
       }
     }
-  
     for index := 0; index < len(pattern); {
       char := pattern[index]
       if char == ']' || char == '!' || char == '^' {
@@ -457,7 +455,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     case "IP6-CIDR":
       mapped = "IP-CIDR6"
     }
-  
     if !knownTypes[mapped] {
       return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
     }
@@ -467,13 +464,11 @@ func ParseRuleListAuto(content string) ([]string, error) {
     if parts[1] == "" {
       return "", fmt.Errorf("missing rule value at line %d", lineNumber)
     }
-  
     for _, field := range parts[2:] {
       if pythonTrimSpace(field) == "" {
         return "", fmt.Errorf("empty policy or parameter at line %d", lineNumber)
       }
     }
-  
     return normalizeRule(mapped, parts[1], lineNumber)
   }
   // 解析带规则类型的一行规则。
@@ -523,7 +518,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
   }
-
   if !utf8.ValidString(content) {
     return nil, fmt.Errorf("source is not valid UTF-8")
   }
@@ -531,7 +525,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
   seen := make(map[string]bool)
   rules := make([]string, 0)
   hasRules := false
-
   for lineNumber, raw := range splitLines(content) {
     line := pythonTrimSpace(raw)
     if line == "" || strings.HasPrefix(line, "#") ||
@@ -539,7 +532,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
       continue
     }
     hasRules = true
-
     var rule string
     var err error
     if strings.Contains(line, ",") {
@@ -550,7 +542,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
     if err != nil {
       return nil, err
     }
-
     kind, value, _ := strings.Cut(rule, ",")
     key := rule
     if domainRuleTypes[kind] {
@@ -571,8 +562,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
 
 // ------ 自定义来源适配模块 ------
 func parseCustomSource(source sourceData, root string, fetchSource func(string) (string, error)) (parsedSource, error) {
-  
-
   content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
