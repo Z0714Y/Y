@@ -21,10 +21,20 @@ func writeSourceData(root, name string, rawFiles map[string][]byte, parsedName s
   if err != nil {
     return err
   }
-  parent := filepath.Join(root, "Rules", "data")
-  if err := os.MkdirAll(parent, 0755); err != nil {
-    return err
+  rulesDir := filepath.Join(root, "Rules")
+  for _, dir := range []string{rulesDir, filepath.Join(rulesDir, "data")} {
+    if err := os.Mkdir(dir, 0755); err != nil && !os.IsExist(err) {
+      return err
+    }
+    info, err := os.Lstat(dir)
+    if err != nil {
+      return err
+    }
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("snapshot parent is not a regular directory: %s", dir)
+    }
   }
+  parent := filepath.Join(rulesDir, "data")
   target := filepath.Join(parent, name)
   if info, err := os.Lstat(target); err == nil {
     if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
