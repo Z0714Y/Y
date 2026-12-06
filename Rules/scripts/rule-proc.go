@@ -617,7 +617,7 @@ func domainOf(r string) string {
   if !ok || (k != "DOMAIN" && k != "DOMAIN-SUFFIX") {
     return ""
   }
-  v = strings.ToLower(stripOptions(v))
+  v = strings.ToLower(v)
   v = strings.TrimSuffix(v, ".")
   if v == "" || strings.ContainsAny(v, "*_") {
     return ""
@@ -628,14 +628,7 @@ func domainOf(r string) string {
   }
   return strings.ToLower(d)
 }
-// 移除规则值后的附加选项。
-func stripOptions(v string) string {
-  if i := strings.IndexByte(v, ','); i >= 0 {
-    return strings.TrimSpace(v[:i])
-  }
-  return strings.TrimSpace(v)
-}
-// 解析 IP-CIDR/IP-CIDR6 规则，并标准化网段和选项。
+// 解析 IP-CIDR/IP-CIDR6 规则，并标准化网段。
 func ipOf(rule string) (ipInfo, bool) {
   kind, value, ok := splitRule(rule)
   if !ok || kind != "IP-CIDR" && kind != "IP-CIDR6" {
@@ -772,10 +765,6 @@ func lessRule(a, b string) bool {
   }
   if domainSortTypes[ka] {
     a, b = va, vb
-    if ka != "USER-AGENT" {
-      a = stripOptions(a)
-      b = stripOptions(b)
-    }
     pa := digitPrefix.FindString(a)
     pb := digitPrefix.FindString(b)
     ga, gb := 2, 2
