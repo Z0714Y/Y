@@ -566,9 +566,26 @@ func parseCustomSource(source sourceData, root string, fetchSource func(string) 
   if err != nil {
     return parsedSource{}, err
   }
-  rules, err := ParseRuleListAuto(content)
-  if err != nil {
-    return parsedSource{}, fmt.Errorf("automatic rule format detection failed: %w", err)
+  rules := []string{}
+  warnings := []string{}
+  for lineNumber, line := range strings.Split(content, "\n") {
+    line = strings.TrimSpace(line)
+    if line == "" || strings.HasPrefix(line, "#") ||
+      strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") {
+      continue
+    }
+    parsed, err := ParseRuleListAuto(line)
+    if err != nil || len(parsed) != 1 {
+      if err == nil {
+        err = fmt.Errorf("expected exactly one normalized rule, got %d", len(parsed))
+      }
+      warnings = append(warnings, fmt.Sprintf("第 %d 行 %q：%v", lineNumber+1, line, err))
+      continue
+    }
+    rules = append(rules, parsed[0])
   }
-  return parsedSource{Rules: rules}, nil
+  if len(rules) == 0 {
+    return parsedSource{Warnings: warnings}, fmt.Errorf("automatic rule format detection found no valid rules")
+  }
+  return parsedSource{Rules: rules, Warnings: warnings}, nil
 }
