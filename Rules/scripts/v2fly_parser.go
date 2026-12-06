@@ -392,7 +392,7 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
     }
   }
   if skippedRegexp > 0 {
-    fmt.Printf("[V2Fly] %s skipped %d regexp entries because they cannot be safely mapped to the supported rule types.\n", listName, skippedRegexp)
+    writeGitHubWarning("V2Fly 规则跳过", fmt.Sprintf("%s 跳过 %d 条无法安全转换的正则表达式规则。", listName, skippedRegexp))
   }
   if len(rules) == 0 {
     return nil, fmt.Errorf("V2Fly list %s contains no usable rules", listName)
@@ -437,7 +437,7 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
     return nil, fmt.Errorf("V2Fly data directory is empty: %s", dataPath)
   }
   for _, parseError := range parseErrors {
-    fmt.Printf("V2Fly unrelated list skipped: %s\n", strings.Join(strings.Fields(parseError), " "))
+    writeGitHubWarning("V2Fly 分类跳过", "非目标分类解析失败，已跳过："+strings.Join(strings.Fields(parseError), " "))
   }
   // 归属声明会将规则追加到目标列表，同时保留原列表中的条目。
   for _, list := range lists {
@@ -844,7 +844,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
       categorySummary = "全量分类同步未完成"
     }
     categoryWarnings = append(categoryWarnings, "分类处理异常："+strings.Join(strings.Fields(err.Error()), " "))
-    fmt.Printf("::warning title=V2Fly 分类处理失败::%s\n", err)
+    writeGitHubWarning("V2Fly 分类处理失败", err.Error())
   }
   return rules, categorySummary, categoryWarnings, nil
 }
