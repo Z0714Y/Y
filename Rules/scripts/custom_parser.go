@@ -27,6 +27,7 @@ import (
   "golang.org/x/text/language"
 )
 
+// ------ 公共定义 ------
 // 规则标准化使用的大小写转换器、IDNA 配置和字段校验表达式。
 var (
   ruleCaseFold = cases.Fold()
@@ -44,7 +45,6 @@ var (
 )
 
 // 统一规则类型集合。
-// ------ 公共定义 ------
 var commonRuleTypes = typeSet(
   "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
   "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP",
@@ -65,6 +65,16 @@ func typeSet(values ...string) map[string]bool {
     result[value] = true
   }
   return result
+}
+
+// 判断字符是否属于 Python 兼容的空白字符。
+func isPythonSpace(r rune) bool {
+  return unicode.IsSpace(r) || r >= '\u001c' && r <= '\u001f'
+}
+
+// 按 Python 的空白字符规则去除字符串两端空白。
+func pythonTrimSpace(value string) string {
+  return strings.TrimFunc(value, isPythonSpace)
 }
 
 // 校验域名并转换为标准 ASCII/IDNA 表示。
@@ -100,16 +110,6 @@ func NormalizeDomain(value string) (string, bool) {
   return strings.ToLower(encoded), true
 }
 
-// 判断字符是否属于 Python 兼容的空白字符。
-func isPythonSpace(r rune) bool {
-  return unicode.IsSpace(r) || r >= '\u001c' && r <= '\u001f'
-}
-
-// 按 Python 的空白字符规则去除字符串两端空白。
-func pythonTrimSpace(value string) string {
-  return strings.TrimFunc(value, isPythonSpace)
-}
-
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
 // ------ 规则列表解析模块 ------
 func ParseRuleListAuto(content string) ([]string, error) {
@@ -140,7 +140,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
       }
       return lines
     }
-
 
   // 判断字符是否为 ASCII 数字。
   isASCIIDigit := func(r rune) bool        { return r >= '0' && r <= '9' }
