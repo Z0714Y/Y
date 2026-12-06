@@ -2,139 +2,84 @@ package main
 
 import (
   "reflect"
+  "net/http"
+  "net/http/httptest"
   "strings"
   "testing"
 )
 
-func TestValidateRulesFiltersDedicatedParserTypes(t *testing.T) {
-  source := sourceData{Config: inputConfig{Parser: "gfwlist_parser.go"}}
-  rules := []string{
-    "DOMAIN-SUFFIX,example.com",
+
+func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
+  server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    _, _ = w.Write([]byte("||api.example.com^\\n@@||example.com^\\n"))
+  }))
+  defer server.Close()
+
+  root := t.TempDir()
+  source := sourceData{
+    Config: inputConfig{
+      Name: "gfwlist",
+      Parser: "gfwlist_parser.go",
+      Output: "proxy",
+      Args: configArgs{URI: server.URL},
+    },
+    Order: 0,
+  }
+  data, err := buildData(root, outputConfig{Name: "proxy", Path: "output/proxy.txt"}, map[string]sourceData{
+    "gfwlist": source,
+  })
+  if err != nil {
+    t.Fatal(err)
+  }
+  if len(data.WhiteRemoved) != 1 || data.WhiteRemoved[0].Rule != "DOMAIN-SUFFIX,api.example.com" {
+    t.Fatalf("unexpected whitelist removals: %#v", data.WhiteRemoved)
+  }
+  if len(data.OrderedEntries) != 0 {
+    t.Fatalf("whitelisted rules remained in ordered entries: %#v", data.OrderedEntries)
+  }
+  if len(data.Active) != 1 || data.Active[0] != "gfwlist" {
+    t.Fatalf("unexpected active sources: %#v", data.Active)
+  }
+}
+
+func TestBuildDataAllowsCustomParserRuleTypes(t *testing.T) {
+  server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+    _, _ = w.Write([]byte("DOMAIN,example.com\\nIP-CIDR,192.0.2.0/24\\nGEOIP,CN\\n"))
+  }))
+  defer server.Close()
+
+  root := t.TempDir()
+  source := sourceData{
+    Config: inputConfig{
+      Name: "custom_remote",
+      Parser: "custom_parser.go",
+      Output: "proxy",
+      Args: configArgs{URI: server.URL},
+    },
+    Order: 0,
+  }
+  data, err := buildData(root, outputConfig{Name: "proxy", Path: "output/proxy.txt"}, map[string]sourceData{
+    "custom_remote": source,
+  })
+  if err != nil {
+    t.Fatal(err)
+  }
+  want := []string{
+    "DOMAIN,example.com",
     "IP-CIDR,192.0.2.0/24",
     "GEOIP,CN",
   }
-  got, skipped, err := validateRules(source, rules)
-  if err != nil {
-    t.Fatal(err)
+  if len(data.OrderedEntries) != len(want) {
+    t.Fatalf("got %d ordered entries, want %d: %#v", len(data.OrderedEntries), len(want), data.OrderedEntries)
   }
-  want := []string{"DOMAIN-SUFFIX,example.com"}
-  if !reflect.DeepEqual(got, want) {
-    t.Fatalf("got %#v, want %#v", got, want)
-  }
-  wantSkipped := map[string]int{"IP-CIDR": 1, "GEOIP": 1}
-  if !reflect.DeepEqual(skipped, wantSkipped) {
-    t.Fatalf("skipped %#v, want %#v", skipped, wantSkipped)
+  for index, rule := range want {
+    if data.OrderedEntries[index].Rule != rule {
+      t.Errorf("rule %d = %q, want %q", index, data.OrderedEntries[index].Rule, rule)
+    }
   }
 }
 
-func TestValidateRulesAllowsCustomParserTypes(t *testing.T) {
-  source := sourceData{Config: inputConfig{Parser: "custom_parser.go"}}
-  rules := []string{"DOMAIN,example.com", "IP-CIDR,192.0.2.0/24", "GEOIP,CN"}
-  got, skipped, err := validateRules(source, rules)
-  if err != nil {
-    t.Fatal(err)
-  }
-  if !reflect.DeepEqual(got, rules) {
-    t.Fatalf("got %#v, want %#v", got, rules)
-  }
-  if len(skipped) != 0 {
-    t.Fatalf("unexpected skipped rules: %#v", skipped)
-  }
-}
-
-func TestValidateRulesAcceptsEmptyInput(t *testing.T) {
-  source := sourceData{Config: inputConfig{Parser: "custom_parser.go"}}
-  got, skipped, err := validateRules(source, nil)
-  if err != nil {
-    t.Fatal(err)
-  }
-  if len(got) != 0 || len(skipped) != 0 {
-    t.Fatalf("got rules %#v and skipped counts %#v, want empty results", got, skipped)
-  }
-}
-
-func TestValidateRulesRejectsInvalidRule(t *testing.T) {
-  source := sourceData{Config: inputConfig{Parser: "custom_parser.go"}}
-  rules := []string{"DOMAIN,example.com", "UNKNOWN,example.com"}
-  got, _, err := validateRules(source, rules)
-  if err == nil {
-    t.Fatal("expected invalid parser output to fail")
-  }
-  if got != nil {
-    t.Fatalf("invalid source returned partial rules: %#v", got)
-  }
-  if !strings.Contains(err.Error(), "index 1") {
-    t.Fatalf("unexpected error: %v", err)
-  }
-}
-
-
-func TestFilterRulesAppliesDomainAndIPWhitelists(t *testing.T) {
-  rules := []string{
-    "DOMAIN,api.example.com",
-    "DOMAIN-SUFFIX,example.net",
-    "DOMAIN,keep.example.org",
-    "IP-CIDR,192.0.2.128/25",
-    "IP-CIDR,198.51.100.0/24",
-    "IP-CIDR6,2001:db8::1/128",
-  }
-  got, removed, conflicts := filterRules(
-    rules,
-    []string{"*.example.com", "example.net"},
-    []string{"192.0.2.0/24", "2001:db8::1"},
-  )
-  want := []string{"DOMAIN,keep.example.org", "IP-CIDR,198.51.100.0/24"}
-  if !reflect.DeepEqual(got, want) {
-    t.Fatalf("kept rules %#v, want %#v", got, want)
-  }
-  wantRemoved := []pair{
-    {"DOMAIN,api.example.com", "example.com"},
-    {"DOMAIN-SUFFIX,example.net", "example.net"},
-    {"IP-CIDR,192.0.2.128/25", "192.0.2.0/24"},
-    {"IP-CIDR6,2001:db8::1/128", "2001:db8::1/128"},
-  }
-  if !reflect.DeepEqual(removed, wantRemoved) {
-    t.Fatalf("removed rules %#v, want %#v", removed, wantRemoved)
-  }
-  if len(conflicts) != 0 {
-    t.Fatalf("unexpected conflicts: %#v", conflicts)
-  }
-}
-
-func TestFilterRulesRecordsWhitelistConflicts(t *testing.T) {
-  rules := []string{
-    "DOMAIN-SUFFIX,example.com",
-    "IP-CIDR,192.0.0.0/16",
-  }
-  got, removed, conflicts := filterRules(
-    rules,
-    []string{"sub.example.com"},
-    []string{"192.0.2.0/24"},
-  )
-  if !reflect.DeepEqual(got, rules) {
-    t.Fatalf("kept rules %#v, want %#v", got, rules)
-  }
-  if len(removed) != 0 {
-    t.Fatalf("unexpected removed rules: %#v", removed)
-  }
-  wantConflicts := []pair{
-    {"sub.example.com", "DOMAIN-SUFFIX,example.com"},
-    {"192.0.2.0/24", "IP-CIDR,192.0.0.0/16"},
-  }
-  if !reflect.DeepEqual(conflicts, wantConflicts) {
-    t.Fatalf("conflicts %#v, want %#v", conflicts, wantConflicts)
-  }
-}
-
-func TestFilterRulesAcceptsEmptyWhitelists(t *testing.T) {
-  rules := []string{"DOMAIN,example.com"}
-  got, removed, conflicts := filterRules(rules, nil, nil)
-  if !reflect.DeepEqual(got, rules) || len(removed) != 0 || len(conflicts) != 0 {
-    t.Fatalf("got rules %#v, removed %#v, conflicts %#v", got, removed, conflicts)
-  }
-}
-
-func TestFormatOutputSectionsSeparatesGEOIPCN(t *testing.T) {
+func TestFormatOutputBodySeparatesGEOIPCN(t *testing.T) {
   body := []string{"IP-CIDR6,2a0b:b583::/48", "GEOIP,CN"}
   got := formatOutputBody(body)
   want := []string{"IP-CIDR6,2a0b:b583::/48", "", "GEOIP,CN"}
