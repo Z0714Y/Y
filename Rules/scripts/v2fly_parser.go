@@ -656,8 +656,7 @@ func validV2FlyURI(raw string) bool {
 
 
 // ------ V2Fly 来源同步模块 ------
-// ------ 独立原始数据输出模块 ------
-// 本模块独立同步 Rules/data/v2fly/source、parsed 和 manifest，不参与主规则处理。
+// RunV2Fly 获取并解析 CN 规则；分类数据快照由内部独立输出模块维护。
 func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   categorySummary := ""
   categoryWarnings := []string{}
