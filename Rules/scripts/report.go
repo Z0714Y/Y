@@ -24,174 +24,47 @@ type sourceReport struct {
 }
 
 
-// 保存规则文件生成所需的各项统计结果。
-type outputStatistics struct {
-  NewRules      map[string]bool
-  Added         int
-  Removed       int
-  TypeCounts    map[string]int
-  SourceSummary string
-}
 
 
-// ------ 输出统计与格式化 ------
-// 统计规则文件的新增、删除、分组和类型数量。
-func calculateOutputStatistics(d *dataSet) outputStatistics {
-  stats := outputStatistics{
-    NewRules:      map[string]bool{},
-    TypeCounts:    map[string]int{},
-  }
-  // 按配置顺序汇总各来源最终保留的规则数量
-  sourceLabels := []string{}
-  customCount := 0
-  customAdded := false
-  for _, report := range d.SourceReports {
-    if report.Status != "成功" {
-      continue
-    }
-    if report.Kind == "本地" {
-      customCount += report.Count
-      if !customAdded {
-        sourceLabels = append(sourceLabels, "")
-        customAdded = true
-      }
-      continue
-    }
-    sourceLabels = append(sourceLabels, fmt.Sprintf("%s(%d条)", report.Type, report.Count))
-  }
-  if customAdded {
-    for index, label := range sourceLabels {
-      if label == "" {
-        sourceLabels[index] = fmt.Sprintf("自定义(%d条)", customCount)
-        break
-      }
-    }
-  }
-  stats.SourceSummary = strings.Join(sourceLabels, " + ")
-  for i, entry := range d.Entries {
-    if !d.Removed[i] {
-      stats.NewRules[entry.Rule] = true
-    }
-  }
-  for _, rule := range d.Upstream {
-    stats.NewRules[rule] = true
-  }
-  oldRules := map[string]bool{}
-  for _, rule := range d.Old {
-    rule = strings.TrimSpace(rule)
-    if rule != "" && !strings.HasPrefix(rule, "#") && validRule(rule) {
-      oldRules[rule] = true
-    }
-  }
-  for rule := range stats.NewRules {
-    if !oldRules[rule] {
-      stats.Added++
-    }
-    kind, _, _ := splitRule(rule)
-    stats.TypeCounts[kind]++
-  }
-  for rule := range oldRules {
-    if !stats.NewRules[rule] {
-      stats.Removed++
-    }
-  }
-  return stats
-}
 
-// 为系统规则 GEOIP,CN 添加必要的前置空行。
-func formatOutputBody(body []string) []string {
-  formatted := make([]string, 0, len(body))
-  for _, line := range body {
-    if line == "GEOIP,CN" && len(formatted) > 0 && formatted[len(formatted)-1] != "" {
-      formatted = append(formatted, "")
-    }
-    formatted = append(formatted, line)
-  }
-  return formatted
-}
 
-// 生成规则文件头部的分类、增删和总量统计。
-func buildOutputHeader(name string, stats outputStatistics) []string {
-  typeCounts := stats.TypeCounts
-  header := []string{"# NAME: " + name, "# AUTHOR: Z0714Y", "# REPO: https://github.com/Z0714Y/Y", "# UPDATED: " + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")}
-  if stats.SourceSummary != "" {
-    header = append(header, "# "+stats.SourceSummary)
-  }
-  order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"}
-  extra := []string{}
-  for kind := range typeCounts {
-    found := false
-    for _, item := range order {
-      if item == kind {
-        found = true
-      }
-    }
-    if !found {
-      extra = append(extra, kind)
-    }
-  }
-  sort.Strings(extra)
-  order = append(order, extra...)
-  for _, kind := range order {
-    if typeCounts[kind] > 0 {
-      header = append(header, fmt.Sprintf("# %s: %d", kind, typeCounts[kind]))
-    }
-  }
-  if stats.Added > 0 {
-    header = append(header, fmt.Sprintf("# ADDED: %d", stats.Added))
-  }
-  if stats.Removed > 0 {
-    header = append(header, fmt.Sprintf("# REMOVED: %d", stats.Removed))
-  }
-  header = append(header, fmt.Sprintf("# TOTAL: %d", len(stats.NewRules)), "")
-  return header
-}
 
-// 汇总不支持规则类型的数量并生成稳定排序的提示文本。
-func formatSkippedRuleCounts(skipped map[string]int) (int, string) {
-  kinds := make([]string, 0, len(skipped))
-  total := 0
-  for kind, count := range skipped {
-    kinds = append(kinds, kind)
-    total += count
-  }
-  sort.Strings(kinds)
-  details := make([]string, 0, len(kinds))
-  for _, kind := range kinds {
-    details = append(details, fmt.Sprintf("%s: %d", kind, skipped[kind]))
-  }
-  return total, strings.Join(details, ", ")
-}
 
-// 根据上次成功记录提示规则数量的大幅变化，但不阻止更新。
-func sourceCountWarning(previous string, current int) string {
-  match := regexp.MustCompile(`(?m)^(?:最终保留规则|解析规则|读取规则)：\s*([0-9]+)\s*条`).FindStringSubmatch(previous)
-  if len(match) < 2 {
-    return ""
-  }
-  oldCount, err := strconv.Atoi(match[1])
-  if err != nil || oldCount < 100 {
-    return ""
-  }
-  difference := current - oldCount
-  absolute := difference
-  if absolute < 0 {
-    absolute = -absolute
-  }
-  if absolute < 100 || absolute*2 < oldCount {
-    return ""
-  }
-  percentage := (absolute*100 + oldCount/2) / oldCount
-  direction := "增加"
-  if difference < 0 {
-    direction = "减少"
-  }
-  return fmt.Sprintf("较上次成功记录%s %d 条（%d%%，%d → %d）；仅提示，不阻止更新。", direction, absolute, percentage, oldCount, current)
-}
+
+
+
+
+
 
 // 写入所有远程和本地来源的规则数量及执行状态报告。
 // ------ 来源执行报告 ------
 func writeSourceReports(root string, ds []*dataSet) error {
+  // 根据上次成功记录提示规则数量的大幅变化，但不阻止更新。
+  sourceCountWarning := func(previous string, current int) string {
+    match := regexp.MustCompile(`(?m)^(?:最终保留规则|解析规则|读取规则)：\s*([0-9]+)\s*条`).FindStringSubmatch(previous)
+    if len(match) < 2 {
+      return ""
+    }
+    oldCount, err := strconv.Atoi(match[1])
+    if err != nil || oldCount < 100 {
+      return ""
+    }
+    difference := current - oldCount
+    absolute := difference
+    if absolute < 0 {
+      absolute = -absolute
+    }
+    if absolute < 100 || absolute*2 < oldCount {
+      return ""
+    }
+    percentage := (absolute*100 + oldCount/2) / oldCount
+    direction := "增加"
+    if difference < 0 {
+      direction = "减少"
+    }
+    return fmt.Sprintf("较上次成功记录%s %d 条（%d%%，%d → %d）；仅提示，不阻止更新。", direction, absolute, percentage, oldCount, current)
+  }
+
   reports := map[string]sourceReport{}
   for _, data := range ds {
     for _, report := range data.SourceReports {
@@ -244,27 +117,29 @@ func writeSourceReports(root string, ds []*dataSet) error {
   return nil
 }
 
-// 将内容安全地包装为 Markdown 行内代码。
-func markdownCode(value string) string {
-  value = strings.Join(strings.Fields(value), " ")
-  maxRun, currentRun := 0, 0
-  for _, char := range value {
-    if char == '`' {
-      currentRun++
-      if currentRun > maxRun {
-        maxRun = currentRun
-      }
-    } else {
-      currentRun = 0
-    }
-  }
-  delimiter := strings.Repeat("`", maxRun+1)
-  return delimiter + value + delimiter
-}
+
 
 // 汇总各输出文件的冲突和白名单处理结果，生成 Markdown 报告。
 // ------ 规则冲突报告 ------
 func writeReport(root string, ds []*dataSet) error {
+  // 将内容安全地包装为 Markdown 行内代码。
+  markdownCode := func(value string) string {
+    value = strings.Join(strings.Fields(value), " ")
+    maxRun, currentRun := 0, 0
+    for _, char := range value {
+      if char == '`' {
+        currentRun++
+        if currentRun > maxRun {
+          maxRun = currentRun
+        }
+      } else {
+        currentRun = 0
+      }
+    }
+    delimiter := strings.Repeat("`", maxRun+1)
+    return delimiter + value + delimiter
+  }
+
   type item struct {
     name string
     e    event
