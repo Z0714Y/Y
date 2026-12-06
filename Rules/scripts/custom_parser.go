@@ -58,10 +58,10 @@ func isPythonSpace(r rune) bool {
 func pythonTrimSpace(value string) string {
   return strings.TrimFunc(value, isPythonSpace)
 }
-// 校验域名并转换为标准 ASCII/IDNA 表示。
 
 
 // ------ 域名标准化模块 ------
+// 校验域名并转换为标准 ASCII/IDNA 表示。
 func NormalizeDomain(value string) (string, bool) {
   domain := pythonTrimSpace(value)
   if domain == "" || strings.ContainsAny(domain, "/\\:*_,") {
@@ -91,10 +91,10 @@ func NormalizeDomain(value string) (string, bool) {
   }
   return strings.ToLower(encoded), true
 }
-// ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
 
 
 // ------ 规则列表解析模块 ------
+// ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
 func ParseRuleListAuto(content string) ([]string, error) {
   // 拆分文本行并统一处理换行边界。
   splitLines := func(content string) []string {
@@ -557,10 +557,10 @@ func ParseRuleListAuto(content string) ([]string, error) {
   }
   return rules, nil
 }
-// 使用通用解析器自动识别规则格式。
 
 
 // ------ 自定义来源适配模块 ------
+// 使用通用解析器自动识别规则格式。
 func parseCustomSource(source sourceData, root string, fetchSource func(string) (string, error)) (parsedSource, error) {
   content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
