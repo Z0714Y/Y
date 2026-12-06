@@ -807,9 +807,13 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     source := loaded[sourceType]
     data.SourceTypes[source.Config.Name] = sourceType
     if source.Error != "" {
+      kind := "远程"
+      if source.Config.Args.Path != "" {
+        kind = "本地"
+      }
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
-        Kind: map[bool]string{true: "本地", false: "远程"}[source.Config.Args.Path != ""],
+        Kind: kind,
         Status: "失败",
         Error: source.Error,
       })
