@@ -78,19 +78,19 @@ type v2flyManifest struct {
 // 读取单个列表文件，解析规则行和 include 声明。
 // ------ V2Fly 列表解析模块 ------
 func parseV2FlyList(path string) (*v2flyList, error) {
-  // 压缩已排序字符串切片中的连续重复项。
-    compactStrings := func(values []string) []string {
-      if len(values) == 0 {
-        return values
-      }
-      result := values[:1]
-      for _, value := range values[1:] {
-        if value != result[len(result)-1] {
-          result = append(result, value)
-        }
-      }
-      return result
+// 压缩已排序字符串切片中的连续重复项。
+  compactStrings := func(values []string) []string {
+    if len(values) == 0 {
+      return values
     }
+    result := values[:1]
+    for _, value := range values[1:] {
+      if value != result[len(result)-1] {
+        result = append(result, value)
+      }
+    }
+    return result
+  }
 
   // 解析 V2Fly 规则类型、规则值、属性和归属列表。
   parseV2FlyRule := func(line string) (v2flyRule, error) {
