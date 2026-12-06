@@ -39,9 +39,7 @@ import (
 )
 
 // ------ 公共定义 ------
-
 // 一、公共规则常量与匹配器
-
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
 
@@ -58,9 +56,7 @@ func ruleTypeSet(values ...string) map[string]bool {
 }
 
 // 二、公共数据结构
-
 // 配置结构
-
 // 保存数据源的远程地址或本地文件路径。
 type configArgs struct {
   URI  string
@@ -90,7 +86,6 @@ type configFile struct {
 }
 
 // 来源数据结构
-
 // 保存输入源配置、远程原始文本和本地文件行数据。
 type sourceData struct {
   Config inputConfig
@@ -107,7 +102,6 @@ type parsedSource struct {
 }
 
 // 规则处理数据结构
-
 // 保存规则文件中的一个分组，包括标题、注释和规则。
 type section struct {
   Header    string
@@ -153,7 +147,6 @@ type dataSet struct {
 }
 
 // IP 处理数据结构
-
 // 保存标准化后的 IP 网段。
 type ipInfo struct {
   Prefix netip.Prefix
@@ -163,7 +156,6 @@ type ipInfo struct {
 var sharedAddressRange = netip.MustParsePrefix("100.64.0.0/10")
 
 // 三、公共辅助函数
-
 // 路径安全
 // 解析仓库内路径，并阻止路径越界及符号链接逃逸。
 func safePath(root, p string) (string, error) {
