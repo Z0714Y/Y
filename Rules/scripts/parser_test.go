@@ -1,9 +1,9 @@
 package main
 
 import (
-  "reflect"
   "net/http"
   "net/http/httptest"
+  "reflect"
   "strings"
   "testing"
 )
@@ -11,7 +11,7 @@ import (
 
 func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
   server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-    _, _ = w.Write([]byte("||api.example.com^\\n@@||example.com^\\n"))
+    _, _ = w.Write([]byte("||api.example.com^\n@@||example.com^\n"))
   }))
   defer server.Close()
 
@@ -44,7 +44,7 @@ func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
 
 func TestBuildDataAllowsCustomParserRuleTypes(t *testing.T) {
   server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-    _, _ = w.Write([]byte("DOMAIN,example.com\\nIP-CIDR,192.0.2.0/24\\nGEOIP,CN\\n"))
+    _, _ = w.Write([]byte("DOMAIN,example.com\nIP-CIDR,192.0.2.0/24\nGEOIP,CN\n"))
   }))
   defer server.Close()
 
