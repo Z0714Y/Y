@@ -1400,9 +1400,6 @@ func prepareBody(d *dataSet) error {
   // 模块一：保留自定义来源中的普通注释
   body := []string{}
   for _, section := range d.Sections {
-    if section.HasHeader {
-      continue
-    }
     body = append(body, section.Comments...)
   }
 
