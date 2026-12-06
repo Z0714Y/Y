@@ -21,6 +21,7 @@ import (
 )
 
 // 从 GFWList 条目中提取主机名。
+// ------ GFWList 解析模块 ------
 func gfwExtractDomainFromURL(value string) string {
   value = strings.TrimSpace(value)
   if index := strings.IndexByte(value, '$'); index >= 0 {
