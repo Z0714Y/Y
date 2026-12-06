@@ -30,6 +30,7 @@ import (
 )
 
 // GreatFire API 每次请求的分页条目数。
+// ------ GreatFire 解析模块 ------
 const greatFirePageSize = 200
 const greatFireMaxRetryDelay = 30 * time.Second
 const greatFireMaxResponseSize = 8 << 20
