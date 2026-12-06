@@ -226,6 +226,30 @@ func TestWriteSourceReportsMatchesCompleteSourceTitle(t *testing.T) {
   }
 }
 
+func TestWriteReportEscapesUntrustedSourceLabels(t *testing.T) {
+  root := t.TempDir()
+  data := &dataSet{
+    Output: outputConfig{Name: "proxy"},
+    Events: []event{{
+      Type: "DUPLICATE",
+      Rule: "DOMAIN,example.com",
+      Other: "DOMAIN,example.com",
+      Source: "<img src=x>",
+      OtherSource: "<script>",
+    }},
+  }
+  if err := writeReport(root, []*dataSet{data}); err != nil {
+    t.Fatal(err)
+  }
+  content, err := os.ReadFile(filepath.Join(root, "Rules", "reports", "report.md"))
+  if err != nil {
+    t.Fatal(err)
+  }
+  if !strings.Contains(string(content), "`<img src=x> ↔ <script>`") {
+    t.Fatalf("untrusted source labels were not rendered as code: %s", content)
+  }
+}
+
 func TestWriteReportStartsWithHeading(t *testing.T) {
   root := t.TempDir()
   if err := writeReport(root, []*dataSet{{Output: outputConfig{Name: "proxy"}}}); err != nil {

@@ -250,7 +250,7 @@ func writeReport(root string, ds []*dataSet) error {
           if e.OtherSource != "" && e.OtherSource != e.Source {
             source += " ↔ " + e.OtherSource
           }
-          detail += "（" + source + "）"
+          detail += "（" + markdownCode(source) + "）"
         }
         if action != "" {
           detail += "；" + action
