@@ -650,7 +650,9 @@ func validV2FlyURI(raw string) bool {
 
 
 // ------ V2Fly 来源同步模块 ------
-func RunV2Fly(uri, root string) ([]string, error) {
+func RunV2Fly(uri, root string) ([]string, string, []string, error) {
+  categorySummary := ""
+  categoryWarnings := []string{}
   // 在指定目录执行 Git 命令，并返回包含命令输出的错误信息。
   runV2FlyGit := func(ctx context.Context, dir string, args ...string) error {
     command := exec.CommandContext(ctx, "git", args...)
@@ -792,14 +794,18 @@ func RunV2Fly(uri, root string) ([]string, error) {
     previous := readV2FlyManifest(manifestPath)
     parsedDir := filepath.Join(baseDir, "parsed")
     manifest, report := parseV2FlyCategories(targetSource, parsedDir, previous)
+    if len(report) > 2 {
+      categorySummary = report[2]
+      if len(report) > 3 {
+        categorySummary += "；" + report[len(report)-1]
+      }
+      for _, line := range report[3:] {
+        if strings.HasPrefix(line, "- 失败：") || strings.HasPrefix(line, "- 清理失败：") || strings.HasPrefix(line, "错误：") {
+          categoryWarnings = append(categoryWarnings, line)
+        }
+      }
+    }
     if err := writeV2FlyManifest(manifestPath, manifest); err != nil {
-      return err
-    }
-    reportPath := filepath.Join(root, "Rules", "reports", "v2fly_categories.md")
-    if err := os.MkdirAll(filepath.Dir(reportPath), 0755); err != nil {
-      return err
-    }
-    if err := writeV2FlyFile(reportPath, []byte(strings.Join(report, "\n")+"\n")); err != nil {
       return err
     }
     if len(report) > 2 && strings.HasPrefix(report[2], "状态：失败") {
@@ -810,13 +816,13 @@ func RunV2Fly(uri, root string) ([]string, error) {
   }
   uri = strings.TrimSpace(uri)
   if !validV2FlyURI(uri) {
-    return nil, fmt.Errorf("invalid V2Fly GitHub repository URI: %q", uri)
+    return nil, "", nil, fmt.Errorf("invalid V2Fly GitHub repository URI: %q", uri)
   }
   ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
   defer cancel()
   baseDir := filepath.Join(root, "Rules", "data", "v2fly")
   if err := os.MkdirAll(baseDir, 0755); err != nil {
-    return nil, err
+    return nil, "", nil, err
   }
   workDir, err := os.MkdirTemp(baseDir, ".v2fly-sync-")
   if err != nil {
@@ -839,25 +845,22 @@ func RunV2Fly(uri, root string) ([]string, error) {
     return nil, err
   }
   if err := processV2FlyCategories(sourceDir, root, workDir); err != nil {
-    reportPath := filepath.Join(root, "Rules", "reports", "v2fly_categories.md")
-    report := "## V2Fly 全量分类处理报告\n状态：失败\n错误：" + strings.Join(strings.Fields(err.Error()), " ") + "\n"
-    if mkdirErr := os.MkdirAll(filepath.Dir(reportPath), 0755); mkdirErr != nil {
-      fmt.Printf("::warning title=V2Fly 分类报告目录创建失败::%s\n", mkdirErr)
-    } else if writeErr := writeV2FlyFile(reportPath, []byte(report)); writeErr != nil {
-      fmt.Printf("::warning title=V2Fly 分类报告写入失败::%s\n", writeErr)
+    if categorySummary == "" {
+      categorySummary = "全量分类同步未完成"
     }
+    categoryWarnings = append(categoryWarnings, "分类处理异常："+strings.Join(strings.Fields(err.Error()), " "))
     fmt.Printf("::warning title=V2Fly 分类处理失败::%s\n", err)
   }
-  return rules, nil
+  return rules, categorySummary, categoryWarnings, nil
 }
 // 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
 
 
 // ------ V2Fly 来源适配模块 ------
 func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
-  rules, err := RunV2Fly(source.Config.Args.URI, root)
+  rules, summary, warnings, err := RunV2Fly(source.Config.Args.URI, root)
   if err != nil {
     return parsedSource{}, err
   }
-  return parsedSource{Rules: rules}, nil
+  return parsedSource{Rules: rules, Summary: summary, Warnings: warnings}, nil
 }
