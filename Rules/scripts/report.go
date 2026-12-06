@@ -51,7 +51,7 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
     UpstreamCount: len(d.Upstream),
   }
   for i, entry := range d.Entries {
-    if entry.Valid && !d.Removed[i] {
+    if !d.Removed[i] {
       stats.SectionCounts[entry.Section]++
       stats.NewRules[entry.Rule] = true
     }
@@ -280,15 +280,8 @@ func writeReport(root string, ds []*dataSet) error {
     for _, p := range d.WhiteConflicts {
       all = append(all, item{name, event{"WHITELIST_NOT_EFFECTIVE", p.Rule, p.Cover, "GFWList 白名单", "上游", "白名单条目位于保留的上游父规则之下，无法完全排除"}})
     }
-    for _, e := range d.Entries {
-      if !e.Valid {
-        section := d.Sections[e.Section]
-        label := "自定义来源 " + section.Source
-        all = append(all, item{name, event{"INVALID", e.Rule, "分组：" + sectionName(section), label, "", "格式无效；来源校验失败，不应进入最终输出"}})
-      }
-    }
-  }
-  types := map[string]string{"DUPLICATE": "完全重复", "COVERED": "自定义规则被覆盖", "UPSTREAM_DUPLICATE": "上游内部重复", "UPSTREAM_COVERED": "上游内部覆盖", "WHITELIST_FILTER": "白名单过滤", "WHITELIST_NOT_EFFECTIVE": "白名单未生效", "INVALID": "格式无效"}
+   }
+  types := map[string]string{"DUPLICATE": "完全重复", "COVERED": "自定义规则被覆盖", "UPSTREAM_DUPLICATE": "上游内部重复", "UPSTREAM_COVERED": "上游内部覆盖", "WHITELIST_FILTER": "白名单过滤", "WHITELIST_NOT_EFFECTIVE": "白名单未生效"}
   lines := []string{"## 规则冲突报告", "更新：" + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05") + "（北京时间）", fmt.Sprintf("总计：%d 项", len(all))}
   for _, d := range ds {
     name := d.Output.Name
