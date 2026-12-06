@@ -34,8 +34,8 @@ type outputStatistics struct {
 }
 
 
-// 统计规则文件的新增、删除、分组和类型数量。
 // ------ 输出统计与格式化 ------
+// 统计规则文件的新增、删除、分组和类型数量。
 func calculateOutputStatistics(d *dataSet) outputStatistics {
   stats := outputStatistics{
     NewRules:      map[string]bool{},
