@@ -265,10 +265,18 @@ func writeSourceReports(root string, ds []*dataSet) error {
 // 将内容安全地包装为 Markdown 行内代码。
 func markdownCode(value string) string {
   value = strings.Join(strings.Fields(value), " ")
-  delimiter := "`"
-  for strings.Contains(value, delimiter) {
-    delimiter += "`"
+  maxRun, currentRun := 0, 0
+  for _, char := range value {
+    if char == '`' {
+      currentRun++
+      if currentRun > maxRun {
+        maxRun = currentRun
+      }
+    } else {
+      currentRun = 0
+    }
   }
+  delimiter := strings.Repeat("`", maxRun+1)
   return delimiter + value + delimiter
 }
 
