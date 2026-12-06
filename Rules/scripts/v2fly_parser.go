@@ -221,6 +221,12 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
     return nil, fmt.Errorf("cyclic V2Fly inclusion detected at %s", name)
   }
   states[name] = 1
+  resolvedOK := false
+  defer func() {
+    if !resolvedOK {
+      states[name] = 0
+    }
+  }()
 
   entries := make(map[string]v2flyRule, len(list.entries))
   for _, entry := range list.entries {
@@ -243,6 +249,7 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
     list.resolved = append(list.resolved, entry)
   }
   states[name] = 2
+  resolvedOK = true
   return list.resolved, nil
 }
 
