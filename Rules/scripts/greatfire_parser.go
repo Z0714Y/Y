@@ -30,10 +30,8 @@ import (
 
   "golang.org/x/net/idna"
 )
-// ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
-
-
 // ------ GreatFire 解析模块 ------
+// ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
 func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string]struct{}, error) {
   return parseGreatFire(apiURL, validSourceURL, nil)
 }
@@ -318,10 +316,8 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
   }
   return domains, nil
 }
-// ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
-
-
 // ------ GreatFire 规则转换模块 ------
+// ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
 func greatFireRules(domains map[string]struct{}) []string {
   rules := make([]string, 0, len(domains))
   for domain := range domains {
@@ -339,10 +335,8 @@ func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]str
   return greatFireRules(domains), nil
 }
 
-// 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
-
-
 // ------ GreatFire 来源适配模块 ------
+// 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
 func parseGreatFireSource(source sourceData, root string, validSourceURL func(string) bool) (parsedSource, error) {
   rawPages := map[int][]byte{}
   var rawMu sync.Mutex
