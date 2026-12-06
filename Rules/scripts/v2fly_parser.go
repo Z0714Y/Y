@@ -468,7 +468,6 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
 // 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
 // ------ V2Fly 分类文件构建模块 ------
 func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (v2flyManifest, []string) {
-  
   // 计算文件内容的 SHA-256。
   v2flySHA256 := func(content []byte) string {
     sum := sha256.Sum256(content)
