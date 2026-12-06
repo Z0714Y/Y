@@ -128,8 +128,8 @@ func TestWriteSourceReportsIncludesV2FlyCategoryResults(t *testing.T) {
     "状态：部分成功",
     "全量分类处理：状态：完成；成功 1559 个，失败 2 个；官方分类：1561 个",
     "异常项：2 条",
-    "- `失败：category-a`",
-    "- `失败：category-b`",
+    "- `失败：category-a；invalid rule`",
+    "- `失败：category-b；include target not found`",
   } {
     if !strings.Contains(value, want) {
       t.Errorf("report does not contain %q: %s", want, value)
