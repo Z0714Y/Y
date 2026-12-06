@@ -780,9 +780,15 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
 
   // 模块二：注册并调度来源解析器
   parserRegistry := map[string]sourceParser{
-    "custom_parser.go": parseCustomSource,
-    "greatfire_parser.go": parseGreatFireSource,
-    "gfwlist_parser.go": parseGFWListSource,
+    "custom_parser.go": func(source sourceData, root string) (parsedSource, error) {
+      return parseCustomSource(source, root, http)
+    },
+    "greatfire_parser.go": func(source sourceData, root string) (parsedSource, error) {
+      return parseGreatFireSource(source, root, http)
+    },
+    "gfwlist_parser.go": func(source sourceData, root string) (parsedSource, error) {
+      return parseGFWListSource(source, root, http)
+    },
     "v2fly_parser.go": parseV2FlySource,
   }
   parseSource := func(source sourceData) (parsedSource, error) {
