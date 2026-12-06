@@ -34,11 +34,6 @@ import (
   "time"
   "unicode"
   "unicode/utf8"
-
-  "rules.local/parsers/custom"
-  "rules.local/parsers/gfwlist"
-  "rules.local/parsers/greatfire"
-  "rules.local/parsers/v2fly"
 )
 
 // 支持写入最终规则文件的规则类型集合。
@@ -147,7 +142,7 @@ func parseGFWListSource(source sourceData, root string) (parsedSource, error) {
   if err != nil {
     return parsedSource{}, err
   }
-  result := gfwlist.ParseGFWListRules(content)
+  result := ParseGFWListRules(content)
   return parsedSource{
     Rules: result.Rules,
     WhitelistDomains: result.WhitelistDomains,
@@ -156,7 +151,7 @@ func parseGFWListSource(source sourceData, root string) (parsedSource, error) {
 
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
 func parseGreatFireSource(source sourceData, root string) (parsedSource, error) {
-  rules, err := greatfire.ParseGreatFireRules(source.Config.Args.URI)
+  rules, err := ParseGreatFireRules(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
   }
@@ -165,7 +160,7 @@ func parseGreatFireSource(source sourceData, root string) (parsedSource, error) 
 
 // 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
 func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
-  rules, err := v2fly.RunV2Fly(source.Config.Args.URI, root)
+  rules, err := RunV2Fly(source.Config.Args.URI, root)
   if err != nil {
     return parsedSource{}, err
   }
@@ -178,7 +173,7 @@ func parseCustomSource(source sourceData, root string) (parsedSource, error) {
   if err != nil {
     return parsedSource{}, err
   }
-  rules, err := custom.ParseRuleListAuto(content)
+  rules, err := ParseRuleListAuto(content)
   if err != nil {
     return parsedSource{}, fmt.Errorf("automatic rule format detection failed: %w", err)
   }
@@ -498,7 +493,7 @@ func validRule(r string) bool {
   if !ok || !knownTypes[kind] {
     return false
   }
-  rules, err := custom.ParseRuleListAuto(r)
+  rules, err := ParseRuleListAuto(r)
   return err == nil && len(rules) == 1 && rules[0] == strings.TrimSpace(r)
 }
 // 提取并标准化 DOMAIN 或 DOMAIN-SUFFIX 规则中的域名。
@@ -512,7 +507,7 @@ func domainOf(r string) string {
   if v == "" || strings.ContainsAny(v, "*_") {
     return ""
   }
-  d, ok := custom.NormalizeDomain(v)
+  d, ok := NormalizeDomain(v)
   if !ok {
     return ""
   }
@@ -1289,7 +1284,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       invalidRules := []string{}
       for sectionIndex := range sections {
         for ruleIndex, rule := range sections[sectionIndex].Rules {
-          normalized, parseErr := custom.ParseRuleListAuto(rule)
+          normalized, parseErr := ParseRuleListAuto(rule)
           if parseErr != nil || len(normalized) != 1 {
             if parseErr == nil {
               parseErr = fmt.Errorf("expected exactly one normalized rule, got %d", len(normalized))
