@@ -28,7 +28,6 @@ import (
 )
 
 // 规则标准化使用的大小写转换器、IDNA 配置和字段校验表达式。
-// ------ 公共定义 ------
 var (
   ruleCaseFold = cases.Fold()
   ruleUpper    = cases.Upper(language.Und)
@@ -45,6 +44,7 @@ var (
 )
 
 // 统一规则类型集合。
+// ------ 公共定义 ------
 var commonRuleTypes = typeSet(
   "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
   "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP",
@@ -330,7 +330,6 @@ func ParseRuleListAuto(content string) ([]string, error) {
   }
 
   // 按规则类型校验字段，并生成统一格式的规则。
-  // ------ 规则语法解析 ------
   normalizeRule := func(ruleType, value string, line int) (string, error) {
     if value == "" {
       return "", fmt.Errorf("missing rule value at line %d", line)
