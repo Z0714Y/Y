@@ -52,6 +52,49 @@ func ruleTypeSet(values ...string) map[string]bool {
   }
   return result
 }
+
+// 校验规则是否为受支持且已标准化的格式。
+func validRule(rule string) bool {
+  rule = strings.TrimSpace(rule)
+  kind, _, ok := strings.Cut(rule, ",")
+  if !ok || !knownTypes[strings.TrimSpace(kind)] {
+    return false
+  }
+  normalized, err := ParseRuleListAuto(rule)
+  return err == nil && len(normalized) == 1 && normalized[0] == rule
+}
+
+// 读取文本文件，统一换行符并移除 UTF-8 BOM。
+func linesFromFile(path string) ([]string, error) {
+  file, err := os.Open(path)
+  if err != nil {
+    return nil, err
+  }
+  content, readErr := io.ReadAll(io.LimitReader(file, (64<<20)+1))
+  closeErr := file.Close()
+  if readErr != nil {
+    return nil, readErr
+  }
+  if closeErr != nil {
+    return nil, closeErr
+  }
+  if len(content) > 64<<20 {
+    return nil, fmt.Errorf("file exceeds %d-byte limit: %s", 64<<20, path)
+  }
+  if !utf8.Valid(content) {
+    return nil, fmt.Errorf("file is not valid UTF-8: %s", path)
+  }
+  value := strings.TrimPrefix(string(content), "\ufeff")
+  value = strings.ReplaceAll(strings.ReplaceAll(value, "\r\n", "\n"), "\r", "\n")
+  if value == "" {
+    return []string{}, nil
+  }
+  lines := strings.Split(value, "\n")
+  if strings.HasSuffix(value, "\n") {
+    lines = lines[:len(lines)-1]
+  }
+  return lines, nil
+}
 // 二、公共数据结构
 // 配置结构
 // 保存数据源的远程地址或本地文件路径。
@@ -341,26 +384,6 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       return nil, fmt.Errorf("file exceeds %d-byte limit: %s", limit, path)
     }
     return content, nil
-  }
-  // 读取文本文件，统一换行符并移除 UTF-8 BOM。
-  linesFromFile := func(path string) ([]string, error) {
-    b, err := readLimitedFile(path, 64<<20)
-    if err != nil {
-      return nil, err
-    }
-    if !utf8.Valid(b) {
-      return nil, fmt.Errorf("file is not valid UTF-8: %s", path)
-    }
-    s := strings.TrimPrefix(string(b), "\ufeff")
-    s = strings.ReplaceAll(strings.ReplaceAll(s, "\r\n", "\n"), "\r", "\n")
-    if s == "" {
-      return []string{}, nil
-    }
-    a := strings.Split(s, "\n")
-    if strings.HasSuffix(s, "\n") {
-      a = a[:len(a)-1]
-    }
-    return a, nil
   }
   // 加载并解析配置文件。
   var cfg configFile
@@ -889,7 +912,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     result, err := parseSource(source)
     if err == nil {
-      result.Rules, skipped, err := validateRules(source, result.Rules)
+      rules, skipped, validationErr := validateRules(source, result.Rules)
+      result.Rules = rules
+      err = validationErr
       if len(skipped) > 0 {
         total, details := formatSkippedRuleCounts(skipped)
         fmt.Printf("::warning title=跳过不支持的规则类型::%s 跳过 %d 条不支持的规则：%s\n", sourceType, total, details)
@@ -1536,16 +1561,6 @@ func prepareBody(d *dataSet) {
 // ------ 文件输出模块 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
-  splitRule, _, _, _ := buildRuleHelpers()
-  validRule := func(rule string) bool {
-    rule = strings.TrimSpace(rule)
-    kind, _, ok := splitRule(rule)
-    if !ok || !knownTypes[kind] {
-      return false
-    }
-    normalized, err := ParseRuleListAuto(rule)
-    return err == nil && len(normalized) == 1 && normalized[0] == rule
-  }
   type outputStatistics struct {
     NewRules map[string]bool
     Added int
