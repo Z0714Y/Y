@@ -285,17 +285,15 @@ func buildHTTPHelpers() (
 }
 
 // ------ 规则解析模块 ------
-// 汇总供各功能模块共同使用的规则解析能力。
-type ruleHelpers struct {
-  splitRule func(string) (string, string, bool)
-  domainOf  func(string) string
-  ipOf      func(string) (ipInfo, bool)
-  ancestors func(string) []string
-}
-// buildRuleHelpers 构建规则解析模块及其内部处理步骤。
-func buildRuleHelpers() ruleHelpers {
+// buildRuleHelpers 构建各功能模块共同使用的规则解析能力。
+func buildRuleHelpers() (
+  splitRule func(string) (string, string, bool),
+  domainOf func(string) string,
+  ipOf func(string) (ipInfo, bool),
+  ancestors func(string) []string,
+) {
   // 模块一：拆分规则类型和值。
-  splitRule := func(rule string) (string, string, bool) {
+  splitRule = func(rule string) (string, string, bool) {
     index := strings.IndexByte(rule, ',')
     if index < 0 {
       return "", "", false
@@ -303,7 +301,7 @@ func buildRuleHelpers() ruleHelpers {
     return strings.TrimSpace(rule[:index]), strings.TrimSpace(rule[index+1:]), true
   }
   // 模块二：提取并标准化域名规则。
-  domainOf := func(rule string) string {
+  domainOf = func(rule string) string {
     kind, value, ok := splitRule(rule)
     if !ok || kind != "DOMAIN" && kind != "DOMAIN-SUFFIX" {
       return ""
@@ -319,7 +317,7 @@ func buildRuleHelpers() ruleHelpers {
     return strings.ToLower(domain)
   }
   // 模块三：解析并标准化 IP 网段规则。
-  ipOf := func(rule string) (ipInfo, bool) {
+  ipOf = func(rule string) (ipInfo, bool) {
     kind, value, ok := splitRule(rule)
     if !ok || kind != "IP-CIDR" && kind != "IP-CIDR6" {
       return ipInfo{}, false
@@ -340,7 +338,7 @@ func buildRuleHelpers() ruleHelpers {
     return ipInfo{Prefix: prefix}, true
   }
   // 模块四：生成域名自身及其父级域名。
-  ancestors := func(domain string) []string {
+  ancestors = func(domain string) []string {
     parts := strings.Split(domain, ".")
     result := make([]string, 0, len(parts))
     for index := range parts {
@@ -348,12 +346,7 @@ func buildRuleHelpers() ruleHelpers {
     }
     return result
   }
-  return ruleHelpers{
-    splitRule: splitRule,
-    domainOf:  domainOf,
-    ipOf:      ipOf,
-    ancestors: ancestors,
-  }
+  return splitRule, domainOf, ipOf, ancestors
 }
 
 // ------ 配置加载模块 ------
@@ -535,7 +528,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
   validSourceURL, fetchSource := buildHTTPHelpers()
-  helpers := buildRuleHelpers()
+  splitRule, domainOf, ipOf, ancestors := buildRuleHelpers()
   dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
   commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
 
@@ -626,7 +619,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       if !validRule(rule) {
         return nil, skipped, fmt.Errorf("parser returned invalid rule at index %d: %q", index, rule)
       }
-      kind, _, _ := helpers.splitRule(rule)
+      kind, _, _ := splitRule(rule)
       if source.Config.Parser != "custom_parser.go" && !dedicatedRuleTypes[kind] {
         skipped[kind]++
         continue
@@ -665,7 +658,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         fmt.Printf("::warning title=白名单通配符::白名单条目 %s 含非标准通配符，已跳过。\n", raw)
         continue
       }
-      if domain := helpers.domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
+      if domain := domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
         domains[domain] = true
       } else {
         fmt.Printf("::warning title=白名单无效::白名单条目 %s 不是合法域名，已跳过。\n", raw)
@@ -702,7 +695,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       domain := helpers.domainOf(rule)
       if domain != "" && (kind == "DOMAIN" || kind == "DOMAIN-SUFFIX") {
         cover := ""
-        for _, ancestor := range helpers.ancestors(domain) {
+        for _, ancestor := range ancestors(domain) {
           if domains[ancestor] {
             cover = ancestor
             break
@@ -715,7 +708,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         kept = append(kept, rule)
         continue
       }
-      if network, ok := helpers.ipOf(rule); ok {
+      if network, ok := ipOf(rule); ok {
         cover := ""
         for _, whitelist := range networks {
           if network.Prefix.Addr().Is4() == whitelist.Addr().Is4() &&
