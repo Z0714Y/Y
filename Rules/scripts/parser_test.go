@@ -266,7 +266,7 @@ func TestParseRuleListAutoNormalization(t *testing.T) {
     "IP6-CIDR,2001:db8::1/64,no-resolve",
     "DOMAIN-KEYWORD,Google",
     "DOMAIN,NoResolve.Example,no-resolve",
-    "USER-AGENT,Example,Agent",
+    `USER-AGENT,"Example,Agent"`,
   }, "\n")
   expected := []string{
     "DOMAIN-SUFFIX,example.com",
@@ -286,7 +286,7 @@ func TestParseRuleListAutoNormalization(t *testing.T) {
   }
 }
 
-func TestParseRuleListAutoPreservesUserAgentCommas(t *testing.T) {
+func TestParseRuleListAutoIgnoresTrailingUserAgentFields(t *testing.T) {
   got, err := ParseRuleListAuto("USER-AGENT,foo,,bar,")
   if err != nil {
     t.Fatal(err)
