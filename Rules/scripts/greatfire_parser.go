@@ -204,6 +204,7 @@ func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
     return nil, fmt.Errorf("invalid GreatFire HTTPS API URL: %q", apiURL)
   }
   client := &http.Client{
+    Transport: safeHTTPTransport(),
     Timeout: 15 * time.Second,
     CheckRedirect: func(req *http.Request, via []*http.Request) error {
       if !validSourceURL(req.URL.String()) ||
