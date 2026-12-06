@@ -316,7 +316,7 @@ func normalizeRule(ruleType, value string, line int) (string, error) {
     return ruleType + "," + strings.ToLower(keyword), nil
   case "USER-AGENT":
     ua := pythonTrimSpace(value)
-    if ua == "" || strings.ContainsAny(ua, "\\\n\r") || containsControl(ua) {
+    if ua == "" || strings.ContainsRune(ua, '\\') || containsControl(ua) {
       return "", fmt.Errorf("invalid user-agent at line %d: %s", line, value)
     }
     if strings.ContainsAny(ua, ",\"") {
