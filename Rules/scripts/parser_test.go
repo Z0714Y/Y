@@ -131,6 +131,7 @@ func TestValidSourceURL(t *testing.T) {
     {"http://127.0.0.1:8080/test", true},
     {"https://127.0.0.1/rules.txt", false},
     {"https://192.168.1.1/rules.txt", false},
+    {"https://100.100.100.200/metadata", false},
     {"http://example.com/rules.txt", false},
     {"https://user@example.com/rules.txt", false},
     {"file:///etc/passwd", false},
