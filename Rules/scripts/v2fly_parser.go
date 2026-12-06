@@ -796,11 +796,11 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
     manifest, report := parseV2FlyCategories(targetSource, parsedDir, previous)
     if len(report) > 2 {
       categorySummary = report[2]
-      if len(report) > 3 {
+      if len(report) > 3 && strings.HasPrefix(report[len(report)-1], "官方分类：") {
         categorySummary += "；" + report[len(report)-1]
       }
       for _, line := range report[3:] {
-        if strings.HasPrefix(line, "- 失败：") || strings.HasPrefix(line, "- 清理失败：") || strings.HasPrefix(line, "错误：") {
+        if strings.HasPrefix(line, "- 失败：") || strings.HasPrefix(line, "- 清理失败：") {
           categoryWarnings = append(categoryWarnings, line)
         }
       }
