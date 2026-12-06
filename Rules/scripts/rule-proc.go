@@ -367,6 +367,8 @@ type httpHelpers struct {
 
 // buildHTTPHelpers 构建远程来源校验和内容获取能力。
 func buildHTTPHelpers() httpHelpers {
+  var validSourceURL func(string) bool
+  var fetchSource func(string) (string, error)
   // 解析并校验远程来源 URL。
   parseSourceURL := func(raw string) (*url.URL, bool) {
     parsed, err := url.Parse(strings.TrimSpace(raw))
