@@ -42,10 +42,8 @@ import (
 // 一、公共规则常量与匹配器
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
-
 // 提取 IP-ASN 规则中的 ASN 编号。
 var asnPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)$`)
-
 // 将规则类型列表转换为便于查询的集合。
 func ruleTypeSet(values ...string) map[string]bool {
   result := make(map[string]bool, len(values))
@@ -54,7 +52,6 @@ func ruleTypeSet(values ...string) map[string]bool {
   }
   return result
 }
-
 // 二、公共数据结构
 // 配置结构
 // 保存数据源的远程地址或本地文件路径。
@@ -149,7 +146,6 @@ func safePath(root, p string) (string, error) {
   if filepath.IsAbs(p) || strings.TrimSpace(p) == "" {
     return "", fmt.Errorf("invalid repository path: %s", p)
   }
-
   rootAbs, err := filepath.Abs(root)
   if err != nil {
     return "", err
@@ -164,7 +160,6 @@ func safePath(root, p string) (string, error) {
   if err != nil || rel == "." || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
     return "", fmt.Errorf("path escapes repository: %s", p)
   }
-
   current := rootReal
   for _, part := range strings.Split(rel, string(os.PathSeparator)) {
     if part == "." || part == "" {
@@ -185,18 +180,15 @@ func safePath(root, p string) (string, error) {
   return out, nil
 }
 
-
+// ------ HTTP 传输模块 ------
 // 网络访问安全
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
-// ------ HTTP 传输模块 ------
-
 // 汇总远程来源校验和安全请求能力。
 type httpHelpers struct {
   validSourceURL func(string) bool
   safeHTTPTransport func() *http.Transport
   fetchSource func(string) (string, error)
 }
-
 // buildHTTPHelpers 构建 HTTP 访问模块及其内部处理步骤。
 func buildHTTPHelpers() httpHelpers {
   // 模块一：校验远程来源 URL。
@@ -229,7 +221,6 @@ func buildHTTPHelpers() httpHelpers {
     }
     return ip != nil && ip.IsLoopback()
   }
-
   // 模块二：创建限制目标 IP 的安全 HTTP Transport。
   safeHTTPTransport := func() *http.Transport {
     safeDialContext := func(ctx context.Context, network, address string) (net.Conn, error) {
@@ -274,13 +265,11 @@ func buildHTTPHelpers() httpHelpers {
       }
       return nil, last
     }
-
     transport := http.DefaultTransport.(*http.Transport).Clone()
     transport.Proxy = nil
     transport.DialContext = safeDialContext
     return transport
   }
-
   // 模块三：请求远程来源并处理重定向、重试和响应内容。
   fetchSource := func(raw string) (string, error) {
     raw = strings.TrimSpace(raw)
@@ -288,7 +277,6 @@ func buildHTTPHelpers() httpHelpers {
     if err != nil || !validSourceURL(raw) {
       return "", fmt.Errorf("invalid source URL: %q", raw)
     }
-
     client := http.Client{
       Transport: safeHTTPTransport(),
       Timeout: 30 * time.Second,
@@ -344,7 +332,6 @@ func buildHTTPHelpers() httpHelpers {
     }
     return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
   }
-
   return httpHelpers{
     validSourceURL: validSourceURL,
     safeHTTPTransport: safeHTTPTransport,
@@ -353,7 +340,6 @@ func buildHTTPHelpers() httpHelpers {
 }
 
 // ------ 规则解析模块 ------
-
 // 汇总供各功能模块共同使用的规则解析能力。
 type ruleHelpers struct {
   splitRule func(string) (string, string, bool)
@@ -361,7 +347,6 @@ type ruleHelpers struct {
   ipOf      func(string) (ipInfo, bool)
   ancestors func(string) []string
 }
-
 // buildRuleHelpers 构建规则解析模块及其内部处理步骤。
 func buildRuleHelpers() ruleHelpers {
   // 模块一：拆分规则类型和值。
@@ -372,7 +357,6 @@ func buildRuleHelpers() ruleHelpers {
     }
     return strings.TrimSpace(rule[:index]), strings.TrimSpace(rule[index+1:]), true
   }
-
   // 模块二：提取并标准化域名规则。
   domainOf := func(rule string) string {
     kind, value, ok := splitRule(rule)
@@ -389,7 +373,6 @@ func buildRuleHelpers() ruleHelpers {
     }
     return strings.ToLower(domain)
   }
-
   // 模块三：解析并标准化 IP 网段规则。
   ipOf := func(rule string) (ipInfo, bool) {
     kind, value, ok := splitRule(rule)
@@ -411,7 +394,6 @@ func buildRuleHelpers() ruleHelpers {
     }
     return ipInfo{Prefix: prefix}, true
   }
-
   // 模块四：生成域名自身及其父级域名。
   ancestors := func(domain string) []string {
     parts := strings.Split(domain, ".")
@@ -421,7 +403,6 @@ func buildRuleHelpers() ruleHelpers {
     }
     return result
   }
-
   return ruleHelpers{
     splitRule: splitRule,
     domainOf:  domainOf,
