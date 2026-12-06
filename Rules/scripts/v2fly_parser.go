@@ -603,7 +603,9 @@ func replaceV2FlyDirectory(next, target string) error {
   }
   if err := os.Rename(next, target); err != nil {
     if hadTarget {
-      _ = os.Rename(backup, target)
+      if restoreErr := os.Rename(backup, target); restoreErr != nil {
+        return fmt.Errorf("replace V2Fly directory: %w; restore backup: %v", err, restoreErr)
+      }
     }
     return err
   }
