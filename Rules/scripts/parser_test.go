@@ -118,3 +118,24 @@ func TestValidV2FlyURI(t *testing.T) {
     }
   }
 }
+
+func TestValidSourceURL(t *testing.T) {
+  tests := []struct {
+    url string
+    ok  bool
+  }{
+    {"https://example.com/rules.txt", true},
+    {"http://localhost:8080/test", true},
+    {"http://127.0.0.1:8080/test", true},
+    {"https://127.0.0.1/rules.txt", false},
+    {"https://192.168.1.1/rules.txt", false},
+    {"http://example.com/rules.txt", false},
+    {"https://user@example.com/rules.txt", false},
+    {"file:///etc/passwd", false},
+  }
+  for _, test := range tests {
+    if got := validSourceURL(test.url); got != test.ok {
+      t.Errorf("validSourceURL(%q) = %t, want %t", test.url, got, test.ok)
+    }
+  }
+}
