@@ -28,9 +28,7 @@ import (
   "sort"
   "strings"
   "time"
-  "unicode"
 
-  "golang.org/x/net/idna"
 )
 
 // 公共数据结构
@@ -285,60 +283,9 @@ func v2flyEntryKey(rule v2flyRule) string {
   return v2flyRuleKey(rule) + "\x00" + strings.Join(rule.affiliations, "\x00")
 }
 
-// V2Fly 域名使用与通用规则解析器一致的 IDNA 校验和 ASCII 标准化配置。
-var v2flyDomainIDNA = idna.New(
-  idna.MapForLookup(),
-  idna.StrictDomainName(true),
-  idna.ValidateLabels(true),
-  idna.BidiRule(),
-  idna.Transitional(false),
-)
-
-// 校验 V2Fly 域名并转换为标准 ASCII/IDNA 表示。
+// 使用通用解析器校验并标准化 V2Fly 域名。
 func normalizeV2FlyDomain(value string) (string, bool) {
-  domain := strings.TrimFunc(value, func(r rune) bool {
-    return unicode.IsSpace(r) || r >= '\u001c' && r <= '\u001f'
-  })
-  if domain == "" || strings.ContainsAny(domain, "/\\:*_,") {
-    return "", false
-  }
-  domain = strings.TrimSuffix(domain, ".")
-  if domain == "" || strings.HasPrefix(domain, ".") || strings.HasSuffix(domain, ".") || strings.Contains(domain, "..") {
-    return "", false
-  }
-  encoded, err := v2flyDomainIDNA.ToASCII(domain)
-  if err != nil {
-    return "", false
-  }
-  originalLabels := strings.Split(domain, ".")
-  encodedLabels := strings.Split(encoded, ".")
-  if len(originalLabels) == len(encodedLabels) {
-    for i, label := range originalLabels {
-      if v2flyIsASCII(label) {
-        encodedLabels[i] = label
-      }
-    }
-    encoded = strings.Join(encodedLabels, ".")
-  }
-  if encoded == "" || len(encoded) > 253 {
-    return "", false
-  }
-  for _, label := range strings.Split(encoded, ".") {
-    if label == "" || len(label) > 63 {
-      return "", false
-    }
-  }
-  return encoded, true
-}
-
-// 判断字符串是否只包含 ASCII 字符。
-func v2flyIsASCII(value string) bool {
-  for _, r := range value {
-    if r > unicode.MaxASCII {
-      return false
-    }
-  }
-  return true
+  return NormalizeDomain(value)
 }
 
 // 按指定属性过滤规则，并转换为通用规则格式。
