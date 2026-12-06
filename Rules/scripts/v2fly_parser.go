@@ -838,7 +838,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   }
   sourceDir := filepath.Join(repositoryDir, "data")
   if err := validateV2FlySource(sourceDir); err != nil {
-    return nil, fmt.Errorf("validate V2Fly source: %w", err)
+    return nil, "", nil, fmt.Errorf("validate V2Fly source: %w", err)
   }
   rules, err := parseV2FlyData(sourceDir, "CN")
   if err != nil {
