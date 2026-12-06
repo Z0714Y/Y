@@ -22,6 +22,8 @@ type sourceReport struct {
   Count int
   Status string
   Error string
+  Warnings []string
+  Skipped int
 }
 // 写入所有远程和本地来源的规则数量及执行状态报告。
 
@@ -77,14 +79,20 @@ func writeSourceReports(root string, ds []*dataSet) error {
       return err
     }
     warning := ""
-    if err == nil && report.Status == "成功" {
+    if err == nil && report.Status != "失败" {
       warning = sourceCountWarning(string(old), report.Count)
     }
     lines := []string{"## " + strings.ToUpper(name) + " 数据源处理报告", "更新时间：" + timestamp + "（北京时间）", "来源类型：" + kind, "状态：" + report.Status}
-    if report.Status == "成功" {
+    if report.Status != "失败" {
       lines = append(lines, fmt.Sprintf("最终保留规则：%d 条", report.Count))
     } else {
       lines = append(lines, "规则数量：未完成", "错误："+strings.Join(strings.Fields(report.Error), " "))
+    }
+    if report.Skipped > 0 {
+      lines = append(lines, fmt.Sprintf("异常规则：%d 条已跳过", report.Skipped))
+      for _, warning := range report.Warnings {
+        lines = append(lines, "- "+strings.Join(strings.Fields(warning), " "))
+      }
     }
     if warning != "" {
       lines = append(lines, "数量变化警告："+warning)
