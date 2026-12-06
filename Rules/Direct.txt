@@ -1,16 +1,13 @@
 # NAME: Direct.txt
-# AUTHOR: Z0714Y
+# UPDATED: 2026-12-06 14:19:48
 # REPO: https://github.com/Z0714Y/Y
-# UPDATED: 2026-12-06 14:08:05
-# 自定义(87条) + v2fly(6335条) + acl4ssr(172条) + blackmatrix7(399条)
 # DOMAIN: 36
 # DOMAIN-SUFFIX: 6881
 # DOMAIN-KEYWORD: 36
 # IP-CIDR: 30
 # IP-CIDR6: 10
 # GEOIP: 1
-# ADDED: 25
-# TOTAL: 6994
+# TOTAL: 6994  (自定义: 87条 + v2fly: 6335条 + acl4ssr: 172条 + blackmatrix7: 399条)
 
 # DOMAIN-KEYWORD,router
 DOMAIN,api.alibabacloud.com

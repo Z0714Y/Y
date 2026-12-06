@@ -1,17 +1,13 @@
 # NAME: Proxy.txt
-# AUTHOR: Z0714Y
+# UPDATED: 2026-12-06 14:19:48
 # REPO: https://github.com/Z0714Y/Y
-# UPDATED: 2026-12-06 14:08:05
-# 自定义(129条) + greatfire(35578条) + gfwlist(1490条) + telegram(14条)
 # DOMAIN: 3
 # DOMAIN-SUFFIX: 37120
 # DOMAIN-KEYWORD: 64
 # IP-CIDR: 13
 # IP-CIDR6: 6
 # IP-ASN: 5
-# ADDED: 157
-# REMOVED: 18
-# TOTAL: 37211
+# TOTAL: 37211  (自定义: 129条 + greatfire: 35578条 + gfwlist: 1490条 + telegram: 14条)
 
 DOMAIN,1api.1abc.com
 DOMAIN,2api.1abc.com
