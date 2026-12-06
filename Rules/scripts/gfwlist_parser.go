@@ -92,9 +92,6 @@ func ParseGFWList(content string) ([]string, []string) {
     }
   }
 
-  for i, domain := range domainBlack {
-    domainBlack[i] = strings.TrimPrefix(domain, "*.")
-  }
   return domainBlack, domainWhite
 }
 
