@@ -189,7 +189,7 @@ func buildHTTPHelpers() (
   fetchSource func(string) (string, error),
 ) {
   // 模块一：校验远程来源 URL。
-  validSourceURL := func(raw string) bool {
+  validSourceURL = func(raw string) bool {
     parsed, err := url.Parse(strings.TrimSpace(raw))
     if err != nil || parsed.Host == "" || parsed.User != nil {
       return false
@@ -219,7 +219,7 @@ func buildHTTPHelpers() (
     return ip != nil && ip.IsLoopback()
   }
   // 模块二：创建限制目标 IP 的安全 HTTP Transport。
-  safeHTTPTransport := func() *http.Transport {
+  safeHTTPTransport = func() *http.Transport {
     safeDialContext := func(ctx context.Context, network, address string) (net.Conn, error) {
       host, port, err := net.SplitHostPort(address)
       if err != nil {
@@ -268,7 +268,7 @@ func buildHTTPHelpers() (
     return transport
   }
   // 模块三：请求远程来源并处理重定向、重试和响应内容。
-  fetchSource := func(raw string) (string, error) {
+  fetchSource = func(raw string) (string, error) {
     raw = strings.TrimSpace(raw)
     parsed, err := url.Parse(raw)
     if err != nil || !validSourceURL(raw) {
