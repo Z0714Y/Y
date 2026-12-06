@@ -20,9 +20,8 @@ import (
   "strings"
 )
 
-
-
 // ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
+// ------ GFWList 解析模块 ------
 func ParseGFWList(content string) ([]string, []string) {
   // 从 GFWList 条目中提取主机名。
   // ------ GFWList 解析模块 ------
@@ -103,8 +102,6 @@ type RuleResult struct {
   Rules            []string
   WhitelistDomains []string
 }
-
-
 
 // ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
 func ParseGFWListRules(content string) RuleResult {
