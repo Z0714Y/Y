@@ -1561,6 +1561,7 @@ func prepareBody(d *dataSet) {
 // ------ 文件输出模块 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
+  splitRule, _, _, _ := buildRuleHelpers()
   type outputStatistics struct {
     NewRules map[string]bool
     Added int
