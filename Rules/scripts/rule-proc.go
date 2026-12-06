@@ -237,6 +237,14 @@ type parsedSource struct {
   WhitelistIPs     []string
   Summary          string
   Warnings         []string
+  Snapshot         *sourceSnapshot
+}
+
+type sourceSnapshot struct {
+  Directory string
+  RawFiles map[string][]byte
+  ParsedName string
+  Parsed []byte
 }
 // 规则处理数据结构
 // 保存规则文件中的一个分组，包括标题、注释和规则。
@@ -314,6 +322,82 @@ func writeAtomicFile(path string, content []byte) error {
     return err
   }
   return os.Rename(tempPath, path)
+}
+
+// writeSourceSnapshot 在完整解析成功后原子更新来源原始数据和解析结果。
+func writeSourceSnapshot(root string, snapshot *sourceSnapshot) error {
+  if snapshot == nil || snapshot.Directory != "greatfire" && snapshot.Directory != "gfwlist" ||
+    len(snapshot.RawFiles) == 0 || snapshot.ParsedName == "" {
+    return fmt.Errorf("invalid source snapshot")
+  }
+  target, err := safePath(root, filepath.Join("Rules", "data", snapshot.Directory))
+  if err != nil {
+    return err
+  }
+  parent := filepath.Dir(target)
+  if err := os.MkdirAll(parent, 0755); err != nil {
+    return err
+  }
+  if info, err := os.Lstat(target); err == nil {
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("snapshot target is not a regular directory: %s", target)
+    }
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  staging, err := os.MkdirTemp(parent, "."+snapshot.Directory+".tmp-*")
+  if err != nil {
+    return err
+  }
+  defer os.RemoveAll(staging)
+  sourceDir := filepath.Join(staging, "source")
+  parsedDir := filepath.Join(staging, "parsed")
+  if err := os.MkdirAll(sourceDir, 0755); err != nil {
+    return err
+  }
+  if err := os.MkdirAll(parsedDir, 0755); err != nil {
+    return err
+  }
+  for name, content := range snapshot.RawFiles {
+    if name == "" || filepath.Base(name) != name || strings.ContainsAny(name, "/\\") {
+      return fmt.Errorf("invalid snapshot filename: %q", name)
+    }
+    if err := writeAtomicFile(filepath.Join(sourceDir, name), content); err != nil {
+      return err
+    }
+  }
+  if err := writeAtomicFile(filepath.Join(parsedDir, snapshot.ParsedName), snapshot.Parsed); err != nil {
+    return err
+  }
+  backup := target + ".backup"
+  if _, err := os.Lstat(backup); err == nil {
+    return fmt.Errorf("snapshot backup already exists: %s", backup)
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  hadOld := false
+  if _, err := os.Lstat(target); err == nil {
+    if err := os.Rename(target, backup); err != nil {
+      return err
+    }
+    hadOld = true
+  } else if !os.IsNotExist(err) {
+    return err
+  }
+  if err := os.Rename(staging, target); err != nil {
+    if hadOld {
+      if restoreErr := os.Rename(backup, target); restoreErr != nil {
+        return fmt.Errorf("replace snapshot: %v; restore previous snapshot: %w", err, restoreErr)
+      }
+    }
+    return err
+  }
+  if hadOld {
+    if err := os.RemoveAll(backup); err != nil {
+      return fmt.Errorf("snapshot updated but old backup cleanup failed: %w", err)
+    }
+  }
+  return nil
 }
 
 // 路径安全
@@ -1039,6 +1123,14 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
       reportWarning("数据源解析失败", fmt.Sprintf("%s 解析失败或数据无效，已跳过该来源并继续处理其他来源：%s", sourceType, err))
       reportSourceWarning("远程规则异常", sourceType, warnings)
       continue
+    }
+    if result.Snapshot != nil {
+      if snapshotErr := writeSourceSnapshot(root, result.Snapshot); snapshotErr != nil {
+        warning := "原始数据快照保存失败：" + snapshotErr.Error()
+        warnings = append(warnings, warning)
+        sourceReport.Warnings = warnings
+        reportWarning("原始数据快照保存失败", fmt.Sprintf("%s：%s；规则处理继续。", sourceType, snapshotErr))
+      }
     }
     data.Active = append(data.Active, sourceType)
     reportSourceWarning("远程规则异常", sourceType, warnings)
