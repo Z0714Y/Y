@@ -19,8 +19,9 @@
 package main
 
 import (
-  "io"
+  "bytes"
   "encoding/json"
+  "io"
   "fmt"
   "net"
   "net/http"
@@ -200,7 +201,6 @@ type section struct {
 type entry struct {
   Rule, Source   string
   Section, Index int
-  Valid          bool
 }
 // 记录规则重复、覆盖、过滤或无效等处理事件。
 type event struct{ Type, Rule, Other, Source, OtherSource, Action string }
@@ -264,7 +264,7 @@ func safePath(root, p string) (string, error) {
 
   out := filepath.Clean(filepath.Join(rootReal, p))
   rel, err := filepath.Rel(rootReal, out)
-  if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
+  if err != nil || rel == "." || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
     return "", fmt.Errorf("path escapes repository: %s", p)
   }
 
@@ -367,8 +367,11 @@ func fetchSource(raw string) (string, error) {
         return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
       }
     } else {
-      body, readErr := io.ReadAll(resp.Body)
+      body, readErr := io.ReadAll(io.LimitReader(resp.Body, (64<<20)+1))
       closeErr := resp.Body.Close()
+      if readErr == nil && len(body) > 64<<20 {
+        readErr = fmt.Errorf("remote source exceeds 64 MiB limit")
+      }
       if readErr != nil {
         last = readErr
       } else if closeErr != nil {
@@ -394,7 +397,15 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
   if err != nil {
     return cfg, nil, nil, err
   }
-  if err = json.Unmarshal(b, &cfg); err != nil {
+  decoder := json.NewDecoder(bytes.NewReader(b))
+  decoder.DisallowUnknownFields()
+  if err = decoder.Decode(&cfg); err != nil {
+    return cfg, nil, nil, err
+  }
+  if err = decoder.Decode(new(any)); err != io.EOF {
+    if err == nil {
+      err = fmt.Errorf("config.json contains multiple JSON values")
+    }
     return cfg, nil, nil, err
   }
   if cfg.Input == nil || cfg.Output == nil {
@@ -425,7 +436,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     }
   }
 
-  inputs := make(map[string]inputConfig, len(cfg.Input))
+  inputPaths := make(map[string]bool, len(cfg.Input))
   for _, in := range cfg.Input {
     if !sourceTypePattern.MatchString(in.Name) {
       return cfg, nil, nil, fmt.Errorf("invalid input name: %q", in.Name)
@@ -442,7 +453,18 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
     if (in.Args.Path == "") == (in.Args.URI == "") {
       return cfg, nil, nil, fmt.Errorf("input %s must define exactly one of args.path or args.uri", in.Name)
     }
-    inputs[in.Name] = in
+    if in.Args.Path != "" {
+      path, err := safePath(root, in.Args.Path)
+      if err != nil {
+        return cfg, nil, nil, err
+      }
+      inputPaths[path] = true
+    }
+  }
+  for path := range outputPaths {
+    if inputPaths[path] || path == filepath.Join(root, "Rules", "scripts", "config.json") {
+      return cfg, nil, nil, fmt.Errorf("output path conflicts with an input or configuration file: %s", path)
+    }
   }
 
   required := map[string]bool{}
@@ -570,7 +592,7 @@ func canonical(r string) string {
     if d := domainOf(r); d != "" {
       return k + "|" + d
     }
-  case "DOMAIN-WILDCARD", "GEOIP":
+  case "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "GEOIP":
     return k + "|" + strings.ToLower(v)
   case "IP-CIDR", "IP-CIDR6":
     if n, ok := ipOf(r); ok {
@@ -1091,9 +1113,6 @@ func deduplicate(d *dataSet) {
   }
   rm := map[int]bool{}
   for i, e := range d.Entries {
-    if !e.Valid {
-      continue
-    }
     if c, ok := upKeys[canonical(e.Rule)]; ok {
       logRemoved(e.Rule, e.Source, "DUPLICATE", c, "Upstream")
       d.Events = append(d.Events, event{"DUPLICATE", e.Rule, c, e.Source, "Upstream", "冲突规则已移除，保留覆盖规则或先出现规则"})
@@ -1128,7 +1147,7 @@ func deduplicate(d *dataSet) {
   suffixEntries := []entry{}
   netEntries := []entry{}
   for i, e := range d.Entries {
-    if rm[i] || !e.Valid {
+    if rm[i] {
       continue
     }
     if k, _, _ := splitRule(e.Rule); k == "DOMAIN-SUFFIX" && domainOf(e.Rule) != "" {
@@ -1139,7 +1158,7 @@ func deduplicate(d *dataSet) {
     }
   }
   for i, e := range d.Entries {
-    if rm[i] || !e.Valid {
+    if rm[i] {
       continue
     }
     k, _, _ := splitRule(e.Rule)
@@ -1190,7 +1209,7 @@ func deduplicate(d *dataSet) {
   }
   seen := map[string]entry{}
   for i, e := range d.Entries {
-    if rm[i] || !e.Valid {
+    if rm[i] {
       continue
     }
     k := canonical(e.Rule)
@@ -1387,7 +1406,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   for rule := range upstream { data.Upstream = append(data.Upstream, rule) }
   for sectionIndex, section := range data.Sections {
     for ruleIndex, rule := range section.Rules {
-      data.Entries = append(data.Entries, entry{rule, sectionName(section), sectionIndex, ruleIndex, true})
+      data.Entries = append(data.Entries, entry{rule, sectionName(section), sectionIndex, ruleIndex})
     }
   }
   labels := []string{}
