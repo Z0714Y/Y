@@ -183,48 +183,52 @@ func buildHTTPHelpers() (
   validSourceURL func(string) bool,
   fetchSource func(string) (string, error),
 ) {
-  // 校验远程来源 URL。
-  validSourceURL = func(raw string) bool {
+  // 解析并校验远程来源 URL。
+  parseSourceURL := func(raw string) (*url.URL, bool) {
     parsed, err := url.Parse(strings.TrimSpace(raw))
     if err != nil || parsed.Host == "" || parsed.User != nil {
-      return false
+      return nil, false
     }
     host := strings.Trim(parsed.Hostname(), "[]")
     if host == "" {
-      return false
+      return nil, false
     }
     if parsed.Scheme == "https" {
       ip := net.ParseIP(host)
-      return !strings.EqualFold(host, "localhost") && (ip == nil || !ip.IsLoopback())
+      return parsed, !strings.EqualFold(host, "localhost") && (ip == nil || !ip.IsLoopback())
     }
     if parsed.Scheme != "http" {
-      return false
+      return nil, false
     }
     if strings.EqualFold(host, "localhost") {
-      return true
+      return parsed, true
     }
     ip := net.ParseIP(host)
-    return ip != nil && ip.IsLoopback()
+    return parsed, ip != nil && ip.IsLoopback()
   }
-  // 获取远程来源，处理重定向、重试和响应内容。
+  validSourceURL = func(raw string) bool {
+    _, valid := parseSourceURL(raw)
+    return valid
+  }
+  client := http.Client{
+    Timeout: 30 * time.Second,
+    CheckRedirect: func(req *http.Request, via []*http.Request) error {
+      if _, valid := parseSourceURL(req.URL.String()); !valid ||
+        via[0].URL.Scheme == "https" && req.URL.Scheme != "https" {
+        return fmt.Errorf("refusing unsafe source redirect")
+      }
+      if len(via) >= 5 {
+        return fmt.Errorf("too many redirects")
+      }
+      return nil
+    },
+  }
+  // 获取远程来源，处理重试和响应内容。
   fetchSource = func(raw string) (string, error) {
     raw = strings.TrimSpace(raw)
-    parsed, err := url.Parse(raw)
-    if err != nil || !validSourceURL(raw) {
+    parsed, valid := parseSourceURL(raw)
+    if !valid {
       return "", fmt.Errorf("invalid source URL: %q", raw)
-    }
-    client := http.Client{
-      Timeout: 30 * time.Second,
-      CheckRedirect: func(req *http.Request, via []*http.Request) error {
-        if !validSourceURL(req.URL.String()) ||
-          parsed.Scheme == "https" && req.URL.Scheme != "https" {
-          return fmt.Errorf("refusing unsafe source redirect")
-        }
-        if len(via) >= 5 {
-          return fmt.Errorf("too many redirects")
-        }
-        return nil
-      },
     }
     var last error
     for attempt := 0; attempt < 3; attempt++ {
@@ -234,42 +238,43 @@ func buildHTTPHelpers() (
       }
       req.Header.Set("User-Agent", "Mozilla/5.0")
       req.Header.Set("Accept", "*/*")
-      resp, requestErr := client.Do(req)
-      if requestErr != nil {
-        last = requestErr
-      } else if resp.StatusCode != http.StatusOK {
-        last = fmt.Errorf("HTTP %d", resp.StatusCode)
-        resp.Body.Close()
-        if resp.StatusCode >= 400 && resp.StatusCode < 500 && resp.StatusCode != http.StatusTooManyRequests {
-          return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
+      resp, err := client.Do(req)
+      if err == nil {
+        if resp.StatusCode != http.StatusOK {
+          last = fmt.Errorf("HTTP %d", resp.StatusCode)
+          resp.Body.Close()
+          if resp.StatusCode != http.StatusTooManyRequests &&
+            resp.StatusCode < 500 {
+            return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
+          }
+        } else {
+          const defaultMaxSize int64 = 64 << 20
+          const absoluteMaxSize int64 = 128 << 20
+          maxSize := resp.ContentLength
+          if maxSize <= 0 {
+            maxSize = defaultMaxSize
+          }
+          if maxSize > absoluteMaxSize {
+            resp.Body.Close()
+            return "", fmt.Errorf("remote source exceeds 128 MiB limit: %s", raw)
+          }
+          body, readErr := io.ReadAll(io.LimitReader(resp.Body, maxSize+1))
+          closeErr := resp.Body.Close()
+          if readErr == nil && int64(len(body)) > maxSize {
+            return "", fmt.Errorf("remote source exceeds size limit: %s", raw)
+          }
+          if readErr != nil {
+            last = readErr
+          } else if closeErr != nil {
+            last = closeErr
+          } else if content := strings.TrimPrefix(string(body), "\ufeff"); strings.TrimSpace(content) != "" {
+            return content, nil
+          } else {
+            last = fmt.Errorf("remote source is empty: %s", raw)
+          }
         }
       } else {
-        const defaultMaxSize int64 = 64 << 20
-        const absoluteMaxSize int64 = 128 << 20
-        maxSize := resp.ContentLength
-        if maxSize <= 0 {
-          maxSize = defaultMaxSize
-        }
-        if maxSize > absoluteMaxSize {
-          resp.Body.Close()
-          return "", fmt.Errorf("remote source exceeds 128 MiB limit: %s", raw)
-        }
-        body, readErr := io.ReadAll(io.LimitReader(resp.Body, maxSize+1))
-        closeErr := resp.Body.Close()
-        if readErr == nil && int64(len(body)) > maxSize {
-          return "", fmt.Errorf("remote source exceeds size limit: %s", raw)
-        }
-        if readErr != nil {
-          last = readErr
-        } else if closeErr != nil {
-          last = closeErr
-        } else {
-          content := strings.TrimPrefix(string(body), "\ufeff")
-          if strings.TrimSpace(content) != "" {
-            return content, nil
-          }
-          last = fmt.Errorf("remote source is empty: %s", raw)
-        }
+        last = err
       }
       if attempt < 2 {
         time.Sleep(time.Duration(attempt+1) * time.Second)
