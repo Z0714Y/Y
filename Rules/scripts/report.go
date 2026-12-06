@@ -32,14 +32,6 @@ type outputStatistics struct {
   SourceSummary string
 }
 
-// 统计本地分组中的有效规则数量。
-func countSectionRules(sections []section) int {
-  total := 0
-  for _, item := range sections {
-    total += len(item.Rules)
-  }
-  return total
-}
 
 // 统计规则文件的新增、删除、分组和类型数量。
 func calculateOutputStatistics(d *dataSet) outputStatistics {
