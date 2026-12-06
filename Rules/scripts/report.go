@@ -25,12 +25,10 @@ type sourceReport struct {
 
 // 保存规则文件生成所需的各项统计结果。
 type outputStatistics struct {
-  SectionCounts map[int]int
   NewRules      map[string]bool
   Added         int
   Removed       int
   TypeCounts    map[string]int
-  UpstreamCount int
   SourceSummary string
 }
 
@@ -46,35 +44,39 @@ func countSectionRules(sections []section) int {
 // 统计规则文件的新增、删除、分组和类型数量。
 func calculateOutputStatistics(d *dataSet) outputStatistics {
   stats := outputStatistics{
-    SectionCounts: map[int]int{},
     NewRules:      map[string]bool{},
     TypeCounts:    map[string]int{},
-    UpstreamCount: len(d.Upstream),
   }
   // 按配置顺序汇总各来源最终保留的规则数量
   sourceLabels := []string{}
+  customCount := 0
+  customAdded := false
   for _, report := range d.SourceReports {
     if report.Status != "成功" {
       continue
     }
-    label := report.Type
     if report.Kind == "本地" {
-      label = "自定义"
+      customCount += report.Count
+      if !customAdded {
+        sourceLabels = append(sourceLabels, "")
+        customAdded = true
+      }
+      continue
     }
-    sourceLabels = append(sourceLabels, fmt.Sprintf("%s(%d条)", label, report.Count))
+    sourceLabels = append(sourceLabels, fmt.Sprintf("%s(%d条)", report.Type, report.Count))
+  }
+  if customAdded {
+    for index, label := range sourceLabels {
+      if label == "" {
+        sourceLabels[index] = fmt.Sprintf("自定义(%d条)", customCount)
+        break
+      }
+    }
   }
   stats.SourceSummary = strings.Join(sourceLabels, " + ")
   for i, entry := range d.Entries {
     if !d.Removed[i] {
-      stats.SectionCounts[entry.Section]++
       stats.NewRules[entry.Rule] = true
-    }
-  }
-  for i, item := range d.Sections {
-    for _, comment := range item.Comments {
-      if validRule(strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(comment), "#"))) {
-        stats.SectionCounts[i]++
-      }
     }
   }
   for _, rule := range d.Upstream {
@@ -103,7 +105,7 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
 }
 
 // 为规则分组标题添加规则数量。
-func formatOutputSections(body []string, _ []section, _ outputStatistics) []string {
+func formatOutputBody(body []string) []string {
   formatted := make([]string, 0, len(body))
   for _, line := range body {
     if line == "GEOIP,CN" && len(formatted) > 0 && formatted[len(formatted)-1] != "" {
