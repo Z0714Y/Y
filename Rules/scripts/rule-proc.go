@@ -42,20 +42,13 @@ import (
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
 // 专用域名解析器允许输出的通用规则类型。
-var dedicatedRuleTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
 // 最终规则文件中各规则类型的固定排序优先级。
-var typeOrder = map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5, "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8}
 // 匹配规则值开头的连续数字，用于数字分组排序。
-var digitPrefix = regexp.MustCompile("^[0-9]+")
 // 提取 ASN 编号及其后缀文本，供 IP-ASN 排序使用。
-var asnSortPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)$`)
 var asnPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)$`)
 // 使用域名排序规则处理的规则类型。
-var domainSortTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
 // 识别被注释掉的规则行，以便保留其规则类型信息。
-var commentedRule = regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
 // 限定来源标识符，避免报告文件路径逃逸。
-var sourceTypePattern = regexp.MustCompile("^[a-z][a-z0-9_]*$")
 // 将规则类型列表转换为便于查询的集合。
 func ruleTypeSet(values ...string) map[string]bool {
   result := make(map[string]bool, len(values))
@@ -206,46 +199,9 @@ func safePath(root, p string) (string, error) {
   return out, nil
 }
 
-// 按指定上限读取文件，避免不受控的内存分配。
-func readLimitedFile(path string, limit int64) ([]byte, error) {
-  file, err := os.Open(path)
-  if err != nil {
-    return nil, err
-  }
-  content, readErr := io.ReadAll(io.LimitReader(file, limit+1))
-  closeErr := file.Close()
-  if readErr != nil {
-    return nil, readErr
-  }
-  if closeErr != nil {
-    return nil, closeErr
-  }
-  if int64(len(content)) > limit {
-    return nil, fmt.Errorf("file exceeds %d-byte limit: %s", limit, path)
-  }
-  return content, nil
-}
 
-// 读取文本文件，统一换行符并移除 UTF-8 BOM。
-func linesFromFile(path string) ([]string, error) {
-  b, err := readLimitedFile(path, 64<<20)
-  if err != nil {
-    return nil, err
-  }
-  if !utf8.Valid(b) {
-    return nil, fmt.Errorf("file is not valid UTF-8: %s", path)
-  }
-  s := strings.TrimPrefix(string(b), "\ufeff")
-  s = strings.ReplaceAll(strings.ReplaceAll(s, "\r\n", "\n"), "\r", "\n")
-  if s == "" {
-    return []string{}, nil
-  }
-  a := strings.Split(s, "\n")
-  if strings.HasSuffix(s, "\n") {
-    a = a[:len(a)-1]
-  }
-  return a, nil
-}
+
+
 
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
 func validSourceURL(raw string) bool {
@@ -278,52 +234,54 @@ func validSourceURL(raw string) bool {
   return ip != nil && ip.IsLoopback()
 }
 
-// 解析并固定远程主机 IP，阻止 DNS 将请求重定向到内网地址。
-func safeDialContext(ctx context.Context, network, address string) (net.Conn, error) {
-  host, port, err := net.SplitHostPort(address)
-  if err != nil {
-    return nil, err
-  }
-  literal := net.ParseIP(host)
-  loopbackHost := strings.EqualFold(host, "localhost") || literal != nil && literal.IsLoopback()
-  var addresses []net.IPAddr
-  if literal != nil {
-    addresses = []net.IPAddr{{IP: literal}}
-  } else {
-    addresses, err = net.DefaultResolver.LookupIPAddr(ctx, host)
-    if err != nil {
-      return nil, err
-    }
-  }
-  if len(addresses) == 0 {
-    return nil, fmt.Errorf("host has no IP addresses: %s", host)
-  }
-  for _, address := range addresses {
-    ip := address.IP
-    parsedIP, validIP := netip.AddrFromSlice(ip)
-    if !validIP || sharedAddressRange.Contains(parsedIP.Unmap()) ||
-      ip.IsPrivate() ||
-      ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
-      ip.IsUnspecified() || ip.IsMulticast() ||
-      loopbackHost && !ip.IsLoopback() ||
-      !loopbackHost && (!ip.IsGlobalUnicast() || ip.IsLoopback()) {
-      return nil, fmt.Errorf("host resolves to a disallowed IP address: %s", ip)
-    }
-  }
-  dialer := net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}
-  var last error
-  for _, address := range addresses {
-    conn, dialErr := dialer.DialContext(ctx, network, net.JoinHostPort(address.IP.String(), port))
-    if dialErr == nil {
-      return conn, nil
-    }
-    last = dialErr
-  }
-  return nil, last
-}
+
 
 // 创建使用受限 DNS 解析和 IP 固定的 HTTP 传输层。
 func safeHTTPTransport() *http.Transport {
+  // 解析并固定远程主机 IP，阻止 DNS 将请求重定向到内网地址。
+  safeDialContext := func(ctx context.Context, network, address string) (net.Conn, error) {
+    host, port, err := net.SplitHostPort(address)
+    if err != nil {
+      return nil, err
+    }
+    literal := net.ParseIP(host)
+    loopbackHost := strings.EqualFold(host, "localhost") || literal != nil && literal.IsLoopback()
+    var addresses []net.IPAddr
+    if literal != nil {
+      addresses = []net.IPAddr{{IP: literal}}
+    } else {
+      addresses, err = net.DefaultResolver.LookupIPAddr(ctx, host)
+      if err != nil {
+        return nil, err
+      }
+    }
+    if len(addresses) == 0 {
+      return nil, fmt.Errorf("host has no IP addresses: %s", host)
+    }
+    for _, address := range addresses {
+      ip := address.IP
+      parsedIP, validIP := netip.AddrFromSlice(ip)
+      if !validIP || sharedAddressRange.Contains(parsedIP.Unmap()) ||
+        ip.IsPrivate() ||
+        ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
+        ip.IsUnspecified() || ip.IsMulticast() ||
+        loopbackHost && !ip.IsLoopback() ||
+        !loopbackHost && (!ip.IsGlobalUnicast() || ip.IsLoopback()) {
+        return nil, fmt.Errorf("host resolves to a disallowed IP address: %s", ip)
+      }
+    }
+    dialer := net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}
+    var last error
+    for _, address := range addresses {
+      conn, dialErr := dialer.DialContext(ctx, network, net.JoinHostPort(address.IP.String(), port))
+      if dialErr == nil {
+        return conn, nil
+      }
+      last = dialErr
+    }
+    return nil, last
+  }
+
   transport := http.DefaultTransport.(*http.Transport).Clone()
   transport.Proxy = nil
   transport.DialContext = safeDialContext
@@ -534,6 +492,49 @@ func writeAtomicFile(path string, content []byte) error {
 // ------ 配置加载模块 ------
 // loadConfig 读取配置并校验输入、输出来源。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
+  sourceTypePattern := regexp.MustCompile("^[a-z][a-z0-9_]*$")
+
+  // 按指定上限读取文件，避免不受控的内存分配。
+  readLimitedFile := func(path string, limit int64) ([]byte, error) {
+    file, err := os.Open(path)
+    if err != nil {
+      return nil, err
+    }
+    content, readErr := io.ReadAll(io.LimitReader(file, limit+1))
+    closeErr := file.Close()
+    if readErr != nil {
+      return nil, readErr
+    }
+    if closeErr != nil {
+      return nil, closeErr
+    }
+    if int64(len(content)) > limit {
+      return nil, fmt.Errorf("file exceeds %d-byte limit: %s", limit, path)
+    }
+    return content, nil
+  }
+
+  // 读取文本文件，统一换行符并移除 UTF-8 BOM。
+  linesFromFile := func(path string) ([]string, error) {
+    b, err := readLimitedFile(path, 64<<20)
+    if err != nil {
+      return nil, err
+    }
+    if !utf8.Valid(b) {
+      return nil, fmt.Errorf("file is not valid UTF-8: %s", path)
+    }
+    s := strings.TrimPrefix(string(b), "\ufeff")
+    s = strings.ReplaceAll(strings.ReplaceAll(s, "\r\n", "\n"), "\r", "\n")
+    if s == "" {
+      return []string{}, nil
+    }
+    a := strings.Split(s, "\n")
+    if strings.HasSuffix(s, "\n") {
+      a = a[:len(a)-1]
+    }
+    return a, nil
+  }
+
   var cfg configFile
   b, err := readLimitedFile(filepath.Join(root, "Rules/scripts/config.json"), 1<<20)
   if err != nil {
@@ -667,6 +668,9 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 // ------ 数据构建模块 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
+  dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
+    commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
+
   path, err := safePath(root, output.Path)
   if err != nil {
     return nil, err
@@ -1045,6 +1049,11 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
 // ------ 规则排序模块 ------
 // sortRules 按规则类型和规则内容进行自然数值稳定排序。
 func sortRules(rules []string) {
+  typeOrder := map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5, "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8}
+    digitPrefix := regexp.MustCompile("^[0-9]+")
+    asnSortPattern := regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)$`)
+    domainSortTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
+
   // 模块一：自然数值比较
   naturalLess := func(a, b string) bool {
     a = strings.ToLower(a)
