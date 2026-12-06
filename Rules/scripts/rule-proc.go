@@ -129,7 +129,8 @@ func sourceKind(source inputConfig) string {
 // 统一专用解析器的函数签名。
 type sourceParser func(sourceData, string) (parsedSource, error)
 
-// 校验解析器输出，并按解析器类型过滤不支持的规则。
+// ------ 规则校验 ------
+// validateRules 校验解析器输出并过滤不支持的规则类型。
 func validateRules(source sourceData, rules []string) ([]string, map[string]int, error) {
   filtered := make([]string, 0, len(rules))
   skipped := map[string]int{}
@@ -200,7 +201,8 @@ func parseCustomSource(source sourceData, root string) (parsedSource, error) {
   return parsedSource{Rules: rules}, nil
 }
 
-// 根据配置指定的解析器文件名调用对应解析能力。
+// ------ 来源解析 ------
+// parseSource 根据配置调用对应的规则解析器。
 func parseSource(source sourceData, root string) (parsedSource, error) {
   parser, ok := parserRegistry[source.Config.Parser]
   if !ok {
@@ -492,7 +494,8 @@ func fetchSource(raw string) (string, error) {
   }
   return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
 }
-// 读取并校验配置，确定启用的输入源和输出项，并加载本地输入文件。
+// ------ 配置加载 ------
+// loadConfig 读取配置并校验输入、输出来源。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
   var cfg configFile
   b, err := readLimitedFile(filepath.Join(root, "Rules/scripts/config.json"), 1<<20)
@@ -723,8 +726,8 @@ func ancestors(d string) []string {
   }
   return a
 }
-// 按自然数值顺序比较字符串中的数字段和普通字符。
-// 按统一规则顺序稳定排序，并为相同排序键提供确定性次序。
+// ------ 规则排序 ------
+// sortRules 按规则类型和规则内容进行自然数值稳定排序。
 func sortRules(rules []string) {
   // 模块一：自然数值比较
   naturalLess := func(a, b string) bool {
@@ -1166,7 +1169,8 @@ func reduceUpstream(rules []string, events *[]event) []string {
 func logRemoved(rule, source, reason, cover, coverSource string) {
   fmt.Printf("[%s] custom %s: %s -> %s: %s; custom rule removed.\n", reason, source, rule, coverSource, cover)
 }
-// 统一处理自定义规则与上游规则的重复、覆盖、白名单过滤和冲突记录。
+// ------ 规则去重 ------
+// deduplicate 处理重复规则、覆盖规则并记录冲突。
 func deduplicate(d *dataSet) {
   d.Upstream = reduceUpstream(d.Upstream, &d.Events)
   upKeys := make(map[string]string, len(d.Upstream))
@@ -1285,7 +1289,8 @@ func deduplicate(d *dataSet) {
   }
   d.Removed = rm
 }
-// 整理最终输出内容，合并规则分组并完成排序和统计。
+// ------ 输出整理 ------
+// prepareBody 整理规则内容并生成待输出数据。
 func prepareBody(d *dataSet) error {
   body := []string{}
   cursor := 0
@@ -1317,7 +1322,8 @@ func prepareBody(d *dataSet) error {
   d.Body = body
   return nil
 }
-// 根据输出配置加载来源、解析规则并构建待输出数据集。
+// ------ 数据构建 ------
+// buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
   path, err := safePath(root, output.Path)
   if err != nil {
@@ -1509,7 +1515,8 @@ func normalizeOutputTimestamp(content string) string {
   return strings.Join(lines, "\n")
 }
 
-// 生成规则文件及统计信息；内容无变化时保留原文件。
+// ------ 文件输出 ------
+// writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
   name := filepath.Base(d.Path)
   stats := calculateOutputStatistics(d)
@@ -1550,7 +1557,8 @@ func selectCompleteDataSets(dataSets []*dataSet) ([]*dataSet, bool) {
   return successful, incomplete
 }
 
-// 执行配置加载、数据构建、规则整理、报告生成和文件输出的主流程。
+// ------ 主流程 ------
+// main 调度配置加载、规则处理、报告生成和文件输出。
 func main() {
   root, e := rootDir()
   if e != nil {
