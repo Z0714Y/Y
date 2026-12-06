@@ -36,6 +36,11 @@ func escapeWorkflowCommand(value string, property bool) string {
   return value
 }
 
+// 输出普通运行日志。
+func writeLog(message string) {
+  fmt.Println(message)
+}
+
 func writeGitHubWarning(title, message string) {
   fmt.Printf("::warning title=%s::%s\n", escapeWorkflowCommand(title, true), escapeWorkflowCommand(message, false))
 }
