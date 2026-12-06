@@ -124,7 +124,7 @@ func NormalizeDomain(value string) (string, bool) {
   if _, err := netip.ParseAddr(encoded); err == nil {
     return "", false
   }
-  return encoded, true
+  return strings.ToLower(encoded), true
 }
 
 // 判断字符串是否只包含 ASCII 字符。
@@ -292,7 +292,7 @@ func normalizeDomainWildcard(value string, allowNegation bool) (string, bool) {
     }
     index = end + 1
   }
-  return pattern, true
+  return strings.ToLower(pattern), true
 }
 
 // 判断字符是否为 ASCII 字母或数字。
@@ -380,7 +380,7 @@ func normalizeRule(ruleType, value string, line int, options ruleOptions) (strin
     if keyword == "" || strings.ContainsAny(keyword, ",\\") || containsWhitespace(keyword) {
       return "", fmt.Errorf("invalid domain keyword at line %d: %s", line, value)
     }
-    return ruleType + "," + keyword, nil
+    return ruleType + "," + strings.ToLower(keyword), nil
   case "USER-AGENT":
     ua := pythonTrimSpace(value)
     if ua == "" || strings.ContainsAny(ua, "\\\n\r") {
