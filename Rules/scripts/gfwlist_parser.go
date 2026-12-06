@@ -1,0 +1,161 @@
+// 文件说明
+// 1. 功能目标
+//  解码并解析 GFWList，提取域名黑白名单，供主流程过滤和去重。
+// 2. 数据来源
+//  接收调用方获取的 GFWList 文本；内容为 Base64 时先尝试解码。
+// 3. 处理流程
+//  识别域名黑白名单，将域名黑名单转换为通用规则，并保留白名单供统一流程过滤。
+// 4. 转换示例
+//  ||example.com^ -> DOMAIN-SUFFIX,example.com
+//  @@||example.com^ -> 白名单域名，不直接输出。
+// 5. 输出格式
+//  返回域名规则及白名单信息；跨来源去重和最终输出由 rule-proc.go 负责。
+
+package main
+
+import (
+  "encoding/base64"
+  "fmt"
+  "net/url"
+  "strings"
+)
+
+// 从 GFWList 条目中提取主机名。
+func gfwExtractDomainFromURL(value string) string {
+  value = strings.TrimSpace(value)
+  if index := strings.IndexByte(value, '$'); index >= 0 {
+    value = value[:index]
+  }
+  value = strings.TrimSuffix(value, "^")
+  var host string
+  if strings.Contains(value, "://") {
+    parsed, err := url.Parse(value)
+    if err != nil {
+      return ""
+    }
+    host = parsed.Hostname()
+  } else {
+    parsed, err := url.Parse("//" + strings.TrimLeft(value, "|"))
+    if err == nil && parsed.Hostname() != "" {
+      host = parsed.Hostname()
+    } else {
+      host = value
+      if index := strings.IndexAny(host, "/^?#"); index >= 0 {
+        host = host[:index]
+      }
+      host = strings.Trim(host, "[]")
+    }
+  }
+
+  return strings.TrimPrefix(strings.ToLower(host), "www.")
+}
+
+// ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
+func ParseGFWList(content string) ([]string, []string) {
+  decoded, err := base64.StdEncoding.DecodeString(strings.TrimSpace(content))
+  if err == nil {
+    content = string(decoded)
+  }
+
+  var domainBlack, domainWhite []string
+  for _, raw := range strings.Split(content, "\n") {
+    line := strings.TrimSpace(raw)
+    if line == "" || strings.HasPrefix(line, "!") || strings.HasPrefix(line, "[") {
+      continue
+    }
+    if line == "||addons.mozilla.org/*-*/firefox/addon/ublock-origin/*" ||
+      line == "||addons.mozilla.org/firefox/downloads/file/*/ublock_origin-*.xpi" {
+      continue
+    }
+
+    switch {
+    case strings.HasPrefix(line, "@@||"):
+      rule := gfwExtractDomainFromURL(line[4:])
+      if rule != "" {
+        domainWhite = append(domainWhite, rule)
+      }
+    case strings.HasPrefix(line, "||"):
+      rule := gfwExtractDomainFromURL(line[2:])
+      if rule != "" {
+        domainBlack = append(domainBlack, rule)
+      }
+    case strings.HasPrefix(line, "@@|") && len(line) > 3:
+      rule := gfwExtractDomainFromURL(line[3:])
+      if rule != "" {
+        domainWhite = append(domainWhite, rule)
+      }
+    case strings.HasPrefix(line, "|") && len(line) > 1:
+      rule := gfwExtractDomainFromURL(line[1:])
+      if rule != "" {
+        domainBlack = append(domainBlack, rule)
+      }
+    }
+  }
+
+  for i, domain := range domainBlack {
+    domainBlack[i] = strings.TrimPrefix(domain, "*.")
+  }
+  return domainBlack, domainWhite
+}
+
+// 保存 GFWList 转换后的通用规则和白名单信息。
+type RuleResult struct {
+  Rules            []string
+  WhitelistDomains []string
+}
+
+// 按 GFWList 的通配符规则提取可转换的域名后缀。
+func gfwStripWildcard(domain string) string {
+  if !strings.Contains(domain, "*") {
+    return domain
+  }
+  parts := strings.Split(strings.TrimSpace(domain), ".")
+  last := -1
+  for index, part := range parts {
+    if strings.Contains(part, "*") {
+      last = index
+    }
+  }
+  suffix := parts[last+1:]
+  if len(suffix) < 2 {
+    return ""
+  }
+  for _, part := range suffix {
+    if part == "" {
+      return ""
+    }
+  }
+  return strings.Join(suffix, ".")
+}
+
+// ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
+func ParseGFWListRules(content string) RuleResult {
+  domainBlack, domainWhite := ParseGFWList(content)
+  rules := make(map[string]struct{})
+
+  for _, original := range domainBlack {
+    domain := gfwStripWildcard(original)
+    if domain == "" {
+      if strings.Contains(original, "*") {
+        fmt.Printf("[WILDCARD] GFWList %s -> (dropped)\n", original)
+      }
+      continue
+    }
+
+    normalized, ok := NormalizeDomain(domain)
+    if !ok {
+      fmt.Printf("[INVALID] GFWList domain dropped: %s\n", original)
+      continue
+    }
+    rules["DOMAIN-SUFFIX,"+strings.ToLower(normalized)] = struct{}{}
+  }
+
+  result := RuleResult{
+    Rules:            make([]string, 0, len(rules)),
+    WhitelistDomains: domainWhite,
+  }
+  for rule := range rules {
+    result.Rules = append(result.Rules, rule)
+  }
+  return result
+}
