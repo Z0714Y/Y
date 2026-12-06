@@ -129,34 +129,6 @@ func sourceKind(source inputConfig) string {
 // 统一专用解析器的函数签名。
 type sourceParser func(sourceData, string) (parsedSource, error)
 
-// ------ 规则校验 ------
-// validateRules 校验解析器输出并过滤不支持的规则类型。
-func validateRules(source sourceData, rules []string) ([]string, map[string]int, error) {
-  filtered := make([]string, 0, len(rules))
-  skipped := map[string]int{}
-  for index, rule := range rules {
-    if !validRule(rule) {
-      return nil, skipped, fmt.Errorf("parser returned invalid rule at index %d: %q", index, rule)
-    }
-    kind, _, _ := splitRule(rule)
-    if source.Config.Parser != "custom_parser.go" && !dedicatedRuleTypes[kind] {
-      skipped[kind]++
-      continue
-    }
-    filtered = append(filtered, rule)
-  }
-  return filtered, skipped, nil
-}
-
-// 按配置中的解析器文件名注册解析能力，不绑定具体数据源名称。
-var parserRegistry = map[string]sourceParser{
-  "custom_parser.go": parseCustomSource,
-  "greatfire_parser.go": parseGreatFireSource,
-  "gfwlist_parser.go": parseGFWListSource,
-  "v2fly_parser.go": parseV2FlySource,
-}
-
-
 // 将 GFWList 解析结果转换为主流程使用的统一来源数据。
 func parseGFWListSource(source sourceData, root string) (parsedSource, error) {
   content, err := fetchSource(source.Config.Args.URI)
@@ -201,15 +173,6 @@ func parseCustomSource(source sourceData, root string) (parsedSource, error) {
   return parsedSource{Rules: rules}, nil
 }
 
-// ------ 来源解析 ------
-// parseSource 根据配置调用对应的规则解析器。
-func parseSource(source sourceData, root string) (parsedSource, error) {
-  parser, ok := parserRegistry[source.Config.Parser]
-  if !ok {
-    return parsedSource{}, fmt.Errorf("unsupported parser: %s", source.Config.Parser)
-  }
-  return parser(source, root)
-}
 // 保存规则文件中的一个分组，包括标题、注释、规则和来源。
 type section struct {
   Header    string
@@ -553,8 +516,8 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       return cfg, nil, nil, fmt.Errorf("duplicate input name: %s", in.Name)
     }
     inputNames[in.Name] = true
-    if _, exists := parserRegistry[in.Parser]; !exists {
-      return cfg, nil, nil, fmt.Errorf("input %s references unknown parser: %s", in.Name, in.Parser)
+    if strings.TrimSpace(in.Parser) == "" {
+      return cfg, nil, nil, fmt.Errorf("input %s must define a parser", in.Name)
     }
     if _, exists := outputsByName[in.Output]; !exists {
       return cfg, nil, nil, fmt.Errorf("input %s references unknown output: %s", in.Name, in.Output)
@@ -969,131 +932,6 @@ func parseSections(lines []string) []section {
   }
    return out
 }
-// ------ 白名单过滤 ------
-// filterRules 根据域名和 IP 白名单过滤规则，并记录移除项及未生效冲突。
-func filterRules(rules, whitelistDomains, whitelistIPs []string) ([]string, []pair, []pair) {
-  // 模块一：标准化白名单
-  domains := map[string]bool{}
-  for _, raw := range whitelistDomains {
-    raw = strings.TrimSpace(raw)
-    if raw == "" {
-      continue
-    }
-    if strings.HasPrefix(raw, "*.") && !strings.Contains(raw[2:], "*") {
-      raw = raw[2:]
-    } else if strings.Contains(raw, "*") {
-      fmt.Printf("::warning title=白名单通配符::白名单条目 %s 含非标准通配符，已跳过。\n", raw)
-      continue
-    }
-    if domain := domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
-      domains[domain] = true
-    } else {
-      fmt.Printf("::warning title=白名单无效::白名单条目 %s 不是合法域名，已跳过。\n", raw)
-    }
-  }
-  networks := []netip.Prefix{}
-  for _, raw := range whitelistIPs {
-    raw = strings.TrimSpace(raw)
-    if raw == "" {
-      continue
-    }
-    if prefix, err := netip.ParsePrefix(raw); err == nil && prefix.IsValid() {
-      networks = append(networks, prefix.Masked())
-      continue
-    }
-    if address, err := netip.ParseAddr(raw); err == nil && address.IsValid() {
-      networks = append(networks, netip.PrefixFrom(address, address.BitLen()))
-      continue
-    }
-    fmt.Printf("::warning title=白名单 IP 无效::白名单条目 %s 不是合法 IP 或网段，已跳过。\n", raw)
-  }
-  sort.Slice(networks, func(i, j int) bool {
-    if cmp := networks[i].Addr().Compare(networks[j].Addr()); cmp != 0 {
-      return cmp < 0
-    }
-    return networks[i].Bits() < networks[j].Bits()
-  })
-
-  // 模块二：过滤白名单覆盖的规则
-  kept := []string{}
-  removed := []pair{}
-  sortRules(rules)
-  for _, rule := range rules {
-    kind, _, _ := splitRule(rule)
-    domain := domainOf(rule)
-    if domain != "" && (kind == "DOMAIN" || kind == "DOMAIN-SUFFIX") {
-      cover := ""
-      for _, ancestor := range ancestors(domain) {
-        if domains[ancestor] {
-          cover = ancestor
-          break
-        }
-      }
-      if cover != "" {
-        removed = append(removed, pair{rule, cover})
-        continue
-      }
-      kept = append(kept, rule)
-      continue
-    }
-    if network, ok := ipOf(rule); ok {
-      cover := ""
-      for _, whitelist := range networks {
-        if network.Prefix.Addr().Is4() == whitelist.Addr().Is4() &&
-          whitelist.Bits() <= network.Prefix.Bits() &&
-          whitelist.Contains(network.Prefix.Addr()) {
-          cover = whitelist.String()
-          break
-        }
-      }
-      if cover != "" {
-        removed = append(removed, pair{rule, cover})
-        continue
-      }
-    }
-    kept = append(kept, rule)
-  }
-
-  // 模块三：记录域名白名单与保留规则的冲突
-  conflicts := []pair{}
-  suffixRules := map[string]string{}
-  for _, rule := range kept {
-    kind, _, _ := splitRule(rule)
-    if kind == "DOMAIN-SUFFIX" {
-      if domain := domainOf(rule); domain != "" {
-        suffixRules[domain] = rule
-      }
-    }
-  }
-  domainKeys := []string{}
-  for domain := range domains {
-    domainKeys = append(domainKeys, domain)
-  }
-  sort.Strings(domainKeys)
-  for _, whitelist := range domainKeys {
-    for _, parent := range ancestors(whitelist)[1:] {
-      if rule, exists := suffixRules[parent]; exists {
-        conflicts = append(conflicts, pair{whitelist, rule})
-        break
-      }
-    }
-  }
-
-  // 模块四：记录 IP 白名单与保留网段的冲突
-  for _, whitelist := range networks {
-    for _, rule := range kept {
-      if network, ok := ipOf(rule); ok &&
-        network.Prefix != whitelist &&
-        network.Prefix.Addr().Is4() == whitelist.Addr().Is4() &&
-        network.Prefix.Bits() <= whitelist.Bits() &&
-        network.Prefix.Contains(whitelist.Addr()) {
-        conflicts = append(conflicts, pair{whitelist.String(), rule})
-        break
-      }
-    }
-  }
-  return kept, removed, conflicts
-}
 // 查找能够覆盖指定域名规则的最宽后缀规则。
 func suffixCoverRule(rule string, suffixes map[string]string) string {
   kind, _, _ := splitRule(rule)
@@ -1465,6 +1303,164 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     SourceSections: map[string][]int{},
     SourceTypes: map[string]string{},
   }
+
+  // 模块一：注册并调度来源解析器
+  parserRegistry := map[string]sourceParser{
+    "custom_parser.go": parseCustomSource,
+    "greatfire_parser.go": parseGreatFireSource,
+    "gfwlist_parser.go": parseGFWListSource,
+    "v2fly_parser.go": parseV2FlySource,
+  }
+  parseSource := func(source sourceData) (parsedSource, error) {
+    parser, ok := parserRegistry[source.Config.Parser]
+    if !ok {
+      return parsedSource{}, fmt.Errorf("unsupported parser: %s", source.Config.Parser)
+    }
+    return parser(source, root)
+  }
+
+  // 模块二：校验解析器输出
+  validateRules := func(source sourceData, rules []string) ([]string, map[string]int, error) {
+  filtered := make([]string, 0, len(rules))
+  skipped := map[string]int{}
+  for index, rule := range rules {
+    if !validRule(rule) {
+      return nil, skipped, fmt.Errorf("parser returned invalid rule at index %d: %q", index, rule)
+    }
+    kind, _, _ := splitRule(rule)
+    if source.Config.Parser != "custom_parser.go" && !dedicatedRuleTypes[kind] {
+      skipped[kind]++
+      continue
+    }
+    filtered = append(filtered, rule)
+  }
+  return filtered, skipped, nil
+  }
+
+  // 模块三：执行白名单过滤并记录冲突
+  filterRules := func(rules, whitelistDomains, whitelistIPs []string) ([]string, []pair, []pair) {
+  // 模块一：标准化白名单
+  domains := map[string]bool{}
+  for _, raw := range whitelistDomains {
+    raw = strings.TrimSpace(raw)
+    if raw == "" {
+      continue
+    }
+    if strings.HasPrefix(raw, "*.") && !strings.Contains(raw[2:], "*") {
+      raw = raw[2:]
+    } else if strings.Contains(raw, "*") {
+      fmt.Printf("::warning title=白名单通配符::白名单条目 %s 含非标准通配符，已跳过。\n", raw)
+      continue
+    }
+    if domain := domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
+      domains[domain] = true
+    } else {
+      fmt.Printf("::warning title=白名单无效::白名单条目 %s 不是合法域名，已跳过。\n", raw)
+    }
+  }
+  networks := []netip.Prefix{}
+  for _, raw := range whitelistIPs {
+    raw = strings.TrimSpace(raw)
+    if raw == "" {
+      continue
+    }
+    if prefix, err := netip.ParsePrefix(raw); err == nil && prefix.IsValid() {
+      networks = append(networks, prefix.Masked())
+      continue
+    }
+    if address, err := netip.ParseAddr(raw); err == nil && address.IsValid() {
+      networks = append(networks, netip.PrefixFrom(address, address.BitLen()))
+      continue
+    }
+    fmt.Printf("::warning title=白名单 IP 无效::白名单条目 %s 不是合法 IP 或网段，已跳过。\n", raw)
+  }
+  sort.Slice(networks, func(i, j int) bool {
+    if cmp := networks[i].Addr().Compare(networks[j].Addr()); cmp != 0 {
+      return cmp < 0
+    }
+    return networks[i].Bits() < networks[j].Bits()
+  })
+
+  // 模块二：过滤白名单覆盖的规则
+  kept := []string{}
+  removed := []pair{}
+  sortRules(rules)
+  for _, rule := range rules {
+    kind, _, _ := splitRule(rule)
+    domain := domainOf(rule)
+    if domain != "" && (kind == "DOMAIN" || kind == "DOMAIN-SUFFIX") {
+      cover := ""
+      for _, ancestor := range ancestors(domain) {
+        if domains[ancestor] {
+          cover = ancestor
+          break
+        }
+      }
+      if cover != "" {
+        removed = append(removed, pair{rule, cover})
+        continue
+      }
+      kept = append(kept, rule)
+      continue
+    }
+    if network, ok := ipOf(rule); ok {
+      cover := ""
+      for _, whitelist := range networks {
+        if network.Prefix.Addr().Is4() == whitelist.Addr().Is4() &&
+          whitelist.Bits() <= network.Prefix.Bits() &&
+          whitelist.Contains(network.Prefix.Addr()) {
+          cover = whitelist.String()
+          break
+        }
+      }
+      if cover != "" {
+        removed = append(removed, pair{rule, cover})
+        continue
+      }
+    }
+    kept = append(kept, rule)
+  }
+
+  // 模块三：记录域名白名单与保留规则的冲突
+  conflicts := []pair{}
+  suffixRules := map[string]string{}
+  for _, rule := range kept {
+    kind, _, _ := splitRule(rule)
+    if kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(rule); domain != "" {
+        suffixRules[domain] = rule
+      }
+    }
+  }
+  domainKeys := []string{}
+  for domain := range domains {
+    domainKeys = append(domainKeys, domain)
+  }
+  sort.Strings(domainKeys)
+  for _, whitelist := range domainKeys {
+    for _, parent := range ancestors(whitelist)[1:] {
+      if rule, exists := suffixRules[parent]; exists {
+        conflicts = append(conflicts, pair{whitelist, rule})
+        break
+      }
+    }
+  }
+
+  // 模块四：记录 IP 白名单与保留网段的冲突
+  for _, whitelist := range networks {
+    for _, rule := range kept {
+      if network, ok := ipOf(rule); ok &&
+        network.Prefix != whitelist &&
+        network.Prefix.Addr().Is4() == whitelist.Addr().Is4() &&
+        network.Prefix.Bits() <= whitelist.Bits() &&
+        network.Prefix.Contains(whitelist.Addr()) {
+        conflicts = append(conflicts, pair{whitelist.String(), rule})
+        break
+      }
+    }
+  }
+  return kept, removed, conflicts
+  }
   if old, err := linesFromFile(path); err == nil { data.Old = old } else if !os.IsNotExist(err) { return nil, err }
 
   upstream := map[string]bool{}
@@ -1555,7 +1551,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       })
       continue
     }
-    result, err := parseSource(source, root)
+    result, err := parseSource(source)
     if err == nil {
       result.Rules, skipped, err := validateRules(source, result.Rules)
       if len(skipped) > 0 {
