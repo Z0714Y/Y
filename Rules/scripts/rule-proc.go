@@ -273,6 +273,7 @@ type dataSet struct {
   WhiteRemoved   []pair
   WhiteConflicts []pair
   Active         []string
+  Incomplete     bool
   SourceReports  []sourceReport
   SourceSections map[string][]int
   SourceTypes    map[string]string
@@ -925,6 +926,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       }
       sourceReport := newSourceReport(sourceType, kind)
       setSourceReportResult(&sourceReport, 0, fmt.Errorf("%s", source.Error))
+      data.Incomplete = true
       appendSourceReport(data, sourceReport)
       reportWarning("数据源读取失败", fmt.Sprintf("%s 读取失败，已跳过该来源并继续处理其他来源：%s", sourceType, source.Error))
       continue
@@ -956,6 +958,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         sourceReport := newSourceReport(sourceType, "本地")
         sourceReport.Warnings = warnings
         setSourceReportResult(&sourceReport, 0, fmt.Errorf("%s", message))
+        data.Incomplete = true
         appendSourceReport(data, sourceReport)
         reportSourceWarning("本地规则异常", sourceType, warnings)
         reportWarning("本地数据源无有效规则", fmt.Sprintf("%s 没有可用规则，已跳过该来源并继续处理其他来源。", sourceType))
@@ -1005,6 +1008,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     setSourceReportResult(&sourceReport, len(result.Rules), err)
     if err != nil {
+      data.Incomplete = true
       appendSourceReport(data, sourceReport)
       reportWarning("数据源解析失败", fmt.Sprintf("%s 解析失败或数据无效，已跳过该来源并继续处理其他来源：%s", sourceType, err))
       reportSourceWarning("远程规则异常", sourceType, warnings)
@@ -1789,15 +1793,9 @@ func main() {
     successful := []*dataSet{}
     incomplete := false
     for _, data := range dataSets {
-      failed := false
-      for _, report := range data.SourceReports {
-        if report.Status == "失败" {
-          failed = true
-          incomplete = true
-          break
-        }
-      }
-      if !failed && len(data.Active) > 0 {
+      if data.Incomplete {
+        incomplete = true
+      } else if len(data.Active) > 0 {
         successful = append(successful, data)
       }
     }
