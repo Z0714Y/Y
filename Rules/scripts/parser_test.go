@@ -14,6 +14,7 @@ func TestParseRuleListAutoNormalization(t *testing.T) {
     "HOST,Api.Example.COM",
     "IP6-CIDR,2001:db8::1/64,no-resolve",
     "DOMAIN-KEYWORD,Google",
+    "DOMAIN,NoResolve.Example,no-resolve",
     "USER-AGENT,Example,Agent",
   }, "\n")
   expected := []string{
@@ -22,6 +23,7 @@ func TestParseRuleListAutoNormalization(t *testing.T) {
     "DOMAIN,api.example.com",
     "IP-CIDR6,2001:db8::/64",
     "DOMAIN-KEYWORD,google",
+    "DOMAIN,noresolve.example",
     "USER-AGENT,\"Example,Agent\"",
   }
   got, err := ParseRuleListAuto(input)
