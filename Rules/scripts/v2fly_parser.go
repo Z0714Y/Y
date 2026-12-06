@@ -99,7 +99,7 @@ func parseV2FlyList(path string) (*v2flyList, error) {
   name := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
   list := &v2flyList{name: strings.ToUpper(name)}
   scanner := bufio.NewScanner(file)
-  scanner.Buffer(make([]byte, 4096), int(^uint(0)>>1))
+  scanner.Buffer(make([]byte, 4096), 4<<20)
 
   for lineNumber := 1; scanner.Scan(); lineNumber++ {
     line := strings.TrimSpace(scanner.Text())
@@ -417,32 +417,7 @@ func compactStrings(values []string) []string {
   return result
 }
 
-// 原有 CN → Direct 模块
-
-// ParseV2Fly 浅克隆 V2Fly 仓库并解析 CN 规则列表。
-func ParseV2Fly(uri string) ([]string, error) {
-  uri = strings.TrimSpace(uri)
-  if !strings.HasPrefix(uri, "https://") && !strings.HasPrefix(uri, "http://") {
-    return nil, fmt.Errorf("invalid V2Fly repository URI: %q", uri)
-  }
-  ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
-  defer cancel()
-
-  workDir, err := os.MkdirTemp("", "v2fly-parser-")
-  if err != nil {
-    return nil, err
-  }
-  defer os.RemoveAll(workDir)
-
-  repositoryDir := filepath.Join(workDir, "repository")
-  if err := runV2FlyGit(ctx, "", "clone", "--depth=1", "--filter=blob:none", "--sparse", uri, repositoryDir); err != nil {
-    return nil, err
-  }
-  if err := runV2FlyGit(ctx, repositoryDir, "sparse-checkout", "set", "data"); err != nil {
-    return nil, err
-  }
-  return parseV2FlyData(filepath.Join(repositoryDir, "data"), "CN")
-}
+// V2Fly 分类解析模块
 
 // 读取数据目录中的列表，处理归属关系和 include 后生成目标列表。
 func parseV2FlyData(dataPath, listName string) ([]string, error) {
@@ -507,39 +482,12 @@ func formatV2FlyRules(listName string, entries []v2flyRule) ([]string, error) {
 
 // 新增全量分类模块
 
-// 同步官方 data 目录并独立生成所有真实分类的解析文件。
-func ProcessV2FlyCategories(uri, root string) error {
-  uri = strings.TrimSpace(uri)
-  if !strings.HasPrefix(uri, "https://") && !strings.HasPrefix(uri, "http://") {
-    return fmt.Errorf("invalid V2Fly repository URI: %q", uri)
-  }
-
-  ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
-  defer cancel()
-
+// 使用已同步的官方 data 目录更新全量分类文件。
+func processV2FlyCategories(sourceDir, root, workDir string) error {
   baseDir := filepath.Join(root, "Rules", "data", "v2fly")
   if err := os.MkdirAll(baseDir, 0755); err != nil {
     return err
   }
-  workDir, err := os.MkdirTemp(baseDir, ".v2fly-sync-")
-  if err != nil {
-    return err
-  }
-  defer os.RemoveAll(workDir)
-
-  repositoryDir := filepath.Join(workDir, "repository")
-  if err := runV2FlyGit(ctx, "", "clone", "--depth=1", "--filter=blob:none", "--sparse", uri, repositoryDir); err != nil {
-    return fmt.Errorf("sync V2Fly source: %w", err)
-  }
-  if err := runV2FlyGit(ctx, repositoryDir, "sparse-checkout", "set", "data"); err != nil {
-    return fmt.Errorf("select V2Fly data directory: %w", err)
-  }
-
-  sourceDir := filepath.Join(repositoryDir, "data")
-  if err := validateV2FlySource(sourceDir); err != nil {
-    return fmt.Errorf("validate V2Fly source: %w", err)
-  }
-
   nextSource := filepath.Join(workDir, "source")
   if err := copyV2FlyDirectory(sourceDir, nextSource); err != nil {
     return fmt.Errorf("copy V2Fly source: %w", err)
@@ -750,6 +698,7 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
   }
   sort.Strings(names)
   succeeded, failed := 0, 0
+  states := make(map[string]uint8, len(lists))
   for _, name := range names {
     key := strings.ToUpper(name)
     var resolved []v2flyRule
@@ -757,7 +706,7 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
     if parseError, failed := categoryErrors[key]; failed {
       err = fmt.Errorf("%s", parseError)
     } else {
-      resolved, err = resolveV2FlyList(key, lists, make(map[string]uint8))
+      resolved, err = resolveV2FlyList(key, lists, states)
     }
     var rules []string
     if err == nil {
@@ -850,14 +799,38 @@ func v2flySHA256(content []byte) string {
   return hex.EncodeToString(sum[:])
 }
 
-// 统一执行 CN 规则解析和 V2Fly 全量分类处理。
+// 统一同步一次 V2Fly 仓库，并生成 CN 规则和全部分类。
 func RunV2Fly(uri, root string) ([]string, error) {
-  rules, err := ParseV2Fly(uri)
+  uri = strings.TrimSpace(uri)
+  if !strings.HasPrefix(uri, "https://") {
+    return nil, fmt.Errorf("invalid V2Fly repository URI: %q", uri)
+  }
+
+  ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+  defer cancel()
+  workDir, err := os.MkdirTemp("", "v2fly-run-")
   if err != nil {
     return nil, err
   }
+  defer os.RemoveAll(workDir)
 
-  if err := ProcessV2FlyCategories(uri, root); err != nil {
+  repositoryDir := filepath.Join(workDir, "repository")
+  if err := runV2FlyGit(ctx, "", "clone", "--depth=1", "--filter=blob:none", "--sparse", uri, repositoryDir); err != nil {
+    return nil, err
+  }
+  if err := runV2FlyGit(ctx, repositoryDir, "sparse-checkout", "set", "data"); err != nil {
+    return nil, err
+  }
+
+  sourceDir := filepath.Join(repositoryDir, "data")
+  rules, err := parseV2FlyData(sourceDir, "CN")
+  if err != nil {
+    return nil, err
+  }
+  if err := validateV2FlySource(sourceDir); err != nil {
+    return rules, fmt.Errorf("validate V2Fly source: %w", err)
+  }
+  if err := processV2FlyCategories(sourceDir, root, workDir); err != nil {
     reportPath := filepath.Join(root, "Rules", "reports", "v2fly_categories.md")
     report := "## V2Fly 全量分类处理报告\n状态：失败\n错误：" + strings.Join(strings.Fields(err.Error()), " ") + "\n"
     if mkdirErr := os.MkdirAll(filepath.Dir(reportPath), 0755); mkdirErr != nil {
@@ -867,6 +840,5 @@ func RunV2Fly(uri, root string) ([]string, error) {
     }
     fmt.Printf("::warning title=V2Fly 分类处理失败::%s\n", err)
   }
-
   return rules, nil
 }
