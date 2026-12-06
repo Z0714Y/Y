@@ -1591,12 +1591,12 @@ func writeOutput(d *dataSet) error {
         }
         continue
       }
-      sourceLabels = append(sourceLabels, fmt.Sprintf("%s(%d条)", report.Type, report.Count))
+      sourceLabels = append(sourceLabels, fmt.Sprintf("%s: %d条", report.Type, report.Count))
     }
     if customAdded {
       for index, label := range sourceLabels {
         if label == "" {
-          sourceLabels[index] = fmt.Sprintf("自定义(%d条)", customCount)
+          sourceLabels[index] = fmt.Sprintf("自定义: %d条", customCount)
           break
         }
       }
@@ -1674,7 +1674,7 @@ func writeOutput(d *dataSet) error {
     }
     total := fmt.Sprintf("# TOTAL: %d", len(stats.NewRules))
     if stats.SourceSummary != "" {
-      total += "  " + stats.SourceSummary
+      total += "  (" + stats.SourceSummary + ")"
     }
     header = append(header, total, "")
     return header
