@@ -77,22 +77,103 @@ type v2flyManifest struct {
 
 // 公用基础解析模块
 
-// 在指定目录执行 Git 命令，并返回包含命令输出的错误信息。
-// ------ V2Fly 列表解析与展开 ------
-func runV2FlyGit(ctx context.Context, dir string, args ...string) error {
-  command := exec.CommandContext(ctx, "git", args...)
-  if dir != "" {
-    command.Dir = dir
-  }
-  output, err := command.CombinedOutput()
-  if err != nil {
-    return fmt.Errorf("git %s: %w: %s", strings.Join(args, " "), err, strings.TrimSpace(string(output)))
-  }
-  return nil
-}
+
 
 // 读取单个列表文件，解析规则行和 include 声明。
 func parseV2FlyList(path string) (*v2flyList, error) {
+  // 解析 V2Fly 规则类型、规则值、属性和归属列表。
+  parseV2FlyRule := func(line string) (v2flyRule, error) {
+    fields := strings.Fields(line)
+    if len(fields) == 0 {
+      return v2flyRule{}, fmt.Errorf("empty rule")
+    }
+  
+    kind, value, hasType := strings.Cut(fields[0], ":")
+    if !hasType {
+      kind, value = "domain", fields[0]
+    }
+    kind = strings.ToLower(strings.TrimSpace(kind))
+    value = strings.TrimSpace(value)
+    if kind == "full" || kind == "domain" || kind == "keyword" {
+      value = strings.ToLower(value)
+    }
+    switch kind {
+    case "full", "domain", "keyword", "regexp":
+    default:
+      return v2flyRule{}, fmt.Errorf("unknown V2Fly rule type: %s", kind)
+    }
+    if value == "" {
+      return v2flyRule{}, fmt.Errorf("empty V2Fly rule value")
+    }
+  
+    rule := v2flyRule{kind: kind, value: value}
+    for _, field := range fields[1:] {
+      if len(field) < 2 {
+        return v2flyRule{}, fmt.Errorf("invalid V2Fly field: %s", field)
+      }
+      switch field[0] {
+      case '@':
+        rule.attrs = append(rule.attrs, strings.ToLower(field[1:]))
+      case '&':
+        rule.affiliations = append(rule.affiliations, strings.ToUpper(field[1:]))
+      default:
+        return v2flyRule{}, fmt.Errorf("invalid V2Fly field: %s", field)
+      }
+    }
+    sort.Strings(rule.attrs)
+    rule.attrs = compactStrings(rule.attrs)
+    sort.Strings(rule.affiliations)
+    rule.affiliations = compactStrings(rule.affiliations)
+    return rule, nil
+  }
+
+  // 解析 include 目标及其属性筛选条件。
+  parseV2FlyInclude := func(line string) (v2flyInclude, error) {
+    fields := strings.Fields(strings.TrimSpace(line))
+    if len(fields) == 0 {
+      return v2flyInclude{}, fmt.Errorf("empty V2Fly include")
+    }
+    prefix, name, ok := strings.Cut(fields[0], ":")
+    if !ok || !strings.EqualFold(prefix, "include") || strings.TrimSpace(name) == "" {
+      return v2flyInclude{}, fmt.Errorf("invalid V2Fly include: %s", line)
+    }
+    include := v2flyInclude{name: strings.ToUpper(strings.TrimSpace(name))}
+    for _, field := range fields[1:] {
+      if len(field) < 2 || field[0] != '@' {
+        return v2flyInclude{}, fmt.Errorf("invalid V2Fly include filter: %s", field)
+      }
+      attr := strings.ToLower(field[1:])
+      if strings.HasPrefix(attr, "-") {
+        attr = strings.TrimPrefix(attr, "-")
+        if attr == "" {
+          return v2flyInclude{}, fmt.Errorf("empty V2Fly excluded attribute")
+        }
+        include.banAttrs = append(include.banAttrs, attr)
+      } else {
+        include.mustAttrs = append(include.mustAttrs, attr)
+      }
+    }
+    sort.Strings(include.mustAttrs)
+    include.mustAttrs = compactStrings(include.mustAttrs)
+    sort.Strings(include.banAttrs)
+    include.banAttrs = compactStrings(include.banAttrs)
+    return include, nil
+  }
+
+  // 压缩已排序字符串切片中的连续重复项。
+  compactStrings := func(values []string) []string {
+    if len(values) == 0 {
+      return values
+    }
+    result := values[:1]
+    for _, value := range values[1:] {
+      if value != result[len(result)-1] {
+        result = append(result, value)
+      }
+    }
+    return result
+  }
+
   file, err := os.Open(path)
   if err != nil {
     return nil, err
@@ -135,87 +216,43 @@ func parseV2FlyList(path string) (*v2flyList, error) {
   return list, nil
 }
 
-// 解析 V2Fly 规则类型、规则值、属性和归属列表。
-func parseV2FlyRule(line string) (v2flyRule, error) {
-  fields := strings.Fields(line)
-  if len(fields) == 0 {
-    return v2flyRule{}, fmt.Errorf("empty rule")
-  }
 
-  kind, value, hasType := strings.Cut(fields[0], ":")
-  if !hasType {
-    kind, value = "domain", fields[0]
-  }
-  kind = strings.ToLower(strings.TrimSpace(kind))
-  value = strings.TrimSpace(value)
-  if kind == "full" || kind == "domain" || kind == "keyword" {
-    value = strings.ToLower(value)
-  }
-  switch kind {
-  case "full", "domain", "keyword", "regexp":
-  default:
-    return v2flyRule{}, fmt.Errorf("unknown V2Fly rule type: %s", kind)
-  }
-  if value == "" {
-    return v2flyRule{}, fmt.Errorf("empty V2Fly rule value")
-  }
 
-  rule := v2flyRule{kind: kind, value: value}
-  for _, field := range fields[1:] {
-    if len(field) < 2 {
-      return v2flyRule{}, fmt.Errorf("invalid V2Fly field: %s", field)
-    }
-    switch field[0] {
-    case '@':
-      rule.attrs = append(rule.attrs, strings.ToLower(field[1:]))
-    case '&':
-      rule.affiliations = append(rule.affiliations, strings.ToUpper(field[1:]))
-    default:
-      return v2flyRule{}, fmt.Errorf("invalid V2Fly field: %s", field)
-    }
-  }
-  sort.Strings(rule.attrs)
-  rule.attrs = compactStrings(rule.attrs)
-  sort.Strings(rule.affiliations)
-  rule.affiliations = compactStrings(rule.affiliations)
-  return rule, nil
-}
 
-// 解析 include 目标及其属性筛选条件。
-func parseV2FlyInclude(line string) (v2flyInclude, error) {
-  fields := strings.Fields(strings.TrimSpace(line))
-  if len(fields) == 0 {
-    return v2flyInclude{}, fmt.Errorf("empty V2Fly include")
-  }
-  prefix, name, ok := strings.Cut(fields[0], ":")
-  if !ok || !strings.EqualFold(prefix, "include") || strings.TrimSpace(name) == "" {
-    return v2flyInclude{}, fmt.Errorf("invalid V2Fly include: %s", line)
-  }
-  include := v2flyInclude{name: strings.ToUpper(strings.TrimSpace(name))}
-  for _, field := range fields[1:] {
-    if len(field) < 2 || field[0] != '@' {
-      return v2flyInclude{}, fmt.Errorf("invalid V2Fly include filter: %s", field)
-    }
-    attr := strings.ToLower(field[1:])
-    if strings.HasPrefix(attr, "-") {
-      attr = strings.TrimPrefix(attr, "-")
-      if attr == "" {
-        return v2flyInclude{}, fmt.Errorf("empty V2Fly excluded attribute")
-      }
-      include.banAttrs = append(include.banAttrs, attr)
-    } else {
-      include.mustAttrs = append(include.mustAttrs, attr)
-    }
-  }
-  sort.Strings(include.mustAttrs)
-  include.mustAttrs = compactStrings(include.mustAttrs)
-  sort.Strings(include.banAttrs)
-  include.banAttrs = compactStrings(include.banAttrs)
-  return include, nil
-}
 
 // 递归展开 include，按属性筛选并检测循环引用。
 func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[string]uint8) ([]v2flyRule, error) {
+  // 生成包含归属信息的解析条目键，避免重复规则覆盖不同分类归属。
+  v2flyEntryKey := func(rule v2flyRule) string {
+    return v2flyRuleKey(rule) + "\x00" + strings.Join(rule.affiliations, "\x00")
+  }
+
+  // 判断字符串切片中是否包含指定值。
+  containsString := func(values []string, wanted string) bool {
+    for _, value := range values {
+      if value == wanted {
+        return true
+      }
+    }
+    return false
+  }
+
+  // 判断规则是否满足 include 声明中的属性条件。
+  // ------ V2Fly 规则筛选与格式化 ------
+  v2flyMatchesInclude := func(entry v2flyRule, include v2flyInclude) bool {
+    for _, wanted := range include.mustAttrs {
+      if !containsString(entry.attrs, wanted) {
+        return false
+      }
+    }
+    for _, banned := range include.banAttrs {
+      if containsString(entry.attrs, banned) {
+        return false
+      }
+    }
+    return true
+  }
+
   list := lists[name]
   if list == nil {
     return nil, fmt.Errorf("V2Fly included list not found: %s", name)
@@ -259,31 +296,9 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
   return list.resolved, nil
 }
 
-// 判断规则是否满足 include 声明中的属性条件。
-// ------ V2Fly 规则筛选与格式化 ------
-func v2flyMatchesInclude(entry v2flyRule, include v2flyInclude) bool {
-  for _, wanted := range include.mustAttrs {
-    if !containsString(entry.attrs, wanted) {
-      return false
-    }
-  }
-  for _, banned := range include.banAttrs {
-    if containsString(entry.attrs, banned) {
-      return false
-    }
-  }
-  return true
-}
 
-// 判断字符串切片中是否包含指定值。
-func containsString(values []string, wanted string) bool {
-  for _, value := range values {
-    if value == wanted {
-      return true
-    }
-  }
-  return false
-}
+
+
 
 // 共用规则处理模块
 
@@ -292,18 +307,74 @@ func v2flyRuleKey(rule v2flyRule) string {
   return rule.kind + "\x00" + rule.value + "\x00" + strings.Join(rule.attrs, "\x00")
 }
 
-// 生成包含归属信息的解析条目键，避免重复规则覆盖不同分类归属。
-func v2flyEntryKey(rule v2flyRule) string {
-  return v2flyRuleKey(rule) + "\x00" + strings.Join(rule.affiliations, "\x00")
-}
 
-// 使用通用解析器校验并标准化 V2Fly 域名。
-func normalizeV2FlyDomain(value string) (string, bool) {
-  return NormalizeDomain(value)
-}
+
+
 
 // 按指定属性过滤规则，并转换为通用规则格式。
 func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, excludedAttrs map[string]bool) ([]string, error) {
+  // 使用通用解析器校验并标准化 V2Fly 域名。
+  normalizeV2FlyDomain := func(value string) (string, bool) {
+    return NormalizeDomain(value)
+  }
+
+  // 去除重复条目及被父级 domain 规则覆盖的冗余条目。
+  polishV2FlyEntries := func(entries []v2flyRule) []v2flyRule {
+    parents := make(map[string]bool)
+    for _, entry := range entries {
+      if entry.kind == "domain" {
+        parents[entry.value] = true
+      }
+    }
+  
+    seen := make(map[string]bool, len(entries))
+    result := make([]v2flyRule, 0, len(entries))
+    for _, entry := range entries {
+      key := v2flyRuleKey(entry)
+      if seen[key] {
+        continue
+      }
+      seen[key] = true
+      if entry.kind != "domain" && entry.kind != "full" {
+        result = append(result, entry)
+        continue
+      }
+      parentKey := entry.value
+      if entry.kind == "full" {
+        parentKey = "." + parentKey
+      }
+      redundant := false
+      for {
+        _, parent, ok := strings.Cut(parentKey, ".")
+        if !ok {
+          break
+        }
+        parentKey = parent
+        if parents[parentKey] {
+          redundant = true
+          break
+        }
+      }
+      if !redundant {
+        result = append(result, entry)
+      }
+    }
+    sort.Slice(result, func(i, j int) bool {
+      return v2flyRuleKey(result[i]) < v2flyRuleKey(result[j])
+    })
+    return result
+  }
+
+  // 检查规则是否包含需要排除的属性。
+  v2flyHasExcludedAttr := func(rule v2flyRule, excluded map[string]bool) bool {
+    for _, attr := range rule.attrs {
+      if excluded[attr] {
+        return true
+      }
+    }
+    return false
+  }
+
   filtered := make([]v2flyRule, 0, len(entries))
   for _, entry := range entries {
     if v2flyHasExcludedAttr(entry, excludedAttrs) {
@@ -360,81 +431,21 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
   return rules, nil
 }
 
-// 去除重复条目及被父级 domain 规则覆盖的冗余条目。
-func polishV2FlyEntries(entries []v2flyRule) []v2flyRule {
-  parents := make(map[string]bool)
-  for _, entry := range entries {
-    if entry.kind == "domain" {
-      parents[entry.value] = true
-    }
-  }
 
-  seen := make(map[string]bool, len(entries))
-  result := make([]v2flyRule, 0, len(entries))
-  for _, entry := range entries {
-    key := v2flyRuleKey(entry)
-    if seen[key] {
-      continue
-    }
-    seen[key] = true
-    if entry.kind != "domain" && entry.kind != "full" {
-      result = append(result, entry)
-      continue
-    }
-    parentKey := entry.value
-    if entry.kind == "full" {
-      parentKey = "." + parentKey
-    }
-    redundant := false
-    for {
-      _, parent, ok := strings.Cut(parentKey, ".")
-      if !ok {
-        break
-      }
-      parentKey = parent
-      if parents[parentKey] {
-        redundant = true
-        break
-      }
-    }
-    if !redundant {
-      result = append(result, entry)
-    }
-  }
-  sort.Slice(result, func(i, j int) bool {
-    return v2flyRuleKey(result[i]) < v2flyRuleKey(result[j])
-  })
-  return result
-}
 
-// 检查规则是否包含需要排除的属性。
-func v2flyHasExcludedAttr(rule v2flyRule, excluded map[string]bool) bool {
-  for _, attr := range rule.attrs {
-    if excluded[attr] {
-      return true
-    }
-  }
-  return false
-}
 
-// 压缩已排序字符串切片中的连续重复项。
-func compactStrings(values []string) []string {
-  if len(values) == 0 {
-    return values
-  }
-  result := values[:1]
-  for _, value := range values[1:] {
-    if value != result[len(result)-1] {
-      result = append(result, value)
-    }
-  }
-  return result
-}
+
+
 
 // V2Fly 分类解析模块
 
 // 读取数据目录中的列表，处理归属关系和 include 后生成目标列表。
 func parseV2FlyData(dataPath, listName string) ([]string, error) {
+  // 过滤不需要的属性，将 V2Fly 规则映射为通用规则格式并去重排序。
+  formatV2FlyRules := func(listName string, entries []v2flyRule) ([]string, error) {
+    return formatV2FlyRulesWithExcludedAttrs(listName, entries, map[string]bool{"ads": true, "!cn": true})
+  }
+
   lists := make(map[string]*v2flyList)
   parseErrors := []string{}
   err := filepath.WalkDir(dataPath, func(path string, entry os.DirEntry, walkErr error) error {
@@ -489,160 +500,50 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
   return formatV2FlyRules(name, resolved)
 }
 
-// 过滤不需要的属性，将 V2Fly 规则映射为通用规则格式并去重排序。
-func formatV2FlyRules(listName string, entries []v2flyRule) ([]string, error) {
-  return formatV2FlyRulesWithExcludedAttrs(listName, entries, map[string]bool{"ads": true, "!cn": true})
-}
+
 
 // 新增全量分类模块
 
-// 使用已同步的官方 data 目录更新全量分类文件。
-// ------ V2Fly 分类文件构建 ------
-func processV2FlyCategories(sourceDir, root, workDir string) error {
-  baseDir := filepath.Join(root, "Rules", "data", "v2fly")
-  nextSource := filepath.Join(workDir, "source")
-  if err := copyV2FlyDirectory(sourceDir, nextSource); err != nil {
-    return fmt.Errorf("copy V2Fly source: %w", err)
-  }
-  targetSource := filepath.Join(baseDir, "source")
-  if err := replaceV2FlyDirectory(nextSource, targetSource); err != nil {
-    return fmt.Errorf("update V2Fly source directory: %w", err)
-  }
 
-  manifestPath := filepath.Join(baseDir, "manifest.json")
-  previous := readV2FlyManifest(manifestPath)
-  parsedDir := filepath.Join(baseDir, "parsed")
-  manifest, report := parseV2FlyCategories(targetSource, parsedDir, previous)
-  if err := writeV2FlyManifest(manifestPath, manifest); err != nil {
-    return err
-  }
-  reportPath := filepath.Join(root, "Rules", "reports", "v2fly_categories.md")
-  if err := os.MkdirAll(filepath.Dir(reportPath), 0755); err != nil {
-    return err
-  }
-  if err := writeV2FlyFile(reportPath, []byte(strings.Join(report, "\n")+"\n")); err != nil {
-    return err
-  }
-  if len(report) > 2 && strings.HasPrefix(report[2], "状态：失败") {
-    return fmt.Errorf("process V2Fly categories: %s", strings.Join(report[3:], "; "))
-  }
 
-  fmt.Printf("V2Fly categories: %d source files, %d parsed files\n", len(manifest.SourceFiles), len(manifest.ParsedFiles))
-  return nil
-}
 
-// 检查官方数据目录结构，避免不完整同步覆盖现有数据。
-func validateV2FlySource(sourceDir string) error {
-  info, err := os.Lstat(sourceDir)
-  if err != nil {
-    return err
-  }
-  if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
-    return fmt.Errorf("V2Fly data path is not a regular directory")
-  }
-  entries, err := os.ReadDir(sourceDir)
-  if err != nil {
-    return err
-  }
-  foundCN := false
-  count := 0
-  for _, entry := range entries {
-    if entry.IsDir() || !entry.Type().IsRegular() {
-      return fmt.Errorf("unexpected entry in V2Fly data directory: %s", entry.Name())
-    }
-    if strings.TrimSpace(entry.Name()) == "" || strings.ContainsAny(entry.Name(), "/\\") {
-      return fmt.Errorf("invalid V2Fly category filename: %q", entry.Name())
-    }
-    if entry.Name() == "cn" {
-      foundCN = true
-    }
-    count++
-  }
-  if count == 0 || !foundCN {
-    return fmt.Errorf("V2Fly data directory is incomplete: %d files, cn present: %t", count, foundCN)
-  }
-  return nil
-}
 
-// 复制官方目录中的普通文件，拒绝符号链接和其他特殊文件。
-func copyV2FlyDirectory(source, target string) error {
-  if err := os.MkdirAll(target, 0755); err != nil {
-    return err
-  }
-  entries, err := os.ReadDir(source)
-  if err != nil {
-    return err
-  }
-  for _, entry := range entries {
-    if !entry.Type().IsRegular() {
-      return fmt.Errorf("unsupported V2Fly source entry: %s", entry.Name())
-    }
-    content, err := os.ReadFile(filepath.Join(source, entry.Name()))
-    if err != nil {
-      return err
-    }
-    if err := os.WriteFile(filepath.Join(target, entry.Name()), content, 0644); err != nil {
-      return err
-    }
-  }
-  return nil
-}
 
-// 原子替换程序管理的目录；替换失败时恢复旧目录。
-func replaceV2FlyDirectory(next, target string) error {
-  backup := target + ".backup-" + strings.TrimPrefix(filepath.Base(filepath.Dir(next)), ".v2fly-sync-")
-  if _, err := os.Lstat(backup); err == nil {
-    return fmt.Errorf("V2Fly backup path already exists: %s", backup)
-  } else if !os.IsNotExist(err) {
-    return err
-  }
-  hadTarget := false
-  if _, err := os.Stat(target); err == nil {
-    if err := os.Rename(target, backup); err != nil {
-      return err
-    }
-    hadTarget = true
-  } else if !os.IsNotExist(err) {
-    return err
-  }
-  if err := os.Rename(next, target); err != nil {
-    if hadTarget {
-      if restoreErr := os.Rename(backup, target); restoreErr != nil {
-        return fmt.Errorf("replace V2Fly directory: %w; restore backup: %v", err, restoreErr)
-      }
-    }
-    return err
-  }
-  if hadTarget {
-    return os.RemoveAll(backup)
-  }
-  return nil
-}
 
-// 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
-func readV2FlyManifest(path string) v2flyManifest {
-  manifest := v2flyManifest{
-    SourceFiles: map[string]string{},
-    ParsedFiles: map[string]string{},
-  }
-  content, err := os.ReadFile(path)
-  if err != nil {
-    return manifest
-  }
-  if err := json.Unmarshal(content, &manifest); err != nil {
-    return v2flyManifest{SourceFiles: map[string]string{}, ParsedFiles: map[string]string{}}
-  }
-  if manifest.SourceFiles == nil {
-    manifest.SourceFiles = map[string]string{}
-  }
-  if manifest.ParsedFiles == nil {
-    manifest.ParsedFiles = map[string]string{}
-  }
-  return manifest
-}
+
+
+
 
 // 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
 func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (v2flyManifest, []string) {
+  // 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
+  readV2FlyManifest := func(path string) v2flyManifest {
+    manifest := v2flyManifest{
+      SourceFiles: map[string]string{},
+      ParsedFiles: map[string]string{},
+    }
+    content, err := os.ReadFile(path)
+    if err != nil {
+      return manifest
+    }
+    if err := json.Unmarshal(content, &manifest); err != nil {
+      return v2flyManifest{SourceFiles: map[string]string{}, ParsedFiles: map[string]string{}}
+    }
+    if manifest.SourceFiles == nil {
+      manifest.SourceFiles = map[string]string{}
+    }
+    if manifest.ParsedFiles == nil {
+      manifest.ParsedFiles = map[string]string{}
+    }
+    return manifest
+  }
+
+  // 计算文件内容的 SHA-256。
+  v2flySHA256 := func(content []byte) string {
+    sum := sha256.Sum256(content)
+    return hex.EncodeToString(sum[:])
+  }
+
   manifest := v2flyManifest{
     SourceFiles: map[string]string{},
     ParsedFiles: map[string]string{},
@@ -806,20 +707,9 @@ func writeV2FlyFile(path string, content []byte) error {
   return os.Rename(tempPath, path)
 }
 
-// 原子写入 manifest。
-func writeV2FlyManifest(path string, manifest v2flyManifest) error {
-  content, err := json.MarshalIndent(manifest, "", "  ")
-  if err != nil {
-    return err
-  }
-  return writeV2FlyFile(path, append(content, '\n'))
-}
 
-// 计算文件内容的 SHA-256。
-func v2flySHA256(content []byte) string {
-  sum := sha256.Sum256(content)
-  return hex.EncodeToString(sum[:])
-}
+
+
 
 // 仅允许从 GitHub HTTPS 仓库同步 V2Fly 数据。
 // ------ V2Fly 来源同步入口 ------
@@ -837,6 +727,152 @@ func validV2FlyURI(raw string) bool {
 
 // 统一同步一次 V2Fly 仓库，并生成 CN 规则和全部分类。
 func RunV2Fly(uri, root string) ([]string, error) {
+  // 在指定目录执行 Git 命令，并返回包含命令输出的错误信息。
+  // ------ V2Fly 列表解析与展开 ------
+  runV2FlyGit := func(ctx context.Context, dir string, args ...string) error {
+    command := exec.CommandContext(ctx, "git", args...)
+    if dir != "" {
+      command.Dir = dir
+    }
+    output, err := command.CombinedOutput()
+    if err != nil {
+      return fmt.Errorf("git %s: %w: %s", strings.Join(args, " "), err, strings.TrimSpace(string(output)))
+    }
+    return nil
+  }
+
+  // 检查官方数据目录结构，避免不完整同步覆盖现有数据。
+  validateV2FlySource := func(sourceDir string) error {
+    info, err := os.Lstat(sourceDir)
+    if err != nil {
+      return err
+    }
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("V2Fly data path is not a regular directory")
+    }
+    entries, err := os.ReadDir(sourceDir)
+    if err != nil {
+      return err
+    }
+    foundCN := false
+    count := 0
+    for _, entry := range entries {
+      if entry.IsDir() || !entry.Type().IsRegular() {
+        return fmt.Errorf("unexpected entry in V2Fly data directory: %s", entry.Name())
+      }
+      if strings.TrimSpace(entry.Name()) == "" || strings.ContainsAny(entry.Name(), "/\\") {
+        return fmt.Errorf("invalid V2Fly category filename: %q", entry.Name())
+      }
+      if entry.Name() == "cn" {
+        foundCN = true
+      }
+      count++
+    }
+    if count == 0 || !foundCN {
+      return fmt.Errorf("V2Fly data directory is incomplete: %d files, cn present: %t", count, foundCN)
+    }
+    return nil
+  }
+
+  // 使用已同步的官方 data 目录更新全量分类文件。
+  // ------ V2Fly 分类文件构建 ------
+  processV2FlyCategories := func(sourceDir, root, workDir string) error {
+    // 复制官方目录中的普通文件，拒绝符号链接和其他特殊文件。
+    copyV2FlyDirectory := func(source, target string) error {
+      if err := os.MkdirAll(target, 0755); err != nil {
+        return err
+      }
+      entries, err := os.ReadDir(source)
+      if err != nil {
+        return err
+      }
+      for _, entry := range entries {
+        if !entry.Type().IsRegular() {
+          return fmt.Errorf("unsupported V2Fly source entry: %s", entry.Name())
+        }
+        content, err := os.ReadFile(filepath.Join(source, entry.Name()))
+        if err != nil {
+          return err
+        }
+        if err := os.WriteFile(filepath.Join(target, entry.Name()), content, 0644); err != nil {
+          return err
+        }
+      }
+      return nil
+    }
+  
+    // 原子替换程序管理的目录；替换失败时恢复旧目录。
+    replaceV2FlyDirectory := func(next, target string) error {
+      backup := target + ".backup-" + strings.TrimPrefix(filepath.Base(filepath.Dir(next)), ".v2fly-sync-")
+      if _, err := os.Lstat(backup); err == nil {
+        return fmt.Errorf("V2Fly backup path already exists: %s", backup)
+      } else if !os.IsNotExist(err) {
+        return err
+      }
+      hadTarget := false
+      if _, err := os.Stat(target); err == nil {
+        if err := os.Rename(target, backup); err != nil {
+          return err
+        }
+        hadTarget = true
+      } else if !os.IsNotExist(err) {
+        return err
+      }
+      if err := os.Rename(next, target); err != nil {
+        if hadTarget {
+          if restoreErr := os.Rename(backup, target); restoreErr != nil {
+            return fmt.Errorf("replace V2Fly directory: %w; restore backup: %v", err, restoreErr)
+          }
+        }
+        return err
+      }
+      if hadTarget {
+        return os.RemoveAll(backup)
+      }
+      return nil
+    }
+  
+    // 原子写入 manifest。
+    writeV2FlyManifest := func(path string, manifest v2flyManifest) error {
+      content, err := json.MarshalIndent(manifest, "", "  ")
+      if err != nil {
+        return err
+      }
+      return writeV2FlyFile(path, append(content, '\n'))
+    }
+  
+    baseDir := filepath.Join(root, "Rules", "data", "v2fly")
+    nextSource := filepath.Join(workDir, "source")
+    if err := copyV2FlyDirectory(sourceDir, nextSource); err != nil {
+      return fmt.Errorf("copy V2Fly source: %w", err)
+    }
+    targetSource := filepath.Join(baseDir, "source")
+    if err := replaceV2FlyDirectory(nextSource, targetSource); err != nil {
+      return fmt.Errorf("update V2Fly source directory: %w", err)
+    }
+  
+    manifestPath := filepath.Join(baseDir, "manifest.json")
+    previous := readV2FlyManifest(manifestPath)
+    parsedDir := filepath.Join(baseDir, "parsed")
+    manifest, report := parseV2FlyCategories(targetSource, parsedDir, previous)
+    if err := writeV2FlyManifest(manifestPath, manifest); err != nil {
+      return err
+    }
+    reportPath := filepath.Join(root, "Rules", "reports", "v2fly_categories.md")
+    if err := os.MkdirAll(filepath.Dir(reportPath), 0755); err != nil {
+      return err
+    }
+    if err := writeV2FlyFile(reportPath, []byte(strings.Join(report, "\n")+"\n")); err != nil {
+      return err
+    }
+    if len(report) > 2 && strings.HasPrefix(report[2], "状态：失败") {
+      return fmt.Errorf("process V2Fly categories: %s", strings.Join(report[3:], "; "))
+    }
+  
+    fmt.Printf("V2Fly categories: %d source files, %d parsed files\n", len(manifest.SourceFiles), len(manifest.ParsedFiles))
+    return nil
+  }
+
   uri = strings.TrimSpace(uri)
   if !validV2FlyURI(uri) {
     return nil, fmt.Errorf("invalid V2Fly GitHub repository URI: %q", uri)
