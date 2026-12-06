@@ -172,5 +172,11 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
     Rules: result.Rules,
     Warnings: result.Warnings,
     WhitelistDomains: result.WhitelistDomains,
+    Snapshot: &sourceSnapshot{
+      Directory: "gfwlist",
+      RawFiles: map[string][]byte{"gfwlist.txt": []byte(content)},
+      ParsedName: "gfwlist.txt",
+      Parsed: []byte(strings.Join(result.Rules, "\n") + "\n"),
+    },
   }, nil
 }
