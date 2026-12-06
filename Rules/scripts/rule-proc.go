@@ -345,6 +345,25 @@ func writeSourceSnapshot(root string, snapshot *sourceSnapshot) error {
   } else if !os.IsNotExist(err) {
     return err
   }
+  backup := target + ".backup"
+  if info, err := os.Lstat(backup); err == nil {
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("snapshot backup is not a regular directory: %s", backup)
+    }
+    if _, targetErr := os.Lstat(target); os.IsNotExist(targetErr) {
+      if err := os.Rename(backup, target); err != nil {
+        return err
+      }
+    } else if targetErr == nil {
+      if err := os.RemoveAll(backup); err != nil {
+        return err
+      }
+    } else {
+      return targetErr
+    }
+  } else if !os.IsNotExist(err) {
+    return err
+  }
   staging, err := os.MkdirTemp(parent, "."+snapshot.Directory+".tmp-*")
   if err != nil {
     return err
@@ -369,7 +388,6 @@ func writeSourceSnapshot(root string, snapshot *sourceSnapshot) error {
   if err := writeAtomicFile(filepath.Join(parsedDir, snapshot.ParsedName), snapshot.Parsed); err != nil {
     return err
   }
-  backup := target + ".backup"
   if _, err := os.Lstat(backup); err == nil {
     return fmt.Errorf("snapshot backup already exists: %s", backup)
   } else if !os.IsNotExist(err) {
