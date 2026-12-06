@@ -455,7 +455,7 @@ func buildHTTPHelpers() (
         return fmt.Errorf("refusing unsafe source redirect")
       }
       _, valid := parseSourceURL(req.URL.String())
-      if !valid || via[0].URL.Scheme == "https" && req.URL.Scheme != "https" {
+      if !valid || via[len(via)-1].URL.Scheme == "https" && req.URL.Scheme != "https" {
         return fmt.Errorf("refusing unsafe source redirect")
       }
       if len(via) > 5 {
