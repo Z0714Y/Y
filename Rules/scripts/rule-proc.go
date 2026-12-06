@@ -677,21 +677,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     return filtered, skipped, warnings
   }
-  // 汇总被跳过的规则类型及数量。
-  formatSkippedRuleCounts := func(skipped map[string]int) (int, string) {
-    kinds := make([]string, 0, len(skipped))
-    total := 0
-    for kind, count := range skipped {
-      kinds = append(kinds, kind)
-      total += count
-    }
-    sort.Strings(kinds)
-    details := make([]string, 0, len(kinds))
-    for _, kind := range kinds {
-      details = append(details, fmt.Sprintf("%s: %d", kind, skipped[kind]))
-    }
-    return total, strings.Join(details, ", ")
-  }
   // 模块四：执行白名单过滤并记录冲突
   filterRules := func(rules, whitelistDomains, whitelistIPs []string) ([]string, []pair, []pair, []string) {
     // 步骤一：标准化白名单
@@ -893,19 +878,12 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       for sectionIndex := range sections {
         data.SourceSections[sourceType] = append(data.SourceSections[sourceType], sectionStart+sectionIndex)
       }
-      status := "成功"
-      if len(warnings) > 0 {
-        status = "部分成功"
-        for _, warning := range warnings {
-          fmt.Printf("::warning title=本地规则异常::%s：%s\n", sourceType, warning)
-        }
+      for _, warning := range warnings {
+        fmt.Printf("::warning title=本地规则异常::%s：%s\n", sourceType, warning)
       }
       sourceReport := newSourceReport(sourceType, "本地")
       sourceReport.Warnings = warnings
       setSourceReportResult(&sourceReport, count, nil)
-      if status == "部分成功" {
-        sourceReport.Status = status
-      }
       appendSourceReport(data, sourceReport)
       continue
     }
