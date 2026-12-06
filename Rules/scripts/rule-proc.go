@@ -356,6 +356,7 @@ func safePath(root, p string) (string, error) {
 
 
 // ------ HTTP 传输模块 ------
+// 来源地址由 config.json 固定配置，HTTP 模块仅负责 URL 校验、安全请求和内容获取，不负责动态发现或筛选来源。
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
 // buildHTTPHelpers 构建远程来源校验和内容获取能力。
 func buildHTTPHelpers() (
