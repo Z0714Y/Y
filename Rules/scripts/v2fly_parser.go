@@ -857,10 +857,12 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
 
 
 // ------ V2Fly 来源适配模块 ------
-func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
+func parseV2FlySource(source sourceData, root string, report *sourceReport) (parsedSource, error) {
   rules, summary, warnings, err := RunV2Fly(source.Config.Args.URI, root)
+  report.Summary = summary
+  report.Warnings = append(report.Warnings, warnings...)
   if err != nil {
     return parsedSource{}, err
   }
-  return parsedSource{Rules: rules, Summary: summary, Warnings: warnings}, nil
+  return parsedSource{Rules: rules}, nil
 }
