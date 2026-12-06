@@ -113,8 +113,34 @@ func pythonTrimSpace(value string) string {
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
 // ------ 规则列表解析模块 ------
 func ParseRuleListAuto(content string) ([]string, error) {
-  // 判断字符是否为 ASCII 字母或数字。
-  isASCIIAlphaNumeric := func(r rune) bool { return isASCIIAlpha(r) || isASCIIDigit(r) }
+  // 拆分文本行并统一处理换行边界。
+    splitLines := func(content string) []string {
+      if content == "" {
+        return nil
+      }
+      var lines []string
+      start := 0
+      for index := 0; index < len(content); {
+        r, size := utf8.DecodeRuneInString(content[index:])
+        if r != '\n' && r != '\r' && r != '\v' && r != '\f' &&
+          r != '\u001c' && r != '\u001d' && r != '\u001e' &&
+          r != '\u0085' && r != '\u2028' && r != '\u2029' {
+          index += size
+          continue
+        }
+        lines = append(lines, content[start:index])
+        index += size
+        if r == '\r' && index < len(content) && content[index] == '\n' {
+          index++
+        }
+        start = index
+      }
+      if start < len(content) {
+        lines = append(lines, content[start:])
+      }
+      return lines
+    }
+
 
   // 判断字符是否为 ASCII 数字。
   isASCIIDigit := func(r rune) bool        { return r >= '0' && r <= '9' }
@@ -124,6 +150,9 @@ func ParseRuleListAuto(content string) ([]string, error) {
 
   // 判断字符是否为 ASCII 大写字母。
   isASCIIUpper := func(r rune) bool        { return r >= 'A' && r <= 'Z' }
+
+  // 判断字符是否为 ASCII 字母或数字。
+  isASCIIAlphaNumeric := func(r rune) bool { return isASCIIAlpha(r) || isASCIIDigit(r) }
 
   // 校验并标准化 IPv4 或 IPv6 地址及网段。
   normalizeIP := func(value string, version int) (string, bool) {
@@ -573,33 +602,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
 // 使用通用解析器自动识别规则格式。
 // ------ 自定义来源适配模块 ------
 func parseCustomSource(source sourceData, root string) (parsedSource, error) {
-  // 拆分文本行并统一处理换行边界。
-  splitLines := func(content string) []string {
-    if content == "" {
-      return nil
-    }
-    var lines []string
-    start := 0
-    for index := 0; index < len(content); {
-      r, size := utf8.DecodeRuneInString(content[index:])
-      if r != '\n' && r != '\r' && r != '\v' && r != '\f' &&
-        r != '\u001c' && r != '\u001d' && r != '\u001e' &&
-        r != '\u0085' && r != '\u2028' && r != '\u2029' {
-        index += size
-        continue
-      }
-      lines = append(lines, content[start:index])
-      index += size
-      if r == '\r' && index < len(content) && content[index] == '\n' {
-        index++
-      }
-      start = index
-    }
-    if start < len(content) {
-      lines = append(lines, content[start:])
-    }
-    return lines
-  }
+  
 
   content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
