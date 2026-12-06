@@ -1040,27 +1040,21 @@ func filterWhitelist(rules []string, ds map[string]bool, nets []netip.Prefix) ([
   }
   return kept, removed, conflicts
 }
-// 查找能够覆盖指定规则的域名后缀规则。
-func suffixCover(r string, suffixes []string) string {
-  k, _, _ := splitRule(r)
-  d := domainOf(r)
-  if d == "" || (k != "DOMAIN" && k != "DOMAIN-SUFFIX") {
+// 查找能够覆盖指定域名规则的最宽后缀规则。
+func suffixCoverRule(rule string, suffixes map[string]string) string {
+  kind, _, _ := splitRule(rule)
+  domain := domainOf(rule)
+  if domain == "" || kind != "DOMAIN" && kind != "DOMAIN-SUFFIX" {
     return ""
   }
-  matches := []string{}
-  for _, s := range suffixes {
-    if domainCovered(k, d, s) {
-      matches = append(matches, s)
+  parents := ancestors(domain)
+  for i := len(parents) - 1; i >= 0; i-- {
+    suffix := parents[i]
+    if domainCovered(kind, domain, suffix) {
+      if cover := suffixes[suffix]; cover != "" {
+        return cover
+      }
     }
-  }
-  sort.Slice(matches, func(i, j int) bool {
-    if len(matches[i]) != len(matches[j]) {
-      return len(matches[i]) < len(matches[j])
-    }
-    return naturalLess(matches[i], matches[j])
-  })
-  if len(matches) > 0 {
-    return matches[0]
   }
   return ""
 }
@@ -1078,27 +1072,20 @@ func reduceUpstream(rules []string, events *[]event) []string {
       uniq = append(uniq, r)
     }
   }
-  suffixes := []string{}
-  for _, r := range uniq {
-    if k, _, _ := splitRule(r); k == "DOMAIN-SUFFIX" {
-      if d := domainOf(r); d != "" {
-        suffixes = append(suffixes, d)
+  suffixes := make(map[string]string)
+  for _, rule := range uniq {
+    if kind, _, _ := splitRule(rule); kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(rule); domain != "" {
+        suffixes[domain] = rule
       }
     }
   }
-  kept := []string{}
-  for _, r := range uniq {
-    if s := suffixCover(r, suffixes); s != "" {
-      cover := "DOMAIN-SUFFIX," + s
-      for _, x := range uniq {
-        if k, _, _ := splitRule(x); k == "DOMAIN-SUFFIX" && domainOf(x) == s {
-          cover = x
-          break
-        }
-      }
-      *events = append(*events, event{"UPSTREAM_COVERED", r, cover, "上游", "上游", "被上游域名后缀规则覆盖，已移除"})
+  kept := make([]string, 0, len(uniq))
+  for _, rule := range uniq {
+    if cover := suffixCoverRule(rule, suffixes); cover != "" {
+      *events = append(*events, event{"UPSTREAM_COVERED", rule, cover, "上游", "上游", "被上游域名后缀规则覆盖，已移除"})
     } else {
-      kept = append(kept, r)
+      kept = append(kept, rule)
     }
   }
   type pairNet struct {
@@ -1144,17 +1131,17 @@ func logRemoved(rule, source, reason, cover, coverSource string) {
 func deduplicate(d *dataSet) {
   d.Upstream = reduceUpstream(d.Upstream, &d.Events)
   upKeys := map[string]string{}
-  suffixes := []string{}
+  suffixes := make(map[string]string)
   upNets := []ipInfo{}
-  for _, r := range d.Upstream {
-    upKeys[canonical(r)] = r
-    if k, _, _ := splitRule(r); k == "DOMAIN-SUFFIX" {
-      if x := domainOf(r); x != "" {
-        suffixes = append(suffixes, x)
+  for _, rule := range d.Upstream {
+    upKeys[canonical(rule)] = rule
+    if kind, _, _ := splitRule(rule); kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(rule); domain != "" {
+        suffixes[domain] = rule
       }
     }
-    if n, ok := ipOf(r); ok {
-      upNets = append(upNets, n)
+    if network, ok := ipOf(rule); ok {
+      upNets = append(upNets, network)
     }
   }
   rm := map[int]bool{}
@@ -1165,14 +1152,7 @@ func deduplicate(d *dataSet) {
       rm[i] = true
       continue
     }
-    if s := suffixCover(e.Rule, suffixes); s != "" {
-      cover := "DOMAIN-SUFFIX," + s
-      for _, x := range d.Upstream {
-        if k, _, _ := splitRule(x); k == "DOMAIN-SUFFIX" && domainOf(x) == s {
-          cover = x
-          break
-        }
-      }
+    if cover := suffixCoverRule(e.Rule, suffixes); cover != "" {
       logRemoved(e.Rule, e.Source, "COVERED", cover, "Upstream")
       d.Events = append(d.Events, event{"COVERED", e.Rule, cover, e.Source, "Upstream", "冲突规则已移除，保留覆盖规则或先出现规则"})
       rm[i] = true
