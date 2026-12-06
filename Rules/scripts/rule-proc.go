@@ -583,13 +583,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     SourceSections: map[string][]int{},
     SourceTypes: map[string]string{},
   }
-  // 模块一：处理来源类型和本地规则分组
-  sourceKind := func(source inputConfig) string {
-    if source.Args.Path != "" {
-      return "本地"
-    }
-    return "远程"
-  }
+  // 模块一：处理本地规则分组
   parseSections := func(lines []string) []section {
     out := []section{}
     idx := -1
@@ -622,12 +616,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       }
     }
     return out
-  }
-  sectionName := func(s section) string {
-    if s.HasHeader {
-      return s.Header
-    }
-    return "(未分组)"
   }
   // 专用解析器的统一调用签名。
   type sourceParser func(sourceData, string) (parsedSource, error)
@@ -821,7 +809,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     if source.Error != "" {
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
-        Kind: sourceKind(source.Config),
+        Kind: map[bool]string{true: "本地", false: "远程"}[source.Config.Args.Path != ""],
         Status: "失败",
         Error: source.Error,
       })
@@ -951,8 +939,12 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     })
   }
   for sectionIndex, section := range data.Sections {
+    name := "(未分组)"
+    if section.HasHeader {
+      name = section.Header
+    }
     for ruleIndex, rule := range section.Rules {
-      data.Entries = append(data.Entries, entry{rule, sectionName(section), sectionIndex, ruleIndex})
+      data.Entries = append(data.Entries, entry{rule, name, sectionIndex, ruleIndex})
     }
   }
   return data, nil
@@ -1381,18 +1373,15 @@ func deduplicate(d *dataSet) {
     }
   }
   // 模块三：远程规则优先过滤本地规则
-  upKeys := remoteKeys
-  suffixes := remoteSuffixes
-  upNetRules := remoteNetworks
   rm := map[int]bool{}
   for i, item := range d.Entries {
-    if cover, exists := upKeys[canonical(item.Rule)]; exists {
+    if cover, exists := remoteKeys[canonical(item.Rule)]; exists {
       logRemoved(item.Rule, item.Source, "DUPLICATE", cover.Rule, cover.Source)
       d.Events = append(d.Events, event{"DUPLICATE", item.Rule, cover.Rule, item.Source, cover.Source, "与远程规则重复，已移除本地规则；请检查并清理本地输入"})
       rm[i] = true
       continue
     }
-    if cover := suffixCoverRule(item.Rule, suffixes); cover != "" {
+    if cover := suffixCoverRule(item.Rule, remoteSuffixes); cover != "" {
       source := remoteSources[cover]
       logRemoved(item.Rule, item.Source, "COVERED", cover, source)
       d.Events = append(d.Events, event{"COVERED", item.Rule, cover, item.Source, source, "被远程域名后缀规则覆盖，已移除本地规则；请检查并清理本地输入"})
@@ -1402,7 +1391,7 @@ func deduplicate(d *dataSet) {
     if network, ok := ipOf(item.Rule); ok {
       for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
         parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
-        if cover := upNetRules[parent.String()]; cover != "" {
+        if cover := remoteNetworks[parent.String()]; cover != "" {
           source := remoteSources[cover]
           logRemoved(item.Rule, item.Source, "COVERED", cover, source)
           d.Events = append(d.Events, event{"COVERED", item.Rule, cover, item.Source, source, "被远程 IP 网段覆盖，已移除本地规则；请检查并清理本地输入"})
