@@ -197,7 +197,7 @@ type section struct {
   Rules     []string
   Comments  []string
  }
-// 记录单条规则及其来源、所在分组、位置和有效性。
+// 记录单条规则及其来源、所在分组和位置。
 type entry struct {
   Rule, Source   string
   Section, Index int
@@ -960,7 +960,7 @@ func parseSections(lines []string) []section {
       idx = len(out) - 1
     } else if t != "" {
       if idx < 0 {
-        out = append(out, section{Source: source})
+        out = append(out, section{})
         idx = len(out) - 1
       }
       out[idx].Rules = append(out[idx].Rules, t)
