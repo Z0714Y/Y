@@ -29,193 +29,195 @@ import (
   "golang.org/x/net/idna"
 )
 
-// GreatFire API 每次请求的分页条目数。
 // ------ GreatFire 解析模块 ------
-const greatFirePageSize = 200
-const greatFireMaxRetryDelay = 30 * time.Second
-const greatFireMaxResponseSize = 8 << 20
-const greatFireMaxTotal = 2000000
 
-// 保存 GreatFire API 单页响应中的总数和域名条目。
-type greatFirePage struct {
-  // API 返回的数据总条数。
-  Total int `json:"total"`
-  // 当前分页中的可注册域名条目。
-  Items []struct {
-    // 可注册域名，后续转换为 DOMAIN-SUFFIX 规则。
-    Registrable string `json:"registrable"`
-  } `json:"items"`
-}
 
-// 校验并标准化 GreatFire 返回的域名，过滤不支持的字符。
-func normalizeGreatFireDomain(value string) string {
-  domain := strings.TrimSpace(value)
-  if domain == "" || strings.ContainsAny(domain, "/*_") {
-    return ""
-  }
-  domain = strings.TrimSuffix(domain, ".")
-  ascii, err := idna.Lookup.ToASCII(domain)
-  if err != nil {
-    return ""
-  }
-  ascii = strings.ToLower(ascii)
-  if len(ascii) == 0 || len(ascii) > 253 {
-    return ""
-  }
-  labels := strings.Split(ascii, ".")
-  for _, label := range labels {
-    if label == "" || len(label) > 63 {
+
+
+
+
+
+
+// ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
+func ParseGreatFire(apiURL string) (map[string]struct{
+  const greatFirePageSize = 200
+    const greatFireMaxRetryDelay = 30 * time.Second
+    const greatFireMaxResponseSize = 8 << 20
+    const greatFireMaxTotal = 2000000
+    type greatFirePage struct {
+      Total int `json:"total"`
+      Items []struct {
+        Registrable string `json:"registrable"`
+      } `json:"items"`
+    }
+
+  // 校验并标准化 GreatFire 返回的域名，过滤不支持的字符。
+  normalizeGreatFireDomain := func(value string) string {
+    domain := strings.TrimSpace(value)
+    if domain == "" || strings.ContainsAny(domain, "/*_") {
       return ""
     }
-    for i, r := range label {
-      if !(r >= 'a' && r <= 'z' || r >= '0' && r <= '9' || r == '-' && i > 0 && i < len(label)-1) {
+    domain = strings.TrimSuffix(domain, ".")
+    ascii, err := idna.Lookup.ToASCII(domain)
+    if err != nil {
+      return ""
+    }
+    ascii = strings.ToLower(ascii)
+    if len(ascii) == 0 || len(ascii) > 253 {
+      return ""
+    }
+    labels := strings.Split(ascii, ".")
+    for _, label := range labels {
+      if label == "" || len(label) > 63 {
         return ""
       }
-    }
-  }
-  last := labels[len(labels)-1]
-  allDigits := true
-  for _, r := range last {
-    if r < '0' || r > '9' {
-      allDigits = false
-      break
-    }
-  }
-  if allDigits {
-    return ""
-  }
-  return ascii
-}
-
-// 根据响应头和重试次数计算下一次请求前的等待时间。
-func greatFireRetryDelay(resp *http.Response, attempt int) time.Duration {
-  if resp != nil {
-    value := strings.TrimSpace(resp.Header.Get("Retry-After"))
-    if seconds, err := strconv.ParseFloat(value, 64); err == nil && seconds >= 0 {
-      if seconds >= greatFireMaxRetryDelay.Seconds() {
-        return greatFireMaxRetryDelay
+      for i, r := range label {
+        if !(r >= 'a' && r <= 'z' || r >= '0' && r <= '9' || r == '-' && i > 0 && i < len(label)-1) {
+          return ""
+        }
       }
-      return time.Duration(seconds * float64(time.Second))
     }
-    if target, err := http.ParseTime(value); err == nil {
-      if delay := time.Until(target); delay > 0 {
-        if delay > greatFireMaxRetryDelay {
+    last := labels[len(labels)-1]
+    allDigits := true
+    for _, r := range last {
+      if r < '0' || r > '9' {
+        allDigits = false
+        break
+      }
+    }
+    if allDigits {
+      return ""
+    }
+    return ascii
+  }
+
+  // 根据响应头和重试次数计算下一次请求前的等待时间。
+  greatFireRetryDelay := func(resp *http.Response, attempt int) time.Duration {
+    if resp != nil {
+      value := strings.TrimSpace(resp.Header.Get("Retry-After"))
+      if seconds, err := strconv.ParseFloat(value, 64); err == nil && seconds >= 0 {
+        if seconds >= greatFireMaxRetryDelay.Seconds() {
           return greatFireMaxRetryDelay
         }
-        return delay
+        return time.Duration(seconds * float64(time.Second))
       }
-      return 0
+      if target, err := http.ParseTime(value); err == nil {
+        if delay := time.Until(target); delay > 0 {
+          if delay > greatFireMaxRetryDelay {
+            return greatFireMaxRetryDelay
+          }
+          return delay
+        }
+        return 0
+      }
+    }
+    delay := time.Second << attempt
+    if delay > 8*time.Second {
+      return 8 * time.Second
+    }
+    return delay
+  }
+
+  // 等待重试间隔，同时允许整体任务及时取消。
+  waitGreatFire := func(ctx context.Context, delay time.Duration) error {
+    timer := time.NewTimer(delay)
+    defer timer.Stop()
+    select {
+    case <-timer.C:
+      return nil
+    case <-ctx.Done():
+      return ctx.Err()
     }
   }
-  delay := time.Second << attempt
-  if delay > 8*time.Second {
-    return 8 * time.Second
-  }
-  return delay
-}
 
-// 等待重试间隔，同时允许整体任务及时取消。
-func waitGreatFire(ctx context.Context, delay time.Duration) error {
-  timer := time.NewTimer(delay)
-  defer timer.Stop()
-  select {
-  case <-timer.C:
-    return nil
-  case <-ctx.Done():
-    return ctx.Err()
-  }
-}
-
-// 请求指定分页，校验响应并提取该页域名。
-func fetchGreatFirePage(ctx context.Context, apiURL string, offset int, client *http.Client) (int, []string, error) {
-  u, err := url.Parse(apiURL)
-  if err != nil {
-    return 0, nil, err
-  }
-  q := u.Query()
-  q.Set("status", "blocked")
-  q.Set("limit", strconv.Itoa(greatFirePageSize))
-  q.Set("offset", strconv.Itoa(offset))
-  u.RawQuery = q.Encode()
-
-  var lastErr error
-  for attempt := 0; attempt <= 3; attempt++ {
-    req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
+  // 请求指定分页，校验响应并提取该页域名。
+  fetchGreatFirePage := func(ctx context.Context, apiURL string, offset int, client *http.Client) (int, []string, error) {
+    u, err := url.Parse(apiURL)
     if err != nil {
       return 0, nil, err
     }
-    req.Header.Set("Accept", "application/json")
-    req.Header.Set("User-Agent", "Mozilla/5.0")
-    resp, err := client.Do(req)
-    if err != nil {
-      lastErr = err
-    } else {
-      var data greatFirePage
-      if resp.StatusCode == http.StatusOK {
-        body, readErr := io.ReadAll(io.LimitReader(resp.Body, greatFireMaxResponseSize+1))
-        closeErr := resp.Body.Close()
-        if readErr == nil && len(body) > greatFireMaxResponseSize {
-          return 0, nil, fmt.Errorf("GreatFire response exceeds %d bytes at offset %d", greatFireMaxResponseSize, offset)
-        }
-        if readErr != nil {
-          err = readErr
-        } else if closeErr != nil {
-          err = closeErr
-        } else {
-          err = json.Unmarshal(body, &data)
-        }
-        if err == nil {
-          if data.Total < 0 || data.Items == nil {
-            return 0, nil, fmt.Errorf("invalid API response at offset %d: total=%d", offset, data.Total)
-          }
-          if offset > 0 && offset >= data.Total {
-            return 0, nil, fmt.Errorf("offset %d is outside total %d", offset, data.Total)
-          }
-          expected := data.Total - offset
-          if expected > greatFirePageSize {
-            expected = greatFirePageSize
-          }
-          if len(data.Items) != expected {
-            return 0, nil, fmt.Errorf("incomplete API page at offset %d: got %d, expected %d", offset, len(data.Items), expected)
-          }
-          domains := make([]string, 0, len(data.Items))
-          for _, item := range data.Items {
-            domain := normalizeGreatFireDomain(item.Registrable)
-            if domain != "" {
-              domains = append(domains, domain)
-            }
-          }
-          return data.Total, domains, nil
-        }
-        lastErr = err
-      } else {
-        lastErr = fmt.Errorf("HTTP %d", resp.StatusCode)
-        retryable := resp.StatusCode == http.StatusTooManyRequests ||
-          resp.StatusCode >= http.StatusInternalServerError
-        delay := greatFireRetryDelay(resp, attempt)
-        resp.Body.Close()
-        if !retryable {
-          return 0, nil, lastErr
-        }
-        if attempt < 3 {
-          if err := waitGreatFire(ctx, delay); err != nil {
-            return 0, nil, err
-          }
-          continue
-        }
-      }
-    }
-    if attempt < 3 {
-      if err := waitGreatFire(ctx, time.Second<<attempt); err != nil {
+    q := u.Query()
+    q.Set("status", "blocked")
+    q.Set("limit", strconv.Itoa(greatFirePageSize))
+    q.Set("offset", strconv.Itoa(offset))
+    u.RawQuery = q.Encode()
+  
+    var lastErr error
+    for attempt := 0; attempt <= 3; attempt++ {
+      req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
+      if err != nil {
         return 0, nil, err
       }
+      req.Header.Set("Accept", "application/json")
+      req.Header.Set("User-Agent", "Mozilla/5.0")
+      resp, err := client.Do(req)
+      if err != nil {
+        lastErr = err
+      } else {
+        var data greatFirePage
+        if resp.StatusCode == http.StatusOK {
+          body, readErr := io.ReadAll(io.LimitReader(resp.Body, greatFireMaxResponseSize+1))
+          closeErr := resp.Body.Close()
+          if readErr == nil && len(body) > greatFireMaxResponseSize {
+            return 0, nil, fmt.Errorf("GreatFire response exceeds %d bytes at offset %d", greatFireMaxResponseSize, offset)
+          }
+          if readErr != nil {
+            err = readErr
+          } else if closeErr != nil {
+            err = closeErr
+          } else {
+            err = json.Unmarshal(body, &data)
+          }
+          if err == nil {
+            if data.Total < 0 || data.Items == nil {
+              return 0, nil, fmt.Errorf("invalid API response at offset %d: total=%d", offset, data.Total)
+            }
+            if offset > 0 && offset >= data.Total {
+              return 0, nil, fmt.Errorf("offset %d is outside total %d", offset, data.Total)
+            }
+            expected := data.Total - offset
+            if expected > greatFirePageSize {
+              expected = greatFirePageSize
+            }
+            if len(data.Items) != expected {
+              return 0, nil, fmt.Errorf("incomplete API page at offset %d: got %d, expected %d", offset, len(data.Items), expected)
+            }
+            domains := make([]string, 0, len(data.Items))
+            for _, item := range data.Items {
+              domain := normalizeGreatFireDomain(item.Registrable)
+              if domain != "" {
+                domains = append(domains, domain)
+              }
+            }
+            return data.Total, domains, nil
+          }
+          lastErr = err
+        } else {
+          lastErr = fmt.Errorf("HTTP %d", resp.StatusCode)
+          retryable := resp.StatusCode == http.StatusTooManyRequests ||
+            resp.StatusCode >= http.StatusInternalServerError
+          delay := greatFireRetryDelay(resp, attempt)
+          resp.Body.Close()
+          if !retryable {
+            return 0, nil, lastErr
+          }
+          if attempt < 3 {
+            if err := waitGreatFire(ctx, delay); err != nil {
+              return 0, nil, err
+            }
+            continue
+          }
+        }
+      }
+      if attempt < 3 {
+        if err := waitGreatFire(ctx, time.Second<<attempt); err != nil {
+          return 0, nil, err
+        }
+      }
     }
+    return 0, nil, fmt.Errorf("greatFire request failed at offset %d: %w", offset, lastErr)
   }
-  return 0, nil, fmt.Errorf("greatFire request failed at offset %d: %w", offset, lastErr)
-}
-
-// ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
-func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
+}, error) {
   apiURL = strings.TrimSpace(apiURL)
   parsed, err := url.Parse(apiURL)
   if err != nil || !validSourceURL(apiURL) {
