@@ -46,7 +46,55 @@ import (
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
 
 // 提取 IP-ASN 规则中的 ASN 编号。
-var asnPattern = regexp.MustCompile(`(?i)^AS\\s*([0-9]+)$`)
+var asnPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)// 文件说明：rule-proc.go
+// 1. 功能目标
+//  读取配置并调度规则源，统一完成规则过滤、合并、去重、排序和文件输出。
+// 2. 数据来源
+//  以 Rules/scripts/config.json 中启用且被输出项引用的输入源为准。
+//  GreatFire、GFWList、V2Fly 使用专用解析器；其他远程规则源交由 custom_parser.go 自动识别格式。
+// 3. 处理流程
+//  读取上游规则和本地自定义规则，保留自定义分组，并按 Direct、Proxy 输出配置分别处理。
+//  上游规则与自定义规则进行覆盖判断、白名单过滤、重复清理和冲突记录。
+// 4. 转换示例
+//  GreatFire 域名：example.com -> DOMAIN-SUFFIX,example.com
+//  GFWList 条目：||example.com^ -> DOMAIN-SUFFIX,example.com
+//  V2Fly 条目：domain:example.com -> DOMAIN-SUFFIX,example.com
+//  通用规则：HOST-SUFFIX,example.com -> DOMAIN-SUFFIX,example.com
+// 5. 输出格式
+//  输出统一使用 类型,值 两字段格式，例如 DOMAIN,example.com、DOMAIN-SUFFIX,example.com、IP-CIDR,192.0.2.0/24。
+//  具体输出路径由 config.json 决定；同时生成规则统计信息和冲突报告。
+
+package main
+
+import (
+  "bytes"
+  "context"
+  "encoding/json"
+  "fmt"
+  "io"
+  "net"
+  "net/http"
+  "net/netip"
+  "net/url"
+  "os"
+  "path/filepath"
+  "regexp"
+  "sort"
+  "strings"
+  "time"
+  "unicode"
+  "unicode/utf8"
+)
+
+// ------ 公共定义 ------
+
+// 一、公共规则常量与匹配器
+
+// 支持写入最终规则文件的规则类型集合。
+var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
+
+// 提取 IP-ASN 规则中的 ASN 编号。
+var asnPattern = regexp.MustCompile()
 
 // 将规则类型列表转换为便于查询的集合。
 func ruleTypeSet(values ...string) map[string]bool {
@@ -159,9 +207,11 @@ type ipInfo struct {
   Prefix netip.Prefix
 }
 
+// 保留共享地址空间，避免将其作为普通公网地址处理。
 var sharedAddressRange = netip.MustParsePrefix("100.64.0.0/10")
 
 // 三、公共辅助函数
+
 // 路径安全
 // 解析仓库内路径，并阻止路径越界及符号链接逃逸。
 func safePath(root, p string) (string, error) {
