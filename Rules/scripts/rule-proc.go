@@ -163,25 +163,7 @@ type ipInfo struct {
   Prefix netip.Prefix
 }
 
-// 从当前目录向上查找仓库根目录。
-// ------ 运行环境与文件访问 ------
-func rootDir() (string, error) {
-  d, err := os.Getwd()
-  if err != nil {
-    return "", err
-  }
-  for {
-    if _, e := os.Stat(filepath.Join(d, "Rules", "scripts", "config.json")); e == nil {
-      return d, nil
-    }
-    p := filepath.Dir(d)
-    if p == d {
-      break
-    }
-    d = p
-  }
-  return "", fmt.Errorf("cannot find repository root")
-}
+
 // 解析仓库内路径，并阻止路径越界及符号链接逃逸。
 func safePath(root, p string) (string, error) {
   if filepath.IsAbs(p) || strings.TrimSpace(p) == "" {
@@ -558,8 +540,8 @@ func validRule(r string) bool {
   if !ok || !knownTypes[kind] {
     return false
   }
-  normalized, err := parseTypedRule(strings.TrimSpace(r), 1)
-  return err == nil && normalized == strings.TrimSpace(r)
+  normalized, err := ParseRuleListAuto(strings.TrimSpace(r))
+  return err == nil && len(normalized) == 1 && normalized[0] == strings.TrimSpace(r)
 }
 // 提取并标准化 DOMAIN 或 DOMAIN-SUFFIX 规则中的域名。
 func domainOf(r string) string {
@@ -1785,6 +1767,26 @@ func writeOutput(d *dataSet) error {
 
 // main 调度配置加载、规则处理、报告生成和文件输出。
 func main() {
+  // 从当前目录向上查找仓库根目录。
+  // ------ 运行环境与文件访问 ------
+  rootDir := func() (string, error) {
+    d, err := os.Getwd()
+    if err != nil {
+      return "", err
+    }
+    for {
+      if _, e := os.Stat(filepath.Join(d, "Rules", "scripts", "config.json")); e == nil {
+        return d, nil
+      }
+      p := filepath.Dir(d)
+      if p == d {
+        break
+      }
+      d = p
+    }
+    return "", fmt.Errorf("cannot find repository root")
+  }
+
   // ------ 主流程 ------
   // 选择来源全部成功的输出；不完整输出保留已有文件。
   selectCompleteDataSets := func(dataSets []*dataSet) ([]*dataSet, bool) {
