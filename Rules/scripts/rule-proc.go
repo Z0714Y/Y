@@ -1507,7 +1507,7 @@ func deduplicate(d *dataSet) {
 
 // ------ 输出整理模块 ------
 // prepareBody 整理规则内容并生成待输出数据。
-func prepareBody(d *dataSet) error {
+func prepareBody(d *dataSet) {
   // 模块一：保留自定义来源中的普通注释
   body := []string{}
   for _, section := range d.Sections {
@@ -1524,7 +1524,6 @@ func prepareBody(d *dataSet) error {
   // 模块三：统一排序并合并规则
   sortRules(rules)
   d.Body = append(body, rules...)
-  return nil
 }
 
 
@@ -1755,9 +1754,7 @@ func main() {
       continue
     }
     deduplicate(d)
-    if e := prepareBody(d); e != nil {
-      fatal(e)
-    }
+    prepareBody(d)
     prepared = append(prepared, d)
   }
   if len(prepared) > 0 {
