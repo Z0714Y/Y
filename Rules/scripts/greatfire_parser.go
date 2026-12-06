@@ -16,8 +16,8 @@ package main
 import (
   "context"
   "encoding/json"
-  "io"
   "fmt"
+  "io"
   "net/http"
   "net/url"
   "sort"
