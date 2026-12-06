@@ -964,7 +964,13 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
 func sortRules(rules []string) {
   splitRule, _, ipOf, _ := buildRuleHelpers()
   typeOrder := map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5, "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8}
-  digitPrefix := regexp.MustCompile("^[0-9]+")
+  digitPrefix := func(value string) string {
+    index := 0
+    for index < len(value) && value[index] >= '0' && value[index] <= '9' {
+      index++
+    }
+    return value[:index]
+  }
   domainSortTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
   // 模块一：自然数值比较
   naturalLess := func(a, b string) bool {
@@ -1035,8 +1041,8 @@ func sortRules(rules []string) {
     // 模块三：域名规则排序
     if domainSortTypes[ka] {
       a, b = va, vb
-      pa := digitPrefix.FindString(a)
-      pb := digitPrefix.FindString(b)
+      pa := digitPrefix(a)
+      pb := digitPrefix(b)
       ga, gb := 2, 2
       if pa != "" {
         ga = 0
@@ -1063,7 +1069,14 @@ func sortRules(rules []string) {
       if ga == 0 && pa != pb {
         return naturalLess(pa, pb)
       }
-      return len(strings.Split(a, ".")[0]) < len(strings.Split(b, ".")[0])
+      labelA, labelB := a, b
+      if index := strings.IndexByte(labelA, '.'); index >= 0 {
+        labelA = labelA[:index]
+      }
+      if index := strings.IndexByte(labelB, '.'); index >= 0 {
+        labelB = labelB[:index]
+      }
+      return len(labelA) < len(labelB)
     }
     // 模块四：IP-CIDR 和 IP-CIDR6 排序
     if ka == "IP-CIDR" || ka == "IP-CIDR6" {
