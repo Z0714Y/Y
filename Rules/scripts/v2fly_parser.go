@@ -705,7 +705,8 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
     }
     return nil
   }
-  // 使用已同步的官方 data 目录更新全量分类文件。
+  // ------ 独立原始数据输出模块 ------
+  // 独立更新 Rules/data/v2fly/source、parsed 和 manifest；失败仅作为警告，不影响 CN 规则返回。
   processV2FlyCategories := func(sourceDir, root, workDir string) error {
   // 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
     readV2FlyManifest := func(path string) v2flyManifest {
