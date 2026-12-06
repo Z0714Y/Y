@@ -31,7 +31,6 @@ import (
   "time"
   "unicode/utf8"
 )
-
 // 保存一条 V2Fly 规则的类型、值、属性和归属列表。
 // ------ 公共定义 ------
 type v2flyRule struct {
@@ -44,7 +43,6 @@ type v2flyRule struct {
   // 需要将该规则追加到的其他列表名称。
   affiliations []string
 }
-
 // 保存 include 目标列表及必须满足、必须排除的属性。
 type v2flyInclude struct {
   // 被引入的列表名称。
@@ -54,7 +52,6 @@ type v2flyInclude struct {
   // 引入规则不得具备的属性。
   banAttrs []string
 }
-
 // 保存一个 V2Fly 列表的原始条目、include 声明和解析结果。
 type v2flyList struct {
   // 列表名称。
@@ -66,15 +63,12 @@ type v2flyList struct {
   // 展开 include 后的规则结果。
   resolved []v2flyRule
 }
-
 // 保存全量分类同步及解析结果的文件摘要。
 type v2flyManifest struct {
   SourceFiles map[string]string `json:"source_files"`
   ParsedFiles map[string]string `json:"parsed_files"`
 }
-
 // 公用基础解析模块
-
 // 读取单个列表文件，解析规则行和 include 声明。
 // ------ V2Fly 列表解析模块 ------
 func parseV2FlyList(path string) (*v2flyList, error) {
@@ -91,7 +85,6 @@ func parseV2FlyList(path string) (*v2flyList, error) {
     }
     return result
   }
-
   // 解析 V2Fly 规则类型、规则值、属性和归属列表。
   parseV2FlyRule := func(line string) (v2flyRule, error) {
     fields := strings.Fields(line)
@@ -137,7 +130,6 @@ func parseV2FlyList(path string) (*v2flyList, error) {
     rule.affiliations = compactStrings(rule.affiliations)
     return rule, nil
   }
-
   // 解析 include 目标及其属性筛选条件。
   parseV2FlyInclude := func(line string) (v2flyInclude, error) {
     fields := strings.Fields(strings.TrimSpace(line))
@@ -214,7 +206,6 @@ func parseV2FlyList(path string) (*v2flyList, error) {
   }
   return list, nil
 }
-
 // 递归展开 include，按属性筛选并检测循环引用。
 // ------ V2Fly 规则展开模块 ------
 func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[string]uint8) ([]v2flyRule, error) {
@@ -222,7 +213,6 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
   v2flyEntryKey := func(rule v2flyRule) string {
     return v2flyRuleKey(rule) + "\x00" + strings.Join(rule.affiliations, "\x00")
   }
-
   // 判断字符串切片中是否包含指定值。
   containsString := func(values []string, wanted string) bool {
     for _, value := range values {
@@ -232,7 +222,6 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
     }
     return false
   }
-
   // 判断规则是否满足 include 声明中的属性条件。
   v2flyMatchesInclude := func(entry v2flyRule, include v2flyInclude) bool {
     for _, wanted := range include.mustAttrs {
@@ -290,15 +279,12 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
   resolvedOK = true
   return list.resolved, nil
 }
-
 // 共用规则处理模块
-
 // 生成 V2Fly 规则的去重键。
 // ------ V2Fly 共享规则键工具 ------
 func v2flyRuleKey(rule v2flyRule) string {
   return rule.kind + "\x00" + rule.value + "\x00" + strings.Join(rule.attrs, "\x00")
 }
-
 // 按指定属性过滤规则，并转换为通用规则格式。
 // ------ V2Fly 规则格式化模块 ------
 func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, excludedAttrs map[string]bool) ([]string, error) {
@@ -306,7 +292,6 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
   normalizeV2FlyDomain := func(value string) (string, bool) {
     return NormalizeDomain(value)
   }
-
   // 去除重复条目及被父级 domain 规则覆盖的冗余条目。
   polishV2FlyEntries := func(entries []v2flyRule) []v2flyRule {
     parents := make(map[string]bool)
@@ -353,7 +338,6 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
     })
     return result
   }
-
   // 检查规则是否包含需要排除的属性。
   v2flyHasExcludedAttr := func(rule v2flyRule, excluded map[string]bool) bool {
     for _, attr := range rule.attrs {
@@ -419,9 +403,7 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
   sort.Strings(rules)
   return rules, nil
 }
-
 // V2Fly 分类解析模块
-
 // 读取数据目录中的列表，处理归属关系和 include 后生成目标列表。
 // ------ V2Fly CN 数据构建模块 ------
 func parseV2FlyData(dataPath, listName string) ([]string, error) {
@@ -459,7 +441,6 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
   for _, parseError := range parseErrors {
     fmt.Printf("V2Fly unrelated list skipped: %s\n", strings.Join(strings.Fields(parseError), " "))
   }
-
   // 归属声明会将规则追加到目标列表，同时保留原列表中的条目。
   for _, list := range lists {
     for _, entry := range list.entries {
@@ -483,14 +464,11 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
   }
   return formatV2FlyRules(name, resolved)
 }
-
 // 新增全量分类模块
-
 // 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
 // ------ V2Fly 分类文件构建模块 ------
 func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (v2flyManifest, []string) {
   
-
   // 计算文件内容的 SHA-256。
   v2flySHA256 := func(content []byte) string {
     sum := sha256.Sum256(content)
@@ -553,7 +531,6 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
     report = append(report, "状态：失败", "错误：官方分类目录为空")
     return previous, report
   }
-
   // 归属规则只追加到真实分类；不为不存在的目标创建可输出分类。
   for _, list := range lists {
     for _, rule := range list.entries {
@@ -605,7 +582,6 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
     }
     report = append(report, "- 失败："+name+"；"+strings.Join(strings.Fields(err.Error()), " "))
   }
-
   // 只清理上次 manifest 管理且已不属于官方目录的解析文件。
   for outputName, oldHash := range previous.ParsedFiles {
     if filepath.Base(outputName) != outputName || !strings.HasSuffix(outputName, ".txt") {
@@ -624,7 +600,6 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
   report = append([]string{report[0], report[1], fmt.Sprintf("状态：完成；成功 %d 个，失败 %d 个", succeeded, failed)}, append(report[2:], fmt.Sprintf("官方分类：%d 个", len(names)))...)
   return manifest, report
 }
-
 // 原子写入分类结果，避免中断时留下不完整文件。
 // ------ V2Fly 公共文件写入工具 ------
 func writeV2FlyFile(path string, content []byte) error {
@@ -659,7 +634,6 @@ func writeV2FlyFile(path string, content []byte) error {
   }
   return os.Rename(tempPath, path)
 }
-
 // 仅允许从 GitHub HTTPS 仓库同步 V2Fly 数据。
 // ------ V2Fly 仓库地址校验模块 ------
 func validV2FlyURI(raw string) bool {
@@ -673,7 +647,6 @@ func validV2FlyURI(raw string) bool {
   parts := strings.Split(strings.Trim(parsed.Path, "/"), "/")
   return len(parts) == 2 && parts[0] != "" && parts[1] != ""
 }
-
 // 统一同步一次 V2Fly 仓库，并生成 CN 规则和全部分类。
 // ------ V2Fly 来源同步模块 ------
 func RunV2Fly(uri, root string) ([]string, error) {
@@ -689,7 +662,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
     }
     return nil
   }
-
   // 检查官方数据目录结构，避免不完整同步覆盖现有数据。
   validateV2FlySource := func(sourceDir string) error {
     info, err := os.Lstat(sourceDir)
@@ -722,7 +694,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
     }
     return nil
   }
-
   // 使用已同步的官方 data 目录更新全量分类文件。
   processV2FlyCategories := func(sourceDir, root, workDir string) error {
   // 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
@@ -746,7 +717,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
       }
       return manifest
     }
-
     // 复制官方目录中的普通文件，拒绝符号链接和其他特殊文件。
     copyV2FlyDirectory := func(source, target string) error {
       if err := os.MkdirAll(target, 0755); err != nil {
@@ -770,7 +740,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
       }
       return nil
     }
-  
     // 原子替换程序管理的目录；替换失败时恢复旧目录。
     replaceV2FlyDirectory := func(next, target string) error {
       backup := target + ".backup-" + strings.TrimPrefix(filepath.Base(filepath.Dir(next)), ".v2fly-sync-")
@@ -801,7 +770,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
       }
       return nil
     }
-  
     // 原子写入 manifest。
     writeV2FlyManifest := func(path string, manifest v2flyManifest) error {
       content, err := json.MarshalIndent(manifest, "", "  ")
@@ -888,7 +856,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
   }
   return rules, nil
 }
-
 // 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
 // ------ V2Fly 来源适配模块 ------
 func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
