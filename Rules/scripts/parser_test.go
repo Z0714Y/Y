@@ -26,12 +26,17 @@ func TestParseGreatFireSourceKeepsRawPages(t *testing.T) {
       Args: configArgs{URI: server.URL},
     },
   }
-  result, err := parseGreatFireSource(source, t.TempDir(), buildHTTPHelpers().validSourceURL)
+  root := t.TempDir()
+  result, err := parseGreatFireSource(source, root, buildHTTPHelpers().validSourceURL)
   if err != nil {
     t.Fatal(err)
   }
-  if got := string(result.Snapshot.RawFiles["000000.json"]); got != raw {
-    t.Fatalf("GreatFire raw page mismatch: %q", got)
+  saved, err := os.ReadFile(filepath.Join(root, "Rules", "data", "greatfire", "source", "000000.json"))
+  if err != nil || string(saved) != raw {
+    t.Fatalf("GreatFire raw page mismatch: %q, %v", saved, err)
+  }
+  if _, err := os.Stat(filepath.Join(root, "Rules", "data", "greatfire", "parsed", "greatfire.txt")); err != nil {
+    t.Fatalf("GreatFire parsed snapshot missing: %v", err)
   }
   if len(result.Rules) != 2 {
     t.Fatalf("unexpected GreatFire rules: %#v", result.Rules)
