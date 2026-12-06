@@ -305,7 +305,7 @@ func TestValidV2FlyURI(t *testing.T) {
 }
 
 func TestValidSourceURL(t *testing.T) {
-  validSourceURL, _ := buildHTTPHelpers()
+  validSourceURL := buildHTTPHelpers().validSourceURL
   tests := []struct {
     url string
     ok  bool
