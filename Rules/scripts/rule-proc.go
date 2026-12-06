@@ -182,14 +182,12 @@ func safePath(root, p string) (string, error) {
 // ------ HTTP 传输模块 ------
 // 网络访问安全
 // 仅允许 HTTPS；HTTP 仅用于本机回环地址上的模拟测试服务。
-// 汇总远程来源校验和安全请求能力。
-type httpHelpers struct {
-  validSourceURL func(string) bool
-  safeHTTPTransport func() *http.Transport
-  fetchSource func(string) (string, error)
-}
 // buildHTTPHelpers 构建 HTTP 访问模块及其内部处理步骤。
-func buildHTTPHelpers() httpHelpers {
+func buildHTTPHelpers() (
+  validSourceURL func(string) bool,
+  safeHTTPTransport func() *http.Transport,
+  fetchSource func(string) (string, error),
+) {
   // 模块一：校验远程来源 URL。
   validSourceURL := func(raw string) bool {
     parsed, err := url.Parse(strings.TrimSpace(raw))
@@ -331,11 +329,7 @@ func buildHTTPHelpers() httpHelpers {
     }
     return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
   }
-  return httpHelpers{
-    validSourceURL: validSourceURL,
-    safeHTTPTransport: safeHTTPTransport,
-    fetchSource: fetchSource,
-  }
+  return validSourceURL, safeHTTPTransport, fetchSource
 }
 
 // ------ 规则解析模块 ------
@@ -413,7 +407,7 @@ func buildRuleHelpers() ruleHelpers {
 // ------ 配置加载模块 ------
 // loadConfig 读取配置并校验输入、输出来源。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
-  http := buildHTTPHelpers()
+  validSourceURL, _, _ := buildHTTPHelpers()
   sourceTypePattern := regexp.MustCompile("^[a-z][a-z0-9_]*$")
   // 按指定上限读取文件，避免不受控的内存分配。
   readLimitedFile := func(path string, limit int64) ([]byte, error) {
@@ -575,7 +569,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
       }
     } else {
       uri := strings.TrimSpace(in.Args.URI)
-      if !http.validSourceURL(uri) {
+      if !validSourceURL(uri) {
         source.Error = fmt.Sprintf("input %s requires HTTPS or a loopback test URI: %q", in.Name, uri)
       }
     }
@@ -588,7 +582,7 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 // ------ 数据构建模块 ------
 // buildData 加载指定输出的来源并构建规则数据集。
 func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
-  http := buildHTTPHelpers()
+  _, safeHTTPTransport, fetchSource := buildHTTPHelpers()
   helpers := buildRuleHelpers()
   dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
   commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
@@ -655,13 +649,13 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   // 模块二：注册并调度来源解析器
   parserRegistry := map[string]sourceParser{
     "custom_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseCustomSource(source, root, http)
+      return parseCustomSource(source, root, fetchSource)
     },
     "greatfire_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseGreatFireSource(source, root, http)
+      return parseGreatFireSource(source, root, validSourceURL, safeHTTPTransport)
     },
     "gfwlist_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseGFWListSource(source, root, http)
+      return parseGFWListSource(source, root, fetchSource)
     },
     "v2fly_parser.go": parseV2FlySource,
   }
