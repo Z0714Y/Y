@@ -20,14 +20,14 @@ import (
   "io"
   "net/http"
   "net/url"
+  "os"
+  "path/filepath"
   "sort"
   "strconv"
   "strings"
   "sync"
   "time"
 
-  "os"
-  "path/filepath"
   "golang.org/x/net/idna"
 )
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
