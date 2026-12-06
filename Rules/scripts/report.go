@@ -53,7 +53,6 @@ func writeSourceReports(root string, ds []*dataSet) error {
     }
     return fmt.Sprintf("较上次成功记录%s %d 条（%d%%，%d → %d）；仅提示，不阻止更新。", direction, absolute, percentage, oldCount, current)
   }
-
   reports := map[string]sourceReport{}
   for _, data := range ds {
     for _, report := range data.SourceReports {
@@ -127,7 +126,6 @@ func writeReport(root string, ds []*dataSet) error {
     delimiter := strings.Repeat("`", maxRun+1)
     return delimiter + value + delimiter
   }
-
   type item struct {
     name string
     e    event
