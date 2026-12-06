@@ -8,7 +8,7 @@ import (
   "testing"
 )
 
-
+// ------ 数据构建测试 ------
 func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
   server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
     _, _ = w.Write([]byte("||api.example.com^\n@@||example.com^\n"))
