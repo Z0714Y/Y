@@ -1836,7 +1836,7 @@ func main() {
   }
   if len(prepared) > 0 {
     if e := reportSourceReports(root, prepared); e != nil {
-      fmt.Fprintf(os.Stderr, "Source report: %v\\n", e)
+      fmt.Fprintf(os.Stderr, "Source report: %v\n", e)
     }
   }
   successful, incomplete := selectCompleteDataSets(prepared)
@@ -1846,7 +1846,7 @@ func main() {
   if len(successful) > 0 {
     if !incomplete {
       if e := reportConflictReport(root, successful); e != nil {
-        fmt.Fprintf(os.Stderr, "Conflict report: %v\\n", e)
+        fmt.Fprintf(os.Stderr, "Conflict report: %v\n", e)
       }
     } else {
       fmt.Println("Conflict report unchanged because the current source set is incomplete.")
