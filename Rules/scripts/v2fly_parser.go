@@ -790,6 +790,9 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
       return writeV2FlyFile(path, append(content, '\n'))
     }
     baseDir := filepath.Join(root, "Rules", "data", "v2fly")
+    if err := os.MkdirAll(baseDir, 0755); err != nil {
+      return err
+    }
     nextSource := filepath.Join(workDir, "source")
     if err := copyV2FlyDirectory(sourceDir, nextSource); err != nil {
       return fmt.Errorf("copy V2Fly source: %w", err)
