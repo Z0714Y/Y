@@ -28,7 +28,7 @@ import (
   "sort"
   "strings"
   "time"
-
+  "unicode/utf8"
 )
 
 // 公共数据结构
@@ -103,6 +103,9 @@ func parseV2FlyList(path string) (*v2flyList, error) {
 
   for lineNumber := 1; scanner.Scan(); lineNumber++ {
     line := strings.TrimSpace(scanner.Text())
+    if !utf8.ValidString(line) {
+      return nil, fmt.Errorf("%s:%d: invalid UTF-8", path, lineNumber)
+    }
     if index := strings.IndexByte(line, '#'); index >= 0 {
       line = strings.TrimSpace(line[:index])
     }
