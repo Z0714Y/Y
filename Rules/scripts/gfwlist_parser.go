@@ -33,36 +33,37 @@ type RuleResult struct {
 
 
 // ------ GFWList 解析模块 ------
-// ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
-func ParseGFWList(content string) ([]string, []string) {
-  // 从 GFWList 条目中提取主机名。
-  gfwExtractDomainFromURL := func(value string) string {
-    value = strings.TrimSpace(value)
-    if index := strings.IndexByte(value, '$'); index >= 0 {
-      value = value[:index]
+// 从 GFWList 条目中提取主机名。
+func gfwExtractDomainFromURL(value string) string {
+  value = strings.TrimSpace(value)
+  if index := strings.IndexByte(value, '$'); index >= 0 {
+    value = value[:index]
+  }
+  value = strings.TrimSuffix(value, "^")
+  var host string
+  if strings.Contains(value, "://") {
+    parsed, err := url.Parse(value)
+    if err != nil {
+      return ""
     }
-    value = strings.TrimSuffix(value, "^")
-    var host string
-    if strings.Contains(value, "://") {
-      parsed, err := url.Parse(value)
-      if err != nil {
-        return ""
-      }
+    host = parsed.Hostname()
+  } else {
+    parsed, err := url.Parse("//" + strings.TrimLeft(value, "|"))
+    if err == nil && parsed.Hostname() != "" {
       host = parsed.Hostname()
     } else {
-      parsed, err := url.Parse("//" + strings.TrimLeft(value, "|"))
-      if err == nil && parsed.Hostname() != "" {
-        host = parsed.Hostname()
-      } else {
-        host = value
-        if index := strings.IndexAny(host, "/^?#"); index >= 0 {
-          host = host[:index]
-        }
-        host = strings.Trim(host, "[]")
+      host = value
+      if index := strings.IndexAny(host, "/^?#"); index >= 0 {
+        host = host[:index]
       }
+      host = strings.Trim(host, "[]")
     }
-    return strings.ToLower(host)
   }
+  return strings.ToLower(host)
+}
+
+// ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
+func ParseGFWList(content string) ([]string, []string) {
   decoded, err := base64.StdEncoding.DecodeString(strings.TrimSpace(content))
   if err == nil {
     content = string(decoded)
@@ -79,24 +80,20 @@ func ParseGFWList(content string) ([]string, []string) {
     }
     switch {
     case strings.HasPrefix(line, "@@||"):
-      rule := gfwExtractDomainFromURL(line[4:])
-      if rule != "" {
-        domainWhite = append(domainWhite, rule)
+      if domain := gfwExtractDomainFromURL(line[4:]); domain != "" {
+        domainWhite = append(domainWhite, domain)
       }
     case strings.HasPrefix(line, "||"):
-      rule := gfwExtractDomainFromURL(line[2:])
-      if rule != "" {
-        domainBlack = append(domainBlack, rule)
+      if domain := gfwExtractDomainFromURL(line[2:]); domain != "" {
+        domainBlack = append(domainBlack, domain)
       }
     case strings.HasPrefix(line, "@@|") && len(line) > 3:
-      rule := gfwExtractDomainFromURL(line[3:])
-      if rule != "" {
-        domainWhite = append(domainWhite, rule)
+      if domain := gfwExtractDomainFromURL(line[3:]); domain != "" {
+        domainWhite = append(domainWhite, domain)
       }
     case strings.HasPrefix(line, "|") && len(line) > 1:
-      rule := gfwExtractDomainFromURL(line[1:])
-      if rule != "" {
-        domainBlack = append(domainBlack, rule)
+      if domain := gfwExtractDomainFromURL(line[1:]); domain != "" {
+        domainBlack = append(domainBlack, domain)
       }
     }
   }
@@ -105,31 +102,24 @@ func ParseGFWList(content string) ([]string, []string) {
 
 
 // ------ GFWList 规则转换模块 ------
+// 仅将完整前缀通配符转换为域名后缀，避免截断中间通配符造成范围扩大。
+func gfwStripWildcard(domain string) string {
+  domain = strings.TrimSpace(domain)
+  if !strings.Contains(domain, "*") {
+    return domain
+  }
+  if !strings.HasPrefix(domain, "*.") || strings.Count(domain, "*") != 1 {
+    return ""
+  }
+  suffix := strings.TrimPrefix(domain, "*.")
+  if !strings.Contains(suffix, ".") {
+    return ""
+  }
+  return suffix
+}
+
 // ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
 func ParseGFWListRules(content string) RuleResult {
-  // 按 GFWList 的通配符规则提取可转换的域名后缀。
-  gfwStripWildcard := func(domain string) string {
-    if !strings.Contains(domain, "*") {
-      return domain
-    }
-    parts := strings.Split(strings.TrimSpace(domain), ".")
-    last := -1
-    for index, part := range parts {
-      if strings.Contains(part, "*") {
-        last = index
-      }
-    }
-    suffix := parts[last+1:]
-    if len(suffix) < 2 {
-      return ""
-    }
-    for _, part := range suffix {
-      if part == "" {
-        return ""
-      }
-    }
-    return strings.Join(suffix, ".")
-  }
   domainBlack, domainWhite := ParseGFWList(content)
   rules := make(map[string]struct{})
   warnings := []string{}
@@ -137,18 +127,16 @@ func ParseGFWListRules(content string) RuleResult {
     domain := gfwStripWildcard(original)
     if domain == "" {
       if strings.Contains(original, "*") {
-        warning := fmt.Sprintf("通配域名 %q 无法安全转换，已跳过", original)
-        warnings = append(warnings, warning)
+        warnings = append(warnings, fmt.Sprintf("通配域名 %q 无法安全转换，已跳过", original))
       }
       continue
     }
     normalized, ok := NormalizeDomain(domain)
     if !ok {
-      warning := fmt.Sprintf("域名 %q 无效，已跳过", original)
-      warnings = append(warnings, warning)
+      warnings = append(warnings, fmt.Sprintf("域名 %q 无效，已跳过", original))
       continue
     }
-    rules["DOMAIN-SUFFIX,"+strings.ToLower(normalized)] = struct{}{}
+    rules["DOMAIN-SUFFIX,"+normalized] = struct{}{}
   }
   result := RuleResult{
     Rules:            make([]string, 0, len(rules)),
@@ -158,6 +146,7 @@ func ParseGFWListRules(content string) RuleResult {
   for rule := range rules {
     result.Rules = append(result.Rules, rule)
   }
+  sortRules(result.Rules)
   return result
 }
 
@@ -171,15 +160,14 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
   }
   content := strings.TrimPrefix(string(raw), "\ufeff")
   result := ParseGFWListRules(content)
-  sortRules(result.Rules)
-  // ------ 独立原始数据输出模块 ------
+  // ------ 独立原始数据输出模块 ------ 
   // 快照写入失败只记录警告，不影响主规则处理。
   if err := writeGFWListData(root, raw, result.Rules); err != nil {
     reportLog(fmt.Sprintf("GFWList 原始数据独立输出失败：%v；规则处理继续。", err))
   }
   return parsedSource{
-    Rules: result.Rules,
-    Warnings: result.Warnings,
+    Rules:            result.Rules,
+    Warnings:         result.Warnings,
     WhitelistDomains: result.WhitelistDomains,
   }, nil
 }
