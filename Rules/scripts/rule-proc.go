@@ -1849,17 +1849,17 @@ func main() {
     fmt.Println("At least one input source failed; affected outputs and the conflict report are preserved.")
   }
   if len(successful) > 0 {
+    for _, d := range successful {
+      if e := writeOutput(d); e != nil {
+        fatal(e)
+      }
+    }
     if !incomplete {
       if e := reportConflictReport(root, successful); e != nil {
         fmt.Fprintf(os.Stderr, "Conflict report: %v\n", e)
       }
     } else {
       fmt.Println("Conflict report unchanged because the current source set is incomplete.")
-    }
-    for _, d := range successful {
-      if e := writeOutput(d); e != nil {
-        fatal(e)
-      }
     }
   }
 }
