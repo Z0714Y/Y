@@ -49,7 +49,7 @@ var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAI
 var asnPattern = regexp.MustCompile(`(?i)^AS\s*([0-9]+)\s*(.*)$`)
 
 // 将规则类型列表转换为便于查询的集合。
-(values ...string) map[string]bool {
+func ruleTypeSet(values ...string) map[string]bool {
   result := make(map[string]bool, len(values))
   for _, value := range values {
     result[value] = true
