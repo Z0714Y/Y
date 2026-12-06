@@ -1219,14 +1219,14 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     SourceTypes: map[string]string{},
   }
 
-    // 模块一：处理来源类型和本地规则分组
-    sourceKind := func(source inputConfig) string {
-      if source.Args.Path != "" {
-        return "本地"
-      }
-      return "远程"
+  // 模块一：处理来源类型和本地规则分组
+  sourceKind := func(source inputConfig) string {
+    if source.Args.Path != "" {
+      return "本地"
     }
-    parseSections := func(lines []string) []section {
+    return "远程"
+  }
+  parseSections := func(lines []string) []section {
     out := []section{}
     idx := -1
     for _, line := range lines {
@@ -1257,9 +1257,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         out[idx].Rules = append(out[idx].Rules, t)
       }
     }
-     return out
+    return out
   }
-    sectionName := func(s section) string {
+  sectionName := func(s section) string {
     if s.HasHeader {
       return s.Header
     }
