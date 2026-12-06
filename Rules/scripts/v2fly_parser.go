@@ -466,7 +466,7 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
 
 
 // ------ V2Fly 分类文件构建模块 ------
-func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (v2flyManifest, []string) {
+func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (v2flyManifest, v2flyCategoryReport) {
   // 计算文件内容的 SHA-256。
   v2flySHA256 := func(content []byte) string {
     sum := sha256.Sum256(content)
@@ -476,38 +476,40 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
     SourceFiles: map[string]string{},
     ParsedFiles: map[string]string{},
   }
-  report := []string{
-    "## V2Fly 全量分类处理报告",
-    "来源：v2fly/domain-list-community/data",
-  }
+  report := v2flyCategoryReport{}
   lists := make(map[string]*v2flyList)
   categoryErrors := map[string]string{}
   names := []string{}
   categoryNames := map[string]bool{}
   entries, err := os.ReadDir(sourceDir)
   if err != nil {
-    report = append(report, "状态：失败", "错误："+err.Error())
+    report.Failed = true
+    report.Error = err.Error()
     return previous, report
   }
   for _, entry := range entries {
     if !entry.Type().IsRegular() {
-      report = append(report, "状态：失败", "错误：发现非普通文件 "+entry.Name())
+      report.Failed = true
+      report.Error = "发现非普通文件 " + entry.Name()
       return previous, report
     }
     path := filepath.Join(sourceDir, entry.Name())
     content, err := os.ReadFile(path)
     if err != nil {
-      report = append(report, "状态：失败", "错误："+err.Error())
+      report.Failed = true
+      report.Error = err.Error()
       return previous, report
     }
     name := strings.TrimSuffix(entry.Name(), filepath.Ext(entry.Name()))
     if name == "" || filepath.Base(name) != name {
-      report = append(report, "状态：失败", "错误：无效分类名称 "+entry.Name())
+      report.Failed = true
+      report.Error = "无效分类名称 " + entry.Name()
       return previous, report
     }
     key := strings.ToUpper(name)
     if categoryNames[key] {
-      report = append(report, "状态：失败", "错误：重复分类 "+name)
+      report.Failed = true
+      report.Error = "重复分类 " + name
       return previous, report
     }
     categoryNames[key] = true
@@ -519,13 +521,15 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
       continue
     }
     if _, exists := lists[key]; exists {
-      report = append(report, "状态：失败", "错误：重复分类 "+name)
+      report.Failed = true
+      report.Error = "重复分类 " + name
       return previous, report
     }
     lists[key] = list
   }
   if len(names) == 0 {
-    report = append(report, "状态：失败", "错误：官方分类目录为空")
+    report.Failed = true
+    report.Error = "官方分类目录为空"
     return previous, report
   }
   // 归属规则只追加到真实分类；不为不存在的目标创建可输出分类。
@@ -541,11 +545,12 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
     }
   }
   if err := os.MkdirAll(parsedDir, 0755); err != nil {
-    report = append(report, "状态：失败", "错误："+err.Error())
+    report.Failed = true
+    report.Error = err.Error()
     return previous, report
   }
   sort.Strings(names)
-  succeeded, failed := 0, 0
+  report.Total = len(names)
   states := make(map[string]uint8, len(lists))
   for _, name := range names {
     key := strings.ToUpper(name)
@@ -566,17 +571,17 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
       content := strings.Join(rules, "\n") + "\n"
       if err = writeV2FlyFile(outputPath, []byte(content)); err == nil {
         manifest.ParsedFiles[outputName] = v2flySHA256([]byte(content))
-        succeeded++
+        report.Succeeded++
         continue
       }
     }
-    failed++
+    report.FailedCount++
     if _, exists := previous.ParsedFiles[outputName]; exists {
       if oldContent, readErr := os.ReadFile(outputPath); readErr == nil {
         manifest.ParsedFiles[outputName] = v2flySHA256(oldContent)
       }
     }
-    report = append(report, "- 失败："+name+"；"+strings.Join(strings.Fields(err.Error()), " "))
+    report.Issues = append(report.Issues, v2flyCategoryIssue{Name: name, Error: strings.Join(strings.Fields(err.Error()), " ")})
   }
   // 只清理上次 manifest 管理且已不属于官方目录的解析文件。
   for outputName, oldHash := range previous.ParsedFiles {
@@ -589,11 +594,10 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
     }
     if err := os.Remove(filepath.Join(parsedDir, outputName)); err != nil && !os.IsNotExist(err) {
       manifest.ParsedFiles[outputName] = oldHash
-      failed++
-      report = append(report, "- 清理失败："+outputName+"；"+strings.Join(strings.Fields(err.Error()), " "))
+      report.FailedCount++
+      report.Issues = append(report.Issues, v2flyCategoryIssue{Name: outputName, Error: strings.Join(strings.Fields(err.Error()), " "), Cleanup: true})
     }
   }
-  report = append([]string{report[0], report[1], fmt.Sprintf("状态：完成；成功 %d 个，失败 %d 个", succeeded, failed)}, append(report[2:], fmt.Sprintf("官方分类：%d 个", len(names)))...)
   return manifest, report
 }
 // 原子写入分类结果，避免中断时留下不完整文件。
@@ -794,22 +798,13 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
     previous := readV2FlyManifest(manifestPath)
     parsedDir := filepath.Join(baseDir, "parsed")
     manifest, report := parseV2FlyCategories(targetSource, parsedDir, previous)
-    if len(report) > 2 {
-      categorySummary = report[2]
-      if len(report) > 3 && strings.HasPrefix(report[len(report)-1], "官方分类：") {
-        categorySummary += "；" + report[len(report)-1]
-      }
-      for _, line := range report[3:] {
-        if strings.HasPrefix(line, "- 失败：") || strings.HasPrefix(line, "- 清理失败：") {
-          categoryWarnings = append(categoryWarnings, strings.TrimPrefix(line, "- "))
-        }
-      }
-    }
+    categorySummary = formatV2FlyCategorySummary(report)
+    categoryWarnings = append(categoryWarnings, formatV2FlyCategoryWarnings(report)...)
     if err := writeV2FlyManifest(manifestPath, manifest); err != nil {
       return err
     }
-    if len(report) > 2 && strings.HasPrefix(report[2], "状态：失败") {
-      return fmt.Errorf("process V2Fly categories: %s", strings.Join(report[3:], "; "))
+    if report.Failed {
+      return fmt.Errorf("process V2Fly categories: %s", report.Error)
     }
     fmt.Printf("V2Fly categories: %d source files, %d parsed files\n", len(manifest.SourceFiles), len(manifest.ParsedFiles))
     return nil
