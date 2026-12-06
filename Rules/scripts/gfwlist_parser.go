@@ -169,6 +169,7 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
   }
   content := strings.TrimPrefix(string(raw), "\ufeff")
   result := ParseGFWListRules(content)
+  sortRules(result.Rules)
   return parsedSource{
     Rules: result.Rules,
     Warnings: result.Warnings,
