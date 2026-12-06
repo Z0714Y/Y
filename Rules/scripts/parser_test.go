@@ -275,7 +275,7 @@ func TestParseRuleListAutoNormalization(t *testing.T) {
     "IP-CIDR6,2001:db8::/64",
     "DOMAIN-KEYWORD,google",
     "DOMAIN,noresolve.example",
-    "USER-AGENT,\"Example,Agent\"",
+    "USER-AGENT,ExampleAgent",
   }
   got, err := ParseRuleListAuto(input)
   if err != nil {
@@ -288,6 +288,7 @@ func TestParseRuleListAutoNormalization(t *testing.T) {
 
 func TestParseRuleListAutoRejectsTrailingUserAgentFields(t *testing.T) {
   for _, input := range []string{
+    `USER-AGENT,"A,B"`,
     `USER-AGENT,"A,B",policy`,
     "USER-AGENT,A,B",
     `USER-AGENT,"A",policy`,
