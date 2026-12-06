@@ -222,7 +222,7 @@ func buildHTTPHelpers() (
     if err != nil || parsed.Host == "" || parsed.User != nil {
       return nil, false
     }
-    host := strings.Trim(parsed.Hostname(), "[]")
+    host := parsed.Hostname()
     if host == "" {
       return nil, false
     }
@@ -250,7 +250,7 @@ func buildHTTPHelpers() (
         via[0].URL.Scheme == "https" && req.URL.Scheme != "https" {
         return fmt.Errorf("refusing unsafe source redirect")
       }
-      if len(via) >= 5 {
+      if len(via) > 5 {
         return fmt.Errorf("too many redirects")
       }
       return nil
