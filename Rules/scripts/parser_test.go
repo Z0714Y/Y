@@ -17,7 +17,6 @@ func TestBuildDataParsesAndFiltersGFWList(t *testing.T) {
     _, _ = w.Write([]byte("||api.example.com^\n@@||example.com^\n"))
   }))
   defer server.Close()
-
   root := t.TempDir()
   source := sourceData{
     Config: inputConfig{
@@ -50,7 +49,6 @@ func TestBuildDataAllowsCustomParserRuleTypes(t *testing.T) {
     _, _ = w.Write([]byte("DOMAIN,example.com\nIP-CIDR,192.0.2.0/24\nGEOIP,CN\n"))
   }))
   defer server.Close()
-
   root := t.TempDir()
   source := sourceData{
     Config: inputConfig{
