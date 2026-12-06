@@ -528,6 +528,13 @@ func processV2FlyCategories(sourceDir, root, workDir string) error {
 
 // 检查官方数据目录结构，避免不完整同步覆盖现有数据。
 func validateV2FlySource(sourceDir string) error {
+  info, err := os.Lstat(sourceDir)
+  if err != nil {
+    return err
+  }
+  if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+    return fmt.Errorf("V2Fly data path is not a regular directory")
+  }
   entries, err := os.ReadDir(sourceDir)
   if err != nil {
     return err
@@ -834,12 +841,12 @@ func RunV2Fly(uri, root string) ([]string, error) {
   }
 
   sourceDir := filepath.Join(repositoryDir, "data")
+  if err := validateV2FlySource(sourceDir); err != nil {
+    return nil, fmt.Errorf("validate V2Fly source: %w", err)
+  }
   rules, err := parseV2FlyData(sourceDir, "CN")
   if err != nil {
     return nil, err
-  }
-  if err := validateV2FlySource(sourceDir); err != nil {
-    return rules, fmt.Errorf("validate V2Fly source: %w", err)
   }
   if err := processV2FlyCategories(sourceDir, root, workDir); err != nil {
     reportPath := filepath.Join(root, "Rules", "reports", "v2fly_categories.md")
