@@ -1255,7 +1255,7 @@ func deduplicate(d *dataSet) {
   }
   return k + "|" + v
   }
-  domainCovered := func(kind, d, suffix string) bool {
+  domainCovered := func(kind, d, s string) bool {
   if d == s {
     return kind == "DOMAIN"
   }
