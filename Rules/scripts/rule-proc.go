@@ -130,7 +130,6 @@ type dataSet struct {
   Active         []string
   SourceReports  []sourceReport
   SourceSections map[string][]int
-  SourceTypes    map[string]string
 }
 // IP 处理数据结构
 // 保存标准化后的 IP 网段。
@@ -138,6 +137,37 @@ type ipInfo struct {
   Prefix netip.Prefix
 }
 // 三、公共辅助函数
+// 文件写入
+// 在目标目录内写入临时文件并原子替换，避免中断时留下半截文件。
+func writeAtomicFile(path string, content []byte) error {
+  dir := filepath.Dir(path)
+  if err := os.MkdirAll(dir, 0755); err != nil {
+    return err
+  }
+  file, err := os.CreateTemp(dir, "."+filepath.Base(path)+".tmp-*")
+  if err != nil {
+    return err
+  }
+  tempPath := file.Name()
+  defer os.Remove(tempPath)
+  if err := file.Chmod(0644); err != nil {
+    file.Close()
+    return err
+  }
+  if _, err := file.Write(content); err != nil {
+    file.Close()
+    return err
+  }
+  if err := file.Sync(); err != nil {
+    file.Close()
+    return err
+  }
+  if err := file.Close(); err != nil {
+    return err
+  }
+  return os.Rename(tempPath, path)
+}
+
 // 路径安全
 // 解析仓库内路径，并阻止路径越界及符号链接逃逸。
 func safePath(root, p string) (string, error) {
@@ -403,6 +433,9 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
   if err != nil {
     return cfg, nil, nil, err
   }
+  if !utf8.Valid(b) {
+    return cfg, nil, nil, fmt.Errorf("config.json is not valid UTF-8")
+  }
   decoder := json.NewDecoder(bytes.NewReader(b))
   decoder.DisallowUnknownFields()
   if err = decoder.Decode(&cfg); err != nil {
@@ -545,7 +578,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     Path: path,
     Removed: map[int]bool{},
     SourceSections: map[string][]int{},
-    SourceTypes: map[string]string{},
   }
   // 模块一：处理来源类型和本地规则分组
   sourceKind := func(source inputConfig) string {
@@ -769,7 +801,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     return kept, removed, conflicts
   }
   if old, err := linesFromFile(path); err == nil { data.Old = old } else if !os.IsNotExist(err) { return nil, err }
-  upstream := map[string]bool{}
   nextSection := 0
   sourceNames := make([]string, 0, len(loaded))
   for name, source := range loaded {
@@ -782,7 +813,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   })
   for _, sourceType := range sourceNames {
     source := loaded[sourceType]
-    data.SourceTypes[source.Config.Name] = sourceType
     if source.Error != "" {
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
@@ -898,7 +928,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       result.Rules = kept
     }
     for ruleIndex, rule := range result.Rules {
-      upstream[rule] = true
       data.OrderedEntries = append(data.OrderedEntries, entry{
         Rule: rule,
         Source: source.Config.Name,
@@ -909,7 +938,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     nextSection++
   }
   if output.Name == "direct" {
-    upstream["GEOIP,CN"] = true
     data.OrderedEntries = append(data.OrderedEntries, entry{
       Rule: "GEOIP,CN",
       Source: "系统",
@@ -917,7 +945,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       Index: 0,
     })
   }
-  for rule := range upstream { data.Upstream = append(data.Upstream, rule) }
   for sectionIndex, section := range data.Sections {
     for ruleIndex, rule := range section.Rules {
       data.Entries = append(data.Entries, entry{rule, sectionName(section), sectionIndex, ruleIndex})
@@ -1469,9 +1496,7 @@ func deduplicate(d *dataSet) {
   // 模块六：统计各来源最终保留的规则数量
   sourceCounts := map[string]int{}
   for _, item := range remoteEntries {
-    if sourceType := d.SourceTypes[item.Source]; sourceType != "" {
-      sourceCounts[sourceType]++
-    }
+    sourceCounts[item.Source]++
   }
   sectionSources := map[int]string{}
   for sourceType, sections := range d.SourceSections {
@@ -1497,7 +1522,7 @@ func deduplicate(d *dataSet) {
 
 // ------ 输出整理模块 ------
 // prepareBody 整理规则内容并生成待输出数据。
-func prepareBody(d *dataSet) error {
+func prepareBody(d *dataSet) {
   // 模块一：保留自定义来源中的普通注释
   body := []string{}
   for _, section := range d.Sections {
@@ -1511,52 +1536,15 @@ func prepareBody(d *dataSet) error {
     }
   }
   rules = append(rules, d.Upstream...)
-  // 模块三：统一排序并整理系统规则间距
+  // 模块三：统一排序并合并规则
   sortRules(rules)
-  for _, rule := range rules {
-    if rule == "GEOIP,CN" && len(body) > 0 && body[len(body)-1] != "" {
-      body = append(body, "")
-    }
-    body = append(body, rule)
-  }
-  d.Body = body
-  return nil
+  d.Body = append(body, rules...)
 }
 
 
 // ------ 文件输出模块 ------
 // writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
 func writeOutput(d *dataSet) error {
-  // 文件写入
-  // 在目标目录内写入临时文件并原子替换，避免中断时留下半截文件。
-  writeAtomicFile := func(path string, content []byte) error {
-    dir := filepath.Dir(path)
-    if err := os.MkdirAll(dir, 0755); err != nil {
-      return err
-    }
-    file, err := os.CreateTemp(dir, "."+filepath.Base(path)+".tmp-*")
-    if err != nil {
-      return err
-    }
-    tempPath := file.Name()
-    defer os.Remove(tempPath)
-    if err := file.Chmod(0644); err != nil {
-      file.Close()
-      return err
-    }
-    if _, err := file.Write(content); err != nil {
-      file.Close()
-      return err
-    }
-    if err := file.Sync(); err != nil {
-      file.Close()
-      return err
-    }
-    if err := file.Close(); err != nil {
-      return err
-    }
-    return os.Rename(tempPath, path)
-  }
   splitRule, _, _, _ := buildRuleHelpers()
   validRule := func(r string) bool {
     kind, _, ok := splitRule(r)
@@ -1565,7 +1553,7 @@ func writeOutput(d *dataSet) error {
     }
     normalized, err := ParseRuleListAuto(strings.TrimSpace(r))
     return err == nil && len(normalized) == 1 && normalized[0] == strings.TrimSpace(r)
-    }
+  }
   type outputStatistics struct {
     NewRules map[string]bool
     Added int
@@ -1780,9 +1768,7 @@ func main() {
       continue
     }
     deduplicate(d)
-    if e := prepareBody(d); e != nil {
-      fatal(e)
-    }
+    prepareBody(d)
     prepared = append(prepared, d)
   }
   if len(prepared) > 0 {
