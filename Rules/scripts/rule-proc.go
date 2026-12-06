@@ -980,13 +980,13 @@ func filterRules(rules, whitelistDomains, whitelistIPs []string) ([]string, []pa
     if strings.HasPrefix(raw, "*.") && !strings.Contains(raw[2:], "*") {
       raw = raw[2:]
     } else if strings.Contains(raw, "*") {
-      fmt.Printf("::warning title=白名单通配符::白名单条目 %s 含非标准通配符，已跳过。\\n", raw)
+      fmt.Printf("::warning title=白名单通配符::白名单条目 %s 含非标准通配符，已跳过。\n", raw)
       continue
     }
     if domain := domainOf("DOMAIN-SUFFIX," + raw); domain != "" {
       domains[domain] = true
     } else {
-      fmt.Printf("::warning title=白名单无效::白名单条目 %s 不是合法域名，已跳过。\\n", raw)
+      fmt.Printf("::warning title=白名单无效::白名单条目 %s 不是合法域名，已跳过。\n", raw)
     }
   }
   networks := []netip.Prefix{}
@@ -1003,7 +1003,7 @@ func filterRules(rules, whitelistDomains, whitelistIPs []string) ([]string, []pa
       networks = append(networks, netip.PrefixFrom(address, address.BitLen()))
       continue
     }
-    fmt.Printf("::warning title=白名单 IP 无效::白名单条目 %s 不是合法 IP 或网段，已跳过。\\n", raw)
+    fmt.Printf("::warning title=白名单 IP 无效::白名单条目 %s 不是合法 IP 或网段，已跳过。\n", raw)
   }
   sort.Slice(networks, func(i, j int) bool {
     if cmp := networks[i].Addr().Compare(networks[j].Addr()); cmp != 0 {
