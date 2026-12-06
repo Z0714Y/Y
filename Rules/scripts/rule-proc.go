@@ -387,6 +387,7 @@ func safeDialContext(ctx context.Context, network, address string) (net.Conn, er
 // 创建使用受限 DNS 解析和 IP 固定的 HTTP 传输层。
 func safeHTTPTransport() *http.Transport {
   transport := http.DefaultTransport.(*http.Transport).Clone()
+  transport.Proxy = nil
   transport.DialContext = safeDialContext
   return transport
 }
