@@ -129,6 +129,24 @@ func sourceKind(source inputConfig) string {
 // 统一专用解析器的函数签名。
 type sourceParser func(sourceData, string) (parsedSource, error)
 
+// 校验解析器输出，并按解析器类型过滤不支持的规则。
+func validateRules(source sourceData, rules []string) ([]string, map[string]int, error) {
+  filtered := make([]string, 0, len(rules))
+  skipped := map[string]int{}
+  for index, rule := range rules {
+    if !validRule(rule) {
+      return nil, skipped, fmt.Errorf("parser returned invalid rule at index %d: %q", index, rule)
+    }
+    kind, _, _ := splitRule(rule)
+    if source.Config.Parser != "custom_parser.go" && !dedicatedRuleTypes[kind] {
+      skipped[kind]++
+      continue
+    }
+    filtered = append(filtered, rule)
+  }
+  return filtered, skipped, nil
+}
+
 // 按配置中的解析器文件名注册解析能力，不绑定具体数据源名称。
 var parserRegistry = map[string]sourceParser{
   "custom_parser.go": parseCustomSource,
@@ -1374,23 +1392,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     }
     result, err := parseSource(source, root)
     if err == nil {
-      filtered := make([]string, 0, len(result.Rules))
-      skipped := map[string]int{}
-      for index, rule := range result.Rules {
-        if !validRule(rule) {
-          err = fmt.Errorf("parser returned invalid rule at index %d: %q", index, rule)
-          break
-        }
-        kind, _, _ := splitRule(rule)
-        if source.Config.Parser != "custom_parser.go" && !dedicatedRuleTypes[kind] {
-          skipped[kind]++
-          continue
-        }
-        filtered = append(filtered, rule)
-      }
-      if err == nil {
-        result.Rules = filtered
-      }
+      result.Rules, skipped, err := validateRules(source, result.Rules)
       if len(skipped) > 0 {
         total, details := formatSkippedRuleCounts(skipped)
         fmt.Printf("::warning title=跳过不支持的规则类型::%s 跳过 %d 条不支持的规则：%s\n", sourceType, total, details)
