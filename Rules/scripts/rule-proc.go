@@ -926,7 +926,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
 // ------ 规则排序模块 ------
 // sortRules 按规则类型和规则内容进行自然数值稳定排序。
 func sortRules(rules []string) {
-  splitRule, domainOf, ipOf, ancestors := buildRuleHelpers()
+  splitRule, _, ipOf, _ := buildRuleHelpers()
   typeOrder := map[string]int{"DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2, "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5, "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8}
   digitPrefix := regexp.MustCompile("^[0-9]+")
   domainSortTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
@@ -1553,7 +1553,7 @@ func writeOutput(d *dataSet) error {
     }
     return os.Rename(tempPath, path)
   }
-  splitRule, domainOf, ipOf, ancestors := buildRuleHelpers()
+  splitRule, _, _, _ := buildRuleHelpers()
   validRule := func(r string) bool {
     kind, _, ok := splitRule(r)
     if !ok || !knownTypes[kind] {
