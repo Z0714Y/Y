@@ -32,9 +32,8 @@ import (
   "unicode/utf8"
 )
 
-// ------ 公共定义 ------
-
 // 保存一条 V2Fly 规则的类型、值、属性和归属列表。
+// ------ 公共定义 ------
 type v2flyRule struct {
   // V2Fly 规则类型，如 full、domain、keyword 或 regexp。
   kind string
@@ -235,7 +234,6 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
   }
 
   // 判断规则是否满足 include 声明中的属性条件。
-  // ------ V2Fly 规则筛选与格式化 ------
   v2flyMatchesInclude := func(entry v2flyRule, include v2flyInclude) bool {
     for _, wanted := range include.mustAttrs {
       if !containsString(entry.attrs, wanted) {
@@ -700,7 +698,6 @@ func validV2FlyURI(raw string) bool {
 // ------ V2Fly 来源同步模块 ------
 func RunV2Fly(uri, root string) ([]string, error) {
   // 在指定目录执行 Git 命令，并返回包含命令输出的错误信息。
-  // ------ V2Fly 列表解析与展开 ------
   runV2FlyGit := func(ctx context.Context, dir string, args ...string) error {
     command := exec.CommandContext(ctx, "git", args...)
     if dir != "" {
@@ -747,7 +744,6 @@ func RunV2Fly(uri, root string) ([]string, error) {
   }
 
   // 使用已同步的官方 data 目录更新全量分类文件。
-  // ------ V2Fly 分类文件构建 ------
   processV2FlyCategories := func(sourceDir, root, workDir string) error {
     // 复制官方目录中的普通文件，拒绝符号链接和其他特殊文件。
     copyV2FlyDirectory := func(source, target string) error {
