@@ -26,7 +26,6 @@ type RuleResult struct {
   Rules            []string
   WhitelistDomains []string
 }
-
 // ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
 // ------ GFWList 解析模块 ------
 func ParseGFWList(content string) ([]string, []string) {
@@ -102,7 +101,6 @@ func ParseGFWList(content string) ([]string, []string) {
 
   return domainBlack, domainWhite
 }
-
 // ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
 // ------ GFWList 规则转换模块 ------
 func ParseGFWListRules(content string) RuleResult {
@@ -159,7 +157,6 @@ func ParseGFWListRules(content string) RuleResult {
   }
   return result
 }
-
 // 将 GFWList 解析结果转换为主流程使用的统一来源数据。
 // ------ GFWList 来源适配模块 ------
 func parseGFWListSource(source sourceData, root string, fetchSource func(string) (string, error)) (parsedSource, error) {
