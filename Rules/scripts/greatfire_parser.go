@@ -199,7 +199,8 @@ func fetchGreatFirePage(ctx context.Context, apiURL string, offset int, client *
 
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
 func ParseGreatFire(apiURL string) (map[string]struct{}, error) {
-  parsed, err := url.Parse(strings.TrimSpace(apiURL))
+  apiURL = strings.TrimSpace(apiURL)
+  parsed, err := url.Parse(apiURL)
   if err != nil || !validSourceURL(apiURL) {
     return nil, fmt.Errorf("invalid GreatFire HTTPS API URL: %q", apiURL)
   }
