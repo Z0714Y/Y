@@ -1,5 +1,5 @@
 # NAME: Direct.txt
-# UPDATED: 2026-12-06 14:19:48
+# UPDATED: 2026-12-06 14:29:54
 # REPO: https://github.com/Z0714Y/Y
 # DOMAIN: 36
 # DOMAIN-SUFFIX: 6881
@@ -7,9 +7,8 @@
 # IP-CIDR: 30
 # IP-CIDR6: 10
 # GEOIP: 1
-# TOTAL: 6994  (自定义: 87条 + v2fly: 6335条 + acl4ssr: 172条 + blackmatrix7: 399条)
+# TOTAL: 6994 (自定义:87条 + v2fly:6335条 + acl4ssr:172条 + blackmatrix7:399条)
 
-# DOMAIN-KEYWORD,router
 DOMAIN,api.alibabacloud.com
 DOMAIN,api.blipsandchitz.me
 DOMAIN,analytics.strava.com
