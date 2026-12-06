@@ -162,8 +162,8 @@ func ParseGFWListRules(content string) RuleResult {
 
 // 将 GFWList 解析结果转换为主流程使用的统一来源数据。
 // ------ GFWList 来源适配模块 ------
-func parseGFWListSource(source sourceData, root string, http httpHelpers) (parsedSource, error) {
-  content, err := http.fetchSource(source.Config.Args.URI)
+func parseGFWListSource(source sourceData, root string, fetchSource func(string) (string, error)) (parsedSource, error) {
+  content, err := fetchSource(source.Config.Args.URI)
   if err != nil {
     return parsedSource{}, err
   }
