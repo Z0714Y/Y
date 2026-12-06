@@ -287,7 +287,7 @@ func v2flyRuleKey(rule v2flyRule) string {
 
 
 // ------ V2Fly 规则格式化模块 ------
-func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, excludedAttrs map[string]bool) ([]string, error) {
+func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, excludedAttrs map[string]bool) ([]string, int, error) {
   // 使用通用解析器校验并标准化 V2Fly 域名。
   normalizeV2FlyDomain := func(value string) (string, bool) {
     return NormalizeDomain(value)
@@ -364,26 +364,26 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
     case "full":
       domain, ok := normalizeV2FlyDomain(value)
       if !ok {
-        return nil, fmt.Errorf("invalid V2Fly full domain: %s", value)
+        return nil, skippedRegexp, fmt.Errorf("invalid V2Fly full domain: %s", value)
       }
       kind, value = "DOMAIN", domain
     case "domain":
       domain, ok := normalizeV2FlyDomain(value)
       if !ok {
-        return nil, fmt.Errorf("invalid V2Fly domain: %s", value)
+        return nil, skippedRegexp, fmt.Errorf("invalid V2Fly domain: %s", value)
       }
       kind, value = "DOMAIN-SUFFIX", domain
     case "keyword":
       value = strings.ToLower(value)
       if value == "" || strings.ContainsAny(value, ",\\") || strings.ContainsAny(value, " \t\r\n") {
-        return nil, fmt.Errorf("invalid V2Fly keyword: %s", value)
+        return nil, skippedRegexp, fmt.Errorf("invalid V2Fly keyword: %s", value)
       }
       kind = "DOMAIN-KEYWORD"
     case "regexp":
       skippedRegexp++
       continue
     default:
-      return nil, fmt.Errorf("unsupported V2Fly rule kind: %s", entry.kind)
+      return nil, skippedRegexp, fmt.Errorf("unsupported V2Fly rule kind: %s", entry.kind)
     }
     rule := kind + "," + value
     if !seen[rule] {
@@ -391,24 +391,22 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
       rules = append(rules, rule)
     }
   }
-  if skippedRegexp > 0 {
-    writeGitHubWarning("V2Fly 规则跳过", fmt.Sprintf("%s 跳过 %d 条无法安全转换的正则表达式规则。", listName, skippedRegexp))
-  }
   if len(rules) == 0 {
-    return nil, fmt.Errorf("V2Fly list %s contains no usable rules", listName)
+    return nil, skippedRegexp, fmt.Errorf("V2Fly list %s contains no usable rules", listName)
   }
   sort.Strings(rules)
-  return rules, nil
+  return rules, skippedRegexp, nil
 }
 // V2Fly 分类解析模块
 // 读取数据目录中的列表，处理归属关系和 include 后生成目标列表。
 
 
 // ------ V2Fly CN 数据构建模块 ------
-func parseV2FlyData(dataPath, listName string) ([]string, error) {
+func parseV2FlyData(dataPath, listName string) ([]string, []string, error) {
   // 过滤不需要的属性，将 V2Fly 规则映射为通用规则格式并去重排序。
   formatV2FlyRules := func(listName string, entries []v2flyRule) ([]string, error) {
-    return formatV2FlyRulesWithExcludedAttrs(listName, entries, map[string]bool{"ads": true, "!cn": true})
+    rules, _, err := formatV2FlyRulesWithExcludedAttrs(listName, entries, map[string]bool{"ads": true, "!cn": true})
+    return rules, err
   }
   lists := make(map[string]*v2flyList)
   parseErrors := []string{}
@@ -431,13 +429,14 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
     return nil
   })
   if err != nil {
-    return nil, err
+    return nil, nil, err
   }
   if len(lists) == 0 {
-    return nil, fmt.Errorf("V2Fly data directory is empty: %s", dataPath)
+    return nil, nil, fmt.Errorf("V2Fly data directory is empty: %s", dataPath)
   }
+  warnings := make([]string, 0, len(parseErrors)+1)
   for _, parseError := range parseErrors {
-    writeGitHubWarning("V2Fly 分类跳过", "非目标分类解析失败，已跳过："+strings.Join(strings.Fields(parseError), " "))
+    warnings = append(warnings, "非目标分类解析失败，已跳过："+strings.Join(strings.Fields(parseError), " "))
   }
   // 归属声明会将规则追加到目标列表，同时保留原列表中的条目。
   for _, list := range lists {
@@ -457,9 +456,13 @@ func parseV2FlyData(dataPath, listName string) ([]string, error) {
   name := strings.ToUpper(strings.TrimSpace(listName))
   resolved, err := resolveV2FlyList(name, lists, make(map[string]uint8))
   if err != nil {
-    return nil, err
+    return nil, warnings, err
   }
-  return formatV2FlyRules(name, resolved)
+  rules, skippedRegexp, err := formatV2FlyRulesWithExcludedAttrs(name, resolved, map[string]bool{"ads": true, "!cn": true})
+  if skippedRegexp > 0 {
+    warnings = append(warnings, fmt.Sprintf("%s 跳过 %d 条无法安全转换的正则表达式规则。", name, skippedRegexp))
+  }
+  return rules, warnings, err
 }
 // 新增全量分类模块
 // 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
@@ -563,7 +566,11 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
     }
     var rules []string
     if err == nil {
-      rules, err = formatV2FlyRulesWithExcludedAttrs(key, resolved, nil)
+      var skippedRegexp int
+      rules, skippedRegexp, err = formatV2FlyRulesWithExcludedAttrs(key, resolved, nil)
+      if skippedRegexp > 0 {
+        report.Warnings = append(report.Warnings, fmt.Sprintf("%s 跳过 %d 条无法安全转换的正则表达式规则。", key, skippedRegexp))
+      }
     }
     outputName := name + ".txt"
     outputPath := filepath.Join(parsedDir, outputName)
@@ -835,9 +842,10 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   if err := validateV2FlySource(sourceDir); err != nil {
     return nil, "", nil, fmt.Errorf("validate V2Fly source: %w", err)
   }
-  rules, err := parseV2FlyData(sourceDir, "CN")
+  rules, parseWarnings, err := parseV2FlyData(sourceDir, "CN")
+  categoryWarnings = append(categoryWarnings, parseWarnings...)
   if err != nil {
-    return nil, "", nil, err
+    return nil, "", categoryWarnings, err
   }
   if err := processV2FlyCategories(sourceDir, root, workDir); err != nil {
     if categorySummary == "" {
