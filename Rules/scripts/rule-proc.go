@@ -836,12 +836,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       if source.Config.Args.Path != "" {
         kind = "本地"
       }
-      data.SourceReports = append(data.SourceReports, sourceReport{
-        Type: sourceType,
-        Kind: kind,
-        Status: "失败",
-        Error: source.Error,
-      })
+      sourceReport := newSourceReport(sourceType, kind)
+      setSourceReportResult(&sourceReport, 0, fmt.Errorf("%s", source.Error))
+      appendSourceReport(data, sourceReport)
       fmt.Printf("::warning title=数据源读取失败::%s 读取失败，已跳过该来源并继续处理其他来源：%s\n", sourceType, source.Error)
       continue
     }
@@ -869,14 +866,10 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       }
       if count == 0 {
         message := "local source contains no valid rules"
-        data.SourceReports = append(data.SourceReports, sourceReport{
-          Type: sourceType,
-          Kind: "本地",
-          Status: "失败",
-          Error: message,
-          Warnings: warnings,
-          Skipped: len(warnings),
-        })
+        sourceReport := newSourceReport(sourceType, "本地")
+        sourceReport.Warnings = warnings
+        setSourceReportResult(&sourceReport, 0, fmt.Errorf("%s", message))
+        appendSourceReport(data, sourceReport)
         for _, warning := range warnings {
           fmt.Printf("::warning title=本地规则异常::%s：%s\n", sourceType, warning)
         }
@@ -907,19 +900,18 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
           fmt.Printf("::warning title=本地规则异常::%s：%s\n", sourceType, warning)
         }
       }
-      data.SourceReports = append(data.SourceReports, sourceReport{
-        Type: sourceType,
-        Kind: "本地",
-        Count: count,
-        Status: status,
-        Warnings: warnings,
-        Skipped: len(warnings),
-      })
+      sourceReport := newSourceReport(sourceType, "本地")
+      sourceReport.Warnings = warnings
+      setSourceReportResult(&sourceReport, count, nil)
+      if status == "部分成功" {
+        sourceReport.Status = status
+      }
+      appendSourceReport(data, sourceReport)
       continue
     }
-    report := sourceReport{Type: sourceType, Kind: "远程"}
-    result, err := parseSource(source, &report)
-    warnings := report.Warnings
+    sourceReport := newSourceReport(sourceType, "远程")
+    result, err := parseSource(source, &sourceReport)
+    warnings := sourceReport.Warnings
     if err == nil {
       rules, skipped, ruleWarnings := validateRules(source, result.Rules)
       result.Rules = rules
@@ -929,15 +921,13 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         fmt.Printf("::warning title=跳过不支持的规则类型::%s 跳过 %d 条不支持的规则：%s\n", sourceType, total, details)
       }
     }
-    report.Warnings = warnings
-    report.Skipped = len(warnings)
+    sourceReport.Warnings = warnings
     if err == nil && len(result.Rules) == 0 {
       err = fmt.Errorf("parser returned no supported rules")
     }
+    setSourceReportResult(&sourceReport, len(result.Rules), err)
     if err != nil {
-      report.Status = "失败"
-      report.Error = err.Error()
-      data.SourceReports = append(data.SourceReports, report)
+      appendSourceReport(data, sourceReport)
       fmt.Printf("::warning title=数据源解析失败::%s 解析失败或数据无效，已跳过该来源并继续处理其他来源：%s\n", sourceType, err)
       for _, warning := range warnings {
         fmt.Printf("::warning title=远程规则异常::%s：%s\n", sourceType, warning)
@@ -945,22 +935,14 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       continue
     }
     data.Active = append(data.Active, sourceType)
-    report.Count = len(result.Rules)
-    report.Status = "成功"
-    if len(warnings) > 0 {
-      report.Status = "部分成功"
-      for _, warning := range warnings {
-        fmt.Printf("::warning title=远程规则异常::%s：%s\n", sourceType, warning)
-      }
+    for _, warning := range warnings {
+      fmt.Printf("::warning title=远程规则异常::%s：%s\n", sourceType, warning)
     }
-    data.SourceReports = append(data.SourceReports, report)
+    appendSourceReport(data, sourceReport)
     if len(result.WhitelistDomains) > 0 || len(result.WhitelistIPs) > 0 {
       kept, removed, conflicts, filterWarnings := filterRules(result.Rules, result.WhitelistDomains, result.WhitelistIPs)
       if len(filterWarnings) > 0 {
-        report := &data.SourceReports[len(data.SourceReports)-1]
-        report.Status = "部分成功"
-        report.Warnings = append(report.Warnings, filterWarnings...)
-        report.Skipped += len(filterWarnings)
+        addSourceReportWarnings(&data.SourceReports[len(data.SourceReports)-1], filterWarnings)
         for _, warning := range filterWarnings {
           fmt.Printf("::warning title=白名单条目异常::%s：%s\n", sourceType, warning)
         }
@@ -1309,31 +1291,7 @@ func deduplicate(d *dataSet) {
   }
   d.Removed = rm
   // 模块六：统计各来源最终保留的规则数量
-  sourceCounts := map[string]int{}
-  for _, item := range remoteEntries {
-    if sourceType := d.SourceTypes[item.Source]; sourceType != "" {
-      sourceCounts[sourceType]++
-    }
-  }
-  sectionSources := map[int]string{}
-  for sourceType, sections := range d.SourceSections {
-    for _, sectionIndex := range sections {
-      sectionSources[sectionIndex] = sourceType
-    }
-  }
-  for index, item := range d.Entries {
-    if rm[index] {
-      continue
-    }
-    if sourceType := sectionSources[item.Section]; sourceType != "" {
-      sourceCounts[sourceType]++
-    }
-  }
-  for index := range d.SourceReports {
-    if d.SourceReports[index].Status != "失败" {
-      d.SourceReports[index].Count = sourceCounts[d.SourceReports[index].Type]
-    }
-  }
+  updateSourceReportCounts(d, remoteEntries, rm)
 }
 
 
