@@ -130,6 +130,7 @@ type dataSet struct {
   Active         []string
   SourceReports  []sourceReport
   SourceSections map[string][]int
+  SourceTypes    map[string]string
 }
 // IP 处理数据结构
 // 保存标准化后的 IP 网段。
@@ -578,6 +579,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     Path: path,
     Removed: map[int]bool{},
     SourceSections: map[string][]int{},
+    SourceTypes: map[string]string{},
   }
   // 模块一：处理来源类型和本地规则分组
   sourceKind := func(source inputConfig) string {
@@ -813,6 +815,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
   })
   for _, sourceType := range sourceNames {
     source := loaded[sourceType]
+    data.SourceTypes[source.Config.Name] = sourceType
     if source.Error != "" {
       data.SourceReports = append(data.SourceReports, sourceReport{
         Type: sourceType,
@@ -1496,7 +1499,9 @@ func deduplicate(d *dataSet) {
   // 模块六：统计各来源最终保留的规则数量
   sourceCounts := map[string]int{}
   for _, item := range remoteEntries {
-    sourceCounts[item.Source]++
+    if sourceType := d.SourceTypes[item.Source]; sourceType != "" {
+      sourceCounts[sourceType]++
+    }
   }
   sectionSources := map[int]string{}
   for sourceType, sections := range d.SourceSections {
@@ -1522,7 +1527,7 @@ func deduplicate(d *dataSet) {
 
 // ------ 输出整理模块 ------
 // prepareBody 整理规则内容并生成待输出数据。
-func prepareBody(d *dataSet) {
+func prepareBody(d *dataSet) error {
   // 模块一：保留自定义来源中的普通注释
   body := []string{}
   for _, section := range d.Sections {
@@ -1545,6 +1550,7 @@ func prepareBody(d *dataSet) {
     body = append(body, rule)
   }
   d.Body = body
+  return nil
 }
 
 
@@ -1763,7 +1769,9 @@ func main() {
       continue
     }
     deduplicate(d)
-    prepareBody(d)
+    if e := prepareBody(d); e != nil {
+      fatal(e)
+    }
     prepared = append(prepared, d)
   }
   if len(prepared) > 0 {
