@@ -677,124 +677,6 @@ func validV2FlyURI(raw string) bool {
   parts := strings.Split(strings.Trim(parsed.Path, "/"), "/")
   return len(parts) == 2 && parts[0] != "" && parts[1] != ""
 }
-// ------ V2Fly 独立原始数据输出模块 ------
-// 仅维护 V2Fly 原始分类快照及解析结果，不参与 CN 主规则处理。
-func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, error) {
-  categorySummary := ""
-  categoryWarnings := []string{}
-  // 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
-  readV2FlyManifest := func(path string) v2flyManifest {
-    manifest := v2flyManifest{
-      SourceFiles: map[string]string{},
-      ParsedFiles: map[string]string{},
-    }
-    content, err := os.ReadFile(path)
-    if err != nil {
-      return manifest
-    }
-    if err := json.Unmarshal(content, &manifest); err != nil {
-      return v2flyManifest{SourceFiles: map[string]string{}, ParsedFiles: map[string]string{}}
-    }
-    if manifest.SourceFiles == nil {
-      manifest.SourceFiles = map[string]string{}
-    }
-    if manifest.ParsedFiles == nil {
-      manifest.ParsedFiles = map[string]string{}
-    }
-    return manifest
-  }
-  // 复制官方目录中的普通文件，拒绝符号链接和其他特殊文件。
-  copyV2FlyDirectory := func(source, target string) error {
-    if err := ensureV2FlyDirectory(target); err != nil {
-      return err
-    }
-    entries, err := os.ReadDir(source)
-    if err != nil {
-      return err
-    }
-    for _, entry := range entries {
-      if !entry.Type().IsRegular() {
-        return fmt.Errorf("unsupported V2Fly source entry: %s", entry.Name())
-      }
-      content, err := os.ReadFile(filepath.Join(source, entry.Name()))
-      if err != nil {
-        return err
-      }
-      if err := os.WriteFile(filepath.Join(target, entry.Name()), content, 0644); err != nil {
-        return err
-      }
-    }
-    return nil
-  }
-  // 原子替换程序管理的目录；替换失败时恢复旧目录。
-  replaceV2FlyDirectory := func(next, target string) error {
-    backup := target + ".backup-" + strings.TrimPrefix(filepath.Base(filepath.Dir(next)), ".v2fly-sync-")
-    if _, err := os.Lstat(backup); err == nil {
-      return fmt.Errorf("V2Fly backup path already exists: %s", backup)
-    } else if !os.IsNotExist(err) {
-      return err
-    }
-    hadTarget := false
-    if info, err := os.Lstat(target); err == nil {
-      if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
-        return fmt.Errorf("V2Fly target is not a regular directory: %s", target)
-      }
-      if err := os.Rename(target, backup); err != nil {
-        return err
-      }
-      hadTarget = true
-    } else if !os.IsNotExist(err) {
-      return err
-    }
-    if err := os.Rename(next, target); err != nil {
-      if hadTarget {
-        if restoreErr := os.Rename(backup, target); restoreErr != nil {
-          return fmt.Errorf("replace V2Fly directory: %w; restore backup: %v", err, restoreErr)
-        }
-      }
-      return err
-    }
-    if hadTarget {
-      return os.RemoveAll(backup)
-    }
-    return nil
-  }
-  // 原子写入 manifest。
-  writeV2FlyManifest := func(path string, manifest v2flyManifest) error {
-    content, err := json.MarshalIndent(manifest, "", "  ")
-    if err != nil {
-      return err
-    }
-    return writeV2FlyFile(path, append(content, '\n'))
-  }
-  baseDir := filepath.Join(root, "Rules", "data", "v2fly")
-  if err := ensureV2FlyDirectory(baseDir); err != nil {
-    return categorySummary, categoryWarnings, err
-  }
-  nextSource := filepath.Join(workDir, "source")
-  if err := copyV2FlyDirectory(sourceDir, nextSource); err != nil {
-    return categorySummary, categoryWarnings, fmt.Errorf("copy V2Fly source: %w", err)
-  }
-  targetSource := filepath.Join(baseDir, "source")
-  if err := replaceV2FlyDirectory(nextSource, targetSource); err != nil {
-    return categorySummary, categoryWarnings, fmt.Errorf("update V2Fly source directory: %w", err)
-  }
-  manifestPath := filepath.Join(baseDir, "manifest.json")
-  previous := readV2FlyManifest(manifestPath)
-  parsedDir := filepath.Join(baseDir, "parsed")
-  manifest, report := parseV2FlyCategories(targetSource, parsedDir, previous)
-  categorySummary = formatV2FlyCategorySummary(report)
-  categoryWarnings = append(categoryWarnings, formatV2FlyCategoryWarnings(report)...)
-  if err := writeV2FlyManifest(manifestPath, manifest); err != nil {
-    return categorySummary, categoryWarnings, err
-  }
-  if report.Failed {
-    return categorySummary, categoryWarnings, fmt.Errorf("process V2Fly categories: %s", report.Error)
-  }
-  reportLog(fmt.Sprintf("V2Fly categories: %d source files, %d parsed files", len(manifest.SourceFiles), len(manifest.ParsedFiles)))
-  return categorySummary, categoryWarnings, nil
-}
-
 // 统一同步一次 V2Fly 仓库，并生成 CN 规则和全部分类。
 
 
@@ -933,4 +815,122 @@ func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
     return parsedSource{Summary: summary, Warnings: warnings}, err
   }
   return parsedSource{Rules: rules, Summary: summary, Warnings: warnings}, nil
+}
+
+// ------ V2Fly 独立原始数据输出模块 ------
+// 仅维护 V2Fly 原始分类快照及解析结果，不参与 CN 主规则处理。
+func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, error) {
+  categorySummary := ""
+  categoryWarnings := []string{}
+  // 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
+  readV2FlyManifest := func(path string) v2flyManifest {
+    manifest := v2flyManifest{
+      SourceFiles: map[string]string{},
+      ParsedFiles: map[string]string{},
+    }
+    content, err := os.ReadFile(path)
+    if err != nil {
+      return manifest
+    }
+    if err := json.Unmarshal(content, &manifest); err != nil {
+      return v2flyManifest{SourceFiles: map[string]string{}, ParsedFiles: map[string]string{}}
+    }
+    if manifest.SourceFiles == nil {
+      manifest.SourceFiles = map[string]string{}
+    }
+    if manifest.ParsedFiles == nil {
+      manifest.ParsedFiles = map[string]string{}
+    }
+    return manifest
+  }
+  // 复制官方目录中的普通文件，拒绝符号链接和其他特殊文件。
+  copyV2FlyDirectory := func(source, target string) error {
+    if err := ensureV2FlyDirectory(target); err != nil {
+      return err
+    }
+    entries, err := os.ReadDir(source)
+    if err != nil {
+      return err
+    }
+    for _, entry := range entries {
+      if !entry.Type().IsRegular() {
+        return fmt.Errorf("unsupported V2Fly source entry: %s", entry.Name())
+      }
+      content, err := os.ReadFile(filepath.Join(source, entry.Name()))
+      if err != nil {
+        return err
+      }
+      if err := os.WriteFile(filepath.Join(target, entry.Name()), content, 0644); err != nil {
+        return err
+      }
+    }
+    return nil
+  }
+  // 原子替换程序管理的目录；替换失败时恢复旧目录。
+  replaceV2FlyDirectory := func(next, target string) error {
+    backup := target + ".backup-" + strings.TrimPrefix(filepath.Base(filepath.Dir(next)), ".v2fly-sync-")
+    if _, err := os.Lstat(backup); err == nil {
+      return fmt.Errorf("V2Fly backup path already exists: %s", backup)
+    } else if !os.IsNotExist(err) {
+      return err
+    }
+    hadTarget := false
+    if info, err := os.Lstat(target); err == nil {
+      if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+        return fmt.Errorf("V2Fly target is not a regular directory: %s", target)
+      }
+      if err := os.Rename(target, backup); err != nil {
+        return err
+      }
+      hadTarget = true
+    } else if !os.IsNotExist(err) {
+      return err
+    }
+    if err := os.Rename(next, target); err != nil {
+      if hadTarget {
+        if restoreErr := os.Rename(backup, target); restoreErr != nil {
+          return fmt.Errorf("replace V2Fly directory: %w; restore backup: %v", err, restoreErr)
+        }
+      }
+      return err
+    }
+    if hadTarget {
+      return os.RemoveAll(backup)
+    }
+    return nil
+  }
+  // 原子写入 manifest。
+  writeV2FlyManifest := func(path string, manifest v2flyManifest) error {
+    content, err := json.MarshalIndent(manifest, "", "  ")
+    if err != nil {
+      return err
+    }
+    return writeV2FlyFile(path, append(content, '\n'))
+  }
+  baseDir := filepath.Join(root, "Rules", "data", "v2fly")
+  if err := ensureV2FlyDirectory(baseDir); err != nil {
+    return categorySummary, categoryWarnings, err
+  }
+  nextSource := filepath.Join(workDir, "source")
+  if err := copyV2FlyDirectory(sourceDir, nextSource); err != nil {
+    return categorySummary, categoryWarnings, fmt.Errorf("copy V2Fly source: %w", err)
+  }
+  targetSource := filepath.Join(baseDir, "source")
+  if err := replaceV2FlyDirectory(nextSource, targetSource); err != nil {
+    return categorySummary, categoryWarnings, fmt.Errorf("update V2Fly source directory: %w", err)
+  }
+  manifestPath := filepath.Join(baseDir, "manifest.json")
+  previous := readV2FlyManifest(manifestPath)
+  parsedDir := filepath.Join(baseDir, "parsed")
+  manifest, report := parseV2FlyCategories(targetSource, parsedDir, previous)
+  categorySummary = formatV2FlyCategorySummary(report)
+  categoryWarnings = append(categoryWarnings, formatV2FlyCategoryWarnings(report)...)
+  if err := writeV2FlyManifest(manifestPath, manifest); err != nil {
+    return categorySummary, categoryWarnings, err
+  }
+  if report.Failed {
+    return categorySummary, categoryWarnings, fmt.Errorf("process V2Fly categories: %s", report.Error)
+  }
+  reportLog(fmt.Sprintf("V2Fly categories: %d source files, %d parsed files", len(manifest.SourceFiles), len(manifest.ParsedFiles)))
+  return categorySummary, categoryWarnings, nil
 }
