@@ -327,6 +327,55 @@ func validSourceURL(raw string) bool {
   return ip != nil && ip.IsLoopback()
 }
 
+// 解析并固定远程主机 IP，阻止 DNS 将请求重定向到内网地址。
+func safeDialContext(ctx context.Context, network, address string) (net.Conn, error) {
+  host, port, err := net.SplitHostPort(address)
+  if err != nil {
+    return nil, err
+  }
+  literal := net.ParseIP(host)
+  loopbackHost := strings.EqualFold(host, "localhost") || literal != nil && literal.IsLoopback()
+  var addresses []net.IPAddr
+  if literal != nil {
+    addresses = []net.IPAddr{{IP: literal}}
+  } else {
+    addresses, err = net.DefaultResolver.LookupIPAddr(ctx, host)
+    if err != nil {
+      return nil, err
+    }
+  }
+  if len(addresses) == 0 {
+    return nil, fmt.Errorf("host has no IP addresses: %s", host)
+  }
+  for _, address := range addresses {
+    ip := address.IP
+    if ip == nil || !ip.IsGlobalUnicast() || ip.IsPrivate() ||
+      ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
+      ip.IsUnspecified() || ip.IsMulticast() ||
+      ip.IsLoopback() && !loopbackHost ||
+      loopbackHost && !ip.IsLoopback() {
+      return nil, fmt.Errorf("host resolves to a disallowed IP address: %s", ip)
+    }
+  }
+  dialer := net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}
+  var last error
+  for _, address := range addresses {
+    conn, dialErr := dialer.DialContext(ctx, network, net.JoinHostPort(address.IP.String(), port))
+    if dialErr == nil {
+      return conn, nil
+    }
+    last = dialErr
+  }
+  return nil, last
+}
+
+// 创建使用受限 DNS 解析和 IP 固定的 HTTP 传输层。
+func safeHTTPTransport() *http.Transport {
+  transport := http.DefaultTransport.(*http.Transport).Clone()
+  transport.DialContext = safeDialContext
+  return transport
+}
+
 // 通过 HTTPS 获取远程规则内容并仅重试临时错误。
 func fetchSource(raw string) (string, error) {
   raw = strings.TrimSpace(raw)
@@ -336,6 +385,7 @@ func fetchSource(raw string) (string, error) {
   }
 
   client := http.Client{
+    Transport: safeHTTPTransport(),
     Timeout: 30 * time.Second,
     CheckRedirect: func(req *http.Request, via []*http.Request) error {
       if !validSourceURL(req.URL.String()) ||
