@@ -134,8 +134,17 @@ type parsedSource struct {
   Rules            []string
   WhitelistDomains []string
   WhitelistIPs     []string
-  Summary          string
-  Warnings         []string
+}
+// 保存单个来源的处理状态、统计结果及异常信息。
+type sourceReport struct {
+  Type string
+  Kind string
+  Count int
+  Status string
+  Error string
+  Summary string
+  Warnings []string
+  Skipped int
 }
 // 规则处理数据结构
 // 保存规则文件中的一个分组，包括标题、注释和规则。
@@ -638,26 +647,26 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
     return out
   }
   // 专用解析器的统一调用签名。
-  type sourceParser func(sourceData, string) (parsedSource, error)
+  type sourceParser func(sourceData, string, *sourceReport) (parsedSource, error)
   // 模块二：注册并调度来源解析器
   parserRegistry := map[string]sourceParser{
-    "custom_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseCustomSource(source, root, fetchSource)
+    "custom_parser.go": func(source sourceData, root string, report *sourceReport) (parsedSource, error) {
+      return parseCustomSource(source, root, fetchSource, report)
     },
-    "greatfire_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseGreatFireSource(source, root, validSourceURL)
+    "greatfire_parser.go": func(source sourceData, root string, report *sourceReport) (parsedSource, error) {
+      return parseGreatFireSource(source, root, validSourceURL, report)
     },
-    "gfwlist_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseGFWListSource(source, root, fetchSource)
+    "gfwlist_parser.go": func(source sourceData, root string, report *sourceReport) (parsedSource, error) {
+      return parseGFWListSource(source, root, fetchSource, report)
     },
     "v2fly_parser.go": parseV2FlySource,
   }
-  parseSource := func(source sourceData) (parsedSource, error) {
+  parseSource := func(source sourceData, report *sourceReport) (parsedSource, error) {
     parser, ok := parserRegistry[source.Config.Parser]
     if !ok {
       return parsedSource{}, fmt.Errorf("unsupported parser: %s", source.Config.Parser)
     }
-    return parser(source, root)
+    return parser(source, root, report)
   }
   // 模块三：校验解析器输出
   validateRules := func(source sourceData, rules []string) ([]string, map[string]int, []string) {
@@ -919,8 +928,9 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       })
       continue
     }
-    result, err := parseSource(source)
-    warnings := append([]string{}, result.Warnings...)
+    report := sourceReport{Type: sourceType, Kind: "远程"}
+    result, err := parseSource(source, &report)
+    warnings := report.Warnings
     if err == nil {
       rules, skipped, ruleWarnings := validateRules(source, result.Rules)
       result.Rules = rules
@@ -930,19 +940,15 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
         fmt.Printf("::warning title=跳过不支持的规则类型::%s 跳过 %d 条不支持的规则：%s\n", sourceType, total, details)
       }
     }
+    report.Warnings = warnings
+    report.Skipped = len(warnings)
     if err == nil && len(result.Rules) == 0 {
       err = fmt.Errorf("parser returned no supported rules")
     }
     if err != nil {
-      data.SourceReports = append(data.SourceReports, sourceReport{
-        Type: sourceType,
-        Kind: "远程",
-        Status: "失败",
-        Error: err.Error(),
-        Summary: result.Summary,
-        Warnings: warnings,
-        Skipped: len(warnings),
-      })
+      report.Status = "失败"
+      report.Error = err.Error()
+      data.SourceReports = append(data.SourceReports, report)
       fmt.Printf("::warning title=数据源解析失败::%s 解析失败或数据无效，已跳过该来源并继续处理其他来源：%s\n", sourceType, err)
       for _, warning := range warnings {
         fmt.Printf("::warning title=远程规则异常::%s：%s\n", sourceType, warning)
@@ -950,22 +956,15 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       continue
     }
     data.Active = append(data.Active, sourceType)
-    status := "成功"
+    report.Count = len(result.Rules)
+    report.Status = "成功"
     if len(warnings) > 0 {
-      status = "部分成功"
+      report.Status = "部分成功"
       for _, warning := range warnings {
         fmt.Printf("::warning title=远程规则异常::%s：%s\n", sourceType, warning)
       }
     }
-    data.SourceReports = append(data.SourceReports, sourceReport{
-      Type: sourceType,
-      Kind: "远程",
-      Count: len(result.Rules),
-      Status: status,
-      Summary: result.Summary,
-      Warnings: warnings,
-      Skipped: len(warnings),
-    })
+    data.SourceReports = append(data.SourceReports, report)
     if len(result.WhitelistDomains) > 0 || len(result.WhitelistIPs) > 0 {
       kept, removed, conflicts, filterWarnings := filterRules(result.Rules, result.WhitelistDomains, result.WhitelistIPs)
       if len(filterWarnings) > 0 {
