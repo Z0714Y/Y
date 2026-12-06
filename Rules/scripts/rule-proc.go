@@ -447,12 +447,14 @@ func safePath(root, p string) (string, error) {
 type httpHelpers struct {
   validSourceURL func(string) bool
   fetchSource func(string) (string, error)
+  fetchSourceRaw func(string) ([]byte, error)
 }
 
 // buildHTTPHelpers 构建远程来源校验和内容获取能力。
 func buildHTTPHelpers() httpHelpers {
   var validSourceURL func(string) bool
   var fetchSource func(string) (string, error)
+  var fetchSourceRaw func(string) ([]byte, error)
   // 解析并校验远程来源 URL。
   parseSourceURL := func(raw string) (*url.URL, bool) {
     parsed, err := url.Parse(strings.TrimSpace(raw))
@@ -505,17 +507,17 @@ func buildHTTPHelpers() httpHelpers {
     },
   }
   // 获取远程来源，处理重试和响应内容。
-  fetchSource = func(raw string) (string, error) {
+  fetchSourceRaw = func(raw string) ([]byte, error) {
     raw = strings.TrimSpace(raw)
     parsed, valid := parseSourceURL(raw)
     if !valid {
-      return "", fmt.Errorf("invalid source URL: %q", raw)
+      return nil, fmt.Errorf("invalid source URL: %q", raw)
     }
     var last error
     for attempt := 0; attempt < 3; attempt++ {
       req, err := http.NewRequest(http.MethodGet, parsed.String(), nil)
       if err != nil {
-        return "", err
+        return nil, err
       }
       req.Header.Set("User-Agent", "Mozilla/5.0")
       req.Header.Set("Accept", "*/*")
@@ -526,7 +528,7 @@ func buildHTTPHelpers() httpHelpers {
           resp.Body.Close()
           if resp.StatusCode != http.StatusTooManyRequests &&
             resp.StatusCode < 500 {
-            return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
+            return nil, fmt.Errorf("failed to fetch source %s: %w", raw, last)
           }
         } else {
           const absoluteMaxSize int64 = 128 << 20
@@ -536,19 +538,19 @@ func buildHTTPHelpers() httpHelpers {
           }
           if maxSize > absoluteMaxSize {
             resp.Body.Close()
-            return "", fmt.Errorf("remote source exceeds 128 MiB limit: %s", raw)
+            return nil, fmt.Errorf("remote source exceeds 128 MiB limit: %s", raw)
           }
           body, readErr := io.ReadAll(io.LimitReader(resp.Body, maxSize+1))
           closeErr := resp.Body.Close()
           if readErr == nil && int64(len(body)) > maxSize {
-            return "", fmt.Errorf("remote source exceeds size limit: %s", raw)
+            return nil, fmt.Errorf("remote source exceeds size limit: %s", raw)
           }
           if readErr != nil {
             last = readErr
           } else if closeErr != nil {
             last = closeErr
           } else if content := strings.TrimPrefix(string(body), "\ufeff"); strings.TrimSpace(content) != "" {
-            return content, nil
+            return body, nil
           } else {
             last = fmt.Errorf("remote source is empty: %s", raw)
           }
@@ -560,9 +562,13 @@ func buildHTTPHelpers() httpHelpers {
         time.Sleep(time.Duration(attempt+1) * time.Second)
       }
     }
-    return "", fmt.Errorf("failed to fetch source %s: %w", raw, last)
+    return nil, fmt.Errorf("failed to fetch source %s: %w", raw, last)
   }
-  return httpHelpers{validSourceURL: validSourceURL, fetchSource: fetchSource}
+  fetchSource = func(raw string) (string, error) {
+    content, err := fetchSourceRaw(raw)
+    return strings.TrimPrefix(string(content), "\ufeff"), err
+  }
+  return httpHelpers{validSourceURL: validSourceURL, fetchSource: fetchSource, fetchSourceRaw: fetchSourceRaw}
 }
 
 
@@ -859,7 +865,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
       return parseGreatFireSource(source, root, http.validSourceURL)
     },
     "gfwlist_parser.go": func(source sourceData, root string) (parsedSource, error) {
-      return parseGFWListSource(source, root, http.fetchSource)
+      return parseGFWListSource(source, root, http.fetchSourceRaw)
     },
     "v2fly_parser.go": parseV2FlySource,
   }
