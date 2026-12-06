@@ -103,7 +103,10 @@ func ParseGFWList(content string) ([]string, []string) {
   return domainBlack, domainWhite
 }
 
-// 按 GFWList 的通配符规则提取可转换的域名后缀。
+// ParseGFWListRules 将 GFWList 内容转换为通用规则，并保留白名单信息。
+// ------ GFWList 规则转换模块 ------
+func ParseGFWListRules(content string) RuleResult {
+  // 按 GFWList 的通配符规则提取可转换的域名后缀。
   gfwStripWildcard := func(domain string) string {
     if !strings.Contains(domain, "*") {
       return domain
