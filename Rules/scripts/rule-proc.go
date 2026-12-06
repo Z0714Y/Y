@@ -1196,14 +1196,14 @@ func deduplicate(d *dataSet) {
       }
     }
     return k + "|" + v
-    }
+  }
   domainCovered := func(kind, d, s string) bool {
     if d == s {
       return kind == "DOMAIN"
     }
     return strings.HasSuffix(d, "."+s)
-    }
-    // 查找能够覆盖指定域名规则的最宽后缀规则。
+  }
+  // 查找能够覆盖指定域名规则的最宽后缀规则。
   suffixCoverRule := func(rule string, suffixes map[string]string) string {
     kind, _, _ := splitRule(rule)
     domain := domainOf(rule)
@@ -1536,9 +1536,15 @@ func prepareBody(d *dataSet) {
     }
   }
   rules = append(rules, d.Upstream...)
-  // 模块三：统一排序并合并规则
+  // 模块三：统一排序并整理系统规则间距
   sortRules(rules)
-  d.Body = append(body, rules...)
+  for _, rule := range rules {
+    if rule == "GEOIP,CN" && len(body) > 0 && body[len(body)-1] != "" {
+      body = append(body, "")
+    }
+    body = append(body, rule)
+  }
+  d.Body = body
 }
 
 
@@ -1561,7 +1567,7 @@ func writeOutput(d *dataSet) error {
     TypeCounts map[string]int
     SourceSummary string
   }
-    // 统计规则文件的新增、删除、分组和类型数量。
+  // 统计规则文件的新增、删除、分组和类型数量。
   calculateOutputStatistics := func(d *dataSet) outputStatistics {
     stats := outputStatistics{
       NewRules:      map[string]bool{},
@@ -1623,17 +1629,6 @@ func writeOutput(d *dataSet) error {
     }
     return stats
   }
-  // 为系统规则 GEOIP,CN 添加必要的前置空行。
-  formatOutputBody := func(body []string) []string {
-    formatted := make([]string, 0, len(body))
-    for _, line := range body {
-      if line == "GEOIP,CN" && len(formatted) > 0 && formatted[len(formatted)-1] != "" {
-        formatted = append(formatted, "")
-      }
-      formatted = append(formatted, line)
-    }
-    return formatted
-  }
   // 生成规则文件头部的分类、增删和总量统计。
   buildOutputHeader := func(name string, stats outputStatistics) []string {
     typeCounts := stats.TypeCounts
@@ -1683,7 +1678,7 @@ func writeOutput(d *dataSet) error {
   }
   name := filepath.Base(d.Path)
   stats := calculateOutputStatistics(d)
-  body := formatOutputBody(append([]string{}, d.Body...))
+  body := d.Body
   header := buildOutputHeader(name, stats)
   content := strings.TrimRight(strings.Join(append(header, body...), "\n"), "\n") + "\n"
   oldContent := strings.Join(d.Old, "\n")
@@ -1721,7 +1716,7 @@ func main() {
     }
     return "", fmt.Errorf("cannot find repository root")
   }
-    // 选择来源全部成功的输出；不完整输出保留已有文件。
+  // 选择来源全部成功的输出；不完整输出保留已有文件。
   selectCompleteDataSets := func(dataSets []*dataSet) ([]*dataSet, bool) {
     successful := []*dataSet{}
     incomplete := false
