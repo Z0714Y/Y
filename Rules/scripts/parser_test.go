@@ -68,6 +68,72 @@ func TestValidateRulesRejectsInvalidRule(t *testing.T) {
   }
 }
 
+
+func TestFilterRulesAppliesDomainAndIPWhitelists(t *testing.T) {
+  rules := []string{
+    "DOMAIN,api.example.com",
+    "DOMAIN-SUFFIX,example.net",
+    "DOMAIN,keep.example.org",
+    "IP-CIDR,192.0.2.128/25",
+    "IP-CIDR,198.51.100.0/24",
+    "IP-CIDR6,2001:db8::1/128",
+  }
+  got, removed, conflicts := filterRules(
+    rules,
+    []string{"*.example.com", "example.net"},
+    []string{"192.0.2.0/24", "2001:db8::1"},
+  )
+  want := []string{"DOMAIN,keep.example.org", "IP-CIDR,198.51.100.0/24"}
+  if !reflect.DeepEqual(got, want) {
+    t.Fatalf("kept rules %#v, want %#v", got, want)
+  }
+  wantRemoved := []pair{
+    {"DOMAIN,api.example.com", "example.com"},
+    {"DOMAIN-SUFFIX,example.net", "example.net"},
+    {"IP-CIDR,192.0.2.128/25", "192.0.2.0/24"},
+    {"IP-CIDR6,2001:db8::1/128", "2001:db8::1/128"},
+  }
+  if !reflect.DeepEqual(removed, wantRemoved) {
+    t.Fatalf("removed rules %#v, want %#v", removed, wantRemoved)
+  }
+  if len(conflicts) != 0 {
+    t.Fatalf("unexpected conflicts: %#v", conflicts)
+  }
+}
+
+func TestFilterRulesRecordsWhitelistConflicts(t *testing.T) {
+  rules := []string{
+    "DOMAIN-SUFFIX,example.com",
+    "IP-CIDR,192.0.0.0/16",
+  }
+  got, removed, conflicts := filterRules(
+    rules,
+    []string{"sub.example.com"},
+    []string{"192.0.2.0/24"},
+  )
+  if !reflect.DeepEqual(got, rules) {
+    t.Fatalf("kept rules %#v, want %#v", got, rules)
+  }
+  if len(removed) != 0 {
+    t.Fatalf("unexpected removed rules: %#v", removed)
+  }
+  wantConflicts := []pair{
+    {"sub.example.com", "DOMAIN-SUFFIX,example.com"},
+    {"192.0.2.0/24", "IP-CIDR,192.0.0.0/16"},
+  }
+  if !reflect.DeepEqual(conflicts, wantConflicts) {
+    t.Fatalf("conflicts %#v, want %#v", conflicts, wantConflicts)
+  }
+}
+
+func TestFilterRulesAcceptsEmptyWhitelists(t *testing.T) {
+  rules := []string{"DOMAIN,example.com"}
+  got, removed, conflicts := filterRules(rules, nil, nil)
+  if !reflect.DeepEqual(got, rules) || len(removed) != 0 || len(conflicts) != 0 {
+    t.Fatalf("got rules %#v, removed %#v, conflicts %#v", got, removed, conflicts)
+  }
+}
+
 func TestFormatOutputSectionsSeparatesGEOIPCN(t *testing.T) {
   body := []string{"IP-CIDR6,2a0b:b583::/48", "GEOIP,CN"}
   got := formatOutputSections(body, nil, outputStatistics{})
