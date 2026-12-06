@@ -244,7 +244,6 @@ type dataSet struct {
   SourceReports  []sourceReport
   SourceSections map[string][]int
   SourceTypes    map[string]string
-  UpstreamLabel  string
 }
 // 保存标准化后的 IP 网段。
 type ipInfo struct {
@@ -1619,17 +1618,6 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
       data.Entries = append(data.Entries, entry{rule, sectionName(section), sectionIndex, ruleIndex})
     }
   }
-  labels := []string{}
-  for _, sourceName := range sourceNames {
-    source := loaded[sourceName]
-    if source.Config.Args.Path == "" {
-      labels = append(labels, source.Config.Name)
-    }
-  }
-  data.UpstreamLabel = "Upstream"
-  if len(labels) > 0 {
-    data.UpstreamLabel = strings.Join(labels, " + ")
-  }
   return data, nil
 }
 // 确定规则分组的显示名称。
@@ -1687,7 +1675,7 @@ func normalizeOutputTimestamp(content string) string {
 func writeOutput(d *dataSet) error {
   name := filepath.Base(d.Path)
   stats := calculateOutputStatistics(d)
-  body := formatOutputSections(append([]string{}, d.Body...), d.Sections, stats)
+  body := formatOutputBody(append([]string{}, d.Body...))
   header := buildOutputHeader(name, stats)
   content := strings.TrimRight(strings.Join(append(header, body...), "\n"), "\n") + "\n"
 
