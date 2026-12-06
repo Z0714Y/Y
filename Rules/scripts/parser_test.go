@@ -139,3 +139,9 @@ func TestValidSourceURL(t *testing.T) {
     }
   }
 }
+
+func TestParseRuleListAutoRejectsEmptyInput(t *testing.T) {
+  if _, err := ParseRuleListAuto(" \n\t"); err == nil {
+    t.Fatal("empty rule source should fail")
+  }
+}
