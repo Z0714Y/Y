@@ -598,8 +598,8 @@ func validRule(r string) bool {
   if !ok || !knownTypes[kind] {
     return false
   }
-  rules, err := ParseRuleListAuto(r)
-  return err == nil && len(rules) == 1 && rules[0] == strings.TrimSpace(r)
+  normalized, err := parseTypedRule(strings.TrimSpace(r), 1)
+  return err == nil && normalized == strings.TrimSpace(r)
 }
 // 提取并标准化 DOMAIN 或 DOMAIN-SUFFIX 规则中的域名。
 func domainOf(r string) string {
