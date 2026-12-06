@@ -287,13 +287,13 @@ func safePath(root, p string) (string, error) {
   }
   return out, nil
 }
-// 读取文本文件，统一换行符并移除 UTF-8 BOM。
-func linesFromFile(path string) ([]string, error) {
+// 按指定上限读取文件，避免不受控的内存分配。
+func readLimitedFile(path string, limit int64) ([]byte, error) {
   file, err := os.Open(path)
   if err != nil {
     return nil, err
   }
-  b, readErr := io.ReadAll(io.LimitReader(file, (64<<20)+1))
+  content, readErr := io.ReadAll(io.LimitReader(file, limit+1))
   closeErr := file.Close()
   if readErr != nil {
     return nil, readErr
@@ -301,8 +301,17 @@ func linesFromFile(path string) ([]string, error) {
   if closeErr != nil {
     return nil, closeErr
   }
-  if len(b) > 64<<20 {
-    return nil, fmt.Errorf("file exceeds 64 MiB limit: %s", path)
+  if int64(len(content)) > limit {
+    return nil, fmt.Errorf("file exceeds %d-byte limit: %s", limit, path)
+  }
+  return content, nil
+}
+
+// 读取文本文件，统一换行符并移除 UTF-8 BOM。
+func linesFromFile(path string) ([]string, error) {
+  b, err := readLimitedFile(path, 64<<20)
+  if err != nil {
+    return nil, err
   }
   if !utf8.Valid(b) {
     return nil, fmt.Errorf("file is not valid UTF-8: %s", path)
@@ -458,7 +467,7 @@ func fetchSource(raw string) (string, error) {
 // 读取并校验配置，确定启用的输入源和输出项，并加载本地输入文件。
 func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig, error) {
   var cfg configFile
-  b, err := os.ReadFile(filepath.Join(root, "Rules/scripts/config.json"))
+  b, err := readLimitedFile(filepath.Join(root, "Rules/scripts/config.json"), 1<<20)
   if err != nil {
     return cfg, nil, nil, err
   }
