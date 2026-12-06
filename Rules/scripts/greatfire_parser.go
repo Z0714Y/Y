@@ -329,7 +329,7 @@ func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]str
 
 
 // ------ GreatFire 来源适配模块 ------
-func parseGreatFireSource(source sourceData, root string, validSourceURL func(string) bool) (parsedSource, error) {
+func parseGreatFireSource(source sourceData, root string, validSourceURL func(string) bool, report *sourceReport) (parsedSource, error) {
   rules, err := ParseGreatFireRules(source.Config.Args.URI, validSourceURL)
   if err != nil {
     return parsedSource{}, err
