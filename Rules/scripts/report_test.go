@@ -11,7 +11,7 @@ import (
 
 func TestEscapeWorkflowCommand(t *testing.T) {
   got := escapeWorkflowCommand("title: x,y%\n::error::bad", true)
-  want := "title%3A x%2Cy%25%0A::error::bad"
+  want := "title%3A x%2Cy%25%0A%3A%3Aerror%3A%3Abad"
   if got != want {
     t.Fatalf("got %q, want %q", got, want)
   }
