@@ -876,3 +876,12 @@ func RunV2Fly(uri, root string) ([]string, error) {
   }
   return rules, nil
 }
+
+// 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
+func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
+  rules, err := RunV2Fly(source.Config.Args.URI, root)
+  if err != nil {
+    return parsedSource{}, err
+  }
+  return parsedSource{Rules: rules}, nil
+}
