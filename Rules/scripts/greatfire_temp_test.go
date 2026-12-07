@@ -125,7 +125,7 @@ func TestWriteGreatFireDataReplacesSnapshot(t *testing.T) {
     t.Fatalf("new snapshot mismatch: %q, %v", data, err)
   }
   data, err = os.ReadFile(filepath.Join(base, "parsed", "greatfire.txt"))
-  if err != nil || string(data) != "DOMAIN-SUFFIX,example.com\\n" {
+  if err != nil || string(data) != "DOMAIN-SUFFIX,example.com\n" {
     t.Fatalf("parsed output mismatch: %q, %v", data, err)
   }
 }
