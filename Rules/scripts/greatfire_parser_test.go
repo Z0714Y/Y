@@ -45,13 +45,13 @@ func TestParseGreatFireRules(t *testing.T) {
 	}
 }
 
-func TestParseGreatFireRejectsIncompletePage(t *testing.T) {
+func TestParseGreatFireRejectsHTTPError(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprint(w, `{"total":2,"items":[{"registrable":"example.com"}]}`)
+		http.Error(w, "bad request", http.StatusBadRequest)
 	}))
 	defer server.Close()
 
 	if _, err := ParseGreatFire(server.URL, func(string) bool { return true }); err == nil {
-		t.Fatal("expected incomplete API page to fail")
+		t.Fatal("expected non-200 API response to fail")
 	}
 }
