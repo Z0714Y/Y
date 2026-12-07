@@ -4,6 +4,8 @@ import (
   "fmt"
   "net/http"
   "net/http/httptest"
+  "os"
+  "path/filepath"
   "strconv"
   "strings"
   "sync/atomic"
@@ -80,5 +82,68 @@ func TestGreatFireTotalOverFormerTwoMillionLimit(t *testing.T) {
 func TestGreatFireRejectsNilURLValidator(t *testing.T) {
   if _, err := ParseGreatFire("https://example.com/api", nil); err == nil {
     t.Fatal("expected nil URL validator to be rejected")
+  }
+}
+
+func TestWriteGreatFireDataReplacesSnapshot(t *testing.T) {
+  root := t.TempDir()
+  base := filepath.Join(root, "Rules", "data", "greatfire")
+  sourceDir := filepath.Join(base, "source")
+  tempDir, err := os.MkdirTemp(base, ".source-*")
+  if err != nil {
+    t.Fatal(err)
+  }
+  defer os.RemoveAll(tempDir)
+  if err := os.MkdirAll(sourceDir, 0755); err != nil {
+    t.Fatal(err)
+  }
+  if err := os.WriteFile(filepath.Join(sourceDir, "old.json"), []byte("old"), 0644); err != nil {
+    t.Fatal(err)
+  }
+  if err := os.WriteFile(filepath.Join(tempDir, "000000.json"), []byte("new"), 0644); err != nil {
+    t.Fatal(err)
+  }
+
+  if err := writeGreatFireData(root, tempDir, []string{"DOMAIN-SUFFIX,example.com"}); err != nil {
+    t.Fatal(err)
+  }
+  if _, err := os.Stat(filepath.Join(sourceDir, "old.json")); !os.IsNotExist(err) {
+    t.Fatal("old snapshot was not replaced")
+  }
+  data, err := os.ReadFile(filepath.Join(sourceDir, "000000.json"))
+  if err != nil || string(data) != "new" {
+    t.Fatalf("new snapshot mismatch: %q, %v", data, err)
+  }
+  data, err = os.ReadFile(filepath.Join(base, "parsed", "greatfire.txt"))
+  if err != nil || string(data) != "DOMAIN-SUFFIX,example.com\\n" {
+    t.Fatalf("parsed output mismatch: %q, %v", data, err)
+  }
+}
+
+func TestWriteGreatFireDataRejectsSymlinkSource(t *testing.T) {
+  root := t.TempDir()
+  base := filepath.Join(root, "Rules", "data", "greatfire")
+  if err := os.MkdirAll(base, 0755); err != nil {
+    t.Fatal(err)
+  }
+  target := filepath.Join(root, "target")
+  if err := os.Mkdir(target, 0755); err != nil {
+    t.Fatal(err)
+  }
+  sourceDir := filepath.Join(base, "source")
+  if err := os.Symlink(target, sourceDir); err != nil {
+    t.Skipf("symlink unavailable: %v", err)
+  }
+  tempDir, err := os.MkdirTemp(base, ".source-*")
+  if err != nil {
+    t.Fatal(err)
+  }
+  defer os.RemoveAll(tempDir)
+
+  if err := writeGreatFireData(root, tempDir, nil); err == nil {
+    t.Fatal("expected symlink output path to be rejected")
+  }
+  if _, err := os.Stat(filepath.Join(target, ".source-backup")); !os.IsNotExist(err) {
+    t.Fatal("symlink target was unexpectedly modified")
   }
 }
