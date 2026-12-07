@@ -394,10 +394,11 @@ func polishV2FlyEntries(entries []v2flyRule) []v2flyRule {
     }
     redundant := false
     for {
-      _, parent, ok := strings.Cut(parent, ".")
+      _, next, ok := strings.Cut(parent, ".")
       if !ok {
         break
       }
+      parent = next
       if parents[parent] {
         redundant = true
         break
