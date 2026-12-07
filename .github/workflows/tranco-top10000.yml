@@ -4,23 +4,28 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   match:
     runs-on: ubuntu-latest
     steps:
-      - name: Match Direct.txt and Proxy.txt against regional and global rankings
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Generate temporary popular rule files
         shell: bash
         run: |
           python3 <<'PY'
           import csv
+          import functools
           import io
+          import ipaddress
           import json
-          import os
+          import re
           import urllib.request
-          import zipfile
           from datetime import datetime, timezone
+          from pathlib import Path
 
           def fetch(url):
               request = urllib.request.Request(
@@ -30,7 +35,6 @@ jobs:
               with urllib.request.urlopen(request, timeout=60) as response:
                   return response.read()
 
-          # Direct 使用中国区榜单；仅收录明确的中国本土网站。
           china_domains = {
               "qq.com", "baidu.com", "aliyun.com", "bilibili.com",
               "taobao.com", "163.com", "weibo.com", "alibaba.com",
@@ -45,22 +49,31 @@ jobs:
               "made-in-china.com", "trip.com", "xiaomi.com",
           }
 
-          china_data = json.loads(fetch(
-              "https://netapi.com/api-json/?method=top-websites&country=cn&limit=1000"
-          ).decode("utf-8"))
-          if "results" not in china_data or len(china_data["results"]) != 1000:
-              raise RuntimeError("NetAPI 中国榜单返回数据不完整")
+          china_ranking = []
+          for offset in range(0, 1000, 100):
+              data = json.loads(fetch(
+                  f"https://netapi.com/api-json/?method=top-websites&country=cn&limit=100&offset={offset}"
+              ).decode("utf-8"))
+              if "error" in data:
+                  raise RuntimeError(data["error"])
+              if len(data.get("results", [])) != 100:
+                  raise RuntimeError(f"Incomplete NetAPI page at offset {offset}")
+              if offset == 0:
+                  china_date = data.get("data_month", "unknown")
+              china_ranking.extend(
+                  (int(item["rank"]), item["domain"].strip().lower().rstrip("."))
+                  for item in data["results"]
+                  if item["domain"].strip().lower().rstrip(".") in china_domains
+              )
 
-          china_ranking = [
-              (int(item["rank"]), item["domain"].strip().lower().rstrip("."))
-              for item in china_data["results"]
-              if item["domain"].strip().lower().rstrip(".") in china_domains
-          ]
+          if len(china_ranking) == 0:
+              raise RuntimeError("No Chinese domains matched the allowlist")
 
           metadata = json.loads(fetch("https://tranco-list.eu/api/lists/date/latest"))
           list_id = metadata["list_id"]
           tranco_data = fetch(f"https://tranco-list.eu/download/{list_id}/10000")
           if tranco_data[:2] == b"PK":
+              import zipfile
               with zipfile.ZipFile(io.BytesIO(tranco_data)) as archive:
                   tranco_text = archive.read(archive.namelist()[0]).decode("utf-8")
           else:
@@ -69,18 +82,15 @@ jobs:
           tranco_rows = list(csv.reader(io.StringIO(tranco_text)))
           if len(tranco_rows) != 10000:
               raise RuntimeError(f"Expected 10000 Tranco domains, received {len(tranco_rows)}")
-
           global_ranking = [
               (int(row[0]), row[1].strip().lower().rstrip("."))
               for row in tranco_rows
           ]
 
-          psl_url = "https://publicsuffix.org/list/public_suffix_list.dat"
-          psl = fetch(psl_url).decode("utf-8")
+          psl = fetch("https://publicsuffix.org/list/public_suffix_list.dat").decode("utf-8")
           exact = set()
           wildcard = set()
           exception = set()
-
           for line in psl.splitlines():
               rule = line.strip()
               if not rule or rule.startswith("//"):
@@ -105,108 +115,203 @@ jobs:
                       best = max(best, len(labels) - i + 1)
               return ".".join(labels[-best:])
 
-          sources = {
-              "Direct.txt": (
-                  "https://raw.githubusercontent.com/Z0714Y/Y/main/Rules/Direct.txt",
-                  china_ranking,
-                  "NetAPI 中国 Top 1,000",
-                  1000,
-              ),
-              "Proxy.txt": (
-                  "https://raw.githubusercontent.com/Z0714Y/Y/main/Rules/Proxy.txt",
-                  global_ranking,
-                  f"Tranco Top 10,000（{list_id}）",
-                  10000,
-              ),
+          type_order = {
+              "DOMAIN": 0, "DOMAIN-SUFFIX": 1, "DOMAIN-KEYWORD": 2,
+              "DOMAIN-WILDCARD": 3, "USER-AGENT": 4, "IP-CIDR": 5,
+              "IP-CIDR6": 6, "IP-ASN": 7, "GEOIP": 8,
           }
+          domain_types = {
+              "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD",
+              "DOMAIN-WILDCARD", "USER-AGENT",
+          }
+          asn_pattern = re.compile(r"(?i)^AS\\s*([0-9]+)\\s*(.*)$")
 
-          all_results = {}
-          source_stats = {}
+          def byte_len(value):
+              return len(value.encode("utf-8"))
 
-          for source, (url, ranking, ranking_name, total_count) in sources.items():
-              content = fetch(url).decode("utf-8-sig")
+          def natural_cmp(a, b):
+              a, b = a.lower(), b.lower()
+              i = j = 0
+              while i < len(a) and j < len(b):
+                  if a[i].isascii() and a[i].isdigit() and b[j].isascii() and b[j].isdigit():
+                      x, y = i, j
+                      while x < len(a) and a[x].isascii() and a[x].isdigit():
+                          x += 1
+                      while y < len(b) and b[y].isascii() and b[y].isdigit():
+                          y += 1
+                      na, nb = a[i:x].lstrip("0"), b[j:y].lstrip("0")
+                      if len(na) != len(nb):
+                          return -1 if len(na) < len(nb) else 1
+                      if na != nb:
+                          return -1 if na < nb else 1
+                      i, j = x, y
+                      continue
+                  if a[i] != b[j]:
+                      return -1 if a[i] < b[j] else 1
+                  i += 1
+                  j += 1
+              return (len(a) - i > len(b) - j) - (len(a) - i < len(b) - j)
+
+          def cmp_text(a, b):
+              if a.lower() != b.lower():
+                  return -1 if a.lower() < b.lower() else 1
+              return (a > b) - (a < b)
+
+          def compare_rules(a, b):
+              ka, sep_a, va = a.partition(",")
+              kb, sep_b, vb = b.partition(",")
+              oka, okb = bool(sep_a) and ka in type_order, bool(sep_b) and kb in type_order
+              if oka != okb:
+                  return 1 if oka else -1
+              if not oka:
+                  if byte_len(a) != byte_len(b):
+                      return -1 if byte_len(a) < byte_len(b) else 1
+                  result = natural_cmp(a, b)
+                  return result or cmp_text(a, b)
+
+              oa, ob = type_order[ka], type_order[kb]
+              if oa != ob:
+                  return -1 if oa < ob else 1
+
+              if ka in domain_types:
+                  pa = re.match(r"^[0-9]*", va).group()
+                  pb = re.match(r"^[0-9]*", vb).group()
+                  ga = 0 if pa else 1 if va[:1].isascii() and va[:1].isalpha() else 2
+                  gb = 0 if pb else 1 if vb[:1].isascii() and vb[:1].isalpha() else 2
+                  if ga != gb:
+                      return -1 if ga < gb else 1
+                  if ga == 1 and va[:1].lower() != vb[:1].lower():
+                      return -1 if va[:1].lower() < vb[:1].lower() else 1
+                  if byte_len(va) != byte_len(vb):
+                      return -1 if byte_len(va) < byte_len(vb) else 1
+                  if ga == 0 and len(pa) != len(pb):
+                      return -1 if len(pa) < len(pb) else 1
+                  if ga == 0:
+                      result = natural_cmp(pa, pb)
+                      if result:
+                          return result
+                  la, lb = va.split(".", 1)[0], vb.split(".", 1)[0]
+                  if byte_len(la) != byte_len(lb):
+                      return -1 if byte_len(la) < byte_len(lb) else 1
+                  return 0
+
+              if ka in ("IP-CIDR", "IP-CIDR6"):
+                  try:
+                      ia = ipaddress.ip_network(va, strict=False)
+                      ib = ipaddress.ip_network(vb, strict=False)
+                      if ia.network_address != ib.network_address:
+                          return -1 if ia.network_address < ib.network_address else 1
+                      if ia.prefixlen != ib.prefixlen:
+                          return -1 if ia.prefixlen < ib.prefixlen else 1
+                      return cmp_text(va, vb)
+                  except ValueError:
+                      if byte_len(va) != byte_len(vb):
+                          return -1 if byte_len(va) < byte_len(vb) else 1
+                      result = natural_cmp(va, vb)
+                      return result or cmp_text(va, vb)
+
+              if ka == "IP-ASN":
+                  ma, mb = asn_pattern.match(va), asn_pattern.match(vb)
+                  if bool(ma) != bool(mb):
+                      return -1 if ma else 1
+                  if ma:
+                      na, nb = ma.group(1).lstrip("0"), mb.group(1).lstrip("0")
+                      if len(na) != len(nb):
+                          return -1 if len(na) < len(nb) else 1
+                      if na != nb:
+                          return -1 if na < nb else 1
+                      result = cmp_text(ma.group(2), mb.group(2))
+                      if result:
+                          return result
+                  else:
+                      result = natural_cmp(va, vb)
+                      if result:
+                          return result
+                  return cmp_text(va, vb)
+
+              if byte_len(va) != byte_len(vb):
+                  return -1 if byte_len(va) < byte_len(vb) else 1
+              first_a = va[:1].isdigit()
+              first_b = vb[:1].isdigit()
+              if first_a != first_b:
+                  return -1 if first_a else 1
+              result = natural_cmp(va, vb)
+              return result or cmp_text(va, vb)
+
+          def sort_rule_list(rules):
+              return sorted(rules, key=functools.cmp_to_key(compare_rules))
+
+          def build_output(path, ranking, ranking_name, date):
+              lines = Path(path).read_text(encoding="utf-8-sig").splitlines()
+              rules = [line.strip() for line in lines if line.strip() and not line.lstrip().startswith("#")]
               exact_rules = {}
               suffix_rules = {}
-              excluded_rules = []
-
-              for line in content.splitlines():
-                  parts = [part.strip() for part in line.split(",")]
-                  if len(parts) < 2 or parts[0] not in ("DOMAIN", "DOMAIN-SUFFIX"):
+              for rule in rules:
+                  kind, sep, value = rule.partition(",")
+                  if not sep or kind not in ("DOMAIN", "DOMAIN-SUFFIX"):
                       continue
+                  value = value.strip().lower().rstrip(".")
+                  if kind == "DOMAIN":
+                      exact_rules.setdefault(value, []).append(rule)
+                  elif get_public_suffix(value) != value:
+                      suffix_rules.setdefault(value, []).append(rule)
 
-                  kind = parts[0]
-                  value = parts[1].lower().rstrip(".")
-                  rule = line.strip()
-
-                  if kind == "DOMAIN-SUFFIX" and get_public_suffix(value) == value:
-                      excluded_rules.append(rule)
-                      continue
-
-                  target = exact_rules if kind == "DOMAIN" else suffix_rules
-                  target.setdefault(value, []).append(rule)
-
-              hits = {}
+              ranks = {}
               for rank, domain in ranking:
                   for rule in exact_rules.get(domain, []):
-                      hits.setdefault(rule, (rank, domain))
-
+                      ranks[rule] = min(rank, ranks.get(rule, rank))
                   labels = domain.split(".")
                   for i in range(len(labels)):
                       suffix = ".".join(labels[i:])
                       for rule in suffix_rules.get(suffix, []):
-                          hits.setdefault(rule, (rank, domain))
+                          ranks[rule] = min(rank, ranks.get(rule, rank))
 
-              results = sorted(
-                  ((rank, domain, rule) for rule, (rank, domain) in hits.items()),
-                  key=lambda item: (item[0], item[2])
-              )
+              matched = [rule for rule in rules if rule in ranks]
+              unmatched = [rule for rule in rules if rule not in ranks]
+              matched.sort(key=functools.cmp_to_key(
+                  lambda a, b: (ranks[a] > ranks[b]) - (ranks[a] < ranks[b]) or compare_rules(a, b)
+              ))
+              unmatched = sort_rule_list(unmatched)
 
-              all_results[source] = results
-              source_stats[source] = (
-                  ranking_name,
-                  total_count,
-                  len(ranking),
-                  sum(map(len, exact_rules.values())) + sum(map(len, suffix_rules.values())),
-                  len(excluded_rules),
-                  len(results),
-              )
-
-          summary = [
-              "# 热门域名匹配结果",
-              "",
-              f"- 中国榜单日期：{china_data.get('snapshot_date', '未提供')}",
-              f"- 全球榜单 ID：{list_id}",
-              f"- 报告生成时间：{datetime.now(timezone.utc).isoformat(timespec='seconds')}",
-              "- 中国榜单来源：NetAPI，CC BY 4.0，需注明来源并链接 https://netapi.com/",
-              "",
-          ]
-
-          for source, results in all_results.items():
-              ranking_name, ranking_count, filtered_count, rule_count, excluded_count, hit_count = source_stats[source]
-              summary.extend([
-                  f"## {source}",
+              output = [
+                  f"# NAME: {Path(path).stem}.popular.txt",
+                  f"# SOURCE: {ranking_name}",
+                  f"# DATA: {date}",
+                  f"# MATCHED: {len(matched)}",
+                  f"# UNMATCHED: {len(unmatched)}",
+                  f"# TOTAL: {len(rules)}",
                   "",
-                  f"- 榜单：{ranking_name}",
-                  f"- 榜单域名数：{ranking_count}",
-                  f"- 筛选后参与匹配：{filtered_count}",
-                  f"- 可匹配规则：{rule_count}",
-                  f"- 排除的公共后缀规则：{excluded_count}",
-                  f"- 命中规则：{hit_count}",
+                  *matched,
+                  *unmatched,
                   "",
-                  "| 榜单排名 | 榜单域名 | 规则 |",
-                  "|---:|---|---|",
-              ])
-              summary.extend(
-                  f"| {rank} | `{domain}` | `{rule}` |"
-                  for rank, domain, rule in results
-              )
-              if not results:
-                  summary.append("| — | — | 无命中 |")
-              summary.append("")
+              ]
+              target = Path(path).with_name(Path(path).stem + ".popular.txt")
+              target.write_text("\n".join(output), encoding="utf-8")
+              print(f"{target}: matched={len(matched)}, unmatched={len(unmatched)}, total={len(rules)}")
 
-          report = "\n".join(summary) + "\n"
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
-              file.write(report)
-
-          print(report)
+          build_output(
+              "Rules/Direct.txt",
+              china_ranking,
+              "NetAPI China Top 1,000 (CC BY 4.0, https://netapi.com/)",
+              china_date,
+          )
+          build_output(
+              "Rules/Proxy.txt",
+              global_ranking,
+              f"Tranco Top 10,000 ({list_id})",
+              datetime.now(timezone.utc).date().isoformat(),
+          )
           PY
+
+      - name: Commit temporary files
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Rules/Direct.popular.txt Rules/Proxy.popular.txt
+          if git diff --cached --quiet; then
+            echo "No changes to temporary popular files."
+            exit 0
+          fi
+          git commit -m "Generate temporary popular rule rankings"
+          git push
