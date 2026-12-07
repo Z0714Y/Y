@@ -489,6 +489,9 @@ func parseV2FlyData(dataPath, listName string) ([]string, []string, error) {
     }
     list, err := parseV2FlyList(path)
     if err != nil {
+      if strings.EqualFold(filepath.Base(path), strings.TrimSpace(listName)) {
+        return err
+      }
       parseErrors = append(parseErrors, err.Error())
       return nil
     }
