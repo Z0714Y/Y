@@ -18,19 +18,36 @@ func TestParseGFWListRulesWhitelist(t *testing.T) {
 }
 
 func TestParseGFWListRulesBase64AndWildcard(t *testing.T) {
-	raw := "||*.example.com^\n||foo.*.example.com^\n||example.net^"
+	raw := "||*.example.com^\n||foo.*.example.com^\n||cdn*.i-scmp.com^\n||example.net^"
 	encoded := base64.StdEncoding.EncodeToString([]byte(raw))
 	got := ParseGFWListRules(encoded)
 
-	want := []string{
-		"DOMAIN-SUFFIX,example.com",
-		"DOMAIN-SUFFIX,example.net",
+	want := map[string]bool{
+		"DOMAIN-SUFFIX,example.com": true,
+		"DOMAIN-SUFFIX,example.net": true,
+		"DOMAIN-WILDCARD,foo.*.example.com": true,
+		"DOMAIN-WILDCARD,cdn*.i-scmp.com": true,
 	}
-	if !reflect.DeepEqual(got.Rules, want) {
-		t.Fatalf("rules = %#v, want %#v", got.Rules, want)
+	if len(got.Rules) != len(want) {
+		t.Fatalf("rules = %#v, want %d rules", got.Rules, len(want))
 	}
-	if len(got.Warnings) != 1 || !strings.Contains(got.Warnings[0], "无法安全转换") {
+	for _, rule := range got.Rules {
+		if !want[rule] {
+			t.Errorf("unexpected rule: %s", rule)
+		}
+	}
+	if len(got.Warnings) != 0 {
 		t.Fatalf("unexpected warnings: %#v", got.Warnings)
+	}
+}
+
+func TestParseGFWListRulesInvalidWildcard(t *testing.T) {
+	got := ParseGFWListRules("||foo..*.example.com^")
+	if len(got.Rules) != 0 {
+		t.Fatalf("expected invalid wildcard to be skipped, got %#v", got.Rules)
+	}
+	if len(got.Warnings) != 1 {
+		t.Fatalf("expected one warning, got %#v", got.Warnings)
 	}
 }
 
