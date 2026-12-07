@@ -7,19 +7,21 @@
  * 2025.12.22 启用Google送中检测
  */
 const NF_BASE_URL = "https://www.netflix.com/title/81280792";
-const DISNEY_BASE_URL = 'https://www.disneyplus.com';
-const DISNEY_LOCATION_BASE_URL = 'https://disney.api.edge.bamgrid.com/graph/v1/device/graphql';
+const DISNEY_BASE_URL = "https://www.disneyplus.com";
+const DISNEY_LOCATION_BASE_URL =
+  "https://disney.api.edge.bamgrid.com/graph/v1/device/graphql";
 const YTB_BASE_URL = "https://www.youtube.com/premium";
 const Dazn_BASE_URL = "https://startup.core.indazn.com/misl/v5/Startup";
-const Param_BASE_URL = "https://www.paramountplus.com/"
+const Param_BASE_URL = "https://www.paramountplus.com/";
 
-const Discovery_token_BASE_URL = "https://us1-prod-direct.discoveryplus.com/token?deviceId=d1a4a5d25212400d1e6985984604d740&realm=go&shortlived=true"
-const Discovery_BASE_URL = "https://us1-prod-direct.discoveryplus.com/users/me"
+const Discovery_token_BASE_URL =
+  "https://us1-prod-direct.discoveryplus.com/token?deviceId=d1a4a5d25212400d1e6985984604d740&realm=go&shortlived=true";
+const Discovery_BASE_URL = "https://us1-prod-direct.discoveryplus.com/users/me";
 
-const GPT_BASE_URL = 'https://chat.openai.com/'
-const GPT_RegionL_URL = 'https://chat.openai.com/cdn-cgi/trace'
+const GPT_BASE_URL = "https://chat.openai.com/";
+const GPT_RegionL_URL = "https://chat.openai.com/cdn-cgi/trace";
 
-const Google_BASE_URL = 'https://www.google.com/'
+const Google_BASE_URL = "https://www.google.com/";
 
 var inputParams = $environment.params;
 var nodeName = inputParams.node;
@@ -141,43 +143,87 @@ let flags = new Map([
   ["VG", "🇻🇬"],
   ["VI", "🇻🇮"],
   ["VN", "🇻🇳"],
-  ["ZA", "🇿🇦"]
-])
+  ["ZA", "🇿🇦"],
+]);
 
 let result = {
-  "title": '  节点解锁查询',
-  "YouTube": '<b>YouTube: </b>检测失败，请重试� ❗️',
-  "Netflix": '<b>Netflix: </b>检测失败，请重试 ❗️',
-  "Dazn": "<b>Dazn: </b>检测失败，请重试 ❗️",
-  "Disney": "<b>Disneyᐩ: </b>检测失败，请重试 ❗️",
-  "Paramount": "<b>Paramountᐩ: </b>检测失败，请重试 ❗️",
-  "Discovery": "<b>Discoveryᐩ: </b>检测失败，请重试 ❗️",
-  "ChatGPT": "<b>ChatGPT: </b>检测失败，请重试 ❗️",
-  "Google2CN": "<b>Google 送中: </b>检测失败，请重试 ❗️" // 新增
-}
+  title: "  节点解锁查询",
+  YouTube: "<b>YouTube: </b>检测失败，请重试� ❗️",
+  Netflix: "<b>Netflix: </b>检测失败，请重试 ❗️",
+  Dazn: "<b>Dazn: </b>检测失败，请重试 ❗️",
+  Disney: "<b>Disneyᐩ: </b>检测失败，请重试 ❗️",
+  Paramount: "<b>Paramountᐩ: </b>检测失败，请重试 ❗️",
+  Discovery: "<b>Discoveryᐩ: </b>检测失败，请重试 ❗️",
+  ChatGPT: "<b>ChatGPT: </b>检测失败，请重试 ❗️",
+  Google2CN: "<b>Google 送中: </b>检测失败，请重试 ❗️", // 新增
+};
 
-let arrow = " ➟ "
+let arrow = " ➟ ";
 
-Promise.all([ytbTest(), disneyLocation(), nfTest(), daznTest(), parmTest(), discoveryTest(), gptTest(), googleToCN() // 新增这一行
-]).then(value => {
-  let content = "------------------------------------</br>" + ([result["Dazn"], result["Discovery"], result["Paramount"], result["Disney"], result["Netflix"], result["ChatGPT"], result["YouTube"], result["Google2CN"]]).join("</br></br>")
-  content = content + "</br>------------------------------------</br>" + "<font color=#CD5C5C>" + "<b>节点</b> ➟ " + nodeName + "</font>"
-  content = `<p style="text-align: center; font-family: -apple-system; font-size: large; font-weight: thin">` + content + `</p>`
-  console.log(content);
-  $done({
-    "title": result["title"],
-    "htmlMessage": content
+Promise.all([
+  ytbTest(),
+  disneyLocation(),
+  nfTest(),
+  daznTest(),
+  parmTest(),
+  discoveryTest(),
+  gptTest(),
+  googleToCN(), // 新增这一行
+])
+  .then((value) => {
+    let content =
+      "------------------------------------</br>" +
+      [
+        result["Dazn"],
+        result["Discovery"],
+        result["Paramount"],
+        result["Disney"],
+        result["Netflix"],
+        result["ChatGPT"],
+        result["YouTube"],
+        result["Google2CN"],
+      ].join("</br></br>");
+    content =
+      content +
+      "</br>------------------------------------</br>" +
+      "<font color=#CD5C5C>" +
+      "<b>节点</b> ➟ " +
+      nodeName +
+      "</font>";
+    content =
+      `<p style="text-align: center; font-family: -apple-system; font-size: large; font-weight: thin">` +
+      content +
+      `</p>`;
+    console.log(content);
+    $done({ title: result["title"], htmlMessage: content });
   })
-}).catch(values => {
-  console.log("reject:" + values);
-  let content = "------------------------------------</br>" + ([result["Dazn"], result["Discovery"], result["Paramount"], result["Disney"], result["Netflix"], result["ChatGPT"], result["YouTube"], result["Google2CN"]]).join("</br></br>")
-  content = content + "</br>------------------------------------</br>" + "<font color=#CD5C5C>" + "<b>节点</b> ➟ " + nodeName + "</font>"
-  content = `<p style="text-align: center; font-family: -apple-system; font-size: large; font-weight: thin">` + content + `</p>`
-  $done({
-    "title": result["title"],
-    "htmlMessage": content
-  })
-})
+  .catch((values) => {
+    console.log("reject:" + values);
+    let content =
+      "------------------------------------</br>" +
+      [
+        result["Dazn"],
+        result["Discovery"],
+        result["Paramount"],
+        result["Disney"],
+        result["Netflix"],
+        result["ChatGPT"],
+        result["YouTube"],
+        result["Google2CN"],
+      ].join("</br></br>");
+    content =
+      content +
+      "</br>------------------------------------</br>" +
+      "<font color=#CD5C5C>" +
+      "<b>节点</b> ➟ " +
+      nodeName +
+      "</font>";
+    content =
+      `<p style="text-align: center; font-family: -apple-system; font-size: large; font-weight: thin">` +
+      content +
+      `</p>`;
+    $done({ title: result["title"], htmlMessage: content });
+  });
 
 function disneyLocation() {
   return new Promise((resolve, reject) => {
@@ -186,32 +232,34 @@ function disneyLocation() {
       node: nodeName,
       timeout: 10000, //ms
       headers: {
-        'Accept-Language': 'en',
-        "Authorization": 'ZGlzbmV5JmJyb3dzZXImMS4wLjA.Cu56AgSfBTDag5NiRA81oLHkDZfu5L3CKadnefEAY84',
-        'Content-Type': 'application/json',
-        'User-Agent': 'UA'
+        "Accept-Language": "en",
+        Authorization:
+          "ZGlzbmV5JmJyb3dzZXImMS4wLjA.Cu56AgSfBTDag5NiRA81oLHkDZfu5L3CKadnefEAY84",
+        "Content-Type": "application/json",
+        "User-Agent": "UA",
       },
       body: JSON.stringify({
-        query: 'mutation registerDevice($input: RegisterDeviceInput!) { registerDevice(registerDevice: $input) { grant { grantType assertion } } }',
+        query:
+          "mutation registerDevice($input: RegisterDeviceInput!) { registerDevice(registerDevice: $input) { grant { grantType assertion } } }",
         variables: {
           input: {
-            applicationRuntime: 'chrome',
+            applicationRuntime: "chrome",
             attributes: {
-              browserName: 'chrome',
-              browserVersion: '94.0.4606',
-              manufacturer: 'microsoft',
+              browserName: "chrome",
+              browserVersion: "94.0.4606",
+              manufacturer: "microsoft",
               model: null,
-              operatingSystem: 'windows',
-              operatingSystemVersion: '10.0',
+              operatingSystem: "windows",
+              operatingSystemVersion: "10.0",
               osDeviceIds: [],
             },
-            deviceFamily: 'browser',
-            deviceLanguage: 'en',
-            deviceProfile: 'windows',
+            deviceFamily: "browser",
+            deviceLanguage: "en",
+            deviceProfile: "windows",
           },
         },
       }),
-    }
+    };
     $httpClient.post(params, (errormsg, response, data) => {
       console.log("----------disney--------------");
       if (errormsg) {
@@ -225,19 +273,22 @@ function disneyLocation() {
         if (resData?.extensions?.sdk?.session != null) {
           let {
             inSupportedLocation,
-            location: {
-              countryCode
-            },
-          } = resData?.extensions?.sdk?.session
+            location: { countryCode },
+          } = resData?.extensions?.sdk?.session;
           if (inSupportedLocation == false) {
-            result["Disney"] = "<b>Disneyᐩ:</b> 即将登陆 ➟ " + '⟦' + flags.get(countryCode.toUpperCase()) + "⟧ ⚠️"
+            result["Disney"] =
+              "<b>Disneyᐩ:</b> 即将登陆 ➟ " +
+              "⟦" +
+              flags.get(countryCode.toUpperCase()) +
+              "⟧ ⚠️";
             resolve();
           } else {
-            result["Disney"] = "<b>Disneyᐩ:</b> 支持 ➟ " + '⟦' + flags.get(countryCode.toUpperCase()) + "⟧ 🎉"
-            resolve({
-              inSupportedLocation,
-              countryCode
-            });
+            result["Disney"] =
+              "<b>Disneyᐩ:</b> 支持 ➟ " +
+              "⟦" +
+              flags.get(countryCode.toUpperCase()) +
+              "⟧ 🎉";
+            resolve({ inSupportedLocation, countryCode });
           }
         } else {
           result["Disney"] = "<b>Disneyᐩ:</b> 未支持 🚫 ";
@@ -247,8 +298,8 @@ function disneyLocation() {
         result["Discovery"] = "<b>Disneyᐩ:</b>检测失败 ❗️";
         resolve();
       }
-    })
-  })
+    });
+  });
 }
 
 function disneyHomePage() {
@@ -258,33 +309,30 @@ function disneyHomePage() {
       node: nodeName,
       timeout: 7000, //ms
       headers: {
-        'Accept-Language': 'en',
-        'User-Agent': UA,
-      }
-    }
+        "Accept-Language": "en",
+        "User-Agent": UA,
+      },
+    };
     $httpClient.get(params, (errormsg, response, data) => {
       if (errormsg) {
         resolve(errormsg);
         return;
       }
-      if (response.status != 200 || data.indexOf('unavailable') != -1) {
+      if (response.status != 200 || data.indexOf("unavailable") != -1) {
         resolve();
       } else {
-        let match = data.match(/Region: ([A-Za-z]{2})[\s\S]*?CNBL: ([12])/)
+        let match = data.match(/Region: ([A-Za-z]{2})[\s\S]*?CNBL: ([12])/);
         if (!match) {
           resolve();
         } else {
           let region = match[1];
           let cnbl = match[2];
           //console.log("homepage"+region+cnbl)
-          resolve({
-            region,
-            cnbl
-          });
+          resolve({ region, cnbl });
         }
       }
-    })
-  })
+    });
+  });
 }
 
 function ytbTest() {
@@ -294,9 +342,10 @@ function ytbTest() {
       node: nodeName,
       timeout: 10000, //ms
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36',
-      }
-    }
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36",
+      },
+    };
     $httpClient.get(params, (errormsg, response, data) => {
       console.log("----------YTB--------------");
       if (errormsg) {
@@ -310,30 +359,37 @@ function ytbTest() {
         resolve(response.status);
       } else {
         console.log("YTB request data:" + response.status);
-        if (data.indexOf('Premium is not available in your country') !== -1) {
-          result["YouTube"] = "<b>YouTube Premium: </b>未支持 🚫"
+        if (data.indexOf("Premium is not available in your country") !== -1) {
+          result["YouTube"] = "<b>YouTube Premium: </b>未支持 🚫";
           resolve("YTB test failed");
-        } else if (data.indexOf('Premium is not available in your country') == -1) {
-          let region = ''
-          let re = new RegExp('"GL":"(.*?)"', 'gm')
-          let ret = re.exec(data)
+        } else if (
+          data.indexOf("Premium is not available in your country") == -1
+        ) {
+          let region = "";
+          let re = new RegExp('"GL":"(.*?)"', "gm");
+          let ret = re.exec(data);
           if (ret != null && ret.length === 2) {
-            region = ret[1]
-          } else if (data.indexOf('www.google.cn') !== -1) {
-            region = 'CN'
+            region = ret[1];
+          } else if (data.indexOf("www.google.cn") !== -1) {
+            region = "CN";
           } else {
-            region = 'US'
+            region = "US";
           }
           console.log("YTB region:" + region);
-          result["YouTube"] = "<b>YouTube Premium: </b>支持 " + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉"
+          result["YouTube"] =
+            "<b>YouTube Premium: </b>支持 " +
+            arrow +
+            "⟦" +
+            flags.get(region.toUpperCase()) +
+            "⟧ 🎉";
           resolve(region);
         } else {
           result["YouTube"] = "<b>YouTube Premium: </b>检测超时 🚦";
           resolve("timeout");
         }
       }
-    })
-  })
+    });
+  });
 }
 
 function daznTest() {
@@ -351,10 +407,11 @@ function daznTest() {
       node: nodeName,
       timeout: 10000, //ms
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36',
-        "Content-Type": "application/json"
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36",
+        "Content-Type": "application/json",
       },
-      body: extra
+      body: extra,
     };
     $httpClient.post(params, (errormsg, response, data) => {
       console.log("----------DAZN--------------");
@@ -366,12 +423,17 @@ function daznTest() {
       }
       if (response.status == 200) {
         console.log("Dazn request data:" + response.status);
-        let region = ''
-        let re = new RegExp('"GeolocatedCountry":"(.*?)"', 'gm');
-        let ret = re.exec(data)
+        let region = "";
+        let re = new RegExp('"GeolocatedCountry":"(.*?)"', "gm");
+        let ret = re.exec(data);
         if (ret != null && ret.length === 2) {
           region = ret[1];
-          result["Dazn"] = "<b>Dazn: </b>支持 " + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉";
+          result["Dazn"] =
+            "<b>Dazn: </b>支持 " +
+            arrow +
+            "⟦" +
+            flags.get(region.toUpperCase()) +
+            "⟧ 🎉";
         } else {
           result["Dazn"] = "<b>Dazn: </b>未支持 🚫";
         }
@@ -380,9 +442,8 @@ function daznTest() {
         result["Dazn"] = "<b>Dazn: </b>检测失败 ❗️";
         resolve(response.status);
       }
-    })
-  })
-
+    });
+  });
 }
 
 function parmTest() {
@@ -392,9 +453,10 @@ function parmTest() {
       node: nodeName,
       timeout: 10000, //ms
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36',
-      }
-    }
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36",
+      },
+    };
     $httpClient.get(params, (errormsg, response, data) => {
       console.log("----------PARAM--------------");
       if (errormsg) {
@@ -414,8 +476,8 @@ function parmTest() {
         result["Paramount"] = "<b>Paramountᐩ: </b>检测失败 ❗️";
         resolve();
       }
-    })
-  })
+    });
+  });
 }
 
 function discoveryTest() {
@@ -425,9 +487,10 @@ function discoveryTest() {
       node: nodeName,
       timeout: 10000, //ms
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36',
-      }
-    }
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36",
+      },
+    };
     $httpClient.get(params, (errormsg, response, data) => {
       if (errormsg) {
         console.log("Discovery token request error:" + errormsg);
@@ -446,10 +509,11 @@ function discoveryTest() {
           node: nodeName,
           timeout: 10000,
           headers: {
-            'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36',
-            "Cookie": cookievalid,
-          }
-        }
+            "User-Agent":
+              "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36",
+            Cookie: cookievalid,
+          },
+        };
         $httpClient.get(p, (emsg, res, resData) => {
           console.log("----------Discory--------------");
           if (emsg) {
@@ -461,8 +525,9 @@ function discoveryTest() {
           if (res.status == 200) {
             console.log("Discovery request result:" + resData);
             let resD = JSON.parse(resData);
-            let locationd = resD["data"]["attributes"]["currentLocationTerritory"];
-            if (locationd == 'us') {
+            let locationd =
+              resD["data"]["attributes"]["currentLocationTerritory"];
+            if (locationd == "us") {
               result["Discovery"] = "<b>Discoveryᐩ: </b>支持 🎉 ";
               resolve();
             } else {
@@ -473,14 +538,13 @@ function discoveryTest() {
             result["Discovery"] = "<b>Discoveryᐩ: </b>检测失败 ❗️";
             resolve(res.status);
           }
-        })
-
+        });
       } else {
         result["Discovery"] = "<b>Discoveryᐩ: </b>检测失败 ❗️";
         resolve(response.status);
       }
-    })
-  })
+    });
+  });
 }
 
 function nfTest() {
@@ -490,10 +554,10 @@ function nfTest() {
       node: nodeName,
       timeout: 10000, //ms
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Safari/605.1.15',
-      }
-    }
-
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Safari/605.1.15",
+      },
+    };
     $httpClient.get(params, (errormsg, response, data) => {
       console.log("----------NetFlix--------------");
       if (errormsg) {
@@ -503,44 +567,213 @@ function nfTest() {
         return;
       }
       if (response.status == 403) {
-        result["Netflix"] = "<b>Netflix: </b>未支持 🚫"
+        result["Netflix"] = "<b>Netflix: </b>未支持 🚫";
         resolve("403 Not Available");
       } else if (response.status == 404) {
-        result["Netflix"] = "<b>Netflix: </b>支持自制剧集 ⚠️"
+        result["Netflix"] = "<b>Netflix: </b>支持自制剧集 ⚠️";
         resolve("404 Not Found");
       } else if (response.status == 200) {
         console.log("NF request result:" + JSON.stringify(response.headers));
-        let ourl = response.headers['X-Originating-URL']
+        let ourl = response.headers["X-Originating-URL"];
         if (ourl == undefined) {
-          ourl = response.headers['X-Originating-Url']
+          ourl = response.headers["X-Originating-Url"];
         }
         if (ourl == undefined) {
-          ourl = response.headers['x-originating-url']
+          ourl = response.headers["x-originating-url"];
         }
         if (ourl == undefined) {
-          console.log("未知地区")
-          result["Netflix"] = "<b>Netflix: </b>完整支持" + arrow + "⟦未知地区⟧ 🎉"
+          console.log("未知地区");
+          result["Netflix"] =
+            "<b>Netflix: </b>完整支持" + arrow + "⟦未知地区⟧ 🎉";
           resolve(region);
         } else {
-          console.log("X-Originating-URL:" + ourl)
-          let region = ourl.split('/')[3]
-          region = region.split('-')[0];
-          if (region == 'title') {
-            region = 'us'
+          console.log("X-Originating-URL:" + ourl);
+          let region = ourl.split("/")[3];
+          region = region.split("-")[0];
+          if (region == "title") {
+            region = "us";
           }
-          result["Netflix"] = "<b>Netflix: </b>完整支持" + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉"
+          result["Netflix"] =
+            "<b>Netflix: </b>完整支持" +
+            arrow +
+            "⟦" +
+            flags.get(region.toUpperCase()) +
+            "⟧ 🎉";
           resolve(region);
         }
       } else {
         result["Netflix"] = "<b>Netflix: </b>检测失败 ❗️";
-        resolve(response.status)
+        resolve(response.status);
       }
-    })
-  })
+    });
+  });
 }
 
 //chatgpt
-support_countryCodes = ["T1", "XX", "AL", "DZ", "AD", "AO", "AG", "AR", "AM", "AU", "AT", "AZ", "BS", "BD", "BB", "BE", "BZ", "BJ", "BT", "BA", "BW", "BR", "BG", "BF", "CV", "CA", "CL", "CO", "KM", "CR", "HR", "CY", "DK", "DJ", "DM", "DO", "EC", "SV", "EE", "FJ", "FI", "FR", "GA", "GM", "GE", "DE", "GH", "GR", "GD", "GT", "GN", "GW", "GY", "HT", "HN", "HU", "IS", "IN", "ID", "IQ", "IE", "IL", "IT", "JM", "JP", "JO", "KZ", "KE", "KI", "KW", "KG", "LV", "LB", "LS", "LR", "LI", "LT", "LU", "MG", "MW", "MY", "MV", "ML", "MT", "MH", "MR", "MU", "MX", "MC", "MN", "ME", "MA", "MZ", "MM", "NA", "NR", "NP", "NL", "NZ", "NI", "NE", "NG", "MK", "NO", "OM", "PK", "PW", "PA", "PG", "PE", "PH", "PL", "PT", "QA", "RO", "RW", "KN", "LC", "VC", "WS", "SM", "ST", "SN", "RS", "SC", "SL", "SG", "SK", "SI", "SB", "ZA", "ES", "LK", "SR", "SE", "CH", "TH", "TG", "TO", "TT", "TN", "TR", "TV", "UG", "AE", "US", "UY", "VU", "ZM", "BO", "BN", "CG", "CZ", "VA", "FM", "MD", "PS", "KR", "TW", "TZ", "TL", "GB"]
+support_countryCodes = [
+  "T1",
+  "XX",
+  "AL",
+  "DZ",
+  "AD",
+  "AO",
+  "AG",
+  "AR",
+  "AM",
+  "AU",
+  "AT",
+  "AZ",
+  "BS",
+  "BD",
+  "BB",
+  "BE",
+  "BZ",
+  "BJ",
+  "BT",
+  "BA",
+  "BW",
+  "BR",
+  "BG",
+  "BF",
+  "CV",
+  "CA",
+  "CL",
+  "CO",
+  "KM",
+  "CR",
+  "HR",
+  "CY",
+  "DK",
+  "DJ",
+  "DM",
+  "DO",
+  "EC",
+  "SV",
+  "EE",
+  "FJ",
+  "FI",
+  "FR",
+  "GA",
+  "GM",
+  "GE",
+  "DE",
+  "GH",
+  "GR",
+  "GD",
+  "GT",
+  "GN",
+  "GW",
+  "GY",
+  "HT",
+  "HN",
+  "HU",
+  "IS",
+  "IN",
+  "ID",
+  "IQ",
+  "IE",
+  "IL",
+  "IT",
+  "JM",
+  "JP",
+  "JO",
+  "KZ",
+  "KE",
+  "KI",
+  "KW",
+  "KG",
+  "LV",
+  "LB",
+  "LS",
+  "LR",
+  "LI",
+  "LT",
+  "LU",
+  "MG",
+  "MW",
+  "MY",
+  "MV",
+  "ML",
+  "MT",
+  "MH",
+  "MR",
+  "MU",
+  "MX",
+  "MC",
+  "MN",
+  "ME",
+  "MA",
+  "MZ",
+  "MM",
+  "NA",
+  "NR",
+  "NP",
+  "NL",
+  "NZ",
+  "NI",
+  "NE",
+  "NG",
+  "MK",
+  "NO",
+  "OM",
+  "PK",
+  "PW",
+  "PA",
+  "PG",
+  "PE",
+  "PH",
+  "PL",
+  "PT",
+  "QA",
+  "RO",
+  "RW",
+  "KN",
+  "LC",
+  "VC",
+  "WS",
+  "SM",
+  "ST",
+  "SN",
+  "RS",
+  "SC",
+  "SL",
+  "SG",
+  "SK",
+  "SI",
+  "SB",
+  "ZA",
+  "ES",
+  "LK",
+  "SR",
+  "SE",
+  "CH",
+  "TH",
+  "TG",
+  "TO",
+  "TT",
+  "TN",
+  "TR",
+  "TV",
+  "UG",
+  "AE",
+  "US",
+  "UY",
+  "VU",
+  "ZM",
+  "BO",
+  "BN",
+  "CG",
+  "CZ",
+  "VA",
+  "FM",
+  "MD",
+  "PS",
+  "KR",
+  "TW",
+  "TZ",
+  "TL",
+  "GB",
+];
 
 function gptTest() {
   return new Promise((resolve, reject) => {
@@ -548,26 +781,26 @@ function gptTest() {
       url: GPT_BASE_URL,
       node: nodeName,
       timeout: 5000, //ms
-      'auto-redirect': false, //  关闭自动重定向
-    }
+      "auto-redirect": false, //  关闭自动重定向
+    };
     $httpClient.get(params, (errormsg, response, data) => {
       console.log("----------GPT--------------");
       if (errormsg) {
         console.log("GPT request failed:!!! " + errormsg);
-        result["ChatGPT"] = "<b>ChatGPT: </b>未支持 🚫"
+        result["ChatGPT"] = "<b>ChatGPT: </b>未支持 🚫";
         // resolve(errormsg);
-        resolve("不支持 ChatGPT")
+        resolve("不支持 ChatGPT");
         return;
       }
-      let resp = JSON.stringify(response)
-      console.log("ChatGPT Main Test")
-      let jdg = resp.indexOf("text/plain")
+      let resp = JSON.stringify(response);
+      console.log("ChatGPT Main Test");
+      let jdg = resp.indexOf("text/plain");
       if (jdg == -1) {
         let p = {
           url: GPT_RegionL_URL,
           node: nodeName,
           timeout: 5000, //ms
-        }
+        };
         $httpClient.get(p, (emsg, resheader, resData) => {
           console.log("----------GPT RegionL--------------");
           if (emsg) {
@@ -577,27 +810,32 @@ function gptTest() {
             return;
           }
 
-          console.log("ChatGPT Region Test")
-          let region = resData.split("loc=")[1].split("\n")[0]
-          console.log("ChatGPT Region: " + region)
-          let res = support_countryCodes.indexOf(region)
+          console.log("ChatGPT Region Test");
+          let region = resData.split("loc=")[1].split("\n")[0];
+          console.log("ChatGPT Region: " + region);
+          let res = support_countryCodes.indexOf(region);
           if (res != -1) {
-            result["ChatGPT"] = "<b>ChatGPT: </b>支持 " + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉"
-            console.log("支持 ChatGPT")
-            resolve(region)
+            result["ChatGPT"] =
+              "<b>ChatGPT: </b>支持 " +
+              arrow +
+              "⟦" +
+              flags.get(region.toUpperCase()) +
+              "⟧ 🎉";
+            console.log("支持 ChatGPT");
+            resolve(region);
           } else {
-            result["ChatGPT"] = "<b>ChatGPT: </b>未支持 🚫"
-            console.log("不支持 ChatGPT")
-            resolve("不支持 ChatGPT")
+            result["ChatGPT"] = "<b>ChatGPT: </b>未支持 🚫";
+            console.log("不支持 ChatGPT");
+            resolve("不支持 ChatGPT");
           }
-        })
+        });
       } else {
-        result["ChatGPT"] = "<b>ChatGPT: </b>未支持 🚫"
-        console.log("不支持 ChatGPT")
-        resolve("不支持 ChatGPT")
+        result["ChatGPT"] = "<b>ChatGPT: </b>未支持 🚫";
+        console.log("不支持 ChatGPT");
+        resolve("不支持 ChatGPT");
       }
-    })
-  })
+    });
+  });
 }
 
 //google送中
@@ -608,12 +846,14 @@ function googleToCN() {
       node: nodeName,
       timeout: 10000, //ms
       headers: {
-        'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'zh-CN,zh-Hans;q=0.9', // 必须！
-        'Accept-Encoding': 'gzip, deflate, br'
-      }
-    }
+        "User-Agent":
+          "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+        Accept:
+          "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "zh-CN,zh-Hans;q=0.9", // 必须！
+        "Accept-Encoding": "gzip, deflate, br",
+      },
+    };
 
     $httpClient.get(params, (errormsg, response, data) => {
       console.log("----------Google2CN--------------");
@@ -623,33 +863,38 @@ function googleToCN() {
         resolve(errormsg);
         return;
       }
-      const location = response.headers['Location'] || response.headers['location'];
-      const finalURL = response.headers['X-Final-URL'] || response.headers['x-final-url'] || params.url;
+      const location =
+        response.headers["Location"] || response.headers["location"];
+      const finalURL =
+        response.headers["X-Final-URL"] ||
+        response.headers["x-final-url"] ||
+        params.url;
 
       // 如果被重定向到 google.cn，或返回 400/403 且内容含 google.cn
       if (
         response.status === 400 ||
         response.status === 403 ||
-        (location && location.includes('google.cn')) ||
-        finalURL.includes('google.cn') ||
-        data.includes('www.google.cn')
+        (location && location.includes("google.cn")) ||
+        finalURL.includes("google.cn") ||
+        data.includes("www.google.cn")
       ) {
         console.log("节点已被送中");
-        result["Google2CN"] = "<b>Google 送中: </b>送中" + arrow + "已被送中 ⚠️"
+        result["Google2CN"] =
+          "<b>Google 送中: </b>送中" + arrow + "已被送中 ⚠️";
         resolve("404 Not Found");
       } else {
-        console.log("节点未被送中")
-        result["Google2CN"] = "<b>Google: </b>送中" + arrow + "未被送中 🎉"
+        console.log("节点未被送中");
+        result["Google2CN"] = "<b>Google: </b>送中" + arrow + "未被送中 🎉";
         resolve(response.status);
 
         /*            if (response.status == 400) {
-                        result["Google2CN"] = "<b>Google 送中: </b>送中" + arrow + "已被送中 ⚠️"
-                        resolve("404 Not Found");
-                    } else {
-                        result["Google2CN"] = "<b>Google: </b>送中" + arrow + "未被送中 🎉"
-                        resolve(response.status);
-        */
+                result["Google2CN"] = "<b>Google 送中: </b>送中" + arrow + "已被送中 ⚠️"
+                resolve("404 Not Found");
+            } else {
+                result["Google2CN"] = "<b>Google: </b>送中" + arrow + "未被送中 🎉"
+                resolve(response.status);
+*/
       }
-    })
-  })
+    });
+  });
 }
