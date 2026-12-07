@@ -188,3 +188,22 @@ func TestSourceURLValidation(t *testing.T) {
 		}
 	}
 }
+
+func TestSortRules(t *testing.T) {
+	rules := []string{
+		"IP-CIDR,192.0.2.0/24",
+		"DOMAIN-SUFFIX,example10.com",
+		"DOMAIN,b.example.com",
+		"DOMAIN-SUFFIX,example2.com",
+	}
+	sortRules(rules)
+	want := []string{
+		"DOMAIN,b.example.com",
+		"DOMAIN-SUFFIX,example2.com",
+		"DOMAIN-SUFFIX,example10.com",
+		"IP-CIDR,192.0.2.0/24",
+	}
+	if !reflect.DeepEqual(rules, want) {
+		t.Fatalf("sortRules() = %#v, want %#v", rules, want)
+	}
+}
