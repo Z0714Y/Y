@@ -5,7 +5,7 @@
 #  资源 URL 和目标目录定义在本工作流中；.github/scripts/script-sources.sh 登记来源名称，并按固定顺序分配两位来源代号。
 # 3. 处理流程
 #  启动后先同步 Y/main，再按来源分组下载资源；检查 HTTP 状态和文件内容，下载失败或空文件会记录并跳过，不阻断其他资源。
-#  仅对 .js 文件执行 js-beautify 格式化；格式化失败时保留原始下载内容。写入后通过 SHA-256 校验，并按来源分组提交。
+#  仅对 .js 文件执行 Prettier 格式化；格式化失败时保留原始下载内容。写入后通过 SHA-256 校验，并按来源分组提交。
 #  仅写入新增或内容变化的文件；内容相同的资源不会写入或提交。
 # 4. 输出结果
 #  资源及总报告保存到 Y/Scripts/mirrors/，报告文件为 report.md；资源变更按来源分组提交到 Y/main。
@@ -43,8 +43,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Install js-beautify
-        run: npm install -g js-beautify@latest --silent
+      - name: Install Prettier
+        run: npm install -g prettier@latest --silent
 
       - name: Sync files
         id: sync
@@ -180,16 +180,17 @@ jobs:
             fi
 
             STAGE_START="${EPOCHREALTIME/./}"
-            # 仅格式化 .js 文件，统一使用 2 空格缩进；格式化成功后才替换临时文件，失败时保留原始下载内容并记录失败状态
+            # 仅格式化 .js 文件；使用 Prettier，统一 2 空格缩进和 LF 换行
+            # 格式化失败或结果为空时保留原始下载内容
             if [[ "$LOCAL_NAME" == *.js ]]; then
               local FORMATTED_PATH="${TMP_PATH}.formatted"
-              if js-beautify --indent-size 2 --end-with-newline "$TMP_PATH" > "$FORMATTED_PATH" 2>/dev/null &&
+              if prettier --parser babel --tab-width 2 --end-of-line lf "$TMP_PATH" > "$FORMATTED_PATH" 2>/dev/null &&
                 [ -s "$FORMATTED_PATH" ]; then
                 mv "$FORMATTED_PATH" "$TMP_PATH"
               else
                 rm -f "$FORMATTED_PATH"
                 FORMAT_STATUS="失败"
-                echo "::warning title=格式化失败::$LOCAL_NAME | 格式化失败或结果为空，保留下载的原始文件"
+                echo "::warning title=格式化失败::$LOCAL_NAME | Prettier格式化失败或结果为空，保留下载的原始文件"
               fi
             fi
 
