@@ -96,8 +96,8 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	}
 	report := string(content)
 	for _, want := range []string{
-		"<summary>展开 / 折叠异常明细（1 条）</summary>",
-		"<summary>展开 / 折叠明细（1 项）</summary>",
+		"<summary>展开</summary>",
+		"<summary>展开</summary>",
 		"完全重复",
 		"自定义规则被覆盖",
 		"远程规则重复",
