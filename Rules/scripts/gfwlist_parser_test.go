@@ -2,8 +2,6 @@ package main
 
 import (
 	"encoding/base64"
-	"reflect"
-	"strings"
 	"testing"
 )
 
