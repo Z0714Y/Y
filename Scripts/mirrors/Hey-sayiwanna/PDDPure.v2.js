@@ -1,6 +1,11 @@
 // PDDPure.v2.js — 拼多多去广告与底栏/首页(含长辈版)/个人中心极致精简脚本 (Hey-sayiwanna)
 (() => {
-  if (typeof $response === "undefined" || !$response || typeof $response.body !== "string" || $response.body.length < 2) {
+  if (
+    typeof $response === "undefined" ||
+    !$response ||
+    typeof $response.body !== "string" ||
+    $response.body.length < 2
+  ) {
     return $done({});
   }
   const rawBody = $response.body;
@@ -15,25 +20,25 @@
     hide_banners: 1,
     keep_subsidy: 0,
     clean_personal: 1,
-    clean_feed_ad: 1
+    clean_feed_ad: 1,
   };
   const ARG_MAP = {
-    "保留底栏聊天": "keep_chat",
+    保留底栏聊天: "keep_chat",
     keep_chat: "keep_chat",
-    "保留底栏分类": "keep_cat_tab",
+    保留底栏分类: "keep_cat_tab",
     keep_cat_tab: "keep_cat_tab",
-    "精简首页顶栏": "clean_top_opts",
+    精简首页顶栏: "clean_top_opts",
     clean_top_opts: "clean_top_opts",
-    "隐藏首页金刚区": "hide_icon_set",
+    隐藏首页金刚区: "hide_icon_set",
     hide_icon_set: "hide_icon_set",
-    "隐藏大促横幅与补贴栏": "hide_banners",
+    隐藏大促横幅与补贴栏: "hide_banners",
     hide_banners: "hide_banners",
-    "保留百亿补贴入口": "keep_subsidy",
+    保留百亿补贴入口: "keep_subsidy",
     keep_subsidy: "keep_subsidy",
-    "精简个人中心": "clean_personal",
+    精简个人中心: "clean_personal",
     clean_personal: "clean_personal",
-    "去除信息流广告": "clean_feed_ad",
-    clean_feed_ad: "clean_feed_ad"
+    去除信息流广告: "clean_feed_ad",
+    clean_feed_ad: "clean_feed_ad",
   };
   if (typeof $argument === "string" && $argument.length > 0) {
     for (const pair of $argument.split("&")) {
@@ -58,25 +63,28 @@
   // 2. 词法级 64 位长整数无损 JSON 解析与序列化（先跳过双引号字符串字面量，防止误改内嵌字符串中的长数字导致 JSON.parse 失败）
   const JSON_TOKEN_BIGINT_RE = /"(?:\\.|[^"\\])*"|(-?\d{16,})(?!\s*[.eE\d])/g;
   const BIGINT_UNQUOTE_RE = /"__PDD_BI_(-?\d{16,})__"/g;
-
   function parseSafe(str) {
-    const safeStr = str.replace(JSON_TOKEN_BIGINT_RE, (match, num) => (num ? `"__PDD_BI_${num}__"` : match));
+    const safeStr = str.replace(JSON_TOKEN_BIGINT_RE, (match, num) =>
+      num ? `"__PDD_BI_${num}__"` : match,
+    );
     return JSON.parse(safeStr);
   }
-
   function stringifySafe(obj) {
     return JSON.stringify(obj).replace(BIGINT_UNQUOTE_RE, "$1");
   }
 
   function cleanLinkPage(link) {
-    return String(link || "").split("?")[0].split("#")[0].replace(/^\/+/, "");
+    return String(link || "")
+      .split("?")[0]
+      .split("#")[0]
+      .replace(/^\/+/, "");
   }
 
   try {
     // 快递包裹红包推广秒空
     if (url.includes("/waybill/red_packet/goods_list")) {
       return $done({
-        body: rawBody.replace(/"list"\s*:\s*\[[\s\S]*\]/, '"list":[]')
+        body: rawBody.replace(/"list"\s*:\s*\[[\s\S]*\]/, '"list":[]'),
       });
     }
 
@@ -86,20 +94,29 @@
     // 这里仅在存在显式广告角标 (need_ad_logo:true) 或非商品横幅卡片时才介入过滤，其余正常商品流 0ms 原样直通！
     if (url.includes("/api/alexa/cells/hub/")) {
       if (!args.clean_feed_ad) return $done({});
-      if (!rawBody.includes('"need_ad_logo":true') && !rawBody.includes('"card_type"')) {
+      if (
+        !rawBody.includes('"need_ad_logo":true') &&
+        !rawBody.includes('"card_type"')
+      ) {
         const quickObj = parseSafe(rawBody);
         const gl = quickObj && quickObj.data && quickObj.data.goods_list;
         if (!Array.isArray(gl)) return $done({});
         const hasNonGoodsBanner = gl.some(
-          (it) => !it || (it.type !== undefined && it.type !== 0 && !(it.data && it.data.goods_id))
+          (it) =>
+            !it ||
+            (it.type !== undefined &&
+              it.type !== 0 &&
+              !(it.data && it.data.goods_id)),
         );
         if (!hasNonGoodsBanner) return $done({});
         quickObj.data.goods_list = gl.filter(
-          (it) => it && (it.type === undefined || it.type === 0 || Boolean(it.data && it.data.goods_id))
+          (it) =>
+            it &&
+            (it.type === undefined ||
+              it.type === 0 ||
+              Boolean(it.data && it.data.goods_id)),
         );
-        return $done({
-          body: stringifySafe(quickObj)
-        });
+        return $done({ body: stringifySafe(quickObj) });
       }
     }
 
@@ -137,7 +154,13 @@
         }
 
         // 清除底栏与顶栏大促皮肤
-        for (const skinKey of ["bottom_skin", "selected_bottom_skin", "top_skin", "icon_set_skin", "home_screen_skin"]) {
+        for (const skinKey of [
+          "bottom_skin",
+          "selected_bottom_skin",
+          "top_skin",
+          "icon_set_skin",
+          "home_screen_skin",
+        ]) {
           if (skinKey in res) {
             delete res[skinKey];
             modified = true;
@@ -149,7 +172,12 @@
         if (Array.isArray(res.all_top_opts)) {
           if (args.clean_top_opts === 1) {
             const onlyRec = res.all_top_opts.filter(
-              (o) => o && (o.tab_id === 1 || o.id === 0 || o.opt_name === "推荐" || cleanLinkPage(o.url) === "index.html")
+              (o) =>
+                o &&
+                (o.tab_id === 1 ||
+                  o.id === 0 ||
+                  o.opt_name === "推荐" ||
+                  cleanLinkPage(o.url) === "index.html"),
             );
             if (onlyRec.length > 0) {
               for (const item of onlyRec) {
@@ -193,28 +221,36 @@
         // (d) 彻底去除首页顶部「多多买菜（明天达）」「百亿补贴（大牌正品）」双横卡、双12大促横幅、新人专区与搜索框预填广告词
         if (args.hide_banners) {
           res.carousel_banner_visible = false;
-          if (res.template_ext && typeof res.template_ext === "object" && res.template_ext.is_show_mc) {
+          if (
+            res.template_ext &&
+            typeof res.template_ext === "object" &&
+            res.template_ext.is_show_mc
+          ) {
             res.template_ext.is_show_mc = false;
             modified = true;
           }
           for (const directKey of [
-              "recommend_fresh_info",
-              "recommend_fresh_info_lite",
-              "irregular_banner",
-              "irregular_banner_dy",
-              "new_user_zone",
-              "new_user_zone_dy",
-              "new_user_zone_v2",
-              "ad_module",
-              "timeline"
-            ]) {
+            "recommend_fresh_info",
+            "recommend_fresh_info_lite",
+            "irregular_banner",
+            "irregular_banner_dy",
+            "new_user_zone",
+            "new_user_zone_dy",
+            "new_user_zone_v2",
+            "ad_module",
+            "timeline",
+          ]) {
             if (directKey in res) {
               delete res[directKey];
               modified = true;
             }
           }
           if (!args.keep_subsidy) {
-            for (const subKey of ["billion_subsidy_entrance", "billion_subsidy_entrance_dy", "billion_subsidy_entrance_lite"]) {
+            for (const subKey of [
+              "billion_subsidy_entrance",
+              "billion_subsidy_entrance_dy",
+              "billion_subsidy_entrance_lite",
+            ]) {
               if (subKey in res) {
                 delete res[subKey];
                 modified = true;
@@ -242,7 +278,7 @@
               "recommend_fresh_info",
               "recommend_fresh_info_lite",
               "fresh_info",
-              "maicai_entrance"
+              "maicai_entrance",
             ]);
             if (args.hide_icon_set) dropModules.add("icon_set");
             if (!args.keep_subsidy) {
@@ -255,13 +291,18 @@
               if (!m || !m.module_name) return false;
               const mn = String(m.module_name);
               if (dropModules.has(mn)) return false;
-              if (mn.includes("fresh_info") || mn.includes("maicai")) return false;
-              if (!args.keep_subsidy && mn.includes("billion_subsidy")) return false;
+              if (mn.includes("fresh_info") || mn.includes("maicai"))
+                return false;
+              if (!args.keep_subsidy && mn.includes("billion_subsidy"))
+                return false;
               return true;
             });
             if (res.module_order.length !== beforeLen) modified = true;
           }
-          if (res.search_bar_hot_query && typeof res.search_bar_hot_query === "object") {
+          if (
+            res.search_bar_hot_query &&
+            typeof res.search_bar_hot_query === "object"
+          ) {
             res.search_bar_hot_query.hotqs = [];
             res.search_bar_hot_query.items = [];
             delete res.search_bar_hot_query.shade;
@@ -274,14 +315,25 @@
 
     // 4. 首页信息流瀑布流精准去显式广告卡（保留所有正常商品，确保下拉刷新与翻页 100% 顺畅）
     else if (url.includes("/api/alexa/cells/hub/")) {
-      if (args.clean_feed_ad && obj.data && Array.isArray(obj.data.goods_list)) {
+      if (
+        args.clean_feed_ad &&
+        obj.data &&
+        Array.isArray(obj.data.goods_list)
+      ) {
         const before = obj.data.goods_list.length;
         obj.data.goods_list = obj.data.goods_list.filter((item) => {
           if (!item) return false;
           const d = item.data || {};
-          if (item.need_ad_logo === true || d.need_ad_logo === true) return false;
-          if (item.type !== undefined && item.type !== 0 && !d.goods_id) return false;
-          if (item.card_type && item.card_type !== "goods" && /ad|banner|subject|marketing/i.test(String(item.card_type))) return false;
+          if (item.need_ad_logo === true || d.need_ad_logo === true)
+            return false;
+          if (item.type !== undefined && item.type !== 0 && !d.goods_id)
+            return false;
+          if (
+            item.card_type &&
+            item.card_type !== "goods" &&
+            /ad|banner|subject|marketing/i.test(String(item.card_type))
+          )
+            return false;
           return true;
         });
         if (obj.data.goods_list.length !== before) modified = true;
@@ -294,10 +346,15 @@
     else if (url.includes("/api/philo/personal/hub")) {
       if (args.clean_personal) {
         for (const k of [
-            "monthly_card_entrance", "personal_center_style_v2_vo",
-            "activity_section", "floating_window", "marketing_banner_vo",
-            "irregular_banner", "new_user_zone", "recommend_header"
-          ]) {
+          "monthly_card_entrance",
+          "personal_center_style_v2_vo",
+          "activity_section",
+          "floating_window",
+          "marketing_banner_vo",
+          "irregular_banner",
+          "new_user_zone",
+          "recommend_header",
+        ]) {
           if (k in obj) {
             delete obj[k];
             modified = true;
@@ -318,22 +375,33 @@
             modified = true;
           }
           if (Array.isArray(target.icon_set.top_personal_icons)) {
-            const junkNames = /(果园|牧场|视频|消消乐|短剧|火车票|买菜|抽奖|领现金|省钱月卡|大转盘|免单)/;
-            target.icon_set.top_personal_icons = target.icon_set.top_personal_icons
-              .filter((ic) => ic && !junkNames.test(String(ic.title || ic.name || "")))
-              .map((ic) => {
-                const copy = Object.assign({}, ic);
-                delete copy.red_spot;
-                delete copy.corner_flag;
-                delete copy.sub_title;
-                delete copy.badge;
-                return copy;
-              });
+            const junkNames =
+              /(果园|牧场|视频|消消乐|短剧|火车票|买菜|抽奖|领现金|省钱月卡|大转盘|免单)/;
+            target.icon_set.top_personal_icons =
+              target.icon_set.top_personal_icons
+                .filter(
+                  (ic) =>
+                    ic && !junkNames.test(String(ic.title || ic.name || "")),
+                )
+                .map((ic) => {
+                  const copy = Object.assign({}, ic);
+                  delete copy.red_spot;
+                  delete copy.corner_flag;
+                  delete copy.sub_title;
+                  delete copy.badge;
+                  return copy;
+                });
             modified = true;
           }
         }
         if (target.order_section && typeof target.order_section === "object") {
-          for (const ok of ["banner", "order_banner", "promotion_banner", "marketing_tip", "foot_banner"]) {
+          for (const ok of [
+            "banner",
+            "order_banner",
+            "promotion_banner",
+            "marketing_tip",
+            "foot_banner",
+          ]) {
             if (ok in target.order_section) {
               delete target.order_section[ok];
               modified = true;
@@ -388,9 +456,7 @@
       }
     }
 
-    return $done(modified ? {
-      body: stringifySafe(obj)
-    } : {});
+    return $done(modified ? { body: stringifySafe(obj) } : {});
   } catch (_) {
     return $done({});
   }

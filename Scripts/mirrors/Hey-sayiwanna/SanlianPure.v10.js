@@ -1,5 +1,10 @@
 (() => {
-  if (typeof $response === "undefined" || !$response || typeof $response.body !== "string" || $response.body.length < 2) {
+  if (
+    typeof $response === "undefined" ||
+    !$response ||
+    typeof $response.body !== "string" ||
+    $response.body.length < 2
+  ) {
     return $done({});
   }
   const url = ($request && $request.url) || "";
@@ -12,18 +17,13 @@
   if (!obj || typeof obj !== "object") return $done({});
 
   function finish(noStore) {
-    if (!noStore) return $done({
-      body: JSON.stringify(obj)
-    });
+    if (!noStore) return $done({ body: JSON.stringify(obj) });
     const hdrs = Object.assign({}, ($response && $response.headers) || {});
     for (const hk of Object.keys(hdrs)) {
       if (/^(?:etag|last-modified|cache-control)$/i.test(hk)) delete hdrs[hk];
     }
     hdrs["Cache-Control"] = "no-store";
-    return $done({
-      headers: hdrs,
-      body: JSON.stringify(obj)
-    });
+    return $done({ headers: hdrs, body: JSON.stringify(obj) });
   }
 
   try {
@@ -82,7 +82,8 @@
         flow.list = flow.list.filter((item) => {
           if (!item) return false;
           const ct = item.cardType;
-          if (ct === 9 || ct === 16 || ct === 17 || ct === 19 || ct === 27) return false;
+          if (ct === 9 || ct === 16 || ct === 17 || ct === 19 || ct === 27)
+            return false;
           return true;
         });
       }
@@ -96,7 +97,11 @@
           if (!mod) return false;
           const st = mod.style;
           if (st === 34 || st === 39 || st === 63) return false;
-          if (st === 65 && typeof mod.reserve === "string" && mod.reserve.includes("purchasing")) {
+          if (
+            st === 65 &&
+            typeof mod.reserve === "string" &&
+            mod.reserve.includes("purchasing")
+          ) {
             try {
               const tabs = JSON.parse(mod.reserve);
               if (Array.isArray(tabs)) {
