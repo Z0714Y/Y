@@ -34,6 +34,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: '1.27.4'
+          check-latest: true
+          cache-dependency-path: Rules/scripts/go.sum
+
+      - name: Test Go modules
+        working-directory: Rules/scripts
+        run: go test ./...
+
+      - name: Vet Go modules
+        working-directory: Rules/scripts
+        run: go vet ./...
+
   update:
     permissions:
       contents: write
@@ -64,12 +88,9 @@ jobs:
           go mod tidy -diff
           go mod verify
 
-      - name: Test, verify and build Go program
+      - name: Build Go program
         working-directory: Rules/scripts
-        run: |
-          go test ./...
-          go vet ./...
-          go build -o /tmp/rule-generator .
+        run: go build -o /tmp/rule-generator .
 
       - name: Generate rules
         run: /tmp/rule-generator
@@ -103,19 +124,6 @@ jobs:
           echo "::error::多次尝试后仍无法推送规则更新。"
           exit 1
 
-  sync-rules-to-r:
-    needs: update
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout Y
-        uses: actions/checkout@v7.0.1
-        with:
-          ref: main
-          fetch-depth: 1
-
       - name: Checkout R Rules
         uses: actions/checkout@v7.0.1
         with:
@@ -129,10 +137,6 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-
-          # 获取规则生成 Job 刚刚提交的 main，避免同步触发时的旧提交。
-          git fetch origin main
-          git checkout --detach FETCH_HEAD
 
           # 更新目标分支到远程最新版本，保留分支中的其他文件。
           git -C r-repo fetch origin refs/heads/Rules
