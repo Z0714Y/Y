@@ -65,7 +65,7 @@ func TestAppendReportList(t *testing.T) {
   }{
     {[]string{"a"}, "a", 0},
     {[]string{"a", "b"}, "a\nb", 0},
-    {[]string{"a", "b", "c"}, "a\nb\n\n<details>\n<summary>展开</summary>\n\nc", 1},
+    {[]string{"a", "b", "c"}, "a\nb\n\n<details>\n<summary><small>展开更多</small></summary>\n\nc", 1},
   } {
     lines := []string{}
     appendReportList(&lines, tc.items)
@@ -128,8 +128,8 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	}
 	report := string(content)
 	for _, want := range []string{
-		"<summary>展开</summary>",
-		"<summary>展开</summary>",
+		"<summary><small>展开更多</small></summary>",
+		"<summary><small>展开更多</small></summary>",
 		"完全重复",
 		"自定义规则被覆盖",
 		"远程规则重复",
@@ -144,14 +144,14 @@ func TestReportListsAreCollapsible(t *testing.T) {
 		}
 	}
 	if got := strings.Count(report, "<details>"); got != 3 {
-		t.Errorf("report has %d collapsible sections, want 7", got)
+		t.Errorf("report has %d collapsible sections, want 3", got)
 	}
 
 	stepSummary, err := os.ReadFile(summary)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(stepSummary), "<summary>展开</summary>") {
+	if !strings.Contains(string(stepSummary), "<summary><small>展开更多</small></summary>") {
 		t.Error("GitHub Actions summary does not contain a collapsible detail section")
 	}
 }
