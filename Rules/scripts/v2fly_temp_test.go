@@ -45,7 +45,7 @@ func TestV2FlyValidation(t *testing.T) {
     t.Fatal("list name validation mismatch")
   }
   path := filepath.Join(t.TempDir(), "bad.list")
-  if err := os.WriteFile(path, []byte("example.com\\n"), 0600); err != nil {
+  if err := os.WriteFile(path, []byte("example.com\n"), 0600); err != nil {
     t.Fatal(err)
   }
   if _, err := parseV2FlyList(path); err == nil {
@@ -74,10 +74,10 @@ func TestV2FlyParseRejectsInvalidInput(t *testing.T) {
 
 func TestV2FlyCNParseErrorIsFatal(t *testing.T) {
   dir := t.TempDir()
-  if err := os.WriteFile(filepath.Join(dir, "cn"), []byte("domain:bad..example.com\\n"), 0600); err != nil {
+  if err := os.WriteFile(filepath.Join(dir, "cn"), []byte("domain:bad..example.com\n"), 0600); err != nil {
     t.Fatal(err)
   }
-  if err := os.WriteFile(filepath.Join(dir, "other"), []byte("example.com &CN\\n"), 0600); err != nil {
+  if err := os.WriteFile(filepath.Join(dir, "other"), []byte("example.com &CN\n"), 0600); err != nil {
     t.Fatal(err)
   }
   if _, _, err := parseV2FlyData(dir, "CN"); err == nil {
