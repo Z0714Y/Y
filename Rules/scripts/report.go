@@ -55,7 +55,7 @@ func writeSourceWarnings(title, sourceType string, warnings []string) {
 var sourceCountPattern = regexp.MustCompile(`(?m)^最终保留规则：\s*([0-9]+)\s*条$`)
 
 func reportFilePath(root string) (string, error) {
-  return safePath(root, filepath.Join("Rules", "reports", "report.md"))
+  return safePath(root, filepath.Join("Rules", "data", "report.md"))
 }
 
 // 将不可信文本安全地放入 Markdown 行内代码。
