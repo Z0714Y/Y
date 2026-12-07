@@ -733,8 +733,7 @@ func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
 }
 
 
-// 新增全量分类模块
-// 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
+// ------ V2Fly 独立快照辅助模块 ------
 // 确保快照目录是普通目录，拒绝文件和符号链接。
 func ensureV2FlyDirectory(path string) error {
   info, err := os.Lstat(path)
@@ -759,9 +758,6 @@ func ensureV2FlyDirectory(path string) error {
   }
   return nil
 }
-
-
-
 
 // ------ V2Fly 公共文件写入工具 ------
 // 原子写入分类结果，避免中断时留下不完整文件。
@@ -796,9 +792,6 @@ func writeV2FlyFile(path string, content []byte) error {
   }
   return os.Rename(tempPath, path)
 }
-
-
-
 
 // ------ V2Fly 独立原始数据输出模块 ------
 // 仅维护 V2Fly 原始分类快照及解析结果，不参与 CN 主规则处理。
