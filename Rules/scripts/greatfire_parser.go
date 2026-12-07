@@ -344,9 +344,6 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
   if snapshotErr == nil {
     tempDir, snapshotErr = os.MkdirTemp(base, ".source-*")
   }
-  if snapshotErr != nil {
-    reportLog(fmt.Sprintf("GreatFire 原始数据快照初始化失败：%v；规则处理继续。", snapshotErr))
-  }
   if tempDir != "" {
     defer os.RemoveAll(tempDir)
   }
@@ -364,6 +361,9 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
     snapshotErr = os.WriteFile(filepath.Join(tempDir, name), content, 0644)
   })
   if err != nil {
+    if snapshotErr != nil {
+      reportLog(fmt.Sprintf("GreatFire 原始数据快照失败：%v；规则处理继续。", snapshotErr))
+    }
     return parsedSource{}, err
   }
   rules := greatFireRules(domains)
