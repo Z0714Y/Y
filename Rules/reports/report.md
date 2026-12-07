@@ -1,5 +1,5 @@
 # 规则处理报告
-更新时间：2026-12-07 23:06:02（北京时间）
+更新时间：2026-12-07 23:26:00（北京时间）
 
 ## 数据源处理情况
 
@@ -19,12 +19,7 @@
 最终保留规则：1493 条
 异常项：1 条
 
-<details>
-<summary>展开 / 折叠异常明细（1 条）</summary>
-
 - `域名 "85.17.73.31" 无效，已跳过`
-
-</details>
 
 ### 来源：TELEGRAM
 来源类型：远程
@@ -43,11 +38,12 @@
 最终保留规则：6335 条
 异常项：44 条
 
-<details>
-<summary>展开 / 折叠异常明细（44 条）</summary>
-
 - `CN 跳过 3 条无法安全转换的正则表达式规则。`
 - `ALPHABET 跳过 2 条无法安全转换的正则表达式规则。`
+
+<details>
+<summary>展开</summary>
+
 - `AMAZON 跳过 3 条无法安全转换的正则表达式规则。`
 - `AWS 跳过 3 条无法安全转换的正则表达式规则。`
 - `AWS-CN 跳过 2 条无法安全转换的正则表达式规则。`
@@ -99,18 +95,19 @@
 最终保留规则：172 条
 
 ## 规则冲突与白名单问题
-更新时间：2026-12-07 23:06:02（北京时间）
+更新时间：2026-12-07 23:26:00（北京时间）
 总计：3544 项
 
 ### proxy · 3001 项
 
 #### 完全重复 · 40
 
-<details>
-<summary>展开 / 折叠明细（40 项）</summary>
-
 - `DOMAIN-SUFFIX,actionnetwork.org` → `DOMAIN-SUFFIX,actionnetwork.org`（`# 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN-SUFFIX,asiafinancial.com` → `DOMAIN-SUFFIX,asiafinancial.com`（`# 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+
+<details>
+<summary>展开</summary>
+
 - `DOMAIN-SUFFIX,asiatimes.com` → `DOMAIN-SUFFIX,asiatimes.com`（`# 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN-SUFFIX,buff.ly` → `DOMAIN-SUFFIX,buff.ly`（`# 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN-SUFFIX,duckduckgo.com` → `DOMAIN-SUFFIX,duckduckgo.com`（`# 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
@@ -154,11 +151,12 @@
 
 #### 远程规则覆盖 · 182
 
-<details>
-<summary>展开 / 折叠明细（182 项）</summary>
-
 - `DOMAIN-SUFFIX,cnbbnews.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,chinaview.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
+
+<details>
+<summary>展开</summary>
+
 - `DOMAIN-SUFFIX,chenshan20042005.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,freedominfonetweb.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,hka8964.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
@@ -344,11 +342,12 @@
 
 #### 远程规则重复 · 2747
 
-<details>
-<summary>展开 / 折叠明细（2747 项）</summary>
-
 - `DOMAIN-SUFFIX,51.ca` → `DOMAIN-SUFFIX,51.ca`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,0rz.tw` → `DOMAIN-SUFFIX,0rz.tw`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
+
+<details>
+<summary>展开</summary>
+
 - `DOMAIN-SUFFIX,1lib.sk` → `DOMAIN-SUFFIX,1lib.sk`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,8-d.com` → `DOMAIN-SUFFIX,8-d.com`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,991.com` → `DOMAIN-SUFFIX,991.com`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
@@ -3099,20 +3098,16 @@
 
 #### 白名单过滤 · 1
 
-<details>
-<summary>展开 / 折叠明细（1 项）</summary>
-
 - `DOMAIN-SUFFIX,tokenplus.app` → `tokenplus.app`（`上游 ↔ GFWList 白名单`）；被白名单覆盖，已从上游规则中排除
-
-</details>
 
 #### 白名单未生效 · 31
 
-<details>
-<summary>展开 / 折叠明细（31 项）</summary>
-
 - `adservice.google.com` → `DOMAIN-SUFFIX,google.com`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `c.pki.goog` → `DOMAIN-SUFFIX,pki.goog`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
+
+<details>
+<summary>展开</summary>
+
 - `cdn-china.ampproject.org` → `DOMAIN-SUFFIX,ampproject.org`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `cdn.ampproject.org` → `DOMAIN-SUFFIX,ampproject.org`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `checkin.gstatic.com` → `DOMAIN-SUFFIX,gstatic.com`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
@@ -3149,11 +3144,12 @@
 
 #### 自定义规则被覆盖 · 13
 
-<details>
-<summary>展开 / 折叠明细（13 项）</summary>
-
 - `DOMAIN-SUFFIX,apple.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN-SUFFIX,apple.com.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+
+<details>
+<summary>展开</summary>
+
 - `DOMAIN-SUFFIX,icloud.com.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN-SUFFIX,betahub.cn` → `DOMAIN-SUFFIX,cn`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN,testflight.apple.com` → `DOMAIN-SUFFIX,apple.com`（`# Apple ↔ custom # Apple`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
@@ -3170,11 +3166,12 @@
 
 #### 完全重复 · 4
 
-<details>
-<summary>展开 / 折叠明细（4 项）</summary>
-
 - `DOMAIN-SUFFIX,caiyuncdn.com` → `DOMAIN-SUFFIX,caiyuncdn.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN-SUFFIX,deepseek.com` → `DOMAIN-SUFFIX,deepseek.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+
+<details>
+<summary>展开</summary>
+
 - `DOMAIN-SUFFIX,qtlcdn.com` → `DOMAIN-SUFFIX,qtlcdn.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN-SUFFIX,snssdk.com` → `DOMAIN-SUFFIX,snssdk.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 
@@ -3182,11 +3179,12 @@
 
 #### 远程规则覆盖 · 86
 
-<details>
-<summary>展开 / 折叠明细（86 项）</summary>
-
 - `DOMAIN,ntp.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,ntp.tencent.com` → `DOMAIN-SUFFIX,tencent.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
+
+<details>
+<summary>展开</summary>
+
 - `DOMAIN,ntp1.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,ntp2.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,ntp3.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
@@ -3276,11 +3274,12 @@
 
 #### 远程规则重复 · 440
 
-<details>
-<summary>展开 / 折叠明细（440 项）</summary>
-
 - `DOMAIN-SUFFIX,smtcdns.net` → `DOMAIN-SUFFIX,smtcdns.net`（`acl4ssr`）；重复规则已移除，保留首次出现的规则
 - `DOMAIN-SUFFIX,71.am` → `DOMAIN-SUFFIX,71.am`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
+
+<details>
+<summary>展开</summary>
+
 - `DOMAIN-SUFFIX,56.com` → `DOMAIN-SUFFIX,56.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,58.com` → `DOMAIN-SUFFIX,58.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,17k.com` → `DOMAIN-SUFFIX,17k.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
