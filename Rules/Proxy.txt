@@ -1,13 +1,14 @@
 # NAME: Proxy.txt
-# UPDATED: 2026-12-07 23:06:02
+# UPDATED: 2026-12-08 00:15:55
 # REPO: https://github.com/Z0714Y/Y
-# DOMAIN-SUFFIX: 37134
-# DOMAIN-KEYWORD: 63
+# DOMAIN-SUFFIX: 37125
+# DOMAIN-KEYWORD: 62
 # DOMAIN-WILDCARD: 8
 # IP-CIDR: 13
 # IP-CIDR6: 6
 # IP-ASN: 5
-# TOTAL: 37229 (自定义:125条 + greatfire:35597条 + gfwlist:1493条 + telegram:14条)
+# REMOVED: 10
+# TOTAL: 37219 (自定义:115条 + greatfire:35597条 + gfwlist:1493条 + telegram:14条)
 
 DOMAIN-SUFFIX,4.gp
 DOMAIN-SUFFIX,7g.tv
@@ -7426,7 +7427,6 @@ DOMAIN-SUFFIX,ccsn0405.com
 DOMAIN-SUFFIX,cctvleak.net
 DOMAIN-SUFFIX,cdhongfu.com
 DOMAIN-SUFFIX,celenity.dev
-DOMAIN-SUFFIX,cellmaps.com
 DOMAIN-SUFFIX,centurys.net
 DOMAIN-SUFFIX,chagtong.org
 DOMAIN-SUFFIX,chaingpt.org
@@ -10350,7 +10350,6 @@ DOMAIN-SUFFIX,eggcam.com
 DOMAIN-SUFFIX,eic-av.com
 DOMAIN-SUFFIX,eispop.com
 DOMAIN-SUFFIX,eixeix.com
-DOMAIN-SUFFIX,ekahau.com
 DOMAIN-SUFFIX,ekolay.net
 DOMAIN-SUFFIX,elf168.net
 DOMAIN-SUFFIX,elicit.com
@@ -10535,7 +10534,6 @@ DOMAIN-SUFFIX,ezbox.idv.tw
 DOMAIN-SUFFIX,ezjoy.com.my
 DOMAIN-SUFFIX,e-shop.co.jp
 DOMAIN-SUFFIX,ecomix.co.kr
-DOMAIN-SUFFIX,ekahau.cloud
 DOMAIN-SUFFIX,etoday.co.kr
 DOMAIN-SUFFIX,eunjae.co.kr
 DOMAIN-SUFFIX,excite.co.uk
@@ -23674,7 +23672,6 @@ DOMAIN-SUFFIX,one55.app
 DOMAIN-SUFFIX,onesy.top
 DOMAIN-SUFFIX,ooacg.com
 DOMAIN-SUFFIX,ooguy.com
-DOMAIN-SUFFIX,ookla.com
 DOMAIN-SUFFIX,ooo36.net
 DOMAIN-SUFFIX,oovpn.com
 DOMAIN-SUFFIX,openx.com
@@ -24071,7 +24068,6 @@ DOMAIN-SUFFIX,onebuilding.org
 DOMAIN-SUFFIX,oneplusnews.com
 DOMAIN-SUFFIX,onlinestars.net
 DOMAIN-SUFFIX,onlyblowjob.com
-DOMAIN-SUFFIX,ooklaserver.net
 DOMAIN-SUFFIX,opendesktop.org
 DOMAIN-SUFFIX,opendoorsuk.org
 DOMAIN-SUFFIX,openedition.org
@@ -25070,7 +25066,6 @@ DOMAIN-SUFFIX,pimpmyip.com
 DOMAIN-SUFFIX,pimproll.com
 DOMAIN-SUFFIX,pin-cong.com
 DOMAIN-SUFFIX,pingouyu.com
-DOMAIN-SUFFIX,pingtest.net
 DOMAIN-SUFFIX,pinkbird.org
 DOMAIN-SUFFIX,pinkdino.com
 DOMAIN-SUFFIX,pinkporn.pro
@@ -28986,7 +28981,6 @@ DOMAIN-SUFFIX,sparklabs.com
 DOMAIN-SUFFIX,sparkpool.com
 DOMAIN-SUFFIX,spearswms.com
 DOMAIN-SUFFIX,spectator.org
-DOMAIN-SUFFIX,speedtest.net
 DOMAIN-SUFFIX,spideroak.com
 DOMAIN-SUFFIX,spidervpn.org
 DOMAIN-SUFFIX,spokesman.com
@@ -29909,7 +29903,6 @@ DOMAIN-SUFFIX,sourcingjournal.com
 DOMAIN-SUFFIX,southernstrokes.com
 DOMAIN-SUFFIX,spacesdashboard.com
 DOMAIN-SUFFIX,spacetechnology.net
-DOMAIN-SUFFIX,speedtestcustom.com
 DOMAIN-SUFFIX,squirtingvirgin.com
 DOMAIN-SUFFIX,standupfortibet.org
 DOMAIN-SUFFIX,standwithjensen.com
@@ -34478,7 +34471,6 @@ DOMAIN-SUFFIX,webrush.net
 DOMAIN-SUFFIX,webs-tv.net
 DOMAIN-SUFFIX,websima.com
 DOMAIN-SUFFIX,website.new
-DOMAIN-SUFFIX,webtest.net
 DOMAIN-SUFFIX,weforum.org
 DOMAIN-SUFFIX,weights.com
 DOMAIN-SUFFIX,wetinim.com
@@ -37194,7 +37186,6 @@ DOMAIN-KEYWORD,shenyin
 DOMAIN-KEYWORD,spotify
 DOMAIN-KEYWORD,stayfork
 DOMAIN-KEYWORD,storebot
-DOMAIN-KEYWORD,speedtest
 DOMAIN-KEYWORD,swiftgram
 DOMAIN-KEYWORD,sub-stores
 DOMAIN-KEYWORD,shadowsocks
