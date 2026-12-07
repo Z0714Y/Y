@@ -248,7 +248,7 @@ func writeReport(root string, ds []*dataSet) error {
         other := strings.Join(strings.Fields(e.Other), " ")
         action := strings.Join(strings.Fields(e.Action), " ")
         if k == "DUPLICATE" || k == "COVERED" {
-          action = "该自定义规则已从输出中移除，请检查对应的自定义输入来源"
+          action = "该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除"
         }
         detail := markdownCode(e.Rule) + " → " + markdownCode(other)
         if e.Source != "" {
