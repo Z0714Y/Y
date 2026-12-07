@@ -41,15 +41,57 @@ jobs:
               for rank, domain, *_ in ranking
           ]
 
+          psl_url = "https://publicsuffix.org/list/public_suffix_list.dat"
+          psl = fetch(psl_url).decode("utf-8")
+          exact = set()
+          wildcard = set()
+          exception = set()
+
+          for line in psl.splitlines():
+              rule = line.strip()
+              if not rule or rule.startswith("//"):
+                  continue
+              if rule.startswith("!"):
+                  exception.add(rule[1:].lower())
+              elif rule.startswith("*."):
+                  wildcard.add(rule[2:].lower())
+              else:
+                  exact.add(rule.lower())
+
+          def get_public_suffix(domain):
+              labels = domain.split(".")
+              best = 1
+
+              for i in range(len(labels)):
+                  suffix = ".".join(labels[i:])
+                  if suffix in exception:
+                      return ".".join(labels[i + 1:])
+                  if suffix in exact:
+                      best = max(best, len(labels) - i)
+                  if i > 0 and suffix in wildcard:
+                      best = max(best, len(labels) - i + 1)
+
+              return ".".join(labels[-best:])
+
           direct_url = "https://raw.githubusercontent.com/Z0714Y/Y/main/Rules/Direct.txt"
           direct = fetch(direct_url).decode("utf-8-sig")
 
           rules = []
+          excluded_rules = []
           for line in direct.splitlines():
               parts = [part.strip() for part in line.split(",")]
               if len(parts) < 2 or parts[0] not in ("DOMAIN", "DOMAIN-SUFFIX"):
                   continue
-              rules.append((parts[0], parts[1].lower().rstrip("."), line.strip()))
+
+              kind = parts[0]
+              value = parts[1].lower().rstrip(".")
+              rule = line.strip()
+
+              if kind == "DOMAIN-SUFFIX" and get_public_suffix(value) == value:
+                  excluded_rules.append(rule)
+                  continue
+
+              rules.append((kind, value, rule))
 
           hits = {}
           for rank, domain in ranked_domains:
@@ -73,7 +115,8 @@ jobs:
               f"- 榜单 ID：{list_id}",
               f"- 获取时间：{datetime.now(timezone.utc).isoformat(timespec='seconds')}",
               f"- 榜单域名：{len(ranked_domains)}",
-              f"- Direct.txt 规则：{len(rules)}",
+              f"- Direct.txt 可匹配规则：{len(rules)}",
+              f"- 排除的公共后缀规则：{len(excluded_rules)}",
               f"- 命中规则：{len(results)}",
               "",
               "| Tranco 排名 | 榜单域名 | Direct.txt 规则 |",
