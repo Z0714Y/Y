@@ -124,7 +124,7 @@ jobs:
               "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD",
               "DOMAIN-WILDCARD", "USER-AGENT",
           }
-          asn_pattern = re.compile(r"(?i)^AS\\s*([0-9]+)\\s*(.*)$")
+          asn_pattern = re.compile(r"(?i)^AS\s*([0-9]+)\s*(.*)$")
 
           def byte_len(value):
               return len(value.encode("utf-8"))
@@ -238,8 +238,16 @@ jobs:
               result = natural_cmp(va, vb)
               return result or cmp_text(va, vb)
 
+          def compare_sorted_rules(a, b):
+              result = compare_rules(a, b)
+              if result:
+                  return result
+              if a.lower() != b.lower():
+                  return -1 if a.lower() < b.lower() else 1
+              return (a > b) - (a < b)
+
           def sort_rule_list(rules):
-              return sorted(rules, key=functools.cmp_to_key(compare_rules))
+              return sorted(rules, key=functools.cmp_to_key(compare_sorted_rules))
 
           def build_output(path, ranking, ranking_name, date):
               lines = Path(path).read_text(encoding="utf-8-sig").splitlines()
@@ -269,7 +277,7 @@ jobs:
               matched = [rule for rule in rules if rule in ranks]
               unmatched = [rule for rule in rules if rule not in ranks]
               matched.sort(key=functools.cmp_to_key(
-                  lambda a, b: (ranks[a] > ranks[b]) - (ranks[a] < ranks[b]) or compare_rules(a, b)
+                  lambda a, b: (ranks[a] > ranks[b]) - (ranks[a] < ranks[b]) or compare_sorted_rules(a, b)
               ))
               unmatched = sort_rule_list(unmatched)
 
