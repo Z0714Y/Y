@@ -32,37 +32,6 @@ import (
 )
 
 
-// 快照写入失败时记录错误，但不影响 JSON 解析。
-type greatFireCaptureWriter struct {
-  file *os.File
-  onError func(error)
-  failed bool
-}
-
-func (w *greatFireCaptureWriter) Write(data []byte) (int, error) {
-  if w.failed {
-    return len(data), nil
-  }
-  n, err := w.file.Write(data)
-  if err == nil && n != len(data) {
-    err = io.ErrShortWrite
-  }
-  if err != nil {
-    w.failed = true
-    w.onError(err)
-    return len(data), nil
-  }
-  return n, nil
-}
-
-func (w *greatFireCaptureWriter) Close() error {
-  if err := w.file.Close(); err != nil {
-    w.onError(err)
-  }
-  return nil
-}
-
-
 // ------ GreatFire 解析模块 ------
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
 func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string]struct{}, error) {
@@ -432,6 +401,37 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
 
 
 // ------ 独立原始数据输出模块 ------
+// 仅保存 GreatFire 原始分页和解析结果，不参与主规则处理。
+// 快照写入失败时记录错误，但不影响 JSON 解析。
+type greatFireCaptureWriter struct {
+  file *os.File
+  onError func(error)
+  failed bool
+}
+
+func (w *greatFireCaptureWriter) Write(data []byte) (int, error) {
+  if w.failed {
+    return len(data), nil
+  }
+  n, err := w.file.Write(data)
+  if err == nil && n != len(data) {
+    err = io.ErrShortWrite
+  }
+  if err != nil {
+    w.failed = true
+    w.onError(err)
+    return len(data), nil
+  }
+  return n, nil
+}
+
+func (w *greatFireCaptureWriter) Close() error {
+  if err := w.file.Close(); err != nil {
+    w.onError(err)
+  }
+  return nil
+}
+
 // 仅保存 GreatFire 原始分页和解析结果，不参与主规则处理。
 func writeGreatFireData(root, sourceTempDir string, rules []string) error {
   base := filepath.Join(root, "Rules", "data", "greatfire")
