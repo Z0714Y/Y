@@ -290,7 +290,7 @@ jobs:
           # 6. 根据来源配置切换请求 User-Agent
           set_ua_none() { CURL_UA_ARGS=(); }
           set_ua_loon() { CURL_UA_ARGS=(-A "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0"); }
-          set_ua_qx() { CURL_UA_ARGS=(-A "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)"); }
+          set_ua_qx() { CURL_UA_ARGS=(-A "Quantumult X/1.5.6 (iPhone13,4; iOS 26.5)"); }
 
           # 7. 生成全仓库资源状态报告
           generate_reports() {
