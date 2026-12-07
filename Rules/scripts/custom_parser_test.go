@@ -13,14 +13,24 @@ func TestParseRuleListAuto(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:  "normalize domain and alias",
-			input: "example.COM\nHOST-SUFFIX,Example.ORG",
-			want:  []string{"DOMAIN,example.com", "DOMAIN-SUFFIX,example.org"},
+			name:  "domain and Quantumult X aliases",
+			input: "example.COM\nHOST-SUFFIX,Example.ORG\nHOST-KEYWORD,Google\nIP6-CIDR,2001:db8::1/64",
+			want: []string{
+				"DOMAIN,example.com",
+				"DOMAIN-SUFFIX,example.org",
+				"DOMAIN-KEYWORD,google",
+				"IP-CIDR6,2001:db8::/64",
+			},
 		},
 		{
-			name:  "normalize IP network",
-			input: "192.0.2.7/24",
-			want:  []string{"IP-CIDR,192.0.2.0/24"},
+			name:  "IPv4 network and ASN",
+			input: "192.0.2.7/24\nIP-ASN,AS00123",
+			want:  []string{"IP-CIDR,192.0.2.0/24", "IP-ASN,123"},
+		},
+		{
+			name:  "domain wildcard and GeoIP",
+			input: "DOMAIN-WILDCARD,*.Example.COM\nGEOIP,cn",
+			want:  []string{"DOMAIN-WILDCARD,*.example.com", "GEOIP,CN"},
 		},
 		{
 			name:  "quoted user agent",
@@ -28,7 +38,12 @@ func TestParseRuleListAuto(t *testing.T) {
 			want:  []string{"USER-AGENT,Mozilla/5.0"},
 		},
 		{
-			name:    "user agent with trailing field",
+			name:  "deduplicate normalized domains",
+			input: "Example.com\nexample.COM.",
+			want:  []string{"DOMAIN,example.com"},
+		},
+		{
+			name:    "user agent with quoted trailing field",
 			input:   `USER-AGENT,"A,B",policy`,
 			wantErr: true,
 		},
@@ -42,6 +57,16 @@ func TestParseRuleListAuto(t *testing.T) {
 			input:   `USER-AGENT,"Mozilla/5.0`,
 			wantErr: true,
 		},
+		{
+			name:    "invalid domain",
+			input:   "DOMAIN,example..com",
+			wantErr: true,
+		},
+		{
+			name:    "empty source",
+			input:   " # comment\n// comment",
+			wantErr: true,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -53,5 +78,27 @@ func TestParseRuleListAuto(t *testing.T) {
 				t.Fatalf("ParseRuleListAuto() = %#v, want %#v", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestParseCustomSource(t *testing.T) {
+	source := sourceData{Config: inputConfig{Args: configArgs{URI: "https://example.test/rules"}}}
+	fetch := func(uri string) (string, error) {
+		if uri != source.Config.Args.URI {
+			t.Fatalf("unexpected source URI: %s", uri)
+		}
+		return "example.com\ninvalid..domain\nHOST-SUFFIX,example.org\n", nil
+	}
+
+	got, err := parseCustomSource(source, fetch)
+	if err != nil {
+		t.Fatalf("parseCustomSource() error = %v", err)
+	}
+	want := []string{"DOMAIN,example.com", "DOMAIN-SUFFIX,example.org"}
+	if !reflect.DeepEqual(got.Rules, want) {
+		t.Fatalf("rules = %#v, want %#v", got.Rules, want)
+	}
+	if len(got.Warnings) != 1 {
+		t.Fatalf("warnings = %#v, want one invalid-line warning", got.Warnings)
 	}
 }
