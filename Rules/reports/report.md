@@ -1,12 +1,12 @@
 # 规则处理报告
-更新时间：2026-12-07 16:38:14（北京时间）
+更新时间：2026-12-07 20:02:48（北京时间）
 
 ## 数据源处理情况
 
 ### 来源：CUSTOM_PROXY
 来源类型：本地
 状态：成功
-最终保留规则：129 条
+最终保留规则：128 条
 
 ### 来源：GREATFIRE
 来源类型：远程
@@ -100,54 +100,55 @@
 最终保留规则：399 条
 
 ## 规则冲突与白名单问题
-更新时间：2026-12-07 16:38:14（北京时间）
-总计：6838 项
+更新时间：2026-12-07 20:02:49（北京时间）
+总计：6839 项
 
-### proxy · 3001 项
+### proxy · 3002 项
 
 #### 自定义规则被覆盖 · 1
-- `DOMAIN,api.abc.com` → `DOMAIN-SUFFIX,abc.com`（`# Opensubtitles ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
+- `DOMAIN,api.abc.com` → `DOMAIN-SUFFIX,abc.com`（`# Opensubtitles ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 
-#### 完全重复 · 39
-- `DOMAIN-SUFFIX,actionnetwork.org` → `DOMAIN-SUFFIX,actionnetwork.org`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,asiafinancial.com` → `DOMAIN-SUFFIX,asiafinancial.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,asiatimes.com` → `DOMAIN-SUFFIX,asiatimes.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,buff.ly` → `DOMAIN-SUFFIX,buff.ly`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,duckduckgo.com` → `DOMAIN-SUFFIX,duckduckgo.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,forbes.com` → `DOMAIN-SUFFIX,forbes.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,gsmarena.com` → `DOMAIN-SUFFIX,gsmarena.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,huobi.com` → `DOMAIN-SUFFIX,huobi.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,ncloud.com` → `DOMAIN-SUFFIX,ncloud.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,restofworld.org` → `DOMAIN-SUFFIX,restofworld.org`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,sentry.io` → `DOMAIN-SUFFIX,sentry.io`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,theglobeandmail.com` → `DOMAIN-SUFFIX,theglobeandmail.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,vercel.app` → `DOMAIN-SUFFIX,vercel.app`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,wsj.com` → `DOMAIN-SUFFIX,wsj.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,comments.app` → `DOMAIN-SUFFIX,comments.app`（`# Telegram ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,91.108.56.0/22` → `IP-CIDR,91.108.56.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,91.108.4.0/22` → `IP-CIDR,91.108.4.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,91.108.8.0/22` → `IP-CIDR,91.108.8.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,91.108.16.0/22` → `IP-CIDR,91.108.16.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,91.108.12.0/22` → `IP-CIDR,91.108.12.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,149.154.160.0/20` → `IP-CIDR,149.154.160.0/20`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,91.105.192.0/23` → `IP-CIDR,91.105.192.0/23`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,91.108.20.0/22` → `IP-CIDR,91.108.20.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,185.76.151.0/24` → `IP-CIDR,185.76.151.0/24`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR6,2001:b28:f23d::/48` → `IP-CIDR6,2001:b28:f23d::/48`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR6,2001:b28:f23f::/48` → `IP-CIDR6,2001:b28:f23f::/48`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR6,2001:67c:4e8::/48` → `IP-CIDR6,2001:67c:4e8::/48`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR6,2001:b28:f23c::/48` → `IP-CIDR6,2001:b28:f23c::/48`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,buzzsprout.com` → `DOMAIN-SUFFIX,buzzsprout.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,cloudcone.com` → `DOMAIN-SUFFIX,cloudcone.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,dubox.com` → `DOMAIN-SUFFIX,dubox.com`（`# 补充规则 自定义域名 ↔ gfwlist`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,linkedin.com` → `DOMAIN-SUFFIX,linkedin.com`（`# 补充规则 自定义域名 ↔ gfwlist`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,inoreader.com` → `DOMAIN-SUFFIX,inoreader.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,notion.so` → `DOMAIN-SUFFIX,notion.so`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,reddit.com` → `DOMAIN-SUFFIX,reddit.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,teddysun.com` → `DOMAIN-SUFFIX,teddysun.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,tumbex.com` → `DOMAIN-SUFFIX,tumbex.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,twdvd.com` → `DOMAIN-SUFFIX,twdvd.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-KEYWORD,subconverter` → `DOMAIN-KEYWORD,subconverter`（`# 自定义代理规则 ↔ custom # 自定义代理规则`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
+#### 完全重复 · 40
+- `DOMAIN-SUFFIX,actionnetwork.org` → `DOMAIN-SUFFIX,actionnetwork.org`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,asiafinancial.com` → `DOMAIN-SUFFIX,asiafinancial.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,asiatimes.com` → `DOMAIN-SUFFIX,asiatimes.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,buff.ly` → `DOMAIN-SUFFIX,buff.ly`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,duckduckgo.com` → `DOMAIN-SUFFIX,duckduckgo.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,forbes.com` → `DOMAIN-SUFFIX,forbes.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,gsmarena.com` → `DOMAIN-SUFFIX,gsmarena.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,huobi.com` → `DOMAIN-SUFFIX,huobi.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,ncloud.com` → `DOMAIN-SUFFIX,ncloud.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,restofworld.org` → `DOMAIN-SUFFIX,restofworld.org`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,sentry.io` → `DOMAIN-SUFFIX,sentry.io`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,theglobeandmail.com` → `DOMAIN-SUFFIX,theglobeandmail.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,vercel.app` → `DOMAIN-SUFFIX,vercel.app`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,wsj.com` → `DOMAIN-SUFFIX,wsj.com`（`# 自定义代理规则 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,comments.app` → `DOMAIN-SUFFIX,comments.app`（`# Telegram ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,91.108.56.0/22` → `IP-CIDR,91.108.56.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,91.108.4.0/22` → `IP-CIDR,91.108.4.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,91.108.8.0/22` → `IP-CIDR,91.108.8.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,91.108.16.0/22` → `IP-CIDR,91.108.16.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,91.108.12.0/22` → `IP-CIDR,91.108.12.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,149.154.160.0/20` → `IP-CIDR,149.154.160.0/20`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,91.105.192.0/23` → `IP-CIDR,91.105.192.0/23`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,91.108.20.0/22` → `IP-CIDR,91.108.20.0/22`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,185.76.151.0/24` → `IP-CIDR,185.76.151.0/24`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR6,2001:b28:f23d::/48` → `IP-CIDR6,2001:b28:f23d::/48`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR6,2001:b28:f23f::/48` → `IP-CIDR6,2001:b28:f23f::/48`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR6,2001:67c:4e8::/48` → `IP-CIDR6,2001:67c:4e8::/48`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR6,2001:b28:f23c::/48` → `IP-CIDR6,2001:b28:f23c::/48`（`# Telegram ↔ telegram`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,buzzsprout.com` → `DOMAIN-SUFFIX,buzzsprout.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,cloudcone.com` → `DOMAIN-SUFFIX,cloudcone.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,dubox.com` → `DOMAIN-SUFFIX,dubox.com`（`# 补充规则 自定义域名 ↔ gfwlist`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,linkedin.com` → `DOMAIN-SUFFIX,linkedin.com`（`# 补充规则 自定义域名 ↔ gfwlist`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,inoreader.com` → `DOMAIN-SUFFIX,inoreader.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,notion.so` → `DOMAIN-SUFFIX,notion.so`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,reddit.com` → `DOMAIN-SUFFIX,reddit.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,teddysun.com` → `DOMAIN-SUFFIX,teddysun.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,tumbex.com` → `DOMAIN-SUFFIX,tumbex.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,twdvd.com` → `DOMAIN-SUFFIX,twdvd.com`（`# 补充规则 自定义域名 ↔ greatfire`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-KEYWORD,subconverter` → `DOMAIN-KEYWORD,subconverter`（`# 自定义代理规则 ↔ custom # 自定义代理规则`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-KEYWORD,subconverter` → `DOMAIN-KEYWORD,subconverter`（`# 自定义代理规则 ↔ custom # 自定义代理规则`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 
 #### 远程规则覆盖 · 182
 - 共移除 182 条远程规则，不展开明细。
@@ -194,29 +195,29 @@
 ### direct · 3837 项
 
 #### 自定义规则被覆盖 · 13
-- `DOMAIN-SUFFIX,apple.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,apple.com.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,icloud.com.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,betahub.cn` → `DOMAIN-SUFFIX,cn`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN,testflight.apple.com` → `DOMAIN-SUFFIX,apple.com`（`# Apple ↔ custom # Apple`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,10.10.10.0/24` → `IP-CIDR,10.0.0.0/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,192.168.1.0/24` → `IP-CIDR,192.168.0.0/16`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,239.255.255.250/32` → `IP-CIDR,224.0.0.0/4`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR,255.255.255.255/32` → `IP-CIDR,240.0.0.0/4`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR6,ff02::c/128` → `IP-CIDR6,ff00::/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR6,ff05::c/128` → `IP-CIDR6,ff00::/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR6,ff08::c/128` → `IP-CIDR6,ff00::/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `IP-CIDR6,ff0e::c/128` → `IP-CIDR6,ff00::/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
+- `DOMAIN-SUFFIX,apple.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,apple.com.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,icloud.com.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,betahub.cn` → `DOMAIN-SUFFIX,cn`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN,testflight.apple.com` → `DOMAIN-SUFFIX,apple.com`（`# Apple ↔ custom # Apple`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,10.10.10.0/24` → `IP-CIDR,10.0.0.0/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,192.168.1.0/24` → `IP-CIDR,192.168.0.0/16`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,239.255.255.250/32` → `IP-CIDR,224.0.0.0/4`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,255.255.255.255/32` → `IP-CIDR,240.0.0.0/4`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR6,ff02::c/128` → `IP-CIDR6,ff00::/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR6,ff05::c/128` → `IP-CIDR6,ff00::/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR6,ff08::c/128` → `IP-CIDR6,ff00::/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR6,ff0e::c/128` → `IP-CIDR6,ff00::/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 
 #### 完全重复 · 8
-- `DOMAIN-SUFFIX,akadns.net` → `DOMAIN-SUFFIX,akadns.net`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,aaplimg.com` → `DOMAIN-SUFFIX,aaplimg.com`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,me.com` → `DOMAIN-SUFFIX,me.com`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,mzstatic.com` → `DOMAIN-SUFFIX,mzstatic.com`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,caiyuncdn.com` → `DOMAIN-SUFFIX,caiyuncdn.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,deepseek.com` → `DOMAIN-SUFFIX,deepseek.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,qtlcdn.com` → `DOMAIN-SUFFIX,qtlcdn.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
-- `DOMAIN-SUFFIX,snssdk.com` → `DOMAIN-SUFFIX,snssdk.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请检查对应的自定义输入来源
+- `DOMAIN-SUFFIX,akadns.net` → `DOMAIN-SUFFIX,akadns.net`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,aaplimg.com` → `DOMAIN-SUFFIX,aaplimg.com`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,me.com` → `DOMAIN-SUFFIX,me.com`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,mzstatic.com` → `DOMAIN-SUFFIX,mzstatic.com`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,caiyuncdn.com` → `DOMAIN-SUFFIX,caiyuncdn.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,deepseek.com` → `DOMAIN-SUFFIX,deepseek.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,qtlcdn.com` → `DOMAIN-SUFFIX,qtlcdn.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,snssdk.com` → `DOMAIN-SUFFIX,snssdk.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 
 #### 远程规则覆盖 · 124
 - 共移除 124 条远程规则，不展开明细。
