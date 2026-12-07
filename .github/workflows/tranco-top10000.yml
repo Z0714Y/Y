@@ -110,11 +110,13 @@ jobs:
                   "https://raw.githubusercontent.com/Z0714Y/Y/main/Rules/Direct.txt",
                   china_ranking,
                   "NetAPI 中国 Top 1,000",
+                  1000,
               ),
               "Proxy.txt": (
                   "https://raw.githubusercontent.com/Z0714Y/Y/main/Rules/Proxy.txt",
                   global_ranking,
                   f"Tranco Top 10,000（{list_id}）",
+                  10000,
               ),
           }
 
