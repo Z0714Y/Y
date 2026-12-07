@@ -1,12 +1,27 @@
-/* Txvideoad.ipad.v1.21.js（v1.21：删除顶部频道栏里被强推的新剧 / 活动专题标签；其余逻辑与 v1.20 相同） */
+/* Txvideoad.ipad.v1.21.js（v1.21：删除顶部频道栏里被强推的新剧 / 活动专题标签；原位兼容 Loon 插件对象参数与二进制 Uint8Array 响应，Surge 下行为完全不变） */
 (() => {
-  let _done = (o) => $done(o);
+  const _normU8 = (u) =>
+    u && u.byteOffset === 0 && u.byteLength === u.buffer.byteLength
+      ? u
+      : new Uint8Array(u);
+  let _done = (o) =>
+    $done(o && o.body instanceof Uint8Array ? { body: _normU8(o.body) } : o);
   function _holdUntil(name, def, usedKey, fallback) {
     const _now = Date.now();
-    const _m = new RegExp("(?:^|&)" + name + "=(\\d{1,5})(?:&|$)").exec(
-      typeof $argument === "string" ? $argument : "",
-    );
-    const _hold = _m ? Math.min(6000, Number(_m[1])) : def;
+    let _hold = def;
+    if (
+      typeof $argument === "object" &&
+      $argument !== null &&
+      name in $argument
+    ) {
+      const _n = Number($argument[name]);
+      if (!Number.isNaN(_n)) _hold = Math.min(6000, _n);
+    } else if (typeof $argument === "string") {
+      const _m = new RegExp("(?:^|&)" + name + "=(\\d{1,5})(?:&|$)").exec(
+        $argument,
+      );
+      if (_m) _hold = Math.min(6000, Number(_m[1]));
+    }
     if (!(_hold > 0) || typeof setTimeout !== "function") return;
     let _lt = 0,
       _used = "";
@@ -234,7 +249,17 @@
     return;
   }
   const _argRaw = typeof $argument === "string" ? $argument : "";
-  const ENABLE_DROP_MORE = !/(?:^|&)drop_more=(?:0|false)(?:&|$)/.test(_argRaw);
+  const ENABLE_DROP_MORE =
+    typeof $argument === "object" &&
+    $argument !== null &&
+    "drop_more" in $argument
+      ? !(
+          $argument.drop_more === false ||
+          $argument.drop_more === 0 ||
+          $argument.drop_more === "0" ||
+          $argument.drop_more === "false"
+        )
+      : !/(?:^|&)drop_more=(?:0|false)(?:&|$)/.test(_argRaw);
   const AD_ANY = [
     "AdResponseInfo",
     "InnerAdPromotionEventList",
@@ -1520,6 +1545,13 @@
     return concat(parts);
   }
   function ownSplashArg() {
+    if (typeof $argument === "object" && $argument !== null) {
+      return Boolean(
+        $argument.own_splash &&
+        $argument.own_splash !== "0" &&
+        $argument.own_splash !== "false",
+      );
+    }
     return !/(?:^|&)own_splash=(?:0|false)(?:&|$)/.test(
       typeof $argument === "string" ? $argument : "",
     );
