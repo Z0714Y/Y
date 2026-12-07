@@ -44,6 +44,13 @@ func TestV2FlyValidation(t *testing.T) {
   if !validV2FlyName("CN-LIST") || validV2FlyName("bad.list") {
     t.Fatal("list name validation mismatch")
   }
+  path := filepath.Join(t.TempDir(), "bad.list")
+  if err := os.WriteFile(path, []byte("example.com\\n"), 0600); err != nil {
+    t.Fatal(err)
+  }
+  if _, err := parseV2FlyList(path); err == nil {
+    t.Fatal("category filename with extension was accepted")
+  }
 }
 
 func TestV2FlyParseRejectsInvalidInput(t *testing.T) {
