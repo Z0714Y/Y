@@ -27,6 +27,7 @@ import (
   "os"
   "os/exec"
   "path/filepath"
+  "regexp"
   "slices"
   "sort"
   "strings"
@@ -75,6 +76,63 @@ type v2flyManifest struct {
 
 
 // ------ V2Fly 共享工具 ------
+// 校验 V2Fly 分类名称及属性字符。
+func validV2FlyName(value string) bool {
+  if value == "" {
+    return false
+  }
+  for i := range value {
+    c := value[i]
+    if (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '!' || c == '-' {
+      continue
+    }
+    return false
+  }
+  return true
+}
+
+// 校验 V2Fly 属性字符。
+func validV2FlyAttr(value string) bool {
+  if value == "" {
+    return false
+  }
+  for i := range value {
+    c := value[i]
+    if (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '!' {
+      continue
+    }
+    return false
+  }
+  return true
+}
+
+// 校验 V2Fly 域名及 keyword 字符。
+func validV2FlyDomainChars(value string) bool {
+  if value == "" {
+    return false
+  }
+  for i := range value {
+    c := value[i]
+    if (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '.' || c == '-' {
+      continue
+    }
+    return false
+  }
+  return true
+}
+
+// 校验完整域名，拒绝空标签、首尾连字符及超长标签。
+func validV2FlyDomain(value string) bool {
+  if !validV2FlyDomainChars(value) || len(value) > 253 {
+    return false
+  }
+  for _, label := range strings.Split(value, ".") {
+    if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {
+      return false
+    }
+  }
+  return true
+}
 // 压缩已排序字符串切片中的连续重复项。
 func compactV2FlyStrings(values []string) []string {
   if len(values) == 0 {
@@ -123,12 +181,20 @@ func parseV2FlyList(path string) (*v2flyList, error) {
       value = strings.ToLower(value)
     }
     switch kind {
-    case "full", "domain", "keyword", "regexp":
+    case "full", "domain":
+      if !validV2FlyDomain(value) {
+        return v2flyRule{}, fmt.Errorf("invalid V2Fly domain: %q", value)
+      }
+    case "keyword":
+      if !validV2FlyDomainChars(value) {
+        return v2flyRule{}, fmt.Errorf("invalid V2Fly keyword: %q", value)
+      }
+    case "regexp":
+      if _, err := regexp.Compile(value); err != nil {
+        return v2flyRule{}, fmt.Errorf("invalid V2Fly regexp %q: %w", value, err)
+      }
     default:
       return v2flyRule{}, fmt.Errorf("unknown V2Fly rule type: %s", kind)
-    }
-    if value == "" {
-      return v2flyRule{}, fmt.Errorf("empty V2Fly rule value")
     }
     rule := v2flyRule{kind: kind, value: value}
     for _, field := range fields[1:] {
@@ -137,9 +203,17 @@ func parseV2FlyList(path string) (*v2flyList, error) {
       }
       switch field[0] {
       case '@':
-        rule.attrs = append(rule.attrs, strings.ToLower(field[1:]))
+        attr := strings.ToLower(field[1:])
+        if !validV2FlyAttr(attr) {
+          return v2flyRule{}, fmt.Errorf("invalid V2Fly attribute: %q", attr)
+        }
+        rule.attrs = append(rule.attrs, attr)
       case '&':
-        rule.affiliations = append(rule.affiliations, strings.ToUpper(field[1:]))
+        affiliation := strings.ToUpper(field[1:])
+        if !validV2FlyName(affiliation) {
+          return v2flyRule{}, fmt.Errorf("invalid V2Fly affiliation: %q", affiliation)
+        }
+        rule.affiliations = append(rule.affiliations, affiliation)
       default:
         return v2flyRule{}, fmt.Errorf("invalid V2Fly field: %s", field)
       }
@@ -160,7 +234,11 @@ func parseV2FlyList(path string) (*v2flyList, error) {
     if !ok || !strings.EqualFold(prefix, "include") || strings.TrimSpace(name) == "" {
       return v2flyInclude{}, fmt.Errorf("invalid V2Fly include: %s", line)
     }
-    include := v2flyInclude{name: strings.ToUpper(strings.TrimSpace(name))}
+    includeName := strings.ToUpper(strings.TrimSpace(name))
+    if !validV2FlyName(includeName) {
+      return v2flyInclude{}, fmt.Errorf("invalid V2Fly included list name: %q", includeName)
+    }
+    include := v2flyInclude{name: includeName}
     for _, field := range fields[1:] {
       if len(field) < 2 || field[0] != '@' {
         return v2flyInclude{}, fmt.Errorf("invalid V2Fly include filter: %s", field)
@@ -168,11 +246,14 @@ func parseV2FlyList(path string) (*v2flyList, error) {
       attr := strings.ToLower(field[1:])
       if strings.HasPrefix(attr, "-") {
         attr = strings.TrimPrefix(attr, "-")
-        if attr == "" {
-          return v2flyInclude{}, fmt.Errorf("empty V2Fly excluded attribute")
+        if !validV2FlyAttr(attr) {
+          return v2flyInclude{}, fmt.Errorf("invalid V2Fly excluded attribute: %q", attr)
         }
         include.banAttrs = append(include.banAttrs, attr)
       } else {
+        if !validV2FlyAttr(attr) {
+          return v2flyInclude{}, fmt.Errorf("invalid V2Fly required attribute: %q", attr)
+        }
         include.mustAttrs = append(include.mustAttrs, attr)
       }
     }
@@ -187,8 +268,11 @@ func parseV2FlyList(path string) (*v2flyList, error) {
     return nil, err
   }
   defer file.Close()
-  name := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
-  list := &v2flyList{name: strings.ToUpper(name)}
+  name := strings.ToUpper(strings.TrimSuffix(filepath.Base(path), filepath.Ext(path)))
+  if !validV2FlyName(name) {
+    return nil, fmt.Errorf("invalid V2Fly list name: %q", name)
+  }
+  list := &v2flyList{name: name}
   scanner := bufio.NewScanner(file)
   scanner.Buffer(make([]byte, 4096), 4<<20)
   for lineNumber := 1; scanner.Scan(); lineNumber++ {
@@ -275,14 +359,10 @@ func v2flyRuleKey(rule v2flyRule) string {
 }
 
 
-// 去除重复条目及被父级 domain 规则覆盖的冗余条目。
+// 按官方算法去除冗余子域名；属性规则只与相同属性的父级规则匹配。
 func polishV2FlyEntries(entries []v2flyRule) []v2flyRule {
   parents := make(map[string]bool)
-  for _, entry := range entries {
-    if entry.kind == "domain" {
-      parents[entry.value] = true
-    }
-  }
+  queued := make([]v2flyRule, 0, len(entries))
   seen := make(map[string]bool, len(entries))
   result := make([]v2flyRule, 0, len(entries))
   for _, entry := range entries {
@@ -291,22 +371,34 @@ func polishV2FlyEntries(entries []v2flyRule) []v2flyRule {
       continue
     }
     seen[key] = true
-    if entry.kind != "domain" && entry.kind != "full" {
+    switch entry.kind {
+    case "regexp", "keyword":
       result = append(result, entry)
-      continue
+    case "domain":
+      parents[entry.value] = true
+      if len(entry.attrs) > 0 {
+        parents[entry.value+":"+"@"+strings.Join(entry.attrs, ",@")] = true
+      }
+      queued = append(queued, entry)
+    case "full":
+      queued = append(queued, entry)
     }
-    parentKey := entry.value
+  }
+  for _, entry := range queued {
+    parent := entry.value
+    if len(entry.attrs) > 0 {
+      parent += ":" + "@" + strings.Join(entry.attrs, ",@")
+    }
     if entry.kind == "full" {
-      parentKey = "." + parentKey
+      parent = "." + parent
     }
     redundant := false
     for {
-      _, parent, ok := strings.Cut(parentKey, ".")
+      _, parent, ok := strings.Cut(parent, ".")
       if !ok {
         break
       }
-      parentKey = parent
-      if parents[parentKey] {
+      if parents[parent] {
         redundant = true
         break
       }
