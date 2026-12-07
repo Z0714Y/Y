@@ -22,7 +22,7 @@ func TestV2FlyOfficialPolish(t *testing.T) {
     "domain\x00example.com\x00a": true,
     "domain\x00other.example.com\x00b": true,
     "domain\x00root.test\x00": true,
-    "domain\x00plain.example.com\x00": true,
+    "domain\x00sub.root.test\x00x": true,
   }
   if len(got) != len(want) {
     t.Fatalf("got %d entries, want %d: %#v", len(got), len(want), got)
