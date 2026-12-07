@@ -170,10 +170,17 @@ func writeSourceReports(root string, ds []*dataSet) error {
       lines = append(lines, "规则数量：未完成", "错误："+markdownCode(report.Error))
     }
     if len(report.Warnings) > 0 {
-      lines = append(lines, fmt.Sprintf("异常项：%d 条", len(report.Warnings)))
+      lines = append(lines,
+        fmt.Sprintf("异常项：%d 条", len(report.Warnings)),
+        "",
+        "<details>",
+        fmt.Sprintf("<summary>展开 / 折叠异常明细（%d 条）</summary>", len(report.Warnings)),
+        "",
+      )
       for _, warning := range report.Warnings {
         lines = append(lines, "- "+markdownCode(warning))
       }
+      lines = append(lines, "", "</details>")
     }
     if warning := sourceCountWarning(previousSource, report.Count); warning != "" && report.Status != "失败" {
       lines = append(lines, "数量变化警告："+warning)
@@ -235,11 +242,14 @@ func writeReport(root string, ds []*dataSet) error {
     }
     sort.Strings(keys)
     for _, k := range keys {
-      lines = append(lines, "", fmt.Sprintf("#### %s · %d", types[k], count[k]))
-      if k == "UPSTREAM_DUPLICATE" || k == "UPSTREAM_COVERED" {
-        lines = append(lines, fmt.Sprintf("- 共移除 %d 条远程规则，不展开明细。", count[k]))
-        continue
-      }
+      lines = append(lines,
+        "",
+        fmt.Sprintf("#### %s · %d", types[k], count[k]),
+        "",
+        "<details>",
+        fmt.Sprintf("<summary>展开 / 折叠明细（%d 项）</summary>", count[k]),
+        "",
+      )
       for _, x := range selected {
         e := x.e
         if e.Type != k {
@@ -263,6 +273,7 @@ func writeReport(root string, ds []*dataSet) error {
         }
         lines = append(lines, "- "+detail)
       }
+      lines = append(lines, "", "</details>")
     }
   }
   path, err := reportFilePath(root)
@@ -307,7 +318,16 @@ func writeReport(root string, ds []*dataSet) error {
       if err != nil {
         return fmt.Errorf("open GitHub step summary: %w", err)
       }
-      if _, err = fmt.Fprintf(f, "## 白名单未生效（需人工复核）\n%s\n\n", strings.Join(rows, "\n")); err != nil {
+      details := []string{
+        "<details>",
+        fmt.Sprintf("<summary>展开 / 折叠明细（%d 项）</summary>", len(rows)),
+        "",
+        strings.Join(rows, "\n"),
+        "",
+        "</details>",
+        "",
+      }
+      if _, err = fmt.Fprintf(f, "## 白名单未生效（需人工复核）\n%s", strings.Join(details, "\n")); err != nil {
         f.Close()
         return fmt.Errorf("write GitHub step summary: %w", err)
       }
