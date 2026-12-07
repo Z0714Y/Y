@@ -1,5 +1,5 @@
 # 规则处理报告
-更新时间：2026-12-07 22:00:32（北京时间）
+更新时间：2026-12-07 22:38:05（北京时间）
 
 ## 数据源处理情况
 
@@ -28,7 +28,7 @@
 ### 来源：CUSTOM_DIRECT
 来源类型：本地
 状态：成功
-最终保留规则：87 条
+最终保留规则：91 条
 
 ### 来源：V2FLY
 来源类型：远程
@@ -86,14 +86,9 @@
 状态：成功
 最终保留规则：172 条
 
-### 来源：BLACKMATRIX7
-来源类型：远程
-状态：成功
-最终保留规则：399 条
-
 ## 规则冲突与白名单问题
-更新时间：2026-12-07 22:00:33（北京时间）
-总计：6839 项
+更新时间：2026-12-07 22:38:05（北京时间）
+总计：3545 项
 
 ### proxy · 3002 项
 
@@ -184,7 +179,7 @@
 - `www.gstatic.com` → `DOMAIN-SUFFIX,gstatic.com`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `www.typepad.com` → `DOMAIN-SUFFIX,typepad.com`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 
-### direct · 3837 项
+### direct · 543 项
 
 #### 自定义规则被覆盖 · 13
 - `DOMAIN-SUFFIX,apple.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
@@ -201,18 +196,14 @@
 - `IP-CIDR6,ff08::c/128` → `IP-CIDR6,ff00::/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `IP-CIDR6,ff0e::c/128` → `IP-CIDR6,ff00::/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 
-#### 完全重复 · 8
-- `DOMAIN-SUFFIX,akadns.net` → `DOMAIN-SUFFIX,akadns.net`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
-- `DOMAIN-SUFFIX,aaplimg.com` → `DOMAIN-SUFFIX,aaplimg.com`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
-- `DOMAIN-SUFFIX,me.com` → `DOMAIN-SUFFIX,me.com`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
-- `DOMAIN-SUFFIX,mzstatic.com` → `DOMAIN-SUFFIX,mzstatic.com`（`# Apple ↔ blackmatrix7`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+#### 完全重复 · 4
 - `DOMAIN-SUFFIX,caiyuncdn.com` → `DOMAIN-SUFFIX,caiyuncdn.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN-SUFFIX,deepseek.com` → `DOMAIN-SUFFIX,deepseek.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN-SUFFIX,qtlcdn.com` → `DOMAIN-SUFFIX,qtlcdn.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `DOMAIN-SUFFIX,snssdk.com` → `DOMAIN-SUFFIX,snssdk.com`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 
-#### 远程规则覆盖 · 124
-- 共移除 124 条远程规则，不展开明细。
+#### 远程规则覆盖 · 86
+- 共移除 86 条远程规则，不展开明细。
 
-#### 远程规则重复 · 3692
-- 共移除 3692 条远程规则，不展开明细。
+#### 远程规则重复 · 440
+- 共移除 440 条远程规则，不展开明细。
