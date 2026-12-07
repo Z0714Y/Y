@@ -197,7 +197,6 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
           lastErr = fmt.Errorf("HTTP %d", resp.StatusCode)
           retryable := resp.StatusCode == http.StatusTooManyRequests ||
             resp.StatusCode >= http.StatusInternalServerError
-          delay := greatFireRetryDelay(resp, attempt)
           resp.Body.Close()
           if !retryable {
             return 0, nil, lastErr
