@@ -14,7 +14,6 @@
 package main
 
 import (
-  "bytes"
   "context"
   "encoding/json"
   "fmt"
@@ -33,12 +32,38 @@ import (
 )
 
 
+// 快照写入失败时记录错误，但不影响 JSON 解析。
+type greatFireCaptureWriter struct {
+  file *os.File
+  onError func(error)
+}
+
+func (w *greatFireCaptureWriter) Write(data []byte) (int, error) {
+  n, err := w.file.Write(data)
+  if err == nil && n != len(data) {
+    err = io.ErrShortWrite
+  }
+  if err != nil {
+    w.onError(err)
+    return len(data), nil
+  }
+  return n, nil
+}
+
+func (w *greatFireCaptureWriter) Close() error {
+  if err := w.file.Close(); err != nil {
+    w.onError(err)
+  }
+  return nil
+}
+
+
 // ------ GreatFire 解析模块 ------
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
 func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string]struct{}, error) {
   return parseGreatFire(apiURL, validSourceURL, nil)
 }
-func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture func(int, []byte)) (map[string]struct{}, error) {
+func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture func(int) io.WriteCloser) (map[string]struct{}, error) {
   const greatFirePageSize = 200
   const greatFireMaxRetryDelay = 30 * time.Second
   type greatFirePage struct {
@@ -149,8 +174,15 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
       } else {
         var data greatFirePage
         if resp.StatusCode == http.StatusOK {
-          var body bytes.Buffer
-          decoder := json.NewDecoder(io.TeeReader(resp.Body, &body))
+          var reader io.Reader = resp.Body
+          var snapshot io.WriteCloser
+          if capture != nil {
+            snapshot = capture(offset)
+            if snapshot != nil {
+              reader = io.TeeReader(resp.Body, snapshot)
+            }
+          }
+          decoder := json.NewDecoder(reader)
           err = decoder.Decode(&data)
           if err == nil {
             var extra any
@@ -160,6 +192,11 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
               } else {
                 err = decodeErr
               }
+            }
+          }
+          if snapshot != nil {
+            if closeErr := snapshot.Close(); err == nil && closeErr != nil {
+              err = closeErr
             }
           }
           closeErr := resp.Body.Close()
@@ -179,9 +216,6 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
             }
             if len(data.Items) != expected {
               return 0, nil, fmt.Errorf("incomplete API page at offset %d: got %d, expected %d", offset, len(data.Items), expected)
-            }
-            if capture != nil {
-              capture(offset, body.Bytes())
             }
             domains := make([]string, 0, len(data.Items))
             for _, item := range data.Items {
@@ -348,17 +382,31 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
     defer os.RemoveAll(tempDir)
   }
   var rawMu sync.Mutex
-  domains, err := parseGreatFire(source.Config.Args.URI, validSourceURL, func(offset int, content []byte) {
+  domains, err := parseGreatFire(source.Config.Args.URI, validSourceURL, func(offset int) io.WriteCloser {
     if tempDir == "" {
-      return
+      return nil
     }
     rawMu.Lock()
     defer rawMu.Unlock()
     if snapshotErr != nil {
-      return
+      return nil
     }
     name := fmt.Sprintf("%06d.json", offset)
-    snapshotErr = os.WriteFile(filepath.Join(tempDir, name), content, 0644)
+    file, err := os.Create(filepath.Join(tempDir, name))
+    if err != nil {
+      snapshotErr = err
+      return nil
+    }
+    return &greatFireCaptureWriter{
+      file: file,
+      onError: func(err error) {
+        rawMu.Lock()
+        if snapshotErr == nil {
+          snapshotErr = err
+        }
+        rawMu.Unlock()
+      },
+    }
   })
   if err != nil {
     if snapshotErr != nil {
