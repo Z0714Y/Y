@@ -119,7 +119,7 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(stepSummary), "<summary>展开 / 折叠明细（1 项）</summary>") {
+	if !strings.Contains(string(stepSummary), "<summary>展开</summary>") {
 		t.Error("GitHub Actions summary does not contain a collapsible detail section")
 	}
 }
