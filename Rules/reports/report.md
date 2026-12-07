@@ -1,5 +1,5 @@
 # 规则处理报告
-更新时间：2026-12-07 23:34:24（北京时间）
+更新时间：2026-12-08 00:08:03（北京时间）
 
 ## 数据源处理情况
 
@@ -95,8 +95,8 @@
 最终保留规则：172 条
 
 ## 规则冲突与白名单问题
-更新时间：2026-12-07 23:34:24（北京时间）
-总计：3544 项
+更新时间：2026-12-08 00:08:03（北京时间）
+总计：3540 项
 
 ### proxy · 3001 项
 
@@ -3140,20 +3140,16 @@
 
 </details>
 
-### direct · 543 项
+### direct · 539 项
 
-#### 自定义规则被覆盖 · 13
+#### 自定义规则被覆盖 · 9
 
-- `DOMAIN-SUFFIX,apple.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
-- `DOMAIN-SUFFIX,apple.com.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `DOMAIN-SUFFIX,betahub.cn` → `DOMAIN-SUFFIX,cn`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
+- `IP-CIDR,10.10.10.0/24` → `IP-CIDR,10.0.0.0/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 
 <details>
 <summary><small>展开更多</small></summary>
 
-- `DOMAIN-SUFFIX,icloud.com.cn` → `DOMAIN-SUFFIX,cn`（`# Apple ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
-- `DOMAIN-SUFFIX,betahub.cn` → `DOMAIN-SUFFIX,cn`（`# Others ↔ v2fly`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
-- `DOMAIN,testflight.apple.com` → `DOMAIN-SUFFIX,apple.com`（`# Apple ↔ custom # Apple`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
-- `IP-CIDR,10.10.10.0/24` → `IP-CIDR,10.0.0.0/8`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `IP-CIDR,192.168.1.0/24` → `IP-CIDR,192.168.0.0/16`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `IP-CIDR,239.255.255.250/32` → `IP-CIDR,224.0.0.0/4`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
 - `IP-CIDR,255.255.255.255/32` → `IP-CIDR,240.0.0.0/4`（`# Lan ↔ custom # Lan`）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除
