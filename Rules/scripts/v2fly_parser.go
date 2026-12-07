@@ -18,6 +18,7 @@ package main
 import (
   "bufio"
   "bytes"
+  "slices"
   "context"
   "crypto/sha256"
   "encoding/hex"
@@ -73,22 +74,39 @@ type v2flyManifest struct {
 }
 
 
+// ------ V2Fly 共享工具 ------
+// 压缩已排序字符串切片中的连续重复项。
+func compactV2FlyStrings(values []string) []string {
+  if len(values) == 0 {
+    return values
+  }
+  result := values[:1]
+  for _, value := range values[1:] {
+    if value != result[len(result)-1] {
+      result = append(result, value)
+    }
+  }
+  return result
+}
+
+// 判断规则是否满足 include 声明中的属性条件。
+func v2flyMatchesInclude(entry v2flyRule, include v2flyInclude) bool {
+  for _, wanted := range include.mustAttrs {
+    if !slices.Contains(entry.attrs, wanted) {
+      return false
+    }
+  }
+  for _, banned := range include.banAttrs {
+    if slices.Contains(entry.attrs, banned) {
+      return false
+    }
+  }
+  return true
+}
+
 // ------ V2Fly 列表解析模块 ------
 // 读取单个列表文件，解析规则行和 include 声明。
 func parseV2FlyList(path string) (*v2flyList, error) {
-  // 压缩已排序字符串切片中的连续重复项。
-  compactStrings := func(values []string) []string {
-    if len(values) == 0 {
-      return values
-    }
-    result := values[:1]
-    for _, value := range values[1:] {
-      if value != result[len(result)-1] {
-        result = append(result, value)
-      }
-    }
-    return result
-  }
   // 解析 V2Fly 规则类型、规则值、属性和归属列表。
   parseV2FlyRule := func(line string) (v2flyRule, error) {
     fields := strings.Fields(line)
@@ -127,9 +145,9 @@ func parseV2FlyList(path string) (*v2flyList, error) {
       }
     }
     sort.Strings(rule.attrs)
-    rule.attrs = compactStrings(rule.attrs)
+    rule.attrs = compactV2FlyStrings(rule.attrs)
     sort.Strings(rule.affiliations)
-    rule.affiliations = compactStrings(rule.affiliations)
+    rule.affiliations = compactV2FlyStrings(rule.affiliations)
     return rule, nil
   }
   // 解析 include 目标及其属性筛选条件。
@@ -159,9 +177,9 @@ func parseV2FlyList(path string) (*v2flyList, error) {
       }
     }
     sort.Strings(include.mustAttrs)
-    include.mustAttrs = compactStrings(include.mustAttrs)
+    include.mustAttrs = compactV2FlyStrings(include.mustAttrs)
     sort.Strings(include.banAttrs)
-    include.banAttrs = compactStrings(include.banAttrs)
+    include.banAttrs = compactV2FlyStrings(include.banAttrs)
     return include, nil
   }
   file, err := os.Open(path)
@@ -208,29 +226,6 @@ func parseV2FlyList(path string) (*v2flyList, error) {
 // ------ V2Fly 规则展开模块 ------
 // 递归展开 include，按属性筛选并检测循环引用。
 func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[string]uint8) ([]v2flyRule, error) {
-  // 判断字符串切片中是否包含指定值。
-  containsString := func(values []string, wanted string) bool {
-    for _, value := range values {
-      if value == wanted {
-        return true
-      }
-    }
-    return false
-  }
-  // 判断规则是否满足 include 声明中的属性条件。
-  v2flyMatchesInclude := func(entry v2flyRule, include v2flyInclude) bool {
-    for _, wanted := range include.mustAttrs {
-      if !containsString(entry.attrs, wanted) {
-        return false
-      }
-    }
-    for _, banned := range include.banAttrs {
-      if containsString(entry.attrs, banned) {
-        return false
-      }
-    }
-    return true
-  }
   list := lists[name]
   if list == nil {
     return nil, fmt.Errorf("V2Fly included list not found: %s", name)
@@ -280,15 +275,8 @@ func v2flyRuleKey(rule v2flyRule) string {
 }
 
 
-// ------ V2Fly 规则格式化模块 ------
-// 按指定属性过滤规则，并转换为通用规则格式。
-func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, excludedAttrs map[string]bool) ([]string, int, error) {
-  // 使用通用解析器校验并标准化 V2Fly 域名。
-  normalizeV2FlyDomain := func(value string) (string, bool) {
-    return NormalizeDomain(value)
-  }
-  // 去除重复条目及被父级 domain 规则覆盖的冗余条目。
-  polishV2FlyEntries := func(entries []v2flyRule) []v2flyRule {
+// 去除重复条目及被父级 domain 规则覆盖的冗余条目。
+func polishV2FlyEntries(entries []v2flyRule) []v2flyRule {
     parents := make(map[string]bool)
     for _, entry := range entries {
       if entry.kind == "domain" {
@@ -330,23 +318,24 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
     sort.Slice(result, func(i, j int) bool {
       return v2flyRuleKey(result[i]) < v2flyRuleKey(result[j])
     })
-    return result
-  }
-  // 检查规则是否包含需要排除的属性。
-  v2flyHasExcludedAttr := func(rule v2flyRule, excluded map[string]bool) bool {
-    for _, attr := range rule.attrs {
-      if excluded[attr] {
-        return true
-      }
-    }
-    return false
-  }
+  return result
+}
+
+// ------ V2Fly 规则格式化模块 ------
+// 按指定属性过滤规则，并转换为通用规则格式。
+func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, excludedAttrs map[string]bool) ([]string, int, error) {
   filtered := make([]v2flyRule, 0, len(entries))
   for _, entry := range entries {
-    if v2flyHasExcludedAttr(entry, excludedAttrs) {
-      continue
+    excluded := false
+    for _, attr := range entry.attrs {
+      if excludedAttrs[attr] {
+        excluded = true
+        break
+      }
     }
-    filtered = append(filtered, entry)
+    if !excluded {
+      filtered = append(filtered, entry)
+    }
   }
   polished := polishV2FlyEntries(filtered)
   rules := make([]string, 0, len(polished))
@@ -357,13 +346,13 @@ func formatV2FlyRulesWithExcludedAttrs(listName string, entries []v2flyRule, exc
     kind := ""
     switch entry.kind {
     case "full":
-      domain, ok := normalizeV2FlyDomain(value)
+      domain, ok := NormalizeDomain(value)
       if !ok {
         return nil, skippedRegexp, fmt.Errorf("invalid V2Fly full domain: %s", value)
       }
       kind, value = "DOMAIN", domain
     case "domain":
-      domain, ok := normalizeV2FlyDomain(value)
+      domain, ok := NormalizeDomain(value)
       if !ok {
         return nil, skippedRegexp, fmt.Errorf("invalid V2Fly domain: %s", value)
       }
