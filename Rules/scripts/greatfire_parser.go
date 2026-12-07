@@ -343,8 +343,8 @@ func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]str
 }
 
 
-// ------ GreatFire 来源适配模块 ------
-// 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
+// ------ 独立原始数据输出模块 ------
+// 独立管理 GreatFire 原始分页快照和解析结果，不参与主规则处理。
 func parseGreatFireSource(source sourceData, root string, validSourceURL func(string) bool) (parsedSource, error) {
   base := filepath.Join(root, "Rules", "data", "greatfire")
   snapshotErr := os.MkdirAll(base, 0755)
@@ -355,6 +355,7 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
   if tempDir != "" {
     defer os.RemoveAll(tempDir)
   }
+
   var rawMu sync.Mutex
   domains, err := parseGreatFire(source.Config.Args.URI, validSourceURL, func(offset int) io.WriteCloser {
     if tempDir == "" {
@@ -365,8 +366,7 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
     if snapshotErr != nil {
       return nil
     }
-    name := fmt.Sprintf("%06d.json", offset)
-    file, err := os.Create(filepath.Join(tempDir, name))
+    file, err := os.Create(filepath.Join(tempDir, fmt.Sprintf("%06d.json", offset)))
     if err != nil {
       snapshotErr = err
       return nil
@@ -388,20 +388,84 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
     }
     return parsedSource{}, err
   }
+
   rules := greatFireRules(domains)
-  // ------ 独立原始数据输出模块 ------
-  // 快照写入失败只记录警告，不影响主规则处理。
   if snapshotErr != nil {
     reportLog(fmt.Sprintf("GreatFire 原始数据独立输出失败：%v；规则处理继续。", snapshotErr))
-  } else if err := writeGreatFireData(root, tempDir, rules); err != nil {
-    reportLog(fmt.Sprintf("GreatFire 原始数据独立输出失败：%v；规则处理继续。", err))
+    return parsedSource{Rules: rules}, nil
+  }
+
+  sourceDir := filepath.Join(base, "source")
+  parsedDir := filepath.Join(base, "parsed")
+  writeErr := os.MkdirAll(parsedDir, 0755)
+  for _, dir := range []string{sourceDir, parsedDir} {
+    if writeErr != nil {
+      break
+    }
+    info, err := os.Lstat(dir)
+    if err == nil && (!info.IsDir() || info.Mode()&os.ModeSymlink != 0) {
+      writeErr = fmt.Errorf("GreatFire output path is not a directory: %s", dir)
+    } else if err != nil && !os.IsNotExist(err) {
+      writeErr = err
+    }
+  }
+
+  if writeErr == nil {
+    parsedTemp, err := os.CreateTemp(parsedDir, ".greatfire-*.tmp")
+    if err != nil {
+      writeErr = err
+    } else {
+      parsedTempName := parsedTemp.Name()
+      defer os.Remove(parsedTempName)
+      if _, err = parsedTemp.WriteString(strings.Join(rules, "\\n") + "\\n"); err == nil {
+        err = parsedTemp.Close()
+      } else {
+        parsedTemp.Close()
+      }
+      if err == nil {
+        err = os.Rename(parsedTempName, filepath.Join(parsedDir, "greatfire.txt"))
+      }
+      writeErr = err
+    }
+  }
+
+  if writeErr == nil {
+    backupDir := filepath.Join(base, ".source-backup")
+    if info, err := os.Lstat(backupDir); err == nil {
+      if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+        writeErr = fmt.Errorf("GreatFire backup path is not a directory: %s", backupDir)
+      } else {
+        writeErr = os.RemoveAll(backupDir)
+      }
+    } else if !os.IsNotExist(err) {
+      writeErr = err
+    }
+    if writeErr == nil {
+      hadSource := false
+      if _, err := os.Lstat(sourceDir); err == nil {
+        writeErr = os.Rename(sourceDir, backupDir)
+        hadSource = writeErr == nil
+      } else if !os.IsNotExist(err) {
+        writeErr = err
+      }
+      if writeErr == nil {
+        if err := os.Rename(tempDir, sourceDir); err != nil {
+          writeErr = err
+          if hadSource {
+            _ = os.Rename(backupDir, sourceDir)
+          }
+        } else if hadSource {
+          writeErr = os.RemoveAll(backupDir)
+        }
+      }
+    }
+  }
+  if writeErr != nil {
+    reportLog(fmt.Sprintf("GreatFire 原始数据独立输出失败：%v；规则处理继续。", writeErr))
   }
   return parsedSource{Rules: rules}, nil
 }
 
-
-// ------ 独立原始数据输出模块 ------
-// 仅保存 GreatFire 原始分页和解析结果，不参与主规则处理。
 // 快照写入失败时记录错误，但不影响 JSON 解析。
 type greatFireCaptureWriter struct {
   file *os.File
@@ -428,72 +492,6 @@ func (w *greatFireCaptureWriter) Write(data []byte) (int, error) {
 func (w *greatFireCaptureWriter) Close() error {
   if err := w.file.Close(); err != nil {
     w.onError(err)
-  }
-  return nil
-}
-
-// 将临时快照目录和解析结果写入正式输出目录。
-func writeGreatFireData(root, sourceTempDir string, rules []string) error {
-  base := filepath.Join(root, "Rules", "data", "greatfire")
-  sourceDir := filepath.Join(base, "source")
-  parsedDir := filepath.Join(base, "parsed")
-  if err := os.MkdirAll(parsedDir, 0755); err != nil {
-    return err
-  }
-  for _, dir := range []string{sourceDir, parsedDir} {
-    info, err := os.Lstat(dir)
-    if err == nil && (!info.IsDir() || info.Mode()&os.ModeSymlink != 0) {
-      return fmt.Errorf("GreatFire output path is not a directory: %s", dir)
-    }
-    if err != nil && !os.IsNotExist(err) {
-      return err
-    }
-  }
-  parsedTemp, err := os.CreateTemp(parsedDir, ".greatfire-*.tmp")
-  if err != nil {
-    return err
-  }
-  parsedTempName := parsedTemp.Name()
-  defer os.Remove(parsedTempName)
-  if _, err := parsedTemp.WriteString(strings.Join(rules, "\n") + "\n"); err != nil {
-    parsedTemp.Close()
-    return err
-  }
-  if err := parsedTemp.Close(); err != nil {
-    return err
-  }
-  if err := os.Rename(parsedTempName, filepath.Join(parsedDir, "greatfire.txt")); err != nil {
-    return err
-  }
-
-  backupDir := filepath.Join(base, ".source-backup")
-  if info, err := os.Lstat(backupDir); err == nil {
-    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
-      return fmt.Errorf("GreatFire backup path is not a directory: %s", backupDir)
-    }
-    if err := os.RemoveAll(backupDir); err != nil {
-      return err
-    }
-  } else if !os.IsNotExist(err) {
-    return err
-  }
-  hadSource := false
-  if _, err := os.Lstat(sourceDir); err == nil {
-    if err := os.Rename(sourceDir, backupDir); err != nil {
-      return err
-    }
-    hadSource = true
-  } else if !os.IsNotExist(err) {
-    return err
-  }
-  if err := os.Rename(sourceTempDir, sourceDir); err != nil {
-    if hadSource {
-      _ = os.Rename(backupDir, sourceDir)
-    }
-    return err
-  }
-  if hadSource {
-    return os.RemoveAll(backupDir)
   }
   return nil
 }
