@@ -1,4 +1,4 @@
-// Built at: 2026/12/4 22:47:47
+// Built at: 2026/12/6 20:24:25
 var xe = Object.defineProperty;
 var S = (t, e, r) => () => {
   if (r) throw r[0];
@@ -166,17 +166,17 @@ function k(t) {
   return t instanceof Uint8Array
 }
 
-function q(t) {
+function z(t) {
   return typeof t != "object" || t === null ? String(t) : t instanceof Error ? `${t.toString()} ${JSON.stringify({stack:t.stack})}` : Array.isArray(t) ? JSON.stringify(t) : typeof t.toString == "function" && t.toString !== Object.prototype.toString ? t.toString() : JSON.stringify(t)
 }
-var z = (s => (s[s.DEBUG = 1] = "DEBUG", s[s.INFO = 2] = "INFO", s[s.WARN = 3] = "WARN", s[s.ERROR = 4] = "ERROR", s[s.OFF = 5] = "OFF", s))(z || {}),
+var j = (s => (s[s.DEBUG = 1] = "DEBUG", s[s.INFO = 2] = "INFO", s[s.WARN = 3] = "WARN", s[s.ERROR = 4] = "ERROR", s[s.OFF = 5] = "OFF", s))(j || {}),
   d = class {
     static level = 4;
     static setLevel(e) {
-      this.level = Number(e) || z[e.toUpperCase()] || 4
+      this.level = Number(e) || j[e.toUpperCase()] || 4
     }
     static log(...e) {
-      console.log(e.map(r => q(r)).join(" "))
+      console.log(e.map(r => z(r)).join(" "))
     }
     static debug(...e) {
       this.level > 1 || this.log("[DEBUG]", ...e)
@@ -206,7 +206,7 @@ var w = class extends Error {
     name = "Abort"
   };
 
-function j(t = 0) {
+function q(t = 0) {
   throw new w(t)
 }
 var A = class {
@@ -387,7 +387,7 @@ var A = class {
       super.setupArgument(e), typeof $argument == "object" && Object.assign(this.argument, $argument)
     }
     fetch(e) {
-      return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", super.fetch(e)
+      return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", e.policy && (e.node = e.policy), super.fetch(e)
     }
     notify(e = "", r = "", i = "", o = {}) {
       let {
@@ -445,7 +445,7 @@ var N = W({
   F = async (t, e) => {
     let r = t.url.searchParams.get("s_locale") || "";
     return t.state.i18n = await re(r), e()
-  }, ie = (t, e) => (t.response.headers["bili-status-code"] !== "0" && j(), e());
+  }, ie = (t, e) => (t.response.headers["bili-status-code"] !== "0" && q(), e());
 var M = class {
   path;
   methods;

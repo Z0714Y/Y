@@ -1,5 +1,5 @@
-// Built at: 2026/12/5 16:57:53
-var z = o => async (e, t) => {
+// Built at: 2026/12/6 20:31:46
+var J = o => async (e, t) => {
   let n = i => async () => {
     let r = i === o.length ? t : o[i];
     if (r) return await r(e, n(i + 1))
@@ -236,7 +236,7 @@ var K = class {
       super.setupArgument(e), typeof $argument == "object" && Object.assign(this.argument, $argument)
     }
     fetch(e) {
-      return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", super.fetch(e)
+      return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", e.policy && (e.node = e.policy), super.fetch(e)
     }
     notify(e = "", t = "", n = "", i = {}) {
       let {
@@ -262,7 +262,7 @@ var Q = class {
   }
   run() {
     let e = K.createInstance();
-    z(this.middleware)(e).catch(t => e.onerror(t)).finally(() => e.end())
+    J(this.middleware)(e).catch(t => e.onerror(t)).finally(() => e.end())
   }
 };
 var Ut = (o, e) => e().then(() => {
@@ -281,12 +281,13 @@ var Pt = (o, e) => (t, n) => (t.setupArgument(o), e?.switchKeys && e.switchKeys.
 var Vt = Pt({
     displayUpList: "show",
     purifyComment: !0,
-    sponsorBlock: !0,
-    sponsorBlockHost: "bsb.prts.cc",
+    bsb: !0,
+    bsbHost: "bsb.prts.cc",
+    bsbPolicy: "DIRECT",
     optimizeCdn: !1,
     cdnHost: ""
   }, {
-    switchKeys: ["sponsorBlock", "optimizeCdn"]
+    switchKeys: ["bsb", "optimizeCdn"]
   }),
   ee = (o, e) => {
     o.state.biliVariant = "universal", o.state.biliVersion = 0, o.state.isDanmakuAirborneEffective = !1;
@@ -332,7 +333,7 @@ var te = class {
       if (!n.route) return t();
       e.state.route = !0;
       let i = n.pathAndMethod.flatMap(r => r.stack);
-      return z(i)(e, t)
+      return J(i)(e, t)
     }
   }
   notFound() {
@@ -776,7 +777,7 @@ var Ie = class {
   }
 };
 
-function g(o, e) {
+function b(o, e) {
   if (!o) throw new Error(e)
 }
 var In = 34028234663852886e22,
@@ -946,12 +947,12 @@ var H;
   o[o.NO = 0] = "NO", o[o.PACKED = 1] = "PACKED", o[o.UNPACKED = 2] = "UNPACKED"
 })(H || (H = {}));
 
-function Jt(o) {
+function zt(o) {
   var e, t, n, i;
   return o.localName = (e = o.localName) !== null && e !== void 0 ? e : Te(o.name), o.jsonName = (t = o.jsonName) !== null && t !== void 0 ? t : Te(o.name), o.repeat = (n = o.repeat) !== null && n !== void 0 ? n : H.NO, o.opt = (i = o.opt) !== null && i !== void 0 ? i : o.repeat || o.oneof ? !1 : o.kind == "message", o
 }
 
-function zt(o) {
+function Jt(o) {
   if (typeof o != "object" || o === null || !o.hasOwnProperty("oneofKind")) return !1;
   switch (typeof o.oneofKind) {
     case "string":
@@ -1002,7 +1003,7 @@ var de = class {
     if (t < 1) return !0;
     for (let l of r.oneofs) {
       let s = e[l];
-      if (!zt(s)) return !1;
+      if (!Jt(s)) return !1;
       if (s.oneofKind === void 0) continue;
       let a = this.fields.find(u => u.localName === s.oneofKind);
       if (!a || !this.field(s[s.oneofKind], a, n, t)) return !1
@@ -1215,17 +1216,17 @@ var ce = class {
     }
   }
   enum(e, t, n, i) {
-    if (e[0] == "google.protobuf.NullValue" && g(t === null || t === "NULL_VALUE", `Unable to parse field ${this.info.typeName}#${n}, enum ${e[0]} only accepts null.`), t === null) return 0;
+    if (e[0] == "google.protobuf.NullValue" && b(t === null || t === "NULL_VALUE", `Unable to parse field ${this.info.typeName}#${n}, enum ${e[0]} only accepts null.`), t === null) return 0;
     switch (typeof t) {
       case "number":
-        return g(Number.isInteger(t), `Unable to parse field ${this.info.typeName}#${n}, enum can only be integral number, got ${t}.`), t;
+        return b(Number.isInteger(t), `Unable to parse field ${this.info.typeName}#${n}, enum can only be integral number, got ${t}.`), t;
       case "string":
         let r = t;
         e[2] && t.substring(0, e[2].length) === e[2] && (r = t.substring(e[2].length));
         let l = e[1][r];
-        return typeof l > "u" && i ? !1 : (g(typeof l == "number", `Unable to parse field ${this.info.typeName}#${n}, enum ${e[0]} has no value for "${t}".`), l)
+        return typeof l > "u" && i ? !1 : (b(typeof l == "number", `Unable to parse field ${this.info.typeName}#${n}, enum ${e[0]} has no value for "${t}".`), l)
     }
-    g(!1, `Unable to parse field ${this.info.typeName}#${n}, cannot parse enum value from ${typeof t}".`)
+    b(!1, `Unable to parse field ${this.info.typeName}#${n}, cannot parse enum value from ${typeof t}".`)
   }
   scalar(e, t, n, i) {
     let r;
@@ -1324,61 +1325,61 @@ var pe = class {
           emitDefaultValues: !0
         }) : t,
         a = this.field(r, l[r.localName], s);
-      g(a !== void 0), n[t.useProtoFieldName ? r.name : r.jsonName] = a
+      b(a !== void 0), n[t.useProtoFieldName ? r.name : r.jsonName] = a
     }
     return n
   }
   field(e, t, n) {
     let i;
     if (e.kind == "map") {
-      g(typeof t == "object" && t !== null);
+      b(typeof t == "object" && t !== null);
       let r = {};
       switch (e.V.kind) {
         case "scalar":
           for (let [a, u] of Object.entries(t)) {
             let c = this.scalar(e.V.T, u, e.name, !1, !0);
-            g(c !== void 0), r[a.toString()] = c
+            b(c !== void 0), r[a.toString()] = c
           }
           break;
         case "message":
           let l = e.V.T();
           for (let [a, u] of Object.entries(t)) {
             let c = this.message(l, u, e.name, n);
-            g(c !== void 0), r[a.toString()] = c
+            b(c !== void 0), r[a.toString()] = c
           }
           break;
         case "enum":
           let s = e.V.T();
           for (let [a, u] of Object.entries(t)) {
-            g(u === void 0 || typeof u == "number");
+            b(u === void 0 || typeof u == "number");
             let c = this.enum(s, u, e.name, !1, !0, n.enumAsInteger);
-            g(c !== void 0), r[a.toString()] = c
+            b(c !== void 0), r[a.toString()] = c
           }
           break
       }(n.emitDefaultValues || Object.keys(r).length > 0) && (i = r)
     } else if (e.repeat) {
-      g(Array.isArray(t));
+      b(Array.isArray(t));
       let r = [];
       switch (e.kind) {
         case "scalar":
           for (let a = 0; a < t.length; a++) {
             let u = this.scalar(e.T, t[a], e.name, e.opt, !0);
-            g(u !== void 0), r.push(u)
+            b(u !== void 0), r.push(u)
           }
           break;
         case "enum":
           let l = e.T();
           for (let a = 0; a < t.length; a++) {
-            g(t[a] === void 0 || typeof t[a] == "number");
+            b(t[a] === void 0 || typeof t[a] == "number");
             let u = this.enum(l, t[a], e.name, e.opt, !0, n.enumAsInteger);
-            g(u !== void 0), r.push(u)
+            b(u !== void 0), r.push(u)
           }
           break;
         case "message":
           let s = e.T();
           for (let a = 0; a < t.length; a++) {
             let u = this.message(s, t[a], e.name, n);
-            g(u !== void 0), r.push(u)
+            b(u !== void 0), r.push(u)
           }
           break
       }(n.emitDefaultValues || r.length > 0 || n.emitDefaultValues) && (i = r)
@@ -1398,17 +1399,17 @@ var pe = class {
   enum(e, t, n, i, r, l) {
     if (e[0] == "google.protobuf.NullValue") return !r && !i ? void 0 : null;
     if (t === void 0) {
-      g(i);
+      b(i);
       return
     }
-    if (!(t === 0 && !r && !i)) return g(typeof t == "number"), g(Number.isInteger(t)), l || !e[1].hasOwnProperty(t) ? t : e[2] ? e[2] + e[1][t] : e[1][t]
+    if (!(t === 0 && !r && !i)) return b(typeof t == "number"), b(Number.isInteger(t)), l || !e[1].hasOwnProperty(t) ? t : e[2] ? e[2] + e[1][t] : e[1][t]
   }
   message(e, t, n, i) {
     return t === void 0 ? i.emitDefaultValues ? null : void 0 : e.internalJsonWrite(t, i)
   }
   scalar(e, t, n, i, r) {
     if (t === void 0) {
-      g(i);
+      b(i);
       return
     }
     let l = r || i;
@@ -1423,29 +1424,29 @@ var pe = class {
       case f.FLOAT:
         $(t);
       case f.DOUBLE:
-        return t === 0 ? l ? 0 : void 0 : (g(typeof t == "number"), Number.isNaN(t) ? "NaN" : t === Number.POSITIVE_INFINITY ? "Infinity" : t === Number.NEGATIVE_INFINITY ? "-Infinity" : t);
+        return t === 0 ? l ? 0 : void 0 : (b(typeof t == "number"), Number.isNaN(t) ? "NaN" : t === Number.POSITIVE_INFINITY ? "Infinity" : t === Number.NEGATIVE_INFINITY ? "-Infinity" : t);
       case f.STRING:
-        return t === "" ? l ? "" : void 0 : (g(typeof t == "string"), t);
+        return t === "" ? l ? "" : void 0 : (b(typeof t == "string"), t);
       case f.BOOL:
-        return t === !1 ? l ? !1 : void 0 : (g(typeof t == "boolean"), t);
+        return t === !1 ? l ? !1 : void 0 : (b(typeof t == "boolean"), t);
       case f.UINT64:
       case f.FIXED64:
-        g(typeof t == "number" || typeof t == "string" || typeof t == "bigint");
+        b(typeof t == "number" || typeof t == "string" || typeof t == "bigint");
         let s = I.from(t);
         return s.isZero() && !l ? void 0 : s.toString();
       case f.INT64:
       case f.SFIXED64:
       case f.SINT64:
-        g(typeof t == "number" || typeof t == "string" || typeof t == "bigint");
+        b(typeof t == "number" || typeof t == "string" || typeof t == "bigint");
         let a = B.from(t);
         return a.isZero() && !l ? void 0 : a.toString();
       case f.BYTES:
-        return g(t instanceof Uint8Array), t.byteLength ? St(t) : l ? "" : void 0
+        return b(t instanceof Uint8Array), t.byteLength ? St(t) : l ? "" : void 0
     }
   }
 };
 
-function J(o, e = O.STRING) {
+function z(o, e = O.STRING) {
   switch (o) {
     case f.BOOL:
       return !1;
@@ -1550,12 +1551,12 @@ var me = class {
       }
     }
     if (l === void 0) {
-      let a = J(e.K);
+      let a = z(e.K);
       l = e.K == f.BOOL ? a.toString() : a
     }
     if (s === void 0) switch (e.V.kind) {
       case "scalar":
-        s = J(e.V.T, e.V.L);
+        s = z(e.V.T, e.V.L);
         break;
       case "enum":
         s = 0;
@@ -1626,19 +1627,19 @@ var he = class {
         case "enum":
           let c = r.kind == "enum" ? f.INT32 : r.T;
           if (a)
-            if (g(Array.isArray(l)), a == H.PACKED) this.packed(t, c, r.no, l);
+            if (b(Array.isArray(l)), a == H.PACKED) this.packed(t, c, r.no, l);
             else
               for (let y of l) this.scalar(t, c, r.no, y, !0);
-          else l === void 0 ? g(r.opt) : this.scalar(t, c, r.no, l, s || r.opt);
+          else l === void 0 ? b(r.opt) : this.scalar(t, c, r.no, l, s || r.opt);
           break;
         case "message":
           if (a) {
-            g(Array.isArray(l));
+            b(Array.isArray(l));
             for (let y of l) this.message(t, n, r.T(), r.no, y)
           } else this.message(t, n, r.T(), r.no, l);
           break;
         case "map":
-          g(typeof l == "object" && l !== null);
+          b(typeof l == "object" && l !== null);
           for (let [y, h] of Object.entries(l)) this.mapEntry(t, n, r, y, h);
           break
       }
@@ -1658,7 +1659,7 @@ var he = class {
         l = Number.parseInt(i);
         break;
       case f.BOOL:
-        g(i == "true" || i == "false"), l = i == "true";
+        b(i == "true" || i == "false"), l = i == "true";
         break
     }
     switch (this.scalar(e, n.K, 1, l, !0), n.V.kind) {
@@ -1683,7 +1684,7 @@ var he = class {
   }
   packed(e, t, n, i) {
     if (!i.length) return;
-    g(t !== f.BYTES && t !== f.STRING), e.tag(n, d.LengthDelimited), e.fork();
+    b(t !== f.BYTES && t !== f.STRING), e.tag(n, d.LengthDelimited), e.fork();
     let [, r] = this.scalarInfo(t);
     for (let l = 0; l < i.length; l++) e[r](i[l]);
     e.join()
@@ -1756,7 +1757,7 @@ function Xt(o) {
       else if (t.repeat) e[n] = [];
     else switch (t.kind) {
       case "scalar":
-        e[n] = J(t.T, t.L);
+        e[n] = z(t.T, t.L);
         break;
       case "enum":
         e[n] = 0;
@@ -1769,7 +1770,7 @@ function Xt(o) {
   return e
 }
 
-function b(o, e, t) {
+function g(o, e, t) {
   let n, i = t,
     r;
   for (let l of o.fields) {
@@ -1865,15 +1866,15 @@ var tn = Object.getOwnPropertyDescriptors(Object.getPrototypeOf({})),
   Un = tn[fe] = {},
   w = class {
     constructor(e, t, n) {
-      this.defaultCheckDepth = 16, this.typeName = e, this.fields = t.map(Jt), this.options = n ?? {}, Un.value = this, this.messagePrototype = Object.create(null, tn), this.refTypeCheck = new de(this), this.refJsonReader = new ce(this), this.refJsonWriter = new pe(this), this.refBinReader = new me(this), this.refBinWriter = new he(this)
+      this.defaultCheckDepth = 16, this.typeName = e, this.fields = t.map(zt), this.options = n ?? {}, Un.value = this, this.messagePrototype = Object.create(null, tn), this.refTypeCheck = new de(this), this.refJsonReader = new ce(this), this.refJsonWriter = new pe(this), this.refBinReader = new me(this), this.refBinWriter = new he(this)
     }
     create(e) {
       let t = Xt(this);
-      return e !== void 0 && b(this, t, e), t
+      return e !== void 0 && g(this, t, e), t
     }
     clone(e) {
       let t = this.create();
-      return b(this, t, e), t
+      return g(this, t, e), t
     }
     equals(e, t) {
       return Qt(this, e, t)
@@ -1885,7 +1886,7 @@ var tn = Object.getOwnPropertyDescriptors(Object.getPrototypeOf({})),
       return this.refTypeCheck.is(e, t, !0)
     }
     mergePartial(e, t) {
-      b(this, e, t)
+      g(this, e, t)
     }
     fromBinary(e, t) {
       let n = $t(t);
@@ -1953,7 +1954,7 @@ var nn = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return e !== void 0 && b(this, t, e), t
+      return e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -1998,7 +1999,7 @@ var nn = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return e !== void 0 && b(this, t, e), t
+      return e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2037,7 +2038,7 @@ var nn = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.tabModule = [], e !== void 0 && b(this, t, e), t
+      return t.tabModule = [], e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2083,7 +2084,7 @@ var nn = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB
       let t = globalThis.Object.create(this.messagePrototype);
       return t.tabType = 0, t.tab = {
         oneofKind: void 0
-      }, e !== void 0 && b(this, t, e), t
+      }, e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2128,7 +2129,7 @@ var nn = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.modules = [], e !== void 0 && b(this, t, e), t
+      return t.modules = [], e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2180,7 +2181,7 @@ var nn = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB
       let t = globalThis.Object.create(this.messagePrototype);
       return t.type = 0, t.data = {
         oneofKind: void 0
-      }, e !== void 0 && b(this, t, e), t
+      }, e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2231,7 +2232,7 @@ var nn = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return e !== void 0 && b(this, t, e), t
+      return e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2270,7 +2271,7 @@ var nn = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.cards = [], e !== void 0 && b(this, t, e), t
+      return t.cards = [], e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2318,7 +2319,7 @@ var nn = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.relateCardType = 0, t.cmStock = new Uint8Array(0), e !== void 0 && b(this, t, e), t
+      return t.relateCardType = 0, t.cmStock = new Uint8Array(0), e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2367,7 +2368,7 @@ var nn = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.uri = "", t.uniqueId = "", e !== void 0 && b(this, t, e), t
+      return t.uri = "", t.uniqueId = "", e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2413,7 +2414,7 @@ var He = class extends w {
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.aid = "0", t.cid = "0", e !== void 0 && b(this, t, e), t
+      return t.aid = "0", t.cid = "0", e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2443,7 +2444,7 @@ var He = class extends w {
     }
   },
   rn = new He,
-  Je = class extends w {
+  ze = class extends w {
     constructor() {
       super("bilibili.app.viewunite.v1.ViewProgressReply", [{
         no: 1,
@@ -2465,7 +2466,7 @@ var He = class extends w {
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return e !== void 0 && b(this, t, e), t
+      return e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2497,8 +2498,8 @@ var He = class extends w {
       return i !== !1 && (i == !0 ? p.onWrite : i)(this.typeName, e, t), t
     }
   },
-  nt = new Je,
-  ze = class extends w {
+  nt = new ze,
+  Je = class extends w {
     constructor() {
       super("bilibili.app.viewunite.v1.VideoGuide", [{
         no: 2,
@@ -2509,7 +2510,7 @@ var He = class extends w {
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return e !== void 0 && b(this, t, e), t
+      return e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2535,7 +2536,7 @@ var He = class extends w {
       return i !== !1 && (i == !0 ? p.onWrite : i)(this.typeName, e, t), t
     }
   },
-  Se = new ze,
+  Se = new Je,
   Xe = class extends w {
     constructor() {
       super("bilibili.app.viewunite.v1.VideoViewPoint", [{
@@ -2553,7 +2554,7 @@ var He = class extends w {
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.points = [], t.pointPermanent = !1, e !== void 0 && b(this, t, e), t
+      return t.points = [], t.pointPermanent = !1, e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2615,7 +2616,7 @@ var He = class extends w {
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.type = 0, t.from = "0", t.to = "0", t.content = "", t.cover = "", e !== void 0 && b(this, t, e), t
+      return t.type = 0, t.from = "0", t.to = "0", t.content = "", t.cover = "", e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2676,7 +2677,7 @@ var He = class extends w {
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.md5 = "", t.file = "", e !== void 0 && b(this, t, e), t
+      return t.md5 = "", t.file = "", e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2737,7 +2738,7 @@ var it = class extends w {
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.points = [], t.pointPermanent = !1, e !== void 0 && b(this, t, e), t
+      return t.points = [], t.pointPermanent = !1, e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2812,7 +2813,7 @@ var st = class extends w {
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.pid = "0", t.oid = "0", t.type = 0, t.segmentIndex = "0", t.ps = "0", t.pe = "0", e !== void 0 && b(this, t, e), t
+      return t.pid = "0", t.oid = "0", t.type = 0, t.segmentIndex = "0", t.ps = "0", t.pe = "0", e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2866,7 +2867,7 @@ var st = class extends w {
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.elems = [], e !== void 0 && b(this, t, e), t
+      return t.elems = [], e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -2994,7 +2995,7 @@ var st = class extends w {
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.id = "0", t.progress = 0, t.mode = 0, t.fontsize = 0, t.color = 0, t.midHash = "", t.content = "", t.ctime = "0", t.weight = 0, t.action = "", t.pool = 0, t.idStr = "", t.attr = 0, t.animation = "", t.extra = "", t.colorful = 0, t.type = 0, t.oid = "0", t.dmFrom = 0, e !== void 0 && b(this, t, e), t
+      return t.id = "0", t.progress = 0, t.mode = 0, t.fontsize = 0, t.color = 0, t.midHash = "", t.content = "", t.ctime = "0", t.weight = 0, t.action = "", t.pool = 0, t.idStr = "", t.attr = 0, t.animation = "", t.extra = "", t.colorful = 0, t.type = 0, t.oid = "0", t.dmFrom = 0, e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -3106,7 +3107,7 @@ var wt = (a => (a[a.UNKNOWN = 0] = "UNKNOWN", a[a.OGV_GRADE = 1] = "OGV_GRADE", 
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.topReplies = [], t.mixedCards = [], t.subjectTopCards = [], e !== void 0 && b(this, t, e), t
+      return t.topReplies = [], t.mixedCards = [], t.subjectTopCards = [], e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -3156,7 +3157,7 @@ var wt = (a => (a[a.UNKNOWN = 0] = "UNKNOWN", a[a.OGV_GRADE = 1] = "OGV_GRADE", 
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return e !== void 0 && b(this, t, e), t
+      return e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -3197,13 +3198,13 @@ var wt = (a => (a[a.UNKNOWN = 0] = "UNKNOWN", a[a.OGV_GRADE = 1] = "OGV_GRADE", 
         K: 9,
         V: {
           kind: "message",
-          T: () => ge
+          T: () => be
         }
       }])
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.message = "", t.urls = {}, e !== void 0 && b(this, t, e), t
+      return t.message = "", t.urls = {}, e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -3237,23 +3238,23 @@ var wt = (a => (a[a.UNKNOWN = 0] = "UNKNOWN", a[a.OGV_GRADE = 1] = "OGV_GRADE", 
             l = t.string();
             break;
           case 2:
-            s = ge.internalBinaryRead(t, t.uint32(), n);
+            s = be.internalBinaryRead(t, t.uint32(), n);
             break;
           default:
             throw new globalThis.Error("unknown map entry field for bilibili.main.community.reply.v1.Content.urls")
         }
       }
-      e[l ?? ""] = s ?? ge.create()
+      e[l ?? ""] = s ?? be.create()
     }
     internalBinaryWrite(e, t, n) {
       e.message !== "" && t.tag(1, d.LengthDelimited).string(e.message);
-      for (let r of globalThis.Object.keys(e.urls)) t.tag(5, d.LengthDelimited).fork().tag(1, d.LengthDelimited).string(r), t.tag(2, d.LengthDelimited).fork(), ge.internalBinaryWrite(e.urls[r], t, n), t.join().join();
+      for (let r of globalThis.Object.keys(e.urls)) t.tag(5, d.LengthDelimited).fork().tag(1, d.LengthDelimited).string(r), t.tag(2, d.LengthDelimited).fork(), be.internalBinaryWrite(e.urls[r], t, n), t.join().join();
       let i = n.writeUnknownFields;
       return i !== !1 && (i == !0 ? p.onWrite : i)(this.typeName, e, t), t
     }
   },
   ct = new yt,
-  gt = class extends w {
+  bt = class extends w {
     constructor() {
       super("bilibili.main.community.reply.v1.Url", [{
         no: 1,
@@ -3274,7 +3275,7 @@ var wt = (a => (a[a.UNKNOWN = 0] = "UNKNOWN", a[a.OGV_GRADE = 1] = "OGV_GRADE", 
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.title = "", t.appName = "", t.appPackageName = "", e !== void 0 && b(this, t, e), t
+      return t.title = "", t.appName = "", t.appPackageName = "", e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -3306,8 +3307,8 @@ var wt = (a => (a[a.UNKNOWN = 0] = "UNKNOWN", a[a.OGV_GRADE = 1] = "OGV_GRADE", 
       return i !== !1 && (i == !0 ? p.onWrite : i)(this.typeName, e, t), t
     }
   },
-  ge = new gt,
-  bt = class extends w {
+  be = new bt,
+  gt = class extends w {
     constructor() {
       super("bilibili.main.community.reply.v1.SubjectTopCard", [{
         no: 1,
@@ -3318,7 +3319,7 @@ var wt = (a => (a[a.UNKNOWN = 0] = "UNKNOWN", a[a.OGV_GRADE = 1] = "OGV_GRADE", 
     }
     create(e) {
       let t = globalThis.Object.create(this.messagePrototype);
-      return t.type = 0, e !== void 0 && b(this, t, e), t
+      return t.type = 0, e !== void 0 && g(this, t, e), t
     }
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
@@ -3344,17 +3345,19 @@ var wt = (a => (a[a.UNKNOWN = 0] = "UNKNOWN", a[a.OGV_GRADE = 1] = "OGV_GRADE", 
       return i !== !1 && (i == !0 ? p.onWrite : i)(this.typeName, e, t), t
     }
   },
-  pt = new bt;
+  pt = new gt;
 
 function sn(o, e, t = "") {
   return t = t !== "0" ? t : "", o.fetch({
     method: "get",
-    url: `https://${o.argument.sponsorBlockHost}/api/skipSegments?videoID=${e}&cid=${t}&category=sponsor`,
+    url: `https://${o.argument.bsbHost}/api/skipSegments?videoID=${e}&cid=${t}&category=sponsor`,
     headers: {
+      "accept-encoding": "gzip, deflate, br",
       origin: "https://github.com/kokoryh/Sparkle/blob/master/release/surge/module/bilibili.sgmodule",
       "x-ext-version": "1.0.0"
     },
-    timeout: 3
+    timeout: 3,
+    policy: o.argument.bsbPolicy
   })
 }
 
@@ -3546,7 +3549,7 @@ function Vn() {
       solution: A
     } = P.dash;
     return Array.isArray(D) && D.forEach(V => y(V, k)), Array.isArray(j) && j.forEach(V => y(V, k)), Array.isArray(M?.audio) && M.audio.forEach(V => y(V, k)), A && Object.values(A).forEach(V => {
-      Array.isArray(V?.video) && V.video.forEach(bn => y(bn, k))
+      Array.isArray(V?.video) && V.video.forEach(gn => y(gn, k))
     }), T.searchParams.set("player_preload", JSON.stringify(P)), T.href
   }
   return {
@@ -3571,7 +3574,7 @@ function En(o, e, t) {
   return o.filter(i => n.includes(i.relateCardType) || i.cmStock.length || i.basicInfo?.uniqueId ? !1 : (e && i.basicInfo && (i.basicInfo.uri = un(i.basicInfo.uri, t)), !0))
 }
 var It = async (o, e) => {
-  if (o.state.isDanmakuAirborneEffective) return await be(o, 1), e();
+  if (o.state.isDanmakuAirborneEffective) return await ge(o, 1), e();
   let t = o.request.bodyBytes,
     n = t[0] ? q(t.subarray(5)) : t.subarray(5),
     i = rn.fromBinary(n),
@@ -3580,17 +3583,17 @@ var It = async (o, e) => {
       cid: l
     } = i,
     s = kt(r);
-  return await Promise.all([be(o, 1), yn(o, s, l)]), e()
+  return await Promise.all([ge(o, 1), yn(o, s, l)]), e()
 }, dn = (o, e) => {
   let t = nt.fromBinary(o.response.bodyBytes);
-  return t.dm = void 0, o.argument.sponsorBlock && (o.state.isDanmakuAirborneEffective && t.chronos && gn(t.chronos, o.state.biliVariant), o.state.segments && o.state.videoDuration && (t.videoGuide || (t.videoGuide = {}), t.videoGuide.videoPoint || (t.videoGuide.videoPoint = {
+  return t.dm = void 0, o.argument.bsb && (o.state.isDanmakuAirborneEffective && t.chronos && bn(t.chronos, o.state.biliVariant), o.state.segments && o.state.videoDuration && (t.videoGuide || (t.videoGuide = {}), t.videoGuide.videoPoint || (t.videoGuide.videoPoint = {
     points: [],
     pointPermanent: !0
   }), t.videoGuide.videoPoint.points = Bt(t.videoGuide.videoPoint.points, o.state.segments, o.state.videoDuration), t.videoGuide.videoPoint.pointPermanent = !0)), o.response.bodyBytes = nt.toBinary(t), e()
 };
 var cn = (o, e) => {
   let t = rt.fromBinary(o.response.bodyBytes);
-  return t.videoGuide = void 0, o.argument.sponsorBlock && (o.state.isDanmakuAirborneEffective && t.chronos && gn(t.chronos, o.state.biliVariant), o.state.segments && o.state.videoDuration && (t.points = Bt(t.points, o.state.segments, o.state.videoDuration), t.pointPermanent = !0)), o.response.bodyBytes = rt.toBinary(t), e()
+  return t.videoGuide = void 0, o.argument.bsb && (o.state.isDanmakuAirborneEffective && t.chronos && bn(t.chronos, o.state.biliVariant), o.state.segments && o.state.videoDuration && (t.points = Bt(t.points, o.state.segments, o.state.videoDuration), t.pointPermanent = !0)), o.response.bodyBytes = rt.toBinary(t), e()
 };
 var pn = async (o, e) => {
   o.state.isDanmakuAirborneEffective || Y();
@@ -3602,7 +3605,7 @@ var pn = async (o, e) => {
     pid: r,
     oid: l
   } = i, s = kt(r);
-  if (await Promise.all([be(o, 1), yn(o, s, l)]), o.state.segments) return e()
+  if (await Promise.all([ge(o, 1), yn(o, s, l)]), o.state.segments) return e()
 }, mn = (o, e) => {
   let t = ft.fromBinary(o.response.bodyBytes);
   return o.state.segments && t.elems.push(...Mn(o.state.segments)), o.response.bodyBytes = ft.toBinary(t), e()
@@ -3651,8 +3654,8 @@ var hn = (o, e) => {
   }
   return o.response.bodyBytes = Rt.toBinary(t), e()
 };
-var Nt = async (o, e) => (await be(o), e());
-async function be(o, e = 2) {
+var Nt = async (o, e) => (await ge(o), e());
+async function ge(o, e = 2) {
   let {
     method: t,
     url: n,
@@ -3714,7 +3717,7 @@ async function yn(o, e, t) {
   }
 }
 
-function gn(o, e) {
+function bn(o, e) {
   let t = {
       universal: "d13207cab74487d06c6383c92f80f355",
       hd2: "e5a968f1a5055bbe5c12e67b100a6dcb",

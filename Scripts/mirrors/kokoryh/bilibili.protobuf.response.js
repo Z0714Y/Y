@@ -1,4 +1,4 @@
-// Built at: 2026/12/5 16:57:53
+// Built at: 2026/12/6 20:31:46
 var ae = a => async (e, t) => {
   let i = r => async () => {
     let n = r === a.length ? t : a[r];
@@ -237,7 +237,7 @@ var te = class {
       super.setupArgument(e), typeof $argument == "object" && Object.assign(this.argument, $argument)
     }
     fetch(e) {
-      return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", super.fetch(e)
+      return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", e.policy && (e.node = e.policy), super.fetch(e)
     }
     notify(e = "", t = "", i = "", r = {}) {
       let {
@@ -269,25 +269,26 @@ var de = class {
 var ki = (a, e) => e().then(() => {
   a.state.type = "response"
 });
-var Bi = async (a, e) => {
+var Ri = async (a, e) => {
   let t = a.response.bodyBytes;
   a.response.bodyBytes = t[0] ? Le(t.subarray(5)) : t.subarray(5), await e(), t = a.response.bodyBytes;
   let i = t.length,
     r = new Uint8Array(5 + i);
   r[0] = 0, r[1] = i >>> 24, r[2] = i >>> 16 & 255, r[3] = i >>> 8 & 255, r[4] = i & 255, r.set(t, 5), a.response.bodyBytes = r
 };
-var Ri = (a, e) => (t, i) => (t.setupArgument(a), e?.switchKeys && e.switchKeys.forEach(r => {
+var Bi = (a, e) => (t, i) => (t.setupArgument(a), e?.switchKeys && e.switchKeys.forEach(r => {
   t.argument[r] = !!(t.argument[r] && t.argument[r] !== "#")
 }), V.setLevel(String(t.argument.logLevel)), V.debug("[Argument]", t.argument), i());
-var Ii = Ri({
+var Ii = Bi({
     displayUpList: "show",
     purifyComment: !0,
-    sponsorBlock: !0,
-    sponsorBlockHost: "bsb.prts.cc",
+    bsb: !0,
+    bsbHost: "bsb.prts.cc",
+    bsbPolicy: "DIRECT",
     optimizeCdn: !1,
     cdnHost: ""
   }, {
-    switchKeys: ["sponsorBlock", "optimizeCdn"]
+    switchKeys: ["bsb", "optimizeCdn"]
   }),
   Se = (a, e) => {
     a.state.biliVariant = "universal", a.state.biliVersion = 0, a.state.isDanmakuAirborneEffective = !1;
@@ -625,7 +626,7 @@ var Di = /^-?[0-9]+$/,
     }
   };
 N.ZERO = new N(0, 0);
-var R = class a extends ge {
+var B = class a extends ge {
   static from(e) {
     if (k) switch (typeof e) {
       case "string":
@@ -677,7 +678,7 @@ var R = class a extends ge {
     return xi(k), k.V.setInt32(0, this.lo, !0), k.V.setInt32(4, this.hi, !0), k.V.getBigInt64(0, !0)
   }
 };
-R.ZERO = new R(0, 0);
+B.ZERO = new B(0, 0);
 var Ci = {
   readUnknownField: !0,
   readerFactory: a => new ve(a)
@@ -736,14 +737,14 @@ var ve = class {
     return e >>> 1 ^ -(e & 1)
   }
   int64() {
-    return new R(...this.varint64())
+    return new B(...this.varint64())
   }
   uint64() {
     return new N(...this.varint64())
   }
   sint64() {
     let [e, t] = this.varint64(), i = -(e & 1);
-    return e = (e >>> 1 | (t & 1) << 31) ^ i, t = t >>> 1 ^ i, new R(e, t)
+    return e = (e >>> 1 | (t & 1) << 31) ^ i, t = t >>> 1 ^ i, new B(e, t)
   }
   bool() {
     let [e, t] = this.varint64();
@@ -759,7 +760,7 @@ var ve = class {
     return new N(this.sfixed32(), this.sfixed32())
   }
   sfixed64() {
-    return new R(this.sfixed32(), this.sfixed32())
+    return new B(this.sfixed32(), this.sfixed32())
   }
   float() {
     return this.view.getFloat32((this.pos += 4) - 4, !0)
@@ -881,7 +882,7 @@ var $e = class {
   sfixed64(e) {
     let t = new Uint8Array(8),
       i = new DataView(t.buffer),
-      r = R.from(e);
+      r = B.from(e);
     return i.setInt32(0, r.lo, !0), i.setInt32(4, r.hi, !0), this.raw(t)
   }
   fixed64(e) {
@@ -891,11 +892,11 @@ var $e = class {
     return i.setInt32(0, r.lo, !0), i.setInt32(4, r.hi, !0), this.raw(t)
   }
   int64(e) {
-    let t = R.from(e);
+    let t = B.from(e);
     return ye(t.lo, t.hi, this.buf), this
   }
   sint64(e) {
-    let t = R.from(e),
+    let t = B.from(e),
       i = t.hi >> 31,
       r = t.lo << 1 ^ i,
       n = (t.hi << 1 | t.lo >>> 31) ^ i;
@@ -1116,7 +1117,7 @@ function W(a, e) {
       return a.toString()
   }
 }
-var Be = class {
+var Re = class {
   constructor(e) {
     this.info = e
   }
@@ -1269,9 +1270,9 @@ var Be = class {
         case c.INT64:
         case c.SFIXED64:
         case c.SINT64:
-          if (e === null) return W(R.ZERO, i);
+          if (e === null) return W(B.ZERO, i);
           if (typeof e != "number" && typeof e != "string") break;
-          return W(R.from(e), i);
+          return W(B.from(e), i);
         case c.FIXED64:
         case c.UINT64:
           if (e === null) return W(N.ZERO, i);
@@ -1305,7 +1306,7 @@ var Be = class {
     this.assert(!1, r + (n ? " - " + n : ""), e)
   }
 };
-var Re = class {
+var Be = class {
   constructor(e) {
     var t;
     this.fields = (t = e.fields) !== null && t !== void 0 ? t : []
@@ -1438,7 +1439,7 @@ var Re = class {
       case c.SFIXED64:
       case c.SINT64:
         b(typeof t == "number" || typeof t == "string" || typeof t == "bigint");
-        let l = R.from(t);
+        let l = B.from(t);
         return l.isZero() && !d ? void 0 : l.toString();
       case c.BYTES:
         return b(t instanceof Uint8Array), t.byteLength ? Vi(t) : d ? "" : void 0
@@ -1456,7 +1457,7 @@ function re(a, e = U.STRING) {
     case c.INT64:
     case c.SFIXED64:
     case c.SINT64:
-      return W(R.ZERO, e);
+      return W(B.ZERO, e);
     case c.DOUBLE:
     case c.FLOAT:
       return 0;
@@ -1517,8 +1518,8 @@ var Ie = class {
           } else s[w] = l.T().internalBinaryRead(e, e.uint32(), i, s[w]);
           break;
         case "map":
-          let [h, B] = this.mapEntry(l, e, i);
-          s[w][h] = B;
+          let [h, R] = this.mapEntry(l, e, i);
+          s[w][h] = R;
           break
       }
     }
@@ -1713,7 +1714,7 @@ var Ne = class {
         i = f.Bit32, r = "float";
         break;
       case c.INT64:
-        d = n || R.from(t).isZero(), r = "int64";
+        d = n || B.from(t).isZero(), r = "int64";
         break;
       case c.UINT64:
         d = n || N.from(t).isZero(), r = "uint64";
@@ -1731,13 +1732,13 @@ var Ne = class {
         i = f.Bit32, r = "sfixed32";
         break;
       case c.SFIXED64:
-        d = n || R.from(t).isZero(), i = f.Bit64, r = "sfixed64";
+        d = n || B.from(t).isZero(), i = f.Bit64, r = "sfixed64";
         break;
       case c.SINT32:
         r = "sint32";
         break;
       case c.SINT64:
-        d = n || R.from(t).isZero(), r = "sint64";
+        d = n || B.from(t).isZero(), r = "sint64";
         break
     }
     return [i, r, n || d]
@@ -1866,7 +1867,7 @@ var Ji = Object.getOwnPropertyDescriptors(Object.getPrototypeOf({})),
   Er = Ji[we] = {},
   m = class {
     constructor(e, t, i) {
-      this.defaultCheckDepth = 16, this.typeName = e, this.fields = t.map($i), this.options = i ?? {}, Er.value = this, this.messagePrototype = Object.create(null, Ji), this.refTypeCheck = new ke(this), this.refJsonReader = new Be(this), this.refJsonWriter = new Re(this), this.refBinReader = new Ie(this), this.refBinWriter = new Ne(this)
+      this.defaultCheckDepth = 16, this.typeName = e, this.fields = t.map($i), this.options = i ?? {}, Er.value = this, this.messagePrototype = Object.create(null, Ji), this.refTypeCheck = new ke(this), this.refJsonReader = new Re(this), this.refJsonWriter = new Be(this), this.refBinReader = new Ie(this), this.refBinWriter = new Ne(this)
     }
     create(e) {
       let t = _i(this);
@@ -2916,7 +2917,7 @@ var gt = class extends m {
       return r !== !1 && (r == !0 ? p.onWrite : r)(this.typeName, e, t), t
     }
   },
-  Rt = new gt,
+  Bt = new gt,
   wt = class extends m {
     constructor() {
       super("bilibili.pgc.gateway.player.v2.ViewInfo", [{
@@ -3002,7 +3003,7 @@ var gt = class extends m {
     }
   },
   ht = new kt,
-  Bt = class extends m {
+  Rt = class extends m {
     constructor() {
       super("bilibili.pgc.gateway.player.v2.CastTips", [{
         no: 1,
@@ -3047,7 +3048,7 @@ var gt = class extends m {
       return r !== !1 && (r == !0 ? p.onWrite : r)(this.typeName, e, t), t
     }
   },
-  bt = new Bt;
+  bt = new Rt;
 var Xi = (t => (t[t.TAB_NONE = 0] = "TAB_NONE", t[t.TAB_INTRODUCTION = 1] = "TAB_INTRODUCTION", t))(Xi || {}),
   Yt = (l => (l[l.UNKNOWN = 0] = "UNKNOWN", l[l.UGC_HEADLINE = 3] = "UGC_HEADLINE", l[l.ACTIVITY = 18] = "ACTIVITY", l[l.RELATED_RECOMMEND = 28] = "RELATED_RECOMMEND", l[l.PAY_BAR = 29] = "PAY_BAR", l[l.SPECIALTAG = 37] = "SPECIALTAG", l[l.MERCHANDISE = 55] = "MERCHANDISE", l[l.VIDEO_MENTIONS = 63] = "VIDEO_MENTIONS", l))(Yt || {}),
   Zt = (o => (o[o.CARD_TYPE_UNKNOWN = 0] = "CARD_TYPE_UNKNOWN", o[o.AV = 1] = "AV", o[o.GAME = 4] = "GAME", o[o.CM_TYPE = 5] = "CM_TYPE", o[o.LIVE = 6] = "LIVE", o[o.AI_RECOMMEND = 7] = "AI_RECOMMEND", o[o.COURSE = 11] = "COURSE", o))(Zt || {}),
@@ -4198,7 +4199,7 @@ var dn = class extends m {
 var Ln = (n => (n[n.DYN_NONE = 0] = "DYN_NONE", n[n.AV = 2] = "AV", n[n.AD = 15] = "AD", n[n.LIVE_RCMD = 18] = "LIVE_RCMD", n[n.UGC_SEASON = 20] = "UGC_SEASON", n))(Ln || {}),
   zi = (t => (t[t.MODULE_NONE = 0] = "MODULE_NONE", t[t.MODULE_DYNAMIC = 4] = "MODULE_DYNAMIC", t))(zi || {}),
   Yi = (t => (t[t.MDL_DYN_ARCHIVE = 0] = "MDL_DYN_ARCHIVE", t[t.MDL_DYN_UGC_SEASON = 14] = "MDL_DYN_UGC_SEASON", t))(Yi || {}),
-  Bn = class extends m {
+  Rn = class extends m {
     constructor() {
       super("bilibili.app.dynamic.v2.DynAllReply", [{
         no: 1,
@@ -4252,8 +4253,8 @@ var Ln = (n => (n[n.DYN_NONE = 0] = "DYN_NONE", n[n.AV = 2] = "AV", n[n.AD = 15]
       return r !== !1 && (r == !0 ? p.onWrite : r)(this.typeName, e, t), t
     }
   },
-  An = new Bn,
-  Rn = class extends m {
+  An = new Rn,
+  Bn = class extends m {
     constructor() {
       super("bilibili.app.dynamic.v2.DynamicList", [{
         no: 1,
@@ -4291,7 +4292,7 @@ var Ln = (n => (n[n.DYN_NONE = 0] = "DYN_NONE", n[n.AV = 2] = "AV", n[n.AD = 15]
       return r !== !1 && (r == !0 ? p.onWrite : r)(this.typeName, e, t), t
     }
   },
-  cn = new Rn,
+  cn = new Bn,
   In = class extends m {
     constructor() {
       super("bilibili.app.dynamic.v2.DynamicItem", [{
@@ -5664,37 +5665,37 @@ function Zi() {
     };
 
   function o(h) {
-    let B = h.hostname,
+    let R = h.hostname,
       T = h.pathname,
       x = h.href;
     if (T.startsWith("/upgcxcode/")) {
       let A = h.searchParams.get("os") || "";
-      return a.includes(B) || t.includes(A) ? "PCDN" : i.test(x) ? B.includes("mirror") ? "MIRROR" : "OS" : "PCDN"
+      return a.includes(R) || t.includes(A) ? "PCDN" : i.test(x) ? R.includes("mirror") ? "MIRROR" : "OS" : "PCDN"
     }
-    return r.test(x) ? "MCDN" : e.some(A => B.endsWith(A)) && T.startsWith("/v1/resource/") ? (V.info(`[Bilibili] Forcing proxy for CDN url: ${h}`), "MCDN") : (V.info(`[Bilibili] Unknown CDN type, url: ${h}`), "UNKNOWN")
+    return r.test(x) ? "MCDN" : e.some(A => R.endsWith(A)) && T.startsWith("/v1/resource/") ? (V.info(`[Bilibili] Forcing proxy for CDN url: ${h}`), "MCDN") : (V.info(`[Bilibili] Unknown CDN type, url: ${h}`), "UNKNOWN")
   }
 
-  function l(h, B) {
-    return h.protocol = "http:", h.port = "", h.host = B, h.href
+  function l(h, R) {
+    return h.protocol = "http:", h.port = "", h.host = R, h.href
   }
 
   function s(h) {
-    let B = new URL("http://proxy-tf-all-ws.bilivideo.com/");
-    return B.searchParams.set("url", h.href), B.href
+    let R = new URL("http://proxy-tf-all-ws.bilivideo.com/");
+    return R.searchParams.set("url", h.href), R.href
   }
 
-  function u(h, B, T) {
-    return B === "PCDN" || B === "MIRROR" && n.test(h.hostname) ? l(h, T) : B === "MCDN" ? s(h) : h.href
+  function u(h, R, T) {
+    return R === "PCDN" || R === "MIRROR" && n.test(h.hostname) ? l(h, T) : R === "MCDN" ? s(h) : h.href
   }
 
-  function w(h, B) {
+  function w(h, R) {
     let T = "base_url" in h,
       x = T ? [h.base_url, ...h.backup_url] : [h.baseUrl, ...h.backupUrl],
       [A, ...ee] = x.map(F => {
         let $ = new URL(F),
           C = o($);
         return {
-          url: u($, C, B),
+          url: u($, C, R),
           priority: d[C]
         }
       }).sort((F, $) => F.priority - $.priority).map(({
@@ -5704,16 +5705,16 @@ function Zi() {
   }
 
   function g(h) {
-    let B = h.searchParams.get("player_preload");
-    if (!B) return null;
+    let R = h.searchParams.get("player_preload");
+    if (!R) return null;
     try {
-      return JSON.parse(B)
+      return JSON.parse(R)
     } catch {
       return null
     }
   }
 
-  function P(h, B) {
+  function P(h, R) {
     if (!h?.startsWith("bilibili:")) return h;
     let T = new URL(h),
       x = g(T);
@@ -5724,8 +5725,8 @@ function Zi() {
       dolby: F,
       solution: $
     } = x.dash;
-    return Array.isArray(A) && A.forEach(C => w(C, B)), Array.isArray(ee) && ee.forEach(C => w(C, B)), Array.isArray(F?.audio) && F.audio.forEach(C => w(C, B)), $ && Object.values($).forEach(C => {
-      Array.isArray(C?.video) && C.video.forEach(Nr => w(Nr, B))
+    return Array.isArray(A) && A.forEach(C => w(C, R)), Array.isArray(ee) && ee.forEach(C => w(C, R)), Array.isArray(F?.audio) && F.audio.forEach(C => w(C, R)), $ && Object.values($).forEach(C => {
+      Array.isArray(C?.video) && C.video.forEach(Nr => w(Nr, R))
     }), T.searchParams.set("player_preload", JSON.stringify(x)), T.href
   }
   return {
@@ -5762,11 +5763,11 @@ function Qi(a, e) {
   })
 }
 var ir = (a, e) => {
-    let t = Rt.fromBinary(a.response.bodyBytes);
+    let t = Bt.fromBinary(a.response.bodyBytes);
     return t.viewInfo && (t.viewInfo.tryWatchPromptBar = void 0), t.playExtConf?.castTips && (t.playExtConf.castTips = {
       code: 0,
       message: ""
-    }), a.response.bodyBytes = Rt.toBinary(t), e()
+    }), a.response.bodyBytes = Bt.toBinary(t), e()
   },
   rr = (a, e) => {
     let t = Qt.fromBinary(a.response.bodyBytes);
@@ -5794,7 +5795,7 @@ function lr(a, e, t) {
 }
 var dr = (a, e) => {
     let t = nn.fromBinary(a.response.bodyBytes);
-    return t.dm = void 0, a.argument.sponsorBlock && (a.state.isDanmakuAirborneEffective && t.chronos && Ir(t.chronos, a.state.biliVariant), a.state.segments && a.state.videoDuration && (t.videoGuide || (t.videoGuide = {}), t.videoGuide.videoPoint || (t.videoGuide.videoPoint = {
+    return t.dm = void 0, a.argument.bsb && (a.state.isDanmakuAirborneEffective && t.chronos && Ir(t.chronos, a.state.biliVariant), a.state.segments && a.state.videoDuration && (t.videoGuide || (t.videoGuide = {}), t.videoGuide.videoPoint || (t.videoGuide.videoPoint = {
       points: [],
       pointPermanent: !0
     }), t.videoGuide.videoPoint.points = mi(t.videoGuide.videoPoint.points, a.state.segments, a.state.videoDuration), t.videoGuide.videoPoint.pointPermanent = !0)), a.response.bodyBytes = nn.toBinary(t), e()
@@ -5813,7 +5814,7 @@ function pr(a, e, t) {
 }
 var cr = (a, e) => {
     let t = pn.fromBinary(a.response.bodyBytes);
-    return t.videoGuide = void 0, a.argument.sponsorBlock && (a.state.isDanmakuAirborneEffective && t.chronos && Ir(t.chronos, a.state.biliVariant), a.state.segments && a.state.videoDuration && (t.points = mi(t.points, a.state.segments, a.state.videoDuration), t.pointPermanent = !0)), a.response.bodyBytes = pn.toBinary(t), e()
+    return t.videoGuide = void 0, a.argument.bsb && (a.state.isDanmakuAirborneEffective && t.chronos && Ir(t.chronos, a.state.biliVariant), a.state.segments && a.state.videoDuration && (t.points = mi(t.points, a.state.segments, a.state.videoDuration), t.pointPermanent = !0)), a.response.bodyBytes = pn.toBinary(t), e()
   },
   yr = (a, e) => {
     let t = zn.fromBinary(a.response.bodyBytes);
@@ -5896,14 +5897,14 @@ var kr = (a, e) => {
       return !0
     }), a.response.bodyBytes = Gn.toBinary(r), e()
   },
-  Br = (a, e) => {
+  Rr = (a, e) => {
     let {
       optimizeCdn: t,
       cdnHost: i
     } = a.argument, r = fi.fromBinary(a.response.bodyBytes), n = /_ad_?/;
     return r.item = r.item.filter(d => n.test(d.linktype) ? !1 : (t && (d.uri = M(d.uri, i)), !0)), a.response.bodyBytes = fi.toBinary(r), e()
   },
-  Rr = (a, e) => {
+  Br = (a, e) => {
     let {
       cdnHost: t
     } = a.argument, i = yi.fromBinary(a.response.bodyBytes);
@@ -5945,8 +5946,8 @@ I.post("v2.Dynamic/DynAllPersonal", br);
 I.post("v2.Dynamic/DynVideo", gr);
 I.post("v2.Dynamic/DynVideoPersonal", wr);
 I.post("v1.Popular/Index", kr);
-I.post("v1.Search/SearchAll", Br);
-I.post("v1.History/CursorV2", Rr);
+I.post("v1.Search/SearchAll", Rr);
+I.post("v1.History/CursorV2", Br);
 var hi = new de;
-hi.use(ki).use(Ni).use(Ii).use(Bi).use(I.routes()).use(I.notFound());
+hi.use(ki).use(Ni).use(Ii).use(Ri).use(I.routes()).use(I.notFound());
 hi.run();
