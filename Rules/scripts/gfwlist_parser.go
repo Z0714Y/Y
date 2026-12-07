@@ -17,7 +17,6 @@ import (
   "encoding/base64"
   "fmt"
   "net/url"
-  "os"
   "path/filepath"
   "sort"
   "strings"
@@ -240,16 +239,8 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
 // 仅保存 GFWList 原始响应和解析结果，不参与主规则处理。
 func writeGFWListData(root string, raw []byte, rules []string) error {
   base := filepath.Join(root, "Rules", "data", "gfwlist")
-  sourceDir := filepath.Join(base, "source")
-  parsedDir := filepath.Join(base, "parsed")
-  if err := os.MkdirAll(sourceDir, 0755); err != nil {
+  if err := writeAtomicFile(filepath.Join(base, "source", "gfwlist.txt"), raw); err != nil {
     return err
   }
-  if err := os.WriteFile(filepath.Join(sourceDir, "gfwlist.txt"), raw, 0644); err != nil {
-    return err
-  }
-  if err := os.MkdirAll(parsedDir, 0755); err != nil {
-    return err
-  }
-  return os.WriteFile(filepath.Join(parsedDir, "gfwlist.txt"), []byte(strings.Join(rules, "\n")+"\n"), 0644)
+  return writeAtomicFile(filepath.Join(base, "parsed", "gfwlist.txt"), []byte(strings.Join(rules, "\n")+"\n"))
 }
