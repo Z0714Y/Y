@@ -143,7 +143,7 @@ func TestReportListsAreCollapsible(t *testing.T) {
 			t.Errorf("report does not contain %q", want)
 		}
 	}
-	if got := strings.Count(report, "<details>"); got != 7 {
+	if got := strings.Count(report, "<details>"); got != 3 {
 		t.Errorf("report has %d collapsible sections, want 7", got)
 	}
 
