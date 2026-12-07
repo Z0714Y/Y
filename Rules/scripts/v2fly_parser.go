@@ -17,6 +17,7 @@ package main
 
 import (
   "bufio"
+  "bytes"
   "context"
   "crypto/sha256"
   "encoding/hex"
@@ -207,10 +208,6 @@ func parseV2FlyList(path string) (*v2flyList, error) {
 // ------ V2Fly 规则展开模块 ------
 // 递归展开 include，按属性筛选并检测循环引用。
 func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[string]uint8) ([]v2flyRule, error) {
-  // 生成包含归属信息的解析条目键，避免重复规则覆盖不同分类归属。
-  v2flyEntryKey := func(rule v2flyRule) string {
-    return v2flyRuleKey(rule) + "\x00" + strings.Join(rule.affiliations, "\x00")
-  }
   // 判断字符串切片中是否包含指定值。
   containsString := func(values []string, wanted string) bool {
     for _, value := range values {
@@ -253,7 +250,7 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
   }()
   entries := make(map[string]v2flyRule, len(list.entries))
   for _, entry := range list.entries {
-    entries[v2flyEntryKey(entry)] = entry
+    entries[v2flyRuleKey(entry)] = entry
   }
   for _, include := range list.includes {
     childEntries, err := resolveV2FlyList(include.name, lists, states)
@@ -630,7 +627,7 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
 // 原子写入分类结果，避免中断时留下不完整文件。
 func writeV2FlyFile(path string, content []byte) error {
   old, err := os.ReadFile(path)
-  if err == nil && string(old) == string(content) {
+  if err == nil && bytes.Equal(old, content) {
     return nil
   }
   if err != nil && !os.IsNotExist(err) {
@@ -815,18 +812,21 @@ func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
 func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, error) {
   categorySummary := ""
   categoryWarnings := []string{}
-  // 读取上一次成功写入的 manifest；无效或不存在时返回空记录。
-  readV2FlyManifest := func(path string) v2flyManifest {
+  // 读取上一次成功写入的 manifest；不存在时使用空记录，其他错误直接返回。
+  readV2FlyManifest := func(path string) (v2flyManifest, error) {
     manifest := v2flyManifest{
       SourceFiles: map[string]string{},
       ParsedFiles: map[string]string{},
     }
     content, err := os.ReadFile(path)
+    if os.IsNotExist(err) {
+      return manifest, nil
+    }
     if err != nil {
-      return manifest
+      return manifest, err
     }
     if err := json.Unmarshal(content, &manifest); err != nil {
-      return v2flyManifest{SourceFiles: map[string]string{}, ParsedFiles: map[string]string{}}
+      return manifest, fmt.Errorf("decode V2Fly manifest: %w", err)
     }
     if manifest.SourceFiles == nil {
       manifest.SourceFiles = map[string]string{}
@@ -834,7 +834,7 @@ func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, 
     if manifest.ParsedFiles == nil {
       manifest.ParsedFiles = map[string]string{}
     }
-    return manifest
+    return manifest, nil
   }
   // 复制官方目录中的普通文件，拒绝符号链接和其他特殊文件。
   copyV2FlyDirectory := func(source, target string) error {
@@ -861,7 +861,7 @@ func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, 
   }
   // 原子替换程序管理的目录；替换失败时恢复旧目录。
   replaceV2FlyDirectory := func(next, target string) error {
-    backup := target + ".backup-" + strings.TrimPrefix(filepath.Base(filepath.Dir(next)), ".v2fly-sync-")
+    backup := target + ".backup-" + filepath.Base(filepath.Dir(next))
     if _, err := os.Lstat(backup); err == nil {
       return fmt.Errorf("V2Fly backup path already exists: %s", backup)
     } else if !os.IsNotExist(err) {
@@ -913,7 +913,10 @@ func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, 
     return categorySummary, categoryWarnings, fmt.Errorf("update V2Fly source directory: %w", err)
   }
   manifestPath := filepath.Join(baseDir, "manifest.json")
-  previous := readV2FlyManifest(manifestPath)
+  previous, err := readV2FlyManifest(manifestPath)
+  if err != nil {
+    return categorySummary, categoryWarnings, err
+  }
   parsedDir := filepath.Join(baseDir, "parsed")
   manifest, report := parseV2FlyCategories(targetSource, parsedDir, previous)
   categorySummary = formatV2FlyCategorySummary(report)
