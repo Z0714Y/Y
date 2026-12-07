@@ -57,6 +57,28 @@ func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 }
 
 
+func TestAppendReportList(t *testing.T) {
+  for _, tc := range []struct {
+    items []string
+    want  string
+    count int
+  }{
+    {[]string{"a"}, "a", 0},
+    {[]string{"a", "b"}, "a\nb", 0},
+    {[]string{"a", "b", "c"}, "a\nb\n\n<details>\n<summary>展开</summary>\n\nc", 1},
+  } {
+    lines := []string{}
+    appendReportList(&lines, tc.items)
+    got := strings.Join(lines, "\n")
+    if !strings.HasPrefix(got, tc.want) {
+      t.Errorf("appendReportList(%v) = %q, want prefix %q", tc.items, got, tc.want)
+    }
+    if count := strings.Count(got, "<details>"); count != tc.count {
+      t.Errorf("appendReportList(%v) has %d details, want %d", tc.items, count, tc.count)
+    }
+  }
+}
+
 func TestReportListsAreCollapsible(t *testing.T) {
 	root := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(root, "Rules", "reports"), 0755); err != nil {
@@ -72,16 +94,26 @@ func TestReportListsAreCollapsible(t *testing.T) {
 			Kind: "远程",
 			Status: "部分成功",
 			Count: 10,
-			Warnings: []string{"CN 跳过 3 条无法安全转换的正则表达式规则"},
+			Warnings: []string{
+        "CN 跳过 3 条无法安全转换的正则表达式规则",
+        "ALPHABET 跳过 2 条无法安全转换的正则表达式规则",
+        "TEST 跳过 1 条无法安全转换的正则表达式规则",
+      },
 		}},
 		Events: []event{
 			{Type: "DUPLICATE", Rule: "DOMAIN,a.example.com", Other: "DOMAIN,a.example.com"},
+            {Type: "DUPLICATE", Rule: "DOMAIN,a2.example.com", Other: "DOMAIN,a2.example.com"},
+            {Type: "DUPLICATE", Rule: "DOMAIN,a3.example.com", Other: "DOMAIN,a3.example.com"},
 			{Type: "COVERED", Rule: "DOMAIN,b.example.com", Other: "DOMAIN-SUFFIX,example.com"},
 			{Type: "UPSTREAM_DUPLICATE", Rule: "DOMAIN,c.example.com", Other: "DOMAIN,c.example.com"},
 			{Type: "UPSTREAM_COVERED", Rule: "DOMAIN,d.example.com", Other: "DOMAIN-SUFFIX,example.com"},
 		},
 		WhiteRemoved: []pair{{Rule: "DOMAIN,e.example.com", Cover: "DOMAIN-SUFFIX,example.com"}},
-		WhiteConflicts: []pair{{Rule: "DOMAIN,f.example.com", Cover: "DOMAIN-SUFFIX,example.com"}},
+		WhiteConflicts: []pair{
+          {Rule: "DOMAIN,f.example.com", Cover: "DOMAIN-SUFFIX,example.com"},
+          {Rule: "DOMAIN,f2.example.com", Cover: "DOMAIN-SUFFIX,example.com"},
+          {Rule: "DOMAIN,f3.example.com", Cover: "DOMAIN-SUFFIX,example.com"},
+        },
 	}
 	if err := writeSourceReports(root, []*dataSet{data}); err != nil {
 		t.Fatalf("writeSourceReports() error = %v", err)
