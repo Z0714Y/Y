@@ -5,3 +5,4 @@ DOMAIN-SUFFIX,gog-services.com
 DOMAIN-SUFFIX,gog-statics.com
 DOMAIN-SUFFIX,gog.com
 DOMAIN-SUFFIX,gogalaxy.com
+DOMAIN-SUFFIX,insights-collector.gog.com

@@ -1,5 +1,6 @@
 DOMAIN,a.ppy.sh
 DOMAIN,a4e8s8k3.map2.ssl.hwcdn.net
+DOMAIN,alibaba.cdn.steampipe.steamcontent.com
 DOMAIN,assets.ppy.sh
 DOMAIN,avatargarenanow-a.akamaihd.net
 DOMAIN,blizzard.nefficient.co.kr
@@ -273,6 +274,7 @@ DOMAIN-SUFFIX,crossout.net
 DOMAIN-SUFFIX,crsed.net
 DOMAIN-SUFFIX,crysis.jp
 DOMAIN-SUFFIX,csgo.com.cn
+DOMAIN-SUFFIX,csgo.wmsj.cn
 DOMAIN-SUFFIX,cubicmotion.com
 DOMAIN-SUFFIX,cubicodyssey.game
 DOMAIN-SUFFIX,curseforge.com
@@ -308,6 +310,7 @@ DOMAIN-SUFFIX,donkeykongcountryreturns.com
 DOMAIN-SUFFIX,doom.com
 DOMAIN-SUFFIX,dota2.com
 DOMAIN-SUFFIX,dota2.com.cn
+DOMAIN-SUFFIX,dota2.wmsj.cn
 DOMAIN-SUFFIX,dragonage.com
 DOMAIN-SUFFIX,dragonagekeep.com
 DOMAIN-SUFFIX,dragonagemovie.com
@@ -483,6 +486,7 @@ DOMAIN-SUFFIX,ihykb.com
 DOMAIN-SUFFIX,img4399.com
 DOMAIN-SUFFIX,industrialtoys.com
 DOMAIN-SUFFIX,infinityward.com
+DOMAIN-SUFFIX,insights-collector.gog.com
 DOMAIN-SUFFIX,instituteofwar.org
 DOMAIN-SUFFIX,itch.io
 DOMAIN-SUFFIX,itch.zone
@@ -544,6 +548,8 @@ DOMAIN-SUFFIX,limbuscompany.global
 DOMAIN-SUFFIX,limbuscompanyapi.com
 DOMAIN-SUFFIX,limbuscompanycdn.org
 DOMAIN-SUFFIX,lingxigames.com
+DOMAIN-SUFFIX,log-upload-os.hoyoverse.com
+DOMAIN-SUFFIX,log-upload.mihoyo.com
 DOMAIN-SUFFIX,lol-europe.com
 DOMAIN-SUFFIX,lolclub.org
 DOMAIN-SUFFIX,lolespor.com

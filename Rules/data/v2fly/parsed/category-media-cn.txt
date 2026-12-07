@@ -20,7 +20,13 @@ DOMAIN-SUFFIX,71shi.net
 DOMAIN-SUFFIX,72whys.com
 DOMAIN-SUFFIX,81.cn
 DOMAIN-SUFFIX,8531.cn
+DOMAIN-SUFFIX,ad.cctv.com
 DOMAIN-SUFFIX,admin5.com
+DOMAIN-SUFFIX,adnet.sohu.com
+DOMAIN-SUFFIX,ads.sohu.com
+DOMAIN-SUFFIX,adv-sv-show.focus.cn
+DOMAIN-SUFFIX,adv-sv-stat.focus.cn
+DOMAIN-SUFFIX,adx.36kr.com
 DOMAIN-SUFFIX,ahcaijing.com
 DOMAIN-SUFFIX,ahcjw.com
 DOMAIN-SUFFIX,ahnews.com.cn
@@ -30,9 +36,11 @@ DOMAIN-SUFFIX,anhuinews.com
 DOMAIN-SUFFIX,anhuiyun.com
 DOMAIN-SUFFIX,anzhuo.cn
 DOMAIN-SUFFIX,askci.com
+DOMAIN-SUFFIX,assp.sohu.com
 DOMAIN-SUFFIX,bandao.cn
 DOMAIN-SUFFIX,banyuetan.org
 DOMAIN-SUFFIX,bbtnews.com.cn
+DOMAIN-SUFFIX,bdu.focus.cn
 DOMAIN-SUFFIX,bianews.com
 DOMAIN-SUFFIX,bjd.com.cn
 DOMAIN-SUFFIX,bjnews.com.cn
@@ -159,6 +167,7 @@ DOMAIN-SUFFIX,fengimg.com
 DOMAIN-SUFFIX,fjsen.com
 DOMAIN-SUFFIX,focus-img.cn
 DOMAIN-SUFFIX,focus.cn
+DOMAIN-SUFFIX,fpb.sohu.com
 DOMAIN-SUFFIX,freebuf.com
 DOMAIN-SUFFIX,fromgeek.com
 DOMAIN-SUFFIX,geekbang.org
@@ -219,6 +228,7 @@ DOMAIN-SUFFIX,iheima.com
 DOMAIN-SUFFIX,ikanchai.com
 DOMAIN-SUFFIX,imedao.com
 DOMAIN-SUFFIX,imgcdc.com
+DOMAIN-SUFFIX,imp.go.sohu.com
 DOMAIN-SUFFIX,inewsweek.cn
 DOMAIN-SUFFIX,infoq.cn
 DOMAIN-SUFFIX,infzm.com
@@ -275,6 +285,7 @@ DOMAIN-SUFFIX,liangtv.cn
 DOMAIN-SUFFIX,lifeweek.com.cn
 DOMAIN-SUFFIX,livechina.cn
 DOMAIN-SUFFIX,livechina.com
+DOMAIN-SUFFIX,m.aty.sohu.com
 DOMAIN-SUFFIX,mcndata.cn
 DOMAIN-SUFFIX,miercn.com
 DOMAIN-SUFFIX,minapp.com
@@ -297,6 +308,7 @@ DOMAIN-SUFFIX,olympicchannelchina.cn
 DOMAIN-SUFFIX,ottcn.com
 DOMAIN-SUFFIX,ourjiangsu.com
 DOMAIN-SUFFIX,ourl.co
+DOMAIN-SUFFIX,p.aty.sohu.com
 DOMAIN-SUFFIX,pcauto.com.cn
 DOMAIN-SUFFIX,pchome.net
 DOMAIN-SUFFIX,pchouse.com.cn
@@ -312,6 +324,8 @@ DOMAIN-SUFFIX,phoenixcenter.cn
 DOMAIN-SUFFIX,pingwest.com
 DOMAIN-SUFFIX,playcool.com
 DOMAIN-SUFFIX,przwt.com
+DOMAIN-SUFFIX,pv.hd.sohu.com
+DOMAIN-SUFFIX,pv.sohu.com
 DOMAIN-SUFFIX,qbitai.com
 DOMAIN-SUFFIX,qianlong.com
 DOMAIN-SUFFIX,qianzhan.com
@@ -319,10 +333,13 @@ DOMAIN-SUFFIX,qiluyidian.net
 DOMAIN-SUFFIX,qingdaochina.org
 DOMAIN-SUFFIX,qingdaonews.com
 DOMAIN-SUFFIX,ql1d.com
+DOMAIN-SUFFIX,qpb.sohu.com
+DOMAIN-SUFFIX,qpb1.sohu.com
 DOMAIN-SUFFIX,qstheory.cn
 DOMAIN-SUFFIX,qzwb.com
 DOMAIN-SUFFIX,radio.cn
 DOMAIN-SUFFIX,rednet.cn
+DOMAIN-SUFFIX,reke.at.sohu.com
 DOMAIN-SUFFIX,ruanmei.com
 DOMAIN-SUFFIX,saayaa.com
 DOMAIN-SUFFIX,scdaily.cn
@@ -381,6 +398,7 @@ DOMAIN-SUFFIX,tmtsmartlife.com
 DOMAIN-SUFFIX,tmtsmartrun.com
 DOMAIN-SUFFIX,toodaylab.com
 DOMAIN-SUFFIX,topnews.cn
+DOMAIN-SUFFIX,track.sohu.com
 DOMAIN-SUFFIX,traveldaily.cn
 DOMAIN-SUFFIX,tvcc.cn
 DOMAIN-SUFFIX,tvcc.com.cn

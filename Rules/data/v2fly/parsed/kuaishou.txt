@@ -1,3 +1,6 @@
+DOMAIN,apilog-web.acfun.cn
+DOMAIN,log-sdk.gifshow.com
+DOMAIN,wlog.kuaishou.com
 DOMAIN-SUFFIX,ac.fun
 DOMAIN-SUFFIX,acfun.cn
 DOMAIN-SUFFIX,acfun.net
@@ -8,6 +11,8 @@ DOMAIN-SUFFIX,adbkwai.com
 DOMAIN-SUFFIX,adkwai.com
 DOMAIN-SUFFIX,adukwai.com
 DOMAIN-SUFFIX,aixifan.com
+DOMAIN-SUFFIX,e.kuaishou.cn
+DOMAIN-SUFFIX,e.kuaishou.com
 DOMAIN-SUFFIX,eckwai.com
 DOMAIN-SUFFIX,ecukwai.com
 DOMAIN-SUFFIX,gifshow.com

@@ -203,6 +203,7 @@ DOMAIN-SUFFIX,delltechnologiescapital.com
 DOMAIN-SUFFIX,delltechnologiesworld.com
 DOMAIN-SUFFIX,earthdell.com
 DOMAIN-SUFFIX,emc.com
+DOMAIN-SUFFIX,platform.dell.com
 DOMAIN-SUFFIX,shopalienware.com
 DOMAIN-SUFFIX,solutionstation.com
 DOMAIN-SUFFIX,studiodell.com

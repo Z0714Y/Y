@@ -1,5 +1,6 @@
 DOMAIN,a.ppy.sh
 DOMAIN,a4e8s8k3.map2.ssl.hwcdn.net
+DOMAIN,alibaba.cdn.steampipe.steamcontent.com
 DOMAIN,assets.ppy.sh
 DOMAIN,avatargarenanow-a.akamaihd.net
 DOMAIN,blizzard.nefficient.co.kr
@@ -348,6 +349,7 @@ DOMAIN-SUFFIX,hutpromos.com
 DOMAIN-SUFFIX,hyprsense.com
 DOMAIN-SUFFIX,industrialtoys.com
 DOMAIN-SUFFIX,infinityward.com
+DOMAIN-SUFFIX,insights-collector.gog.com
 DOMAIN-SUFFIX,instituteofwar.org
 DOMAIN-SUFFIX,itch.io
 DOMAIN-SUFFIX,itch.zone
@@ -392,6 +394,7 @@ DOMAIN-SUFFIX,legendofzelda.com.cn
 DOMAIN-SUFFIX,limbuscompany.global
 DOMAIN-SUFFIX,limbuscompanyapi.com
 DOMAIN-SUFFIX,limbuscompanycdn.org
+DOMAIN-SUFFIX,log-upload-os.hoyoverse.com
 DOMAIN-SUFFIX,lol-europe.com
 DOMAIN-SUFFIX,lolclub.org
 DOMAIN-SUFFIX,lolespor.com

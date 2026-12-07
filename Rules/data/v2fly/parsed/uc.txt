@@ -1,3 +1,5 @@
+DOMAIN-SUFFIX,ads.uc.cn
+DOMAIN-SUFFIX,adslot.uc.cn
 DOMAIN-SUFFIX,open-uc.cn
 DOMAIN-SUFFIX,uc-engine.cn
 DOMAIN-SUFFIX,uc.cn

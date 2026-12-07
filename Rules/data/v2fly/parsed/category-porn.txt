@@ -1,3 +1,5 @@
+DOMAIN,ad-channel.diwodiwo.xyz
+DOMAIN,ad-display.diwodiwo.xyz
 DOMAIN,anime-rule34-world.b-cdn.net
 DOMAIN,misa-prod.s3.ap-northeast-1.amazonaws.com
 DOMAIN,widgets.stripst.com
@@ -1301,6 +1303,7 @@ DOMAIN-SUFFIX,colegialasreales.com
 DOMAIN-SUFFIX,coliriodemacho.com.br
 DOMAIN-SUFFIX,collection-3d.com
 DOMAIN-SUFFIX,collectionofbestporn.com
+DOMAIN-SUFFIX,collector.xhamster.com
 DOMAIN-SUFFIX,collegepornonly.com
 DOMAIN-SUFFIX,collegesexgames.com
 DOMAIN-SUFFIX,colliderporn.com

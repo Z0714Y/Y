@@ -11,6 +11,7 @@ DOMAIN-SUFFIX,51changxie.com
 DOMAIN-SUFFIX,51jianxie.cn
 DOMAIN-SUFFIX,91changxie.com
 DOMAIN-SUFFIX,aardio.com
+DOMAIN-SUFFIX,ads.unitychina.cn
 DOMAIN-SUFFIX,aixcoder.com
 DOMAIN-SUFFIX,apifox.cn
 DOMAIN-SUFFIX,apifox.com
@@ -18,6 +19,7 @@ DOMAIN-SUFFIX,apipost.cn
 DOMAIN-SUFFIX,apipost.net
 DOMAIN-SUFFIX,asktug.com
 DOMAIN-SUFFIX,atomgit.com
+DOMAIN-SUFFIX,badjs.weixinbridge.com
 DOMAIN-SUFFIX,baltamatica.cn
 DOMAIN-SUFFIX,baltamatica.com
 DOMAIN-SUFFIX,baltamatica.net
@@ -111,6 +113,8 @@ DOMAIN-SUFFIX,saasops.tech
 DOMAIN-SUFFIX,segmentfault.com
 DOMAIN-SUFFIX,sifou.com
 DOMAIN-SUFFIX,sndu.cn
+DOMAIN-SUFFIX,splash-ads.cdn.unity.cn
+DOMAIN-SUFFIX,splash-ads.unitychina.cn
 DOMAIN-SUFFIX,sxl.cn
 DOMAIN-SUFFIX,sxlcdn.cn
 DOMAIN-SUFFIX,sxlcdn.com
@@ -133,6 +137,8 @@ DOMAIN-SUFFIX,uniontech.cn
 DOMAIN-SUFFIX,uniontech.com
 DOMAIN-SUFFIX,unity.cn
 DOMAIN-SUFFIX,unity3dcloud.cn
+DOMAIN-SUFFIX,unityads.unity.cn
+DOMAIN-SUFFIX,unityads.unitychina.cn
 DOMAIN-SUFFIX,unitychina.cn
 DOMAIN-SUFFIX,weboss.hk
 DOMAIN-SUFFIX,wegamedeveloper.com

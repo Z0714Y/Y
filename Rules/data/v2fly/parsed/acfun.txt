@@ -1,3 +1,4 @@
+DOMAIN,apilog-web.acfun.cn
 DOMAIN-SUFFIX,ac.fun
 DOMAIN-SUFFIX,acfun.cn
 DOMAIN-SUFFIX,acfun.net

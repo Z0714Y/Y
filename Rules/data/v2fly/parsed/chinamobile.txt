@@ -36,4 +36,6 @@ DOMAIN-SUFFIX,mnc002.mcc460.pub.3gppnetwork.org
 DOMAIN-SUFFIX,mnc004.mcc460.pub.3gppnetwork.org
 DOMAIN-SUFFIX,mnc007.mcc460.pub.3gppnetwork.org
 DOMAIN-SUFFIX,online-cmcc.cn
+DOMAIN-SUFFIX,speedtest.hk.chinamobile.com
+DOMAIN-SUFFIX,speedtestbb.hk.chinamobile.com
 DOMAIN-SUFFIX,zdsdp.com

@@ -1,4 +1,7 @@
+DOMAIN,visor.sberbank.ru
+DOMAIN-SUFFIX,ads.sber.ru
 DOMAIN-SUFFIX,bps-sberbank.by
+DOMAIN-SUFFIX,clickstream.sberbank.ru
 DOMAIN-SUFFIX,cplsb.ru
 DOMAIN-SUFFIX,sber-bank.by
 DOMAIN-SUFFIX,sber.ru

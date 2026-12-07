@@ -1,3 +1,5 @@
+DOMAIN,images-cn-8.ssl-images-amazon.com
+DOMAIN,images-cn.ssl-images-amazon.com
 DOMAIN-SUFFIX,a2z.com
 DOMAIN-SUFFIX,a2z.org.cn
 DOMAIN-SUFFIX,aboutamazon.cn

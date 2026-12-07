@@ -1,4 +1,7 @@
+DOMAIN,ads.x5.ru
+DOMAIN,ads.x5media.ru
 DOMAIN,mvideo.edna.io
+DOMAIN,sentry.x5.ru
 DOMAIN-SUFFIX,5ka.ru
 DOMAIN-SUFFIX,5post.market
 DOMAIN-SUFFIX,abonementx5.ru

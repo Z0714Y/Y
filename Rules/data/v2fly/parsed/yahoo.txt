@@ -1,9 +1,11 @@
 DOMAIN,cdn.js7k.com
+DOMAIN-SUFFIX,ads.yahoo.com
 DOMAIN-SUFFIX,aolcdn.com
 DOMAIN-SUFFIX,flic.kr
 DOMAIN-SUFFIX,flickr
 DOMAIN-SUFFIX,flickr.com
 DOMAIN-SUFFIX,flickr.net
+DOMAIN-SUFFIX,gemini.yahoo.com
 DOMAIN-SUFFIX,maktoob.com
 DOMAIN-SUFFIX,myguide.hk
 DOMAIN-SUFFIX,ouryahoo.com
@@ -172,4 +174,5 @@ DOMAIN-SUFFIX,yho.com
 DOMAIN-SUFFIX,yimg.com
 DOMAIN-SUFFIX,yimg.jp
 DOMAIN-SUFFIX,ymail.com
+DOMAIN-SUFFIX,ysm.yahoo.com
 DOMAIN-SUFFIX,yusercontent.com

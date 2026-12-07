@@ -1,8 +1,10 @@
+DOMAIN,visor.sberbank.ru
 DOMAIN-SUFFIX,2w.ru
 DOMAIN-SUFFIX,4c.ru
 DOMAIN-SUFFIX,4epenaxa.com
 DOMAIN-SUFFIX,abr.ru
 DOMAIN-SUFFIX,absolutbank.ru
+DOMAIN-SUFFIX,ads.sber.ru
 DOMAIN-SUFFIX,agroros.ru
 DOMAIN-SUFFIX,ai-bank.ru
 DOMAIN-SUFFIX,akbars.ru
@@ -62,6 +64,7 @@ DOMAIN-SUFFIX,chelindbank.ru
 DOMAIN-SUFFIX,chelinvest.ru
 DOMAIN-SUFFIX,cibank.ru
 DOMAIN-SUFFIX,cifra-bank.ru
+DOMAIN-SUFFIX,clickstream.sberbank.ru
 DOMAIN-SUFFIX,cmrbank.ru
 DOMAIN-SUFFIX,coalmetbank.ru
 DOMAIN-SUFFIX,codeseason.by

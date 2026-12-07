@@ -1,3 +1,4 @@
+DOMAIN,redirector.c.play.google.com
 DOMAIN-SUFFIX,googleplay.com
 DOMAIN-SUFFIX,play-fe.googleapis.com
 DOMAIN-SUFFIX,play-games.googleusercontent.com

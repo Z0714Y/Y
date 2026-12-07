@@ -1,3 +1,4 @@
+DOMAIN,sentry.iptv.rt.ru
 DOMAIN-SUFFIX,azbukainterneta.ru
 DOMAIN-SUFFIX,more.tv
 DOMAIN-SUFFIX,o7.com

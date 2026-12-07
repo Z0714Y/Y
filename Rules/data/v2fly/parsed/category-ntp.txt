@@ -75,6 +75,7 @@ DOMAIN,utcnist3.colorado.edu
 DOMAIN,xtratime.qcomgeo2.com
 DOMAIN-SUFFIX,ats1.e-timing.ne.jp
 DOMAIN-SUFFIX,clock.isc.org
+DOMAIN-SUFFIX,cn.pool.ntp.org
 DOMAIN-SUFFIX,ntp-os01.ocn.ad.jp
 DOMAIN-SUFFIX,ntp-tk01.ocn.ad.jp
 DOMAIN-SUFFIX,ntp-tk02.ocn.ad.jp

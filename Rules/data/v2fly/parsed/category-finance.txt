@@ -1,5 +1,6 @@
 DOMAIN,standchartbank.sc.omtrdc.net
 DOMAIN,standchartbank.tt.omtrdc.net
+DOMAIN,visor.sberbank.ru
 DOMAIN-SUFFIX,114bank.co.jp
 DOMAIN-SUFFIX,2w.ru
 DOMAIN-SUFFIX,4c.ru
@@ -12,6 +13,7 @@ DOMAIN-SUFFIX,ablmm.com
 DOMAIN-SUFFIX,aboutschwab.com
 DOMAIN-SUFFIX,abr.ru
 DOMAIN-SUFFIX,absolutbank.ru
+DOMAIN-SUFFIX,ads.sber.ru
 DOMAIN-SUFFIX,agdbank.com
 DOMAIN-SUFFIX,agri-bank.com
 DOMAIN-SUFFIX,agroros.ru
@@ -98,6 +100,7 @@ DOMAIN-SUFFIX,chugokubank.co.jp
 DOMAIN-SUFFIX,cibank.ru
 DOMAIN-SUFFIX,cifra-bank.ru
 DOMAIN-SUFFIX,citibank.co.jp
+DOMAIN-SUFFIX,clickstream.sberbank.ru
 DOMAIN-SUFFIX,cmrbank.ru
 DOMAIN-SUFFIX,coalmetbank.ru
 DOMAIN-SUFFIX,codeseason.by
