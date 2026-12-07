@@ -121,7 +121,7 @@ jobs:
           all_results = {}
           source_stats = {}
 
-          for source, (url, ranking, ranking_name) in sources.items():
+          for source, (url, ranking, ranking_name, total_count) in sources.items():
               content = fetch(url).decode("utf-8-sig")
               exact_rules = {}
               suffix_rules = {}
@@ -162,6 +162,7 @@ jobs:
               all_results[source] = results
               source_stats[source] = (
                   ranking_name,
+                  total_count,
                   len(ranking),
                   sum(map(len, exact_rules.values())) + sum(map(len, suffix_rules.values())),
                   len(excluded_rules),
@@ -179,12 +180,13 @@ jobs:
           ]
 
           for source, results in all_results.items():
-              ranking_name, ranking_count, rule_count, excluded_count, hit_count = source_stats[source]
+              ranking_name, ranking_count, filtered_count, rule_count, excluded_count, hit_count = source_stats[source]
               summary.extend([
                   f"## {source}",
                   "",
                   f"- 榜单：{ranking_name}",
                   f"- 榜单域名数：{ranking_count}",
+                  f"- 筛选后参与匹配：{filtered_count}",
                   f"- 可匹配规则：{rule_count}",
                   f"- 排除的公共后缀规则：{excluded_count}",
                   f"- 命中规则：{hit_count}",
