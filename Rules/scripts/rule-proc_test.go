@@ -136,3 +136,55 @@ func TestPrepareBodyMergesAndSortsRules(t *testing.T) {
 		t.Fatalf("body = %#v, want %#v", data.Body, want)
 	}
 }
+
+func TestValidRuleRequiresNormalizedFormat(t *testing.T) {
+	tests := []struct {
+		rule string
+		want bool
+	}{
+		{"DOMAIN,example.com", true},
+		{"DOMAIN,Example.COM", false},
+		{"HOST,example.com", false},
+		{"DOMAIN,example..com", false},
+		{"GEOIP,CN", true},
+	}
+	for _, tt := range tests {
+		if got := validRule(tt.rule); got != tt.want {
+			t.Errorf("validRule(%q) = %v, want %v", tt.rule, got, tt.want)
+		}
+	}
+}
+
+func TestBuildRuleHelpers(t *testing.T) {
+	_, domainOf, ipOf, ancestors := buildRuleHelpers()
+	if got := domainOf("DOMAIN-SUFFIX,Sub.Example.com"); got != "sub.example.com" {
+		t.Fatalf("domainOf() = %q", got)
+	}
+	network, ok := ipOf("IP-CIDR,192.0.2.7/24")
+	if !ok || network.Prefix.String() != "192.0.2.0/24" {
+		t.Fatalf("ipOf() = %#v, %v", network, ok)
+	}
+	want := []string{"a.b.example.com", "b.example.com", "example.com", "com"}
+	if got := ancestors("a.b.example.com"); !reflect.DeepEqual(got, want) {
+		t.Fatalf("ancestors() = %#v, want %#v", got, want)
+	}
+}
+
+func TestSourceURLValidation(t *testing.T) {
+	valid := buildHTTPHelpers().validSourceURL
+	tests := []struct {
+		url  string
+		want bool
+	}{
+		{"https://example.com/rules", true},
+		{"http://127.0.0.1:8080/rules", true},
+		{"http://example.com/rules", false},
+		{"https://localhost/rules", false},
+		{"https://127.0.0.1/rules", false},
+	}
+	for _, tt := range tests {
+		if got := valid(tt.url); got != tt.want {
+			t.Errorf("validSourceURL(%q) = %v, want %v", tt.url, got, tt.want)
+		}
+	}
+}
