@@ -127,9 +127,12 @@ func ParseGFWListRules(content string) RuleResult {
   for _, original := range domainBlack {
     domain := gfwStripWildcard(original)
     if domain == "" {
-      if strings.Contains(original, "*") {
-        warnings = append(warnings, fmt.Sprintf("通配域名 %q 无法安全转换，已跳过", original))
+      parsed, err := ParseRuleListAuto("DOMAIN-WILDCARD," + original)
+      if err != nil || len(parsed) != 1 {
+        warnings = append(warnings, fmt.Sprintf("通配域名 %q 无效，已跳过", original))
+        continue
       }
+      rules[parsed[0]] = struct{}{}
       continue
     }
     normalized, ok := NormalizeDomain(domain)
