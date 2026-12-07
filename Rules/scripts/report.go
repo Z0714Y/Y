@@ -174,7 +174,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
         fmt.Sprintf("异常项：%d 条", len(report.Warnings)),
         "",
         "<details>",
-        fmt.Sprintf("<summary>展开 / 折叠异常明细（%d 条）</summary>", len(report.Warnings)),
+        "<summary>展开</summary>",
         "",
       )
       for _, warning := range report.Warnings {
@@ -247,7 +247,7 @@ func writeReport(root string, ds []*dataSet) error {
         fmt.Sprintf("#### %s · %d", types[k], count[k]),
         "",
         "<details>",
-        fmt.Sprintf("<summary>展开 / 折叠明细（%d 项）</summary>", count[k]),
+        "<summary>展开</summary>",
         "",
       )
       for _, x := range selected {
@@ -320,7 +320,7 @@ func writeReport(root string, ds []*dataSet) error {
       }
       details := []string{
         "<details>",
-        fmt.Sprintf("<summary>展开 / 折叠明细（%d 项）</summary>", len(rows)),
+        "<summary>展开</summary>",
         "",
         strings.Join(rows, "\n"),
         "",
