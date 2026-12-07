@@ -910,7 +910,8 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
       }
     }
     sourceReport.Warnings = warnings
-    if err == nil && len(result.Rules) == 0 {
+    if err == nil && len(result.Rules) == 0 &&
+      len(result.WhiteRemoved) == 0 && len(result.WhiteConflicts) == 0 {
       err = fmt.Errorf("parser returned no supported rules")
     }
     setSourceReportResult(&sourceReport, len(result.Rules), err)
