@@ -13,6 +13,7 @@ func TestV2FlyOfficialPolish(t *testing.T) {
     {kind: "domain", value: "other.example.com", attrs: []string{"b"}},
     {kind: "domain", value: "plain.example.com"},
     {kind: "domain", value: "root.test"},
+    {kind: "domain", value: "sub.root.test", attrs: []string{"x"}},
     {kind: "full", value: "root.test"},
     {kind: "full", value: "sub.root.test"},
   }
