@@ -268,7 +268,7 @@ func parseV2FlyList(path string) (*v2flyList, error) {
     return nil, err
   }
   defer file.Close()
-  name := strings.ToUpper(strings.TrimSuffix(filepath.Base(path), filepath.Ext(path)))
+  name := strings.ToUpper(filepath.Base(path))
   if !validV2FlyName(name) {
     return nil, fmt.Errorf("invalid V2Fly list name: %q", name)
   }
@@ -570,7 +570,7 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
       report.Error = err.Error()
       return previous, report
     }
-    name := strings.TrimSuffix(entry.Name(), filepath.Ext(entry.Name()))
+    name := entry.Name()
     if name == "" || filepath.Base(name) != name {
       report.Failed = true
       report.Error = "无效分类名称 " + entry.Name()
