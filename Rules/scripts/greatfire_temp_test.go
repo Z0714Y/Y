@@ -130,6 +130,9 @@ func TestWriteGreatFireDataRejectsSymlinkSource(t *testing.T) {
   if err := os.Mkdir(target, 0755); err != nil {
     t.Fatal(err)
   }
+  if err := os.WriteFile(filepath.Join(target, "sentinel"), []byte("keep"), 0644); err != nil {
+    t.Fatal(err)
+  }
   sourceDir := filepath.Join(base, "source")
   if err := os.Symlink(target, sourceDir); err != nil {
     t.Skipf("symlink unavailable: %v", err)
@@ -143,7 +146,7 @@ func TestWriteGreatFireDataRejectsSymlinkSource(t *testing.T) {
   if err := writeGreatFireData(root, tempDir, nil); err == nil {
     t.Fatal("expected symlink output path to be rejected")
   }
-  if _, err := os.Stat(filepath.Join(target, ".source-backup")); !os.IsNotExist(err) {
+  if _, err := os.Stat(filepath.Join(target, "sentinel")); err != nil {
     t.Fatal("symlink target was unexpectedly modified")
   }
 }
