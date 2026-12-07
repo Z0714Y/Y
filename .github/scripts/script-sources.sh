@@ -28,6 +28,7 @@ SOURCE_NAMES=(
   "ZenmoFeiShi"
   "RuCu6"
   "ddgksf2013"
+  "Hey-sayiwanna"
 )
 
 declare -A SOURCE_KEYS=()
