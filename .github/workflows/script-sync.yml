@@ -683,7 +683,6 @@ jobs:
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule" JDPure.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.v17.js" JDPure.v17.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.v18.js" JDPure.v18.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.qx.conf" PDDPure.qx.conf
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule" PDDPure.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.v2.js" PDDPure.v2.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.v3.js" PDDPure.v3.js
