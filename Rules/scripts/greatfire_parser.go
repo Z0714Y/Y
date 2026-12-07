@@ -417,7 +417,7 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
     } else {
       parsedTempName := parsedTemp.Name()
       defer os.Remove(parsedTempName)
-      if _, err = parsedTemp.WriteString(strings.Join(rules, "\\n") + "\\n"); err == nil {
+      if _, err = parsedTemp.WriteString(strings.Join(rules, "\n") + "\n"); err == nil {
         err = parsedTemp.Close()
       } else {
         parsedTemp.Close()
