@@ -87,6 +87,13 @@ jobs:
 
                 if [[ ! "$http_status" =~ ^2[0-9][0-9]$ ]]; then
                   rm -f "$temp"
+                  if [[ "$http_status" = "408" || "$http_status" =~ ^5[0-9][0-9]$ ]]; then
+                    if [ "$attempt" -lt 4 ]; then
+                      echo "Temporary HTTP $http_status for $name (attempt $attempt/4); retrying..."
+                      sleep $((attempt * 5))
+                      continue
+                    fi
+                  fi
                   echo "::error::MaxMind returned HTTP $http_status for $name"
                   return 1
                 fi
