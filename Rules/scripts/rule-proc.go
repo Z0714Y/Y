@@ -1496,24 +1496,28 @@ func sortRules(rules []string) {
 
 
 // ------ 输出整理模块 ------
-// prepareBody 整理规则内容并生成待输出数据。
+// prepareBody 保留自定义分组，并分别排序各组及远程规则。
 func prepareBody(d *dataSet) {
-  // 模块一：保留自定义来源中的普通注释
-  body := []string{}
-  for _, section := range d.Sections {
-    body = append(body, section.Comments...)
-  }
-  // 模块二：合并本地和远程规则
-  rules := make([]string, 0, len(d.Entries)+len(d.Upstream))
-  for index, item := range d.Entries {
-    if !d.Removed[index] {
-      rules = append(rules, item.Rule)
+  body := make([]string, 0, len(d.Entries)+len(d.Upstream)+len(d.Sections))
+  for sectionIndex, section := range d.Sections {
+    if section.HasHeader {
+      body = append(body, section.Header)
     }
+    body = append(body, section.Comments...)
+
+    rules := []string{}
+    for index, item := range d.Entries {
+      if item.Section == sectionIndex && !d.Removed[index] {
+        rules = append(rules, item.Rule)
+      }
+    }
+    sortRules(rules)
+    body = append(body, rules...)
   }
-  rules = append(rules, d.Upstream...)
-  // 模块三：统一排序并合并规则
-  sortRules(rules)
-  d.Body = append(body, rules...)
+
+  upstream := append([]string(nil), d.Upstream...)
+  sortRules(upstream)
+  d.Body = append(body, upstream...)
 }
 
 
