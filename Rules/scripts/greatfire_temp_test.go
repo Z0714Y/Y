@@ -98,6 +98,9 @@ func TestGreatFireRejectsNilURLValidator(t *testing.T) {
 func TestWriteGreatFireDataReplacesSnapshot(t *testing.T) {
   root := t.TempDir()
   base := filepath.Join(root, "Rules", "data", "greatfire")
+  if err := os.MkdirAll(base, 0755); err != nil {
+    t.Fatal(err)
+  }
   sourceDir := filepath.Join(base, "source")
   tempDir, err := os.MkdirTemp(base, ".source-*")
   if err != nil {
