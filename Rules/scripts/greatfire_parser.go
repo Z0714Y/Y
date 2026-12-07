@@ -432,7 +432,7 @@ func (w *greatFireCaptureWriter) Close() error {
   return nil
 }
 
-// 仅保存 GreatFire 原始分页和解析结果，不参与主规则处理。
+// 将临时快照目录和解析结果写入正式输出目录。
 func writeGreatFireData(root, sourceTempDir string, rules []string) error {
   base := filepath.Join(root, "Rules", "data", "greatfire")
   sourceDir := filepath.Join(base, "source")
