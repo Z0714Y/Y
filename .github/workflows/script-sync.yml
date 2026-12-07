@@ -673,6 +673,33 @@ jobs:
           sync_file "https://ddgksf2013.top/scripts/zhihu.ads.js" zhihu.ads.js
           commit_group "ddgksf2013/Scripts"
 
+          # Hey-sayiwanna
+          set_source "Hey-sayiwanna" "Scripts/mirrors/Hey-sayiwanna"
+          set_ua_none
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleDirect.sgmodule" AppleDirect.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf" JDPure.qx.conf
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.list" JDPure.qx.list
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule" JDPure.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.v17.js" JDPure.v17.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.v18.js" JDPure.v18.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.qx.conf" PDDPure.qx.conf
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule" PDDPure.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.v2.js" PDDPure.v2.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.v3.js" PDDPure.v3.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/SanlianPure.sgmodule" SanlianPure.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/SanlianPure.v10.js" SanlianPure.v10.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/SanlianPure.v9.js" SanlianPure.v9.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlashPure.sgmodule" TaobaoFlashPure.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlashPure.v7.js" TaobaoFlashPure.v7.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.sgmodule" TencentVideoAdBlock.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule" TencentVideoHD-iPad.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.ipad.v1.21.js" Txvideoad.ipad.v1.21.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.surge.v1.21.js" Txvideoad.surge.v1.21.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf" WeiboPure.qx.conf
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.sgmodule" WeiboPure.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.v19.js" WeiboPure.v19.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.v20.js" WeiboPure.v20.js
+          commit_group "Hey-sayiwanna"
           # 10. 同步收尾：生成总报告、输出运行统计，并根据待发布记录设置公开发布标记
           generate_reports
 
