@@ -15,9 +15,7 @@ if (typeof $response === "undefined") {
       header["authorization"] = "Bearer " + cyTK;
     }
   }
-  $done({
-    headers: header
-  });
+  $done({ headers: header });
 } else {
   let obj = JSON.parse($response.body);
   if (url.includes("/api.caiyunapp.com/v1/activity")) {
@@ -35,12 +33,7 @@ if (typeof $response === "undefined") {
       }
     } else {
       // 其他请求
-      obj = {
-        status: "ok",
-        activities: [{
-          items: []
-        }]
-      };
+      obj = { status: "ok", activities: [{ items: [] }] };
     }
   } else if (url.includes("/api/v1/user_detail")) {
     // 新版本 我的页面
@@ -65,12 +58,7 @@ if (typeof $response === "undefined") {
       }
     } else {
       // 其他请求
-      obj = {
-        status: "ok",
-        activities: [{
-          items: []
-        }]
-      };
+      obj = { status: "ok", activities: [{ items: [] }] };
     }
   } else if (url.includes("/v1/vip_info")) {
     // 我的页面
@@ -106,9 +94,7 @@ if (typeof $response === "undefined") {
       obj.result.vip_type = "s";
     }
   }
-  $done({
-    body: JSON.stringify(obj)
-  });
+  $done({ body: JSON.stringify(obj) });
 }
 
 function compareVersions(t, r) {
