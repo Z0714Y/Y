@@ -76,6 +76,18 @@ func markdownCode(value string) string {
   return delimiter + value + delimiter
 }
 
+// 列表最多直接显示两条，超过两条时折叠剩余内容。
+func appendReportList(lines *[]string, items []string) {
+  if len(items) <= 2 {
+    *lines = append(*lines, items...)
+    return
+  }
+  *lines = append(*lines, items[:2]...)
+  *lines = append(*lines, "", "<details>", "<summary>展开</summary>", "")
+  *lines = append(*lines, items[2:]...)
+  *lines = append(*lines, "", "</details>")
+}
+
 // ------ 来源执行报告 ------
 // 将所有来源的状态和异常集中写入一个 Markdown 文件。
 func writeSourceReports(root string, ds []*dataSet) error {
@@ -170,17 +182,12 @@ func writeSourceReports(root string, ds []*dataSet) error {
       lines = append(lines, "规则数量：未完成", "错误："+markdownCode(report.Error))
     }
     if len(report.Warnings) > 0 {
-      lines = append(lines,
-        fmt.Sprintf("异常项：%d 条", len(report.Warnings)),
-        "",
-        "<details>",
-        "<summary>展开</summary>",
-        "",
-      )
+      lines = append(lines, fmt.Sprintf("异常项：%d 条", len(report.Warnings)), "")
+      warnings := make([]string, 0, len(report.Warnings))
       for _, warning := range report.Warnings {
-        lines = append(lines, "- "+markdownCode(warning))
+        warnings = append(warnings, "- "+markdownCode(warning))
       }
-      lines = append(lines, "", "</details>")
+      appendReportList(&lines, warnings)
     }
     if warning := sourceCountWarning(previousSource, report.Count); warning != "" && report.Status != "失败" {
       lines = append(lines, "数量变化警告："+warning)
@@ -242,14 +249,8 @@ func writeReport(root string, ds []*dataSet) error {
     }
     sort.Strings(keys)
     for _, k := range keys {
-      lines = append(lines,
-        "",
-        fmt.Sprintf("#### %s · %d", types[k], count[k]),
-        "",
-        "<details>",
-        "<summary>展开</summary>",
-        "",
-      )
+      lines = append(lines, "", fmt.Sprintf("#### %s · %d", types[k], count[k]), "")
+      details := []string{}
       for _, x := range selected {
         e := x.e
         if e.Type != k {
@@ -271,9 +272,9 @@ func writeReport(root string, ds []*dataSet) error {
         if action != "" {
           detail += "；" + action
         }
-        lines = append(lines, "- "+detail)
+        details = append(details, "- "+detail)
       }
-      lines = append(lines, "", "</details>")
+      appendReportList(&lines, details)
     }
   }
   path, err := reportFilePath(root)
@@ -318,16 +319,9 @@ func writeReport(root string, ds []*dataSet) error {
       if err != nil {
         return fmt.Errorf("open GitHub step summary: %w", err)
       }
-      details := []string{
-        "<details>",
-        "<summary>展开</summary>",
-        "",
-        strings.Join(rows, "\n"),
-        "",
-        "</details>",
-        "",
-      }
-      if _, err = fmt.Fprintf(f, "## 白名单未生效（需人工复核）\n%s", strings.Join(details, "\n")); err != nil {
+      details := []string{"## 白名单未生效（需人工复核）", ""}
+      appendReportList(&details, rows)
+      if _, err = fmt.Fprintf(f, "%s\n", strings.Join(details, "\n")); err != nil {
         f.Close()
         return fmt.Errorf("write GitHub step summary: %w", err)
       }
