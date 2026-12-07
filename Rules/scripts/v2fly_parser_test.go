@@ -11,8 +11,9 @@ func TestV2FlyRuleFormatting(t *testing.T) {
 	entries := []v2flyRule{
 		{kind: "domain", value: "example.com"},
 		{kind: "full", value: "www.other.com"},
-		{kind: "regexp", value: `^ads\\.`},
+		{kind: "regexp", value: `^ads\.`},
 		{kind: "domain", value: "excluded.example", attrs: []string{"cn"}},
+		{kind: "keyword", value: "google"},
 	}
 	got, skipped, err := formatV2FlyRulesWithExcludedAttrs("TEST", entries, map[string]bool{"cn": true})
 	if err != nil {
@@ -20,6 +21,7 @@ func TestV2FlyRuleFormatting(t *testing.T) {
 	}
 	want := []string{
 		"DOMAIN,www.other.com",
+		"DOMAIN-KEYWORD,google",
 		"DOMAIN-SUFFIX,example.com",
 	}
 	if !reflect.DeepEqual(got, want) {
@@ -32,7 +34,7 @@ func TestV2FlyRuleFormatting(t *testing.T) {
 
 func TestParseV2FlyList(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "TEST")
-	content := "domain:example.com @cn\nfull:www.other.com\ninclude:COMMON @cn\n"
+	content := "domain:example.com @cn @cn\nfull:www.other.com &COMMON\ninclude:COMMON @cn @-ads\n"
 	if err := os.WriteFile(path, []byte(content), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -44,7 +46,69 @@ func TestParseV2FlyList(t *testing.T) {
 	if got.name != "TEST" || len(got.entries) != 2 || len(got.includes) != 1 {
 		t.Fatalf("unexpected parsed list: %#v", got)
 	}
-	if got.includes[0].name != "COMMON" || !reflect.DeepEqual(got.includes[0].mustAttrs, []string{"cn"}) {
+	if !reflect.DeepEqual(got.entries[0].attrs, []string{"cn"}) {
+		t.Fatalf("attributes were not normalized and deduplicated: %#v", got.entries[0].attrs)
+	}
+	if !reflect.DeepEqual(got.entries[1].affiliations, []string{"COMMON"}) {
+		t.Fatalf("unexpected affiliations: %#v", got.entries[1].affiliations)
+	}
+	if got.includes[0].name != "COMMON" ||
+		!reflect.DeepEqual(got.includes[0].mustAttrs, []string{"cn"}) ||
+		!reflect.DeepEqual(got.includes[0].banAttrs, []string{"ads"}) {
 		t.Fatalf("unexpected include: %#v", got.includes[0])
+	}
+}
+
+func TestResolveV2FlyListIncludesAndFiltersAttrs(t *testing.T) {
+	lists := map[string]*v2flyList{
+		"COMMON": {
+			name: "COMMON",
+			entries: []v2flyRule{
+				{kind: "domain", value: "cn.example", attrs: []string{"cn"}},
+				{kind: "domain", value: "ads.example", attrs: []string{"ads"}},
+				{kind: "domain", value: "global.example"},
+			},
+		},
+		"TEST": {
+			name: "TEST",
+			includes: []v2flyInclude{
+				{name: "COMMON", mustAttrs: []string{"cn"}, banAttrs: []string{"ads"}},
+			},
+		},
+	}
+	got, err := resolveV2FlyList("TEST", lists, make(map[string]uint8))
+	if err != nil {
+		t.Fatalf("resolveV2FlyList() error = %v", err)
+	}
+	if len(got) != 1 || got[0].value != "cn.example" {
+		t.Fatalf("unexpected included entries: %#v", got)
+	}
+}
+
+func TestResolveV2FlyListDetectsCycle(t *testing.T) {
+	lists := map[string]*v2flyList{
+		"A": {name: "A", includes: []v2flyInclude{{name: "B"}}},
+		"B": {name: "B", includes: []v2flyInclude{{name: "A"}}},
+	}
+	if _, err := resolveV2FlyList("A", lists, make(map[string]uint8)); err == nil {
+		t.Fatal("expected cyclic include to fail")
+	}
+}
+
+func TestPolishV2FlyEntries(t *testing.T) {
+	entries := []v2flyRule{
+		{kind: "domain", value: "example.com"},
+		{kind: "domain", value: "sub.example.com"},
+		{kind: "full", value: "www.example.com"},
+		{kind: "keyword", value: "google"},
+	}
+	got := polishV2FlyEntries(entries)
+	if len(got) != 2 {
+		t.Fatalf("expected redundant child domains to be removed, got %#v", got)
+	}
+	for _, item := range got {
+		if item.value == "sub.example.com" || item.value == "www.example.com" {
+			t.Fatalf("redundant child rule was retained: %#v", item)
+		}
 	}
 }
