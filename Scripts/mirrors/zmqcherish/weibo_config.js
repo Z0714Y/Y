@@ -30,17 +30,30 @@ const mainConfig = {
   removeUnfollowTopic: true, //超话-未关注的
   removeUnusedPart: true, //超话-乱七八糟没用的部分
 
-
   blockIds: [], //屏蔽的用户id列表
   // profileSkin1: ["https://wx2.sinaimg.cn/large/006Y6guWly1gvjeaingvoj6046046dg802.jpg","https://wx2.sinaimg.cn/large/006Y6guWly1gvjeaiuoxtj6046046dga02.jpg","https://wx2.sinaimg.cn/large/006Y6guWly1gvjeaiytuyj60460463yv02.jpg","https://wx2.sinaimg.cn/large/006Y6guWly1gvjeaj19hvj6046046aac02.jpg","https://wx2.sinaimg.cn/large/006Y6guWly1gvjeaj5ka0j6046046jrp02.jpg","https://wx2.sinaimg.cn/large/006Y6guWly1gvjeaj9jfmj6046046dg502.jpg","https://wx2.sinaimg.cn/large/006Y6guWly1gvjeajd0hfj60460463yu02.jpg","https://wx2.sinaimg.cn/large/006Y6guWly1gvjeajfce5j6046046wet02.jpg"],	//用户页：自定义 我的相册 - 客服 8个图标（需要8项），如果不需要设置为profileSkin1: null
   // profileSkin2: ["https://wx2.sinaimg.cn/large/006Y6guWly1gvjeajhmrnj6046046jro02.jpg","https://wx2.sinaimg.cn/large/006Y6guWly1gvjeajmgs0j60460460t102.jpg","https://wx2.sinaimg.cn/large/006Y6guWly1gvjeajp9uuj6046046jrp02.jpg","https://wx2.sinaimg.cn/large/006Y6guWly1gvjeajrwrwj6046046dg102.jpg"],		//用户页：自定义 创作首页 - 任务中心 4个图标（需要4项），如果不需要设置为profileSkin2: null
 
-  profileSkin1: ["http://ww4.sinaimg.cn/mw690/acf865f8ly1geywm0xiz9g2074074tbk.gif", "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywm0l1jsg2074074ab7.gif", "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywm0f40qg2074074myw.gif", "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywm08lc7g2074074q5v.gif", "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlzuuo5g2074074n01.gif", "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlzl7oqg207407476m.gif", "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlzawwmg207407441d.gif", "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlyvqu3g2074074goe.gif"],
-  profileSkin2: ["http://ww4.sinaimg.cn/mw690/acf865f8ly1geywluvq88g2074074gol.gif", "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlu5xujg2074074gok.gif", "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywltdtcgg207407477b.gif", "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlt2k73g2074074dhg.gif"],
+  profileSkin1: [
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywm0xiz9g2074074tbk.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywm0l1jsg2074074ab7.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywm0f40qg2074074myw.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywm08lc7g2074074q5v.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlzuuo5g2074074n01.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlzl7oqg207407476m.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlzawwmg207407441d.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlyvqu3g2074074goe.gif",
+  ],
+  profileSkin2: [
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywluvq88g2074074gol.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlu5xujg2074074gok.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywltdtcgg207407477b.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlt2k73g2074074dhg.gif",
+  ],
 
   tabIconVersion: 0, //配置大于100的数才生效
   tabIconPath: "http://5b0988e595225.cdn.sohucs.com/skin-hebe.zip", //配置图标路径
-}
+};
 
 //菜单配置
 const itemMenusConfig = {
@@ -67,30 +80,29 @@ const itemMenusConfig = {
   mblog_menus_shield: true, //屏蔽
   mblog_menus_report: true, //投诉
   mblog_menus_apeal: true, //申诉
-  mblog_menus_home: true //返回首页
-}
-
+  mblog_menus_home: true, //返回首页
+};
 
 function nobyda() {
   const isQuanX = typeof $task != "undefined";
   const isSurge = typeof $httpClient != "undefined";
   const isRequest = typeof $request != "undefined";
-  const notify = (title, subtitle = '', message = '') => {
-    if (isQuanX) $notify(title, subtitle, message)
+  const notify = (title, subtitle = "", message = "") => {
+    if (isQuanX) $notify(title, subtitle, message);
     if (isSurge) $notification.post(title, subtitle, message);
-  }
+  };
   const write = (value, key) => {
     if (isQuanX) return $prefs.setValueForKey(value, key);
     if (isSurge) return $persistentStore.write(value, key);
-  }
+  };
   const read = (key) => {
     if (isQuanX) return $prefs.valueForKey(key);
     if (isSurge) return $persistentStore.read(key);
-  }
+  };
   const done = (value = {}) => {
     if (isQuanX) return $done(value);
     if (isSurge) isRequest ? $done(value) : $done();
-  }
+  };
 
   return {
     isRequest,
@@ -99,17 +111,17 @@ function nobyda() {
     notify,
     write,
     read,
-    done
-  }
+    done,
+  };
 }
 
 let $ = new nobyda();
 // $.write(JSON.stringify(isDebug), 'isDebug');
-$.write(JSON.stringify(mainConfig), 'mainConfig');
-$.write(JSON.stringify(itemMenusConfig), 'itemMenusConfig');
+$.write(JSON.stringify(mainConfig), "mainConfig");
+$.write(JSON.stringify(itemMenusConfig), "itemMenusConfig");
 // console.log($.read('isDebug'));
-console.log($.read('mainConfig'));
-console.log($.read('itemMenusConfig'));
-console.log('success');
-$.notify('微博自定义配置更改成功');
+console.log($.read("mainConfig"));
+console.log($.read("itemMenusConfig"));
+console.log("success");
+$.notify("微博自定义配置更改成功");
 $.done();
