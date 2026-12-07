@@ -18,7 +18,6 @@ package main
 import (
   "bufio"
   "bytes"
-  "slices"
   "context"
   "crypto/sha256"
   "encoding/hex"
@@ -28,6 +27,7 @@ import (
   "os"
   "os/exec"
   "path/filepath"
+  "slices"
   "sort"
   "strings"
   "time"
@@ -277,47 +277,47 @@ func v2flyRuleKey(rule v2flyRule) string {
 
 // 去除重复条目及被父级 domain 规则覆盖的冗余条目。
 func polishV2FlyEntries(entries []v2flyRule) []v2flyRule {
-    parents := make(map[string]bool)
-    for _, entry := range entries {
-      if entry.kind == "domain" {
-        parents[entry.value] = true
+  parents := make(map[string]bool)
+  for _, entry := range entries {
+    if entry.kind == "domain" {
+      parents[entry.value] = true
+    }
+  }
+  seen := make(map[string]bool, len(entries))
+  result := make([]v2flyRule, 0, len(entries))
+  for _, entry := range entries {
+    key := v2flyRuleKey(entry)
+    if seen[key] {
+      continue
+    }
+    seen[key] = true
+    if entry.kind != "domain" && entry.kind != "full" {
+      result = append(result, entry)
+      continue
+    }
+    parentKey := entry.value
+    if entry.kind == "full" {
+      parentKey = "." + parentKey
+    }
+    redundant := false
+    for {
+      _, parent, ok := strings.Cut(parentKey, ".")
+      if !ok {
+        break
+      }
+      parentKey = parent
+      if parents[parentKey] {
+        redundant = true
+        break
       }
     }
-    seen := make(map[string]bool, len(entries))
-    result := make([]v2flyRule, 0, len(entries))
-    for _, entry := range entries {
-      key := v2flyRuleKey(entry)
-      if seen[key] {
-        continue
-      }
-      seen[key] = true
-      if entry.kind != "domain" && entry.kind != "full" {
-        result = append(result, entry)
-        continue
-      }
-      parentKey := entry.value
-      if entry.kind == "full" {
-        parentKey = "." + parentKey
-      }
-      redundant := false
-      for {
-        _, parent, ok := strings.Cut(parentKey, ".")
-        if !ok {
-          break
-        }
-        parentKey = parent
-        if parents[parentKey] {
-          redundant = true
-          break
-        }
-      }
-      if !redundant {
-        result = append(result, entry)
-      }
+    if !redundant {
+      result = append(result, entry)
     }
-    sort.Slice(result, func(i, j int) bool {
-      return v2flyRuleKey(result[i]) < v2flyRuleKey(result[j])
-    })
+  }
+  sort.Slice(result, func(i, j int) bool {
+    return v2flyRuleKey(result[i]) < v2flyRuleKey(result[j])
+  })
   return result
 }
 
@@ -442,34 +442,6 @@ func parseV2FlyData(dataPath, listName string) ([]string, []string, error) {
   }
   return rules, warnings, err
 }
-// 新增全量分类模块
-// 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
-// 确保快照目录是普通目录，拒绝文件和符号链接。
-func ensureV2FlyDirectory(path string) error {
-  info, err := os.Lstat(path)
-  if err == nil {
-    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
-      return fmt.Errorf("V2Fly snapshot path is not a regular directory: %s", path)
-    }
-    return nil
-  }
-  if !os.IsNotExist(err) {
-    return err
-  }
-  if err := os.MkdirAll(path, 0755); err != nil {
-    return err
-  }
-  info, err = os.Lstat(path)
-  if err != nil {
-    return err
-  }
-  if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
-    return fmt.Errorf("V2Fly snapshot path is not a regular directory: %s", path)
-  }
-  return nil
-}
-
-
 // ------ V2Fly 分类文件构建模块 ------
 // 解析官方分类并生成独立规则文件及 manifest。
 func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (v2flyManifest, v2flyCategoryReport) {
@@ -609,41 +581,6 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
     }
   }
   return manifest, report
-}
-
-
-// ------ V2Fly 公共文件写入工具 ------
-// 原子写入分类结果，避免中断时留下不完整文件。
-func writeV2FlyFile(path string, content []byte) error {
-  old, err := os.ReadFile(path)
-  if err == nil && bytes.Equal(old, content) {
-    return nil
-  }
-  if err != nil && !os.IsNotExist(err) {
-    return err
-  }
-  temp, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".tmp-*")
-  if err != nil {
-    return err
-  }
-  tempPath := temp.Name()
-  defer os.Remove(tempPath)
-  if err := temp.Chmod(0644); err != nil {
-    temp.Close()
-    return err
-  }
-  if _, err := temp.Write(content); err != nil {
-    temp.Close()
-    return err
-  }
-  if err := temp.Sync(); err != nil {
-    temp.Close()
-    return err
-  }
-  if err := temp.Close(); err != nil {
-    return err
-  }
-  return os.Rename(tempPath, path)
 }
 
 
@@ -794,6 +731,73 @@ func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
   }
   return parsedSource{Rules: rules, Summary: summary, Warnings: warnings}, nil
 }
+
+
+// 新增全量分类模块
+// 逐个解析真实官方分类；单个分类失败时保留旧文件并继续处理。
+// 确保快照目录是普通目录，拒绝文件和符号链接。
+func ensureV2FlyDirectory(path string) error {
+  info, err := os.Lstat(path)
+  if err == nil {
+    if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+      return fmt.Errorf("V2Fly snapshot path is not a regular directory: %s", path)
+    }
+    return nil
+  }
+  if !os.IsNotExist(err) {
+    return err
+  }
+  if err := os.MkdirAll(path, 0755); err != nil {
+    return err
+  }
+  info, err = os.Lstat(path)
+  if err != nil {
+    return err
+  }
+  if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+    return fmt.Errorf("V2Fly snapshot path is not a regular directory: %s", path)
+  }
+  return nil
+}
+
+
+
+
+// ------ V2Fly 公共文件写入工具 ------
+// 原子写入分类结果，避免中断时留下不完整文件。
+func writeV2FlyFile(path string, content []byte) error {
+  old, err := os.ReadFile(path)
+  if err == nil && bytes.Equal(old, content) {
+    return nil
+  }
+  if err != nil && !os.IsNotExist(err) {
+    return err
+  }
+  temp, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".tmp-*")
+  if err != nil {
+    return err
+  }
+  tempPath := temp.Name()
+  defer os.Remove(tempPath)
+  if err := temp.Chmod(0644); err != nil {
+    temp.Close()
+    return err
+  }
+  if _, err := temp.Write(content); err != nil {
+    temp.Close()
+    return err
+  }
+  if err := temp.Sync(); err != nil {
+    temp.Close()
+    return err
+  }
+  if err := temp.Close(); err != nil {
+    return err
+  }
+  return os.Rename(tempPath, path)
+}
+
+
 
 
 // ------ V2Fly 独立原始数据输出模块 ------
