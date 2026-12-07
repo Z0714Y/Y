@@ -36,14 +36,19 @@ import (
 type greatFireCaptureWriter struct {
   file *os.File
   onError func(error)
+  failed bool
 }
 
 func (w *greatFireCaptureWriter) Write(data []byte) (int, error) {
+  if w.failed {
+    return len(data), nil
+  }
   n, err := w.file.Write(data)
   if err == nil && n != len(data) {
     err = io.ErrShortWrite
   }
   if err != nil {
+    w.failed = true
     w.onError(err)
     return len(data), nil
   }
