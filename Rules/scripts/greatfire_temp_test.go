@@ -1,7 +1,9 @@
 package main
 
 import (
+  "bytes"
   "fmt"
+  "io"
   "net/http"
   "net/http/httptest"
   "os"
@@ -11,6 +13,14 @@ import (
   "sync/atomic"
   "testing"
 )
+
+type greatFireTestWriteCloser struct {
+  io.Writer
+}
+
+func (w greatFireTestWriteCloser) Close() error {
+  return nil
+}
 
 func greatFireTestItems(total int, value string) string {
   var b strings.Builder
@@ -38,15 +48,15 @@ func TestGreatFireResponseOverFormer8MiBLimit(t *testing.T) {
   }))
   defer server.Close()
 
-  var captured int
-  domains, err := parseGreatFire(server.URL, func(string) bool { return true }, func(_ int, data []byte) {
-    captured = len(data)
+  var captured bytes.Buffer
+  domains, err := parseGreatFire(server.URL, func(string) bool { return true }, func(int) io.WriteCloser {
+    return greatFireTestWriteCloser{Writer: &captured}
   })
   if err != nil {
     t.Fatal(err)
   }
-  if captured <= 8<<20 {
-    t.Fatalf("captured response is only %d bytes", captured)
+  if captured.Len() <= 8<<20 {
+    t.Fatalf("captured response is only %d bytes", captured.Len())
   }
   if len(domains) != 0 {
     t.Fatalf("expected invalid oversized domain values to be rejected, got %d", len(domains))
