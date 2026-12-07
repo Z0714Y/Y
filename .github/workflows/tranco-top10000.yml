@@ -1,4 +1,4 @@
-name: Tranco Top 10000
+name: Popular Domain Ranking
 
 on:
   workflow_dispatch:
@@ -10,35 +10,69 @@ jobs:
   match:
     runs-on: ubuntu-latest
     steps:
-      - name: Match Direct.txt and Proxy.txt against Tranco Top 10000
+      - name: Match Direct.txt and Proxy.txt against regional and global rankings
         shell: bash
         run: |
           python3 <<'PY'
           import csv
+          import io
           import json
           import os
           import urllib.request
+          import zipfile
           from datetime import datetime, timezone
 
           def fetch(url):
               request = urllib.request.Request(
                   url,
-                  headers={"User-Agent": "Z0714Y-Y-Tranco-Top10000/1.0"}
+                  headers={"User-Agent": "Z0714Y-Y-Popular-Domain-Ranking/1.0"}
               )
               with urllib.request.urlopen(request, timeout=60) as response:
                   return response.read()
 
+          # Direct 使用中国区榜单；仅收录明确的中国本土网站。
+          china_domains = {
+              "qq.com", "baidu.com", "aliyun.com", "bilibili.com",
+              "taobao.com", "163.com", "weibo.com", "alibaba.com",
+              "jd.com", "tencent.com", "feishu.cn", "huawei.com",
+              "kuaishou.com", "1688.com", "douyin.com", "xiaohongshu.com",
+              "douban.com", "deepseek.com", "tsinghua.edu.cn", "mi.com",
+              "netease.com", "sohu.com", "ctrip.com", "csdn.net",
+              "tmall.com", "eastmoney.com", "zhihu.com", "pinduoduo.com",
+              "meituan.com", "alipay.com", "dianping.com", "ifeng.com",
+              "youku.com", "iqiyi.com", "smzdm.com", "zhipin.com",
+              "chsi.com.cn", "sjtu.edu.cn", "pku.edu.cn", "zhaopin.com",
+              "made-in-china.com", "trip.com", "xiaomi.com",
+          }
+
+          china_data = json.loads(fetch(
+              "https://netapi.com/api-json/?method=top-websites&country=cn&limit=1000"
+          ).decode("utf-8"))
+          if "results" not in china_data or len(china_data["results"]) != 1000:
+              raise RuntimeError("NetAPI 中国榜单返回数据不完整")
+
+          china_ranking = [
+              (int(item["rank"]), item["domain"].strip().lower().rstrip("."))
+              for item in china_data["results"]
+              if item["domain"].strip().lower().rstrip(".") in china_domains
+          ]
+
           metadata = json.loads(fetch("https://tranco-list.eu/api/lists/date/latest"))
           list_id = metadata["list_id"]
-          download_url = f"https://tranco-list.eu/download/{list_id}/10000"
-          ranking = list(csv.reader(fetch(download_url).decode("utf-8").splitlines()))
+          tranco_data = fetch(f"https://tranco-list.eu/download/{list_id}/10000")
+          if tranco_data[:2] == b"PK":
+              with zipfile.ZipFile(io.BytesIO(tranco_data)) as archive:
+                  tranco_text = archive.read(archive.namelist()[0]).decode("utf-8")
+          else:
+              tranco_text = tranco_data.decode("utf-8")
 
-          if len(ranking) != 10000:
-              raise RuntimeError(f"Expected 10000 ranked domains, received {len(ranking)}")
+          tranco_rows = list(csv.reader(io.StringIO(tranco_text)))
+          if len(tranco_rows) != 10000:
+              raise RuntimeError(f"Expected 10000 Tranco domains, received {len(tranco_rows)}")
 
-          ranked_domains = [
-              (int(rank), domain.strip().lower().rstrip("."))
-              for rank, domain, *_ in ranking
+          global_ranking = [
+              (int(row[0]), row[1].strip().lower().rstrip("."))
+              for row in tranco_rows
           ]
 
           psl_url = "https://publicsuffix.org/list/public_suffix_list.dat"
@@ -61,7 +95,6 @@ jobs:
           def get_public_suffix(domain):
               labels = domain.split(".")
               best = 1
-
               for i in range(len(labels)):
                   suffix = ".".join(labels[i:])
                   if suffix in exception:
@@ -70,18 +103,25 @@ jobs:
                       best = max(best, len(labels) - i)
                   if i > 0 and suffix in wildcard:
                       best = max(best, len(labels) - i + 1)
-
               return ".".join(labels[-best:])
 
           sources = {
-              "Direct.txt": "https://raw.githubusercontent.com/Z0714Y/Y/main/Rules/Direct.txt",
-              "Proxy.txt": "https://raw.githubusercontent.com/Z0714Y/Y/main/Rules/Proxy.txt",
+              "Direct.txt": (
+                  "https://raw.githubusercontent.com/Z0714Y/Y/main/Rules/Direct.txt",
+                  china_ranking,
+                  "NetAPI 中国 Top 1,000",
+              ),
+              "Proxy.txt": (
+                  "https://raw.githubusercontent.com/Z0714Y/Y/main/Rules/Proxy.txt",
+                  global_ranking,
+                  f"Tranco Top 10,000（{list_id}）",
+              ),
           }
 
           all_results = {}
           source_stats = {}
 
-          for source, url in sources.items():
+          for source, (url, ranking, ranking_name) in sources.items():
               content = fetch(url).decode("utf-8-sig")
               exact_rules = {}
               suffix_rules = {}
@@ -104,7 +144,7 @@ jobs:
                   target.setdefault(value, []).append(rule)
 
               hits = {}
-              for rank, domain in ranked_domains:
+              for rank, domain in ranking:
                   for rule in exact_rules.get(domain, []):
                       hits.setdefault(rule, (rank, domain))
 
@@ -120,28 +160,36 @@ jobs:
               )
 
               all_results[source] = results
-              source_stats[source] = (sum(map(len, exact_rules.values())) + sum(map(len, suffix_rules.values())),
-                                      len(excluded_rules), len(results))
+              source_stats[source] = (
+                  ranking_name,
+                  len(ranking),
+                  sum(map(len, exact_rules.values())) + sum(map(len, suffix_rules.values())),
+                  len(excluded_rules),
+                  len(results),
+              )
 
           summary = [
-              "# Tranco Top 10000 匹配结果",
+              "# 热门域名匹配结果",
               "",
-              f"- 榜单 ID：{list_id}",
-              f"- 获取时间：{datetime.now(timezone.utc).isoformat(timespec='seconds')}",
-              f"- 榜单域名：{len(ranked_domains)}",
+              f"- 中国榜单日期：{china_data.get('snapshot_date', '未提供')}",
+              f"- 全球榜单 ID：{list_id}",
+              f"- 报告生成时间：{datetime.now(timezone.utc).isoformat(timespec='seconds')}",
+              "- 中国榜单来源：NetAPI，CC BY 4.0，需注明来源并链接 https://netapi.com/",
               "",
           ]
 
           for source, results in all_results.items():
-              rule_count, excluded_count, hit_count = source_stats[source]
+              ranking_name, ranking_count, rule_count, excluded_count, hit_count = source_stats[source]
               summary.extend([
                   f"## {source}",
                   "",
+                  f"- 榜单：{ranking_name}",
+                  f"- 榜单域名数：{ranking_count}",
                   f"- 可匹配规则：{rule_count}",
                   f"- 排除的公共后缀规则：{excluded_count}",
                   f"- 命中规则：{hit_count}",
                   "",
-                  "| Tranco 排名 | 榜单域名 | 规则 |",
+                  "| 榜单排名 | 榜单域名 | 规则 |",
                   "|---:|---|---|",
               ])
               summary.extend(
