@@ -5,8 +5,8 @@
 //  以 Rules/scripts/config.json 中启用且被输出项引用的输入源为准。
 //  GreatFire、GFWList、V2Fly 使用专用解析器；其他远程规则源交由 custom_parser.go 自动识别格式。
 // 3. 处理流程
-//  读取上游规则和本地自定义规则，保留自定义分组，并按 Direct、Proxy 输出配置分别处理。
-//  各专用解析器完成来源内部处理；主流程负责规则合并、去重和冲突记录。
+//  读取上游规则和本地自定义规则，按 Direct、Proxy 输出配置分别处理。
+//  保留来源优先级和自定义冲突过滤逻辑，所有有效规则最终合并、统一排序和输出。
 // 4. 转换示例
 //  GreatFire 域名：example.com -> DOMAIN-SUFFIX,example.com
 //  GFWList 条目：||example.com^ -> DOMAIN-SUFFIX,example.com
@@ -1230,7 +1230,7 @@ func deduplicate(d *dataSet) {
           continue
         }
         logRemoved(item.Rule, item.Source, "COVERED", parent.Rule, "custom "+parent.Source)
-        d.Events = append(d.Events, event{"COVERED", item.Rule, parent.Rule, item.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+        d.Events = append(d.Events, event{"COVERED", item.Rule, parent.Rule, item.Source, "custom " + parent.Source, "该自定义规则已被覆盖并从输出中移除；请到自定义输入源手动删除"})
         rm[i] = true
         break
       }
@@ -1246,25 +1246,33 @@ func deduplicate(d *dataSet) {
           continue
         }
         logRemoved(item.Rule, item.Source, "COVERED", parent.Rule, "custom "+parent.Source)
-        d.Events = append(d.Events, event{"COVERED", item.Rule, parent.Rule, item.Source, "custom " + parent.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+        d.Events = append(d.Events, event{"COVERED", item.Rule, parent.Rule, item.Source, "custom " + parent.Source, "该自定义规则已被覆盖并从输出中移除；请到自定义输入源手动删除"})
         rm[i] = true
         break
       }
     }
   }
-  // 模块五：处理本地规则之间的完全重复
-  seen := map[string]entry{}
+  // 模块五：移除本地规则之间的所有完全重复项
+  duplicates := map[string][]int{}
   for i, item := range d.Entries {
-    if rm[i] {
+    if !rm[i] {
+      key := canonical(item.Rule)
+      duplicates[key] = append(duplicates[key], i)
+    }
+  }
+  for _, indices := range duplicates {
+    if len(indices) < 2 {
       continue
     }
-    key := canonical(item.Rule)
-    if previous, exists := seen[key]; exists {
-      logRemoved(item.Rule, item.Source, "DUPLICATE", previous.Rule, "custom "+previous.Source)
-      d.Events = append(d.Events, event{"DUPLICATE", item.Rule, previous.Rule, item.Source, "custom " + previous.Source, "冲突规则已移除，保留覆盖规则或先出现规则"})
+    for _, i := range indices {
+      item := d.Entries[i]
+      other := d.Entries[indices[0]]
+      if i == indices[0] {
+        other = d.Entries[indices[1]]
+      }
+      logRemoved(item.Rule, item.Source, "DUPLICATE", other.Rule, "custom "+other.Source)
+      d.Events = append(d.Events, event{"DUPLICATE", item.Rule, other.Rule, item.Source, "custom " + other.Source, "与另一条自定义规则完全重复，已从输出中移除；请到自定义输入源手动删除"})
       rm[i] = true
-    } else {
-      seen[key] = item
     }
   }
   d.Removed = rm
@@ -1496,28 +1504,21 @@ func sortRules(rules []string) {
 
 
 // ------ 输出整理模块 ------
-// prepareBody 保留自定义分组，并分别排序各组及远程规则。
+// prepareBody 合并所有有效规则，统一排序后输出。
 func prepareBody(d *dataSet) {
-  sectionRules := make([][]string, len(d.Sections))
+  rules := make([]string, 0, len(d.Entries)+len(d.Upstream))
+  comments := []string{}
+  for _, section := range d.Sections {
+    comments = append(comments, section.Comments...)
+  }
   for index, item := range d.Entries {
     if !d.Removed[index] {
-      sectionRules[item.Section] = append(sectionRules[item.Section], item.Rule)
+      rules = append(rules, item.Rule)
     }
   }
-
-  body := make([]string, 0, len(d.Entries)+len(d.Upstream)+len(d.Sections))
-  for index, section := range d.Sections {
-    if section.HasHeader {
-      body = append(body, section.Header)
-    }
-    body = append(body, section.Comments...)
-    sortRules(sectionRules[index])
-    body = append(body, sectionRules[index]...)
-  }
-
-  upstream := append([]string(nil), d.Upstream...)
-  sortRules(upstream)
-  d.Body = append(body, upstream...)
+  rules = append(rules, d.Upstream...)
+  sortRules(rules)
+  d.Body = append(comments, rules...)
 }
 
 
