@@ -689,8 +689,8 @@ jobs:
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/SanlianPure.sgmodule" SanlianPure.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/SanlianPure.v10.js" SanlianPure.v10.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/SanlianPure.v9.js" SanlianPure.v9.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlashPure.sgmodule" TaobaoFlashPure.sgmodule
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlashPure.v7.js" TaobaoFlashPure.v7.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/淘宝闪购/TaobaoFlashPure.sgmodule" TaobaoFlashPure.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/淘宝闪购/TaobaoFlashPure.v9.js" TaobaoFlashPure.v9.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.sgmodule" TencentVideoAdBlock.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule" TencentVideoHD-iPad.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Txvideoad.ipad.v1.21.js" Txvideoad.ipad.v1.21.js
