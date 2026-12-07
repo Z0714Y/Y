@@ -1,4 +1,4 @@
-# 自定义代理规则
+# 自定义域名
 DOMAIN-SUFFIX,actionnetwork.org
 DOMAIN-SUFFIX,anti-ad.net
 DOMAIN-SUFFIX,asiafinancial.com
@@ -64,12 +64,6 @@ DOMAIN-SUFFIX,opensubtitles.org
 DOMAIN-SUFFIX,pushmaster-in.xyz
 DOMAIN-SUFFIX,scrubbingcenter.com
 DOMAIN-KEYWORD,perfops
-
-
-DOMAIN,api.abc123.com
-DOMAIN,api.abc.com
-DOMAIN,2api.1abc.com
-DOMAIN,1api.1abc.com
 
 # Pansearch
 DOMAIN-KEYWORD,adapty
@@ -142,7 +136,7 @@ IP-ASN,59930
 IP-ASN,62014
 IP-ASN,62041
 
-# 补充规则 自定义域名
+# 补充自定义域名
 DOMAIN-SUFFIX,1password.com
 DOMAIN-SUFFIX,adguard.org
 DOMAIN-SUFFIX,bit.no.com
