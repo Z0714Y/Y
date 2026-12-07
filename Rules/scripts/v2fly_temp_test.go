@@ -72,6 +72,19 @@ func TestV2FlyParseRejectsInvalidInput(t *testing.T) {
   }
 }
 
+func TestV2FlyCNParseErrorIsFatal(t *testing.T) {
+  dir := t.TempDir()
+  if err := os.WriteFile(filepath.Join(dir, "cn"), []byte("domain:bad..example.com\\n"), 0600); err != nil {
+    t.Fatal(err)
+  }
+  if err := os.WriteFile(filepath.Join(dir, "other"), []byte("example.com &CN\\n"), 0600); err != nil {
+    t.Fatal(err)
+  }
+  if _, _, err := parseV2FlyData(dir, "CN"); err == nil {
+    t.Fatal("invalid CN list was masked by an affiliation")
+  }
+}
+
 func TestV2FlyIncludeAttributeFilter(t *testing.T) {
   lists := map[string]*v2flyList{
     "CHILD": {name: "CHILD", entries: []v2flyRule{
