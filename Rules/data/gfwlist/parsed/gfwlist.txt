@@ -8,7 +8,6 @@ DOMAIN-SUFFIX,85cc.us
 DOMAIN-SUFFIX,991.com
 DOMAIN-SUFFIX,996.icu
 DOMAIN-SUFFIX,5278.cc
-DOMAIN-SUFFIX,4sqi.net
 DOMAIN-SUFFIX,6do.news
 DOMAIN-SUFFIX,9bis.com
 DOMAIN-SUFFIX,9bis.net
@@ -189,7 +188,6 @@ DOMAIN-SUFFIX,am730.com.hk
 DOMAIN-SUFFIX,arena.taipei
 DOMAIN-SUFFIX,amazon.co.jp
 DOMAIN-SUFFIX,abebooks.com
-DOMAIN-SUFFIX,akamaihd.net
 DOMAIN-SUFFIX,akinator.com
 DOMAIN-SUFFIX,allmovie.com
 DOMAIN-SUFFIX,amuletmc.com
@@ -288,7 +286,6 @@ DOMAIN-SUFFIX,a248.e.akamai.net
 DOMAIN-SUFFIX,appledaily.com.tw
 DOMAIN-SUFFIX,airitilibrary.com
 DOMAIN-SUFFIX,asiansexdiary.com
-DOMAIN-SUFFIX,azurewebsites.net
 DOMAIN-SUFFIX,api.moomoobull.com
 DOMAIN-SUFFIX,api.themoviedb.org
 DOMAIN-SUFFIX,assets.nxtrace.org
@@ -476,7 +473,6 @@ DOMAIN-SUFFIX,bumingbai.net
 DOMAIN-SUFFIX,b.hatena.ne.jp
 DOMAIN-SUFFIX,blog.reimu.net
 DOMAIN-SUFFIX,blog.tiney.com
-DOMAIN-SUFFIX,bahamut.com.tw
 DOMAIN-SUFFIX,bettergpt.chat
 DOMAIN-SUFFIX,babylonbee.com
 DOMAIN-SUFFIX,banana-vpn.com
@@ -1985,7 +1981,6 @@ DOMAIN-SUFFIX,identi.ca
 DOMAIN-SUFFIX,imlive.co
 DOMAIN-SUFFIX,infura.io
 DOMAIN-SUFFIX,ifan.cz.cc
-DOMAIN-SUFFIX,i-scmp.com
 DOMAIN-SUFFIX,i818hk.com
 DOMAIN-SUFFIX,iavian.net
 DOMAIN-SUFFIX,icl-fi.org
@@ -2953,7 +2948,6 @@ DOMAIN-SUFFIX,parsevideo.com
 DOMAIN-SUFFIX,pekingduck.org
 DOMAIN-SUFFIX,phmsociety.org
 DOMAIN-SUFFIX,photofocus.com
-DOMAIN-SUFFIX,picturedip.com
 DOMAIN-SUFFIX,pixeldrain.com
 DOMAIN-SUFFIX,playpcesor.com
 DOMAIN-SUFFIX,po-kaki-to.com
@@ -3214,7 +3208,6 @@ DOMAIN-SUFFIX,schema.org
 DOMAIN-SUFFIX,schwab.com
 DOMAIN-SUFFIX,scribd.com
 DOMAIN-SUFFIX,search.com
-DOMAIN-SUFFIX,search.xxx
 DOMAIN-SUFFIX,seevpn.com
 DOMAIN-SUFFIX,sesawe.net
 DOMAIN-SUFFIX,shahit.biz
@@ -3668,7 +3661,6 @@ DOMAIN-SUFFIX,tiktokcdn.com
 DOMAIN-SUFFIX,tiltbrush.com
 DOMAIN-SUFFIX,tinypaste.com
 DOMAIN-SUFFIX,tmagazine.com
-DOMAIN-SUFFIX,tokenplus.app
 DOMAIN-SUFFIX,trendsmap.com
 DOMAIN-SUFFIX,tubeislam.com
 DOMAIN-SUFFIX,tumutanzi.com
@@ -3877,7 +3869,6 @@ DOMAIN-SUFFIX,urlborg.com
 DOMAIN-SUFFIX,uujiasu.com
 DOMAIN-SUFFIX,ultravpn.fr
 DOMAIN-SUFFIX,uc-japan.org
-DOMAIN-SUFFIX,uchicago.edu
 DOMAIN-SUFFIX,ultravpn.com
 DOMAIN-SUFFIX,unstable.icu
 DOMAIN-SUFFIX,upsangel.com
