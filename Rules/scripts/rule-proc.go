@@ -727,7 +727,7 @@ func buildData(root string, output outputConfig, loaded map[string]sourceData) (
 
 // buildDataWithHTTP 加载指定输出的来源并构建规则数据集。
 func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourceData, http httpHelpers) (*dataSet, error) {
-  splitRule, domainOf, ipOf, ancestors := buildRuleHelpers()
+  splitRule, _, _, _ := buildRuleHelpers()
   dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
   commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
   path, err := safePath(root, output.Path)
