@@ -136,6 +136,7 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
     u.RawQuery = q.Encode()
     var lastErr error
     for attempt := 0; attempt <= 3; attempt++ {
+      delay := time.Second << attempt
       req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
       if err != nil {
         return 0, nil, err
@@ -201,16 +202,11 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
           if !retryable {
             return 0, nil, lastErr
           }
-          if attempt < 3 {
-            if err := waitGreatFire(ctx, delay); err != nil {
-              return 0, nil, err
-            }
-            continue
-          }
+          delay = greatFireRetryDelay(resp, attempt)
         }
       }
       if attempt < 3 {
-        if err := waitGreatFire(ctx, time.Second<<attempt); err != nil {
+        if err := waitGreatFire(ctx, delay); err != nil {
           return 0, nil, err
         }
       }
@@ -277,7 +273,8 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
   }
   go func() {
     defer close(offsets)
-    for offset := greatFirePageSize; offset < total; offset += greatFirePageSize {
+    for page := 1; page <= pageCount; page++ {
+      offset := page * greatFirePageSize
       select {
       case offsets <- offset:
       case <-ctx.Done():
@@ -343,7 +340,11 @@ func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]str
 // 将 GreatFire 解析结果转换为主流程使用的统一来源数据。
 func parseGreatFireSource(source sourceData, root string, validSourceURL func(string) bool) (parsedSource, error) {
   base := filepath.Join(root, "Rules", "data", "greatfire")
-  tempDir, snapshotErr := os.MkdirTemp(base, ".source-*")
+  snapshotErr := os.MkdirAll(base, 0755)
+  var tempDir string
+  if snapshotErr == nil {
+    tempDir, snapshotErr = os.MkdirTemp(base, ".source-*")
+  }
   if snapshotErr != nil {
     reportLog(fmt.Sprintf("GreatFire 原始数据快照初始化失败：%v；规则处理继续。", snapshotErr))
   }
