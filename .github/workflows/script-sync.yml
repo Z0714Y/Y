@@ -169,14 +169,6 @@ jobs:
             fi
             rm -f "$CURL_ERROR"
 
-            # 再次检查实际文件大小，避免未知响应长度绕过 curl 的传输上限。
-            if [ "$(stat -c '%s' "$TMP_PATH")" -gt 52428800 ]; then
-              echo "::warning title=下载失败::$LOCAL_NAME | 文件超过50 MiB限制 | $REMOTE_URL"
-              record_result "$TARGET_DIR" "$LOCAL_NAME" "$FILE_TYPE" "下载失败" "$HTTP_STATUS" "$CURL_EXIT" "$REMOTE_URL" "文件超过50 MiB限制" "不适用" "-"
-              rm -f "$TMP_PATH"
-              return 0
-            fi
-
             # 空响应不允许覆盖已有文件，也不作为成功资源写入
             if [ ! -s "$TMP_PATH" ]; then
               echo "::warning title=下载失败::$LOCAL_NAME | HTTP $HTTP_STATUS | 文件内容为空 | $REMOTE_URL"
