@@ -129,7 +129,8 @@ func TestClassify(t *testing.T) {
 		{"A inconsistent", dnsSummary{hasIP: true, nx: 1}, dnsSummary{}, "DNS 有地址（服务结果不一致）"},
 		{"IPv6 only", dnsSummary{nodata: 3}, dnsSummary{hasIP: true}, "IPv6-only"},
 		{"A and AAAA conflict", dnsSummary{nx: 1}, dnsSummary{hasIP: true}, "DNS 结果冲突（A NXDOMAIN / AAAA 有地址）"},
-		{"CNAME", dnsSummary{cname: true}, dnsSummary{nodata: 3}, "存在 CNAME（未取得地址）"},
+		{"CNAME with AAAA NODATA", dnsSummary{cname: true}, dnsSummary{nodata: 3}, "存在 CNAME（未取得地址）"},
+		{"CNAME mixed A responses", dnsSummary{cname: true, nodata: 1}, dnsSummary{nodata: 3}, "存在 CNAME（DNS 结果不一致）"},
 		{"all NXDOMAIN", dnsSummary{nx: 3}, dnsSummary{nx: 3}, "三家 DNS 均返回 NXDOMAIN"},
 		{"incomplete", dnsSummary{failed: 1}, dnsSummary{failed: 1}, "查询不完整/待复查"},
 	}
