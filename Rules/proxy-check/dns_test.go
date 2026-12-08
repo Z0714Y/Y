@@ -96,6 +96,22 @@ func TestParseResponseRejectsInvalid(t *testing.T) {
 	}
 }
 
+func TestAllNX(t *testing.T) {
+	ps := []dnsProvider{{name: "A"}, {name: "B"}}
+	a := map[string]dnsResult{"A": {Status: "NXDOMAIN"}, "B": {Status: "NXDOMAIN"}}
+	if !allNX(a, nil, ps) {
+		t.Fatal("A NXDOMAIN from every provider should be sufficient")
+	}
+	v6 := map[string]dnsResult{"A": {Status: "NXDOMAIN"}, "B": {Status: "NODATA"}}
+	if allNX(a, v6, ps) {
+		t.Fatal("non-NXDOMAIN AAAA response must not pass")
+	}
+	a["B"] = dnsResult{Status: "NODATA"}
+	if allNX(a, nil, ps) {
+		t.Fatal("incomplete A NXDOMAIN consensus must not pass")
+	}
+}
+
 func TestSummarize(t *testing.T) {
 	s := summarize(map[string]dnsResult{
 		"a": {Status: "NOERROR", IPs: []string{"1.1.1.1"}},
