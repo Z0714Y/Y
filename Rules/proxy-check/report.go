@@ -25,7 +25,7 @@ func writeReport(path string, results []domainResult, start, end time.Time) erro
 	}
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "# Proxy 域名检测报告\n\n- 检测时间：%s\n- 输入文件：`Rules/Proxy.txt`\n- 检测规则：`DOMAIN-SUFFIX`、`DOMAIN`\n- 去重域名：%d\n- DNS 请求尝试总数：%d\n- 总耗时：%s\n- 检测方式：全量第一轮；所有通过预检的 DNS 均 NXDOMAIN 的域名最多复查两轮\n- 复查间隔：第二轮 45 秒；第三轮 4 分 30 秒\n\n",
+	fmt.Fprintf(&b, "# Proxy 域名检测报告\n\n- 检测时间：%s\n- 输入文件：`Rules/Proxy.txt`\n- 检测规则：`DOMAIN-SUFFIX`、`DOMAIN`\n- 去重域名：%d\n- DNS 请求尝试总数：%d\n- 总耗时：%s\n- 检测方式：全量第一轮；所有通过预检的 DNS 均 NXDOMAIN 的域名最多复查两轮\n- 复查间隔：第二轮 5 秒；第三轮 5 秒\n\n",
 		end.Format("2006-01-02 15:04:05 MST"), len(results), sum(requests), end.Sub(start).Round(time.Millisecond))
 
 	fmt.Fprint(&b, "## 分类统计\n\n| 分类 | 数量 |\n|---|---:|\n")
