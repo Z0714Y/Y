@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-08 11:19:25（北京时间）
+> 更新时间：2026-12-08 11:25:20（北京时间）
 
 ## 数据源
 
@@ -9,9 +9,9 @@
 | <small>CUSTOM<br>PROXY</small> | <small>本地</small> | <small>成功</small> | <small>116</small> | <small>0</small> |
 | <small>CUSTOM<br>DIRECT</small> | <small>本地</small> | <small>成功</small> | <small>98</small> | <small>1</small> |
 | <small>GREATFIRE</small> | <small>远程</small> | <small>成功</small> | <small>35597</small> | <small>0</small> |
-| <small>GFWLIST</small> | <small>远程</small> | <small>部分成功</small> | <small>1493</small> | <small>1</small> |
+| <small>GFWLIST</small> | <small>远程</small> | <small>部分<br>成功</small> | <small>1493</small> | <small>1</small> |
 | <small>TELEGRAM</small> | <small>远程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
-| <small>V2FLY</small> | <small>远程</small> | <small>部分成功</small> | <small>6335</small> | <small>44</small> |
+| <small>V2FLY</small> | <small>远程</small> | <small>部分<br>成功</small> | <small>6335</small> | <small>44</small> |
 | <small>ACL4SSR</small> | <small>远程</small> | <small>成功</small> | <small>172</small> | <small>0</small> |
 
 ### 异常与处理详情
