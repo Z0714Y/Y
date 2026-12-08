@@ -756,11 +756,9 @@ func appendReportList(lines *[]string, items []string) {
     return
   }
   *lines = append(*lines, items[:2]...)
-  *lines = append(*lines, "", "> <details>", "> <summary><small>展开更多</small></summary>", ">")
-  for _, item := range items[2:] {
-    *lines = append(*lines, "> "+item)
-  }
-  *lines = append(*lines, ">", "> </details>")
+  *lines = append(*lines, "", "<ul><li><details>", "<summary>展开更多</summary>", "")
+  *lines = append(*lines, items[2:]...)
+  *lines = append(*lines, "", "</details></li></ul>")
 }
 
 // ------ 来源执行报告 ------
@@ -851,7 +849,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
 			count = strconv.Itoa(report.Count)
 		}
 		lines = append(lines, fmt.Sprintf("| <small>%s</small> | <small>%s</small> | <small>%s</small> | <small>%s</small> | <small>%d</small> |",
-			strings.ReplaceAll(strings.ToUpper(name), "_", "<br>"), kind, strings.Replace(report.Status, "部分成功", "部分<br>成功", 1), count, attention))
+			strings.ReplaceAll(strings.ToUpper(name), "_", "<br>"), kind, strings.Replace(report.Status, "部分成功", "部&#8288;分<br>成&#8288;功", 1), count, attention))
 
 		details := []string{}
 		if report.Summary != "" {
@@ -1019,13 +1017,12 @@ func writeReport(root string, ds []*dataSet) error {
 		}
 		lines = append(lines, "")
 		lines = append(lines,
-			"<blockquote>",
-			"<details>",
+			"<ul><li><details>",
 			fmt.Sprintf("<summary>展开 %s 明细（%d 项）</summary>", name, len(selected)),
 			"",
 		)
 		lines = append(lines, details...)
-		lines = append(lines, "</details>", "</blockquote>")
+		lines = append(lines, "</details></li></ul>")
 	}
 
 	path, err := reportFilePath(root)
