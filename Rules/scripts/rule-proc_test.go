@@ -382,6 +382,32 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	if !strings.Contains(proxyDetails, "<summary>展开更多</summary>") {
 		t.Error("nested proxy lists must use the shared expand-more control")
 	}
+	assertFolded := func(section, first, second, third string) {
+		t.Helper()
+		firstAt := strings.Index(section, first)
+		secondAt := strings.Index(section, second)
+		foldAt := strings.Index(section, "<summary>展开更多</summary>")
+		thirdAt := strings.Index(section, third)
+		if firstAt < 0 || secondAt < 0 || foldAt < 0 || thirdAt < 0 ||
+			!(firstAt < foldAt && secondAt < foldAt && foldAt < thirdAt) {
+			t.Errorf("list must show its first two items before the fold and the third after it: %q", section)
+		}
+	}
+	duplicateStart := strings.Index(proxyDetails, "**完全重复 · 3 项**")
+	duplicateEnd := strings.Index(proxyDetails[duplicateStart+1:], "**自定义规则被覆盖")
+	if duplicateStart >= 0 && duplicateEnd >= 0 {
+		assertFolded(proxyDetails[duplicateStart:duplicateStart+1+duplicateEnd],
+			"DOMAIN,a.example.com", "DOMAIN,a2.example.com", "DOMAIN,a3.example.com")
+	} else {
+		t.Error("duplicate category section not found")
+	}
+	whiteStart := strings.Index(proxyDetails, "**白名单未生效 · 3 项**")
+	if whiteStart >= 0 {
+		assertFolded(proxyDetails[whiteStart:],
+			"DOMAIN,f.example.com", "DOMAIN,f2.example.com", "DOMAIN,f3.example.com")
+	} else {
+		t.Error("white-list conflict category section not found")
+	}
 
 	stepSummary, err := os.ReadFile(summary)
 	if err != nil {
