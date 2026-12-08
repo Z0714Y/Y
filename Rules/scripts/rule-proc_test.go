@@ -356,21 +356,17 @@ func TestReportListsAreCollapsible(t *testing.T) {
 			t.Errorf("report does not contain %q", want)
 		}
 	}
-	if got := strings.Count(report, "<details>"); got != 4 {
-		t.Errorf("report has %d collapsible sections, want 4", got)
+	if got := strings.Count(report, "<details>"); got != 3 {
+		t.Errorf("report has %d collapsible sections, want 3", got)
 	}
-	if strings.Contains(report, "<ul><li><details>") {
-		t.Error("outer conflict details must not be wrapped in list elements")
+	if strings.Contains(report, "<summary>展开 proxy 明细（10 项）</summary>") {
+		t.Error("proxy details must be visible by default, without an outer expand control")
 	}
-	outerStart := strings.Index(report, "<summary>展开 proxy 明细（10 项）</summary>")
-	if outerStart < 0 {
-		t.Fatal("proxy detail section not found")
+	conflictStart := strings.Index(report, "### proxy")
+	if conflictStart < 0 {
+		t.Fatal("proxy conflict section not found")
 	}
-	outerEnd := strings.LastIndex(report[outerStart:], "</details>")
-	if outerEnd < 0 {
-		t.Fatal("proxy detail section is not closed")
-	}
-	proxyDetails := report[outerStart : outerStart+outerEnd]
+	proxyDetails := report[conflictStart:]
 	for _, want := range []string{
 		"DOMAIN,a.example.com", "DOMAIN,a2.example.com", "DOMAIN,a3.example.com",
 		"DOMAIN,f.example.com", "DOMAIN,f2.example.com", "DOMAIN,f3.example.com",
@@ -378,9 +374,6 @@ func TestReportListsAreCollapsible(t *testing.T) {
 		if !strings.Contains(proxyDetails, want) {
 			t.Errorf("proxy details do not contain %q", want)
 		}
-	}
-	if !strings.Contains(proxyDetails, "<summary>展开更多</summary>") {
-		t.Error("nested proxy lists must use the shared expand-more control")
 	}
 	assertFolded := func(first, second, third string, foldAt int) {
 		t.Helper()
