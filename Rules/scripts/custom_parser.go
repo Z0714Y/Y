@@ -91,6 +91,14 @@ func NormalizeDomain(value string) (string, bool) {
 
 
 // ------ 规则列表解析模块 ------
+// 记录自定义域名自动清理结果。
+type domainCleanup struct {
+  Original string
+  Domain string
+  Characters []string
+  Line int
+}
+
 // 清理域名校验失败时发现的不可见字符。
 func cleanCustomDomainInvisible(value string) (string, []string) {
   chars := []struct {
@@ -155,7 +163,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
   return parseRuleListAuto(content, nil)
 }
 
-func parseRuleListAuto(content string, onDomainCleanup func(string, string, []string, int)) ([]string, error) {
+func parseRuleListAuto(content string, onDomainCleanup func(domainCleanup)) ([]string, error) {
   // 判断字符是否为 ASCII 数字。
   isASCIIDigit := func(r rune) bool { return r >= '0' && r <= '9' }
   // 判断字符是否为 ASCII 字母。
@@ -370,7 +378,7 @@ func parseRuleListAuto(content string, onDomainCleanup func(string, string, []st
       return "", false
     }
     if onDomainCleanup != nil {
-      onDomainCleanup(value, domain, chars, line)
+      onDomainCleanup(domainCleanup{Original: value, Domain: domain, Characters: chars, Line: line})
     }
     return domain, true
   }
