@@ -82,7 +82,7 @@ func main() {
 	var wg sync.WaitGroup
 	errs:=make(chan error,2); wg.Add(2)
 	go func(){ defer wg.Done(); errs<-runCheck("Proxy.txt",proxy,proxyOutputPath,proxyProviders,40) }()
-	go func(){ defer wg.Done(); errs<-runCheck("Direct.txt",direct,directOutputPath,directProviders,12) }()
+	go func(){ defer wg.Done(); errs<-runCheck("Direct.txt",direct,directOutputPath,directProviders,24) }()
 	wg.Wait(); close(errs); failed:=false
 	for e:=range errs { if e!=nil { fmt.Fprintln(os.Stderr,e); failed=true } }
 	if failed { os.Exit(1) }
