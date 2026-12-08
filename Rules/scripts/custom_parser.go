@@ -590,7 +590,7 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
       rule, err = parseStandaloneRule(line, lineNumber+1)
     }
     if err != nil {
-      return nil, err
+      return parsedRuleList{}, err
     }
     kind, value, _ := strings.Cut(rule, ",")
     key := rule
