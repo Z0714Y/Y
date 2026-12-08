@@ -1,21 +1,3 @@
-// 文件说明：rule-proc.go
-// 1. 功能目标
-//  读取配置并调度规则源，统一完成规则过滤、合并、去重、排序和文件输出。
-// 2. 数据来源
-//  以 Rules/scripts/config.json 中启用且被输出项引用的输入源为准。
-//  GreatFire、GFWList、V2Fly 使用专用解析器；其他远程规则源交由 custom_parser.go 自动识别格式。
-// 3. 处理流程
-//  读取上游规则和本地自定义规则，按 Direct、Proxy 输出配置分别处理。
-//  保留来源优先级和自定义冲突过滤逻辑，所有有效规则最终合并、统一排序和输出。
-// 4. 转换示例
-//  GreatFire 域名：example.com -> DOMAIN-SUFFIX,example.com
-//  GFWList 条目：||example.com^ -> DOMAIN-SUFFIX,example.com
-//  V2Fly 条目：domain:example.com -> DOMAIN-SUFFIX,example.com
-//  通用规则：HOST-SUFFIX,example.com -> DOMAIN-SUFFIX,example.com
-// 5. 输出格式
-//  输出统一使用 类型,值 两字段格式，例如 DOMAIN,example.com、DOMAIN-SUFFIX,example.com、IP-CIDR,192.0.2.0/24。
-//  具体输出路径由 config.json 决定；同时生成规则统计信息和冲突报告。
-
 // 文件说明：main.go
 // 程序入口、配置加载、输出整理及文件写入。
 
@@ -744,13 +726,13 @@ func writeOutput(d *dataSet) error {
   oldContent := strings.Join(d.Old, "\n")
   newContent := strings.TrimSuffix(content, "\n")
   if len(d.Old) > 0 && normalizeOutputTimestamp(oldContent) == normalizeOutputTimestamp(newContent) {
-    reportLog(name + " unchanged; skip writing.")
+    writeLog(name + " unchanged; skip writing.")
     return nil
   }
   if err := writeAtomicFile(d.Path, []byte(content)); err != nil {
     return err
   }
-  reportLog(fmt.Sprintf("Output: %s; added rules: %d; removed rules: %d; total unique rules: %d", d.Path, stats.Added, stats.Removed, len(stats.NewRules)))
+  writeLog(fmt.Sprintf("Output: %s; added rules: %d; removed rules: %d; total unique rules: %d", d.Path, stats.Added, stats.Removed, len(stats.NewRules)))
   return nil
 }
 
