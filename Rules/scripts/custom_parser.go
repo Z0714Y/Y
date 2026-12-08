@@ -159,11 +159,18 @@ func splitRuleLines(content string) []string {
   return lines
 }
 
-func ParseRuleListAuto(content string) ([]string, error) {
-  return parseRuleListAuto(content, nil)
+type parsedRuleList struct {
+  Rules []string
+  Cleanups []domainCleanup
 }
 
-func parseRuleListAuto(content string, onDomainCleanup func(domainCleanup)) ([]string, error) {
+func ParseRuleListAuto(content string) ([]string, error) {
+  result, err := parseRuleListAuto(content)
+  return result.Rules, err
+}
+
+func parseRuleListAuto(content string) (parsedRuleList, error) {
+  cleanups := []domainCleanup{}
   // 判断字符是否为 ASCII 数字。
   isASCIIDigit := func(r rune) bool { return r >= '0' && r <= '9' }
   // 判断字符是否为 ASCII 字母。
@@ -377,9 +384,7 @@ func parseRuleListAuto(content string, onDomainCleanup func(domainCleanup)) ([]s
     if !ok {
       return "", false
     }
-    if onDomainCleanup != nil {
-      onDomainCleanup(domainCleanup{Original: value, Domain: domain, Characters: chars, Line: line})
-    }
+    cleanups = append(cleanups, domainCleanup{Original: value, Domain: domain, Characters: chars, Line: line})
     return domain, true
   }
   // 按规则类型校验字段，并生成统一格式的规则。
@@ -452,11 +457,11 @@ func parseRuleListAuto(content string, onDomainCleanup func(domainCleanup)) ([]s
   splitRuleFields := func(line string, lineNumber int) ([]string, error) {
     comma := strings.IndexByte(line, ',')
     if comma < 0 {
-      return nil, fmt.Errorf("missing rule value at line %d", lineNumber)
+      return parsedRuleList{}, fmt.Errorf("missing rule value at line %d", lineNumber)
     }
     ruleType := pythonTrimSpace(line[:comma])
     if ruleType == "" || strings.ContainsRune(ruleType, '"') {
-      return nil, fmt.Errorf("invalid rule type at line %d", lineNumber)
+      return parsedRuleList{}, fmt.Errorf("invalid rule type at line %d", lineNumber)
     }
     isUserAgent := strings.EqualFold(ruleType, "USER-AGENT")
     value := strings.TrimLeftFunc(line[comma+1:], isPythonSpace)
@@ -480,26 +485,26 @@ func parseRuleListAuto(content string, onDomainCleanup func(domainCleanup)) ([]s
           i++
         }
         if i < len(runes) && runes[i] == ',' && isUserAgent {
-          return nil, fmt.Errorf("unexpected trailing field at line %d", lineNumber)
+          return parsedRuleList{}, fmt.Errorf("unexpected trailing field at line %d", lineNumber)
         }
         if i < len(runes) && runes[i] != ',' {
-          return nil, fmt.Errorf("invalid quoted field at line %d", lineNumber)
+          return parsedRuleList{}, fmt.Errorf("invalid quoted field at line %d", lineNumber)
         }
         break
       }
       if !closed {
-        return nil, fmt.Errorf("unclosed quoted field at line %d", lineNumber)
+        return parsedRuleList{}, fmt.Errorf("unclosed quoted field at line %d", lineNumber)
       }
       return []string{ruleType, pythonTrimSpace(field.String())}, nil
     }
     if end := strings.IndexByte(value, ','); end >= 0 {
       if isUserAgent {
-        return nil, fmt.Errorf("unexpected trailing field at line %d", lineNumber)
+        return parsedRuleList{}, fmt.Errorf("unexpected trailing field at line %d", lineNumber)
       }
       value = value[:end]
     }
     if strings.ContainsRune(value, '"') {
-      return nil, fmt.Errorf("unexpected quote at line %d", lineNumber)
+      return parsedRuleList{}, fmt.Errorf("unexpected quote at line %d", lineNumber)
     }
     return []string{ruleType, pythonTrimSpace(value)}, nil
   }
@@ -559,7 +564,7 @@ func parseRuleListAuto(content string, onDomainCleanup func(domainCleanup)) ([]s
     return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
   }
   if !utf8.ValidString(content) {
-    return nil, fmt.Errorf("source is not valid UTF-8")
+    return parsedRuleList{}, fmt.Errorf("source is not valid UTF-8")
   }
   content = strings.TrimPrefix(content, "\ufeff")
   seen := make(map[string]bool)
@@ -598,9 +603,9 @@ func parseRuleListAuto(content string, onDomainCleanup func(domainCleanup)) ([]s
     }
   }
   if !hasRules {
-    return nil, fmt.Errorf("source contains no rules")
+    return parsedRuleList{}, fmt.Errorf("source contains no rules")
   }
-  return rules, nil
+  return parsedRuleList{Rules: rules, Cleanups: cleanups}, nil
 }
 
 
@@ -623,18 +628,19 @@ func parseCustomSource(source sourceData, fetchSource func(string) (string, erro
       strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") {
       continue
     }
-    parsed, err := parseRuleListAuto(line, func(cleanup domainCleanup) {
-      cleanup.Line = lineNumber + 1
-      cleanups = append(cleanups, cleanup)
-    })
-    if err != nil || len(parsed) != 1 {
+    parsed, err := parseRuleListAuto(line)
+    if err != nil || len(parsed.Rules) != 1 {
       if err == nil {
-        err = fmt.Errorf("expected exactly one normalized rule, got %d", len(parsed))
+        err = fmt.Errorf("expected exactly one normalized rule, got %d", len(parsed.Rules))
       }
       warnings = append(warnings, fmt.Sprintf("第 %d 行 %q：%v", lineNumber+1, line, err))
       continue
     }
-    rules = append(rules, parsed[0])
+    for _, cleanup := range parsed.Cleanups {
+      cleanup.Line = lineNumber + 1
+      cleanups = append(cleanups, cleanup)
+    }
+    rules = append(rules, parsed.Rules[0])
   }
   if len(rules) == 0 {
     return parsedSource{Warnings: warnings, Cleanups: cleanups}, fmt.Errorf("automatic rule format detection found no valid rules")
