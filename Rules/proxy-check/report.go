@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func writeReport(path, source string, results []domainResult, start, end time.Time) error {
+func writeReport(path,source string,results []domainResult,ps []dnsProvider,start,end time.Time) error {
 	counts := map[string]int{}
 	requests := map[string]int{}
 	failures := map[string]int{}
@@ -34,7 +34,7 @@ func writeReport(path, source string, results []domainResult, start, end time.Ti
 	for _, k := range keys { fmt.Fprintf(&b, "%s：%d\n", k, counts[k]) }
 
 	fmt.Fprintln(&b, "\nDNS 服务统计")
-	for _, p := range dnsProviders() {
+	for _, p := range ps {
 		fmt.Fprintf(&b, "%s：请求尝试 %d，最终失败 %d，重试 %d 次\n", p.name, requests[p.name], failures[p.name], retries[p.name])
 	}
 
@@ -42,8 +42,8 @@ func writeReport(path, source string, results []domainResult, start, end time.Ti
 	fmt.Fprintln(&b, "规则\t域名\t第一轮 A\t第一轮 AAAA\t第二轮 A/AAAA\t第三轮 A/AAAA\t最终分类")
 	for _, r := range results {
 		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\t%s\n",
-			strings.Join(r.Rules, "、"), r.Domain, formatDNSMap(r.A), formatDNSMap(r.AAAA),
-			formatRound(r.R2A, r.R2AAAA), formatRound(r.R3A, r.R3AAAA), r.Category)
+			strings.Join(r.Rules, "、"), r.Domain, formatDNSMap(r.A,ps), formatDNSMap(r.AAAA,ps),
+			formatRound(r.R2A,r.R2AAAA,ps), formatRound(r.R3A,r.R3AAAA,ps), r.Category)
 	}
 
 	fmt.Fprintln(&b, "\n判定说明")
@@ -71,7 +71,7 @@ func formatDNS(r dnsResult) string {
 	return v
 }
 
-func formatDNSMap(m map[string]dnsResult) string {
+func formatDNSMap(m map[string]dnsResult,ps []dnsProvider) string {
 	if len(m) == 0 { return "—" }
 	var a []string
 	for _, p := range dnsProviders() {
@@ -80,9 +80,9 @@ func formatDNSMap(m map[string]dnsResult) string {
 	return strings.Join(a, "；")
 }
 
-func formatRound(a, v6 map[string]dnsResult) string {
+func formatRound(a,v6 map[string]dnsResult,ps []dnsProvider) string {
 	if len(a) == 0 { return "—" }
-	return "A[" + formatDNSMap(a) + "] AAAA[" + formatDNSMap(v6) + "]"
+	return "A[" + formatDNSMap(a,ps) + "] AAAA[" + formatDNSMap(v6,ps) + "]"
 }
 
 func cleanCell(s string) string {
