@@ -109,19 +109,24 @@ func main() {
 						if a.failed > 0 || a.nx+a.nodata > 0 {
 							r.Category = "DNS 有地址（服务结果不一致）"
 						}
-					} else if a.cname {
-						r.Category = "存在 CNAME（未取得地址）"
 					} else {
 						r.AAAA = queryAll(ctx, client, r.Domain, 28)
 						v6 := summarize(r.AAAA)
 						switch {
+						case v6.hasIP && a.cname:
+							r.Category = "CNAME 指向 IPv6 地址"
+						case v6.hasIP && a.nx > 0:
+							r.Category = "DNS 结果冲突（A NXDOMAIN / AAAA 有地址）"
 						case v6.hasIP:
 							r.Category = "IPv6-only"
-							if v6.failed > 0 || v6.nx+v6.nodata > 0 {
-								r.Category = "存在 IPv6（服务结果不一致）"
+							if a.failed+v6.failed > 0 || v6.nx+v6.nodata > 0 {
+								r.Category = "存在 IPv6（DNS 服务结果不一致）"
 							}
-						case v6.cname:
+						case a.cname || v6.cname:
 							r.Category = "存在 CNAME（未取得地址）"
+							if a.failed+v6.failed > 0 || a.nx+v6.nx > 0 {
+								r.Category = "存在 CNAME（DNS 结果不一致）"
+							}
 						case a.failed+v6.failed > 0:
 							r.Category = "查询不完整/待复查"
 						case a.nx == len(providers) && v6.nx == len(providers):
