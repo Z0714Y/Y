@@ -1,13 +1,14 @@
 # NAME: Direct.txt
-# UPDATED: 2026-12-08 10:45:03
+# UPDATED: 2026-12-08 17:18:21
 # REPO: https://github.com/Z0714Y/Y
 # DOMAIN: 23
-# DOMAIN-SUFFIX: 6505
+# DOMAIN-SUFFIX: 6504
 # DOMAIN-KEYWORD: 37
 # IP-CIDR: 30
 # IP-CIDR6: 10
 # GEOIP: 1
-# TOTAL: 6606 (自定义:98条 + v2fly:6335条 + acl4ssr:172条)
+# REMOVED: 1
+# TOTAL: 6605 (自定义:97条 + v2fly:6335条 + acl4ssr:172条)
 
 DOMAIN,api.alibabacloud.com
 DOMAIN,api.blipsandchitz.me
@@ -707,7 +708,6 @@ DOMAIN-SUFFIX,anjukestatic.com
 DOMAIN-SUFFIX,api-building.fun
 DOMAIN-SUFFIX,apigwtencent.com
 DOMAIN-SUFFIX,apple-mapkit.com
-DOMAIN-SUFFIX,azure-apihub.net
 DOMAIN-SUFFIX,aliyundrive.cloud
 DOMAIN-SUFFIX,activity-wbsj.com
 DOMAIN-SUFFIX,aigefurniture.com
