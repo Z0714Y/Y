@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-08 18:11:30（北京时间）
+> 更新时间：2026-12-08 18:16:55（北京时间）
 
 ## 数据源
 
@@ -29,7 +29,7 @@
 <ul>
 <li style="list-style:none"><details>
 <summary>展开更多</summary>
-<br>全量分类处理：状态：完成；成功 1561 个，失败 0 个；官方分类：1561 个
+<div>全量分类处理：状态：完成；成功 1561 个，失败 0 个；官方分类：1561 个</div>
 <p>异常：CN 跳过 3 条无法安全转换的正则表达式规则。</p>
 <p>异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则。</p>
 <p>异常：AMAZON 跳过 3 条无法安全转换的正则表达式规则。</p>
@@ -97,7 +97,7 @@
 <ul>
 <li style="list-style:none"><details>
 <summary>展开更多</summary>
-<br>DOMAIN-SUFFIX,cnbbnews.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除
+<div>DOMAIN-SUFFIX,cnbbnews.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</div>
 <p>DOMAIN-SUFFIX,chinaview.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,chenshan20042005.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,freedominfonetweb.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
@@ -287,7 +287,7 @@
 <ul>
 <li style="list-style:none"><details>
 <summary>展开更多</summary>
-<br>DOMAIN-SUFFIX,51.ca → DOMAIN-SUFFIX,51.ca（gfwlist ↔ greatfire）；与较早远程来源重复，已移除
+<div>DOMAIN-SUFFIX,51.ca → DOMAIN-SUFFIX,51.ca（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</div>
 <p>DOMAIN-SUFFIX,0rz.tw → DOMAIN-SUFFIX,0rz.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,1lib.sk → DOMAIN-SUFFIX,1lib.sk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,8-d.com → DOMAIN-SUFFIX,8-d.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -3047,7 +3047,7 @@
 <ul>
 <li style="list-style:none"><details>
 <summary>展开更多</summary>
-<br>adservice.google.com → DOMAIN-SUFFIX,google.com（GFWList 白名单 ↔ 上游）；白名单条目位于保留的上游父规则之下，无法完全排除
+<div>adservice.google.com → DOMAIN-SUFFIX,google.com（GFWList 白名单 ↔ 上游）；白名单条目位于保留的上游父规则之下，无法完全排除</div>
 <p>c.pki.goog → DOMAIN-SUFFIX,pki.goog（GFWList 白名单 ↔ 上游）；白名单条目位于保留的上游父规则之下，无法完全排除</p>
 <p>cdn-china.ampproject.org → DOMAIN-SUFFIX,ampproject.org（GFWList 白名单 ↔ 上游）；白名单条目位于保留的上游父规则之下，无法完全排除</p>
 <p>cdn.ampproject.org → DOMAIN-SUFFIX,ampproject.org（GFWList 白名单 ↔ 上游）；白名单条目位于保留的上游父规则之下，无法完全排除</p>
@@ -3097,7 +3097,7 @@
 <ul>
 <li style="list-style:none"><details>
 <summary>展开更多</summary>
-<br>DOMAIN,ntp.aliyun.com → DOMAIN-SUFFIX,aliyun.com（v2fly）；被上游域名后缀规则覆盖，已移除
+<div>DOMAIN,ntp.aliyun.com → DOMAIN-SUFFIX,aliyun.com（v2fly）；被上游域名后缀规则覆盖，已移除</div>
 <p>DOMAIN,ntp.tencent.com → DOMAIN-SUFFIX,tencent.com（v2fly）；被上游域名后缀规则覆盖，已移除</p>
 <p>DOMAIN,ntp1.aliyun.com → DOMAIN-SUFFIX,aliyun.com（v2fly）；被上游域名后缀规则覆盖，已移除</p>
 <p>DOMAIN,ntp2.aliyun.com → DOMAIN-SUFFIX,aliyun.com（v2fly）；被上游域名后缀规则覆盖，已移除</p>
@@ -3191,7 +3191,7 @@
 <ul>
 <li style="list-style:none"><details>
 <summary>展开更多</summary>
-<br>DOMAIN-SUFFIX,smtcdns.net → DOMAIN-SUFFIX,smtcdns.net（acl4ssr）；重复规则已移除，保留首次出现的规则
+<div>DOMAIN-SUFFIX,smtcdns.net → DOMAIN-SUFFIX,smtcdns.net（acl4ssr）；重复规则已移除，保留首次出现的规则</div>
 <p>DOMAIN-SUFFIX,71.am → DOMAIN-SUFFIX,71.am（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,56.com → DOMAIN-SUFFIX,56.com（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,58.com → DOMAIN-SUFFIX,58.com（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
