@@ -764,268 +764,312 @@ func appendReportList(lines *[]string, items []string) {
 // ------ 来源执行报告 ------
 // 将所有来源的状态和异常集中写入一个 Markdown 文件。
 func writeSourceReports(root string, ds []*dataSet) error {
-  reports := map[string]sourceReport{}
-  for _, data := range ds {
-    for _, report := range data.SourceReports {
-      reports[report.Type] = report
-    }
-  }
-  names := make([]string, 0, len(reports))
-  seen := make(map[string]bool, len(reports))
-  for _, data := range ds {
-    for _, report := range data.SourceReports {
-      if !seen[report.Type] {
-        names = append(names, report.Type)
-        seen[report.Type] = true
-      }
-    }
-  }
-  path, err := reportFilePath(root)
-  if err != nil {
-    return err
-  }
-  previousLines, err := linesFromFile(path)
-  if err != nil && !os.IsNotExist(err) {
-    return err
-  }
-  previous := strings.Join(previousLines, "\n")
-  conflictSection := ""
-  marker := "## 规则冲突与白名单问题"
-  for index, line := range previousLines {
-    if line == marker {
-      conflictSection = strings.TrimSpace(strings.Join(previousLines[index:], "\n"))
-      break
-    }
-  }
-  timestamp := time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")
-  lines := []string{"# 规则处理报告", "更新时间：" + timestamp + "（北京时间）", "", "## 数据源处理情况"}
-  sourceCountWarning := func(previous string, current int) string {
-    match := sourceCountPattern.FindStringSubmatch(previous)
-    if len(match) < 2 {
-      return ""
-    }
-    oldCount, err := strconv.Atoi(match[1])
-    if err != nil || oldCount < 100 {
-      return ""
-    }
-    difference := current - oldCount
-    absolute := difference
-    if absolute < 0 {
-      absolute = -absolute
-    }
-    if absolute < 100 || float64(absolute)*2 < float64(oldCount) {
-      return ""
-    }
-    percentage := int(float64(absolute)*100/float64(oldCount) + 0.5)
-    direction := "增加"
-    if difference < 0 {
-      direction = "减少"
-    }
-    return fmt.Sprintf("较上次成功记录%s %d 条（%d%%，%d → %d）；仅提示，不阻止更新。", direction, absolute, percentage, oldCount, current)
-  }
-  for _, name := range names {
-    report := reports[name]
-    kind := report.Kind
-    if kind == "" {
-      kind = "远程"
-    }
-    previousSource := ""
-    sourceTitle := "### 来源：" + strings.ToUpper(name)
-    for index, line := range previousLines {
-      if line != sourceTitle {
-        continue
-      }
-      end := len(previousLines)
-      for next := index + 1; next < len(previousLines); next++ {
-        if strings.HasPrefix(previousLines[next], "### 来源：") || previousLines[next] == marker {
-          end = next
-          break
-        }
-      }
-      previousSource = strings.Join(previousLines[index:end], "\n")
-      break
-    }
-    lines = append(lines, "", sourceTitle, "来源类型："+kind, "状态："+report.Status)
-    if report.Summary != "" {
-      lines = append(lines, "全量分类处理："+strings.Join(strings.Fields(report.Summary), " "))
-    }
-    if report.Status != "失败" {
-      lines = append(lines, fmt.Sprintf("最终保留规则：%d 条", report.Count))
-    } else {
-      lines = append(lines, "规则数量：未完成", "错误："+markdownCode(report.Error))
-    }
-    if len(report.Cleanups) > 0 {
-      lines = append(lines, fmt.Sprintf("自动清理：%d 条", len(report.Cleanups)), "")
-      cleanups := make([]string, 0, len(report.Cleanups))
-      for _, cleanup := range report.Cleanups {
-        line := ""
-        if cleanup.Line > 0 {
-          line = fmt.Sprintf("第 %d 行：", cleanup.Line)
-        }
-        cleanups = append(cleanups, fmt.Sprintf(
-          "- %s规则 %s；发现 %s；清理后域名 %s",
-          line,
-          markdownCode(cleanup.Original),
-          strings.Join(cleanup.Characters, ", "),
-          markdownCode(cleanup.Domain),
-        ))
-      }
-      appendReportList(&lines, cleanups)
-    }
-    if len(report.Warnings) > 0 {
-      lines = append(lines, fmt.Sprintf("异常项：%d 条", len(report.Warnings)), "")
-      warnings := make([]string, 0, len(report.Warnings))
-      for _, warning := range report.Warnings {
-        warnings = append(warnings, "- "+markdownCode(warning))
-      }
-      appendReportList(&lines, warnings)
-    }
-    if warning := sourceCountWarning(previousSource, report.Count); warning != "" && report.Status != "失败" {
-      lines = append(lines, "数量变化警告："+warning)
-    }
-  }
-  if conflictSection != "" {
-    lines = append(lines, "", conflictSection)
-  }
-  content := strings.Join(lines, "\n") + "\n"
-  if strings.TrimSpace(previous) != strings.TrimSpace(content) {
-    return writeAtomicFile(path, []byte(content))
-  }
-  return nil
+	reports := map[string]sourceReport{}
+	names := []string{}
+	seen := map[string]bool{}
+	for _, data := range ds {
+		for _, report := range data.SourceReports {
+			reports[report.Type] = report
+			if !seen[report.Type] {
+				names = append(names, report.Type)
+				seen[report.Type] = true
+			}
+		}
+	}
+
+	path, err := reportFilePath(root)
+	if err != nil {
+		return err
+	}
+	previousLines, err := linesFromFile(path)
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	previous := strings.Join(previousLines, "\n")
+	conflictSection := ""
+	for index, line := range previousLines {
+		if line == "## 规则冲突" || line == "## 规则冲突与白名单问题" {
+			conflictSection = strings.TrimSpace(strings.Join(previousLines[index:], "\n"))
+			break
+		}
+	}
+
+	timestamp := time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")
+	lines := []string{
+		"# 规则处理报告",
+		"",
+		"> 更新时间：" + timestamp + "（北京时间）",
+		"",
+		"## 数据源",
+		"",
+		"| 来源 | 类型 | 状态 | 保留规则 | 关注项 |",
+		"|---|---|---|---:|---:|",
+	}
+	sourceCountWarning := func(previous string, current int) string {
+		match := sourceCountPattern.FindStringSubmatch(previous)
+		if len(match) < 2 {
+			return ""
+		}
+		oldCount, err := strconv.Atoi(match[1])
+		if err != nil || oldCount < 100 {
+			return ""
+		}
+		difference := current - oldCount
+		absolute := difference
+		if absolute < 0 {
+			absolute = -absolute
+		}
+		if absolute < 100 || float64(absolute)*2 < float64(oldCount) {
+			return ""
+		}
+		percentage := int(float64(absolute)*100/float64(oldCount) + 0.5)
+		direction := "增加"
+		if difference < 0 {
+			direction = "减少"
+		}
+		return fmt.Sprintf("较上次成功记录%s %d 条（%d%%，%d → %d）；仅提示，不阻止更新。", direction, absolute, percentage, oldCount, current)
+	}
+
+	detailSections := []string{}
+	for _, name := range names {
+		report := reports[name]
+		kind := report.Kind
+		if kind == "" {
+			kind = "远程"
+		}
+		attention := len(report.Warnings) + len(report.Cleanups)
+		if report.Status == "失败" {
+			attention++
+		}
+		count := "未完成"
+		if report.Status != "失败" {
+			count = strconv.Itoa(report.Count)
+		}
+		lines = append(lines, fmt.Sprintf("| %s | %s | %s | %s | %d |",
+			markdownCode(strings.ToUpper(name)), kind, report.Status, count, attention))
+
+		details := []string{}
+		if report.Summary != "" {
+			details = append(details, "- 全量分类处理："+strings.Join(strings.Fields(report.Summary), " "))
+		}
+		if report.Status == "失败" {
+			details = append(details, "- 错误："+markdownCode(report.Error))
+		}
+		for _, cleanup := range report.Cleanups {
+			line := ""
+			if cleanup.Line > 0 {
+				line = fmt.Sprintf("第 %d 行：", cleanup.Line)
+			}
+			details = append(details, fmt.Sprintf("- 自动清理：%s规则 %s；发现 %s；清理后域名 %s",
+				line, markdownCode(cleanup.Original), strings.Join(cleanup.Characters, ", "), markdownCode(cleanup.Domain)))
+		}
+		for _, warning := range report.Warnings {
+			details = append(details, "- 异常："+markdownCode(warning))
+		}
+
+		previousSource := ""
+		sourceTitle := "### 来源：" + strings.ToUpper(name)
+		for index, line := range previousLines {
+			if line != sourceTitle {
+				continue
+			}
+			end := len(previousLines)
+			for next := index + 1; next < len(previousLines); next++ {
+				if strings.HasPrefix(previousLines[next], "### 来源：") ||
+					previousLines[next] == "## 规则冲突" ||
+					previousLines[next] == "## 规则冲突与白名单问题" {
+					end = next
+					break
+				}
+			}
+			previousSource = strings.Join(previousLines[index:end], "\n")
+			break
+		}
+		if warning := sourceCountWarning(previousSource, report.Count); warning != "" && report.Status != "失败" {
+			details = append(details, "- 数量变化提示："+warning)
+		}
+		if len(details) > 0 {
+			detailSections = append(detailSections,
+				"<details>",
+				fmt.Sprintf("<summary>%s · 查看处理详情（%d 项）</summary>", markdownCode(strings.ToUpper(name)), len(details)),
+				"",
+			)
+			detailSections = append(detailSections, details...)
+			detailSections = append(detailSections, "", "</details>")
+		}
+	}
+	if len(detailSections) > 0 {
+		lines = append(lines, "", "### 异常与处理详情", "")
+		lines = append(lines, detailSections...)
+	}
+	if conflictSection != "" {
+		lines = append(lines, "", conflictSection)
+	}
+	content := strings.Join(lines, "\n") + "\n"
+	if strings.TrimSpace(previous) != strings.TrimSpace(content) {
+		return writeAtomicFile(path, []byte(content))
+	}
+	return nil
 }
+
+// 汇总各输出文件的冲突和白名单处理结果，生成 Markdown 报告。
 // 汇总各输出文件的冲突和白名单处理结果，生成 Markdown 报告。
 
 
 // ------ 规则冲突报告 ------
 func writeReport(root string, ds []*dataSet) error {
-  type item struct {
-    name string
-    e    event
-  }
-  all := []item{}
-  for _, d := range ds {
-    name := d.Output.Name
-    for _, e := range d.Events {
-      all = append(all, item{name, e})
-    }
-    for _, p := range d.WhiteRemoved {
-      all = append(all, item{name, event{"WHITELIST_FILTER", p.Rule, p.Cover, "上游", "GFWList 白名单", "被白名单覆盖，已从上游规则中排除"}})
-    }
-    for _, p := range d.WhiteConflicts {
-      all = append(all, item{name, event{"WHITELIST_NOT_EFFECTIVE", p.Rule, p.Cover, "GFWList 白名单", "上游", "白名单条目位于保留的上游父规则之下，无法完全排除"}})
-    }
-   }
-  types := map[string]string{"DUPLICATE": "完全重复", "COVERED": "自定义规则被覆盖", "UPSTREAM_DUPLICATE": "远程规则重复", "UPSTREAM_COVERED": "远程规则覆盖", "WHITELIST_FILTER": "白名单过滤", "WHITELIST_NOT_EFFECTIVE": "白名单未生效"}
-  lines := []string{"## 规则冲突与白名单问题", "更新时间：" + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05") + "（北京时间）", fmt.Sprintf("总计：%d 项", len(all))}
-  byOutput := make(map[string][]item, len(ds))
-  for _, x := range all {
-    byOutput[x.name] = append(byOutput[x.name], x)
-  }
-  for _, d := range ds {
-    name := d.Output.Name
-    selected := byOutput[name]
-    count := make(map[string]int, len(selected))
-    for _, x := range selected {
-      count[x.e.Type]++
-    }
-    label := d.Output.Name
-    lines = append(lines, "", fmt.Sprintf("### %s · %d 项", label, len(selected)))
-    if len(selected) == 0 {
-      lines = append(lines, "- 无冲突或无效项")
-      continue
-    }
-    keys := []string{}
-    for k := range count {
-      keys = append(keys, k)
-    }
-    sort.Strings(keys)
-    for _, k := range keys {
-      lines = append(lines, "", fmt.Sprintf("#### %s · %d", types[k], count[k]), "")
-      details := []string{}
-      for _, x := range selected {
-        e := x.e
-        if e.Type != k {
-          continue
-        }
-        other := strings.Join(strings.Fields(e.Other), " ")
-        action := strings.Join(strings.Fields(e.Action), " ")
-        if k == "DUPLICATE" || k == "COVERED" {
-          action = "该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除"
-        }
-        detail := markdownCode(e.Rule) + " → " + markdownCode(other)
-        if e.Source != "" {
-          source := e.Source
-          if e.OtherSource != "" && e.OtherSource != e.Source {
-            source += " ↔ " + e.OtherSource
-          }
-          detail += "（" + markdownCode(source) + "）"
-        }
-        if action != "" {
-          detail += "；" + action
-        }
-        details = append(details, "- "+detail)
-      }
-      appendReportList(&lines, details)
-    }
-  }
-  path, err := reportFilePath(root)
-  if err != nil {
-    return err
-  }
-  content := strings.Join(lines, "\n") + "\n"
-  previousLines, err := linesFromFile(path)
-  if err != nil && !os.IsNotExist(err) {
-    return err
-  }
-  previous := strings.Join(previousLines, "\n")
-  marker := "## 规则冲突与白名单问题"
-  sourceSection := previous
-  for index, line := range previousLines {
-    if line == marker {
-      sourceSection = strings.TrimRight(strings.Join(previousLines[:index], "\n"), "\n")
-      break
-    }
-  }
-  if strings.TrimSpace(sourceSection) == "" {
-    content = strings.TrimRight(content, "\n") + "\n"
-  } else {
-    content = strings.TrimRight(sourceSection, "\n") + "\n\n" + strings.TrimRight(content, "\n") + "\n"
-  }
-  if strings.TrimSpace(previous) != strings.TrimSpace(content) {
-    if err := writeAtomicFile(path, []byte(content)); err != nil {
-      return err
-    }
-  }
-  summary := os.Getenv("GITHUB_STEP_SUMMARY")
-  if summary != "" {
-    rows := []string{}
-    for _, x := range all {
-      if x.e.Type == "WHITELIST_NOT_EFFECTIVE" {
-        label := x.name
-        rows = append(rows, fmt.Sprintf("- %s：%s ← %s", label, markdownCode(x.e.Rule), markdownCode(x.e.Other)))
-      }
-    }
-    if len(rows) > 0 {
-      f, err := os.OpenFile(summary, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
-      if err != nil {
-        return fmt.Errorf("open GitHub step summary: %w", err)
-      }
-      details := []string{"## 白名单未生效（需人工复核）", ""}
-      appendReportList(&details, rows)
-      if _, err = fmt.Fprintf(f, "%s\n", strings.Join(details, "\n")); err != nil {
-        f.Close()
-        return fmt.Errorf("write GitHub step summary: %w", err)
-      }
-      if err = f.Close(); err != nil {
-        return fmt.Errorf("close GitHub step summary: %w", err)
-      }
-    }
-  }
-  fmt.Printf("Rule conflict and invalid entries: %d\n", len(all))
-  return nil
+	type item struct {
+		name string
+		e    event
+	}
+	all := []item{}
+	for _, d := range ds {
+		name := d.Output.Name
+		for _, e := range d.Events {
+			all = append(all, item{name, e})
+		}
+		for _, p := range d.WhiteRemoved {
+			all = append(all, item{name, event{"WHITELIST_FILTER", p.Rule, p.Cover, "上游", "GFWList 白名单", "被白名单覆盖，已从上游规则中排除"}})
+		}
+		for _, p := range d.WhiteConflicts {
+			all = append(all, item{name, event{"WHITELIST_NOT_EFFECTIVE", p.Rule, p.Cover, "GFWList 白名单", "上游", "白名单条目位于保留的上游父规则之下，无法完全排除"}})
+		}
+	}
+	types := map[string]string{
+		"DUPLICATE": "完全重复",
+		"COVERED": "自定义规则被覆盖",
+		"UPSTREAM_DUPLICATE": "远程规则重复",
+		"UPSTREAM_COVERED": "远程规则覆盖",
+		"WHITELIST_FILTER": "白名单过滤",
+		"WHITELIST_NOT_EFFECTIVE": "白名单未生效",
+	}
+	typeOrder := []string{
+		"UPSTREAM_COVERED",
+		"UPSTREAM_DUPLICATE",
+		"COVERED",
+		"DUPLICATE",
+		"WHITELIST_FILTER",
+		"WHITELIST_NOT_EFFECTIVE",
+	}
+	lines := []string{
+		"## 规则冲突",
+		"",
+		fmt.Sprintf("共 **%d 项**", len(all)),
+	}
+	byOutput := make(map[string][]item, len(ds))
+	for _, x := range all {
+		byOutput[x.name] = append(byOutput[x.name], x)
+	}
+	for _, d := range ds {
+		name := d.Output.Name
+		selected := byOutput[name]
+		counts := make(map[string]int, len(selected))
+		for _, x := range selected {
+			counts[x.e.Type]++
+		}
+		lines = append(lines, "", "### "+name, "")
+		if len(selected) == 0 {
+			lines = append(lines, "无冲突或无效项。")
+			continue
+		}
+
+		lines = append(lines, "| 类型 | 数量 |", "|---|---:|")
+		details := []string{}
+		for _, key := range typeOrder {
+			if counts[key] == 0 {
+				continue
+			}
+			lines = append(lines, fmt.Sprintf("| %s | %d |", types[key], counts[key]))
+			details = append(details, "**"+types[key]+" · "+strconv.Itoa(counts[key])+" 项**", "")
+			for _, x := range selected {
+				e := x.e
+				if e.Type != key {
+					continue
+				}
+				other := strings.Join(strings.Fields(e.Other), " ")
+				action := strings.Join(strings.Fields(e.Action), " ")
+				if key == "DUPLICATE" || key == "COVERED" {
+					action = "该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除"
+				}
+				detail := markdownCode(e.Rule) + " → " + markdownCode(other)
+				if e.Source != "" {
+					source := e.Source
+					if e.OtherSource != "" && e.OtherSource != e.Source {
+						source += " ↔ " + e.OtherSource
+					}
+					detail += "（" + markdownCode(source) + "）"
+				}
+				if action != "" {
+					detail += "；" + action
+				}
+				details = append(details, "- "+detail)
+			}
+			details = append(details, "")
+		}
+		lines = append(lines, "")
+		lines = append(lines,
+			"<details>",
+			fmt.Sprintf("<summary>展开 %s 明细（%d 项）</summary>", name, len(selected)),
+			"",
+		)
+		lines = append(lines, details...)
+		lines = append(lines, "</details>")
+	}
+
+	path, err := reportFilePath(root)
+	if err != nil {
+		return err
+	}
+	content := strings.Join(lines, "\n") + "\n"
+	previousLines, err := linesFromFile(path)
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	previous := strings.Join(previousLines, "\n")
+	sourceSection := previous
+	for index, line := range previousLines {
+		if line == "## 规则冲突" || line == "## 规则冲突与白名单问题" {
+			sourceSection = strings.TrimRight(strings.Join(previousLines[:index], "\n"), "\n")
+			break
+		}
+	}
+	if strings.TrimSpace(sourceSection) == "" {
+		content = strings.TrimRight(content, "\n") + "\n"
+	} else {
+		content = strings.TrimRight(sourceSection, "\n") + "\n\n" + strings.TrimRight(content, "\n") + "\n"
+	}
+	if strings.TrimSpace(previous) != strings.TrimSpace(content) {
+		if err := writeAtomicFile(path, []byte(content)); err != nil {
+			return err
+		}
+	}
+	summary := os.Getenv("GITHUB_STEP_SUMMARY")
+	if summary != "" {
+		rows := []string{}
+		for _, x := range all {
+			if x.e.Type == "WHITELIST_NOT_EFFECTIVE" {
+				rows = append(rows, fmt.Sprintf("- %s：%s ← %s", x.name, markdownCode(x.e.Rule), markdownCode(x.e.Other)))
+			}
+		}
+		if len(rows) > 0 {
+			f, err := os.OpenFile(summary, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
+			if err != nil {
+				return fmt.Errorf("open GitHub step summary: %w", err)
+			}
+			details := []string{"## 白名单未生效（需人工复核）", ""}
+			appendReportList(&details, rows)
+			if _, err = fmt.Fprintf(f, "%s\n", strings.Join(details, "\n")); err != nil {
+				f.Close()
+				return fmt.Errorf("write GitHub step summary: %w", err)
+			}
+			if err = f.Close(); err != nil {
+				return fmt.Errorf("close GitHub step summary: %w", err)
+			}
+		}
+	}
+	fmt.Printf("Rule conflict and invalid entries: %d\n", len(all))
+	return nil
 }
-
-
 
 
 // ------ 过程报告 ------
