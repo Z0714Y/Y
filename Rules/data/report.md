@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-08 14:44:12（北京时间）
+> 更新时间：2026-12-08 14:49:49（北京时间）
 
 ## 数据源
 
@@ -37,6 +37,7 @@
 
 <details>
 <summary>展开更多</summary>
+<br>
 
 <ul>
 <li>异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则。</li>
@@ -111,6 +112,7 @@
 
 <details>
 <summary>展开更多</summary>
+<br>
 
 <ul>
 <li>DOMAIN-SUFFIX,chenshan20042005.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</li>
@@ -306,6 +308,7 @@
 
 <details>
 <summary>展开更多</summary>
+<br>
 
 <ul>
 <li>DOMAIN-SUFFIX,1lib.sk → DOMAIN-SUFFIX,1lib.sk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</li>
@@ -3073,6 +3076,7 @@
 
 <details>
 <summary>展开更多</summary>
+<br>
 
 <ul>
 <li>cdn-china.ampproject.org → DOMAIN-SUFFIX,ampproject.org（GFWList 白名单 ↔ 上游）；白名单条目位于保留的上游父规则之下，无法完全排除</li>
@@ -3130,6 +3134,7 @@
 
 <details>
 <summary>展开更多</summary>
+<br>
 
 <ul>
 <li>DOMAIN,ntp1.aliyun.com → DOMAIN-SUFFIX,aliyun.com（v2fly）；被上游域名后缀规则覆盖，已移除</li>
@@ -3229,6 +3234,7 @@
 
 <details>
 <summary>展开更多</summary>
+<br>
 
 <ul>
 <li>DOMAIN-SUFFIX,56.com → DOMAIN-SUFFIX,56.com（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</li>
