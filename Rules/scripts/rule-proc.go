@@ -1,20 +1,4 @@
 // 文件说明：rule-proc.go
-// 1. 功能目标
-//  统一调度规则解析、数据构建、规则去重和规则排序。
-// 2. 数据来源
-//  以 Rules/scripts/config.json 中启用且被输出项引用的输入源为准。
-//  GreatFire、GFWList、V2Fly 使用专用解析器；其他远程规则源交由 custom_parser.go 自动识别格式。
-// 3. 处理流程
-//  读取上游规则和本地自定义规则，按 Direct、Proxy 输出配置分别处理。
-//  保留来源优先级和自定义冲突过滤逻辑，所有有效规则最终合并、统一排序和输出。
-// 4. 转换示例
-//  GreatFire 域名：example.com -> DOMAIN-SUFFIX,example.com
-//  GFWList 条目：||example.com^ -> DOMAIN-SUFFIX,example.com
-//  V2Fly 条目：domain:example.com -> DOMAIN-SUFFIX,example.com
-//  通用规则：HOST-SUFFIX,example.com -> DOMAIN-SUFFIX,example.com
-// 报告记录跟随对应处理阶段生成。
-
-// 文件说明：rule-proc.go
 // 规则解析调度、数据构建、规则去重及规则排序。
 
 package main
@@ -31,6 +15,7 @@ import (
   "strings"
   "time"
   "unicode"
+  "unicode/utf8"
 )
 
 // 保存单个来源的处理状态、统计结果及异常信息。
