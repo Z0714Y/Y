@@ -271,7 +271,7 @@ func TestAppendReportList(t *testing.T) {
   }{
     {[]string{"a"}, "a", 0},
     {[]string{"a", "b"}, "a\nb", 0},
-    {[]string{"a", "b", "c"}, "a\nb\n\n<details>\n<summary>• 展开更多</summary>\n<div>\n• c\n</div>\n</details>", 1},
+    {[]string{"a", "b", "c"}, "<p>• a</p>\n<p>• b</p>\n\n<details>\n<summary>• 展开更多</summary>\n\n<p>• c</p>\n</details>", 1},
   } {
     lines := []string{}
     appendReportList(&lines, tc.items)
