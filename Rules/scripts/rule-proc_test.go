@@ -264,25 +264,29 @@ func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 
 
 func TestAppendReportList(t *testing.T) {
-  for _, tc := range []struct {
-    items []string
-    want  string
-    count int
-  }{
-    {[]string{"a"}, "<ul>\n<li>a</li>\n</ul>", 0},
-    {[]string{"a", "b"}, "<ul>\n<li>a</li>\n<li>b</li>\n</ul>", 0},
-    {[]string{"a", "b", "c"}, "<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n<details>\n<summary>展开更多</summary>\n<ul>\n<li>c</li>\n</ul>\n</details>", 1},
-  } {
-    lines := []string{}
-    appendReportList(&lines, tc.items)
-    got := strings.Join(lines, "\n")
-    if !strings.HasPrefix(got, tc.want) {
-      t.Errorf("appendReportList(%v) = %q, want prefix %q", tc.items, got, tc.want)
-    }
-    if count := strings.Count(got, "<details>"); count != tc.count {
-      t.Errorf("appendReportList(%v) has %d details, want %d", tc.items, count, tc.count)
-    }
-  }
+	for _, tc := range []struct {
+		name  string
+		items []string
+		want  string
+		details int
+	}{
+		{name: "empty"},
+		{name: "one", items: []string{"a"}, want: "<ul>\n<li>a</li>\n</ul>"},
+		{name: "two", items: []string{"a", "b"}, want: "<ul>\n<li>a</li>\n<li>b</li>\n</ul>"},
+		{name: "three", items: []string{"a", "b", "c"}, want: "<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n\n<details>\n<summary>展开更多</summary>\n\n<ul>\n<li>c</li>\n</ul>\n\n</details>", details: 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			lines := []string{}
+			appendReportList(&lines, tc.items)
+			got := strings.Join(lines, "\n")
+			if got != tc.want {
+				t.Errorf("appendReportList() = %q, want %q", got, tc.want)
+			}
+			if count := strings.Count(got, "<details>"); count != tc.details {
+				t.Errorf("appendReportList() has %d details, want %d", count, tc.details)
+			}
+		})
+	}
 }
 
 func TestReportListsAreCollapsible(t *testing.T) {
@@ -354,6 +358,29 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	}
 	if got := strings.Count(report, "<details>"); got != 4 {
 		t.Errorf("report has %d collapsible sections, want 4", got)
+	}
+	if strings.Contains(report, "<ul><li><details>") {
+		t.Error("outer conflict details must not be wrapped in list elements")
+	}
+	outerStart := strings.Index(report, "<summary>展开 proxy 明细（10 项）</summary>")
+	if outerStart < 0 {
+		t.Fatal("proxy detail section not found")
+	}
+	outerEnd := strings.Index(report[outerStart:], "</details>")
+	if outerEnd < 0 {
+		t.Fatal("proxy detail section is not closed")
+	}
+	proxyDetails := report[outerStart : outerStart+outerEnd]
+	for _, want := range []string{
+		"DOMAIN,a.example.com", "DOMAIN,a2.example.com", "DOMAIN,a3.example.com",
+		"DOMAIN,f.example.com", "DOMAIN,f2.example.com", "DOMAIN,f3.example.com",
+	} {
+		if !strings.Contains(proxyDetails, want) {
+			t.Errorf("proxy details do not contain %q", want)
+		}
+	}
+	if !strings.Contains(proxyDetails, "<summary>展开更多</summary>") {
+		t.Error("nested proxy lists must use the shared expand-more control")
 	}
 
 	stepSummary, err := os.ReadFile(summary)
