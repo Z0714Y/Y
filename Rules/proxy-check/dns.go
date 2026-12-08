@@ -117,7 +117,7 @@ func (c *dnsClient) queryOnce(ctx context.Context, p dnsProvider, packet []byte,
 	if err != nil {
 		return dnsResult{Status: "BAD_RESPONSE", Err: err.Error()}, false
 	}
-	return dnsResult{Status: status, IPs: ips, CNAME: cname}, false
+	return dnsResult{Status: status, IPs: ips, CNAME: cname}, status == "RCODE_2"
 }
 
 func makeQuery(domain string, qtype uint16) ([]byte, uint16, error) {
