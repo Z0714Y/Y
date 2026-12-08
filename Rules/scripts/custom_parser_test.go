@@ -89,19 +89,19 @@ func TestParseCustomSource(t *testing.T) {
 		if uri != source.Config.Args.URI {
 			t.Fatalf("unexpected source URI: %s", uri)
 		}
-		return "example.com\ninvalid..domain\nHOST-SUFFIX,example.org\n", nil
+		return "example.com\ninvalid..domain\nHOST-SUFFIX,example.org\nDOMAIN-SUFFIX,azure-apihub.net\\u200c\n", nil
 	}
 
 	got, err := parseCustomSource(source, fetch)
 	if err != nil {
 		t.Fatalf("parseCustomSource() error = %v", err)
 	}
-	want := []string{"DOMAIN,example.com", "DOMAIN-SUFFIX,example.org"}
+	want := []string{"DOMAIN,example.com", "DOMAIN-SUFFIX,example.org", "DOMAIN-SUFFIX,azure-apihub.net"}
 	if !reflect.DeepEqual(got.Rules, want) {
 		t.Fatalf("rules = %#v, want %#v", got.Rules, want)
 	}
-	if len(got.Warnings) != 1 {
-		t.Fatalf("warnings = %#v, want one invalid-line warning", got.Warnings)
+	if len(got.Warnings) != 2 || !strings.Contains(got.Warnings[1], "U+200C ZERO WIDTH NON-JOINER") {
+		t.Fatalf("warnings = %#v, want invalid-line and cleanup records", got.Warnings)
 	}
 }
 
