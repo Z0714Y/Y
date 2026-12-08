@@ -13,7 +13,10 @@ import (
 	"time"
 )
 
-type dnsProvider struct{ name, url string }
+type dnsProvider struct {
+	name string
+	url string
+}
 
 var providers = []dnsProvider{
 	{"Cloudflare", "https://cloudflare-dns.com/dns-query"},
@@ -21,20 +24,34 @@ var providers = []dnsProvider{
 	{"Quad9", "https://dns.quad9.net/dns-query"},
 }
 
-type dnsClient struct{ http *http.Client }
+type dnsClient struct {
+	http *http.Client
+	limits map[string]chan struct{}
+}
 
 func newDNSClient() *dnsClient {
 	tr := &http.Transport{
-		ForceAttemptHTTP2:     true,
-		MaxIdleConns:          3000,
-		MaxIdleConnsPerHost:   1000,
-		IdleConnTimeout:       90 * time.Second,
-		TLSHandshakeTimeout:   2 * time.Second,
+		ForceAttemptHTTP2: true,
+		MaxIdleConns: 180,
+		MaxIdleConnsPerHost: 60,
+		MaxConnsPerHost: 60,
+		IdleConnTimeout: 90 * time.Second,
+		TLSHandshakeTimeout: 4 * time.Second,
+		ResponseHeaderTimeout: 4 * time.Second,
 	}
-	return &dnsClient{http: &http.Client{Transport: tr, Timeout: 2 * time.Second}}
+	c := &dnsClient{
+		http: &http.Client{Transport: tr, Timeout: 5 * time.Second},
+		limits: make(map[string]chan struct{}, len(providers)),
+	}
+	for _, p := range providers {
+		c.limits[p.name] = make(chan struct{}, 40)
+	}
+	return c
 }
 
-func (c *dnsClient) CloseIdleConnections() { c.http.CloseIdleConnections() }
+func (c *dnsClient) CloseIdleConnections() {
+	c.http.CloseIdleConnections()
+}
 
 func (c *dnsClient) query(ctx context.Context, p dnsProvider, domain string, qtype uint16) dnsResult {
 	start := time.Now()
@@ -42,29 +59,65 @@ func (c *dnsClient) query(ctx context.Context, p dnsProvider, domain string, qty
 	if err != nil {
 		return dnsResult{Status: "INVALID", Err: err.Error(), Duration: time.Since(start)}
 	}
+
+	var lastErr string
+	for attempt := 1; attempt <= 3; attempt++ {
+		select {
+		case c.limits[p.name] <- struct{}{}:
+		case <-ctx.Done():
+			return dnsResult{Status: "CANCELED", Err: ctx.Err().Error(), Duration: time.Since(start), Attempts: attempt - 1}
+		}
+
+		r, retry := c.queryOnce(ctx, p, packet, id, qtype)
+		<-c.limits[p.name]
+		r.Attempts = attempt
+		if !retry {
+			r.Duration = time.Since(start)
+			return r
+		}
+		lastErr = r.Err
+		if attempt < 3 {
+			delay := time.Duration(attempt) * 300 * time.Millisecond
+			select {
+			case <-time.After(delay):
+			case <-ctx.Done():
+				return dnsResult{Status: "CANCELED", Err: ctx.Err().Error(), Duration: time.Since(start), Attempts: attempt}
+			}
+		}
+	}
+	return dnsResult{Status: "RETRY_EXHAUSTED", Err: lastErr, Duration: time.Since(start), Attempts: 3}
+}
+
+func (c *dnsClient) queryOnce(ctx context.Context, p dnsProvider, packet []byte, id, qtype uint16) (dnsResult, bool) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, p.url, bytes.NewReader(packet))
 	if err != nil {
-		return dnsResult{Status: "ERROR", Err: err.Error(), Duration: time.Since(start)}
+		return dnsResult{Status: "ERROR", Err: err.Error()}, false
 	}
 	req.Header.Set("Content-Type", "application/dns-message")
 	req.Header.Set("Accept", "application/dns-message")
+
 	resp, err := c.http.Do(req)
 	if err != nil {
-		return dnsResult{Status: "ERROR", Err: err.Error(), Duration: time.Since(start)}
+		return dnsResult{Status: "NETWORK_ERROR", Err: err.Error()}, true
 	}
 	defer resp.Body.Close()
+
 	if resp.StatusCode != http.StatusOK {
-		return dnsResult{Status: fmt.Sprintf("HTTP_%d", resp.StatusCode), Err: resp.Status, Duration: time.Since(start)}
+		retry := resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500
+		return dnsResult{Status: fmt.Sprintf("HTTP_%d", resp.StatusCode), Err: resp.Status}, retry
 	}
-	body, err := io.ReadAll(io.LimitReader(resp.Body, 65536))
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 65537))
 	if err != nil {
-		return dnsResult{Status: "ERROR", Err: err.Error(), Duration: time.Since(start)}
+		return dnsResult{Status: "READ_ERROR", Err: err.Error()}, true
 	}
-	status, ips, err := parseResponse(body, id, qtype)
+	if len(body) > 65536 {
+		return dnsResult{Status: "RESPONSE_TOO_LARGE", Err: "DNS response exceeds 64 KiB"}, false
+	}
+	status, ips, cname, err := parseResponse(body, id, qtype)
 	if err != nil {
-		return dnsResult{Status: "ERROR", Err: err.Error(), Duration: time.Since(start)}
+		return dnsResult{Status: "BAD_RESPONSE", Err: err.Error()}, false
 	}
-	return dnsResult{Status: status, IPs: ips, Duration: time.Since(start)}
+	return dnsResult{Status: status, IPs: ips, CNAME: cname}, false
 }
 
 func makeQuery(domain string, qtype uint16) ([]byte, uint16, error) {
@@ -73,22 +126,15 @@ func makeQuery(domain string, qtype uint16) ([]byte, uint16, error) {
 		return nil, 0, err
 	}
 	id := binary.BigEndian.Uint16(idb[:])
-	if len(domain) > 253 {
-		return nil, 0, fmt.Errorf("domain name is too long")
+	if !validDomain(domain) {
+		return nil, 0, fmt.Errorf("invalid or unsupported domain")
 	}
+
 	packet := make([]byte, 12, 64)
-	binary.BigEndian.PutUint16(packet[0:2], id)
+	binary.BigEndian.PutUint16(packet[:2], id)
 	binary.BigEndian.PutUint16(packet[2:4], 0x0100)
 	binary.BigEndian.PutUint16(packet[4:6], 1)
-	for _, label := range strings.Split(strings.TrimSuffix(domain, "."), ".") {
-		if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {
-			return nil, 0, fmt.Errorf("invalid domain label")
-		}
-		for _, c := range []byte(label) {
-			if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-') {
-				return nil, 0, fmt.Errorf("non-ASCII or invalid domain character")
-			}
-		}
+	for _, label := range strings.Split(domain, ".") {
 		packet = append(packet, byte(len(label)))
 		packet = append(packet, label...)
 	}
@@ -96,59 +142,71 @@ func makeQuery(domain string, qtype uint16) ([]byte, uint16, error) {
 	return packet, id, nil
 }
 
-func parseResponse(packet []byte, id, qtype uint16) (string, []string, error) {
+func parseResponse(packet []byte, id, qtype uint16) (string, []string, bool, error) {
 	if len(packet) < 12 {
-		return "", nil, fmt.Errorf("short DNS response")
+		return "", nil, false, fmt.Errorf("short DNS response")
 	}
 	if binary.BigEndian.Uint16(packet[:2]) != id {
-		return "", nil, fmt.Errorf("DNS transaction ID mismatch")
+		return "", nil, false, fmt.Errorf("transaction ID mismatch")
 	}
 	flags := binary.BigEndian.Uint16(packet[2:4])
-	if flags&0x8000 == 0 {
-		return "", nil, fmt.Errorf("not a DNS response")
+	if flags&0x8000 == 0 || flags&0x7800 != 0 {
+		return "", nil, false, fmt.Errorf("invalid DNS response flags")
 	}
-	rcode := flags & 0x000f
-	if rcode == 3 {
-		return "NXDOMAIN", nil, nil
-	}
-	if rcode != 0 {
-		return fmt.Sprintf("RCODE_%d", rcode), nil, nil
+	if flags&0x0200 != 0 {
+		return "", nil, false, fmt.Errorf("truncated DNS response")
 	}
 	qd := int(binary.BigEndian.Uint16(packet[4:6]))
 	an := int(binary.BigEndian.Uint16(packet[6:8]))
-	off := 12
-	for i := 0; i < qd; i++ {
-		var err error
-		off, err = skipName(packet, off)
-		if err != nil || off+4 > len(packet) {
-			return "", nil, fmt.Errorf("invalid DNS question")
-		}
-		off += 4
+	if qd != 1 {
+		return "", nil, false, fmt.Errorf("unexpected question count: %d", qd)
 	}
+
+	off, err := skipName(packet, 12)
+	if err != nil || off+4 > len(packet) {
+		return "", nil, false, fmt.Errorf("invalid DNS question")
+	}
+	if binary.BigEndian.Uint16(packet[off:off+2]) != qtype || binary.BigEndian.Uint16(packet[off+2:off+4]) != 1 {
+		return "", nil, false, fmt.Errorf("DNS question mismatch")
+	}
+	off += 4
+
+	rcode := flags & 0x000f
+	if rcode == 3 {
+		return "NXDOMAIN", nil, false, nil
+	}
+	if rcode != 0 {
+		return fmt.Sprintf("RCODE_%d", rcode), nil, false, nil
+	}
+
 	var ips []string
+	cname := false
 	for i := 0; i < an; i++ {
-		var err error
 		off, err = skipName(packet, off)
 		if err != nil || off+10 > len(packet) {
-			return "", nil, fmt.Errorf("invalid DNS answer")
+			return "", nil, false, fmt.Errorf("invalid DNS answer")
 		}
-		typ := binary.BigEndian.Uint16(packet[off : off+2])
-		rdlen := int(binary.BigEndian.Uint16(packet[off+8 : off+10]))
+		typ := binary.BigEndian.Uint16(packet[off:off+2])
+		class := binary.BigEndian.Uint16(packet[off+2:off+4])
+		rdlen := int(binary.BigEndian.Uint16(packet[off+8:off+10]))
 		off += 10
 		if off+rdlen > len(packet) {
-			return "", nil, fmt.Errorf("truncated DNS record")
+			return "", nil, false, fmt.Errorf("truncated DNS record")
 		}
-		if typ == qtype && (typ == 1 && rdlen == 4 || typ == 28 && rdlen == 16) {
-			if ip, ok := netip.AddrFromSlice(packet[off : off+rdlen]); ok {
+		if class == 1 && typ == 5 {
+			cname = true
+		}
+		if class == 1 && typ == qtype && (typ == 1 && rdlen == 4 || typ == 28 && rdlen == 16) {
+			if ip, ok := netip.AddrFromSlice(packet[off:off+rdlen]); ok {
 				ips = append(ips, ip.String())
 			}
 		}
 		off += rdlen
 	}
-	if len(ips) == 0 {
-		return "NODATA", nil, nil
+	if len(ips) == 0 && !cname {
+		return "NODATA", nil, false, nil
 	}
-	return "NOERROR", ips, nil
+	return "NOERROR", ips, cname, nil
 }
 
 func skipName(packet []byte, off int) (int, error) {
@@ -164,9 +222,13 @@ func skipName(packet []byte, off int) (int, error) {
 			if off+1 >= len(packet) {
 				return 0, fmt.Errorf("truncated DNS pointer")
 			}
+			ptr := (v&0x3f)<<8 | int(packet[off+1])
+			if ptr >= len(packet) {
+				return 0, fmt.Errorf("DNS pointer out of range")
+			}
 			return off + 2, nil
 		}
-		if v&0xc0 != 0 || off+1+v > len(packet) {
+		if v&0xc0 != 0 || v > 63 || off+1+v > len(packet) {
 			return 0, fmt.Errorf("invalid DNS label")
 		}
 		off += 1 + v
