@@ -81,7 +81,7 @@ func TestParseResponseStatuses(t *testing.T) {
 
 func TestParseResponseRejectsInvalid(t *testing.T) {
 	packet := testResponse(12, 0x8180, 1, nil)
-	packet[0] = 0
+	packet[1] = 0
 	if _, _, _, err := parseResponse(packet, 12, 1); err == nil {
 		t.Fatal("expected transaction ID error")
 	}
