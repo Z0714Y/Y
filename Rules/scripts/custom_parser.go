@@ -457,11 +457,11 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
   splitRuleFields := func(line string, lineNumber int) ([]string, error) {
     comma := strings.IndexByte(line, ',')
     if comma < 0 {
-      return parsedRuleList{}, fmt.Errorf("missing rule value at line %d", lineNumber)
+      return nil, fmt.Errorf("missing rule value at line %d", lineNumber)
     }
     ruleType := pythonTrimSpace(line[:comma])
     if ruleType == "" || strings.ContainsRune(ruleType, '"') {
-      return parsedRuleList{}, fmt.Errorf("invalid rule type at line %d", lineNumber)
+      return nil, fmt.Errorf("invalid rule type at line %d", lineNumber)
     }
     isUserAgent := strings.EqualFold(ruleType, "USER-AGENT")
     value := strings.TrimLeftFunc(line[comma+1:], isPythonSpace)
@@ -485,26 +485,26 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
           i++
         }
         if i < len(runes) && runes[i] == ',' && isUserAgent {
-          return parsedRuleList{}, fmt.Errorf("unexpected trailing field at line %d", lineNumber)
+          return nil, fmt.Errorf("unexpected trailing field at line %d", lineNumber)
         }
         if i < len(runes) && runes[i] != ',' {
-          return parsedRuleList{}, fmt.Errorf("invalid quoted field at line %d", lineNumber)
+          return nil, fmt.Errorf("invalid quoted field at line %d", lineNumber)
         }
         break
       }
       if !closed {
-        return parsedRuleList{}, fmt.Errorf("unclosed quoted field at line %d", lineNumber)
+        return nil, fmt.Errorf("unclosed quoted field at line %d", lineNumber)
       }
       return []string{ruleType, pythonTrimSpace(field.String())}, nil
     }
     if end := strings.IndexByte(value, ','); end >= 0 {
       if isUserAgent {
-        return parsedRuleList{}, fmt.Errorf("unexpected trailing field at line %d", lineNumber)
+        return nil, fmt.Errorf("unexpected trailing field at line %d", lineNumber)
       }
       value = value[:end]
     }
     if strings.ContainsRune(value, '"') {
-      return parsedRuleList{}, fmt.Errorf("unexpected quote at line %d", lineNumber)
+      return nil, fmt.Errorf("unexpected quote at line %d", lineNumber)
     }
     return []string{ruleType, pythonTrimSpace(value)}, nil
   }
