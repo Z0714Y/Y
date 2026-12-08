@@ -847,18 +847,19 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
       for sectionIndex := range sections {
         validRules := make([]string, 0, len(sections[sectionIndex].Rules))
         for _, rule := range sections[sectionIndex].Rules {
-          normalized, parseErr := parseRuleListAuto(rule, func(cleanup domainCleanup) {
+          normalized, parseErr := parseRuleListAuto(rule)
+          for _, cleanup := range normalized.Cleanups {
             cleanup.Line = 0
             cleanups = append(cleanups, cleanup)
-          })
-          if parseErr != nil || len(normalized) != 1 {
+          }
+          if parseErr != nil || len(normalized.Rules) != 1 {
             if parseErr == nil {
-              parseErr = fmt.Errorf("expected exactly one normalized rule, got %d", len(normalized))
+              parseErr = fmt.Errorf("expected exactly one normalized rule, got %d", len(normalized.Rules))
             }
             warnings = append(warnings, fmt.Sprintf("%q：%v", rule, parseErr))
             continue
           }
-          validRules = append(validRules, normalized[0])
+          validRules = append(validRules, normalized.Rules[0])
         }
         sections[sectionIndex].Rules = validRules
       }
