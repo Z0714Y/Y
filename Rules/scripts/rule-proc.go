@@ -844,7 +844,12 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
       for sectionIndex := range sections {
         validRules := make([]string, 0, len(sections[sectionIndex].Rules))
         for _, rule := range sections[sectionIndex].Rules {
-          normalized, parseErr := ParseRuleListAuto(rule)
+          normalized, parseErr := parseRuleListAuto(rule, func(original, domain string, chars []string, line int) {
+            warnings = append(warnings, fmt.Sprintf(
+              "规则 %q：发现 %s，已清理并标准化域名为 %q",
+              original, strings.Join(chars, ", "), domain,
+            ))
+          })
           if parseErr != nil || len(normalized) != 1 {
             if parseErr == nil {
               parseErr = fmt.Errorf("expected exactly one normalized rule, got %d", len(normalized))
