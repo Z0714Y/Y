@@ -104,3 +104,14 @@ func TestSummarize(t *testing.T) {
 		t.Fatalf("unexpected summary: %+v", s)
 	}
 }
+
+func TestParseResponseCNAME(t *testing.T) {
+	answer := []byte{0xc0, 0x0c, 0, 5, 0, 1, 0, 0, 0, 60, 0, 2, 0xc0, 0x0c}
+	status, ips, cname, err := parseResponse(testResponse(55, 0x8180, 1, answer), 55, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if status != "NOERROR" || !cname || len(ips) != 0 {
+		t.Fatalf("unexpected CNAME response: %s %v %v", status, ips, cname)
+	}
+}
