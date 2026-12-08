@@ -384,14 +384,14 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
   })
   if err != nil {
     if snapshotErr != nil {
-      reportLog(fmt.Sprintf("GreatFire 原始数据快照失败：%v；规则处理继续。", snapshotErr))
+      writeLog(fmt.Sprintf("GreatFire 原始数据快照失败：%v；规则处理继续。", snapshotErr))
     }
     return parsedSource{}, err
   }
 
   rules := greatFireRules(domains)
   if snapshotErr != nil {
-    reportLog(fmt.Sprintf("GreatFire 原始数据独立输出失败：%v；规则处理继续。", snapshotErr))
+    writeLog(fmt.Sprintf("GreatFire 原始数据独立输出失败：%v；规则处理继续。", snapshotErr))
     return parsedSource{Rules: rules}, nil
   }
 
@@ -461,7 +461,7 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
     }
   }
   if writeErr != nil {
-    reportLog(fmt.Sprintf("GreatFire 原始数据独立输出失败：%v；规则处理继续。", writeErr))
+    writeLog(fmt.Sprintf("GreatFire 原始数据独立输出失败：%v；规则处理继续。", writeErr))
   }
   return parsedSource{Rules: rules}, nil
 }
