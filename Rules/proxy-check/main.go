@@ -126,10 +126,6 @@ func runCheck(source string,rules []domainResult,output string,ps []dnsProvider,
 	if ctx.Err()!=nil { return fmt.Errorf("%s 时间预算耗尽，部分复查未完成",source) }
 	return nil
 }
-func contains(values []string,value string) bool {
-	for _,v:=range values { if v==value { return true } }
-	return false
-}
 func preflight(ctx context.Context,c *dnsClient,ps []dnsProvider)([]dnsProvider,error) {
 	var b [6]byte
 	if _,err:=rand.Read(b[:]); err!=nil { return nil,err }
