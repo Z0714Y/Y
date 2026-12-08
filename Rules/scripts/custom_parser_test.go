@@ -108,8 +108,8 @@ func TestParseCustomSource(t *testing.T) {
 
 func TestParseRuleListAutoCleansInvisibleDomainCharacters(t *testing.T) {
   var cleanup string
-  got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\u200c", func(original, domain string, chars []string, line int) {
-    cleanup = original + "|" + domain + "|" + strings.Join(chars, ",") + "|" + strconv.Itoa(line)
+  got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\u200c", func(record domainCleanup) {
+    cleanup = record.Original + "|" + record.Domain + "|" + strings.Join(record.Characters, ",") + "|" + strconv.Itoa(record.Line)
   })
   if err != nil {
     t.Fatalf("parseRuleListAuto() error = %v", err)
