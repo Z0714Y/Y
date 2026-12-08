@@ -3,6 +3,8 @@ package main
 import (
 	"encoding/binary"
 	"net/netip"
+	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -113,5 +115,50 @@ func TestParseResponseCNAME(t *testing.T) {
 	}
 	if status != "NOERROR" || !cname || len(ips) != 0 {
 		t.Fatalf("unexpected CNAME response: %s %v %v", status, ips, cname)
+	}
+}
+
+func TestClassify(t *testing.T) {
+	tests := []struct {
+		name string
+		a dnsSummary
+		v6 dnsSummary
+		want string
+	}{
+		{"A address", dnsSummary{hasIP: true}, dnsSummary{}, "DNS 有地址"},
+		{"A inconsistent", dnsSummary{hasIP: true, nx: 1}, dnsSummary{}, "DNS 有地址（服务结果不一致）"},
+		{"IPv6 only", dnsSummary{nodata: 3}, dnsSummary{hasIP: true}, "IPv6-only"},
+		{"A and AAAA conflict", dnsSummary{nx: 1}, dnsSummary{hasIP: true}, "DNS 结果冲突（A NXDOMAIN / AAAA 有地址）"},
+		{"CNAME", dnsSummary{cname: true}, dnsSummary{nodata: 3}, "存在 CNAME（未取得地址）"},
+		{"all NXDOMAIN", dnsSummary{nx: 3}, dnsSummary{nx: 3}, "三家 DNS 均返回 NXDOMAIN"},
+		{"incomplete", dnsSummary{failed: 1}, dnsSummary{failed: 1}, "查询不完整/待复查"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := classify(tc.a, tc.v6); got != tc.want {
+				t.Fatalf("got %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestLoadRulesDeduplicatesAndKeepsTypes(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "Proxy.txt")
+	data := "# comment\nDOMAIN-SUFFIX,Example.com\nDOMAIN,example.com.\nDOMAIN-KEYWORD,ignored.example\nDOMAIN,other.example\n"
+	if err := os.WriteFile(path, []byte(data), 0600); err != nil {
+		t.Fatal(err)
+	}
+	got, err := loadRules(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 2 {
+		t.Fatalf("got %d domains, want 2", len(got))
+	}
+	if got[0].Domain != "example.com" || len(got[0].Rules) != 2 {
+		t.Fatalf("unexpected merged rule: %+v", got[0])
+	}
+	if got[1].Domain != "other.example" || len(got[1].Rules) != 1 {
+		t.Fatalf("unexpected second rule: %+v", got[1])
 	}
 }
