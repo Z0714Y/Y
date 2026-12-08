@@ -89,7 +89,7 @@ func TestParseCustomSource(t *testing.T) {
 		if uri != source.Config.Args.URI {
 			t.Fatalf("unexpected source URI: %s", uri)
 		}
-		return "example.com\ninvalid..domain\nHOST-SUFFIX,example.org\nDOMAIN-SUFFIX,azure-apihub.net\\u200c\n", nil
+		return "example.com\ninvalid..domain\nHOST-SUFFIX,example.org\nDOMAIN-SUFFIX,azure-apihub.net\u200c\n", nil
 	}
 
 	got, err := parseCustomSource(source, fetch)
