@@ -198,3 +198,23 @@ func TestDiagnosticHeaders(t *testing.T) {
 		t.Fatalf("unexpected sensitive header: %s", got)
 	}
 }
+
+func TestWriteInvalidList(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "invalid.txt")
+	results := []domainResult{
+		{Rules: []string{"DOMAIN-SUFFIX", "DOMAIN"}, Domain: "dead.example", Category: "三轮均返回 NXDOMAIN"},
+		{Rules: []string{"DOMAIN"}, Domain: "unknown.example", Category: "查询不完整/待复查"},
+		{Rules: []string{"DOMAIN"}, Domain: "live.example", Category: "DNS 有地址"},
+	}
+	if err := writeInvalidList(path, results); err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "DOMAIN-SUFFIX,dead.example\nDOMAIN,dead.example\n"
+	if string(got) != want {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+}
