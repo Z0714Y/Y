@@ -273,7 +273,7 @@ func TestAppendReportList(t *testing.T) {
 		{name: "empty"},
 		{name: "one", items: []string{"a"}, want: "<ul>\n<li>a</li>\n</ul>"},
 		{name: "two", items: []string{"a", "b"}, want: "<ul>\n<li>a</li>\n<li>b</li>\n</ul>"},
-		{name: "three", items: []string{"a", "b", "c"}, want: "<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n<details>\n<summary style=\"margin-left:1.5em\">展开更多</summary>\n<br>\n<ul>\n<li>c</li>\n</ul>\n</details>", details: 1},
+		{name: "three", items: []string{"a", "b", "c"}, want: "<ul>\n<li>a</li>\n<li>b</li>\n<li style=\"list-style:none\"><details>\n<summary>展开更多</summary>\n<br>\n<div>c</div>\n</details></li>\n</ul>", details: 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			lines := []string{}
@@ -361,6 +361,10 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	}
 	if strings.Contains(report, "<summary>展开 proxy 明细（10 项）</summary>") {
 		t.Error("proxy details must be visible by default, without an outer expand control")
+	}
+	if !strings.Contains(report, "<li style=\"list-style:none\"><details>") ||
+		strings.Contains(report, "<ul style=") {
+		t.Error("expand controls and expanded rules must share the same list indentation without nested lists")
 	}
 	conflictStart := strings.Index(report, "### proxy")
 	if conflictStart < 0 {
