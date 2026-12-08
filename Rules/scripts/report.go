@@ -181,6 +181,20 @@ func writeSourceReports(root string, ds []*dataSet) error {
     } else {
       lines = append(lines, "规则数量：未完成", "错误："+markdownCode(report.Error))
     }
+    if len(report.Cleanups) > 0 {
+      lines = append(lines, fmt.Sprintf("自动清理：%d 条", len(report.Cleanups)), "")
+      cleanups := make([]string, 0, len(report.Cleanups))
+      for _, cleanup := range report.Cleanups {
+        cleanups = append(cleanups, fmt.Sprintf(
+          "- 第 %d 行：规则 %s；发现 %s；清理后域名 %s",
+          cleanup.Line,
+          markdownCode(cleanup.Original),
+          strings.Join(cleanup.Characters, ", "),
+          markdownCode(cleanup.Domain),
+        ))
+      }
+      appendReportList(&lines, cleanups)
+    }
     if len(report.Warnings) > 0 {
       lines = append(lines, fmt.Sprintf("异常项：%d 条", len(report.Warnings)), "")
       warnings := make([]string, 0, len(report.Warnings))
