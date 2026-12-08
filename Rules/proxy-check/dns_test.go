@@ -2,11 +2,11 @@ package main
 
 import (
 	"encoding/binary"
-	"net/netip"
 	"net/http"
-	"strings"
+	"net/netip"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
