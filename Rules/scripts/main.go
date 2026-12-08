@@ -751,16 +751,23 @@ func markdownCode(value string) string {
 
 // 列表最多直接显示两条，超过两条时折叠剩余内容。
 func appendReportList(lines *[]string, items []string) {
+  appendItem := func(item string) {
+    *lines = append(*lines, "<p>• "+strings.TrimPrefix(item, "- ")+"</p>")
+  }
   if len(items) <= 2 {
-    *lines = append(*lines, items...)
+    for _, item := range items {
+      appendItem(item)
+    }
     return
   }
-  *lines = append(*lines, items[:2]...)
-  *lines = append(*lines, "", "<details>", "<summary>• 展开更多</summary>", "<div>")
-  for _, item := range items[2:] {
-    *lines = append(*lines, "• "+strings.TrimPrefix(item, "- "))
+  for _, item := range items[:2] {
+    appendItem(item)
   }
-  *lines = append(*lines, "</div>", "</details>")
+  *lines = append(*lines, "", "<details>", "<summary>• 展开更多</summary>", "")
+  for _, item := range items[2:] {
+    appendItem(item)
+  }
+  *lines = append(*lines, "</details>")
 }
 
 // ------ 来源执行报告 ------
