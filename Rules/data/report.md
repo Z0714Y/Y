@@ -1,31 +1,31 @@
 # 规则处理报告
 
-> 更新时间：2026-12-08 11:11:59（北京时间）
+> 更新时间：2026-12-08 11:19:25（北京时间）
 
 ## 数据源
 
-| 来源 | 类型 | 状态 | 保留规则 | 关注项 |
+| <small>来源</small> | <small>类型</small> | <small>状态</small> | <small>保留规则</small> | <small>关注项</small> |
 |---|---|---|---:|---:|
-| CUSTOM<br>PROXY | 本地 | 成功 | 116 | 0 |
-| GREATFIRE | 远程 | 成功 | 35597 | 0 |
-| GFWLIST | 远程 | 部分成功 | 1493 | 1 |
-| TELEGRAM | 远程 | 成功 | 14 | 0 |
-| CUSTOM<br>DIRECT | 本地 | 成功 | 98 | 1 |
-| V2FLY | 远程 | 部分成功 | 6335 | 44 |
-| ACL4SSR | 远程 | 成功 | 172 | 0 |
+| <small>CUSTOM<br>PROXY</small> | <small>本地</small> | <small>成功</small> | <small>116</small> | <small>0</small> |
+| <small>CUSTOM<br>DIRECT</small> | <small>本地</small> | <small>成功</small> | <small>98</small> | <small>1</small> |
+| <small>GREATFIRE</small> | <small>远程</small> | <small>成功</small> | <small>35597</small> | <small>0</small> |
+| <small>GFWLIST</small> | <small>远程</small> | <small>部分成功</small> | <small>1493</small> | <small>1</small> |
+| <small>TELEGRAM</small> | <small>远程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
+| <small>V2FLY</small> | <small>远程</small> | <small>部分成功</small> | <small>6335</small> | <small>44</small> |
+| <small>ACL4SSR</small> | <small>远程</small> | <small>成功</small> | <small>172</small> | <small>0</small> |
 
 ### 异常与处理详情
 
 <details>
-<summary>`GFWLIST` · 查看处理详情（1 项）</summary>
-
-- 异常：`域名 "85.17.73.31" 无效，已跳过`
-
-</details>
-<details>
 <summary>`CUSTOM_DIRECT` · 查看处理详情（1 项）</summary>
 
 - 自动清理：规则 `azure-apihub.net‌`；发现 U+200C ZERO WIDTH NON-JOINER；清理后域名 `azure-apihub.net`
+
+</details>
+<details>
+<summary>`GFWLIST` · 查看处理详情（1 项）</summary>
+
+- 异常：`域名 "85.17.73.31" 无效，已跳过`
 
 </details>
 <details>
@@ -99,6 +99,10 @@
 
 - `DOMAIN-SUFFIX,cnbbnews.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,chinaview.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
+
+<details>
+<summary><small>展开更多</small></summary>
+
 - `DOMAIN-SUFFIX,chenshan20042005.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,freedominfonetweb.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,hka8964.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
@@ -280,10 +284,16 @@
 - `DOMAIN-SUFFIX,zh-hans.cfsh99.com` → `DOMAIN-SUFFIX,cfsh99.com`（`gfwlist ↔ greatfire`）；被较早远程来源的域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,zh.pokerstrategy.com` → `DOMAIN-SUFFIX,pokerstrategy.com`（`gfwlist ↔ greatfire`）；被较早远程来源的域名后缀规则覆盖，已移除
 
+</details>
+
 **远程规则重复 · 2747 项**
 
 - `DOMAIN-SUFFIX,51.ca` → `DOMAIN-SUFFIX,51.ca`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,0rz.tw` → `DOMAIN-SUFFIX,0rz.tw`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
+
+<details>
+<summary><small>展开更多</small></summary>
+
 - `DOMAIN-SUFFIX,1lib.sk` → `DOMAIN-SUFFIX,1lib.sk`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,8-d.com` → `DOMAIN-SUFFIX,8-d.com`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,991.com` → `DOMAIN-SUFFIX,991.com`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
@@ -3030,6 +3040,8 @@
 - `DOMAIN-SUFFIX,zhuichaguoji.org` → `DOMAIN-SUFFIX,zhuichaguoji.org`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,zhangtianliang.com` → `DOMAIN-SUFFIX,zhangtianliang.com`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 
+</details>
+
 **白名单过滤 · 1 项**
 
 - `DOMAIN-SUFFIX,tokenplus.app` → `tokenplus.app`（`上游 ↔ GFWList 白名单`）；被白名单覆盖，已从上游规则中排除
@@ -3038,6 +3050,10 @@
 
 - `adservice.google.com` → `DOMAIN-SUFFIX,google.com`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `c.pki.goog` → `DOMAIN-SUFFIX,pki.goog`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
+
+<details>
+<summary><small>展开更多</small></summary>
+
 - `cdn-china.ampproject.org` → `DOMAIN-SUFFIX,ampproject.org`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `cdn.ampproject.org` → `DOMAIN-SUFFIX,ampproject.org`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `checkin.gstatic.com` → `DOMAIN-SUFFIX,gstatic.com`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
@@ -3070,6 +3086,8 @@
 
 </details>
 
+</details>
+
 ### direct
 
 | 类型 | 数量 |
@@ -3084,6 +3102,10 @@
 
 - `DOMAIN,ntp.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,ntp.tencent.com` → `DOMAIN-SUFFIX,tencent.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
+
+<details>
+<summary><small>展开更多</small></summary>
+
 - `DOMAIN,ntp1.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,ntp2.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,ntp3.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
@@ -3169,10 +3191,16 @@
 - `DOMAIN-SUFFIX,weibocdn.cn` → `DOMAIN-SUFFIX,cn`（`acl4ssr`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,dns.alidns.com` → `DOMAIN-SUFFIX,alidns.com`（`acl4ssr ↔ v2fly`）；被较早远程来源的域名后缀规则覆盖，已移除
 
+</details>
+
 **远程规则重复 · 440 项**
 
 - `DOMAIN-SUFFIX,smtcdns.net` → `DOMAIN-SUFFIX,smtcdns.net`（`acl4ssr`）；重复规则已移除，保留首次出现的规则
 - `DOMAIN-SUFFIX,71.am` → `DOMAIN-SUFFIX,71.am`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
+
+<details>
+<summary><small>展开更多</small></summary>
+
 - `DOMAIN-SUFFIX,56.com` → `DOMAIN-SUFFIX,56.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,58.com` → `DOMAIN-SUFFIX,58.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,17k.com` → `DOMAIN-SUFFIX,17k.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
@@ -3611,5 +3639,7 @@
 - `DOMAIN-SUFFIX,zhaopin.com` → `DOMAIN-SUFFIX,zhaopin.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,zijieapi.com` → `DOMAIN-SUFFIX,zijieapi.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,zijieimg.com` → `DOMAIN-SUFFIX,zijieimg.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
+
+</details>
 
 </details>
