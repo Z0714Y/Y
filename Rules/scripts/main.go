@@ -764,13 +764,12 @@ func appendReportList(lines *[]string, items []string) {
     }
     return
   }
-  *lines = append(*lines, "<ul>", "<li style=\"list-style:none\"><details>", "<summary>展开更多</summary>", "<div style=\"height:0.5em\"></div>")
-  for _, item := range items {
+  *lines = append(*lines, "<ul>", "<li style=\"list-style:none\"><details>", "<summary>展开更多</summary>", "<br>"+clean(items[0]))
+  for _, item := range items[1:] {
     *lines = append(*lines, "<p>"+clean(item)+"</p>")
   }
   *lines = append(*lines, "</details></li>", "</ul>")
 }
-
 
 // ------ 来源执行报告 ------
 // 将所有来源的状态和异常集中写入一个 Markdown 文件。
