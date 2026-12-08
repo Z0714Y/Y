@@ -111,6 +111,14 @@ func cleanCustomDomainInvisible(value string) (string, []string) {
       found = append(found, item.name)
     }
   }
+  if len(found) == 0 {
+    return value, found
+  }
+  for _, r := range value {
+    if r > unicode.MaxASCII {
+      return "", nil
+    }
+  }
   return value, found
 }
 
@@ -608,7 +616,7 @@ func parseCustomSource(source sourceData, fetchSource func(string) (string, erro
     }
     parsed, err := parseRuleListAuto(line, func(original, normalized string, chars []string, sourceLine int) {
       warnings = append(warnings, fmt.Sprintf(
-        "第 %d 行规则 %q：发现 %s，已清理并标准化为 %q",
+        "第 %d 行规则 %q：发现 %s，已清理并标准化域名为 %q",
         lineNumber+1, original, strings.Join(chars, ", "), normalized,
       ))
     })
