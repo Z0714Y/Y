@@ -200,8 +200,8 @@ func nxCandidates(rules []domainResult,round int,ps []dnsProvider) []int {
 }
 
 func allNX(a,v6 map[string]dnsResult,ps []dnsProvider) bool {
-	if len(a) != len(ps) || len(v6) != len(dnsProviders()) { return false }
-	for _, p := range dnsProviders() {
+	if len(a) != len(ps) || len(v6) != len(ps) { return false }
+	for _, p := range ps {
 		if a[p.name].Status != "NXDOMAIN" || v6[p.name].Status != "NXDOMAIN" { return false }
 	}
 	return true
@@ -221,10 +221,10 @@ func wait(ctx context.Context, d time.Duration) bool {
 }
 
 func queryAll(ctx context.Context,c *dnsClient,domain string,qtype uint16,ps []dnsProvider) map[string]dnsResult {
-	out := make(map[string]dnsResult, len(dnsProviders()))
+	out := make(map[string]dnsResult, len(ps))
 	var mu sync.Mutex
 	var wg sync.WaitGroup
-	for _, p := range dnsProviders() {
+	for _, p := range ps {
 		p := p
 		wg.Add(1)
 		go func() {
@@ -301,8 +301,8 @@ func classify(a,v6 dnsSummary,providerCount ...int) string {
 		if a.failed+v6.failed > 0 || a.cname && a.nx+a.nodata > 0 || v6.cname && v6.nx+v6.nodata > 0 { return "存在 CNAME（DNS 结果不一致）" }
 		return "存在 CNAME（未取得地址）"
 	case a.failed+v6.failed > 0: return "查询不完整/待复查"
-	case a.nx == len(dnsProviders()) && v6.nx == len(dnsProviders()): return "所有可用 DNS 均返回 NXDOMAIN"
-	case a.nx == len(dnsProviders()): return "A 查询均 NXDOMAIN，AAAA 结果不同"
+	case a.nx == len(ps) && v6.nx == len(ps): return "所有可用 DNS 均返回 NXDOMAIN"
+	case a.nx == len(ps): return "A 查询均 NXDOMAIN，AAAA 结果不同"
 	default: return "未发现 A/AAAA 地址记录"
 	}
 }
