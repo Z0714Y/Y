@@ -773,11 +773,11 @@ func appendReportList(lines *[]string, items []string) {
     item = strings.ReplaceAll(item, "`", "")
     *lines = append(*lines, "<li>"+item+"</li>")
   }
-  *lines = append(*lines, "<li><details>", "<summary style=\"list-style:none\">展开更多</summary>")
+  *lines = append(*lines, "<li><details>", "<summary>展开更多</summary>\", \"<ul style=\\"margin-left:-1em;padding-left:1em\\">")
   for _, item := range items[2:] {
     item = strings.TrimPrefix(item, "- ")
     item = strings.ReplaceAll(item, "`", "")
-    *lines = append(*lines, "<div style=\"display:list-item;list-style:disc;margin-left:-1em\">"+item+"</div>")
+    *lines = append(*lines, "<li>"+item+"</li>")
   }
   *lines = append(*lines, "</details></li>", "</ul>")
 }
