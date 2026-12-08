@@ -2,7 +2,6 @@ package main
 
 import (
 	"reflect"
-	"strconv"
 	"strings"
 	"testing"
 )
@@ -107,18 +106,17 @@ func TestParseCustomSource(t *testing.T) {
 
 
 func TestParseRuleListAutoCleansInvisibleDomainCharacters(t *testing.T) {
-  var cleanup string
-  got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\u200c", func(record domainCleanup) {
-    cleanup = record.Original + "|" + record.Domain + "|" + strings.Join(record.Characters, ",") + "|" + strconv.Itoa(record.Line)
-  })
+  got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\\u200c")
   if err != nil {
     t.Fatalf("parseRuleListAuto() error = %v", err)
   }
-  if !reflect.DeepEqual(got, []string{"DOMAIN-SUFFIX,azure-apihub.net"}) {
-    t.Fatalf("rules = %#v", got)
+  if !reflect.DeepEqual(got.Rules, []string{"DOMAIN-SUFFIX,azure-apihub.net"}) {
+    t.Fatalf("rules = %#v", got.Rules)
   }
-  if !strings.Contains(cleanup, "U+200C ZERO WIDTH NON-JOINER") || !strings.Contains(cleanup, "azure-apihub.net") {
-    t.Fatalf("cleanup record = %q", cleanup)
+  if len(got.Cleanups) != 1 ||
+    !strings.Contains(strings.Join(got.Cleanups[0].Characters, ","), "U+200C ZERO WIDTH NON-JOINER") ||
+    got.Cleanups[0].Domain != "azure-apihub.net" {
+    t.Fatalf("cleanup records = %#v", got.Cleanups)
   }
 }
 
