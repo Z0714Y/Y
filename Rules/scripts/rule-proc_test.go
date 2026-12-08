@@ -339,8 +339,8 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	report := string(content)
 	for _, want := range []string{
 		"**`V2FLY` · 处理详情（3 项）**",
-		`<li style="margin-bottom:6px">异常：CN 跳过 3 条无法安全转换的正则表达式规则</li>`,
-		`<li style="margin-bottom:6px">异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则</li>`,
+		"<div>异常：CN 跳过 3 条无法安全转换的正则表达式规则</div>",
+		"<p>异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则</p>",
 		"<summary>展开更多</summary>",
 		"完全重复",
 		"自定义规则被覆盖",
@@ -388,11 +388,18 @@ func TestReportListsAreCollapsible(t *testing.T) {
 		t.Fatalf("proxy details contain %d expand-more controls, want 2", len(folds)-1)
 	}
 	for _, rule := range []string{
-		"DOMAIN,a.example.com", "DOMAIN,a2.example.com", "DOMAIN,a3.example.com",
-		"DOMAIN,f.example.com", "DOMAIN,f2.example.com", "DOMAIN,f3.example.com",
+		"DOMAIN,a2.example.com", "DOMAIN,a3.example.com",
+		"DOMAIN,f2.example.com", "DOMAIN,f3.example.com",
 	} {
 		if !strings.Contains(proxyDetails, "<p>"+rule+" →") {
 			t.Errorf("collapsed details do not contain %q as a paragraph", rule)
+		}
+	}
+	for _, rule := range []string{
+		"DOMAIN,a.example.com", "DOMAIN,f.example.com",
+	} {
+		if !strings.Contains(proxyDetails, "<div>"+rule+" →") {
+			t.Errorf("collapsed details do not contain %q as the first item", rule)
 		}
 	}
 
