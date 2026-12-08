@@ -26,7 +26,7 @@ jobs:
         with:
           go-version: '1.27.4'
           check-latest: true
-          cache-dependency-path: Rules/proxy-check/go.sum
+          cache: false
 
       - name: Test
         working-directory: Rules/proxy-check
@@ -37,7 +37,8 @@ jobs:
         run: go vet ./...
 
       - name: Run proxy domain check
-        run: go run ./Rules/proxy-check
+        working-directory: Rules/proxy-check
+        run: go run .
 
       - name: Upload report
         if: always() && hashFiles('Rules/proxy-check/report.md') != ''
