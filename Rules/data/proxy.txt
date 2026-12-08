@@ -1,4 +1,4 @@
-# 自定义规则
+# 其他规则
 DOMAIN-SUFFIX,1password.com
 DOMAIN-SUFFIX,adguard.org
 DOMAIN-SUFFIX,anti-ad.net
