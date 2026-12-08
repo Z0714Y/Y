@@ -761,7 +761,7 @@ func appendReportList(lines *[]string, items []string) {
   if len(items) <= 2 {
     *lines = append(*lines, "<ul>")
     for _, item := range items {
-      *lines = append(*lines, "<li>"+clean(item)+"</li>")
+      *lines = append(*lines, "<li style=\"margin-bottom:6px\">"+clean(item)+"</li>")
     }
     *lines = append(*lines, "</ul>")
     return
@@ -1013,7 +1013,17 @@ func writeReport(root string, ds []*dataSet) error {
 					action = "该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除"
 				}
 				detail := markdownCode(e.Rule) + " → " + markdownCode(other)
-				if e.Source != "" {
+				if key == "DUPLICATE" {
+					sourceType := "自定义 ↔ 自定义"
+					if strings.Contains(e.Action, "远程规则") {
+						sourceType = "自定义 ↔ 远程"
+					}
+					source := sourceType
+					if e.Source != "" || e.OtherSource != "" {
+						source += "；来源：" + strings.TrimSpace(e.Source+" ↔ "+e.OtherSource)
+					}
+					detail += "（" + markdownCode(source) + "）"
+				} else if e.Source != "" {
 					source := e.Source
 					if e.OtherSource != "" && e.OtherSource != e.Source {
 						source += " ↔ " + e.OtherSource
