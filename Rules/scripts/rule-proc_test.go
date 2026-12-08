@@ -273,7 +273,7 @@ func TestAppendReportList(t *testing.T) {
 		{name: "empty"},
 		{name: "one", items: []string{"a"}, want: "<ul>\n<li>a</li>\n</ul>"},
 		{name: "two", items: []string{"a", "b"}, want: "<ul>\n<li>a</li>\n<li>b</li>\n</ul>"},
-		{name: "three", items: []string{"a", "b", "c"}, want: "<ul>\n<li>a</li>\n<li>b</li>\n<li style=\"list-style:none\"><details>\n<summary>展开更多</summary>\n<br>\n<div>c</div>\n</details></li>\n</ul>", details: 1},
+		{name: "three", items: []string{"a", "b", "c", "d"}, want: "<ul>\n<li>a</li>\n<li>b</li>\n<li style=\"list-style:none\"><details>\n<summary>展开更多</summary>\n<br>\n<div>c</div>\n<div>d</div>\n</details></li>\n</ul>", details: 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			lines := []string{}
@@ -365,6 +365,10 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	if !strings.Contains(report, "<li style=\"list-style:none\"><details>") ||
 		strings.Contains(report, "<ul style=") {
 		t.Error("expand controls and expanded rules must share the same list indentation without nested lists")
+	}
+	if !strings.Contains(report, "<div>DOMAIN,a3.example.com</div>") ||
+		!strings.Contains(report, "<div>DOMAIN,f3.example.com</div>") {
+		t.Error("expanded rules must be rendered as sibling blocks without nested-list indentation")
 	}
 	conflictStart := strings.Index(report, "### proxy")
 	if conflictStart < 0 {
