@@ -339,8 +339,8 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	report := string(content)
 	for _, want := range []string{
 		"**`V2FLY` · 处理详情（3 项）**",
-		"<li>异常：CN 跳过 3 条无法安全转换的正则表达式规则</li>",
-		"<li>异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则</li>",
+		"<li style="margin-bottom:6px">异常：CN 跳过 3 条无法安全转换的正则表达式规则</li>",
+		"<li style="margin-bottom:6px">异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则</li>",
 		"<summary>展开更多</summary>",
 		"完全重复",
 		"自定义规则被覆盖",
