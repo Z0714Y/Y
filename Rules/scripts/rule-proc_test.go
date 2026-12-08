@@ -1,7 +1,10 @@
 package main
 
 import (
+	"os"
+	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -208,14 +211,7 @@ func TestSortRules(t *testing.T) {
 	}
 }
 
-package main
 
-import (
-	"os"
-	"path/filepath"
-	"strings"
-	"testing"
-)
 
 func TestReportTextEscaping(t *testing.T) {
 	if got, want := escapeWorkflowCommand("a:b,c%\r\n", true), "a%3Ab%2Cc%25%0D%0A"; got != want {
@@ -231,7 +227,7 @@ func TestReportTextEscaping(t *testing.T) {
 
 func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 	root := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(root, "Rules", "reports"), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, "Rules", "data"), 0755); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("GITHUB_STEP_SUMMARY", "")
@@ -250,7 +246,7 @@ func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 		t.Fatalf("writeReport() error = %v", err)
 	}
 
-	content, err := os.ReadFile(filepath.Join(root, "Rules", "reports", "report.md"))
+	content, err := os.ReadFile(filepath.Join(root, "Rules", "data", "report.md"))
 	if err != nil {
 		t.Fatalf("read report: %v", err)
 	}
@@ -291,7 +287,7 @@ func TestAppendReportList(t *testing.T) {
 
 func TestReportListsAreCollapsible(t *testing.T) {
 	root := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(root, "Rules", "reports"), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, "Rules", "data"), 0755); err != nil {
 		t.Fatal(err)
 	}
 	summary := filepath.Join(root, "step-summary.md")
@@ -332,7 +328,7 @@ func TestReportListsAreCollapsible(t *testing.T) {
 		t.Fatalf("writeReport() error = %v", err)
 	}
 
-	content, err := os.ReadFile(filepath.Join(root, "Rules", "reports", "report.md"))
+	content, err := os.ReadFile(filepath.Join(root, "Rules", "data", "report.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
