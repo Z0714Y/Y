@@ -754,23 +754,25 @@ func appendReportList(lines *[]string, items []string) {
   if len(items) == 0 {
     return
   }
-  appendItems := func(items []string) {
-    *lines = append(*lines, "<ul>")
-    for _, item := range items {
-      item = strings.TrimPrefix(item, "- ")
-      item = strings.ReplaceAll(item, "`", "")
-      *lines = append(*lines, "<li>"+item+"</li>")
+  clean := func(item string) string {
+    item = strings.TrimPrefix(item, "- ")
+    return strings.ReplaceAll(item, "`", "")
+  }
+  *lines = append(*lines, "<ul>")
+  for index, item := range items {
+    if index == 2 {
+      break
     }
-    *lines = append(*lines, "</ul>")
+    *lines = append(*lines, "<li>"+clean(item)+"</li>")
   }
-  if len(items) <= 2 {
-    appendItems(items)
-    return
+  if len(items) > 2 {
+    rest := make([]string, 0, len(items)-2)
+    for _, item := range items[2:] {
+      rest = append(rest, "· "+clean(item))
+    }
+    *lines = append(*lines, "<li><details>", "<summary>展开更多</summary>", strings.Join(rest, "<br>"), "</details></li>")
   }
-  appendItems(items[:2])
-  *lines = append(*lines, "<details>", "<summary>展开更多</summary>")
-  appendItems(items[2:])
-  *lines = append(*lines, "</details>")
+  *lines = append(*lines, "</ul>")
 }
 
 
