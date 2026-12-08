@@ -1027,14 +1027,8 @@ func writeReport(root string, ds []*dataSet) error {
 			appendReportList(&details, rows)
 			details = append(details, "")
 		}
-		lines = append(lines, "")
-		lines = append(lines,
-			"<details>",
-			fmt.Sprintf("<summary>展开 %s 明细（%d 项）</summary>", name, len(selected)),
-			"",
-		)
+		lines = append(lines, "", fmt.Sprintf("**%s · 明细（%d 项）**", name, len(selected)), "")
 		lines = append(lines, details...)
-		lines = append(lines, "", "</details>")
 	}
 
 	path, err := reportFilePath(root)
