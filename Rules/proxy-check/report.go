@@ -93,3 +93,16 @@ func cleanCell(s string) string {
 	s = strings.ReplaceAll(s, "\r", " ")
 	return s
 }
+
+func writeInvalidList(path string, results []domainResult) error {
+	var b strings.Builder
+	for _, r := range results {
+		if r.Category != "三轮均返回 NXDOMAIN" {
+			continue
+		}
+		for _, rule := range r.Rules {
+			fmt.Fprintf(&b, "%s,%s\n", rule, r.Domain)
+		}
+	}
+	return os.WriteFile(path, []byte(b.String()), 0644)
+}
