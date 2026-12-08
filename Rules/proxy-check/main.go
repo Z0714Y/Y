@@ -20,8 +20,10 @@ const (
 	progressStep = 1000
 	runBudget = 8*time.Minute + 30*time.Second
 	secondWait = 45*time.Second
-	thirdWait = 5*time.Minute
+	thirdWait = 4*time.Minute + 30*time.Second
 )
+
+var activeProviders []dnsProvider
 
 type domainResult struct {
 	Rules []string
@@ -95,6 +97,7 @@ func main() {
 		if !wait(ctx, secondWait) { markPending(rules, candidates, "检测时间预算不足，未完成第二轮"); }
 		if ctx.Err() == nil {
 			runRound(ctx, client, rules, candidates, 2)
+			if ctx.Err() != nil { for _, i := range candidates { if rules[i].R2A == nil { rules[i].Category = "检测时间预算不足，第二轮未完成" } } }
 			candidates = nxCandidates(rules, 2)
 			fmt.Printf("第二轮完成：%d 个域名仍需第三轮复查。\n", len(candidates))
 		} else { candidates = nil }
@@ -103,13 +106,14 @@ func main() {
 		if !wait(ctx, thirdWait) { markPending(rules, candidates, "检测时间预算不足，未完成第三轮"); }
 		if ctx.Err() == nil {
 			runRound(ctx, client, rules, candidates, 3)
+			if ctx.Err() != nil { for _, i := range candidates { if rules[i].R3A == nil { rules[i].Category = "检测时间预算不足，第三轮未完成" } } }
 		}
 	}
 
 	for i := range rules {
 		r := &rules[i]
 		switch {
-		case r.Category == "检测时间预算不足，未完成第二轮" || r.Category == "检测时间预算不足，未完成第三轮":
+		case strings.HasPrefix(r.Category, "检测时间预算不足"):
 		case r.R3A != nil && allNX(r.R3A, r.R3AAAA):
 			r.Category = "三轮均返回 NXDOMAIN"
 		case r.R3A != nil:
@@ -119,24 +123,33 @@ func main() {
 		}
 	}
 
+	for i := range rules { if rules[i].Category == "" { rules[i].Category = "查询不完整/时间预算耗尽" } }
 	if err := writeReport(outputPath, rules, start, time.Now()); err != nil { fatal(err) }
 	fmt.Printf("检测完成：%d 个域名，耗时 %s，报告：%s\n", len(rules), time.Since(start).Round(time.Second), outputPath)
 	if ctx.Err() != nil { fmt.Fprintln(os.Stderr, "警告：达到检测时间预算，部分复查未完成。") }
 }
 
 func preflight(ctx context.Context, c *dnsClient) error {
-	a := queryAll(ctx, c, "example.com", 1)
 	var b [6]byte
 	if _, err := rand.Read(b[:]); err != nil { return err }
 	random := "nx-" + hex.EncodeToString(b[:]) + ".example.com"
-	nx := queryAll(ctx, c, random, 1)
 	for _, p := range providers {
-		x, y := a[p.name], nx[p.name]
-		if x.Status != "NOERROR" || len(x.IPs) == 0 || y.Status != "NXDOMAIN" {
-			return fmt.Errorf("DNS 预检失败：%s（example.com=%s，随机域名=%s）", p.name, x.Status, y.Status)
+		a := c.query(ctx, p, "example.com", 1)
+		nx := c.query(ctx, p, random, 1)
+		if a.Status == "NOERROR" && len(a.IPs) > 0 && nx.Status == "NXDOMAIN" {
+			activeProviders = append(activeProviders, p)
+		} else {
+			fmt.Printf("DNS 预检未通过，暂不使用 %s：example.com=%s，随机域名=%s\n", p.name, a.Status, nx.Status)
 		}
 	}
+	if len(activeProviders) < 2 { return fmt.Errorf("可用 DNS 服务不足两家，终止检测") }
+	fmt.Printf("DNS 预检通过：%d/%d 家服务可用。\n", len(activeProviders), len(providers))
 	return nil
+}
+
+func dnsProviders() []dnsProvider {
+	if len(activeProviders) == 0 { return providers }
+	return activeProviders
 }
 
 func runRound(ctx context.Context, c *dnsClient, rules []domainResult, indices []int, round int) {
@@ -197,8 +210,8 @@ func nxCandidates(rules []domainResult, round int) []int {
 }
 
 func allNX(a, v6 map[string]dnsResult) bool {
-	if len(a) != len(providers) || len(v6) != len(providers) { return false }
-	for _, p := range providers {
+	if len(a) != len(dnsProviders()) || len(v6) != len(dnsProviders()) { return false }
+	for _, p := range dnsProviders() {
 		if a[p.name].Status != "NXDOMAIN" || v6[p.name].Status != "NXDOMAIN" { return false }
 	}
 	return true
@@ -218,10 +231,10 @@ func wait(ctx context.Context, d time.Duration) bool {
 }
 
 func queryAll(ctx context.Context, c *dnsClient, domain string, qtype uint16) map[string]dnsResult {
-	out := make(map[string]dnsResult, len(providers))
+	out := make(map[string]dnsResult, len(dnsProviders()))
 	var mu sync.Mutex
 	var wg sync.WaitGroup
-	for _, p := range providers {
+	for _, p := range dnsProviders() {
 		p := p
 		wg.Add(1)
 		go func() {
@@ -297,8 +310,8 @@ func classify(a, v6 dnsSummary) string {
 		if a.failed+v6.failed > 0 || a.cname && a.nx+a.nodata > 0 || v6.cname && v6.nx+v6.nodata > 0 { return "存在 CNAME（DNS 结果不一致）" }
 		return "存在 CNAME（未取得地址）"
 	case a.failed+v6.failed > 0: return "查询不完整/待复查"
-	case a.nx == len(providers) && v6.nx == len(providers): return "三家 DNS 均返回 NXDOMAIN"
-	case a.nx == len(providers): return "A 查询均 NXDOMAIN，AAAA 结果不同"
+	case a.nx == len(dnsProviders()) && v6.nx == len(dnsProviders()): return "所有可用 DNS 均返回 NXDOMAIN"
+	case a.nx == len(dnsProviders()): return "A 查询均 NXDOMAIN，AAAA 结果不同"
 	default: return "未发现 A/AAAA 地址记录"
 	}
 }

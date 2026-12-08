@@ -133,7 +133,7 @@ func TestClassify(t *testing.T) {
 		{"CNAME mixed A responses", dnsSummary{cname: true, nodata: 1}, dnsSummary{nodata: 3}, "存在 CNAME（DNS 结果不一致）"},
 		{"AAAA CNAME with A NODATA", dnsSummary{nodata: 3}, dnsSummary{cname: true}, "存在 CNAME（未取得地址）"},
 		{"CNAME with IPv6 address", dnsSummary{cname: true}, dnsSummary{hasIP: true}, "CNAME 指向 IPv6 地址"},
-		{"all NXDOMAIN", dnsSummary{nx: 3}, dnsSummary{nx: 3}, "三家 DNS 均返回 NXDOMAIN"},
+		{"all NXDOMAIN", dnsSummary{nx: 3}, dnsSummary{nx: 3}, "所有可用 DNS 均返回 NXDOMAIN"},
 		{"incomplete", dnsSummary{failed: 1}, dnsSummary{failed: 1}, "查询不完整/待复查"},
 	}
 	for _, tc := range tests {
