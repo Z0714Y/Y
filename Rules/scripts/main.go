@@ -725,7 +725,7 @@ func main() {
 
 // ------ 报告生成模块 ------
 // 来源报告和冲突报告统一在主流程中生成并写入。
-var sourceCountPattern = regexp.MustCompile(`(?m)^最终保留规则：\s*([0-9]+)\s*条$`)
+var sourceCountPattern = regexp.MustCompile(`(?m)(?:^最终保留规则：\s*|^\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*)([0-9]+)`)
 
 func reportFilePath(root string) (string, error) {
   return safePath(root, filepath.Join("Rules", "data", "report.md"))
@@ -884,6 +884,14 @@ func writeSourceReports(root string, ds []*dataSet) error {
 			}
 			previousSource = strings.Join(previousLines[index:end], "\n")
 			break
+		}
+		if previousSource == "" {
+			for _, line := range previousLines {
+				if strings.HasPrefix(line, "| "+markdownCode(strings.ToUpper(name))+" |") {
+					previousSource = line
+					break
+				}
+			}
 		}
 		if warning := sourceCountWarning(previousSource, report.Count); warning != "" && report.Status != "失败" {
 			details = append(details, "- 数量变化提示："+warning)
