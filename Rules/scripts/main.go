@@ -767,14 +767,19 @@ func appendReportList(lines *[]string, items []string) {
     appendItems(items)
     return
   }
-  appendItems(items[:2])
-  *lines = append(*lines, "<details>", "<summary style=\"margin-left:1.5em\">展开更多</summary>", "<br>", "<ul>")
-  for _, item := range items[2:] {
+  *lines = append(*lines, "<ul>")
+  for _, item := range items[:2] {
     item = strings.TrimPrefix(item, "- ")
     item = strings.ReplaceAll(item, "`", "")
     *lines = append(*lines, "<li>"+item+"</li>")
   }
-  *lines = append(*lines, "</ul>", "</details>")
+  *lines = append(*lines, "<li style=\"list-style:none\"><details>", "<summary>展开更多</summary>", "<br>")
+  for _, item := range items[2:] {
+    item = strings.TrimPrefix(item, "- ")
+    item = strings.ReplaceAll(item, "`", "")
+    *lines = append(*lines, "<div>"+item+"</div>")
+  }
+  *lines = append(*lines, "</details></li>", "</ul>")
 }
 
 // ------ 来源执行报告 ------
