@@ -85,7 +85,7 @@ func main() {
 	if len(proxyRules)+len(directRules) == 0 { fatal(fmt.Errorf("no DOMAIN or DOMAIN-SUFFIX rules found")) }
 
 	rules := mergeRules(proxyRules, directRules)
-	fmt.Printf("Proxy.txt：%d 个域名；Direct.txt：%d 个域名；合并去重：%d 个域名。\\n", len(proxyRules), len(directRules), len(rules))
+	fmt.Printf("Proxy.txt：%d 个域名；Direct.txt：%d 个域名；合并去重：%d 个域名。\n", len(proxyRules), len(directRules), len(rules))
 
 	ctx, cancel := context.WithTimeout(context.Background(), runBudget)
 	defer cancel()
@@ -99,7 +99,7 @@ func main() {
 	runRound(ctx, client, rules, indices, 1)
 
 	candidates := nxCandidates(rules, 1)
-	fmt.Printf("第一轮完成：%d 个域名，%d 个进入复查。\\n", len(rules), len(candidates))
+	fmt.Printf("第一轮完成：%d 个域名，%d 个进入复查。\n", len(rules), len(candidates))
 	if len(candidates) > 0 {
 		if !wait(ctx, secondWait) { markPending(rules, candidates, "检测时间预算不足，未完成第二轮") }
 		if ctx.Err() == nil {
@@ -110,7 +110,7 @@ func main() {
 				}
 			}
 			candidates = nxCandidates(rules, 2)
-			fmt.Printf("第二轮完成：%d 个域名仍需第三轮复查。\\n", len(candidates))
+			fmt.Printf("第二轮完成：%d 个域名仍需第三轮复查。\n", len(candidates))
 		} else { candidates = nil }
 	}
 	if len(candidates) > 0 {
@@ -144,7 +144,7 @@ func main() {
 	end := time.Now()
 	if err := writeReport(proxyOutputPath, "Proxy.txt", selectResults(proxyRules, rules), start, end); err != nil { fatal(err) }
 	if err := writeReport(directOutputPath, "Direct.txt", selectResults(directRules, rules), start, end); err != nil { fatal(err) }
-	fmt.Printf("检测完成：%d 个合并域名，耗时 %s。报告：%s、%s\\n", len(rules), end.Sub(start).Round(time.Second), proxyOutputPath, directOutputPath)
+	fmt.Printf("检测完成：%d 个合并域名，耗时 %s。报告：%s、%s\n", len(rules), end.Sub(start).Round(time.Second), proxyOutputPath, directOutputPath)
 	if ctx.Err() != nil { fmt.Fprintln(os.Stderr, "警告：达到检测时间预算，部分复查未完成。") }
 }
 
