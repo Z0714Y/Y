@@ -29,10 +29,9 @@ IP-CIDR,205.180.175.0/24
 IP-CIDR6,2620:149:af1::10/128
 IP-CIDR6,2620:149:af6::10/128
 
-# Others
+# 其他规则
 DOMAIN-SUFFIX,51y5.net
 DOMAIN-SUFFIX,appraven.net
-DOMAIN-SUFFIX,azure-apihub.net‌
 DOMAIN-SUFFIX,azure-apihub.net
 DOMAIN-SUFFIX,app-measurement.com
 DOMAIN-SUFFIX,cloud.microsoft
