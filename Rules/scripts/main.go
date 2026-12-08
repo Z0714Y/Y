@@ -751,23 +751,21 @@ func markdownCode(value string) string {
 
 // 列表最多直接显示两条，超过两条时折叠剩余内容。
 func appendReportList(lines *[]string, items []string) {
-  formatItem := func(item string) string {
-    item = strings.TrimPrefix(item, "- ")
-    return "• "+strings.ReplaceAll(item, "`", "")
-  }
   appendItems := func(items []string) {
-    formatted := make([]string, len(items))
-    for index, item := range items {
-      formatted[index] = formatItem(item)
+    *lines = append(*lines, "<ul>")
+    for _, item := range items {
+      item = strings.TrimPrefix(item, "- ")
+      item = strings.ReplaceAll(item, "`", "")
+      *lines = append(*lines, "<li>"+item+"</li>")
     }
-    *lines = append(*lines, "<p>"+strings.Join(formatted, "<br>")+"</p>")
+    *lines = append(*lines, "</ul>")
   }
   if len(items) <= 2 {
     appendItems(items)
     return
   }
   appendItems(items[:2])
-  *lines = append(*lines, "<details>", "<summary>• 展开更多</summary>")
+  *lines = append(*lines, "<details>", "<summary>展开更多</summary>")
   appendItems(items[2:])
   *lines = append(*lines, "</details>")
 }
