@@ -776,6 +776,9 @@ func writeSourceReports(root string, ds []*dataSet) error {
 			}
 		}
 	}
+	sort.SliceStable(names, func(i, j int) bool {
+		return reports[names[i]].Kind == "本地" && reports[names[j]].Kind != "本地"
+	})
 
 	path, err := reportFilePath(root)
 	if err != nil {
@@ -802,7 +805,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
 		"",
 		"## 数据源",
 		"",
-		"| 来源 | 类型 | 状态 | 保留规则 | 关注项 |",
+		"| <small>来源</small> | <small>类型</small> | <small>状态</small> | <small>保留规则</small> | <small>关注项</small> |",
 		"|---|---|---|---:|---:|",
 	}
 	sourceCountWarning := func(previous string, current int) string {
@@ -845,7 +848,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
 		if report.Status != "失败" {
 			count = strconv.Itoa(report.Count)
 		}
-		lines = append(lines, fmt.Sprintf("| %s | %s | %s | %s | %d |",
+		lines = append(lines, fmt.Sprintf("| <small>%s</small> | <small>%s</small> | <small>%s</small> | <small>%s</small> | <small>%d</small> |",
 			strings.ReplaceAll(strings.ToUpper(name), "_", "<br>"), kind, report.Status, count, attention))
 
 		details := []string{}
@@ -989,6 +992,7 @@ func writeReport(root string, ds []*dataSet) error {
 			}
 			lines = append(lines, fmt.Sprintf("| %s | %d |", types[key], counts[key]))
 			details = append(details, "**"+types[key]+" · "+strconv.Itoa(counts[key])+" 项**", "")
+			rows := []string{}
 			for _, x := range selected {
 				e := x.e
 				if e.Type != key {
@@ -1010,8 +1014,9 @@ func writeReport(root string, ds []*dataSet) error {
 				if action != "" {
 					detail += "；" + action
 				}
-				details = append(details, "- "+detail)
+				rows = append(rows, "- "+detail)
 			}
+			appendReportList(&details, rows)
 			details = append(details, "")
 		}
 		lines = append(lines, "")
