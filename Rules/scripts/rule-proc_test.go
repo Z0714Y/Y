@@ -271,8 +271,8 @@ func TestAppendReportList(t *testing.T) {
 		details int
 	}{
 		{name: "empty"},
-		{name: "one", items: []string{"a"}, want: "<ul>\n<li style=\"margin-bottom:6px\">a</li>\n</ul>"},
-		{name: "two", items: []string{"a", "b"}, want: "<ul>\n<li style=\"margin-bottom:6px\">a</li>\n<li style=\"margin-bottom:6px\">b</li>\n</ul>"},
+		{name: "one", items: []string{"a"}, want: "<p>a</p>"},
+		{name: "two", items: []string{"a", "b"}, want: "<p>a</p>\n<p>b</p>"},
 		{name: "three", items: []string{"a", "b", "c", "d"}, want: "<ul>\n<li style=\"list-style:none\"><details>\n<summary>展开更多</summary>\n<p>a</p>\n<p>b</p>\n<p>c</p>\n<p>d</p>\n</details></li>\n</ul>", details: 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
