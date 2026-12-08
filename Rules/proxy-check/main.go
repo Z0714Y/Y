@@ -139,7 +139,7 @@ func preflight(ctx context.Context,c *dnsClient,ps []dnsProvider)([]dnsProvider,
 		a:=c.query(ctx,p,"example.com",1); nx:=c.query(ctx,p,random,1)
 		if a.Status=="NOERROR" && len(a.IPs)>0 && nx.Status=="NXDOMAIN" { active=append(active,p) } else { fmt.Printf("DNS 预检未通过：%s，A=%s，随机域名=%s\n",p.name,a.Status,nx.Status) }
 	}
-	if len(active)!=len(ps) { return nil,fmt.Errorf("DNS 预检仅 %d/%d 家通过，终止该任务",len(active),len(ps)) }
+	if len(active)<2 { return nil,fmt.Errorf("DNS 预检仅 %d/%d 家通过，至少需要两家，终止该任务",len(active),len(ps)) }
 	return active,nil
 }
 func runRound(ctx context.Context,c *dnsClient,rules []domainResult,indices []int,round int,ps []dnsProvider) {
@@ -301,8 +301,8 @@ func classify(a,v6 dnsSummary,providerCount ...int) string {
 		if a.failed+v6.failed > 0 || a.cname && a.nx+a.nodata > 0 || v6.cname && v6.nx+v6.nodata > 0 { return "存在 CNAME（DNS 结果不一致）" }
 		return "存在 CNAME（未取得地址）"
 	case a.failed+v6.failed > 0: return "查询不完整/待复查"
-	case a.nx == len(ps) && v6.nx == len(ps): return "所有可用 DNS 均返回 NXDOMAIN"
-	case a.nx == len(ps): return "A 查询均 NXDOMAIN，AAAA 结果不同"
+	case a.nx == count && v6.nx == count: return "所有可用 DNS 均返回 NXDOMAIN"
+	case a.nx == count: return "A 查询均 NXDOMAIN，AAAA 结果不同"
 	default: return "未发现 A/AAAA 地址记录"
 	}
 }
