@@ -271,8 +271,8 @@ func TestAppendReportList(t *testing.T) {
 		details int
 	}{
 		{name: "empty"},
-		{name: "one", items: []string{"a"}, want: "<ul>\n<li>a</li>\n</ul>"},
-		{name: "two", items: []string{"a", "b"}, want: "<ul>\n<li>a</li>\n<li>b</li>\n</ul>"},
+		{name: "one", items: []string{"a"}, want: "<ul>\n<li style=\"margin-bottom:6px\">a</li>\n</ul>"},
+		{name: "two", items: []string{"a", "b"}, want: "<ul>\n<li style=\"margin-bottom:6px\">a</li>\n<li style=\"margin-bottom:6px\">b</li>\n</ul>"},
 		{name: "three", items: []string{"a", "b", "c", "d"}, want: "<ul>\n<li style=\"list-style:none\"><details>\n<summary>展开更多</summary>\n<p>a</p>\n<p>b</p>\n<p>c</p>\n<p>d</p>\n</details></li>\n</ul>", details: 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -311,9 +311,9 @@ func TestReportListsAreCollapsible(t *testing.T) {
       },
 		}},
 		Events: []event{
-			{Type: "DUPLICATE", Rule: "DOMAIN,a.example.com", Other: "DOMAIN,a.example.com"},
-            {Type: "DUPLICATE", Rule: "DOMAIN,a2.example.com", Other: "DOMAIN,a2.example.com"},
-            {Type: "DUPLICATE", Rule: "DOMAIN,a3.example.com", Other: "DOMAIN,a3.example.com"},
+			{Type: "DUPLICATE", Rule: "DOMAIN,a.example.com", Other: "DOMAIN,a.example.com", Source: "local A", OtherSource: "remote B", Action: "与远程规则重复，已移除本地规则"},
+            {Type: "DUPLICATE", Rule: "DOMAIN,a2.example.com", Other: "DOMAIN,a2.example.com", Source: "custom A", OtherSource: "custom B", Action: "与另一条自定义规则完全重复"},
+            {Type: "DUPLICATE", Rule: "DOMAIN,a3.example.com", Other: "DOMAIN,a3.example.com", Source: "custom C", OtherSource: "custom D", Action: "与另一条自定义规则完全重复"},
 			{Type: "COVERED", Rule: "DOMAIN,b.example.com", Other: "DOMAIN-SUFFIX,example.com"},
 			{Type: "UPSTREAM_DUPLICATE", Rule: "DOMAIN,c.example.com", Other: "DOMAIN,c.example.com"},
 			{Type: "UPSTREAM_COVERED", Rule: "DOMAIN,d.example.com", Other: "DOMAIN-SUFFIX,example.com"},
@@ -365,9 +365,10 @@ func TestReportListsAreCollapsible(t *testing.T) {
 		strings.Contains(report, "<ul style=") {
 		t.Error("expand controls and expanded rules must share the same list indentation without nested lists")
 	}
-	if !strings.Contains(report, "<div>• DOMAIN,a3.example.com →") ||
-		!strings.Contains(report, "<div>• DOMAIN,f3.example.com →") {
-		t.Error("expanded rules must be rendered as sibling blocks without nested-list indentation")
+	if !strings.Contains(report, "<p>") ||
+		!strings.Contains(report, "自定义 ↔ 远程") ||
+		!strings.Contains(report, "自定义 ↔ 自定义") {
+		t.Error("collapsed rules must be rendered as spaced paragraph blocks and duplicate sources must be classified")
 	}
 	conflictStart := strings.Index(report, "### proxy")
 	if conflictStart < 0 {
@@ -382,24 +383,18 @@ func TestReportListsAreCollapsible(t *testing.T) {
 			t.Errorf("proxy details do not contain %q", want)
 		}
 	}
-	assertFolded := func(first, second, third string, foldAt int) {
-		t.Helper()
-		firstAt := strings.Index(proxyDetails, first)
-		secondAt := strings.Index(proxyDetails, second)
-		thirdAt := strings.Index(proxyDetails, third)
-		if firstAt < 0 || secondAt < 0 || thirdAt < 0 ||
-			!(firstAt < foldAt && secondAt < foldAt && foldAt < thirdAt) {
-			t.Errorf("list must show its first two items before the fold and the third after it: %q", proxyDetails)
-		}
-	}
 	folds := strings.Split(proxyDetails, "<summary>展开更多</summary>")
 	if len(folds) != 3 {
 		t.Fatalf("proxy details contain %d expand-more controls, want 2", len(folds)-1)
 	}
-	assertFolded("DOMAIN,a.example.com", "DOMAIN,a2.example.com", "DOMAIN,a3.example.com",
-		strings.Index(proxyDetails, "<summary>展开更多</summary>"))
-	assertFolded("DOMAIN,f.example.com", "DOMAIN,f2.example.com", "DOMAIN,f3.example.com",
-		strings.LastIndex(proxyDetails, "<summary>展开更多</summary>"))
+	for _, rule := range []string{
+		"DOMAIN,a.example.com", "DOMAIN,a2.example.com", "DOMAIN,a3.example.com",
+		"DOMAIN,f.example.com", "DOMAIN,f2.example.com", "DOMAIN,f3.example.com",
+	} {
+		if !strings.Contains(proxyDetails, "<p>"+rule+" →") {
+			t.Errorf("collapsed details do not contain %q as a paragraph", rule)
+		}
+	}
 
 	stepSummary, err := os.ReadFile(summary)
 	if err != nil {
