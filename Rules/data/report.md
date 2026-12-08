@@ -1,116 +1,104 @@
 # 规则处理报告
-更新时间：2026-12-08 10:17:06（北京时间）
 
-## 数据源处理情况
+> 更新时间：2026-12-08 10:45:03（北京时间）
 
-### 来源：CUSTOM_PROXY
-来源类型：本地
-状态：成功
-最终保留规则：116 条
+## 数据源
 
-### 来源：GREATFIRE
-来源类型：远程
-状态：成功
-最终保留规则：35597 条
+| 来源 | 类型 | 状态 | 保留规则 | 关注项 |
+|---|---|---|---:|---:|
+| `CUSTOM_PROXY` | 本地 | 成功 | 116 | 0 |
+| `GREATFIRE` | 远程 | 成功 | 35597 | 0 |
+| `GFWLIST` | 远程 | 部分成功 | 1493 | 1 |
+| `TELEGRAM` | 远程 | 成功 | 14 | 0 |
+| `CUSTOM_DIRECT` | 本地 | 成功 | 98 | 1 |
+| `V2FLY` | 远程 | 部分成功 | 6335 | 44 |
+| `ACL4SSR` | 远程 | 成功 | 172 | 0 |
 
-### 来源：GFWLIST
-来源类型：远程
-状态：部分成功
-最终保留规则：1493 条
-异常项：1 条
-
-- `域名 "85.17.73.31" 无效，已跳过`
-
-### 来源：TELEGRAM
-来源类型：远程
-状态：成功
-最终保留规则：14 条
-
-### 来源：CUSTOM_DIRECT
-来源类型：本地
-状态：成功
-最终保留规则：98 条
-自动清理：1 条
-
-- 规则 `azure-apihub.net‌`；发现 U+200C ZERO WIDTH NON-JOINER；清理后域名 `azure-apihub.net`
-
-### 来源：V2FLY
-来源类型：远程
-状态：部分成功
-全量分类处理：状态：完成；成功 1561 个，失败 0 个；官方分类：1561 个
-最终保留规则：6335 条
-异常项：44 条
-
-- `CN 跳过 3 条无法安全转换的正则表达式规则。`
-- `ALPHABET 跳过 2 条无法安全转换的正则表达式规则。`
+### 异常与处理详情
 
 <details>
-<summary><small>展开更多</small></summary>
+<summary>`GFWLIST` · 查看处理详情（1 项）</summary>
 
-- `AMAZON 跳过 3 条无法安全转换的正则表达式规则。`
-- `AWS 跳过 3 条无法安全转换的正则表达式规则。`
-- `AWS-CN 跳过 2 条无法安全转换的正则表达式规则。`
-- `BILIBILI2 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-ADS 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-ADS-ALL 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-ADS-AND-TELEMETRY 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-AI-!CN 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-AI-CHAT-!CN 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-COMPANIES 跳过 6 条无法安全转换的正则表达式规则。`
-- `CATEGORY-CONTAINER 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-DEV 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-ENTERTAINMENT 跳过 10 条无法安全转换的正则表达式规则。`
-- `CATEGORY-ENTERTAINMENT-CN 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-GAMES 跳过 4 条无法安全转换的正则表达式规则。`
-- `CATEGORY-GAMES-!CN 跳过 3 条无法安全转换的正则表达式规则。`
-- `CATEGORY-GAMES-CN 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-NUMBER-VERIFICATION-CN 跳过 1 条无法安全转换的正则表达式规则。`
-- `CATEGORY-PORN 跳过 140 条无法安全转换的正则表达式规则。`
-- `CATEGORY-SPEEDTEST 跳过 1 条无法安全转换的正则表达式规则。`
-- `CAVPORN 跳过 1 条无法安全转换的正则表达式规则。`
-- `CN 跳过 3 条无法安全转换的正则表达式规则。`
-- `DISNEY 跳过 1 条无法安全转换的正则表达式规则。`
-- `EPICGAMES 跳过 3 条无法安全转换的正则表达式规则。`
-- `GEOLOCATION-!CN 跳过 158 条无法安全转换的正则表达式规则。`
-- `GEOLOCATION-CN 跳过 3 条无法安全转换的正则表达式规则。`
-- `GOOGLE 跳过 2 条无法安全转换的正则表达式规则。`
-- `GOOGLE-PLAY 跳过 2 条无法安全转换的正则表达式规则。`
-- `HOTSTAR 跳过 1 条无法安全转换的正则表达式规则。`
-- `JAVDB 跳过 1 条无法安全转换的正则表达式规则。`
-- `KINOPUB 跳过 1 条无法安全转换的正则表达式规则。`
-- `MIHOYO 跳过 1 条无法安全转换的正则表达式规则。`
-- `MIHOYO-CN 跳过 1 条无法安全转换的正则表达式规则。`
-- `NETFLIX 跳过 4 条无法安全转换的正则表达式规则。`
-- `OKAAPPS 跳过 1 条无法安全转换的正则表达式规则。`
-- `OOKLA-SPEEDTEST 跳过 1 条无法安全转换的正则表达式规则。`
-- `OPENAI 跳过 1 条无法安全转换的正则表达式规则。`
-- `PCCW 跳过 1 条无法安全转换的正则表达式规则。`
-- `PRIVATE 跳过 1 条无法安全转换的正则表达式规则。`
-- `SPEEDTEST 跳过 1 条无法安全转换的正则表达式规则。`
-- `VIMEO 跳过 1 条无法安全转换的正则表达式规则。`
-- `VIU 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`域名 "85.17.73.31" 无效，已跳过`
+
+</details>
+<details>
+<summary>`CUSTOM_DIRECT` · 查看处理详情（1 项）</summary>
+
+- 自动清理：规则 `azure-apihub.net‌`；发现 U+200C ZERO WIDTH NON-JOINER；清理后域名 `azure-apihub.net`
+
+</details>
+<details>
+<summary>`V2FLY` · 查看处理详情（45 项）</summary>
+
+- 全量分类处理：状态：完成；成功 1561 个，失败 0 个；官方分类：1561 个
+- 异常：`CN 跳过 3 条无法安全转换的正则表达式规则。`
+- 异常：`ALPHABET 跳过 2 条无法安全转换的正则表达式规则。`
+- 异常：`AMAZON 跳过 3 条无法安全转换的正则表达式规则。`
+- 异常：`AWS 跳过 3 条无法安全转换的正则表达式规则。`
+- 异常：`AWS-CN 跳过 2 条无法安全转换的正则表达式规则。`
+- 异常：`BILIBILI2 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-ADS 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-ADS-ALL 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-ADS-AND-TELEMETRY 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-AI-!CN 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-AI-CHAT-!CN 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-COMPANIES 跳过 6 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-CONTAINER 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-DEV 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-ENTERTAINMENT 跳过 10 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-ENTERTAINMENT-CN 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-GAMES 跳过 4 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-GAMES-!CN 跳过 3 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-GAMES-CN 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-NUMBER-VERIFICATION-CN 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-PORN 跳过 140 条无法安全转换的正则表达式规则。`
+- 异常：`CATEGORY-SPEEDTEST 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CAVPORN 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`CN 跳过 3 条无法安全转换的正则表达式规则。`
+- 异常：`DISNEY 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`EPICGAMES 跳过 3 条无法安全转换的正则表达式规则。`
+- 异常：`GEOLOCATION-!CN 跳过 158 条无法安全转换的正则表达式规则。`
+- 异常：`GEOLOCATION-CN 跳过 3 条无法安全转换的正则表达式规则。`
+- 异常：`GOOGLE 跳过 2 条无法安全转换的正则表达式规则。`
+- 异常：`GOOGLE-PLAY 跳过 2 条无法安全转换的正则表达式规则。`
+- 异常：`HOTSTAR 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`JAVDB 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`KINOPUB 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`MIHOYO 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`MIHOYO-CN 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`NETFLIX 跳过 4 条无法安全转换的正则表达式规则。`
+- 异常：`OKAAPPS 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`OOKLA-SPEEDTEST 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`OPENAI 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`PCCW 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`PRIVATE 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`SPEEDTEST 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`VIMEO 跳过 1 条无法安全转换的正则表达式规则。`
+- 异常：`VIU 跳过 1 条无法安全转换的正则表达式规则。`
 
 </details>
 
-### 来源：ACL4SSR
-来源类型：远程
-状态：成功
-最终保留规则：172 条
+## 规则冲突
 
-## 规则冲突与白名单问题
-更新时间：2026-12-08 10:17:06（北京时间）
-总计：3487 项
+共 **3487 项**
 
-### proxy · 2961 项
+### proxy
 
-#### 远程规则覆盖 · 182
+| 类型 | 数量 |
+|---|---:|
+| 远程规则覆盖 | 182 |
+| 远程规则重复 | 2747 |
+| 白名单过滤 | 1 |
+| 白名单未生效 | 31 |
+
+<details>
+<summary>展开 proxy 明细（2961 项）</summary>
+
+**远程规则覆盖 · 182 项**
 
 - `DOMAIN-SUFFIX,cnbbnews.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,chinaview.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
-
-<details>
-<summary><small>展开更多</small></summary>
-
 - `DOMAIN-SUFFIX,chenshan20042005.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,freedominfonetweb.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,hka8964.wordpress.com` → `DOMAIN-SUFFIX,wordpress.com`（`gfwlist`）；被上游域名后缀规则覆盖，已移除
@@ -292,16 +280,10 @@
 - `DOMAIN-SUFFIX,zh-hans.cfsh99.com` → `DOMAIN-SUFFIX,cfsh99.com`（`gfwlist ↔ greatfire`）；被较早远程来源的域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,zh.pokerstrategy.com` → `DOMAIN-SUFFIX,pokerstrategy.com`（`gfwlist ↔ greatfire`）；被较早远程来源的域名后缀规则覆盖，已移除
 
-</details>
-
-#### 远程规则重复 · 2747
+**远程规则重复 · 2747 项**
 
 - `DOMAIN-SUFFIX,51.ca` → `DOMAIN-SUFFIX,51.ca`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,0rz.tw` → `DOMAIN-SUFFIX,0rz.tw`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
-
-<details>
-<summary><small>展开更多</small></summary>
-
 - `DOMAIN-SUFFIX,1lib.sk` → `DOMAIN-SUFFIX,1lib.sk`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,8-d.com` → `DOMAIN-SUFFIX,8-d.com`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,991.com` → `DOMAIN-SUFFIX,991.com`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
@@ -3048,20 +3030,14 @@
 - `DOMAIN-SUFFIX,zhuichaguoji.org` → `DOMAIN-SUFFIX,zhuichaguoji.org`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,zhangtianliang.com` → `DOMAIN-SUFFIX,zhangtianliang.com`（`gfwlist ↔ greatfire`）；与较早远程来源重复，已移除
 
-</details>
-
-#### 白名单过滤 · 1
+**白名单过滤 · 1 项**
 
 - `DOMAIN-SUFFIX,tokenplus.app` → `tokenplus.app`（`上游 ↔ GFWList 白名单`）；被白名单覆盖，已从上游规则中排除
 
-#### 白名单未生效 · 31
+**白名单未生效 · 31 项**
 
 - `adservice.google.com` → `DOMAIN-SUFFIX,google.com`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `c.pki.goog` → `DOMAIN-SUFFIX,pki.goog`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
-
-<details>
-<summary><small>展开更多</small></summary>
-
 - `cdn-china.ampproject.org` → `DOMAIN-SUFFIX,ampproject.org`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `cdn.ampproject.org` → `DOMAIN-SUFFIX,ampproject.org`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
 - `checkin.gstatic.com` → `DOMAIN-SUFFIX,gstatic.com`（`GFWList 白名单 ↔ 上游`）；白名单条目位于保留的上游父规则之下，无法完全排除
@@ -3094,16 +3070,20 @@
 
 </details>
 
-### direct · 526 项
+### direct
 
-#### 远程规则覆盖 · 86
+| 类型 | 数量 |
+|---|---:|
+| 远程规则覆盖 | 86 |
+| 远程规则重复 | 440 |
+
+<details>
+<summary>展开 direct 明细（526 项）</summary>
+
+**远程规则覆盖 · 86 项**
 
 - `DOMAIN,ntp.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,ntp.tencent.com` → `DOMAIN-SUFFIX,tencent.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
-
-<details>
-<summary><small>展开更多</small></summary>
-
 - `DOMAIN,ntp1.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,ntp2.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN,ntp3.aliyun.com` → `DOMAIN-SUFFIX,aliyun.com`（`v2fly`）；被上游域名后缀规则覆盖，已移除
@@ -3189,16 +3169,10 @@
 - `DOMAIN-SUFFIX,weibocdn.cn` → `DOMAIN-SUFFIX,cn`（`acl4ssr`）；被上游域名后缀规则覆盖，已移除
 - `DOMAIN-SUFFIX,dns.alidns.com` → `DOMAIN-SUFFIX,alidns.com`（`acl4ssr ↔ v2fly`）；被较早远程来源的域名后缀规则覆盖，已移除
 
-</details>
-
-#### 远程规则重复 · 440
+**远程规则重复 · 440 项**
 
 - `DOMAIN-SUFFIX,smtcdns.net` → `DOMAIN-SUFFIX,smtcdns.net`（`acl4ssr`）；重复规则已移除，保留首次出现的规则
 - `DOMAIN-SUFFIX,71.am` → `DOMAIN-SUFFIX,71.am`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
-
-<details>
-<summary><small>展开更多</small></summary>
-
 - `DOMAIN-SUFFIX,56.com` → `DOMAIN-SUFFIX,56.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,58.com` → `DOMAIN-SUFFIX,58.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
 - `DOMAIN-SUFFIX,17k.com` → `DOMAIN-SUFFIX,17k.com`（`acl4ssr ↔ v2fly`）；与较早远程来源重复，已移除
