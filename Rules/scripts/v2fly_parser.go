@@ -1009,6 +1009,6 @@ func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, 
   if report.Failed {
     return categorySummary, categoryWarnings, fmt.Errorf("process V2Fly categories: %s", report.Error)
   }
-  reportLog(fmt.Sprintf("V2Fly categories: %d source files, %d parsed files", len(manifest.SourceFiles), len(manifest.ParsedFiles)))
+  writeLog(fmt.Sprintf("V2Fly categories: %d source files, %d parsed files", len(manifest.SourceFiles), len(manifest.ParsedFiles)))
   return categorySummary, categoryWarnings, nil
 }
