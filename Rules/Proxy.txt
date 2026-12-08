@@ -1,13 +1,14 @@
 # NAME: Proxy.txt
-# UPDATED: 2026-12-08 00:21:42
+# UPDATED: 2026-12-08 08:06:58
 # REPO: https://github.com/Z0714Y/Y
 # DOMAIN-SUFFIX: 37125
-# DOMAIN-KEYWORD: 62
+# DOMAIN-KEYWORD: 63
 # DOMAIN-WILDCARD: 8
 # IP-CIDR: 13
 # IP-CIDR6: 6
 # IP-ASN: 5
-# TOTAL: 37219 (自定义:115条 + greatfire:35597条 + gfwlist:1493条 + telegram:14条)
+# ADDED: 1
+# TOTAL: 37220 (自定义:116条 + greatfire:35597条 + gfwlist:1493条 + telegram:14条)
 
 DOMAIN-SUFFIX,4.gp
 DOMAIN-SUFFIX,7g.tv
@@ -37173,6 +37174,7 @@ DOMAIN-KEYWORD,nagram
 DOMAIN-KEYWORD,nsloon
 DOMAIN-KEYWORD,nicegram
 DOMAIN-KEYWORD,porn
+DOMAIN-KEYWORD,paypal
 DOMAIN-KEYWORD,perfops
 DOMAIN-KEYWORD,politico
 DOMAIN-KEYWORD,pansearch
