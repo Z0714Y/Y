@@ -749,35 +749,26 @@ func markdownCode(value string) string {
   return delimiter + value + delimiter
 }
 
-// 所有报告列表统一显示前两条，其余内容折叠。
+// 报告列表最多显示两条；超过两条时默认全部折叠。
 func appendReportList(lines *[]string, items []string) {
   if len(items) == 0 {
     return
   }
-  appendItems := func(items []string) {
-    *lines = append(*lines, "<ul>")
-    for _, item := range items {
-      item = strings.TrimPrefix(item, "- ")
-      item = strings.ReplaceAll(item, "`", "")
-      *lines = append(*lines, "<li>"+item+"</li>")
-    }
-    *lines = append(*lines, "</ul>")
+  clean := func(item string) string {
+    item = strings.TrimPrefix(item, "- ")
+    return strings.ReplaceAll(item, "`", "")
   }
   if len(items) <= 2 {
-    appendItems(items)
+    *lines = append(*lines, "<ul>")
+    for _, item := range items {
+      *lines = append(*lines, "<li>"+clean(item)+"</li>")
+    }
+    *lines = append(*lines, "</ul>")
     return
   }
-  *lines = append(*lines, "<ul>")
-  for _, item := range items[:2] {
-    item = strings.TrimPrefix(item, "- ")
-    item = strings.ReplaceAll(item, "`", "")
-    *lines = append(*lines, "<li>"+item+"</li>")
-  }
-  *lines = append(*lines, "<li style=\"list-style:none\"><details>", "<summary>展开更多</summary>")
-  for _, item := range items[2:] {
-    item = strings.TrimPrefix(item, "- ")
-    item = strings.ReplaceAll(item, "`", "")
-    *lines = append(*lines, "<div>"+item+"</div>")
+  *lines = append(*lines, "<ul>", "<li style=\"list-style:none\"><details>", "<summary>展开更多</summary>")
+  for _, item := range items {
+    *lines = append(*lines, "<p>"+clean(item)+"</p>")
   }
   *lines = append(*lines, "</details></li>", "</ul>")
 }
