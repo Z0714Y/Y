@@ -618,13 +618,13 @@ func writeOutput(d *dataSet) error {
   oldContent := strings.Join(d.Old, "\n")
   newContent := strings.TrimSuffix(content, "\n")
   if len(d.Old) > 0 && normalizeOutputTimestamp(oldContent) == normalizeOutputTimestamp(newContent) {
-    reportLog(name + " unchanged; skip writing.")
+    writeLog(name + " unchanged; skip writing.")
     return nil
   }
   if err := writeAtomicFile(d.Path, []byte(content)); err != nil {
     return err
   }
-  reportLog(fmt.Sprintf("Output: %s; added rules: %d; removed rules: %d; total unique rules: %d", d.Path, stats.Added, stats.Removed, len(stats.NewRules)))
+  writeLog(fmt.Sprintf("Output: %s; added rules: %d; removed rules: %d; total unique rules: %d", d.Path, stats.Added, stats.Removed, len(stats.NewRules)))
   return nil
 }
 
