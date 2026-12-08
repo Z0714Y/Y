@@ -1,13 +1,13 @@
 # 规则处理报告
 
-> 更新时间：2026-12-08 18:17:23（北京时间）
+> 更新时间：2026-12-08 19:06:35（北京时间）
 
 ## 数据源
 
 | <small>来源</small> | <small>类&#8288;型</small> | <small>状态</small> | <small>保留<br>规则</small> | <small>关注<br>项</small> |
 |:---:|:---:|:---:|:---:|:---:|
 | <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>116</small> | <small>0</small> |
-| <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>97</small> | <small>1</small> |
+| <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>98</small> | <small>0</small> |
 | <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35626</small> | <small>0</small> |
 | <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1492</small> | <small>1</small> |
 | <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
@@ -15,10 +15,6 @@
 | <small>ACL4SSR</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>172</small> | <small>0</small> |
 
 ### 异常与处理详情
-
-**`CUSTOM_DIRECT` · 处理详情（1 项）**
-
-<p>自动清理：规则 azure-apihub.net‌；发现 U+200C ZERO WIDTH NON-JOINER；清理后域名 azure-apihub.net</p>
 
 **`GFWLIST` · 处理详情（1 项）**
 
@@ -79,7 +75,7 @@
 
 ## 规则冲突
 
-共 **3490 项**
+共 **3488 项**
 
 ### proxy
 
@@ -3088,9 +3084,8 @@
 |---|---:|
 | 远程规则覆盖 | 86 |
 | 远程规则重复 | 440 |
-| 完全重复 | 2 |
 
-**direct · 明细（528 项）**
+**direct · 明细（526 项）**
 
 **远程规则覆盖 · 86 项**
 
@@ -3633,8 +3628,3 @@
 <p>DOMAIN-SUFFIX,zijieimg.com → DOMAIN-SUFFIX,zijieimg.com（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
 </details></li>
 </ul>
-
-**完全重复 · 2 项**
-
-<p>DOMAIN-SUFFIX,azure-apihub.net → DOMAIN-SUFFIX,azure-apihub.net（自定义 ↔ 自定义；来源：# Others ↔ custom # Others）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除</p>
-<p>DOMAIN-SUFFIX,azure-apihub.net → DOMAIN-SUFFIX,azure-apihub.net（自定义 ↔ 自定义；来源：# Others ↔ custom # Others）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除</p>
