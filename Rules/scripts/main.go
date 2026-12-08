@@ -768,7 +768,7 @@ func appendReportList(lines *[]string, items []string) {
     return
   }
   appendItems(items[:2])
-  *lines = append(*lines, "", "<details>", "<summary>展开更多</summary>", "")
+  *lines = append(*lines, "", "<details>", "<summary>展开更多</summary>", "<br>", "")
   appendItems(items[2:])
   *lines = append(*lines, "", "</details>")
 }
