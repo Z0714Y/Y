@@ -224,7 +224,7 @@ func classify(a, v6 dnsSummary) string {
 		}
 		return "IPv6-only"
 	case a.cname || v6.cname:
-		if a.failed+v6.failed+a.nx+a.nodata+v6.nx+v6.nodata > 0 {
+		if a.failed+v6.failed+a.nx+v6.nx+a.nodata > 0 || v6.cname && v6.nodata > 0 {
 			return "存在 CNAME（DNS 结果不一致）"
 		}
 		return "存在 CNAME（未取得地址）"
