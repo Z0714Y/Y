@@ -271,7 +271,7 @@ func TestAppendReportList(t *testing.T) {
   }{
     {[]string{"a"}, "a", 0},
     {[]string{"a", "b"}, "a\nb", 0},
-    {[]string{"a", "b", "c"}, "a\nb\n\n> <details>\n> <summary><small>展开更多</small></summary>\n>\n> c\n>\n> </details>", 1},
+    {[]string{"a", "b", "c"}, "a\nb\n\n<ul><li><details>\n<summary>展开更多</summary>\n\nc\n\n</details></li></ul>", 1},
   } {
     lines := []string{}
     appendReportList(&lines, tc.items)
@@ -337,7 +337,7 @@ func TestReportListsAreCollapsible(t *testing.T) {
 		"**`V2FLY` · 处理详情（3 项）**",
 		"- 异常：`CN 跳过 3 条无法安全转换的正则表达式规则`",
 		"- 异常：`ALPHABET 跳过 2 条无法安全转换的正则表达式规则`",
-		"<summary><small>展开更多</small></summary>",
+		"<summary>展开更多</summary>",
 		"<summary>展开 proxy 明细（10 项）</summary>",
 		"完全重复",
 		"自定义规则被覆盖",
