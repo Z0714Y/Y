@@ -251,7 +251,7 @@ func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 		t.Fatalf("read report: %v", err)
 	}
 	for _, want := range []string{
-		"## 规则冲突与白名单问题",
+		"## 规则冲突",
 		"自定义规则被覆盖",
 		"DOMAIN,sub.example.com",
 		"请到对应的自定义输入文件中手动删除",
@@ -334,8 +334,8 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	}
 	report := string(content)
 	for _, want := range []string{
-		"<summary><small>展开更多</small></summary>",
-		"<summary><small>展开更多</small></summary>",
+		"<summary>`V2FLY` · 查看处理详情（3 项）</summary>",
+		"<summary>展开 proxy 明细（10 项）</summary>",
 		"完全重复",
 		"自定义规则被覆盖",
 		"远程规则重复",
@@ -349,8 +349,8 @@ func TestReportListsAreCollapsible(t *testing.T) {
 			t.Errorf("report does not contain %q", want)
 		}
 	}
-	if got := strings.Count(report, "<details>"); got != 3 {
-		t.Errorf("report has %d collapsible sections, want 3", got)
+	if got := strings.Count(report, "<details>"); got != 2 {
+		t.Errorf("report has %d collapsible sections, want 2", got)
 	}
 
 	stepSummary, err := os.ReadFile(summary)
