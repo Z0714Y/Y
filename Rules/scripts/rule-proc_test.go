@@ -269,9 +269,9 @@ func TestAppendReportList(t *testing.T) {
     want  string
     count int
   }{
-    {[]string{"a"}, "a", 0},
-    {[]string{"a", "b"}, "a\nb", 0},
-    {[]string{"a", "b", "c"}, "<p>• a</p>\n<p>• b</p>\n\n<details>\n<summary>• 展开更多</summary>\n\n<p>• c</p>\n</details>", 1},
+    {[]string{"a"}, "<p>• a</p>", 0},
+    {[]string{"a", "b"}, "<p>• a<br>• b</p>", 0},
+    {[]string{"a", "b", "c"}, "<p>• a<br>• b</p>\n<details>\n<summary>• 展开更多</summary>\n<p>• c</p>\n</details>", 1},
   } {
     lines := []string{}
     appendReportList(&lines, tc.items)
@@ -335,9 +335,9 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	report := string(content)
 	for _, want := range []string{
 		"**`V2FLY` · 处理详情（3 项）**",
-		"- 异常：`CN 跳过 3 条无法安全转换的正则表达式规则`",
-		"- 异常：`ALPHABET 跳过 2 条无法安全转换的正则表达式规则`",
-		"<summary>展开更多</summary>",
+		"• 异常：CN 跳过 3 条无法安全转换的正则表达式规则",
+		"• 异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则",
+		"<summary>• 展开更多</summary>",
 		"<summary>展开 proxy 明细（10 项）</summary>",
 		"完全重复",
 		"自定义规则被覆盖",
@@ -360,7 +360,7 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(stepSummary), "<summary>展开更多</summary>") {
+	if !strings.Contains(string(stepSummary), "<summary>• 展开更多</summary>") {
 		t.Error("GitHub Actions summary does not contain a collapsible detail section")
 	}
 }
