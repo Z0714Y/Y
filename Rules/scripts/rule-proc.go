@@ -1050,30 +1050,3 @@ func sortRules(rules []string) {
     return rules[i] < rules[j]
   })
 }
-
-
-
-// ------ 过程报告 ------
-var writeLog = func(message string) { fmt.Println(message) }
-
-func escapeWorkflowCommand(value string, property bool) string {
-  value = strings.ReplaceAll(value, "%", "%25")
-  value = strings.ReplaceAll(value, "\r", "%0D")
-  value = strings.ReplaceAll(value, "\n", "%0A")
-  if property {
-    value = strings.ReplaceAll(value, ":", "%3A")
-    value = strings.ReplaceAll(value, ",", "%2C")
-  }
-  return value
-}
-
-func writeGitHubWarning(title, message string) {
-  fmt.Printf("::warning title=%s::%s\n", escapeWorkflowCommand(title, true), escapeWorkflowCommand(message, false))
-}
-
-// 输出指定来源的异常警告。
-func writeSourceWarnings(title, sourceType string, warnings []string) {
-  for _, warning := range warnings {
-    writeGitHubWarning(title, sourceType+"："+warning)
-  }
-}
