@@ -25,28 +25,28 @@ func writeReport(path, source string, results []domainResult, start, end time.Ti
 	}
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "Proxy 域名检测报告：%s\\n", source)
-	fmt.Fprintf(&b, "检测时间：%s\\n输入规则：%s\\n域名数量：%d\\nDNS 请求尝试总数：%d\\n总耗时：%s\\n复查间隔：第二轮 5 秒；第三轮 5 秒\\n", end.Format("2006-01-02 15:04:05 MST"), source, len(results), sum(requests), end.Sub(start).Round(time.Millisecond))
-	fmt.Fprintln(&b, "\\n分类统计")
+	fmt.Fprintf(&b, "域名检测报告：%s\n", source)
+	fmt.Fprintf(&b, "检测时间：%s\n输入规则：%s\n域名数量：%d\nDNS 请求尝试总数：%d\n总耗时：%s\n复查间隔：第二轮 5 秒；第三轮 5 秒\n", end.Format("2006-01-02 15:04:05 MST"), source, len(results), sum(requests), end.Sub(start).Round(time.Millisecond))
+	fmt.Fprintln(&b, "\n分类统计")
 	keys := make([]string, 0, len(counts))
 	for k := range counts { keys = append(keys, k) }
 	sort.Strings(keys)
-	for _, k := range keys { fmt.Fprintf(&b, "%s：%d\\n", k, counts[k]) }
+	for _, k := range keys { fmt.Fprintf(&b, "%s：%d\n", k, counts[k]) }
 
-	fmt.Fprintln(&b, "\\nDNS 服务统计")
+	fmt.Fprintln(&b, "\nDNS 服务统计")
 	for _, p := range dnsProviders() {
-		fmt.Fprintf(&b, "%s：请求尝试 %d，最终失败 %d，重试 %d 次\\n", p.name, requests[p.name], failures[p.name], retries[p.name])
+		fmt.Fprintf(&b, "%s：请求尝试 %d，最终失败 %d，重试 %d 次\n", p.name, requests[p.name], failures[p.name], retries[p.name])
 	}
 
-	fmt.Fprintln(&b, "\\n检测明细")
-	fmt.Fprintln(&b, "规则\\t域名\\t第一轮 A\\t第一轮 AAAA\\t第二轮 A/AAAA\\t第三轮 A/AAAA\\t最终分类")
+	fmt.Fprintln(&b, "\n检测明细")
+	fmt.Fprintln(&b, "规则\t域名\t第一轮 A\t第一轮 AAAA\t第二轮 A/AAAA\t第三轮 A/AAAA\t最终分类")
 	for _, r := range results {
-		fmt.Fprintf(&b, "%s\\t%s\\t%s\\t%s\\t%s\\t%s\\t%s\\n",
+		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\t%s\n",
 			strings.Join(r.Rules, "、"), r.Domain, formatDNSMap(r.A), formatDNSMap(r.AAAA),
 			formatRound(r.R2A, r.R2AAAA), formatRound(r.R3A, r.R3AAAA), r.Category)
 	}
 
-	fmt.Fprintln(&b, "\\n判定说明")
+	fmt.Fprintln(&b, "\n判定说明")
 	fmt.Fprintln(&b, "三轮均返回 NXDOMAIN：所有通过预检的 DNS 服务在三轮检测中均返回 NXDOMAIN，属于高度疑似失效，不能据此自动删除。")
 	fmt.Fprintln(&b, "查询不完整或时间预算耗尽：不作为域名无效依据。")
 	fmt.Fprintln(&b, "未发现 A/AAAA 地址记录：不代表域名未注册或一定无效。")
@@ -87,7 +87,7 @@ func formatRound(a, v6 map[string]dnsResult) string {
 
 func cleanCell(s string) string {
 	s = strings.ReplaceAll(s, "|", "/")
-	s = strings.ReplaceAll(s, "\\n", " ")
+	s = strings.ReplaceAll(s, "\n", " ")
 	s = strings.ReplaceAll(s, "\\r", " ")
 	return s
 }
