@@ -849,7 +849,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
 			count = strconv.Itoa(report.Count)
 		}
 		lines = append(lines, fmt.Sprintf("| <small>%s</small> | <small>%s</small> | <small>%s</small> | <small>%s</small> | <small>%d</small> |",
-			strings.ReplaceAll(strings.ToUpper(name), "_", "<br>"), kind, report.Status, count, attention))
+			strings.ReplaceAll(strings.ToUpper(name), "_", "<br>"), kind, strings.Replace(report.Status, "部分成功", "部分<br>成功", 1), count, attention))
 
 		details := []string{}
 		if report.Summary != "" {
