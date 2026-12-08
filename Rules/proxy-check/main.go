@@ -18,6 +18,8 @@ const (
 	directInputPath = "../Direct.txt"
 	proxyOutputPath = "./Proxy-report.txt"
 	directOutputPath = "./Direct-report.txt"
+	proxyInvalidPath = "./Proxy-invalid.txt"
+	directInvalidPath = "./Direct-invalid.txt"
 	workers = 120
 	progressStep = 1000
 	runBudget = 9*time.Minute + 15*time.Second
@@ -83,13 +85,13 @@ func main() {
 	fmt.Printf("Proxy.txt：%d 个域名；Direct.txt：%d 个域名。独立并行检测。\n",len(proxy),len(direct))
 	var wg sync.WaitGroup
 	errs:=make(chan error,2); wg.Add(2)
-	go func(){ defer wg.Done(); errs<-runCheck("Proxy.txt",proxy,proxyOutputPath,proxyProviders,40) }()
-	go func(){ defer wg.Done(); errs<-runCheck("Direct.txt",direct,directOutputPath,directProviders,24) }()
+	go func(){ defer wg.Done(); errs<-runCheck("Proxy.txt",proxy,proxyOutputPath,proxyInvalidPath,proxyProviders,40) }()
+	go func(){ defer wg.Done(); errs<-runCheck("Direct.txt",direct,directOutputPath,directInvalidPath,directProviders,24) }()
 	wg.Wait(); close(errs); failed:=false
 	for e:=range errs { if e!=nil { fmt.Fprintln(os.Stderr,e); failed=true } }
 	if failed { os.Exit(1) }
 }
-func runCheck(source string,rules []domainResult,output string,ps []dnsProvider,limit int) error {
+func runCheck(source string,rules []domainResult,output,invalidOutput string,ps []dnsProvider,limit int) error {
 	start:=time.Now(); ctx,cancel:=context.WithTimeout(context.Background(),runBudget); defer cancel()
 	client:=newDNSClient(ps,limit); defer client.CloseIdleConnections()
 	active,err:=preflight(ctx,client,ps); if err!=nil { return fmt.Errorf("%s：%w",source,err) }
@@ -124,6 +126,7 @@ func runCheck(source string,rules []domainResult,output string,ps []dnsProvider,
 	}
 	end:=time.Now()
 	if err:=writeReport(output,source,rules,active,start,end); err!=nil { return err }
+	if err:=writeInvalidList(invalidOutput,rules); err!=nil { return err }
 	fmt.Printf("%s 检测结束：%d 个域名，耗时 %s。报告：%s\n",source,len(rules),end.Sub(start).Round(time.Second),output)
 	if ctx.Err()!=nil { return fmt.Errorf("%s 时间预算耗尽，部分复查未完成",source) }
 	return nil
