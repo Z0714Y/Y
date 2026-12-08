@@ -55,9 +55,6 @@ func writeReport(path string, results []domainResult, start, end time.Time) erro
 	}
 
 	fmt.Fprint(&b, "\n## 判定说明\n\n- **DNS 正常**：三家公共 DNS 均返回地址。\n- **DNS 正常（多服务结果不一致）**：至少一家返回地址，但其他服务返回不同结果。\n- **强疑似不存在**：三家公共 DNS 的 A 查询均返回 NXDOMAIN；仍不自动删除。\n- **IPv6-only**：三家 A 查询均无地址，且补查 AAAA 后至少一家返回 IPv6 地址。\n- **无 A/AAAA 记录**：A、AAAA 均无地址；不等于域名未注册。\n- **DNS 查询失败/结果不一致**：网络错误、服务端错误或不同 DNS 结果不一致，不作为删除依据。\n- 本工具不执行 HTTP/HTTPS 可访问性检测，不修改 `Proxy.txt`。\n")
-	if err := os.MkdirAll("Rules/proxy-check", 0755); err != nil {
-		return err
-	}
 	return os.WriteFile(path, []byte(b.String()), 0644)
 }
 
