@@ -848,6 +848,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
         validRules := make([]string, 0, len(sections[sectionIndex].Rules))
         for _, rule := range sections[sectionIndex].Rules {
           normalized, parseErr := parseRuleListAuto(rule, func(cleanup domainCleanup) {
+            cleanup.Line = 0
             cleanups = append(cleanups, cleanup)
           })
           if parseErr != nil || len(normalized) != 1 {
