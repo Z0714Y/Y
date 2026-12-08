@@ -756,9 +756,9 @@ func appendReportList(lines *[]string, items []string) {
     return
   }
   *lines = append(*lines, items[:2]...)
-  *lines = append(*lines, "", "<details>", "<summary>展开更多</summary>", "")
+  *lines = append(*lines, "", "<ul><li><details>", "<summary>展开更多</summary>", "")
   *lines = append(*lines, items[2:]...)
-  *lines = append(*lines, "", "</details>")
+  *lines = append(*lines, "", "</details></li></ul>")
 }
 
 // ------ 来源执行报告 ------
@@ -1017,12 +1017,12 @@ func writeReport(root string, ds []*dataSet) error {
 		}
 		lines = append(lines, "")
 		lines = append(lines,
-			"<details>",
+			"<ul><li><details>",
 			fmt.Sprintf("<summary>展开 %s 明细（%d 项）</summary>", name, len(selected)),
 			"",
 		)
 		lines = append(lines, details...)
-		lines = append(lines, "</details>")
+		lines = append(lines, "</details></li></ul>")
 	}
 
 	path, err := reportFilePath(root)
