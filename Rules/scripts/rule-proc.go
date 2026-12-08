@@ -47,6 +47,7 @@ type sourceReport struct {
   Error string
   Summary string
   Warnings []string
+  Cleanups []domainCleanup
 }
 
 // 汇总被跳过的规则类型及数量。
@@ -841,14 +842,12 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
     if source.Config.Args.Path != "" {
       sections := parseSections(source.Lines)
       warnings := []string{}
+      cleanups := []domainCleanup{}
       for sectionIndex := range sections {
         validRules := make([]string, 0, len(sections[sectionIndex].Rules))
         for _, rule := range sections[sectionIndex].Rules {
-          normalized, parseErr := parseRuleListAuto(rule, func(original, domain string, chars []string, line int) {
-            warnings = append(warnings, fmt.Sprintf(
-              "规则 %q：发现 %s，已清理并标准化域名为 %q",
-              original, strings.Join(chars, ", "), domain,
-            ))
+          normalized, parseErr := parseRuleListAuto(rule, func(cleanup domainCleanup) {
+            cleanups = append(cleanups, cleanup)
           })
           if parseErr != nil || len(normalized) != 1 {
             if parseErr == nil {
@@ -869,6 +868,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
         message := "local source contains no valid rules"
         sourceReport := newSourceReport(sourceType, "本地")
         sourceReport.Warnings = warnings
+        sourceReport.Cleanups = cleanups
         setSourceReportResult(&sourceReport, 0, errors.New(message))
         data.Incomplete = true
         appendSourceReport(data, sourceReport)
@@ -896,6 +896,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
       reportSourceWarning("本地规则异常", sourceType, warnings)
       sourceReport := newSourceReport(sourceType, "本地")
       sourceReport.Warnings = warnings
+      sourceReport.Cleanups = cleanups
       setSourceReportResult(&sourceReport, count, nil)
       appendSourceReport(data, sourceReport)
       continue
