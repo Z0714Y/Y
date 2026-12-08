@@ -91,6 +91,29 @@ func NormalizeDomain(value string) (string, bool) {
 
 
 // ------ 规则列表解析模块 ------
+// 清理域名校验失败时发现的不可见字符。
+func cleanCustomDomainInvisible(value string) (string, []string) {
+  chars := []struct {
+    value string
+    name  string
+  }{
+    {"\u200b", "U+200B ZERO WIDTH SPACE"},
+    {"\u200c", "U+200C ZERO WIDTH NON-JOINER"},
+    {"\u200d", "U+200D ZERO WIDTH JOINER"},
+    {"\u2060", "U+2060 WORD JOINER"},
+    {"\ufeff", "U+FEFF BOM"},
+    {"\u00ad", "U+00AD SOFT HYPHEN"},
+  }
+  found := []string{}
+  for _, item := range chars {
+    if strings.Contains(value, item.value) {
+      value = strings.ReplaceAll(value, item.value, "")
+      found = append(found, item.name)
+    }
+  }
+  return value, found
+}
+
 // ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
 // 按统一规则支持的换行符拆分文本。
 func splitRuleLines(content string) []string {
@@ -121,6 +144,10 @@ func splitRuleLines(content string) []string {
 }
 
 func ParseRuleListAuto(content string) ([]string, error) {
+  return parseRuleListAuto(content, nil)
+}
+
+func parseRuleListAuto(content string, onDomainCleanup func(string, string, []string, int)) ([]string, error) {
   // 判断字符是否为 ASCII 数字。
   isASCIIDigit := func(r rune) bool { return r >= '0' && r <= '9' }
   // 判断字符是否为 ASCII 字母。
@@ -320,6 +347,25 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     return false
   }
+  // 校验域名；原始值无效时才尝试清理不可见字符。
+  normalizeDomain := func(value string, line int) (string, bool) {
+    domain, ok := NormalizeDomain(value)
+    if ok {
+      return domain, true
+    }
+    cleaned, chars := cleanCustomDomainInvisible(value)
+    if len(chars) == 0 {
+      return "", false
+    }
+    domain, ok = NormalizeDomain(cleaned)
+    if !ok {
+      return "", false
+    }
+    if onDomainCleanup != nil {
+      onDomainCleanup(value, domain, chars, line)
+    }
+    return domain, true
+  }
   // 按规则类型校验字段，并生成统一格式的规则。
   normalizeRule := func(ruleType, value string, line int) (string, error) {
     if value == "" {
@@ -327,7 +373,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
     }
     switch ruleType {
     case "DOMAIN", "DOMAIN-SUFFIX":
-      domain, ok := NormalizeDomain(value)
+      domain, ok := normalizeDomain(value, line)
       if !ok {
         return "", fmt.Errorf("invalid domain at line %d: %s", line, value)
       }
@@ -471,7 +517,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
   // 解析没有显式规则类型的域名、IP 地址或网段。
   parseStandaloneRule := func(line string, lineNumber int) (string, error) {
     if strings.HasPrefix(line, ".") {
-      domain, ok := NormalizeDomain(line[1:])
+      domain, ok := normalizeDomain(line[1:], lineNumber)
       if !ok {
         return "", fmt.Errorf("invalid domain suffix at line %d: %s", lineNumber, line)
       }
@@ -491,7 +537,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
       }
       return normalizeRule(ruleType, line, lineNumber)
     }
-    if domain, ok := NormalizeDomain(line); ok {
+    if domain, ok := normalizeDomain(line, lineNumber); ok {
       return "DOMAIN," + domain, nil
     }
     return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
@@ -560,7 +606,12 @@ func parseCustomSource(source sourceData, fetchSource func(string) (string, erro
       strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") {
       continue
     }
-    parsed, err := ParseRuleListAuto(line)
+    parsed, err := parseRuleListAuto(line, func(original, normalized string, chars []string, sourceLine int) {
+      warnings = append(warnings, fmt.Sprintf(
+        "第 %d 行规则 %q：发现 %s，已清理并标准化为 %q",
+        lineNumber+1, original, strings.Join(chars, ", "), normalized,
+      ))
+    })
     if err != nil || len(parsed) != 1 {
       if err == nil {
         err = fmt.Errorf("expected exactly one normalized rule, got %d", len(parsed))
