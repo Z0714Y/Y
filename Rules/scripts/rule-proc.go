@@ -236,6 +236,7 @@ type parsedSource struct {
   Rules          []string
   Summary        string
   Warnings       []string
+  Cleanups       []domainCleanup
   WhiteRemoved   []pair
   WhiteConflicts []pair
 }
@@ -905,6 +906,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
     result, err := parseSource(source)
     sourceReport.Summary = result.Summary
     sourceReport.Warnings = append(sourceReport.Warnings, result.Warnings...)
+    sourceReport.Cleanups = append(sourceReport.Cleanups, result.Cleanups...)
     warnings := sourceReport.Warnings
     if err == nil {
       rules, skipped, ruleWarnings := validateRules(source, result.Rules)
