@@ -15,87 +15,67 @@ func writeReport(path string, results []domainResult, start, end time.Time) erro
 	retries := map[string]int{}
 	for _, r := range results {
 		counts[r.Category]++
-		for _, set := range []map[string]dnsResult{r.A, r.AAAA} {
+		for _, set := range []map[string]dnsResult{r.A, r.AAAA, r.R2A, r.R2AAAA, r.R3A, r.R3AAAA} {
 			for name, v := range set {
 				requests[name] += v.Attempts
-				if v.Status != "NOERROR" && v.Status != "NODATA" && v.Status != "NXDOMAIN" && v.Status != "" {
-					failures[name]++
-				}
-				if v.Attempts > 1 {
-					retries[name] += v.Attempts - 1
-				}
+				if v.Status != "NOERROR" && v.Status != "NODATA" && v.Status != "NXDOMAIN" && v.Status != "" { failures[name]++ }
+				if v.Attempts > 1 { retries[name] += v.Attempts - 1 }
 			}
 		}
 	}
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "# Proxy 域名检测报告\n\n- 检测时间：%s\n- 输入文件：`Rules/Proxy.txt`\n- 检测规则：`DOMAIN-SUFFIX`、`DOMAIN`\n- 去重域名：%d\n- DNS 请求尝试总数：%d\n- 总耗时：%s\n- 检测范围：A 记录；无 A 地址时补查 AAAA\n\n",
+	fmt.Fprintf(&b, "# Proxy 域名检测报告\n\n- 检测时间：%s\n- 输入文件：`Rules/Proxy.txt`\n- 检测规则：`DOMAIN-SUFFIX`、`DOMAIN`\n- 去重域名：%d\n- DNS 请求尝试总数：%d\n- 总耗时：%s\n- 检测方式：全量第一轮；三家 DNS 均 NXDOMAIN 的域名最多复查两轮\n- 复查间隔：第二轮 45 秒；第三轮 5 分钟\n\n",
 		end.Format("2006-01-02 15:04:05 MST"), len(results), sum(requests), end.Sub(start).Round(time.Millisecond))
 
 	fmt.Fprint(&b, "## 分类统计\n\n| 分类 | 数量 |\n|---|---:|\n")
 	keys := make([]string, 0, len(counts))
-	for k := range counts {
-		keys = append(keys, k)
-	}
+	for k := range counts { keys = append(keys, k) }
 	sort.Strings(keys)
-	for _, k := range keys {
-		fmt.Fprintf(&b, "| %s | %d |\n", k, counts[k])
-	}
+	for _, k := range keys { fmt.Fprintf(&b, "| %s | %d |\n", k, counts[k]) }
 
 	fmt.Fprint(&b, "\n## DNS 服务统计\n\n| 服务 | 请求尝试 | 最终失败 | 重试次数 |\n|---|---:|---:|---:|\n")
-	for _, p := range providers {
-		fmt.Fprintf(&b, "| %s | %d | %d | %d |\n", p.name, requests[p.name], failures[p.name], retries[p.name])
-	}
+	for _, p := range providers { fmt.Fprintf(&b, "| %s | %d | %d | %d |\n", p.name, requests[p.name], failures[p.name], retries[p.name]) }
 
-	fmt.Fprint(&b, "\n## 检测明细\n\n| 规则 | 域名 | Cloudflare A | Google A | Quad9 A | AAAA 补查 |\n|---|---|---|---|---|---|\n")
+	fmt.Fprint(&b, "\n## 检测明细\n\n| 规则 | 域名 | 第一轮 A | 第一轮 AAAA | 第二轮 | 第三轮 | 最终分类 |\n|---|---|---|---|---|---|---|\n")
 	for _, r := range results {
-		fmt.Fprintf(&b, "| %s | `%s` | %s | %s | %s | %s |\n",
-			strings.Join(r.Rules, "、"), r.Domain, formatDNS(r.A["Cloudflare"]), formatDNS(r.A["Google"]), formatDNS(r.A["Quad9"]), formatDNSMap(r.AAAA))
+		fmt.Fprintf(&b, "| %s | `%s` | %s | %s | %s | %s | %s |\n",
+			strings.Join(r.Rules, "、"), r.Domain, formatDNSMap(r.A), formatDNSMap(r.AAAA),
+			formatRound(r.R2A, r.R2AAAA), formatRound(r.R3A, r.R3AAAA), r.Category)
 	}
 
-	fmt.Fprint(&b, "\n## 判定说明\n\n- **DNS 有地址**：至少一家公共 DNS 返回 A 地址。\n- **DNS 有地址（服务结果不一致）**：有服务返回地址，但其他服务返回无记录或查询失败。\n- **IPv6-only**：未发现 A 地址，但 AAAA 查询返回 IPv6 地址。\n- **存在 CNAME（未取得地址）**：DNS 返回 CNAME，但本次响应未取得 A/AAAA 地址。域名存在 DNS 记录，不应按无效处理。\n- **三家 DNS 均返回 NXDOMAIN**：三家对 A 和 AAAA 查询均返回 NXDOMAIN；属于强疑似不存在，仍需结合复查，不能仅凭此自动删除。\n- **未发现 A/AAAA 地址记录**：查询成功但未取得地址；不代表域名未注册或一定无效。\n- **查询不完整/待复查**：存在网络、HTTP、响应解析或服务端错误，不能作为无效依据。\n- 域名仅接受 ASCII/punycode 格式；非 ASCII 国际化域名会列为格式不支持，不会发起 DNS 请求。\n- 本工具只检查 DNS，不测试网站 HTTP/HTTPS 可访问性，不修改 `Proxy.txt`。\n")
+	fmt.Fprint(&b, "\n## 判定说明\n\n- **三轮均返回 NXDOMAIN**：三家 DNS 在三轮检测中均返回 NXDOMAIN，属于高度疑似失效，仍不能据此自动删除。\n- **第二轮/第三轮复查结果**：只对前一轮三家 DNS 均 NXDOMAIN 的域名执行。\n- **查询不完整/待复查**：网络、HTTP、响应解析或 DNS 服务异常，不作为域名无效依据。\n- **未发现 A/AAAA 地址记录**：不代表域名未注册或一定无效。\n- 本工具只检查 DNS，不测试网站 HTTP/HTTPS 可访问性，不修改 `Proxy.txt`。\n- `DOMAIN-SUFFIX` 当前只检测规则中给出的根域名；根域名 NXDOMAIN 不代表所有子域名均不存在。\n")
 	return os.WriteFile(path, []byte(b.String()), 0644)
 }
 
 func sum(values map[string]int) int {
 	total := 0
-	for _, n := range values {
-		total += n
-	}
+	for _, n := range values { total += n }
 	return total
 }
 
 func formatDNS(r dnsResult) string {
-	if r.Status == "" {
-		return "—"
-	}
+	if r.Status == "" { return "—" }
 	v := r.Status
-	if len(r.IPs) > 0 {
-		v += "：" + strings.Join(r.IPs, ", ")
-	}
-	if r.CNAME {
-		v += "（CNAME）"
-	}
-	if r.Err != "" {
-		v += "（" + cleanCell(r.Err) + "）"
-	}
-	if r.Attempts > 1 {
-		v += fmt.Sprintf("（%d 次）", r.Attempts)
-	}
+	if len(r.IPs) > 0 { v += "：" + strings.Join(r.IPs, ", ") }
+	if r.CNAME { v += "（CNAME）" }
+	if r.Err != "" { v += "（" + cleanCell(r.Err) + "）" }
+	if r.Attempts > 1 { v += fmt.Sprintf("（%d 次）", r.Attempts) }
 	return v
 }
 
 func formatDNSMap(m map[string]dnsResult) string {
-	if len(m) == 0 {
-		return "—"
-	}
+	if len(m) == 0 { return "—" }
 	var a []string
 	for _, p := range providers {
-		if r, ok := m[p.name]; ok {
-			a = append(a, p.name+"="+formatDNS(r))
-		}
+		if r, ok := m[p.name]; ok { a = append(a, p.name+"="+formatDNS(r)) }
 	}
 	return strings.Join(a, "；")
+}
+
+func formatRound(a, v6 map[string]dnsResult) string {
+	if len(a) == 0 { return "—" }
+	return "A[" + formatDNSMap(a) + "] AAAA[" + formatDNSMap(v6) + "]"
 }
 
 func cleanCell(s string) string {

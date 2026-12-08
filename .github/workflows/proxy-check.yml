@@ -14,7 +14,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -37,12 +37,11 @@ jobs:
         run: go vet ./...
 
       - name: Run proxy domain check
-        if: github.event_name == 'workflow_dispatch'
         working-directory: Rules/proxy-check
         run: go run .
 
       - name: Upload report
-        if: github.event_name == 'workflow_dispatch' && always() && hashFiles('Rules/proxy-check/report.md') != ''
+        if: always() && hashFiles('Rules/proxy-check/report.md') != ''
         uses: actions/upload-artifact@v4.6.2
         with:
           name: proxy-check-report
