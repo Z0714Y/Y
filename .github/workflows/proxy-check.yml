@@ -2,6 +2,9 @@ name: proxy-check.yml
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'Rules/proxy-check/**'
 
 permissions:
   contents: read
@@ -37,11 +40,12 @@ jobs:
         run: go vet ./...
 
       - name: Run proxy domain check
+        if: github.event_name == 'workflow_dispatch'
         working-directory: Rules/proxy-check
         run: go run .
 
       - name: Upload report
-        if: always() && hashFiles('Rules/proxy-check/report.md') != ''
+        if: github.event_name == 'workflow_dispatch' && always() && hashFiles('Rules/proxy-check/report.md') != ''
         uses: actions/upload-artifact@v4.6.2
         with:
           name: proxy-check-report
