@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-08 17:25:42（北京时间）
+> 更新时间：2026-12-08 17:30:17（北京时间）
 
 ## 数据源
 
@@ -18,15 +18,11 @@
 
 **`CUSTOM_DIRECT` · 处理详情（1 项）**
 
-<ul>
-<li style="margin-bottom:6px">自动清理：规则 azure-apihub.net‌；发现 U+200C ZERO WIDTH NON-JOINER；清理后域名 azure-apihub.net</li>
-</ul>
+<p>自动清理：规则 azure-apihub.net‌；发现 U+200C ZERO WIDTH NON-JOINER；清理后域名 azure-apihub.net</p>
 
 **`GFWLIST` · 处理详情（1 项）**
 
-<ul>
-<li style="margin-bottom:6px">异常：域名 "85.17.73.31" 无效，已跳过</li>
-</ul>
+<p>异常：域名 "85.17.73.31" 无效，已跳过</p>
 
 **`V2FLY` · 处理详情（45 项）**
 
@@ -3044,9 +3040,7 @@
 
 **白名单过滤 · 1 项**
 
-<ul>
-<li style="margin-bottom:6px">DOMAIN-SUFFIX,tokenplus.app → tokenplus.app（上游 ↔ GFWList 白名单）；被白名单覆盖，已从上游规则中排除</li>
-</ul>
+<p>DOMAIN-SUFFIX,tokenplus.app → tokenplus.app（上游 ↔ GFWList 白名单）；被白名单覆盖，已从上游规则中排除</p>
 
 **白名单未生效 · 31 项**
 
@@ -3642,7 +3636,5 @@
 
 **完全重复 · 2 项**
 
-<ul>
-<li style="margin-bottom:6px">DOMAIN-SUFFIX,azure-apihub.net → DOMAIN-SUFFIX,azure-apihub.net（自定义 ↔ 自定义；来源：# Others ↔ custom # Others）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除</li>
-<li style="margin-bottom:6px">DOMAIN-SUFFIX,azure-apihub.net → DOMAIN-SUFFIX,azure-apihub.net（自定义 ↔ 自定义；来源：# Others ↔ custom # Others）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除</li>
-</ul>
+<p>DOMAIN-SUFFIX,azure-apihub.net → DOMAIN-SUFFIX,azure-apihub.net（自定义 ↔ 自定义；来源：# Others ↔ custom # Others）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除</p>
+<p>DOMAIN-SUFFIX,azure-apihub.net → DOMAIN-SUFFIX,azure-apihub.net（自定义 ↔ 自定义；来源：# Others ↔ custom # Others）；该自定义规则已从输出中移除，请到对应的自定义输入文件中手动删除</p>
