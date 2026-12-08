@@ -214,17 +214,20 @@ func classify(a, v6 dnsSummary) string {
 		return "DNS 有地址"
 	}
 	switch {
-	case v6.hasIP && a.cname:
-		return "CNAME 指向 IPv6 地址"
 	case v6.hasIP && a.nx > 0:
 		return "DNS 结果冲突（A NXDOMAIN / AAAA 有地址）"
+	case v6.hasIP && a.cname:
+		if a.failed+a.nodata+v6.failed+v6.nx+v6.nodata > 0 {
+			return "CNAME 指向 IPv6 地址（服务结果不一致）"
+		}
+		return "CNAME 指向 IPv6 地址"
 	case v6.hasIP:
 		if a.failed+v6.failed > 0 || v6.nx+v6.nodata > 0 {
 			return "存在 IPv6（DNS 服务结果不一致）"
 		}
 		return "IPv6-only"
 	case a.cname || v6.cname:
-		if a.failed+v6.failed+a.nx+v6.nx+a.nodata > 0 || v6.cname && v6.nodata > 0 {
+		if a.failed+v6.failed > 0 || a.cname && a.nx+a.nodata > 0 || v6.cname && v6.nx+v6.nodata > 0 {
 			return "存在 CNAME（DNS 结果不一致）"
 		}
 		return "存在 CNAME（未取得地址）"
