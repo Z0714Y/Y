@@ -1,5 +1,5 @@
 # NAME: Direct.txt
-# UPDATED: 2026-12-08 17:18:21
+# UPDATED: 2026-12-08 17:24:32
 # REPO: https://github.com/Z0714Y/Y
 # DOMAIN: 23
 # DOMAIN-SUFFIX: 6504
@@ -7,7 +7,6 @@
 # IP-CIDR: 30
 # IP-CIDR6: 10
 # GEOIP: 1
-# REMOVED: 1
 # TOTAL: 6605 (自定义:97条 + v2fly:6335条 + acl4ssr:172条)
 
 DOMAIN,api.alibabacloud.com
