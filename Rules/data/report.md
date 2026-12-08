@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-08 11:49:26（北京时间）
+> 更新时间：2026-12-08 11:57:47（北京时间）
 
 ## 数据源
 
@@ -91,6 +91,7 @@
 | 白名单过滤 | 1 |
 | 白名单未生效 | 31 |
 
+<blockquote>
 <details>
 <summary>展开 proxy 明细（2961 项）</summary>
 
@@ -3086,6 +3087,7 @@
 > </details>
 
 </details>
+</blockquote>
 
 ### direct
 
@@ -3094,6 +3096,7 @@
 | 远程规则覆盖 | 86 |
 | 远程规则重复 | 440 |
 
+<blockquote>
 <details>
 <summary>展开 direct 明细（526 项）</summary>
 
@@ -3642,3 +3645,4 @@
 > </details>
 
 </details>
+</blockquote>
