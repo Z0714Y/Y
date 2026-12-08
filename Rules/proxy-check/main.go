@@ -132,7 +132,7 @@ func main() {
 func preflight(ctx context.Context, c *dnsClient) error {
 	var b [6]byte
 	if _, err := rand.Read(b[:]); err != nil { return err }
-	random := "nx-" + hex.EncodeToString(b[:]) + ".example.com"
+	random := "nx-" + hex.EncodeToString(b[:]) + ".invalid"
 	for _, p := range providers {
 		a := c.query(ctx, p, "example.com", 1)
 		nx := c.query(ctx, p, random, 1)
