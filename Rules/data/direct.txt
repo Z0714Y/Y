@@ -1,4 +1,5 @@
 # Apple
+DOMAIN,apple-relay.fastly-edge.com
 DOMAIN-SUFFIX,apple.co
 DOMAIN-SUFFIX,apple.com
 DOMAIN-SUFFIX,apple.news
@@ -29,14 +30,19 @@ IP-CIDR6,2620:149:af1::10/128
 IP-CIDR6,2620:149:af6::10/128
 
 # Others
-DOMAIN-SUFFIX,app-measurement.com
+DOMAIN-SUFFIX,51y5.net
 DOMAIN-SUFFIX,appraven.net
+DOMAIN-SUFFIX,azure-apihub.net‌
+DOMAIN-SUFFIX,app-measurement.com
+DOMAIN-SUFFIX,cloud.microsoft
 DOMAIN-SUFFIX,chimpstatic.com
 DOMAIN-SUFFIX,caixinglobal.com
+DOMAIN-SUFFIX,digicert.com
+DOMAIN-SUFFIX,docs.live.net
 DOMAIN-SUFFIX,diyphotography.net
 DOMAIN-SUFFIX,ednchina.com
-DOMAIN-SUFFIX,eet-china.com
 DOMAIN-SUFFIX,esmchina.com
+DOMAIN-SUFFIX,eet-china.com
 DOMAIN-SUFFIX,gizmochina.com
 DOMAIN-SUFFIX,hsforms.com
 DOMAIN-SUFFIX,huaweicentral.com
@@ -65,6 +71,7 @@ DOMAIN-KEYWORD,liangzipic
 DOMAIN-KEYWORD,maimn
 DOMAIN-KEYWORD,maccms
 DOMAIN-KEYWORD,picsew
+DOMAIN-KEYWORD,stun
 DOMAIN-KEYWORD,stgowan
 DOMAIN-KEYWORD,wasu
 DOMAIN-KEYWORD,xiageba
