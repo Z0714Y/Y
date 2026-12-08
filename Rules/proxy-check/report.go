@@ -68,6 +68,8 @@ func formatDNS(r dnsResult) string {
 	if r.CNAME { v += "（CNAME）" }
 	if r.Err != "" { v += "（" + cleanCell(r.Err) + "）" }
 	if r.Attempts > 1 { v += fmt.Sprintf("（%d 次）", r.Attempts) }
+	if r.HTTPProto != "" { v += " [" + r.HTTPProto + "]" }
+	if r.ResponseHeaders != "" { v += " {响应头：" + r.ResponseHeaders + "}" }
 	return v
 }
 
