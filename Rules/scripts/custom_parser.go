@@ -616,17 +616,16 @@ func parseCustomSource(source sourceData, fetchSource func(string) (string, erro
   }
   rules := []string{}
   warnings := []string{}
+  cleanups := []domainCleanup{}
   for lineNumber, line := range splitRuleLines(content) {
     line = pythonTrimSpace(line)
     if line == "" || strings.HasPrefix(line, "#") ||
       strings.HasPrefix(line, "//") || strings.HasPrefix(line, ";") {
       continue
     }
-    parsed, err := parseRuleListAuto(line, func(original, normalized string, chars []string, sourceLine int) {
-      warnings = append(warnings, fmt.Sprintf(
-        "第 %d 行规则 %q：发现 %s，已清理并标准化域名为 %q",
-        lineNumber+1, original, strings.Join(chars, ", "), normalized,
-      ))
+    parsed, err := parseRuleListAuto(line, func(cleanup domainCleanup) {
+      cleanup.Line = lineNumber + 1
+      cleanups = append(cleanups, cleanup)
     })
     if err != nil || len(parsed) != 1 {
       if err == nil {
@@ -638,7 +637,7 @@ func parseCustomSource(source sourceData, fetchSource func(string) (string, erro
     rules = append(rules, parsed[0])
   }
   if len(rules) == 0 {
-    return parsedSource{Warnings: warnings}, fmt.Errorf("automatic rule format detection found no valid rules")
+    return parsedSource{Warnings: warnings, Cleanups: cleanups}, fmt.Errorf("automatic rule format detection found no valid rules")
   }
-  return parsedSource{Rules: rules, Warnings: warnings}, nil
+  return parsedSource{Rules: rules, Warnings: warnings, Cleanups: cleanups}, nil
 }
