@@ -104,39 +104,10 @@ func main() {
 				} else {
 					r.A = queryAll(ctx, client, r.Domain, 1)
 					a := summarize(r.A)
-					if a.hasIP {
-						r.Category = "DNS 有地址"
-						if a.failed > 0 || a.nx+a.nodata > 0 {
-							r.Category = "DNS 有地址（服务结果不一致）"
-						}
-					} else {
+					if !a.hasIP {
 						r.AAAA = queryAll(ctx, client, r.Domain, 28)
-						v6 := summarize(r.AAAA)
-						switch {
-						case v6.hasIP && a.cname:
-							r.Category = "CNAME 指向 IPv6 地址"
-						case v6.hasIP && a.nx > 0:
-							r.Category = "DNS 结果冲突（A NXDOMAIN / AAAA 有地址）"
-						case v6.hasIP:
-							r.Category = "IPv6-only"
-							if a.failed+v6.failed > 0 || v6.nx+v6.nodata > 0 {
-								r.Category = "存在 IPv6（DNS 服务结果不一致）"
-							}
-						case a.cname || v6.cname:
-							r.Category = "存在 CNAME（未取得地址）"
-							if a.failed+v6.failed > 0 || a.nx+v6.nx > 0 {
-								r.Category = "存在 CNAME（DNS 结果不一致）"
-							}
-						case a.failed+v6.failed > 0:
-							r.Category = "查询不完整/待复查"
-						case a.nx == len(providers) && v6.nx == len(providers):
-							r.Category = "三家 DNS 均返回 NXDOMAIN"
-						case a.nx == len(providers):
-							r.Category = "A 查询均 NXDOMAIN，AAAA 结果不同"
-						default:
-							r.Category = "未发现 A/AAAA 地址记录"
-						}
 					}
+					r.Category = classify(a, summarize(r.AAAA))
 				}
 
 				n := done.Add(1)
@@ -233,4 +204,37 @@ func contains(values []string, value string) bool {
 func fatal(err error) {
 	fmt.Fprintln(os.Stderr, err)
 	os.Exit(1)
+}
+
+func classify(a, v6 dnsSummary) string {
+	if a.hasIP {
+		if a.failed > 0 || a.nx+a.nodata > 0 {
+			return "DNS 有地址（服务结果不一致）"
+		}
+		return "DNS 有地址"
+	}
+	switch {
+	case v6.hasIP && a.cname:
+		return "CNAME 指向 IPv6 地址"
+	case v6.hasIP && a.nx > 0:
+		return "DNS 结果冲突（A NXDOMAIN / AAAA 有地址）"
+	case v6.hasIP:
+		if a.failed+v6.failed > 0 || v6.nx+v6.nodata > 0 {
+			return "存在 IPv6（DNS 服务结果不一致）"
+		}
+		return "IPv6-only"
+	case a.cname || v6.cname:
+		if a.failed+v6.failed+a.nx+a.nodata+v6.nx+v6.nodata > 0 {
+			return "存在 CNAME（DNS 结果不一致）"
+		}
+		return "存在 CNAME（未取得地址）"
+	case a.failed+v6.failed > 0:
+		return "查询不完整/待复查"
+	case a.nx == len(providers) && v6.nx == len(providers):
+		return "三家 DNS 均返回 NXDOMAIN"
+	case a.nx == len(providers):
+		return "A 查询均 NXDOMAIN，AAAA 结果不同"
+	default:
+		return "未发现 A/AAAA 地址记录"
+	}
 }
