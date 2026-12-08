@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-08 11:25:20（北京时间）
+> 更新时间：2026-12-08 11:34:43（北京时间）
 
 ## 数据源
 
@@ -16,23 +16,22 @@
 
 ### 异常与处理详情
 
-<details>
-<summary>`CUSTOM_DIRECT` · 查看处理详情（1 项）</summary>
+**`CUSTOM_DIRECT` · 处理详情（1 项）**
 
 - 自动清理：规则 `azure-apihub.net‌`；发现 U+200C ZERO WIDTH NON-JOINER；清理后域名 `azure-apihub.net`
 
-</details>
-<details>
-<summary>`GFWLIST` · 查看处理详情（1 项）</summary>
+**`GFWLIST` · 处理详情（1 项）**
 
 - 异常：`域名 "85.17.73.31" 无效，已跳过`
 
-</details>
-<details>
-<summary>`V2FLY` · 查看处理详情（45 项）</summary>
+**`V2FLY` · 处理详情（45 项）**
 
 - 全量分类处理：状态：完成；成功 1561 个，失败 0 个；官方分类：1561 个
 - 异常：`CN 跳过 3 条无法安全转换的正则表达式规则。`
+
+<details>
+<summary><small>展开更多</small></summary>
+
 - 异常：`ALPHABET 跳过 2 条无法安全转换的正则表达式规则。`
 - 异常：`AMAZON 跳过 3 条无法安全转换的正则表达式规则。`
 - 异常：`AWS 跳过 3 条无法安全转换的正则表达式规则。`
