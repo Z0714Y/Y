@@ -766,11 +766,11 @@ func appendReportList(lines *[]string, items []string) {
     *lines = append(*lines, "<li>"+clean(item)+"</li>")
   }
   if len(items) > 2 {
-    *lines = append(*lines, "<li><details>", "<summary>展开更多</summary>", "<ul>")
+    *lines = append(*lines, "<li style=\"list-style:none\"><details>", "<summary>展开更多</summary>")
     for _, item := range items[2:] {
-      *lines = append(*lines, "<li>"+clean(item)+"</li>")
+      *lines = append(*lines, "<div>• "+clean(item)+"</div>")
     }
-    *lines = append(*lines, "</ul>", "</details></li>")
+    *lines = append(*lines, "</details></li>")
   }
   *lines = append(*lines, "</ul>")
 }
