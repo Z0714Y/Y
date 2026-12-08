@@ -11,8 +11,8 @@ import (
 )
 
 const (
-	inputPath  = "Rules/Proxy.txt"
-	outputPath = "Rules/proxy-check/report.md"
+	inputPath  = "../Proxy.txt"
+	outputPath = "report.md"
 	workers    = 1000
 )
 
