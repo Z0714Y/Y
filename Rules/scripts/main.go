@@ -900,13 +900,9 @@ func writeSourceReports(root string, ds []*dataSet) error {
 			details = append(details, "- 数量变化提示："+warning)
 		}
 		if len(details) > 0 {
-			detailSections = append(detailSections,
-				"<details>",
-				fmt.Sprintf("<summary>%s · 查看处理详情（%d 项）</summary>", markdownCode(strings.ToUpper(name)), len(details)),
-				"",
-			)
-			detailSections = append(detailSections, details...)
-			detailSections = append(detailSections, "", "</details>")
+			detailSections = append(detailSections, fmt.Sprintf("**%s · 处理详情（%d 项）**", markdownCode(strings.ToUpper(name)), len(details)), "")
+			appendReportList(&detailSections, details)
+			detailSections = append(detailSections, "")
 		}
 	}
 	if len(detailSections) > 0 {
