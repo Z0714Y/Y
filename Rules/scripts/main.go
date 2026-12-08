@@ -817,8 +817,8 @@ func writeSourceReports(root string, ds []*dataSet) error {
 		"",
 		"## 数据源",
 		"",
-		"| <small>来源</small> | <small>类&#8288;型</small> | <small>状态</small> | <small>保留规则</small> | <small>关注项</small> |",
-		"|---|---|---|---:|---:|",
+		"| <small>来源</small> | <small>类&#8288;型</small> | <small>状态</small> | <small>保留<br>规则</small> | <small>关注<br>项</small> |",
+		"|:---:|:---:|:---:|:---:|:---:|",
 	}
 	sourceCountWarning := func(previous string, current int) string {
 		match := sourceCountPattern.FindStringSubmatch(previous)
