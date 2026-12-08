@@ -764,7 +764,7 @@ func appendReportList(lines *[]string, items []string) {
     }
     return
   }
-  *lines = append(*lines, "<ul>", "<li style=\"list-style:none\"><details>", "<summary>展开更多</summary>", "")
+  *lines = append(*lines, "<ul>", "<li style=\"list-style:none\"><details>", "<summary>展开更多</summary>", "<br>")
   for _, item := range items {
     *lines = append(*lines, "<p>"+clean(item)+"</p>")
   }
