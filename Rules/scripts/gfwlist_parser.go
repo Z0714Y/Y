@@ -227,7 +227,7 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
   // ------ 独立原始数据输出模块 ------
   // 快照写入失败只记录警告，不影响主规则处理。
   if err := writeGFWListData(root, raw, result.Rules); err != nil {
-    reportLog(fmt.Sprintf("GFWList 原始数据独立输出失败：%v；规则处理继续。", err))
+    writeLog(fmt.Sprintf("GFWList 原始数据独立输出失败：%v；规则处理继续。", err))
   }
   return parsedSource{
     Rules:          result.Rules,
