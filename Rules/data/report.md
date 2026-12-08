@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-08 15:07:58（北京时间）
+> 更新时间：2026-12-08 15:13:48（北京时间）
 
 ## 数据源
 
@@ -100,8 +100,7 @@
 | 白名单过滤 | 1 |
 | 白名单未生效 | 31 |
 
-<details>
-<summary>展开 proxy 明细（2962 项）</summary>
+**proxy · 明细（2962 项）**
 
 **远程规则覆盖 · 182 项**
 
@@ -3113,8 +3112,6 @@
 </details>
 
 
-</details>
-
 ### direct
 
 | 类型 | 数量 |
@@ -3122,8 +3119,7 @@
 | 远程规则覆盖 | 86 |
 | 远程规则重复 | 440 |
 
-<details>
-<summary>展开 direct 明细（526 项）</summary>
+**direct · 明细（526 项）**
 
 **远程规则覆盖 · 86 项**
 
@@ -3676,8 +3672,5 @@
 <li>DOMAIN-SUFFIX,zijieapi.com → DOMAIN-SUFFIX,zijieapi.com（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</li>
 <li>DOMAIN-SUFFIX,zijieimg.com → DOMAIN-SUFFIX,zijieimg.com（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</li>
 </ul>
-
-</details>
-
 
 </details>
