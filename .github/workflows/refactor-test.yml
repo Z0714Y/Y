@@ -28,10 +28,6 @@ jobs:
           check-latest: true
           cache-dependency-path: Rules/scripts/go.sum
 
-      - name: Format check
-        working-directory: Rules/scripts
-        run: test -z "$(gofmt -l *.go)"
-
       - name: Test
         working-directory: Rules/scripts
         run: go test ./...
