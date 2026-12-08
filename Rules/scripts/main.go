@@ -749,8 +749,11 @@ func markdownCode(value string) string {
   return delimiter + value + delimiter
 }
 
-// 列表最多直接显示两条，超过两条时折叠剩余内容。
+// 所有报告列表统一显示前两条，其余内容折叠。
 func appendReportList(lines *[]string, items []string) {
+  if len(items) == 0 {
+    return
+  }
   appendItems := func(items []string) {
     *lines = append(*lines, "<ul>")
     for _, item := range items {
@@ -765,9 +768,9 @@ func appendReportList(lines *[]string, items []string) {
     return
   }
   appendItems(items[:2])
-  *lines = append(*lines, "<details>", "<summary>展开更多</summary>")
+  *lines = append(*lines, "", "<details>", "<summary>展开更多</summary>", "")
   appendItems(items[2:])
-  *lines = append(*lines, "</details>")
+  *lines = append(*lines, "", "</details>")
 }
 
 // ------ 来源执行报告 ------
@@ -1026,12 +1029,12 @@ func writeReport(root string, ds []*dataSet) error {
 		}
 		lines = append(lines, "")
 		lines = append(lines,
-			"<ul><li><details>",
+			"<details>",
 			fmt.Sprintf("<summary>展开 %s 明细（%d 项）</summary>", name, len(selected)),
 			"",
 		)
 		lines = append(lines, details...)
-		lines = append(lines, "</details></li></ul>")
+		lines = append(lines, "", "</details>")
 	}
 
 	path, err := reportFilePath(root)
