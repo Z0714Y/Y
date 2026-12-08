@@ -382,17 +382,6 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	if !strings.Contains(proxyDetails, "<summary>展开更多</summary>") {
 		t.Error("nested proxy lists must use the shared expand-more control")
 	}
-	assertFolded := func(section, first, second, third string) {
-		t.Helper()
-		firstAt := strings.Index(section, first)
-		secondAt := strings.Index(section, second)
-		foldAt := strings.Index(section, "<summary>展开更多</summary>")
-		thirdAt := strings.Index(section, third)
-		if firstAt < 0 || secondAt < 0 || foldAt < 0 || thirdAt < 0 ||
-			!(firstAt < foldAt && secondAt < foldAt && foldAt < thirdAt) {
-			t.Errorf("list must show its first two items before the fold and the third after it: %q", section)
-		}
-	}
 	assertFolded := func(first, second, third string, foldAt int) {
 		t.Helper()
 		firstAt := strings.Index(proxyDetails, first)
