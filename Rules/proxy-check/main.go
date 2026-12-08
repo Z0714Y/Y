@@ -180,7 +180,8 @@ func runRound(ctx context.Context,c *dnsClient,rules []domainResult,indices []in
 
 func queryDomain(ctx context.Context,c *dnsClient,domain string,ps []dnsProvider) (map[string]dnsResult, map[string]dnsResult) {
 	a := queryAll(ctx,c,domain,1,ps)
-	if summarize(a).hasIP { return a, nil }
+	s := summarize(a)
+	if s.hasIP || s.nx == len(ps) && len(a) == len(ps) { return a, nil }
 	return a, queryAll(ctx,c,domain,28,ps)
 }
 
@@ -196,9 +197,14 @@ func nxCandidates(rules []domainResult,round int,ps []dnsProvider) []int {
 }
 
 func allNX(a,v6 map[string]dnsResult,ps []dnsProvider) bool {
-	if len(a) != len(ps) || len(v6) != len(ps) { return false }
+	if len(a) != len(ps) { return false }
 	for _, p := range ps {
-		if a[p.name].Status != "NXDOMAIN" || v6[p.name].Status != "NXDOMAIN" { return false }
+		if a[p.name].Status != "NXDOMAIN" { return false }
+	}
+	if len(v6) == 0 { return true }
+	if len(v6) != len(ps) { return false }
+	for _, p := range ps {
+		if v6[p.name].Status != "NXDOMAIN" { return false }
 	}
 	return true
 }
