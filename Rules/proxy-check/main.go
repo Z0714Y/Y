@@ -7,28 +7,32 @@ import (
 	"os"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
 const (
-	inputPath  = "../Proxy.txt"
+	inputPath = "../Proxy.txt"
 	outputPath = "report.md"
-	workers    = 1000
+	workers = 120
+	progressStep = 1000
 )
 
 type domainResult struct {
-	Rule     string
-	Domain   string
-	A        map[string]dnsResult
-	AAAA     map[string]dnsResult
+	Rules []string
+	Domain string
+	A map[string]dnsResult
+	AAAA map[string]dnsResult
 	Category string
 }
 
 type dnsResult struct {
-	Status   string
-	IPs      []string
-	Err      string
+	Status string
+	IPs []string
+	CNAME bool
+	Err string
 	Duration time.Duration
+	Attempts int
 }
 
 func loadRules(path string) ([]domainResult, error) {
@@ -38,7 +42,7 @@ func loadRules(path string) ([]domainResult, error) {
 	}
 	defer f.Close()
 
-	seen := map[string]bool{}
+	index := map[string]int{}
 	var out []domainResult
 	s := bufio.NewScanner(f)
 	s.Buffer(make([]byte, 4096), 2*1024*1024)
@@ -56,11 +60,17 @@ func loadRules(path string) ([]domainResult, error) {
 			continue
 		}
 		domain = strings.TrimSuffix(strings.ToLower(domain), ".")
-		if domain == "" || seen[domain] {
+		if domain == "" {
 			continue
 		}
-		seen[domain] = true
-		out = append(out, domainResult{Rule: rule, Domain: domain})
+		if i, ok := index[domain]; ok {
+			if !contains(out[i].Rules, rule) {
+				out[i].Rules = append(out[i].Rules, rule)
+			}
+			continue
+		}
+		index[domain] = len(out)
+		out = append(out, domainResult{Rules: []string{rule}, Domain: domain})
 	}
 	return out, s.Err()
 }
@@ -75,56 +85,68 @@ func main() {
 		fatal(fmt.Errorf("no DOMAIN or DOMAIN-SUFFIX rules found in %s", inputPath))
 	}
 
-	ctx := context.Background()
 	client := newDNSClient()
-	sem := make(chan struct{}, workers)
+	defer client.CloseIdleConnections()
+
 	jobs := make(chan int)
 	var wg sync.WaitGroup
+	var done atomic.Int64
+	ctx := context.Background()
+
 	for i := 0; i < workers; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
 			for idx := range jobs {
 				r := &rules[idx]
-				r.A = queryAll(ctx, client, sem, r.Domain, 1)
-				ips, nx, nodata, uncertain := summarize(r.A)
-				switch {
-				case ips:
-					if nx+nodata+uncertain > 0 {
-						r.Category = "DNS 正常（多服务结果不一致）"
+				if !validDomain(r.Domain) {
+					r.Category = "域名格式无效或暂不支持"
+				} else {
+					r.A = queryAll(ctx, client, r.Domain, 1)
+					a := summarize(r.A)
+					if a.hasIP {
+						r.Category = "DNS 有地址"
+						if a.failed > 0 || a.nx+a.nodata > 0 {
+							r.Category = "DNS 有地址（服务结果不一致）"
+						}
+					} else if a.cname {
+						r.Category = "存在 CNAME（未取得地址）"
 					} else {
-						r.Category = "DNS 正常"
+						r.AAAA = queryAll(ctx, client, r.Domain, 28)
+						v6 := summarize(r.AAAA)
+						switch {
+						case v6.hasIP:
+							r.Category = "IPv6-only"
+							if v6.failed > 0 || v6.nx+v6.nodata > 0 {
+								r.Category = "存在 IPv6（服务结果不一致）"
+							}
+						case v6.cname:
+							r.Category = "存在 CNAME（未取得地址）"
+						case a.failed+v6.failed > 0:
+							r.Category = "查询不完整/待复查"
+						case a.nx == len(providers) && v6.nx == len(providers):
+							r.Category = "三家 DNS 均返回 NXDOMAIN"
+						case a.nx == len(providers):
+							r.Category = "A 查询均 NXDOMAIN，AAAA 结果不同"
+						default:
+							r.Category = "未发现 A/AAAA 地址记录"
+						}
 					}
-				case nx == 3:
-					r.Category = "强疑似不存在"
-				case nodata == 3:
-					r.AAAA = queryAll(ctx, client, sem, r.Domain, 28)
-					v6, _, _, _ := summarize(r.AAAA)
-					if v6 {
-						r.Category = "IPv6-only"
-					} else {
-						r.Category = "无 A/AAAA 记录"
-					}
-				case uncertain == 3:
-					r.Category = "DNS 查询失败"
-				default:
-					r.AAAA = queryAll(ctx, client, sem, r.Domain, 28)
-					v6, _, _, _ := summarize(r.AAAA)
-					if v6 {
-						r.Category = "DNS 结果不一致（存在 IPv6）"
-					} else {
-						r.Category = "DNS 结果不一致/待复查"
-					}
+				}
+
+				n := done.Add(1)
+				if n%progressStep == 0 || n == int64(len(rules)) {
+					fmt.Printf("进度：%d/%d（%.1f%%）\n", n, len(rules), float64(n)*100/float64(len(rules)))
 				}
 			}
 		}()
 	}
+
 	for i := range rules {
 		jobs <- i
 	}
 	close(jobs)
 	wg.Wait()
-	client.CloseIdleConnections()
 
 	if err := writeReport(outputPath, rules, start, time.Now()); err != nil {
 		fatal(err)
@@ -132,7 +154,7 @@ func main() {
 	fmt.Printf("检测完成：%d 个域名，耗时 %s，报告：%s\n", len(rules), time.Since(start).Round(time.Second), outputPath)
 }
 
-func queryAll(ctx context.Context, c *dnsClient, sem chan struct{}, domain string, qtype uint16) map[string]dnsResult {
+func queryAll(ctx context.Context, c *dnsClient, domain string, qtype uint16) map[string]dnsResult {
 	out := make(map[string]dnsResult, len(providers))
 	var mu sync.Mutex
 	var wg sync.WaitGroup
@@ -141,9 +163,7 @@ func queryAll(ctx context.Context, c *dnsClient, sem chan struct{}, domain strin
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			sem <- struct{}{}
 			r := c.query(ctx, p, domain, qtype)
-			<-sem
 			mu.Lock()
 			out[p.name] = r
 			mu.Unlock()
@@ -153,25 +173,56 @@ func queryAll(ctx context.Context, c *dnsClient, sem chan struct{}, domain strin
 	return out
 }
 
-func summarize(results map[string]dnsResult) (hasIP bool, nx, nodata, uncertain int) {
+type dnsSummary struct {
+	hasIP bool
+	cname bool
+	nx int
+	nodata int
+	failed int
+}
+
+func summarize(results map[string]dnsResult) dnsSummary {
+	var s dnsSummary
 	for _, r := range results {
-		if len(r.IPs) > 0 {
-			hasIP = true
-		}
+		s.hasIP = s.hasIP || len(r.IPs) > 0
+		s.cname = s.cname || r.CNAME
 		switch r.Status {
 		case "NXDOMAIN":
-			nx++
+			s.nx++
 		case "NODATA":
-			nodata++
+			s.nodata++
 		case "NOERROR":
-			if len(r.IPs) == 0 {
-				nodata++
-			}
 		default:
-			uncertain++
+			s.failed++
 		}
 	}
-	return
+	return s
+}
+
+func validDomain(domain string) bool {
+	if len(domain) == 0 || len(domain) > 253 || strings.Contains(domain, "..") {
+		return false
+	}
+	for _, label := range strings.Split(domain, ".") {
+		if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {
+			return false
+		}
+		for _, c := range []byte(label) {
+			if !(c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-') {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+func contains(values []string, value string) bool {
+	for _, v := range values {
+		if v == value {
+			return true
+		}
+	}
+	return false
 }
 
 func fatal(err error) {
