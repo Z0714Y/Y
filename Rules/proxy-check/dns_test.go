@@ -3,6 +3,8 @@ package main
 import (
 	"encoding/binary"
 	"net/netip"
+	"net/http"
+	"strings"
 	"os"
 	"path/filepath"
 	"testing"
@@ -179,5 +181,20 @@ func TestLoadRulesDeduplicatesAndKeepsTypes(t *testing.T) {
 	}
 	if got[1].Domain != "other.example" || len(got[1].Rules) != 1 {
 		t.Fatalf("unexpected second rule: %+v", got[1])
+	}
+}
+
+func TestDiagnosticHeaders(t *testing.T) {
+	h := http.Header{
+		"Server": []string{"example"},
+		"Retry-After": []string{"3"},
+		"Set-Cookie": []string{"private=value"},
+	}
+	got := diagnosticHeaders(h)
+	if !strings.Contains(got, "Server=example") || !strings.Contains(got, "Retry-After=3") {
+		t.Fatalf("missing diagnostic headers: %s", got)
+	}
+	if strings.Contains(got, "private") {
+		t.Fatalf("unexpected sensitive header: %s", got)
 	}
 }
