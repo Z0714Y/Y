@@ -18,9 +18,9 @@ const (
 	outputPath = "report.md"
 	workers = 120
 	progressStep = 1000
-	runBudget = 8*time.Minute + 30*time.Second
-	secondWait = 45*time.Second
-	thirdWait = 4*time.Minute + 30*time.Second
+	runBudget = 9*time.Minute + 15*time.Second
+	secondWait = 5*time.Second
+	thirdWait = 5*time.Second
 )
 
 var activeProviders []dnsProvider
