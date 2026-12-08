@@ -185,9 +185,13 @@ func writeSourceReports(root string, ds []*dataSet) error {
       lines = append(lines, fmt.Sprintf("自动清理：%d 条", len(report.Cleanups)), "")
       cleanups := make([]string, 0, len(report.Cleanups))
       for _, cleanup := range report.Cleanups {
+        line := ""
+        if cleanup.Line > 0 {
+          line = fmt.Sprintf("第 %d 行：", cleanup.Line)
+        }
         cleanups = append(cleanups, fmt.Sprintf(
-          "- 第 %d 行：规则 %s；发现 %s；清理后域名 %s",
-          cleanup.Line,
+          "- %s规则 %s；发现 %s；清理后域名 %s",
+          line,
           markdownCode(cleanup.Original),
           strings.Join(cleanup.Characters, ", "),
           markdownCode(cleanup.Domain),
