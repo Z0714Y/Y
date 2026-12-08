@@ -1,18 +1,18 @@
 # 规则处理报告
 
-> 更新时间：2026-12-08 14:50:20（北京时间）
+> 更新时间：2026-12-08 14:55:48（北京时间）
 
 ## 数据源
 
-| <small>来源</small> | <small>类型</small> | <small>状态</small> | <small>保留规则</small> | <small>关注项</small> |
+| <small>来源</small> | <small>类&#8288;型</small> | <small>状态</small> | <small>保留规则</small> | <small>关注项</small> |
 |---|---|---|---:|---:|
-| <small>CUSTOM<br>PROXY</small> | <small>本地</small> | <small>成功</small> | <small>116</small> | <small>0</small> |
-| <small>CUSTOM<br>DIRECT</small> | <small>本地</small> | <small>成功</small> | <small>98</small> | <small>1</small> |
-| <small>GREATFIRE</small> | <small>远程</small> | <small>成功</small> | <small>35626</small> | <small>0</small> |
-| <small>GFWLIST</small> | <small>远程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1492</small> | <small>1</small> |
-| <small>TELEGRAM</small> | <small>远程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
-| <small>V2FLY</small> | <small>远程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6335</small> | <small>44</small> |
-| <small>ACL4SSR</small> | <small>远程</small> | <small>成功</small> | <small>172</small> | <small>0</small> |
+| <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>116</small> | <small>0</small> |
+| <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>98</small> | <small>1</small> |
+| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35626</small> | <small>0</small> |
+| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1492</small> | <small>1</small> |
+| <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
+| <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6335</small> | <small>44</small> |
+| <small>ACL4SSR</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>172</small> | <small>0</small> |
 
 ### 异常与处理详情
 
