@@ -1,0 +1,49 @@
+name: proxy-check.yml
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proxy-check
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: '1.27.4'
+          check-latest: true
+          cache-dependency-path: Rules/proxy-check/go.sum
+
+      - name: Test
+        working-directory: Rules/proxy-check
+        run: go test ./...
+
+      - name: Vet
+        working-directory: Rules/proxy-check
+        run: go vet ./...
+
+      - name: Run proxy domain check
+        run: go run ./Rules/proxy-check
+
+      - name: Upload report
+        if: always() && hashFiles('Rules/proxy-check/report.md') != ''
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: proxy-check-report
+          path: Rules/proxy-check/report.md
+          if-no-files-found: error
+          retention-days: 14
