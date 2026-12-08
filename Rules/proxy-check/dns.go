@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"sort"
 	"net/netip"
 	"strings"
 	"sync"
@@ -90,6 +91,7 @@ func (c *dnsClient) queryOnce(ctx context.Context, p dnsProvider, packet []byte,
 	}
 	req.Header.Set("Content-Type", "application/dns-message")
 	req.Header.Set("Accept", "application/dns-message")
+	req.Header.Set("User-Agent", "proxy-check/1.0")
 
 	resp, err := c.http.Do(req)
 	if err != nil {
@@ -99,20 +101,20 @@ func (c *dnsClient) queryOnce(ctx context.Context, p dnsProvider, packet []byte,
 
 	if resp.StatusCode != http.StatusOK {
 		retry := resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500
-		return dnsResult{Status: fmt.Sprintf("HTTP_%d", resp.StatusCode), Err: resp.Status}, retry
+		return dnsResult{Status: fmt.Sprintf("HTTP_%d", resp.StatusCode), Err: resp.Status, HTTPProto: resp.Proto, ResponseHeaders: diagnosticHeaders(resp.Header)}, retry
 	}
 	body, err := io.ReadAll(io.LimitReader(resp.Body, 65537))
 	if err != nil {
-		return dnsResult{Status: "READ_ERROR", Err: err.Error()}, true
+		return dnsResult{Status: "READ_ERROR", Err: err.Error(), HTTPProto: resp.Proto, ResponseHeaders: diagnosticHeaders(resp.Header)}, true
 	}
 	if len(body) > 65536 {
-		return dnsResult{Status: "RESPONSE_TOO_LARGE", Err: "DNS response exceeds 64 KiB"}, false
+		return dnsResult{Status: "RESPONSE_TOO_LARGE", Err: "DNS response exceeds 64 KiB", HTTPProto: resp.Proto, ResponseHeaders: diagnosticHeaders(resp.Header)}, false
 	}
 	status, ips, cname, err := parseResponse(body, id, qtype)
 	if err != nil {
-		return dnsResult{Status: "BAD_RESPONSE", Err: err.Error()}, false
+		return dnsResult{Status: "BAD_RESPONSE", Err: err.Error(), HTTPProto: resp.Proto, ResponseHeaders: diagnosticHeaders(resp.Header)}, false
 	}
-	return dnsResult{Status: status, IPs: ips, CNAME: cname}, status == "RCODE_2"
+	return dnsResult{Status: status, IPs: ips, CNAME: cname, HTTPProto: resp.Proto}, status == "RCODE_2"
 }
 
 func makeQuery(domain string, qtype uint16) ([]byte, uint16, error) {
@@ -229,4 +231,19 @@ func skipName(packet []byte, off int) (int, error) {
 		off += 1 + v
 	}
 	return 0, fmt.Errorf("DNS name too deep")
+}
+
+
+func diagnosticHeaders(h http.Header) string {
+	keys := []string{"Alt-Svc", "CF-Ray", "Content-Type", "Date", "Retry-After", "Server", "Via", "X-Cache", "X-Request-Id", "X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset"}
+	var values []string
+	for _, key := range keys {
+		if value := strings.Join(h.Values(key), ", "); value != "" {
+			value = strings.ReplaceAll(value, "\r", " ")
+			value = strings.ReplaceAll(value, "\n", " ")
+			values = append(values, key+"="+value)
+		}
+	}
+	sort.Strings(values)
+	return strings.Join(values, "; ")
 }
