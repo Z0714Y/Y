@@ -751,22 +751,24 @@ func markdownCode(value string) string {
 
 // 列表最多直接显示两条，超过两条时折叠剩余内容。
 func appendReportList(lines *[]string, items []string) {
-  appendItem := func(item string) {
-    *lines = append(*lines, "<p>• "+strings.TrimPrefix(item, "- ")+"</p>")
+  formatItem := func(item string) string {
+    item = strings.TrimPrefix(item, "- ")
+    return "• "+strings.ReplaceAll(item, "`", "")
+  }
+  appendItems := func(items []string) {
+    formatted := make([]string, len(items))
+    for index, item := range items {
+      formatted[index] = formatItem(item)
+    }
+    *lines = append(*lines, "<p>"+strings.Join(formatted, "<br>")+"</p>")
   }
   if len(items) <= 2 {
-    for _, item := range items {
-      appendItem(item)
-    }
+    appendItems(items)
     return
   }
-  for _, item := range items[:2] {
-    appendItem(item)
-  }
-  *lines = append(*lines, "", "<details>", "<summary>• 展开更多</summary>", "")
-  for _, item := range items[2:] {
-    appendItem(item)
-  }
+  appendItems(items[:2])
+  *lines = append(*lines, "<details>", "<summary>• 展开更多</summary>")
+  appendItems(items[2:])
   *lines = append(*lines, "</details>")
 }
 
@@ -876,7 +878,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
 				line, markdownCode(cleanup.Original), strings.Join(cleanup.Characters, ", "), markdownCode(cleanup.Domain)))
 		}
 		for _, warning := range report.Warnings {
-			details = append(details, "- 异常："+markdownCode(warning))
+			details = append(details, "- 异常："+warning)
 		}
 
 		previousSource := ""
