@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/netip"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -18,35 +19,28 @@ type dnsProvider struct {
 	url string
 }
 
-var providers = []dnsProvider{
-	{"Cloudflare", "https://cloudflare-dns.com/dns-query"},
-	{"Google", "https://dns.google/dns-query"},
-	{"Quad9", "https://dns.quad9.net/dns-query"},
-}
+var proxyProviders=[]dnsProvider{{"Cloudflare","https://cloudflare-dns.com/dns-query"},{"Google","https://dns.google/dns-query"},{"Quad9","https://dns.quad9.net/dns-query"}}
+var directProviders=[]dnsProvider{{"AliDNS","https://dns.alidns.com/dns-query"},{"DNSPod","https://doh.pub/dns-query"}}
 
 type dnsClient struct {
 	http *http.Client
 	limits map[string]chan struct{}
+	rateMu map[string]*sync.Mutex
+	last map[string]time.Time
 }
 
-func newDNSClient() *dnsClient {
-	tr := &http.Transport{
-		ForceAttemptHTTP2: true,
-		MaxIdleConns: 180,
-		MaxIdleConnsPerHost: 60,
-		MaxConnsPerHost: 60,
-		IdleConnTimeout: 90 * time.Second,
-		TLSHandshakeTimeout: 4 * time.Second,
-		ResponseHeaderTimeout: 4 * time.Second,
-	}
-	c := &dnsClient{
-		http: &http.Client{Transport: tr, Timeout: 5 * time.Second},
-		limits: make(map[string]chan struct{}, len(providers)),
-	}
-	for _, p := range providers {
-		c.limits[p.name] = make(chan struct{}, 40)
-	}
+func newDNSClient(ps []dnsProvider,limit int)*dnsClient {
+	tr:=&http.Transport{ForceAttemptHTTP2:true,MaxIdleConns:180,MaxIdleConnsPerHost:60,MaxConnsPerHost:60,IdleConnTimeout:90*time.Second,TLSHandshakeTimeout:4*time.Second,ResponseHeaderTimeout:4*time.Second}
+	c:=&dnsClient{http:&http.Client{Transport:tr,Timeout:5*time.Second},limits:make(map[string]chan struct{},len(ps)),rateMu:make(map[string]*sync.Mutex,len(ps)),last:make(map[string]time.Time,len(ps))}
+	for _,p:=range ps { c.limits[p.name]=make(chan struct{},limit); c.rateMu[p.name]=&sync.Mutex{} }
 	return c
+}
+func (c *dnsClient) waitRate(ctx context.Context,name string) bool {
+	if name!="DNSPod" { return true }
+	mu:=c.rateMu[name]; mu.Lock(); defer mu.Unlock()
+	delay:=time.Until(c.last[name].Add(85*time.Millisecond))
+	if delay>0 { t:=time.NewTimer(delay); defer t.Stop(); select { case <-t.C: case <-ctx.Done(): return false } }
+	c.last[name]=time.Now(); return true
 }
 
 func (c *dnsClient) CloseIdleConnections() {
@@ -68,6 +62,7 @@ func (c *dnsClient) query(ctx context.Context, p dnsProvider, domain string, qty
 			return dnsResult{Status: "CANCELED", Err: ctx.Err().Error(), Duration: time.Since(start), Attempts: attempt - 1}
 		}
 
+		if !c.waitRate(ctx,p.name) { <-c.limits[p.name]; return dnsResult{Status:"CANCELED",Err:ctx.Err().Error(),Duration:time.Since(start),Attempts:attempt-1} }
 		r, retry := c.queryOnce(ctx, p, packet, id, qtype)
 		<-c.limits[p.name]
 		r.Attempts = attempt
