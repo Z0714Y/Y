@@ -100,8 +100,8 @@ func TestParseCustomSource(t *testing.T) {
 	if !reflect.DeepEqual(got.Rules, want) {
 		t.Fatalf("rules = %#v, want %#v", got.Rules, want)
 	}
-	if len(got.Warnings) != 2 || !strings.Contains(got.Warnings[1], "U+200C ZERO WIDTH NON-JOINER") {
-		t.Fatalf("warnings = %#v, want invalid-line and cleanup records", got.Warnings)
+	if len(got.Warnings) != 1 || len(got.Cleanups) != 1 || !strings.Contains(strings.Join(got.Cleanups[0].Characters, ","), "U+200C ZERO WIDTH NON-JOINER") {
+		t.Fatalf("warnings = %#v, cleanups = %#v", got.Warnings, got.Cleanups)
 	}
 }
 
