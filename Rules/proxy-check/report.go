@@ -53,7 +53,7 @@ func writeReport(path string, results []domainResult, start, end time.Time) erro
 			strings.Join(r.Rules, "、"), r.Domain, formatDNS(r.A["Cloudflare"]), formatDNS(r.A["Google"]), formatDNS(r.A["Quad9"]), formatDNSMap(r.AAAA))
 	}
 
-	fmt.Fprint(&b, "\n## 判定说明\n\n- **DNS 有地址**：至少一家公共 DNS 返回 A 地址。\n- **DNS 有地址（服务结果不一致）**：有服务返回地址，但其他服务返回无记录或查询失败。\n- **IPv6-only**：未发现 A 地址，但 AAAA 查询返回 IPv6 地址。\n- **存在 CNAME（未取得地址）**：DNS 返回 CNAME，但本次响应未取得 A/AAAA 地址。域名存在 DNS 记录，不应按无效处理。\n- **三家 DNS 均返回 NXDOMAIN**：三家对 A 和 AAAA 查询均返回 NXDOMAIN；属于强疑似不存在，仍需结合复查，不能仅凭此自动删除。\n- **未发现 A/AAAA 地址记录**：查询成功但未取得地址；不代表域名未注册或一定无效。\n- **查询不完整/待复查**：存在网络、HTTP、响应解析或服务端错误，不能作为无效依据。\n- 域名仅接受 ASCII/ punycode 格式；非 ASCII 国际化域名会列为格式不支持，不会发起 DNS 请求。\n- 本工具只检查 DNS，不测试网站 HTTP/HTTPS 可访问性，不修改 `Proxy.txt`。\n")
+	fmt.Fprint(&b, "\n## 判定说明\n\n- **DNS 有地址**：至少一家公共 DNS 返回 A 地址。\n- **DNS 有地址（服务结果不一致）**：有服务返回地址，但其他服务返回无记录或查询失败。\n- **IPv6-only**：未发现 A 地址，但 AAAA 查询返回 IPv6 地址。\n- **存在 CNAME（未取得地址）**：DNS 返回 CNAME，但本次响应未取得 A/AAAA 地址。域名存在 DNS 记录，不应按无效处理。\n- **三家 DNS 均返回 NXDOMAIN**：三家对 A 和 AAAA 查询均返回 NXDOMAIN；属于强疑似不存在，仍需结合复查，不能仅凭此自动删除。\n- **未发现 A/AAAA 地址记录**：查询成功但未取得地址；不代表域名未注册或一定无效。\n- **查询不完整/待复查**：存在网络、HTTP、响应解析或服务端错误，不能作为无效依据。\n- 域名仅接受 ASCII/punycode 格式；非 ASCII 国际化域名会列为格式不支持，不会发起 DNS 请求。\n- 本工具只检查 DNS，不测试网站 HTTP/HTTPS 可访问性，不修改 `Proxy.txt`。\n")
 	return os.WriteFile(path, []byte(b.String()), 0644)
 }
 
