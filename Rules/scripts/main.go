@@ -1019,12 +1019,13 @@ func writeReport(root string, ds []*dataSet) error {
 		}
 		lines = append(lines, "")
 		lines = append(lines,
+			"<blockquote>",
 			"<details>",
 			fmt.Sprintf("<summary>展开 %s 明细（%d 项）</summary>", name, len(selected)),
 			"",
 		)
 		lines = append(lines, details...)
-		lines = append(lines, "</details>")
+		lines = append(lines, "</details>", "</blockquote>")
 	}
 
 	path, err := reportFilePath(root)
