@@ -20,9 +20,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "Rules/data/proxy.txt"
-      - "Rules/data/direct.txt"
   workflow_dispatch:
 
 permissions:
