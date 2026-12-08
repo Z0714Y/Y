@@ -38,7 +38,7 @@ func newDNSClient(ps []dnsProvider,limit int)*dnsClient {
 func (c *dnsClient) waitRate(ctx context.Context,name string) bool {
 	if name!="DNSPod" { return true }
 	mu:=c.rateMu[name]; mu.Lock(); defer mu.Unlock()
-	delay:=time.Until(c.last[name].Add(85*time.Millisecond))
+	delay:=time.Until(c.last[name].Add(55*time.Millisecond))
 	if delay>0 { t:=time.NewTimer(delay); defer t.Stop(); select { case <-t.C: case <-ctx.Done(): return false } }
 	c.last[name]=time.Now(); return true
 }
