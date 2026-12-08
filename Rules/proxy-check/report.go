@@ -88,6 +88,6 @@ func formatRound(a, v6 map[string]dnsResult) string {
 func cleanCell(s string) string {
 	s = strings.ReplaceAll(s, "|", "/")
 	s = strings.ReplaceAll(s, "\n", " ")
-	s = strings.ReplaceAll(s, "\\r", " ")
+	s = strings.ReplaceAll(s, "\r", " ")
 	return s
 }
