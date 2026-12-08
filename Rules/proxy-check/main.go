@@ -16,8 +16,8 @@ import (
 const (
 	proxyInputPath = "../Proxy.txt"
 	directInputPath = "../Direct.txt"
-	proxyOutputPath = "Proxy-report.txt"
-	directOutputPath = "Direct-report.txt"
+	proxyOutputPath = "./Proxy-report.txt"
+	directOutputPath = "./Direct-report.txt"
 	workers = 120
 	progressStep = 1000
 	runBudget = 9*time.Minute + 15*time.Second
@@ -44,6 +44,8 @@ type dnsResult struct {
 	Err string
 	Duration time.Duration
 	Attempts int
+	HTTPProto string
+	ResponseHeaders string
 }
 
 func loadRules(path string) ([]domainResult, error) {
