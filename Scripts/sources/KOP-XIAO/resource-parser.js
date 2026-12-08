@@ -1,5 +1,5 @@
 /** 
-☑️ 资源解析器 ©𝐒𝐡𝐚𝐰𝐧  ⟦2026-12-07 09:53⟧
+☑️ 资源解析器 ©𝐒𝐡𝐚𝐰𝐧  ⟦2026-12-08 13:36⟧
 ----------------------------------------------------------
 🛠 发现 𝐁𝐔𝐆 请反馈: https://t.me/ShawnKOP_Parser_Bot
 ⛳️ 关注 🆃🅶 相关频道: https://t.me/QuanX_API
@@ -176,8 +176,7 @@ $parser.hashSchema = function () {
         type: "select",
         key: "ntf",
         label: "解析通知",
-        description:
-          "用 ntf 设置解析通知。默认提示解析异常。仅关键提醒时，正常筛空静默。",
+        description: "用 ntf 设置解析通知。正常导入及筛选无匹配项时默认静默。",
         options: [
           { label: "异常提醒（默认）", value: "" },
           { label: "仅关键提醒", value: "0" },
@@ -1068,6 +1067,8 @@ const ruleInterfaceModes = [
 ];
 const ruleViaInterface = /^via-interface\s*=\s*\S+$/i;
 const ruleRegexLine = /^(?:domain|url)-regex\s*,/i;
+const rewriteProfileSection =
+  /^[ \t]*\[(?:body rewrite|filter(?:_local)?|header rewrite|map local|mitm|rewrite(?:_local)?|rule|script|url rewrite)\][ \t]*\r?$/im;
 var Paead = resourceParams.get("aead") ?? "";
 var Phost = resourceParams.get("host") ?? "";
 var Pcsha256 = version >= 646 ? (resourceParams.get("csha") ?? "") : "";
@@ -1176,6 +1177,35 @@ function TLSWebSocketHost(sni, host) {
   return sni || host;
 }
 
+function VLESSWebSocketTLS(sni, host, verification, override, source) {
+  sni = TLSHostValue(sni);
+  host = TLSHostValue(host);
+  if (!sni || !host || sni.toLowerCase() == host.toLowerCase())
+    return { host: sni || host, verification };
+  if (sni.toLowerCase() == "off" || !NodeHostname(host)) {
+    return { host: TLSWebSocketHost(sni, host), verification };
+  }
+  if (!Phost) {
+    // WSS 以 Host 路由请求。可单独指定证书校验域名时，保留来源的有效校验对象。
+    if (
+      !TLSCertDomainValue(override) &&
+      !Pcsha256 &&
+      !Ppsha256 &&
+      (!verification || verification == "true") &&
+      sni.includes(".") &&
+      NodeHostname(sni)
+    ) {
+      verification = TLSCertDomainValue(sni) || verification;
+    }
+    source.tlsAdjustment ??= {
+      protocol: "vless",
+      reason:
+        "已按来源 WebSocket Host 导入，Quantumult X 同时用该域名发起 TLS 握手",
+    };
+  }
+  return { host, verification };
+}
+
 function TLSFromURI(uri) {
   var query = uri.split("#", 1)[0].split("?").slice(1).join("?");
   var verification = "";
@@ -1227,12 +1257,13 @@ const nodeProtocolLabels = {
   ssocks: "SOCKS",
 };
 const nodeSkipped = new Map();
-const hy2TLSAdjustments = [];
+const nodeTLSAdjustments = [];
 const preparedNodeSources = [];
 const noticeExampleLimit = 3;
 const noticeDetailNumbers = ["1️⃣", "2️⃣", "3️⃣"];
 const noticeDetailLimit = noticeDetailNumbers.length;
 const nodeIssues = [];
+const githubRawHint = "请使用 GitHub 原始文件（Raw）链接。";
 const clashProviderEntries = new Map();
 var loonProfile, loonRemote, loonConnections, rocketProfile;
 if (
@@ -2018,9 +2049,10 @@ if (subscriptionURL) {
   type0 = "sub-http";
   $done({ content: ResourceParse() });
 } else if (rocketSubscription) {
-  NotifyResource("❌ 订阅分享链接无效", [
-    "请检查分享链接中封装的 HTTP(S) 订阅地址。",
-  ]);
+  NotifyNodeResult(0, {
+    failed: true,
+    nextStep: "订阅分享链接无效，请检查封装的 HTTP(S) 地址。",
+  });
   $done({ error: "订阅分享链接无效，请检查封装的 HTTP(S) 地址。" });
 } else if (
   retryUserAgent &&
@@ -2058,7 +2090,9 @@ function Parser() {
           ? "ALPN 格式无效，请填写 h2、http/1.1 或有效的十六进制。"
           : "");
   if (parameterError) {
-    NotifyResource("❌ 资源参数无效", [parameterError]);
+    if (nodeTarget)
+      NotifyNodeResult(0, { failed: true, nextStep: parameterError });
+    else NotifyResource("❌ 资源参数无效", [parameterError]);
     return FailResource(parameterError);
   }
   try {
@@ -2166,8 +2200,13 @@ function Parser() {
       var kind = typec.split("-")[0];
       var category = { server: "节点", rewrite: "重写", filter: "分流" }[kind];
       var action = ResourceAddAction(link0, Field[kind], "重新添加的资源");
+      var title = nodeTarget
+        ? PRelay
+          ? "⚠️ 未生成代理链规则"
+          : "⚠️ 节点未导入"
+        : "⚠️ 资源添加类型有误";
       NotifyResource(
-        "⚠️ 资源添加类型有误",
+        title,
         [
           category
             ? "检测为" + category + "资源。"
@@ -2226,7 +2265,7 @@ function Parser() {
           : "节点";
     var title = kind + "解析中断";
     var reason = err.nodeReason || title + "，请检查资源格式与解析参数。";
-    if (kind == "节点") NotifyNodeResult(0, "❌ " + title, reason);
+    if (kind == "节点") NotifyNodeResult(0, { failed: true, nextStep: reason });
     else NotifyResource("❌ " + title, [reason]);
     return FailResource(reason);
   }
@@ -2398,9 +2437,10 @@ function AddResourceURL(resources) {
 
 function FailInput(title, step, body) {
   if (RequestNodeUARetry(body)) return "";
-  if (nodeTarget) NotifyNodeResult(0, "❌ " + title, step);
+  var reason = title + "。" + step;
+  if (nodeTarget) NotifyNodeResult(0, { failed: true, nextStep: reason });
   else NotifyResource("❌ " + title, [step]);
-  return FailResource(title + "。" + step);
+  return FailResource(reason);
 }
 
 function ResourceParse(body, routingRules) {
@@ -2550,7 +2590,7 @@ function ResourceParse(body, routingRules) {
     return "";
   } else if (type0 == "unknown") {
     if (nodeTarget && HttpProxyParts(content0)) {
-      NotifyNodeResult(1, "", "", content0.trim());
+      NotifyNodeResult(1, { nodeContent: content0.trim(), relay: false });
       return content0;
     }
     if (typeQ == "rewrite" && content0.split("\n").every(IsRuleMetadata)) {
@@ -2565,10 +2605,10 @@ function ResourceParse(body, routingRules) {
   }
 
   if (flag == 1) {
-    var keptSources = hy2TLSAdjustments.length ? [] : undefined;
+    var keptSources = nodeTLSAdjustments.length ? [] : undefined;
     var nodes = isQuanX(
       total.join("\n"),
-      keptSources ? hy2TLSAdjustments : undefined,
+      keptSources ? nodeTLSAdjustments : undefined,
       keptSources,
     );
     function filterNodes(predicate) {
@@ -2611,7 +2651,7 @@ function ResourceParse(body, routingRules) {
     } catch (err) {
       nodeCounts.filtered = converted - nodes.length;
       var reason = filterParameter + " 筛选正则无效，请检查参数。";
-      NotifyNodeResult(0, "❌ 节点解析中断", reason);
+      NotifyNodeResult(0, { failed: true, nextStep: reason });
       return FailResource(reason);
     }
     if (nodes.length && Psfilter) {
@@ -2670,30 +2710,32 @@ function ResourceParse(body, routingRules) {
         expire_date: 1854193966,
       };
     }
-    NotifyNodeResult(nodes.length, "", "", nodeContent, [
-      ...adjustmentGroups.values(),
-    ]);
     var allFiltered = converted > 0 && nodeCounts.filtered == converted;
+    var failure = "";
     if (!output && !allFiltered) {
       if (PNS)
-        return FailResource(
-          "未能导入节点，共跳过 " + PNS + " 条。请查看解析通知。",
-        );
-      if (
-        nodeCounts.emptyList &&
-        (clashProviderEntries.size || loonRemote?.count)
-      )
-        return "";
-      if (
-        type0 == "Clash" &&
-        (clashProviderEntries.size || nodeIssues.length)
+        failure = "未能导入节点，共跳过 " + PNS + " 条。请查看解析通知。";
+      else if (
+        !nodeCounts.emptyList ||
+        !(clashProviderEntries.size || loonRemote?.count)
       ) {
-        return FailResource("Clash 资源没有可直接导入的节点。请查看解析通知。");
+        if (
+          type0 == "Clash" &&
+          (clashProviderEntries.size || nodeIssues.length)
+        ) {
+          failure = "Clash 资源没有可直接导入的节点。请查看解析通知。";
+        } else if (type0 != "Clash" && typec != "server-sip008") {
+          failure = "资源中没有可导入的节点。";
+        }
       }
-      if (type0 != "Clash" && typec != "server-sip008")
-        return FailResource("资源中没有可导入的节点。");
     }
-    return output;
+    NotifyNodeResult(nodes.length, {
+      failed: !!failure,
+      filteredOut: allFiltered,
+      nodeContent,
+      adjustments: [...adjustmentGroups.values()],
+    });
+    return failure ? FailResource(failure) : output;
   }
   // 说明先随规则完成转换和筛选，输出到不支持说明的客户端时才降级。
   var rows = total.split("\n").map(RuleNoteOutput);
@@ -2823,64 +2865,78 @@ function NoticeFailureDetails(groups, skipped, limit) {
 
 function NotifyNodeResult(
   kept,
-  title = "",
-  nextStep = "",
-  nodeContent = "",
-  adjustments = [],
+  {
+    failed = false,
+    filteredOut = false,
+    nextStep = "",
+    nodeContent = "",
+    adjustments = [],
+    relay = !!PRelay,
+  } = {},
 ) {
   var reasons = Array.from(nodeSkipped.values());
+  var showSummary = Pntf0 == 1;
+  var showDetails = showSummary || Pcnt;
+  if (!showDetails) adjustments = [];
+  var issues =
+    kept && !showDetails
+      ? nodeIssues.filter((issue) => issue !== githubRawHint)
+      : nodeIssues;
   var adjusted = adjustments.reduce((sum, group) => sum + group.count, 0);
+  var hostAdjusted = adjustments.reduce(
+    (sum, group) => sum + (group.label == "VLESS" ? group.count : 0),
+    0,
+  );
   var providerCount = clashProviderEntries.size;
   var action =
     providerCount && !(version && version < 670)
       ? AddResourceURL({ server_remote: [...clashProviderEntries.values()] })
       : LoonRemoteAction();
   var critical =
-    adjusted > 0 ||
     reasons.some((item) => item.critical) ||
-    nodeIssues.length > 0 ||
+    issues.length > 0 ||
     providerCount > 0 ||
     !!(loonRemote?.count || loonRemote?.skipped);
-  var showSummary = Pntf0 == 1;
   var showNodes = Pcnt && nodeContent != "";
-  var filteredOut = !kept && nodeCounts.filtered > 0;
-  var emptyList = nodeCounts.emptyList && !PNS && !critical && !title;
-  var hasResult = kept > 0 || emptyList || (filteredOut && Pntf0 == 0);
+  var emptyList = nodeCounts.emptyList && !PNS && !critical && !failed;
+  var hasResult = !failed && (kept > 0 || emptyList || filteredOut);
   if (
     !ShouldNotifyResult(
       hasResult,
       PNS,
-      critical || !!title,
+      critical,
       showNodes || !!nodeFlow || (Pcnt && filteredOut),
     )
   )
     return;
 
-  var skipInTitle = !title && kept > 0 && PNS > 0;
-  if (!title) {
-    if (emptyList) title = "ℹ️ 节点列表为空";
-    else if (!kept && providerCount && !PNS && !filteredOut)
-      title = "ℹ️ 检测到 Clash 子订阅";
-    else if (!PNS && loonRemote?.count && !filteredOut)
-      title = "ℹ️ 检测到 Loon 远程资源";
-    else if (!kept) title = filteredOut ? "⚠️ 筛选后无节点" : "❌ 未导入节点";
-    else if (PNS) title = "⚠️ " + PNS + " 条节点未导入";
-    else if (adjusted) title = "⚠️ 节点校验设置已调整";
-    else if (critical) title = "⚠️ 节点处理需检查";
-    else if (showNodes) title = "ℹ️ 节点解析明细";
-    else title = showSummary ? "✅ 节点解析完成" : "ℹ️ 订阅流量";
+  var title;
+  if (kept) {
+    if (relay)
+      title = PNS
+        ? "⚠️ 已生成 " + kept + " 条代理链规则"
+        : "✅ 代理链规则生成成功";
+    else title = PNS ? "⚠️ 已导入 " + kept + " 条节点" : "✅ 节点导入成功";
+  } else if (filteredOut) {
+    title =
+      (PNS ? "⚠️ " : "ℹ️ ") + (relay ? "筛选后无代理链规则" : "筛选后无节点");
+  } else if (emptyList) {
+    title = "ℹ️ 节点列表为空";
+  } else if (!failed && (providerCount || loonRemote?.count)) {
+    title = "ℹ️ 暂无节点导入";
+  } else {
+    title = relay ? "❌ 代理链规则生成失败" : "❌ 节点导入失败";
   }
-  var showAllCounts = showSummary || Pcnt;
-  var counts = ["保留 " + kept + " 条"];
-  for (var [label, count] of [
-    ["筛除", nodeCounts.filtered],
-    ["跳过", PNS],
-    ["去重", nodeCounts.duplicates],
-  ]) {
-    if (!(label == "跳过" && skipInTitle) && (count || showAllCounts))
-      counts.push(label + " " + count + " 条");
-  }
-  if (adjusted) counts.push("校验调整 " + adjusted + " 条");
+  var counts = [];
+  if (!kept || !PNS)
+    counts.push((relay ? "已生成 " : "已导入 ") + kept + " 条");
+  if (PNS) counts.push((relay ? "未生成 " : "未导入 ") + PNS + " 条");
+  if (nodeCounts.filtered) counts.push("筛除 " + nodeCounts.filtered + " 条");
+  if (nodeCounts.duplicates)
+    counts.push("去重 " + nodeCounts.duplicates + " 条");
+  if (adjusted > hostAdjusted)
+    counts.push("校验调整 " + (adjusted - hostAdjusted) + " 条");
+  if (hostAdjusted) counts.push("连接调整 " + hostAdjusted + " 条");
 
   var details = [];
   if (nextStep) details.push(nextStep);
@@ -2890,7 +2946,7 @@ function NotifyNodeResult(
     !emptyList &&
     !PNS &&
     !providerCount &&
-    !nodeIssues.length &&
+    !issues.length &&
     !loonRemote?.count &&
     !loonRemote?.skipped
   ) {
@@ -2916,7 +2972,7 @@ function NotifyNodeResult(
       limit - details.length,
     ),
   );
-  details.push(...nodeIssues.slice(0, limit - details.length));
+  details.push(...issues.slice(0, limit - details.length));
   if (showSummary) {
     if (nodeCounts.unnamed)
       details.push("补全 " + nodeCounts.unnamed + " 个空节点名。");
@@ -3362,6 +3418,15 @@ function Type_Check(subs) {
   var encodedPayload;
   if (IsHTML(subs)) {
     type = "web";
+  } else if (
+    typeQ == "rewrite" &&
+    Pdst !== "filter" &&
+    (!typeU || typeU == "X" || typeU == "module") &&
+    /^[ \t]*\[proxy\][ \t]*\r?$/im.test(subs) &&
+    rewriteProfileSection.test(subs)
+  ) {
+    typec = "rewrite-surge-profile";
+    type = "sgmodule";
   } else if ((vmessRecords = ReadVMessShareJSON(subs))) {
     typec = "server-v2rayn-json";
     type = allowNodeExtensions ? "Subs" : "wrong-field";
@@ -3631,12 +3696,13 @@ function FinalizeNodes(content, sources, adjustments) {
     }
     names.add(name.trim());
     nodes.push(finalRow);
-    if (source?.hy2TLSAdjustment)
+    var adjustment = source?.tlsAdjustment;
+    if (adjustment)
       RecordNodeReason(
         adjustments,
-        "hysteria2",
-        source.hy2TLSAdjustment,
-        true,
+        adjustment.protocol,
+        adjustment.reason,
+        false,
         source,
       );
   }
@@ -3820,8 +3886,7 @@ function rawtest(cnt) {
 
 function ToRaw(cnt) {
   var raw = cnt.split("\n").map(rawtest).filter(Boolean).join("\n");
-  var step = "请使用 GitHub 原始文件（Raw）链接。";
-  nodeIssues.push(step);
+  nodeIssues.push(githubRawHint);
   return raw || cnt;
 }
 
@@ -5867,8 +5932,8 @@ function Subs2QX(
     if (hy2Kind) {
       node = LoonProfileEndpoint(HY2Convert(hy2Kind, list0[i], source), source);
       if (node) {
-        if (!PRelay && source.hy2TLSAdjustment)
-          hy2TLSAdjustments[QXlist.length] = source;
+        if (!PRelay && source.tlsAdjustment)
+          nodeTLSAdjustments[QXlist.length] = source;
         QXlist.push(node);
       }
       continue;
@@ -6022,7 +6087,11 @@ function Subs2QX(
           if (Pudp != 0) candidate = XUDP(candidate, Pudp);
           if (Ptfo != 0) candidate = XTFO(candidate, Ptfo);
           candidate = LoonProfileEndpoint(candidate, source);
-          if (candidate) QXlist.push(candidate);
+          if (candidate) {
+            if (!PRelay && source.tlsAdjustment)
+              nodeTLSAdjustments[QXlist.length] = source;
+            QXlist.push(candidate);
+          }
         } catch (err) {
           NodeSkip(
             sourceType,
@@ -6330,6 +6399,7 @@ function VQ2QX(subs, Pudp, Ptfo, Pcert0, PTls13) {
 }
 
 function ReadShareURI(row) {
+  row = row.replace(/\r$/, "");
   var parts =
     /^[a-z][\w+.-]*:\/\/([^?#\r\n]+)(?:\?([^#\r\n]*))?(?:#([^\r\n]*))?$/i.exec(
       row,
@@ -6455,6 +6525,7 @@ function ShadowrocketNode(node, source) {
     NodeInvalid("当前目标格式无法保留禁用 SNI 的设置");
   var fields = [(socks ? "socks5" : protocol) + "=" + host + ":" + port];
   var reality;
+  var verification;
   if (socks) {
     if ((secret && !user) || (user && !secret))
       NodeInvalid("SOCKS 认证字段不完整");
@@ -6548,7 +6619,26 @@ function ShadowrocketNode(node, source) {
     }
     if (ws || http) {
       fields.push("obfs=" + (http ? "http" : tls ? "wss" : "ws"));
-      var obfsHost = tls ? TLSWebSocketHost(sni, wsHost) : TLSHostValue(wsHost);
+      var obfsHost;
+      if (
+        tls &&
+        protocol == "vless" &&
+        !reality &&
+        !options.pcs &&
+        !options.pinsha256
+      ) {
+        var wss = VLESSWebSocketTLS(
+          sni,
+          wsHost,
+          node.uri ? TLSFromURI(node.uri) : node.verification,
+          Pcert0,
+          source,
+        );
+        obfsHost = wss.host;
+        verification = wss.verification;
+      } else {
+        obfsHost = tls ? TLSWebSocketHost(sni, wsHost) : TLSHostValue(wsHost);
+      }
       if (obfsHost) fields.push("obfs-host=" + obfsHost);
       var path = options.path || options.wspath || options["obfs-uri"] || "/";
       fields.push(SharePathField(path));
@@ -6564,7 +6654,10 @@ function ShadowrocketNode(node, source) {
   }
   if (tls && !reality) {
     fields.push(
-      TLSCertParam(Pcert0, node.uri ? TLSFromURI(node.uri) : node.verification),
+      TLSCertParam(
+        Pcert0,
+        verification ?? (node.uri ? TLSFromURI(node.uri) : node.verification),
+      ),
     );
     if (PTls13 == 1) fields.push("tls13=true");
   }
@@ -7184,6 +7277,7 @@ function NodeInvalid(reason) {
 
 function NodeBool(value, fallback) {
   if (value === undefined) return fallback;
+  if (typeof value == "string") value = value.trim();
   if (
     value === true ||
     value === 1 ||
@@ -7214,6 +7308,7 @@ function NodeVerifyName(value) {
 
 function NodePin(value) {
   if (value === undefined || value === "") return "";
+  if (typeof value == "string") value = value.trim();
   if (
     typeof value != "string" ||
     !/^(?:[0-9a-f]{64}|(?:[0-9a-f]{2}:){31}[0-9a-f]{2})$/i.test(value)
@@ -7228,14 +7323,17 @@ function NodeFields(text, quoted) {
   if (!text.trim()) return fields;
   text.split(/,[ \t]*(?=[a-z][\w-]*[ \t]*=)/i).forEach(function (part) {
     var m = part.trim().match(/^([a-z][\w-]*)[ \t]*=([\s\S]*)$/i);
-    if (!m || m[1].toLowerCase() in fields) NodeInvalid("节点字段无效或重复");
+    if (!m) NodeInvalid("节点字段无效");
+    var key = m[1].toLowerCase();
     var value = m[2].trim();
     if (quoted && /^["']/.test(value)) {
       if (value.length < 2 || value.slice(-1) != value[0])
         NodeInvalid("字段引号不完整");
       value = value.slice(1, -1);
     }
-    fields[m[1].toLowerCase()] = value;
+    if (key in fields && fields[key] !== value)
+      NodeInvalid("节点字段重复且值不同");
+    fields[key] = value;
   });
   return fields;
 }
@@ -7253,7 +7351,8 @@ function NodeQuery(text, formEncoding = true) {
     var value = decodeURIComponent(
       formEncoding ? raw.replace(/\+/g, " ") : raw,
     );
-    if (key in params) NodeInvalid("URI 参数重复");
+    if (key in params && params[key] !== value)
+      NodeInvalid("URI 参数重复且值不同");
     params[key] = value;
   });
   return params;
@@ -7275,14 +7374,17 @@ function HY2URI(line) {
   var allowInsecure = NodeBool(params.allowinsecure);
   var insecure = NodeBool(params.insecure, allowInsecure ?? false);
   var ports = address[2] || "443";
-  var gecko = /^gecko$/i.test(params.obfs || "");
+  var obfs = params.obfs?.trim().toLowerCase();
+  var gecko = obfs == "gecko";
   var geckoKey = params["gecko-password"];
   if (
-    (gecko && params["salamander-password"] !== undefined) ||
-    (!gecko && geckoKey !== undefined) ||
-    (geckoKey !== undefined &&
-      params["obfs-password"] !== undefined &&
-      geckoKey !== params["obfs-password"])
+    obfs != "none" &&
+    obfs != "plain" &&
+    ((gecko && params["salamander-password"] !== undefined) ||
+      (!gecko && geckoKey !== undefined) ||
+      (geckoKey !== undefined &&
+        params["obfs-password"] !== undefined &&
+        geckoKey !== params["obfs-password"]))
   ) {
     NodeInvalid("混淆模式与密钥字段冲突");
   }
@@ -7302,8 +7404,8 @@ function HY2URI(line) {
     certPin,
     chainAndPin: !insecure && !!certPin,
     udp: params.udp,
-    obfs: params.obfs,
-    key: params.obfs
+    obfs,
+    key: obfs
       ? params["obfs-password"] ||
         params[gecko ? "gecko-password" : "salamander-password"]
       : params["salamander-password"],
@@ -7351,7 +7453,6 @@ function HY2Surge(line) {
     sni: p.sni,
     verification: skipVerify ? "false" : verifyName || "true",
     certPin: pin,
-    pinOnly: !!pin,
     udp: p["udp-relay"],
     key: p[gecko ? "gecko-password" : "salamander-password"],
     obfs: gecko ? "gecko" : undefined,
@@ -7384,7 +7485,7 @@ function HY2Clash(node) {
       NodeVerifyName(node["name-cert-verify"]) ||
       (skipVerify ? "false" : "true"),
     certPin: node.fingerprint,
-    pinOnly: !!node.fingerprint,
+    clashFingerprint: !!node.fingerprint,
     udp: node.udp,
     obfs: node.obfs,
     key: node.obfs ? node["obfs-password"] : undefined,
@@ -7567,22 +7668,19 @@ function HY2TLS(node, adjustments) {
   var keyOverride = Ppsha256 && NodePin(decodeURIComponent(Ppsha256));
   var hasPinOverride = certOverride || keyOverride;
   var sourceDisabled = verification == "false";
+  // Clash 指纹可以指向 CA 或服务端证书。QuanX 的证书指纹只匹配服务端证书。
   if (
-    node.chainAndPin &&
+    (node.clashFingerprint ||
+      (!node.native && sourceDisabled && (certPin || keyPin))) &&
     !hasPinOverride &&
     verifyOverride != "false" &&
     !verifyByName
   ) {
-    NodeInvalid("Quantumult X 无法同时保留 Hy2 的证书链校验与证书指纹");
-  }
-  // 来源的指纹方式须能等价转换，或由明确指定的校验方式替代。
-  if (
-    (node.pinOnly || (!node.native && sourceDisabled && (certPin || keyPin))) &&
-    !hasPinOverride &&
-    verifyOverride != "false" &&
-    !verifyByName
-  ) {
-    NodeInvalid("当前目标格式无法等价保留仅凭指纹验证的设置");
+    NodeInvalid(
+      node.clashFingerprint
+        ? "无法区分 Clash 指纹指定的是服务端还是 CA 证书"
+        : "来源关闭证书校验且设置了指纹，请指定校验方式",
+    );
   }
   verification = verifyOverride || verification;
 
@@ -7605,7 +7703,7 @@ function HY2TLS(node, adjustments) {
       : keyPin || (certPin && certPin != certOverride);
     if (
       conflict ||
-      node.pinOnly ||
+      node.clashFingerprint ||
       node.chainAndPin ||
       (verification && verification != "true")
     ) {
@@ -7626,6 +7724,11 @@ function HY2TLS(node, adjustments) {
     );
     return { verification, certPin: "", keyPin: "" };
   }
+  if (node.chainAndPin) {
+    adjustments.push(
+      "已保留源证书指纹。Quantumult X 仅核对指纹，无法同时验证证书链",
+    );
+  }
   if (certPin && keyPin) {
     adjustments.push("同时设置了证书和公钥指纹，已采用公钥指纹");
     certPin = "";
@@ -7645,8 +7748,9 @@ function HY2Serialize(node, adjustments) {
   if (node.native) host = node.host; // 保留原生地址的方括号写法或无括号写法。
   if (!NodeSafeValue(node.auth))
     NodeInvalid("认证密码缺失或含 QuanX 无法安全表示的字符");
-  if (node.sni !== undefined && !NodeHostname(node.sni))
-    NodeInvalid("SNI 无效");
+  var sni =
+    typeof node.sni == "string" ? node.sni.trim() || undefined : node.sni;
+  if (sni !== undefined && !NodeHostname(sni)) NodeInvalid("SNI 无效");
   var hopping =
     node.ports === undefined || node.ports === ""
       ? ""
@@ -7671,20 +7775,16 @@ function HY2Serialize(node, adjustments) {
     NodeInvalid("QuanX 端口跳跃仅支持 5–3600 秒的固定间隔");
   }
   // ⟦2026-11-20 12:11⟧ obfs=none/plain 表示无混淆，输出时省略 Salamander 密钥。
-  var plainObfs =
-    typeof node.obfs == "string" && /^(?:none|plain)$/i.test(node.obfs);
-  if (plainObfs && node.key !== undefined && node.key !== "")
-    NodeInvalid("无混淆设置与混淆密钥冲突");
-  var gecko = typeof node.obfs == "string" && /^gecko$/i.test(node.obfs);
-  if (node.obfs && !plainObfs && !gecko && node.obfs != "salamander")
+  var obfs =
+    typeof node.obfs == "string" ? node.obfs.trim().toLowerCase() : node.obfs;
+  var plainObfs = obfs == "none" || obfs == "plain";
+  var gecko = obfs == "gecko";
+  if (obfs && !plainObfs && !gecko && obfs != "salamander")
     NodeInvalid("不支持此 Hysteria2 混淆类型");
   if (gecko && version < 969) NodeInvalid("Gecko 需要 build 969+");
   if (gecko && node.geckoSizing)
     NodeInvalid("当前目标格式不能保留 Gecko 自定义报文大小");
-  if (
-    !plainObfs &&
-    (node.key !== undefined || node.obfs == "salamander" || gecko)
-  ) {
+  if (!plainObfs && (node.key !== undefined || obfs == "salamander" || gecko)) {
     if (
       !NodeSafeValue(node.key) ||
       encodeURIComponent(node.key).replace(/%[A-F0-9]{2}/g, "x").length < 4
@@ -7731,7 +7831,7 @@ function HY2Serialize(node, adjustments) {
   }
   var fields = {
     password: node.auth,
-    "tls-host": node.sni,
+    "tls-host": sni,
     "tls-verification": verification,
     "tls-cert-sha256": certPin,
     "tls-pubkey-sha256": keyPin,
@@ -7796,7 +7896,12 @@ function HY2Convert(kind, input, source) {
               : HY2Clash(input),
       adjustments,
     );
-    if (adjustments.length) source.hy2TLSAdjustment ??= adjustments.join("。");
+    if (adjustments.length) {
+      source.tlsAdjustment ??= {
+        protocol: "hysteria2",
+        reason: adjustments.join("。"),
+      };
+    }
     return row;
   } catch (err) {
     return NodeSkip(
@@ -8121,6 +8226,7 @@ function Anytls2QX(subs, Pcert0) {
 //vls = VLESS,1.1.1.1,443,"b0dd64e4-0fbd-4038-9139-d1f32a68a0dc",transport=ws,path=patha,host=host.com,udp=true,over-tls=true,tls-name=sni.co
 function VL2QX(subs, Pudp, Ptfo, Pcert0, PTls13, source) {
   var nvless = [];
+  var verification;
   var cnt = subs.split("vless://")[1];
   var uri = cnt.split("#", 1)[0];
   if (
@@ -8184,7 +8290,26 @@ function VL2QX(subs, Pudp, Ptfo, Pcert0, PTls13, source) {
     }
     if (obfs == "obfs=wss") {
       var options = NodeQuery(uri.slice(uri.indexOf("?") + 1), false);
-      var wssHost = TLSWebSocketHost(options.peer || options.sni, options.host);
+      var wssHost;
+      if (
+        options.security == "tls" &&
+        options.pbk === undefined &&
+        options.sid === undefined &&
+        !options.pcs &&
+        !options.pinsha256
+      ) {
+        var wss = VLESSWebSocketTLS(
+          options.peer || options.sni,
+          options.host,
+          TLSFromURI(cnt),
+          Pcert0,
+          source,
+        );
+        wssHost = wss.host;
+        verification = wss.verification;
+      } else {
+        wssHost = TLSWebSocketHost(options.peer || options.sni, options.host);
+      }
       thost = wssHost ? "obfs-host=" + wssHost : "";
       if (options.path) puri = SharePathField(options.path);
     } else {
@@ -8214,7 +8339,7 @@ function VL2QX(subs, Pudp, Ptfo, Pcert0, PTls13, source) {
   }
   if (obfs == "obfs=wss" || obfs == "obfs=over-tls") {
     ptls13 = PTls13 == 1 ? "tls13=true" : "tls13=false";
-    pcert = TLSCertParam(Pcert0, TLSFromURI(cnt));
+    pcert = TLSCertParam(Pcert0, verification ?? TLSFromURI(cnt));
   } else {
     pcert = "";
     ptls13 = "";
@@ -8779,7 +8904,7 @@ function NotifyRuleResult(kind, rows, report, emptyList) {
   var hasOutput = kept > 0 || hostnameCount > 0;
   var filteredOut =
     !hasOutput && (report.filtered > 0 || report.hostnameFiltered > 0);
-  var hasResult = hasOutput || emptyList || (filteredOut && Pntf0 == 0);
+  var hasResult = hasOutput || emptyList || filteredOut;
   var showPreview = preview.length > 0;
   var failures = report.failures;
   var compatibility = [];
@@ -8792,7 +8917,7 @@ function NotifyRuleResult(kind, rows, report, emptyList) {
   var changed = report.warnings.length;
   var hostnameFailures = report.hostnameFailures;
   var hostnameIssues = hostnameFailures.length;
-  var hostnameFilteredOut = report.hostnameEmpty && (Pntf0 != 0 || Pcnt);
+  var hostnameFilteredOut = report.hostnameEmpty && (Pntf0 == 1 || Pcnt);
   var ruleSets = report.ruleSets?.length || 0;
   var action = ruleSets
     ? version && version < 670
@@ -8812,7 +8937,6 @@ function NotifyRuleResult(kind, rows, report, emptyList) {
   var critical =
     changed > 0 ||
     hostnameIssues > 0 ||
-    hostnameFilteredOut ||
     failures.some((item) => item.critical) ||
     remoteDetails.length > 0;
   if (
@@ -8921,6 +9045,7 @@ function isQuanXRewrite(content, report) {
     inComment = false,
     sectionInComment = false;
   var loonModule = typec == "rewrite-loon" || IsLoonPlugin();
+  var surgeProfile = typec == "rewrite-surge-profile";
   for (var i = 0; i < cnt.length; i++) {
     if (cnt[i]) {
       var originalRewrite = cnt[i].replace(/\r$/, "");
@@ -8948,9 +9073,11 @@ function isQuanXRewrite(content, report) {
       }
       if (/^\[[^\]]+\]$/.test(cnti)) {
         section = cnti.toLowerCase();
+        if (surgeProfile && section == "[filter]") section = "[rule]";
         sectionInComment = inComment;
         continue;
       }
+      if (surgeProfile && !rewriteProfileSection.test(section)) continue;
       if (/^hostname\s*=/i.test(cnti)) {
         cnt0.push(originalRewrite);
         continue;
