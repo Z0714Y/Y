@@ -339,8 +339,8 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	report := string(content)
 	for _, want := range []string{
 		"**`V2FLY` · 处理详情（3 项）**",
-		"• 异常：CN 跳过 3 条无法安全转换的正则表达式规则",
-		"• 异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则",
+		"<li>异常：CN 跳过 3 条无法安全转换的正则表达式规则</li>",
+		"<li>异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则</li>",
 		"<summary>展开更多</summary>",
 		"<summary>展开 proxy 明细（10 项）</summary>",
 		"完全重复",
@@ -366,7 +366,7 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	if outerStart < 0 {
 		t.Fatal("proxy detail section not found")
 	}
-	outerEnd := strings.Index(report[outerStart:], "</details>")
+	outerEnd := strings.LastIndex(report[outerStart:], "</details>")
 	if outerEnd < 0 {
 		t.Fatal("proxy detail section is not closed")
 	}
@@ -387,7 +387,7 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(stepSummary), "<summary>• 展开更多</summary>") {
+	if !strings.Contains(string(stepSummary), "<summary>展开更多</summary>") {
 		t.Error("GitHub Actions summary does not contain a collapsible detail section")
 	}
 }
