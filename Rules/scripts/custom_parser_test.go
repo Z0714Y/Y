@@ -106,7 +106,7 @@ func TestParseCustomSource(t *testing.T) {
 
 
 func TestParseRuleListAutoCleansInvisibleDomainCharacters(t *testing.T) {
-  got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\\u200c")
+  got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\u200c")
   if err != nil {
     t.Fatalf("parseRuleListAuto() error = %v", err)
   }
