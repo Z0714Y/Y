@@ -754,25 +754,32 @@ func appendReportList(lines *[]string, items []string) {
   if len(items) == 0 {
     return
   }
-  clean := func(item string) string {
-    item = strings.TrimPrefix(item, "- ")
-    return strings.ReplaceAll(item, "`", "")
+  appendItems := func(items []string) {
+    *lines = append(*lines, "<ul>")
+    for _, item := range items {
+      item = strings.TrimPrefix(item, "- ")
+      item = strings.ReplaceAll(item, "`", "")
+      *lines = append(*lines, "<li>"+item+"</li>")
+    }
+    *lines = append(*lines, "</ul>")
+  }
+  if len(items) <= 2 {
+    appendItems(items)
+    return
   }
   *lines = append(*lines, "<ul>")
-  for index, item := range items {
-    if index == 2 {
-      break
-    }
-    *lines = append(*lines, "<li>"+clean(item)+"</li>")
+  for _, item := range items[:2] {
+    item = strings.TrimPrefix(item, "- ")
+    item = strings.ReplaceAll(item, "`", "")
+    *lines = append(*lines, "<li>"+item+"</li>")
   }
-  if len(items) > 2 {
-    *lines = append(*lines, "<li style=\"list-style:none\"><details>", "<summary>展开更多</summary>")
-    for _, item := range items[2:] {
-      *lines = append(*lines, "<div>• "+clean(item)+"</div>")
-    }
-    *lines = append(*lines, "</details></li>")
+  *lines = append(*lines, "<li style=\"list-style:none\"><details>", "<summary>展开更多</summary>")
+  for _, item := range items[2:] {
+    item = strings.TrimPrefix(item, "- ")
+    item = strings.ReplaceAll(item, "`", "")
+    *lines = append(*lines, "<div>"+item+"</div>")
   }
-  *lines = append(*lines, "</ul>")
+  *lines = append(*lines, "</details></li>", "</ul>")
 }
 
 
