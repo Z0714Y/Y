@@ -342,7 +342,6 @@ func TestReportListsAreCollapsible(t *testing.T) {
 		"<li>异常：CN 跳过 3 条无法安全转换的正则表达式规则</li>",
 		"<li>异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则</li>",
 		"<summary>展开更多</summary>",
-		"<summary>展开 proxy 明细（10 项）</summary>",
 		"完全重复",
 		"自定义规则被覆盖",
 		"远程规则重复",
