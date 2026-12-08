@@ -817,7 +817,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
 		"",
 		"## 数据源",
 		"",
-		"| <small>来源</small> | <small>类型</small> | <small>状态</small> | <small>保留规则</small> | <small>关注项</small> |",
+		"| <small>来源</small> | <small>类&#8288;型</small> | <small>状态</small> | <small>保留规则</small> | <small>关注项</small> |",
 		"|---|---|---|---:|---:|",
 	}
 	sourceCountWarning := func(previous string, current int) string {
@@ -861,7 +861,7 @@ func writeSourceReports(root string, ds []*dataSet) error {
 			count = strconv.Itoa(report.Count)
 		}
 		lines = append(lines, fmt.Sprintf("| <small>%s</small> | <small>%s</small> | <small>%s</small> | <small>%s</small> | <small>%d</small> |",
-			strings.ReplaceAll(strings.ToUpper(name), "_", "<br>"), kind, strings.Replace(report.Status, "部分成功", "部&#8288;分<br>成&#8288;功", 1), count, attention))
+			strings.ReplaceAll(strings.ToUpper(name), "_", "<br>"), strings.ReplaceAll(strings.ReplaceAll(kind, "本地", "本&#8288;地"), "远程", "远&#8288;程"), strings.Replace(report.Status, "部分成功", "部&#8288;分<br>成&#8288;功", 1), count, attention))
 
 		details := []string{}
 		if report.Summary != "" {
