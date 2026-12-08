@@ -74,7 +74,7 @@ func formatDNS(r dnsResult) string {
 func formatDNSMap(m map[string]dnsResult,ps []dnsProvider) string {
 	if len(m) == 0 { return "—" }
 	var a []string
-	for _, p := range dnsProviders() {
+	for _, p := range ps {
 		if r, ok := m[p.name]; ok { a = append(a, p.name+"="+formatDNS(r)) }
 	}
 	return strings.Join(a, "；")
