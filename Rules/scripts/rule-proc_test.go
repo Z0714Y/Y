@@ -366,8 +366,8 @@ func TestReportListsAreCollapsible(t *testing.T) {
 		strings.Contains(report, "<ul style=") {
 		t.Error("expand controls and expanded rules must share the same list indentation without nested lists")
 	}
-	if !strings.Contains(report, "<div>DOMAIN,a3.example.com</div>") ||
-		!strings.Contains(report, "<div>DOMAIN,f3.example.com</div>") {
+	if !strings.Contains(report, "<div>DOMAIN,a3.example.com →") ||
+		!strings.Contains(report, "<div>DOMAIN,f3.example.com →") {
 		t.Error("expanded rules must be rendered as sibling blocks without nested-list indentation")
 	}
 	conflictStart := strings.Index(report, "### proxy")
