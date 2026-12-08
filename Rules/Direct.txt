@@ -1,17 +1,19 @@
 # NAME: Direct.txt
-# UPDATED: 2026-12-07 22:51:32
+# UPDATED: 2026-12-08 08:05:27
 # REPO: https://github.com/Z0714Y/Y
-# DOMAIN: 22
-# DOMAIN-SUFFIX: 6500
-# DOMAIN-KEYWORD: 36
+# DOMAIN: 23
+# DOMAIN-SUFFIX: 6504
+# DOMAIN-KEYWORD: 37
 # IP-CIDR: 30
 # IP-CIDR6: 10
 # GEOIP: 1
-# TOTAL: 6599 (自定义:91条 + v2fly:6335条 + acl4ssr:172条)
+# ADDED: 6
+# TOTAL: 6605 (自定义:97条 + v2fly:6335条 + acl4ssr:172条)
 
 DOMAIN,api.alibabacloud.com
 DOMAIN,api.blipsandchitz.me
 DOMAIN,account-cn.alibabacloud.com
+DOMAIN,apple-relay.fastly-edge.com
 DOMAIN,cn.alibabacloud.com
 DOMAIN,cn.download.nvidia.com
 DOMAIN,ctdsb.clouddiffuse.xyz
@@ -103,6 +105,7 @@ DOMAIN-SUFFIX,21cn.com
 DOMAIN-SUFFIX,25pp.com
 DOMAIN-SUFFIX,33lc.com
 DOMAIN-SUFFIX,36kr.com
+DOMAIN-SUFFIX,51y5.net
 DOMAIN-SUFFIX,52pk.com
 DOMAIN-SUFFIX,53kf.com
 DOMAIN-SUFFIX,66wz.com
@@ -1522,6 +1525,7 @@ DOMAIN-SUFFIX,coffee-iot.com
 DOMAIN-SUFFIX,cozedeploy.com
 DOMAIN-SUFFIX,ctyuninner.com
 DOMAIN-SUFFIX,cn.pool.ntp.org
+DOMAIN-SUFFIX,cloud.microsoft
 DOMAIN-SUFFIX,chinaplay.store
 DOMAIN-SUFFIX,cainiao-inc.com
 DOMAIN-SUFFIX,calorietech.com
@@ -1911,6 +1915,7 @@ DOMAIN-SUFFIX,dewumall.com
 DOMAIN-SUFFIX,diandian.com
 DOMAIN-SUFFIX,dianping.com
 DOMAIN-SUFFIX,dianwoda.com
+DOMAIN-SUFFIX,digicert.com
 DOMAIN-SUFFIX,dingding.xin
 DOMAIN-SUFFIX,dingtalk.com
 DOMAIN-SUFFIX,dingtalk.net
@@ -1927,6 +1932,7 @@ DOMAIN-SUFFIX,dutenews.com
 DOMAIN-SUFFIX,dwstatic.com
 DOMAIN-SUFFIX,dxpmedia.com
 DOMAIN-SUFFIX,doctoryou.ai
+DOMAIN-SUFFIX,docs.live.net
 DOMAIN-SUFFIX,dilidili.wang
 DOMAIN-SUFFIX,dadajiasu.com
 DOMAIN-SUFFIX,dadighost.com
@@ -6560,6 +6566,7 @@ DOMAIN-KEYWORD,maimn
 DOMAIN-KEYWORD,maccms
 DOMAIN-KEYWORD,picsew
 DOMAIN-KEYWORD,qhimg
+DOMAIN-KEYWORD,stun
 DOMAIN-KEYWORD,stgowan
 DOMAIN-KEYWORD,vpimg
 DOMAIN-KEYWORD,wasu
