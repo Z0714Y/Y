@@ -25,8 +25,6 @@ const (
 	thirdWait = 5*time.Second
 )
 
-var activeProviders []dnsProvider
-
 type domainResult struct {
 	Rules []string
 	Domain string
@@ -77,133 +75,74 @@ func loadRules(path string) ([]domainResult, error) {
 }
 
 func main() {
-	start := time.Now()
-	proxyRules, err := loadRules(proxyInputPath)
-	if err != nil { fatal(err) }
-	directRules, err := loadRules(directInputPath)
-	if err != nil { fatal(err) }
-	if len(proxyRules)+len(directRules) == 0 { fatal(fmt.Errorf("no DOMAIN or DOMAIN-SUFFIX rules found")) }
-
-	rules := mergeRules(proxyRules, directRules)
-	fmt.Printf("Proxy.txt：%d 个域名；Direct.txt：%d 个域名；合并去重：%d 个域名。\n", len(proxyRules), len(directRules), len(rules))
-
-	ctx, cancel := context.WithTimeout(context.Background(), runBudget)
-	defer cancel()
-	client := newDNSClient()
-	defer client.CloseIdleConnections()
-
-	if err := preflight(ctx, client); err != nil { fatal(err) }
-	fmt.Println("DNS 预检通过，开始第一轮全量检测。")
-	indices := make([]int, len(rules))
-	for i := range indices { indices[i] = i }
-	runRound(ctx, client, rules, indices, 1)
-
-	candidates := nxCandidates(rules, 1)
-	fmt.Printf("第一轮完成：%d 个域名，%d 个进入复查。\n", len(rules), len(candidates))
-	if len(candidates) > 0 {
-		if !wait(ctx, secondWait) { markPending(rules, candidates, "检测时间预算不足，未完成第二轮") }
-		if ctx.Err() == nil {
-			runRound(ctx, client, rules, candidates, 2)
-			if ctx.Err() != nil {
-				for _, i := range candidates {
-					if rules[i].R2A == nil { rules[i].Category = "检测时间预算不足，第二轮未完成" }
-				}
-			}
-			candidates = nxCandidates(rules, 2)
-			fmt.Printf("第二轮完成：%d 个域名仍需第三轮复查。\n", len(candidates))
-		} else { candidates = nil }
+	proxy,err:=loadRules(proxyInputPath); if err!=nil { fatal(err) }
+	direct,err:=loadRules(directInputPath); if err!=nil { fatal(err) }
+	if len(proxy)+len(direct)==0 { fatal(fmt.Errorf("no DOMAIN or DOMAIN-SUFFIX rules found")) }
+	fmt.Printf("Proxy.txt：%d 个域名；Direct.txt：%d 个域名。独立并行检测。\n",len(proxy),len(direct))
+	var wg sync.WaitGroup
+	errs:=make(chan error,2); wg.Add(2)
+	go func(){ defer wg.Done(); errs<-runCheck("Proxy.txt",proxy,proxyOutputPath,proxyProviders,40) }()
+	go func(){ defer wg.Done(); errs<-runCheck("Direct.txt",direct,directOutputPath,directProviders,12) }()
+	wg.Wait(); close(errs); failed:=false
+	for e:=range errs { if e!=nil { fmt.Fprintln(os.Stderr,e); failed=true } }
+	if failed { os.Exit(1) }
+}
+func runCheck(source string,rules []domainResult,output string,ps []dnsProvider,limit int) error {
+	start:=time.Now(); ctx,cancel:=context.WithTimeout(context.Background(),runBudget); defer cancel()
+	client:=newDNSClient(ps,limit); defer client.CloseIdleConnections()
+	active,err:=preflight(ctx,client,ps); if err!=nil { return fmt.Errorf("%s：%w",source,err) }
+	indices:=make([]int,len(rules)); for i:=range indices { indices[i]=i }
+	runRound(ctx,client,rules,indices,1,active)
+	candidates:=nxCandidates(rules,1,active)
+	fmt.Printf("%s 第一轮：%d 个域名，%d 个进入复查。\n",source,len(rules),len(candidates))
+	if len(candidates)>0 {
+		if !wait(ctx,secondWait) { markPending(rules,candidates,"检测时间预算不足，未完成第二轮") }
+		if ctx.Err()==nil {
+			runRound(ctx,client,rules,candidates,2,active)
+			if ctx.Err()!=nil { for _,i:=range candidates { if rules[i].R2A==nil { rules[i].Category="检测时间预算不足，第二轮未完成" } } }
+			candidates=nxCandidates(rules,2,active)
+		} else { candidates=nil }
 	}
-	if len(candidates) > 0 {
-		if !wait(ctx, thirdWait) { markPending(rules, candidates, "检测时间预算不足，未完成第三轮") }
-		if ctx.Err() == nil {
-			runRound(ctx, client, rules, candidates, 3)
-			if ctx.Err() != nil {
-				for _, i := range candidates {
-					if rules[i].R3A == nil { rules[i].Category = "检测时间预算不足，第三轮未完成" }
-				}
-			}
+	if len(candidates)>0 {
+		if !wait(ctx,thirdWait) { markPending(rules,candidates,"检测时间预算不足，未完成第三轮") }
+		if ctx.Err()==nil {
+			runRound(ctx,client,rules,candidates,3,active)
+			if ctx.Err()!=nil { for _,i:=range candidates { if rules[i].R3A==nil { rules[i].Category="检测时间预算不足，第三轮未完成" } } }
 		}
 	}
-
-	for i := range rules {
-		r := &rules[i]
+	for i:=range rules {
+		x:=&rules[i]
 		switch {
-		case strings.HasPrefix(r.Category, "检测时间预算不足"):
-		case r.R3A != nil && allNX(r.R3A, r.R3AAAA):
-			r.Category = "三轮均返回 NXDOMAIN"
-		case r.R3A != nil:
-			r.Category = "第三轮复查结果：" + classify(summarize(r.R3A), summarize(r.R3AAAA))
-		case r.R2A != nil:
-			r.Category = "第二轮复查结果：" + classify(summarize(r.R2A), summarize(r.R2AAAA))
+		case strings.HasPrefix(x.Category,"检测时间预算不足"):
+		case x.R3A!=nil && allNX(x.R3A,x.R3AAAA,active): x.Category="三轮均返回 NXDOMAIN"
+		case x.R3A!=nil: x.Category="第三轮复查结果："+classify(summarize(x.R3A),summarize(x.R3AAAA),len(active))
+		case x.R2A!=nil: x.Category="第二轮复查结果："+classify(summarize(x.R2A),summarize(x.R2AAAA),len(active))
 		}
+		if x.Category=="" { x.Category="查询不完整/时间预算耗尽" }
 	}
-	for i := range rules {
-		if rules[i].Category == "" { rules[i].Category = "查询不完整/时间预算耗尽" }
-	}
-
-	end := time.Now()
-	if err := writeReport(proxyOutputPath, "Proxy.txt", selectResults(proxyRules, rules), start, end); err != nil { fatal(err) }
-	if err := writeReport(directOutputPath, "Direct.txt", selectResults(directRules, rules), start, end); err != nil { fatal(err) }
-	fmt.Printf("检测完成：%d 个合并域名，耗时 %s。报告：%s、%s\n", len(rules), end.Sub(start).Round(time.Second), proxyOutputPath, directOutputPath)
-	if ctx.Err() != nil { fmt.Fprintln(os.Stderr, "警告：达到检测时间预算，部分复查未完成。") }
-}
-
-func mergeRules(groups ...[]domainResult) []domainResult {
-	index := make(map[string]int)
-	var out []domainResult
-	for _, group := range groups {
-		for _, r := range group {
-			if i, ok := index[r.Domain]; ok {
-				for _, rule := range r.Rules {
-					if !contains(out[i].Rules, rule) { out[i].Rules = append(out[i].Rules, rule) }
-				}
-				continue
-			}
-			index[r.Domain] = len(out)
-			out = append(out, domainResult{Rules: append([]string(nil), r.Rules...), Domain: r.Domain})
-		}
-	}
-	return out
-}
-
-func selectResults(source, all []domainResult) []domainResult {
-	index := make(map[string]int, len(all))
-	for i := range all { index[all[i].Domain] = i }
-	out := make([]domainResult, 0, len(source))
-	for _, r := range source {
-		if i, ok := index[r.Domain]; ok {
-			result := all[i]
-			result.Rules = append([]string(nil), r.Rules...)
-			out = append(out, result)
-		}
-	}
-	return out
-}
-
-func preflight(ctx context.Context, c *dnsClient) error {
-	var b [6]byte
-	if _, err := rand.Read(b[:]); err != nil { return err }
-	random := "nx-" + hex.EncodeToString(b[:]) + ".invalid"
-	for _, p := range providers {
-		a := c.query(ctx, p, "example.com", 1)
-		nx := c.query(ctx, p, random, 1)
-		if a.Status == "NOERROR" && len(a.IPs) > 0 && nx.Status == "NXDOMAIN" {
-			activeProviders = append(activeProviders, p)
-		} else {
-			fmt.Printf("DNS 预检未通过，暂不使用 %s：example.com=%s，随机域名=%s\n", p.name, a.Status, nx.Status)
-		}
-	}
-	if len(activeProviders) < 2 { return fmt.Errorf("可用 DNS 服务不足两家，终止检测") }
-	fmt.Printf("DNS 预检通过：%d/%d 家服务可用。\n", len(activeProviders), len(providers))
+	end:=time.Now()
+	if err:=writeReport(output,source,rules,active,start,end); err!=nil { return err }
+	fmt.Printf("%s 检测结束：%d 个域名，耗时 %s。报告：%s\n",source,len(rules),end.Sub(start).Round(time.Second),output)
+	if ctx.Err()!=nil { return fmt.Errorf("%s 时间预算耗尽，部分复查未完成",source) }
 	return nil
 }
-
-func dnsProviders() []dnsProvider {
-	if len(activeProviders) == 0 { return providers }
-	return activeProviders
+func contains(values []string,value string) bool {
+	for _,v:=range values { if v==value { return true } }
+	return false
 }
-
-func runRound(ctx context.Context, c *dnsClient, rules []domainResult, indices []int, round int) {
+func preflight(ctx context.Context,c *dnsClient,ps []dnsProvider)([]dnsProvider,error) {
+	var b [6]byte
+	if _,err:=rand.Read(b[:]); err!=nil { return nil,err }
+	random:="nx-"+hex.EncodeToString(b[:])+".invalid"
+	active:=make([]dnsProvider,0,len(ps))
+	for _,p:=range ps {
+		a:=c.query(ctx,p,"example.com",1); nx:=c.query(ctx,p,random,1)
+		if a.Status=="NOERROR" && len(a.IPs)>0 && nx.Status=="NXDOMAIN" { active=append(active,p) } else { fmt.Printf("DNS 预检未通过：%s，A=%s，随机域名=%s\n",p.name,a.Status,nx.Status) }
+	}
+	if len(active)!=len(ps) { return nil,fmt.Errorf("DNS 预检仅 %d/%d 家通过，终止该任务",len(active),len(ps)) }
+	return active,nil
+}
+func runRound(ctx context.Context,c *dnsClient,rules []domainResult,indices []int,round int,ps []dnsProvider) {
 	jobs := make(chan int)
 	var wg sync.WaitGroup
 	var done atomic.Int64
@@ -220,13 +159,13 @@ func runRound(ctx context.Context, c *dnsClient, rules []domainResult, indices [
 				if !validDomain(r.Domain) {
 					r.Category = "域名格式无效或暂不支持"
 				} else {
-					a, v6 := queryDomain(ctx, c, r.Domain)
+					a, v6 := queryDomain(ctx,c,r.Domain,ps)
 					switch round {
 					case 1: r.A, r.AAAA = a, v6
 					case 2: r.R2A, r.R2AAAA = a, v6
 					case 3: r.R3A, r.R3AAAA = a, v6
 					}
-					if round == 1 { r.Category = classify(summarize(a), summarize(v6)) }
+					if round == 1 { r.Category = classify(summarize(a),summarize(v6),len(ps)) }
 				}
 				n := done.Add(1)
 				if round == 1 && (n%progressStep == 0 || n == int64(len(indices))) {
@@ -243,25 +182,25 @@ func runRound(ctx context.Context, c *dnsClient, rules []domainResult, indices [
 	wg.Wait()
 }
 
-func queryDomain(ctx context.Context, c *dnsClient, domain string) (map[string]dnsResult, map[string]dnsResult) {
-	a := queryAll(ctx, c, domain, 1)
+func queryDomain(ctx context.Context,c *dnsClient,domain string,ps []dnsProvider) (map[string]dnsResult, map[string]dnsResult) {
+	a := queryAll(ctx,c,domain,1,ps)
 	if summarize(a).hasIP { return a, nil }
-	return a, queryAll(ctx, c, domain, 28)
+	return a, queryAll(ctx,c,domain,28,ps)
 }
 
-func nxCandidates(rules []domainResult, round int) []int {
+func nxCandidates(rules []domainResult,round int,ps []dnsProvider) []int {
 	var out []int
 	for i := range rules {
 		r := &rules[i]
 		var a, v6 map[string]dnsResult
 		if round == 1 { a, v6 = r.A, r.AAAA } else { a, v6 = r.R2A, r.R2AAAA }
-		if allNX(a, v6) { out = append(out, i) }
+		if allNX(a,v6,ps) { out = append(out, i) }
 	}
 	return out
 }
 
-func allNX(a, v6 map[string]dnsResult) bool {
-	if len(a) != len(dnsProviders()) || len(v6) != len(dnsProviders()) { return false }
+func allNX(a,v6 map[string]dnsResult,ps []dnsProvider) bool {
+	if len(a) != len(ps) || len(v6) != len(dnsProviders()) { return false }
 	for _, p := range dnsProviders() {
 		if a[p.name].Status != "NXDOMAIN" || v6[p.name].Status != "NXDOMAIN" { return false }
 	}
@@ -281,7 +220,7 @@ func wait(ctx context.Context, d time.Duration) bool {
 	}
 }
 
-func queryAll(ctx context.Context, c *dnsClient, domain string, qtype uint16) map[string]dnsResult {
+func queryAll(ctx context.Context,c *dnsClient,domain string,qtype uint16,ps []dnsProvider) map[string]dnsResult {
 	out := make(map[string]dnsResult, len(dnsProviders()))
 	var mu sync.Mutex
 	var wg sync.WaitGroup
@@ -344,7 +283,8 @@ func fatal(err error) {
 	os.Exit(1)
 }
 
-func classify(a, v6 dnsSummary) string {
+func classify(a,v6 dnsSummary,providerCount ...int) string {
+	count:=3; if len(providerCount)>0 { count=providerCount[0] }
 	if a.hasIP {
 		if a.failed > 0 || a.nx+a.nodata > 0 { return "DNS 有地址（服务结果不一致）" }
 		return "DNS 有地址"
