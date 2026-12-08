@@ -2,6 +2,8 @@ package main
 
 import (
 	"reflect"
+	"strconv"
+	"strings"
 	"testing"
 )
 
@@ -101,4 +103,27 @@ func TestParseCustomSource(t *testing.T) {
 	if len(got.Warnings) != 1 {
 		t.Fatalf("warnings = %#v, want one invalid-line warning", got.Warnings)
 	}
+}
+
+
+func TestParseRuleListAutoCleansInvisibleDomainCharacters(t *testing.T) {
+  var cleanup string
+  got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\u200c", func(original, domain string, chars []string, line int) {
+    cleanup = original + "|" + domain + "|" + strings.Join(chars, ",") + "|" + strconv.Itoa(line)
+  })
+  if err != nil {
+    t.Fatalf("parseRuleListAuto() error = %v", err)
+  }
+  if !reflect.DeepEqual(got, []string{"DOMAIN-SUFFIX,azure-apihub.net"}) {
+    t.Fatalf("rules = %#v", got)
+  }
+  if !strings.Contains(cleanup, "U+200C ZERO WIDTH NON-JOINER") || !strings.Contains(cleanup, "azure-apihub.net") {
+    t.Fatalf("cleanup record = %q", cleanup)
+  }
+}
+
+func TestCleanCustomDomainInvisibleDoesNotRewriteUnicodeDomain(t *testing.T) {
+  if cleaned, chars := cleanCustomDomainInvisible("例子\u200c.example"); cleaned != "" || chars != nil {
+    t.Fatalf("unexpected cleanup: %q, %#v", cleaned, chars)
+  }
 }
