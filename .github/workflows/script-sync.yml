@@ -11,7 +11,7 @@
 #  资源及总报告保存到 Y/Scripts/sources/，报告文件为 report.md；资源变更按来源分组提交到 Y/main。
 #  仅 KOP-XIAO、zmqcherish、RuCu6、kelee、ddgksf2013 和 test 的记录发布到 R/Logs 分支，分别写入 ko.md、zm.md、ru.md、ke.md、dd.md、te.md；公开发布失败会记录到主仓库报告。
 # 5. 触发方式
-#  每天北京时间 05:00 定时运行，也支持 GitHub Actions 手动运行。
+#  每天北京时间 05:00 定时运行；工作流或来源登记文件变化时自动触发。
 #  定时运行仅在文件内容变化时提交；手动运行即使内容无变化也强制提交到 Y/main。
 
 name: script-sync.yml
@@ -19,6 +19,12 @@ name: script-sync.yml
 on:
   schedule:
     - cron: "0 21 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/script-sync.yml"
+      - ".github/scripts/script-sources.sh"
   workflow_dispatch:
 
 permissions:
