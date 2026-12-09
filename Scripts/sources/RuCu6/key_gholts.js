@@ -8,9 +8,7 @@
     if (typeof stored === "string" && stored.length > limit) return {};
     try {
       const value = JSON.parse(stored || "{}");
-      return value && typeof value === "object" && !Array.isArray(value)
-        ? value
-        : {};
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
     } catch {
       return {};
     }
@@ -21,10 +19,7 @@
 
   function keyCandidates(stored) {
     if (!stored) return [];
-    return [
-      stored,
-      ...(Array.isArray(stored.previous) ? stored.previous.slice(0, 3) : []),
-    ].filter(
+    return [stored, ...(Array.isArray(stored.previous) ? stored.previous.slice(0, 3) : [])].filter(
       (pair) =>
         pair &&
         typeof pair.clientKey === "string" &&
@@ -50,8 +45,7 @@
               encryptKey,
             }));
       if (previous.length) {
-        if (current.clientKey === undefined && current.encryptKey === undefined)
-          return;
+        if (current.clientKey === undefined && current.encryptKey === undefined) return;
         config[platform] = { previous };
       } else delete config[platform];
       return writeConfig(config);
@@ -65,13 +59,11 @@
       let value = 0,
         scale = 1;
       for (let i = 0; i < 5; i++) {
-        if (offset >= bytes.length)
-          throw new Error("Truncated protobuf varint");
+        if (offset >= bytes.length) throw new Error("Truncated protobuf varint");
         const byte = bytes[offset++];
         value += (byte & 127) * scale;
         if (!(byte & 128)) {
-          if (value > 0xffffffff)
-            throw new Error("Protobuf length/tag overflow");
+          if (value > 0xffffffff) throw new Error("Protobuf length/tag overflow");
           return value;
         }
         scale *= 128;
@@ -95,11 +87,9 @@
         let count = 0,
           byte;
         do {
-          if (offset >= bytes.length || count++ === 10)
-            throw new Error("Invalid protobuf integer");
+          if (offset >= bytes.length || count++ === 10) throw new Error("Invalid protobuf integer");
           byte = bytes[offset++];
-          if (count === 10 && byte > 1)
-            throw new Error("Protobuf integer overflow");
+          if (count === 10 && byte > 1) throw new Error("Protobuf integer overflow");
         } while (byte & 128);
       } else throw new Error("Unsupported protobuf wire type " + wire);
       if (offset > bytes.length) throw new Error("Truncated protobuf field");
@@ -136,8 +126,7 @@
 
   function platformKey(request) {
     return Object.entries(request.headers ?? {}).some(
-      ([name, value]) =>
-        name.toLowerCase() === "user-agent" && /music/i.test(value),
+      ([name, value]) => name.toLowerCase() === "user-agent" && /music/i.test(value),
     )
       ? "youtubeMusic"
       : "youtube";
@@ -146,21 +135,12 @@
   function keyMain() {
     try {
       const endpoint = $request.url.split("?")[0].split("/youtubei/v1/")[1];
-      if (
-        (endpoint !== "config" && endpoint !== "log_event") ||
-        !$response.body?.length
-      )
-        return $done();
+      if ((endpoint !== "config" && endpoint !== "log_event") || !$response.body?.length) return $done();
       const group = binaryAt($response.body, [1, 16, 7, 138536474, 146311580]);
       if (!group) return $done();
       const clientKey = bytesField(group, 1, true),
         encryptKey = bytesField(group, 2, true);
-      if (
-        clientKey?.length &&
-        encryptKey?.length &&
-        clientKey.length <= 4096 &&
-        encryptKey.length <= 4096
-      ) {
+      if (clientKey?.length && encryptKey?.length && clientKey.length <= 4096 && encryptKey.length <= 4096) {
         const platform = platformKey($request),
           config = readConfig();
         const current = config[platform];
@@ -168,16 +148,9 @@
           clientKey: clientKey.toBase64(),
           encryptKey: encryptKey.toBase64(),
         };
-        if (
-          current?.clientKey !== value.clientKey ||
-          current?.encryptKey !== value.encryptKey
-        ) {
+        if (current?.clientKey !== value.clientKey || current?.encryptKey !== value.encryptKey) {
           const previous = keyCandidates(current)
-            .filter(
-              (pair) =>
-                pair.clientKey !== value.clientKey ||
-                pair.encryptKey !== value.encryptKey,
-            )
+            .filter((pair) => pair.clientKey !== value.clientKey || pair.encryptKey !== value.encryptKey)
             .slice(0, 3)
             .map(({ clientKey, encryptKey }) => ({
               clientKey,
