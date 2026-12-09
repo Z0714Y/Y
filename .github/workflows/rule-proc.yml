@@ -267,7 +267,7 @@ jobs:
 
       - name: Create R Release
         id: release_r
-        if: steps.commit_rules.outputs.rules_changed == 'true'
+        if: steps.commit_rules.outputs.rules_changed == 'true' && steps.sync_rules.outcome == 'success'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
