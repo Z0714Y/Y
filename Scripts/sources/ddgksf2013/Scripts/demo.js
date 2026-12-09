@@ -5,7 +5,7 @@ var now = new Date();
 var year = now.getFullYear();
 
 // 获取月份（0 到 11，0 表示一月）
-var month = now.getMonth() + 1;  // 需要加 1，因为月份从 0 开始
+var month = now.getMonth() + 1; // 需要加 1，因为月份从 0 开始
 
 // 获取日期（1 到 31）
 var day = now.getDate();
@@ -20,7 +20,18 @@ var minutes = now.getMinutes();
 var seconds = now.getSeconds();
 
 // 格式化年、月、日、小时、分钟和秒数
-var formattedDateTime = year + "-" + padNumber(month) + "-" + padNumber(day) + " " + padNumber(hours) + ":" + padNumber(minutes) + ":" + padNumber(seconds);
+var formattedDateTime =
+  year +
+  "-" +
+  padNumber(month) +
+  "-" +
+  padNumber(day) +
+  " " +
+  padNumber(hours) +
+  ":" +
+  padNumber(minutes) +
+  ":" +
+  padNumber(seconds);
 
 // 打印结果
 console.log("当前时间：" + formattedDateTime);
