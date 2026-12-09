@@ -123,14 +123,14 @@ jobs:
             git commit -m "update rules and reports"
           fi
 
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           for attempt in 1 2 3 4 5; do
-            git fetch origin main
+            git -c http.extraheader="$AUTH_HEADER" fetch origin main
             if ! git rebase origin/main; then
               git rebase --abort || true
               echo "::error::无法将规则更新提交变基到最新 main。"
               exit 1
             fi
-            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
             if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
               exit 0
             fi
