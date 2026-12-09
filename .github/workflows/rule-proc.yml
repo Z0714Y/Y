@@ -124,14 +124,20 @@ jobs:
           fi
 
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git_auth() {
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.extraheader \
+            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+            git "$@"
+          }
           for attempt in 1 2 3 4 5; do
-            git -c http.extraheader="$AUTH_HEADER" fetch origin main
+            git_auth fetch origin main
             if ! git rebase origin/main; then
               git rebase --abort || true
               echo "::error::无法将规则更新提交变基到最新 main。"
               exit 1
             fi
-            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
+            if git_auth push origin HEAD:main; then
               exit 0
             fi
             echo "推送 main 失败，第 $attempt 次尝试。"
@@ -186,9 +192,15 @@ jobs:
           fi
 
           # 普通推送失败时先获取远端提交并变基，避免覆盖目标分支历史。
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git_auth() {
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.extraheader \
+            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+            git "$@"
+          }
           for attempt in 1 2 3 4 5; do
-            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-            if git -C r-repo -c http.extraheader="$AUTH_HEADER" push origin HEAD:Rules; then
+            if git_auth -C r-repo push origin HEAD:Rules; then
               exit 0
             fi
             echo "推送 R/Rules 失败，第 $attempt 次尝试。"
