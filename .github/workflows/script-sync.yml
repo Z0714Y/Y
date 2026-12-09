@@ -55,7 +55,7 @@ jobs:
           PRETTIER_BIN="$(command -v prettier)"
           TEST_FILE="$(mktemp /tmp/prettier-isolation.XXXXXX)"
           trap 'rm -f "$TEST_FILE"' EXIT
-          printf 'const value = 1;\\n' > "$TEST_FILE"
+          printf 'const value = 1;\n' > "$TEST_FILE"
           chmod 644 "$TEST_FILE"
           sudo -u nobody -- bash -c 'cd /tmp && env -i PATH="$1" HOME=/tmp "$2" --parser babel "$3" > /dev/null' _ "$PATH" "$PRETTIER_BIN" "$TEST_FILE"
 
