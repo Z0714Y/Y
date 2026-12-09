@@ -19,12 +19,6 @@ name: script-sync.yml
 on:
   schedule:
     - cron: "0 21 * * *"
-  push:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/script-sync.yml"
-      - ".github/scripts/script-sources.sh"
   workflow_dispatch:
 
 permissions:
