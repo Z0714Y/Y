@@ -206,15 +206,18 @@ jobs:
         id: release_version
         if: steps.commit_rules.outputs.rules_changed == 'true'
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R_TOKEN: ${{ secrets.TOKEN }}
         run: |
-          VERSION="$(TZ=Asia/Shanghai date +%Y.%m.%d)"
-          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
-          TAG="${VERSION}-${SHORT_SHA}"
-          TITLE="Rules ${VERSION} (${SHORT_SHA})"
+          Y_COUNT="$(gh api --paginate repos/Z0714Y/Y/releases --jq '.[].tag_name' | wc -l)"
+          R_COUNT="$(GH_TOKEN="$R_TOKEN" gh api --paginate repos/Z0714Y/R/releases --jq '.[].tag_name' | wc -l)"
+          COUNT=$(( (Y_COUNT > R_COUNT ? Y_COUNT : R_COUNT) + 1 ))
+          VERSION="$(TZ=Asia/Shanghai date +%Y.%m.%d-%H.%M.%S)"
+          TAG="${VERSION}-${COUNT}"
 
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
+          echo "title=${TAG}" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Create Y Release
