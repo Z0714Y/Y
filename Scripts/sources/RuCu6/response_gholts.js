@@ -298,7 +298,7 @@
   function varint(value) {
     const bytes = [];
     do {
-      bytes.push((value % 128) | (value > 127 ? 128 : 0));
+      bytes.push(value % 128 | (value > 127 ? 128 : 0));
       value = Math.floor(value / 128);
     } while (value);
     return new Uint8Array(bytes);
