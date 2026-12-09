@@ -296,6 +296,25 @@ jobs:
             echo "$RESULT_STATUS $LOCAL_NAME"
           }
 
+          # 按上游目录中的版本号选择最新脚本，写入本地固定文件名
+          sync_latest() {
+            local REMOTE_DIR="$1"
+            local PREFIX="$2"
+            local LOCAL_NAME="$3"
+            local REMOTE_PATH
+            REMOTE_PATH=$(jq -r --arg dir "$REMOTE_DIR" --arg prefix "$PREFIX" '
+              .tree[] | select(.type == "blob") | .path
+              | select(startswith($dir + "/" + $prefix))
+              | select(test("\\.v[0-9]+(\\.[0-9]+)*\\.js$"))
+            ' "$TREE_FILE" | sort -V | tail -n 1)
+            if [[ -z "$REMOTE_PATH" ]]; then
+              echo "::warning title=未找到上游版本::$PREFIX | $REMOTE_DIR"
+              record_result "$TARGET_DIR" "$LOCAL_NAME" "脚本" "下载失败" "未找到" "0" "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/$REMOTE_DIR" "未找到匹配的版本文件" "不适用" "-"
+              return 0
+            fi
+            sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/$REMOTE_PATH" "$LOCAL_NAME"
+          }
+
           # 5. 按来源分组提交；仅提交实际发生变化的文件
           commit_group() {
             local NAME="$1"
@@ -705,33 +724,30 @@ jobs:
           # Hey-sayiwanna
           set_source "Hey-sayiwanna" "Scripts/sources/Hey-sayiwanna"
           set_ua_none
+          TREE_FILE="$(mktemp "${RUNNER_TEMP:-/tmp}/hey-sayiwanna-tree.XXXXXX")"
+          curl --fail --location --silent --show-error --proto '=https' --connect-timeout 10 --max-time 30 --retry 2 --retry-delay 2 \
+            "https://api.github.com/repos/Hey-sayiwanna/Surge-Modules/git/trees/main?recursive=1" -o "$TREE_FILE"
+          jq -e '.truncated == false and (.tree | type == "array")' "$TREE_FILE" > /dev/null
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleDirect.sgmodule" AppleDirect.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf" JDPure.qx.conf
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.list" JDPure.qx.list
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule" JDPure.sgmodule
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v17.js" JDPure.v17.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v18.js" JDPure.v18.js
+          sync_latest "JD" "JDPure" JDPure.v18.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule" PDDPure.sgmodule
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v7.js" PDDPure.v7.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v8.js" PDDPure.v8.js
+          sync_latest "PDD" "PDDPure" PDDPure.v8.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.v3.js" PDDPure.v3.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.sgmodule" TaobaoFlashPure.sgmodule
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v15.js" TaobaoFlashPure.v15.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v16.js" TaobaoFlashPure.v16.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v17.js" TaobaoFlashPure.v17.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v18.js" TaobaoFlashPure.v18.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js" TaobaoFlashPure.v19.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js" TaobaoFlashPure.v20.js
+          sync_latest "TaobaoFlash" "TaobaoFlashPure" TaobaoFlashPure.v20.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.sgmodule" TencentVideoAdBlock.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule" TencentVideoHD-iPad.sgmodule
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.ipad.v1.21.js" Txvideoad.ipad.v1.21.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.21.js" Txvideoad.surge.v1.21.js
+          sync_latest "TencentVideo" "Txvideoad.ipad" Txvideoad.ipad.v1.21.js
+          sync_latest "TencentVideo" "Txvideoad.surge" Txvideoad.surge.v1.21.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf" WeiboPure.qx.conf
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.sgmodule" WeiboPure.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.v19.js" WeiboPure.v19.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.v20.js" WeiboPure.v20.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v22.js" WeiboPure.v22.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v23.js" WeiboPure.v23.js
+          sync_latest "Weibo" "WeiboPure" WeiboPure.v23.js
+          rm -f "$TREE_FILE"
           commit_group "Hey-sayiwanna"
           # 10. 同步收尾：生成总报告、输出运行统计，并根据待发布记录设置公开发布标记
           generate_reports
