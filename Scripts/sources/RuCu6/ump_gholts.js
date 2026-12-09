@@ -220,7 +220,7 @@
   function varint(value) {
     const bytes = [];
     do {
-      bytes.push((value % 128) | (value > 127 ? 128 : 0));
+      bytes.push(value % 128 | (value > 127 ? 128 : 0));
       value = Math.floor(value / 128);
     } while (value);
     return new Uint8Array(bytes);
@@ -2377,10 +2377,12 @@
     */
   function createUmpPrimitives() {
     function abytes(value, ...lengths) {
-      if (!(
-        value instanceof Uint8Array ||
-        (ArrayBuffer.isView(value) && value.constructor.name === "Uint8Array")
-      ))
+      if (
+        !(
+          value instanceof Uint8Array ||
+          (ArrayBuffer.isView(value) && value.constructor.name === "Uint8Array")
+        )
+      )
         throw new Error("Uint8Array expected");
       if (lengths.length && !lengths.includes(value.length))
         throw new Error("Invalid byte length: " + value.length);
@@ -2601,7 +2603,7 @@
         update(data) {
           const { view, buffer } = this;
           const len = data.length;
-          for (let pos = 0; pos < len;) {
+          for (let pos = 0; pos < len; ) {
             const take = Math.min(64 - this.pos, len - pos);
             if (take === 64) {
               const dataView = createView2(data);
