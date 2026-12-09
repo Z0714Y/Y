@@ -10,7 +10,8 @@
 #  生成 Rules/Proxy.txt、Rules/Direct.txt、V2Fly 全量分类数据及 Rules/reports/ 下的处理报告；内容变化时提交并推送到 Y/main，随后同步两个规则文件到 R/Rules。
 # 5. 触发方式
 #  每天北京时间 05:00 自动运行。
-#  仅在生成文件内容变化时提交；解析失败的输入或分类保留原有文件。
+#  手动运行无条件提交（允许空提交）；定时和监控运行仅在生成内容变化时提交。
+#  解析失败的输入或分类保留原有文件。
 
 name: rule-proc.yml
 
@@ -93,8 +94,6 @@ jobs:
         run: go build -o /tmp/rule-generator .
 
       - name: Generate rules
-        env:
-          RULE_FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
         run: /tmp/rule-generator
 
       - name: Commit if changed
