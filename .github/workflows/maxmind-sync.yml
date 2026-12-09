@@ -40,7 +40,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
-          token: ${{ secrets.TOKEN }}
+          token: ${{ github.token }}
+          persist-credentials: false
           fetch-depth: 1
 
       - name: Download and validate MaxMind archives
@@ -159,7 +160,7 @@ jobs:
 
       - name: Install MMDB verifier
         if: steps.download.outputs.skipped != 'true'
-        run: go install github.com/maxmind/mmdbverify@latest
+        run: go install github.com/maxmind/mmdbverify@v1.2.0
 
       - name: Extract, verify and stage MaxMind files
         if: steps.download.outputs.skipped != 'true'
@@ -230,6 +231,7 @@ jobs:
       - name: Commit and push
         if: steps.download.outputs.skipped != 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           set -euo pipefail
@@ -246,4 +248,5 @@ jobs:
             git commit -m "chore: update MaxMind databases"
           fi
           git pull --rebase origin main
-          git push origin main
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraheader="$AUTH_HEADER" push origin main
