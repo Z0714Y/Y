@@ -42,15 +42,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install Prettier
-        run: npm install -g prettier@latest --silent
+        run: npm install -g prettier@3.6.2 --silent
 
       - name: Sync files
         id: sync
         shell: bash
         env:
           TOKEN: ${{ secrets.TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
@@ -726,7 +729,8 @@ jobs:
           PUSH_START="${EPOCHREALTIME/./}"
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
-            if git push origin HEAD:main; then
+            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
               PUSHED=true
               break
             fi
@@ -758,6 +762,7 @@ jobs:
           repository: Z0714Y/R
           ref: Logs
           token: ${{ secrets.TOKEN }}
+          persist-credentials: false
           path: R-public
 
       - name: Publish anonymous logs
@@ -766,6 +771,7 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
+          TOKEN: ${{ secrets.TOKEN }}
           CHANGELOG_FILE: ${{ runner.temp }}/source-changelog.tsv
         run: |
           set -euo pipefail
@@ -888,7 +894,8 @@ jobs:
           # 推送失败时先同步远程 Logs，再重放本次提交并重试。
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
-            if git push origin HEAD:Logs; then
+            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:Logs;
               PUSHED=true
               break
             fi
@@ -909,6 +916,8 @@ jobs:
       - name: Record public logs failure
         if: steps.r_checkout.outcome == 'failure' || steps.publish.outcome == 'failure'
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           MESSAGE="- R 来源更新记录推送失败，请检查 TOKEN 权限及 R 仓库状态。"
@@ -927,7 +936,8 @@ jobs:
           git commit -m "Record logs publish failure"
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
-            if git push origin HEAD:main; then
+            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main;
               PUSHED=true
               break
             fi
