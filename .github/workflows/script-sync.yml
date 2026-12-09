@@ -57,6 +57,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           # 1. 初始化运行状态、统计计数器及本次运行的临时记录文件
           CURRENT_SOURCE=""
           TARGET_DIR=""
@@ -75,7 +76,7 @@ jobs:
           : > "$CHANGELOG_FILE"
 
           # 在加载来源登记模块及任何文件修改之前同步远程 main，确保使用最新来源清单并避免报告 Rebase 冲突
-          git pull --rebase origin main
+          git -c http.extraheader="$AUTH_HEADER" pull --rebase origin main
           FORMAT_US=0
           PROCESS_US=0
           COMMIT_US=0
@@ -729,13 +730,12 @@ jobs:
           PUSH_START="${EPOCHREALTIME/./}"
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
-            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
             if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
               PUSHED=true
               break
             fi
             if [ "$ATTEMPT" -lt 5 ]; then
-              git fetch origin main
+              git -c http.extraheader="$AUTH_HEADER" fetch origin main
               if ! git rebase origin/main; then
                 git rebase --abort || true
                 echo "::error::无法将资源更新变基到最新 main。"
