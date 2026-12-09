@@ -251,7 +251,7 @@
           for (let i = 0; i < nc; i++) cl[CLO[i]] = bits(3);
           const ch = huff(cl, 19),
             ls = new Uint8Array(nl + nd);
-          for (let i = 0; i < nl + nd;) {
+          for (let i = 0; i < nl + nd; ) {
             const s = dec(ch);
             if (s < 16) ls[i++] = s;
             else {
@@ -380,7 +380,7 @@
   function ev(v) {
     const a = [];
     while (v >= 128) {
-      a.push((v % 128) | 128);
+      a.push(v % 128 | 128);
       v = Math.floor(v / 128);
     }
     a.push(v);
@@ -740,7 +740,7 @@
     function enc(v) {
       const a = [];
       while (v >= 128) {
-        a.push((v % 128) | 128);
+        a.push(v % 128 | 128);
         v = Math.floor(v / 128);
       }
       a.push(v);

@@ -2398,9 +2398,9 @@
   function shouldKeepComment(d) {
     return Boolean(
       d &&
-      typeof d === "object" &&
-      !isAd(d) &&
-      !isCommentBotOrOfficialJunk(d.user),
+        typeof d === "object" &&
+        !isAd(d) &&
+        !isCommentBotOrOfficialJunk(d.user),
     );
   }
 
@@ -2410,8 +2410,8 @@
     if (/^(?:超话社区|微博视频|微博开新年|微博热搜)$/.test(nm)) return true;
     return Boolean(
       args.clean_ai &&
-      (/(?:微博智搜|罗伯特)/.test(nm) ||
-        (user.extend && user.extend.ai_type === 1)),
+        (/(?:微博智搜|罗伯特)/.test(nm) ||
+          (user.extend && user.extend.ai_type === 1)),
     );
   }
 
