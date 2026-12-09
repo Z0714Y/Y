@@ -10,7 +10,7 @@
 #  将四个下载压缩包及 ASN.mmdb、Country.mmdb 保存到 Maxmind/；目录内容有变化时提交并推送到 Y/main。
 # 5. 触发方式
 #  每天北京时间 05:00 自动运行。
-#  仅在下载文件或提取出的 MMDB 内容变化时提交并推送到 Y/main。
+#  定时运行仅在文件内容变化时提交；手动运行即使内容无变化也强制提交并推送到 Y/main。
 
 name: maxmind-sync.yml
 
@@ -224,15 +224,21 @@ jobs:
 
       - name: Commit and push
         if: steps.download.outputs.skipped != 'true'
+        env:
+          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Maxmind/
           if git diff --cached --quiet; then
-            echo "MaxMind files unchanged; skipping commit."
-            exit 0
+            if [ "$FORCE_UPDATE" != "true" ]; then
+              echo "MaxMind files unchanged; skipping commit."
+              exit 0
+            fi
+            git commit --allow-empty -m "chore: force MaxMind update"
+          else
+            git commit -m "chore: update MaxMind databases"
           fi
-          git commit -m "chore: update MaxMind databases"
           git pull --rebase origin main
           git push origin main
