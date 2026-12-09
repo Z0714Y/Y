@@ -93,13 +93,19 @@ jobs:
         run: /tmp/rule-generator
 
       - name: Commit if changed
+        id: commit_rules
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --all -- Rules/
+          echo "rules_changed=false" >> "$GITHUB_OUTPUT"
           if git diff --cached --quiet; then
             echo "Rules unchanged, nothing to commit."
             exit 0
+          fi
+
+          if ! git diff --cached --quiet -- Rules/Direct.txt Rules/Proxy.txt; then
+            echo "rules_changed=true" >> "$GITHUB_OUTPUT"
           fi
 
           git commit -m "update rules and reports"
@@ -190,3 +196,77 @@ jobs:
             echo "- 目标分支：R/Rules"
             echo "- 同步文件：Direct.txt、Proxy.txt"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # ==========================================
+      # GitHub Release 发布
+      # 仅在 Direct.txt 或 Proxy.txt 内容变化且 R 同步步骤成功后执行。
+      # ==========================================
+
+      - name: Prepare Release Version
+        id: release_version
+        if: steps.commit_rules.outputs.rules_changed == 'true'
+        shell: bash
+        run: |
+          VERSION="$(TZ=Asia/Shanghai date +%Y.%m.%d)"
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+          TAG="${VERSION}-${SHORT_SHA}"
+          TITLE="Rules ${VERSION} (${SHORT_SHA})"
+
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Create Y Release
+        id: release_y
+        if: steps.commit_rules.outputs.rules_changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release_version.outputs.tag }}
+          TITLE: ${{ steps.release_version.outputs.title }}
+          TARGET: ${{ steps.release_version.outputs.commit }}
+        run: |
+          gh release create "$TAG" Rules/Direct.txt Rules/Proxy.txt \
+            --repo Z0714Y/Y \
+            --target "$TARGET" \
+            --title "$TITLE" \
+            --notes "本次发布包含更新后的 Direct.txt 和 Proxy.txt。"
+
+      - name: Create R Release
+        id: release_r
+        if: steps.commit_rules.outputs.rules_changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+          TAG: ${{ steps.release_version.outputs.tag }}
+          TITLE: ${{ steps.release_version.outputs.title }}
+        shell: bash
+        run: |
+          TARGET="$(git -C r-repo rev-parse HEAD)"
+          gh release create "$TAG" r-repo/Direct.txt r-repo/Proxy.txt \
+            --repo Z0714Y/R \
+            --target "$TARGET" \
+            --title "$TITLE" \
+            --notes "本次发布包含更新后的 Direct.txt 和 Proxy.txt。"
+
+      - name: Release Summary
+        if: always() && steps.commit_rules.outputs.rules_changed == 'true'
+        shell: bash
+        env:
+          Y_RESULT: ${{ steps.release_y.outcome }}
+          R_RESULT: ${{ steps.release_r.outcome }}
+          TAG: ${{ steps.release_version.outputs.tag }}
+        run: |
+          {
+            echo "## GitHub Release 发布"
+            echo
+            echo "- 版本：`$TAG`"
+            echo "- Y 仓库：$Y_RESULT"
+            echo "- R 仓库：$R_RESULT"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ "$Y_RESULT" != "success" || "$R_RESULT" != "success" ]]; then
+            echo "::error::至少一个仓库的 Release 创建失败，请查看对应步骤日志。"
+            exit 1
+          fi
