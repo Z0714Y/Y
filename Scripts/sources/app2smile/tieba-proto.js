@@ -34,12 +34,12 @@ console.log("2025-11-18");
     },
     prepend: function (n) {
       if (Array.isArray(n))
-        for (var e = n; e.length;) this.tokens.push(e.pop());
+        for (var e = n; e.length; ) this.tokens.push(e.pop());
       else this.tokens.push(n);
     },
     push: function (n) {
       if (Array.isArray(n))
-        for (var e = n; e.length;) this.tokens.unshift(e.shift());
+        for (var e = n; e.length; ) this.tokens.unshift(e.shift());
       else this.tokens.unshift(n);
     },
   };
@@ -527,7 +527,7 @@ console.log("2025-11-18");
         : _(e, 2048, 65535)
           ? ((i = 2), (r = 224))
           : _(e, 65536, 1114111) && ((i = 3), (r = 240));
-      for (var i, r, t = [(e >> (6 * i)) + r]; 0 < i;)
+      for (var i, r, t = [(e >> (6 * i)) + r]; 0 < i; )
         (t.push(128 | (63 & (e >> (6 * (i - 1))))), --i);
       return t;
     };
@@ -1064,7 +1064,7 @@ console.log("2025-11-18");
           })),
           (this._BOMseen = !1)),
         (this._do_not_flush = Boolean(e.stream)));
-      for (var i, r = new c(n), t = []; ;) {
+      for (var i, r = new c(n), t = []; ; ) {
         var o = r.read();
         if (o === b) break;
         if ((i = this._decoder.handler(r, o)) === w) break;
@@ -1076,6 +1076,7 @@ console.log("2025-11-18");
           (i = this._decoder.handler(r, r.read())) !== w &&
           (null !== i && (Array.isArray(i) ? t.push.apply(t, i) : t.push(i)),
           !r.endOfStream());
+
         );
         this._decoder = null;
       }
@@ -1119,7 +1120,7 @@ console.log("2025-11-18");
         var i,
           r = new c(
             (function (n) {
-              for (var e = String(n), i = e.length, r = 0, t = []; r < i;) {
+              for (var e = String(n), i = e.length, r = 0, t = []; r < i; ) {
                 var o,
                   s = e.charCodeAt(r);
                 (s < 55296 || 57343 < s
@@ -1141,6 +1142,7 @@ console.log("2025-11-18");
           ),
           t = [];
         ;
+
       ) {
         var o = r.read();
         if (o === b) break;
@@ -1655,7 +1657,7 @@ function int64toString(e, r) {
 }
 function varint32write(r, t) {
   if (0 <= r) {
-    for (; 127 < r;) (t.push((127 & r) | 128), (r >>>= 7));
+    for (; 127 < r; ) (t.push((127 & r) | 128), (r >>>= 7));
     t.push(r);
   } else {
     for (let e = 0; e < 9; e++) (t.push((127 & r) | 128), (r >>= 7));
@@ -2342,7 +2344,7 @@ class ReflectionBinaryReader {
   }
   read(a, n, i, e) {
     this.prepare();
-    for (var r = void 0 === e ? a.len : a.pos + e; a.pos < r;) {
+    for (var r = void 0 === e ? a.len : a.pos + e; a.pos < r; ) {
       var [t, s] = a.tag(),
         o = this.fieldNoToField.get(t);
       if (o) {
@@ -2366,7 +2368,7 @@ class ReflectionBinaryReader {
                 l != ScalarType.STRING &&
                 l != ScalarType.BYTES
               )
-                for (var f = a.uint32() + a.pos; a.pos < f;)
+                for (var f = a.uint32() + a.pos; a.pos < f; )
                   u.push(this.scalar(a, l, c));
               else u.push(this.scalar(a, l, c));
             } else e[t] = this.scalar(a, l, c);
@@ -2405,7 +2407,7 @@ class ReflectionBinaryReader {
       n = r.pos + a;
     let i = void 0,
       s = void 0;
-    for (; r.pos < n;) {
+    for (; r.pos < n; ) {
       var [o, l] = r.tag();
       switch (o) {
         case 1:
@@ -2829,7 +2831,7 @@ class BinaryWriter {
     );
   }
   uint32(e) {
-    for (assertUInt32(e); 127 < e;)
+    for (assertUInt32(e); 127 < e; )
       (this.buf.push((127 & e) | 128), (e >>>= 7));
     return (this.buf.push(e), this);
   }
@@ -2938,7 +2940,7 @@ class BinaryReader {
       t = this.pos;
     switch (e) {
       case WireType.Varint:
-        for (; 128 & this.buf[this.pos++];);
+        for (; 128 & this.buf[this.pos++]; );
         break;
       case WireType.Bit64:
         this.pos += 4;
@@ -2950,7 +2952,7 @@ class BinaryReader {
         this.pos += a;
         break;
       case WireType.StartGroup:
-        for (; (r = this.tag()[1]) !== WireType.EndGroup;) this.skip(r);
+        for (; (r = this.tag()[1]) !== WireType.EndGroup; ) this.skip(r);
         break;
       default:
         throw new Error("cant skip wire type " + e);
@@ -3110,7 +3112,7 @@ class FrsPageResIdl$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (2 === s)
         t.data = FrsPageDataRes.internalBinaryRead(e, e.uint32(), r, t.data);
@@ -3181,7 +3183,7 @@ class FrsPageDataRes$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       switch (s) {
         case 2:
@@ -3291,7 +3293,7 @@ class PageData$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (2 === s)
         t.feedList.push(LayoutFactory.internalBinaryRead(e, e.uint32(), r));
@@ -3341,7 +3343,7 @@ class ForumInfo$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (33 === s)
         t.bannerList = BannerList.internalBinaryRead(
@@ -3398,7 +3400,7 @@ class ActivityHead$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (13 === s) t.isAd = e.bool();
       else {
@@ -3446,7 +3448,7 @@ class LiveFuseForumData$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (1 === s) t.onlineUsers = e.string();
       else {
@@ -3491,7 +3493,7 @@ class PbPageResIdl$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (2 === s)
         t.data = PbPageDataRes.internalBinaryRead(e, e.uint32(), r, t.data);
@@ -3547,7 +3549,7 @@ class PbPageDataRes$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       switch (s) {
         case 12:
@@ -3627,7 +3629,7 @@ class PbListResIdl$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (2 === s)
         t.data = PbListDataRes.internalBinaryRead(e, e.uint32(), r, t.data);
@@ -3677,7 +3679,7 @@ class PbListDataRes$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (6 === s)
         t.firstFloor = Post.internalBinaryRead(e, e.uint32(), r, t.firstFloor);
@@ -3727,7 +3729,7 @@ class GetFeedAdResIdl$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (2 === s)
         t.data = GetFeedAdDataRes.internalBinaryRead(e, e.uint32(), r, t.data);
@@ -3787,7 +3789,7 @@ class GetFeedAdDataRes$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       switch (s) {
         case 1:
@@ -3866,7 +3868,7 @@ class AdBidResIdl$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (2 === s)
         t.data = AdBidDataRes.internalBinaryRead(e, e.uint32(), r, t.data);
@@ -3916,7 +3918,7 @@ class AdBidDataRes$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (1 === s)
         t.bannerList = BannerList.internalBinaryRead(
@@ -3971,7 +3973,7 @@ class PersonalizedResIdl$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (2 === s)
         t.data = PersonalizedDataRes.internalBinaryRead(
@@ -4038,7 +4040,7 @@ class PersonalizedDataRes$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       switch (s) {
         case 9:
@@ -4120,7 +4122,7 @@ class LiveAnswer$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (1 === s) t.bannerUrl = e.string();
       else {
@@ -4165,7 +4167,7 @@ class ThreadListResIdl$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (2 === s)
         t.data = ThreadListDataRes.internalBinaryRead(e, e.uint32(), r, t.data);
@@ -4215,7 +4217,7 @@ class ThreadListDataRes$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (3 === s)
         t.bannerList = BannerList.internalBinaryRead(
@@ -4270,7 +4272,7 @@ class GeneralTabListResIdl$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (2 === s)
         t.data = GeneralTabListDataRes.internalBinaryRead(
@@ -4329,7 +4331,7 @@ class GeneralTabListDataRes$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (10 === s) t.appList.push(App.internalBinaryRead(e, e.uint32(), r));
       else {
@@ -4383,7 +4385,7 @@ class BannerList$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       switch (s) {
         case 1:
@@ -4455,7 +4457,7 @@ class App$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       switch (s) {
         case 30:
@@ -4516,7 +4518,7 @@ class LiveAdData$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (1 === s)
         t.recomAlaInfo = AlaLiveInfo.internalBinaryRead(
@@ -4569,7 +4571,7 @@ class GoodsInfo$Type extends MessageType {
     return (void (n.id = 0) !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (1 === s) t.id = e.int32();
       else {
@@ -4614,7 +4616,7 @@ class ThreadInfo$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       switch (s) {
         case 79:
@@ -4689,7 +4691,7 @@ class AlaLiveInfo$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (1 === s) t.liveId = e.uint64().toBigInt();
       else {
@@ -4739,7 +4741,7 @@ class Post$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       switch (s) {
         case 54:
@@ -4807,7 +4809,7 @@ class Item$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (1 === s) t.itemId = e.int64().toBigInt();
       else {
@@ -4855,7 +4857,7 @@ class NovelRecomCard$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (1 === s) t.iconUrl = e.string();
       else {
@@ -4901,7 +4903,7 @@ class VideoInfo$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (1 === s) t.videoMd5 = e.string();
       else {
@@ -4945,7 +4947,7 @@ class LayoutFactory$Type extends MessageType {
     return (void 0 !== e && reflectionMergePartial(this, n, e), n);
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (2 === s)
         t.feed = FeedLayout.internalBinaryRead(e, e.uint32(), r, t.feed);
@@ -5005,7 +5007,7 @@ class FeedLayout$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       if (5 === s)
         t.businessInfo.push(FeedKV.internalBinaryRead(e, e.uint32(), r));
@@ -5061,7 +5063,7 @@ class FeedKV$Type extends MessageType {
     );
   }
   internalBinaryRead(e, n, r, a) {
-    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i;) {
+    for (var t = null != a ? a : this.create(), i = e.pos + n; e.pos < i; ) {
       var [s, o] = e.tag();
       switch (s) {
         case 1:
