@@ -57,7 +57,7 @@ jobs:
           trap 'rm -f "$TEST_FILE"' EXIT
           printf 'const value = 1;\\n' > "$TEST_FILE"
           chmod 644 "$TEST_FILE"
-          sudo -u nobody -- env -i PATH="$PATH" HOME=/tmp "$PRETTIER_BIN" --parser babel "$TEST_FILE" > /dev/null
+          sudo -u nobody -- bash -c 'cd /tmp && env -i PATH="$1" HOME=/tmp "$2" --parser babel "$3" > /dev/null' _ "$PATH" "$PRETTIER_BIN" "$TEST_FILE"
 
       - name: Sync files
         id: sync
@@ -216,7 +216,7 @@ jobs:
               FORMAT_OUTPUT="$(mktemp /tmp/prettier-output.XXXXXX)"
               cp "$TMP_PATH" "$FORMAT_INPUT"
               chmod 644 "$FORMAT_INPUT"
-              if sudo -u nobody -- env -i PATH="$PATH" HOME=/tmp "$PRETTIER_BIN" --parser babel --tab-width 2 --end-of-line lf "$FORMAT_INPUT" > "$FORMAT_OUTPUT" 2>/dev/null &&
+              if sudo -u nobody -- bash -c 'cd /tmp && env -i PATH="$1" HOME=/tmp "$2" --parser babel --tab-width 2 --end-of-line lf "$3"' _ "$PATH" "$PRETTIER_BIN" "$FORMAT_INPUT" > "$FORMAT_OUTPUT" 2>/dev/null &&
                 [ -s "$FORMAT_OUTPUT" ]; then
                 cat "$FORMAT_OUTPUT" > "$FORMATTED_PATH"
                 mv "$FORMATTED_PATH" "$TMP_PATH"
