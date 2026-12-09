@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-09 18:18:45（北京时间）
+> 更新时间：2026-12-09 19:51:08（北京时间）
 
 ## 数据源
 
@@ -11,8 +11,8 @@
 | <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35638</small> | <small>0</small> |
 | <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1492</small> | <small>1</small> |
 | <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
-| <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6335</small> | <small>44</small> |
-| <small>ACL4SSR</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>172</small> | <small>0</small> |
+| <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6333</small> | <small>44</small> |
+| <small>ACL4SSR</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>173</small> | <small>0</small> |
 
 ### 异常与处理详情
 
@@ -75,7 +75,7 @@
 
 ## 规则冲突
 
-共 **3488 项**
+共 **3487 项**
 
 ### proxy
 
@@ -3083,9 +3083,9 @@
 | 类型 | 数量 |
 |---|---:|
 | 远程规则覆盖 | 86 |
-| 远程规则重复 | 440 |
+| 远程规则重复 | 439 |
 
-**direct · 明细（526 项）**
+**direct · 明细（525 项）**
 
 **远程规则覆盖 · 86 项**
 
@@ -3181,7 +3181,7 @@
 </details></li>
 </ul>
 
-**远程规则重复 · 440 项**
+**远程规则重复 · 439 项**
 
 <ul>
 <li style="list-style:none"><details>
@@ -3489,7 +3489,6 @@
 <p>DOMAIN-SUFFIX,qq.com → DOMAIN-SUFFIX,qq.com（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,qy.net → DOMAIN-SUFFIX,qy.net（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,qbox.me → DOMAIN-SUFFIX,qbox.me（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,qwen.ai → DOMAIN-SUFFIX,qwen.ai（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,qdmm.com → DOMAIN-SUFFIX,qdmm.com（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,qiyi.com → DOMAIN-SUFFIX,qiyi.com（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,qhimg.com → DOMAIN-SUFFIX,qhimg.com（acl4ssr ↔ v2fly）；与较早远程来源重复，已移除</p>
