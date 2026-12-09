@@ -739,14 +739,10 @@ jobs:
             echo "has_changelog=false" >> "$GITHUB_OUTPUT"
           fi
 
-          # 11. 无内容变化时，手动运行仍创建空提交；定时运行则跳过
+          # 11. 所有触发方式均仅在内容变化时提交；无变化直接结束
           if [ "$CHANGED" -eq 0 ]; then
-            if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-              git commit --allow-empty -m "chore: force script sync"
-            else
-              echo "No changes"
-              exit 0
-            fi
+            echo "No changes; skip commit and push."
+            exit 0
           fi
 
           # 12. 推送主仓库：将本次已创建的资源分组 Commit 和报告 Commit 推送到 main
