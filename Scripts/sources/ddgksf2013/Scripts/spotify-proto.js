@@ -78,7 +78,7 @@ let protobuf = null;
           };
           var b64 = new Array(64);
           var s64 = new Array(123);
-          for (var i = 0; i < 64;)
+          for (var i = 0; i < 64; )
             s64[
               (b64[i] =
                 i < 26
@@ -140,7 +140,7 @@ let protobuf = null;
             var start = offset;
             var j = 0,
               t;
-            for (var i = 0; i < string.length;) {
+            for (var i = 0; i < string.length; ) {
               var c = string.charCodeAt(i++);
               if (c === 61 && j > 1) break;
               if ((c = s64[c]) === undefined) throw Error(invalidEncoding);
@@ -275,7 +275,7 @@ let protobuf = null;
               if (fn === undefined) this._listeners[evt] = [];
               else {
                 var listeners = this._listeners[evt];
-                for (var i = 0; i < listeners.length;)
+                for (var i = 0; i < listeners.length; )
                   if (listeners[i].fn === fn) listeners.splice(i, 1);
                   else ++i;
               }
@@ -287,8 +287,8 @@ let protobuf = null;
             if (listeners) {
               var args = [],
                 i = 1;
-              for (; i < arguments.length;) args.push(arguments[i++]);
-              for (i = 0; i < listeners.length;)
+              for (; i < arguments.length; ) args.push(arguments[i++]);
+              for (i = 0; i < listeners.length; )
                 listeners[i].fn.apply(listeners[i++].ctx, args);
             }
             return this;
@@ -686,7 +686,7 @@ let protobuf = null;
               absolute = isAbsolute(path),
               prefix = "";
             if (absolute) prefix = parts.shift() + "/";
-            for (var i = 0; i < parts.length;) {
+            for (var i = 0; i < parts.length; ) {
               if (parts[i] === "..") {
                 if (i > 0 && parts[i - 1] !== "..") parts.splice(--i, 2);
                 else if (absolute) parts.splice(i, 1);
@@ -2050,13 +2050,15 @@ let protobuf = null;
             throw Error("no such enum: " + name);
           };
           Namespace.prototype.add = function add(object) {
-            if (!(
-              (object instanceof Field && object.extend !== undefined) ||
-              object instanceof Type ||
-              object instanceof Enum ||
-              object instanceof Service ||
-              object instanceof Namespace
-            ))
+            if (
+              !(
+                (object instanceof Field && object.extend !== undefined) ||
+                object instanceof Type ||
+                object instanceof Enum ||
+                object instanceof Service ||
+                object instanceof Namespace
+              )
+            )
               throw TypeError("object must be a valid nested object");
             if (!this.nested) this.nested = {};
             else {
@@ -2852,7 +2854,7 @@ let protobuf = null;
                 object.parent[object.name] = object.values;
             } else if (!(object instanceof OneOf)) {
               if (object instanceof Type)
-                for (var i = 0; i < this.deferred.length;)
+                for (var i = 0; i < this.deferred.length; )
                   if (tryHandleExtension(this, this.deferred[i]))
                     this.deferred.splice(i, 1);
                   else ++i;
@@ -3791,10 +3793,10 @@ let protobuf = null;
           util.LongBits = require(34);
           util.isNode = Boolean(
             typeof global !== "undefined" &&
-            global &&
-            global.process &&
-            global.process.versions &&
-            global.process.versions.node,
+              global &&
+              global.process &&
+              global.process.versions &&
+              global.process.versions.node,
           );
           util.global =
             (util.isNode && global) ||
@@ -4449,7 +4451,8 @@ let protobuf = null;
                   }
                 : function writeBytesBuffer_copy(val, buf, pos) {
                     if (val.copy) val.copy(buf, pos, 0, val.length);
-                    else for (var i = 0; i < val.length;) buf[pos++] = val[i++];
+                    else
+                      for (var i = 0; i < val.length; ) buf[pos++] = val[i++];
                   };
           };
           BufferWriter.prototype.bytes = function write_bytes_buffer(value) {
