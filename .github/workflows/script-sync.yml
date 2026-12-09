@@ -53,7 +53,7 @@ jobs:
         run: |
           set -euo pipefail
           PRETTIER_BIN="$(command -v prettier)"
-          TEST_FILE="$(mktemp /tmp/prettier-isolation.XXXXXX.js)"
+          TEST_FILE="$(mktemp /tmp/prettier-isolation.XXXXXX)"
           trap 'rm -f "$TEST_FILE"' EXIT
           printf 'const value = 1;\\n' > "$TEST_FILE"
           chmod 644 "$TEST_FILE"
@@ -212,7 +212,7 @@ jobs:
               local FORMATTED_PATH="${TMP_PATH}.formatted"
               local FORMAT_INPUT
               local FORMAT_OUTPUT
-              FORMAT_INPUT="$(mktemp /tmp/prettier-input.XXXXXX.js)"
+              FORMAT_INPUT="$(mktemp /tmp/prettier-input.XXXXXX)"
               FORMAT_OUTPUT="$(mktemp /tmp/prettier-output.XXXXXX)"
               cp "$TMP_PATH" "$FORMAT_INPUT"
               chmod 644 "$FORMAT_INPUT"
