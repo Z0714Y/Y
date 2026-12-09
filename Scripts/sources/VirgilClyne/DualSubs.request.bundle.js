@@ -802,7 +802,10 @@ var o = {
             languageCode: "fr",
             languageName: { simpleText: "français - 法语" },
           },
-          { languageCode: "sa", languageName: { simpleText: "संस्कृतम् - 梵语" } },
+          {
+            languageCode: "sa",
+            languageName: { simpleText: "संस्कृतम् - 梵语" },
+          },
           {
             languageCode: "fil",
             languageName: { simpleText: "Filipino - 菲律宾语" },
@@ -836,7 +839,10 @@ var o = {
             languageName: { simpleText: "Kreyòl ayisyen - 海地克里奥尔语" },
           },
           { languageCode: "ko", languageName: { simpleText: "한국어 - 韩语" } },
-          { languageCode: "ha", languageName: { simpleText: "هَوُسَ - 豪萨语" } },
+          {
+            languageCode: "ha",
+            languageName: { simpleText: "هَوُسَ - 豪萨语" },
+          },
           {
             languageCode: "nl",
             languageName: { simpleText: "Nederlands - 荷兰语" },
@@ -2245,7 +2251,7 @@ function w(e, t) {
 }
 function C(e, t) {
   if (e >= 0) {
-    for (; e > 127;) (t.push((127 & e) | 128), (e >>>= 7));
+    for (; e > 127; ) (t.push((127 & e) | 128), (e >>>= 7));
     t.push(e);
   } else {
     for (let a = 0; a < 9; a++) (t.push((127 & e) | 128), (e >>= 7));
@@ -2452,7 +2458,7 @@ class D {
     let t = this.pos;
     switch (e) {
       case b.Varint:
-        for (; 128 & this.buf[this.pos++];);
+        for (; 128 & this.buf[this.pos++]; );
         break;
       case b.Bit64:
         this.pos += 4;
@@ -2465,7 +2471,7 @@ class D {
         break;
       case b.StartGroup:
         let a;
-        for (; (a = this.tag()[1]) !== b.EndGroup;) this.skip(a);
+        for (; (a = this.tag()[1]) !== b.EndGroup; ) this.skip(a);
         break;
       default:
         throw new Error("cant skip wire type " + e);
@@ -2598,7 +2604,7 @@ class V {
     );
   }
   uint32(e) {
-    for (j(e); e > 127;) (this.buf.push((127 & e) | 128), (e >>>= 7));
+    for (j(e); e > 127; ) (this.buf.push((127 & e) | 128), (e >>>= 7));
     return (this.buf.push(e), this);
   }
   int32(e) {
@@ -3429,7 +3435,7 @@ class te {
   read(e, t, a, n) {
     this.prepare();
     const s = void 0 === n ? e.len : e.pos + n;
-    for (; e.pos < s;) {
+    for (; e.pos < s; ) {
       const [n, s] = e.tag(),
         r = this.fieldNoToField.get(n);
       if (!r) {
@@ -3459,7 +3465,7 @@ class te {
             let a = i[l];
             if (s == b.LengthDelimited && t != G.STRING && t != G.BYTES) {
               let s = e.uint32() + e.pos;
-              for (; e.pos < s;) a.push(this.scalar(e, t, n));
+              for (; e.pos < s; ) a.push(this.scalar(e, t, n));
             } else a.push(this.scalar(e, t, n));
           } else i[l] = this.scalar(e, t, n);
           break;
@@ -3481,7 +3487,7 @@ class te {
       s,
       r = t.uint32(),
       i = t.pos + r;
-    for (; t.pos < i;) {
+    for (; t.pos < i; ) {
       let [r, i] = t.tag();
       switch (r) {
         case 1:
@@ -3981,7 +3987,7 @@ const be = new (class extends ge {
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
       r = e.pos + t;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [t, n] = e.tag();
       switch (t) {
         case 1:
@@ -4026,7 +4032,7 @@ const ye = new (class extends ge {
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
       r = e.pos + t;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [t, n] = e.tag();
       switch (t) {
         case 1:
@@ -4102,7 +4108,7 @@ const Ne = new (class extends ge {
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
       r = e.pos + t;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [t, n] = e.tag();
       switch (t) {
         case 1:
@@ -4173,7 +4179,7 @@ const ke = new (class extends ge {
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
       r = e.pos + t;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [t, n] = e.tag();
       if (1 === t) this.binaryReadMap1(s.params, e, a);
       else {
@@ -4193,7 +4199,7 @@ const ke = new (class extends ge {
       s,
       r = t.uint32(),
       i = t.pos + r;
-    for (; t.pos < i;) {
+    for (; t.pos < i; ) {
       let [e, a] = t.tag();
       switch (e) {
         case 1:

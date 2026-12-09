@@ -1906,7 +1906,7 @@ class u {
   static mergeForecast(e = [], t = []) {
     let a = 0,
       n = 0;
-    for (; a < e.length;) {
+    for (; a < e.length; ) {
       const r = e[a].forecastStart,
         i = n < t.length ? t[n].forecastStart : Number.POSITIVE_INFINITY;
       r === i

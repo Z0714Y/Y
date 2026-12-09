@@ -994,7 +994,7 @@ class h {
   prep(t, e) {
     t > this.minalign && (this.minalign = t);
     const i = (1 + ~(this.bb.capacity() - this.space + e)) & (t - 1);
-    for (; this.space < i + t + e;) {
+    for (; this.space < i + t + e; ) {
       const t = this.bb.capacity();
       ((this.bb = h.growByteBuffer(this.bb)),
         (this.space += this.bb.capacity() - t));
@@ -3486,7 +3486,7 @@ class f {
   static mergeForecast(t = [], e = []) {
     let i = 0,
       a = 0;
-    for (; i < t.length;) {
+    for (; i < t.length; ) {
       const s = t[i].forecastStart,
         n = a < e.length ? e[a].forecastStart : Number.POSITIVE_INFINITY;
       s === n

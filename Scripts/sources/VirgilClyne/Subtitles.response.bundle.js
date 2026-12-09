@@ -832,7 +832,7 @@ class i {
     (this.#u.push(e), this.#d.push(a), this.#m(this.#u, this.#d));
   }
   delete(e, a) {
-    for (; this.#u.indexOf(e) > -1;)
+    for (; this.#u.indexOf(e) > -1; )
       (this.#d.splice(this.#u.indexOf(e), 1),
         this.#u.splice(this.#u.indexOf(e), 1));
     this.#m(this.#u, this.#d);
@@ -1160,7 +1160,7 @@ class u {
             s = { children: [] };
           let n = s;
           const o = [];
-          for (let e = 0; e < t;) {
+          for (let e = 0; e < t; ) {
             const t = a[e++];
             t && l(t);
             const s = a[e++];
@@ -1175,7 +1175,7 @@ class u {
             switch (t[0]) {
               case "/": {
                 const a = e.replace(/^\/|[\s/].*$/g, "").toLowerCase();
-                for (; o.length;) {
+                for (; o.length; ) {
                   const e = n?.name?.toLowerCase?.();
                   if (((n = o.pop()), e === a)) break;
                 }
@@ -1247,7 +1247,7 @@ class u {
               ((e = (function (e, a) {
                 var t = 0,
                   s = [];
-                for (; t < e.length;) s.push(e.slice(t, (t += a)));
+                for (; t < e.length; ) s.push(e.slice(t, (t += a)));
                 return s;
               })(e, 2)),
                 (t = Object.fromEntries(e)));
@@ -1758,7 +1758,10 @@ var d = {
             languageCode: "fr",
             languageName: { simpleText: "français - 法语" },
           },
-          { languageCode: "sa", languageName: { simpleText: "संस्कृतम् - 梵语" } },
+          {
+            languageCode: "sa",
+            languageName: { simpleText: "संस्कृतम् - 梵语" },
+          },
           {
             languageCode: "fil",
             languageName: { simpleText: "Filipino - 菲律宾语" },
@@ -1792,7 +1795,10 @@ var d = {
             languageName: { simpleText: "Kreyòl ayisyen - 海地克里奥尔语" },
           },
           { languageCode: "ko", languageName: { simpleText: "한국어 - 韩语" } },
-          { languageCode: "ha", languageName: { simpleText: "هَوُسَ - 豪萨语" } },
+          {
+            languageCode: "ha",
+            languageName: { simpleText: "هَوُسَ - 豪萨语" },
+          },
           {
             languageCode: "nl",
             languageName: { simpleText: "Nederlands - 荷兰语" },
@@ -2919,6 +2925,7 @@ class b {
         ),
       )));
       g < c && u < d;
+
     ) {
       const a = e.events[g].tStartMs,
         s = t.events[u].tStartMs,
@@ -2981,6 +2988,7 @@ class b {
         ),
       )));
       g < c && u < d;
+
     ) {
       const a = parseInt(e.timedtext.body.p[g]["@t"], 10),
         s = parseInt(t.timedtext.body.p[u]["@t"], 10),
@@ -3017,7 +3025,7 @@ class b {
       g = 0;
     const u = e?.body?.length,
       c = t?.body?.length;
-    for (; l < u && g < c;) {
+    for (; l < u && g < c; ) {
       const a = e.body[l].timeStamp,
         s = t.body[g].timeStamp,
         u = e.body[l + 1]?.timeStamp ?? a,
@@ -3052,7 +3060,7 @@ class b {
       g = 0;
     const u = e?.length,
       c = t?.length;
-    for (; l < u && g < c;) {
+    for (; l < u && g < c; ) {
       const a = e[l].startTimeMs,
         u = t[g].startTimeMs + s,
         c = e[l + 1]?.startTimeMs ?? a,
