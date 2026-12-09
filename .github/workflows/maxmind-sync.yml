@@ -9,7 +9,7 @@
 # 4. 输出结果
 #  将四个下载压缩包及 ASN.mmdb、Country.mmdb 保存到 Maxmind/；目录内容有变化时提交并推送到 Y/main。
 # 5. 触发方式
-#  每天北京时间 05:00 自动运行。
+#  每天北京时间 05:00 自动运行；工作流文件变化时自动触发。
 #  定时运行仅在文件内容变化时提交；手动运行即使内容无变化也强制提交并推送到 Y/main。
 
 name: maxmind-sync.yml
@@ -17,6 +17,11 @@ name: maxmind-sync.yml
 on:
   schedule:
     - cron: "0 21 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/maxmind-sync.yml"
   workflow_dispatch:
 
 concurrency:
