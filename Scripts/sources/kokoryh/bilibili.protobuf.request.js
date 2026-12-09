@@ -562,7 +562,7 @@ function se(o, e) {
 }
 function Be(o, e) {
   if (o >= 0) {
-    for (; o > 127;) (e.push((o & 127) | 128), (o = o >>> 7));
+    for (; o > 127; ) (e.push((o & 127) | 128), (o = o >>> 7));
     e.push(o);
   } else {
     for (let t = 0; t < 9; t++) (e.push((o & 127) | 128), (o = o >> 7));
@@ -771,7 +771,7 @@ var Ie = class {
     let t = this.pos;
     switch (e) {
       case d.Varint:
-        for (; this.buf[this.pos++] & 128;);
+        for (; this.buf[this.pos++] & 128; );
         break;
       case d.Bit64:
         this.pos += 4;
@@ -784,7 +784,7 @@ var Ie = class {
         break;
       case d.StartGroup:
         let i;
-        for (; (i = this.tag()[1]) !== d.EndGroup;) this.skip(i);
+        for (; (i = this.tag()[1]) !== d.EndGroup; ) this.skip(i);
         break;
       default:
         throw new Error("cant skip wire type " + e);
@@ -922,7 +922,7 @@ var Ne = class {
     );
   }
   uint32(e) {
-    for (W(e); e > 127;) (this.buf.push((e & 127) | 128), (e = e >>> 7));
+    for (W(e); e > 127; ) (this.buf.push((e & 127) | 128), (e = e >>> 7));
     return (this.buf.push(e), this);
   }
   int32(e) {
@@ -1712,7 +1712,7 @@ var me = class {
   read(e, t, n, i) {
     this.prepare();
     let r = i === void 0 ? e.len : e.pos + i;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [l, s] = e.tag(),
         a = this.fieldNoToField.get(l);
       if (!a) {
@@ -1742,7 +1742,7 @@ var me = class {
             let T = u[y];
             if (s == d.LengthDelimited && h != f.STRING && h != f.BYTES) {
               let P = e.uint32() + e.pos;
-              for (; e.pos < P;) T.push(this.scalar(e, h, x));
+              for (; e.pos < P; ) T.push(this.scalar(e, h, x));
             } else T.push(this.scalar(e, h, x));
           } else u[y] = this.scalar(e, h, x);
           break;
@@ -1765,7 +1765,7 @@ var me = class {
       r = t.pos + i,
       l,
       s;
-    for (; t.pos < r;) {
+    for (; t.pos < r; ) {
       let [a, u] = t.tag();
       switch (a) {
         case 1:
@@ -2231,7 +2231,7 @@ var nn = ((t) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 3:
@@ -2285,7 +2285,7 @@ var nn = ((t) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 7:
@@ -2324,7 +2324,7 @@ var nn = ((t) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -2384,7 +2384,7 @@ var nn = ((t) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -2439,7 +2439,7 @@ var nn = ((t) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 2:
@@ -2506,7 +2506,7 @@ var nn = ((t) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -2573,7 +2573,7 @@ var nn = ((t) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -2611,7 +2611,7 @@ var nn = ((t) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -2666,7 +2666,7 @@ var nn = ((t) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -2723,7 +2723,7 @@ var nn = ((t) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 4:
@@ -2766,7 +2766,7 @@ var He = class extends w {
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -2810,7 +2810,7 @@ var He = class extends w {
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -2871,7 +2871,7 @@ var He = class extends w {
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 2:
@@ -2925,7 +2925,7 @@ var He = class extends w {
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -2984,7 +2984,7 @@ var He = class extends w {
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -3040,7 +3040,7 @@ var He = class extends w {
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -3094,7 +3094,7 @@ var it = class extends w {
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -3174,7 +3174,7 @@ var st = class extends w {
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -3232,7 +3232,7 @@ var st = class extends w {
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -3320,7 +3320,7 @@ var st = class extends w {
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -3462,7 +3462,7 @@ var wt = ((a) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 11:
@@ -3523,7 +3523,7 @@ var wt = ((a) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 12:
@@ -3580,7 +3580,7 @@ var wt = ((a) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -3606,7 +3606,7 @@ var wt = ((a) => (
         r = t.pos + i,
         l,
         s;
-      for (; t.pos < r;) {
+      for (; t.pos < r; ) {
         let [a, u] = t.tag();
         switch (a) {
           case 1:
@@ -3656,7 +3656,7 @@ var wt = ((a) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -3708,7 +3708,7 @@ var wt = ((a) => (
     internalBinaryRead(e, t, n, i) {
       let r = i ?? this.create(),
         l = e.pos + t;
-      for (; e.pos < l;) {
+      for (; e.pos < l; ) {
         let [s, a] = e.tag();
         switch (s) {
           case 1:
@@ -3758,7 +3758,7 @@ function kt(o) {
     r = ["B", "V", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0"],
     l = r.length - 1,
     s = (t | BigInt(o)) ^ e;
-  for (; s > 0;) ((r[l] = i[Number(s % BigInt(n))]), (s = s / n), (l -= 1));
+  for (; s > 0; ) ((r[l] = i[Number(s % BigInt(n))]), (s = s / n), (l -= 1));
   return (
     ([r[3], r[9]] = [r[9], r[3]]),
     ([r[4], r[7]] = [r[7], r[4]]),
@@ -3790,7 +3790,7 @@ function Bt(o, e, t) {
   let i = 0,
     r = 0,
     l = 0;
-  for (; r < o.length || l < e.length;) {
+  for (; r < o.length || l < e.length; ) {
     if (l < e.length && i >= e[l][0]) {
       let [s, a] = e[l];
       if (i >= a) {
