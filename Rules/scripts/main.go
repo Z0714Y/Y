@@ -618,7 +618,7 @@ func writeOutput(d *dataSet) error {
   content := strings.TrimRight(strings.Join(append(header, body...), "\n"), "\n") + "\n"
   oldContent := strings.Join(d.Old, "\n")
   newContent := strings.TrimSuffix(content, "\n")
-  if len(d.Old) > 0 && normalizeOutputTimestamp(oldContent) == normalizeOutputTimestamp(newContent) && os.Getenv("RULE_FORCE_UPDATE") != "true" {
+  if len(d.Old) > 0 && normalizeOutputTimestamp(oldContent) == normalizeOutputTimestamp(newContent) {
     writeLog(name + " unchanged; skip writing.")
     return nil
   }
