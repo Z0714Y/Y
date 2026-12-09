@@ -706,6 +706,7 @@ jobs:
           set_source "Hey-sayiwanna" "Scripts/sources/Hey-sayiwanna"
           set_ua_none
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleDirect.sgmodule" AppleDirect.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf" JDPure.qx.conf
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.list" JDPure.qx.list
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule" JDPure.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v17.js" JDPure.v17.js
@@ -713,6 +714,7 @@ jobs:
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule" PDDPure.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v7.js" PDDPure.v7.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v8.js" PDDPure.v8.js
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.v3.js" PDDPure.v3.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.sgmodule" TaobaoFlashPure.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v15.js" TaobaoFlashPure.v15.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v16.js" TaobaoFlashPure.v16.js
@@ -720,8 +722,8 @@ jobs:
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v18.js" TaobaoFlashPure.v18.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v19.js" TaobaoFlashPure.v19.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js" TaobaoFlashPure.v20.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/TencentVideoAdBlock.sgmodule" TencentVideoAdBlock.sgmodule
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/TencentVideoHD-iPad.sgmodule" TencentVideoHD-iPad.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.sgmodule" TencentVideoAdBlock.sgmodule
+          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule" TencentVideoHD-iPad.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.ipad.v1.21.js" Txvideoad.ipad.v1.21.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.21.js" Txvideoad.surge.v1.21.js
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf" WeiboPure.qx.conf
