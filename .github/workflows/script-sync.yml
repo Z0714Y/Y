@@ -895,7 +895,7 @@ jobs:
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
             AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:Logs;
+            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:Logs; then
               PUSHED=true
               break
             fi
@@ -937,7 +937,7 @@ jobs:
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
             AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main;
+            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
               PUSHED=true
               break
             fi
