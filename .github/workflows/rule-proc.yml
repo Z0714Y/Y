@@ -283,7 +283,7 @@ jobs:
           {
             echo "## GitHub Release 发布"
             echo
-            printf -- '- 版本：%s\\n' "$TAG"
+            printf -- '- 版本：%s\n' "$TAG"
             echo "- Y 仓库：$Y_RESULT"
             echo "- R 仓库：$R_RESULT"
           } >> "$GITHUB_STEP_SUMMARY"
