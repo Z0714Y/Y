@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Prettier
-        run: npm install -g prettier@3.6.2 --silent
+        run: npm install -g prettier@latest --silent --no-audit --no-fund --ignore-scripts
 
       - name: Sync files
         id: sync
@@ -58,6 +58,13 @@ jobs:
         run: |
           set -euo pipefail
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git_auth() {
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.extraheader \
+            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+            git "$@"
+          }
+          PRETTIER_BIN="$(command -v prettier)"
           # 1. 初始化运行状态、统计计数器及本次运行的临时记录文件
           CURRENT_SOURCE=""
           TARGET_DIR=""
@@ -76,7 +83,7 @@ jobs:
           : > "$CHANGELOG_FILE"
 
           # 在加载来源登记模块及任何文件修改之前同步远程 main，确保使用最新来源清单并避免报告 Rebase 冲突
-          git -c http.extraheader="$AUTH_HEADER" pull --rebase origin main
+          git_auth pull --rebase origin main
           FORMAT_US=0
           PROCESS_US=0
           COMMIT_US=0
@@ -189,7 +196,8 @@ jobs:
             # 格式化失败或结果为空时保留原始下载内容
             if [[ "$LOCAL_NAME" == *.js ]]; then
               local FORMATTED_PATH="${TMP_PATH}.formatted"
-              if prettier --parser babel --tab-width 2 --end-of-line lf "$TMP_PATH" > "$FORMATTED_PATH" 2>/dev/null &&
+              chmod 644 "$TMP_PATH"
+              if sudo -u nobody -- env -i PATH="$PATH" HOME=/tmp "$PRETTIER_BIN" --parser babel --tab-width 2 --end-of-line lf "$TMP_PATH" > "$FORMATTED_PATH" 2>/dev/null &&
                 [ -s "$FORMATTED_PATH" ]; then
                 mv "$FORMATTED_PATH" "$TMP_PATH"
               else
@@ -730,12 +738,12 @@ jobs:
           PUSH_START="${EPOCHREALTIME/./}"
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
-            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
+            if git_auth push origin HEAD:main; then
               PUSHED=true
               break
             fi
             if [ "$ATTEMPT" -lt 5 ]; then
-              git -c http.extraheader="$AUTH_HEADER" fetch origin main
+              git_auth fetch origin main
               if ! git rebase origin/main; then
                 git rebase --abort || true
                 echo "::error::无法将资源更新变基到最新 main。"
@@ -775,6 +783,13 @@ jobs:
           CHANGELOG_FILE: ${{ runner.temp }}/source-changelog.tsv
         run: |
           set -euo pipefail
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git_auth() {
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.extraheader \
+            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+            git "$@"
+          }
           # 初始化公开仓库的 Git 提交身份及 TSV 字段分隔符
           cd R-public
           git config user.name "github-actions[bot]"
@@ -894,8 +909,7 @@ jobs:
           # 推送失败时先同步远程 Logs，再重放本次提交并重试。
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
-            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:Logs; then
+            if git_auth push origin HEAD:Logs; then
               PUSHED=true
               break
             fi
@@ -921,6 +935,12 @@ jobs:
         run: |
           set -euo pipefail
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git_auth() {
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.extraheader \
+            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+            git "$@"
+          }
           MESSAGE="- R 来源更新记录推送失败，请检查 TOKEN 权限及 R 仓库状态。"
           if grep -Fqx -- "$MESSAGE" Scripts/sources/report.md 2>/dev/null; then
             echo "该失败信息已经记录，无需重复写入。"
@@ -937,12 +957,12 @@ jobs:
           git commit -m "Record logs publish failure"
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
-            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
+            if git_auth push origin HEAD:main; then
               PUSHED=true
               break
             fi
             if [ "$ATTEMPT" -lt 5 ]; then
-              git -c http.extraheader="$AUTH_HEADER" fetch origin main
+              git_auth fetch origin main
               if ! git rebase origin/main; then
                 git rebase --abort || true
                 echo "::error::无法将失败报告变基到最新 main。"
