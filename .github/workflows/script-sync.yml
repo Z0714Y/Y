@@ -914,7 +914,7 @@ jobs:
               break
             fi
             if [ "$ATTEMPT" -lt 5 ]; then
-              git fetch origin +refs/heads/Logs:refs/remotes/origin/Logs
+              git_auth fetch origin +refs/heads/Logs:refs/remotes/origin/Logs
               if ! git rebase origin/Logs; then
                 git rebase --abort || true
                 exit 1
