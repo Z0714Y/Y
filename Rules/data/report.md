@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-09 09:09:38（北京时间）
+> 更新时间：2026-12-09 13:18:59（北京时间）
 
 ## 数据源
 
@@ -8,7 +8,7 @@
 |:---:|:---:|:---:|:---:|:---:|
 | <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>116</small> | <small>0</small> |
 | <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>98</small> | <small>0</small> |
-| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35626</small> | <small>0</small> |
+| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35638</small> | <small>0</small> |
 | <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1492</small> | <small>1</small> |
 | <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
 | <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6335</small> | <small>44</small> |
@@ -426,6 +426,7 @@
 <p>DOMAIN-SUFFIX,asianage.com → DOMAIN-SUFFIX,asianage.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,assembla.com → DOMAIN-SUFFIX,assembla.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,azirevpn.com → DOMAIN-SUFFIX,azirevpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
+<p>DOMAIN-SUFFIX,archive.today → DOMAIN-SUFFIX,archive.today（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,afreecatv.com → DOMAIN-SUFFIX,afreecatv.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,aiosearch.com → DOMAIN-SUFFIX,aiosearch.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,akademiye.org → DOMAIN-SUFFIX,akademiye.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1863,7 +1864,6 @@
 <p>DOMAIN-SUFFIX,myaudiocast.com → DOMAIN-SUFFIX,myaudiocast.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mediachinese.com → DOMAIN-SUFFIX,mediachinese.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mediamatters.org → DOMAIN-SUFFIX,mediamatters.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,megurineluka.com → DOMAIN-SUFFIX,megurineluka.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,metarthunter.com → DOMAIN-SUFFIX,metarthunter.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mingjingnews.com → DOMAIN-SUFFIX,mingjingnews.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mingshengbao.com → DOMAIN-SUFFIX,mingshengbao.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
