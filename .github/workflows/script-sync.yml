@@ -57,7 +57,10 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          SYNC_TOKEN="$TOKEN"
+          GIT_TOKEN="$GH_TOKEN"
+          unset TOKEN GH_TOKEN
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GIT_TOKEN" | base64 -w0)"
           git_auth() {
             GIT_CONFIG_COUNT=1 \
             GIT_CONFIG_KEY_0=http.extraheader \
@@ -139,14 +142,14 @@ jobs:
             # 根据可选认证标记构造请求认证参数
             # 私有仓库文件通过 TOKEN 请求 GitHub Contents API 原始内容
             if [[ "${3:-}" == "token" ]]; then
-              if [[ -z "${TOKEN:-}" ]]; then
+              if [[ -z "${SYNC_TOKEN:-}" ]]; then
                 ERROR_MESSAGE="未配置TOKEN密钥"
                 record_result "$TARGET_DIR" "$LOCAL_NAME" "$FILE_TYPE" "下载失败" "未请求" "0" "$REMOTE_URL" "$ERROR_MESSAGE" "不适用" "-"
                 rm -f "$TMP_PATH" "$CURL_ERROR"
                 echo "::warning title=下载失败::$LOCAL_NAME | 未配置TOKEN密钥"
                 return 0
               fi
-              AUTH_ARGS=(-H "Authorization: Bearer ${TOKEN}" -H "Accept: application/vnd.github.raw")
+              AUTH_ARGS=(-H "Authorization: Bearer ${SYNC_TOKEN}" -H "Accept: application/vnd.github.raw")
             fi
 
             # 在条件语句中捕获 curl 退出码，确保单个请求失败可被记录而不会中断整个同步步骤
@@ -196,8 +199,7 @@ jobs:
             # 格式化失败或结果为空时保留原始下载内容
             if [[ "$LOCAL_NAME" == *.js ]]; then
               local FORMATTED_PATH="${TMP_PATH}.formatted"
-              chmod 644 "$TMP_PATH"
-              if sudo -u nobody -- env -i PATH="$PATH" HOME=/tmp "$PRETTIER_BIN" --parser babel --tab-width 2 --end-of-line lf "$TMP_PATH" > "$FORMATTED_PATH" 2>/dev/null &&
+              if "$PRETTIER_BIN" --parser babel --tab-width 2 --end-of-line lf "$TMP_PATH" > "$FORMATTED_PATH" 2>/dev/null &&
                 [ -s "$FORMATTED_PATH" ]; then
                 mv "$FORMATTED_PATH" "$TMP_PATH"
               else
