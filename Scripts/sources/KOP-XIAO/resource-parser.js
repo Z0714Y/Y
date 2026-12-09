@@ -3984,7 +3984,7 @@ function ALPNValue(value) {
   if (!/^(?:(?:[0-9a-f]{2})+|[0-9a-f]{2}(?::[0-9a-f]{2})+)$/i.test(value))
     return null;
   var hex = value.replace(/:/g, "").toLowerCase();
-  for (var i = 0; i < hex.length;) {
+  for (var i = 0; i < hex.length; ) {
     var bytes = parseInt(hex.slice(i, i + 2), 16);
     i += 2 * (1 + bytes);
     if (!bytes || i > hex.length) return null;
@@ -4908,7 +4908,7 @@ function SurgeScriptOptions(text) {
   var options = Object.create(null);
   var field = /[ \t]*([a-z][\w-]*)[ \t]*=[ \t]*/iy;
   var separator = /,[ \t]*[a-z][\w-]*[ \t]*=/iy;
-  for (var cursor = 0; cursor < text.length;) {
+  for (var cursor = 0; cursor < text.length; ) {
     field.lastIndex = cursor;
     var match = field.exec(text);
     if (!match) NodeInvalid("Surge 脚本参数无效");
@@ -7155,7 +7155,7 @@ function FlowNodeRecords(text, key, flowKeys) {
     depth = 0,
     start = 1;
   tokens.lastIndex = start;
-  for (var token; (token = tokens.exec(text));) {
+  for (var token; (token = tokens.exec(text)); ) {
     var part = token[0];
     if (depth == 0 && (part == "," || part == "]")) {
       var record = text.slice(start, token.index).trim();
