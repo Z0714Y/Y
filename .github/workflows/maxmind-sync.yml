@@ -40,7 +40,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ github.token }}
+          token: ${{ secrets.TOKEN }}
           persist-credentials: false
           fetch-depth: 1
 
@@ -231,7 +231,7 @@ jobs:
       - name: Commit and push
         if: steps.download.outputs.skipped != 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ secrets.TOKEN }}
           FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           set -euo pipefail
@@ -247,6 +247,6 @@ jobs:
           else
             git commit -m "chore: update MaxMind databases"
           fi
-          git pull --rebase origin main
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.extraheader="$AUTH_HEADER" pull --rebase origin main
           git -c http.extraheader="$AUTH_HEADER" push origin main
