@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Prettier
-        run: npm install -g prettier@latest --silent --no-audit --no-fund --ignore-scripts
+        run: npm install -g prettier@3.6.2 --silent --no-audit --no-fund --ignore-scripts
 
       - name: Verify Prettier isolation
         shell: bash
