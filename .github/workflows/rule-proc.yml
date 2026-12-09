@@ -94,6 +94,8 @@ jobs:
         run: go build -o /tmp/rule-generator .
 
       - name: Generate rules
+        env:
+          RULE_FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
         run: /tmp/rule-generator
 
       - name: Commit if changed
