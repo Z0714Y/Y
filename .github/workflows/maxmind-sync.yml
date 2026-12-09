@@ -248,5 +248,11 @@ jobs:
             git commit -m "chore: update MaxMind databases"
           fi
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          git -c http.extraheader="$AUTH_HEADER" pull --rebase origin main
-          git -c http.extraheader="$AUTH_HEADER" push origin main
+          git_auth() {
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.extraheader \
+            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+            git "$@"
+          }
+          git_auth pull --rebase origin main
+          git_auth push origin main
