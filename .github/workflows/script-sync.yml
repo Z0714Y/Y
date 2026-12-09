@@ -302,6 +302,11 @@ jobs:
             local PREFIX="$2"
             local LOCAL_NAME="$3"
             local REMOTE_PATH
+            if [[ "${TREE_OK:-0}" != "1" ]]; then
+              record_result "$TARGET_DIR" "$LOCAL_NAME" "脚本" "下载失败" "不可用" "0" "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/$REMOTE_DIR" "上游文件列表获取失败" "不适用" "-"
+              echo "::warning title=未能获取上游版本::$PREFIX"
+              return 0
+            fi
             REMOTE_PATH=$(jq -r --arg dir "$REMOTE_DIR" --arg prefix "$PREFIX" '
               .tree[] | select(.type == "blob") | .path
               | select(startswith($dir + "/" + $prefix))
@@ -725,9 +730,14 @@ jobs:
           set_source "Hey-sayiwanna" "Scripts/sources/Hey-sayiwanna"
           set_ua_none
           TREE_FILE="$(mktemp "${RUNNER_TEMP:-/tmp}/hey-sayiwanna-tree.XXXXXX")"
-          curl --fail --location --silent --show-error --proto '=https' --connect-timeout 10 --max-time 30 --retry 2 --retry-delay 2 \
-            "https://api.github.com/repos/Hey-sayiwanna/Surge-Modules/git/trees/main?recursive=1" -o "$TREE_FILE"
-          jq -e '.truncated == false and (.tree | type == "array")' "$TREE_FILE" > /dev/null
+          TREE_OK=0
+          if curl --fail --location --silent --show-error --proto '=https' --connect-timeout 10 --max-time 30 --retry 2 --retry-delay 2 \
+            "https://api.github.com/repos/Hey-sayiwanna/Surge-Modules/git/trees/main?recursive=1" -o "$TREE_FILE" &&
+            jq -e '.truncated == false and (.tree | type == "array")' "$TREE_FILE" > /dev/null; then
+            TREE_OK=1
+          else
+            echo "::warning title=上游列表获取失败::Hey-sayiwanna 版本脚本将记录为下载失败，其他来源继续同步。"
+          fi
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleDirect.sgmodule" AppleDirect.sgmodule
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf" JDPure.qx.conf
           sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.list" JDPure.qx.list
