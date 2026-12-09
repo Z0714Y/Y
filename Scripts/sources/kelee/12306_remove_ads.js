@@ -24,7 +24,7 @@ if (url.includes("/mobile.12306.cn/otsmobile/app/mgs/")) {
     "com.cars.otsmobile.newHomePage.initData", // 热门资讯
     "com.cars.otsmobile.newHomePageBussData", // 商品信息流
     // "com.cars.otsmobile.newHomePageRefresh",
-    "com.cars.otsmobile.paySuccBuss.bussEntryShow", // 商业推广
+    "com.cars.otsmobile.paySuccBuss.bussEntryShow" // 商业推广
     // "com.cars.otsmobile.travelPage.initData", // 出行服务
   ];
   if (list12306?.includes(headopt)) {
@@ -36,7 +36,7 @@ if (url.includes("/mobile.12306.cn/otsmobile/app/mgs/")) {
   // 中国农业银行开屏广告
   const listbankabc = [
     "com.bankabc.recommendcenter.homepage.gethpadverinfo",
-    "com.abchina.mbank.common.homepage.getStartParam",
+    "com.abchina.mbank.common.homepage.getStartParam"
   ];
   if (listbankabc?.includes(headopt)) {
     $done();

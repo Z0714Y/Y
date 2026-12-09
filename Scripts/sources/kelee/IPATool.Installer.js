@@ -1,8 +1,7 @@
-const { name, displayVersion, bundleId, fileName } = Object.fromEntries(
-  new URL(decodeURIComponent(decodeURIComponent($request.url))).searchParams,
-);
+const { name,displayVersion,bundleId,fileName } = Object.fromEntries(new URL(decodeURIComponent(decodeURIComponent($request.url))).searchParams);
 
 const url = `http://localhost:8000/${fileName}`;
+
 
 const body = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -42,10 +41,11 @@ const body = `<?xml version="1.0" encoding="UTF-8"?>
 		</dict>
 	</array>
 </dict>
-</plist>`;
+</plist>`
+
 
 if (this.$task) {
-  $done({ body });
+	$done({body})
 } else {
-  $done({ response: { body } });
+	$done({response: {body}})
 }
