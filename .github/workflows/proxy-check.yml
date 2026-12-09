@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: proxy-check
@@ -39,6 +39,18 @@ jobs:
       - name: Run proxy domain check
         working-directory: Rules/proxy-check
         run: go run .
+
+      - name: Commit invalid domain lists
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Rules/proxy-check/Proxy-invalid.txt Rules/proxy-check/Direct-invalid.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Update invalid domain lists"
+            git push
+          else
+            echo "Invalid domain lists unchanged."
+          fi
 
       - name: Upload report
         if: always() && hashFiles('Rules/proxy-check/*-report.txt') != ''
