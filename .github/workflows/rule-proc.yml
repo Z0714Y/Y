@@ -165,7 +165,7 @@ jobs:
           set -Eeuo pipefail
 
           # 更新目标分支到远程最新版本，保留分支中的其他文件。
-          git -C r-repo fetch origin refs/heads/Rules
+          git_auth -C r-repo fetch origin refs/heads/Rules
           git -C r-repo checkout -B Rules FETCH_HEAD
 
           # 检查源文件并复制到 R/Rules 根目录。
