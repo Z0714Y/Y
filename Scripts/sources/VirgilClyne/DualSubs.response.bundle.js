@@ -729,7 +729,10 @@ var i = {
             languageCode: "fr",
             languageName: { simpleText: "français - 法语" },
           },
-          { languageCode: "sa", languageName: { simpleText: "संस्कृतम् - 梵语" } },
+          {
+            languageCode: "sa",
+            languageName: { simpleText: "संस्कृतम् - 梵语" },
+          },
           {
             languageCode: "fil",
             languageName: { simpleText: "Filipino - 菲律宾语" },
@@ -763,7 +766,10 @@ var i = {
             languageName: { simpleText: "Kreyòl ayisyen - 海地克里奥尔语" },
           },
           { languageCode: "ko", languageName: { simpleText: "한국어 - 韩语" } },
-          { languageCode: "ha", languageName: { simpleText: "هَوُسَ - 豪萨语" } },
+          {
+            languageCode: "ha",
+            languageName: { simpleText: "هَوُسَ - 豪萨语" },
+          },
           {
             languageCode: "nl",
             languageName: { simpleText: "Nederlands - 荷兰语" },
@@ -1908,7 +1914,7 @@ function k(e, a) {
 }
 function C(e, a) {
   if (e >= 0) {
-    for (; e > 127;) (a.push((127 & e) | 128), (e >>>= 7));
+    for (; e > 127; ) (a.push((127 & e) | 128), (e >>>= 7));
     a.push(e);
   } else {
     for (let t = 0; t < 9; t++) (a.push((127 & e) | 128), (e >>= 7));
@@ -2115,7 +2121,7 @@ class A {
     let a = this.pos;
     switch (e) {
       case h.Varint:
-        for (; 128 & this.buf[this.pos++];);
+        for (; 128 & this.buf[this.pos++]; );
         break;
       case h.Bit64:
         this.pos += 4;
@@ -2128,7 +2134,7 @@ class A {
         break;
       case h.StartGroup:
         let t;
-        for (; (t = this.tag()[1]) !== h.EndGroup;) this.skip(t);
+        for (; (t = this.tag()[1]) !== h.EndGroup; ) this.skip(t);
         break;
       default:
         throw new Error("cant skip wire type " + e);
@@ -2261,7 +2267,7 @@ class V {
     );
   }
   uint32(e) {
-    for (D(e); e > 127;) (this.buf.push((127 & e) | 128), (e >>>= 7));
+    for (D(e); e > 127; ) (this.buf.push((127 & e) | 128), (e >>>= 7));
     return (this.buf.push(e), this);
   }
   int32(e) {
@@ -3092,7 +3098,7 @@ class ee {
   read(e, a, t, n) {
     this.prepare();
     const s = void 0 === n ? e.len : e.pos + n;
-    for (; e.pos < s;) {
+    for (; e.pos < s; ) {
       const [n, s] = e.tag(),
         r = this.fieldNoToField.get(n);
       if (!r) {
@@ -3122,7 +3128,7 @@ class ee {
             let t = i[l];
             if (s == h.LengthDelimited && a != X.STRING && a != X.BYTES) {
               let s = e.uint32() + e.pos;
-              for (; e.pos < s;) t.push(this.scalar(e, a, n));
+              for (; e.pos < s; ) t.push(this.scalar(e, a, n));
             } else t.push(this.scalar(e, a, n));
           } else i[l] = this.scalar(e, a, n);
           break;
@@ -3144,7 +3150,7 @@ class ee {
       s,
       r = a.uint32(),
       i = a.pos + r;
-    for (; a.pos < i;) {
+    for (; a.pos < i; ) {
       let [r, i] = a.tag();
       switch (r) {
         case 1:

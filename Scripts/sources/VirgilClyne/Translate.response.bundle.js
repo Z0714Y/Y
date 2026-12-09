@@ -832,7 +832,7 @@ class o {
     (this.#c.push(e), this.#d.push(t), this.#h(this.#c, this.#d));
   }
   delete(e, t) {
-    for (; this.#c.indexOf(e) > -1;)
+    for (; this.#c.indexOf(e) > -1; )
       (this.#d.splice(this.#c.indexOf(e), 1),
         this.#c.splice(this.#c.indexOf(e), 1));
     this.#h(this.#c, this.#d);
@@ -1160,7 +1160,7 @@ class c {
             n = { children: [] };
           let s = n;
           const r = [];
-          for (let e = 0; e < a;) {
+          for (let e = 0; e < a; ) {
             const a = t[e++];
             a && l(a);
             const n = t[e++];
@@ -1175,7 +1175,7 @@ class c {
             switch (a[0]) {
               case "/": {
                 const t = e.replace(/^\/|[\s/].*$/g, "").toLowerCase();
-                for (; r.length;) {
+                for (; r.length; ) {
                   const e = s?.name?.toLowerCase?.();
                   if (((s = r.pop()), e === t)) break;
                 }
@@ -1247,7 +1247,7 @@ class c {
               ((e = (function (e, t) {
                 var a = 0,
                   n = [];
-                for (; a < e.length;) n.push(e.slice(a, (a += t)));
+                for (; a < e.length; ) n.push(e.slice(a, (a += t)));
                 return n;
               })(e, 2)),
                 (a = Object.fromEntries(e)));
@@ -1758,7 +1758,10 @@ var d = {
             languageCode: "fr",
             languageName: { simpleText: "français - 法语" },
           },
-          { languageCode: "sa", languageName: { simpleText: "संस्कृतम् - 梵语" } },
+          {
+            languageCode: "sa",
+            languageName: { simpleText: "संस्कृतम् - 梵语" },
+          },
           {
             languageCode: "fil",
             languageName: { simpleText: "Filipino - 菲律宾语" },
@@ -1792,7 +1795,10 @@ var d = {
             languageName: { simpleText: "Kreyòl ayisyen - 海地克里奥尔语" },
           },
           { languageCode: "ko", languageName: { simpleText: "한국어 - 韩语" } },
-          { languageCode: "ha", languageName: { simpleText: "هَوُسَ - 豪萨语" } },
+          {
+            languageCode: "ha",
+            languageName: { simpleText: "هَوُسَ - 豪萨语" },
+          },
           {
             languageCode: "nl",
             languageName: { simpleText: "Nederlands - 荷兰语" },
@@ -3924,7 +3930,7 @@ function P(e, t) {
 }
 function F(e, t) {
   if (e >= 0) {
-    for (; e > 127;) (t.push((127 & e) | 128), (e >>>= 7));
+    for (; e > 127; ) (t.push((127 & e) | 128), (e >>>= 7));
     t.push(e);
   } else {
     for (let a = 0; a < 9; a++) (t.push((127 & e) | 128), (e >>= 7));
@@ -4131,7 +4137,7 @@ class Z {
     let t = this.pos;
     switch (e) {
       case $.Varint:
-        for (; 128 & this.buf[this.pos++];);
+        for (; 128 & this.buf[this.pos++]; );
         break;
       case $.Bit64:
         this.pos += 4;
@@ -4144,7 +4150,7 @@ class Z {
         break;
       case $.StartGroup:
         let a;
-        for (; (a = this.tag()[1]) !== $.EndGroup;) this.skip(a);
+        for (; (a = this.tag()[1]) !== $.EndGroup; ) this.skip(a);
         break;
       default:
         throw new Error("cant skip wire type " + e);
@@ -4277,7 +4283,7 @@ class te {
     );
   }
   uint32(e) {
-    for (q(e); e > 127;) (this.buf.push((127 & e) | 128), (e >>>= 7));
+    for (q(e); e > 127; ) (this.buf.push((127 & e) | 128), (e >>>= 7));
     return (this.buf.push(e), this);
   }
   int32(e) {
@@ -5108,7 +5114,7 @@ class fe {
   read(e, t, a, n) {
     this.prepare();
     const s = void 0 === n ? e.len : e.pos + n;
-    for (; e.pos < s;) {
+    for (; e.pos < s; ) {
       const [n, s] = e.tag(),
         r = this.fieldNoToField.get(n);
       if (!r) {
@@ -5138,7 +5144,7 @@ class fe {
             let a = i[l];
             if (s == $.LengthDelimited && t != ie.STRING && t != ie.BYTES) {
               let s = e.uint32() + e.pos;
-              for (; e.pos < s;) a.push(this.scalar(e, t, n));
+              for (; e.pos < s; ) a.push(this.scalar(e, t, n));
             } else a.push(this.scalar(e, t, n));
           } else i[l] = this.scalar(e, t, n);
           break;
@@ -5160,7 +5166,7 @@ class fe {
       s,
       r = t.uint32(),
       i = t.pos + r;
-    for (; t.pos < i;) {
+    for (; t.pos < i; ) {
       let [r, i] = t.tag();
       switch (r) {
         case 1:
@@ -5805,7 +5811,7 @@ const Ge = new (class extends Ce {
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
       r = e.pos + t;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [t, n] = e.tag();
       switch (t) {
         case 1:
@@ -5862,7 +5868,7 @@ const Je = new (class extends Ce {
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
       r = e.pos + t;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [t, n] = e.tag();
       switch (t) {
         case 1:
@@ -5924,7 +5930,7 @@ const Ze = new (class extends Ce {
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
       r = e.pos + t;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [t, n] = e.tag();
       switch (t) {
         case 1:
@@ -5977,7 +5983,7 @@ const Xe = new (class extends Ce {
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
       r = e.pos + t;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [t, n] = e.tag();
       switch (t) {
         case 1:
@@ -6033,7 +6039,7 @@ const Ye = new (class extends Ce {
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
       r = e.pos + t;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [t, n] = e.tag();
       switch (t) {
         case 1:
@@ -6077,7 +6083,7 @@ const qe = new (class extends Ce {
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
       r = e.pos + t;
-    for (; e.pos < r;) {
+    for (; e.pos < r; ) {
       let [t, n] = e.tag();
       switch (t) {
         case 1:
@@ -6186,7 +6192,7 @@ const Qe = new (class extends Ce {
     internalBinaryRead(e, t, a, n) {
       let s = n ?? this.create(),
         r = e.pos + t;
-      for (; e.pos < r;) {
+      for (; e.pos < r; ) {
         let [t, n] = e.tag();
         switch (t) {
           case 1:
@@ -6331,7 +6337,7 @@ async function nt(
         t.log("☑️ Chunk Array");
         let n = 0,
           s = [];
-        for (; n < e.length;) s.push(e.slice(n, (n += a)));
+        for (; n < e.length; ) s.push(e.slice(n, (n += a)));
         return s;
       })(n, c);
       g = await Promise.all(
