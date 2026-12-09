@@ -48,6 +48,17 @@ jobs:
       - name: Install Prettier
         run: npm install -g prettier@latest --silent --no-audit --no-fund --ignore-scripts
 
+      - name: Verify Prettier isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          PRETTIER_BIN="$(command -v prettier)"
+          TEST_FILE="$GITHUB_WORKSPACE/.prettier-isolation-test.js"
+          trap 'rm -f "$TEST_FILE"' EXIT
+          printf 'const value = 1;\\n' > "$TEST_FILE"
+          chmod 644 "$TEST_FILE"
+          sudo -u nobody -- env -i PATH="$PATH" HOME=/tmp "$PRETTIER_BIN" --parser babel "$TEST_FILE" > /dev/null
+
       - name: Sync files
         id: sync
         shell: bash
@@ -199,7 +210,8 @@ jobs:
             # 格式化失败或结果为空时保留原始下载内容
             if [[ "$LOCAL_NAME" == *.js ]]; then
               local FORMATTED_PATH="${TMP_PATH}.formatted"
-              if "$PRETTIER_BIN" --parser babel --tab-width 2 --end-of-line lf "$TMP_PATH" > "$FORMATTED_PATH" 2>/dev/null &&
+              chmod 644 "$TMP_PATH"
+              if sudo -u nobody -- env -i PATH="$PATH" HOME=/tmp "$PRETTIER_BIN" --parser babel --tab-width 2 --end-of-line lf "$TMP_PATH" > "$FORMATTED_PATH" 2>/dev/null &&
                 [ -s "$FORMATTED_PATH" ]; then
                 mv "$FORMATTED_PATH" "$TMP_PATH"
               else
