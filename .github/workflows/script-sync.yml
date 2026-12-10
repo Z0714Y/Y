@@ -76,6 +76,9 @@ jobs:
           TOKEN="$SYNC_TOKEN" go run Res/ThirdParty/sync.go
           unset SYNC_TOKEN
 
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           # 按 config.json 中的来源顺序分组提交，包含新增、更新和旧版本删除。
           CHANGED=0
           GROUP_COUNT="$(jq '.groups | length' "$SYNC_MANIFEST")"
