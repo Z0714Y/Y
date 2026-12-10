@@ -28,6 +28,8 @@ const (
 	configPath = "Res/ThirdParty/config.json"
 	reportPath = "Res/ThirdParty/report.md"
 	maxSize = 50 << 20
+	downloadWorkers = 10
+	formatWorkers = 3
 )
 
 type source struct {
@@ -106,8 +108,8 @@ type syncer struct {
 }
 
 type syncTask struct {
-	src      source
-	groupID  int
+	src       source
+	groupID   int
 	remoteURL string
 	name     string
 	prefix   string
@@ -156,7 +158,7 @@ func run() error {
 		},
 		token: os.Getenv("TOKEN"),
 		trees: make(map[string][]string),
-		formatSem: make(chan struct{}, 3),
+		formatSem: make(chan struct{}, formatWorkers),
 	}
 
 	m := manifest{}
@@ -214,7 +216,7 @@ func run() error {
 	if len(tasks) > 0 {
 		jobs := make(chan int)
 		var wg sync.WaitGroup
-		for i := 0; i < 10; i++ {
+		for i := 0; i < downloadWorkers; i++ {
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
