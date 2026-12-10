@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-09 23:14:01（北京时间）
+> 更新时间：2026-12-10 17:12:53（北京时间）
 
 ## 数据源
 
@@ -8,10 +8,10 @@
 |:---:|:---:|:---:|:---:|:---:|
 | <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>116</small> | <small>0</small> |
 | <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>98</small> | <small>0</small> |
-| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35638</small> | <small>0</small> |
-| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1492</small> | <small>1</small> |
+| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35662</small> | <small>0</small> |
+| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1491</small> | <small>1</small> |
 | <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
-| <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6333</small> | <small>44</small> |
+| <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6334</small> | <small>44</small> |
 | <small>ACL4SSR</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>173</small> | <small>0</small> |
 
 ### 异常与处理详情
@@ -75,18 +75,18 @@
 
 ## 规则冲突
 
-共 **3487 项**
+共 **3488 项**
 
 ### proxy
 
 | 类型 | 数量 |
 |---|---:|
 | 远程规则覆盖 | 182 |
-| 远程规则重复 | 2748 |
+| 远程规则重复 | 2749 |
 | 白名单过滤 | 1 |
 | 白名单未生效 | 31 |
 
-**proxy · 明细（2962 项）**
+**proxy · 明细（2963 项）**
 
 **远程规则覆盖 · 182 项**
 
@@ -278,7 +278,7 @@
 </details></li>
 </ul>
 
-**远程规则重复 · 2748 项**
+**远程规则重复 · 2749 项**
 
 <ul>
 <li style="list-style:none"><details>
@@ -510,6 +510,7 @@
 <p>DOMAIN-SUFFIX,bybit.com → DOMAIN-SUFFIX,bybit.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,byrut.org → DOMAIN-SUFFIX,byrut.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bbci.co.uk → DOMAIN-SUFFIX,bbci.co.uk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
+<p>DOMAIN-SUFFIX,baizhi.org → DOMAIN-SUFFIX,baizhi.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,beevpn.com → DOMAIN-SUFFIX,beevpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bet365.com → DOMAIN-SUFFIX,bet365.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bigone.com → DOMAIN-SUFFIX,bigone.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
