@@ -14,10 +14,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
   } else {
     console.log(`无需处理开屏广告:${body.error_code}`);
   }
-} else if (
-  url.includes("tiebaads/commonbatch") &&
-  method === postMethod
-) {
+} else if (url.includes("tiebaads/commonbatch") && method === postMethod) {
   // 看图模式下的广告
   let adCmd = getUrlParamValue(url, "adcmd");
   if (!adCmd) {
@@ -71,11 +68,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
     }
   } else {
     console.log(`body:${$response.body}`);
-    $notification.post(
-      notifyTitle,
-      "贴吧-sync",
-      "无floating_icon字段"
-    );
+    $notification.post(notifyTitle, "贴吧-sync", "无floating_icon字段");
   }
 
   // 回帖栏的广告
@@ -90,23 +83,15 @@ if (url.includes("c/f/ad/getSplashAd")) {
     }
   } else {
     console.log(`body:${$response.body}`);
-    $notification.post(
-      notifyTitle,
-      "贴吧-sync",
-      "无advertisement_config字段"
-    );
+    $notification.post(notifyTitle, "贴吧-sync", "无advertisement_config字段");
   }
 
   // 部分广告配置在abtest中
-  if (
-    body.cloud_control_data_info?.common_config
-      ?.external_abtest_switch
-  ) {
+  if (body.cloud_control_data_info?.common_config?.external_abtest_switch) {
     console.log(
       `去除external_abtest_switch:${body.cloud_control_data_info.common_config.external_abtest_switch}`
     );
-    body.cloud_control_data_info.common_config.external_abtest_switch =
-      null;
+    body.cloud_control_data_info.common_config.external_abtest_switch = null;
   }
   if ("config" in body) {
     if (body.config?.switch) {
@@ -138,49 +123,35 @@ if (url.includes("c/f/ad/getSplashAd")) {
     }
   } else {
     console.log(`body:${$response.body}`);
-    $notification.post(
-      notifyTitle,
-      "贴吧-sync",
-      "无config字段"
-    );
+    $notification.post(notifyTitle, "贴吧-sync", "无config字段");
   }
 
   if ("screen_fill_data_result" in body) {
     if (
-      body.screen_fill_data_result
-        .screen_fill_advertisement_bear_switch === "1"
+      body.screen_fill_data_result.screen_fill_advertisement_bear_switch === "1"
     ) {
-      body.screen_fill_data_result.screen_fill_advertisement_bear_switch =
-        "0";
+      body.screen_fill_data_result.screen_fill_advertisement_bear_switch = "0";
       console.log("开屏不展示小熊广告");
     } else {
-      console.log(
-        "无需修改screen_fill_advertisement_bear_switch"
-      );
+      console.log("无需修改screen_fill_advertisement_bear_switch");
     }
     if (
-      body.screen_fill_data_result
-        .screen_fill_advertisement_plj_cpc_switch === "1"
+      body.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch ===
+      "1"
     ) {
       body.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch =
         "0";
       console.log("开屏不展示序章CPC");
     } else {
-      console.log(
-        "无需修改screen_fill_advertisement_plj_cpc_switch"
-      );
+      console.log("无需修改screen_fill_advertisement_plj_cpc_switch");
     }
     if (
-      body.screen_fill_data_result
-        .screen_fill_advertisement_plj_switch === "1"
+      body.screen_fill_data_result.screen_fill_advertisement_plj_switch === "1"
     ) {
-      body.screen_fill_data_result.screen_fill_advertisement_plj_switch =
-        "0";
+      body.screen_fill_data_result.screen_fill_advertisement_plj_switch = "0";
       console.log("开屏不展示序章");
     } else {
-      console.log(
-        "无需修改screen_fill_advertisement_plj_switch"
-      );
+      console.log("无需修改screen_fill_advertisement_plj_switch");
     }
   } else {
     console.log(`body:${$response.body}`);
@@ -200,11 +171,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
     }
   } else {
     console.log(`body:${$response.body}`);
-    $notification.post(
-      notifyTitle,
-      "贴吧-sync",
-      "无ad_stlog_switch字段"
-    );
+    $notification.post(notifyTitle, "贴吧-sync", "无ad_stlog_switch字段");
   }
 
   if ("lcs_strategy" in body) {
@@ -218,11 +185,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
     }
   } else {
     console.log(`body:${$response.body}`);
-    $notification.post(
-      notifyTitle,
-      "贴吧-sync",
-      "无lcs_strategy字段"
-    );
+    $notification.post(notifyTitle, "贴吧-sync", "无lcs_strategy字段");
   }
 } else if (url.includes("c/f/frs/page")) {
   console.log("贴吧-FrsPage");
@@ -267,9 +230,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
   const bannerGoodsInfoLength =
     body.banner_list?.pb_banner_ad?.goods_info?.length;
   if (bannerGoodsInfoLength) {
-    console.log(
-      `去除pb_banner_ad的goods_info:${bannerGoodsInfoLength}`
-    );
+    console.log(`去除pb_banner_ad的goods_info:${bannerGoodsInfoLength}`);
     body.banner_list.pb_banner_ad.goods_info = [];
   }
 } else if (url.includes("c/f/excellent/personalized")) {
@@ -286,11 +247,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
   console.log("贴吧-generalTabList");
   removeGoodsInfo(body.app_list);
 } else {
-  $notification.post(
-    notifyTitle,
-    "路径/请求方法匹配错误:",
-    method + "," + url
-  );
+  $notification.post(notifyTitle, "路径/请求方法匹配错误:", method + "," + url);
 }
 
 body = JSON.stringify(body);
