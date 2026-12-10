@@ -483,10 +483,12 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 		full := filepath.Join(src.Target, entry.Name())
 		old, err := os.ReadFile(full)
 		if err != nil {
+			s.addWriteFailure(src, entry.Name(), "脚本", rawURL, "读取旧版本失败: "+err.Error())
 			continue
 		}
 		diff := makeDiff(old, nil, false)
 		if err := os.Remove(full); err != nil {
+			s.addWriteFailure(src, entry.Name(), "脚本", rawURL, "删除旧版本失败: "+err.Error())
 			continue
 		}
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: entry.Name(), Type: "脚本", Status: "删除成功", HTTP: "-", URL: rawURL, Error: "-", Format: "不适用", Diff: diff})
