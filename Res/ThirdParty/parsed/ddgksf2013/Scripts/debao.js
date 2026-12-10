@@ -84,8 +84,8 @@ async function signin() {
         Host: "h5.youzan.com",
         "User-Agent": signheaders["User-Agent"],
         "Accept-Language": "en-us",
-        Accept: "*/*",
-      },
+        Accept: "*/*"
+      }
     };
     //console.log(JSON.stringify(url));
     $.get(url, (err, resp, data) => {

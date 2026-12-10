@@ -36,7 +36,7 @@ const mainConfig = {
     profileSkin1: null,
     profileSkin2: null,
     tabIconVersion: 0,
-    tabIconPath: "",
+    tabIconPath: ""
   },
   itemMenusConfig = {
     creator_task: !1,
@@ -62,7 +62,7 @@ const mainConfig = {
     mblog_menus_shield: !0,
     mblog_menus_report: !0,
     mblog_menus_apeal: !0,
-    mblog_menus_home: !0,
+    mblog_menus_home: !0
   },
   modifyCardsUrls = ["/cardlist", "video/community_tab", "searchall"],
   modifyStatusesUrls = [
@@ -71,7 +71,7 @@ const mainConfig = {
     "statuses/unread_friends_timeline",
     "statuses/unread_hot_timeline",
     "groups/timeline",
-    "statuses/friends_timeline",
+    "statuses/friends_timeline"
   ],
   otherUrls = {
     "/profile/me": "removeHome",
@@ -104,12 +104,11 @@ const mainConfig = {
     "php?a=search_topic": "removeSearchTopic",
     "ad/realtime": "removeRealtimeAd",
     "ad/preload": "removeAdPreload",
-    "php?a=open_app": "removeAdBanner",
+    "php?a=open_app": "removeAdBanner"
   };
 function getModifyMethod(e) {
   for (const o of modifyCardsUrls) if (-1 < e.indexOf(o)) return "removeCards";
-  for (const i of modifyStatusesUrls)
-    if (-1 < e.indexOf(i)) return "removeTimeLine";
+  for (const i of modifyStatusesUrls) if (-1 < e.indexOf(i)) return "removeTimeLine";
   for (var [t, a] of Object.entries(otherUrls)) if (-1 < e.indexOf(t)) return a;
   return null;
 }
@@ -142,9 +141,9 @@ function removeSearchTopic(e) {
   return (
     e.data &&
       0 !== e.data.search_topic?.cards.length &&
-      ((e.data.search_topic.cards = Object.values(
-        e.data.search_topic.cards,
-      ).filter((e) => !("searchtop" == e.type))),
+      ((e.data.search_topic.cards = Object.values(e.data.search_topic.cards).filter(
+        (e) => !("searchtop" == e.type)
+      )),
       e.data.trending_topic) &&
       delete e.data.trending_topic,
     e
@@ -156,7 +155,7 @@ function modifiedUserCenter(e) {
       0 !== e.data.length &&
       e.data.cards &&
       (e.data.cards = Object.values(e.data.cards).filter(
-        (e) => !("personal_vip" == e.items[0].type),
+        (e) => !("personal_vip" == e.items[0].type)
       )),
     e
   );
@@ -178,10 +177,7 @@ function squareHandler(e) {
   return (e.items, e);
 }
 function removeMainTab(e) {
-  if (
-    (e.loadedInfo && e.loadedInfo.headers && delete e.loadedInfo.headers,
-    e.items)
-  ) {
+  if ((e.loadedInfo && e.loadedInfo.headers && delete e.loadedInfo.headers, e.items)) {
     var t,
       a = [];
     for (t of e.items)
@@ -197,35 +193,29 @@ function removeMainTab(e) {
   return e;
 }
 function removeMain(e) {
-  if (
-    (e.loadedInfo && e.loadedInfo.headers && delete e.loadedInfo.headers,
-    e.items)
-  ) {
+  if ((e.loadedInfo && e.loadedInfo.headers && delete e.loadedInfo.headers, e.items)) {
     var t,
       a = [];
     for (t of e.items)
       "feed" == t.category
         ? isAd(t.data) || a.push(t)
         : "group" == t.category
-          ? 0 < t.items.length &&
-            t.items[0].data?.itemid?.includes("search_input")
+          ? 0 < t.items.length && t.items[0].data?.itemid?.includes("search_input")
             ? ((t.items = t.items.filter(
                 (e) =>
                   e?.data?.itemid?.includes("mine_topics") ||
                   e?.data?.itemid?.includes("search_input") ||
-                  202 == e?.data?.card_type,
+                  202 == e?.data?.card_type
               )),
               (t.items[0].data.hotwords = [{ word: "搜索超话", tip: "" }]),
               a.push(t))
-            : (0 < t.items.length &&
-                t.items[0].data?.itemid?.includes("top_title")) ||
+            : (0 < t.items.length && t.items[0].data?.itemid?.includes("top_title")) ||
               (0 < t.items.length &&
                 (t.items = Object.values(t.items).filter(
-                  (e) => "feed" === e.category || "card" === e.category,
+                  (e) => "feed" === e.category || "card" === e.category
                 )),
               a.push(t))
-          : (t.data?.card_type && -1 < [202, 200].indexOf(t.data.card_type)) ||
-            a.push(t);
+          : (t.data?.card_type && -1 < [202, 200].indexOf(t.data.card_type)) || a.push(t);
     ((e.items = a), log("removeMain success"));
   }
   return e;
@@ -239,10 +229,7 @@ function topicHandler(e) {
       let e = !0;
       if (a.mblog) {
         var i = a.mblog.buttons;
-        mainConfig.removeUnfollowTopic &&
-          i &&
-          "follow" == i[0].type &&
-          (e = !1);
+        mainConfig.removeUnfollowTopic && i && "follow" == i[0].type && (e = !1);
       } else {
         if (!mainConfig.removeUnusedPart) continue;
         if ("bottom_mix_activity" == a.itemid) e = !1;
@@ -254,21 +241,17 @@ function topicHandler(e) {
           var r = i[0];
           if (
             -1 <
-            [
-              "guess_like_title",
-              "cats_top_title",
-              "chaohua_home_readpost_samecity_title",
-            ].indexOf(r.itemid)
+            ["guess_like_title", "cats_top_title", "chaohua_home_readpost_samecity_title"].indexOf(
+              r.itemid
+            )
           )
             e = !1;
           else if (1 < i.length) {
             var n,
               d = [];
             for (n of i)
-              -1 ==
-                ["chaohua_discovery_banner_1", "bottom_mix_activity"].indexOf(
-                  n.itemid,
-                ) && d.push(n);
+              -1 == ["chaohua_discovery_banner_1", "bottom_mix_activity"].indexOf(n.itemid) &&
+                d.push(n);
             a.card_group = d;
           }
         }
@@ -287,10 +270,8 @@ function removeSearchMain(e) {
     for (a of t)
       a.payload &&
         (a.payload?.items && (a.payload.items = []),
-        a.payload?.loadedInfo?.searchBarContent &&
-          (a.payload.loadedInfo.searchBarContent = [{}]),
-        a.payload?.loadedInfo?.headerBack &&
-          (a.payload.loadedInfo.headerBack.channelStyleMap = {}),
+        a.payload?.loadedInfo?.searchBarContent && (a.payload.loadedInfo.searchBarContent = [{}]),
+        a.payload?.loadedInfo?.headerBack && (a.payload.loadedInfo.headerBack.channelStyleMap = {}),
         delete a.titleInfoAbsorb,
         delete a.titleInfo,
         delete a.title,
@@ -312,9 +293,7 @@ function removeHeader(e) {
         ((t.items = t.items
           .filter(
             (e) =>
-              void 0 === e.data?.card_type ||
-              101 === e.data?.card_type ||
-              17 === e.data?.card_type,
+              void 0 === e.data?.card_type || 101 === e.data?.card_type || 17 === e.data?.card_type
           )
           .map((e) => (17 === e.data?.card_type && (e.data.col = 1), e))),
         0 < t.items.length) &&
@@ -347,9 +326,7 @@ function removeSearch(e) {
     for (t of e.items)
       "feed" == t.category
         ? isAd(t.data) ||
-          (t.data?.page_info?.video_limit &&
-            delete t.data.page_info.video_limit,
-          a.push(t))
+          (t.data?.page_info?.video_limit && delete t.data.page_info.video_limit, a.push(t))
         : "group" == t.category
           ? ("guess" === t.header?.type && "search" != t.itemExt?.filterType) ||
             ((t.items = t.items
@@ -358,7 +335,7 @@ function removeSearch(e) {
                   (void 0 === e.data?.card_type ||
                     17 === e.data?.card_type ||
                     10 === e.data?.card_type) &&
-                  "广告" !== e.data?.content_auth_info?.content_auth_title,
+                  "广告" !== e.data?.content_auth_info?.content_auth_title
               )
               .map((e) => (17 === e.data?.card_type && (e.data.col = 1), e))),
             0 < t.items.length && a.push(t))
@@ -377,16 +354,9 @@ function removeMsgAd(e) {
       a = [];
     for (t of e.items)
       "hotword" == t.itemId
-        ? ((t.items = t.items.filter((e) =>
-            e?.data?.pic?.includes("com/wb_search"),
-          )),
-          a.push(t))
-        : "text" == t.type &&
-          t?.text?.content?.includes("实时热点") &&
-          a.push(t);
-    ((e.items = a),
-      e.channelInfo && delete e.channelInfo,
-      log("remove_search success"));
+        ? ((t.items = t.items.filter((e) => e?.data?.pic?.includes("com/wb_search"))), a.push(t))
+        : "text" == t.type && t?.text?.content?.includes("实时热点") && a.push(t);
+    ((e.items = a), e.channelInfo && delete e.channelInfo, log("remove_search success"));
   }
   return e;
 }
@@ -403,7 +373,7 @@ function removePage(e) {
             e?.actionlog?.ext?.includes("ads_word") ||
             e?.itemid?.includes("t:51") ||
             e?.itemid?.includes("ads_word")
-          ),
+          )
       )),
     e
   );
@@ -454,8 +424,7 @@ function isBlock(e) {
   return !1;
 }
 function removeTimeLine(e) {
-  for (const a of ["ad", "advertises", "trends", "headers"])
-    e[a] && delete e[a];
+  for (const a of ["ad", "advertises", "trends", "headers"]) e[a] && delete e[a];
   if (e.statuses) {
     var t = [];
     for (const o of e.statuses)
@@ -494,21 +463,15 @@ function itemExtendHandler(e) {
     e.head_cards && delete e.head_cards,
     e.page_alerts && (e.page_alerts = null));
   try {
-    -1 <
-      e.trend.extra_struct.extBtnInfo.btn_picurl.indexOf(
-        "timeline_icon_ad_delete",
-      ) && delete e.trend;
+    -1 < e.trend.extra_struct.extBtnInfo.btn_picurl.indexOf("timeline_icon_ad_delete") &&
+      delete e.trend;
   } catch (e) {}
   if (mainConfig.modifyMenus && e.custom_action_list) {
     var a = [];
     for (const r of e.custom_action_list) {
       var o = r.type,
         i = itemMenusConfig[o];
-      void 0 === i
-        ? a.push(r)
-        : "mblog_menus_copy_url" === o
-          ? a.unshift(r)
-          : i && a.push(r);
+      void 0 === i ? a.push(r) : "mblog_menus_copy_url" === o ? a.unshift(r) : i && a.push(r);
     }
     e.custom_action_list = a;
   }
@@ -520,10 +483,7 @@ function updateFollowOrder(e) {
       if ("mainnums_friends" === t.itemId)
         return (
           (a = t.click.modules[0].scheme),
-          (t.click.modules[0].scheme = a.replace(
-            "231093_-_selfrecomm",
-            "231093_-_selffollowed",
-          )),
+          (t.click.modules[0].scheme = a.replace("231093_-_selfrecomm", "231093_-_selffollowed")),
           void log("updateFollowOrder success")
         );
     }
@@ -539,8 +499,7 @@ function updateProfileSkin(t, e) {
       for (var o of t.items)
         if (o.image)
           try {
-            ("alpha" != (dm = o.image.style.darkMode) &&
-              (o.image.style.darkMode = "alpha"),
+            ("alpha" != (dm = o.image.style.darkMode) && (o.image.style.darkMode = "alpha"),
               (o.image.iconUrl = a[e++]),
               o.dot && (o.dot = []));
           } catch (e) {}
@@ -557,8 +516,8 @@ function removeHome(e) {
     for (t of e.items) {
       var o = t.itemId;
       "profileme_mine" == o
-        ? ((t = mainConfig.removeHomeVip ? removeHomeVip(t) : t).header
-            ?.vipIcon && delete t.header.vipIcon,
+        ? ((t = mainConfig.removeHomeVip ? removeHomeVip(t) : t).header?.vipIcon &&
+            delete t.header.vipIcon,
           updateFollowOrder(t),
           a.push(t))
         : "100505_-_top8" == o
@@ -567,14 +526,10 @@ function removeHome(e) {
             ? "grid" == t.type
               ? (updateProfileSkin(t, "profileSkin2"), a.push(t))
               : mainConfig.removeHomeCreatorTask || a.push(t)
-            : ("100505_-_chaohua" != o &&
-                "100505_-_manage" != o &&
-                "100505_-_recentlyuser" != o) ||
+            : ("100505_-_chaohua" != o && "100505_-_manage" != o && "100505_-_recentlyuser" != o) ||
               (0 < t.images?.length &&
                 (t.images = t.images.filter(
-                  (e) =>
-                    "100505_-_chaohua" == e.itemId ||
-                    "100505_-_recentlyuser" == e.itemId,
+                  (e) => "100505_-_chaohua" == e.itemId || "100505_-_recentlyuser" == e.itemId
                 )),
               a.push(t));
     }
@@ -592,22 +547,15 @@ function removeComments(e) {
   var t = ["广告", "廣告", "相关内容", "推荐", "热推", "推薦", "荐读"],
     a =
       (e.pageHeader &&
-        (e.pageHeader.data.items = e.pageHeader.data.items.filter(
-          (e) => "detail" == e.category,
-        )),
+        (e.pageHeader.data.items = e.pageHeader.data.items.filter((e) => "detail" == e.category)),
       e.items || []);
   if (0 !== a.length) {
     var o = [];
     for (const r of a) {
       var i = r.data.adType || "";
-      -1 == t.indexOf(i) &&
-        6 != r.data.card_type &&
-        236 != r.data.card_type &&
-        o.push(r);
+      -1 == t.indexOf(i) && 6 != r.data.card_type && 236 != r.data.card_type && o.push(r);
     }
-    (log("remove 评论区相关和推荐内容"),
-      (e.items = o),
-      e.tip_msg && delete e.tip_msg);
+    (log("remove 评论区相关和推荐内容"), (e.items = o), e.tip_msg && delete e.tip_msg);
   }
 }
 function containerHandler(e) {
@@ -643,12 +591,7 @@ function nextVideoHandler(e) {
       a = [];
     for (t of e.statuses)
       if (!isAd(t)) {
-        for (const o of [
-          "forward_redpacket_info",
-          "shopping",
-          "float_info",
-          "tags",
-        ])
+        for (const o of ["forward_redpacket_info", "shopping", "float_info", "tags"])
           t.video_info?.[o] && delete t.video_info[o];
         a.push(t);
       }
@@ -661,8 +604,7 @@ function tabSkinHandler(e) {
     var t,
       a = mainConfig.tabIconVersion;
     if (((e.data.canUse = 1), a && mainConfig.tabIconPath && !(a < 100))) {
-      for (t of e.data.list)
-        ((t.version = a), (t.downloadlink = mainConfig.tabIconPath));
+      for (t of e.data.list) ((t.version = a), (t.downloadlink = mainConfig.tabIconPath));
       log("tabSkinHandler success");
     }
   } catch (e) {

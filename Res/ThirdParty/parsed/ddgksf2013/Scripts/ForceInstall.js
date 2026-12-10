@@ -4,8 +4,7 @@ const responseBody = $response.body;
 (async () => {
   const regeList = /.*?\/v3\/accounts\/.+?\/apps$/;
   const regeMainPage = /.*?\/v2\/accounts\/.+?\/apps\/.+?\/builds\/.+/;
-  const regBiulds =
-    /.*?\/v2\/accounts\/.+?\/apps\/.+?\/platforms\/ios\/trains\/.+?\/builds/;
+  const regBiulds = /.*?\/v2\/accounts\/.+?\/apps\/.+?\/platforms\/ios\/trains\/.+?\/builds/;
   if (regeList.test(url)) {
     $done({ body: list(responseBody) });
     return;
@@ -37,7 +36,7 @@ function info(responseBody) {
   let family = {
     name: "Mac",
     unsupportedDevices: [],
-    minimumSupportedDevice: null,
+    minimumSupportedDevice: null
   };
 
   for (const build of body.data.builds) {

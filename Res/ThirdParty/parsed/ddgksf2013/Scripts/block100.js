@@ -61,7 +61,7 @@ var _0xod8 = "jsjiami.com.v6",
     "\u81ea\u52a8\u6210\u529f\u9886\u53d6\x33\u5929\u62e6\u622a\x31\x30\x30\u4f1a\u5458\uff01",
     "\u81ea\u52a8\u9886\u53d6\x33\u5929\u62e6\u622a\x31\x30\x30\u4f1a\u5458\u5931\u8d25\uff01",
     "\x6d\x73\x72",
-    "\x51\x6a\x58\x73\x6a\x69\x70\x61\x42\x6d\x69\x2e\x43\x63\x78\x6b\x77\x52\x6f\x51\x49\x5a\x6d\x53\x71\x2e\x76\x36\x59\x47\x6b\x3d\x3d",
+    "\x51\x6a\x58\x73\x6a\x69\x70\x61\x42\x6d\x69\x2e\x43\x63\x78\x6b\x77\x52\x6f\x51\x49\x5a\x6d\x53\x71\x2e\x76\x36\x59\x47\x6b\x3d\x3d"
   ];
 function _0x3756(_0x1cf139, _0x12f9ba) {
   _0x1cf139 = ~~"0x"["concat"](_0x1cf139["slice"](0x0));
@@ -73,11 +73,7 @@ function _0x3756(_0x1cf139, _0x12f9ba) {
   for (
     _0x2bdac8 = _0x39b27c["shift"](_0xb0f24e >> 0x2);
     _0x2bdac8 &&
-    _0x2bdac8 !==
-      (_0x39b27c["pop"](_0xb0f24e >> 0x3) + "")["replace"](
-        /[QXpBCxkwRQIZSqYGk=]/g,
-        "",
-      );
+    _0x2bdac8 !== (_0x39b27c["pop"](_0xb0f24e >> 0x3) + "")["replace"](/[QXpBCxkwRQIZSqYGk=]/g, "");
     _0xb0f24e++
   ) {
     _0xb0f24e = _0xb0f24e ^ 0xd11e9;
@@ -110,12 +106,8 @@ if (isGetCookie) {
 }
 async function signin() {
   return new Promise((_0x47e637) => {
-    signbody = JSON[_0x3756("11")]($[_0x3756("12")]($[_0x3756("7")]))[
-      _0x3756("2")
-    ];
-    signheaders = JSON[_0x3756("11")]($[_0x3756("12")]($[_0x3756("7")]))[
-      _0x3756("3")
-    ];
+    signbody = JSON[_0x3756("11")]($[_0x3756("12")]($[_0x3756("7")]))[_0x3756("2")];
+    signheaders = JSON[_0x3756("11")]($[_0x3756("12")]($[_0x3756("7")]))[_0x3756("3")];
     const _0x44ddf7 = {
       "\x75\x72\x6c": _0x3756("13"),
       "\x68\x65\x61\x64\x65\x72\x73": {
@@ -126,9 +118,9 @@ async function signin() {
         "Accept-Language": _0x3756("18"),
         Accept: _0x3756("19"),
         Cookie: _0x3756("1a"),
-        "Accept-Encoding": _0x3756("1b"),
+        "Accept-Encoding": _0x3756("1b")
       },
-      "\x62\x6f\x64\x79": signbody,
+      "\x62\x6f\x64\x79": signbody
     };
     $[_0x3756("1c")](_0x44ddf7, (_0x523d1a, _0x303111, _0x10a5f0) => {
       try {
@@ -248,7 +240,7 @@ function Env(t, e) {
           a = {
             url: `http://${h}/v1/scripting/evaluate`,
             body: { script_text: t, mock_type: "cron", timeout: r },
-            headers: { "X-Key": o, Accept: "*/*" },
+            headers: { "X-Key": o, Accept: "*/*" }
           };
         this.post(a, (t, e, i) => s(i));
       }).catch((t) => this.logErr(t));
@@ -306,7 +298,7 @@ function Env(t, e) {
                 Object(t[s]) === t[s]
                   ? t[s]
                   : (t[s] = Math.abs(e[i + 1]) >> 0 == +e[i + 1] ? [] : {}),
-              t,
+              t
             )[e[e.length - 1]] = s),
           t);
     }
@@ -356,10 +348,7 @@ function Env(t, e) {
         : this.isQuanX()
           ? $prefs.setValueForKey(t, e)
           : this.isNode()
-            ? ((this.data = this.loaddata()),
-              (this.data[e] = t),
-              this.writedata(),
-              !0)
+            ? ((this.data = this.loaddata()), (this.data[e] = t), this.writedata(), !0)
             : (this.data && this.data[e]) || null;
     }
     initGotEnv(t) {
@@ -368,36 +357,27 @@ function Env(t, e) {
         (this.ckjar = this.ckjar ? this.ckjar : new this.cktough.CookieJar()),
         t &&
           ((t.headers = t.headers ? t.headers : {}),
-          void 0 === t.headers.Cookie &&
-            void 0 === t.cookieJar &&
-            (t.cookieJar = this.ckjar)));
+          void 0 === t.headers.Cookie && void 0 === t.cookieJar && (t.cookieJar = this.ckjar)));
     }
     get(t, e = () => {}) {
-      (t.headers &&
-        (delete t.headers["Content-Type"], delete t.headers["Content-Length"]),
+      (t.headers && (delete t.headers["Content-Type"], delete t.headers["Content-Length"]),
         this.isSurge() || this.isLoon()
           ? (this.isSurge() &&
               this.isNeedRewrite &&
               ((t.headers = t.headers || {}),
               Object.assign(t.headers, { "X-Surge-Skip-Scripting": !1 })),
             $httpClient.get(t, (t, s, i) => {
-              (!t && s && ((s.body = i), (s.statusCode = s.status)),
-                e(t, s, i));
+              (!t && s && ((s.body = i), (s.statusCode = s.status)), e(t, s, i));
             }))
           : this.isQuanX()
             ? (this.isNeedRewrite &&
                 ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
               $task.fetch(t).then(
                 (t) => {
-                  const {
-                    statusCode: s,
-                    statusCode: i,
-                    headers: r,
-                    body: o,
-                  } = t;
+                  const { statusCode: s, statusCode: i, headers: r, body: o } = t;
                   e(null, { status: s, statusCode: i, headers: r, body: o }, o);
                 },
-                (t) => e(t),
+                (t) => e(t)
               ))
             : this.isNode() &&
               (this.initGotEnv(t),
@@ -405,11 +385,8 @@ function Env(t, e) {
                 .on("redirect", (t, e) => {
                   try {
                     if (t.headers["set-cookie"]) {
-                      const s = t.headers["set-cookie"]
-                        .map(this.cktough.Cookie.parse)
-                        .toString();
-                      (this.ckjar.setCookieSync(s, null),
-                        (e.cookieJar = this.ckjar));
+                      const s = t.headers["set-cookie"].map(this.cktough.Cookie.parse).toString();
+                      (this.ckjar.setCookieSync(s, null), (e.cookieJar = this.ckjar));
                     }
                   } catch (t) {
                     this.logErr(t);
@@ -417,22 +394,13 @@ function Env(t, e) {
                 })
                 .then(
                   (t) => {
-                    const {
-                      statusCode: s,
-                      statusCode: i,
-                      headers: r,
-                      body: o,
-                    } = t;
-                    e(
-                      null,
-                      { status: s, statusCode: i, headers: r, body: o },
-                      o,
-                    );
+                    const { statusCode: s, statusCode: i, headers: r, body: o } = t;
+                    e(null, { status: s, statusCode: i, headers: r, body: o }, o);
                   },
                   (t) => {
                     const { message: s, response: i } = t;
                     e(s, i, i && i.body);
-                  },
+                  }
                 )));
     }
     post(t, e = () => {}) {
@@ -453,14 +421,13 @@ function Env(t, e) {
           }));
       else if (this.isQuanX())
         ((t.method = "POST"),
-          this.isNeedRewrite &&
-            ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
+          this.isNeedRewrite && ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
           $task.fetch(t).then(
             (t) => {
               const { statusCode: s, statusCode: i, headers: r, body: o } = t;
               e(null, { status: s, statusCode: i, headers: r, body: o }, o);
             },
-            (t) => e(t),
+            (t) => e(t)
           ));
       else if (this.isNode()) {
         this.initGotEnv(t);
@@ -473,7 +440,7 @@ function Env(t, e) {
           (t) => {
             const { message: s, response: i } = t;
             e(s, i, i && i.body);
-          },
+          }
         );
       }
     }
@@ -485,20 +452,15 @@ function Env(t, e) {
         "m+": new Date().getMinutes(),
         "s+": new Date().getSeconds(),
         "q+": Math.floor((new Date().getMonth() + 3) / 3),
-        S: new Date().getMilliseconds(),
+        S: new Date().getMilliseconds()
       };
       /(y+)/.test(t) &&
-        (t = t.replace(
-          RegExp.$1,
-          (new Date().getFullYear() + "").substr(4 - RegExp.$1.length),
-        ));
+        (t = t.replace(RegExp.$1, (new Date().getFullYear() + "").substr(4 - RegExp.$1.length)));
       for (let s in e)
         new RegExp("(" + s + ")").test(t) &&
           (t = t.replace(
             RegExp.$1,
-            1 == RegExp.$1.length
-              ? e[s]
-              : ("00" + e[s]).substr(("" + e[s]).length),
+            1 == RegExp.$1.length ? e[s] : ("00" + e[s]).substr(("" + e[s]).length)
           ));
       return t;
     }
@@ -534,10 +496,7 @@ function Env(t, e) {
         (this.isSurge() || this.isLoon()
           ? $notification.post(e, s, i, o(r))
           : this.isQuanX() && $notify(e, s, i, o(r)));
-      let h = [
-        "",
-        "==============\ud83d\udce3\u7cfb\u7edf\u901a\u77e5\ud83d\udce3==============",
-      ];
+      let h = ["", "==============\ud83d\udce3\u7cfb\u7edf\u901a\u77e5\ud83d\udce3=============="];
       (h.push(e),
         s && h.push(s),
         i && h.push(i),
@@ -545,8 +504,7 @@ function Env(t, e) {
         (this.logs = this.logs.concat(h)));
     }
     log(...t) {
-      (t.length > 0 && (this.logs = [...this.logs, ...t]),
-        console.log(t.join(this.logSeparator)));
+      (t.length > 0 && (this.logs = [...this.logs, ...t]), console.log(t.join(this.logSeparator)));
     }
     logErr(t, e) {
       const s = !this.isSurge() && !this.isQuanX() && !this.isLoon();
@@ -560,10 +518,7 @@ function Env(t, e) {
     done(t = {}) {
       const e = new Date().getTime(),
         s = (e - this.startTime) / 1e3;
-      (this.log(
-        "",
-        `\ud83d\udd14${this.name}, \u7ed3\u675f! \ud83d\udd5b ${s} \u79d2`,
-      ),
+      (this.log("", `\ud83d\udd14${this.name}, \u7ed3\u675f! \ud83d\udd5b ${s} \u79d2`),
         this.log(),
         (this.isSurge() || this.isQuanX() || this.isLoon()) && $done(t));
     }

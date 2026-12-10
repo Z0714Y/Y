@@ -122,9 +122,9 @@ function execSignin() {
         "Content-Type": `multipart/form-data;boundary=mm_form_data_boundry`,
         Host: `meow-api.sxyj.net`,
         "User-Agent": `喵喵记账 1.1.2 rv:2020060302 (iPhone; iOS 13.4.1; zh-Hans_HK)`,
-        cp: signheaders.cp,
+        cp: signheaders.cp
       },
-      body: body1,
+      body: body1
     };
     //console.log(JSON.stringify(url));
     $.post(url, (err, resp, data) => {
@@ -153,9 +153,9 @@ function execDouble() {
         Host: `meow-api.sxyj.net`,
         "User-Agent": `%E5%96%B5%E5%96%B5%E8%AE%B0%E8%B4%A6/2020120702 CFNetwork/1125.2 Darwin/19.4.0`,
         "Accept-Language": `en-us`,
-        cp: signheaders.cp,
+        cp: signheaders.cp
       },
-      body: body2,
+      body: body2
     };
     //console.log(JSON.stringify(url));
     $.post(url, (err, resp, data) => {
@@ -184,9 +184,9 @@ function execGetfish() {
         Host: `meow-api.sxyj.net`,
         "User-Agent": `%E5%96%B5%E5%96%B5%E8%AE%B0%E8%B4%A6/2020122101 CFNetwork/1125.2 Darwin/19.4.0`,
         "Accept-Language": `en-us`,
-        cp: signheaders.cp,
+        cp: signheaders.cp
       },
-      body: body3,
+      body: body3
     };
     //console.log(JSON.stringify(url));
     $.post(url, (err, resp, data) => {
@@ -215,9 +215,9 @@ function execReward() {
         Host: `meow-api.sxyj.net`,
         "User-Agent": `%E5%96%B5%E5%96%B5%E8%AE%B0%E8%B4%A6/2020122101 CFNetwork/1125.2 Darwin/19.4.0`,
         "Accept-Language": `en-us`,
-        cp: signheaders.cp,
+        cp: signheaders.cp
       },
-      body: body4,
+      body: body4
     };
     //console.log(JSON.stringify(url));
     $.post(url, (err, resp, data) => {
@@ -246,9 +246,9 @@ function execReward4() {
         Host: `meow-api.sxyj.net`,
         "User-Agent": `%E5%96%B5%E5%96%B5%E8%AE%B0%E8%B4%A6/2020122101 CFNetwork/1125.2 Darwin/19.4.0`,
         "Accept-Language": `en-us`,
-        cp: signheaders.cp,
+        cp: signheaders.cp
       },
-      body: body5,
+      body: body5
     };
     //console.log(JSON.stringify(url));
     $.post(url, (err, resp, data) => {

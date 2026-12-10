@@ -54,16 +54,15 @@ async function main() {
     Origin: "https://2do.jd.com",
     Referer: "https://2do.jd.com/events/7-days/",
     "User-Agent":
-      "Mozilla/5.0 (iPhone; CPU iPhone OS 13_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148/yocial/5.1.1(iOS;13.7;com.jd.campustodo)",
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 13_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148/yocial/5.1.1(iOS;13.7;com.jd.campustodo)"
   };
   let options = {
     url: "https://api.m.jd.com/api/v1/sign/doSign",
     headers: headers,
-    body: body,
+    body: body
   };
   const inlink = {
-    "open-url":
-      "yocial://webview/?url=https%3A%2F%2F2do.jd.com%2Fevents%2F7-days%2F%23%2F&login=1",
+    "open-url": "yocial://webview/?url=https%3A%2F%2F2do.jd.com%2Fevents%2F7-days%2F%23%2F&login=1"
   };
   const toSign = () => {
     return new Promise((resolve) => {
@@ -77,11 +76,7 @@ async function main() {
         response = JSON.parse(response);
         if (response.status) {
           const ret = response.data;
-          $.alert(
-            ret.message,
-            `${ret.title},余额：${ret.currentAmount}`,
-            inlink,
-          );
+          $.alert(ret.message, `${ret.title},余额：${ret.currentAmount}`, inlink);
           return resolve(1);
         }
         if (response.error.code == 39004) {
@@ -110,8 +105,7 @@ function hammer(t = "untitled", l = 3) {
     constructor(t, l) {
       ((this.name = t),
         (this.logLevel = l),
-        (this.isRequest =
-          "object" == typeof $request && $request.method != "OPTIONS"),
+        (this.isRequest = "object" == typeof $request && $request.method != "OPTIONS"),
         (this.isSurge = "undefined" != typeof $httpClient),
         (this.isQuanX = "undefined" != typeof $task),
         (this.isNode = "function" == typeof require),
@@ -156,11 +150,10 @@ function hammer(t = "untitled", l = 3) {
           ? options
           : { openUrl: options["open-url"], mediaUrl: options["media-url"] };
       }
-      if (this.isSurge)
-        return $notification.post(this.name, subtitle, body, link);
+      if (this.isSurge) return $notification.post(this.name, subtitle, body, link);
       if (this.isQuanX) return $notify(this.name, subtitle, body, link);
       console.log(
-        `系统通知📣\ntitle:${this.name}\nsubtitle:${subtitle}\nbody:${body}\nlink:${link}`,
+        `系统通知📣\ntitle:${this.name}\nsubtitle:${subtitle}\nbody:${body}\nlink:${link}`
       );
     }
     request(method, params, callback) {
@@ -176,8 +169,7 @@ function hammer(t = "untitled", l = 3) {
       }
       method = method.toUpperCase();
       const writeRequestErrorLog = (function (m, u) {
-        return (err) =>
-          console.log(`${this.name}request error:\n${m}${u}`, err);
+        return (err) => console.log(`${this.name}request error:\n${m}${u}`, err);
       })(method, options.url);
       if (this.isSurge) {
         const _runner = method == "GET" ? $httpClient.get : $httpClient.post;
@@ -204,7 +196,7 @@ function hammer(t = "untitled", l = 3) {
             response.status = response.statusCode;
             delete response.statusCode;
             callback(reason.error, "", response);
-          },
+          }
         );
       }
       if (this.isNode) {
@@ -234,10 +226,7 @@ function hammer(t = "untitled", l = 3) {
       if (this.isNode) {
         let val = "";
         try {
-          const fileContents = this.node.fs.readFileSync(
-            this.node.file,
-            "utf8",
-          );
+          const fileContents = this.node.fs.readFileSync(this.node.file, "utf8");
           const data = this.node.yaml.safeLoad(fileContents);
           val = typeof data == "object" && data[key] ? data[key] : "";
         } catch (e) {
@@ -252,10 +241,7 @@ function hammer(t = "untitled", l = 3) {
       if (this.isQuanX) return $prefs.setValueForKey(val, key);
       if (this.isNode) {
         try {
-          const fileContents = this.node.fs.readFileSync(
-            this.node.file,
-            "utf8",
-          );
+          const fileContents = this.node.fs.readFileSync(this.node.file, "utf8");
           let data = this.node.yaml.safeLoad(fileContents);
           data = typeof data == "object" ? data : {};
           data[key] = val;
@@ -271,10 +257,7 @@ function hammer(t = "untitled", l = 3) {
     delete(key) {
       if (this.isNode) {
         try {
-          const fileContents = this.node.fs.readFileSync(
-            this.node.file,
-            "utf8",
-          );
+          const fileContents = this.node.fs.readFileSync(this.node.file, "utf8");
           let data = this.node.yaml.safeLoad(fileContents);
           data = typeof data == "object" ? data : {};
           if (!data.hasOwnProperty(key)) {

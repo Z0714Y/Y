@@ -747,7 +747,7 @@ function showTips() {
 	};
 	$("#greenerSettings").showTips(config);
 }
-}(console)</script></body>`,
+}(console)</script></body>`
   );
 
   console.log("添加 tamperJS：csdn.js");

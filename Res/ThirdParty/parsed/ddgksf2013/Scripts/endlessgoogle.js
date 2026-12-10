@@ -156,7 +156,7 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
-}()</script></body>`,
+}()</script></body>`
   );
 }
 $done({ body });

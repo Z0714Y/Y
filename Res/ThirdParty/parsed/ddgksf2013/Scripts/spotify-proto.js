@@ -9,7 +9,7 @@ let protobuf = null;
           ($module = cache[name] = { exports: {} }),
           $require,
           $module,
-          $module.exports,
+          $module.exports
         );
       return $module.exports;
     }
@@ -23,8 +23,7 @@ let protobuf = null;
         }
         return protobuf;
       });
-    if (typeof module === "object" && module && module.exports)
-      module.exports = protobuf;
+    if (typeof module === "object" && module && module.exports) module.exports = protobuf;
   })(
     {
       1: [
@@ -36,8 +35,7 @@ let protobuf = null;
               offset = 0,
               index = 2,
               pending = true;
-            while (index < arguments.length)
-              params[offset++] = arguments[index++];
+            while (index < arguments.length) params[offset++] = arguments[index++];
             return new Promise(function executor(resolve, reject) {
               params[offset] = function callback(err) {
                 if (pending) {
@@ -46,8 +44,7 @@ let protobuf = null;
                   else {
                     var params = new Array(arguments.length - 1),
                       offset = 0;
-                    while (offset < params.length)
-                      params[offset++] = arguments[offset];
+                    while (offset < params.length) params[offset++] = arguments[offset];
                     resolve.apply(null, params);
                   }
                 }
@@ -63,7 +60,7 @@ let protobuf = null;
             });
           }
         },
-        {},
+        {}
       ],
       2: [
         function (require, module, exports) {
@@ -79,16 +76,8 @@ let protobuf = null;
           var b64 = new Array(64);
           var s64 = new Array(123);
           for (var i = 0; i < 64;)
-            s64[
-              (b64[i] =
-                i < 26
-                  ? i + 65
-                  : i < 52
-                    ? i + 71
-                    : i < 62
-                      ? i - 4
-                      : (i - 59) | 43)
-            ] = i++;
+            s64[(b64[i] = i < 26 ? i + 65 : i < 52 ? i + 71 : i < 62 ? i - 4 : (i - 59) | 43)] =
+              i++;
           base64.encode = function encode(buffer, start, end) {
             var parts = null,
               chunk = [];
@@ -115,9 +104,7 @@ let protobuf = null;
                   break;
               }
               if (i > 8191) {
-                (parts || (parts = [])).push(
-                  String.fromCharCode.apply(String, chunk),
-                );
+                (parts || (parts = [])).push(String.fromCharCode.apply(String, chunk));
                 i = 0;
               }
             }
@@ -127,10 +114,7 @@ let protobuf = null;
               if (j === 1) chunk[i++] = 61;
             }
             if (parts) {
-              if (i)
-                parts.push(
-                  String.fromCharCode.apply(String, chunk.slice(0, i)),
-                );
+              if (i) parts.push(String.fromCharCode.apply(String, chunk.slice(0, i)));
               return parts.join("");
             }
             return String.fromCharCode.apply(String, chunk.slice(0, i));
@@ -169,12 +153,10 @@ let protobuf = null;
             return offset - start;
           };
           base64.test = function test(string) {
-            return /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(
-              string,
-            );
+            return /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(string);
           };
         },
-        {},
+        {}
       ],
       3: [
         function (require, module, exports) {
@@ -198,14 +180,10 @@ let protobuf = null;
                     scopeOffset = 0;
                   while (scopeOffset < scopeKeys.length) {
                     scopeParams[scopeOffset] = scopeKeys[scopeOffset];
-                    scopeValues[scopeOffset] =
-                      formatStringOrScope[scopeKeys[scopeOffset++]];
+                    scopeValues[scopeOffset] = formatStringOrScope[scopeKeys[scopeOffset++]];
                   }
                   scopeParams[scopeOffset] = source;
-                  return Function.apply(null, scopeParams).apply(
-                    null,
-                    scopeValues,
-                  );
+                  return Function.apply(null, scopeParams).apply(null, scopeValues);
                 }
                 return Function(source)();
               }
@@ -230,10 +208,9 @@ let protobuf = null;
                       return String(value);
                   }
                   return "%";
-                },
+                }
               );
-              if (formatOffset !== formatParams.length)
-                throw Error("parameter count mismatch");
+              if (formatOffset !== formatParams.length) throw Error("parameter count mismatch");
               body.push(formatStringOrScope);
               return Codegen;
             }
@@ -253,7 +230,7 @@ let protobuf = null;
           }
           codegen.verbose = false;
         },
-        {},
+        {}
       ],
       4: [
         function (require, module, exports) {
@@ -265,7 +242,7 @@ let protobuf = null;
           EventEmitter.prototype.on = function on(evt, fn, ctx) {
             (this._listeners[evt] || (this._listeners[evt] = [])).push({
               fn: fn,
-              ctx: ctx || this,
+              ctx: ctx || this
             });
             return this;
           };
@@ -288,13 +265,12 @@ let protobuf = null;
               var args = [],
                 i = 1;
               for (; i < arguments.length;) args.push(arguments[i++]);
-              for (i = 0; i < listeners.length;)
-                listeners[i].fn.apply(listeners[i++].ctx, args);
+              for (i = 0; i < listeners.length;) listeners[i].fn.apply(listeners[i++].ctx, args);
             }
             return this;
           };
         },
-        {},
+        {}
       ],
       5: [
         function (require, module, exports) {
@@ -310,19 +286,13 @@ let protobuf = null;
             } else if (!options) options = {};
             if (!callback) return asPromise(fetch, this, filename, options);
             if (!options.xhr && fs && fs.readFile)
-              return fs.readFile(
-                filename,
-                function fetchReadFileCallback(err, contents) {
-                  return err && typeof XMLHttpRequest !== "undefined"
-                    ? fetch.xhr(filename, options, callback)
-                    : err
-                      ? callback(err)
-                      : callback(
-                          null,
-                          options.binary ? contents : contents.toString("utf8"),
-                        );
-                },
-              );
+              return fs.readFile(filename, function fetchReadFileCallback(err, contents) {
+                return err && typeof XMLHttpRequest !== "undefined"
+                  ? fetch.xhr(filename, options, callback)
+                  : err
+                    ? callback(err)
+                    : callback(null, options.binary ? contents : contents.toString("utf8"));
+              });
             return fetch.xhr(filename, options, callback);
           }
           fetch.xhr = function fetch_xhr(filename, options, callback) {
@@ -340,9 +310,7 @@ let protobuf = null;
                 }
                 return callback(
                   null,
-                  typeof Uint8Array !== "undefined"
-                    ? new Uint8Array(buffer)
-                    : buffer,
+                  typeof Uint8Array !== "undefined" ? new Uint8Array(buffer) : buffer
                 );
               }
               return callback(null, xhr.responseText);
@@ -356,7 +324,7 @@ let protobuf = null;
             xhr.send();
           };
         },
-        { 1: 1, 7: 7 },
+        { 1: 1, 7: 7 }
       ],
       6: [
         function (require, module, exports) {
@@ -382,12 +350,8 @@ let protobuf = null;
                   buf[pos + 2] = f8b[1];
                   buf[pos + 3] = f8b[0];
                 }
-                exports.writeFloatLE = le
-                  ? writeFloat_f32_cpy
-                  : writeFloat_f32_rev;
-                exports.writeFloatBE = le
-                  ? writeFloat_f32_rev
-                  : writeFloat_f32_cpy;
+                exports.writeFloatLE = le ? writeFloat_f32_cpy : writeFloat_f32_rev;
+                exports.writeFloatBE = le ? writeFloat_f32_rev : writeFloat_f32_cpy;
                 function readFloat_f32_cpy(buf, pos) {
                   f8b[0] = buf[pos];
                   f8b[1] = buf[pos + 1];
@@ -402,52 +366,32 @@ let protobuf = null;
                   f8b[0] = buf[pos + 3];
                   return f32[0];
                 }
-                exports.readFloatLE = le
-                  ? readFloat_f32_cpy
-                  : readFloat_f32_rev;
-                exports.readFloatBE = le
-                  ? readFloat_f32_rev
-                  : readFloat_f32_cpy;
+                exports.readFloatLE = le ? readFloat_f32_cpy : readFloat_f32_rev;
+                exports.readFloatBE = le ? readFloat_f32_rev : readFloat_f32_cpy;
               })();
             else
               (function () {
                 function writeFloat_ieee754(writeUint, val, buf, pos) {
                   var sign = val < 0 ? 1 : 0;
                   if (sign) val = -val;
-                  if (val === 0)
-                    writeUint(1 / val > 0 ? 0 : 2147483648, buf, pos);
+                  if (val === 0) writeUint(1 / val > 0 ? 0 : 2147483648, buf, pos);
                   else if (isNaN(val)) writeUint(2143289344, buf, pos);
                   else if (val > 3.4028234663852886e38)
                     writeUint(((sign << 31) | 2139095040) >>> 0, buf, pos);
                   else if (val < 1.1754943508222875e-38)
                     writeUint(
-                      ((sign << 31) |
-                        Math.round(val / 1.401298464324817e-45)) >>>
-                        0,
+                      ((sign << 31) | Math.round(val / 1.401298464324817e-45)) >>> 0,
                       buf,
-                      pos,
+                      pos
                     );
                   else {
                     var exponent = Math.floor(Math.log(val) / Math.LN2),
-                      mantissa =
-                        Math.round(val * Math.pow(2, -exponent) * 8388608) &
-                        8388607;
-                    writeUint(
-                      ((sign << 31) | ((exponent + 127) << 23) | mantissa) >>>
-                        0,
-                      buf,
-                      pos,
-                    );
+                      mantissa = Math.round(val * Math.pow(2, -exponent) * 8388608) & 8388607;
+                    writeUint(((sign << 31) | ((exponent + 127) << 23) | mantissa) >>> 0, buf, pos);
                   }
                 }
-                exports.writeFloatLE = writeFloat_ieee754.bind(
-                  null,
-                  writeUintLE,
-                );
-                exports.writeFloatBE = writeFloat_ieee754.bind(
-                  null,
-                  writeUintBE,
-                );
+                exports.writeFloatLE = writeFloat_ieee754.bind(null, writeUintLE);
+                exports.writeFloatBE = writeFloat_ieee754.bind(null, writeUintBE);
                 function readFloat_ieee754(readUint, buf, pos) {
                   var uint = readUint(buf, pos),
                     sign = (uint >> 31) * 2 + 1,
@@ -459,9 +403,7 @@ let protobuf = null;
                       : sign * Infinity
                     : exponent === 0
                       ? sign * 1.401298464324817e-45 * mantissa
-                      : sign *
-                        Math.pow(2, exponent - 150) *
-                        (mantissa + 8388608);
+                      : sign * Math.pow(2, exponent - 150) * (mantissa + 8388608);
                 }
                 exports.readFloatLE = readFloat_ieee754.bind(null, readUintLE);
                 exports.readFloatBE = readFloat_ieee754.bind(null, readUintBE);
@@ -493,12 +435,8 @@ let protobuf = null;
                   buf[pos + 6] = f8b[1];
                   buf[pos + 7] = f8b[0];
                 }
-                exports.writeDoubleLE = le
-                  ? writeDouble_f64_cpy
-                  : writeDouble_f64_rev;
-                exports.writeDoubleBE = le
-                  ? writeDouble_f64_rev
-                  : writeDouble_f64_cpy;
+                exports.writeDoubleLE = le ? writeDouble_f64_cpy : writeDouble_f64_rev;
+                exports.writeDoubleBE = le ? writeDouble_f64_rev : writeDouble_f64_cpy;
                 function readDouble_f64_cpy(buf, pos) {
                   f8b[0] = buf[pos];
                   f8b[1] = buf[pos + 1];
@@ -521,23 +459,12 @@ let protobuf = null;
                   f8b[0] = buf[pos + 7];
                   return f64[0];
                 }
-                exports.readDoubleLE = le
-                  ? readDouble_f64_cpy
-                  : readDouble_f64_rev;
-                exports.readDoubleBE = le
-                  ? readDouble_f64_rev
-                  : readDouble_f64_cpy;
+                exports.readDoubleLE = le ? readDouble_f64_cpy : readDouble_f64_rev;
+                exports.readDoubleBE = le ? readDouble_f64_rev : readDouble_f64_cpy;
               })();
             else
               (function () {
-                function writeDouble_ieee754(
-                  writeUint,
-                  off0,
-                  off1,
-                  val,
-                  buf,
-                  pos,
-                ) {
+                function writeDouble_ieee754(writeUint, off0, off1, val, buf, pos) {
                   var sign = val < 0 ? 1 : 0;
                   if (sign) val = -val;
                   if (val === 0) {
@@ -548,53 +475,31 @@ let protobuf = null;
                     writeUint(2146959360, buf, pos + off1);
                   } else if (val > 1.7976931348623157e308) {
                     writeUint(0, buf, pos + off0);
-                    writeUint(
-                      ((sign << 31) | 2146435072) >>> 0,
-                      buf,
-                      pos + off1,
-                    );
+                    writeUint(((sign << 31) | 2146435072) >>> 0, buf, pos + off1);
                   } else {
                     var mantissa;
                     if (val < 2.2250738585072014e-308) {
                       mantissa = val / 5e-324;
                       writeUint(mantissa >>> 0, buf, pos + off0);
-                      writeUint(
-                        ((sign << 31) | (mantissa / 4294967296)) >>> 0,
-                        buf,
-                        pos + off1,
-                      );
+                      writeUint(((sign << 31) | (mantissa / 4294967296)) >>> 0, buf, pos + off1);
                     } else {
                       var exponent = Math.floor(Math.log(val) / Math.LN2);
                       if (exponent === 1024) exponent = 1023;
                       mantissa = val * Math.pow(2, -exponent);
-                      writeUint(
-                        (mantissa * 4503599627370496) >>> 0,
-                        buf,
-                        pos + off0,
-                      );
+                      writeUint((mantissa * 4503599627370496) >>> 0, buf, pos + off0);
                       writeUint(
                         ((sign << 31) |
                           ((exponent + 1023) << 20) |
                           ((mantissa * 1048576) & 1048575)) >>>
                           0,
                         buf,
-                        pos + off1,
+                        pos + off1
                       );
                     }
                   }
                 }
-                exports.writeDoubleLE = writeDouble_ieee754.bind(
-                  null,
-                  writeUintLE,
-                  0,
-                  4,
-                );
-                exports.writeDoubleBE = writeDouble_ieee754.bind(
-                  null,
-                  writeUintBE,
-                  4,
-                  0,
-                );
+                exports.writeDoubleLE = writeDouble_ieee754.bind(null, writeUintLE, 0, 4);
+                exports.writeDoubleBE = writeDouble_ieee754.bind(null, writeUintBE, 4, 0);
                 function readDouble_ieee754(readUint, off0, off1, buf, pos) {
                   var lo = readUint(buf, pos + off0),
                     hi = readUint(buf, pos + off1);
@@ -607,22 +512,10 @@ let protobuf = null;
                       : sign * Infinity
                     : exponent === 0
                       ? sign * 5e-324 * mantissa
-                      : sign *
-                        Math.pow(2, exponent - 1075) *
-                        (mantissa + 4503599627370496);
+                      : sign * Math.pow(2, exponent - 1075) * (mantissa + 4503599627370496);
                 }
-                exports.readDoubleLE = readDouble_ieee754.bind(
-                  null,
-                  readUintLE,
-                  0,
-                  4,
-                );
-                exports.readDoubleBE = readDouble_ieee754.bind(
-                  null,
-                  readUintBE,
-                  4,
-                  0,
-                );
+                exports.readDoubleLE = readDouble_ieee754.bind(null, readUintLE, 0, 4);
+                exports.readDoubleBE = readDouble_ieee754.bind(null, readUintBE, 4, 0);
               })();
             return exports;
           }
@@ -640,24 +533,16 @@ let protobuf = null;
           }
           function readUintLE(buf, pos) {
             return (
-              (buf[pos] |
-                (buf[pos + 1] << 8) |
-                (buf[pos + 2] << 16) |
-                (buf[pos + 3] << 24)) >>>
-              0
+              (buf[pos] | (buf[pos + 1] << 8) | (buf[pos + 2] << 16) | (buf[pos + 3] << 24)) >>> 0
             );
           }
           function readUintBE(buf, pos) {
             return (
-              ((buf[pos] << 24) |
-                (buf[pos + 1] << 16) |
-                (buf[pos + 2] << 8) |
-                buf[pos + 3]) >>>
-              0
+              ((buf[pos] << 24) | (buf[pos + 1] << 16) | (buf[pos + 2] << 8) | buf[pos + 3]) >>> 0
             );
           }
         },
-        {},
+        {}
       ],
       7: [
         function (require, module, exports) {
@@ -671,7 +556,7 @@ let protobuf = null;
             return null;
           }
         },
-        {},
+        {}
       ],
       8: [
         function (require, module, exports) {
@@ -696,21 +581,16 @@ let protobuf = null;
             }
             return prefix + parts.join("/");
           });
-          path.resolve = function resolve(
-            originPath,
-            includePath,
-            alreadyNormalized,
-          ) {
+          path.resolve = function resolve(originPath, includePath, alreadyNormalized) {
             if (!alreadyNormalized) includePath = normalize(includePath);
             if (isAbsolute(includePath)) return includePath;
             if (!alreadyNormalized) originPath = normalize(originPath);
-            return (originPath = originPath.replace(/(?:\/|^)[^/]+$/, ""))
-              .length
+            return (originPath = originPath.replace(/(?:\/|^)[^/]+$/, "")).length
               ? normalize(originPath + "/" + includePath)
               : includePath;
           };
         },
-        {},
+        {}
       ],
       9: [
         function (require, module, exports) {
@@ -733,7 +613,7 @@ let protobuf = null;
             };
           }
         },
-        {},
+        {}
       ],
       10: [
         function (require, module, exports) {
@@ -746,10 +626,7 @@ let protobuf = null;
               c = string.charCodeAt(i);
               if (c < 128) len += 1;
               else if (c < 2048) len += 2;
-              else if (
-                (c & 0xfc00) === 0xd800 &&
-                (string.charCodeAt(i + 1) & 0xfc00) === 0xdc00
-              ) {
+              else if ((c & 0xfc00) === 0xd800 && (string.charCodeAt(i + 1) & 0xfc00) === 0xdc00) {
                 ++i;
                 len += 4;
               } else len += 3;
@@ -766,8 +643,7 @@ let protobuf = null;
             while (start < end) {
               t = buffer[start++];
               if (t < 128) chunk[i++] = t;
-              else if (t > 191 && t < 224)
-                chunk[i++] = ((t & 31) << 6) | (buffer[start++] & 63);
+              else if (t > 191 && t < 224) chunk[i++] = ((t & 31) << 6) | (buffer[start++] & 63);
               else if (t > 239 && t < 365) {
                 t =
                   (((t & 7) << 18) |
@@ -779,21 +655,14 @@ let protobuf = null;
                 chunk[i++] = 0xdc00 + (t & 1023);
               } else
                 chunk[i++] =
-                  ((t & 15) << 12) |
-                  ((buffer[start++] & 63) << 6) |
-                  (buffer[start++] & 63);
+                  ((t & 15) << 12) | ((buffer[start++] & 63) << 6) | (buffer[start++] & 63);
               if (i > 8191) {
-                (parts || (parts = [])).push(
-                  String.fromCharCode.apply(String, chunk),
-                );
+                (parts || (parts = [])).push(String.fromCharCode.apply(String, chunk));
                 i = 0;
               }
             }
             if (parts) {
-              if (i)
-                parts.push(
-                  String.fromCharCode.apply(String, chunk.slice(0, i)),
-                );
+              if (i) parts.push(String.fromCharCode.apply(String, chunk.slice(0, i)));
               return parts.join("");
             }
             return String.fromCharCode.apply(String, chunk.slice(0, i));
@@ -828,7 +697,7 @@ let protobuf = null;
             return offset - start;
           };
         },
-        {},
+        {}
       ],
       11: [
         function (require, module, exports) {
@@ -841,25 +710,22 @@ let protobuf = null;
               if (field.resolvedType instanceof Enum) {
                 gen("switch(d%s){", prop);
                 for (
-                  var values = field.resolvedType.values,
-                    keys = Object.keys(values),
-                    i = 0;
+                  var values = field.resolvedType.values, keys = Object.keys(values), i = 0;
                   i < keys.length;
                   ++i
                 ) {
-                  if (field.repeated && values[keys[i]] === field.typeDefault)
-                    gen("default:");
+                  if (field.repeated && values[keys[i]] === field.typeDefault) gen("default:");
                   gen("case%j:", keys[i])("case %i:", values[keys[i]])(
                     "m%s=%j",
                     prop,
-                    values[keys[i]],
+                    values[keys[i]]
                   )("break");
                 }
                 gen("}");
               } else
                 gen('if(typeof d%s!=="object")', prop)(
                   "throw TypeError(%j)",
-                  field.fullName + ": object expected",
+                  field.fullName + ": object expected"
                 )("m%s=types[%i].fromObject(d%s)", prop, fieldIndex, prop);
             } else {
               var isUnsigned = false;
@@ -887,21 +753,21 @@ let protobuf = null;
                     "(m%s=util.Long.fromValue(d%s)).unsigned=%j",
                     prop,
                     prop,
-                    isUnsigned,
+                    isUnsigned
                   )('else if(typeof d%s==="string")', prop)(
                     "m%s=parseInt(d%s,10)",
                     prop,
-                    prop,
+                    prop
                   )('else if(typeof d%s==="number")', prop)(
                     "m%s=d%s",
                     prop,
-                    prop,
+                    prop
                   )('else if(typeof d%s==="object")', prop)(
                     "m%s=new util.LongBits(d%s.low>>>0,d%s.high>>>0).toNumber(%s)",
                     prop,
                     prop,
                     prop,
-                    isUnsigned ? "true" : "",
+                    isUnsigned ? "true" : ""
                   );
                   break;
                 case "bytes":
@@ -909,7 +775,7 @@ let protobuf = null;
                     "util.base64.decode(d%s,m%s=util.newBuffer(util.base64.length(d%s)),0)",
                     prop,
                     prop,
-                    prop,
+                    prop
                   )("else if(d%s.length)", prop)("m%s=d%s", prop, prop);
                   break;
                 case "string":
@@ -924,10 +790,9 @@ let protobuf = null;
           }
           converter.fromObject = function fromObject(mtype) {
             var fields = mtype.fieldsArray;
-            var gen = util.codegen(
-              ["d"],
-              mtype.name + "$fromObject",
-            )("if(d instanceof this.ctor)")("return d");
+            var gen = util.codegen(["d"], mtype.name + "$fromObject")("if(d instanceof this.ctor)")(
+              "return d"
+            );
             if (!fields.length) return gen("return new this.ctor");
             gen("var m=new this.ctor");
             for (var i = 0; i < fields.length; ++i) {
@@ -936,28 +801,17 @@ let protobuf = null;
               if (field.map) {
                 gen("if(d%s){", prop)('if(typeof d%s!=="object")', prop)(
                   "throw TypeError(%j)",
-                  field.fullName + ": object expected",
-                )("m%s={}", prop)(
-                  "for(var ks=Object.keys(d%s),i=0;i<ks.length;++i){",
-                  prop,
-                );
-                genValuePartial_fromObject(
-                  gen,
-                  field,
-                  i,
-                  prop + "[ks[i]]",
-                )("}")("}");
+                  field.fullName + ": object expected"
+                )("m%s={}", prop)("for(var ks=Object.keys(d%s),i=0;i<ks.length;++i){", prop);
+                genValuePartial_fromObject(gen, field, i, prop + "[ks[i]]")("}")("}");
               } else if (field.repeated) {
                 gen("if(d%s){", prop)("if(!Array.isArray(d%s))", prop)(
                   "throw TypeError(%j)",
-                  field.fullName + ": array expected",
+                  field.fullName + ": array expected"
                 )("m%s=[]", prop)("for(var i=0;i<d%s.length;++i){", prop);
-                genValuePartial_fromObject(gen, field, i, prop + "[i]")("}")(
-                  "}",
-                );
+                genValuePartial_fromObject(gen, field, i, prop + "[i]")("}")("}");
               } else {
-                if (!(field.resolvedType instanceof Enum))
-                  gen("if(d%s!=null){", prop);
+                if (!(field.resolvedType instanceof Enum)) gen("if(d%s!=null){", prop);
                 genValuePartial_fromObject(gen, field, i, prop);
                 if (!(field.resolvedType instanceof Enum)) gen("}");
               }
@@ -967,26 +821,14 @@ let protobuf = null;
           function genValuePartial_toObject(gen, field, fieldIndex, prop) {
             if (field.resolvedType) {
               if (field.resolvedType instanceof Enum)
-                gen(
-                  "d%s=o.enums===String?types[%i].values[m%s]:m%s",
-                  prop,
-                  fieldIndex,
-                  prop,
-                  prop,
-                );
+                gen("d%s=o.enums===String?types[%i].values[m%s]:m%s", prop, fieldIndex, prop, prop);
               else gen("d%s=types[%i].toObject(m%s,o)", prop, fieldIndex, prop);
             } else {
               var isUnsigned = false;
               switch (field.type) {
                 case "double":
                 case "float":
-                  gen(
-                    "d%s=o.json&&!isFinite(m%s)?String(m%s):m%s",
-                    prop,
-                    prop,
-                    prop,
-                    prop,
-                  );
+                  gen("d%s=o.json&&!isFinite(m%s)?String(m%s):m%s", prop, prop, prop, prop);
                   break;
                 case "uint64":
                   isUnsigned = true;
@@ -998,7 +840,7 @@ let protobuf = null;
                     "d%s=o.longs===String?String(m%s):m%s",
                     prop,
                     prop,
-                    prop,
+                    prop
                   )("else")(
                     "d%s=o.longs===String?util.Long.prototype.toString.call(m%s):o.longs===Number?new util.LongBits(m%s.low>>>0,m%s.high>>>0).toNumber(%s):m%s",
                     prop,
@@ -1006,7 +848,7 @@ let protobuf = null;
                     prop,
                     prop,
                     isUnsigned ? "true" : "",
-                    prop,
+                    prop
                   );
                   break;
                 case "bytes":
@@ -1016,7 +858,7 @@ let protobuf = null;
                     prop,
                     prop,
                     prop,
-                    prop,
+                    prop
                   );
                   break;
                 default:
@@ -1029,10 +871,9 @@ let protobuf = null;
           converter.toObject = function toObject(mtype) {
             var fields = mtype.fieldsArray.slice().sort(util.compareFieldsById);
             if (!fields.length) return util.codegen()("return {}");
-            var gen = util.codegen(
-              ["m", "o"],
-              mtype.name + "$toObject",
-            )("if(!o)")("o={}")("var d={}");
+            var gen = util.codegen(["m", "o"], mtype.name + "$toObject")("if(!o)")("o={}")(
+              "var d={}"
+            );
             var repeatedFields = [],
               mapFields = [],
               normalFields = [],
@@ -1067,36 +908,34 @@ let protobuf = null;
                     "d%s=o.enums===String?%j:%j",
                     prop,
                     field.resolvedType.valuesById[field.typeDefault],
-                    field.typeDefault,
+                    field.typeDefault
                   );
                 else if (field.long)
                   gen("if(util.Long){")(
                     "var n=new util.Long(%i,%i,%j)",
                     field.typeDefault.low,
                     field.typeDefault.high,
-                    field.typeDefault.unsigned,
+                    field.typeDefault.unsigned
                   )(
                     "d%s=o.longs===String?n.toString():o.longs===Number?n.toNumber():n",
-                    prop,
+                    prop
                   )("}else")(
                     "d%s=o.longs===String?%j:%i",
                     prop,
                     field.typeDefault.toString(),
-                    field.typeDefault.toNumber(),
+                    field.typeDefault.toNumber()
                   );
                 else if (field.bytes) {
                   var arrayDefault =
-                    "[" +
-                    Array.prototype.slice.call(field.typeDefault).join(",") +
-                    "]";
+                    "[" + Array.prototype.slice.call(field.typeDefault).join(",") + "]";
                   gen(
                     "if(o.bytes===String)d%s=%j",
                     prop,
-                    String.fromCharCode.apply(String, field.typeDefault),
+                    String.fromCharCode.apply(String, field.typeDefault)
                   )("else{")("d%s=%s", prop, arrayDefault)(
                     "if(o.bytes!==Array)d%s=util.newBuffer(d%s)",
                     prop,
-                    prop,
+                    prop
                   )("}");
                 } else gen("d%s=%j", prop, field.typeDefault);
               }
@@ -1112,42 +951,28 @@ let protobuf = null;
                   hasKs2 = true;
                   gen("var ks2");
                 }
-                gen(
-                  "if(m%s&&(ks2=Object.keys(m%s)).length){",
-                  prop,
-                  prop,
-                )(
-                  "d%s={}",
-                  prop,
-                )("for(var j=0;j<ks2.length;++j){");
-                genValuePartial_toObject(
-                  gen,
-                  field,
-                  index,
-                  prop + "[ks2[j]]",
-                )("}");
+                gen("if(m%s&&(ks2=Object.keys(m%s)).length){", prop, prop)("d%s={}", prop)(
+                  "for(var j=0;j<ks2.length;++j){"
+                );
+                genValuePartial_toObject(gen, field, index, prop + "[ks2[j]]")("}");
               } else if (field.repeated) {
                 gen("if(m%s&&m%s.length){", prop, prop)("d%s=[]", prop)(
                   "for(var j=0;j<m%s.length;++j){",
-                  prop,
+                  prop
                 );
                 genValuePartial_toObject(gen, field, index, prop + "[j]")("}");
               } else {
                 gen("if(m%s!=null&&m.hasOwnProperty(%j)){", prop, field.name);
                 genValuePartial_toObject(gen, field, index, prop);
                 if (field.partOf)
-                  gen("if(o.oneofs)")(
-                    "d%s=%j",
-                    util.safeProp(field.partOf.name),
-                    field.name,
-                  );
+                  gen("if(o.oneofs)")("d%s=%j", util.safeProp(field.partOf.name), field.name);
               }
               gen("}");
             }
             return gen("return d");
           };
         },
-        { 14: 14, 33: 33 },
+        { 14: 14, 33: 33 }
       ],
       12: [
         function (require, module, exports) {
@@ -1162,61 +987,47 @@ let protobuf = null;
           function decoder(mtype) {
             var gen = util.codegen(
               ["r", "l"],
-              mtype.name + "$decode",
+              mtype.name + "$decode"
             )("if(!(r instanceof Reader))")("r=Reader.create(r)")(
               "var c=l===undefined?r.len:r.pos+l,m=new this.ctor" +
                 (mtype.fieldsArray.filter(function (field) {
                   return field.map;
                 }).length
                   ? ",k,value"
-                  : ""),
+                  : "")
             )("while(r.pos<c){")("var t=r.uint32()");
             if (mtype.group) gen("if((t&7)===4)")("break");
             gen("switch(t>>>3){");
             var i = 0;
             for (; i < mtype.fieldsArray.length; ++i) {
               var field = mtype._fieldsArray[i].resolve(),
-                type =
-                  field.resolvedType instanceof Enum ? "int32" : field.type,
+                type = field.resolvedType instanceof Enum ? "int32" : field.type,
                 ref = "m" + util.safeProp(field.name);
               gen("case %i:", field.id);
               if (field.map) {
-                gen("if(%s===util.emptyObject)", ref)("%s={}", ref)(
-                  "var c2 = r.uint32()+r.pos",
-                );
+                gen("if(%s===util.emptyObject)", ref)("%s={}", ref)("var c2 = r.uint32()+r.pos");
                 if (types.defaults[field.keyType] !== undefined)
                   gen("k=%j", types.defaults[field.keyType]);
                 else gen("k=null");
-                if (types.defaults[type] !== undefined)
-                  gen("value=%j", types.defaults[type]);
+                if (types.defaults[type] !== undefined) gen("value=%j", types.defaults[type]);
                 else gen("value=null");
-                gen("while(r.pos<c2){")("var tag2=r.uint32()")(
-                  "switch(tag2>>>3){",
-                )(
+                gen("while(r.pos<c2){")("var tag2=r.uint32()")("switch(tag2>>>3){")(
                   "case 1: k=r.%s(); break",
-                  field.keyType,
+                  field.keyType
                 )("case 2:");
-                if (types.basic[type] === undefined)
-                  gen("value=types[%i].decode(r,r.uint32())", i);
+                if (types.basic[type] === undefined) gen("value=types[%i].decode(r,r.uint32())", i);
                 else gen("value=r.%s()", type);
-                gen("break")("default:")("r.skipType(tag2&7)")("break")("}")(
-                  "}",
-                );
+                gen("break")("default:")("r.skipType(tag2&7)")("break")("}")("}");
                 if (types.long[field.keyType] !== undefined)
-                  gen(
-                    '%s[typeof k==="object"?util.longToHash(k):k]=value',
-                    ref,
-                  );
+                  gen('%s[typeof k==="object"?util.longToHash(k):k]=value', ref);
                 else gen("%s[k]=value", ref);
               } else if (field.repeated) {
                 gen("if(!(%s&&%s.length))", ref, ref)("%s=[]", ref);
                 if (types.packed[type] !== undefined)
-                  gen("if((t&7)===2){")("var c2=r.uint32()+r.pos")(
-                    "while(r.pos<c2)",
-                  )(
+                  gen("if((t&7)===2){")("var c2=r.uint32()+r.pos")("while(r.pos<c2)")(
                     "%s.push(r.%s())",
                     ref,
-                    type,
+                    type
                   )("}else");
                 if (types.basic[type] === undefined)
                   gen(
@@ -1224,7 +1035,7 @@ let protobuf = null;
                       ? "%s.push(types[%i].decode(r))"
                       : "%s.push(types[%i].decode(r,r.uint32()))",
                     ref,
-                    i,
+                    i
                   );
                 else gen("%s.push(r.%s())", ref, type);
               } else if (types.basic[type] === undefined)
@@ -1233,7 +1044,7 @@ let protobuf = null;
                     ? "%s=types[%i].decode(r)"
                     : "%s=types[%i].decode(r,r.uint32())",
                   ref,
-                  i,
+                  i
                 );
               else gen("%s=r.%s()", ref, type);
               gen("break");
@@ -1244,13 +1055,13 @@ let protobuf = null;
               if (rfield.required)
                 gen("if(!m.hasOwnProperty(%j))", rfield.name)(
                   "throw util.ProtocolError(%j,{instance:m})",
-                  missing(rfield),
+                  missing(rfield)
                 );
             }
             return gen("return m");
           }
         },
-        { 14: 14, 32: 32, 33: 33 },
+        { 14: 14, 32: 32, 33: 33 }
       ],
       13: [
         function (require, module, exports) {
@@ -1266,115 +1077,87 @@ let protobuf = null;
                   fieldIndex,
                   ref,
                   ((field.id << 3) | 3) >>> 0,
-                  ((field.id << 3) | 4) >>> 0,
+                  ((field.id << 3) | 4) >>> 0
                 )
               : gen(
                   "types[%i].encode(%s,w.uint32(%i).fork()).ldelim()",
                   fieldIndex,
                   ref,
-                  ((field.id << 3) | 2) >>> 0,
+                  ((field.id << 3) | 2) >>> 0
                 );
           }
           function encoder(mtype) {
-            var gen = util.codegen(
-              ["m", "w"],
-              mtype.name + "$encode",
-            )("if(!w)")("w=Writer.create()");
+            var gen = util.codegen(["m", "w"], mtype.name + "$encode")("if(!w)")(
+              "w=Writer.create()"
+            );
             var i, ref;
             var fields = mtype.fieldsArray.slice().sort(util.compareFieldsById);
             for (var i = 0; i < fields.length; ++i) {
               var field = fields[i].resolve(),
                 index = mtype._fieldsArray.indexOf(field),
-                type =
-                  field.resolvedType instanceof Enum ? "int32" : field.type,
+                type = field.resolvedType instanceof Enum ? "int32" : field.type,
                 wireType = types.basic[type];
               ref = "m" + util.safeProp(field.name);
               if (field.map) {
                 gen(
                   "if(%s!=null&&Object.hasOwnProperty.call(m,%j)){",
                   ref,
-                  field.name,
+                  field.name
                 )("for(var ks=Object.keys(%s),i=0;i<ks.length;++i){", ref)(
                   "w.uint32(%i).fork().uint32(%i).%s(ks[i])",
                   ((field.id << 3) | 2) >>> 0,
                   8 | types.mapKey[field.keyType],
-                  field.keyType,
+                  field.keyType
                 );
                 if (wireType === undefined)
                   gen(
                     "types[%i].encode(%s[ks[i]],w.uint32(18).fork()).ldelim().ldelim()",
                     index,
-                    ref,
+                    ref
                   );
-                else
-                  gen(
-                    ".uint32(%i).%s(%s[ks[i]]).ldelim()",
-                    16 | wireType,
-                    type,
-                    ref,
-                  );
+                else gen(".uint32(%i).%s(%s[ks[i]]).ldelim()", 16 | wireType, type, ref);
                 gen("}")("}");
               } else if (field.repeated) {
                 gen("if(%s!=null&&%s.length){", ref, ref);
                 if (field.packed && types.packed[type] !== undefined) {
                   gen("w.uint32(%i).fork()", ((field.id << 3) | 2) >>> 0)(
                     "for(var i=0;i<%s.length;++i)",
-                    ref,
+                    ref
                   )(
                     "w.%s(%s[i])",
                     type,
-                    ref,
+                    ref
                   )("w.ldelim()");
                 } else {
                   gen("for(var i=0;i<%s.length;++i)", ref);
-                  if (wireType === undefined)
-                    genTypePartial(gen, field, index, ref + "[i]");
-                  else
-                    gen(
-                      "w.uint32(%i).%s(%s[i])",
-                      ((field.id << 3) | wireType) >>> 0,
-                      type,
-                      ref,
-                    );
+                  if (wireType === undefined) genTypePartial(gen, field, index, ref + "[i]");
+                  else gen("w.uint32(%i).%s(%s[i])", ((field.id << 3) | wireType) >>> 0, type, ref);
                 }
                 gen("}");
               } else {
                 if (field.optional)
-                  gen(
-                    "if(%s!=null&&Object.hasOwnProperty.call(m,%j))",
-                    ref,
-                    field.name,
-                  );
-                if (wireType === undefined)
-                  genTypePartial(gen, field, index, ref);
-                else
-                  gen(
-                    "w.uint32(%i).%s(%s)",
-                    ((field.id << 3) | wireType) >>> 0,
-                    type,
-                    ref,
-                  );
+                  gen("if(%s!=null&&Object.hasOwnProperty.call(m,%j))", ref, field.name);
+                if (wireType === undefined) genTypePartial(gen, field, index, ref);
+                else gen("w.uint32(%i).%s(%s)", ((field.id << 3) | wireType) >>> 0, type, ref);
               }
             }
             return gen("return w");
           }
         },
-        { 14: 14, 32: 32, 33: 33 },
+        { 14: 14, 32: 32, 33: 33 }
       ],
       14: [
         function (require, module, exports) {
           "use strict";
           module.exports = Enum;
           var ReflectionObject = require(22);
-          ((Enum.prototype = Object.create(
-            ReflectionObject.prototype,
-          )).constructor = Enum).className = "Enum";
+          ((Enum.prototype = Object.create(ReflectionObject.prototype)).constructor =
+            Enum).className = "Enum";
           var Namespace = require(21),
             util = require(33);
           function Enum(name, values, options, comment, comments) {
             ReflectionObject.call(this, name, options);
-            if (values && typeof values !== "object")
-              throw TypeError("values must be an object");
+            if (values && typeof values !== "object") throw TypeError("values must be an object");
             this.valuesById = {};
             this.values = Object.create(this.valuesById);
             this.comment = comment;
@@ -1383,24 +1166,15 @@ let protobuf = null;
             if (values)
               for (var keys = Object.keys(values), i = 0; i < keys.length; ++i)
                 if (typeof values[keys[i]] === "number")
-                  this.valuesById[(this.values[keys[i]] = values[keys[i]])] =
-                    keys[i];
+                  this.valuesById[(this.values[keys[i]] = values[keys[i]])] = keys[i];
           }
           Enum.fromJSON = function fromJSON(name, json) {
-            var enm = new Enum(
-              name,
-              json.values,
-              json.options,
-              json.comment,
-              json.comments,
-            );
+            var enm = new Enum(name, json.values, json.options, json.comment, json.comments);
             enm.reserved = json.reserved;
             return enm;
           };
           Enum.prototype.toJSON = function toJSON(toJSONOptions) {
-            var keepComments = toJSONOptions
-              ? Boolean(toJSONOptions.keepComments)
-              : false;
+            var keepComments = toJSONOptions ? Boolean(toJSONOptions.keepComments) : false;
             return util.toObject([
               "options",
               this.options,
@@ -1411,7 +1185,7 @@ let protobuf = null;
               "comment",
               keepComments ? this.comment : undefined,
               "comments",
-              keepComments ? this.comments : undefined,
+              keepComments ? this.comments : undefined
             ]);
           };
           Enum.prototype.add = function add(name, id, comment) {
@@ -1419,8 +1193,7 @@ let protobuf = null;
             if (!util.isInteger(id)) throw TypeError("id must be an integer");
             if (this.values[name] !== undefined)
               throw Error("duplicate name '" + name + "' in " + this);
-            if (this.isReservedId(id))
-              throw Error("id " + id + " is reserved in " + this);
+            if (this.isReservedId(id)) throw Error("id " + id + " is reserved in " + this);
             if (this.isReservedName(name))
               throw Error("name '" + name + "' is reserved in " + this);
             if (this.valuesById[id] !== undefined) {
@@ -1434,8 +1207,7 @@ let protobuf = null;
           Enum.prototype.remove = function remove(name) {
             if (!util.isString(name)) throw TypeError("name must be a string");
             var val = this.values[name];
-            if (val == null)
-              throw Error("name '" + name + "' does not exist in " + this);
+            if (val == null) throw Error("name '" + name + "' does not exist in " + this);
             delete this.valuesById[val];
             delete this.values[name];
             delete this.comments[name];
@@ -1448,16 +1220,15 @@ let protobuf = null;
             return Namespace.isReservedName(this.reserved, name);
           };
         },
-        { 21: 21, 22: 22, 33: 33 },
+        { 21: 21, 22: 22, 33: 33 }
       ],
       15: [
         function (require, module, exports) {
           "use strict";
           module.exports = Field;
           var ReflectionObject = require(22);
-          ((Field.prototype = Object.create(
-            ReflectionObject.prototype,
-          )).constructor = Field).className = "Field";
+          ((Field.prototype = Object.create(ReflectionObject.prototype)).constructor =
+            Field).className = "Field";
           var Enum = require(14),
             types = require(32),
             util = require(33);
@@ -1471,7 +1242,7 @@ let protobuf = null;
               json.rule,
               json.extend,
               json.options,
-              json.comment,
+              json.comment
             );
           };
           function Field(name, id, type, rule, extend, options, comment) {
@@ -1485,13 +1256,9 @@ let protobuf = null;
               extend = undefined;
             }
             ReflectionObject.call(this, name, options);
-            if (!util.isInteger(id) || id < 0)
-              throw TypeError("id must be a non-negative integer");
+            if (!util.isInteger(id) || id < 0) throw TypeError("id must be a non-negative integer");
             if (!util.isString(type)) throw TypeError("type must be a string");
-            if (
-              rule !== undefined &&
-              !ruleRe.test((rule = rule.toString().toLowerCase()))
-            )
+            if (rule !== undefined && !ruleRe.test((rule = rule.toString().toLowerCase())))
               throw TypeError("rule must be a string rule");
             if (extend !== undefined && !util.isString(extend))
               throw TypeError("extend must be a string");
@@ -1520,28 +1287,16 @@ let protobuf = null;
           }
           Object.defineProperty(Field.prototype, "packed", {
             get: function () {
-              if (this._packed === null)
-                this._packed = this.getOption("packed") !== false;
+              if (this._packed === null) this._packed = this.getOption("packed") !== false;
               return this._packed;
-            },
+            }
           });
-          Field.prototype.setOption = function setOption(
-            name,
-            value,
-            ifNotSet,
-          ) {
+          Field.prototype.setOption = function setOption(name, value, ifNotSet) {
             if (name === "packed") this._packed = null;
-            return ReflectionObject.prototype.setOption.call(
-              this,
-              name,
-              value,
-              ifNotSet,
-            );
+            return ReflectionObject.prototype.setOption.call(this, name, value, ifNotSet);
           };
           Field.prototype.toJSON = function toJSON(toJSONOptions) {
-            var keepComments = toJSONOptions
-              ? Boolean(toJSONOptions.keepComments)
-              : false;
+            var keepComments = toJSONOptions ? Boolean(toJSONOptions.keepComments) : false;
             return util.toObject([
               "rule",
               (this.rule !== "optional" && this.rule) || undefined,
@@ -1554,7 +1309,7 @@ let protobuf = null;
               "options",
               this.options,
               "comment",
-              keepComments ? this.comment : undefined,
+              keepComments ? this.comment : undefined
             ]);
           };
           Field.prototype.resolve = function resolve() {
@@ -1566,16 +1321,11 @@ let protobuf = null;
               if (this.resolvedType instanceof Type) this.typeDefault = null;
               else
                 this.typeDefault =
-                  this.resolvedType.values[
-                    Object.keys(this.resolvedType.values)[0]
-                  ];
+                  this.resolvedType.values[Object.keys(this.resolvedType.values)[0]];
             }
             if (this.options && this.options["default"] != null) {
               this.typeDefault = this.options["default"];
-              if (
-                this.resolvedType instanceof Enum &&
-                typeof this.typeDefault === "string"
-              )
+              if (this.resolvedType instanceof Enum && typeof this.typeDefault === "string")
                 this.typeDefault = this.resolvedType.values[this.typeDefault];
             }
             if (this.options) {
@@ -1591,7 +1341,7 @@ let protobuf = null;
             if (this.long) {
               this.typeDefault = util.Long.fromNumber(
                 this.typeDefault,
-                this.type.charAt(0) === "u",
+                this.type.charAt(0) === "u"
               );
               if (Object.freeze) Object.freeze(this.typeDefault);
             } else if (this.bytes && typeof this.typeDefault === "string") {
@@ -1600,13 +1350,13 @@ let protobuf = null;
                 util.base64.decode(
                   this.typeDefault,
                   (buf = util.newBuffer(util.base64.length(this.typeDefault))),
-                  0,
+                  0
                 );
               else
                 util.utf8.write(
                   this.typeDefault,
                   (buf = util.newBuffer(util.utf8.length(this.typeDefault))),
-                  0,
+                  0
                 );
               this.typeDefault = buf;
             }
@@ -1617,23 +1367,15 @@ let protobuf = null;
               this.parent.ctor.prototype[this.name] = this.defaultValue;
             return ReflectionObject.prototype.resolve.call(this);
           };
-          Field.d = function decorateField(
-            fieldId,
-            fieldType,
-            fieldRule,
-            defaultValue,
-          ) {
-            if (typeof fieldType === "function")
-              fieldType = util.decorateType(fieldType).name;
+          Field.d = function decorateField(fieldId, fieldType, fieldRule, defaultValue) {
+            if (typeof fieldType === "function") fieldType = util.decorateType(fieldType).name;
             else if (fieldType && typeof fieldType === "object")
               fieldType = util.decorateEnum(fieldType).name;
             return function fieldDecorator(prototype, fieldName) {
               util
                 .decorateType(prototype.constructor)
                 .add(
-                  new Field(fieldName, fieldId, fieldType, fieldRule, {
-                    default: defaultValue,
-                  }),
+                  new Field(fieldName, fieldId, fieldType, fieldRule, { default: defaultValue })
                 );
             };
           };
@@ -1641,7 +1383,7 @@ let protobuf = null;
             Type = Type_;
           };
         },
-        { 14: 14, 22: 22, 32: 32, 33: 33 },
+        { 14: 14, 22: 22, 32: 32, 33: 33 }
       ],
       16: [
         function (require, module, exports) {
@@ -1680,11 +1422,7 @@ let protobuf = null;
           protobuf.types = require(32);
           protobuf.util = require(33);
           protobuf.ReflectionObject._configure(protobuf.Root);
-          protobuf.Namespace._configure(
-            protobuf.Type,
-            protobuf.Service,
-            protobuf.Enum,
-          );
+          protobuf.Namespace._configure(protobuf.Type, protobuf.Service, protobuf.Enum);
           protobuf.Root._configure(protobuf.Type);
           protobuf.Field._configure(protobuf.Type);
         },
@@ -1707,8 +1445,8 @@ let protobuf = null;
           32: 32,
           33: 33,
           36: 36,
-          37: 37,
-        },
+          37: 37
+        }
       ],
       17: [
         function (require, module, exports) {
@@ -1730,48 +1468,29 @@ let protobuf = null;
           }
           configure();
         },
-        { 24: 24, 25: 25, 27: 27, 28: 28, 35: 35, 38: 38, 39: 39 },
+        { 24: 24, 25: 25, 27: 27, 28: 28, 35: 35, 38: 38, 39: 39 }
       ],
       18: [
         function (require, module, exports) {
           "use strict";
           module.exports = MapField;
           var Field = require(15);
-          ((MapField.prototype = Object.create(Field.prototype)).constructor =
-            MapField).className = "MapField";
+          ((MapField.prototype = Object.create(Field.prototype)).constructor = MapField).className =
+            "MapField";
           var types = require(32),
             util = require(33);
           function MapField(name, id, keyType, type, options, comment) {
-            Field.call(
-              this,
-              name,
-              id,
-              type,
-              undefined,
-              undefined,
-              options,
-              comment,
-            );
-            if (!util.isString(keyType))
-              throw TypeError("keyType must be a string");
+            Field.call(this, name, id, type, undefined, undefined, options, comment);
+            if (!util.isString(keyType)) throw TypeError("keyType must be a string");
             this.keyType = keyType;
             this.resolvedKeyType = null;
             this.map = true;
           }
           MapField.fromJSON = function fromJSON(name, json) {
-            return new MapField(
-              name,
-              json.id,
-              json.keyType,
-              json.type,
-              json.options,
-              json.comment,
-            );
+            return new MapField(name, json.id, json.keyType, json.type, json.options, json.comment);
           };
           MapField.prototype.toJSON = function toJSON(toJSONOptions) {
-            var keepComments = toJSONOptions
-              ? Boolean(toJSONOptions.keepComments)
-              : false;
+            var keepComments = toJSONOptions ? Boolean(toJSONOptions.keepComments) : false;
             return util.toObject([
               "keyType",
               this.keyType,
@@ -1784,7 +1503,7 @@ let protobuf = null;
               "options",
               this.options,
               "comment",
-              keepComments ? this.comment : undefined,
+              keepComments ? this.comment : undefined
             ]);
           };
           MapField.prototype.resolve = function resolve() {
@@ -1793,11 +1512,7 @@ let protobuf = null;
               throw Error("invalid key type: " + this.keyType);
             return Field.prototype.resolve.call(this);
           };
-          MapField.d = function decorateMapField(
-            fieldId,
-            fieldKeyType,
-            fieldValueType,
-          ) {
+          MapField.d = function decorateMapField(fieldId, fieldKeyType, fieldValueType) {
             if (typeof fieldValueType === "function")
               fieldValueType = util.decorateType(fieldValueType).name;
             else if (fieldValueType && typeof fieldValueType === "object")
@@ -1805,18 +1520,11 @@ let protobuf = null;
             return function mapFieldDecorator(prototype, fieldName) {
               util
                 .decorateType(prototype.constructor)
-                .add(
-                  new MapField(
-                    fieldName,
-                    fieldId,
-                    fieldKeyType,
-                    fieldValueType,
-                  ),
-                );
+                .add(new MapField(fieldName, fieldId, fieldKeyType, fieldValueType));
             };
           };
         },
-        { 15: 15, 32: 32, 33: 33 },
+        { 15: 15, 32: 32, 33: 33 }
       ],
       19: [
         function (require, module, exports) {
@@ -1825,11 +1533,7 @@ let protobuf = null;
           var util = require(35);
           function Message(properties) {
             if (properties)
-              for (
-                var keys = Object.keys(properties), i = 0;
-                i < keys.length;
-                ++i
-              )
+              for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                 this[keys[i]] = properties[keys[i]];
           }
           Message.create = function create(properties) {
@@ -1860,16 +1564,15 @@ let protobuf = null;
             return this.$type.toObject(this, util.toJSONOptions);
           };
         },
-        { 35: 35 },
+        { 35: 35 }
       ],
       20: [
         function (require, module, exports) {
           "use strict";
           module.exports = Method;
           var ReflectionObject = require(22);
-          ((Method.prototype = Object.create(
-            ReflectionObject.prototype,
-          )).constructor = Method).className = "Method";
+          ((Method.prototype = Object.create(ReflectionObject.prototype)).constructor =
+            Method).className = "Method";
           var util = require(33);
           function Method(
             name,
@@ -1880,7 +1583,7 @@ let protobuf = null;
             responseStream,
             options,
             comment,
-            parsedOptions,
+            parsedOptions
           ) {
             if (util.isObject(requestStream)) {
               options = requestStream;
@@ -1891,10 +1594,8 @@ let protobuf = null;
             }
             if (!(type === undefined || util.isString(type)))
               throw TypeError("type must be a string");
-            if (!util.isString(requestType))
-              throw TypeError("requestType must be a string");
-            if (!util.isString(responseType))
-              throw TypeError("responseType must be a string");
+            if (!util.isString(requestType)) throw TypeError("requestType must be a string");
+            if (!util.isString(responseType)) throw TypeError("responseType must be a string");
             ReflectionObject.call(this, name, options);
             this.type = type || "rpc";
             this.requestType = requestType;
@@ -1916,13 +1617,11 @@ let protobuf = null;
               json.responseStream,
               json.options,
               json.comment,
-              json.parsedOptions,
+              json.parsedOptions
             );
           };
           Method.prototype.toJSON = function toJSON(toJSONOptions) {
-            var keepComments = toJSONOptions
-              ? Boolean(toJSONOptions.keepComments)
-              : false;
+            var keepComments = toJSONOptions ? Boolean(toJSONOptions.keepComments) : false;
             return util.toObject([
               "type",
               (this.type !== "rpc" && this.type) || undefined,
@@ -1939,28 +1638,25 @@ let protobuf = null;
               "comment",
               keepComments ? this.comment : undefined,
               "parsedOptions",
-              this.parsedOptions,
+              this.parsedOptions
             ]);
           };
           Method.prototype.resolve = function resolve() {
             if (this.resolved) return this;
             this.resolvedRequestType = this.parent.lookupType(this.requestType);
-            this.resolvedResponseType = this.parent.lookupType(
-              this.responseType,
-            );
+            this.resolvedResponseType = this.parent.lookupType(this.responseType);
             return ReflectionObject.prototype.resolve.call(this);
           };
         },
-        { 22: 22, 33: 33 },
+        { 22: 22, 33: 33 }
       ],
       21: [
         function (require, module, exports) {
           "use strict";
           module.exports = Namespace;
           var ReflectionObject = require(22);
-          ((Namespace.prototype = Object.create(
-            ReflectionObject.prototype,
-          )).constructor = Namespace).className = "Namespace";
+          ((Namespace.prototype = Object.create(ReflectionObject.prototype)).constructor =
+            Namespace).className = "Namespace";
           var Field = require(15),
             util = require(33);
           var Type, Service, Enum;
@@ -1978,18 +1674,13 @@ let protobuf = null;
           Namespace.isReservedId = function isReservedId(reserved, id) {
             if (reserved)
               for (var i = 0; i < reserved.length; ++i)
-                if (
-                  typeof reserved[i] !== "string" &&
-                  reserved[i][0] <= id &&
-                  reserved[i][1] > id
-                )
+                if (typeof reserved[i] !== "string" && reserved[i][0] <= id && reserved[i][1] > id)
                   return true;
             return false;
           };
           Namespace.isReservedName = function isReservedName(reserved, name) {
             if (reserved)
-              for (var i = 0; i < reserved.length; ++i)
-                if (reserved[i] === name) return true;
+              for (var i = 0; i < reserved.length; ++i) if (reserved[i] === name) return true;
             return false;
           };
           function Namespace(name, options) {
@@ -2003,28 +1694,21 @@ let protobuf = null;
           }
           Object.defineProperty(Namespace.prototype, "nestedArray", {
             get: function () {
-              return (
-                this._nestedArray ||
-                (this._nestedArray = util.toArray(this.nested))
-              );
-            },
+              return this._nestedArray || (this._nestedArray = util.toArray(this.nested));
+            }
           });
           Namespace.prototype.toJSON = function toJSON(toJSONOptions) {
             return util.toObject([
               "options",
               this.options,
               "nested",
-              arrayToJSON(this.nestedArray, toJSONOptions),
+              arrayToJSON(this.nestedArray, toJSONOptions)
             ]);
           };
           Namespace.prototype.addJSON = function addJSON(nestedJson) {
             var ns = this;
             if (nestedJson) {
-              for (
-                var names = Object.keys(nestedJson), i = 0, nested;
-                i < names.length;
-                ++i
-              ) {
+              for (var names = Object.keys(nestedJson), i = 0, nested; i < names.length; ++i) {
                 nested = nestedJson[names[i]];
                 ns.add(
                   (nested.fields !== undefined
@@ -2035,7 +1719,7 @@ let protobuf = null;
                         ? Service.fromJSON
                         : nested.id !== undefined
                           ? Field.fromJSON
-                          : Namespace.fromJSON)(names[i], nested),
+                          : Namespace.fromJSON)(names[i], nested)
                 );
               }
             }
@@ -2045,8 +1729,7 @@ let protobuf = null;
             return (this.nested && this.nested[name]) || null;
           };
           Namespace.prototype.getEnum = function getEnum(name) {
-            if (this.nested && this.nested[name] instanceof Enum)
-              return this.nested[name].values;
+            if (this.nested && this.nested[name] instanceof Enum) return this.nested[name].values;
             throw Error("no such enum: " + name);
           };
           Namespace.prototype.add = function add(object) {
@@ -2072,10 +1755,7 @@ let protobuf = null;
                   this.remove(prev);
                   if (!this.nested) this.nested = {};
                   object.setOptions(prev.options, true);
-                } else
-                  throw Error(
-                    "duplicate name '" + object.name + "' in " + this,
-                  );
+                } else throw Error("duplicate name '" + object.name + "' in " + this);
               }
             }
             this.nested[object.name] = object;
@@ -2085,8 +1765,7 @@ let protobuf = null;
           Namespace.prototype.remove = function remove(object) {
             if (!(object instanceof ReflectionObject))
               throw TypeError("object must be a ReflectionObject");
-            if (object.parent !== this)
-              throw Error(object + " is not a member of " + this);
+            if (object.parent !== this) throw Error(object + " is not a member of " + this);
             delete this.nested[object.name];
             if (!Object.keys(this.nested).length) this.nested = undefined;
             object.onRemove(this);
@@ -2095,8 +1774,7 @@ let protobuf = null;
           Namespace.prototype.define = function define(path, json) {
             if (util.isString(path)) path = path.split(".");
             else if (!Array.isArray(path)) throw TypeError("illegal path");
-            if (path && path.length && path[0] === "")
-              throw Error("path must be relative");
+            if (path && path.length && path[0] === "") throw Error("path must be relative");
             var ptr = this;
             while (path.length > 0) {
               var part = path.shift();
@@ -2117,27 +1795,20 @@ let protobuf = null;
               else nested[i++].resolve();
             return this.resolve();
           };
-          Namespace.prototype.lookup = function lookup(
-            path,
-            filterTypes,
-            parentAlreadyChecked,
-          ) {
+          Namespace.prototype.lookup = function lookup(path, filterTypes, parentAlreadyChecked) {
             if (typeof filterTypes === "boolean") {
               parentAlreadyChecked = filterTypes;
               filterTypes = undefined;
-            } else if (filterTypes && !Array.isArray(filterTypes))
-              filterTypes = [filterTypes];
+            } else if (filterTypes && !Array.isArray(filterTypes)) filterTypes = [filterTypes];
             if (util.isString(path) && path.length) {
               if (path === ".") return this.root;
               path = path.split(".");
             } else if (!path.length) return this;
-            if (path[0] === "")
-              return this.root.lookup(path.slice(1), filterTypes);
+            if (path[0] === "") return this.root.lookup(path.slice(1), filterTypes);
             var found = this.get(path[0]);
             if (found) {
               if (path.length === 1) {
-                if (!filterTypes || filterTypes.indexOf(found.constructor) > -1)
-                  return found;
+                if (!filterTypes || filterTypes.indexOf(found.constructor) > -1) return found;
               } else if (
                 found instanceof Namespace &&
                 (found = found.lookup(path.slice(1), filterTypes, true))
@@ -2163,18 +1834,14 @@ let protobuf = null;
             if (!found) throw Error("no such Enum '" + path + "' in " + this);
             return found;
           };
-          Namespace.prototype.lookupTypeOrEnum = function lookupTypeOrEnum(
-            path,
-          ) {
+          Namespace.prototype.lookupTypeOrEnum = function lookupTypeOrEnum(path) {
             var found = this.lookup(path, [Type, Enum]);
-            if (!found)
-              throw Error("no such Type or Enum '" + path + "' in " + this);
+            if (!found) throw Error("no such Type or Enum '" + path + "' in " + this);
             return found;
           };
           Namespace.prototype.lookupService = function lookupService(path) {
             var found = this.lookup(path, [Service]);
-            if (!found)
-              throw Error("no such Service '" + path + "' in " + this);
+            if (!found) throw Error("no such Service '" + path + "' in " + this);
             return found;
           };
           Namespace._configure = function (Type_, Service_, Enum_) {
@@ -2183,7 +1850,7 @@ let protobuf = null;
             Enum = Enum_;
           };
         },
-        { 15: 15, 22: 22, 33: 33 },
+        { 15: 15, 22: 22, 33: 33 }
       ],
       22: [
         function (require, module, exports) {
@@ -2194,8 +1861,7 @@ let protobuf = null;
           var Root;
           function ReflectionObject(name, options) {
             if (!util.isString(name)) throw TypeError("name must be a string");
-            if (options && !util.isObject(options))
-              throw TypeError("options must be an object");
+            if (options && !util.isObject(options)) throw TypeError("options must be an object");
             this.options = options;
             this.parsedOptions = null;
             this.name = name;
@@ -2210,7 +1876,7 @@ let protobuf = null;
                 var ptr = this;
                 while (ptr.parent !== null) ptr = ptr.parent;
                 return ptr;
-              },
+              }
             },
             fullName: {
               get: function () {
@@ -2221,8 +1887,8 @@ let protobuf = null;
                   ptr = ptr.parent;
                 }
                 return path.join(".");
-              },
-            },
+              }
+            }
           });
           ReflectionObject.prototype.toJSON = function toJSON() {
             throw Error();
@@ -2249,11 +1915,7 @@ let protobuf = null;
             if (this.options) return this.options[name];
             return undefined;
           };
-          ReflectionObject.prototype.setOption = function setOption(
-            name,
-            value,
-            ifNotSet,
-          ) {
+          ReflectionObject.prototype.setOption = function setOption(name, value, ifNotSet) {
             if (!ifNotSet || !this.options || this.options[name] === undefined)
               (this.options || (this.options = {}))[name] = value;
             return this;
@@ -2261,7 +1923,7 @@ let protobuf = null;
           ReflectionObject.prototype.setParsedOption = function setParsedOption(
             name,
             value,
-            propName,
+            propName
           ) {
             if (!this.parsedOptions) {
               this.parsedOptions = [];
@@ -2286,10 +1948,7 @@ let protobuf = null;
             }
             return this;
           };
-          ReflectionObject.prototype.setOptions = function setOptions(
-            options,
-            ifNotSet,
-          ) {
+          ReflectionObject.prototype.setOptions = function setOptions(options, ifNotSet) {
             if (options)
               for (var keys = Object.keys(options), i = 0; i < keys.length; ++i)
                 this.setOption(keys[i], options[keys[i]], ifNotSet);
@@ -2305,16 +1964,15 @@ let protobuf = null;
             Root = Root_;
           };
         },
-        { 33: 33 },
+        { 33: 33 }
       ],
       23: [
         function (require, module, exports) {
           "use strict";
           module.exports = OneOf;
           var ReflectionObject = require(22);
-          ((OneOf.prototype = Object.create(
-            ReflectionObject.prototype,
-          )).constructor = OneOf).className = "OneOf";
+          ((OneOf.prototype = Object.create(ReflectionObject.prototype)).constructor =
+            OneOf).className = "OneOf";
           var Field = require(15),
             util = require(33);
           function OneOf(name, fieldNames, options, comment) {
@@ -2333,29 +1991,24 @@ let protobuf = null;
             return new OneOf(name, json.oneof, json.options, json.comment);
           };
           OneOf.prototype.toJSON = function toJSON(toJSONOptions) {
-            var keepComments = toJSONOptions
-              ? Boolean(toJSONOptions.keepComments)
-              : false;
+            var keepComments = toJSONOptions ? Boolean(toJSONOptions.keepComments) : false;
             return util.toObject([
               "options",
               this.options,
               "oneof",
               this.oneof,
               "comment",
-              keepComments ? this.comment : undefined,
+              keepComments ? this.comment : undefined
             ]);
           };
           function addFieldsToParent(oneof) {
             if (oneof.parent)
               for (var i = 0; i < oneof.fieldsArray.length; ++i)
-                if (!oneof.fieldsArray[i].parent)
-                  oneof.parent.add(oneof.fieldsArray[i]);
+                if (!oneof.fieldsArray[i].parent) oneof.parent.add(oneof.fieldsArray[i]);
           }
           OneOf.prototype.add = function add(field) {
-            if (!(field instanceof Field))
-              throw TypeError("field must be a Field");
-            if (field.parent && field.parent !== this.parent)
-              field.parent.remove(field);
+            if (!(field instanceof Field)) throw TypeError("field must be a Field");
+            if (field.parent && field.parent !== this.parent) field.parent.remove(field);
             this.oneof.push(field.name);
             this.fieldsArray.push(field);
             field.partOf = this;
@@ -2363,8 +2016,7 @@ let protobuf = null;
             return this;
           };
           OneOf.prototype.remove = function remove(field) {
-            if (!(field instanceof Field))
-              throw TypeError("field must be a Field");
+            if (!(field instanceof Field)) throw TypeError("field must be a Field");
             var index = this.fieldsArray.indexOf(field);
             if (index < 0) throw Error(field + " is not a member of " + this);
             this.fieldsArray.splice(index, 1);
@@ -2387,27 +2039,23 @@ let protobuf = null;
           };
           OneOf.prototype.onRemove = function onRemove(parent) {
             for (var i = 0, field; i < this.fieldsArray.length; ++i)
-              if ((field = this.fieldsArray[i]).parent)
-                field.parent.remove(field);
+              if ((field = this.fieldsArray[i]).parent) field.parent.remove(field);
             ReflectionObject.prototype.onRemove.call(this, parent);
           };
           OneOf.d = function decorateOneOf() {
             var fieldNames = new Array(arguments.length),
               index = 0;
-            while (index < arguments.length)
-              fieldNames[index] = arguments[index++];
+            while (index < arguments.length) fieldNames[index] = arguments[index++];
             return function oneOfDecorator(prototype, oneofName) {
-              util
-                .decorateType(prototype.constructor)
-                .add(new OneOf(oneofName, fieldNames));
+              util.decorateType(prototype.constructor).add(new OneOf(oneofName, fieldNames));
               Object.defineProperty(prototype, oneofName, {
                 get: util.oneOfGetter(fieldNames),
-                set: util.oneOfSetter(fieldNames),
+                set: util.oneOfSetter(fieldNames)
               });
             };
           };
         },
-        { 15: 15, 22: 22, 33: 33 },
+        { 15: 15, 22: 22, 33: 33 }
       ],
       24: [
         function (require, module, exports) {
@@ -2419,12 +2067,7 @@ let protobuf = null;
             utf8 = util.utf8;
           function indexOutOfRange(reader, writeLength) {
             return RangeError(
-              "index out of range: " +
-                reader.pos +
-                " + " +
-                (writeLength || 1) +
-                " > " +
-                reader.len,
+              "index out of range: " + reader.pos + " + " + (writeLength || 1) + " > " + reader.len
             );
           }
           function Reader(buffer) {
@@ -2455,8 +2098,7 @@ let protobuf = null;
               : create_array;
           };
           Reader.create = create();
-          Reader.prototype._slice =
-            util.Array.prototype.subarray || util.Array.prototype.slice;
+          Reader.prototype._slice = util.Array.prototype.subarray || util.Array.prototype.slice;
           Reader.prototype.uint32 = (function read_uint32_setup() {
             var value = 4294967295;
             return function read_uint32() {
@@ -2489,8 +2131,7 @@ let protobuf = null;
             var i = 0;
             if (this.len - this.pos > 4) {
               for (; i < 4; ++i) {
-                bits.lo =
-                  (bits.lo | ((this.buf[this.pos] & 127) << (i * 7))) >>> 0;
+                bits.lo = (bits.lo | ((this.buf[this.pos] & 127) << (i * 7))) >>> 0;
                 if (this.buf[this.pos++] < 128) return bits;
               }
               bits.lo = (bits.lo | ((this.buf[this.pos] & 127) << 28)) >>> 0;
@@ -2500,25 +2141,21 @@ let protobuf = null;
             } else {
               for (; i < 3; ++i) {
                 if (this.pos >= this.len) throw indexOutOfRange(this);
-                bits.lo =
-                  (bits.lo | ((this.buf[this.pos] & 127) << (i * 7))) >>> 0;
+                bits.lo = (bits.lo | ((this.buf[this.pos] & 127) << (i * 7))) >>> 0;
                 if (this.buf[this.pos++] < 128) return bits;
               }
-              bits.lo =
-                (bits.lo | ((this.buf[this.pos++] & 127) << (i * 7))) >>> 0;
+              bits.lo = (bits.lo | ((this.buf[this.pos++] & 127) << (i * 7))) >>> 0;
               return bits;
             }
             if (this.len - this.pos > 4) {
               for (; i < 5; ++i) {
-                bits.hi =
-                  (bits.hi | ((this.buf[this.pos] & 127) << (i * 7 + 3))) >>> 0;
+                bits.hi = (bits.hi | ((this.buf[this.pos] & 127) << (i * 7 + 3))) >>> 0;
                 if (this.buf[this.pos++] < 128) return bits;
               }
             } else {
               for (; i < 5; ++i) {
                 if (this.pos >= this.len) throw indexOutOfRange(this);
-                bits.hi =
-                  (bits.hi | ((this.buf[this.pos] & 127) << (i * 7 + 3))) >>> 0;
+                bits.hi = (bits.hi | ((this.buf[this.pos] & 127) << (i * 7 + 3))) >>> 0;
                 if (this.buf[this.pos++] < 128) return bits;
               }
             }
@@ -2529,10 +2166,7 @@ let protobuf = null;
           };
           function readFixed32_end(buf, end) {
             return (
-              (buf[end - 4] |
-                (buf[end - 3] << 8) |
-                (buf[end - 2] << 16) |
-                (buf[end - 1] << 24)) >>>
+              (buf[end - 4] | (buf[end - 3] << 8) | (buf[end - 2] << 16) | (buf[end - 1] << 24)) >>>
               0
             );
           }
@@ -2548,7 +2182,7 @@ let protobuf = null;
             if (this.pos + 8 > this.len) throw indexOutOfRange(this, 8);
             return new LongBits(
               readFixed32_end(this.buf, (this.pos += 4)),
-              readFixed32_end(this.buf, (this.pos += 4)),
+              readFixed32_end(this.buf, (this.pos += 4))
             );
           }
           Reader.prototype.float = function read_float() {
@@ -2580,8 +2214,7 @@ let protobuf = null;
           };
           Reader.prototype.skip = function skip(length) {
             if (typeof length === "number") {
-              if (this.pos + length > this.len)
-                throw indexOutOfRange(this, length);
+              if (this.pos + length > this.len) throw indexOutOfRange(this, length);
               this.pos += length;
             } else {
               do {
@@ -2610,9 +2243,7 @@ let protobuf = null;
                 this.skip(4);
                 break;
               default:
-                throw Error(
-                  "invalid wire type " + wireType + " at offset " + this.pos,
-                );
+                throw Error("invalid wire type " + wireType + " at offset " + this.pos);
             }
             return this;
           };
@@ -2636,52 +2267,46 @@ let protobuf = null;
               },
               sfixed64: function read_sfixed64() {
                 return readFixed64.call(this)[fn](false);
-              },
+              }
             });
           };
         },
-        { 35: 35 },
+        { 35: 35 }
       ],
       25: [
         function (require, module, exports) {
           "use strict";
           module.exports = BufferReader;
           var Reader = require(24);
-          (BufferReader.prototype = Object.create(
-            Reader.prototype,
-          )).constructor = BufferReader;
+          (BufferReader.prototype = Object.create(Reader.prototype)).constructor = BufferReader;
           var util = require(35);
           function BufferReader(buffer) {
             Reader.call(this, buffer);
           }
           BufferReader._configure = function () {
-            if (util.Buffer)
-              BufferReader.prototype._slice = util.Buffer.prototype.slice;
+            if (util.Buffer) BufferReader.prototype._slice = util.Buffer.prototype.slice;
           };
           BufferReader.prototype.string = function read_string_buffer() {
             var len = this.uint32();
             return this.buf.utf8Slice
-              ? this.buf.utf8Slice(
-                  this.pos,
-                  (this.pos = Math.min(this.pos + len, this.len)),
-                )
+              ? this.buf.utf8Slice(this.pos, (this.pos = Math.min(this.pos + len, this.len)))
               : this.buf.toString(
                   "utf-8",
                   this.pos,
-                  (this.pos = Math.min(this.pos + len, this.len)),
+                  (this.pos = Math.min(this.pos + len, this.len))
                 );
           };
           BufferReader._configure();
         },
-        { 24: 24, 35: 35 },
+        { 24: 24, 35: 35 }
       ],
       26: [
         function (require, module, exports) {
           "use strict";
           module.exports = Root;
           var Namespace = require(21);
-          ((Root.prototype = Object.create(Namespace.prototype)).constructor =
-            Root).className = "Root";
+          ((Root.prototype = Object.create(Namespace.prototype)).constructor = Root).className =
+            "Root";
           var Field = require(15),
             Enum = require(14),
             OneOf = require(23),
@@ -2725,10 +2350,8 @@ let protobuf = null;
             }
             function process(filename, source) {
               try {
-                if (util.isString(source) && source.charAt(0) === "{")
-                  source = JSON.parse(source);
-                if (!util.isString(source))
-                  self.setOptions(source.options).addJSON(source.nested);
+                if (util.isString(source) && source.charAt(0) === "{") source = JSON.parse(source);
+                if (!util.isString(source)) self.setOptions(source.options).addJSON(source.nested);
                 else {
                   parse.filename = filename;
                   var parsed = parse(source, self, options),
@@ -2796,8 +2419,7 @@ let protobuf = null;
             var queued = 0;
             if (util.isString(filename)) filename = [filename];
             for (var i = 0, resolved; i < filename.length; ++i)
-              if ((resolved = self.resolvePath("", filename[i])))
-                fetch(resolved);
+              if ((resolved = self.resolvePath("", filename[i]))) fetch(resolved);
             if (sync) return self;
             if (!queued) finish(null, self);
             return undefined;
@@ -2812,14 +2434,9 @@ let protobuf = null;
                 "unresolvable extensions: " +
                   this.deferred
                     .map(function (field) {
-                      return (
-                        "'extend " +
-                        field.extend +
-                        "' in " +
-                        field.parent.fullName
-                      );
+                      return "'extend " + field.extend + "' in " + field.parent.fullName;
                     })
-                    .join(", "),
+                    .join(", ")
               );
             return Namespace.prototype.resolveAll.call(this);
           };
@@ -2833,7 +2450,7 @@ let protobuf = null;
                 field.type,
                 field.rule,
                 undefined,
-                field.options,
+                field.options
               );
               sisterField.declaringField = field;
               field.extensionField = sisterField;
@@ -2845,21 +2462,17 @@ let protobuf = null;
           Root.prototype._handleAdd = function _handleAdd(object) {
             if (object instanceof Field) {
               if (object.extend !== undefined && !object.extensionField)
-                if (!tryHandleExtension(this, object))
-                  this.deferred.push(object);
+                if (!tryHandleExtension(this, object)) this.deferred.push(object);
             } else if (object instanceof Enum) {
-              if (exposeRe.test(object.name))
-                object.parent[object.name] = object.values;
+              if (exposeRe.test(object.name)) object.parent[object.name] = object.values;
             } else if (!(object instanceof OneOf)) {
               if (object instanceof Type)
                 for (var i = 0; i < this.deferred.length;)
-                  if (tryHandleExtension(this, this.deferred[i]))
-                    this.deferred.splice(i, 1);
+                  if (tryHandleExtension(this, this.deferred[i])) this.deferred.splice(i, 1);
                   else ++i;
               for (var j = 0; j < object.nestedArray.length; ++j)
                 this._handleAdd(object._nestedArray[j]);
-              if (exposeRe.test(object.name))
-                object.parent[object.name] = object;
+              if (exposeRe.test(object.name)) object.parent[object.name] = object;
             }
           };
           Root.prototype._handleRemove = function _handleRemove(object) {
@@ -2887,14 +2500,14 @@ let protobuf = null;
             common = common_;
           };
         },
-        { 14: 14, 15: 15, 21: 21, 23: 23, 33: 33 },
+        { 14: 14, 15: 15, 21: 21, 23: 23, 33: 33 }
       ],
       27: [
         function (require, module, exports) {
           "use strict";
           module.exports = {};
         },
-        {},
+        {}
       ],
       28: [
         function (require, module, exports) {
@@ -2902,19 +2515,16 @@ let protobuf = null;
           var rpc = exports;
           rpc.Service = require(29);
         },
-        { 29: 29 },
+        { 29: 29 }
       ],
       29: [
         function (require, module, exports) {
           "use strict";
           module.exports = Service;
           var util = require(35);
-          (Service.prototype = Object.create(
-            util.EventEmitter.prototype,
-          )).constructor = Service;
+          (Service.prototype = Object.create(util.EventEmitter.prototype)).constructor = Service;
           function Service(rpcImpl, requestDelimited, responseDelimited) {
-            if (typeof rpcImpl !== "function")
-              throw TypeError("rpcImpl must be a function");
+            if (typeof rpcImpl !== "function") throw TypeError("rpcImpl must be a function");
             util.EventEmitter.call(this);
             this.rpcImpl = rpcImpl;
             this.requestDelimited = Boolean(requestDelimited);
@@ -2925,19 +2535,12 @@ let protobuf = null;
             requestCtor,
             responseCtor,
             request,
-            callback,
+            callback
           ) {
             if (!request) throw TypeError("request must be specified");
             var self = this;
             if (!callback)
-              return util.asPromise(
-                rpcCall,
-                self,
-                method,
-                requestCtor,
-                responseCtor,
-                request,
-              );
+              return util.asPromise(rpcCall, self, method, requestCtor, responseCtor, request);
             if (!self.rpcImpl) {
               setTimeout(function () {
                 callback(Error("already ended"));
@@ -2947,9 +2550,7 @@ let protobuf = null;
             try {
               return self.rpcImpl(
                 method,
-                requestCtor[
-                  self.requestDelimited ? "encodeDelimited" : "encode"
-                ](request).finish(),
+                requestCtor[self.requestDelimited ? "encodeDelimited" : "encode"](request).finish(),
                 function rpcCallback(err, response) {
                   if (err) {
                     self.emit("error", err, method);
@@ -2962,9 +2563,9 @@ let protobuf = null;
                   if (!(response instanceof responseCtor)) {
                     try {
                       response =
-                        responseCtor[
-                          self.responseDelimited ? "decodeDelimited" : "decode"
-                        ](response);
+                        responseCtor[self.responseDelimited ? "decodeDelimited" : "decode"](
+                          response
+                        );
                     } catch (err) {
                       self.emit("error", err, method);
                       return callback(err);
@@ -2972,7 +2573,7 @@ let protobuf = null;
                   }
                   self.emit("data", response, method);
                   return callback(null, response);
-                },
+                }
               );
             } catch (err) {
               self.emit("error", err, method);
@@ -2991,16 +2592,15 @@ let protobuf = null;
             return this;
           };
         },
-        { 35: 35 },
+        { 35: 35 }
       ],
       30: [
         function (require, module, exports) {
           "use strict";
           module.exports = Service;
           var Namespace = require(21);
-          ((Service.prototype = Object.create(
-            Namespace.prototype,
-          )).constructor = Service).className = "Service";
+          ((Service.prototype = Object.create(Namespace.prototype)).constructor =
+            Service).className = "Service";
           var Method = require(20),
             util = require(33),
             rpc = require(28);
@@ -3012,24 +2612,15 @@ let protobuf = null;
           Service.fromJSON = function fromJSON(name, json) {
             var service = new Service(name, json.options);
             if (json.methods)
-              for (
-                var names = Object.keys(json.methods), i = 0;
-                i < names.length;
-                ++i
-              )
+              for (var names = Object.keys(json.methods), i = 0; i < names.length; ++i)
                 service.add(Method.fromJSON(names[i], json.methods[names[i]]));
             if (json.nested) service.addJSON(json.nested);
             service.comment = json.comment;
             return service;
           };
           Service.prototype.toJSON = function toJSON(toJSONOptions) {
-            var inherited = Namespace.prototype.toJSON.call(
-              this,
-              toJSONOptions,
-            );
-            var keepComments = toJSONOptions
-              ? Boolean(toJSONOptions.keepComments)
-              : false;
+            var inherited = Namespace.prototype.toJSON.call(this, toJSONOptions);
+            var keepComments = toJSONOptions ? Boolean(toJSONOptions.keepComments) : false;
             return util.toObject([
               "options",
               (inherited && inherited.options) || undefined,
@@ -3038,25 +2629,20 @@ let protobuf = null;
               "nested",
               (inherited && inherited.nested) || undefined,
               "comment",
-              keepComments ? this.comment : undefined,
+              keepComments ? this.comment : undefined
             ]);
           };
           Object.defineProperty(Service.prototype, "methodsArray", {
             get: function () {
-              return (
-                this._methodsArray ||
-                (this._methodsArray = util.toArray(this.methods))
-              );
-            },
+              return this._methodsArray || (this._methodsArray = util.toArray(this.methods));
+            }
           });
           function clearCache(service) {
             service._methodsArray = null;
             return service;
           }
           Service.prototype.get = function get(name) {
-            return (
-              this.methods[name] || Namespace.prototype.get.call(this, name)
-            );
+            return this.methods[name] || Namespace.prototype.get.call(this, name);
           };
           Service.prototype.resolveAll = function resolveAll() {
             var methods = this.methodsArray;
@@ -3083,41 +2669,33 @@ let protobuf = null;
             }
             return Namespace.prototype.remove.call(this, object);
           };
-          Service.prototype.create = function create(
-            rpcImpl,
-            requestDelimited,
-            responseDelimited,
-          ) {
-            var rpcService = new rpc.Service(
-              rpcImpl,
-              requestDelimited,
-              responseDelimited,
-            );
+          Service.prototype.create = function create(rpcImpl, requestDelimited, responseDelimited) {
+            var rpcService = new rpc.Service(rpcImpl, requestDelimited, responseDelimited);
             for (var i = 0, method; i < this.methodsArray.length; ++i) {
               var methodName = util
                 .lcFirst((method = this._methodsArray[i]).resolve().name)
                 .replace(/[^$\w_]/g, "");
               rpcService[methodName] = util.codegen(
                 ["r", "c"],
-                util.isReserved(methodName) ? methodName + "_" : methodName,
+                util.isReserved(methodName) ? methodName + "_" : methodName
               )("return this.rpcCall(m,q,s,r,c)")({
                 m: method,
                 q: method.resolvedRequestType.ctor,
-                s: method.resolvedResponseType.ctor,
+                s: method.resolvedResponseType.ctor
               });
             }
             return rpcService;
           };
         },
-        { 20: 20, 21: 21, 28: 28, 33: 33 },
+        { 20: 20, 21: 21, 28: 28, 33: 33 }
       ],
       31: [
         function (require, module, exports) {
           "use strict";
           module.exports = Type;
           var Namespace = require(21);
-          ((Type.prototype = Object.create(Namespace.prototype)).constructor =
-            Type).className = "Type";
+          ((Type.prototype = Object.create(Namespace.prototype)).constructor = Type).className =
+            "Type";
           var Enum = require(14),
             OneOf = require(23),
             Field = require(15),
@@ -3149,41 +2727,28 @@ let protobuf = null;
               get: function () {
                 if (this._fieldsById) return this._fieldsById;
                 this._fieldsById = {};
-                for (
-                  var names = Object.keys(this.fields), i = 0;
-                  i < names.length;
-                  ++i
-                ) {
+                for (var names = Object.keys(this.fields), i = 0; i < names.length; ++i) {
                   var field = this.fields[names[i]],
                     id = field.id;
-                  if (this._fieldsById[id])
-                    throw Error("duplicate id " + id + " in " + this);
+                  if (this._fieldsById[id]) throw Error("duplicate id " + id + " in " + this);
                   this._fieldsById[id] = field;
                 }
                 return this._fieldsById;
-              },
+              }
             },
             fieldsArray: {
               get: function () {
-                return (
-                  this._fieldsArray ||
-                  (this._fieldsArray = util.toArray(this.fields))
-                );
-              },
+                return this._fieldsArray || (this._fieldsArray = util.toArray(this.fields));
+              }
             },
             oneofsArray: {
               get: function () {
-                return (
-                  this._oneofsArray ||
-                  (this._oneofsArray = util.toArray(this.oneofs))
-                );
-              },
+                return this._oneofsArray || (this._oneofsArray = util.toArray(this.oneofs));
+              }
             },
             ctor: {
               get: function () {
-                return (
-                  this._ctor || (this.ctor = Type.generateConstructor(this)())
-                );
+                return this._ctor || (this.ctor = Type.generateConstructor(this)());
               },
               set: function (ctor) {
                 var prototype = ctor.prototype;
@@ -3195,28 +2760,25 @@ let protobuf = null;
                 util.merge(ctor, Message, true);
                 this._ctor = ctor;
                 var i = 0;
-                for (; i < this.fieldsArray.length; ++i)
-                  this._fieldsArray[i].resolve();
+                for (; i < this.fieldsArray.length; ++i) this._fieldsArray[i].resolve();
                 var ctorProperties = {};
                 for (i = 0; i < this.oneofsArray.length; ++i)
                   ctorProperties[this._oneofsArray[i].resolve().name] = {
                     get: util.oneOfGetter(this._oneofsArray[i].oneof),
-                    set: util.oneOfSetter(this._oneofsArray[i].oneof),
+                    set: util.oneOfSetter(this._oneofsArray[i].oneof)
                   };
                 if (i) Object.defineProperties(ctor.prototype, ctorProperties);
-              },
-            },
+              }
+            }
           });
           Type.generateConstructor = function generateConstructor(mtype) {
             var gen = util.codegen(["p"], mtype.name);
             for (var i = 0, field; i < mtype.fieldsArray.length; ++i)
-              if ((field = mtype._fieldsArray[i]).map)
-                gen("this%s={}", util.safeProp(field.name));
-              else if (field.repeated)
-                gen("this%s=[]", util.safeProp(field.name));
-            return gen(
-              "if(p)for(var ks=Object.keys(p),i=0;i<ks.length;++i)if(p[ks[i]]!=null)",
-            )("this[ks[i]]=p[ks[i]]");
+              if ((field = mtype._fieldsArray[i]).map) gen("this%s={}", util.safeProp(field.name));
+              else if (field.repeated) gen("this%s=[]", util.safeProp(field.name));
+            return gen("if(p)for(var ks=Object.keys(p),i=0;i<ks.length;++i)if(p[ks[i]]!=null)")(
+              "this[ks[i]]=p[ks[i]]"
+            );
           };
           function clearCache(type) {
             type._fieldsById = type._fieldsArray = type._oneofsArray = null;
@@ -3235,21 +2797,13 @@ let protobuf = null;
               type.add(
                 (typeof json.fields[names[i]].keyType !== "undefined"
                   ? MapField.fromJSON
-                  : Field.fromJSON)(names[i], json.fields[names[i]]),
+                  : Field.fromJSON)(names[i], json.fields[names[i]])
               );
             if (json.oneofs)
-              for (
-                names = Object.keys(json.oneofs), i = 0;
-                i < names.length;
-                ++i
-              )
+              for (names = Object.keys(json.oneofs), i = 0; i < names.length; ++i)
                 type.add(OneOf.fromJSON(names[i], json.oneofs[names[i]]));
             if (json.nested)
-              for (
-                names = Object.keys(json.nested), i = 0;
-                i < names.length;
-                ++i
-              ) {
+              for (names = Object.keys(json.nested), i = 0; i < names.length; ++i) {
                 var nested = json.nested[names[i]];
                 type.add(
                   (nested.id !== undefined
@@ -3260,25 +2814,18 @@ let protobuf = null;
                         ? Enum.fromJSON
                         : nested.methods !== undefined
                           ? Service.fromJSON
-                          : Namespace.fromJSON)(names[i], nested),
+                          : Namespace.fromJSON)(names[i], nested)
                 );
               }
-            if (json.extensions && json.extensions.length)
-              type.extensions = json.extensions;
-            if (json.reserved && json.reserved.length)
-              type.reserved = json.reserved;
+            if (json.extensions && json.extensions.length) type.extensions = json.extensions;
+            if (json.reserved && json.reserved.length) type.reserved = json.reserved;
             if (json.group) type.group = true;
             if (json.comment) type.comment = json.comment;
             return type;
           };
           Type.prototype.toJSON = function toJSON(toJSONOptions) {
-            var inherited = Namespace.prototype.toJSON.call(
-              this,
-              toJSONOptions,
-            );
-            var keepComments = toJSONOptions
-              ? Boolean(toJSONOptions.keepComments)
-              : false;
+            var inherited = Namespace.prototype.toJSON.call(this, toJSONOptions);
+            var keepComments = toJSONOptions ? Boolean(toJSONOptions.keepComments) : false;
             return util.toObject([
               "options",
               (inherited && inherited.options) || undefined,
@@ -3289,12 +2836,10 @@ let protobuf = null;
                 this.fieldsArray.filter(function (obj) {
                   return !obj.declaringField;
                 }),
-                toJSONOptions,
+                toJSONOptions
               ) || {},
               "extensions",
-              this.extensions && this.extensions.length
-                ? this.extensions
-                : undefined,
+              this.extensions && this.extensions.length ? this.extensions : undefined,
               "reserved",
               this.reserved && this.reserved.length ? this.reserved : undefined,
               "group",
@@ -3302,7 +2847,7 @@ let protobuf = null;
               "nested",
               (inherited && inherited.nested) || undefined,
               "comment",
-              keepComments ? this.comment : undefined,
+              keepComments ? this.comment : undefined
             ]);
           };
           Type.prototype.resolveAll = function resolveAll() {
@@ -3326,18 +2871,12 @@ let protobuf = null;
             if (this.get(object.name))
               throw Error("duplicate name '" + object.name + "' in " + this);
             if (object instanceof Field && object.extend === undefined) {
-              if (
-                this._fieldsById
-                  ? this._fieldsById[object.id]
-                  : this.fieldsById[object.id]
-              )
+              if (this._fieldsById ? this._fieldsById[object.id] : this.fieldsById[object.id])
                 throw Error("duplicate id " + object.id + " in " + this);
               if (this.isReservedId(object.id))
                 throw Error("id " + object.id + " is reserved in " + this);
               if (this.isReservedName(object.name))
-                throw Error(
-                  "name '" + object.name + "' is reserved in " + this,
-                );
+                throw Error("name '" + object.name + "' is reserved in " + this);
               if (object.parent) object.parent.remove(object);
               this.fields[object.name] = object;
               object.message = this;
@@ -3385,25 +2924,11 @@ let protobuf = null;
               types = [];
             for (var i = 0; i < this.fieldsArray.length; ++i)
               types.push(this._fieldsArray[i].resolve().resolvedType);
-            this.encode = encoder(this)({
-              Writer: Writer,
-              types: types,
-              util: util,
-            });
-            this.decode = decoder(this)({
-              Reader: Reader,
-              types: types,
-              util: util,
-            });
+            this.encode = encoder(this)({ Writer: Writer, types: types, util: util });
+            this.decode = decoder(this)({ Reader: Reader, types: types, util: util });
             this.verify = verifier(this)({ types: types, util: util });
-            this.fromObject = converter.fromObject(this)({
-              types: types,
-              util: util,
-            });
-            this.toObject = converter.toObject(this)({
-              types: types,
-              util: util,
-            });
+            this.fromObject = converter.fromObject(this)({ types: types, util: util });
+            this.toObject = converter.toObject(this)({ types: types, util: util });
             var wrapper = wrappers[fullName];
             if (wrapper) {
               var originalThis = Object.create(this);
@@ -3417,14 +2942,8 @@ let protobuf = null;
           Type.prototype.encode = function encode_setup(message, writer) {
             return this.setup().encode(message, writer);
           };
-          Type.prototype.encodeDelimited = function encodeDelimited(
-            message,
-            writer,
-          ) {
-            return this.encode(
-              message,
-              writer && writer.len ? writer.fork() : writer,
-            ).ldelim();
+          Type.prototype.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
           };
           Type.prototype.decode = function decode_setup(reader, length) {
             return this.setup().decode(reader, length);
@@ -3463,8 +2982,8 @@ let protobuf = null;
           33: 33,
           36: 36,
           37: 37,
-          38: 38,
-        },
+          38: 38
+        }
       ],
       32: [
         function (require, module, exports) {
@@ -3486,7 +3005,7 @@ let protobuf = null;
             "sfixed64",
             "bool",
             "string",
-            "bytes",
+            "bytes"
           ];
           function bake(values, offset) {
             var i = 0,
@@ -3512,13 +3031,13 @@ let protobuf = null;
             false,
             "",
             util.emptyArray,
-            null,
+            null
           ]);
           types.long = bake([0, 0, 0, 1, 1], 7);
           types.mapKey = bake([0, 0, 0, 5, 5, 0, 0, 0, 1, 1, 0, 2], 2);
           types.packed = bake([1, 5, 0, 0, 0, 5, 5, 0, 0, 0, 1, 1, 0]);
         },
-        { 33: 33 },
+        { 33: 33 }
       ],
       33: [
         function (require, module, exports) {
@@ -3554,16 +3073,14 @@ let protobuf = null;
             safePropQuoteRe = /"/g;
           util.isReserved = function isReserved(name) {
             return /^(?:do|if|in|for|let|new|try|var|case|else|enum|eval|false|null|this|true|void|with|break|catch|class|const|super|throw|while|yield|delete|export|import|public|return|static|switch|typeof|default|extends|finally|package|private|continue|debugger|function|arguments|interface|protected|implements|instanceof)$/.test(
-              name,
+              name
             );
           };
           util.safeProp = function safeProp(prop) {
             if (!/^[$\w_]+$/.test(prop) || util.isReserved(prop))
               return (
                 '["' +
-                prop
-                  .replace(safePropBackslashRe, "\\\\")
-                  .replace(safePropQuoteRe, '\\"') +
+                prop.replace(safePropBackslashRe, "\\\\").replace(safePropQuoteRe, '\\"') +
                 '"]'
               );
             return "." + prop;
@@ -3596,14 +3113,8 @@ let protobuf = null;
             var type = new Type(typeName || ctor.name);
             util.decorateRoot.add(type);
             type.ctor = ctor;
-            Object.defineProperty(ctor, "$type", {
-              value: type,
-              enumerable: false,
-            });
-            Object.defineProperty(ctor.prototype, "$type", {
-              value: type,
-              enumerable: false,
-            });
+            Object.defineProperty(ctor, "$type", { value: type, enumerable: false });
+            Object.defineProperty(ctor.prototype, "$type", { value: type, enumerable: false });
             return type;
           };
           var decorateEnumIndex = 0;
@@ -3612,10 +3123,7 @@ let protobuf = null;
             if (!Enum) Enum = require(14);
             var enm = new Enum("Enum" + decorateEnumIndex++, object);
             util.decorateRoot.add(enm);
-            Object.defineProperty(object, "$type", {
-              value: enm,
-              enumerable: false,
-            });
+            Object.defineProperty(object, "$type", { value: enm, enumerable: false });
             return enm;
           };
           util.setProperty = function setProperty(dst, path, value) {
@@ -3630,21 +3138,18 @@ let protobuf = null;
               }
               return dst;
             }
-            if (typeof dst !== "object")
-              throw TypeError("dst must be an object");
+            if (typeof dst !== "object") throw TypeError("dst must be an object");
             if (!path) throw TypeError("path must be specified");
             path = path.split(".");
             return setProp(dst, path, value);
           };
           Object.defineProperty(util, "decorateRoot", {
             get: function () {
-              return (
-                roots["decorated"] || (roots["decorated"] = new (require(26))())
-              );
-            },
+              return roots["decorated"] || (roots["decorated"] = new (require(26))());
+            }
           });
         },
-        { 14: 14, 26: 26, 27: 27, 3: 3, 31: 31, 35: 35, 5: 5, 8: 8 },
+        { 14: 14, 26: 26, 27: 27, 3: 3, 31: 31, 35: 35, 5: 5, 8: 8 }
       ],
       34: [
         function (require, module, exports) {
@@ -3688,9 +3193,7 @@ let protobuf = null;
               if (util.Long) value = util.Long.fromString(value);
               else return LongBits.fromNumber(parseInt(value, 10));
             }
-            return value.low || value.high
-              ? new LongBits(value.low >>> 0, value.high >>> 0)
-              : zero;
+            return value.low || value.high ? new LongBits(value.low >>> 0, value.high >>> 0) : zero;
           };
           LongBits.prototype.toNumber = function toNumber(unsigned) {
             if (!unsigned && this.hi >>> 31) {
@@ -3704,11 +3207,7 @@ let protobuf = null;
           LongBits.prototype.toLong = function toLong(unsigned) {
             return util.Long
               ? new util.Long(this.lo | 0, this.hi | 0, Boolean(unsigned))
-              : {
-                  low: this.lo | 0,
-                  high: this.hi | 0,
-                  unsigned: Boolean(unsigned),
-                };
+              : { low: this.lo | 0, high: this.hi | 0, unsigned: Boolean(unsigned) };
           };
           var charCodeAt = String.prototype.charCodeAt;
           LongBits.fromHash = function fromHash(hash) {
@@ -3723,7 +3222,7 @@ let protobuf = null;
                 (charCodeAt.call(hash, 5) << 8) |
                 (charCodeAt.call(hash, 6) << 16) |
                 (charCodeAt.call(hash, 7) << 24)) >>>
-                0,
+                0
             );
           };
           LongBits.prototype.toHash = function toHash() {
@@ -3735,7 +3234,7 @@ let protobuf = null;
               this.hi & 255,
               (this.hi >>> 8) & 255,
               (this.hi >>> 16) & 255,
-              this.hi >>> 24,
+              this.hi >>> 24
             );
           };
           LongBits.prototype.zzEncode = function zzEncode() {
@@ -3775,7 +3274,7 @@ let protobuf = null;
                 : 10;
           };
         },
-        { 35: 35 },
+        { 35: 35 }
       ],
       35: [
         function (require, module, exports) {
@@ -3794,7 +3293,7 @@ let protobuf = null;
             global &&
             global.process &&
             global.process.versions &&
-            global.process.versions.node,
+            global.process.versions.node
           );
           util.global =
             (util.isNode && global) ||
@@ -3806,11 +3305,7 @@ let protobuf = null;
           util.isInteger =
             Number.isInteger ||
             function isInteger(value) {
-              return (
-                typeof value === "number" &&
-                isFinite(value) &&
-                Math.floor(value) === value
-              );
+              return typeof value === "number" && isFinite(value) && Math.floor(value) === value;
             };
           util.isString = function isString(value) {
             return typeof value === "string" || value instanceof String;
@@ -3823,9 +3318,7 @@ let protobuf = null;
             if (value != null && obj.hasOwnProperty(prop))
               return (
                 typeof value !== "object" ||
-                (Array.isArray(value)
-                  ? value.length
-                  : Object.keys(value).length) > 0
+                (Array.isArray(value) ? value.length : Object.keys(value).length) > 0
               );
             return false;
           };
@@ -3859,20 +3352,16 @@ let protobuf = null;
           util.key32Re = /^-?(?:0|[1-9][0-9]*)$/;
           util.key64Re = /^(?:[\\x00-\\xff]{8}|-?(?:0|[1-9][0-9]*))$/;
           util.longToHash = function longToHash(value) {
-            return value
-              ? util.LongBits.from(value).toHash()
-              : util.LongBits.zeroHash;
+            return value ? util.LongBits.from(value).toHash() : util.LongBits.zeroHash;
           };
           util.longFromHash = function longFromHash(hash, unsigned) {
             var bits = util.LongBits.fromHash(hash);
-            if (util.Long)
-              return util.Long.fromBits(bits.lo, bits.hi, unsigned);
+            if (util.Long) return util.Long.fromBits(bits.lo, bits.hi, unsigned);
             return bits.toNumber(Boolean(unsigned));
           };
           function merge(dst, src, ifNotSet) {
             for (var keys = Object.keys(src), i = 0; i < keys.length; ++i)
-              if (dst[keys[i]] === undefined || !ifNotSet)
-                dst[keys[i]] = src[keys[i]];
+              if (dst[keys[i]] === undefined || !ifNotSet) dst[keys[i]] = src[keys[i]];
             return dst;
           }
           util.merge = merge;
@@ -3881,28 +3370,21 @@ let protobuf = null;
           };
           function newError(name) {
             function CustomError(message, properties) {
-              if (!(this instanceof CustomError))
-                return new CustomError(message, properties);
+              if (!(this instanceof CustomError)) return new CustomError(message, properties);
               Object.defineProperty(this, "message", {
                 get: function () {
                   return message;
-                },
+                }
               });
-              if (Error.captureStackTrace)
-                Error.captureStackTrace(this, CustomError);
-              else
-                Object.defineProperty(this, "stack", {
-                  value: new Error().stack || "",
-                });
+              if (Error.captureStackTrace) Error.captureStackTrace(this, CustomError);
+              else Object.defineProperty(this, "stack", { value: new Error().stack || "" });
               if (properties) merge(this, properties);
             }
-            (CustomError.prototype = Object.create(
-              Error.prototype,
-            )).constructor = CustomError;
+            (CustomError.prototype = Object.create(Error.prototype)).constructor = CustomError;
             Object.defineProperty(CustomError.prototype, "name", {
               get: function () {
                 return name;
-              },
+              }
             });
             CustomError.prototype.toString = function toString() {
               return this.name + ": " + this.message;
@@ -3913,14 +3395,9 @@ let protobuf = null;
           util.ProtocolError = newError("ProtocolError");
           util.oneOfGetter = function getOneOf(fieldNames) {
             var fieldMap = {};
-            for (var i = 0; i < fieldNames.length; ++i)
-              fieldMap[fieldNames[i]] = 1;
+            for (var i = 0; i < fieldNames.length; ++i) fieldMap[fieldNames[i]] = 1;
             return function () {
-              for (
-                var keys = Object.keys(this), i = keys.length - 1;
-                i > -1;
-                --i
-              )
+              for (var keys = Object.keys(this), i = keys.length - 1; i > -1; --i)
                 if (
                   fieldMap[keys[i]] === 1 &&
                   this[keys[i]] !== undefined &&
@@ -3935,12 +3412,7 @@ let protobuf = null;
                 if (fieldNames[i] !== name) delete this[fieldNames[i]];
             };
           };
-          util.toJSONOptions = {
-            longs: String,
-            enums: String,
-            bytes: String,
-            json: true,
-          };
+          util.toJSONOptions = { longs: String, enums: String, bytes: String, json: true };
           util._configure = function () {
             var Buffer = util.Buffer;
             if (!Buffer) {
@@ -3959,7 +3431,7 @@ let protobuf = null;
               };
           };
         },
-        { 1: 1, 10: 10, 2: 2, 34: 34, 4: 4, 6: 6, 7: 7, 9: 9 },
+        { 1: 1, 10: 10, 2: 2, 34: 34, 4: 4, 6: 6, 7: 7, 9: 9 }
       ],
       36: [
         function (require, module, exports) {
@@ -3983,23 +3455,14 @@ let protobuf = null;
           function genVerifyValue(gen, field, fieldIndex, ref) {
             if (field.resolvedType) {
               if (field.resolvedType instanceof Enum) {
-                gen("switch(%s){", ref)("default:")(
-                  "return%j",
-                  invalid(field, "enum value"),
-                );
-                for (
-                  var keys = Object.keys(field.resolvedType.values), j = 0;
-                  j < keys.length;
-                  ++j
-                )
+                gen("switch(%s){", ref)("default:")("return%j", invalid(field, "enum value"));
+                for (var keys = Object.keys(field.resolvedType.values), j = 0; j < keys.length; ++j)
                   gen("case %i:", field.resolvedType.values[keys[j]]);
                 gen("break")("}");
               } else {
-                gen("{")("var e=types[%i].verify(%s);", fieldIndex, ref)(
-                  "if(e)",
-                )(
+                gen("{")("var e=types[%i].verify(%s);", fieldIndex, ref)("if(e)")(
                   "return%j+e",
-                  field.name + ".",
+                  field.name + "."
                 )("}");
               }
             } else {
@@ -4009,10 +3472,7 @@ let protobuf = null;
                 case "sint32":
                 case "fixed32":
                 case "sfixed32":
-                  gen("if(!util.isInteger(%s))", ref)(
-                    "return%j",
-                    invalid(field, "integer"),
-                  );
+                  gen("if(!util.isInteger(%s))", ref)("return%j", invalid(field, "integer"));
                   break;
                 case "int64":
                 case "uint64":
@@ -4024,34 +3484,25 @@ let protobuf = null;
                     ref,
                     ref,
                     ref,
-                    ref,
+                    ref
                   )("return%j", invalid(field, "integer|Long"));
                   break;
                 case "float":
                 case "double":
-                  gen('if(typeof %s!=="number")', ref)(
-                    "return%j",
-                    invalid(field, "number"),
-                  );
+                  gen('if(typeof %s!=="number")', ref)("return%j", invalid(field, "number"));
                   break;
                 case "bool":
-                  gen('if(typeof %s!=="boolean")', ref)(
-                    "return%j",
-                    invalid(field, "boolean"),
-                  );
+                  gen('if(typeof %s!=="boolean")', ref)("return%j", invalid(field, "boolean"));
                   break;
                 case "string":
-                  gen("if(!util.isString(%s))", ref)(
-                    "return%j",
-                    invalid(field, "string"),
-                  );
+                  gen("if(!util.isString(%s))", ref)("return%j", invalid(field, "string"));
                   break;
                 case "bytes":
                   gen(
                     'if(!(%s&&typeof %s.length==="number"||util.isString(%s)))',
                     ref,
                     ref,
-                    ref,
+                    ref
                   )("return%j", invalid(field, "buffer"));
                   break;
               }
@@ -4065,10 +3516,7 @@ let protobuf = null;
               case "sint32":
               case "fixed32":
               case "sfixed32":
-                gen("if(!util.key32Re.test(%s))", ref)(
-                  "return%j",
-                  invalid(field, "integer key"),
-                );
+                gen("if(!util.key32Re.test(%s))", ref)("return%j", invalid(field, "integer key"));
                 break;
               case "int64":
               case "uint64":
@@ -4077,14 +3525,11 @@ let protobuf = null;
               case "sfixed64":
                 gen("if(!util.key64Re.test(%s))", ref)(
                   "return%j",
-                  invalid(field, "integer|Long key"),
+                  invalid(field, "integer|Long key")
                 );
                 break;
               case "bool":
-                gen("if(!util.key2Re.test(%s))", ref)(
-                  "return%j",
-                  invalid(field, "boolean key"),
-                );
+                gen("if(!util.key2Re.test(%s))", ref)("return%j", invalid(field, "boolean key"));
                 break;
             }
             return gen;
@@ -4092,34 +3537,27 @@ let protobuf = null;
           function verifier(mtype) {
             var gen = util.codegen(
               ["m"],
-              mtype.name + "$verify",
-            )('if(typeof m!=="object"||m===null)')(
-              "return%j",
-              "object expected",
-            );
+              mtype.name + "$verify"
+            )('if(typeof m!=="object"||m===null)')("return%j", "object expected");
             var oneofs = mtype.oneofsArray,
               seenFirstField = {};
             if (oneofs.length) gen("var p={}");
             for (var i = 0; i < mtype.fieldsArray.length; ++i) {
               var field = mtype._fieldsArray[i].resolve(),
                 ref = "m" + util.safeProp(field.name);
-              if (field.optional)
-                gen("if(%s!=null&&m.hasOwnProperty(%j)){", ref, field.name);
+              if (field.optional) gen("if(%s!=null&&m.hasOwnProperty(%j)){", ref, field.name);
               if (field.map) {
-                gen("if(!util.isObject(%s))", ref)(
-                  "return%j",
-                  invalid(field, "object"),
-                )(
+                gen("if(!util.isObject(%s))", ref)("return%j", invalid(field, "object"))(
                   "var k=Object.keys(%s)",
-                  ref,
+                  ref
                 )("for(var i=0;i<k.length;++i){");
                 genVerifyKey(gen, field, "k[i]");
                 genVerifyValue(gen, field, i, ref + "[k[i]]")("}");
               } else if (field.repeated) {
-                gen("if(!Array.isArray(%s))", ref)(
-                  "return%j",
-                  invalid(field, "array"),
-                )("for(var i=0;i<%s.length;++i){", ref);
+                gen("if(!Array.isArray(%s))", ref)("return%j", invalid(field, "array"))(
+                  "for(var i=0;i<%s.length;++i){",
+                  ref
+                );
                 genVerifyValue(gen, field, i, ref + "[i]")("}");
               } else {
                 if (field.partOf) {
@@ -4127,7 +3565,7 @@ let protobuf = null;
                   if (seenFirstField[field.partOf.name] === 1)
                     gen("if(p%s===1)", oneofProp)(
                       "return%j",
-                      field.partOf.name + ": multiple values",
+                      field.partOf.name + ": multiple values"
                     );
                   seenFirstField[field.partOf.name] = 1;
                   gen("p%s=1", oneofProp);
@@ -4139,7 +3577,7 @@ let protobuf = null;
             return gen("return null");
           }
         },
-        { 14: 14, 33: 33 },
+        { 14: 14, 33: 33 }
       ],
       37: [
         function (require, module, exports) {
@@ -4149,21 +3587,17 @@ let protobuf = null;
           wrappers[".google.protobuf.Any"] = {
             fromObject: function (object) {
               if (object && object["@type"]) {
-                var name = object["@type"].substring(
-                  object["@type"].lastIndexOf("/") + 1,
-                );
+                var name = object["@type"].substring(object["@type"].lastIndexOf("/") + 1);
                 var type = this.lookup(name);
                 if (type) {
                   var type_url =
-                    object["@type"].charAt(0) === "."
-                      ? object["@type"].substr(1)
-                      : object["@type"];
+                    object["@type"].charAt(0) === "." ? object["@type"].substr(1) : object["@type"];
                   if (type_url.indexOf("/") === -1) {
                     type_url = "/" + type_url;
                   }
                   return this.create({
                     type_url: type_url,
-                    value: type.encode(type.fromObject(object)).finish(),
+                    value: type.encode(type.fromObject(object)).finish()
                   });
                 }
               }
@@ -4173,26 +3607,13 @@ let protobuf = null;
               var googleApi = "type.googleapis.com/";
               var prefix = "";
               var name = "";
-              if (
-                options &&
-                options.json &&
-                message.type_url &&
-                message.value
-              ) {
-                name = message.type_url.substring(
-                  message.type_url.lastIndexOf("/") + 1,
-                );
-                prefix = message.type_url.substring(
-                  0,
-                  message.type_url.lastIndexOf("/") + 1,
-                );
+              if (options && options.json && message.type_url && message.value) {
+                name = message.type_url.substring(message.type_url.lastIndexOf("/") + 1);
+                prefix = message.type_url.substring(0, message.type_url.lastIndexOf("/") + 1);
                 var type = this.lookup(name);
                 if (type) message = type.decode(message.value);
               }
-              if (
-                !(message instanceof this.ctor) &&
-                message instanceof Message
-              ) {
+              if (!(message instanceof this.ctor) && message instanceof Message) {
                 var object = message.$type.toObject(message, options);
                 var messageName =
                   message.$type.fullName[0] === "."
@@ -4206,10 +3627,10 @@ let protobuf = null;
                 return object;
               }
               return this.toObject(message, options);
-            },
+            }
           };
         },
-        { 19: 19 },
+        { 19: 19 }
       ],
       38: [
         function (require, module, exports) {
@@ -4255,10 +3676,7 @@ let protobuf = null;
             return new util.Array(size);
           };
           if (util.Array !== Array)
-            Writer.alloc = util.pool(
-              Writer.alloc,
-              util.Array.prototype.subarray,
-            );
+            Writer.alloc = util.pool(Writer.alloc, util.Array.prototype.subarray);
           Writer.prototype._push = function push(fn, len, val) {
             this.tail = this.tail.next = new Op(fn, len, val);
             this.len += len;
@@ -4293,7 +3711,7 @@ let protobuf = null;
                       : value < 268435456
                         ? 4
                         : 5,
-                value,
+                value
               )).len;
             return this;
           };
@@ -4341,11 +3759,7 @@ let protobuf = null;
           Writer.prototype.sfixed32 = Writer.prototype.fixed32;
           Writer.prototype.fixed64 = function write_fixed64(value) {
             var bits = LongBits.from(value);
-            return this._push(writeFixed32, 4, bits.lo)._push(
-              writeFixed32,
-              4,
-              bits.hi,
-            );
+            return this._push(writeFixed32, 4, bits.lo)._push(writeFixed32, 4, bits.hi);
           };
           Writer.prototype.sfixed64 = Writer.prototype.fixed64;
           Writer.prototype.float = function write_float(value) {
@@ -4424,16 +3838,14 @@ let protobuf = null;
             BufferWriter._configure();
           };
         },
-        { 35: 35 },
+        { 35: 35 }
       ],
       39: [
         function (require, module, exports) {
           "use strict";
           module.exports = BufferWriter;
           var Writer = require(38);
-          (BufferWriter.prototype = Object.create(
-            Writer.prototype,
-          )).constructor = BufferWriter;
+          (BufferWriter.prototype = Object.create(Writer.prototype)).constructor = BufferWriter;
           var util = require(35);
           function BufferWriter() {
             Writer.call(this);
@@ -4453,8 +3865,7 @@ let protobuf = null;
                   };
           };
           BufferWriter.prototype.bytes = function write_bytes_buffer(value) {
-            if (util.isString(value))
-              value = util._Buffer_from(value, "base64");
+            if (util.isString(value)) value = util._Buffer_from(value, "base64");
             var len = value.length >>> 0;
             this.uint32(len);
             if (len) this._push(BufferWriter.writeBytesBuffer, len, value);
@@ -4473,11 +3884,11 @@ let protobuf = null;
           };
           BufferWriter._configure();
         },
-        { 35: 35, 38: 38 },
-      ],
+        { 35: 35, 38: 38 }
+      ]
     },
     {},
-    [16],
+    [16]
   );
 })();
 const spotifyJson = {
@@ -4485,49 +3896,39 @@ const spotifyJson = {
     BootstrapResponse: {
       fields: {
         ucsResponseV0: { type: "UcsResponseWrapperV0", id: 2 },
-        trialsFacadeResponseV1: {
-          type: "TrialsFacadeResponseWrapperV1",
-          id: 3,
-        },
-      },
+        trialsFacadeResponseV1: { type: "TrialsFacadeResponseWrapperV1", id: 3 }
+      }
     },
     UcsResponseWrapperV0: {
       fields: {
         success: { type: "UcsResponseWrapperSuccess", id: 1 },
-        error: { type: "UcsResponseWrapperError", id: 2 },
-      },
+        error: { type: "UcsResponseWrapperError", id: 2 }
+      }
     },
-    UcsResponseWrapperSuccess: {
-      fields: { customization: { type: "UcsResponseWrapper", id: 1 } },
-    },
+    UcsResponseWrapperSuccess: { fields: { customization: { type: "UcsResponseWrapper", id: 1 } } },
     UcsResponseWrapperError: {
       fields: {
         errorCode: { type: "int32", id: 1 },
         message: { type: "string", id: 2 },
-        logId: { type: "string", id: 3 },
-      },
+        logId: { type: "string", id: 3 }
+      }
     },
     TrialsFacadeResponseWrapperV1: {
       fields: {
         success: { type: "TrialsFacadeResponseWrapperSuccess", id: 1 },
-        error: { type: "TrialsFacadeResponseWrapperError", id: 2 },
-      },
+        error: { type: "TrialsFacadeResponseWrapperError", id: 2 }
+      }
     },
     TrialsFacadeResponseWrapperError: {
       fields: {
         errorCode: { type: "int32", id: 1 },
         message: { type: "string", id: 2 },
-        logId: { type: "string", id: 3 },
-      },
+        logId: { type: "string", id: 3 }
+      }
     },
-    TrialsFacadeResponseWrapperSuccess: {
-      fields: { filed1: { type: "int32", id: 1 } },
-    },
+    TrialsFacadeResponseWrapperSuccess: { fields: { filed1: { type: "int32", id: 1 } } },
     UcsResponseWrapper: {
-      fields: {
-        success: { type: "UcsResponse", id: 1 },
-        error: { type: "Error", id: 2 },
-      },
+      fields: { success: { type: "UcsResponse", id: 1 }, error: { type: "Error", id: 2 } }
     },
     UcsResponse: {
       fields: {
@@ -4535,18 +3936,16 @@ const spotifyJson = {
         resolveError: { type: "Error", id: 2 },
         accountAttributesSuccess: { type: "AccountAttributesResponse", id: 3 },
         accountAttributesError: { type: "Error", id: 4 },
-        fetchTimeMillis: { type: "int64", id: 5 },
-      },
+        fetchTimeMillis: { type: "int64", id: 5 }
+      }
     },
-    ResolveResponse: {
-      fields: { configuration: { type: "Configuration", id: 1 } },
-    },
+    ResolveResponse: { fields: { configuration: { type: "Configuration", id: 1 } } },
     Configuration: {
       fields: {
         configurationAssignmentId: { type: "string", id: 1 },
         fetchTimeMillis: { type: "int64", id: 2 },
-        assignedValues: { rule: "repeated", type: "AssignedValue", id: 3 },
-      },
+        assignedValues: { rule: "repeated", type: "AssignedValue", id: 3 }
+      }
     },
     AssignedValue: {
       fields: {
@@ -4554,48 +3953,34 @@ const spotifyJson = {
         metadata: { type: "Metadata", id: 2 },
         boolValue: { type: "BoolValue", id: 3 },
         intValue: { type: "IntValue", id: 4 },
-        enumValue: { type: "EnumValue", id: 5 },
-      },
+        enumValue: { type: "EnumValue", id: 5 }
+      }
     },
-    Identifier: {
-      fields: {
-        scope: { type: "string", id: 1 },
-        name: { type: "string", id: 2 },
-      },
-    },
+    Identifier: { fields: { scope: { type: "string", id: 1 }, name: { type: "string", id: 2 } } },
     Metadata: {
       fields: {
         policyId: { type: "int64", id: 1 },
         externalRealm: { type: "string", id: 2 },
-        externalRealmId: { type: "int64", id: 3 },
-      },
+        externalRealmId: { type: "int64", id: 3 }
+      }
     },
     BoolValue: { fields: { value: { type: "int32", id: 1 } } },
     EnumValue: { fields: { value: { type: "string", id: 1 } } },
     IntValue: { fields: { value: { type: "int32", id: 1 } } },
     AccountAttributesResponse: {
-      fields: {
-        accountAttributes: {
-          keyType: "string",
-          type: "AccountAttribute",
-          id: 1,
-        },
-      },
+      fields: { accountAttributes: { keyType: "string", type: "AccountAttribute", id: 1 } }
     },
     AccountAttribute: {
       fields: {
         boolValue: { type: "bool", id: 2 },
         longValue: { type: "int64", id: 3 },
-        stringValue: { type: "string", id: 4 },
-      },
+        stringValue: { type: "string", id: 4 }
+      }
     },
     Error: {
-      fields: {
-        errorCode: { type: "int32", id: 1 },
-        errorMessage: { type: "string", id: 2 },
-      },
-    },
-  },
+      fields: { errorCode: { type: "int32", id: 1 }, errorMessage: { type: "string", id: 2 } }
+    }
+  }
 };
 let accountAttributesMap;
 
@@ -4603,48 +3988,31 @@ const url = $request.url;
 const method = $request.method;
 const postMethod = "POST";
 const isQuanX = typeof $task != "undefined";
-const binaryBody = isQuanX
-  ? new Uint8Array($response.bodyBytes)
-  : $response.body;
+const binaryBody = isQuanX ? new Uint8Array($response.bodyBytes) : $response.body;
 let body;
 if (url.indexOf("bootstrap/v1/bootstrap") !== -1 && method === postMethod) {
-  let bootstrapResponseType =
-    protobuf.Root.fromJSON(spotifyJson).lookupType("BootstrapResponse");
+  let bootstrapResponseType = protobuf.Root.fromJSON(spotifyJson).lookupType("BootstrapResponse");
   let bootstrapResponseMessage = bootstrapResponseType.decode(binaryBody);
   accountAttributesMap =
-    bootstrapResponseMessage.ucsResponseV0.success.customization.success
-      .accountAttributesSuccess.accountAttributes;
+    bootstrapResponseMessage.ucsResponseV0.success.customization.success.accountAttributesSuccess
+      .accountAttributes;
   processMap(accountAttributesMap);
   body = bootstrapResponseType.encode(bootstrapResponseMessage).finish();
   console.log("bootstrap");
-} else if (
-  url.indexOf("user-customization-service/v1/customize") !== -1 &&
-  method === postMethod
-) {
-  let ucsResponseWrapperType =
-    protobuf.Root.fromJSON(spotifyJson).lookupType("UcsResponseWrapper");
+} else if (url.indexOf("user-customization-service/v1/customize") !== -1 && method === postMethod) {
+  let ucsResponseWrapperType = protobuf.Root.fromJSON(spotifyJson).lookupType("UcsResponseWrapper");
   let ucsResponseWrapperMessage = ucsResponseWrapperType.decode(binaryBody);
   accountAttributesMap =
-    ucsResponseWrapperMessage.success.accountAttributesSuccess
-      .accountAttributes;
+    ucsResponseWrapperMessage.success.accountAttributesSuccess.accountAttributes;
   processMap(accountAttributesMap);
   body = ucsResponseWrapperType.encode(ucsResponseWrapperMessage).finish();
   console.log("customize");
 } else {
-  $notification.post(
-    "spotify解锁premium",
-    "路径/请求方法匹配错误:",
-    method + "," + url,
-  );
+  $notification.post("spotify解锁premium", "路径/请求方法匹配错误:", method + "," + url);
 }
 console.log(`${body.byteLength}---${body.buffer.byteLength}`);
 if (isQuanX) {
-  $done({
-    bodyBytes: body.buffer.slice(
-      body.byteOffset,
-      body.byteLength + body.byteOffset,
-    ),
-  });
+  $done({ bodyBytes: body.buffer.slice(body.byteOffset, body.byteLength + body.byteOffset) });
 } else {
   $done({ body });
 }
@@ -4662,15 +4030,11 @@ function processMap(accountAttributesMap) {
   accountAttributesMap["ads"]["boolValue"] = false;
   accountAttributesMap["on-demand"]["boolValue"] = true; // 新增
 
-  accountAttributesMap["unrestricted"] = deepCopy(
-    accountAttributesMap["shuffle"],
-  );
+  accountAttributesMap["unrestricted"] = deepCopy(accountAttributesMap["shuffle"]);
   accountAttributesMap["unrestricted"]["boolValue"] = true;
   accountAttributesMap["unrestricted"]["longValue"] = 0;
 
-  accountAttributesMap["shuffle-eligible"] = deepCopy(
-    accountAttributesMap["unrestricted"],
-  );
+  accountAttributesMap["shuffle-eligible"] = deepCopy(accountAttributesMap["unrestricted"]);
 
   // accountAttributesMap['payments-initial-campaign'] = deepCopy(accountAttributesMap['unrestricted']);
   // accountAttributesMap['payments-initial-campaign']['boolValue'] = false;

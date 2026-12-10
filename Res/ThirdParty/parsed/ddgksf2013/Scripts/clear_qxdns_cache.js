@@ -15,7 +15,7 @@
 */
 
 const message = {
-  action: "dns_clear_cache",
+  action: "dns_clear_cache"
 };
 
 $configuration.sendMessage(message).then(
@@ -29,5 +29,5 @@ $configuration.sendMessage(message).then(
   },
   (reject) => {
     $done();
-  },
+  }
 );

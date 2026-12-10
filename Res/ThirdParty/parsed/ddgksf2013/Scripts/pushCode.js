@@ -45,12 +45,11 @@ if (!isGetCookie) {
 function execDdfactory() {
   return new Promise((resolve) => {
     const url = {
-      url:
-        "http://api.turinglabs.net/api/v1/jd/ddfactory/create/" + $.ddfactory,
+      url: "http://api.turinglabs.net/api/v1/jd/ddfactory/create/" + $.ddfactory,
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
-      },
+          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+      }
     };
     $.get(url, (err, resp, data) => {
       try {
@@ -67,12 +66,11 @@ function execDdfactory() {
 function execJxfactory() {
   return new Promise((resolve) => {
     const url = {
-      url:
-        "http://api.turinglabs.net/api/v1/jd/jxfactory/create/" + $.jxfactory,
+      url: "http://api.turinglabs.net/api/v1/jd/jxfactory/create/" + $.jxfactory,
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
-      },
+          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+      }
     };
     $.get(url, (err, resp, data) => {
       try {
@@ -92,8 +90,8 @@ function execBean() {
       url: "http://api.turinglabs.net/api/v1/jd/bean/create/" + $.bean,
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
-      },
+          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+      }
     };
     $.get(url, (err, resp, data) => {
       try {
@@ -113,8 +111,8 @@ function execFarm() {
       url: "http://api.turinglabs.net/api/v1/jd/farm/create/" + $.farm,
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
-      },
+          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+      }
     };
     $.get(url, (err, resp, data) => {
       try {
@@ -134,8 +132,8 @@ function execPet() {
       url: "http://api.turinglabs.net/api/v1/jd/pet/create/" + $.pet,
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
-      },
+          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+      }
     };
     $.get(url, (err, resp, data) => {
       try {
@@ -155,8 +153,8 @@ function execZZ() {
       url: "https://code.chiang.fun/api/v1/jd/jdzz/create/" + $.zz,
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
-      },
+          "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+      }
     };
     $.get(url, (err, resp, data) => {
       try {

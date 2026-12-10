@@ -29,10 +29,7 @@ const auth = ""; // '{"account":{"user1":{"auth":"xxx"},"user2":{"auth":"xxx"}}}
 !(async () => {
   $.logLevel = ($.getdata(`@${$.name}.Debug`) == "true" && "debug") || "info";
   const user = JSON.parse(
-    auth ||
-      $.getdata($.name) ||
-      ($.isNode() && process.env["CTRIP_AUTH"]) ||
-      "{}",
+    auth || $.getdata($.name) || ($.isNode() && process.env["CTRIP_AUTH"]) || "{}"
   );
   const userNum = Object.keys(user.account || {}).length;
   if (typeof $response !== "undefined") {
@@ -46,7 +43,7 @@ const auth = ""; // '{"account":{"user1":{"auth":"xxx"},"user2":{"auth":"xxx"}}}
         userNum > 1 && `[账号${notifyMsg.length + 1}(${i.slice(-4)})]`,
         await Checkin(user.account[i].auth),
         await CheckAppletin(user.account[i].auth),
-        await Points(user.account[i].auth),
+        await Points(user.account[i].auth)
       ]
         .filter((v) => v)
         .join(", ");
@@ -56,9 +53,7 @@ const auth = ""; // '{"account":{"user1":{"auth":"xxx"},"user2":{"auth":"xxx"}}}
       $.info(text);
       notifyMsg.push(text);
     }
-    invalidUser.forEach(
-      (i) => delete user.account[i] && !$.isNode() && $.setjson(user, $.name),
-    );
+    invalidUser.forEach((i) => delete user.account[i] && !$.isNode() && $.setjson(user, $.name));
   } else {
     notifyMsg.push(`未获取授权!`);
   }
@@ -80,9 +75,9 @@ function Checkin(key) {
     headers: {
       "Content-Type": "application/json",
       "User-Agent":
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21E219 MicroMessenger/8.0.49",
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21E219 MicroMessenger/8.0.49"
     },
-    body: JSON.stringify({ head: { auth: key } }),
+    body: JSON.stringify({ head: { auth: key } })
   };
   $.debug(`Send checkin request:`, $.toStr(opts, "error", null, 1));
   return $.http
@@ -112,9 +107,9 @@ function CheckAppletin(key) {
     headers: {
       "Content-Type": "application/json",
       "User-Agent":
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21E219 MicroMessenger/8.0.49",
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21E219 MicroMessenger/8.0.49"
     },
-    body: JSON.stringify({ head: { auth: key } }),
+    body: JSON.stringify({ head: { auth: key } })
   };
   $.debug(`Send checkin request:`, $.toStr(opts, "error", null, 1));
   return $.http
@@ -143,9 +138,9 @@ function Points(key) {
     headers: {
       "Content-Type": "application/json",
       "User-Agent":
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21E219 MicroMessenger/8.0.49",
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21E219 MicroMessenger/8.0.49"
     },
-    body: JSON.stringify({ needUserInfo: true, head: { auth: key } }),
+    body: JSON.stringify({ needUserInfo: true, head: { auth: key } })
   };
   $.debug(`Send points request:`, $.toStr(opts, "error", null, 1));
   return $.http
@@ -170,10 +165,7 @@ function GetAuth(body, data) {
     } else {
       $.info(`账号: ${body.uid}\n更新授权成功!`);
     }
-    data.account = {
-      ...data.account,
-      ...{ [body.uid]: { auth: body.ticket } },
-    };
+    data.account = { ...data.account, ...{ [body.uid]: { auth: body.ticket } } };
   } else {
     $.error(`写入授权失败, 授权值缺失.`);
   }
@@ -189,14 +181,9 @@ async function BarkNotify(c, k, t, b) {
         {
           url: "https://api.day.app/push",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            title: t,
-            body: b,
-            device_key: k,
-            ext_params: { group: t },
-          }),
+          body: JSON.stringify({ title: t, body: b, device_key: k, ext_params: { group: t } })
         },
-        (e, r, d) => (r && r.status == 200 ? n(1) : n(d || e)),
+        (e, r, d) => (r && r.status == 200 ? n(1) : n(d || e))
       );
     });
     if (s === 1) {
@@ -240,7 +227,7 @@ function Env(t, e) {
           debug: "[DEBUG] ",
           info: "[INFO] ",
           warn: "[WARN] ",
-          error: "[ERROR] ",
+          error: "[ERROR] "
         }),
         (this.logLevel = "info"),
         (this.name = t),
@@ -334,7 +321,7 @@ function Env(t, e) {
             url: `http://${a}/v1/scripting/evaluate`,
             body: { script_text: t, mock_type: "cron", timeout: o },
             headers: { "X-Key": r, Accept: "*/*" },
-            timeout: o,
+            timeout: o
           };
         this.post(n, (t, e, i) => s(i));
       }).catch((t) => this.logErr(t));
@@ -392,7 +379,7 @@ function Env(t, e) {
                 Object(t[s]) === t[s]
                   ? t[s]
                   : (t[s] = Math.abs(e[i + 1]) >> 0 == +e[i + 1] ? [] : {}),
-              t,
+              t
             )[e[e.length - 1]] = s)),
         t
       );
@@ -453,12 +440,7 @@ function Env(t, e) {
         case "Quantumult X":
           return $prefs.setValueForKey(t, e);
         case "Node.js":
-          return (
-            (this.data = this.loaddata()),
-            (this.data[e] = t),
-            this.writedata(),
-            !0
-          );
+          return ((this.data = this.loaddata()), (this.data[e] = t), this.writedata(), !0);
         default:
           return (this.data && this.data[e]) || null;
       }
@@ -487,10 +469,7 @@ function Env(t, e) {
         void 0 === t.followRedirect ||
           t.followRedirect ||
           ((this.isSurge() || this.isLoon()) && (t["auto-redirect"] = !1),
-          this.isQuanX() &&
-            (t.opts
-              ? (t.opts.redirection = !1)
-              : (t.opts = { redirection: !1 }))),
+          this.isQuanX() && (t.opts ? (t.opts.redirection = !1) : (t.opts = { redirection: !1 }))),
         this.getEnv())
       ) {
         case "Surge":
@@ -512,31 +491,13 @@ function Env(t, e) {
             }));
           break;
         case "Quantumult X":
-          (this.isNeedRewrite &&
-            ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
+          (this.isNeedRewrite && ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
             $task.fetch(t).then(
               (t) => {
-                const {
-                  statusCode: s,
-                  statusCode: i,
-                  headers: o,
-                  body: r,
-                  bodyBytes: a,
-                } = t;
-                e(
-                  null,
-                  {
-                    status: s,
-                    statusCode: i,
-                    headers: o,
-                    body: r,
-                    bodyBytes: a,
-                  },
-                  r,
-                  a,
-                );
+                const { statusCode: s, statusCode: i, headers: o, body: r, bodyBytes: a } = t;
+                e(null, { status: s, statusCode: i, headers: o, body: r, bodyBytes: a }, r, a);
               },
-              (t) => e((t && t.error) || "UndefinedError"),
+              (t) => e((t && t.error) || "UndefinedError")
             ));
           break;
         case "Node.js":
@@ -546,11 +507,8 @@ function Env(t, e) {
               .on("redirect", (t, e) => {
                 try {
                   if (t.headers["set-cookie"]) {
-                    const s = t.headers["set-cookie"]
-                      .map(this.cktough.Cookie.parse)
-                      .toString();
-                    (s && this.ckjar.setCookieSync(s, null),
-                      (e.cookieJar = this.ckjar));
+                    const s = t.headers["set-cookie"].map(this.cktough.Cookie.parse).toString();
+                    (s && this.ckjar.setCookieSync(s, null), (e.cookieJar = this.ckjar));
                   }
                 } catch (t) {
                   this.logErr(t);
@@ -558,29 +516,14 @@ function Env(t, e) {
               })
               .then(
                 (t) => {
-                  const {
-                      statusCode: i,
-                      statusCode: o,
-                      headers: r,
-                      rawBody: a,
-                    } = t,
+                  const { statusCode: i, statusCode: o, headers: r, rawBody: a } = t,
                     n = s.decode(a, this.encoding);
-                  e(
-                    null,
-                    {
-                      status: i,
-                      statusCode: o,
-                      headers: r,
-                      rawBody: a,
-                      body: n,
-                    },
-                    n,
-                  );
+                  e(null, { status: i, statusCode: o, headers: r, rawBody: a, body: n }, n);
                 },
                 (t) => {
                   const { message: i, response: o } = t;
                   e(i, o, o && s.decode(o.rawBody, this.encoding));
-                },
+                }
               ));
           break;
       }
@@ -593,16 +536,11 @@ function Env(t, e) {
           !t.headers["Content-Type"] &&
           !t.headers["content-type"] &&
           (t.headers["content-type"] = "application/x-www-form-urlencoded"),
-        t.headers &&
-          (delete t.headers["Content-Length"],
-          delete t.headers["content-length"]),
+        t.headers && (delete t.headers["Content-Length"], delete t.headers["content-length"]),
         void 0 === t.followRedirect ||
           t.followRedirect ||
           ((this.isSurge() || this.isLoon()) && (t["auto-redirect"] = !1),
-          this.isQuanX() &&
-            (t.opts
-              ? (t.opts.redirection = !1)
-              : (t.opts = { redirection: !1 }))),
+          this.isQuanX() && (t.opts ? (t.opts.redirection = !1) : (t.opts = { redirection: !1 }))),
         this.getEnv())
       ) {
         case "Surge":
@@ -625,31 +563,13 @@ function Env(t, e) {
           break;
         case "Quantumult X":
           ((t.method = s),
-            this.isNeedRewrite &&
-              ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
+            this.isNeedRewrite && ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
             $task.fetch(t).then(
               (t) => {
-                const {
-                  statusCode: s,
-                  statusCode: i,
-                  headers: o,
-                  body: r,
-                  bodyBytes: a,
-                } = t;
-                e(
-                  null,
-                  {
-                    status: s,
-                    statusCode: i,
-                    headers: o,
-                    body: r,
-                    bodyBytes: a,
-                  },
-                  r,
-                  a,
-                );
+                const { statusCode: s, statusCode: i, headers: o, body: r, bodyBytes: a } = t;
+                e(null, { status: s, statusCode: i, headers: o, body: r, bodyBytes: a }, r, a);
               },
-              (t) => e((t && t.error) || "UndefinedError"),
+              (t) => e((t && t.error) || "UndefinedError")
             ));
           break;
         case "Node.js":
@@ -658,23 +578,14 @@ function Env(t, e) {
           const { url: o, ...r } = t;
           this.got[s](o, r).then(
             (t) => {
-              const {
-                  statusCode: s,
-                  statusCode: o,
-                  headers: r,
-                  rawBody: a,
-                } = t,
+              const { statusCode: s, statusCode: o, headers: r, rawBody: a } = t,
                 n = i.decode(a, this.encoding);
-              e(
-                null,
-                { status: s, statusCode: o, headers: r, rawBody: a, body: n },
-                n,
-              );
+              e(null, { status: s, statusCode: o, headers: r, rawBody: a, body: n }, n);
             },
             (t) => {
               const { message: s, response: o } = t;
               e(s, o, o && i.decode(o.rawBody, this.encoding));
-            },
+            }
           );
           break;
       }
@@ -688,20 +599,15 @@ function Env(t, e) {
         "m+": s.getMinutes(),
         "s+": s.getSeconds(),
         "q+": Math.floor((s.getMonth() + 3) / 3),
-        S: s.getMilliseconds(),
+        S: s.getMilliseconds()
       };
       /(y+)/.test(t) &&
-        (t = t.replace(
-          RegExp.$1,
-          (s.getFullYear() + "").substr(4 - RegExp.$1.length),
-        ));
+        (t = t.replace(RegExp.$1, (s.getFullYear() + "").substr(4 - RegExp.$1.length)));
       for (let e in i)
         new RegExp("(" + e + ")").test(t) &&
           (t = t.replace(
             RegExp.$1,
-            1 == RegExp.$1.length
-              ? i[e]
-              : ("00" + i[e]).substr(("" + i[e]).length),
+            1 == RegExp.$1.length ? i[e] : ("00" + i[e]).substr(("" + i[e]).length)
           ));
       return t;
     }
@@ -711,8 +617,7 @@ function Env(t, e) {
         let i = t[s];
         null != i &&
           "" !== i &&
-          ("object" == typeof i && (i = JSON.stringify(i)),
-          (e += `${s}=${i}&`));
+          ("object" == typeof i && (i = JSON.stringify(i)), (e += `${s}=${i}&`));
       }
       return ((e = e.substring(0, e.length - 1)), e);
     }
@@ -746,9 +651,7 @@ function Env(t, e) {
                 let a = t.openUrl || t.url || t["open-url"] || e;
                 a && Object.assign(r, { action: "open-url", url: a });
                 let n = t["update-pasteboard"] || t.updatePasteboard || s;
-                if (
-                  (n && Object.assign(r, { action: "clipboard", text: n }), i)
-                ) {
+                if ((n && Object.assign(r, { action: "clipboard", text: n }), i)) {
                   let t, e, s;
                   if (i.startsWith("http")) t = i;
                   else if (i.startsWith("data:")) {
@@ -763,7 +666,7 @@ function Env(t, e) {
                           R0lGODdh: "image/gif",
                           R0lGODlh: "image/gif",
                           iVBORw0KGgo: "image/png",
-                          "/9j/": "image/jpg",
+                          "/9j/": "image/jpg"
                         };
                         for (var s in e) if (0 === t.indexOf(s)) return e[s];
                         return null;
@@ -772,16 +675,10 @@ function Env(t, e) {
                   Object.assign(r, {
                     "media-url": t,
                     "media-base64": e,
-                    "media-base64-mime": o ?? s,
+                    "media-base64-mime": o ?? s
                   });
                 }
-                return (
-                  Object.assign(r, {
-                    "auto-dismiss": t["auto-dismiss"],
-                    sound: t.sound,
-                  }),
-                  r
-                );
+                return (Object.assign(r, { "auto-dismiss": t["auto-dismiss"], sound: t.sound }), r);
               }
               case "Loon": {
                 const s = {};
@@ -800,8 +697,7 @@ function Env(t, e) {
                 let r = t["open-url"] || t.url || t.openUrl || e;
                 r && Object.assign(o, { "open-url": r });
                 let a = t["media-url"] || t.mediaUrl;
-                (i?.startsWith("http") && (a = i),
-                  a && Object.assign(o, { "media-url": a }));
+                (i?.startsWith("http") && (a = i), a && Object.assign(o, { "media-url": a }));
                 let n = t["update-pasteboard"] || t.updatePasteboard || s;
                 return (
                   n && Object.assign(o, { "update-pasteboard": n }),
@@ -844,28 +740,28 @@ function Env(t, e) {
       this.logLevels[this.logLevel] <= this.logLevels.debug &&
         (t.length > 0 && (this.logs = [...this.logs, ...t]),
         console.log(
-          `${this.logLevelPrefixs.debug}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`,
+          `${this.logLevelPrefixs.debug}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`
         ));
     }
     info(...t) {
       this.logLevels[this.logLevel] <= this.logLevels.info &&
         (t.length > 0 && (this.logs = [...this.logs, ...t]),
         console.log(
-          `${this.logLevelPrefixs.info}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`,
+          `${this.logLevelPrefixs.info}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`
         ));
     }
     warn(...t) {
       this.logLevels[this.logLevel] <= this.logLevels.warn &&
         (t.length > 0 && (this.logs = [...this.logs, ...t]),
         console.log(
-          `${this.logLevelPrefixs.warn}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`,
+          `${this.logLevelPrefixs.warn}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`
         ));
     }
     error(...t) {
       this.logLevels[this.logLevel] <= this.logLevels.error &&
         (t.length > 0 && (this.logs = [...this.logs, ...t]),
         console.log(
-          `${this.logLevelPrefixs.error}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`,
+          `${this.logLevelPrefixs.error}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`
         ));
     }
     log(...t) {
@@ -883,13 +779,7 @@ function Env(t, e) {
           this.log("", `❗️${this.name}, 错误!`, e, t);
           break;
         case "Node.js":
-          this.log(
-            "",
-            `❗️${this.name}, 错误!`,
-            e,
-            void 0 !== t.message ? t.message : t,
-            t.stack,
-          );
+          this.log("", `❗️${this.name}, 错误!`, e, void 0 !== t.message ? t.message : t, t.stack);
           break;
       }
     }
@@ -898,11 +788,7 @@ function Env(t, e) {
     }
     done(t = {}) {
       const e = (new Date().getTime() - this.startTime) / 1e3;
-      switch (
-        (this.log("", `🔔${this.name}, 结束! 🕛 ${e} 秒`),
-        this.log(),
-        this.getEnv())
-      ) {
+      switch ((this.log("", `🔔${this.name}, 结束! 🕛 ${e} 秒`), this.log(), this.getEnv())) {
         case "Surge":
         case "Loon":
         case "Stash":

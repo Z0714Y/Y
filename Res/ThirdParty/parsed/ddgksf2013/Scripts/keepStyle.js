@@ -20,7 +20,7 @@ if (-1 != $request.url.indexOf("people/my")) {
 } else if (-1 != $request.url.indexOf("preview")) {
   let t = JSON.parse($response.body);
   ((t.data.detailSections = Object.values(t.data.detailSections).filter(
-    (e) => "recommendation" != e.sectionType,
+    (e) => "recommendation" != e.sectionType
   )),
     (t.data.extendInfo.startEnable = !0),
     (t.data.extendInfo.hasPaid = !0),
@@ -28,19 +28,14 @@ if (-1 != $request.url.indexOf("people/my")) {
 } else if (-1 != $request.url.indexOf("twins/v4/feed/course")) {
   let o = JSON.parse($response.body);
   ((o.data.modules = Object.values(o.data.modules).filter(
-    (e) => !("homepageCommonContainer" == e.code || "homepageLive" == e.code),
+    (e) => !("homepageCommonContainer" == e.code || "homepageLive" == e.code)
   )),
     $done({ body: JSON.stringify(o) }));
 } else if (-1 != $request.url.indexOf("config/v3/basic")) {
   let d = JSON.parse($response.body);
   ((d.data.bottomBarControl.defaultTab = "home"),
-    (d.data.bottomBarControl.tabs = Object.values(
-      d.data.bottomBarControl.tabs,
-    ).filter(
-      (e) =>
-        "home" == e.tabType ||
-        "dynamic_sports" == e.tabType ||
-        "personal" == e.tabType,
+    (d.data.bottomBarControl.tabs = Object.values(d.data.bottomBarControl.tabs).filter(
+      (e) => "home" == e.tabType || "dynamic_sports" == e.tabType || "personal" == e.tabType
     )),
     (d.data.homeTabs = [
       {
@@ -50,7 +45,7 @@ if (-1 != $request.url.indexOf("people/my")) {
         schema: "keep://homepage/homeRecommend",
         showInFewDays: 7,
         reverseSwitch: !1,
-        default: !0,
+        default: !0
       },
       {
         type: "homePrime",
@@ -59,8 +54,8 @@ if (-1 != $request.url.indexOf("people/my")) {
         schema: "keep://coursepage/homePrime",
         showInFewDays: 7,
         reverseSwitch: !1,
-        default: !1,
-      },
+        default: !1
+      }
     ]),
     $done({ body: JSON.stringify(d) }));
 } else $done();

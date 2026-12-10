@@ -85,9 +85,9 @@ async function signin() {
         Host: "wap.js.10086.cn",
         "User-Agent": signheaders["User-Agent"],
         "Accept-Language": "en-us",
-        Accept: "application/json, text/javascript, */*; q=0.01",
+        Accept: "application/json, text/javascript, */*; q=0.01"
       },
-      body: "reqUrl=act2204&method=sign&operType=2&actCode=2204&deskey=&extendParams=&mywaytoopen=",
+      body: "reqUrl=act2204&method=sign&operType=2&actCode=2204&deskey=&extendParams=&mywaytoopen="
     };
     //console.log(JSON.stringify(url));
     $.post(url, (err, resp, data) => {
@@ -120,9 +120,9 @@ async function signinRed() {
         Host: "wap.js.10086.cn",
         "User-Agent": signheaders["User-Agent"],
         "Accept-Language": "en-us",
-        Accept: "application/json, text/javascript, */*; q=0.01",
+        Accept: "application/json, text/javascript, */*; q=0.01"
       },
-      body: "reqUrl=act2204&method=drawForSign&operType=3&actCode=2204&deskey=&extendParams=&mywaytoopen=",
+      body: "reqUrl=act2204&method=drawForSign&operType=3&actCode=2204&deskey=&extendParams=&mywaytoopen="
     };
     $.post(url, (err, resp, data) => {
       $.subt = "红包领取成功";

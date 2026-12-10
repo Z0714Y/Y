@@ -12,7 +12,7 @@ const $ = Env("限免APP");
 $.date = $.time("yyyyMMdd");
 $.last_updated_at = $.getdata("last_updated_at") || 0;
 console.log(
-  `${$.name} 上次运行时间:${$.time("yyyy-MM-dd HH:mm:ss", new Date($.last_updated_at * 1000))}`,
+  `${$.name} 上次运行时间:${$.time("yyyy-MM-dd HH:mm:ss", new Date($.last_updated_at * 1000))}`
 );
 
 !(async () => {
@@ -37,35 +37,31 @@ function gofans() {
         "Accept-Encoding": `gzip, deflate, br`,
         Host: `api.gofans.cn`,
         "User-Agent": `Mozilla/5.0 (iPhone; CPU iPhone OS 14_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0.1 Mobile/15E148 Safari/604.1`,
-        "Accept-Language": `zh-cn`,
-      },
+        "Accept-Language": `zh-cn`
+      }
     };
     $.get(option, (err, resp, data) => {
       try {
         if (err) {
           console.log(
-            `🚫 ${arguments.callee.name.toString()} API请求失败，请检查网路\n${JSON.stringify(err)}`,
+            `🚫 ${arguments.callee.name.toString()} API请求失败，请检查网路\n${JSON.stringify(err)}`
           );
         } else {
           data = JSON.parse(data).data;
           data = data.filter((item) => {
-            return (
-              item.date == $.date &&
-              item.updated_at >= $.last_updated_at &&
-              item.price == 0
-            );
+            return item.date == $.date && item.updated_at >= $.last_updated_at && item.price == 0;
           });
           for (let item of data) {
             let message = `🛒：${item.name}\n系统：${item.kind == 1 ? "macOS" : "iOS"}\n价格：${item.original_price}\n评分：⭐️${item.rating}分 ${item.rating_count}个评分\n描述：\n${item.description}\n`;
             $.msg($.name, "", message, {
               "open-url": `https://gofans.cn/app/${item.uuid}`,
-              "media-url": item.icon,
+              "media-url": item.icon
             });
           }
         }
       } catch (e) {
         reject(
-          `⚠️ ${arguments.callee.name.toString()} API返回结果解析出错\n${e}\n${JSON.stringify(data)}`,
+          `⚠️ ${arguments.callee.name.toString()} API返回结果解析出错\n${e}\n${JSON.stringify(data)}`
         );
       } finally {
         resolve();
@@ -86,7 +82,7 @@ function Env(name, opts) {
       opts =
         typeof opts === "string"
           ? {
-              url: opts,
+              url: opts
             }
           : opts;
       let sender = this.get;
@@ -180,9 +176,9 @@ function Env(name, opts) {
       return new Promise((resolve) => {
         this.get(
           {
-            url,
+            url
           },
-          (err, resp, body) => resolve(body),
+          (err, resp, body) => resolve(body)
         );
       });
     }
@@ -191,24 +187,21 @@ function Env(name, opts) {
       return new Promise((resolve) => {
         let httpapi = this.getdata("@chavy_boxjs_userCfgs.httpapi");
         httpapi = httpapi ? httpapi.replace(/\n/g, "").trim() : httpapi;
-        let httpapi_timeout = this.getdata(
-          "@chavy_boxjs_userCfgs.httpapi_timeout",
-        );
+        let httpapi_timeout = this.getdata("@chavy_boxjs_userCfgs.httpapi_timeout");
         httpapi_timeout = httpapi_timeout ? httpapi_timeout * 1 : 20;
-        httpapi_timeout =
-          runOpts && runOpts.timeout ? runOpts.timeout : httpapi_timeout;
+        httpapi_timeout = runOpts && runOpts.timeout ? runOpts.timeout : httpapi_timeout;
         const [key, addr] = httpapi.split("@");
         const opts = {
           url: `http://${addr}/v1/scripting/evaluate`,
           body: {
             script_text: script,
             mock_type: "cron",
-            timeout: httpapi_timeout,
+            timeout: httpapi_timeout
           },
           headers: {
             "X-Key": key,
-            Accept: "*/*",
-          },
+            Accept: "*/*"
+          }
         };
         this.post(opts, (err, resp, body) => resolve(body));
       }).catch((e) => this.logErr(e));
@@ -219,17 +212,11 @@ function Env(name, opts) {
         this.fs = this.fs ? this.fs : require("fs");
         this.path = this.path ? this.path : require("path");
         const curDirDataFilePath = this.path.resolve(this.dataFile);
-        const rootDirDataFilePath = this.path.resolve(
-          process.cwd(),
-          this.dataFile,
-        );
+        const rootDirDataFilePath = this.path.resolve(process.cwd(), this.dataFile);
         const isCurDirDataFile = this.fs.existsSync(curDirDataFilePath);
-        const isRootDirDataFile =
-          !isCurDirDataFile && this.fs.existsSync(rootDirDataFilePath);
+        const isRootDirDataFile = !isCurDirDataFile && this.fs.existsSync(rootDirDataFilePath);
         if (isCurDirDataFile || isRootDirDataFile) {
-          const datPath = isCurDirDataFile
-            ? curDirDataFilePath
-            : rootDirDataFilePath;
+          const datPath = isCurDirDataFile ? curDirDataFilePath : rootDirDataFilePath;
           try {
             return JSON.parse(this.fs.readFileSync(datPath));
           } catch (e) {
@@ -244,13 +231,9 @@ function Env(name, opts) {
         this.fs = this.fs ? this.fs : require("fs");
         this.path = this.path ? this.path : require("path");
         const curDirDataFilePath = this.path.resolve(this.dataFile);
-        const rootDirDataFilePath = this.path.resolve(
-          process.cwd(),
-          this.dataFile,
-        );
+        const rootDirDataFilePath = this.path.resolve(process.cwd(), this.dataFile);
         const isCurDirDataFile = this.fs.existsSync(curDirDataFilePath);
-        const isRootDirDataFile =
-          !isCurDirDataFile && this.fs.existsSync(rootDirDataFilePath);
+        const isRootDirDataFile = !isCurDirDataFile && this.fs.existsSync(rootDirDataFilePath);
         const jsondata = JSON.stringify(this.data);
         if (isCurDirDataFile) {
           this.fs.writeFileSync(curDirDataFilePath, jsondata);
@@ -284,7 +267,7 @@ function Env(name, opts) {
             Object(a[c]) === a[c]
               ? a[c]
               : (a[c] = Math.abs(path[i + 1]) >> 0 === +path[i + 1] ? [] : {}),
-          obj,
+          obj
         )[path[path.length - 1]] = value;
       return obj;
     }
@@ -312,11 +295,7 @@ function Env(name, opts) {
       if (/^@/.test(key)) {
         const [, objkey, paths] = /^@(.*?)\.(.*?)$/.exec(key);
         const objdat = this.getval(objkey);
-        const objval = objkey
-          ? objdat === "null"
-            ? null
-            : objdat || "{}"
-          : "{}";
+        const objval = objkey ? (objdat === "null" ? null : objdat || "{}") : "{}";
         try {
           const objedval = JSON.parse(objval);
           this.lodash_set(objedval, paths, val);
@@ -381,7 +360,7 @@ function Env(name, opts) {
         if (this.isSurge() && this.isNeedRewrite) {
           opts.headers = opts.headers || {};
           Object.assign(opts.headers, {
-            "X-Surge-Skip-Scripting": false,
+            "X-Surge-Skip-Scripting": false
           });
         }
         $httpClient.get(opts, (err, resp, body) => {
@@ -395,7 +374,7 @@ function Env(name, opts) {
         if (this.isNeedRewrite) {
           opts.opts = opts.opts || {};
           Object.assign(opts.opts, {
-            hints: false,
+            hints: false
           });
         }
         $task.fetch(opts).then(
@@ -407,12 +386,12 @@ function Env(name, opts) {
                 status,
                 statusCode,
                 headers,
-                body,
+                body
               },
-              body,
+              body
             );
           },
-          (err) => callback(err),
+          (err) => callback(err)
         );
       } else if (this.isNode()) {
         this.initGotEnv(opts);
@@ -420,9 +399,7 @@ function Env(name, opts) {
           .on("redirect", (resp, nextOpts) => {
             try {
               if (resp.headers["set-cookie"]) {
-                const ck = resp.headers["set-cookie"]
-                  .map(this.cktough.Cookie.parse)
-                  .toString();
+                const ck = resp.headers["set-cookie"].map(this.cktough.Cookie.parse).toString();
                 if (ck) {
                   this.ckjar.setCookieSync(ck, null);
                 }
@@ -442,15 +419,15 @@ function Env(name, opts) {
                   status,
                   statusCode,
                   headers,
-                  body,
+                  body
                 },
-                body,
+                body
               );
             },
             (err) => {
               const { message: error, response: resp } = err;
               callback(error, resp, resp && resp.body);
-            },
+            }
           );
       }
     }
@@ -465,7 +442,7 @@ function Env(name, opts) {
         if (this.isSurge() && this.isNeedRewrite) {
           opts.headers = opts.headers || {};
           Object.assign(opts.headers, {
-            "X-Surge-Skip-Scripting": false,
+            "X-Surge-Skip-Scripting": false
           });
         }
         $httpClient.post(opts, (err, resp, body) => {
@@ -480,7 +457,7 @@ function Env(name, opts) {
         if (this.isNeedRewrite) {
           opts.opts = opts.opts || {};
           Object.assign(opts.opts, {
-            hints: false,
+            hints: false
           });
         }
         $task.fetch(opts).then(
@@ -492,12 +469,12 @@ function Env(name, opts) {
                 status,
                 statusCode,
                 headers,
-                body,
+                body
               },
-              body,
+              body
             );
           },
-          (err) => callback(err),
+          (err) => callback(err)
         );
       } else if (this.isNode()) {
         this.initGotEnv(opts);
@@ -511,15 +488,15 @@ function Env(name, opts) {
                 status,
                 statusCode,
                 headers,
-                body,
+                body
               },
-              body,
+              body
             );
           },
           (err) => {
             const { message: error, response: resp } = err;
             callback(error, resp, resp && resp.body);
-          },
+          }
         );
       }
     }
@@ -541,20 +518,15 @@ function Env(name, opts) {
         "m+": now.getMinutes(),
         "s+": now.getSeconds(),
         "q+": Math.floor((now.getMonth() + 3) / 3),
-        S: now.getMilliseconds(),
+        S: now.getMilliseconds()
       };
       if (/(y+)/.test(fmt))
-        fmt = fmt.replace(
-          RegExp.$1,
-          (now.getFullYear() + "").substr(4 - RegExp.$1.length),
-        );
+        fmt = fmt.replace(RegExp.$1, (now.getFullYear() + "").substr(4 - RegExp.$1.length));
       for (let k in o)
         if (new RegExp("(" + k + ")").test(fmt))
           fmt = fmt.replace(
             RegExp.$1,
-            RegExp.$1.length == 1
-              ? o[k]
-              : ("00" + o[k]).substr(("" + o[k]).length),
+            RegExp.$1.length == 1 ? o[k] : ("00" + o[k]).substr(("" + o[k]).length)
           );
       return fmt;
     }
@@ -582,11 +554,11 @@ function Env(name, opts) {
           if (this.isLoon()) return rawopts;
           else if (this.isQuanX())
             return {
-              "open-url": rawopts,
+              "open-url": rawopts
             };
           else if (this.isSurge())
             return {
-              url: rawopts,
+              url: rawopts
             };
           else return undefined;
         } else if (typeof rawopts === "object") {
@@ -595,19 +567,19 @@ function Env(name, opts) {
             let mediaUrl = rawopts.mediaUrl || rawopts["media-url"];
             return {
               openUrl,
-              mediaUrl,
+              mediaUrl
             };
           } else if (this.isQuanX()) {
             let openUrl = rawopts["open-url"] || rawopts.url || rawopts.openUrl;
             let mediaUrl = rawopts["media-url"] || rawopts.mediaUrl;
             return {
               "open-url": openUrl,
-              "media-url": mediaUrl,
+              "media-url": mediaUrl
             };
           } else if (this.isSurge()) {
             let openUrl = rawopts.url || rawopts.openUrl || rawopts["open-url"];
             return {
-              url: openUrl,
+              url: openUrl
             };
           }
         } else {

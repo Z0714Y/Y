@@ -32,7 +32,7 @@ $notify(
     "\n\n" +
     date[2] +
     "\n" +
-    body[2],
+    body[2]
 );
 
 $done({ body });

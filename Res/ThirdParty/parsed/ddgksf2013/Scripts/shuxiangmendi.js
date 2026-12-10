@@ -65,13 +65,9 @@ function doTask() {
           } else {
             $.ret = 0;
             $.subt = "Cooies失效，请点击通知重新获取！";
-            var pictureURL1 =
-              "https://github.com/ddgksf2013/Icon/raw/master/sxmd.png";
+            var pictureURL1 = "https://github.com/ddgksf2013/Icon/raw/master/sxmd.png";
             var pictureURL2 = "http://www.txtnovel.top";
-            $.msg($.name, $.subt, $.msr, {
-              "open-url": pictureURL2,
-              "media-url": pictureURL1,
-            });
+            $.msg($.name, $.subt, $.msr, { "open-url": pictureURL2, "media-url": pictureURL1 });
           }
         }
       } catch (e) {
@@ -91,13 +87,9 @@ function doTask2() {
         } else {
           var coin = data.match(/<b>\d+<\/b><\/font>/g);
           $.subt = $.subt + "总金币：" + coin[0].match(/\d+/g) + "枚";
-          var pictureURL1 =
-            "https://github.com/ddgksf2013/Icon/raw/master/sxmd.png";
+          var pictureURL1 = "https://github.com/ddgksf2013/Icon/raw/master/sxmd.png";
           var pictureURL3 = "https://t.me/ddgksf2021";
-          $.msg($.name, $.subt, $.msr, {
-            "open-url": pictureURL3,
-            "media-url": pictureURL1,
-          });
+          $.msg($.name, $.subt, $.msr, { "open-url": pictureURL3, "media-url": pictureURL1 });
         }
       } catch (e) {
         $.logErr(e, resp);
@@ -113,8 +105,8 @@ function taskUrl2() {
     headers: {
       Cookie: JSON.parse($.getdata($.signKeySXMD)).headers["Cookie"],
       "User-Agent":
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.18(0x1800123c) NetType/WIFI Language/zh_TW",
-    },
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.18(0x1800123c) NetType/WIFI Language/zh_TW"
+    }
   };
 }
 function taskUrl() {
@@ -124,8 +116,8 @@ function taskUrl() {
     headers: {
       Cookie: JSON.parse($.getdata($.signKeySXMD)).headers["Cookie"],
       "User-Agent":
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.18(0x1800123c) NetType/WIFI Language/zh_TW",
-    },
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.18(0x1800123c) NetType/WIFI Language/zh_TW"
+    }
   };
 }
 function Env(t, e) {
@@ -224,7 +216,7 @@ function Env(t, e) {
           n = {
             url: `http://${h}/v1/scripting/evaluate`,
             body: { script_text: t, mock_type: "cron", timeout: r },
-            headers: { "X-Key": o, Accept: "*/*" },
+            headers: { "X-Key": o, Accept: "*/*" }
           };
         this.post(n, (t, e, i) => s(i));
       }).catch((t) => this.logErr(t));
@@ -282,7 +274,7 @@ function Env(t, e) {
                 Object(t[s]) === t[s]
                   ? t[s]
                   : (t[s] = Math.abs(e[i + 1]) >> 0 == +e[i + 1] ? [] : {}),
-              t,
+              t
             )[e[e.length - 1]] = s),
           t);
     }
@@ -332,10 +324,7 @@ function Env(t, e) {
         : this.isQuanX()
           ? $prefs.setValueForKey(t, e)
           : this.isNode()
-            ? ((this.data = this.loaddata()),
-              (this.data[e] = t),
-              this.writedata(),
-              !0)
+            ? ((this.data = this.loaddata()), (this.data[e] = t), this.writedata(), !0)
             : (this.data && this.data[e]) || null;
     }
     initGotEnv(t) {
@@ -344,36 +333,27 @@ function Env(t, e) {
         (this.ckjar = this.ckjar ? this.ckjar : new this.cktough.CookieJar()),
         t &&
           ((t.headers = t.headers ? t.headers : {}),
-          void 0 === t.headers.Cookie &&
-            void 0 === t.cookieJar &&
-            (t.cookieJar = this.ckjar)));
+          void 0 === t.headers.Cookie && void 0 === t.cookieJar && (t.cookieJar = this.ckjar)));
     }
     get(t, e = () => {}) {
-      (t.headers &&
-        (delete t.headers["Content-Type"], delete t.headers["Content-Length"]),
+      (t.headers && (delete t.headers["Content-Type"], delete t.headers["Content-Length"]),
         this.isSurge() || this.isLoon()
           ? (this.isSurge() &&
               this.isNeedRewrite &&
               ((t.headers = t.headers || {}),
               Object.assign(t.headers, { "X-Surge-Skip-Scripting": !1 })),
             $httpClient.get(t, (t, s, i) => {
-              (!t && s && ((s.body = i), (s.statusCode = s.status)),
-                e(t, s, i));
+              (!t && s && ((s.body = i), (s.statusCode = s.status)), e(t, s, i));
             }))
           : this.isQuanX()
             ? (this.isNeedRewrite &&
                 ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
               $task.fetch(t).then(
                 (t) => {
-                  const {
-                    statusCode: s,
-                    statusCode: i,
-                    headers: r,
-                    body: o,
-                  } = t;
+                  const { statusCode: s, statusCode: i, headers: r, body: o } = t;
                   e(null, { status: s, statusCode: i, headers: r, body: o }, o);
                 },
-                (t) => e(t),
+                (t) => e(t)
               ))
             : this.isNode() &&
               (this.initGotEnv(t),
@@ -381,11 +361,8 @@ function Env(t, e) {
                 .on("redirect", (t, e) => {
                   try {
                     if (t.headers["set-cookie"]) {
-                      const s = t.headers["set-cookie"]
-                        .map(this.cktough.Cookie.parse)
-                        .toString();
-                      (s && this.ckjar.setCookieSync(s, null),
-                        (e.cookieJar = this.ckjar));
+                      const s = t.headers["set-cookie"].map(this.cktough.Cookie.parse).toString();
+                      (s && this.ckjar.setCookieSync(s, null), (e.cookieJar = this.ckjar));
                     }
                   } catch (t) {
                     this.logErr(t);
@@ -393,22 +370,13 @@ function Env(t, e) {
                 })
                 .then(
                   (t) => {
-                    const {
-                      statusCode: s,
-                      statusCode: i,
-                      headers: r,
-                      body: o,
-                    } = t;
-                    e(
-                      null,
-                      { status: s, statusCode: i, headers: r, body: o },
-                      o,
-                    );
+                    const { statusCode: s, statusCode: i, headers: r, body: o } = t;
+                    e(null, { status: s, statusCode: i, headers: r, body: o }, o);
                   },
                   (t) => {
                     const { message: s, response: i } = t;
                     e(s, i, i && i.body);
-                  },
+                  }
                 )));
     }
     post(t, e = () => {}) {
@@ -429,14 +397,13 @@ function Env(t, e) {
           }));
       else if (this.isQuanX())
         ((t.method = "POST"),
-          this.isNeedRewrite &&
-            ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
+          this.isNeedRewrite && ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
           $task.fetch(t).then(
             (t) => {
               const { statusCode: s, statusCode: i, headers: r, body: o } = t;
               e(null, { status: s, statusCode: i, headers: r, body: o }, o);
             },
-            (t) => e(t),
+            (t) => e(t)
           ));
       else if (this.isNode()) {
         this.initGotEnv(t);
@@ -449,7 +416,7 @@ function Env(t, e) {
           (t) => {
             const { message: s, response: i } = t;
             e(s, i, i && i.body);
-          },
+          }
         );
       }
     }
@@ -462,20 +429,15 @@ function Env(t, e) {
         "m+": s.getMinutes(),
         "s+": s.getSeconds(),
         "q+": Math.floor((s.getMonth() + 3) / 3),
-        S: s.getMilliseconds(),
+        S: s.getMilliseconds()
       };
       /(y+)/.test(t) &&
-        (t = t.replace(
-          RegExp.$1,
-          (s.getFullYear() + "").substr(4 - RegExp.$1.length),
-        ));
+        (t = t.replace(RegExp.$1, (s.getFullYear() + "").substr(4 - RegExp.$1.length)));
       for (let e in i)
         new RegExp("(" + e + ")").test(t) &&
           (t = t.replace(
             RegExp.$1,
-            1 == RegExp.$1.length
-              ? i[e]
-              : ("00" + i[e]).substr(("" + i[e]).length),
+            1 == RegExp.$1.length ? i[e] : ("00" + i[e]).substr(("" + i[e]).length)
           ));
       return t;
     }
@@ -523,14 +485,11 @@ function Env(t, e) {
       }
     }
     log(...t) {
-      (t.length > 0 && (this.logs = [...this.logs, ...t]),
-        console.log(t.join(this.logSeparator)));
+      (t.length > 0 && (this.logs = [...this.logs, ...t]), console.log(t.join(this.logSeparator)));
     }
     logErr(t, e) {
       const s = !this.isSurge() && !this.isQuanX() && !this.isLoon();
-      s
-        ? this.log("", `❗️${this.name}, 错误!`, t.stack)
-        : this.log("", `❗️${this.name}, 错误!`, t);
+      s ? this.log("", `❗️${this.name}, 错误!`, t.stack) : this.log("", `❗️${this.name}, 错误!`, t);
     }
     wait(t) {
       return new Promise((e) => setTimeout(e, t));

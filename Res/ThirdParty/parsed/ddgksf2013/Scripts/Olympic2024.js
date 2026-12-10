@@ -41,8 +41,8 @@ async function getinfo() {
         url: "https://app.sports.qq.com/m/oly/medalsRank?competitionID=180000&disciplineCode=ALL&from=h5",
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
-        },
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+        }
       },
       (s, a, e) => {
         try {
@@ -52,16 +52,14 @@ async function getinfo() {
         } finally {
           t();
         }
-      },
+      }
     );
   });
 }
 async function showmsg() {
   let t = JSON.parse($.jsonBody);
   for (
-    i = 0,
-      $.msr =
-        "名次  国家  金\uD83E\uDD47  银\uD83E\uDD48  铜\uD83E\uDD49  总数\n";
+    i = 0, $.msr = "名次  国家  金\uD83E\uDD47  银\uD83E\uDD48  铜\uD83E\uDD49  总数\n";
     i < 5;
     i++
   ) {
@@ -85,7 +83,7 @@ async function showmsg() {
   (($.subt = "\n"),
     $.msg($.name, $.subt, $.msr, {
       "open-url": "https://t.me/ddgksf2021",
-      "media-url": "https://s2.loli.net/2024/07/27/vaK6ExBzHgsW98e.png",
+      "media-url": "https://s2.loli.net/2024/07/27/vaK6ExBzHgsW98e.png"
     }));
 }
 (async () => {

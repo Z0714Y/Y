@@ -95,42 +95,42 @@ function historySummary(list) {
         Price: "-",
         Date: "-",
         Difference: "-",
-        price: "-",
+        price: "-"
       };
       price11 = {
         Name: "双十一价格",
         Price: "-",
         Date: "-",
         Difference: "-",
-        price: "-",
+        price: "-"
       };
       lowest30 = {
         Name: "三十天最低",
         Price: `¥${String(price)}`,
         Date: date,
         Difference: difference(currentPrice, price),
-        price,
+        price
       };
       lowest90 = {
         Name: "九十天最低",
         Price: `¥${String(price)}`,
         Date: date,
         Difference: difference(currentPrice, price),
-        price,
+        price
       };
       lowest180 = {
         Name: "一百八最低",
         Price: `¥${String(price)}`,
         Date: date,
         Difference: difference(currentPrice, price),
-        price,
+        price
       };
       lowest360 = {
         Name: "三百六最低",
         Price: `¥${String(price)}`,
         Date: date,
         Difference: difference(currentPrice, price),
-        price,
+        price
       };
     }
     if (date.indexOf("06-18") != -1) {
@@ -176,10 +176,9 @@ function historySummary(list) {
 async function request_history_price(share_url) {
   const options = {
     headers: {
-      "User-Agent":
-        "bijiago/1.4.2 (com.bijiago.app; build:65; iOS 14.5.1) Alamofire/4.9.1",
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
+      "User-Agent": "bijiago/1.4.2 (com.bijiago.app; build:65; iOS 14.5.1) Alamofire/4.9.1",
+      "Content-Type": "application/x-www-form-urlencoded"
+    }
   };
 
   const rid = new Promise(function (resolve, reject) {
@@ -216,10 +215,7 @@ async function request_history_price(share_url) {
 function getExactTime(time) {
   var date = new Date(time * 1000);
   var year = date.getFullYear() + "-";
-  var month =
-    (date.getMonth() + 1 < 10
-      ? "0" + (date.getMonth() + 1)
-      : date.getMonth() + 1) + "-";
+  var month = (date.getMonth() + 1 < 10 ? "0" + (date.getMonth() + 1) : date.getMonth() + 1) + "-";
   var dates = date.getDate();
   return year + month + dates;
 }
@@ -263,7 +259,7 @@ function adword_obj() {
     bId: "eCustom_flo_199",
     cf: {
       bgc: "#ffffff",
-      spl: "empty",
+      spl: "empty"
     },
     data: {
       ad: {
@@ -274,12 +270,12 @@ function adword_obj() {
         hasFold: true,
         class: "com.jd.app.server.warecoresoa.domain.AdWordInfo.AdWordInfo",
         adLinkContent: "",
-        adLink: "",
-      },
+        adLink: ""
+      }
     },
     mId: "bpAdword",
     refId: "eAdword_0000000028",
-    sortId: 13,
+    sortId: 13
   };
 }
 
@@ -326,7 +322,7 @@ function tool() {
         (response) => {
           callback(null, adapterStatus(response), response.body);
         },
-        (reason) => callback(reason.error, null, null),
+        (reason) => callback(reason.error, null, null)
       );
     }
     if (isSurge)
@@ -347,7 +343,7 @@ function tool() {
         (response) => {
           callback(null, adapterStatus(response), response.body);
         },
-        (reason) => callback(reason.error, null, null),
+        (reason) => callback(reason.error, null, null)
       );
     }
     if (isSurge) {
@@ -377,7 +373,7 @@ Date.prototype.format = function (fmt) {
     "m+": this.getMinutes(),
     "s+": this.getSeconds(),
     "q+": Math.floor((this.getMonth() + 3) / 3),
-    "S+": this.getMilliseconds(),
+    "S+": this.getMilliseconds()
   };
   for (var k in o) {
     if (new RegExp("(" + k + ")").test(fmt)) {
@@ -386,16 +382,11 @@ Date.prototype.format = function (fmt) {
       } else if (k == "S+") {
         var lens = RegExp.$1.length;
         lens = lens == 1 ? 3 : lens;
-        fmt = fmt.replace(
-          RegExp.$1,
-          ("00" + o[k]).substr(("" + o[k]).length - 1, lens),
-        );
+        fmt = fmt.replace(RegExp.$1, ("00" + o[k]).substr(("" + o[k]).length - 1, lens));
       } else {
         fmt = fmt.replace(
           RegExp.$1,
-          RegExp.$1.length == 1
-            ? o[k]
-            : ("00" + o[k]).substr(("" + o[k]).length),
+          RegExp.$1.length == 1 ? o[k] : ("00" + o[k]).substr(("" + o[k]).length)
         );
       }
     }

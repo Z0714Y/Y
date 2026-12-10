@@ -4,7 +4,7 @@ let mid = regex.exec(url);
 let api = `https://api.bilibili.com/x/space/arc/search?${mid[0]}&ps=10&tid=0&pn=1&keyword=&order=click&jsonp=jsonp`;
 var Url = {
   url: api,
-  method: "GET",
+  method: "GET"
 };
 
 $task.fetch(Url).then(
@@ -23,5 +23,5 @@ $task.fetch(Url).then(
   (reason) => {
     $notify("播放排行获取失败", "", reason.error);
     $done({});
-  },
+  }
 );

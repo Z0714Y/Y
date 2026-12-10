@@ -56,8 +56,7 @@ const version = "V2.0.23";
 
 var date = new Date(),
   isDebug = !1;
-"undefined" == typeof $request &&
-  ($notify("ALI", "", "请勿手动执行本脚本！"), $done({}));
+"undefined" == typeof $request && ($notify("ALI", "", "请勿手动执行本脚本！"), $done({}));
 var url = $request.url,
   host = $prefs.valueForKey("alist_host"),
   alistUrl = $prefs.valueForKey("alist_url"),
@@ -68,7 +67,7 @@ const method = "POST";
 var headers = {
     "User-Agent":
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.88 Safari/537.36",
-    "Content-Type": "application/json",
+    "Content-Type": "application/json"
   },
   myResponse = { status: "HTTP/1.1 200 OK" },
   obj = {};
@@ -81,7 +80,7 @@ async function AliyunAuth() {
       url: "https://auth.aliyundrive.com/v2/account/token",
       method: method,
       headers: headers,
-      body: JSON.stringify({ refresh_token: a, grant_type: "refresh_token" }),
+      body: JSON.stringify({ refresh_token: a, grant_type: "refresh_token" })
     };
     $task.fetch(s).then(
       (t) => {
@@ -104,7 +103,7 @@ async function AliyunAuth() {
       },
       (e) => {
         $done();
-      },
+      }
     );
   });
 }
@@ -115,29 +114,21 @@ async function AliyunEntry() {
       if (-1 != t.indexOf("list_share") || -1 != t.indexOf("method=list")) {
         headers.authorization = "Bearer " + accessToken;
         var a =
-          null === t.match(/folder_path=([^&]*)/)
-            ? "root"
-            : t.match(/folder_path=([^&]*)/)[1];
+          null === t.match(/folder_path=([^&]*)/) ? "root" : t.match(/folder_path=([^&]*)/)[1];
         let s = "root" === a;
         log((a = a.replace(/%25/g, "%")));
-        let o = {
-            drive_id: driveId,
-            fields: "*",
-            parent_file_id: a,
-            limit: 200,
-          },
+        let o = { drive_id: driveId, fields: "*", parent_file_id: a, limit: 200 },
           i = {
             url: "https://api.aliyundrive.com/v2/file/list",
             method: method,
             headers: headers,
-            body: JSON.stringify(o),
+            body: JSON.stringify(o)
           };
         (log(JSON.stringify(i)),
           $task.fetch(i).then(
             (t) => {
               try {
-                -1 != t.body.indexOf("password") &&
-                  $notify("ALI", "", "此文件夹需要密码！");
+                -1 != t.body.indexOf("password") && $notify("ALI", "", "此文件夹需要密码！");
                 let a = JSON.parse(t.body).items;
                 var o = [];
                 (a.forEach(function (e) {
@@ -145,15 +136,13 @@ async function AliyunEntry() {
                     isdir: "folder" === e.type,
                     path: e.file_id,
                     name: e.name,
-                    additional: { size: e.size },
+                    additional: { size: e.size }
                   };
                   o.push(t);
                 }),
                   (obj = {
                     success: !0,
-                    data: s
-                      ? { total: 0, offset: 0, shares: o }
-                      : { total: 0, offset: 0, files: o },
+                    data: s ? { total: 0, offset: 0, shares: o } : { total: 0, offset: 0, files: o }
                   }),
                   (myResponse.body = JSON.stringify(obj)),
                   $done(myResponse));
@@ -163,7 +152,7 @@ async function AliyunEntry() {
             },
             (e) => {
               $done();
-            },
+            }
           ));
       }
     } else $done();
@@ -178,25 +167,20 @@ async function AliyunDownLoad() {
       url: "https://api.aliyundrive.com/v2/file/get_download_url",
       method: method,
       headers: headers,
-      body: JSON.stringify({
-        drive_id: driveId,
-        expire_sec: 14400,
-        file_id: a,
-      }),
+      body: JSON.stringify({ drive_id: driveId, expire_sec: 14400, file_id: a })
     };
     $task.fetch(s).then(
       (t) => {
         try {
           let a = JSON.parse(t.body).url;
-          (log(a),
-            $done({ status: "HTTP/1.1 302 Found", headers: { Location: a } }));
+          (log(a), $done({ status: "HTTP/1.1 302 Found", headers: { Location: a } }));
         } finally {
           e();
         }
       },
       (e) => {
         $done();
-      },
+      }
     );
   });
 }
@@ -216,42 +200,32 @@ async function AlistEntry() {
     let t = $request.body;
     if ("string" == typeof t) {
       if (-1 != t.indexOf("list_share") || -1 != t.indexOf("method=list")) {
-        var a =
-          null === t.match(/folder_path=([^&]*)/)
-            ? "/"
-            : t.match(/folder_path=([^&]*)/)[1];
+        var a = null === t.match(/folder_path=([^&]*)/) ? "/" : t.match(/folder_path=([^&]*)/)[1];
         let s = "/" === a;
         a = a.replace(/%25/g, "%");
-        let o = {
-            page_num: 1,
-            page_size: 100,
-            password: "",
-            path: decodeURIComponent(a),
-          },
+        let o = { page_num: 1, page_size: 100, password: "", path: decodeURIComponent(a) },
           i = {
             url: host + "/api/fs/list",
             method: method,
             headers: headers,
-            body: JSON.stringify(o),
+            body: JSON.stringify(o)
           };
         $task.fetch(i).then(
           (t) => {
             try {
-              -1 != t.body.indexOf("password") &&
-                $notify("ALI", "", "此文件夹需要密码！");
+              -1 != t.body.indexOf("password") && $notify("ALI", "", "此文件夹需要密码！");
               let o = JSON.parse(t.body).data.content,
                 i = "/" === a ? "" : a;
               var r = [],
                 n = [];
               ("string" == typeof $prefs.valueForKey("alist_url") &&
-                ((n = $prefs.valueForKey("alist_url")),
-                log("get persistentstore data: " + n)),
+                ((n = $prefs.valueForKey("alist_url")), log("get persistentstore data: " + n)),
                 o.forEach(function (e) {
                   let t = {
                     isdir: 1 === e.type,
                     path: i + "/" + e.name,
                     name: e.name,
-                    additional: { size: e.size },
+                    additional: { size: e.size }
                   };
                   if ((r.push(t), 30 == e.type || 40 == e.type)) {
                     let a = { url: e.url, name: e.name };
@@ -261,9 +235,7 @@ async function AlistEntry() {
                 n.length > 0 && $prefs.setValueForKey(n, "alist_url"),
                 (obj = {
                   success: !0,
-                  data: s
-                    ? { total: 0, offset: 0, shares: r }
-                    : { total: 0, offset: 0, files: r },
+                  data: s ? { total: 0, offset: 0, shares: r } : { total: 0, offset: 0, files: r }
                 }),
                 (myResponse.body = JSON.stringify(obj)),
                 $done(myResponse));
@@ -273,7 +245,7 @@ async function AlistEntry() {
           },
           (e) => {
             $done();
-          },
+          }
         );
       }
     } else $done();
@@ -285,22 +257,14 @@ async function AlistDownLoad() {
       a = hexToUtf8(t);
     log(a);
     let s = { password: "", path: decodeURIComponent(a) },
-      o = {
-        url: host + "/api/fs/get",
-        method: method,
-        headers: headers,
-        body: JSON.stringify(s),
-      };
+      o = { url: host + "/api/fs/get", method: method, headers: headers, body: JSON.stringify(s) };
     $task.fetch(o).then(
       (t) => {
         try {
           let a = JSON.parse(t.body);
           a.data?.raw_url
             ? (log(a.data.raw_url),
-              $done({
-                status: "HTTP/1.1 302 Found",
-                headers: { Location: a.data.raw_url },
-              }))
+              $done({ status: "HTTP/1.1 302 Found", headers: { Location: a.data.raw_url } }))
             : $done();
         } finally {
           e();
@@ -308,7 +272,7 @@ async function AlistDownLoad() {
       },
       (e) => {
         $done();
-      },
+      }
     );
   });
 }
@@ -329,6 +293,5 @@ function hexToUtf8(e) {
           ? await AlistAuth()
           : /alist.*?webapi\/entry\.cgi/.test($request.url)
             ? await AlistEntry()
-            : /alist.*?fbdownload/.test($request.url) &&
-              (await AlistDownLoad());
+            : /alist.*?fbdownload/.test($request.url) && (await AlistDownLoad());
 })();

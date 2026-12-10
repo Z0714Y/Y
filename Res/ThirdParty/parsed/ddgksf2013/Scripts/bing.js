@@ -23,7 +23,7 @@ if (body) {
             "Weather" == e.appName ||
             "Weather: Maps" == e.appName ||
             "0News-L2SDK-Interests" == e.appName
-          ),
+          )
       )),
         (body = JSON.stringify(e)));
     } catch (a) {
