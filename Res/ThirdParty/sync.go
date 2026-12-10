@@ -676,7 +676,7 @@ func writeReport(results []result) error {
 	}
 	sort.Strings(dirs)
 
-	b.WriteString("## 更新\\n\\n")
+	b.WriteString("## 更新\n\n")
 	hasUpdate := false
 	for _, dir := range dirs {
 		for _, r := range results {
@@ -684,38 +684,38 @@ func writeReport(results []result) error {
 				continue
 			}
 			hasUpdate = true
-			fmt.Fprintf(&b, "- %s/%s · %s\\n", dir, r.Name, r.Status)
+			fmt.Fprintf(&b, "- %s/%s · %s\n", dir, r.Name, r.Status)
 			if r.Diff != "" {
 				if diff, err := os.ReadFile(r.Diff); err == nil && len(diff) > 0 {
-					b.WriteString("  <details>\\n  <summary>展开差异</summary>\\n\\n  \`\`\`diff\\n")
-					b.WriteString(strings.ReplaceAll(string(diff), "`", "\\\\`"))
-					b.WriteString("\\n  \`\`\`\\n  </details>\\n")
+					b.WriteString("  <details>\n  <summary>展开差异</summary>\n\n  " + strings.Repeat("`", 3) + "diff\n")
+					b.Write(diff)
+					b.WriteString("\n  " + strings.Repeat("`", 3) + "\n  </details>\n")
 				}
 			}
 		}
 	}
 	if !hasUpdate {
-		b.WriteString("无\\n")
+		b.WriteString("无\n")
 	}
 
-	b.WriteString("\\n## 失败\\n\\n")
+	b.WriteString("\n## 失败\n\n")
 	if failed+writeFailed+formatFailed == 0 {
-		b.WriteString("无\\n")
+		b.WriteString("无\n")
 	} else {
 		for _, r := range results {
 			switch {
 			case r.Status == "下载失败":
-				fmt.Fprintf(&b, "- %s/%s · HTTP %s · %s\\n", r.Target, r.Name, r.HTTP, r.Error)
+				fmt.Fprintf(&b, "- %s/%s · HTTP %s · %s\n", r.Target, r.Name, r.HTTP, r.Error)
 			case r.Status == "写入失败":
-				fmt.Fprintf(&b, "- %s/%s · %s\\n", r.Target, r.Name, r.Error)
+				fmt.Fprintf(&b, "- %s/%s · %s\n", r.Target, r.Name, r.Error)
 			case r.Format == "失败":
-				fmt.Fprintf(&b, "- %s/%s · 格式化失败，保留原始下载内容\\n", r.Target, r.Name)
+				fmt.Fprintf(&b, "- %s/%s · 格式化失败，保留原始下载内容\n", r.Target, r.Name)
 			}
 		}
 	}
-	fmt.Fprintf(&b, "\\n## 统计\\n\\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\\n", len(dirs), total, plugins, scripts, other)
-	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\\n", added, updated, deleted, unchanged)
-	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d\\n", failed, writeFailed, formatFailed)
+	fmt.Fprintf(&b, "\n## 统计\n\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\n", len(dirs), total, plugins, scripts, other)
+	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
+	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d\n", failed, writeFailed, formatFailed)
 	return atomicWrite(reportPath, []byte(b.String()))
 }
 
