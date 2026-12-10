@@ -27,15 +27,15 @@ import (
 )
 
 // 下载任务的最大并发数。
-const downloadWorkers = 50
+const downloadWorkers = 20
 // JavaScript 格式化任务的最大并发数。
-const formatWorkers = 50
+const formatWorkers = 20
 // HTTP 客户端允许保留的最大空闲连接总数。
-const maxIdleConns = 50
+const maxIdleConns = 20
 // HTTP 客户端对单个主机保留的最大空闲连接数。
-const maxIdleConnsPerHost = 50
+const maxIdleConnsPerHost = 20
 // HTTP 客户端对单个主机允许的最大连接数。
-const maxConnsPerHost = 50
+const maxConnsPerHost = 20
 
 type source struct {
 	Name   string                     `json:"name"`
