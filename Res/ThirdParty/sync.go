@@ -432,7 +432,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 			httpCode = "-"
 		}
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, URL: remoteURL, Error: err.Error(), Format: "不适用"})
-		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\\n", src.Name, name, httpCode, err)
+		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\n", src.Name, name, httpCode, err)
 		return false
 	}
 
@@ -440,7 +440,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	rawStatus, rawDiff, err := syncOne(rawTarget, body)
 	if err != nil {
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
-		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\\n", src.Name, name, err)
+		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\n", src.Name, name, err)
 		return false
 	}
 	if rawStatus != "无变化" {
@@ -454,7 +454,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 			parsedBody = formatted
 		} else {
 			formatStatus = "失败"
-			fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\\n", name)
+			fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\n", name)
 		}
 	}
 
@@ -463,7 +463,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
 	if err != nil {
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: rawStatus, RawDiff: rawDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存处理文件失败: " + err.Error(), Format: formatStatus})
-		fmt.Printf("::error title=写入失败::%s/%s 处理文件 | %v\\n", src.Name, name, err)
+		fmt.Printf("::error title=写入失败::%s/%s 处理文件 | %v\n", src.Name, name, err)
 		return false
 	}
 	if parsedStatus != "无变化" {
@@ -471,7 +471,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	}
 	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "-", Format: formatStatus})
 	if rawStatus != "无变化" || parsedStatus != "无变化" {
-		fmt.Printf("%s %s/%s\\n", parsedStatus, src.Name, name)
+		fmt.Printf("%s %s/%s\n", parsedStatus, src.Name, name)
 	}
 	return true
 }
@@ -572,7 +572,7 @@ func removeOne(file string) (bool, string, error) {
 
 func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string) {
 	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: kind, Status: "写入失败", HTTP: "-", URL: rawURL, Error: message, Format: "不适用"})
-	fmt.Printf("::error title=写入失败::%s/%s | %s\\n", src.Name, name, message)
+	fmt.Printf("::error title=写入失败::%s/%s | %s\n", src.Name, name, message)
 }
 
 func (s *syncer) addFailure(src source, name, kind, rawURL, message string) {
