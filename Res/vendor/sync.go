@@ -212,8 +212,8 @@ func run() error {
 			}
 			paths, err := s.treeFiles(rawURL)
 			if err != nil {
-				for _, prefix := range prefixes {
-					s.addFailure(src, prefix, "脚本", rawURL, "获取上游文件列表失败: "+err.Error())
+				for _, item := range prefixes {
+					s.addFailure(src, item.Prefix, "脚本", rawURL, "获取上游文件列表失败: "+err.Error())
 				}
 				continue
 			}

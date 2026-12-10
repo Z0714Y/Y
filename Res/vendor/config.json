@@ -244,15 +244,15 @@
       "target": "Res/vendor/source/zmqcherish",
       "ua": "",
       "files": {
-        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo.conf": "config/weibo.conf",
-        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_main.js": "Weibo/weibo_main.js",
-        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_config.js": "Weibo/weibo_config.js",
-        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js": "Weibo/weibo_launch.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo.conf": "QuantumultX/rewrite/weibo.conf",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_main.js": "js/Weibo/weibo_main.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_config.js": "js/Weibo/weibo_config.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js": "js/Weibo/weibo_launch.js",
         "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo.sgmodule": "Surge/module/weibo.sgmodule",
-        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/bilibili/bilibili.js": "bilibili/bilibili.js",
-        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/bilibili/bilibili_config.js": "bilibili/bilibili_config.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/bilibili/bilibili.js": "js/Bilibili/bilibili.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/bilibili/bilibili_config.js": "js/Bilibili/bilibili_config.js",
         "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/customize.js": "js/customize.js",
-        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/cherish.conf": "config/cherish.conf"
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/cherish.conf": "QuantumultX/rewrite/cherish.conf"
       }
     },
     {
@@ -579,15 +579,15 @@
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.sgmodule": "Surge/module/WeiboPure.sgmodule",
         "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/JD": {
           "prefix": "JDPure",
-          "path": "Scripts"
+          "path": "Surge/script"
         },
         "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/PDD": {
           "prefix": "PDDPure",
-          "path": "Scripts"
+          "path": "Surge/script"
         },
         "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/TaobaoFlash": {
           "prefix": "TaobaoFlashPure",
-          "path": "Scripts"
+          "path": "Surge/script"
         },
         "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/TencentVideo": [
           {
@@ -601,7 +601,7 @@
         ],
         "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/Weibo": {
           "prefix": "WeiboPure",
-          "path": "Scripts"
+          "path": "Surge/script"
         }
       }
     }
