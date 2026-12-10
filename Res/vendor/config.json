@@ -11,7 +11,7 @@
         "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js": "js/Bilibili/Bilibili_proto_request_kokoryh.js",
         "https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js": "js/12306/12306_remove_ads.js",
         "https://kelee.one/Resource/JavaScript/IPATool/AppStoreAPI.js": "js/IPATool/AppStoreAPI.js",
-        "https://kelee.one/Resource/JavaScript/IPATool/Installer.js": "js/IPATool/Installer.js",
+        "https://kelee.one/Resource/JavaScript/IPATool/Installer.js": "js/IPATool/IPATool.Installer.js",
         "https://kelee.one/Resource/JavaScript/IThome/IThome_remove_ads.js": "js/IThome/IThome_remove_ads.js",
         "https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_response.js": "js/YouTube/YouTube_remove_ads/YouTube_remove_ads_response.js",
         "https://kelee.one/Resource/JavaScript/Soul/Soul_remove_ads.js": "js/Soul/Soul_remove_ads.js",
@@ -49,9 +49,9 @@
         "https://rucu6.pages.dev/Scripts/youtube/key_gholts.js": "js/youtube/key_gholts.js",
         "https://rucu6.pages.dev/Scripts/youtube/ump_gholts.js": "js/youtube/ump_gholts.js",
         "https://rucu6.pages.dev/Scripts/amap.js": "js/amap.js",
-        "https://rucu6.pages.dev/Scripts/bilibili/json.js": "js/bilibili/json.js",
+        "https://rucu6.pages.dev/Scripts/bilibili/json.js": "js/bilibili/bilibili.json.js",
         "https://rucu6.pages.dev/Scripts/cainiao.js": "js/cainiao.js",
-        "https://rucu6.pages.dev/Scripts/break/caiyun.js": "js/break/caiyun.js",
+        "https://rucu6.pages.dev/Scripts/break/caiyun.js": "js/break/break.caiyun.js",
         "https://rucu6.pages.dev/Scripts/music163.js": "js/music163.js",
         "https://rucu6.pages.dev/Scripts/weibo.js": "js/weibo.js",
         "https://rucu6.pages.dev/Scripts/xiaohongshu.js": "js/xiaohongshu.js",
@@ -65,7 +65,7 @@
       "target": "Res/vendor/source/ddgksf2013",
       "ua": "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)",
       "files": {
-        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf": "Rewrite/AdBlock/WeiboAds.conf",
+        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf": "Rewrite/AdBlock/Weibo.conf",
         "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Applet.conf": "Rewrite/AdBlock/Applet.conf",
         "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeChat.conf": "Rewrite/AdBlock/WeChat.conf",
         "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Ximalaya.conf": "Rewrite/AdBlock/Ximalaya.conf",
@@ -507,7 +507,7 @@
       "files": {
         "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/Streamingcheck/Streaming_check.plugin": "Loon/plugin/Streaming_check.plugin",
         "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/ddgksf2Loon/ddgksf2Loon.lpx": "Loon/plugin/ddgksf2Loon.lpx",
-        "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/GitHub%20Private%20Access/GitHub%20Private%20Access.lpx": "Loon/plugin/GitHub Private Access.lpx",
+        "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/GitHub%20Private%20Access/GitHub%20Private%20Access.lpx": "Loon/plugin/GitHub_Private_Access.lpx",
         "https://raw.githubusercontent.com/dcpengx/Loon/main/JavaScript/Streamingcheck.js": "js/Streamingcheck.js",
         "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/tg-redirect/tg-redirect.plugin": "Loon/plugin/tg-redirect.plugin"
       }
@@ -530,13 +530,13 @@
       "files": {
         "https://github.com/BiliUniverse/ADBlock/releases/latest/download/BiliBili.ADBlock.plugin": "ADBlock/plugin/BiliBili.ADBlock.plugin",
         "https://github.com/BiliUniverse/ADBlock/releases/latest/download/BiliBili.ADBlock.snippet": "ADBlock/snippet/BiliBili.ADBlock.snippet",
-        "https://github.com/BiliUniverse/ADBlock/releases/latest/download/request.bundle.js": "ADBlock/js/BiliUniverse.request.bundle.js",
-        "https://github.com/BiliUniverse/ADBlock/releases/latest/download/response.bundle.js": "ADBlock/js/BiliUniverse.response.bundle.js",
+        "https://github.com/BiliUniverse/ADBlock/releases/latest/download/request.bundle.js": "ADBlock/js/request.bundle.js",
+        "https://github.com/BiliUniverse/ADBlock/releases/latest/download/response.bundle.js": "ADBlock/js/response.bundle.js",
         "https://github.com/BiliUniverse/Redirect/releases/latest/download/BiliBili.Redirect.plugin": "Redirect/plugin/BiliBili.Redirect.plugin",
-        "https://github.com/NSRingo/WeatherKit/releases/latest/download/request.bundle.js": "WeatherKit/js/WeatherKit.request.bundle.js",
-        "https://github.com/NSRingo/WeatherKit/releases/latest/download/response.bundle.js": "WeatherKit/js/WeatherKit.response.bundle.js",
-        "https://github.com/DualSubs/YouTube/releases/latest/download/request.bundle.js": "YouTube/js/DualSubs.request.bundle.js",
-        "https://github.com/DualSubs/YouTube/releases/latest/download/response.bundle.js": "YouTube/js/DualSubs.response.bundle.js",
+        "https://github.com/NSRingo/WeatherKit/releases/latest/download/request.bundle.js": "WeatherKit/js/request.bundle.js",
+        "https://github.com/NSRingo/WeatherKit/releases/latest/download/response.bundle.js": "WeatherKit/js/response.bundle.js",
+        "https://github.com/DualSubs/YouTube/releases/latest/download/request.bundle.js": "YouTube/js/request.bundle.js",
+        "https://github.com/DualSubs/YouTube/releases/latest/download/response.bundle.js": "YouTube/js/response.bundle.js",
         "https://github.com/DualSubs/Universal/releases/latest/download/Composite.Subtitles.response.bundle.js": "Universal/js/Subtitles.response.bundle.js",
         "https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js": "Universal/js/Translate.response.bundle.js"
       }
@@ -557,8 +557,8 @@
       "target": "Res/vendor/source/ZenmoFeiShi",
       "ua": "",
       "files": {
-        "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet": "QuantumultX/Youtube.ZenmoFeiShi.snippet",
-        "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/youtube.response.js": "js/youtube.response.ZenmoFeiShi.js"
+        "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet": "QuantumultX/Youtube.snippet",
+        "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/youtube.response.js": "js/youtube.response.js"
       }
     },
     {
