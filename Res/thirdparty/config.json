@@ -3,7 +3,7 @@
     {
       "name": "kelee",
       "key": "ke",
-      "target": "Res/thirdparty/source/kelee",
+      "target": "Res/vendor/source/kelee",
       "ua": "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0",
       "files": {
         "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js": "Weibo_remove_ads.js",
@@ -30,7 +30,7 @@
     {
       "name": "RuCu6",
       "key": "ru",
-      "target": "Res/thirdparty/source/RuCu6",
+      "target": "Res/vendor/source/RuCu6",
       "ua": "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0",
       "files": {
         "https://rucu6.pages.dev/Plugins/youtube_gholts.lpx": "youtube_gholts.lpx",
@@ -62,7 +62,7 @@
     {
       "name": "ddgksf2013",
       "key": "dd",
-      "target": "Res/thirdparty/source/ddgksf2013/Rewrite",
+      "target": "Res/vendor/source/ddgksf2013/Rewrite",
       "ua": "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)",
       "files": {
         "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf": "Weibo.conf",
@@ -80,7 +80,7 @@
     {
       "name": "ddgksf2013",
       "key": "dd",
-      "target": "Res/thirdparty/source/ddgksf2013/Scripts",
+      "target": "Res/vendor/source/ddgksf2013/Scripts",
       "ua": "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)",
       "files": {
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js": "weibo_json.js",
@@ -180,7 +180,7 @@
     {
       "name": "KOP-XIAO",
       "key": "ko",
-      "target": "Res/thirdparty/source/KOP-XIAO",
+      "target": "Res/vendor/source/KOP-XIAO",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js": "resource-parser.js",
@@ -190,7 +190,7 @@
     {
       "name": "test",
       "key": "te",
-      "target": "Res/thirdparty/source/test",
+      "target": "Res/vendor/source/test",
       "ua": "",
       "files": {
         "https://api.github.com/repos/Z0714Y/Y/contents/Scripts/sources/testA.js?ref=main": "testA.js",
@@ -200,7 +200,7 @@
     {
       "name": "zmqcherish",
       "key": "zm",
-      "target": "Res/thirdparty/source/zmqcherish",
+      "target": "Res/vendor/source/zmqcherish",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo.conf": "weibo.conf",
@@ -211,7 +211,7 @@
     {
       "name": "fmz200",
       "key": "fm",
-      "target": "Res/thirdparty/source/fmz200",
+      "target": "Res/vendor/source/fmz200",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Loon/plugin/weibo.plugin": "weibo.plugin",
@@ -221,7 +221,7 @@
     {
       "name": "app2smile",
       "key": "ap",
-      "target": "Res/thirdparty/source/app2smile",
+      "target": "Res/vendor/source/app2smile",
       "ua": "",
       "files": {
         "https://github.com/app2smile/rules/raw/refs/heads/master/module/tieba-qx.conf": "tieba-qx.conf",
@@ -234,7 +234,7 @@
     {
       "name": "kokoryh",
       "key": "ry",
-      "target": "Res/thirdparty/source/kokoryh",
+      "target": "Res/vendor/source/kokoryh",
       "ua": "",
       "files": {
         "https://github.com/kokoryh/Sparkle/raw/master/release/loon/plugin/bilibili.lpx": "bilibili.lpx",
@@ -249,7 +249,7 @@
     {
       "name": "dcpengx",
       "key": "dc",
-      "target": "Res/thirdparty/source/dcpengx",
+      "target": "Res/vendor/source/dcpengx",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/Streamingcheck/Streaming_check.plugin": "Streaming_check.plugin",
@@ -262,7 +262,7 @@
     {
       "name": "Peng-YM",
       "key": "pe",
-      "target": "Res/thirdparty/source/dcpengx",
+      "target": "Res/vendor/source/dcpengx",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.js": "github-private-repo.js",
@@ -272,7 +272,7 @@
     {
       "name": "VirgilClyne",
       "key": "vi",
-      "target": "Res/thirdparty/source/VirgilClyne",
+      "target": "Res/vendor/source/VirgilClyne",
       "ua": "",
       "files": {
         "https://github.com/BiliUniverse/ADBlock/releases/latest/download/BiliBili.ADBlock.plugin": "BiliBili.ADBlock.plugin",
@@ -291,7 +291,7 @@
     {
       "name": "Maasea",
       "key": "ma",
-      "target": "Res/thirdparty/source/Maasea",
+      "target": "Res/vendor/source/Maasea",
       "ua": "",
       "files": {
         "https://github.com/Maasea/sgmodule/raw/master/YouTube.Enhance.sgmodule": "YouTube.Enhance.sgmodule",
@@ -301,7 +301,7 @@
     {
       "name": "ZenmoFeiShi",
       "key": "ze",
-      "target": "Res/thirdparty/source/ZenmoFeiShi",
+      "target": "Res/vendor/source/ZenmoFeiShi",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet": "Youtube.ZenmoFeiShi.snippet",
@@ -311,7 +311,7 @@
     {
       "name": "Hey-sayiwanna",
       "key": "he",
-      "target": "Res/thirdparty/source/Hey-sayiwanna",
+      "target": "Res/vendor/source/Hey-sayiwanna",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleDirect.sgmodule": "AppleDirect.sgmodule",
