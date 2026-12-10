@@ -132,7 +132,7 @@ $parser.hashSchema = function () {
     return [
       { label: "沿用来源", value: "" },
       { label: "强制开启", value: "1" },
-      { label: "强制关闭", value: "-1" },
+      { label: "强制关闭", value: "-1" }
     ];
   }
   function _emojiOptions() {
@@ -140,7 +140,7 @@ $parser.hashSchema = function () {
       { label: "沿用旗帜", value: "" },
       { label: "🇭🇰 添加旗帜", value: "1" },
       { label: "添加旗帜（国行）", value: "2" },
-      { label: "移除旗帜", value: "-1" },
+      { label: "移除旗帜", value: "-1" }
     ];
   }
   function _ptnOptions() {
@@ -153,7 +153,7 @@ $parser.hashSchema = function () {
       { label: "𝔸𝔹 双线", value: "5" },
       { label: "𝕒𝕓 双线小写", value: "6" },
       { label: "ᵃᵇ 小写上标", value: "7" },
-      { label: "ᴬᴮ 大写上标", value: "8" },
+      { label: "ᴬᴮ 大写上标", value: "8" }
     ];
   }
   function _nptOptions() {
@@ -166,7 +166,7 @@ $parser.hashSchema = function () {
       { label: "¹²³ 上标", value: "5" },
       { label: "₁₂₃ 下标", value: "6" },
       { label: "𝟏𝟐𝟑 粗体", value: "7" },
-      { label: "𝟷𝟸𝟹 等宽", value: "8" },
+      { label: "𝟷𝟸𝟹 等宽", value: "8" }
     ];
   }
 
@@ -180,8 +180,8 @@ $parser.hashSchema = function () {
         options: [
           { label: "异常提醒（默认）", value: "" },
           { label: "仅关键提醒", value: "0" },
-          { label: "显示汇总", value: "1" },
-        ],
+          { label: "显示汇总", value: "1" }
+        ]
       },
       {
         type: "switch",
@@ -191,8 +191,8 @@ $parser.hashSchema = function () {
           ? "用 cnt 列出保留节点的完整配置，优先于解析通知设置。"
           : "用 cnt 查看最多 10 条输出规则的位置和类型，优先于解析通知设置。",
         onValue: "1",
-        offValue: "",
-      },
+        offValue: ""
+      }
     ];
   }
 
@@ -212,12 +212,9 @@ $parser.hashSchema = function () {
     var presets = [
       { label: "Surge iOS", agent: "Surge iOS/3618" },
       { label: "Stash", agent: "Stash" },
-      {
-        label: "Loon iOS",
-        agent: "Loon/991 CFNetwork/3896.100.1.1.1 Darwin/27.0.0",
-      },
+      { label: "Loon iOS", agent: "Loon/991 CFNetwork/3896.100.1.1.1 Darwin/27.0.0" },
       { label: "Mihomo（Clash.Meta）", agent: "clash.meta" },
-      { label: "Clash Verge Rev", agent: "clash-verge/v2.5.10" },
+      { label: "Clash Verge Rev", agent: "clash-verge/v2.5.10" }
     ];
     return [
       {
@@ -230,20 +227,14 @@ $parser.hashSchema = function () {
             : "") +
           "build 921+ 的远程 HTTP(S) 资源可用所选 UA 重取一次。Shadowrocket 对应 UA=1，自定义使用 user-agent。",
         options: [
-          {
-            label: automatic ? "自动重试（默认）" : "Quantumult X 默认",
-            value: "",
-          },
-          { label: "Shadowrocket", value: "UA=1" },
+          { label: automatic ? "自动重试（默认）" : "Quantumult X 默认", value: "" },
+          { label: "Shadowrocket", value: "UA=1" }
         ].concat(
           presets.map(function (preset) {
-            return {
-              label: preset.label,
-              value: "user-agent=" + encodeURIComponent(preset.agent),
-            };
-          }),
-        ),
-      },
+            return { label: preset.label, value: "user-agent=" + encodeURIComponent(preset.agent) };
+          })
+        )
+      }
     ];
   }
 
@@ -258,14 +249,14 @@ $parser.hashSchema = function () {
           key: "in",
           label: "保留规则",
           description: "用 in 保留正文命中任一关键词的规则。",
-          placeholder: "weibo",
+          placeholder: "weibo"
         },
         {
           type: "tags",
           key: "out",
           label: "排除规则",
           description: "用 out 排除正文命中任一关键词的规则。",
-          placeholder: "ad.example.com",
+          placeholder: "ad.example.com"
         },
         {
           type: "select",
@@ -278,32 +269,31 @@ $parser.hashSchema = function () {
             "正则筛除直接移除。",
           options: [
             { label: "移除（默认）", value: "1" },
-            { label: "保留为禁用", value: "0" },
-          ],
+            { label: "保留为禁用", value: "0" }
+          ]
         },
         {
           type: "text",
           key: "regex",
           label: "正则保留",
           description: "用 regex 匹配" + regexTarget + "，保留命中的条目。",
-          placeholder: "weibo|bilibili",
+          placeholder: "weibo|bilibili"
         },
         {
           type: "text",
           key: "regout",
           label: "正则排除",
           description: "用 regout 匹配" + regexTarget + "，排除命中的条目。",
-          placeholder: "ad|tracking",
-        },
-      ],
+          placeholder: "ad|tracking"
+        }
+      ]
     };
   }
 
   var formatHelp = "用 type 手动指定来源格式，默认自动识别。";
   var replaceHelp =
     "填写 正则@替换文本。多项用 + 连接。正则中的 @ 写作 %40，替换文本中的 + 写作 %2B。";
-  var resource =
-    typeof $resource === "undefined" || !$resource ? {} : $resource;
+  var resource = typeof $resource === "undefined" || !$resource ? {} : $resource;
   var resourceType = String(resource.type || "").toLowerCase();
   if (resourceType === "server" || resourceType === "uri") {
     return {
@@ -319,30 +309,30 @@ $parser.hashSchema = function () {
               label: "保留节点",
               description:
                 "用 in 按节点名匹配，命中任一标签即可保留。同一标签内用 . 连接时须同时命中，字面点写作 \\.",
-              placeholder: "香港.IPLC",
+              placeholder: "香港.IPLC"
             },
             {
               type: "tags",
               key: "out",
               label: "排除节点",
               description: "用 out 按节点名排除，关键词写法同 in。",
-              placeholder: "BGP.试用",
+              placeholder: "BGP.试用"
             },
             {
               type: "text",
               key: "regex",
               label: "正则保留",
               description: "用 regex 匹配整条配置，保留命中的节点。",
-              placeholder: "香港|IPLC",
+              placeholder: "香港|IPLC"
             },
             {
               type: "text",
               key: "regout",
               label: "正则排除",
               description: "用 regout 匹配整条配置，排除命中的节点。",
-              placeholder: "试用|到期",
-            },
-          ],
+              placeholder: "试用|到期"
+            }
+          ]
         },
         {
           type: "group",
@@ -354,36 +344,35 @@ $parser.hashSchema = function () {
               label: "节点改名",
               description:
                 "用 rename 改名，填 旧名@新名、前缀@ 或 @后缀。多项用 + 连接，末尾加 ☠️ 可删除片段。",
-              placeholder: "香港@HK+@[1X]",
+              placeholder: "香港@HK+@[1X]"
             },
             {
               type: "text",
               key: "rrname",
               label: "前置改名",
-              description:
-                "用 rrname 先于正则替换和节点改名执行，写法同 rename。",
-              placeholder: "香港@HK",
+              description: "用 rrname 先于正则替换和节点改名执行，写法同 rename。",
+              placeholder: "香港@HK"
             },
             {
               type: "select",
               key: "emoji",
               label: "地区旗帜",
               description: "用 emoji 添加、移除或沿用节点名中的旗帜。",
-              options: _emojiOptions(),
+              options: _emojiOptions()
             },
             {
               type: "select",
               key: "ptn",
               label: "字母样式",
               description: "用 ptn 调整节点名中的英文字母。",
-              options: _ptnOptions(),
+              options: _ptnOptions()
             },
             {
               type: "select",
               key: "npt",
               label: "数字样式",
               description: "用 npt 调整节点名中的数字。",
-              options: _nptOptions(),
+              options: _nptOptions()
             },
             {
               type: "text",
@@ -391,9 +380,9 @@ $parser.hashSchema = function () {
               label: "节点排序",
               description:
                 "用 sort 在改名与旗帜处理后排序。1 正序，-1 逆序，x 随机，0 沿用原序。用 > 或 < 连接关键词或正则，按整条配置分组。",
-              placeholder: "🇭🇰>🇯🇵>🇺🇸",
-            },
-          ],
+              placeholder: "🇭🇰>🇯🇵>🇺🇸"
+            }
+          ]
         },
         {
           type: "group",
@@ -404,55 +393,50 @@ $parser.hashSchema = function () {
               key: "udp",
               label: "UDP 中继",
               description: "用 udp 为支持的协议设置 UDP 中继，留空沿用来源。",
-              options: _overrideOptions(),
+              options: _overrideOptions()
             },
             {
               type: "select",
               key: "tfo",
               label: "TCP Fast Open",
-              description:
-                "用 tfo 为支持的协议设置 TCP Fast Open，留空沿用来源。",
-              options: _overrideOptions(),
+              description: "用 tfo 为支持的协议设置 TCP Fast Open，留空沿用来源。",
+              options: _overrideOptions()
             },
             {
               type: "switch",
               key: "uot",
               label: "UDP over TCP",
-              description:
-                "用 uot 为 SS/SSR 节点启用 UDP over TCP（build 665+）。",
+              description: "用 uot 为 SS/SSR 节点启用 UDP over TCP（build 665+）。",
               onValue: "1",
-              offValue: "",
+              offValue: ""
             },
             {
               type: "select",
               key: "aead",
               label: "VMess AEAD",
               description: "用 aead 调整 VMess AEAD，留空沿用来源。",
-              options: _overrideOptions(),
+              options: _overrideOptions()
             },
             {
               type: "text",
               key: "cert",
               label: "证书校验",
-              description:
-                "cert 填 1 开启，-1 关闭。build 938+ 可填独立于握手 SNI 的校验域名。",
-              placeholder: "1 / -1 / cert.example.com",
+              description: "cert 填 1 开启，-1 关闭。build 938+ 可填独立于握手 SNI 的校验域名。",
+              placeholder: "1 / -1 / cert.example.com"
             },
             {
               type: "text",
               key: "host",
               label: "主机名",
-              description:
-                "用 host 替换 TLS 或混淆主机名。协议支持时，末尾加 ☠️ 可补写缺失字段。",
-              placeholder: "cdn.example.com",
+              description: "用 host 替换 TLS 或混淆主机名。协议支持时，末尾加 ☠️ 可补写缺失字段。",
+              placeholder: "cdn.example.com"
             },
             {
               type: "text",
               key: "alpn",
               label: "TLS ALPN",
-              description:
-                "alpn 用于标准 TLS（含 WSS），可填 h2、http/1.1 或有效十六进制。",
-              placeholder: "h2",
+              description: "alpn 用于标准 TLS（含 WSS），可填 h2、http/1.1 或有效十六进制。",
+              placeholder: "h2"
             },
             {
               type: "text",
@@ -460,9 +444,9 @@ $parser.hashSchema = function () {
               label: "测速地址",
               description: "checkurl 填完整测速 URL，可含查询参数。",
               placeholder: "https://example.com/ping",
-              keyboard: "url",
-            },
-          ],
+              keyboard: "url"
+            }
+          ]
         },
         {
           type: "group",
@@ -474,7 +458,7 @@ $parser.hashSchema = function () {
               label: "订阅流量",
               description: "用 info 显示有效流量数据，可并入解析通知。",
               onValue: "1",
-              offValue: "",
+              offValue: ""
             },
             {
               type: "text",
@@ -482,9 +466,9 @@ $parser.hashSchema = function () {
               label: "手填流量",
               description:
                 "flow 可只填到期日，或填写 到期日:总量:已用量。用 info 查看摘要，流量单位为 GB。",
-              placeholder: "2027-06-30:1000:54",
-            },
-          ]),
+              placeholder: "2027-06-30:1000:54"
+            }
+          ])
         },
         {
           type: "group",
@@ -499,20 +483,19 @@ $parser.hashSchema = function () {
                 { label: "自动识别", value: "" },
                 { label: "节点订阅", value: "nodes" },
                 { label: "节点列表", value: "list" },
-                { label: "Clash", value: "clash" },
-              ],
+                { label: "Clash", value: "clash" }
+              ]
             },
             {
               type: "text",
               key: "replace",
               label: "正则替换",
-              description:
-                "用 replace 对整条节点配置做正则替换。" + replaceHelp,
-              placeholder: "Example@Sample",
-            },
-          ]),
-        },
-      ],
+              description: "用 replace 对整条节点配置做正则替换。" + replaceHelp,
+              placeholder: "Example@Sample"
+            }
+          ])
+        }
+      ]
     };
   }
 
@@ -528,9 +511,8 @@ $parser.hashSchema = function () {
             type: "text",
             key: "policy",
             label: "统一策略",
-            description:
-              "用 policy 统一策略。留空沿用原策略，来源无策略时用 Shawn。",
-            placeholder: "Proxy",
+            description: "用 policy 统一策略。留空沿用原策略，来源无策略时用 Shawn。",
+            placeholder: "Proxy"
           },
           {
             type: "text",
@@ -538,9 +520,9 @@ $parser.hashSchema = function () {
             label: "策略映射",
             description:
               "pset 在 policy 之后生效。填 正则@策略，多项用 + 连接。正则中的 @ 写作 %40，策略名中的 + 写作 %2B。",
-            placeholder: "weibo@Proxy",
-          },
-        ],
+            placeholder: "weibo@Proxy"
+          }
+        ]
       },
       {
         type: "group",
@@ -555,15 +537,15 @@ $parser.hashSchema = function () {
               { label: "沿用来源", value: "" },
               { label: "强制蜂窝数据", value: "1" },
               { label: "混合接口", value: "2" },
-              { label: "负载均衡", value: "3" },
-            ],
+              { label: "负载均衡", value: "3" }
+            ]
           },
           {
             type: "text",
             key: "via",
             label: "指定接口",
             description: "用 via 指定分流规则的接口名，填 0 使用 %TUN%。",
-            placeholder: "0",
+            placeholder: "0"
           },
           {
             type: "text",
@@ -571,10 +553,10 @@ $parser.hashSchema = function () {
             label: "代理链",
             description:
               "用 relay 将节点订阅转成分流规则。填中转策略或节点名。以分流资源添加订阅，并关闭该引用的「策略偏好」。",
-            placeholder: "中转策略组或节点名",
-          },
-        ],
-      },
+            placeholder: "中转策略组或节点名"
+          }
+        ]
+      }
     );
   } else {
     sections.push(
@@ -587,17 +569,16 @@ $parser.hashSchema = function () {
             key: "inhn",
             label: "保留主机名",
             description: "用 inhn 保留 hostname 列表中命中任一关键词的主机名。",
-            placeholder: "api.example.com",
+            placeholder: "api.example.com"
           },
           {
             type: "tags",
             key: "outhn",
             label: "排除主机名",
-            description:
-              "用 outhn 排除 hostname 列表中命中任一关键词的主机名。",
-            placeholder: "ad.example.com",
-          },
-        ],
+            description: "用 outhn 排除 hostname 列表中命中任一关键词的主机名。",
+            placeholder: "ad.example.com"
+          }
+        ]
       },
       {
         type: "group",
@@ -607,34 +588,32 @@ $parser.hashSchema = function () {
             type: "text",
             key: "replace",
             label: "正则替换",
-            description:
-              "用 replace 对规则正文和合并后的主机名做正则替换。" + replaceHelp,
-            placeholder: "example@sample",
+            description: "用 replace 对规则正文和合并后的主机名做正则替换。" + replaceHelp,
+            placeholder: "example@sample"
           },
           {
             type: "switch",
             key: "cdn",
             label: "链接转 CDN",
-            description:
-              "用 cdn 将重写规则中的 GitHub Raw 链接改为 jsDelivr 链接。",
+            description: "用 cdn 将重写规则中的 GitHub Raw 链接改为 jsDelivr 链接。",
             onValue: "1",
-            offValue: "",
-          },
-        ],
-      },
+            offValue: ""
+          }
+        ]
+      }
     );
   }
 
   sections.push({
     type: "group",
     title: "🔔 通知设置",
-    items: _notificationItems(false),
+    items: _notificationItems(false)
   });
   var typeOptions = [{ label: "自动识别", value: "" }];
   if (isFilter) {
     typeOptions.push(
       { label: "分流规则", value: "rule" },
-      { label: "域名集合", value: "domain-set" },
+      { label: "域名集合", value: "domain-set" }
     );
   } else {
     typeOptions.push({ label: "Surge 模块", value: "module" });
@@ -645,35 +624,33 @@ $parser.hashSchema = function () {
       key: "type",
       label: "来源格式",
       description: formatHelp,
-      options: typeOptions,
+      options: typeOptions
     },
     {
       type: "select",
       key: "dst",
       label: "转换目标",
-      description:
-        "用 dst 指定转换目标，默认将 Surge 模块转为重写，规则集转为分流。",
+      description: "用 dst 指定转换目标，默认将 Surge 模块转为重写，规则集转为分流。",
       options: [
         { label: "自动转换", value: "" },
         { label: "重写", value: "rewrite" },
-        { label: "分流", value: "filter" },
-      ],
-    },
+        { label: "分流", value: "filter" }
+      ]
+    }
   ];
   if (isFilter) {
     conversion.push({
       type: "text",
       key: "replace",
       label: "正则替换",
-      description:
-        "用 replace 对规则正文做正则替换，保留行首说明。" + replaceHelp,
-      placeholder: "example@sample",
+      description: "用 replace 对规则正文做正则替换，保留行首说明。" + replaceHelp,
+      placeholder: "example@sample"
     });
   }
   sections.push({
     type: "group",
     title: "⚙️ 高级设置",
-    items: conversion.concat(_userAgentItems()),
+    items: conversion.concat(_userAgentItems())
   });
   return { version: 1, sections: sections };
 };
@@ -720,11 +697,7 @@ $parser.hashToUI = function (hash) {
     }
     if (meta.type === "switch") {
       // CDN 以非空值开启。其他开关兼容手写的 0。
-      if (
-        raw === meta.onValue ||
-        raw === meta.offValue ||
-        (raw === "0" && k !== "cdn")
-      ) {
+      if (raw === meta.onValue || raw === meta.offValue || (raw === "0" && k !== "cdn")) {
         values[k] = raw === meta.onValue;
       } else {
         values[k] = undefined;
@@ -757,16 +730,13 @@ $parser.hashToUI = function (hash) {
   if (customUserAgent !== undefined) {
     try {
       var agent = decodeURIComponent(customUserAgent);
-      var blank =
-        !agent.trim() && !/[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(agent);
+      var blank = !agent.trim() && !/[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(agent);
       customUserAgent = blank ? "" : encodeURIComponent(agent);
     } catch (err) {
       // 保留无法解码的原值，选择新预设时会替换它。
     }
     if (customUserAgent)
-      values.UA = [values.UA, "user-agent=" + customUserAgent]
-        .filter(Boolean)
-        .join("&");
+      values.UA = [values.UA, "user-agent=" + customUserAgent].filter(Boolean).join("&");
     else if (values.UA === undefined) values.UA = "";
   }
 
@@ -793,8 +763,7 @@ $parser.hashToUI = function (hash) {
           })
         ) {
           var label = "保留现有值（" + clone.value + "）";
-          if (it.key === "UA")
-            label = clone.value === "UA=0" ? "已关闭自动重试" : "保留现有 UA";
+          if (it.key === "UA") label = clone.value === "UA=0" ? "已关闭自动重试" : "保留现有 UA";
           clone.options.push({ label: label, value: clone.value });
         }
       }
@@ -807,7 +776,7 @@ $parser.hashToUI = function (hash) {
         type: "group",
         title: g.title,
         description: g.description,
-        items: items,
+        items: items
       });
     }
   });
@@ -815,7 +784,7 @@ $parser.hashToUI = function (hash) {
   return {
     version: 1,
     sections: sections,
-    unknown: unknown.join("&"),
+    unknown: unknown.join("&")
   };
 };
 
@@ -830,22 +799,14 @@ $parser.uiToHash = function (values) {
   });
 
   var parts = [];
-  var decodedTextKeys = [
-    "checkurl",
-    "regex",
-    "regout",
-    "policy",
-    "relay",
-    "user-agent",
-  ];
+  var decodedTextKeys = ["checkurl", "regex", "regout", "policy", "relay", "user-agent"];
 
   Object.keys(values).forEach(function (k) {
     if (k === "__unknown") return;
     var v = values[k];
     if (v == null) return;
     if (k === "UA") {
-      if (/^(?:UA=[^&]*(?:&user-agent=[^&]*)?|user-agent=[^&]*)$/.test(v))
-        parts.push(v);
+      if (/^(?:UA=[^&]*(?:&user-agent=[^&]*)?|user-agent=[^&]*)$/.test(v)) parts.push(v);
       return;
     }
     var meta = allItems[k];
@@ -859,18 +820,15 @@ $parser.uiToHash = function (values) {
     } else {
       serialized = String(v);
       if (k === "policy" && !serialized.trim()) return;
-      if (serialized === "" && ["udp", "tfo", "aead", "user-agent"].includes(k))
-        return;
-      if (decodedTextKeys.includes(k))
-        serialized = encodeURIComponent(serialized);
+      if (serialized === "" && ["udp", "tfo", "aead", "user-agent"].includes(k)) return;
+      if (decodedTextKeys.includes(k)) serialized = encodeURIComponent(serialized);
     }
 
     // 复合字段按原语法处理，保留 + 和 @ 等分隔符。
     parts.push(k + "=" + serialized.replace(/&/g, "%26"));
   });
 
-  if (typeof values.__unknown === "string" && values.__unknown)
-    parts.push(values.__unknown);
+  if (typeof values.__unknown === "string" && values.__unknown) parts.push(values.__unknown);
   return parts.join("&");
 };
 
@@ -884,8 +842,7 @@ let version =
     ? Number(String($environment.version || "").split("build")[1])
     : 0;
 
-const UA_Retry =
-  "Shadowrocket/3218 CFNetwork/3860.600.12 Darwin/25.5.0 iPhone18,1";
+const UA_Retry = "Shadowrocket/3218 CFNetwork/3860.600.12 Darwin/25.5.0 iPhone18,1";
 const currentUA = $resource.user_agent;
 const inRetry = currentUA && currentUA.length > 0;
 
@@ -907,7 +864,7 @@ const ADDRes = `quantumult-x:///add-resource?remote-resource=url-encoded-json`;
 const Field = {
   filter: "filter_remote",
   rewrite: "rewrite_remote",
-  server: "server_remote",
+  server: "server_remote"
 };
 
 const subtag = typeof $resource.tag != "undefined" ? $resource.tag : "";
@@ -915,8 +872,7 @@ const subtag = typeof $resource.tag != "undefined" ? $resource.tag : "";
 // 文件路径的 hash 从 build 951 起可用；旧式本地首行参数必须以 #key= 开头，不能读取说明块中的 #。
 var firstResourceLine = content0.split("\n")[0].trim();
 const remoteResource = /^https?:\/\//i.test(link0);
-var useLinkParameters =
-  remoteResource || (version >= 951 && link0.includes("#"));
+var useLinkParameters = remoteResource || (version >= 951 && link0.includes("#"));
 var para = useLinkParameters
   ? link0
   : /^#[ \t]*[a-z][\w-]*=/i.test(firstResourceLine)
@@ -935,8 +891,7 @@ if (para.includes("#")) {
     var separator = pair.indexOf("=");
     if (separator < 1) continue;
     var key = pair.slice(0, separator).trim();
-    if (!resourceParams.has(key))
-      resourceParams.set(key, pair.slice(separator + 1));
+    if (!resourceParams.has(key)) resourceParams.set(key, pair.slice(separator + 1));
   }
 }
 const Base64 = new Base64Code();
@@ -968,10 +923,7 @@ function CompileAssignments(key, flags) {
       } else if (i == input.length || (input[i] == "+" && separator >= 0)) {
         if (separator <= start) throw new Error("缺少正则或 @");
         var source = decodeURIComponent(input.slice(start, separator));
-        var value = decodeURIComponent(input.slice(separator + 1, i)).replace(
-          /\\([+@])/g,
-          "$1",
-        );
+        var value = decodeURIComponent(input.slice(separator + 1, i)).replace(/\\([+@])/g, "$1");
         if (key == "pset") {
           value = value.trim();
           if (!value || !ValidPolicy(value)) throw new Error("策略无效");
@@ -1000,8 +952,7 @@ var invalidUserAgent = false;
 if (remoteResource && version >= 921 && !inRetry) {
   var agent = DecodeParameter(resourceParams.get("user-agent") ?? "");
   invalidUserAgent = /[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(agent);
-  retryUserAgent =
-    agent.trim() || (resourceParams.get("UA") === "1" ? UA_Retry : "");
+  retryUserAgent = agent.trim() || (resourceParams.get("UA") === "1" ? UA_Retry : "");
 }
 var Pinfo = resourceParams.get("info") === "1";
 var Pin0 = KeywordParameter("in");
@@ -1020,23 +971,18 @@ var Pemoji = resourceParams.get("emoji") ?? null;
 var Pdbg = resourceParams.get("dbg") === "1";
 var Pudp0 = resourceParams.get("udp") ?? 0;
 var Ptfo0 = resourceParams.get("tfo") ?? 0;
-var Prname = resourceParams.has("rename")
-  ? resourceParams.get("rename").split("+")
-  : null;
+var Prname = resourceParams.has("rename") ? resourceParams.get("rename").split("+") : null;
 var Psrename =
   useLinkParameters && resourceParams.get("srename")
     ? Base64.decode(resourceParams.get("srename"), true)
     : "";
-var Prrname = resourceParams.has("rrname")
-  ? resourceParams.get("rrname").split("+")
-  : null;
+var Prrname = resourceParams.has("rrname") ? resourceParams.get("rrname").split("+") : null;
 var Psuffix = resourceParams.get("suffix") ?? 0;
 var Ppolicy = DecodeParameter(resourceParams.get("policy") ?? "").trim();
-if (!ValidPolicy(Ppolicy))
-  assignmentError ||= "policy 参数无效，请检查策略名称。";
+if (!ValidPolicy(Ppolicy)) assignmentError ||= "policy 参数无效，请检查策略名称。";
 var Ppolicyset = CompileAssignments("pset", "");
 var certKey = [...resourceParams.keys()].find(
-  (key) => key === "cert" || key === "tls-verification",
+  (key) => key === "cert" || key === "tls-verification"
 );
 var Pcert0 = resourceParams.get(certKey);
 var Psort0 = resourceParams.get("sort") ?? 0;
@@ -1044,9 +990,7 @@ var PsortX = resourceParams.get("sortx") ?? 0;
 var PTls13 = resourceParams.get("tls13") ?? 0;
 var notificationOption = resourceParams.get("ntf");
 var Pntf0 =
-  notificationOption === "0" || notificationOption === "1"
-    ? Number(notificationOption)
-    : 2;
+  notificationOption === "0" || notificationOption === "1" ? Number(notificationOption) : 2;
 var Phide = resourceParams.get("hide") ?? 1;
 var Pb64 = resourceParams.get("b64") ?? 0;
 var Pcnt = resourceParams.get("cnt") === "1";
@@ -1060,11 +1004,7 @@ var typeU = resourceParams.get("type") ?? "";
 var Pdst = resourceParams.get("dst");
 var Pfcr = resourceParams.get("fcr") ?? "";
 var Pvia = resourceParams.get("via") ?? "";
-const ruleInterfaceModes = [
-  "force-cellular",
-  "multi-interface",
-  "multi-interface-balance",
-];
+const ruleInterfaceModes = ["force-cellular", "multi-interface", "multi-interface-balance"];
 const ruleViaInterface = /^via-interface\s*=\s*\S+$/i;
 const ruleRegexLine = /^(?:domain|url)-regex\s*,/i;
 const rewriteProfileSection =
@@ -1073,9 +1013,7 @@ var Paead = resourceParams.get("aead") ?? "";
 var Phost = resourceParams.get("host") ?? "";
 var Pcsha256 = version >= 646 ? (resourceParams.get("csha") ?? "") : "";
 var Ppsha256 = version >= 646 ? (resourceParams.get("psha") ?? "") : "";
-var typeQ = $resource.type
-  ? String($resource.type).toLowerCase()
-  : "unsupported";
+var typeQ = $resource.type ? String($resource.type).toLowerCase() : "unsupported";
 var PRelay = DecodeParameter(resourceParams.get("relay") ?? "");
 var PUOT = version >= 665 ? (resourceParams.get("uot") ?? "") : "";
 var PcheckU = DecodeParameter(resourceParams.get("checkurl") ?? "");
@@ -1085,9 +1023,7 @@ var typec = "";
 var Pflow = resourceParams.get("flow") ?? 0;
 var PProfile = resourceParams.get("profile") ?? 0;
 var Palpn =
-  nodeTarget && version >= 712
-    ? ALPNValue(DecodeParameter(resourceParams.get("alpn") ?? ""))
-    : "";
+  nodeTarget && version >= 712 ? ALPNValue(DecodeParameter(resourceParams.get("alpn") ?? "")) : "";
 var Pobfs = version >= 770 ? (resourceParams.get("obfs") ?? "") : "";
 var Psession = version >= 771 ? (resourceParams.get("tsession") ?? "") : "";
 // 0/1 代表关闭 session-ticket/reuse，2 表示全部关闭。
@@ -1097,8 +1033,7 @@ var Pjsonjq = version >= 845 ? 0 : 1; // allow jsonjq from version 845
 // tls-verification 参数修复说明 ⟦2026-07-21 17:47:28 +08⟧
 // Quantumult X build 938+ 支持 tls-verification=domain；旧版仍只输出 true/false，避免旧客户端误读域名值。
 function TLSCertDomainValue(Pcert0) {
-  var raw =
-    Pcert0 === undefined || Pcert0 === null ? "" : String(Pcert0).trim();
+  var raw = Pcert0 === undefined || Pcert0 === null ? "" : String(Pcert0).trim();
   if (raw === "") return "";
   try {
     raw = decodeURIComponent(raw);
@@ -1136,35 +1071,28 @@ function TLSFromSkipVerify(value, verifyName) {
 
 function ProxyOption(line, key) {
   var value = QXNodeField(line, key);
-  return value === undefined
-    ? value
-    : value.replace(/^(["'])([\s\S]*)\1$/, "$2");
+  return value === undefined ? value : value.replace(/^(["'])([\s\S]*)\1$/, "$2");
 }
 
 function TLSFromProxyLine(line) {
-  if (
-    ProxyOption(line, "server-cert-fingerprint-sha256") ||
-    ProxyOption(line, "client-cert")
-  ) {
+  if (ProxyOption(line, "server-cert-fingerprint-sha256") || ProxyOption(line, "client-cert")) {
     NodeInvalid("当前目标格式无法等价保留 Surge 指纹或客户端证书");
   }
   return TLSFromSkipVerify(
     ProxyOption(line, "skip-cert-verify"),
-    ProxyOption(line, "server-cert-verify-name"),
+    ProxyOption(line, "server-cert-verify-name")
   );
 }
 
 function ProxyTLSHost(line) {
   var sni = ProxyOption(line, "sni") || ProxyOption(line, "tls-name");
-  if (sni && sni.toLowerCase() == "off")
-    NodeInvalid("当前目标格式无法保留禁用 SNI 的设置");
+  if (sni && sni.toLowerCase() == "off") NodeInvalid("当前目标格式无法保留禁用 SNI 的设置");
   return TLSHostValue(sni);
 }
 
 function TLSHostValue(value) {
   if (value === undefined || value === "") return "";
-  if (!NodeSafeValue(value))
-    NodeInvalid("TLS 握手域名或 WebSocket Host 无法安全表示");
+  if (!NodeSafeValue(value)) NodeInvalid("TLS 握手域名或 WebSocket Host 无法安全表示");
   return value;
 }
 
@@ -1199,8 +1127,7 @@ function VLESSWebSocketTLS(sni, host, verification, override, source) {
     }
     source.tlsAdjustment ??= {
       protocol: "vless",
-      reason:
-        "已按来源 WebSocket Host 导入，Quantumult X 同时用该域名发起 TLS 握手",
+      reason: "已按来源 WebSocket Host 导入，Quantumult X 同时用该域名发起 TLS 握手"
     };
   }
   return { host, verification };
@@ -1209,12 +1136,9 @@ function VLESSWebSocketTLS(sni, host, verification, override, source) {
 function TLSFromURI(uri) {
   var query = uri.split("#", 1)[0].split("?").slice(1).join("?");
   var verification = "";
-  for (var match of query.matchAll(
-    /(?:^|&)(?:allowinsecure|insecure)=([^&]*)/gi,
-  )) {
+  for (var match of query.matchAll(/(?:^|&)(?:allowinsecure|insecure)=([^&]*)/gi)) {
     var value = TLSFromSkipVerify(decodeURIComponent(match[1]));
-    if (verification && value != verification)
-      NodeInvalid("URI 证书校验开关冲突");
+    if (verification && value != verification) NodeInvalid("URI 证书校验开关冲突");
     verification = value;
   }
   var name = /(?:^|&)vcn=([^&]*)/i.exec(query);
@@ -1224,9 +1148,7 @@ function TLSFromURI(uri) {
 }
 
 function HasTLSTransport(line) {
-  return /,\s*(?:over-tls\s*=\s*true|obfs\s*=\s*(?:over-tls|wss))\s*(?=,|$)/i.test(
-    line,
-  );
+  return /,\s*(?:over-tls\s*=\s*true|obfs\s*=\s*(?:over-tls|wss))\s*(?=,|$)/i.test(line);
 }
 
 var PNS = 0; // 不支持的节点统计
@@ -1254,7 +1176,7 @@ const nodeProtocolLabels = {
   https: "HTTPS",
   socks: "SOCKS",
   socks5: "SOCKS5",
-  ssocks: "SOCKS",
+  ssocks: "SOCKS"
 };
 const nodeSkipped = new Map();
 const nodeTLSAdjustments = [];
@@ -1273,13 +1195,7 @@ if (
 ) {
   nodeIssues.push("脚本参数需在资源链接或路径的 #参数 中设置。");
 }
-const nodeCounts = {
-  filtered: 0,
-  duplicates: 0,
-  renamed: 0,
-  unnamed: 0,
-  emptyList: false,
-};
+const nodeCounts = { filtered: 0, duplicates: 0, renamed: 0, unnamed: 0, emptyList: false };
 const noticeSeparator = " | ";
 const unsupportedProtocolMessage = "Quantumult X 版本暂未支持此协议";
 var nodeFlow = "";
@@ -1303,9 +1219,7 @@ function ProfileRemoteResources(body) {
   var fields = [Field.server, Field.filter, Field.rewrite];
   fields.forEach(function (field, index) {
     if (selection[index] != "1") return;
-    var section = sections.findIndex(
-      (part, i) => i % 2 == 1 && part.toLowerCase() == field,
-    );
+    var section = sections.findIndex((part, i) => i % 2 == 1 && part.toLowerCase() == field);
     if (section < 0) return;
     var rows = sections[section + 1]
       .split("\n")
@@ -1319,7 +1233,7 @@ function ProfileRemoteResources(body) {
 function ReadProxyProfileSections(body) {
   if (
     !/^(?:[ \t]*(?:(?:[#;]|\/\/)[^\r\n]*)?\r?\n)*[ \t]*\[[a-z][a-z -]*\][ \t]*(?:\r?\n|$)/i.test(
-      body,
+      body
     )
   )
     return;
@@ -1335,11 +1249,10 @@ function ReadProxyProfileSections(body) {
 function ReadLoonProfile(body, sections = ReadProxyProfileSections(body)) {
   if (!sections) return;
   var proxyRows = sections.proxy?.split("\n");
-  var loonURI =
-    /^[ \t]*(?:ssr?|vmess|vless|trojan|hysteria2|hy2|anytls|mierus):\/\//i;
+  var loonURI = /^[ \t]*(?:ssr?|vmess|vless|trojan|hysteria2|hy2|anytls|mierus):\/\//i;
   if (
     ["remote proxy", "remote rule", "remote rewrite", "proxy chain"].some(
-      (key) => key in sections,
+      (key) => key in sections
     ) ||
     (IsLoonPlugin() && sections.rule !== undefined) ||
     (proxyRows &&
@@ -1356,13 +1269,9 @@ function ReadShadowrocketProfile(sections) {
   if (
     !sections ||
     IsLoonPlugin() ||
-    [
-      "remote proxy",
-      "remote rule",
-      "remote rewrite",
-      "proxy chain",
-      "rewrite",
-    ].some((key) => key in sections)
+    ["remote proxy", "remote rule", "remote rewrite", "proxy chain", "rewrite"].some(
+      (key) => key in sections
+    )
   )
     return;
   var nodeRows = sections.proxy?.split("\n");
@@ -1372,7 +1281,7 @@ function ReadShadowrocketProfile(sections) {
       sections.rule !== undefined ||
       sections["url rewrite"] !== undefined) &&
       /^[ \t]*(?:always-reject-url-rewrite|dns-direct-system|udp-policy-not-supported-behaviour)[ \t]*=/im.test(
-        sections.general ?? "",
+        sections.general ?? ""
       ))
   ) {
     return sections;
@@ -1380,12 +1289,7 @@ function ReadShadowrocketProfile(sections) {
 }
 
 function SelectShadowrocketProfile() {
-  var kind =
-    Pdst === "filter" || Pdst === "rewrite"
-      ? Pdst
-      : nodeTarget
-        ? "server"
-        : typeQ;
+  var kind = Pdst === "filter" || Pdst === "rewrite" ? Pdst : nodeTarget ? "server" : typeQ;
   typec = kind + "-shadowrocket";
   if (kind == "server") {
     content0 = rocketProfile.proxy ?? "";
@@ -1397,14 +1301,9 @@ function SelectShadowrocketProfile() {
   }
   content0 = Object.keys(rocketProfile)
     .filter((section) =>
-      [
-        "url rewrite",
-        "header rewrite",
-        "body rewrite",
-        "map local",
-        "script",
-        "mitm",
-      ].includes(section),
+      ["url rewrite", "header rewrite", "body rewrite", "map local", "script", "mitm"].includes(
+        section
+      )
     )
     .map((section) => "[" + section + "]\n" + rocketProfile[section])
     .join("\n");
@@ -1412,19 +1311,14 @@ function SelectShadowrocketProfile() {
 }
 
 function SelectLoonProfile() {
-  var kind =
-    Pdst === "filter" || Pdst === "rewrite"
-      ? Pdst
-      : nodeTarget
-        ? "server"
-        : typeQ;
+  var kind = Pdst === "filter" || Pdst === "rewrite" ? Pdst : nodeTarget ? "server" : typeQ;
   if (kind == "server" && IsLoonPlugin() && loonProfile.proxy === undefined) {
     typec = "rewrite-loon";
     return "wrong-field";
   }
   loonRemote = LoonRemoteResources(
     loonProfile,
-    kind == "server" && !PRelay ? ["server", "filter", "rewrite"] : [kind],
+    kind == "server" && !PRelay ? ["server", "filter", "rewrite"] : [kind]
   );
   if (kind == "server") {
     typec = "server-loon";
@@ -1436,9 +1330,7 @@ function SelectLoonProfile() {
   if (kind == "rewrite") {
     typec = "rewrite-loon";
     content0 = Object.keys(loonProfile)
-      .filter((section) =>
-        ["rule", "rewrite", "url rewrite", "script", "mitm"].includes(section),
-      )
+      .filter((section) => ["rule", "rewrite", "url rewrite", "script", "mitm"].includes(section))
       .map((section) => "[" + section + "]\n" + loonProfile[section])
       .join("\n");
     return "sgmodule";
@@ -1451,11 +1343,9 @@ function SelectLoonProfile() {
 function LoonRemoteResources(sections, kinds) {
   var result = { resources: {}, count: 0, skipped: 0 };
   for (var kind of kinds) {
-    var section = {
-      server: "remote proxy",
-      filter: "remote rule",
-      rewrite: "remote rewrite",
-    }[kind];
+    var section = { server: "remote proxy", filter: "remote rule", rewrite: "remote rewrite" }[
+      kind
+    ];
     var entries = new Set();
     for (var row of (sections[section] ?? "").split("\n")) {
       if (IsRuleMetadata(row)) continue;
@@ -1484,12 +1374,8 @@ function LoonRemoteEntry(row, kind) {
     url = label[2];
   }
   url = LoonUnquote(url).split("#", 1)[0];
-  var address =
-    /^https?:\/\/(\[[a-f\d:.]+\]|[a-z\d.-]+)(?::(\d{1,5}))?(?=[/?]|$)/i.exec(
-      url,
-    );
-  if (!address || url == link0.split("#", 1)[0])
-    NodeInvalid("Loon 远程资源地址无效");
+  var address = /^https?:\/\/(\[[a-f\d:.]+\]|[a-z\d.-]+)(?::(\d{1,5}))?(?=[/?]|$)/i.exec(url);
+  if (!address || url == link0.split("#", 1)[0]) NodeInvalid("Loon 远程资源地址无效");
   NodeHost(address[1]);
   if (address[2]) NodePort(address[2]);
   var options = ReadLoonOptions(parts);
@@ -1497,19 +1383,17 @@ function LoonRemoteEntry(row, kind) {
     udp: "udp",
     "fast-open": "tfo",
     "vmess-aead": "aead",
-    "skip-cert-verify": "cert",
+    "skip-cert-verify": "cert"
   };
   if (
     Object.keys(options).some(
       (key) =>
-        !/^(?:tag|enable|enabled|policy|interval|update-interval|img-url)$/.test(
-          key,
-        ) &&
+        !/^(?:tag|enable|enabled|policy|interval|update-interval|img-url)$/.test(key) &&
         !(
           kind == "server" &&
           (/^(?:parser-enabled?|block-quic|flexible-sni)$/.test(key) ||
             Object.prototype.hasOwnProperty.call(booleanParams, key))
-        ),
+        )
     )
   ) {
     NodeInvalid("Loon 远程资源含无法等价保留的选项");
@@ -1536,9 +1420,7 @@ function LoonRemoteEntry(row, kind) {
       if (value !== undefined && !/^default$/i.test(value)) {
         var enabled = NodeBool(value);
         parameters.push(
-          parameter +
-            "=" +
-            ((key == "skip-cert-verify" ? !enabled : enabled) ? "1" : "-1"),
+          parameter + "=" + ((key == "skip-cert-verify" ? !enabled : enabled) ? "1" : "-1")
         );
       }
     }
@@ -1550,7 +1432,7 @@ function LoonRemoteEntry(row, kind) {
   var entry = ResourceRemoteEntry(
     url + (parameters.length ? "#" + parameters.join("&") : ""),
     name,
-    parserEnabled,
+    parserEnabled
   );
   if (!entry) NodeInvalid("Loon 远程资源地址无效");
   var enabled = NodeBool(options.enabled ?? options.enable, undefined);
@@ -1582,14 +1464,10 @@ function LoonRemoteDetails(action) {
       "发现 " +
         loonRemote.count +
         " 条 Loon 远程资源。" +
-        (action
-          ? "点按通知，在资源添加页确认。"
-          : "请从源配置复制地址后手动添加。"),
+        (action ? "点按通知，在资源添加页确认。" : "请从源配置复制地址后手动添加。")
     );
   if (loonRemote?.skipped)
-    details.push(
-      loonRemote.skipped + " 条 Loon 远程资源需手动处理，涉及地址或附加设置。",
-    );
+    details.push(loonRemote.skipped + " 条 Loon 远程资源需手动处理，涉及地址或附加设置。");
   return details;
 }
 
@@ -1613,7 +1491,7 @@ if (Pflow && Pflow != 1) {
     Finfo = {
       bytes_used: flowUsed,
       bytes_remaining: flowTotal ? Math.max(0, flowTotal - flowUsed) : 1,
-      expire_date: flowDate,
+      expire_date: flowDate
     };
     if (Pinfo) manualFlowSummary = FlowSummary(flowTotal, flowUsed, flowDate);
   }
@@ -1628,17 +1506,11 @@ function Rocket_flow(info) {
   var total = /tot:\s*(\d+(?:\.\d+)?)gb/i.exec(info);
   var expiry = /expires:\s*(\d{4}-\d{2}-\d{2})(?!\d)/i.exec(info);
   var bytes = 1024 ** 3;
-  var used =
-    upload && download
-      ? (Number(upload[1]) + Number(download[1])) * bytes
-      : NaN;
+  var used = upload && download ? (Number(upload[1]) + Number(download[1])) * bytes : NaN;
   var quota = total ? Number(total[1]) * bytes : NaN;
   var date = expiry ? FlowExpiry(expiry[1]) : NaN;
   if (Number.isFinite(used) && Number.isFinite(quota)) {
-    Finfo = {
-      bytes_used: used,
-      bytes_remaining: quota ? Math.max(0, quota - used) : 1,
-    };
+    Finfo = { bytes_used: used, bytes_remaining: quota ? Math.max(0, quota - used) : 1 };
     if (Number.isFinite(date)) Finfo.expire_date = date;
     manualFlowSummary = "";
   }
@@ -1673,7 +1545,7 @@ pat[0] = [
   "w",
   "x",
   "y",
-  "z",
+  "z"
 ];
 pat[1] = [
   "🅰",
@@ -1701,7 +1573,7 @@ pat[1] = [
   "🆆",
   "🆇",
   "🆈",
-  "🆉",
+  "🆉"
 ];
 pat[2] = [
   "🄰",
@@ -1729,7 +1601,7 @@ pat[2] = [
   "🅆",
   "🅇",
   "🅈",
-  "🅉",
+  "🅉"
 ];
 pat[3] = [
   "𝐀",
@@ -1757,7 +1629,7 @@ pat[3] = [
   "𝐖",
   "𝐗",
   "𝐘",
-  "𝐙",
+  "𝐙"
 ];
 pat[4] = [
   "𝗮",
@@ -1785,7 +1657,7 @@ pat[4] = [
   "𝘄",
   "𝘅",
   "𝘆",
-  "𝘇",
+  "𝘇"
 ];
 pat[5] = [
   "𝔸",
@@ -1813,7 +1685,7 @@ pat[5] = [
   "𝕎",
   "𝕏",
   "𝕐",
-  "ℤ",
+  "ℤ"
 ];
 pat[6] = [
   "𝕒",
@@ -1841,7 +1713,7 @@ pat[6] = [
   "𝕨",
   "𝕩",
   "𝕪",
-  "𝕫",
+  "𝕫"
 ];
 pat[7] = [
   "ᵃ",
@@ -1869,7 +1741,7 @@ pat[7] = [
   "ʷ",
   "ˣ",
   "ʸ",
-  "ᙆ",
+  "ᙆ"
 ];
 pat[8] = [
   "ᴬ",
@@ -1897,7 +1769,7 @@ pat[8] = [
   "ᵂ",
   "ˣ",
   "ʸ",
-  "ᙆ",
+  "ᙆ"
 ];
 
 // 花式数字
@@ -1916,17 +1788,7 @@ patn[8] = ["𝟶", "𝟷", "𝟸", "𝟹", "𝟺", "𝟻", "𝟼", "𝟽", "𝟾
 const nodeTypeStyles = {
   shadowsocks: ["𝐬𝐬", "𝐒𝐒", "🅢🅢", "🆂🆂", "ⓢⓢ", "🅂🅂", "𝕊𝕊", "ˢˢ", "SS"],
   shadowsocksr: ["𝐬𝐬𝐫", "𝐒𝐒𝐑", "🅢🅢🅡", "🆂🆂🆁", "ⓢⓢⓡ", "🅂🅂🅁", "𝕊𝕊ℝ", "ˢˢʳ", "SSR"],
-  vmess: [
-    "𝐯𝐦𝐞𝐬𝐬",
-    "𝐕𝐌𝐄𝐒𝐒",
-    "🅥🅜🅔🅢🅢",
-    "🆅🅼🅴🆂🆂",
-    "ⓥⓜⓔⓢⓢ",
-    "🅅🄼🄴🅂🅂",
-    "𝕍𝕞𝕖𝕤𝕤",
-    "ᵛᵐᵉˢˢ",
-    "VMESS",
-  ],
+  vmess: ["𝐯𝐦𝐞𝐬𝐬", "𝐕𝐌𝐄𝐒𝐒", "🅥🅜🅔🅢🅢", "🆅🅼🅴🆂🆂", "ⓥⓜⓔⓢⓢ", "🅅🄼🄴🅂🅂", "𝕍𝕞𝕖𝕤𝕤", "ᵛᵐᵉˢˢ", "VMESS"],
   trojan: [
     "𝐭𝐫𝐨𝐣𝐚𝐧",
     "𝐓𝐑𝐎𝐉𝐀𝐍",
@@ -1936,41 +1798,11 @@ const nodeTypeStyles = {
     "🅃🅁🄾🄹🄰🄽",
     "𝕋𝕣𝕠𝕛𝕒𝕟",
     "ᵀʳᵒʲᵃⁿ",
-    "TROJAN",
+    "TROJAN"
   ],
-  http: [
-    "𝐡𝐭𝐭𝐩",
-    "𝐇𝐓𝐓𝐏",
-    "🅗🅣🅣🅟",
-    "🅷🆃🆃🅿",
-    "ⓗⓣⓣⓟ",
-    "🄷🅃🅃🄿",
-    "𝕙𝕥𝕥𝕡",
-    "ʰᵗᵗᵖ",
-    "HTTP",
-  ],
-  socks5: [
-    "𝐬𝐨𝗰𝗸𝐬",
-    "𝐒𝐎𝐂𝐊𝐒",
-    "🅢🅞🅒🅚🅢",
-    "🆂🅾🅲🅺🆂",
-    "ⓢⓞⓒⓚⓢ",
-    "🅂🄾🄲🄺🅂",
-    "𝕤𝕠𝕔𝕜𝕤",
-    "ˢᵒᶜᵏˢ",
-    "SOCKS",
-  ],
-  vless: [
-    "𝐯𝐥𝐞𝐬𝐬",
-    "𝐕𝐋𝐄𝐒𝐒",
-    "🅥🅛🅔🅢🅢",
-    "🆅🅻🅴🆂🆂",
-    "ⓥⓛⓔⓢⓢ",
-    "🅅🄻🄴🅂🅂",
-    "𝕍𝕝𝕖𝕤𝕤",
-    "ᵛˡᵉˢˢ",
-    "VLESS",
-  ],
+  http: ["𝐡𝐭𝐭𝐩", "𝐇𝐓𝐓𝐏", "🅗🅣🅣🅟", "🅷🆃🆃🅿", "ⓗⓣⓣⓟ", "🄷🅃🅃🄿", "𝕙𝕥𝕥𝕡", "ʰᵗᵗᵖ", "HTTP"],
+  socks5: ["𝐬𝐨𝗰𝗸𝐬", "𝐒𝐎𝐂𝐊𝐒", "🅢🅞🅒🅚🅢", "🆂🅾🅲🅺🆂", "ⓢⓞⓒⓚⓢ", "🅂🄾🄲🄺🅂", "𝕤𝕠𝕔𝕜𝕤", "ˢᵒᶜᵏˢ", "SOCKS"],
+  vless: ["𝐯𝐥𝐞𝐬𝐬", "𝐕𝐋𝐄𝐒𝐒", "🅥🅛🅔🅢🅢", "🆅🅻🅴🆂🆂", "ⓥⓛⓔⓢⓢ", "🅅🄻🄴🅂🅂", "𝕍𝕝𝕖𝕤𝕤", "ᵛˡᵉˢˢ", "VLESS"],
   anytls: [
     "𝐚𝐧𝐲𝐭𝐥𝐬",
     "𝐀𝐍𝐘𝐓𝐋𝐒",
@@ -1980,20 +1812,10 @@ const nodeTypeStyles = {
     "🄰🄽🅈🅃🄻🅂",
     "𝔸𝕟𝕪𝕥𝕝𝕤",
     "ᴬⁿʸᵗˡˢ",
-    "𝖠𝖭𝖸𝖳𝖫𝖲",
+    "𝖠𝖭𝖸𝖳𝖫𝖲"
   ],
   hysteria2: ["𝐡𝐲𝟐", "𝐇𝐘𝟐", "🅗🅨❷", "🅷🆈2", "ⓗⓨ②", "🄷🅈2", "𝕙𝕪𝟚", "ʰʸ²", "HY2"],
-  mieru: [
-    "𝐦𝐢𝐞𝐫𝐮",
-    "𝐌𝐈𝐄𝐑𝐔",
-    "🅜🅘🅔🅡🅤",
-    "🅼🅸🅴🆁🆄",
-    "ⓜⓘⓔⓡⓤ",
-    "🄼🄸🄴🅁🅄",
-    "𝕞𝕚𝕖𝕣𝕦",
-    "ᴹⁱᵉʳᵘ",
-    "MIERU",
-  ],
+  mieru: ["𝐦𝐢𝐞𝐫𝐮", "𝐌𝐈𝐄𝐑𝐔", "🅜🅘🅔🅡🅤", "🅼🅸🅴🆁🆄", "ⓜⓘⓔⓡⓤ", "🄼🄸🄴🅁🅄", "𝕞𝕚𝕖𝕣𝕦", "ᴹⁱᵉʳᵘ", "MIERU"]
 };
 
 // 缩写沿用相同的字形顺序，$typeu 直接选用第 7 项。
@@ -2007,7 +1829,7 @@ const shortNodeTypeStyles = {
   vless: ["𝐯𝐥", "𝐕𝐋", "🅥🅛", "🆅🅻", "ⓥⓛ", "🅅🄻", "𝕍𝕃", "ⱽᴸ", "VL"],
   anytls: ["𝐚𝐭", "𝐀𝐓", "🅐🅣", "🅰🆃", "ⓐⓣ", "🄰🅃", "𝔸𝕋", "ᴬᵀ", "AT"],
   hysteria2: ["𝐡𝐲", "𝐇𝐘", "🅗🅨", "🅷🆈", "ⓗⓨ", "🄷🅈", "ℍ𝕐", "ᴴʸ", "HY"],
-  mieru: ["𝐦𝐢", "𝐌𝐈", "🅜🅘", "🅼🅸", "ⓜⓘ", "🄼🄸", "𝕄𝕀", "ᴹᴵ", "MI"],
+  mieru: ["𝐦𝐢", "𝐌𝐈", "🅜🅘", "🅼🅸", "ⓜⓘ", "🄼🄸", "𝕄𝕀", "ᴹᴵ", "MI"]
 };
 
 //避免json undefined错误的 函数
@@ -2023,12 +1845,11 @@ var type0 = "";
 // flag=1,2,3 分别为节点、重写、分流。
 var flag = 1;
 var resourceError = "";
-var rocketSubscription =
-  nodeTarget && /^shadowrocket:\/\/add\/sub:\/\//i.test(content0.trim());
+var rocketSubscription = nodeTarget && /^shadowrocket:\/\/add\/sub:\/\//i.test(content0.trim());
 var rocketLink =
   rocketSubscription &&
   /^shadowrocket:\/\/add\/(sub:\/\/[^?#\s]+)(?:\?([^#\r\n]*))?(?:#([^\r\n]*))?$/i.exec(
-    content0.trim(),
+    content0.trim()
   );
 var subscriptionURL = SubscriptionURL(rocketLink ? rocketLink[1] : content0);
 const autoRetryEligible =
@@ -2049,10 +1870,7 @@ if (subscriptionURL) {
   type0 = "sub-http";
   $done({ content: ResourceParse() });
 } else if (rocketSubscription) {
-  NotifyNodeResult(0, {
-    failed: true,
-    nextStep: "订阅分享链接无效，请检查封装的 HTTP(S) 地址。",
-  });
+  NotifyNodeResult(0, { failed: true, nextStep: "订阅分享链接无效，请检查封装的 HTTP(S) 地址。" });
   $done({ error: "订阅分享链接无效，请检查封装的 HTTP(S) 地址。" });
 } else if (
   retryUserAgent &&
@@ -2065,12 +1883,7 @@ if (subscriptionURL) {
 } else {
   total = Parser();
   if (autoRetryAgent) $done({ retry: { user_agent: autoRetryAgent } });
-  else
-    $done(
-      resourceError
-        ? { error: resourceError }
-        : { content: total, info: Finfo },
-    );
+  else $done(resourceError ? { error: resourceError } : { content: total, info: Finfo });
 }
 
 function FailResource(reason) {
@@ -2090,71 +1903,48 @@ function Parser() {
           ? "ALPN 格式无效，请填写 h2、http/1.1 或有效的十六进制。"
           : "");
   if (parameterError) {
-    if (nodeTarget)
-      NotifyNodeResult(0, { failed: true, nextStep: parameterError });
+    if (nodeTarget) NotifyNodeResult(0, { failed: true, nextStep: parameterError });
     else NotifyResource("❌ 资源参数无效", [parameterError]);
     return FailResource(parameterError);
   }
   try {
-    if (
-      /^https?:\/\/(?:www\.)?github\.com\//i.test(link0) &&
-      IsHTML(content0)
-    ) {
+    if (/^https?:\/\/(?:www\.)?github\.com\//i.test(link0) && IsHTML(content0)) {
       content0 = ToRaw(content0);
     }
     var loonLink =
       /^(?:https?:\/\/(?:www\.)?nsloon\.com\/openloon\/|loon:\/\/)import\?(plugin|nodelist|rules|sub)=(.+)$/i.exec(
-        link0,
+        link0
       );
     if (loonLink) {
-      var url = /^https?%3a/i.test(loonLink[2])
-        ? DecodeParameter(loonLink[2])
-        : loonLink[2];
+      var url = /^https?%3a/i.test(loonLink[2]) ? DecodeParameter(loonLink[2]) : loonLink[2];
       var section = {
         plugin: Field.rewrite,
         nodelist: Field.server,
         rules: Field.filter,
-        sub: Field.server,
+        sub: Field.server
       }[loonLink[1].toLowerCase()];
       var action = ResourceAddAction(url, section, "Loon 资源");
       NotifyResource(
         "⚠️ 请添加 Loon 原始资源",
-        [
-          action
-            ? "点按通知，在资源添加页确认原始链接。"
-            : "请复制资源的原始链接后手动添加。",
-        ],
+        [action ? "点按通知，在资源添加页确认原始链接。" : "请复制资源的原始链接后手动添加。"],
         "",
-        action,
+        action
       );
       return "";
     }
     var body = content0.trim();
-    if (!body)
-      return FailInput(
-        "订阅返回空内容",
-        "请检查订阅地址和提供方的返回内容。",
-        body,
-      );
-    if (body.toLowerCase() == "wrong-link")
-      return FailInput("资源链接无效", "请检查资源地址。");
+    if (!body) return FailInput("订阅返回空内容", "请检查订阅地址和提供方的返回内容。", body);
+    if (body.toLowerCase() == "wrong-link") return FailInput("资源链接无效", "请检查资源地址。");
     if (IsErrorResponse(body))
-      return FailInput(
-        "订阅返回错误信息",
-        "请检查订阅地址、服务状态或 User-Agent。",
-        body,
-      );
+      return FailInput("订阅返回错误信息", "请检查订阅地址、服务状态或 User-Agent。", body);
     // 有可添加条目的配置段优先识别，避免将远程链接当成节点 URI。
     var detectProfile =
       (!typeU || typeU == "X") &&
       Pdst !== "filter" &&
       Pdst !== "rewrite" &&
       !PRelay &&
-      /^(?:[ \t]*(?:[#;][^\r\n]*)?\r?\n)*[ \t]*\[[a-z][\w-]*\][ \t]*(?:\r?\n|$)/i.test(
-        body,
-      );
-    var profileResources =
-      PProfile != 0 || detectProfile ? ProfileRemoteResources(body) : null;
+      /^(?:[ \t]*(?:[#;][^\r\n]*)?\r?\n)*[ \t]*\[[a-z][\w-]*\][ \t]*(?:\r?\n|$)/i.test(body);
+    var profileResources = PProfile != 0 || detectProfile ? ProfileRemoteResources(body) : null;
     if (
       (!profileResources || !Object.keys(profileResources).length) &&
       (!typeU || ["X", "nodes", "list", "rule", "module"].includes(typeU))
@@ -2169,24 +1959,16 @@ function Parser() {
       var selection = ProfileSelection();
       profileResources = LoonRemoteResources(
         loonProfile,
-        ["server", "filter", "rewrite"].filter(
-          (kind, index) => selection[index] == "1",
-        ),
+        ["server", "filter", "rewrite"].filter((kind, index) => selection[index] == "1")
       ).resources;
     }
-    var isProfile =
-      PProfile != 0 ||
-      (profileResources && Object.keys(profileResources).length);
+    var isProfile = PProfile != 0 || (profileResources && Object.keys(profileResources).length);
     var routingRules = isProfile ? undefined : ReadV2rayNRules(body);
     if (routingRules !== undefined) {
       typec = "filter-v2rayn";
-      type0 =
-        typeQ == "filter" || typeQ == "unsupported" ? "Rule" : "wrong-field";
+      type0 = typeQ == "filter" || typeQ == "unsupported" ? "Rule" : "wrong-field";
       if (type0 == "Rule" && routingRules === null) {
-        return FailInput(
-          "v2rayN 分流 JSON 无效",
-          "请检查规则数组中的括号、引号和逗号。",
-        );
+        return FailInput("v2rayN 分流 JSON 无效", "请检查规则数组中的括号、引号和逗号。");
       }
     } else
       type0 = isProfile
@@ -2208,15 +1990,11 @@ function Parser() {
       NotifyResource(
         title,
         [
-          category
-            ? "检测为" + category + "资源。"
-            : "请检查资源格式和添加位置。",
-          action
-            ? "点按通知，在正确的资源分类中添加。"
-            : "请在对应的资源分类中手动添加。",
+          category ? "检测为" + category + "资源。" : "请检查资源格式和添加位置。",
+          action ? "点按通知，在正确的资源分类中添加。" : "请在对应的资源分类中手动添加。"
         ],
         "",
-        action,
+        action
       );
       return "";
     }
@@ -2230,27 +2008,17 @@ function Parser() {
     }
     if (type0 == "profile") {
       var resources = profileResources || ProfileRemoteResources(body);
-      var labels = {
-        server_remote: "节点",
-        filter_remote: "分流",
-        rewrite_remote: "重写",
-      };
+      var labels = { server_remote: "节点", filter_remote: "分流", rewrite_remote: "重写" };
       var counts = Object.keys(resources).map(
-        (field) => labels[field] + " " + resources[field].length + " 条",
+        (field) => labels[field] + " " + resources[field].length + " 条"
       );
       var action =
-        counts.length && !(version && version < 670)
-          ? AddResourceURL(resources)
-          : undefined;
+        counts.length && !(version && version < 670) ? AddResourceURL(resources) : undefined;
       NotifyResource(
         "ℹ️ 检测到完整配置",
-        [
-          action
-            ? "点按通知，选择要添加的远程资源。"
-            : "请从配置中复制所需资源并手动添加。",
-        ],
+        [action ? "点按通知，选择要添加的远程资源。" : "请从配置中复制所需资源并手动添加。"],
         counts.join(noticeSeparator),
-        action,
+        action
       );
       return "";
     }
@@ -2258,11 +2026,7 @@ function Parser() {
     return ResourceParse(body, routingRules);
   } catch (err) {
     var kind =
-      flag == 2 || typeQ == "rewrite"
-        ? "重写"
-        : flag == 3 || typeQ == "filter"
-          ? "分流"
-          : "节点";
+      flag == 2 || typeQ == "rewrite" ? "重写" : flag == 3 || typeQ == "filter" ? "分流" : "节点";
     var title = kind + "解析中断";
     var reason = err.nodeReason || title + "，请检查资源格式与解析参数。";
     if (kind == "节点") NotifyNodeResult(0, { failed: true, nextStep: reason });
@@ -2284,15 +2048,12 @@ function IsHTML(content) {
 function IsErrorResponse(body) {
   if (
     /^(?:HTTP\/[0-9.]+\s+[45]\d\d(?:[ \t][^\r\n]*)?|(?:(?:401|403|404|429|500|502|503|504)[ \t]+)?(?:Unauthorized|Forbidden|Not Found|Too Many Requests|Internal Server Error|Bad Gateway|Service Unavailable|Gateway Timeout))\.?$/i.test(
-      body,
+      body
     )
   ) {
     return true;
   }
-  if (
-    !/^\{/.test(body) ||
-    !/"(?:errors?|message|msg|status|code|success)"\s*:/i.test(body)
-  )
+  if (!/^\{/.test(body) || !/"(?:errors?|message|msg|status|code|success)"\s*:/i.test(body))
     return false;
   try {
     var response = JSON.parse(body);
@@ -2311,8 +2072,7 @@ function IsErrorResponse(body) {
         typeof providers == "object" &&
         !Array.isArray(providers) &&
         Object.keys(providers).length) ||
-        (Array.isArray(groups) &&
-          groups.some((group) => Array.isArray(group?.["use-url"]))))
+        (Array.isArray(groups) && groups.some((group) => Array.isArray(group?.["use-url"]))))
     )
       return false;
     return (
@@ -2327,11 +2087,7 @@ function IsErrorResponse(body) {
 
 function RequestNodeUARetry(body) {
   if (!autoRetryEligible || body === undefined) return false;
-  if (
-    body &&
-    (/^\[\s*\]$/.test(body) || body.split("\n").every(IsRuleMetadata))
-  )
-    return false;
+  if (body && (/^\[\s*\]$/.test(body) || body.split("\n").every(IsRuleMetadata))) return false;
   // 没有节点时，筛选正则尚未编译。
   try {
     if (Preg) new RegExp(Preg, "i");
@@ -2352,16 +2108,14 @@ function RequestNodeUARetry(body) {
         response.msg,
         error,
         error?.code,
-        error?.message,
+        error?.message
       ]
         .filter((value) => typeof value == "number" || typeof value == "string")
         .map((value) => String(value).trim())
         .join("\n");
     } catch (err) {}
   } else if (IsHTML(message)) {
-    var headings = [
-      ...message.matchAll(/<(title|h1)\b[^>]*>([^<]*)<\/\1\s*>/gi),
-    ];
+    var headings = [...message.matchAll(/<(title|h1)\b[^>]*>([^<]*)<\/\1\s*>/gi)];
     message = headings.length
       ? headings.map((match) => match[2].trim()).join("\n")
       : message.replace(/<!--[\s\S]*?-->|<[^>]*>/g, " ").trim();
@@ -2371,19 +2125,17 @@ function RequestNodeUARetry(body) {
   if (
     /^(?:HTTP\/[\d.]+[ \t]+)?(?:401|429|5\d\d)(?=[:\s.]|$)/im.test(message) ||
     /\b(?:too many requests|rate limit(?:ed| exceeded)|internal server error|bad gateway|service unavailable|gateway timeout)\b/i.test(
-      message,
+      message
     )
   )
     return false;
   if (
-    /^(?:expired|login|log in|sign in)(?:[.!]?$|[ \t]+[-–|][ \t]+)/im.test(
-      message,
-    ) ||
+    /^(?:expired|login|log in|sign in)(?:[.!]?$|[ \t]+[-–|][ \t]+)/im.test(message) ||
     /\b(?:unauthorized|(?:subscription|account|link|token) (?:has |is )?expired|(?:invalid|expired) (?:credentials|subscription|token)|(?:please|must) (?:log in|sign in)|login required)\b/i.test(
-      message,
+      message
     ) ||
     /(?:订阅|訂閱|套餐|令牌|账号|帳號)(?:链接|連結)?(?:已经|已經|已)?(?:过期|過期|到期|失效|无效|無效)|(?:请|請)(?:先|重新)?(?:登录|登入)|请求过多|請求過多|服务不可用|服務不可用/.test(
-      message,
+      message
     )
   )
     return false;
@@ -2391,7 +2143,7 @@ function RequestNodeUARetry(body) {
   // 仅从明确的客户端要求选择内置 UA。
   var hint =
     /(?:\b(?:please use|must use|requires?|only supports?)\s+|(?:请使用|請使用|请改用|請改用|仅支持|僅支援|只支持|只支援|必须使用|必須使用)\s*)(shadowrocket|surge|stash|loon|mihomo|clash\.meta|clash verge rev)(?![\w-]|\.\w)/i.exec(
-      message,
+      message
     );
   var presets = {
     shadowrocket: UA_Retry,
@@ -2400,7 +2152,7 @@ function RequestNodeUARetry(body) {
     loon: "Loon/991 CFNetwork/3896.100.1.1.1 Darwin/27.0.0",
     mihomo: "clash.meta",
     "clash.meta": "clash.meta",
-    "clash verge rev": "clash-verge/v2.5.10",
+    "clash verge rev": "clash-verge/v2.5.10"
   };
   autoRetryAgent = hint ? presets[hint[1].toLowerCase()] : UA_Retry;
   return true;
@@ -2413,25 +2165,13 @@ function ResourceAddAction(url, field, tag) {
 }
 
 function ResourceRemoteEntry(url, tag, parserEnabled = true) {
-  if (
-    !/^https?:\/\/[^/?#]+(?:[/?#]|$)/i.test(url) ||
-    /[\s\x00-\x1f\x7f<>"\\]/.test(url)
-  )
-    return "";
-  return (
-    url.replace(/,/g, "%2C") +
-    (parserEnabled ? ", opt-parser=true" : "") +
-    ", tag=" +
-    tag
-  );
+  if (!/^https?:\/\/[^/?#]+(?:[/?#]|$)/i.test(url) || /[\s\x00-\x1f\x7f<>"\\]/.test(url)) return "";
+  return url.replace(/,/g, "%2C") + (parserEnabled ? ", opt-parser=true" : "") + ", tag=" + tag;
 }
 
 function AddResourceURL(resources) {
   return {
-    "open-url": ADDRes.replace(
-      "url-encoded-json",
-      encodeURIComponent(JSON.stringify(resources)),
-    ),
+    "open-url": ADDRes.replace("url-encoded-json", encodeURIComponent(JSON.stringify(resources)))
   };
 }
 
@@ -2454,31 +2194,16 @@ function ResourceParse(body, routingRules) {
     hostnameFiltered: 0,
     hostnameEmpty: false,
     ignoredRegex: false,
-    rewriteRequired: false,
+    rewriteRequired: false
   };
   //预处理，分流/重写等处理完成
   if (type0 == "Subs") {
     //$notify("subs","",content0+Pudp0+Ptfo0+Pcert0+PTls13)
-    total = Subs2QX(
-      content0,
-      Pudp0,
-      Ptfo0,
-      Pcert0,
-      PTls13,
-      preparedNodeSources,
-    );
+    total = Subs2QX(content0, Pudp0, Ptfo0, Pcert0, PTls13, preparedNodeSources);
   } else if (type0 == "QuanX" || type0 == "Clash" || type0 == "Surge") {
     var normalizedSources = [];
     var normalized = isQuanX(content0, preparedNodeSources, normalizedSources);
-    total = Subs2QX(
-      normalized.join("\n"),
-      Pudp0,
-      Ptfo0,
-      Pcert0,
-      PTls13,
-      normalizedSources,
-      true,
-    );
+    total = Subs2QX(normalized.join("\n"), Pudp0, Ptfo0, Pcert0, PTls13, normalizedSources, true);
   } else if (type0 == "sgmodule" || type0 == "rewrite") {
     flag = 2;
     ruleReport.surgeBodyRows = new Set();
@@ -2486,18 +2211,12 @@ function ResourceParse(body, routingRules) {
       isQuanXRewrite(content0.split("\n"), ruleReport),
       Pin0,
       Pout0,
-      ruleReport,
+      ruleReport
     );
     if (Preplace.length) {
       var before = total.length;
-      total = CarryRuleChanges(
-        total,
-        ReplaceReg(total, Preplace),
-        ruleReport,
-      ).filter(Boolean);
-      ruleReport.surgeBodyRows = new Set(
-        ReplaceReg([...ruleReport.surgeBodyRows], Preplace),
-      );
+      total = CarryRuleChanges(total, ReplaceReg(total, Preplace), ruleReport).filter(Boolean);
+      ruleReport.surgeBodyRows = new Set(ReplaceReg([...ruleReport.surgeBodyRows], Preplace));
       ruleReport.filtered += before - total.length;
     }
     var unique = [];
@@ -2513,11 +2232,8 @@ function ResourceParse(body, routingRules) {
     total = unique.join("\n");
   } else if (type0 == "Rule") {
     flag = 3;
-    var sourceRows = routingRules
-      ? V2rayNRuleRows(routingRules, ruleReport)
-      : content0.split("\n");
-    if (typec == "filter-shadowrocket")
-      sourceRows = ShadowrocketRuleSets(sourceRows, ruleReport);
+    var sourceRows = routingRules ? V2rayNRuleRows(routingRules, ruleReport) : content0.split("\n");
+    if (typec == "filter-shadowrocket") sourceRows = ShadowrocketRuleSets(sourceRows, ruleReport);
     var sourceName = link0
       .split(/[?#]/, 1)[0]
       .replace(/^https?:\/\/[^/]+/i, "")
@@ -2535,29 +2251,18 @@ function ResourceParse(body, routingRules) {
     }
     total = Rule_Handle(sourceRows, Pout0, Pin0, ruleReport);
     if (Preg || Pregout) {
-      var active = total.filter(
-        (row) => !RuleNoteBody(row).startsWith("-"),
-      ).length;
+      var active = total.filter((row) => !RuleNoteBody(row).startsWith("-")).length;
       total = FilterRuleRegex(total);
       ruleReport.filtered +=
-        active -
-        total.filter((row) => !RuleNoteBody(row).startsWith("-")).length;
+        active - total.filter((row) => !RuleNoteBody(row).startsWith("-")).length;
     }
     if (Preplace.length) {
       var before = total.length;
-      total = CarryRuleChanges(
-        total,
-        ReplaceReg(total, Preplace),
-        ruleReport,
-      ).filter(Boolean);
+      total = CarryRuleChanges(total, ReplaceReg(total, Preplace), ruleReport).filter(Boolean);
       ruleReport.filtered += before - total.length;
     }
     if (Ppolicyset.length)
-      total = CarryRuleChanges(
-        total,
-        policy_sets(total, Ppolicyset),
-        ruleReport,
-      ).filter(Boolean);
+      total = CarryRuleChanges(total, policy_sets(total, Ppolicyset), ruleReport).filter(Boolean);
     var unique = Array.from(new Set(total));
     ruleReport.warnings = RetainedRuleChanges(unique, ruleReport);
     ruleReport.duplicates = total.length - unique.length;
@@ -2566,26 +2271,18 @@ function ResourceParse(body, routingRules) {
     var name = rocketLink
       ? getValue(() => {
           var options = NodeQuery(rocketLink[2], false);
-          var title = (
-            options.remark || decodeURIComponent(rocketLink[3] || "")
-          ).trim();
+          var title = (options.remark || decodeURIComponent(rocketLink[3] || "")).trim();
           return ValidPolicy(title) && !/["'\\<>]/.test(title) ? title : "";
         }, "")
       : "";
-    var action = ResourceAddAction(
-      subscriptionURL,
-      Field.server,
-      name || "扫码订阅-" + Date.now(),
-    );
+    var action = ResourceAddAction(subscriptionURL, Field.server, name || "扫码订阅-" + Date.now());
     NotifyResource(
       "ℹ️ 疑似节点订阅链接",
       [
-        action
-          ? "点按通知，在节点资源添加页确认订阅地址。"
-          : "请复制订阅地址并手动添加到节点资源。",
+        action ? "点按通知，在节点资源添加页确认订阅地址。" : "请复制订阅地址并手动添加到节点资源。"
       ],
       "",
-      action,
+      action
     );
     return "";
   } else if (type0 == "unknown") {
@@ -2600,7 +2297,7 @@ function ResourceParse(body, routingRules) {
     return FailInput(
       nodeTarget ? "无法识别节点内容" : "无法识别资源内容",
       "请核对资源地址、返回格式和解析参数。",
-      body,
+      body
     );
   }
 
@@ -2609,7 +2306,7 @@ function ResourceParse(body, routingRules) {
     var nodes = isQuanX(
       total.join("\n"),
       keptSources ? nodeTLSAdjustments : undefined,
-      keptSources,
+      keptSources
     );
     function filterNodes(predicate) {
       if (!keptSources) return nodes.filter(predicate);
@@ -2634,9 +2331,7 @@ function ResourceParse(body, routingRules) {
     )
       return "";
     if (nodes.length && (Pin0 || Pout0))
-      nodes = filterNodes(
-        (node) => Scheck(node, Pin0) != 0 && Scheck(node, Pout0) != 1,
-      );
+      nodes = filterNodes((node) => Scheck(node, Pin0) != 0 && Scheck(node, Pout0) != 1);
     var filterParameter = "regex";
     try {
       if (nodes.length && Preg) {
@@ -2698,31 +2393,16 @@ function ResourceParse(body, routingRules) {
     }
 
     var nodeContent = !PRelay || Pcnt ? nodes.join("\n") : "";
-    var output = PRelay
-      ? relayRules.join("\n")
-      : nodes.length
-        ? Base64.encode(nodeContent)
-        : "";
+    var output = PRelay ? relayRules.join("\n") : nodes.length ? Base64.encode(nodeContent) : "";
     if (Pflow == 1 && nodes.length) {
-      Finfo = {
-        bytes_used: 3073741824,
-        bytes_remaining: 2147483648,
-        expire_date: 1854193966,
-      };
+      Finfo = { bytes_used: 3073741824, bytes_remaining: 2147483648, expire_date: 1854193966 };
     }
     var allFiltered = converted > 0 && nodeCounts.filtered == converted;
     var failure = "";
     if (!output && !allFiltered) {
-      if (PNS)
-        failure = "未能导入节点，共跳过 " + PNS + " 条。请查看解析通知。";
-      else if (
-        !nodeCounts.emptyList ||
-        !(clashProviderEntries.size || loonRemote?.count)
-      ) {
-        if (
-          type0 == "Clash" &&
-          (clashProviderEntries.size || nodeIssues.length)
-        ) {
+      if (PNS) failure = "未能导入节点，共跳过 " + PNS + " 条。请查看解析通知。";
+      else if (!nodeCounts.emptyList || !(clashProviderEntries.size || loonRemote?.count)) {
+        if (type0 == "Clash" && (clashProviderEntries.size || nodeIssues.length)) {
           failure = "Clash 资源没有可直接导入的节点。请查看解析通知。";
         } else if (type0 != "Clash" && typec != "server-sip008") {
           failure = "资源中没有可导入的节点。";
@@ -2733,7 +2413,7 @@ function ResourceParse(body, routingRules) {
       failed: !!failure,
       filteredOut: allFiltered,
       nodeContent,
-      adjustments: [...adjustmentGroups.values()],
+      adjustments: [...adjustmentGroups.values()]
     });
     return failure ? FailResource(failure) : output;
   }
@@ -2753,21 +2433,16 @@ function ResourceParse(body, routingRules) {
     !ruleReport.filtered &&
     !ruleReport.hostnameFiltered
   ) {
-    return ruleReport.rewriteRequired
-      ? FailResource("拒绝正则请通过重写资源导入。")
-      : "";
+    return ruleReport.rewriteRequired ? FailResource("拒绝正则请通过重写资源导入。") : "";
   }
   NotifyRuleResult(flag == 2 ? "重写" : "分流", rows, ruleReport, emptyList);
   if (empty && !ruleReport.filtered && !ruleReport.hostnameFiltered) {
     if (ruleReport.failures.length) {
       return FailResource(
-        "未能导入规则，共跳过 " +
-          ruleReport.failures.length +
-          " 条。请查看解析通知。",
+        "未能导入规则，共跳过 " + ruleReport.failures.length + " 条。请查看解析通知。"
       );
     }
-    if (ruleReport.hostnameFailures.length)
-      return FailResource("未能导入主机名。请查看解析通知。");
+    if (ruleReport.hostnameFailures.length) return FailResource("未能导入主机名。请查看解析通知。");
     if (!emptyList && !loonRemote?.count && !ruleReport.ruleSets?.length)
       return FailResource("资源中没有可导入的规则。");
   }
@@ -2779,17 +2454,12 @@ function NotifyResource(title, details, counts = "", action, listing = "") {
   // 部分客户端以原始 URL 充当资源名。只显示便于识别的短名称。
   if (
     /(?:[a-z][\w+.-]*(?::\/\/|%3a%2f%2f)|(?:password|token|secret|uuid|auth|key)\s*(?:=|%3d))/i.test(
-      name,
+      name
     ) ||
     name == link0
   )
     name = "";
-  name = name
-    .replace(
-      /[\x00-\x1f\x7f\u0085\u2028\u2029\u202a-\u202e\u2066-\u2069]/g,
-      " ",
-    )
-    .trim();
+  name = name.replace(/[\x00-\x1f\x7f\u0085\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, " ").trim();
   name = Array.from(name).slice(0, 40).join("") || "资源";
   var body = details
     .slice(0, noticeDetailLimit)
@@ -2804,9 +2474,7 @@ function NotifyResource(title, details, counts = "", action, listing = "") {
   ) {
     body +=
       (body ? "\n" : "") +
-      (currentUA === UA_Retry
-        ? "已使用 Shadowrocket 的 UA 重试。"
-        : "已使用替换后的 UA 重试。");
+      (currentUA === UA_Retry ? "已使用 Shadowrocket 的 UA 重试。" : "已使用替换后的 UA 重试。");
   }
   if (listing) body = body ? body + "\n\n" + listing : listing;
   var subtitle = counts ? name + noticeSeparator + counts : name;
@@ -2815,13 +2483,7 @@ function NotifyResource(title, details, counts = "", action, listing = "") {
 }
 
 function ShouldNotifyResult(hasResult, skipped, critical, showDetails) {
-  return (
-    !hasResult ||
-    critical ||
-    showDetails ||
-    Pntf0 == 1 ||
-    (Pntf0 != 0 && skipped > 0)
-  );
+  return !hasResult || critical || showDetails || Pntf0 == 1 || (Pntf0 != 0 && skipped > 0);
 }
 
 function NoticeOmittedLine(label) {
@@ -2847,9 +2509,7 @@ function NoticeFailureDetails(groups, skipped, limit) {
     var heading = group.label
       ? group.label + " ×" + group.count + noticeSeparator + group.reason
       : group.reason + noticeSeparator + group.count + " 条";
-    var samples = group.samples.map(
-      (raw) => patn[1][++exampleNumber] + " " + raw,
-    );
+    var samples = group.samples.map((raw) => patn[1][++exampleNumber] + " " + raw);
     var lines = [heading, ...samples];
     var unshown = group.count - samples.length;
     if (unshown > 0) lines.push(NoticeOmittedLine(unshown + "条未展开"));
@@ -2857,8 +2517,7 @@ function NoticeFailureDetails(groups, skipped, limit) {
     skipped -= group.count;
   }
   if (details.length && skipped > 0) {
-    details[details.length - 1] +=
-      "\n" + NoticeOmittedLine("其他原因" + skipped + "条未展开");
+    details[details.length - 1] += "\n" + NoticeOmittedLine("其他原因" + skipped + "条未展开");
   }
   return details;
 }
@@ -2871,21 +2530,19 @@ function NotifyNodeResult(
     nextStep = "",
     nodeContent = "",
     adjustments = [],
-    relay = !!PRelay,
-  } = {},
+    relay = !!PRelay
+  } = {}
 ) {
   var reasons = Array.from(nodeSkipped.values());
   var showSummary = Pntf0 == 1;
   var showDetails = showSummary || Pcnt;
   if (!showDetails) adjustments = [];
   var issues =
-    kept && !showDetails
-      ? nodeIssues.filter((issue) => issue !== githubRawHint)
-      : nodeIssues;
+    kept && !showDetails ? nodeIssues.filter((issue) => issue !== githubRawHint) : nodeIssues;
   var adjusted = adjustments.reduce((sum, group) => sum + group.count, 0);
   var hostAdjusted = adjustments.reduce(
     (sum, group) => sum + (group.label == "VLESS" ? group.count : 0),
-    0,
+    0
   );
   var providerCount = clashProviderEntries.size;
   var action =
@@ -2901,25 +2558,16 @@ function NotifyNodeResult(
   var emptyList = nodeCounts.emptyList && !PNS && !critical && !failed;
   var hasResult = !failed && (kept > 0 || emptyList || filteredOut);
   if (
-    !ShouldNotifyResult(
-      hasResult,
-      PNS,
-      critical,
-      showNodes || !!nodeFlow || (Pcnt && filteredOut),
-    )
+    !ShouldNotifyResult(hasResult, PNS, critical, showNodes || !!nodeFlow || (Pcnt && filteredOut))
   )
     return;
 
   var title;
   if (kept) {
-    if (relay)
-      title = PNS
-        ? "⚠️ 已生成 " + kept + " 条代理链规则"
-        : "✅ 代理链规则生成成功";
+    if (relay) title = PNS ? "⚠️ 已生成 " + kept + " 条代理链规则" : "✅ 代理链规则生成成功";
     else title = PNS ? "⚠️ 已导入 " + kept + " 条节点" : "✅ 节点导入成功";
   } else if (filteredOut) {
-    title =
-      (PNS ? "⚠️ " : "ℹ️ ") + (relay ? "筛选后无代理链规则" : "筛选后无节点");
+    title = (PNS ? "⚠️ " : "ℹ️ ") + (relay ? "筛选后无代理链规则" : "筛选后无节点");
   } else if (emptyList) {
     title = "ℹ️ 节点列表为空";
   } else if (!failed && (providerCount || loonRemote?.count)) {
@@ -2928,14 +2576,11 @@ function NotifyNodeResult(
     title = relay ? "❌ 代理链规则生成失败" : "❌ 节点导入失败";
   }
   var counts = [];
-  if (!kept || !PNS)
-    counts.push((relay ? "已生成 " : "已导入 ") + kept + " 条");
+  if (!kept || !PNS) counts.push((relay ? "已生成 " : "已导入 ") + kept + " 条");
   if (PNS) counts.push((relay ? "未生成 " : "未导入 ") + PNS + " 条");
   if (nodeCounts.filtered) counts.push("筛除 " + nodeCounts.filtered + " 条");
-  if (nodeCounts.duplicates)
-    counts.push("去重 " + nodeCounts.duplicates + " 条");
-  if (adjusted > hostAdjusted)
-    counts.push("校验调整 " + (adjusted - hostAdjusted) + " 条");
+  if (nodeCounts.duplicates) counts.push("去重 " + nodeCounts.duplicates + " 条");
+  if (adjusted > hostAdjusted) counts.push("校验调整 " + (adjusted - hostAdjusted) + " 条");
   if (hostAdjusted) counts.push("连接调整 " + hostAdjusted + " 条");
 
   var details = [];
@@ -2957,35 +2602,22 @@ function NotifyNodeResult(
     details.push(
       [
         "发现 " + providerCount + " 个 Clash HTTP 子订阅。",
-        action
-          ? "点按通知，在节点资源中确认添加。"
-          : "请从源配置复制子订阅地址，添加为节点资源。",
-      ].join(""),
+        action ? "点按通知，在节点资源中确认添加。" : "请从源配置复制子订阅地址，添加为节点资源。"
+      ].join("")
     );
   details.push(...LoonRemoteDetails(action));
 
   var limit = noticeDetailLimit - Number(!!nodeFlow);
   details.push(
-    ...NoticeFailureDetails(
-      reasons.concat(adjustments),
-      PNS + adjusted,
-      limit - details.length,
-    ),
+    ...NoticeFailureDetails(reasons.concat(adjustments), PNS + adjusted, limit - details.length)
   );
   details.push(...issues.slice(0, limit - details.length));
   if (showSummary) {
-    if (nodeCounts.unnamed)
-      details.push("补全 " + nodeCounts.unnamed + " 个空节点名。");
-    if (nodeCounts.renamed)
-      details.push("为 " + nodeCounts.renamed + " 个重名节点添加编号。");
+    if (nodeCounts.unnamed) details.push("补全 " + nodeCounts.unnamed + " 个空节点名。");
+    if (nodeCounts.renamed) details.push("为 " + nodeCounts.renamed + " 个重名节点添加编号。");
   }
   if (Pntf0 != 0 && (Pdbg || typeU == "X")) {
-    var formats = {
-      Subs: "节点列表",
-      QuanX: "QuanX",
-      Clash: "Clash",
-      Surge: "Surge",
-    };
+    var formats = { Subs: "节点列表", QuanX: "QuanX", Clash: "Clash", Surge: "Surge" };
     if (formats[type0])
       details.push(
         "识别格式" +
@@ -2994,19 +2626,13 @@ function NotifyNodeResult(
             ? "Loon"
             : typec == "server-shadowrocket"
               ? "Shadowrocket"
-              : formats[type0]),
+              : formats[type0])
       );
   }
   details = details.slice(0, limit);
   if (nodeFlow) details.push(nodeFlow);
   var keptNodes = showNodes ? (PNS ? "保留节点\n" : "") + nodeContent : "";
-  NotifyResource(
-    title,
-    details,
-    counts.join(noticeSeparator),
-    action,
-    keptNodes,
-  );
+  NotifyResource(title, details, counts.join(noticeSeparator), action, keptNodes);
 }
 
 // 响应头信息只读取数值和日期，缺失或无效字段不影响节点解析。
@@ -3015,50 +2641,33 @@ function SubFlow() {
   var values = Object.create(null);
   var info = subinfo.replace(/^\s*subscription-userinfo\s*:\s*/i, "");
   for (var part of info.split(/[;,]/)) {
-    var field = /^\s*(upload|download|total|expire)\s*=\s*(.*?)\s*$/i.exec(
-      part,
-    );
+    var field = /^\s*(upload|download|total|expire)\s*=\s*(.*?)\s*$/i.exec(part);
     if (field) {
       var key = field[1].toLowerCase();
       var value = /^\d+$/.test(field[2]) ? Number(field[2]) : NaN;
       values[key] =
-        Number.isSafeInteger(value) &&
-        (!(key in values) || values[key] == value)
-          ? value
-          : NaN;
+        Number.isSafeInteger(value) && (!(key in values) || values[key] == value) ? value : NaN;
     }
   }
   return FlowSummary(
     values.total,
     (values.upload === undefined ? 0 : values.upload) + values.download,
-    values.expire,
+    values.expire
   );
 }
 
 function FlowExpiry(value) {
   var date = new Date(value + "T00:00:00Z");
-  return Number.isFinite(date.getTime()) &&
-    date.toISOString().slice(0, 10) == value
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) == value
     ? date.getTime() / 1000
     : NaN;
 }
 
 function FlowSummary(total, used, expires) {
   var details = [];
-  if (
-    Number.isFinite(total) &&
-    Number.isFinite(used) &&
-    total > 0 &&
-    used >= 0
-  ) {
+  if (Number.isFinite(total) && Number.isFinite(used) && total > 0 && used >= 0) {
     var gb = 1024 ** 3;
-    details.push(
-      "已用 " +
-        (used / gb).toFixed(2) +
-        " / " +
-        (total / gb).toFixed(2) +
-        " GB",
-    );
+    details.push("已用 " + (used / gb).toFixed(2) + " / " + (total / gb).toFixed(2) + " GB");
     details.push("剩余 " + (Math.max(0, total - used) / gb).toFixed(2) + " GB");
   }
   if (expires > 0) {
@@ -3080,17 +2689,11 @@ function FlowCheck(nodes) {
   for (var node of nodes) {
     var tag = node.match(/,\s*tag=(.*)$/);
     if (!tag) continue;
-    var capacity =
-      /剩余流量\s*[:：]?\s*(\d+(?:\.\d+)?)\s*([KMGT]i?B|B)\b/i.exec(tag[1]);
-    var date =
-      /(?:到期时间|过期时间|有效期至)\s*[:：]?\s*(\d{4}-\d{2}-\d{2})(?!\d)/.exec(
-        tag[1],
-      );
+    var capacity = /剩余流量\s*[:：]?\s*(\d+(?:\.\d+)?)\s*([KMGT]i?B|B)\b/i.exec(tag[1]);
+    var date = /(?:到期时间|过期时间|有效期至)\s*[:：]?\s*(\d{4}-\d{2}-\d{2})(?!\d)/.exec(tag[1]);
     if (capacity && Number.isFinite(Number(capacity[1])))
-      remaining =
-        "剩余 " + Number(capacity[1]) + " " + capacity[2].toUpperCase();
-    if (date && Number.isFinite(FlowExpiry(date[1])))
-      expires = date[1] + " 到期";
+      remaining = "剩余 " + Number(capacity[1]) + " " + capacity[2].toUpperCase();
+    if (date && Number.isFinite(FlowExpiry(date[1]))) expires = date[1] + " 到期";
   }
   return remaining || expires
     ? ["流量", remaining, expires].filter(Boolean).join(noticeSeparator)
@@ -3176,44 +2779,27 @@ function SubscriptionURL(content) {
     return "";
   }
   // user:pass@host 和 Base64 主机段属于 HTTP(S) 节点 URI，不能改成订阅。
-  if (
-    !/^(?:[a-z0-9-]+(?:\.[a-z0-9-]+)+|\[[a-f0-9:.]+\])(?::\d{1,5})?$/i.test(
-      parts[1],
-    )
-  ) {
+  if (!/^(?:[a-z0-9-]+(?:\.[a-z0-9-]+)+|\[[a-f0-9:.]+\])(?::\d{1,5})?$/i.test(parts[1])) {
     return "";
   }
   var path = parts[2] || "",
     query = parts[3] || "";
-  var subscriptionPath =
-    /(?:^|\/)(?:sub|subscribe|subscription|link)(?:[/.]|$)/i.test(path);
+  var subscriptionPath = /(?:^|\/)(?:sub|subscribe|subscription|link)(?:[/.]|$)/i.test(path);
   var resourceFile = /\.(?:txt|list|yaml|yml|conf|json|snippet)$/i.test(path);
   var tokenPath = path.split("/").some(function (part) {
-    return (
-      /^[a-z0-9_-]{16,}$/i.test(part) && /[a-z]/i.test(part) && /\d/.test(part)
-    );
+    return /^[a-z0-9_-]{16,}$/i.test(part) && /[a-z]/i.test(part) && /\d/.test(part);
   });
   var subscriptionQuery =
-    /[?&](?:token|access_token|subscription|subscribe|sub|target)=[^&#]+/i.test(
-      query,
-    ) ||
+    /[?&](?:token|access_token|subscription|subscribe|sub|target)=[^&#]+/i.test(query) ||
     /[?&](?:type|flag|format)=(?:quanx|quantumultx?|clash|surge|v2ray|sing-?box)(?:&|$)/i.test(
-      query,
+      query
     );
-  return wrapped ||
-    subscriptionPath ||
-    resourceFile ||
-    tokenPath ||
-    subscriptionQuery
-    ? url
-    : "";
+  return wrapped || subscriptionPath || resourceFile || tokenPath || subscriptionQuery ? url : "";
 }
 
 // 单条合法 HTTP(S) 代理 URI 可由 QuanX 导入。混合订阅也用同一地址校验。
 function HttpProxyParts(content) {
-  var url = /^(https?):\/\/([^/?#\s]+)\/?(?:\?[^#\s]*)?(?:#([^\r\n]*))?$/i.exec(
-    content.trim(),
-  );
+  var url = /^(https?):\/\/([^/?#\s]+)\/?(?:\?[^#\s]*)?(?:#([^\r\n]*))?$/i.exec(content.trim());
   if (!url) return null;
   var authority = url[2],
     at = authority.lastIndexOf("@"),
@@ -3222,33 +2808,15 @@ function HttpProxyParts(content) {
   var encoded = /^[a-z0-9+/_-]+={0,2}$/i;
   if (at >= 0) {
     credentials = authority.slice(0, at);
-    if (encoded.test(credentials))
-      credentials = Base64.decode(credentials, true);
+    if (encoded.test(credentials)) credentials = Base64.decode(credentials, true);
     if (!/^[^@:\s]+:[^@\s]*$/.test(credentials)) return null;
   } else if (encoded.test(endpoint)) {
     endpoint = Base64.decode(endpoint, true);
   }
-  var address =
-    /^([a-z0-9]+(?:[.-][a-z0-9]+)*|\[[a-f0-9:.]+\])(?::(\d{1,5}))?$/i.exec(
-      endpoint,
-    );
-  if (
-    !address ||
-    (address[1].startsWith("[") && !IsBareIPv6(address[1].slice(1, -1)))
-  )
-    return null;
-  if (
-    address[2]
-      ? Number(address[2]) < 1 || Number(address[2]) > 65535
-      : !credentials
-  )
-    return null;
-  return {
-    endpoint,
-    credentials,
-    tls: url[1].toLowerCase() == "https",
-    tag: url[3],
-  };
+  var address = /^([a-z0-9]+(?:[.-][a-z0-9]+)*|\[[a-f0-9:.]+\])(?::(\d{1,5}))?$/i.exec(endpoint);
+  if (!address || (address[1].startsWith("[") && !IsBareIPv6(address[1].slice(1, -1)))) return null;
+  if (address[2] ? Number(address[2]) < 1 || Number(address[2]) > 65535 : !credentials) return null;
+  return { endpoint, credentials, tls: url[1].toLowerCase() == "https", tag: url[3] };
 }
 
 function Type_Check(subs) {
@@ -3271,7 +2839,7 @@ function Type_Check(subs) {
     "ip-asn",
     "and,",
     "or,",
-    "not,",
+    "not,"
   ];
   var DomainK = ["domain-set,"];
   var QuanXK = [
@@ -3283,7 +2851,7 @@ function Type_Check(subs) {
     "vless=",
     "anytls=",
     "wireguard=",
-    "tuic=",
+    "tuic="
   ];
   var SurgeK = [
     "=ss,",
@@ -3298,27 +2866,22 @@ function Type_Check(subs) {
     "=sock5-tls",
     "=anytls",
     "=wireguard,",
-    "=tuic,",
+    "=tuic,"
   ];
   var flowClash =
-    /^\s*\{/.test(subs) &&
-    /\b(?:proxies|proxy-providers|proxy-groups)\b/.test(subs)
+    /^\s*\{/.test(subs) && /\b(?:proxies|proxy-providers|proxy-groups)\b/.test(subs)
       ? FlowMapKeys(subs.trimStart())
       : undefined;
   var clashDocument = flowClash
     ? flowClash.has("proxies") || flowClash.has("proxy-providers")
     : /^[ \t]*(?:proxy-providers|proxies|"(?:proxy-providers|proxies)"|'(?:proxy-providers|proxies)')[ \t]*:/m.test(
-        subs,
+        subs
       );
   var stashGroupURLs =
     (flowClash
       ? flowClash.has("proxy-groups")
-      : /^[ \t]*(?:proxy-groups|"proxy-groups"|'proxy-groups')[ \t]*:/m.test(
-          subs,
-        )) &&
-    /(?:^[ \t]*(?:-[ \t]+)?|[,{][ \t]*)(?:use-url|"use-url"|'use-url')[ \t]*:/m.test(
-      subs,
-    );
+      : /^[ \t]*(?:proxy-groups|"proxy-groups"|'proxy-groups')[ \t]*:/m.test(subs)) &&
+    /(?:^[ \t]*(?:-[ \t]+)?|[,{][ \t]*)(?:use-url|"use-url"|'use-url')[ \t]*:/m.test(subs);
   var RewriteK = [
     " url 302",
     " url 307",
@@ -3335,7 +2898,7 @@ function Type_Check(subs) {
     " url-and-header res",
     " url-and-header echo",
     " url jsonjq",
-    " url-and-header jsonjq",
+    " url-and-header jsonjq"
   ]; // quantumult X 类型 rewrite
   var JsonJQK = [
     " response-body-json-jq ",
@@ -3343,7 +2906,7 @@ function Type_Check(subs) {
     " response-body-json-del ",
     " response-body-json-replace ",
     " http-response-jq ",
-    " http-request-jq ",
+    " http-request-jq "
   ]; // 需要转换成 QuanX jsonjq 的 rewrite
   // 新协议 URI 与旧节点共用订阅入口，逐条检查 build。
   var SubK2 = [
@@ -3365,7 +2928,7 @@ function Type_Check(subs) {
     "hysteria2://",
     "hy2://",
     "mieru://",
-    "mierus://",
+    "mierus://"
   ];
   var ModuleK = [
     "[Script]",
@@ -3374,37 +2937,27 @@ function Type_Check(subs) {
     "[Body Rewrite]",
     "[Map Local]",
     "\nhttp-r",
-    "script-path",
+    "script-path"
   ];
-  var QXProfile = [
-    "[filter_local]",
-    "[filter_remote]",
-    "[server_local]",
-    "[server_remote]",
-  ];
+  var QXProfile = ["[filter_local]", "[filter_remote]", "[server_local]", "[server_remote]"];
   var html = "DOCTYPE html";
   var subi = subs.replace(/ /g, "");
   const RuleCheck = (item) => subi.toLowerCase().indexOf(item) != -1;
-  const NodeCheck = (item) =>
-    subi.toLowerCase().indexOf(item.toLowerCase()) != -1;
-  const NodeCheck2 = (item) =>
-    subi.toLowerCase().indexOf(item.toLowerCase()) != -1; //URI 类型
+  const NodeCheck = (item) => subi.toLowerCase().indexOf(item.toLowerCase()) != -1;
+  const NodeCheck2 = (item) => subi.toLowerCase().indexOf(item.toLowerCase()) != -1; //URI 类型
   const RewriteCheck = (item) => subs.indexOf(item) != -1; // quanx 重写判定
   const JsonJQCheck = (item) =>
     (" " + subs.toLowerCase().replace(/\s+/g, " ") + " ").indexOf(item) != -1;
   const ProfileCheck = (item) => subs.indexOf(item) != -1; //是否为quanx配置文件
   var subsn = subs.split("\n");
-  var rewriteRegex =
-    typeQ == "rewrite" && subsn.some((row) => ruleRegexLine.test(row.trim()));
+  var rewriteRegex = typeQ == "rewrite" && subsn.some((row) => ruleRegexLine.test(row.trim()));
   var surgeResponseBody =
     (typeQ == "rewrite" || typeQ == "unsupported") &&
     (/^[ \t]*\[body rewrite\][ \t]*\r?$/im.test(subs) ||
       BeginsSurgeResponseBody(
-        RuleNoteBody(subsn.find((row) => !IsRuleMetadata(row)) || "").trim(),
+        RuleNoteBody(subsn.find((row) => !IsRuleMetadata(row)) || "").trim()
       ));
-  var loonSection = /^[ \t]*\[rewrite\][ \t]*\r?$/im.test(subs)
-    ? "[rewrite]"
-    : "";
+  var loonSection = /^[ \t]*\[rewrite\][ \t]*\r?$/im.test(subs) ? "[rewrite]" : "";
   var loonRewrite =
     (typeQ == "rewrite" || typeQ == "unsupported") &&
     subsn.some((row) => LoonRewriteKind(RuleNoteBody(row).trim(), loonSection));
@@ -3431,28 +2984,16 @@ function Type_Check(subs) {
     typec = "server-v2rayn-json";
     type = allowNodeExtensions ? "Subs" : "wrong-field";
     if (type == "Subs") content0 = VMessShareRecords(vmessRecords);
-  } else if (
-    extendedClash ||
-    clashDocument ||
-    stashGroupURLs ||
-    typeU == "clash"
-  ) {
+  } else if (extendedClash || clashDocument || stashGroupURLs || typeU == "clash") {
     // Clash / Stash 节点转换
     type =
-      (extendedClash && allowNodeExtensions) ||
-      typeQ == "unsupported" ||
-      typeQ == "server"
+      (extendedClash && allowNodeExtensions) || typeQ == "unsupported" || typeQ == "server"
         ? "Clash"
         : "wrong-field";
     typec = "server";
     if (type == "Clash") {
       try {
-        content0 = Clash2QX(
-          extendedClash || subs,
-          subs,
-          preparedNodeSources,
-          flowClash,
-        );
+        content0 = Clash2QX(extendedClash || subs, subs, preparedNodeSources, flowClash);
       } catch (err) {
         nodeIssues.push("无法读取 Clash 的 proxies 列表，请检查源配置。");
         throw err;
@@ -3474,8 +3015,7 @@ function Type_Check(subs) {
   ) {
     // 模块、插件与混合重写
     typec = "rewrite";
-    type =
-      typeQ == "unsupported" || typeQ == "rewrite" ? "sgmodule" : "wrong-field";
+    type = typeQ == "unsupported" || typeQ == "rewrite" ? "sgmodule" : "wrong-field";
   } else if (
     (/(?:^|\n)hostname\s*=/i.test(subi) ||
       RewriteK.some(RewriteCheck) ||
@@ -3483,7 +3023,7 @@ function Type_Check(subs) {
       subsn.some(
         (row) =>
           /^["']?\^?https?/i.test(row.trim()) &&
-          (ShadowrocketReject(row) || ShadowrocketRedirect(row)),
+          (ShadowrocketReject(row) || ShadowrocketRedirect(row))
       )) &&
     Pdst !== "filter" &&
     subi.indexOf("securehostname") == -1 &&
@@ -3493,8 +3033,7 @@ function Type_Check(subs) {
   ) {
     // 2022-07-20 remove constrain && !/\[(Proxy|filter_local)\]/.test(subs)
     typec = "rewrite";
-    type =
-      typeQ == "unsupported" || typeQ == "rewrite" ? "rewrite" : "wrong-field"; //Quantumult X 类型 rewrite/ Surge Script/
+    type = typeQ == "unsupported" || typeQ == "rewrite" ? "rewrite" : "wrong-field"; //Quantumult X 类型 rewrite/ Surge Script/
   } else if (
     typeQ == "filter" &&
     (!typeU || typeU == "rule" || typeU == "X") &&
@@ -3530,10 +3069,7 @@ function Type_Check(subs) {
   ) {
     //未b64加密的多行URI 组合订阅
     typec = "server-uri";
-    type =
-      typeQ == "unsupported" || typeQ == "server" || typeQ == "uri"
-        ? "Subs"
-        : "wrong-field";
+    type = typeQ == "unsupported" || typeQ == "server" || typeQ == "uri" ? "Subs" : "wrong-field";
   } else if (
     (subi.indexOf("tag=") != -1 &&
       QuanXK.some(NodeCheck) &&
@@ -3541,18 +3077,11 @@ function Type_Check(subs) {
     typeU == "list"
   ) {
     typec = "server-quanx";
-    type =
-      typeQ == "unsupported" || typeQ == "server" || typeQ == "uri"
-        ? "Subs"
-        : "wrong-field"; // QuanX list
+    type = typeQ == "unsupported" || typeQ == "server" || typeQ == "uri" ? "Subs" : "wrong-field"; // QuanX list
   } else if (subs.indexOf("[Proxy]") != -1 && typeU != "nodes") {
     typec = "server-surge";
-    type =
-      typeQ == "unsupported" || typeQ == "server" || typeQ == "uri"
-        ? "Surge"
-        : "wrong-field"; // Surge Profiles
-    if (type == "Surge")
-      content0 = Surge2QX(content0, preparedNodeSources).join("\n");
+    type = typeQ == "unsupported" || typeQ == "server" || typeQ == "uri" ? "Surge" : "wrong-field"; // Surge Profiles
+    if (type == "Surge") content0 = Surge2QX(content0, preparedNodeSources).join("\n");
   } else if (extendedLines || subsn.some((row) => IsLoonNode(row))) {
     typec = "server";
     type = allowNodeExtensions ? "Subs" : "wrong-field";
@@ -3561,21 +3090,12 @@ function Type_Check(subs) {
     typeU == "list"
   ) {
     typec = "server-surge";
-    type =
-      typeQ == "unsupported" || typeQ == "server" || typeQ == "uri"
-        ? "Subs"
-        : "wrong-field"; // Surge proxy list
+    type = typeQ == "unsupported" || typeQ == "server" || typeQ == "uri" ? "Subs" : "wrong-field"; // Surge proxy list
   } else if (subs.indexOf("[server_local]") != -1 && QuanXK.some(NodeCheck)) {
     //type = "QuanX"  // QuanX Profile
     typec = "server-quanx";
-    type =
-      typeQ == "unsupported" || typeQ == "server" || typeQ == "uri"
-        ? "Subs"
-        : "wrong-field";
-  } else if (
-    /^\s*[\[{]/.test(subs) &&
-    /"server_port"\s*:|"servers"\s*:\s*\[/.test(subs)
-  ) {
+    type = typeQ == "unsupported" || typeQ == "server" || typeQ == "uri" ? "Subs" : "wrong-field";
+  } else if (/^\s*[\[{]/.test(subs) && /"server_port"\s*:|"servers"\s*:\s*\[/.test(subs)) {
     typec = "server-sip008";
     type = typeQ == "unsupported" || typeQ == "server" ? "Subs" : "wrong-field";
     if (type == "Subs") content0 = SIP2QuanX(content0, preparedNodeSources);
@@ -3596,9 +3116,7 @@ function Type_Check(subs) {
             return SelectLoonProfile();
         }
       }
-      content0 = jsonNodes
-        ? VMessShareRecords(decodedSubscription)
-        : decodedSubscription;
+      content0 = jsonNodes ? VMessShareRecords(decodedSubscription) : decodedSubscription;
     }
   } else if (typeU == "nodes" && typeQ == "server") {
     type = "Subs";
@@ -3617,10 +3135,7 @@ function Type_Check(subs) {
 function NodeTagStart(row) {
   var offset = row.search(/,\s*tag=/);
   if (offset < 0) {
-    NodeSkip(row.split("=")[0].trim(), "缺少节点名字段", false, {
-      format: "QuanX 结果",
-      raw: row,
-    });
+    NodeSkip(row.split("=")[0].trim(), "缺少节点名字段", false, { format: "QuanX 结果", raw: row });
   }
   return offset;
 }
@@ -3637,16 +3152,10 @@ function FinalizeNodes(content, sources, adjustments) {
     var name = nl.slice(nl.indexOf("=") + 1);
     var head = item.slice(0, -nl.length).trimStart();
     if (!name) {
-      var extended =
-        HY2LineKind(item) == "quanx" || MieruLineKind(item) == "quanx";
+      var extended = HY2LineKind(item) == "quanx" || MieruLineKind(item) == "quanx";
       var endpoint = item.split("=")[1].split(",")[0];
-      var host = extended
-        ? endpoint.replace(/:\d+$/, "")
-        : endpoint.split(":")[0];
-      name = (getnode_type(item, 3) + " | " + host).replace(
-        "shadowsocks",
-        "ss",
-      );
+      var host = extended ? endpoint.replace(/:\d+$/, "") : endpoint.split(":")[0];
+      name = (getnode_type(item, 3) + " | " + host).replace("shadowsocks", "ss");
       nodeCounts.unnamed++;
     }
     entries.push({ row, head, name, source: sources?.[rowIndex] });
@@ -3698,13 +3207,7 @@ function FinalizeNodes(content, sources, adjustments) {
     nodes.push(finalRow);
     var adjustment = source?.tlsAdjustment;
     if (adjustment)
-      RecordNodeReason(
-        adjustments,
-        adjustment.protocol,
-        adjustment.reason,
-        false,
-        source,
-      );
+      RecordNodeReason(adjustments, adjustment.protocol, adjustment.reason, false, source);
   }
   return { nodes, rules };
 }
@@ -3758,8 +3261,7 @@ function Capitalize(name, style) {
 function titleCase(str) {
   var newStr = str.split(" ");
   for (var i = 0; i < newStr.length; i++) {
-    newStr[i] =
-      newStr[i].slice(0, 1).toUpperCase() + newStr[i].slice(1).toLowerCase();
+    newStr[i] = newStr[i].slice(0, 1).toUpperCase() + newStr[i].slice(1).toLowerCase();
   }
   return newStr.join(" ");
 }
@@ -3769,9 +3271,7 @@ function type_prefix(item) {
   if (item.trim() != "") {
     var label = getnode_type(item, 0);
     var parts = item.split("tag=");
-    return [parts[0] + "tag=", label ? "「" + label + "」" : "", parts[1]].join(
-      " ",
-    );
+    return [parts[0] + "tag=", label ? "「" + label + "」" : "", parts[1]].join(" ");
   }
 }
 
@@ -3784,8 +3284,7 @@ function type_suffix(item) {
 
 function getnode_type(item, index, short = false) {
   var type = item.split("=", 1)[0].trim().toLowerCase();
-  if (type == "shadowsocks" && item.includes("ssr-protocol"))
-    type = "shadowsocksr";
+  if (type == "shadowsocks" && item.includes("ssr-protocol")) type = "shadowsocksr";
   var styles = short ? shortNodeTypeStyles[type] : nodeTypeStyles[type];
   return styles && styles[/^[0-7]$/.test(index) ? index : 8];
 }
@@ -3795,13 +3294,9 @@ function type_handle(item) {
   return item.replace(
     /node_type_para_prefix(?:([0-8]?s|u)(?=node_(?:type_para|emoji_flag|tag|index)_prefix|[^a-zA-Z0-9]|$)|(\d?))/g,
     (token, short, index) => {
-      if (short)
-        return (
-          getnode_type(item, short == "u" ? 7 : short.slice(0, -1), true) ||
-          token
-        );
+      if (short) return getnode_type(item, short == "u" ? 7 : short.slice(0, -1), true) || token;
       return getnode_type(item, index) || token;
-    },
+    }
   );
 }
 
@@ -3810,7 +3305,7 @@ function emoji_prefix_handle(item) {
   if (item.indexOf("node_emoji_flag_prefix") != -1) {
     item = item.replace(
       /node_emoji_flag_prefix\d{0,1}/g,
-      getnode_emoji(item, item.split("node_emoji_flag_prefix")[1][0]),
+      getnode_emoji(item, item.split("node_emoji_flag_prefix")[1][0])
     );
     //console.log(item)
   }
@@ -3837,10 +3332,7 @@ function tag_handle(item) {
       ? item.split("node_tag_prefix")[1][1]
       : "";
     //console.log(ptnn)
-    item = item.replace(
-      /node_tag_prefix\d{0,2}/g,
-      PatternN(subtag, ptnn, nptnn),
-    );
+    item = item.replace(/node_tag_prefix\d{0,2}/g, PatternN(subtag, ptnn, nptnn));
   }
   return item;
 }
@@ -3857,8 +3349,7 @@ function NodeRelayRule(node, policy) {
     if (!endpoint) NodeInvalid("代理链节点缺少有效服务器地址或端口");
     var address = NodeHost(endpoint[2]);
     NodePort(endpoint[3]);
-    if (address.startsWith("["))
-      return "ip6-cidr," + address.slice(1, -1) + "/128," + policy;
+    if (address.startsWith("[")) return "ip6-cidr," + address.slice(1, -1) + "/128," + policy;
     if (IsIPv4(address)) return "ip-cidr," + address + "/32," + policy;
     return "host-suffix," + address + "," + policy;
   } catch (err) {
@@ -3866,7 +3357,7 @@ function NodeRelayRule(node, policy) {
       endpoint ? endpoint[1] : node.split("=")[0],
       err.nodeReason || "代理链节点地址无效",
       false,
-      { format: "QuanX 结果", raw: node },
+      { format: "QuanX 结果", raw: node }
     );
   }
 }
@@ -3895,9 +3386,9 @@ function CDN(cnt) {
     RuleNoteMap(item, (body) =>
       body.replace(
         /https:\/\/raw.githubusercontent.com\/(.*?)\/(.*?)\/(.*)/gim,
-        "https://fastly.jsdelivr.net/gh/$1/$2@$3",
-      ),
-    ),
+        "https://fastly.jsdelivr.net/gh/$1/$2@$3"
+      )
+    )
   );
 }
 
@@ -3968,11 +3459,9 @@ function SHA256_Handle(cnt, pcsha256, ppsha256) {
     NodeInvalid("资源参数与来源指纹冲突");
   var fields = [
     !certPin && certOverride ? "tls-cert-sha256=" + certOverride : "",
-    !keyPin && keyOverride ? "tls-pubkey-sha256=" + keyOverride : "",
+    !keyPin && keyOverride ? "tls-pubkey-sha256=" + keyOverride : ""
   ].filter(Boolean);
-  return fields.length
-    ? cnt.replace(/,\s*tag\s*=/, ", " + fields.join(", ") + ", tag=")
-    : cnt;
+  return fields.length ? cnt.replace(/,\s*tag\s*=/, ", " + fields.join(", ") + ", tag=") : cnt;
 }
 
 // Quantumult X 使用每项为单字节长度加协议名的十六进制序列。
@@ -3981,8 +3470,7 @@ function ALPNValue(value) {
   if (!value) return "";
   if (value == "h2") return "026832";
   if (value == "http/1.1") return "08687474702f312e31";
-  if (!/^(?:(?:[0-9a-f]{2})+|[0-9a-f]{2}(?::[0-9a-f]{2})+)$/i.test(value))
-    return null;
+  if (!/^(?:(?:[0-9a-f]{2})+|[0-9a-f]{2}(?::[0-9a-f]{2})+)$/i.test(value)) return null;
   var hex = value.replace(/:/g, "").toLowerCase();
   for (var i = 0; i < hex.length;) {
     var bytes = parseInt(hex.slice(i, i + 2), 16);
@@ -3995,8 +3483,7 @@ function ALPNValue(value) {
 function ALPN_Handle(cnt, palpn) {
   var tagAt = cnt.search(/,\s*tag\s*=/);
   var fields = tagAt < 0 ? cnt : cnt.slice(0, tagAt);
-  if (!HasTLSTransport(fields) || QXNodeField(fields, "reality-base64-pubkey"))
-    return cnt;
+  if (!HasTLSTransport(fields) || QXNodeField(fields, "reality-base64-pubkey")) return cnt;
   fields = fields.replace(/,\s*tls-alpn\s*=[^,]*/gi, "");
   return fields + ", tls-alpn=" + palpn + (tagAt < 0 ? "" : cnt.slice(tagAt));
 }
@@ -4011,11 +3498,9 @@ function IsMapLocalInline(row) {
   var text = row.trim();
   return (
     !/^(?:#|;|\/\/)/.test(text) &&
-    /^(?:"[^"]+"|\S+)\s+(?:data(?:-type)?|status-code|header)\s*=/i.test(
-      text,
-    ) &&
+    /^(?:"[^"]+"|\S+)\s+(?:data(?:-type)?|status-code|header)\s*=/i.test(text) &&
     /\sdata-type\s*=\s*(?:"(?:text|tiny-gif)"|'(?:text|tiny-gif)'|text|tiny-gif)(?=\s|$)/i.test(
-      text,
+      text
     )
   );
 }
@@ -4054,10 +3539,7 @@ function MapLocalInline2QX(row, failures, raw) {
         if (rest[end] !== quote) {
           continue;
         }
-        if (
-          key !== "data" ||
-          /^\s*$|^\s+(?:[a-z][\w-]*\s*=|#|;|\/\/)/i.test(rest.slice(end + 1))
-        ) {
+        if (key !== "data" || /^\s*$|^\s+(?:[a-z][\w-]*\s*=|#|;|\/\/)/i.test(rest.slice(end + 1))) {
           break;
         }
       }
@@ -4087,8 +3569,7 @@ function MapLocalInline2QX(row, failures, raw) {
   if (!tinyGif && options.data === undefined) {
     return skip("缺少 data 正文参数");
   }
-  var status =
-    options["status-code"] === undefined ? "200" : options["status-code"];
+  var status = options["status-code"] === undefined ? "200" : options["status-code"];
   if (status !== "200") {
     if (/^\d{3}$/.test(status))
       return skip("指定状态码为 " + status + "，当前转换仅支持 200", true);
@@ -4097,7 +3578,7 @@ function MapLocalInline2QX(row, failures, raw) {
   if (
     options.header !== undefined &&
     !/^Content-Type\s*:\s*[\w.+-]+\/[\w.+-]+(?:\s*;\s*charset\s*=\s*[\w-]+)?\s*$/i.test(
-      options.header,
+      options.header
     )
   ) {
     return skip("含额外响应头或无法识别的 Content-Type 参数", true);
@@ -4105,13 +3586,9 @@ function MapLocalInline2QX(row, failures, raw) {
   if (tinyGif) {
     if (
       options.data !== undefined ||
-      (options.header !== undefined &&
-        !/^Content-Type\s*:\s*image\/gif\s*$/i.test(options.header))
+      (options.header !== undefined && !/^Content-Type\s*:\s*image\/gif\s*$/i.test(options.header))
     ) {
-      return skip(
-        "tiny-gif 含自定义正文或非 image/gif 响应头，无法用 reject-img 保留",
-        true,
-      );
+      return skip("tiny-gif 含自定义正文或非 image/gif 响应头，无法用 reject-img 保留", true);
     }
     return rule[1] + " url reject-img";
   }
@@ -4119,7 +3596,7 @@ function MapLocalInline2QX(row, failures, raw) {
     simpleJSON =
       options.header === undefined ||
       /^Content-Type\s*:\s*application\/json(?:\s*;\s*charset\s*=\s*[\w-]+)?\s*$/i.test(
-        options.header,
+        options.header
       );
   if (/^[ \t]*$/.test(options.data)) {
     action = "reject-200";
@@ -4146,42 +3623,22 @@ function MapLocalInline2QX(row, failures, raw) {
   if (/\s(?:response-body|url-and-header)\s/.test(options.data)) {
     return skip("正文含重写分隔符，可能被 QX 当作规则语法", true);
   }
-  return (
-    rule[1] + " url response-body ^[\\s\\S]+$ response-body " + options.data
-  );
+  return rule[1] + " url response-body ^[\\s\\S]+$ response-body " + options.data;
 }
 
 function Mock2QXReject(row, filename) {
   if (/dict/i.test(filename)) {
-    return (
-      row.replace(/ /g, "").split("data=")[0].split("data-type=")[0] +
-      " url " +
-      "reject-dict"
-    );
+    return row.replace(/ /g, "").split("data=")[0].split("data-type=")[0] + " url " + "reject-dict";
   } else if (/array/i.test(filename)) {
     return (
-      row.replace(/ /g, "").split("data=")[0].split("data-type=")[0] +
-      " url " +
-      "reject-array"
+      row.replace(/ /g, "").split("data=")[0].split("data-type=")[0] + " url " + "reject-array"
     );
   } else if (/(txt|html)/i.test(filename) || filename == null) {
-    return (
-      row.replace(/ /g, "").split("data=")[0].split("data-type=")[0] +
-      " url " +
-      "reject-200"
-    );
+    return row.replace(/ /g, "").split("data=")[0].split("data-type=")[0] + " url " + "reject-200";
   } else if (/(png|jpg|gif)/i.test(filename)) {
-    return (
-      row.replace(/ /g, "").split("data=")[0].split("data-type=")[0] +
-      " url " +
-      "reject-img"
-    );
+    return row.replace(/ /g, "").split("data=")[0].split("data-type=")[0] + " url " + "reject-img";
   } else {
-    return (
-      row.replace(/ /g, "").split("data=")[0].split("data-type=")[0] +
-      " url " +
-      "reject"
-    );
+    return row.replace(/ /g, "").split("data=")[0].split("data-type=")[0] + " url " + "reject";
   }
 }
 
@@ -4197,27 +3654,14 @@ function LegacyMapLocal2QX(subs) {
       if (subs[i].indexOf("data=") != -1 && subs.indexOf("[Map Local]") != -1) {
         // Map Local 类型
         // 取subs[i]的文件名
-        let fn = subs[i].match(/data=.+\/(.+)"/)
-          ? subs[i].match(/data=.+\/(.+)"/)[1]
-          : null;
-        if (
-          (!/header=".*content-type/i.test(subs[i]) && /blank/i.test(fn)) ||
-          fn == null
-        ) {
+        let fn = subs[i].match(/data=.+\/(.+)"/) ? subs[i].match(/data=.+\/(.+)"/)[1] : null;
+        if ((!/header=".*content-type/i.test(subs[i]) && /blank/i.test(fn)) || fn == null) {
           rw = Mock2QXReject(subs[i], fn);
         } else {
           rw =
-            subs[i]
-              .replace(/ /g, "")
-              .split("data=")[0]
-              .split("data-type=")[0]
-              .replace(/\"/g, "") +
+            subs[i].replace(/ /g, "").split("data=")[0].split("data-type=")[0].replace(/\"/g, "") +
             " url echo-response text/html echo-response " +
-            subs[i]
-              .split("data=")[1]
-              .split(" ")[0]
-              .replace(/\"/g, "")
-              .replace(/ /g, ""); //"reject-dict"
+            subs[i].split("data=")[1].split(" ")[0].replace(/\"/g, "").replace(/ /g, ""); //"reject-dict"
           if (subs[i].indexOf("header=") != -1) {
             if (subs[i].indexOf("Content-Type:") != -1) {
               let tpe = subs[i]
@@ -4250,7 +3694,7 @@ JSON-JQ rewrite 转换说明 ⟦2026-07-07 20:24:29 +08⟧
 */
 function IsJsonJQRewrite(row) {
   return /^\s*(?:http-(?:request|response)-jq(?:\s|$)|(?:"[^"]+"|'[^']+'|\S+)\s+(?:response-body-json-jq|request-body-json-jq|response-body-json-del|response-body-json-replace)(?:\s|$))/i.test(
-    row,
+    row
   );
 }
 
@@ -4433,9 +3877,7 @@ function JsonJQRewrite2QX(row) {
         return null;
       }
     }
-    path = path
-      .replace(/\[['"]([^'"]+)['"]\]/g, ".$1")
-      .replace(/\[(\d+)\]/g, ".$1");
+    path = path.replace(/\[['"]([^'"]+)['"]\]/g, ".$1").replace(/\[(\d+)\]/g, ".$1");
     if (path[0] == ".") {
       path = path.slice(1);
     }
@@ -4456,16 +3898,10 @@ function JsonJQRewrite2QX(row) {
     if (value == "") {
       return "null";
     }
-    if (
-      /^(true|false|null)$/i.test(value) ||
-      /^[+-]?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(value)
-    ) {
+    if (/^(true|false|null)$/i.test(value) || /^[+-]?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(value)) {
       return value.toLowerCase();
     }
-    if (
-      /^["\[{]/.test(value) ||
-      /^(if\s|\.|getpath\(|setpath\(|del\(|delpaths\()/.test(value)
-    ) {
+    if (/^["\[{]/.test(value) || /^(if\s|\.|getpath\(|setpath\(|del\(|delpaths\()/.test(value)) {
       return value;
     }
     return JSON.stringify(value);
@@ -4513,14 +3949,14 @@ function JsonJQRewrite2QX(row) {
     if (found) {
       return {
         path: item.slice(0, found.index).trim(),
-        value: item.slice(found.index + found.op.length).trim(),
+        value: item.slice(found.index + found.op.length).trim()
       };
     }
     var parts = splitTopLevelWhitespace(item);
     if (parts.length >= 2) {
       return {
         path: parts[0],
-        value: parts.slice(1).join(" "),
+        value: parts.slice(1).join(" ")
       };
     }
     return null;
@@ -4579,7 +4015,7 @@ function JsonJQRewrite2QX(row) {
 
   // ⟦2026-09-16 11:55 +08⟧ Surge 动作在 URL 前，保留 jq 正文中的空格、引号和运算顺序。
   var surge = row.match(
-    /^\s*http-(request|response)-jq\s+(\"[^\"]+\"|'[^']+'|\S+)\s+([\s\S]+?)\s*$/i,
+    /^\s*http-(request|response)-jq\s+(\"[^\"]+\"|'[^']+'|\S+)\s+([\s\S]+?)\s*$/i
   );
   if (surge) {
     var surgePattern = normalizeJsonPattern(surge[2]);
@@ -4590,17 +4026,13 @@ function JsonJQRewrite2QX(row) {
       return "";
     }
     var expression = surge[3].trim();
-    if (
-      (expression[0] == "'" || expression[0] == '"') &&
-      expression.slice(-1) != expression[0]
-    ) {
+    if ((expression[0] == "'" || expression[0] == '"') && expression.slice(-1) != expression[0]) {
       return "";
     }
-    row =
-      surge[2] + " " + surge[1].toLowerCase() + "-body-json-jq " + expression;
+    row = surge[2] + " " + surge[1].toLowerCase() + "-body-json-jq " + expression;
   }
   var matched = row.match(
-    /^\s*(\"[^\"]+\"|'[^']+'|\S+)\s+(response-body-json-jq|request-body-json-jq|response-body-json-del|response-body-json-replace)\s+([\s\S]+?)\s*$/i,
+    /^\s*(\"[^\"]+\"|'[^']+'|\S+)\s+(response-body-json-jq|request-body-json-jq|response-body-json-del|response-body-json-replace)\s+([\s\S]+?)\s*$/i
   );
   if (!matched) {
     return "";
@@ -4608,10 +4040,7 @@ function JsonJQRewrite2QX(row) {
   var pattern = normalizeJsonPattern(matched[1]);
   var action = matched[2].toLowerCase();
   var body = matched[3].trim();
-  var type =
-    action == "request-body-json-jq"
-      ? "jsonjq-request-body"
-      : "jsonjq-response-body";
+  var type = action == "request-body-json-jq" ? "jsonjq-request-body" : "jsonjq-response-body";
   var jq = "";
   if (action == "response-body-json-del") {
     jq = buildDelJQ(body);
@@ -4626,22 +4055,21 @@ function JsonJQRewrite2QX(row) {
 //script&rewrite 转换成 Quantumult X
 function ShadowrocketReject(row) {
   return /^("(?:\\.|[^"\\])+"|'(?:\\.|[^'\\])+'|\S+)[ \t]+-[ \t]+(reject(?:-[\w-]+)?)(?:\s+(?:#|;|\/\/).*)?\s*$/i.exec(
-    row.trim(),
+    row.trim()
   );
 }
 
 function ShadowrocketRedirect(row) {
   var match =
     /^("(?:\\.|[^"\\])+"|'(?:\\.|[^'\\])+'|\S+)[ \t]+(?:-[ \t]+(30[27])[ \t]+(\S+)|(\S+)[ \t]+(30[27]|header))(?:[ \t]+(?:#|;|\/\/).*)?$/i.exec(
-      row.trim(),
+      row.trim()
     );
   if (!match || /^[a-z][\w-]*,/i.test(match[1])) return;
   var target = match[3] || match[4];
   var action = (match[2] || match[5]).toLowerCase();
   if (
     /^(?:https?:\/\/[^/?#\s]+|\$\d|\/[^/\s])/i.test(target) ||
-    (action != "header" &&
-      /^tg:\/\/[a-z][\w-]*(?:[/?#][^\x00-\x20\x7f<>"\\]*)?$/i.test(target))
+    (action != "header" && /^tg:\/\/[a-z][\w-]*(?:[/?#][^\x00-\x20\x7f<>"\\]*)?$/i.test(target))
   ) {
     return { pattern: UnquoteRuleField(match[1]), target, action };
   }
@@ -4653,28 +4081,20 @@ function IsLoonPlugin() {
 
 function LoonRewriteKind(row, section = "", loonModule = false) {
   if (/^(?:request|response)\s+if\s+/i.test(row)) return "modern";
-  if (
-    /^(?:"[^"]+"|'[^']+'|\S+)\s+30[27]\s+https?:\/\/\S+(?:\s+(?:#|;).*)?$/i.test(
-      row,
-    )
-  )
+  if (/^(?:"[^"]+"|'[^']+'|\S+)\s+30[27]\s+https?:\/\/\S+(?:\s+(?:#|;).*)?$/i.test(row))
     return "redirect";
   if (section == "[rewrite]" || (loonModule && section == "[url rewrite]")) {
-    if (/^\S+\s+reject(?:-200|-img|-dict|-array)?\s*$/i.test(row))
-      return "reject";
+    if (/^\S+\s+reject(?:-200|-img|-dict|-array)?\s*$/i.test(row)) return "reject";
     if (
       /^\S+\s+(?:(?:request-|response-)?header(?:-[a-z-]+)?|(?:request-|response-)?body-replace-regex|mock-(?:request|response)-body)\s+/i.test(
-        row,
+        row
       )
     ) {
       return "unsupported";
     }
   }
   if (loonModule && section == "[script]") {
-    if (
-      /^http-(?:request|response)\s+/i.test(row) &&
-      /\bscript-path\s*=/i.test(row)
-    )
+    if (/^http-(?:request|response)\s+/i.test(row) && /\bscript-path\s*=/i.test(row))
       return "script";
     if (/^(?:cron|network-changed|generic)\b/i.test(row)) return "unsupported";
   }
@@ -4683,16 +4103,12 @@ function LoonRewriteKind(row, section = "", loonModule = false) {
 
 function LoonRewritePattern(pattern, ignoreCase) {
   pattern = pattern.replace(/^(['"])(.*)\1$/, "$2").replace(/\\\//g, "/");
-  if (!pattern || /[\s\x00-\x1f\x7f]|\$\{/.test(pattern))
-    NodeInvalid("Loon 重写正则无法安全表示");
+  if (!pattern || /[\s\x00-\x1f\x7f]|\$\{/.test(pattern)) NodeInvalid("Loon 重写正则无法安全表示");
   return (ignoreCase ? "(?i)" : "") + pattern;
 }
 
 function LoonRewriteURL(url) {
-  if (
-    !/^https?:\/\/[^/?#]+/i.test(url) ||
-    /[\s\x00-\x1f\x7f<>"\\]|\$\{/.test(url)
-  ) {
+  if (!/^https?:\/\/[^/?#]+/i.test(url) || /[\s\x00-\x1f\x7f<>"\\]|\$\{/.test(url)) {
     NodeInvalid("Loon 重写或脚本地址无法安全表示");
   }
   return url;
@@ -4704,8 +4120,8 @@ function LoonScriptRewrite(phase, pattern, url, options) {
     Object.keys(options).some(
       (key) =>
         !/^(?:enable|enabled|tag|img[-_]url|script-path|requires[-_]body|binary[-_]body[-_]mode|debug)$/.test(
-          key,
-        ),
+          key
+        )
     ) ||
     NodeBool(options["binary-body-mode"] ?? options.binary_body_mode, false) ||
     NodeBool(options.debug, false)
@@ -4715,73 +4131,53 @@ function LoonScriptRewrite(phase, pattern, url, options) {
   var stage = NodeBool(options["requires-body"] ?? options.requires_body, false)
     ? "body"
     : "header";
-  return (
-    pattern + " url script-" + phase + "-" + stage + " " + LoonRewriteURL(url)
-  );
+  return pattern + " url script-" + phase + "-" + stage + " " + LoonRewriteURL(url);
 }
 
 function LoonRewrite2QX(row, kind) {
   if (kind == "redirect") {
-    var match = /^("[^"]+"|'[^']+'|\S+)\s+(30[27])\s+(https?:\/\/\S+)/i.exec(
-      row,
-    );
-    return (
-      LoonRewritePattern(match[1], true) +
-      " url " +
-      match[2] +
-      " " +
-      LoonRewriteURL(match[3])
-    );
+    var match = /^("[^"]+"|'[^']+'|\S+)\s+(30[27])\s+(https?:\/\/\S+)/i.exec(row);
+    return LoonRewritePattern(match[1], true) + " url " + match[2] + " " + LoonRewriteURL(match[3]);
   }
   if (kind == "reject") {
     var [pattern, action] = row.split(/\s+/);
-    if (action.toLowerCase() == "reject")
-      NodeInvalid("Loon reject 会关闭连接，无法等价转换");
+    if (action.toLowerCase() == "reject") NodeInvalid("Loon reject 会关闭连接，无法等价转换");
     return LoonRewritePattern(pattern, true) + " url " + action.toLowerCase();
   }
   if (kind == "script") {
-    var match =
-      /^http-(request|response)\s+("[^"]+"|'[^']+'|\S+)\s+(.+)$/i.exec(row);
+    var match = /^http-(request|response)\s+("[^"]+"|'[^']+'|\S+)\s+(.+)$/i.exec(row);
     if (!match) NodeInvalid("Loon 脚本缺少 URL 匹配条件");
     var options = ReadLoonOptions(SplitLoonFields(match[3]));
     return LoonScriptRewrite(
       match[1].toLowerCase(),
       LoonRewritePattern(match[2], true),
       options["script-path"],
-      options,
+      options
     );
   }
   if (kind != "modern") NodeInvalid("无法等价转换此 Loon 重写或脚本动作");
   var match =
     /^(request|response)\s+if\s+\$\{url\}\s*~=\s*\/((?:\\.|[^/\\])+)\/(i?)\s+then\s+(.+)$/i.exec(
-      row,
+      row
     );
   if (!match) NodeInvalid("无法等价保留 Loon 的复合匹配条件或插件变量");
   var phase = match[1].toLowerCase();
   var pattern = LoonRewritePattern(match[2], !!match[3]);
-  var script = /^script\(("(?:\\.|[^"\\])*")\)(?:\s+with\s+(.+))?$/.exec(
-    match[4],
-  );
+  var script = /^script\(("(?:\\.|[^"\\])*")\)(?:\s+with\s+(.+))?$/.exec(match[4]);
   if (script) {
     return LoonScriptRewrite(
       phase,
       pattern,
       LoonUnquote(script[1]),
-      ReadLoonOptions(SplitLoonFields(script[2] ?? "")),
+      ReadLoonOptions(SplitLoonFields(script[2] ?? ""))
     );
   }
   var action = /^([a-z][\w.]*)\((.*)\)$/.exec(match[4]);
   if (!action) NodeInvalid("无法等价保留 Loon 的多动作、脚本参数或插件变量");
   var args = SplitLoonFields(action[2]);
   if (phase == "request") {
-    if (
-      action[1] == "redirect" &&
-      args.length == 2 &&
-      /^30[27]$/.test(args[0])
-    ) {
-      return (
-        pattern + " url " + args[0] + " " + LoonRewriteURL(LoonUnquote(args[1]))
-      );
+    if (action[1] == "redirect" && args.length == 2 && /^30[27]$/.test(args[0])) {
+      return pattern + " url " + args[0] + " " + LoonRewriteURL(LoonUnquote(args[1]));
     }
     if (
       /^(?:reject|reject_img|reject_dict|reject_array)$/.test(action[1]) &&
@@ -4789,40 +4185,25 @@ function LoonRewrite2QX(row, kind) {
       args[0] == "200"
     ) {
       return (
-        pattern +
-        " url " +
-        (action[1] == "reject" ? "reject-200" : action[1].replace("_", "-"))
+        pattern + " url " + (action[1] == "reject" ? "reject-200" : action[1].replace("_", "-"))
       );
     }
   }
-  var json = new RegExp("^" + phase + "\\.json\\.(jq|delete|replace)$").exec(
-    action[1],
-  );
+  var json = new RegExp("^" + phase + "\\.json\\.(jq|delete|replace)$").exec(action[1]);
   if (!json || !(version >= 845))
-    NodeInvalid(
-      json
-        ? "jsonjq 需要 Quantumult X build 845+"
-        : "无法等价转换此 Loon 重写动作",
-    );
+    NodeInvalid(json ? "jsonjq 需要 Quantumult X build 845+" : "无法等价转换此 Loon 重写动作");
   if (json[1] == "jq" && args.length == 1 && args[0].startsWith('"')) {
     var expression = LoonUnquote(args[0]);
     if (!expression.trim() || /[\x00-\x1f\x7f]|\$\{/.test(expression))
       NodeInvalid("Loon jq 表达式无法安全表示");
-    return JsonJQRewrite2QX(
-      pattern + " " + phase + "-body-json-jq '" + expression + "'",
-    );
+    return JsonJQRewrite2QX(pattern + " " + phase + "-body-json-jq '" + expression + "'");
   }
   var path = LoonUnquote(args[0]);
-  if (!/^[a-z_]\w*(?:\.[a-z_]\w*|\[\d+\])*$/i.test(path))
-    NodeInvalid("Loon JSON 路径无法等价表示");
+  if (!/^[a-z_]\w*(?:\.[a-z_]\w*|\[\d+\])*$/i.test(path)) NodeInvalid("Loon JSON 路径无法等价表示");
   var jq = "";
   if (json[1] == "delete" && args.length == 1) {
     jq = JsonJQRewrite2QX(pattern + " response-body-json-del " + path);
-  } else if (
-    json[1] == "replace" &&
-    args.length == 2 &&
-    !/\$\{/.test(args[1])
-  ) {
+  } else if (json[1] == "replace" && args.length == 2 && !/\$\{/.test(args[1])) {
     var value;
     try {
       value = JSON.parse(args[1]);
@@ -4830,9 +4211,7 @@ function LoonRewrite2QX(row, kind) {
       NodeInvalid("Loon JSON 替换值必须是字面量");
     }
     jq = JsonJQRewrite2QX(
-      pattern +
-        " response-body-json-replace " +
-        JSON.stringify({ [path]: value }),
+      pattern + " response-body-json-replace " + JSON.stringify({ [path]: value })
     );
   }
   if (!jq) NodeInvalid("Loon JSON 重写参数无法等价转换");
@@ -4844,9 +4223,8 @@ function LoonRewrite2QX(row, kind) {
 // 无标题的正文重写片段以 HTTP URL 正则起始，避开 [Script] 的旧式 script-path 行。
 function BeginsSurgeResponseBody(row) {
   return (
-    /^http-response[ \t]+"?(?:\(\?[a-z-]+\))?\^?https?[^ \t]*[ \t]+\S/i.test(
-      row,
-    ) && !/[ \t,]script-path[ \t]*=/i.test(row)
+    /^http-response[ \t]+"?(?:\(\?[a-z-]+\))?\^?https?[^ \t]*[ \t]+\S/i.test(row) &&
+    !/[ \t,]script-path[ \t]*=/i.test(row)
   );
 }
 
@@ -4874,7 +4252,7 @@ function SurgeResponseBody2QX(row, note, report, original) {
         !field ||
         field != field.trim() ||
         /[\x00-\x1f\x7f\u0085\u2028\u2029]/.test(field) ||
-        / (?:url|url-and-header|response-body) /i.test(" " + field + " "),
+        / (?:url|url-and-header|response-body) /i.test(" " + field + " ")
     )
   )
     return [];
@@ -4886,17 +4264,13 @@ function SurgeResponseBody2QX(row, note, report, original) {
     if (/[$^]/.test(expression)) expression = "(?m)" + expression;
     var converted = RuleNoteJoin(
       note,
-      pattern +
-        " url response-body " +
-        expression +
-        " response-body " +
-        pairs[i + 1],
+      pattern + " url response-body " + expression + " response-body " + pairs[i + 1]
     );
     if (/^(?:\(\?[ims-]+\))*?(?:\^\$|\\A\\[zZ])$/.test(pairs[i])) {
       report.changes.set(converted, {
         rule: original,
         critical: true,
-        reason: "已导入正文重写，Quantumult X 在响应正文为空时会跳过此规则",
+        reason: "已导入正文重写，Quantumult X 在响应正文为空时会跳过此规则"
       });
     }
     rewrites.push(converted);
@@ -4915,9 +4289,7 @@ function SurgeScriptOptions(text) {
     var key = match[1].toLowerCase();
     if (key in options) NodeInvalid("Surge 脚本参数重复");
     var start = field.lastIndex;
-    var quoted = /^("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')(?=[ \t]*(?:,|$))/.exec(
-      text.slice(start),
-    );
+    var quoted = /^("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')(?=[ \t]*(?:,|$))/.exec(text.slice(start));
     if (quoted) {
       options[key] = quoted[1].slice(1, -1);
       cursor = start + quoted[1].length;
@@ -4952,14 +4324,11 @@ function SurgeHTTPScript(row, original, note, report) {
   var named = /^[^=\r\n]+=[ \t]*(?=[a-z][\w-]*[ \t]*=)(.*)$/i.exec(row);
   var legacy =
     /^(http-(?:request|response))[ \t]+("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\S+)[ \t]+(.+)$/i.exec(
-      row,
+      row
     );
   if (
     !legacy &&
-    (!named ||
-      !/(?:^|,)[ \t]*type[ \t]*=[ \t]*["']?http-(?:request|response)\b/i.test(
-        named[1],
-      ))
+    (!named || !/(?:^|,)[ \t]*type[ \t]*=[ \t]*["']?http-(?:request|response)\b/i.test(named[1]))
   )
     return;
   try {
@@ -4967,10 +4336,7 @@ function SurgeHTTPScript(row, original, note, report) {
     var phase = /^(?:http-)(request|response)$/i
       .exec(legacy ? legacy[1] : options.type)?.[1]
       .toLowerCase();
-    var pattern = (legacy ? legacy[2] : (options.pattern ?? "")).replace(
-      /^(["'])(.*)\1$/,
-      "$2",
-    );
+    var pattern = (legacy ? legacy[2] : (options.pattern ?? "")).replace(/^(["'])(.*)\1$/, "$2");
     var path = options["script-path"] ?? "";
     if (
       !phase ||
@@ -4984,23 +4350,15 @@ function SurgeHTTPScript(row, original, note, report) {
     var body = NodeBool(options["requires-body"], false);
     var converted = RuleNoteJoin(
       note,
-      pattern +
-        " url script-" +
-        phase +
-        "-" +
-        (body ? "body" : "header") +
-        " " +
-        path,
+      pattern + " url script-" + phase + "-" + (body ? "body" : "header") + " " + path
     );
     var changes = Object.keys(options).filter(
       (key) =>
-        !/^(?:type|pattern|script-path|requires-body|enable|enabled|tag)$/.test(
-          key,
-        ) &&
+        !/^(?:type|pattern|script-path|requires-body|enable|enabled|tag)$/.test(key) &&
         options[key] !== "" &&
         (!(key == "max-size" || key == "binary-body-mode") || body) &&
         (!/^(?:binary-body-mode|full-header-mode|debug)$/.test(key) ||
-          NodeBool(options[key], false)),
+          NodeBool(options[key], false))
     );
     if (changes.length) {
       report.changes.set(converted, {
@@ -5009,17 +4367,12 @@ function SurgeHTTPScript(row, original, note, report) {
         reason:
           "已导入脚本规则，需核对运行设置 " +
           changes.sort().join("、") +
-          (changes.includes("binary-body-mode")
-            ? "。二进制正文使用 bodyBytes"
-            : ""),
+          (changes.includes("binary-body-mode") ? "。二进制正文使用 bodyBytes" : "")
       });
     }
     return [converted];
   } catch (err) {
-    report.failures.push({
-      rule: original,
-      reason: err.nodeReason || "无法读取 Surge 脚本参数",
-    });
+    report.failures.push({ rule: original, reason: err.nodeReason || "无法读取 Surge 脚本参数" });
     return [];
   }
 }
@@ -5042,7 +4395,7 @@ function SCP2QX(subs, failures, raw) {
     " url-and-header req",
     " url-and-header res",
     " url-and-header echo",
-    " url jsonjq",
+    " url jsonjq"
   ]; // quantumult X 类型 rewrite
   var rawSubs = subs.split("\n").map((x) => x.trim());
   subs = rawSubs.map((x) => x.replace(/\s+/g, " "));
@@ -5138,10 +4491,8 @@ function Rewrite_Filter(subs, Pin, Pout, report) {
               noteParts.note,
               /^[a-z][\w-]*\s*,/i.test(subi)
                 ? "-" + subi
-                : subi
-                    .replace(" url ", " - ")
-                    .replace(" url-and-header ", " - "),
-            ),
+                : subi.replace(" url ", " - ").replace(" url-and-header ", " - ")
+            )
           ); // 混合分流也需禁用，hide=0 不能恢复为有效规则
         } else if (outflag == 0 && inflag != 0) {
           //out 未命中 && in 未排除
@@ -5169,9 +4520,7 @@ function MergeRewriteHostnames(rows, report) {
     needsReformat = false;
   function validHostname(host) {
     var address = host.replace(/^\[([^\]]+)\]$/, "$1");
-    return (
-      IsRuleHostname(host) || (address.includes(":") && IsBareIPv6(address))
-    );
+    return IsRuleHostname(host) || (address.includes(":") && IsBareIPv6(address));
   }
   function hostnameFailure(rule, reason) {
     report.hostnameFailures.push({ rule, reason, critical: true });
@@ -5207,8 +4556,7 @@ function MergeRewriteHostnames(rows, report) {
       }
       names.push(name);
     }
-    var target =
-      operator && operator[1].toUpperCase() == "INSERT" ? prepend : append;
+    var target = operator && operator[1].toUpperCase() == "INSERT" ? prepend : append;
     target.push({ raw, names });
   }
   var seen = new Map(),
@@ -5219,10 +4567,7 @@ function MergeRewriteHostnames(rows, report) {
       var excluded = name.startsWith("-");
       if (seen.has(key)) {
         if (seen.get(key) != excluded) {
-          hostnameFailure(
-            entry.raw,
-            "hostname 同时包含相同主机的启用和排除条目",
-          );
+          hostnameFailure(entry.raw, "hostname 同时包含相同主机的启用和排除条目");
           return "";
         }
         needsReformat = true;
@@ -5243,7 +4588,7 @@ function MergeRewriteHostnames(rows, report) {
   var kept = merged.filter(
     (host) =>
       (!Phout0 || !Phout0.some((term) => host.includes(term))) &&
-      (!Phin0 || Phin0.some((term) => host.includes(term))),
+      (!Phin0 || Phin0.some((term) => host.includes(term)))
   );
   kept = FilterRuleRegex(kept);
   report.hostnameFiltered = merged.length - kept.length;
@@ -5268,11 +4613,7 @@ function Rcheck(content, param) {
 }
 
 function IsV2rayNRuleGroup(item) {
-  return (
-    typeof item.enabled == "boolean" ||
-    typeof item.remarks == "string" ||
-    "ruleType" in item
-  );
+  return typeof item.enabled == "boolean" || typeof item.remarks == "string" || "ruleType" in item;
 }
 
 function ReadV2rayNRules(body) {
@@ -5281,8 +4622,7 @@ function ReadV2rayNRules(body) {
   if (!body.startsWith("[")) return;
   var hasOutbound = /"outboundTag"\s*:/.test(body);
   var hasMatchAndMetadata =
-    /"(?:domain|ip)"\s*:/.test(body) &&
-    /"(?:enabled|remarks|ruleType)"\s*:/.test(body);
+    /"(?:domain|ip)"\s*:/.test(body) && /"(?:enabled|remarks|ruleType)"\s*:/.test(body);
   if (!hasOutbound && !hasMatchAndMetadata) return;
   try {
     var rules = JSON.parse(body);
@@ -5292,8 +4632,7 @@ function ReadV2rayNRules(body) {
         (item) =>
           item &&
           typeof item == "object" &&
-          ("outboundTag" in item ||
-            (("domain" in item || "ip" in item) && IsV2rayNRuleGroup(item))),
+          ("outboundTag" in item || (("domain" in item || "ip" in item) && IsV2rayNRuleGroup(item)))
       )
     )
       return rules;
@@ -5313,19 +4652,11 @@ function V2rayNRuleRows(rules, report) {
     "outboundTag",
     "domain",
     "ip",
-    "process",
+    "process"
   ]);
-  var domainKinds = {
-    domain: "host-suffix",
-    full: "host",
-    keyword: "host-keyword",
-  };
+  var domainKinds = { domain: "host-suffix", full: "host", keyword: "host-keyword" };
   function skip(value, reason, compatibility = false) {
-    report.failures.push({
-      rule: JSON.stringify(value),
-      reason,
-      compatibility,
-    });
+    report.failures.push({ rule: JSON.stringify(value), reason, compatibility });
   }
 
   for (var item of rules) {
@@ -5363,17 +4694,13 @@ function V2rayNRuleRows(rules, report) {
           !supported.has(key) &&
           item[key] != null &&
           item[key] !== "" &&
-          !(Array.isArray(item[key]) && item[key].length == 0),
+          !(Array.isArray(item[key]) && item[key].length == 0)
       )
     ) {
       skip(item, "v2rayN 规则含端口、网络或其他无法等价保留的附加条件");
       continue;
     }
-    if (
-      ["domain", "ip", "process"].some(
-        (key) => item[key] != null && !Array.isArray(item[key]),
-      )
-    ) {
+    if (["domain", "ip", "process"].some((key) => item[key] != null && !Array.isArray(item[key]))) {
       skip(item, "v2rayN 域名、IP 和进程字段须为数组");
       continue;
     }
@@ -5384,7 +4711,7 @@ function V2rayNRuleRows(rules, report) {
       report.failures.push({
         rule: JSON.stringify(item),
         critical: true,
-        reason: "路由规则含多种匹配条件，缺少能确认 v2rayN 分组语义的字段",
+        reason: "路由规则含多种匹配条件，缺少能确认 v2rayN 分组语义的字段"
       });
       continue;
     }
@@ -5408,9 +4735,7 @@ function V2rayNRuleRows(rules, report) {
       } else skip(value, "v2rayN 域名匹配无效或无法等价转换");
     }
     var ips = item.ip ?? [];
-    if (
-      ips.some((value) => typeof value == "string" && value.startsWith("!"))
-    ) {
+    if (ips.some((value) => typeof value == "string" && value.startsWith("!"))) {
       skip(ips, "v2rayN 反向 IP 匹配无法等价转换");
     } else {
       for (var value of ips) {
@@ -5423,8 +4748,7 @@ function V2rayNRuleRows(rules, report) {
         else skip(value, "v2rayN IP 地址或 CIDR 无效，或引用了外部 IP 数据集");
       }
     }
-    if (item.process?.length)
-      skip(item.process, "v2rayN 进程匹配无法转换", true);
+    if (item.process?.length) skip(item.process, "v2rayN 进程匹配无法转换", true);
   }
   return rows;
 }
@@ -5450,8 +4774,7 @@ function Rule_Handle(subs, Pout, Pin, report) {
     if (excluded || !included) {
       report.filtered++;
       // 同时使用 in/out 时，仅保留 out 对应的禁用规则。
-      if (excluded || !hasExclude)
-        disabled.push(RuleNoteMap(converted, (body) => "-" + body));
+      if (excluded || !hasExclude) disabled.push(RuleNoteMap(converted, (body) => "-" + body));
     } else {
       active.push(converted);
     }
@@ -5469,12 +4792,12 @@ function Rule_Handle(subs, Pout, Pin, report) {
         .filter(
           (option) =>
             !(mode && ruleInterfaceModes.includes(option.toLowerCase())) &&
-            !(Pvia && ruleViaInterface.test(option)),
+            !(Pvia && ruleViaInterface.test(option))
         );
       if (mode) options.push(mode);
       if (Pvia) options.push("via-interface=" + (Pvia == 0 ? "%TUN%" : Pvia));
       return fields.slice(0, 3).concat(options).join(", ");
-    }),
+    })
   );
   return CarryRuleChanges(nlist, converted, report);
 }
@@ -5489,14 +4812,7 @@ function ShadowrocketRuleSets(rows, report) {
   var local = rows.filter((row) => !IsShadowrocketRuleSet(row));
   var reason = local.some((row) => !IsRuleMetadata(row))
     ? "RULE-SET 与本地规则混排，需按原顺序手动添加"
-    : Pin0 ||
-        Pout0 ||
-        Preg ||
-        Pregout ||
-        Preplace.length ||
-        Ppolicyset.length ||
-        Pfcr ||
-        Pvia
+    : Pin0 || Pout0 || Preg || Pregout || Preplace.length || Ppolicyset.length || Pfcr || Pvia
       ? "RULE-SET 含需逐条应用的资源参数，请手动添加"
       : "";
   if (!reason) {
@@ -5505,20 +4821,10 @@ function ShadowrocketRuleSets(rows, report) {
     for (var row of refs) {
       var fields = SplitRuleFields(RuleNoteBody(row.trim()));
       var url = fields && fields.length == 3 ? UnquoteRuleField(fields[1]) : "";
-      var policy =
-        fields && fields.length == 3
-          ? Ppolicy || UnquoteRuleField(fields[2])
-          : "";
+      var policy = fields && fields.length == 3 ? Ppolicy || UnquoteRuleField(fields[2]) : "";
       var entry = ResourceRemoteEntry(url, "规则集-" + (entries.length + 1));
-      if (
-        !entry ||
-        !policy ||
-        !ValidPolicy(policy) ||
-        /["'\\]/.test(policy) ||
-        urls.has(url)
-      ) {
-        reason =
-          "RULE-SET 地址或策略无法安全保留，或引用重复，请按原顺序手动添加";
+      if (!entry || !policy || !ValidPolicy(policy) || /["'\\]/.test(policy) || urls.has(url)) {
+        reason = "RULE-SET 地址或策略无法安全保留，或引用重复，请按原顺序手动添加";
         break;
       }
       urls.add(url);
@@ -5527,8 +4833,7 @@ function ShadowrocketRuleSets(rows, report) {
     if (!reason) report.ruleSets = entries;
   }
   if (reason) {
-    for (var ref of refs)
-      report.failures.push({ rule: ref, reason, critical: true });
+    for (var ref of refs) report.failures.push({ rule: ref, reason, critical: true });
   }
   return local;
 }
@@ -5536,14 +4841,11 @@ function ShadowrocketRuleSets(rows, report) {
 // 同策略的域名 OR 可按原顺序展开。遇到附加条件时保留原规则交给现有拒转逻辑。
 function LoonDomainOR(row) {
   var parts = RuleNoteSplit(row.trim());
-  var group =
-    /^OR\s*,\s*\(\s*(\([^()]+\)(?:\s*,\s*\([^()]+\))+)\s*\)\s*(?:,\s*([^,()]+))?$/i.exec(
-      parts.body,
-    );
-  if (!group || (group[2] && !ValidPolicy(group[2]))) return;
-  var children = [...group[1].matchAll(/\(([^()]+)\)/g)].map((child) =>
-    SplitRuleFields(child[1]),
+  var group = /^OR\s*,\s*\(\s*(\([^()]+\)(?:\s*,\s*\([^()]+\))+)\s*\)\s*(?:,\s*([^,()]+))?$/i.exec(
+    parts.body
   );
+  if (!group || (group[2] && !ValidPolicy(group[2]))) return;
+  var children = [...group[1].matchAll(/\(([^()]+)\)/g)].map((child) => SplitRuleFields(child[1]));
   if (
     !children.every(
       (fields) =>
@@ -5551,15 +4853,12 @@ function LoonDomainOR(row) {
         fields.length == 2 &&
         /^(?:DOMAIN|DOMAIN-SUFFIX|DOMAIN-KEYWORD)$/i.test(fields[0]) &&
         IsRuleHostname(UnquoteRuleField(fields[1])) &&
-        !/[*?]/.test(fields[1]),
+        !/[*?]/.test(fields[1])
     )
   )
     return;
   return children.map((fields) =>
-    RuleNoteJoin(
-      parts.note,
-      fields.join(", ") + (group[2] ? ", " + group[2].trim() : ""),
-    ),
+    RuleNoteJoin(parts.note, fields.join(", ") + (group[2] ? ", " + group[2].trim() : ""))
   );
 }
 
@@ -5583,14 +4882,9 @@ function SplitRuleFields(row) {
       i++;
     } else if (regex && fields.length == 1 && (char == "[" || char == "{")) {
       // 正则字符类和量词内的逗号属于匹配表达式。
-      var atom = (char == "[" ? /^\[(?:\\.|[^\]\\])*\]/ : /^\{\d+,\d*\}/).exec(
-        row.slice(i),
-      );
+      var atom = (char == "[" ? /^\[(?:\\.|[^\]\\])*\]/ : /^\{\d+,\d*\}/).exec(row.slice(i));
       if (atom) i += atom[0].length - 1;
-    } else if (
-      (char == "#" || row.startsWith("//", i)) &&
-      (i == start || /\s/.test(row[i - 1]))
-    ) {
+    } else if ((char == "#" || row.startsWith("//", i)) && (i == start || /\s/.test(row[i - 1]))) {
       end = i;
     }
   }
@@ -5612,7 +4906,7 @@ function DomainRegexRejectPattern(pattern) {
   var endsAtHost = pattern.endsWith("$");
   var body = pattern.slice(startsAtHost ? 1 : 0, endsAtHost ? -1 : undefined);
   var tokens = body.match(
-    /\(\?:|\[\^?(?:\\[.dw]|[a-z0-9_.-])+\]|\\[.dw]|\{\d+(?:,\d*)?\}|[a-z0-9_.()|*+?-]/gi,
+    /\(\?:|\[\^?(?:\\[.dw]|[a-z0-9_.-])+\]|\\[.dw]|\{\d+(?:,\d*)?\}|[a-z0-9_.()|*+?-]/gi
   );
   if (!tokens || tokens.join("") != body) return "";
   try {
@@ -5627,8 +4921,7 @@ function DomainRegexRejectPattern(pattern) {
   for (var token of tokens) {
     if (token == "(" || token == "(?:") depth++;
     else if (token == ")") depth--;
-    else if (token == "|" && depth == 0 && (startsAtHost || endsAtHost))
-      return "";
+    else if (token == "|" && depth == 0 && (startsAtHost || endsAtHost)) return "";
     // 通配符和字符类只消耗主机字符，避免把端口、路径或查询值当成主机。
     if (token == ".") hostPattern += hostChar;
     else if (token.startsWith("[") || /^\\[dw]$/.test(token))
@@ -5638,13 +4931,7 @@ function DomainRegexRejectPattern(pattern) {
   var prefix = startsAtHost ? "" : hostChar + "*";
   var suffix = endsAtHost ? "" : hostChar + "*";
   return (
-    "^https?://(?i:" +
-    prefix +
-    "(?:" +
-    hostPattern +
-    ")" +
-    suffix +
-    ")(?::[0-9]+)?(?:[/?#]|$)"
+    "^https?://(?i:" + prefix + "(?:" + hostPattern + ")" + suffix + ")(?::[0-9]+)?(?:[/?#]|$)"
   );
 }
 
@@ -5672,7 +4959,7 @@ function Rule_Policy(content, report, raw = content, exactDomain = false) {
     report.failures.push({
       rule: raw,
       reason: "PROCESS-NAME 暂无可靠的 Quantumult X 转换",
-      compatibility: true,
+      compatibility: true
     });
     return "";
   }
@@ -5681,21 +4968,17 @@ function Rule_Policy(content, report, raw = content, exactDomain = false) {
   if (kind.toLowerCase() == "final") {
     if (fields.length != 2 || !match || match.includes(","))
       return skip("FINAL 规则需要一个有效策略");
-    return RuleNoteJoin(
-      parts.note,
-      kind + ", " + (Ppolicy || NormalizeRulePolicy(match)),
-    );
+    return RuleNoteJoin(parts.note, kind + ", " + (Ppolicy || NormalizeRulePolicy(match)));
   }
   if (
     !urlRegex &&
     !/^(?:domain(?:-suffix|-keyword|-wildcard|-regex)?|host(?:-suffix|-keyword|-wildcard)?|ip-cidr6?|ip6-cidr|ip-asn|geoip|user-agent)$/i.test(
-      kind,
+      kind
     )
   ) {
     return skip("当前解析器没有此分流类型的可靠转换", true);
   }
-  var modifier =
-    /^(?:no-resolve|pre-matching|extended-matching|extend-matching|extend-matchig)$/i;
+  var modifier = /^(?:no-resolve|pre-matching|extended-matching|extend-matching|extend-matchig)$/i;
   var tail = fields.slice(2).filter((part) => !modifier.test(part));
   // URL-REGEX 单独作为重写规则集时沿用既有的缺省拒绝动作。
   var policy = tail.length
@@ -5707,31 +4990,24 @@ function Rule_Policy(content, report, raw = content, exactDomain = false) {
         : "Shawn";
   var options = tail.slice(1);
   if (!match || !policy) return skip("分流缺少匹配内容或有效策略");
-  if (
-    (!urlRegex && !domainRegex && match.includes(",")) ||
-    policy.includes(",")
-  )
+  if ((!urlRegex && !domainRegex && match.includes(",")) || policy.includes(","))
     return skip("含逗号的分流字段无法安全转换", true);
   if (domainRegex && /^\^?(?:[a-z0-9_-]|\\\.|\.\*?)+\$?$/i.test(match)) {
     // 简单域名正则可转为 host-wildcard。保留两端的匹配边界。
     var wildcard = match
       .replace(/^\^|\$$/g, "")
-      .replace(/\\\.|\.\*|\./g, (token) =>
-        token == "\\." ? "." : token == ".*" ? "*" : "?",
-      );
+      .replace(/\\\.|\.\*|\./g, (token) => (token == "\\." ? "." : token == ".*" ? "*" : "?"));
     kind = "host-wildcard";
-    match = (
-      (match[0] == "^" ? "" : "*") +
-      wildcard +
-      (match.endsWith("$") ? "" : "*")
-    ).replace(/\*+/g, "*");
+    match = ((match[0] == "^" ? "" : "*") + wildcard + (match.endsWith("$") ? "" : "*")).replace(
+      /\*+/g,
+      "*"
+    );
   } else if (urlRegex || domainRegex) {
     var reject = /^reject$/i.test(NormalizeRulePolicy(Ppolicy || policy));
     if (reject && !options.length) {
       var pattern = urlRegex ? match : DomainRegexRejectPattern(match);
       if (/^[\x21-\x7e]+$/.test(pattern) && !/^[*+?]/.test(pattern)) {
-        if (flag == 2)
-          return RuleNoteJoin(parts.note, pattern + " url reject-200");
+        if (flag == 2) return RuleNoteJoin(parts.note, pattern + " url reject-200");
         report.rewriteRequired = true;
       }
     }
@@ -5741,21 +5017,17 @@ function Rule_Policy(content, report, raw = content, exactDomain = false) {
   if (
     options.some(
       (option) =>
-        !ruleInterfaceModes.includes(option.toLowerCase()) &&
-        !ruleViaInterface.test(option),
+        !ruleInterfaceModes.includes(option.toLowerCase()) && !ruleViaInterface.test(option)
     )
   ) {
     return skip("分流参数数量或附加参数无法识别，未擅自删除未知条件", true);
   }
   kind = kind.replace(/^ip-cidr6/i, "ip6-cidr").replace(/^domain/i, "host");
-  if (/^host(?:-suffix)?$/i.test(kind))
-    match = match.replace(/^([^:\s]+):\d+$/, "$1");
+  if (/^host(?:-suffix)?$/i.test(kind)) match = match.replace(/^([^:\s]+):\d+$/, "$1");
   if (/^host-suffix$/i.test(kind)) match = match.replace(/^\./, "");
   return RuleNoteJoin(
     parts.note,
-    [kind, match, Ppolicy || NormalizeRulePolicy(policy)]
-      .concat(options)
-      .join(", "),
+    [kind, match, Ppolicy || NormalizeRulePolicy(policy)].concat(options).join(", ")
   );
 }
 
@@ -5763,9 +5035,7 @@ function Rule_Policy(content, report, raw = content, exactDomain = false) {
 function IsRuleHostname(domain) {
   return (
     domain.length <= 254 &&
-    /^(?:[\p{L}\p{N}\p{M}_*?-]{1,63}\.)*[\p{L}\p{N}\p{M}_*?-]{1,63}\.?$/u.test(
-      domain,
-    )
+    /^(?:[\p{L}\p{N}\p{M}_*?-]{1,63}\.)*[\p{L}\p{N}\p{M}_*?-]{1,63}\.?$/u.test(domain)
   );
 }
 
@@ -5779,34 +5049,18 @@ function RuleListEntry(field, exactDomain, policy = Ppolicy || "Shawn") {
   if (ipv4 || ipv6) {
     var bits = ipv6 ? 128 : 32;
     var prefix = address[1] ?? String(bits);
-    if (
-      address.length > 2 ||
-      !/^\d{1,3}$/.test(prefix) ||
-      Number(prefix) > bits
-    )
-      return "";
-    return (
-      (ipv6 ? "ip6-cidr, " : "ip-cidr, ") + ip + "/" + prefix + ", " + policy
-    );
+    if (address.length > 2 || !/^\d{1,3}$/.test(prefix) || Number(prefix) > bits) return "";
+    return (ipv6 ? "ip6-cidr, " : "ip-cidr, ") + ip + "/" + prefix + ", " + policy;
   }
   if (/^\d+(?:\.\d+){3}$/.test(value)) return "";
   var leadingDot = value.startsWith(".");
   var domain = value.replace(/^\+?\./, "");
   if (quoted && leadingDot && !exactDomain) domain = "*." + domain;
   var wildcard = /[*?]/.test(domain);
-  if (
-    !exactDomain &&
-    !leadingDot &&
-    !domain.includes(".") &&
-    domain.toLowerCase() != "localhost"
-  )
+  if (!exactDomain && !leadingDot && !domain.includes(".") && domain.toLowerCase() != "localhost")
     return "";
   if (!IsRuleHostname(domain)) return "";
-  var kind = wildcard
-    ? "host-wildcard"
-    : exactDomain && !leadingDot
-      ? "host"
-      : "host-suffix";
+  var kind = wildcard ? "host-wildcard" : exactDomain && !leadingDot ? "host" : "host-suffix";
   return kind + ", " + domain + ", " + policy;
 }
 
@@ -5823,8 +5077,7 @@ function filter_set(row, pattern, policy) {
     var policyField = /^-?final\s*$/i.test(fields[0]) ? 1 : 2;
     if (
       fields.length > policyField &&
-      (pattern.test(fields[1].trim()) ||
-        (policyField == 2 && pattern.test(fields[2].trim())))
+      (pattern.test(fields[1].trim()) || (policyField == 2 && pattern.test(fields[2].trim())))
     ) {
       fields[policyField] = policy;
     }
@@ -5837,7 +5090,7 @@ function ReplaceReg(rows, replacements) {
     rows = rows.map((item) =>
       flag == 2 || flag == 3
         ? RuleNoteMap(item, (body) => body.replace(pattern, value))
-        : item.replace(pattern, value),
+        : item.replace(pattern, value)
     );
   }
   return rows;
@@ -5866,26 +5119,10 @@ function Reality_Handle(cnt) {
 }
 
 //混合订阅类型，用于未整体进行 base64 encode 以及已经 decode 后的类型
-function Subs2QX(
-  subs,
-  Pudp,
-  Ptfo,
-  Pcert0,
-  PTls13,
-  sources = [],
-  normalized = false,
-) {
+function Subs2QX(subs, Pudp, Ptfo, Pcert0, PTls13, sources = [], normalized = false) {
   var structured = Array.isArray(subs);
   var list0 = structured ? subs : subs.split("\n");
-  var QuanXK = [
-    "shadowsocks=",
-    "trojan=",
-    "vmess=",
-    "http=",
-    "socks5=",
-    "vless=",
-    "anytls=",
-  ];
+  var QuanXK = ["shadowsocks=", "trojan=", "vmess=", "http=", "socks5=", "vless=", "anytls="];
   var SurgeK = [
     "=ss,",
     "=vmess,",
@@ -5897,7 +5134,7 @@ function Subs2QX(
     "=socks5-tls",
     "=anytls",
     "=wireguard,",
-    "=tuic,",
+    "=tuic,"
   ];
   var QXlist = [];
   var convertedFormat = ["Clash", "Surge", "QuanX"].includes(type0)
@@ -5917,35 +5154,24 @@ function Subs2QX(
     if (!record && (row.length <= 3 || /^[;\/#\[]/.test(row))) continue;
     var uri = /^([a-z][\w+.-]*):\/\//i.exec(row);
     var hy2Kind = HY2LineKind(row);
-    var rocket =
-      !uri && typec == "server-shadowrocket" && ShadowrocketProxyKind(row);
+    var rocket = !uri && typec == "server-shadowrocket" && ShadowrocketProxyKind(row);
     var loon = !uri && !rocket && IsLoonNode(row, typec == "server-loon");
     var format = uri
       ? "URI"
       : convertedFormat ||
-        (rocket
-          ? "Shadowrocket"
-          : loon
-            ? "Loon"
-            : hy2Kind == "surge"
-              ? "Surge"
-              : "QuanX");
+        (rocket ? "Shadowrocket" : loon ? "Loon" : hy2Kind == "surge" ? "Surge" : "QuanX");
     var source = sources[i] || { format, raw };
     if (hy2Kind) {
       node = LoonProfileEndpoint(HY2Convert(hy2Kind, list0[i], source), source);
       if (node) {
-        if (!PRelay && source.tlsAdjustment)
-          nodeTLSAdjustments[QXlist.length] = source;
+        if (!PRelay && source.tlsAdjustment) nodeTLSAdjustments[QXlist.length] = source;
         QXlist.push(node);
       }
       continue;
     }
     var mieruKind = MieruLineKind(row);
     if (mieruKind) {
-      node = LoonProfileEndpoint(
-        MieruConvert(mieruKind, list0[i], source),
-        source,
-      );
+      node = LoonProfileEndpoint(MieruConvert(mieruKind, list0[i], source), source);
       if (node) QXlist.push(Palpn ? ALPN_Handle(node, Palpn) : node);
       continue;
     }
@@ -5961,9 +5187,7 @@ function Subs2QX(
       var listi = record ? "" : list0[i].replace(/ /g, "");
       var tag0 =
         !record && list0[i].indexOf("tag=") != -1
-          ? list0[i]
-              .split(/\&*(emoji|udp|tfo|cert|rename|replace)\=/)[0]
-              .split("tag=")[1]
+          ? list0[i].split(/\&*(emoji|udp|tfo|cert|rename|replace)\=/)[0].split("tag=")[1]
           : "";
       list0[i] = type == "ssr" ? list0[i].split(/#|,|，/)[0] : list0[i]; // 2023-04-18 remove type == "vmess" ||
       const NodeCheck = (item) => listi.toLowerCase().indexOf(item) != -1;
@@ -5985,7 +5209,7 @@ function Subs2QX(
               Ptfo,
               Pcert0,
               PTls13,
-              source,
+              source
             );
           } else if (
             share.encoded &&
@@ -6016,12 +5240,7 @@ function Subs2QX(
         } else if (type == "https" || type == "http") {
           var proxy = HttpProxyParts(row);
           if (!proxy) {
-            NodeSkip(
-              sourceType,
-              "HTTP(S) 链接未包含可识别的代理地址",
-              false,
-              source,
-            );
+            NodeSkip(sourceType, "HTTP(S) 链接未包含可识别的代理地址", false, source);
             continue;
           }
           node = HPS2QX(row, proxy, Ptfo, Pcert0, PTls13);
@@ -6043,8 +5262,7 @@ function Subs2QX(
         } else if (QuanXK.some(NodeCheck1)) {
           // QuanX type
           var native = normalized ? row : isQuanX(list0[i], source)[0];
-          if (native)
-            node = QX_TLS(native, Pcert0, PTls13, source.format == "QuanX");
+          if (native) node = QX_TLS(native, Pcert0, PTls13, source.format == "QuanX");
         } else if (SurgeK.some(NodeCheck)) {
           // Surge type, 第2为端口号
           if (!uri) source.format = "Surge";
@@ -6062,17 +5280,11 @@ function Subs2QX(
         }
       } catch (err) {
         if (PNS == skippedBefore)
-          NodeSkip(
-            sourceType,
-            err.nodeReason || "无法读取节点字段",
-            !!err.nodeReason,
-            source,
-          );
+          NodeSkip(sourceType, err.nodeReason || "无法读取节点字段", !!err.nodeReason, source);
         continue;
       }
       if (!node || (Array.isArray(node) && !node.some(Boolean))) {
-        if (PNS == skippedBefore)
-          NodeSkip(sourceType, "无法读取节点字段", false, source);
+        if (PNS == skippedBefore) NodeSkip(sourceType, "无法读取节点字段", false, source);
         continue;
       }
       for (var candidate of Array.isArray(node) ? node : [node]) {
@@ -6082,25 +5294,18 @@ function Subs2QX(
           if (Phost != "") candidate = HOST_Handle(candidate, Phost);
           if (Pobfs != "") candidate = OBFS_Handle(candidate, Pobfs);
           if (Psession != "") candidate = Session_Handle(candidate, Psession);
-          if (Pcsha256 || Ppsha256)
-            candidate = SHA256_Handle(candidate, Pcsha256, Ppsha256);
+          if (Pcsha256 || Ppsha256) candidate = SHA256_Handle(candidate, Pcsha256, Ppsha256);
           if (Palpn != "") candidate = ALPN_Handle(candidate, Palpn);
           candidate = TLS_Check(candidate);
           if (Pudp != 0) candidate = XUDP(candidate, Pudp);
           if (Ptfo != 0) candidate = XTFO(candidate, Ptfo);
           candidate = LoonProfileEndpoint(candidate, source);
           if (candidate) {
-            if (!PRelay && source.tlsAdjustment)
-              nodeTLSAdjustments[QXlist.length] = source;
+            if (!PRelay && source.tlsAdjustment) nodeTLSAdjustments[QXlist.length] = source;
             QXlist.push(candidate);
           }
         } catch (err) {
-          NodeSkip(
-            sourceType,
-            err.nodeReason || "无法处理节点参数",
-            !!err.nodeReason,
-            source,
-          );
+          NodeSkip(sourceType, err.nodeReason || "无法处理节点参数", !!err.nodeReason, source);
         }
       }
     }
@@ -6126,13 +5331,8 @@ function AeadVmess(cnt, aeadp) {
 
 //新版本tls 的检验（存在sha256 参数时）
 function TLS_Check(cnt) {
-  if (
-    !QXNodeField(cnt, "tls-cert-sha256") &&
-    !QXNodeField(cnt, "tls-pubkey-sha256")
-  )
-    return cnt;
-  if (QXNodeField(cnt, "reality-base64-pubkey"))
-    NodeInvalid("REALITY 和 TLS 证书指纹不能同时设置");
+  if (!QXNodeField(cnt, "tls-cert-sha256") && !QXNodeField(cnt, "tls-pubkey-sha256")) return cnt;
+  if (QXNodeField(cnt, "reality-base64-pubkey")) NodeInvalid("REALITY 和 TLS 证书指纹不能同时设置");
   var verification = QXNodeField(cnt, "tls-verification");
   if (verification && TLSCertDomainValue(verification) == "false") {
     NodeInvalid("关闭证书验证会使 SHA-256 指纹失效");
@@ -6154,18 +5354,13 @@ function QX_TLS(cnt, Pcert0, PTls13, preserveVerificationDefault = false) {
       NodeInvalid(
         version < 938 && sourceVerification.includes(".")
           ? "TLS 校验域名需要 Quantumult X build 938+"
-          : "TLS 证书校验值无效",
+          : "TLS 证书校验值无效"
       );
     if (verification != sourceVerification) {
-      cnt = cnt.replace(
-        /(,\s*tls-verification\s*=\s*)[^,]*/i,
-        (_, field) => field + verification,
-      );
+      cnt = cnt.replace(/(,\s*tls-verification\s*=\s*)[^,]*/i, (_, field) => field + verification);
     }
   } else if (
-    (preserveVerificationDefault
-      ? override
-      : !QXNodeField(cnt, "reality-base64-pubkey")) &&
+    (preserveVerificationDefault ? override : !QXNodeField(cnt, "reality-base64-pubkey")) &&
     (HasTLSTransport(cnt) || (override && /^(?:trojan|anytls)\s*=/i.test(cnt)))
   ) {
     var cert = TLSCertParam(Pcert0);
@@ -6197,16 +5392,10 @@ function QX_TLS(cnt, Pcert0, PTls13, preserveVerificationDefault = false) {
 //将sip008格式的订阅转换成quanx格式
 function SIP2QuanX(content, sources = []) {
   var input = JSON.parse(content);
-  var servers = Array.isArray(input)
-    ? input
-    : input && input.version === 1 && input.servers;
+  var servers = Array.isArray(input) ? input : input && input.version === 1 && input.servers;
   if (!Array.isArray(servers)) NodeInvalid("无法读取 SIP008 的 servers 列表");
   nodeCounts.emptyList = servers.length == 0;
-  if (
-    !Array.isArray(input) &&
-    Number.isSafeInteger(input.bytes_used) &&
-    input.bytes_used >= 0
-  ) {
+  if (!Array.isArray(input) && Number.isSafeInteger(input.bytes_used) && input.bytes_used >= 0) {
     if (Finfo.bytes_used === undefined) {
       Finfo = { bytes_used: input.bytes_used };
       var inputRemaining = input.bytes_remaining;
@@ -6216,16 +5405,9 @@ function SIP2QuanX(content, sources = []) {
     if (Pinfo && !nodeFlow) {
       var used = Finfo.bytes_used;
       var remaining = Finfo.bytes_remaining;
-      nodeFlow =
-        manualFlowSummary ||
-        FlowSummary(used + remaining, used, Finfo.expire_date);
+      nodeFlow = manualFlowSummary || FlowSummary(used + remaining, used, Finfo.expire_date);
       if (!nodeFlow) {
-        nodeFlow =
-          "流量" +
-          noticeSeparator +
-          "已用 " +
-          (used / 1024 ** 3).toFixed(2) +
-          " GB";
+        nodeFlow = "流量" + noticeSeparator + "已用 " + (used / 1024 ** 3).toFixed(2) + " GB";
         if (remaining === 0) nodeFlow += noticeSeparator + "剩余 0.00 GB";
       }
     }
@@ -6237,38 +5419,26 @@ function SIP2QuanX(content, sources = []) {
       var source = {
         format: "SIP008",
         raw: exact ? records[index] : JSON.stringify(server),
-        fields: !exact,
+        fields: !exact
       };
       try {
-        if (
-          !server ||
-          !LegacyNodeValue(server.password) ||
-          !LegacyNodeValue(server.method)
-        ) {
+        if (!server || !LegacyNodeValue(server.password) || !LegacyNodeValue(server.method)) {
           NodeInvalid("认证字段或加密方式缺失或无效");
         }
-        var endpoint =
-          NodeHost(server.server) + ":" + NodePort(server.server_port);
+        var endpoint = NodeHost(server.server) + ":" + NodePort(server.server_port);
         var options = "";
         if (server.plugin || server.plugin_opts) {
           if (
-            (server.plugin &&
-              !/^(?:obfs-local|simple-obfs|obfs)$/.test(server.plugin)) ||
+            (server.plugin && !/^(?:obfs-local|simple-obfs|obfs)$/.test(server.plugin)) ||
             typeof server.plugin_opts != "string"
           ) {
             NodeInvalid("无法等价转换 SIP008 的插件");
           }
-          var fields = NodeFields(
-            server.plugin_opts.replace(/;/g, ",").replace(/,$/, ""),
-            false,
-          );
+          var fields = NodeFields(server.plugin_opts.replace(/;/g, ",").replace(/,$/, ""), false);
           if (
             !/^(?:http|tls)$/.test(fields.obfs) ||
-            Object.keys(fields).some(
-              (key) => key != "obfs" && key != "obfs-host",
-            ) ||
-            (fields["obfs-host"] !== undefined &&
-              !NodeHostname(fields["obfs-host"]))
+            Object.keys(fields).some((key) => key != "obfs" && key != "obfs-host") ||
+            (fields["obfs-host"] !== undefined && !NodeHostname(fields["obfs-host"]))
           ) {
             NodeInvalid("无法等价转换 SIP008 的插件选项");
           }
@@ -6285,7 +5455,7 @@ function SIP2QuanX(content, sources = []) {
             "password=" + server.password,
             "method=" + server.method,
             options,
-            "tag=" + name,
+            "tag=" + name
           ]
             .filter(Boolean)
             .join(", ")
@@ -6295,7 +5465,7 @@ function SIP2QuanX(content, sources = []) {
           "ss",
           err.nodeReason || "无法读取 SIP008 节点字段",
           !!err.nodeReason,
-          source,
+          source
         );
       }
     })
@@ -6316,27 +5486,20 @@ function HPS2QX(uri, proxy, Ptfo, Pcert0, PTls13) {
     fields.push("username=" + user, "password=" + secret);
   }
   if (proxy.tls) {
-    fields.push(
-      "over-tls=true",
-      TLSCertParam(Pcert0, TLSFromURI(uri)),
-      "tls13=" + (PTls13 == 1),
-    );
+    fields.push("over-tls=true", TLSCertParam(Pcert0, TLSFromURI(uri)), "tls13=" + (PTls13 == 1));
     var match = /[?&](?:peer|sni)=([^&#]*)/i.exec(uri.split("#", 1)[0]);
-    if (match && match[1])
-      fields.push("tls-host=" + TLSHostValue(decodeURIComponent(match[1])));
+    if (match && match[1]) fields.push("tls-host=" + TLSHostValue(decodeURIComponent(match[1])));
   }
   fields.push(
     "fast-open=" + (Ptfo == 1),
-    "tag=" + (proxy.tag ? decodeURIComponent(proxy.tag) : proxy.endpoint),
+    "tag=" + (proxy.tag ? decodeURIComponent(proxy.tag) : proxy.endpoint)
   );
   return "http=" + fields.join(", ");
 }
 
 //quantumult 格式的 vmess URI 转换
 function VQ2QX(subs, Pudp, Ptfo, Pcert0, PTls13) {
-  var server = String(
-    Base64.decode(subs.replace("vmess://", "").trim()).split("\u0000")[0],
-  );
+  var server = String(Base64.decode(subs.replace("vmess://", "").trim()).split("\u0000")[0]);
   var node = "";
   var ip =
     "vmess=" +
@@ -6349,8 +5512,7 @@ function VQ2QX(subs, Pudp, Ptfo, Pcert0, PTls13) {
     server.split(",")[4].split('"')[1] +
     ", ";
   var tag = "tag=" + server.split("=")[0];
-  var tfo =
-    subs.indexOf("tfo=1") != -1 ? "fast-open=true, " : "fast-open=false, ";
+  var tfo = subs.indexOf("tfo=1") != -1 ? "fast-open=true, " : "fast-open=false, ";
   var udp = Pudp == 1 ? "udp-relay=false, " : "udp-relay=false, "; // 不支持 vmess 类型 udp
   node = ip + tfo + udp;
   var obfs = "";
@@ -6371,9 +5533,7 @@ function VQ2QX(subs, Pudp, Ptfo, Pcert0, PTls13) {
     obfs = obfs + uri;
     var host =
       server.indexOf("obfs-header=") != -1
-        ? "obfs-host=" +
-          server.split('obfs-header="Host:')[1].split("[")[0].trim() +
-          ", "
+        ? "obfs-host=" + server.split('obfs-header="Host:')[1].split("[")[0].trim() + ", "
         : "";
     obfs = obfs + host;
   } else if (server.indexOf("obfs=http") != -1) {
@@ -6385,9 +5545,7 @@ function VQ2QX(subs, Pudp, Ptfo, Pcert0, PTls13) {
     obfs = obfs + uri;
     var host =
       server.indexOf("obfs-header=") != -1
-        ? "obfs-host=" +
-          server.split('obfs-header="Host:')[1].split("[")[0].trim() +
-          ", "
+        ? "obfs-host=" + server.split('obfs-header="Host:')[1].split("[")[0].trim() + ", "
         : "";
     obfs = obfs + host;
   }
@@ -6402,15 +5560,10 @@ function VQ2QX(subs, Pudp, Ptfo, Pcert0, PTls13) {
 
 function ReadShareURI(row) {
   row = row.replace(/\r$/, "");
-  var parts =
-    /^[a-z][\w+.-]*:\/\/([^?#\r\n]+)(?:\?([^#\r\n]*))?(?:#([^\r\n]*))?$/i.exec(
-      row,
-    );
+  var parts = /^[a-z][\w+.-]*:\/\/([^?#\r\n]+)(?:\?([^#\r\n]*))?(?:#([^\r\n]*))?$/i.exec(row);
   if (!parts) NodeInvalid("节点分享链接格式无效");
   var encoded = !parts[1].includes("@") && !/:\d+\/?$/.test(parts[1]);
-  var address = encoded
-    ? Base64.decode(parts[1], true).replace(/\u0000+$/, "")
-    : parts[1];
+  var address = encoded ? Base64.decode(parts[1], true).replace(/\u0000+$/, "") : parts[1];
   return { address, encoded, query: parts[2], fragment: parts[3] };
 }
 
@@ -6418,16 +5571,11 @@ function ShadowrocketShareNode(protocol, row, share, source) {
   var socks = protocol == "socks" || protocol == "ssocks";
   var { address, encoded } = share;
   var at = address.lastIndexOf("@");
-  var endpoint = /^(\[[^\]]+\]|[^:/@\s]+):(\d+)\/?$/.exec(
-    address.slice(at + 1),
-  );
-  if (!endpoint || (at < 0 && !socks))
-    NodeInvalid("分享链接缺少有效的服务器、端口或认证");
+  var endpoint = /^(\[[^\]]+\]|[^:/@\s]+):(\d+)\/?$/.exec(address.slice(at + 1));
+  if (!endpoint || (at < 0 && !socks)) NodeInvalid("分享链接缺少有效的服务器、端口或认证");
   var userinfo = at < 0 ? "" : address.slice(0, at);
   var separator =
-    protocol == "trojan" && !/^(?:none|auto):/i.test(userinfo)
-      ? -1
-      : userinfo.indexOf(":");
+    protocol == "trojan" && !/^(?:none|auto):/i.test(userinfo) ? -1 : userinfo.indexOf(":");
   var user = separator < 0 ? "" : userinfo.slice(0, separator);
   var secret = userinfo.slice(separator + 1);
   if (!encoded) {
@@ -6441,10 +5589,7 @@ function ShadowrocketShareNode(protocol, row, share, source) {
     options.remark ||
     (socks
       ? endpoint[1]
-      : (protocol == "vless" ? " [vless]" : "") +
-        endpoint[1] +
-        ":" +
-        endpoint[2]);
+      : (protocol == "vless" ? " [vless]" : "") + endpoint[1] + ":" + endpoint[2]);
   return ShadowrocketNode(
     {
       protocol,
@@ -6454,20 +5599,17 @@ function ShadowrocketShareNode(protocol, row, share, source) {
       user,
       secret,
       options,
-      uri: row,
+      uri: row
     },
-    source,
+    source
   );
 }
 
 function ShadowrocketProxyKind(row) {
-  var match =
-    /^(?![#;\/\[])[^=\r\n]+\s*=\s*(vmess|vless)\s*,[^,\r\n]+,[ \t]*\d+[ \t]*,/i.exec(
-      row.trim(),
-    );
-  return match &&
-    /,[ \t]*password[ \t]*=/i.test(row) &&
-    !/,[ \t]*username[ \t]*=/i.test(row)
+  var match = /^(?![#;\/\[])[^=\r\n]+\s*=\s*(vmess|vless)\s*,[^,\r\n]+,[ \t]*\d+[ \t]*,/i.exec(
+    row.trim()
+  );
+  return match && /,[ \t]*password[ \t]*=/i.test(row) && !/,[ \t]*username[ \t]*=/i.test(row)
     ? match[1].toLowerCase()
     : "";
 }
@@ -6476,16 +5618,13 @@ function ShadowrocketProxyLine(row, protocol, source) {
   if (protocol == "vless" && version < 821)
     return NodeSkip(protocol, "需要 Quantumult X build 821+", true, source);
   var equal = row.indexOf("=");
-  var [, host, port, ...fields] = SplitLoonFields(
-    row.slice(equal + 1),
-    "Shadowrocket",
-  );
+  var [, host, port, ...fields] = SplitLoonFields(row.slice(equal + 1), "Shadowrocket");
   var options = ReadLoonOptions(fields, "Shadowrocket");
   options.obfsparam ??= options["obfs-host"];
   options.tls ??= options["over-tls"];
   var verification = TLSFromSkipVerify(
     options.insecure ?? options.allowinsecure ?? options["skip-cert-verify"],
-    options.vcn ?? options["server-cert-verify-name"],
+    options.vcn ?? options["server-cert-verify-name"]
   );
   return ShadowrocketNode(
     {
@@ -6496,9 +5635,9 @@ function ShadowrocketProxyLine(row, protocol, source) {
       user: options.method ?? "",
       secret: options.password ?? "",
       options,
-      verification,
+      verification
     },
-    source,
+    source
   );
 }
 
@@ -6507,9 +5646,7 @@ function ShadowrocketNode(node, source) {
   var socks = protocol == "socks" || protocol == "ssocks";
   if (
     /[\x00-\x1f\x7f\u0085\u2028\u2029]/.test(name) ||
-    [user, secret].some(
-      (value) => value && (!LegacyNodeValue(value) || /tag\s*=/i.test(value)),
-    )
+    [user, secret].some((value) => value && (!LegacyNodeValue(value) || /tag\s*=/i.test(value)))
   ) {
     NodeInvalid("分享节点名称或认证字段无法安全表示");
   }
@@ -6519,54 +5656,39 @@ function ShadowrocketNode(node, source) {
     NodeInvalid("分享节点的安全层无法等价转换");
   var tls = NodeBool(
     options.tls,
-    requiredTLS || security == "tls" || security == "reality" || !!options.pbk,
+    requiredTLS || security == "tls" || security == "reality" || !!options.pbk
   );
   if (requiredTLS && !tls) NodeInvalid("节点协议与关闭 TLS 的参数冲突");
   var sni = tls ? TLSHostValue(options.peer || options.sni) : "";
-  if (sni.toLowerCase() == "off")
-    NodeInvalid("当前目标格式无法保留禁用 SNI 的设置");
+  if (sni.toLowerCase() == "off") NodeInvalid("当前目标格式无法保留禁用 SNI 的设置");
   var fields = [(socks ? "socks5" : protocol) + "=" + host + ":" + port];
   var reality;
   var verification;
   if (socks) {
-    if ((secret && !user) || (user && !secret))
-      NodeInvalid("SOCKS 认证字段不完整");
+    if ((secret && !user) || (user && !secret)) NodeInvalid("SOCKS 认证字段不完整");
     if (user) fields.push("username=" + user, "password=" + secret);
     if (tls) fields.push("over-tls=true");
     if (sni) fields.push("tls-host=" + sni);
   } else {
-    if (!secret || !LegacyNodeValue(secret))
-      NodeInvalid("分享节点缺少认证字段");
+    if (!secret || !LegacyNodeValue(secret)) NodeInvalid("分享节点缺少认证字段");
     if (protocol == "vmess") {
       var cipher = user.toLowerCase();
       if (!cipher || cipher == "auto") cipher = "aes-128-gcm";
       if (
-        ![
-          "none",
-          "aes-128-gcm",
-          "chacha20-poly1305",
-          "chacha20-ietf-poly1305",
-        ].includes(cipher)
+        !["none", "aes-128-gcm", "chacha20-poly1305", "chacha20-ietf-poly1305"].includes(cipher)
       ) {
         NodeInvalid("VMess 加密方式无法等价转换");
       }
       fields.push("method=" + cipher);
       var aid = options.alterid ?? options.aid;
-      if (aid !== undefined && !/^\d+$/.test(aid))
-        NodeInvalid("VMess Alter ID 无效");
+      if (aid !== undefined && !/^\d+$/.test(aid)) NodeInvalid("VMess Alter ID 无效");
       if (aid === undefined || Number(aid) !== 0) fields.push("aead=false");
     } else if (protocol == "vless") {
-      if (user && !/^(?:none|auto)$/i.test(user))
-        NodeInvalid("VLESS 加密方式无法等价转换");
+      if (user && !/^(?:none|auto)$/i.test(user)) NodeInvalid("VLESS 加密方式无法等价转换");
       fields.push("method=none");
     }
     fields.push("password=" + secret);
-    var network = (
-      options.obfs ||
-      options.network ||
-      options.type ||
-      "tcp"
-    ).toLowerCase();
+    var network = (options.obfs || options.network || options.type || "tcp").toLowerCase();
     var ws = network == "websocket" || network == "ws";
     var http = network == "http";
     if (
@@ -6578,19 +5700,12 @@ function ShadowrocketNode(node, source) {
     var wsHost = options.obfsparam || options.wshost || options.host;
     if (wsHost && wsHost.startsWith("{")) {
       var headers = JSON.parse(wsHost);
-      if (
-        !headers ||
-        Object.keys(headers).some((key) => key.toLowerCase() != "host")
-      ) {
+      if (!headers || Object.keys(headers).some((key) => key.toLowerCase() != "host")) {
         NodeInvalid("无法等价保留 WebSocket 的附加请求头");
       }
       wsHost = headers.Host ?? headers.host;
     }
-    if (
-      options.pbk !== undefined ||
-      options.sid !== undefined ||
-      security == "reality"
-    ) {
+    if (options.pbk !== undefined || options.sid !== undefined || security == "reality") {
       reality = ClashReality(
         {
           type: protocol,
@@ -6599,13 +5714,10 @@ function ShadowrocketNode(node, source) {
           servername: sni,
           sni,
           network: ws ? "ws" : "tcp",
-          "reality-opts": {
-            "public-key": options.pbk,
-            "short-id": options.sid,
-          },
+          "reality-opts": { "public-key": options.pbk, "short-id": options.sid }
         },
         "Shadowrocket",
-        wsHost,
+        wsHost
       );
       sni = reality.sni;
       fields.push(reality.fields);
@@ -6616,25 +5728,18 @@ function ShadowrocketNode(node, source) {
         (options.xtls && !/^[02]$/.test(options.xtls))
       )
         NodeInvalid("VLESS 流控模式无法等价转换");
-      if (options.flow || options.xtls == "2")
-        fields.push("vless-flow=xtls-rprx-vision");
+      if (options.flow || options.xtls == "2") fields.push("vless-flow=xtls-rprx-vision");
     }
     if (ws || http) {
       fields.push("obfs=" + (http ? "http" : tls ? "wss" : "ws"));
       var obfsHost;
-      if (
-        tls &&
-        protocol == "vless" &&
-        !reality &&
-        !options.pcs &&
-        !options.pinsha256
-      ) {
+      if (tls && protocol == "vless" && !reality && !options.pcs && !options.pinsha256) {
         var wss = VLESSWebSocketTLS(
           sni,
           wsHost,
           node.uri ? TLSFromURI(node.uri) : node.verification,
           Pcert0,
-          source,
+          source
         );
         obfsHost = wss.host;
         verification = wss.verification;
@@ -6650,16 +5755,11 @@ function ShadowrocketNode(node, source) {
       var tlsHost = sni || TLSHostValue(wsHost);
       if (tlsHost) fields.push((trojan ? "tls-host=" : "obfs-host=") + tlsHost);
     }
-    fields.push(
-      "udp-relay=" + (protocol != "vmess" && NodeBool(options.udp, false)),
-    );
+    fields.push("udp-relay=" + (protocol != "vmess" && NodeBool(options.udp, false)));
   }
   if (tls && !reality) {
     fields.push(
-      TLSCertParam(
-        Pcert0,
-        verification ?? (node.uri ? TLSFromURI(node.uri) : node.verification),
-      ),
+      TLSCertParam(Pcert0, verification ?? (node.uri ? TLSFromURI(node.uri) : node.verification))
     );
     if (PTls13 == 1) fields.push("tls13=true");
   }
@@ -6668,11 +5768,7 @@ function ShadowrocketNode(node, source) {
 }
 
 function SharePathField(path) {
-  if (
-    typeof path != "string" ||
-    !LegacyNodeValue(path) ||
-    /\s|tag\s*=/i.test(path)
-  ) {
+  if (typeof path != "string" || !LegacyNodeValue(path) || /\s|tag\s*=/i.test(path)) {
     NodeInvalid("WebSocket 或 HTTP 路径无法安全表示");
   }
   return "obfs-uri=" + (path.startsWith("/") ? path : "/" + path);
@@ -6692,48 +5788,30 @@ function V2QX(record, Ptfo, Pcert0, PTls13, source) {
   var port = NodePort(record.port);
   var label = record.ps ?? "";
   var name = getValue(() => decodeURIComponent(label), label);
-  if (
-    typeof label != "string" ||
-    /[\x00-\x1f\x7f\u0085\u2028\u2029]/.test(name)
-  ) {
+  if (typeof label != "string" || /[\x00-\x1f\x7f\u0085\u2028\u2029]/.test(name)) {
     NodeInvalid("v2rayN VMess 节点名无法安全表示");
   }
   if (
     ["host", "path"].some(
-      (key) =>
-        record[key] != null &&
-        record[key] !== "" &&
-        !NodeSafeValue(record[key]),
+      (key) => record[key] != null && record[key] !== "" && !NodeSafeValue(record[key])
     )
   ) {
     NodeInvalid("v2rayN VMess Host 或路径无法安全表示");
   }
   var cipher = record.scy ?? "";
   if (cipher === "" || cipher === "auto") cipher = "aes-128-gcm";
-  if (
-    ![
-      "none",
-      "aes-128-gcm",
-      "chacha20-poly1305",
-      "chacha20-ietf-poly1305",
-    ].includes(cipher)
-  ) {
+  if (!["none", "aes-128-gcm", "chacha20-poly1305", "chacha20-ietf-poly1305"].includes(cipher)) {
     NodeInvalid("v2rayN VMess 加密方式无法等价转换");
   }
   var obfs = Fobfs(record, Pcert0, PTls13);
-  if (obfs == "NOT-SUPPORTTED")
-    return NodeTransportSkip("vmess", record.net, source);
-  var fields = [
-    "vmess=" + host + ":" + port,
-    "method=" + cipher,
-    "password=" + record.id,
-  ];
+  if (obfs == "NOT-SUPPORTTED") return NodeTransportSkip("vmess", record.net, source);
+  var fields = ["vmess=" + host + ":" + port, "method=" + cipher, "password=" + record.id];
   if (obfs) fields.push(obfs);
   fields.push(
     "fast-open=" + (Ptfo == 1),
     "udp-relay=false",
     "aead=" + (!record.aid || record.aid == "0"),
-    "tag=" + name,
+    "tag=" + name
   );
   return fields.join(", ");
 }
@@ -6744,19 +5822,14 @@ function Fobfs(jsonl, Pcert0, PTls13) {
   var cert = Pcert0;
   var tls = jsonl.tls == "tls";
   var network = jsonl.net === "raw" ? "tcp" : jsonl.net || "tcp";
-  if (jsonl.tls && jsonl.tls != "none" && !tls)
-    NodeInvalid("v2rayN VMess 安全层无法等价转换");
+  if (jsonl.tls && jsonl.tls != "none" && !tls) NodeInvalid("v2rayN VMess 安全层无法等价转换");
   if (tls && jsonl.type == "http" && (network == "tcp" || network == "none")) {
     NodeInvalid("当前目标格式无法同时保留 VMess HTTP 混淆和 TLS");
   }
-  if (tls && jsonl.pcs)
-    NodeInvalid("v2rayN 证书链指纹无法等价转换为 Quantumult X 叶证书指纹");
+  if (tls && jsonl.pcs) NodeInvalid("v2rayN 证书链指纹无法等价转换为 Quantumult X 叶证书指纹");
   tcert = TLSCertParam(
     cert,
-    TLSFromSkipVerify(
-      jsonl.allowInsecure ?? jsonl.insecure,
-      tls ? jsonl.vcn : undefined,
-    ),
+    TLSFromSkipVerify(jsonl.allowInsecure ?? jsonl.insecure, tls ? jsonl.vcn : undefined)
   );
   var alpn = tls ? TLSALPNList(jsonl.alpn) : "";
   if (alpn) tcert += ", tls-alpn=" + alpn;
@@ -6766,8 +5839,7 @@ function Fobfs(jsonl, Pcert0, PTls13) {
   tls13 = PTls13 == 1 ? "tls13=true" : "tls13=false";
   if (network == "ws" && tls) {
     obfs0 = "obfs=wss, " + tcert + ", " + tls13 + ", ";
-    uri0 =
-      jsonl.path && jsonl.path != "" ? "obfs-uri=" + jsonl.path : "obfs-uri=/";
+    uri0 = jsonl.path && jsonl.path != "" ? "obfs-uri=" + jsonl.path : "obfs-uri=/";
     uri0 = uri0.indexOf("uri=/") != -1 ? uri0 : uri0.replace("uri=", "uri=/");
     var wsHost = sni ? TLSWebSocketHost(sni, jsonl.host) : jsonl.host;
     host0 = wsHost ? "obfs-host=" + wsHost + ", " : "";
@@ -6775,11 +5847,9 @@ function Fobfs(jsonl, Pcert0, PTls13) {
     return obfsi.join(", ");
   } else if (network == "ws") {
     obfs0 = "obfs=ws";
-    uri0 =
-      jsonl.path && jsonl.path != "" ? "obfs-uri=" + jsonl.path : "obfs-uri=/";
+    uri0 = jsonl.path && jsonl.path != "" ? "obfs-uri=" + jsonl.path : "obfs-uri=/";
     uri0 = uri0.indexOf("uri=/") != -1 ? uri0 : uri0.replace("uri=", "uri=/");
-    host0 =
-      jsonl.host && jsonl.host != "" ? "obfs-host=" + jsonl.host + ", " : "";
+    host0 = jsonl.host && jsonl.host != "" ? "obfs-host=" + jsonl.host + ", " : "";
     obfsi.push(obfs0, host0 + uri0);
     return obfsi.join(", ");
   } else if (tls && (network == "tcp" || network == "none")) {
@@ -6793,11 +5863,9 @@ function Fobfs(jsonl, Pcert0, PTls13) {
     return obfsi.join(", ");
   } else if ((network == "tcp" || network == "none") && jsonl.type == "http") {
     obfs0 = "obfs=http";
-    uri0 =
-      jsonl.path && jsonl.path != "" ? "obfs-uri=" + jsonl.path : "obfs-uri=/";
+    uri0 = jsonl.path && jsonl.path != "" ? "obfs-uri=" + jsonl.path : "obfs-uri=/";
     uri0 = uri0.indexOf("uri=/") != -1 ? uri0 : uri0.replace("uri=", "uri=/");
-    host0 =
-      jsonl.host && jsonl.host != "" ? "obfs-host=" + jsonl.host + ", " : "";
+    host0 = jsonl.host && jsonl.host != "" ? "obfs-host=" + jsonl.host + ", " : "";
     obfsi.push(obfs0, host0 + uri0);
     return obfsi.join(", ");
   } else if (network != "tcp" && network != "none") {
@@ -6816,8 +5884,7 @@ function Fobfs(jsonl, Pcert0, PTls13) {
 }
 
 function TLSALPNList(value) {
-  if (value == null || value === "" || (Array.isArray(value) && !value.length))
-    return "";
+  if (value == null || value === "" || (Array.isArray(value) && !value.length)) return "";
   if (version < 712) NodeInvalid("ALPN 需要 Quantumult X build 712+");
   var parts = typeof value == "string" ? value.split(",") : value;
   if (!Array.isArray(parts) || parts.some((part) => typeof part != "string"))
@@ -6848,7 +5915,7 @@ function ToDot(cnt) {
 function FilterRuleRegex(rows) {
   for (var [parameter, pattern] of [
     ["regex", Preg],
-    ["regout", Pregout],
+    ["regout", Pregout]
   ]) {
     if (!pattern || !rows.length) continue;
     var expression;
@@ -6857,9 +5924,7 @@ function FilterRuleRegex(rows) {
     } catch (err) {
       NodeInvalid(parameter + " 筛选正则无效，请检查参数。");
     }
-    rows = rows.filter(
-      (row) => expression.test(RuleNoteBody(row)) == (parameter == "regex"),
-    );
+    rows = rows.filter((row) => expression.test(RuleNoteBody(row)) == (parameter == "regex"));
   }
   return rows;
 }
@@ -6892,17 +5957,11 @@ function FilterScript(servers, script) {
     if (
       Array.isArray(include) &&
       include.length === servers.length &&
-      Array.from(include).every(
-        (value) => typeof value === "boolean" || value === 0 || value === 1,
-      )
+      Array.from(include).every((value) => typeof value === "boolean" || value === 0 || value === 1)
     ) {
       return include;
     }
-    nodeIssues.push(
-      "脚本筛选失败" +
-        noticeSeparator +
-        "sfilter 需为每个节点返回布尔值或 0/1。",
-    );
+    nodeIssues.push("脚本筛选失败" + noticeSeparator + "sfilter 需为每个节点返回布尔值或 0/1。");
   } catch (err) {
     nodeIssues.push("脚本筛选失败，请检查 sfilter 参数。");
   }
@@ -6912,9 +5971,9 @@ function FilterScript(servers, script) {
 //SSR 类型 URI 转换 quanx 格式
 function SSR2QX(subs, Pudp, Ptfo) {
   var nssr = [];
-  var cnt = Base64.decode(
-    subs.split("ssr://")[1].replace(/-/g, "+").replace(/_/g, "/"),
-  ).split("\u0000")[0];
+  var cnt = Base64.decode(subs.split("ssr://")[1].replace(/-/g, "+").replace(/_/g, "/")).split(
+    "\u0000"
+  )[0];
   var obfshost = "";
   var oparam = "";
   if (cnt.split(":").length <= 8) {
@@ -6923,23 +5982,18 @@ function SSR2QX(subs, Pudp, Ptfo) {
     ip = cnt.split(":")[0] + ":" + cnt.split(":")[1];
     pwd =
       "password=" +
-      Base64.decode(
-        cnt.split("/?")[0].split(":")[5].replace(/-/g, "+").replace(/_/g, "/"),
-      ).split("\u0000")[0];
+      Base64.decode(cnt.split("/?")[0].split(":")[5].replace(/-/g, "+").replace(/_/g, "/")).split(
+        "\u0000"
+      )[0];
     mtd = "method=" + cnt.split(":")[3];
     obfs = cnt.split(":")[4] != "plain" ? "obfs=" + cnt.split(":")[4] : ""; //plain?
-    ssrp =
-      cnt.split(":")[2] != "origin" ? "ssr-protocol=" + cnt.split(":")[2] : ""; //origin?
+    ssrp = cnt.split(":")[2] != "origin" ? "ssr-protocol=" + cnt.split(":")[2] : ""; //origin?
     if (cnt.indexOf("obfsparam=") != -1 && obfs != "") {
       obfshost =
         cnt.split("obfsparam=")[1].split("&")[0] != ""
           ? "obfs-host=" +
             Base64.decode(
-              cnt
-                .split("obfsparam=")[1]
-                .split("&")[0]
-                .replace(/-/g, "+")
-                .replace(/_/g, "/"),
+              cnt.split("obfsparam=")[1].split("&")[0].replace(/-/g, "+").replace(/_/g, "/")
             )
               .split(",")[0]
               .split("\u0000")[0]
@@ -6950,11 +6004,7 @@ function SSR2QX(subs, Pudp, Ptfo) {
         cnt.split("protoparam=")[1].split("&")[0] != ""
           ? "ssr-protocol-param=" +
             Base64.decode(
-              cnt
-                .split("protoparam=")[1]
-                .split("&")[0]
-                .replace(/-/g, "+")
-                .replace(/_/g, "/"),
+              cnt.split("protoparam=")[1].split("&")[0].replace(/-/g, "+").replace(/_/g, "/")
             )
               .split(",")[0]
               .split("\u0000")[0]
@@ -6963,26 +6013,11 @@ function SSR2QX(subs, Pudp, Ptfo) {
     tag =
       "tag=" +
       Base64.decode(
-        cnt
-          .split("remarks=")[1]
-          .split("&")[0]
-          .replace(/-/g, "+")
-          .replace(/_/g, "/"),
+        cnt.split("remarks=")[1].split("&")[0].replace(/-/g, "+").replace(/_/g, "/")
       ).split("\u0000")[0];
     pudp = Pudp == 1 ? "udp-relay=true" : "udp-relay=false";
     ptfo = Ptfo == 1 ? "fast-open=true" : "fast-open=false";
-    nssr.push(
-      type + ip,
-      pwd,
-      mtd,
-      obfs,
-      obfshost,
-      oparam,
-      ssrp,
-      pudp,
-      ptfo,
-      tag,
-    );
+    nssr.push(type + ip, pwd, mtd, obfs, obfshost, oparam, ssrp, pudp, ptfo, tag);
     QX = nssr.filter(Boolean).join(", ");
   } else {
     QX = "";
@@ -7020,17 +6055,14 @@ function ExtendedClashType(type) {
 }
 
 function NodeSubscriptionPayload(content) {
-  var text = content
-    .trim()
-    .replace(/^(?:[ \t]*(?:[#;]|\/\/[ \t])[^\n]*\n)+/, "");
+  var text = content.trim().replace(/^(?:[ \t]*(?:[#;]|\/\/[ \t])[^\n]*\n)+/, "");
   var compact = text.replace(/\s/g, "");
   var nextLine = text.indexOf("\n");
   // 兼容旧式首行说明，仅在说明含 Base64 之外的字符时跳过该行。
   if (nextLine >= 0 && /[^A-Za-z0-9+/_=\s-]/.test(text.slice(0, nextLine))) {
     compact = text.slice(nextLine + 1).replace(/\s/g, "");
   }
-  return /^[A-Za-z0-9+/_-]+={0,2}$/.test(compact) &&
-    compact.replace(/=+$/, "").length % 4 != 1
+  return /^[A-Za-z0-9+/_-]+={0,2}$/.test(compact) && compact.replace(/=+$/, "").length % 4 != 1
     ? compact
     : "";
 }
@@ -7083,9 +6115,7 @@ function DecodeNodeSubscription(payload) {
     return (
       ExtendedNodeLine(row) ||
       /^[a-z][\w+.-]*:\/\//i.test(row) ||
-      /^(?:shadowsocks|vmess|vless|trojan|anytls|http|socks5|wireguard|tuic)\s*=/i.test(
-        row,
-      ) ||
+      /^(?:shadowsocks|vmess|vless|trojan|anytls|http|socks5|wireguard|tuic)\s*=/i.test(row) ||
       isSurge(row) ||
       IsLoonNode(row)
     );
@@ -7115,8 +6145,7 @@ function ExtendedClashSnippet(content) {
 }
 
 function FlowMapKeys(text) {
-  var tokens =
-    /"(?:\\[\s\S]|[^"\\])*"|'(?:''|[^'])*'|[\[\]{},]|[a-z][\w-]*(?=\s*:)/gi;
+  var tokens = /"(?:\\[\s\S]|[^"\\])*"|'(?:''|[^'])*'|[\[\]{},]|[a-z][\w-]*(?=\s*:)/gi;
   var separator = /\s*:\s*/y;
   var keys = new Map();
   var depth = 0,
@@ -7128,14 +6157,9 @@ function FlowMapKeys(text) {
       if (depth == 1) start = token.index + 1;
     } else if (part == "}" || part == "]") depth--;
     else if (depth == 1 && part == ",") start = token.index + 1;
-    else if (
-      depth == 1 &&
-      start >= 0 &&
-      !text.slice(start, token.index).trim()
-    ) {
+    else if (depth == 1 && start >= 0 && !text.slice(start, token.index).trim()) {
       separator.lastIndex = token.index + part.length;
-      if (separator.test(text))
-        keys.set(part.replace(/^(["'])(.*)\1$/, "$2"), separator.lastIndex);
+      if (separator.test(text)) keys.set(part.replace(/^(["'])(.*)\1$/, "$2"), separator.lastIndex);
     }
   }
   return keys;
@@ -7172,9 +6196,7 @@ function ClashSourceRecords(text, wrappedSnippet, flowKeys) {
   var trimmed = text.trim();
   if (/^[{\[]/.test(trimmed)) {
     var rows = FlowNodeRecords(trimmed, "proxies", flowKeys);
-    return !rows.length && wrappedSnippet && trimmed.startsWith("{")
-      ? [trimmed]
-      : rows;
+    return !rows.length && wrappedSnippet && trimmed.startsWith("{") ? [trimmed] : rows;
   }
   var lines = text.split("\n");
   var header = -1,
@@ -7186,12 +6208,8 @@ function ClashSourceRecords(text, wrappedSnippet, flowKeys) {
       headerIndent = key[1].length;
     }
   }
-  var tail =
-    header >= 0
-      ? lines[header].slice(lines[header].indexOf(":") + 1).trimStart()
-      : "";
-  if (tail.startsWith("["))
-    return FlowNodeRecords([tail, ...lines.slice(header + 1)].join("\n"));
+  var tail = header >= 0 ? lines[header].slice(lines[header].indexOf(":") + 1).trimStart() : "";
+  if (tail.startsWith("[")) return FlowNodeRecords([tail, ...lines.slice(header + 1)].join("\n"));
   var starts = [],
     indent;
   var end = lines.length;
@@ -7211,8 +6229,7 @@ function ClashSourceRecords(text, wrappedSnippet, flowKeys) {
     while (
       last > start + 1 &&
       (!lines[last - 1].trim() ||
-        (/^[ \t]*#/.test(lines[last - 1]) &&
-          lines[last - 1].match(/^[ \t]*/)[0].length <= indent))
+        (/^[ \t]*#/.test(lines[last - 1]) && lines[last - 1].match(/^[ \t]*/)[0].length <= indent))
     )
       last--;
     return lines.slice(start, last).join("\n").replace(/\r$/, "");
@@ -7238,12 +6255,7 @@ function RecordNodeReason(groups, protocol, reason, critical, source) {
   }
 }
 
-function NodeSkip(
-  protocol,
-  reason,
-  critical = false,
-  source = { format: "QuanX 结果" },
-) {
+function NodeSkip(protocol, reason, critical = false, source = { format: "QuanX 结果" }) {
   RecordNodeReason(nodeSkipped, protocol, reason, critical, source);
   PNS++;
   return "";
@@ -7260,7 +6272,7 @@ function NodeTransportSkip(protocol, transport, source) {
     httpupgrade: "HTTP Upgrade",
     "http-upgrade": "HTTP Upgrade",
     quic: "QUIC",
-    dtls: "DTLS",
+    dtls: "DTLS"
   };
   var key = typeof transport == "string" ? transport.toLowerCase() : "";
   var name = Object.prototype.hasOwnProperty.call(names, key) ? names[key] : "";
@@ -7268,7 +6280,7 @@ function NodeTransportSkip(protocol, transport, source) {
     protocol,
     name ? "不支持 " + name + " 传输" : "当前目标格式不支持此传输方式",
     true,
-    source,
+    source
   );
 }
 
@@ -7280,17 +6292,9 @@ function NodeInvalid(reason) {
 function NodeBool(value, fallback) {
   if (value === undefined) return fallback;
   if (typeof value == "string") value = value.trim();
-  if (
-    value === true ||
-    value === 1 ||
-    (typeof value == "string" && /^(?:1|true)$/i.test(value))
-  )
+  if (value === true || value === 1 || (typeof value == "string" && /^(?:1|true)$/i.test(value)))
     return true;
-  if (
-    value === false ||
-    value === 0 ||
-    (typeof value == "string" && /^(?:0|false)$/i.test(value))
-  )
+  if (value === false || value === 0 || (typeof value == "string" && /^(?:0|false)$/i.test(value)))
     return false;
   NodeInvalid("布尔参数无效");
 }
@@ -7298,11 +6302,7 @@ function NodeBool(value, fallback) {
 function NodeVerifyName(value) {
   if (value === undefined || value === "") return "";
   if (version < 938) NodeInvalid("TLS 校验域名需要 Quantumult X build 938+");
-  if (
-    typeof value != "string" ||
-    !value.includes(".") ||
-    TLSCertDomainValue(value) != value
-  ) {
+  if (typeof value != "string" || !value.includes(".") || TLSCertDomainValue(value) != value) {
     NodeInvalid("TLS 校验域名无效");
   }
   return value;
@@ -7329,12 +6329,10 @@ function NodeFields(text, quoted) {
     var key = m[1].toLowerCase();
     var value = m[2].trim();
     if (quoted && /^["']/.test(value)) {
-      if (value.length < 2 || value.slice(-1) != value[0])
-        NodeInvalid("字段引号不完整");
+      if (value.length < 2 || value.slice(-1) != value[0]) NodeInvalid("字段引号不完整");
       value = value.slice(1, -1);
     }
-    if (key in fields && fields[key] !== value)
-      NodeInvalid("节点字段重复且值不同");
+    if (key in fields && fields[key] !== value) NodeInvalid("节点字段重复且值不同");
     fields[key] = value;
   });
   return fields;
@@ -7346,29 +6344,20 @@ function NodeQuery(text, formEncoding = true) {
   query.forEach(function (pair) {
     var pos = pair.indexOf("=");
     var field = pos < 0 ? pair : pair.slice(0, pos);
-    var key = decodeURIComponent(
-      formEncoding ? field.replace(/\+/g, " ") : field,
-    ).toLowerCase();
+    var key = decodeURIComponent(formEncoding ? field.replace(/\+/g, " ") : field).toLowerCase();
     var raw = pos < 0 ? "" : pair.slice(pos + 1);
-    var value = decodeURIComponent(
-      formEncoding ? raw.replace(/\+/g, " ") : raw,
-    );
-    if (key in params && params[key] !== value)
-      NodeInvalid("URI 参数重复且值不同");
+    var value = decodeURIComponent(formEncoding ? raw.replace(/\+/g, " ") : raw);
+    if (key in params && params[key] !== value) NodeInvalid("URI 参数重复且值不同");
     params[key] = value;
   });
   return params;
 }
 
 function HY2URI(line) {
-  var match = line.match(
-    /^(?:hysteria2|hy2):\/\/([^/?#\s]+)\/?(?:\?([^#]*))?(?:#(.*))?$/i,
-  );
+  var match = line.match(/^(?:hysteria2|hy2):\/\/([^/?#\s]+)\/?(?:\?([^#]*))?(?:#(.*))?$/i);
   if (!match) NodeInvalid("URI 格式无效");
   var at = match[1].lastIndexOf("@");
-  var address = match[1]
-    .slice(at + 1)
-    .match(/^(\[[0-9a-f:.]+\]|[^:\s]+)(?::(.+))?$/i);
+  var address = match[1].slice(at + 1).match(/^(\[[0-9a-f:.]+\]|[^:\s]+)(?::(.+))?$/i);
   if (at < 1 || !address) NodeInvalid("缺少服务器或认证密码");
   var params = NodeQuery(match[2]);
   if (params.ech || (params.alpn && params.alpn != "h3"))
@@ -7400,36 +6389,28 @@ function HY2URI(line) {
     sni: params.sni || params.peer,
     verification: insecure && !certPin ? "false" : "true",
     insecureConflict:
-      allowInsecure !== undefined && insecure !== allowInsecure
-        ? insecure
-        : undefined,
+      allowInsecure !== undefined && insecure !== allowInsecure ? insecure : undefined,
     certPin,
     chainAndPin: !insecure && !!certPin,
     udp: params.udp,
     obfs,
     key: obfs
-      ? params["obfs-password"] ||
-        params[gecko ? "gecko-password" : "salamander-password"]
+      ? params["obfs-password"] || params[gecko ? "gecko-password" : "salamander-password"]
       : params["salamander-password"],
     geckoSizing: [
       "obfs-min-packet-size",
       "obfs-max-packet-size",
       "minpacketsize",
-      "maxpacketsize",
+      "maxpacketsize"
     ].some((key) => params[key] !== undefined),
-    ports:
-      params["port-hopping"] ||
-      params.mport ||
-      (/[,-]/.test(ports) ? ports : undefined),
+    ports: params["port-hopping"] || params.mport || (/[,-]/.test(ports) ? ports : undefined),
     interval: params["port-hopping-interval"] || params["hop-interval"],
-    down: params["download-bandwidth"] || params.down,
+    down: params["download-bandwidth"] || params.down
   };
 }
 
 function HY2Surge(line) {
-  var m = line.match(
-    /^([^=]+)=\s*hysteria2\s*,\s*([^,]+),\s*(\d+)\s*,\s*(.+)$/i,
-  );
+  var m = line.match(/^([^=]+)=\s*hysteria2\s*,\s*([^,]+),\s*(\d+)\s*,\s*(.+)$/i);
   if (!m) NodeInvalid("Surge 节点字段无效");
   var p = NodeFields(m[4], true);
   var gecko = p["gecko-password"] !== undefined;
@@ -7461,7 +6442,7 @@ function HY2Surge(line) {
     ports: p["port-hopping"],
     interval: p["port-hopping-interval"],
     down: p["download-bandwidth"],
-    check: p["test-url"],
+    check: p["test-url"]
   };
 }
 
@@ -7483,20 +6464,17 @@ function HY2Clash(node) {
     auth: node.password,
     name: node.name,
     sni: node.sni,
-    verification:
-      NodeVerifyName(node["name-cert-verify"]) ||
-      (skipVerify ? "false" : "true"),
+    verification: NodeVerifyName(node["name-cert-verify"]) || (skipVerify ? "false" : "true"),
     certPin: node.fingerprint,
     clashFingerprint: !!node.fingerprint,
     udp: node.udp,
     obfs: node.obfs,
     key: node.obfs ? node["obfs-password"] : undefined,
     geckoSizing:
-      node["obfs-min-packet-size"] !== undefined ||
-      node["obfs-max-packet-size"] !== undefined,
+      node["obfs-min-packet-size"] !== undefined || node["obfs-max-packet-size"] !== undefined,
     ports: node.ports,
     interval: node["hop-interval"],
-    down: node.down,
+    down: node.down
   };
 }
 
@@ -7515,15 +6493,12 @@ function HY2Loon(line) {
   var gecko = options["gecko-password"];
   var encoded = options["gecko-password-base64"];
   if (
-    (salamander !== undefined &&
-      (gecko !== undefined || encoded !== undefined)) ||
+    (salamander !== undefined && (gecko !== undefined || encoded !== undefined)) ||
     (gecko !== undefined && encoded !== undefined)
   )
     NodeInvalid("Loon 混淆密钥配置冲突");
   if (encoded !== undefined) {
-    if (
-      !/^(?:[a-z0-9+/]{4})*(?:[a-z0-9+/]{2}==|[a-z0-9+/]{3}=)?$/i.test(encoded)
-    ) {
+    if (!/^(?:[a-z0-9+/]{4})*(?:[a-z0-9+/]{2}==|[a-z0-9+/]{3}=)?$/i.test(encoded)) {
       NodeInvalid("Loon Gecko Base64 密钥无效");
     }
     gecko = Base64.decode(encoded, true);
@@ -7542,7 +6517,7 @@ function HY2Loon(line) {
     key: gecko ?? salamander,
     ports: options["server-ports"]?.replace(/:/g, "-"),
     interval: options["hop-interval"],
-    down: options["download-bandwidth"],
+    down: options["download-bandwidth"]
   };
 }
 
@@ -7552,9 +6527,7 @@ function IsBareIPv6(host) {
     var octets = tail.split(".");
     if (
       octets.length != 4 ||
-      octets.some(
-        (octet) => !/^(?:0|[1-9]\d{0,2})$/.test(octet) || Number(octet) > 255,
-      )
+      octets.some((octet) => !/^(?:0|[1-9]\d{0,2})$/.test(octet) || Number(octet) > 255)
     ) {
       return false;
     }
@@ -7595,7 +6568,7 @@ function HY2QuanX(line) {
     ports: p["port-hopping"],
     interval: p["port-hopping-interval"],
     down: p["download-bandwidth"],
-    native: p,
+    native: p
   };
 }
 
@@ -7605,7 +6578,7 @@ function NodeSafeValue(value) {
     value.length > 0 &&
     value.trim() == value &&
     !/[,;"'\\\x00-\x1f\x7f\u0085\u2028\u2029]|tag\s*=|node_(?:type|emoji|tag|index)_prefix/i.test(
-      value,
+      value
     )
   );
 }
@@ -7623,7 +6596,7 @@ function NodeHostname(value) {
   return (
     typeof value == "string" &&
     /^(?=.{1,254}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.?$/i.test(
-      value,
+      value
     )
   );
 }
@@ -7632,17 +6605,13 @@ function IsIPv4(host) {
   var octets = host.split(".");
   return (
     octets.length == 4 &&
-    octets.every(
-      (octet) => /^(?:0|[1-9]\d{0,2})$/.test(octet) && Number(octet) <= 255,
-    )
+    octets.every((octet) => /^(?:0|[1-9]\d{0,2})$/.test(octet) && Number(octet) <= 255)
   );
 }
 
 function NodeHost(host) {
-  if (NodeHostname(host) && (!/^\d+(?:\.\d+){3}$/.test(host) || IsIPv4(host)))
-    return host;
-  var bare =
-    typeof host == "string" ? host.replace(/^\[([^\]]+)\]$/, "$1") : "";
+  if (NodeHostname(host) && (!/^\d+(?:\.\d+){3}$/.test(host) || IsIPv4(host))) return host;
+  var bare = typeof host == "string" ? host.replace(/^\[([^\]]+)\]$/, "$1") : "";
   if (!bare.includes(":") || !IsBareIPv6(bare)) NodeInvalid("服务器地址无效");
   return "[" + bare + "]";
 }
@@ -7659,21 +6628,18 @@ function HY2TLS(node, adjustments) {
   var verification = node.verification;
   if (verification !== undefined && !/^(?:true|false)$/i.test(verification))
     verification = NodeVerifyName(verification);
-  else if (verification !== undefined)
-    verification = verification.toLowerCase();
+  else if (verification !== undefined) verification = verification.toLowerCase();
   var certPin = NodePin(node.certPin);
   var keyPin = NodePin(node.keyPin);
   var verifyOverride = TLSCertDomainValue(Pcert0);
-  var verifyByName =
-    verifyOverride && verifyOverride != "true" && verifyOverride != "false";
+  var verifyByName = verifyOverride && verifyOverride != "true" && verifyOverride != "false";
   var certOverride = Pcsha256 && NodePin(decodeURIComponent(Pcsha256));
   var keyOverride = Ppsha256 && NodePin(decodeURIComponent(Ppsha256));
   var hasPinOverride = certOverride || keyOverride;
   var sourceDisabled = verification == "false";
   // Clash 指纹可以指向 CA 或服务端证书。QuanX 的证书指纹只匹配服务端证书。
   if (
-    (node.clashFingerprint ||
-      (!node.native && sourceDisabled && (certPin || keyPin))) &&
+    (node.clashFingerprint || (!node.native && sourceDisabled && (certPin || keyPin))) &&
     !hasPinOverride &&
     verifyOverride != "false" &&
     !verifyByName
@@ -7681,20 +6647,17 @@ function HY2TLS(node, adjustments) {
     NodeInvalid(
       node.clashFingerprint
         ? "无法区分 Clash 指纹指定的是服务端还是 CA 证书"
-        : "来源关闭证书校验且设置了指纹，请指定校验方式",
+        : "来源关闭证书校验且设置了指纹，请指定校验方式"
     );
   }
   verification = verifyOverride || verification;
 
-  if (
-    verifyOverride == "false" ||
-    (verification == "false" && !hasPinOverride)
-  ) {
+  if (verifyOverride == "false" || (verification == "false" && !hasPinOverride)) {
     if (certPin || keyPin || hasPinOverride) {
       adjustments.push(
         "校验开关优先，已按" +
           (verifyOverride ? "资源参数 " + certKey : "来源 tls-verification") +
-          " 关闭证书校验，忽略 SHA-256 指纹",
+          " 关闭证书校验，忽略 SHA-256 指纹"
       );
     }
     return { verification, certPin: "", keyPin: "" };
@@ -7711,33 +6674,24 @@ function HY2TLS(node, adjustments) {
     ) {
       adjustments.push(
         "校验参数冲突，已采用资源参数 " +
-          (keyOverride ? "psha 指定的公钥指纹" : "csha 指定的证书指纹"),
+          (keyOverride ? "psha 指定的公钥指纹" : "csha 指定的证书指纹")
       );
     }
-    return {
-      verification: "true",
-      certPin: keyOverride ? "" : certOverride,
-      keyPin: keyOverride,
-    };
+    return { verification: "true", certPin: keyOverride ? "" : certOverride, keyPin: keyOverride };
   }
   if (verifyByName && (certPin || keyPin)) {
-    adjustments.push(
-      "已采用资源参数 " + certKey + " 指定的校验域名，忽略来源指纹",
-    );
+    adjustments.push("已采用资源参数 " + certKey + " 指定的校验域名，忽略来源指纹");
     return { verification, certPin: "", keyPin: "" };
   }
   if (node.chainAndPin) {
-    adjustments.push(
-      "已保留源证书指纹。Quantumult X 仅核对指纹，无法同时验证证书链",
-    );
+    adjustments.push("已保留源证书指纹。Quantumult X 仅核对指纹，无法同时验证证书链");
   }
   if (certPin && keyPin) {
     adjustments.push("同时设置了证书和公钥指纹，已采用公钥指纹");
     certPin = "";
   }
   if (certPin || keyPin) {
-    if (sourceDisabled)
-      adjustments.push("已按资源参数 " + certKey + " 开启校验并启用来源指纹");
+    if (sourceDisabled) adjustments.push("已按资源参数 " + certKey + " 开启校验并启用来源指纹");
     else if (verification && verification != "true")
       adjustments.push("指纹校验优先，忽略来源校验域名");
     verification = "true";
@@ -7748,10 +6702,8 @@ function HY2TLS(node, adjustments) {
 function HY2Serialize(node, adjustments) {
   var host = NodeHost(node.host);
   if (node.native) host = node.host; // 保留原生地址的方括号写法或无括号写法。
-  if (!NodeSafeValue(node.auth))
-    NodeInvalid("认证密码缺失或含 QuanX 无法安全表示的字符");
-  var sni =
-    typeof node.sni == "string" ? node.sni.trim() || undefined : node.sni;
+  if (!NodeSafeValue(node.auth)) NodeInvalid("认证密码缺失或含 QuanX 无法安全表示的字符");
+  var sni = typeof node.sni == "string" ? node.sni.trim() || undefined : node.sni;
   if (sni !== undefined && !NodeHostname(sni)) NodeInvalid("SNI 无效");
   var hopping =
     node.ports === undefined || node.ports === ""
@@ -7766,9 +6718,7 @@ function HY2Serialize(node, adjustments) {
             return range.join("-");
           })
           .join(",");
-  var port = NodePort(
-    node.port === undefined && hopping ? hopping.split(/[,-]/)[0] : node.port,
-  );
+  var port = NodePort(node.port === undefined && hopping ? hopping.split(/[,-]/)[0] : node.port);
   var interval = node.interval;
   if (
     interval !== undefined &&
@@ -7777,24 +6727,19 @@ function HY2Serialize(node, adjustments) {
     NodeInvalid("QuanX 端口跳跃仅支持 5–3600 秒的固定间隔");
   }
   // ⟦2026-11-20 12:11⟧ obfs=none/plain 表示无混淆，输出时省略 Salamander 密钥。
-  var obfs =
-    typeof node.obfs == "string" ? node.obfs.trim().toLowerCase() : node.obfs;
+  var obfs = typeof node.obfs == "string" ? node.obfs.trim().toLowerCase() : node.obfs;
   var plainObfs = obfs == "none" || obfs == "plain";
   var gecko = obfs == "gecko";
   if (obfs && !plainObfs && !gecko && obfs != "salamander")
     NodeInvalid("不支持此 Hysteria2 混淆类型");
   if (gecko && version < 969) NodeInvalid("Gecko 需要 build 969+");
-  if (gecko && node.geckoSizing)
-    NodeInvalid("当前目标格式不能保留 Gecko 自定义报文大小");
+  if (gecko && node.geckoSizing) NodeInvalid("当前目标格式不能保留 Gecko 自定义报文大小");
   if (!plainObfs && (node.key !== undefined || obfs == "salamander" || gecko)) {
     if (
       !NodeSafeValue(node.key) ||
       encodeURIComponent(node.key).replace(/%[A-F0-9]{2}/g, "x").length < 4
     ) {
-      NodeInvalid(
-        (gecko ? "Gecko" : "Salamander") +
-          " 密钥缺失、少于 4 字节或无法安全表示",
-      );
+      NodeInvalid((gecko ? "Gecko" : "Salamander") + " 密钥缺失、少于 4 字节或无法安全表示");
     }
   }
   var { verification, certPin, keyPin } = HY2TLS(node, adjustments);
@@ -7808,10 +6753,7 @@ function HY2Serialize(node, adjustments) {
             ? "核对证书指纹"
             : "使用常规证书校验";
     adjustments.unshift(
-      "URI 校验开关冲突，优先读取 insecure=" +
-        Number(node.insecureConflict) +
-        "。最终" +
-        method,
+      "URI 校验开关冲突，优先读取 insecure=" + Number(node.insecureConflict) + "。最终" + method
     );
   }
   var udp = NodeBool(node.udp, node.native ? undefined : true);
@@ -7828,8 +6770,7 @@ function HY2Serialize(node, adjustments) {
         ? Math.pow(1000, " KMGT".indexOf(rate[2].toUpperCase() || " ") - 2) *
           (rate[3] == "B" ? 8 : 1)
         : 1);
-    if (!Number.isFinite(mbps) || /e/i.test(String(mbps)))
-      NodeInvalid("下载带宽超出可表示范围");
+    if (!Number.isFinite(mbps) || /e/i.test(String(mbps))) NodeInvalid("下载带宽超出可表示范围");
   }
   var fields = {
     password: node.auth,
@@ -7841,34 +6782,27 @@ function HY2Serialize(node, adjustments) {
     "salamander-password": plainObfs || gecko ? undefined : node.key,
     "download-bandwidth": mbps || undefined,
     "port-hopping": hopping,
-    "port-hopping-interval":
-      interval === undefined ? undefined : Number(interval),
-    server_check_url: node.check,
+    "port-hopping-interval": interval === undefined ? undefined : Number(interval),
+    server_check_url: node.check
   };
   if (gecko) fields["gecko-password"] = node.key;
   Object.keys(node.native || {}).forEach(function (key) {
     if (
       key == "tag" ||
-      (Object.prototype.hasOwnProperty.call(fields, key) &&
-        key != "server_check_url")
+      (Object.prototype.hasOwnProperty.call(fields, key) && key != "server_check_url")
     )
       return;
-    if (!NodeSafeValue(node.native[key]))
-      NodeInvalid("原生 QuanX 字段无法安全表示");
-    Object.defineProperty(fields, key, {
-      value: node.native[key],
-      enumerable: true,
-    });
+    if (!NodeSafeValue(node.native[key])) NodeInvalid("原生 QuanX 字段无法安全表示");
+    Object.defineProperty(fields, key, { value: node.native[key], enumerable: true });
   });
-  if (node.check !== undefined && !NodeSafeValue(node.check))
-    NodeInvalid("测试 URL 无法安全表示");
+  if (node.check !== undefined && !NodeSafeValue(node.check)) NodeInvalid("测试 URL 无法安全表示");
   var name = ClashNameFix(node.name)
     .replace(/[\x00-\x1f\x7f\u0085\u2028\u2029]/g, " ")
     .replace(/=/g, "＝")
     .trim();
   fields.tag = name || "[hysteria2] " + host + ":" + port;
   var entries = Object.keys(fields).filter(
-    (key) => fields[key] !== undefined && fields[key] !== "",
+    (key) => fields[key] !== undefined && fields[key] !== ""
   );
   return (
     "hysteria2=" +
@@ -7881,8 +6815,7 @@ function HY2Serialize(node, adjustments) {
 }
 
 function HY2Convert(kind, input, source) {
-  if (!HY2Supported)
-    return NodeSkip("hysteria2", "需要 Quantumult X build 965+", true, source);
+  if (!HY2Supported) return NodeSkip("hysteria2", "需要 Quantumult X build 965+", true, source);
   try {
     var line = kind == "clash" ? "" : input.trim();
     var adjustments = [];
@@ -7896,13 +6829,10 @@ function HY2Convert(kind, input, source) {
             : kind == "quanx"
               ? HY2QuanX(line)
               : HY2Clash(input),
-      adjustments,
+      adjustments
     );
     if (adjustments.length) {
-      source.tlsAdjustment ??= {
-        protocol: "hysteria2",
-        reason: adjustments.join("。"),
-      };
+      source.tlsAdjustment ??= { protocol: "hysteria2", reason: adjustments.join("。") };
     }
     return row;
   } catch (err) {
@@ -7910,7 +6840,7 @@ function HY2Convert(kind, input, source) {
       "hysteria2",
       err.nodeReason || "无法安全读取节点字段",
       !!err.nodeReason,
-      source,
+      source
     );
   }
 }
@@ -7926,15 +6856,9 @@ function MieruURI(line) {
   if (colon < 1 || at <= colon + 1 || at == match[1].length - 1)
     NodeInvalid("缺少服务器或用户名和密码");
   var params = NodeQuery(match[2]);
-  var protocol =
-    params.protocol === undefined ? undefined : params.protocol.toUpperCase();
-  var transport =
-    params.transport === undefined ? undefined : params.transport.toUpperCase();
-  if (
-    protocol !== undefined &&
-    transport !== undefined &&
-    protocol !== transport
-  ) {
+  var protocol = params.protocol === undefined ? undefined : params.protocol.toUpperCase();
+  var transport = params.transport === undefined ? undefined : params.transport.toUpperCase();
+  if (protocol !== undefined && transport !== undefined && protocol !== transport) {
     NodeInvalid("mierus 的 protocol 与 transport 冲突");
   }
   if (
@@ -7947,12 +6871,9 @@ function MieruURI(line) {
   if (
     Object.keys(params).some(
       (key) =>
-        !/^(?:profile|port|protocol|transport|udp|user-hint-is-mandatory|handshake-mode)$/.test(
-          key,
-        ),
+        !/^(?:profile|port|protocol|transport|udp|user-hint-is-mandatory|handshake-mode)$/.test(key)
     ) ||
-    (params["handshake-mode"] !== undefined &&
-      params["handshake-mode"] !== "HANDSHAKE_STANDARD")
+    (params["handshake-mode"] !== undefined && params["handshake-mode"] !== "HANDSHAKE_STANDARD")
   ) {
     NodeInvalid("当前目标格式不能保留分享链接中的连接参数");
   }
@@ -7964,7 +6885,7 @@ function MieruURI(line) {
     username: decodeURIComponent(match[1].slice(0, colon)),
     password: decodeURIComponent(match[1].slice(colon + 1, at)),
     "udp-relay": NodeBool(params.udp, true),
-    tag: decodeURIComponent(match[3] || "") || params.profile,
+    tag: decodeURIComponent(match[3] || "") || params.profile
   };
 }
 
@@ -7972,15 +6893,14 @@ function MieruClash(node) {
   if (
     node.transport !== "TCP" ||
     node["port-range"] ||
-    (node["handshake-mode"] &&
-      node["handshake-mode"] !== "HANDSHAKE_STANDARD") ||
+    (node["handshake-mode"] && node["handshake-mode"] !== "HANDSHAKE_STANDARD") ||
     node.multiplexing ||
     node["traffic-pattern"] ||
     Object.keys(node).some(
       (key) =>
         !/^(?:type|name|server|port|port-range|transport|username|password|udp|handshake-mode|multiplexing|traffic-pattern|_subName)$/.test(
-          key,
-        ),
+          key
+        )
     )
   ) {
     NodeInvalid("Clash mieru 仅支持单端口 TCP 和可等价表示的连接参数");
@@ -7991,7 +6911,7 @@ function MieruClash(node) {
     username: node.username,
     password: node.password,
     "udp-relay": NodeBool(node.udp, false),
-    tag: node.name,
+    tag: node.name
   };
 }
 
@@ -8016,22 +6936,20 @@ function MieruLoon(line) {
     password: auth[1],
     tag: name,
     "udp-relay": udp,
-    "fast-open": options["fast-open"],
+    "fast-open": options["fast-open"]
   };
 }
 
 function MieruQuanX(line) {
-  var match = line.match(
-    /^mieru\s*=\s*(\[[0-9a-f:.]+\]|[^:,\s]+):(\d+)\s*,\s*(.*)$/i,
-  );
+  var match = line.match(/^mieru\s*=\s*(\[[0-9a-f:.]+\]|[^:,\s]+):(\d+)\s*,\s*(.*)$/i);
   if (!match) NodeInvalid("原生 QuanX 地址或字段无效");
   var fields = NodeFields(match[3], false);
   if (
     Object.keys(fields).some(
       (key) =>
         !/^(?:username|password|over-tls|tls-host|tls-verification|tls-cert-sha256|tls-pubkey-sha256|tls-alpn|reality-base64-pubkey|reality-hex-shortid|fast-open|udp-relay|udp-over-tcp|tag|server_check_url)$/.test(
-          key,
-        ),
+          key
+        )
     )
   ) {
     NodeInvalid("原生 QuanX mieru 包含未识别字段");
@@ -8050,10 +6968,7 @@ function MieruSerialize(fields, preserveVerificationDefault) {
   var tls = NodeBool(fields["over-tls"]);
   var sni = fields["tls-host"];
   var verification = fields["tls-verification"];
-  var alpn =
-    fields["tls-alpn"] === undefined
-      ? undefined
-      : ALPNValue(fields["tls-alpn"]);
+  var alpn = fields["tls-alpn"] === undefined ? undefined : ALPNValue(fields["tls-alpn"]);
   var certPin = NodePin(fields["tls-cert-sha256"]);
   var keyPin = NodePin(fields["tls-pubkey-sha256"]);
   var realityKey = fields["reality-base64-pubkey"];
@@ -8072,10 +6987,8 @@ function MieruSerialize(fields, preserveVerificationDefault) {
     NodeInvalid("TLS 或 REALITY 字段需要 over-tls=true");
   if (sni !== undefined && !NodeHostname(sni)) NodeInvalid("SNI 无效");
   if (
-    (realityKey !== undefined &&
-      !/^(?:[A-Za-z0-9+/]{43}|[A-Za-z0-9_-]{43})=?$/.test(realityKey)) ||
-    (shortId !== undefined &&
-      (!realityKey || !/^(?:[a-f0-9]{2}){0,8}$/i.test(shortId)))
+    (realityKey !== undefined && !/^(?:[A-Za-z0-9+/]{43}|[A-Za-z0-9_-]{43})=?$/.test(realityKey)) ||
+    (shortId !== undefined && (!realityKey || !/^(?:[a-f0-9]{2}){0,8}$/i.test(shortId)))
   ) {
     NodeInvalid("REALITY 公钥或 Short ID 格式无效");
   }
@@ -8084,8 +6997,7 @@ function MieruSerialize(fields, preserveVerificationDefault) {
       ? verification.toLowerCase()
       : NodeVerifyName(verification);
   }
-  if (realityKey && (certPin || keyPin))
-    NodeInvalid("REALITY 和 TLS 证书指纹不能同时设置");
+  if (realityKey && (certPin || keyPin)) NodeInvalid("REALITY 和 TLS 证书指纹不能同时设置");
   if (tls && !realityKey) {
     var certOverride = Pcsha256 && NodePin(decodeURIComponent(Pcsha256));
     var keyOverride = Ppsha256 && NodePin(decodeURIComponent(Ppsha256));
@@ -8097,10 +7009,7 @@ function MieruSerialize(fields, preserveVerificationDefault) {
     certPin = certPin || certOverride;
     keyPin = keyPin || keyOverride;
     var override = TLSCertDomainValue(Pcert0);
-    if (
-      (certPin || keyPin) &&
-      (verification == "false" || override == "false")
-    ) {
+    if ((certPin || keyPin) && (verification == "false" || override == "false")) {
       NodeInvalid("关闭证书验证会使 SHA-256 指纹失效");
     }
     verification =
@@ -8117,8 +7026,7 @@ function MieruSerialize(fields, preserveVerificationDefault) {
   var fastOpen = NodeBool(fields["fast-open"]);
   if (Ptfo0 == 1 || Ptfo0 == -1) fastOpen = Ptfo0 == 1;
   var check = fields.server_check_url;
-  if (check !== undefined && !NodeSafeValue(check))
-    NodeInvalid("测试 URL 无法安全表示");
+  if (check !== undefined && !NodeSafeValue(check)) NodeInvalid("测试 URL 无法安全表示");
   var name = ClashNameFix(fields.tag)
     .replace(/[\x00-\x1f\x7f\u0085\u2028\u2029]/g, " ")
     .replace(/=/g, "＝")
@@ -8138,7 +7046,7 @@ function MieruSerialize(fields, preserveVerificationDefault) {
     "udp-relay": udp,
     "udp-over-tcp": udpOverTcp,
     server_check_url: check,
-    tag: name || "[mieru] " + host + ":" + port,
+    tag: name || "[mieru] " + host + ":" + port
   };
   return (
     "mieru=" +
@@ -8148,9 +7056,7 @@ function MieruSerialize(fields, preserveVerificationDefault) {
     ", " +
     Object.keys(output)
       .filter(
-        (key) =>
-          output[key] !== undefined &&
-          (output[key] !== "" || key == "reality-hex-shortid"),
+        (key) => output[key] !== undefined && (output[key] !== "" || key == "reality-hex-shortid")
       )
       .map((key) => key + "=" + output[key])
       .join(", ")
@@ -8158,8 +7064,7 @@ function MieruSerialize(fields, preserveVerificationDefault) {
 }
 
 function MieruConvert(kind, input, source) {
-  if (!MieruSupported)
-    return NodeSkip("mieru", "需要 Quantumult X build 968+", true, source);
+  if (!MieruSupported) return NodeSkip("mieru", "需要 Quantumult X build 968+", true, source);
   try {
     var fields =
       kind == "clash"
@@ -8171,12 +7076,7 @@ function MieruConvert(kind, input, source) {
             : MieruQuanX(input.trim());
     return MieruSerialize(fields, kind == "quanx" && source.format == "QuanX");
   } catch (err) {
-    return NodeSkip(
-      "mieru",
-      err.nodeReason || "无法安全读取节点字段",
-      !!err.nodeReason,
-      source,
-    );
+    return NodeSkip("mieru", err.nodeReason || "无法安全读取节点字段", !!err.nodeReason, source);
   }
 }
 
@@ -8194,14 +7094,9 @@ function Anytls2QX(subs, Pcert0) {
     pwd = cnt.split("@")[0] ? "password=" + cnt.split("@")[0] : "";
     ptls = "over-tls=true";
     pcert = TLSCertParam(Pcert0, TLSFromURI(cnt));
+    thost = cnt.indexOf("sni=") != -1 ? "tls-host=" + cnt.split("sni=")[1].split(/&|#/)[0] : "";
     thost =
-      cnt.indexOf("sni=") != -1
-        ? "tls-host=" + cnt.split("sni=")[1].split(/&|#/)[0]
-        : "";
-    thost =
-      cnt.indexOf("peer=") != -1
-        ? "tls-host=" + cnt.split("peer=")[1].split(/&|#/)[0]
-        : thost;
+      cnt.indexOf("peer=") != -1 ? "tls-host=" + cnt.split("peer=")[1].split(/&|#/)[0] : thost;
     pudp = Pudp0 == -1 ? "udp-relay=false" : "udp-relay=true"; // 默认开启
     tag =
       cnt.indexOf("#") != -1
@@ -8233,8 +7128,7 @@ function VL2QX(subs, Pudp, Ptfo, Pcert0, PTls13, source) {
   var uri = cnt.split("#", 1)[0];
   if (
     !uri.split("?", 1)[0].includes("@") ||
-    (/[?&](?:obfs|obfsParam)=/i.test(uri) &&
-      !/[?&](?:type|security)=/i.test(uri))
+    (/[?&](?:obfs|obfsParam)=/i.test(uri) && !/[?&](?:type|security)=/i.test(uri))
   ) {
     return ShadowrocketShareNode("vless", subs, ReadShareURI(subs), source);
   }
@@ -8244,14 +7138,8 @@ function VL2QX(subs, Pudp, Ptfo, Pcert0, PTls13, source) {
   thost = "";
   ip = cnt.split("@")[1].split("encry")[0].split("?")[0];
   pwd = cnt.split("@")[0] ? "password=" + cnt.split("@")[0] : "";
-  thost =
-    cnt.indexOf("sni=") != -1
-      ? "tls-host=" + cnt.split("sni=")[1].split(/&|#/)[0]
-      : "";
-  thost =
-    cnt.indexOf("peer=") != -1
-      ? "tls-host=" + cnt.split("peer=")[1].split(/&|#/)[0]
-      : thost;
+  thost = cnt.indexOf("sni=") != -1 ? "tls-host=" + cnt.split("sni=")[1].split(/&|#/)[0] : "";
+  thost = cnt.indexOf("peer=") != -1 ? "tls-host=" + cnt.split("peer=")[1].split(/&|#/)[0] : thost;
   tag =
     cnt.indexOf("#") != -1
       ? "tag=" + decodeURIComponent(cnt.split("#").slice(-1)[0])
@@ -8259,14 +7147,8 @@ function VL2QX(subs, Pudp, Ptfo, Pcert0, PTls13, source) {
 
   puri = "";
 
-  pudp =
-    Pudp == 1 || cnt.indexOf("udp=1") != -1
-      ? "udp-relay=true"
-      : "udp-relay=false";
-  ptfo =
-    Ptfo == 1 || cnt.indexOf("tfo=1") != -1
-      ? "fast-open=true"
-      : "fast-open=false";
+  pudp = Pudp == 1 || cnt.indexOf("udp=1") != -1 ? "udp-relay=true" : "udp-relay=false";
+  ptfo = Ptfo == 1 || cnt.indexOf("tfo=1") != -1 ? "fast-open=true" : "fast-open=false";
   //ptfo = cnt.indexOf("tfo=1") != -1? "fast-open=true" : ptfo
   if (
     cnt.indexOf("&type=ws") != -1 ||
@@ -8280,8 +7162,7 @@ function VL2QX(subs, Pudp, Ptfo, Pcert0, PTls13, source) {
       obfs = "obfs=http";
     } else if (cnt.indexOf("type=ws") != -1) {
       obfs =
-        cnt.indexOf("security=tls") != -1 ||
-        cnt.indexOf("security=reality") != -1
+        cnt.indexOf("security=tls") != -1 || cnt.indexOf("security=reality") != -1
           ? "obfs=wss"
           : "obfs=ws";
     } else if (cnt.indexOf("type=") == -1 || cnt.indexOf("type=tcp") != -1) {
@@ -8305,7 +7186,7 @@ function VL2QX(subs, Pudp, Ptfo, Pcert0, PTls13, source) {
           options.host,
           TLSFromURI(cnt),
           Pcert0,
-          source,
+          source
         );
         wssHost = wss.host;
         verification = wss.verification;
@@ -8318,25 +7199,20 @@ function VL2QX(subs, Pudp, Ptfo, Pcert0, PTls13, source) {
       thost1 =
         cnt.indexOf("&host=") == -1
           ? thost
-          : "obfs-host=" +
-            decodeURIComponent(
-              cnt.split("&host=")[1].split("&")[0].split("#")[0],
-            );
+          : "obfs-host=" + decodeURIComponent(cnt.split("&host=")[1].split("&")[0].split("#")[0]);
       thost2 =
         cnt.indexOf("sni=") == -1
           ? thost
           : "obfs-host=" +
-            decodeURIComponent(
-              cnt.split("sni=")[1].split("&")[0].split("#")[0],
-            ).replace(/\"|(Host\":)|\{|\}/g, "");
+            decodeURIComponent(cnt.split("sni=")[1].split("&")[0].split("#")[0]).replace(
+              /\"|(Host\":)|\{|\}/g,
+              ""
+            );
       thost = thost1.length >= thost2.length ? thost1 : thost2;
       puri =
         cnt.indexOf("&path=") == -1
           ? puri
-          : "obfs-uri=" +
-            decodeURIComponent(
-              cnt.split("&path=")[1].split("&")[0].split("#")[0],
-            );
+          : "obfs-uri=" + decodeURIComponent(cnt.split("&path=")[1].split("&")[0].split("#")[0]);
     }
   }
   if (obfs == "obfs=wss" || obfs == "obfs=over-tls") {
@@ -8349,19 +7225,7 @@ function VL2QX(subs, Pudp, Ptfo, Pcert0, PTls13, source) {
   // Reality para 2025-12-30
   prlt = version >= 891 ? Reality_Handle(cnt) : "";
   if (prlt.includes("reality-base64-pubkey=")) pcert = "";
-  nvless.push(
-    type + ip,
-    pwd,
-    mtd,
-    obfs,
-    pcert,
-    thost,
-    puri,
-    pudp,
-    ptfo,
-    prlt,
-    tag,
-  );
+  nvless.push(type + ip, pwd, mtd, obfs, pcert, thost, puri, pudp, ptfo, prlt, tag);
   QX = type != "NS" ? nvless.filter(Boolean).join(", ") : "";
   if (type == "NS") {
     var transport = /[?&](?:type|obfs)=([^&#]*)/.exec(cnt);
@@ -8380,29 +7244,15 @@ function TJ2QX(subs, Pudp, Ptfo, Pcert0, PTls13) {
   } else {
     ip = cnt.split("@")[1].split("?")[0].split("\n")[0].split("#")[0].trim(); //非 443 端口的奇葩机场？
   }
-  pwd = cnt.split("@")[0]
-    ? "password=" + decodeURIComponent(cnt.split("@")[0])
-    : "";
+  pwd = cnt.split("@")[0] ? "password=" + decodeURIComponent(cnt.split("@")[0]) : "";
   obfs = "over-tls=true";
-  thost =
-    cnt.indexOf("sni=") != -1
-      ? "tls-host=" + cnt.split("sni=")[1].split(/&|#/)[0]
-      : "";
-  thost =
-    cnt.indexOf("peer=") != -1
-      ? "tls-host=" + cnt.split("peer=")[1].split(/&|#/)[0]
-      : thost;
+  thost = cnt.indexOf("sni=") != -1 ? "tls-host=" + cnt.split("sni=")[1].split(/&|#/)[0] : "";
+  thost = cnt.indexOf("peer=") != -1 ? "tls-host=" + cnt.split("peer=")[1].split(/&|#/)[0] : thost;
   ptls13 = PTls13 == 1 ? "tls13=true" : "tls13=false";
   puri = "";
   pcert = TLSCertParam(Pcert0, TLSFromURI(cnt));
-  pudp =
-    Pudp == 1 || cnt.indexOf("udp=1") != -1
-      ? "udp-relay=true"
-      : "udp-relay=false";
-  ptfo =
-    Ptfo == 1 || cnt.indexOf("tfo=1") != -1
-      ? "fast-open=true"
-      : "fast-open=false";
+  pudp = Pudp == 1 || cnt.indexOf("udp=1") != -1 ? "udp-relay=true" : "udp-relay=false";
+  ptfo = Ptfo == 1 || cnt.indexOf("tfo=1") != -1 ? "fast-open=true" : "fast-open=false";
   //ptfo = cnt.indexOf("tfo=1") != -1? "fast-open=true" : ptfo
   tag =
     cnt.indexOf("#") != -1
@@ -8414,34 +7264,22 @@ function TJ2QX(subs, Pudp, Ptfo, Pcert0, PTls13) {
     thost =
       cnt.indexOf("obfs-host=") == -1
         ? thost
-        : "obfs-host=" +
-          decodeURIComponent(
-            cnt.split("obfs-host=")[1].split(";")[0].split("#")[0],
-          );
+        : "obfs-host=" + decodeURIComponent(cnt.split("obfs-host=")[1].split(";")[0].split("#")[0]);
     puri =
       cnt.indexOf("obfs-uri=") == -1
         ? puri
-        : "obfs-uri=" +
-          decodeURIComponent(
-            cnt.split("obfs-uri=")[1].split(";")[0].split("#")[0],
-          );
+        : "obfs-uri=" + decodeURIComponent(cnt.split("obfs-uri=")[1].split(";")[0].split("#")[0]);
   } else if (cnt.indexOf("&type=ws") != -1 || cnt.indexOf("?type=ws") != -1) {
     //v2rayN uri
     obfs = cnt.indexOf("security=tls") != -1 ? "obfs=wss" : obfs;
     thost =
       cnt.indexOf("&host=") == -1
         ? thost
-        : "obfs-host=" +
-          decodeURIComponent(
-            cnt.split("&host=")[1].split("&")[0].split("#")[0],
-          );
+        : "obfs-host=" + decodeURIComponent(cnt.split("&host=")[1].split("&")[0].split("#")[0]);
     puri =
       cnt.indexOf("&path=") == -1
         ? puri
-        : "obfs-uri=" +
-          decodeURIComponent(
-            cnt.split("&path=")[1].split("&")[0].split("#")[0],
-          );
+        : "obfs-uri=" + decodeURIComponent(cnt.split("&path=")[1].split("&")[0].split("#")[0]);
   }
   // Reality para 2025-12-31
   prlt = version >= 891 ? Reality_Handle(cnt) : "";
@@ -8482,13 +7320,9 @@ function SS2QX(subs, Pudp, Ptfo, source) {
     }
   }
   // 计数排除服务器 IPv6 地址中的冒号，避免误拒双密码的 SS 2022 链接。
-  var ipv6Endpoint = /^[^@?#]+@\[([a-f\d:.]+)\]:\d{1,5}(?=[/?#]|\s*$)/i.exec(
-    cnt,
-  );
+  var ipv6Endpoint = /^[^@?#]+@\[([a-f\d:.]+)\]:\d{1,5}(?=[/?#]|\s*$)/i.exec(cnt);
   var ipv6Colons =
-    ipv6Endpoint && IsBareIPv6(ipv6Endpoint[1])
-      ? ipv6Endpoint[1].split(":").length - 1
-      : 0;
+    ipv6Endpoint && IsBareIPv6(ipv6Endpoint[1]) ? ipv6Endpoint[1].split(":").length - 1 : 0;
   if (cnt.split(":").length - ipv6Colons <= 10) {
     type = "shadowsocks=";
     let cntt = cnt.split("#")[0]; //
@@ -8502,7 +7336,7 @@ function SS2QX(subs, Pudp, Ptfo, source) {
             .split("@")[0]
             .replace(/-/g, "+")
             .replace(/_/g, "/")
-            .replace(/(%3D)|(\=)/g, ""),
+            .replace(/(%3D)|(\=)/g, "")
         )
           .split("\u0000")[0]
           .split(":");
@@ -8512,23 +7346,14 @@ function SS2QX(subs, Pudp, Ptfo, source) {
     } else if (cntt.indexOf("?") == -1) {
       // 后部 b64 encode 类型
       var cnt0 = Base64.decode(
-        cnt
-          .split("#")[0]
-          .replace(/-/g, "+")
-          .replace(/_/g, "/")
-          .split("\u0000")[0],
+        cnt.split("#")[0].replace(/-/g, "+").replace(/_/g, "/").split("\u0000")[0]
       );
       ip = cnt0.split("@")[1].split("#")[0].split("/")[0];
       pwdmtd = cnt0.split("@")[0].split(":");
     } else if (cntt.indexOf("?") != -1) {
       // 火箭类型？
       var cnt0 = Base64.decode(
-        cnt
-          .split("#")[0]
-          .split("?")[0]
-          .replace(/-/g, "+")
-          .replace(/_/g, "/")
-          .split("\u0000")[0],
+        cnt.split("#")[0].split("?")[0].replace(/-/g, "+").replace(/_/g, "/").split("\u0000")[0]
       );
       var cnt1 = Base64.decode(
         cnt
@@ -8537,7 +7362,7 @@ function SS2QX(subs, Pudp, Ptfo, source) {
           .split("=")[1]
           .replace(/-/g, "+")
           .replace(/_/g, "/")
-          .split("\u0000")[0],
+          .split("\u0000")[0]
       );
       ip = cnt0.split("@")[1].split("#")[0].split("/")[0];
       pwdmtd = cnt0.split("@")[0].split(":");
@@ -8566,10 +7391,7 @@ function SS2QX(subs, Pudp, Ptfo, source) {
         var cert = TLSCertDomainValue(Pcert0) || TLSFromURI(subs);
         if (cert) obfs += ", tls-verification=" + cert;
       }
-    } else if (
-      cntt.indexOf("v2ray-plugin") == -1 &&
-      cntt.indexOf("plugin=v2ray") == -1
-    ) {
+    } else if (cntt.indexOf("v2ray-plugin") == -1 && cntt.indexOf("plugin=v2ray") == -1) {
       //Shadowrocket style v2-plugin
       obfs =
         cnt.split("obfs%3D")[1] != null
@@ -8578,18 +7400,13 @@ function SS2QX(subs, Pudp, Ptfo, source) {
       obfshost =
         cnt.split("obfs-host%3D")[1] != null
           ? ", obfs-host=" +
-            decodeURIComponent(
-              cnt.split("obfs-host%3D")[1].split("&")[0].split("#")[0],
-            )
+            decodeURIComponent(cnt.split("obfs-host%3D")[1].split("&")[0].split("#")[0])
           : "";
     } else if (cnt1 != undefined) {
       cnt1 = JSON.parse(cnt1);
       obfs = cnt1.tls ? ", obfs=wss" : ", obfs=ws";
       obfshost = cnt1.host
-        ? ", obfs-host=" +
-          cnt1.host +
-          ", " +
-          TLSCertParam(Pcert0, TLSFromURI(subs))
+        ? ", obfs-host=" + cnt1.host + ", " + TLSCertParam(Pcert0, TLSFromURI(subs))
         : "";
       if (cnt1.path) obfs += ", " + SharePathField(cnt1.path);
     } else if (cntt.indexOf("v2ray-plugin") != -1) {
@@ -8597,8 +7414,7 @@ function SS2QX(subs, Pudp, Ptfo, source) {
       obfs = cnt1.indexOf("tls") != -1 ? ", obfs=wss" : ", obfs=ws";
       obfshost =
         cnt1.indexOf("host=") != -1
-          ? ", obfs-host=" +
-            cnt1.split("host=")[1].split(";")[0].split("#")[0].trim()
+          ? ", obfs-host=" + cnt1.split("host=")[1].split(";")[0].split("#")[0].trim()
           : "";
       obfshost = obfshost != "obfs-host=" ? obfshost : "";
       //$notify("CNTT","",cnt1+obfs+obfshost)
@@ -8607,8 +7423,7 @@ function SS2QX(subs, Pudp, Ptfo, source) {
       obfs = cnt1.indexOf("tls") != -1 ? ", obfs=wss" : ", obfs=ws";
       obfshost =
         cnt1.indexOf("host=") != -1
-          ? ", obfs-host=" +
-            cnt1.split("host=")[1].split(";")[0].split("#")[0].trim()
+          ? ", obfs-host=" + cnt1.split("host=")[1].split(";")[0].split("#")[0].trim()
           : "";
       obfshost = obfshost != "obfs-host=" ? obfshost : "";
       //$notify("CNTT","",cnt1+obfs+obfshost)
@@ -8637,14 +7452,9 @@ function SSD2QX(subs, Pudp, Ptfo) {
   var obfshost = "";
   var port = cnt.port ? ":" + cnt.port : "";
   if (cnt.plugin_options) {
-    obfs =
-      cnt.plugin_options.split(";")[0] != null
-        ? ", " + cnt.plugin_options.split(";")[0]
-        : "";
+    obfs = cnt.plugin_options.split(";")[0] != null ? ", " + cnt.plugin_options.split(";")[0] : "";
     obfshost =
-      cnt.plugin_options.split(";")[1] != null
-        ? ", " + cnt.plugin_options.split(";")[1]
-        : "";
+      cnt.plugin_options.split(";")[1] != null ? ", " + cnt.plugin_options.split(";")[1] : "";
   }
   pudp = Pudp == 1 ? "udp-relay=true" : "udp-relay=false";
   ptfo = Ptfo == 1 ? "fast-open=true" : "fast-open=false";
@@ -8706,10 +7516,7 @@ QuanX 不支持 path/uri 中包含逗号，因此在 QXFix 内部拆字段前，
 function QXFix(cntf, source) {
   var cnti = cntf
     .replace(/,\s*tag\s*=/g, ",tag=")
-    .replace(
-      /(,\s*method\s*=\s*)chacha20-poly1305(?=\s*(?:,|$))/,
-      "$1chacha20-ietf-poly1305",
-    );
+    .replace(/(,\s*method\s*=\s*)chacha20-poly1305(?=\s*(?:,|$))/, "$1chacha20-ietf-poly1305");
   try {
     function normalizeQXObfsUriValue(str) {
       var fieldK =
@@ -8727,16 +7534,13 @@ function QXFix(cntf, source) {
             first = first.split("?")[0];
           }
           return key + first + query + tail;
-        },
+        }
       );
     }
     var hd = cnti.split(",tag=")[0];
     var tag = "tag=" + cnti.split(",tag=")[1].split(",")[0].trim();
     var tail = cnti.split(tag + ",");
-    cnti =
-      tail.length <= 1
-        ? cnti
-        : String(hd + "," + tail[1].split("\r")[0] + "," + tag);
+    cnti = tail.length <= 1 ? cnti : String(hd + "," + tail[1].split("\r")[0] + "," + tag);
     cnti = normalizeQXObfsUriValue(cnti);
     cntis = cnti
       .split(",")
@@ -8749,21 +7553,14 @@ function QXFix(cntf, source) {
         // tag 中多出的项目
         tagfix += "," + cntis[i];
       } else {
-        cntis[i].indexOf("tag=") != 0
-          ? (cntii += cntis[i] + ", ")
-          : (cntii = cntii);
+        cntis[i].indexOf("tag=") != 0 ? (cntii += cntis[i] + ", ") : (cntii = cntii);
       }
     }
     cntii = cntii + tag + tagfix;
     //$notify("tag-fix","Look","cntf:\n"+cntf+"\nhd:\n"+hd+"\ntag:\n"+tag+"\ntail:\n"+tail+"\ncnti: \n"+cnti +"\n\ncntii: \n"+cntii)
     return cntii;
   } catch (err) {
-    return NodeSkip(
-      cntf.split("=")[0].trim(),
-      "无法读取原生 QuanX 字段",
-      false,
-      source,
-    );
+    return NodeSkip(cntf.split("=")[0].trim(), "无法读取原生 QuanX 字段", false, source);
   }
 }
 
@@ -8775,7 +7572,7 @@ function isQuanX(content, source, keptSources) {
     var cnti = cnts[i];
     var origin = (Array.isArray(source) ? source[i] : source) || {
       format: "QuanX 结果",
-      raw: cnti,
+      raw: cnti
     };
     if (
       (HY2Supported && HY2LineKind(cnti) == "quanx") ||
@@ -8822,11 +7619,7 @@ function RewritePatternQuoteFix(cnti) {
     return cnti;
   }
   function stripQuote(pattern) {
-    if (
-      pattern.length > 1 &&
-      pattern[0] == '"' &&
-      pattern[pattern.length - 1] == '"'
-    ) {
+    if (pattern.length > 1 && pattern[0] == '"' && pattern[pattern.length - 1] == '"') {
       var unquoted = pattern.slice(1, -1).trim();
       if (/^\^?https?\??/i.test(unquoted)) {
         return unquoted;
@@ -8834,8 +7627,7 @@ function RewritePatternQuoteFix(cnti) {
     }
     return pattern;
   }
-  var marker =
-    cnti.indexOf(" url-and-header ") != -1 ? " url-and-header " : " url ";
+  var marker = cnti.indexOf(" url-and-header ") != -1 ? " url-and-header " : " url ";
   var idx = cnti.indexOf(marker);
   if (idx == -1) {
     return cnti;
@@ -8858,17 +7650,17 @@ function RuleNoticeLabel(row) {
   if (/\sdata-type\s*=/i.test(body)) return "Map Local";
   var filter =
     /^(AND|OR|NOT|URL-REGEX|DOMAIN(?:-SUFFIX|-KEYWORD|-WILDCARD|-REGEX)?|HOST(?:-SUFFIX|-KEYWORD|-WILDCARD)?|IP-CIDR6?|IP6-CIDR|IP-ASN|GEOIP|USER-AGENT|FINAL|RULE-SET|PROCESS-NAME)\s*,/i.exec(
-      body,
+      body
     );
   if (filter) return filter[1].toUpperCase();
   var jq =
     /(?:^|\s)(http-(?:request|response)-jq|(?:request|response)-body-json-(?:jq|del|replace))(?=\s|$)/i.exec(
-      body,
+      body
     );
   if (jq) return jq[1].toLowerCase();
   var rewrite =
     /\s(?:url(?:-and-header)?|-)\s+(302|307|reject(?:-200|-dict|-array|-img)?|echo-response|script-(?:echo-response|(?:request|response)-(?:header|body))|(?:request|response)-(?:body|header)|jsonjq-(?:request|response)-body)(?=\s|$)/i.exec(
-      body,
+      body
     );
   if (rewrite) return rewrite[1].toLowerCase();
   if (/\bscript-path\s*=/i.test(body)) return "Surge Script";
@@ -8885,13 +7677,7 @@ function NotifyRuleResult(kind, rows, report, emptyList) {
     if (!body) continue;
     nonEmptyRows++;
     if (Pcnt && preview.length < 10) {
-      preview.push(
-        "输出第 " +
-          (i + 1) +
-          " 行" +
-          noticeSeparator +
-          RuleNoticeLabel(rows[i]),
-      );
+      preview.push("输出第 " + (i + 1) + " 行" + noticeSeparator + RuleNoticeLabel(rows[i]));
     }
     if (/^hostname\s*=/.test(body)) {
       hostnameCount += body
@@ -8904,16 +7690,14 @@ function NotifyRuleResult(kind, rows, report, emptyList) {
   }
 
   var hasOutput = kept > 0 || hostnameCount > 0;
-  var filteredOut =
-    !hasOutput && (report.filtered > 0 || report.hostnameFiltered > 0);
+  var filteredOut = !hasOutput && (report.filtered > 0 || report.hostnameFiltered > 0);
   var hasResult = hasOutput || emptyList || filteredOut;
   var showPreview = preview.length > 0;
   var failures = report.failures;
   var compatibility = [];
   if (hasOutput || filteredOut) {
     failures = report.failures.filter((item) => !item.compatibility);
-    if (Pntf0 == 1 || Pcnt)
-      compatibility = report.failures.filter((item) => item.compatibility);
+    if (Pntf0 == 1 || Pcnt) compatibility = report.failures.filter((item) => item.compatibility);
   }
   var skipped = failures.length;
   var changed = report.warnings.length;
@@ -8931,9 +7715,7 @@ function NotifyRuleResult(kind, rows, report, emptyList) {
         "发现 " +
           ruleSets +
           " 条 RULE-SET 引用。" +
-          (action
-            ? "点按通知，按列出的顺序确认添加。"
-            : "请按源配置的顺序手动添加。"),
+          (action ? "点按通知，按列出的顺序确认添加。" : "请按源配置的顺序手动添加。")
       ]
     : LoonRemoteDetails(action);
   var critical =
@@ -8941,28 +7723,19 @@ function NotifyRuleResult(kind, rows, report, emptyList) {
     hostnameIssues > 0 ||
     failures.some((item) => item.critical) ||
     remoteDetails.length > 0;
-  if (
-    !ShouldNotifyResult(
-      hasResult,
-      skipped,
-      critical,
-      showPreview || (Pcnt && filteredOut),
-    )
-  )
+  if (!ShouldNotifyResult(hasResult, skipped, critical, showPreview || (Pcnt && filteredOut)))
     return;
 
   var skipInTitle = hasOutput && skipped > 0;
   var counts = ["保留 " + kept + " 条"];
   if (report.filtered) counts.push("筛除 " + report.filtered + " 条");
   if (skipped && !skipInTitle) counts.push("跳过 " + skipped + " 条");
-  if (compatibility.length)
-    counts.push("兼容跳过 " + compatibility.length + " 条");
+  if (compatibility.length) counts.push("兼容跳过 " + compatibility.length + " 条");
   if (changed) counts.push("行为变化 " + changed + " 条");
   if (report.duplicates) counts.push("去重 " + report.duplicates + " 条");
   if (hostnameCount || report.hostnameFiltered || hostnameIssues)
     counts.push("主机名 " + hostnameCount + " 个");
-  if (report.hostnameFiltered)
-    counts.push("主机名筛除 " + report.hostnameFiltered + " 个");
+  if (report.hostnameFiltered) counts.push("主机名筛除 " + report.hostnameFiltered + " 个");
   if (hostnameIssues) counts.push("主机名问题 " + hostnameIssues + " 项");
 
   var guidance = hostnameFilteredOut
@@ -8974,12 +7747,10 @@ function NotifyRuleResult(kind, rows, report, emptyList) {
         : "";
   var details = remoteDetails.concat(
     NoticeFailureDetails(
-      RuleFailureGroups(
-        failures.concat(hostnameFailures, report.warnings, compatibility),
-      ),
+      RuleFailureGroups(failures.concat(hostnameFailures, report.warnings, compatibility)),
       changed + skipped + hostnameIssues + compatibility.length,
-      noticeDetailLimit - Number(!!guidance) - remoteDetails.length,
-    ),
+      noticeDetailLimit - Number(!!guidance) - remoteDetails.length
+    )
   );
   if (guidance) details.push(guidance);
   if (Pntf0 != 0 && (Pdbg || typeU == "X")) {
@@ -9001,14 +7772,10 @@ function NotifyRuleResult(kind, rows, report, emptyList) {
   var title;
   if (filteredOut) title = "⚠️ 筛选后无" + kind + "规则";
   else if (ruleSets) title = "ℹ️ 检测到远程规则集";
-  else if (!skipped && !hostnameIssues && loonRemote?.count)
-    title = "ℹ️ 检测到 Loon 远程资源";
+  else if (!skipped && !hostnameIssues && loonRemote?.count) title = "ℹ️ 检测到 Loon 远程资源";
   else if (emptyList) title = "ℹ️ " + kind + "列表为空";
   else if (!hasOutput)
-    title =
-      hostnameIssues && !skipped
-        ? "❌ 未导入主机名"
-        : "❌ 未导入" + kind + "规则";
+    title = hostnameIssues && !skipped ? "❌ 未导入主机名" : "❌ 未导入" + kind + "规则";
   else if (skipInTitle) title = "⚠️ " + skipped + " 条" + kind + "规则未导入";
   else if (hostnameIssues && !changed)
     title = hostnameCount ? "⚠️ 重写主机名需检查" : "⚠️ 重写主机名未导入";
@@ -9029,10 +7796,7 @@ function RuleFailureGroups(failures) {
     }
     group.count++;
     group.critical ||= !!item.critical;
-    if (
-      group.samples.length < noticeExampleLimit &&
-      !group.samples.includes(item.rule)
-    )
+    if (group.samples.length < noticeExampleLimit && !group.samples.includes(item.rule))
       group.samples.push(item.rule);
   }
   return Array.from(groups.values());
@@ -9088,25 +7852,19 @@ function isQuanXRewrite(content, report) {
         failures.push({
           rule: originalRewrite,
           reason: "Header Rewrite 的动作需手动转换",
-          critical: true,
+          critical: true
         });
         continue;
       }
       if (
-        (section == "[body rewrite]" &&
-          /^http-response(?:[ \t]|$)/i.test(cnti)) ||
+        (section == "[body rewrite]" && /^http-response(?:[ \t]|$)/i.test(cnti)) ||
         (!section && !inComment && BeginsSurgeResponseBody(cnti))
       ) {
-        var bodyRules = SurgeResponseBody2QX(
-          cnti,
-          noteParts.note,
-          report,
-          originalRewrite,
-        );
+        var bodyRules = SurgeResponseBody2QX(cnti, noteParts.note, report, originalRewrite);
         if (!bodyRules.length) {
           failures.push({
             rule: originalRewrite,
-            reason: "Surge 正文重写缺少 URL 或完整替换对，或字段无法等价转换",
+            reason: "Surge 正文重写缺少 URL 或完整替换对，或字段无法等价转换"
           });
         }
         for (var bodyRule of bodyRules) {
@@ -9119,33 +7877,23 @@ function isQuanXRewrite(content, report) {
       if (loonKind) {
         try {
           var convertedLoon = LoonRewrite2QX(cnti, loonKind);
-          if (convertedLoon)
-            cnt0.push(RuleNoteJoin(noteParts.note, convertedLoon));
+          if (convertedLoon) cnt0.push(RuleNoteJoin(noteParts.note, convertedLoon));
         } catch (err) {
           failures.push({
             rule: originalRewrite,
             reason: err.nodeReason || "Loon 重写参数无法读取",
-            critical: true,
+            critical: true
           });
         }
         continue;
       }
-      var surgeScripts = SurgeHTTPScript(
-        cnti,
-        originalRewrite,
-        noteParts.note,
-        report,
-      );
+      var surgeScripts = SurgeHTTPScript(cnti, originalRewrite, noteParts.note, report);
       if (surgeScripts) {
         cnt0.push(...surgeScripts);
         continue;
       }
       if (ruleRegexLine.test(cnti)) {
-        var regexRule = Rule_Policy(
-          noteParts.note + cnti,
-          report,
-          originalRewrite,
-        );
+        var regexRule = Rule_Policy(noteParts.note + cnti, report, originalRewrite);
         if (!regexRule) continue;
         if (Pmix || !/^host-wildcard\s*,/i.test(RuleNoteBody(regexRule))) {
           cnt0.push(regexRule);
@@ -9153,7 +7901,7 @@ function isQuanXRewrite(content, report) {
           failures.push({
             rule: originalRewrite,
             reason: "重写资源混合分流需要 Quantumult X build 844 或更新版本",
-            critical: true,
+            critical: true
           });
         }
         continue;
@@ -9164,7 +7912,7 @@ function isQuanXRewrite(content, report) {
         (section == "[rule]" ||
           section == "[filter_local]" ||
           /^(?:(?:host|domain)(?:-[\w-]+)?|ip-cidr6?|ip6-cidr|ip-asn|geoip|user-agent|final)\s*,\s*\S/i.test(
-            cnti,
+            cnti
           ) ||
           /^(?:AND|OR|NOT)\s*,\s*\(/i.test(cnti));
       var failureCount = failures.length;
@@ -9177,18 +7925,14 @@ function isQuanXRewrite(content, report) {
               redirect.action == "header"
                 ? "HEADER 无法等价转换为 Quantumult X 的请求重写"
                 : "重定向正则包含无法表示的空白",
-            critical: true,
+            critical: true
           });
         } else {
           cnt0.push(
             RuleNoteJoin(
               noteParts.note,
-              redirect.pattern +
-                " url " +
-                redirect.action +
-                " " +
-                redirect.target,
-            ),
+              redirect.pattern + " url " + redirect.action + " " + redirect.target
+            )
           );
         }
         continue;
@@ -9198,10 +7942,8 @@ function isQuanXRewrite(content, report) {
         cnt0.push(
           RuleNoteJoin(
             noteParts.note,
-            RewritePatternQuoteFix(
-              rocket[1] + " url " + rocket[2].toLowerCase(),
-            ),
-          ),
+            RewritePatternQuoteFix(rocket[1] + " url " + rocket[2].toLowerCase())
+          )
         );
         continue;
       }
@@ -9210,13 +7952,13 @@ function isQuanXRewrite(content, report) {
       if (
         !/^(?:#|;|\/\/)/.test(cnti) &&
         /\surl(?:-and-header)?\s+script-echo-response\s+resource-parser-response\.js(?:#[^\s]*)?$/i.test(
-          cnti,
+          cnti
         )
       ) {
         failures.push({
           rule: originalRewrite,
           reason: "旧版本地辅助脚本引用已停用，解析器不能自动部署该文件",
-          critical: true,
+          critical: true
         });
         continue;
       }
@@ -9224,17 +7966,13 @@ function isQuanXRewrite(content, report) {
       if (IsMapLocalInline(cnti)) {
         var inlineRewrite = MapLocalInline2QX(cnti, failures, originalRewrite);
         if (inlineRewrite) {
-          var converted = RuleNoteJoin(
-            noteParts.note,
-            RewritePatternQuoteFix(inlineRewrite),
-          );
+          var converted = RuleNoteJoin(noteParts.note, RewritePatternQuoteFix(inlineRewrite));
           cnt0.push(converted);
           if (/\surl\s+response-body\s/.test(inlineRewrite)) {
             report.changes.set(converted, {
               rule: originalRewrite,
               critical: true,
-              reason:
-                "已导入为 response-body，仍会请求上游，原状态码和响应头可能不同",
+              reason: "已导入为 response-body，仍会请求上游，原状态码和响应头可能不同"
             });
           }
         }
@@ -9246,39 +7984,33 @@ function isQuanXRewrite(content, report) {
           failures.push({
             rule: originalRewrite,
             reason: "jsonjq 需要 Quantumult X build 845 或更新版本",
-            critical: true,
+            critical: true
           });
           continue;
         }
         cnti = JsonJQRewrite2QX(cnti);
         if (!cnti) {
-          var reason =
-            /^http-(?:request|response)-jq\s+http-(?:request|response)(?:-jq)?\s/i.test(
-              noteParts.body,
-            )
-              ? "jq 规则的 URL 位置多出 http-request/http-response 动作，源格式错误"
-              : "jq 规则缺少有效 URL、表达式，或引号未闭合";
+          var reason = /^http-(?:request|response)-jq\s+http-(?:request|response)(?:-jq)?\s/i.test(
+            noteParts.body
+          )
+            ? "jq 规则的 URL 位置多出 http-request/http-response 动作，源格式错误"
+            : "jq 规则缺少有效 URL、表达式，或引号未闭合";
           failures.push({ rule: originalRewrite, reason });
         }
-      } else if (
-        /\surl(?:-and-header)?\s+jsonjq-(?:request|response)-body\s/i.test(cnti)
-      ) {
+      } else if (/\surl(?:-and-header)?\s+jsonjq-(?:request|response)-body\s/i.test(cnti)) {
         // 原生 jq 已是目标格式，保留其匹配表达式和正文。
       } else if (filterRule && /^(?:AND|OR|NOT)\s*,/i.test(cnti)) {
-        var children =
-          Pmix && loonModule && LoonDomainOR(noteParts.note + cnti);
+        var children = Pmix && loonModule && LoonDomainOR(noteParts.note + cnti);
         if (children) {
           cnt0.push(
-            ...children
-              .map((rule) => Rule_Policy(rule, report, originalRewrite))
-              .filter(Boolean),
+            ...children.map((rule) => Rule_Policy(rule, report, originalRewrite)).filter(Boolean)
           );
           continue;
         }
         failures.push({
           rule: originalRewrite,
           reason: "逻辑组合规则无法直接转换，拆开会改变匹配条件",
-          critical: true,
+          critical: true
         });
         continue;
       } else if (
@@ -9300,8 +8032,7 @@ function isQuanXRewrite(content, report) {
         cnti = SGMD2QX(cnti, failures, originalRewrite)[0] || "";
         //console.log("sss",cnti)
       } else if (cnti.indexOf(" data=") != -1) {
-        cnti =
-          SGMD2QX("[Map Local]\n" + cnti, failures, originalRewrite)[0] || "";
+        cnti = SGMD2QX("[Map Local]\n" + cnti, failures, originalRewrite)[0] || "";
         //cnti=cnti.replace(/ /g, "").split("data=")[0] + " url " + "reject-dict"
       } else if (cnti.indexOf(" header") != -1) {
         cnti = SGMD2QX(cnti, failures, originalRewrite)[0] || "";
@@ -9323,7 +8054,7 @@ function isQuanXRewrite(content, report) {
           failures.push({
             rule: originalRewrite,
             reason: "重写资源混合分流需要 Quantumult X build 844 或更新版本",
-            critical: true,
+            critical: true
           });
           cnti = "";
         }
@@ -9333,28 +8064,22 @@ function isQuanXRewrite(content, report) {
       if (
         !cnti &&
         failures.length == failureCount &&
-        (/^\[(?:rule|url rewrite|body rewrite|map local|script)\]$/.test(
-          section,
-        ) ||
-          /\sdata-type\s*=|^http-(?:request|response)(?:\s|$)/i.test(
-            noteParts.body,
-          ))
+        (/^\[(?:rule|url rewrite|body rewrite|map local|script)\]$/.test(section) ||
+          /\sdata-type\s*=|^http-(?:request|response)(?:\s|$)/i.test(noteParts.body))
       ) {
         failures.push({
           rule: originalRewrite,
-          reason: "未识别到此条目的可靠 Quantumult X 转换语法",
+          reason: "未识别到此条目的可靠 Quantumult X 转换语法"
         });
       }
       if (
-        /\surl(?:-and-header)?\s+jsonjq-(?:request|response)-body\s/i.test(
-          cnti,
-        ) &&
+        /\surl(?:-and-header)?\s+jsonjq-(?:request|response)-body\s/i.test(cnti) &&
         version < 845
       ) {
         failures.push({
           rule: originalRewrite,
           reason: "jsonjq 需要 Quantumult X build 845 或更新版本",
-          critical: true,
+          critical: true
         });
         continue;
       }
@@ -9369,16 +8094,14 @@ function isQuanXRewrite(content, report) {
           // 某些特殊情形 let url = xxx;
           // 原生/转换后的 echo-response 也排除内联 JSON、HTML、远程 URL 和空文件名，保留本地文件引用。
           var echo = cnti.match(
-            /\surl(?:-and-header)?\s+echo-response\s+\S[\s\S]*?\s+echo-response(?:\s+([\s\S]*))?$/i,
+            /\surl(?:-and-header)?\s+echo-response\s+\S[\s\S]*?\s+echo-response(?:\s+([\s\S]*))?$/i
           );
-          var echoBody = echo
-            ? (echo[1] || "").trim().replace(/^(['"])([\s\S]*)\1$/, "$2")
-            : "";
+          var echoBody = echo ? (echo[1] || "").trim().replace(/^(['"])([\s\S]*)\1$/, "$2") : "";
           if (
             echo &&
             (!echoBody ||
               /^(?:\{[\s\S]*\}|\[[\s\S]*\]|<[\s\S]*>)$|^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(
-                echoBody,
+                echoBody
               ))
           ) {
             var echoReason = !echoBody
@@ -9386,11 +8109,7 @@ function isQuanXRewrite(content, report) {
               : /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(echoBody)
                 ? "echo-response 需要本机 Data 目录中的正文文件，不能直接引用 URL/URI"
                 : "echo-response 不接受内联正文，需要本机 Data 目录中的正文文件";
-            failures.push({
-              rule: originalRewrite,
-              reason: echoReason,
-              critical: !!echoBody,
-            });
+            failures.push({ rule: originalRewrite, reason: echoReason, critical: !!echoBody });
             continue;
           }
           cnt0.push(RuleNoteJoin(noteParts.note, RewritePatternQuoteFix(cnti))); // 说明仅在正文通过检查后回附
@@ -9411,8 +8130,7 @@ function QXSort(entries, para, useIndex) {
       useIndex ? entry.name.replace(/node_index_prefix\d?/g, "") : entry.name
     ).trim();
   }
-  var ascending = (a, b) =>
-    a.sortName == b.sortName ? 0 : a.sortName > b.sortName ? 1 : -1;
+  var ascending = (a, b) => (a.sortName == b.sortName ? 0 : a.sortName > b.sortName ? 1 : -1);
   var descending = (a, b) => ascending(b, a);
   if (para == 1) {
     return entries.sort(ascending);
@@ -9466,8 +8184,7 @@ function MixArr(cnt, dir, ascending, descending) {
   var cnt0 = [];
   for (i = 0; i < cnt.length - 1; i++) {
     //console.log(dir)
-    cnt0 =
-      dir == 1 ? cnt0.concat(cnt[i]) : cnt0.concat(cnt[cnt.length - 2 - i]);
+    cnt0 = dir == 1 ? cnt0.concat(cnt[i]) : cnt0.concat(cnt[cnt.length - 2 - i]);
   }
   cnt0 =
     dir == 1
@@ -9482,10 +8199,7 @@ function DelReg(content) {
   content = content.replace(/tag\s*\=\s*/, "tag=");
   cnt0 = content.split("tag=")[0];
   cnt1 = content.split("tag=")[1].split(",")[0];
-  cnt2 =
-    content.split("tag=")[1].split(",").length == 1
-      ? ""
-      : content.split(cnt1)[1];
+  cnt2 = content.split("tag=")[1].split(",").length == 1 ? "" : content.split(cnt1)[1];
   cnt = cnt0 + "tag=" + cnt1.replace(delreg, "") + cnt2;
   return cnt;
 }
@@ -9497,9 +8211,7 @@ function Rename(str) {
     hd = server.split("tag=")[0]; // 非 name 部分
     name = server.split("tag=")[1].split(",")[0].trim(); // name 部分
     tail =
-      server.split("tag=")[1].split(",").length <= 1
-        ? ""
-        : server.split("tag=")[1].split(name)[1];
+      server.split("tag=")[1].split(",").length <= 1 ? "" : server.split("tag=")[1].split(name)[1];
     for (var i = 0; i < Prn.length; i++) {
       nname = Prn[i].split("@")[1]
         ? decodeURIComponent(Prn[i].split("@")[1])
@@ -9554,18 +8266,12 @@ function RenameScript(servers, script) {
       Array.isArray(names) &&
       names.length === servers.length &&
       Array.from(names).every(
-        (name) =>
-          typeof name === "string" &&
-          !/[\r\n\x00-\x1f\x7f\u0085\u2028\u2029]/.test(name),
+        (name) => typeof name === "string" && !/[\r\n\x00-\x1f\x7f\u0085\u2028\u2029]/.test(name)
       )
     ) {
-      return servers.map((row, i) =>
-        row.replace(/(,\s*tag=).*$/, (_, field) => field + names[i]),
-      );
+      return servers.map((row, i) => row.replace(/(,\s*tag=).*$/, (_, field) => field + names[i]));
     }
-    nodeIssues.push(
-      "脚本重命名失败" + noticeSeparator + "srename 需为每个节点返回一个名称。",
-    );
+    nodeIssues.push("脚本重命名失败" + noticeSeparator + "srename 需为每个节点返回一个名称。");
   } catch (err) {
     nodeIssues.push("脚本重命名失败，请检查 srename 参数。");
   }
@@ -9574,9 +8280,7 @@ function RenameScript(servers, script) {
 
 //删除 emoji
 function emoji_del(str) {
-  return str
-    .replace(/[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]/g, "")
-    .trim(); //unescape(escape(str).replace(/\%uD.{3}/g, ''));
+  return str.replace(/[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]/g, "").trim(); //unescape(escape(str).replace(/\%uD.{3}/g, ''));
 }
 
 //为节点名添加 emoji
@@ -9594,7 +8298,7 @@ function get_emoji(emojip, sname) {
       "Bandwidth",
       "expire",
       "Traffic",
-      "traffic",
+      "traffic"
     ],
     "🇴🇲": ["阿曼", " OM "],
     "🇦🇩": ["安道尔", "安道爾", "Andorra"],
@@ -9619,7 +8323,7 @@ function get_emoji(emojip, sname) {
       "廣澳",
       "滬澳",
       "沪澳",
-      "广澳",
+      "广澳"
     ],
     "🇧🇪": ["BE", "比利時", "比利时", "Belgium"],
     "🇧🇬": ["保加利亚", "保加利亞", "Bulgaria"],
@@ -9646,7 +8350,7 @@ function get_emoji(emojip, sname) {
       "楓葉",
       "枫叶",
       "滑铁卢",
-      "多伦多",
+      "多伦多"
     ],
     "🇨🇭": ["瑞士", "苏黎世", "Switzerland", "CH "],
     "🇳🇬": ["尼日利亚", "NG", "尼日利亞", "拉各斯", "Nigeria"],
@@ -9669,7 +8373,7 @@ function get_emoji(emojip, sname) {
       "滬德",
       "廣德",
       "沪德",
-      "广德",
+      "广德"
     ],
     "🇩🇰": ["DK", "DNK", "丹麦", "丹麥", "Denmark"],
     "🇪🇸": ["ES", "西班牙", "Spain"],
@@ -9678,16 +8382,7 @@ function get_emoji(emojip, sname) {
     "🇫🇷": ["FR", "France", "法国", "法國", "巴黎"],
     "🇷🇪": ["留尼汪", "留尼旺", "Réunion", "Reunion"],
     "🇨🇼": ["库拉索", "庫拉索", "Curaçao"],
-    "🇬🇧": [
-      "UK",
-      "GB ",
-      "England",
-      "United Kingdom",
-      "英国",
-      "伦敦",
-      "英",
-      "Britain",
-    ],
+    "🇬🇧": ["UK", "GB ", "England", "United Kingdom", "英国", "伦敦", "英", "Britain"],
     "🇲🇴": ["MO", "Macao", "Macau", "MAC", "澳门", "澳門", "CTM"],
     "🇰🇿": ["哈萨克斯坦", "哈薩克斯坦", "Kazakhstan"],
     "🇱🇦": ["老挝", "老挝", "Laos"],
@@ -9695,14 +8390,7 @@ function get_emoji(emojip, sname) {
     "🇭🇳": ["洪都拉斯"],
     "🇱🇹": ["立陶宛", "Lithuania"],
     "🇱🇰": ["斯里兰卡", "斯里蘭卡", "Sri Lanka"],
-    "🇧🇾": [
-      "BY",
-      "白俄罗斯",
-      "白俄羅斯",
-      "White Russia",
-      "Republic of Belarus",
-      "Belarus",
-    ],
+    "🇧🇾": ["BY", "白俄罗斯", "白俄羅斯", "White Russia", "Republic of Belarus", "Belarus"],
     "🇷🇺": [
       "RU ",
       "RU-",
@@ -9723,7 +8411,7 @@ function get_emoji(emojip, sname) {
       "廣俄",
       "滬俄",
       "广俄",
-      "沪俄",
+      "沪俄"
     ],
     "🇸🇬": [
       "SG",
@@ -9740,7 +8428,7 @@ function get_emoji(emojip, sname) {
       "杭新",
       "广新",
       "廣新",
-      "滬新",
+      "滬新"
     ],
     "🇺🇸": [
       "US",
@@ -9766,21 +8454,9 @@ function get_emoji(emojip, sname) {
       "芝加哥",
       "沪美",
       "哥伦布",
-      "纽约",
+      "纽约"
     ],
-    "🇹🇼": [
-      "TW",
-      "Taiwan",
-      "TAIWAN",
-      "台湾",
-      "台北",
-      "台中",
-      "新北",
-      "彰化",
-      "CHT",
-      "台",
-      "HINET",
-    ],
+    "🇹🇼": ["TW", "Taiwan", "TAIWAN", "台湾", "台北", "台中", "新北", "彰化", "CHT", "台", "HINET"],
     "🇮🇩": ["ID ", "ID-", "IDN ", "Indonesia", "印尼", "印度尼西亚", "雅加达"],
     "🇮🇪": ["Ireland", "IRELAND", "IE ", "爱尔兰", "愛爾蘭", "都柏林"],
     "🇮🇱": ["Israel", "以色列"],
@@ -9804,7 +8480,7 @@ function get_emoji(emojip, sname) {
       "大马",
       "大馬",
       "馬來西亞",
-      "吉隆坡",
+      "吉隆坡"
     ],
     "🇲🇲": ["缅甸", "緬甸"],
     "🇳🇮": ["尼加拉瓜"],
@@ -9840,7 +8516,7 @@ function get_emoji(emojip, sname) {
       "深日",
       "辽日",
       "广日",
-      "Tokyo",
+      "Tokyo"
     ],
     "🇦🇷": ["AR ", "Argentina", "阿根廷", "AR-"],
     "🇳🇴": ["Norway", "挪威", "NO"],
@@ -9897,7 +8573,7 @@ function get_emoji(emojip, sname) {
       "CMI",
       "穗港",
       "京港",
-      "港",
+      "港"
     ],
     "🇨🇳": [
       "CN",
@@ -9915,7 +8591,7 @@ function get_emoji(emojip, sname) {
       "青岛",
       "宁波",
       "镇江",
-      "back",
+      "back"
     ],
     "🇨🇺": ["古巴"],
     "🇸🇲": ["圣马力诺", "聖馬利諾"],
@@ -9943,7 +8619,7 @@ function get_emoji(emojip, sname) {
     "🇹🇬": ["多哥"],
     "🇵🇸": ["巴勒斯坦"],
     "🇬🇫": ["法屬圭亞那", "法属圭亚那"],
-    "🇹🇹": ["特立尼达和多巴哥", "特立尼達和多巴哥"],
+    "🇹🇹": ["特立尼达和多巴哥", "特立尼達和多巴哥"]
   };
   str1 = JSON.stringify(Lmoji);
   aa = JSON.parse(str1);
@@ -9956,22 +8632,15 @@ function get_emoji(emojip, sname) {
       if (sname.indexOf(dd[i]) != -1) {
         flag = 1;
         nname =
-          key +
-          " " +
-          sname
-            .replace(/[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]/g, "")
-            .trim(); // use regex to remove the original flag
+          key + " " + sname.replace(/[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]/g, "").trim(); // use regex to remove the original flag
         return [nname, key];
       }
     }
   }
   if (flag == 0) {
     return [
-      "🏴‍☠️ " +
-        sname
-          .replace(/[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]/g, "")
-          .trim(),
-      "🏴‍☠️",
+      "🏴‍☠️ " + sname.replace(/[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]/g, "").trim(),
+      "🏴‍☠️"
     ];
   }
 }
@@ -10012,14 +8681,9 @@ function Surge2QX(conf, sources, rawLine) {
     var isMieru = MieruLineKind(row) == "loon";
     var isLoon = IsLoonNode(row);
     if (!isHy2 && !isMieru && !isLoon && !isSurge(row)) continue;
-    var source = {
-      format: isLoon ? "Loon" : "Surge",
-      raw: rawLine ?? row.replace(/\r$/, ""),
-    };
+    var source = { format: isLoon ? "Loon" : "Surge", raw: rawLine ?? row.replace(/\r$/, "") };
     if (isHy2 || isMieru) {
-      var extended = isHy2
-        ? HY2Convert(hy2Kind, row, source)
-        : MieruConvert("loon", row, source);
+      var extended = isHy2 ? HY2Convert(hy2Kind, row, source) : MieruConvert("loon", row, source);
       if (extended) {
         nodes.push(extended);
         if (sources) sources.push(source);
@@ -10035,8 +8699,7 @@ function Surge2QX(conf, sources, rawLine) {
       else if (protocol == "http" || protocol == "https") node = Shttp2QX(row);
       else if (protocol == "vmess") node = SVmess2QX(row);
       else if (protocol == "ss") node = SSS2QX(row);
-      else if (protocol == "socks5" || protocol == "socks5-tls")
-        node = SS52QX(row);
+      else if (protocol == "socks5" || protocol == "socks5-tls") node = SS52QX(row);
       else if (protocol == "custom") node = SCT2QX(row);
       else if (protocol == "anytls") {
         if (!(version > 913)) {
@@ -10049,26 +8712,19 @@ function Surge2QX(conf, sources, rawLine) {
         continue;
       }
       if (!node) {
-        if (PNS == skippedBefore)
-          NodeSkip(protocol, "无法读取节点字段", false, source);
+        if (PNS == skippedBefore) NodeSkip(protocol, "无法读取节点字段", false, source);
         continue;
       }
       if (Pudp0 != 0) node = XUDP(node, Pudp0);
       if (Ptfo0 != 0) node = XTFO(node, Ptfo0);
       if (row.indexOf("test-url") != -1) {
-        var checkurl =
-          ", server_check_url" + row.split("test-url")[1].split(",")[0];
+        var checkurl = ", server_check_url" + row.split("test-url")[1].split(",")[0];
         node = node.replace(/\,(\s)*tag/, checkurl + ", tag");
       }
       nodes.push(node);
       if (sources) sources.push(source);
     } catch (err) {
-      NodeSkip(
-        protocol,
-        err.nodeReason || "无法读取节点字段",
-        !!err.nodeReason,
-        source,
-      );
+      NodeSkip(protocol, err.nodeReason || "无法读取节点字段", !!err.nodeReason, source);
     }
   }
   return nodes;
@@ -10100,12 +8756,8 @@ function SCT2QX(content) {
   if (phost != "") {
     pobfs = pobfs + ", " + phost;
   }
-  var ptfo =
-    paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
-  var pudp =
-    paraCheck(cnt, "udp-relay") == "true"
-      ? "udp-relay=true"
-      : "udp-relay=false";
+  var ptfo = paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
+  var pudp = paraCheck(cnt, "udp-relay") == "true" ? "udp-relay=true" : "udp-relay=false";
   var nserver =
     pobfs != ""
       ? "shadowsocks= " + [ipport, pmtd, pwd, pobfs, ptfo, pudp, tag].join(", ")
@@ -10119,10 +8771,8 @@ function SSS2QX(content) {
   var cnts = cnt.replace(" ", "").replace('"', "");
   var tag = "tag=" + cnt.split("=")[0].trim();
   var ipport = cnt.split(",")[1].trim() + ":" + cnt.split(",")[2].trim();
-  var pmtd =
-    "method=" + cnt.split("encrypt-method")[1].split(",")[0].split("=")[1];
-  var pwd =
-    "password=" + cnts.split("password=")[1].split(",")[0].replace('"', ""); //.split("\"")[0];
+  var pmtd = "method=" + cnt.split("encrypt-method")[1].split(",")[0].split("=")[1];
+  var pwd = "password=" + cnts.split("password=")[1].split(",")[0].replace('"', ""); //.split("\"")[0];
   if (cnt.indexOf("obfs") != -1) {
     pobfs =
       "obfs=" +
@@ -10141,12 +8791,8 @@ function SSS2QX(content) {
   if (phost != "") {
     pobfs = pobfs + ", " + phost;
   }
-  var ptfo =
-    paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
-  var pudp =
-    paraCheck(cnt, "udp-relay") == "true"
-      ? "udp-relay=true"
-      : "udp-relay=false";
+  var ptfo = paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
+  var pudp = paraCheck(cnt, "udp-relay") == "true" ? "udp-relay=true" : "udp-relay=false";
   var nserver =
     pobfs != ""
       ? "shadowsocks= " + [ipport, pmtd, pwd, pobfs, ptfo, pudp, tag].join(", ")
@@ -10161,8 +8807,7 @@ function SVmess2QX(content) {
   var ipport = cnt.split(",")[1].trim() + ":" + cnt.split(",")[2].trim();
   var puname =
     cnt.indexOf("username") != -1
-      ? "password=" +
-        cnt.split("username")[1].split(",")[0].split("=")[1].trim()
+      ? "password=" + cnt.split("username")[1].split(",")[0].split("=")[1].trim()
       : "";
   var pmtd = "method=aes-128-gcm";
   var ptls13 = paraCheck(cnt, "tls13") == "true" ? "tls13=true" : "tls13=false";
@@ -10185,13 +8830,7 @@ function SVmess2QX(content) {
       : "obfs-uri=/";
   var phost =
     cnt.indexOf("ws-headers") != -1
-      ? "obfs-host=" +
-        cnt
-          .split("ws-headers")[1]
-          .split(",")[0]
-          .split("=")[1]
-          .split(":")[1]
-          .trim()
+      ? "obfs-host=" + cnt.split("ws-headers")[1].split(",")[0].split("=")[1].split(":")[1].trim()
       : "";
   if (pobfs.indexOf("ws" || "wss") != -1) {
     if (phost != "") {
@@ -10200,8 +8839,7 @@ function SVmess2QX(content) {
       pobfs = pobfs + ", " + puri;
     }
   }
-  var ptfo =
-    paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
+  var ptfo = paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
   var nserver =
     pobfs != ""
       ? "vmess= " + [ipport, puname, pmtd, pobfs, ptfo, tag].join(", ")
@@ -10225,7 +8863,7 @@ function isSurge(content) {
       "socks5-tls",
       "anytls",
       "wireguard",
-      "tuic",
+      "tuic"
     ].includes(match[1])
   );
 }
@@ -10248,20 +8886,15 @@ function Strojan2QX(content) {
   var cnt = content;
   var tag = "tag=" + cnt.split("=")[0].trim();
   var ipport = cnt.split(",")[1].trim() + ":" + cnt.split(",")[2].trim();
-  var pwd =
-    "password=" + cnt.split("password")[1].split(",")[0].split("=")[1].trim();
+  var pwd = "password=" + cnt.split("password")[1].split(",")[0].split("=")[1].trim();
   var ptls = "over-tls=true";
-  var ptfo =
-    paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
+  var ptfo = paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
   var pverify = TLSCertParam(Pcert0, TLSFromProxyLine(cnt));
   var sni = ProxyTLSHost(cnt);
   var phost = sni ? "tls-host=" + sni : "";
   var ptls13 = paraCheck(cnt, "tls13") == "true" ? "tls13=true" : "tls13=false";
   var nserver =
-    "trojan= " +
-    [ipport, pwd, ptls, ptfo, ptls13, phost, pverify, tag]
-      .filter(Boolean)
-      .join(", ");
+    "trojan= " + [ipport, pwd, ptls, ptfo, ptls13, phost, pverify, tag].filter(Boolean).join(", ");
   return nserver;
 }
 
@@ -10271,8 +8904,7 @@ function SATS2QX(content) {
     var cnt = content;
     var tag = "tag=" + cnt.split("=")[0].trim();
     var ipport = cnt.split(",")[1].trim() + ":" + cnt.split(",")[2].trim();
-    var pwd =
-      "password=" + cnt.split("password")[1].split(",")[0].split("=")[1].trim();
+    var pwd = "password=" + cnt.split("password")[1].split(",")[0].split("=")[1].trim();
     var ptls = "over-tls=true";
     //var ptfo = paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
     var pverify = TLSCertParam(Pcert0, TLSFromProxyLine(cnt));
@@ -10280,8 +8912,7 @@ function SATS2QX(content) {
     var phost = sni ? "tls-host=" + sni : "";
     pudp = Pudp0 == -1 ? "udp-relay=false" : "udp-relay=true"; // 默认开启
     var nserver =
-      "anytls= " +
-      [ipport, pwd, ptls, pverify, phost, pudp, tag].filter(Boolean).join(", ");
+      "anytls= " + [ipport, pwd, ptls, pverify, phost, pudp, tag].filter(Boolean).join(", ");
     return nserver;
   } catch (error) {
     if (error.nodeReason) throw error;
@@ -10296,27 +8927,19 @@ function Shttp2QX(content) {
   var ipport = cnt.split(",")[1].trim() + ":" + cnt.split(",")[2].trim();
   var puname =
     cnt.indexOf("username") != -1
-      ? "username=" +
-        cnt.split("username")[1].split(",")[0].split("=")[1].trim()
+      ? "username=" + cnt.split("username")[1].split(",")[0].split("=")[1].trim()
       : "";
   var pwd =
     cnt.indexOf("password") != -1
-      ? "password=" +
-        cnt.split("password")[1].split(",")[0].split("=")[1].trim()
+      ? "password=" + cnt.split("password")[1].split(",")[0].split("=")[1].trim()
       : "";
-  var ptls =
-    cnt.split("=")[1].split(",")[0].trim() == "https"
-      ? "over-tls=true"
-      : "over-tls=false";
-  var ptfo =
-    paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
+  var ptls = cnt.split("=")[1].split(",")[0].trim() == "https" ? "over-tls=true" : "over-tls=false";
+  var ptfo = paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
   if (ptls == "over-tls=true") {
     var pverify = TLSCertParam(Pcert0, TLSFromProxyLine(cnt));
-    var ptls13 =
-      paraCheck(cnt, "tls13") == "true" ? "tls13=true" : "tls13=false";
+    var ptls13 = paraCheck(cnt, "tls13") == "true" ? "tls13=true" : "tls13=false";
     var sni = ProxyTLSHost(cnt);
-    ptls =
-      ptls + (sni ? ", tls-host=" + sni : "") + ", " + pverify + ", " + ptls13;
+    ptls = ptls + (sni ? ", tls-host=" + sni : "") + ", " + pverify + ", " + ptls13;
   }
   var nserver =
     puname != ""
@@ -10332,27 +8955,20 @@ function SS52QX(content) {
   var ipport = cnt.split(",")[1].trim() + ":" + cnt.split(",")[2].trim();
   var puname =
     cnt.indexOf("username") != -1
-      ? "username=" +
-        cnt.split("username")[1].split(",")[0].split("=")[1].trim()
+      ? "username=" + cnt.split("username")[1].split(",")[0].split("=")[1].trim()
       : "";
   var pwd =
     cnt.indexOf("password") != -1
-      ? "password=" +
-        cnt.split("password")[1].split(",")[0].split("=")[1].trim()
+      ? "password=" + cnt.split("password")[1].split(",")[0].split("=")[1].trim()
       : "";
   var ptls =
-    cnt.split("=")[1].split(",")[0].trim() == "socks5-tls"
-      ? "over-tls=true"
-      : "over-tls=false";
-  var ptfo =
-    paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
+    cnt.split("=")[1].split(",")[0].trim() == "socks5-tls" ? "over-tls=true" : "over-tls=false";
+  var ptfo = paraCheck(cnt, "tfo") == "true" ? "fast-open=true" : "fast-open=false";
   if (ptls == "over-tls=true") {
     var pverify = TLSCertParam(Pcert0, TLSFromProxyLine(cnt));
-    var ptls13 =
-      paraCheck(cnt, "tls13") == "true" ? "tls13=true" : "tls13=false";
+    var ptls13 = paraCheck(cnt, "tls13") == "true" ? "tls13=true" : "tls13=false";
     var sni = ProxyTLSHost(cnt);
-    ptls =
-      ptls + (sni ? ", tls-host=" + sni : "") + ", " + pverify + ", " + ptls13;
+    ptls = ptls + (sni ? ", tls-host=" + sni : "") + ", " + pverify + ", " + ptls13;
   }
   var nserver =
     puname != ""
@@ -10362,28 +8978,23 @@ function SS52QX(content) {
 }
 
 function IsLoonNode(row, inProfile = false) {
-  var match = /^(?![#;\/\[])[^=\r\n]+=\s*([a-z][\w-]*)\s*,(.*)$/i.exec(
-    row.trim(),
-  );
+  var match = /^(?![#;\/\[])[^=\r\n]+=\s*([a-z][\w-]*)\s*,(.*)$/i.exec(row.trim());
   if (!match) return false;
   var type = match[1].toLowerCase();
-  if (["shadowsocks", "shadowsocksr", "vless", "mieru", "snell"].includes(type))
-    return true;
-  if (inProfile && ["wireguard", "tailscale", "custom"].includes(type))
-    return true;
+  if (["shadowsocks", "shadowsocksr", "vless", "mieru", "snell"].includes(type)) return true;
+  if (inProfile && ["wireguard", "tailscale", "custom"].includes(type)) return true;
   var address = /^[^,]+,[^,]+(?:,(.*))?$/.exec(match[2]);
   if (!address) return false;
   var tail = (address[1] ?? "").trim();
   var positional = tail && !/^[a-z][\w-]*\s*=/i.test(tail);
-  if (["vmess", "trojan", "anytls", "hysteria2"].includes(type))
-    return !!positional;
+  if (["vmess", "trojan", "anytls", "hysteria2"].includes(type)) return !!positional;
   if (["http", "https", "socks5"].includes(type)) {
     return (
       inProfile ||
       !!positional ||
       match[1] != type ||
       /(?:^|,)\s*(?:tls-(?:cert|pubkey)-sha256|tls-profile|server-dns|ip-mode|always-use-connect)\s*[:=]/i.test(
-        tail,
+        tail
       ) ||
       (type == "socks5" && (!tail || /(?:^|,)\s*over-tls\s*=/i.test(tail)))
     );
@@ -10394,10 +9005,7 @@ function IsLoonNode(row, inProfile = false) {
 // 引号内的逗号和 SSR 的旧式花括号参数属于原字段。
 function SplitLoonFields(text, format = "Loon") {
   text = text
-    .replace(
-      /("(?:\\.|[^"\\])*"|\{[^{}]*\})|[ \t]+(?:#|;|\/\/).*$/g,
-      (_, value) => value || "",
-    )
+    .replace(/("(?:\\.|[^"\\])*"|\{[^{}]*\})|[ \t]+(?:#|;|\/\/).*$/g, (_, value) => value || "")
     .trim();
   var result = [];
   var field = /((?:"(?:\\.|[^"\\])*"|\{[^{}\r\n]*\}|[^",{}\r\n])*)(,|$)/gy;
@@ -10423,8 +9031,7 @@ function ReadLoonOptions(parts, format = "Loon") {
   for (var part of parts) {
     if (!part) continue;
     var pair = /^([a-z][\w-]*)\s*[:=]\s*(.*)$/i.exec(part);
-    if (!pair || pair[1].toLowerCase() in options)
-      NodeInvalid(format + " 参数无效或重复");
+    if (!pair || pair[1].toLowerCase() in options) NodeInvalid(format + " 参数无效或重复");
     options[pair[1].toLowerCase()] = LoonUnquote(pair[2], format);
   }
   return options;
@@ -10446,24 +9053,14 @@ function ReadLoonNode(line) {
       ? 2
       : 1;
   var auth = parts.splice(0, authLength).map((value) => LoonUnquote(value));
-  if (
-    auth.length != authLength ||
-    auth.some((value) => !NodeSafeValue(value))
-  ) {
+  if (auth.length != authLength || auth.some((value) => !NodeSafeValue(value))) {
     NodeInvalid("Loon 认证字段缺失或无法安全表示");
   }
   var rest = parts.findIndex((part) => optionPattern.test(part));
   var legacy = parts.splice(0, rest < 0 ? parts.length : rest);
   var options = ReadLoonOptions(parts);
-  if (
-    optionalAuth &&
-    (options.username !== undefined || options.password !== undefined)
-  ) {
-    if (
-      auth.length ||
-      !NodeSafeValue(options.username) ||
-      !NodeSafeValue(options.password)
-    ) {
+  if (optionalAuth && (options.username !== undefined || options.password !== undefined)) {
+    if (auth.length || !NodeSafeValue(options.username) || !NodeSafeValue(options.password)) {
       NodeInvalid("Loon 认证字段缺失、冲突或无法安全表示");
     }
     auth = [options.username, options.password];
@@ -10475,23 +9072,13 @@ function ReadLoonNode(line) {
         : type == "shadowsocksr"
           ? ["protocol", "protocol-param", "obfs", "obfs-param"]
           : [];
-    if (
-      keys.length != legacy.length ||
-      keys.some((key) => options[key] !== undefined)
-    ) {
+    if (keys.length != legacy.length || keys.some((key) => options[key] !== undefined)) {
       NodeInvalid("Loon 位置字段无效或与命名参数冲突");
     }
     for (var i = 0; i < keys.length; i++)
       options[keys[i]] = LoonUnquote(legacy[i]).replace(/^\{(.*)\}$/, "$1");
   }
-  return {
-    type,
-    name,
-    host: NodeHost(server),
-    port: NodePort(port),
-    auth,
-    options,
-  };
+  return { type, name, host: NodeHost(server), port: NodePort(port), auth, options };
 }
 
 function LoonHostKey(host) {
@@ -10513,19 +9100,14 @@ function LoonHostKey(host) {
   var groups =
     halves.length == 1
       ? halves[0]
-      : [
-          ...halves[0],
-          ...Array(8 - halves[0].length - halves[1].length).fill("0"),
-          ...halves[1],
-        ];
+      : [...halves[0], ...Array(8 - halves[0].length - halves[1].length).fill("0"), ...halves[1]];
   return groups.map((group) => parseInt(group, 16).toString(16)).join(":");
 }
 
 function ReadLoonConnections(sections) {
   var dns =
-    /^[ \t]*(?:dns|doh|doq|doh3)-server[ \t]*=[ \t]*[^#;\r\n \t]/im.test(
-      sections.general ?? "",
-    ) || (sections.dns ?? "").split("\n").some((row) => !IsRuleMetadata(row));
+    /^[ \t]*(?:dns|doh|doq|doh3)-server[ \t]*=[ \t]*[^#;\r\n \t]/im.test(sections.general ?? "") ||
+    (sections.dns ?? "").split("\n").some((row) => !IsRuleMetadata(row));
   var exact = new Map();
   var wildcards = [];
   for (var row of (sections.host ?? "").split("\n")) {
@@ -10535,24 +9117,15 @@ function ReadLoonConnections(sections) {
     var name = LoonHostKey(match[1].trim());
     if (/^[\w.*?-]+$/.test(name) && /[*?]/.test(name)) {
       wildcards.push(
-        new RegExp(
-          "^" +
-            escapeRegExp(name).replace(/\\\*/g, ".*").replace(/\\\?/g, ".") +
-            "$",
-        ),
+        new RegExp("^" + escapeRegExp(name).replace(/\\\*/g, ".*").replace(/\\\?/g, ".") + "$")
       );
     } else {
       var value = match[2].replace(/[ \t]+(?:#|;|\/\/).*$/, "").trim();
       var address =
-        IsIPv4(value) ||
-        (value.includes(":") &&
-          IsBareIPv6(value.replace(/^\[([^\]]+)\]$/, "$1")))
+        IsIPv4(value) || (value.includes(":") && IsBareIPv6(value.replace(/^\[([^\]]+)\]$/, "$1")))
           ? NodeHost(value)
           : "";
-      exact.set(
-        name,
-        exact.has(name) && exact.get(name) != address ? "" : address,
-      );
+      exact.set(name, exact.has(name) && exact.get(name) != address ? "" : address);
     }
   }
   if (dns || exact.size || wildcards.length)
@@ -10568,7 +9141,7 @@ function LoonProfileEndpoint(node, source) {
   if (wildcards.length && !wildcardMatches.has(name))
     wildcardMatches.set(
       name,
-      wildcards.some((pattern) => pattern.test(name)),
+      wildcards.some((pattern) => pattern.test(name))
     );
   var mapped = exact.get(name);
   if (!wildcardMatches.get(name)) {
@@ -10579,18 +9152,15 @@ function LoonProfileEndpoint(node, source) {
       !HasTLSTransport(node) &&
       !QXNodeField(node, "obfs")
     ) {
-      return (
-        endpoint[1] + mapped + endpoint[3] + node.slice(endpoint[0].length)
-      );
+      return endpoint[1] + mapped + endpoint[3] + node.slice(endpoint[0].length);
     }
-    if (!exact.has(name) && !(dns && !IsIPv4(name) && !name.includes(":")))
-      return node;
+    if (!exact.has(name) && !(dns && !IsIPv4(name) && !name.includes(":"))) return node;
   }
   return NodeSkip(
     endpoint[1].split("=")[0].trim(),
     "无法在节点资源中保留此 Loon 配置的 Host 或 DNS",
     true,
-    source,
+    source
   );
 }
 
@@ -10609,16 +9179,10 @@ function LoonConnectionOptions(options, udp) {
   ) {
     NodeInvalid("无法等价保留 Loon 节点的专用 DNS 或地址族");
   }
-  if (
-    (Pudp0 == 1 || (udp && Pudp0 != -1)) &&
-    NodeBool(options["block-quic"], false)
-  ) {
+  if ((Pudp0 == 1 || (udp && Pudp0 != -1)) && NodeBool(options["block-quic"], false)) {
     NodeInvalid("无法等价保留 Loon 节点的 QUIC 阻止开关");
   }
-  if (
-    options["tls-profile"] &&
-    !/^(?:global|default)$/i.test(options["tls-profile"])
-  ) {
+  if (options["tls-profile"] && !/^(?:global|default)$/i.test(options["tls-profile"])) {
     NodeInvalid("无法等价保留 Loon 节点的指定 TLS 指纹");
   }
 }
@@ -10632,16 +9196,12 @@ function LoonSNI(options) {
     NodeInvalid("Loon SNI 与 tls-name 设置冲突");
   }
   var sni = options.sni || options["tls-name"];
-  if (sni && sni.toLowerCase() == "off")
-    NodeInvalid("当前目标格式无法保留禁用 SNI 的设置");
+  if (sni && sni.toLowerCase() == "off") NodeInvalid("当前目标格式无法保留禁用 SNI 的设置");
   return TLSHostValue(sni);
 }
 
 function LoonVerification(options) {
-  return TLSFromSkipVerify(
-    options["skip-cert-verify"],
-    options["server-cert-verify-name"],
-  );
+  return TLSFromSkipVerify(options["skip-cert-verify"], options["server-cert-verify-name"]);
 }
 
 function LoonTLSFields(options, tls, server, sni, fields) {
@@ -10673,20 +9233,16 @@ function LoonTLSFields(options, tls, server, sni, fields) {
       {
         server,
         servername: sni,
-        "reality-opts": {
-          "public-key": options["public-key"],
-          "short-id": options["short-id"],
-        },
+        "reality-opts": { "public-key": options["public-key"], "short-id": options["short-id"] }
       },
-      "Loon",
+      "Loon"
     );
     fields.push(reality.fields);
     return reality.sni;
   }
   var verification = LoonVerification(options);
   if (certPin || keyPin) {
-    if (!(version >= 646))
-      NodeInvalid("SHA-256 指纹需要 Quantumult X build 646+");
+    if (!(version >= 646)) NodeInvalid("SHA-256 指纹需要 Quantumult X build 646+");
     if (verification == "false" || TLSCertDomainValue(Pcert0) == "false") {
       NodeInvalid("关闭证书验证会使 SHA-256 指纹失效");
     }
@@ -10700,8 +9256,7 @@ function LoonTLSFields(options, tls, server, sni, fields) {
       .split(",")
       .map((part) => {
         var value = part.trim();
-        if (!/^(?:h2|http\/1\.1)$/.test(value))
-          NodeInvalid("无法等价保留 Loon 节点的 ALPN");
+        if (!/^(?:h2|http\/1\.1)$/.test(value)) NodeInvalid("无法等价保留 Loon 节点的 ALPN");
         return ALPNValue(value);
       })
       .join("");
@@ -10733,17 +9288,14 @@ function Loon2QX(line, source) {
         NodeInvalid("SSR 协议或混淆方式缺失或无效");
       fields.push("ssr-protocol=" + options.protocol);
       if (options["protocol-param"])
-        fields.push(
-          "ssr-protocol-param=" + LoonSafeOption(options["protocol-param"]),
-        );
+        fields.push("ssr-protocol-param=" + LoonSafeOption(options["protocol-param"]));
     } else if (obfs && !["none", "plain", "http", "tls"].includes(obfs)) {
       return NodeSkip(type, "无法等价转换 Loon SS 的混淆方式", true, source);
     }
     if (obfs && !["none", "plain"].includes(obfs)) fields.push("obfs=" + obfs);
     var obfsHost = options["obfs-host"] || options["obfs-param"];
     if (obfsHost) fields.push("obfs-host=" + LoonSafeOption(obfsHost));
-    if (options["obfs-uri"])
-      fields.push("obfs-uri=" + LoonSafeOption(options["obfs-uri"]));
+    if (options["obfs-uri"]) fields.push("obfs-uri=" + LoonSafeOption(options["obfs-uri"]));
     if (NodeBool(options["udp-over-tcp"], false))
       NodeInvalid("无法确认 Loon Shadowsocks 的 UDP over TCP 版本");
   } else if (["http", "https", "socks5"].includes(type)) {
@@ -10758,72 +9310,41 @@ function Loon2QX(line, source) {
     if (tls) fields.push("over-tls=true");
     if (sni) fields.push("tls-host=" + sni);
   } else {
-    var tls = NodeBool(
-      options["over-tls"],
-      type == "trojan" || type == "anytls",
-    );
-    var network = (
-      options.transport || (NodeBool(options.ws, false) ? "ws" : "tcp")
-    ).toLowerCase();
+    var tls = NodeBool(options["over-tls"], type == "trojan" || type == "anytls");
+    var network = (options.transport || (NodeBool(options.ws, false) ? "ws" : "tcp")).toLowerCase();
     if (network == "http" && type == "trojan") network = "ws";
-    if (
-      !["tcp", "ws", "http"].includes(network) ||
-      (type == "anytls" && network != "tcp")
-    ) {
+    if (!["tcp", "ws", "http"].includes(network) || (type == "anytls" && network != "tcp")) {
       return NodeTransportSkip(type, network, source);
     }
     if (network == "http" && tls) NodeInvalid("无法等价保留 HTTP 传输的 TLS");
     if (!tls && (type == "trojan" || type == "anytls"))
       NodeInvalid("当前目标格式要求此节点启用 TLS");
-    if (
-      type == "vless" &&
-      options["encryption-mode"] &&
-      options["encryption-mode"] != "none"
-    ) {
+    if (type == "vless" && options["encryption-mode"] && options["encryption-mode"] != "none") {
       NodeInvalid("无法等价保留 Loon VLESS 的 Encryption 设置");
     }
-    var obfs =
-      network == "ws" ? (tls ? "wss" : "ws") : network == "http" ? "http" : "";
+    var obfs = network == "ws" ? (tls ? "wss" : "ws") : network == "http" ? "http" : "";
     if (!obfs && tls)
-      fields.push(
-        type == "vmess" || type == "vless" ? "obfs=over-tls" : "over-tls=true",
-      );
+      fields.push(type == "vmess" || type == "vless" ? "obfs=over-tls" : "over-tls=true");
     if (obfs) fields.push("obfs=" + obfs);
     var sni = LoonTLSFields(options, tls, host, LoonSNI(options), fields);
-    var legacyHost = (options["ws-headers"] ?? "").match(
-      /^Host:\s*([^,]+)$/i,
-    )?.[1];
-    if (
-      options["ws-headers"] &&
-      (!legacyHost || (options.host && options.host != legacyHost))
-    ) {
+    var legacyHost = (options["ws-headers"] ?? "").match(/^Host:\s*([^,]+)$/i)?.[1];
+    if (options["ws-headers"] && (!legacyHost || (options.host && options.host != legacyHost))) {
       NodeInvalid("无法等价保留 Loon WebSocket 请求头");
     }
     var wsHost = options.host || legacyHost;
-    var overHost =
-      obfs == "wss"
-        ? TLSWebSocketHost(sni, wsHost)
-        : TLSHostValue(sni || wsHost);
+    var overHost = obfs == "wss" ? TLSWebSocketHost(sni, wsHost) : TLSHostValue(sni || wsHost);
     if (overHost)
       fields.push(
-        (obfs || type == "vmess" || type == "vless"
-          ? "obfs-host="
-          : "tls-host=") + overHost,
+        (obfs || type == "vmess" || type == "vless" ? "obfs-host=" : "tls-host=") + overHost
       );
-    if (
-      options.path &&
-      options["ws-path"] &&
-      options.path != options["ws-path"]
-    ) {
+    if (options.path && options["ws-path"] && options.path != options["ws-path"]) {
       NodeInvalid("Loon 传输路径设置冲突");
     }
     var path = options.path || options["ws-path"];
     if (path && obfs) fields.push("obfs-uri=" + LoonSafeOption(path));
     if (type == "vmess") {
       var method =
-        { auto: "aes-128-gcm", "chacha20-ietf-poly1305": "chacha20-poly1305" }[
-          auth[0]
-        ] || auth[0];
+        { auto: "aes-128-gcm", "chacha20-ietf-poly1305": "chacha20-poly1305" }[auth[0]] || auth[0];
       if (!["none", "aes-128-gcm", "chacha20-poly1305"].includes(method))
         NodeInvalid("无法等价保留 Loon VMess 加密方式");
       fields.push("method=" + method);
@@ -10852,8 +9373,7 @@ function Loon2QX(line, source) {
   if (udp !== undefined) fields.push("udp-relay=" + udp);
   if (options["fast-open"] !== undefined)
     fields.push("fast-open=" + NodeBool(options["fast-open"]));
-  if (options["test-url"])
-    fields.push("server_check_url=" + LoonSafeOption(options["test-url"]));
+  if (options["test-url"]) fields.push("server_check_url=" + LoonSafeOption(options["test-url"]));
   return kind + "=" + [...fields, "tag=" + name].join(", ");
 }
 
@@ -10875,19 +9395,13 @@ function ValidateClashNode(node, source) {
   if ((type == "vmess" || type == "vless") && !LegacyNodeValue(node.uuid)) {
     return NodeSkip(type, "UUID 缺失或无效", false, source);
   }
-  if (
-    ["ss", "ssr", "trojan", "anytls"].includes(type) &&
-    !LegacyNodeValue(node.password)
-  ) {
+  if (["ss", "ssr", "trojan", "anytls"].includes(type) && !LegacyNodeValue(node.password)) {
     return NodeSkip(type, "认证密码缺失或无效", false, source);
   }
   if ((type == "ss" || type == "ssr") && !LegacyNodeValue(node.cipher)) {
     return NodeSkip(type, "加密方式缺失或无效", false, source);
   }
-  if (
-    type == "ssr" &&
-    (!LegacyNodeValue(node.protocol) || !LegacyNodeValue(node.obfs))
-  ) {
+  if (type == "ssr" && (!LegacyNodeValue(node.protocol) || !LegacyNodeValue(node.obfs))) {
     return NodeSkip(type, "SSR 协议或混淆方式缺失或无效", false, source);
   }
 
@@ -10896,9 +9410,7 @@ function ValidateClashNode(node, source) {
     var options = node["plugin-opts"];
     if (plugin || options) {
       var modes =
-        !plugin || /^(?:obfs|simple-obfs|obfs-local)$/.test(plugin)
-          ? ["http", "tls"]
-          : [];
+        !plugin || /^(?:obfs|simple-obfs|obfs-local)$/.test(plugin) ? ["http", "tls"] : [];
       if (!plugin || plugin == "v2ray-plugin") modes.push("websocket");
       if (!options || !modes.includes(options.mode)) {
         return NodeSkip("ss", "无法等价转换 Clash SS 的插件", true, source);
@@ -10909,7 +9421,7 @@ function ValidateClashNode(node, source) {
   if (node.tls !== undefined) node.tls = NodeBool(node.tls);
   if (
     ["shadow-tls-opts", "restls-opts", "jls-opts", "tlsmirror-opts"].some(
-      (key) => node[key] && Object.keys(node[key]).length,
+      (key) => node[key] && Object.keys(node[key]).length
     ) ||
     NodeBool(node["ech-opts"]?.enable, false)
   ) {
@@ -10921,17 +9433,12 @@ function ValidateClashNode(node, source) {
   if (type == "vmess" || type == "trojan" || type == "vless") {
     var network = node.network || "tcp";
     var supported = type == "vmess" ? ["tcp", "ws", "http"] : ["tcp", "ws"];
-    if (!supported.includes(network))
-      return NodeTransportSkip(type, network, source);
+    if (!supported.includes(network)) return NodeTransportSkip(type, network, source);
     if (network == "http" && node.tls) {
       return NodeSkip(type, "无法等价保留 HTTP 传输的 TLS", true, source);
     }
     var wsOptions = node["ws-opts"];
-    if (
-      network == "ws" &&
-      wsOptions &&
-      NodeBool(wsOptions["v2ray-http-upgrade"], false)
-    ) {
+    if (network == "ws" && wsOptions && NodeBool(wsOptions["v2ray-http-upgrade"], false)) {
       return NodeTransportSkip(type, "httpupgrade", source);
     }
   }
@@ -10948,40 +9455,29 @@ function ClashProviderNodes(providers, urlGroups) {
   function hasOptions(settings, keys) {
     return keys.some(
       (key) =>
-        settings[key] &&
-        (typeof settings[key] != "object" || Object.keys(settings[key]).length),
+        settings[key] && (typeof settings[key] != "object" || Object.keys(settings[key]).length)
     );
   }
   function addRemote(address, parameters = "", interval) {
     // HTTP 请求不使用源 fragment，避免把它误当成 QuanX 解析参数。
     var url = typeof address == "string" ? address.split("#", 1)[0] : "";
-    var endpoint =
-      /^https?:\/\/(\[[a-f\d:.]+\]|[a-z\d.-]+)(?::(\d{1,5}))?(?=[/?]|$)/i.exec(
-        url,
-      );
+    var endpoint = /^https?:\/\/(\[[a-f\d:.]+\]|[a-z\d.-]+)(?::(\d{1,5}))?(?=[/?]|$)/i.exec(url);
     var host = endpoint && endpoint[1];
     if (
       !host ||
-      !(
-        NodeHostname(host) ||
-        (host.startsWith("[") && IsBareIPv6(host.slice(1, -1)))
-      ) ||
-      (endpoint[2] &&
-        (Number(endpoint[2]) < 1 || Number(endpoint[2]) > 65535)) ||
+      !(NodeHostname(host) || (host.startsWith("[") && IsBareIPv6(host.slice(1, -1)))) ||
+      (endpoint[2] && (Number(endpoint[2]) < 1 || Number(endpoint[2]) > 65535)) ||
       url == link0.split("#", 1)[0]
     ) {
       return skipped("HTTP 地址无效或指向当前资源");
     }
     var target = url + parameters;
     if (clashProviderEntries.has(target)) return;
-    var entry = ResourceRemoteEntry(
-      target,
-      "Clash 子订阅 " + (clashProviderEntries.size + 1),
-    );
+    var entry = ResourceRemoteEntry(target, "Clash 子订阅 " + (clashProviderEntries.size + 1));
     if (entry)
       clashProviderEntries.set(
         target,
-        entry + (interval === undefined ? "" : ", update-interval=" + interval),
+        entry + (interval === undefined ? "" : ", update-interval=" + interval)
       );
     else skipped("HTTP 地址无法用于添加资源");
   }
@@ -10989,11 +9485,7 @@ function ClashProviderNodes(providers, urlGroups) {
     // Stash 的远程代理集可省略 type。
     var type = provider?.type;
     if (type === undefined && typeof provider?.url == "string") type = "http";
-    if (
-      !provider ||
-      typeof provider != "object" ||
-      !["inline", "http"].includes(type)
-    ) {
+    if (!provider || typeof provider != "object" || !["inline", "http"].includes(type)) {
       skipped("需要手动导入 file 或未知类型");
       continue;
     }
@@ -11008,7 +9500,7 @@ function ClashProviderNodes(providers, urlGroups) {
         "exclude-type",
         "override",
         "dialer-proxy",
-        "proxy",
+        "proxy"
       ])
     ) {
       skipped("含需要手动保留的筛选、覆盖或请求设置");
@@ -11024,15 +9516,11 @@ function ClashProviderNodes(providers, urlGroups) {
       : (provider.headers ?? provider.header);
     if (headers != null) {
       var keys =
-        typeof headers == "object" && !Array.isArray(headers)
-          ? Object.keys(headers)
-          : null;
+        typeof headers == "object" && !Array.isArray(headers) ? Object.keys(headers) : null;
       if (
         !keys ||
         (keys.length &&
-          (type != "http" ||
-            keys.length != 1 ||
-            keys[0].toLowerCase() != "user-agent"))
+          (type != "http" || keys.length != 1 || keys[0].toLowerCase() != "user-agent"))
       ) {
         skipped("含无法保留的请求头");
         continue;
@@ -11068,17 +9556,12 @@ function ClashProviderNodes(providers, urlGroups) {
       var interval = provider.interval;
       if (
         interval != null &&
-        (!/^[1-9]\d*$/.test(String(interval)) ||
-          !Number.isSafeInteger(Number(interval)))
+        (!/^[1-9]\d*$/.test(String(interval)) || !Number.isSafeInteger(Number(interval)))
       ) {
         skipped("无法保留显式的子订阅刷新间隔");
         continue;
       }
-      addRemote(
-        provider.url,
-        parameters,
-        interval == null ? undefined : Number(interval),
-      );
+      addRemote(provider.url, parameters, interval == null ? undefined : Number(interval));
     }
   }
   for (var group of urlGroups) {
@@ -11088,9 +9571,7 @@ function ClashProviderNodes(providers, urlGroups) {
     else for (var url of group["use-url"]) addRemote(url);
   }
   for (var [reason, count] of issues)
-    nodeIssues.push(
-      "Clash provider " + count + " 个未导入" + noticeSeparator + reason + "。",
-    );
+    nodeIssues.push("Clash provider " + count + " 个未导入" + noticeSeparator + reason + "。");
   return nodes;
 }
 
@@ -11106,10 +9587,8 @@ function Clash2QX(cnt, sourceText = cnt, sources = [], flowKeys) {
   if (config === undefined) {
     var yaml = new YAML();
     config = yaml.parse(text);
-    if (yaml.errors.length)
-      NodeInvalid("Clash YAML 结构无效，请检查缩进、引号和锚点。");
-    if (sourceText == cnt && yaml.proxyRecords.length)
-      records = yaml.proxyRecords;
+    if (yaml.errors.length) NodeInvalid("Clash YAML 结构无效，请检查缩进、引号和锚点。");
+    if (sourceText == cnt && yaml.proxyRecords.length) records = yaml.proxyRecords;
   }
   var providers = config && config["proxy-providers"];
   if (
@@ -11123,20 +9602,15 @@ function Clash2QX(cnt, sourceText = cnt, sources = [], flowKeys) {
   var urlGroups = Array.isArray(groups)
     ? groups.filter((group) => group && group["use-url"] !== undefined)
     : [];
-  var bb =
-    typeU == "clash" && Array.isArray(config)
-      ? config
-      : config && config.proxies;
+  var bb = typeU == "clash" && Array.isArray(config) ? config : config && config.proxies;
   var invalidProxies = bb !== undefined && !Array.isArray(bb);
   if (!Array.isArray(bb)) {
-    if (!providers && !urlGroups.length)
-      throw new Error("Clash proxies must be a list");
+    if (!providers && !urlGroups.length) throw new Error("Clash proxies must be a list");
     if (bb !== undefined) nodeIssues.push("Clash 的 proxies 必须是列表。");
     bb = [];
   }
   var directCount = bb.length;
-  if (providers || urlGroups.length)
-    bb = bb.concat(ClashProviderNodes(providers, urlGroups));
+  if (providers || urlGroups.length) bb = bb.concat(ClashProviderNodes(providers, urlGroups));
   nodeCounts.emptyList = bb.length == 0 && !invalidProxies;
   records ||= ClashSourceRecords(sourceText, sourceText != cnt, flowKeys);
   var nodelist = [];
@@ -11169,16 +9643,7 @@ function Clash2QX(cnt, sourceText = cnt, sources = [], flowKeys) {
         continue;
       }
       if (
-        [
-          "ss",
-          "ssr",
-          "vmess",
-          "trojan",
-          "http",
-          "socks5",
-          "vless",
-          "anytls",
-        ].includes(typecc) &&
+        ["ss", "ssr", "vmess", "trojan", "http", "socks5", "vless", "anytls"].includes(typecc) &&
         !ValidateClashNode(node, source)
       )
         continue;
@@ -11207,25 +9672,18 @@ function Clash2QX(cnt, sourceText = cnt, sources = [], flowKeys) {
           typecc,
           typecc ? unsupportedProtocolMessage : "缺少 Clash 节点类型",
           !!typecc,
-          source,
+          source
         );
         continue;
       }
       if (!node) continue;
       node = Pudp0 != 0 ? XUDP(node, Pudp0) : node;
       node = Ptfo0 != 0 ? XTFO(node, Ptfo0) : node;
-      node = node.replace(/^([^,]*)\s+/g, (match, endpoint) =>
-        endpoint.replace(/\s+/g, ""),
-      );
+      node = node.replace(/^([^,]*)\s+/g, (match, endpoint) => endpoint.replace(/\s+/g, ""));
       nodelist.push(node);
       sources.push(source);
     } catch (err) {
-      NodeSkip(
-        typecc,
-        err.nodeReason || "无法读取 Clash 节点字段",
-        !!err.nodeReason,
-        source,
-      );
+      NodeSkip(typecc, err.nodeReason || "无法读取 Clash 节点字段", !!err.nodeReason, source);
     }
   }
   return nodelist.join("\n");
@@ -11292,23 +9750,15 @@ function ClashReality(node, format = "Clash", wsHost) {
   }
   if (
     Object.keys(reality).some(
-      (key) =>
-        !["public-key", "short-id", "support-x25519mlkem768"].includes(key),
+      (key) => !["public-key", "short-id", "support-x25519mlkem768"].includes(key)
     ) ||
     NodeBool(reality["support-x25519mlkem768"], false) ||
-    [
-      "fingerprint",
-      "certificate",
-      "private-key",
-      "ca",
-      "ca-str",
-      "name-cert-verify",
-    ].some((key) => node[key]) ||
+    ["fingerprint", "certificate", "private-key", "ca", "ca-str", "name-cert-verify"].some(
+      (key) => node[key]
+    ) ||
     (node["ech-opts"] && NodeBool(node["ech-opts"].enable, false))
   ) {
-    NodeInvalid(
-      "当前目标格式无法等价保留此 " + format + " REALITY 的 TLS 扩展",
-    );
+    NodeInvalid("当前目标格式无法等价保留此 " + format + " REALITY 的 TLS 扩展");
   }
   var key = reality["public-key"];
   var shortId = reality["short-id"];
@@ -11321,15 +9771,9 @@ function ClashReality(node, format = "Clash", wsHost) {
     NodeInvalid(format + " REALITY 公钥或 Short ID 格式无效");
   }
   var sni = node.type == "trojan" ? node.sni : node.servername;
-  if (
-    !sni &&
-    (node.type == "vmess" || node.type == "vless") &&
-    node.network == "ws"
-  )
-    sni = wsHost;
+  if (!sni && (node.type == "vmess" || node.type == "vless") && node.network == "ws") sni = wsHost;
   if (sni === undefined || sni === "") sni = node.server;
-  if (!NodeHostname(sni) || IsIPv4(sni))
-    NodeInvalid(format + " REALITY 需要有效的 SNI 域名");
+  if (!NodeHostname(sni) || IsIPv4(sni)) NodeInvalid(format + " REALITY 需要有效的 SNI 域名");
   var fields = "reality-base64-pubkey=" + key;
   if (shortId !== undefined) fields += ", reality-hex-shortid=" + shortId;
   return { sni, fields };
@@ -11341,7 +9785,7 @@ function ClashTLSCert(node, options = node) {
   }
   if (
     ["fingerprint", "certificate", "private-key", "ca", "ca-str"].some(
-      (key) => options[key] || node[key],
+      (key) => options[key] || node[key]
     )
   ) {
     NodeInvalid("当前目标格式无法等价保留 Clash 指纹、CA 或客户端证书");
@@ -11350,8 +9794,8 @@ function ClashTLSCert(node, options = node) {
     Pcert0,
     TLSFromSkipVerify(
       options["skip-cert-verify"] ?? node["skip-cert-verify"],
-      options["name-cert-verify"] ?? node["name-cert-verify"],
-    ),
+      options["name-cert-verify"] ?? node["name-cert-verify"]
+    )
   );
   var alpn = Palpn || TLSALPNList(options.alpn ?? node.alpn);
   return verification + (alpn ? ", tls-alpn=" + alpn : "");
@@ -11367,19 +9811,14 @@ function ClashTransportHost(headers, network) {
     NodeInvalid("无法等价保留 Clash " + network + " 的自定义请求头");
   }
   var value = headers[keys[0]];
-  if (network == "HTTP" && Array.isArray(value) && value.length == 1)
-    value = value[0];
+  if (network == "HTTP" && Array.isArray(value) && value.length == 1) value = value[0];
   return TLSHostValue(value);
 }
 
 function ClashWebSocket(node) {
   var options = node["ws-opts"] ?? {};
-  if (typeof options != "object" || Array.isArray(options))
-    NodeInvalid("Clash WebSocket 参数无效");
-  if (
-    options["max-early-data"] != null &&
-    !/^(?:0)?$/.test(String(options["max-early-data"]))
-  ) {
+  if (typeof options != "object" || Array.isArray(options)) NodeInvalid("Clash WebSocket 参数无效");
+  if (options["max-early-data"] != null && !/^(?:0)?$/.test(String(options["max-early-data"]))) {
     NodeInvalid("无法等价保留 Clash WebSocket Early Data");
   }
   var host = ClashTransportHost(options.headers, "WebSocket");
@@ -11398,8 +9837,7 @@ function ClashWebSocket(node) {
 
 function ClashHTTPTransport(node) {
   var options = node["http-opts"] ?? {};
-  if (typeof options != "object" || Array.isArray(options))
-    NodeInvalid("Clash HTTP 传输参数无效");
+  if (typeof options != "object" || Array.isArray(options)) NodeInvalid("Clash HTTP 传输参数无效");
   if (options.method && options.method != "GET")
     NodeInvalid("无法等价保留 Clash HTTP 传输的请求方法");
   var paths = options.path ?? [];
@@ -11428,24 +9866,18 @@ function CSS2QX(cnt) {
   tfo = cnt.tfo ? "fast-open=true" : "fast-open=false";
   obfs = cnt["plugin-opts"] ? "obfs=" + cnt["plugin-opts"].mode : "";
   ohost =
-    cnt["plugin-opts"] && cnt["plugin-opts"].host
-      ? "obfs-host=" + cnt["plugin-opts"].host
-      : "";
+    cnt["plugin-opts"] && cnt["plugin-opts"].host ? "obfs-host=" + cnt["plugin-opts"].host : "";
   ouri = "";
   cert = "";
   if (obfs.indexOf("websocket") != -1) {
     obfs = NodeBool(cnt["plugin-opts"].tls, false) ? "obfs=wss" : "obfs=ws";
-    ohost = cnt["plugin-opts"].host
-      ? "obfs-host=" + cnt["plugin-opts"].host
-      : "";
+    ohost = cnt["plugin-opts"].host ? "obfs-host=" + cnt["plugin-opts"].host : "";
     ouri = cnt["plugin-opts"].path ? "obfs-uri=" + cnt["plugin-opts"].path : "";
     if (obfs == "obfs=wss") cert = ClashTLSCert(cnt, cnt["plugin-opts"]);
   }
   node =
     "shadowsocks=" +
-    [ipt, pwd, mtd, udp, uot, tfo, obfs, ohost, ouri, cert, tag]
-      .filter(Boolean)
-      .join(", ");
+    [ipt, pwd, mtd, udp, uot, tfo, obfs, ohost, ouri, cert, tag].filter(Boolean).join(", ");
   return node;
 }
 
@@ -11466,9 +9898,7 @@ function CSSR2QX(cnt) {
   if (typeof cnt["protocol-param"] == "string") {
     ppara = "ssr-protocol-param=" + cnt["protocol-param"];
   } else if (typeof cnt["protocol-param"] == "object") {
-    ppara =
-      "ssr-protocol-param=" +
-      JSON.stringify(cnt["protocol-param"]).replace(/{|}|\s|"/g, "");
+    ppara = "ssr-protocol-param=" + JSON.stringify(cnt["protocol-param"]).replace(/{|}|\s|"/g, "");
   }
   obfs = "obfs=" + cnt.obfs;
   if (cnt["obfs-param"]) {
@@ -11479,9 +9909,7 @@ function CSSR2QX(cnt) {
 
   node =
     "shadowsocks=" +
-    [ipt, pwd, mtd, udp, tfo, prot, ppara, obfs, ohost, tag]
-      .filter(Boolean)
-      .join(", ");
+    [ipt, pwd, mtd, udp, tfo, prot, ppara, obfs, ohost, tag].filter(Boolean).join(", ");
   //console.log(node)
   return node;
 }
@@ -11496,14 +9924,7 @@ function CV2QX(cnt) {
         : {};
   var reality = ClashReality(cnt, "Clash", transport.host);
   var cipher = !cnt.cipher || cnt.cipher == "auto" ? "aes-128-gcm" : cnt.cipher;
-  if (
-    ![
-      "none",
-      "aes-128-gcm",
-      "chacha20-poly1305",
-      "chacha20-ietf-poly1305",
-    ].includes(cipher)
-  ) {
+  if (!["none", "aes-128-gcm", "chacha20-poly1305", "chacha20-ietf-poly1305"].includes(cipher)) {
     NodeInvalid("当前目标格式无法等价保留此 Clash VMess 加密方式");
   }
   tag = "tag=" + ClashNameFix(cnt.name);
@@ -11524,11 +9945,7 @@ function CV2QX(cnt) {
   }
   var host = transport.host;
   var sni = reality ? reality.sni : cnt.servername;
-  if (cnt.tls)
-    host =
-      cnt.network == "ws"
-        ? TLSWebSocketHost(sni, host)
-        : TLSHostValue(sni || host);
+  if (cnt.tls) host = cnt.network == "ws" ? TLSWebSocketHost(sni, host) : TLSHostValue(sni || host);
   else if (cnt.network == "ws" && !host) host = TLSHostValue(cnt.servername);
   ohost = host ? "obfs-host=" + host : "";
   ouri = transport.path ? "obfs-uri=" + transport.path : "";
@@ -11539,20 +9956,7 @@ function CV2QX(cnt) {
   //$notify(cert)
   node =
     "vmess=" +
-    [
-      ipt,
-      pwd,
-      mtd,
-      udp,
-      tfo,
-      obfs,
-      ohost,
-      ouri,
-      cert,
-      reality && reality.fields,
-      caead,
-      tag,
-    ]
+    [ipt, pwd, mtd, udp, tfo, obfs, ohost, ouri, cert, reality && reality.fields, caead, tag]
       .filter(Boolean)
       .join(", ");
   //console.log(node)
@@ -11583,19 +9987,7 @@ function CT2QX(cnt) {
   }
   node =
     "trojan=" +
-    [
-      ipt,
-      pwd,
-      otls,
-      opath,
-      ohost,
-      cert,
-      reality && reality.fields,
-      tls13,
-      udp,
-      tfo,
-      tag,
-    ]
+    [ipt, pwd, otls, opath, ohost, cert, reality && reality.fields, tls13, udp, tfo, tag]
       .filter(Boolean)
       .join(", ");
   //console.log(node)
@@ -11614,9 +10006,7 @@ function CTLS2QX(cnt) {
   ohost = sni ? "tls-host=" + sni : "";
   cert = ClashTLSCert(cnt);
   pudp = ClashUDP(cnt);
-  node =
-    "anytls=" +
-    [ipt, pwd, otls, ohost, pudp, cert, tag].filter(Boolean).join(", ");
+  node = "anytls=" + [ipt, pwd, otls, ohost, pudp, cert, tag].filter(Boolean).join(", ");
   //console.log(node)
   return node;
 }
@@ -11626,18 +10016,13 @@ function CH2QX(cnt) {
   tag = "tag=" + ClashNameFix(cnt.name);
   ipt = cnt.server + ":" + cnt.port;
   uname = cnt.username ? "username=" + cnt.username : "";
-  pwd =
-    cnt.password && typeof cnt.password == "string"
-      ? "password=" + cnt.password
-      : "";
+  pwd = cnt.password && typeof cnt.password == "string" ? "password=" + cnt.password : "";
   tls = cnt.tls ? "over-tls=true" : "";
   var sni = cnt.tls && TLSHostValue(cnt.sni);
   cert = cnt.tls ? ClashTLSCert(cnt) : "";
   node =
     "http=" +
-    [ipt, uname, pwd, tls, sni ? "tls-host=" + sni : "", cert, tag]
-      .filter(Boolean)
-      .join(", ");
+    [ipt, uname, pwd, tls, sni ? "tls-host=" + sni : "", cert, tag].filter(Boolean).join(", ");
   //console.log(node)
   return node;
 }
@@ -11647,18 +10032,13 @@ function CS52QX(cnt) {
   tag = "tag=" + ClashNameFix(cnt.name);
   ipt = cnt.server + ":" + cnt.port;
   uname = cnt.username ? "username=" + cnt.username : "";
-  pwd =
-    cnt.password && typeof cnt.password == "string"
-      ? "password=" + cnt.password
-      : "";
+  pwd = cnt.password && typeof cnt.password == "string" ? "password=" + cnt.password : "";
   tls = cnt.tls ? "over-tls=true" : "";
   var sni = cnt.tls && TLSHostValue(cnt.sni);
   cert = cnt.tls ? ClashTLSCert(cnt) : "";
   node =
     "socks5=" +
-    [ipt, uname, pwd, tls, sni ? "tls-host=" + sni : "", cert, tag]
-      .filter(Boolean)
-      .join(", ");
+    [ipt, uname, pwd, tls, sni ? "tls-host=" + sni : "", cert, tag].filter(Boolean).join(", ");
   //console.log(node)
   return node;
 }
@@ -11667,12 +10047,7 @@ function CS52QX(cnt) {
 function CVL2QX(cnt) {
   var transport = cnt.network == "ws" ? ClashWebSocket(cnt) : {};
   var reality = ClashReality(cnt, "Clash", transport.host);
-  if (
-    cnt.flow &&
-    (cnt.flow != "xtls-rprx-vision" ||
-      !cnt.tls ||
-      (cnt.network || "tcp") != "tcp")
-  ) {
+  if (cnt.flow && (cnt.flow != "xtls-rprx-vision" || !cnt.tls || (cnt.network || "tcp") != "tcp")) {
     NodeInvalid("无法等价保留 Clash VLESS 的 flow");
   }
   tag = "tag=" + ClashNameFix(cnt.name).replace(/(\"|\')/gi, "");
@@ -11692,9 +10067,7 @@ function CVL2QX(cnt) {
   vfl = cnt.flow ? "vless-flow=xtls-rprx-vision" : "";
   var host = transport.host;
   var sni = reality ? reality.sni : cnt.servername;
-  if (cnt.tls)
-    host =
-      cnt.network == "ws" ? TLSWebSocketHost(sni, host) : TLSHostValue(sni);
+  if (cnt.tls) host = cnt.network == "ws" ? TLSWebSocketHost(sni, host) : TLSHostValue(sni);
   else if (cnt.network == "ws" && !host) host = TLSHostValue(cnt.servername);
   ohost = host ? "obfs-host=" + host : "";
 
@@ -11704,20 +10077,7 @@ function CVL2QX(cnt) {
   //$notify(cert)
   node =
     "vless=" +
-    [
-      ipt,
-      pwd,
-      mtd,
-      udp,
-      tfo,
-      obfs,
-      ohost,
-      puri,
-      vfl,
-      reality && reality.fields,
-      cert,
-      tag,
-    ]
+    [ipt, pwd, mtd, udp, tfo, obfs, ohost, puri, vfl, reality && reality.fields, cert, tag]
       .filter(Boolean)
       .join(", ");
   //console.log(node)
@@ -11774,8 +10134,7 @@ function UOT(cnt) {
 //base64 完毕
 function Base64Code() {
   // constants
-  var b64chars =
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var b64chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   var b64tab = (function (bin) {
     var t = {};
     for (var i = 0, l = bin.length; i < l; i++) t[bin.charAt(i)] = i;
@@ -11794,10 +10153,7 @@ function Base64Code() {
             fromCharCode(0x80 | ((cc >>> 6) & 0x3f)) +
             fromCharCode(0x80 | (cc & 0x3f));
     } else {
-      var cc =
-        0x10000 +
-        (c.charCodeAt(0) - 0xd800) * 0x400 +
-        (c.charCodeAt(1) - 0xdc00);
+      var cc = 0x10000 + (c.charCodeAt(0) - 0xd800) * 0x400 + (c.charCodeAt(1) - 0xdc00);
       return (
         fromCharCode(0xf0 | ((cc >>> 18) & 0x07)) +
         fromCharCode(0x80 | ((cc >>> 12) & 0x3f)) +
@@ -11820,7 +10176,7 @@ function Base64Code() {
         b64chars.charAt(ord >>> 18),
         b64chars.charAt((ord >>> 12) & 63),
         padlen >= 2 ? "=" : b64chars.charAt((ord >>> 6) & 63),
-        padlen >= 1 ? "=" : b64chars.charAt(ord & 63),
+        padlen >= 1 ? "=" : b64chars.charAt(ord & 63)
       ];
     return chars.join("");
   };
@@ -11833,8 +10189,7 @@ function Base64Code() {
   //    : btoa(utob(String(u)));
   // }
   this.encode = function (u) {
-    var isUint8Array =
-      Object.prototype.toString.call(u) === "[object Uint8Array]";
+    var isUint8Array = Object.prototype.toString.call(u) === "[object Uint8Array]";
     return isUint8Array ? u.toString("base64") : btoa(utob(String(u)));
   };
   var uriencode = function (u, urisafe) {
@@ -11850,8 +10205,7 @@ function Base64Code() {
     return uriencode(u, true);
   };
   // decoder stuff
-  var re_btou =
-    /[\xC0-\xDF][\x80-\xBF]|[\xE0-\xEF][\x80-\xBF]{2}|[\xF0-\xF7][\x80-\xBF]{3}/g;
+  var re_btou = /[\xC0-\xDF][\x80-\xBF]|[\xE0-\xEF][\x80-\xBF]{2}|[\xF0-\xF7][\x80-\xBF]{3}/g;
   var cb_btou = function (cccc) {
     switch (cccc.length) {
       case 4:
@@ -11861,20 +10215,15 @@ function Base64Code() {
             ((0x3f & cccc.charCodeAt(2)) << 6) |
             (0x3f & cccc.charCodeAt(3)),
           offset = cp - 0x10000;
-        return (
-          fromCharCode((offset >>> 10) + 0xd800) +
-          fromCharCode((offset & 0x3ff) + 0xdc00)
-        );
+        return fromCharCode((offset >>> 10) + 0xd800) + fromCharCode((offset & 0x3ff) + 0xdc00);
       case 3:
         return fromCharCode(
           ((0x0f & cccc.charCodeAt(0)) << 12) |
             ((0x3f & cccc.charCodeAt(1)) << 6) |
-            (0x3f & cccc.charCodeAt(2)),
+            (0x3f & cccc.charCodeAt(2))
         );
       default:
-        return fromCharCode(
-          ((0x1f & cccc.charCodeAt(0)) << 6) | (0x3f & cccc.charCodeAt(1)),
-        );
+        return fromCharCode(((0x1f & cccc.charCodeAt(0)) << 6) | (0x3f & cccc.charCodeAt(1)));
     }
   };
   var btou = function (b) {
@@ -11888,11 +10237,7 @@ function Base64Code() {
         (len > 1 ? b64tab[cccc.charAt(1)] << 12 : 0) |
         (len > 2 ? b64tab[cccc.charAt(2)] << 6 : 0) |
         (len > 3 ? b64tab[cccc.charAt(3)] : 0),
-      chars = [
-        fromCharCode(n >>> 16),
-        fromCharCode((n >>> 8) & 0xff),
-        fromCharCode(n & 0xff),
-      ];
+      chars = [fromCharCode(n >>> 16), fromCharCode((n >>> 8) & 0xff), fromCharCode(n & 0xff)];
     chars.length -= [0, 0, 2, 1][padlen];
     return chars.join("");
   };
@@ -11922,11 +10267,9 @@ function Base64Code() {
         .replace(/[-_]/g, function (m0) {
           return m0 == "-" ? "+" : "/";
         })
-        .replace(/[^A-Za-z0-9\+\/]/g, ""),
+        .replace(/[^A-Za-z0-9\+\/]/g, "")
     );
-    return literal
-      ? decoded
-      : decoded.replace(/&gt;/g, ">").replace(/&lt;/g, "<");
+    return literal ? decoded : decoded.replace(/&gt;/g, ">").replace(/&lt;/g, "<");
   };
 }
 
@@ -12133,23 +10476,14 @@ function YAML() {
   }
 
   function unescapeDoubleQuoted(str) {
-    var escapes = {
-      '"': '"',
-      "\\": "\\",
-      "/": "/",
-      b: "\b",
-      f: "\f",
-      n: "\n",
-      r: "\r",
-      t: "\t",
-    };
+    var escapes = { '"': '"', "\\": "\\", "/": "/", b: "\b", f: "\f", n: "\n", r: "\r", t: "\t" };
     return str.replace(
       /\\(?:U([0-9a-fA-F]{8})|u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2})|(["\\\/bfnrt]))/g,
       function (match, unicode, shortUnicode, hex, ch) {
         if (ch) return escapes[ch];
         var code = parseInt(unicode || shortUnicode || hex, 16);
         return code <= 0x10ffff ? String.fromCodePoint(code) : match;
-      },
+      }
     );
   }
 
@@ -12171,7 +10505,7 @@ function YAML() {
     }
     return {
       key: parseKey(str.slice(0, idx)),
-      value: str.slice(idx + 1).trim(),
+      value: str.slice(idx + 1).trim()
     };
   }
 
@@ -12182,7 +10516,7 @@ function YAML() {
     }
     return {
       name: match[1],
-      value: match[2].trim(),
+      value: match[2].trim()
     };
   }
 
@@ -12238,8 +10572,7 @@ function YAML() {
     }
     if (val[0] == "*") {
       // 兼容旧订阅中未加引号、以星号开头的节点名。
-      if (key == "name" && !(val.slice(1).trim() in reference_blocks))
-        return val;
+      if (key == "name" && !(val.slice(1).trim() in reference_blocks)) return val;
       return processAlias(val);
     }
     if (/^".*"$/.test(val)) {
@@ -12295,9 +10628,7 @@ function YAML() {
       collected.push(line.slice(Math.min(indent, line.length)));
       cursor++;
     }
-    return folded
-      ? collected.join(" ").replace(/\s+/g, " ").trim()
-      : collected.join("\n");
+    return folded ? collected.join(" ").replace(/\s+/g, " ").trim() : collected.join("\n");
   }
 
   function readFlow(value, parentIndent) {
@@ -12305,9 +10636,7 @@ function YAML() {
     var depth = 0,
       chunk = value;
     while (true) {
-      for (var token of chunk.matchAll(
-        /"(?:\\.|[^"\\])*"|'(?:''|[^'])*'|[\[\]{}]/g,
-      )) {
+      for (var token of chunk.matchAll(/"(?:\\.|[^"\\])*"|'(?:''|[^'])*'|[\[\]{}]/g)) {
         if (/^[\[{]$/.test(token[0])) depth++;
         else if (/^[\]}]$/.test(token[0])) depth--;
       }
@@ -12325,9 +10654,7 @@ function YAML() {
     if (/^[|>](?:[+-][1-9]?|[1-9][+-]?)?$/.test(value)) {
       if (cursor < lines.length && countIndent(lines[cursor]) > parentIndent) {
         var indicator = /[1-9]/.exec(value);
-        var indent = indicator
-          ? parentIndent + Number(indicator[0])
-          : countIndent(lines[cursor]);
+        var indent = indicator ? parentIndent + Number(indicator[0]) : countIndent(lines[cursor]);
         return parseTextBlock(indent, value.startsWith(">"));
       }
       return "";
@@ -12337,8 +10664,7 @@ function YAML() {
         var nextIndent = countIndent(lines[cursor]);
         if (
           nextIndent > parentIndent ||
-          (nextIndent == parentIndent &&
-            /^-(?:[ \t]|$)/.test(lines[cursor].trimStart()))
+          (nextIndent == parentIndent && /^-(?:[ \t]|$)/.test(lines[cursor].trimStart()))
         ) {
           return parseBlock(nextIndent);
         }
@@ -12357,28 +10683,20 @@ function YAML() {
         cursor < lines.length &&
         countIndent(lines[cursor]) > parentIndent
       ) {
-        var continued =
-          value[0] == '"' && /(?:^|[^\\])(?:\\\\)*\\$/.test(value);
-        value =
-          (continued ? value.slice(0, -1) : value + " ") +
-          lines[cursor++].trim();
+        var continued = value[0] == '"' && /(?:^|[^\\])(?:\\\\)*\\$/.test(value);
+        value = (continued ? value.slice(0, -1) : value + " ") + lines[cursor++].trim();
       }
       var scalar = quoted.exec(value);
-      if (scalar && /^(?:\s+#.*)?$/.test(value.slice(scalar[0].length)))
-        value = scalar[0];
+      if (scalar && /^(?:\s+#.*)?$/.test(value.slice(scalar[0].length))) value = scalar[0];
       else errors.push("Unclosed quoted scalar");
     }
-    return processValue(
-      key == "name" ? value : readFlow(value, parentIndent),
-      key,
-    );
+    return processValue(key == "name" ? value : readFlow(value, parentIndent), key);
   }
 
   function isClashProxyItem(line, headerIndent) {
     if (headerIndent === undefined || !line) return false;
     var item = /^( *)-[ \t]+(.*)$/.exec(line);
-    if (!item || ![headerIndent, headerIndent + 2].includes(item[1].length))
-      return false;
+    if (!item || ![headerIndent, headerIndent + 2].includes(item[1].length)) return false;
     if (item[2].startsWith("{")) return true;
     var pair = parseKeyValue(item[2]);
     return !!pair && ["name", "type", "server", "<<"].includes(pair.key);
@@ -12394,9 +10712,7 @@ function YAML() {
         break;
       }
       if (lineIndent > indent) {
-        errors.push(
-          "Invalid indentation at line " + (cursor + 1) + ": " + line,
-        );
+        errors.push("Invalid indentation at line " + (cursor + 1) + ": " + line);
         cursor++;
         continue;
       }
@@ -12416,10 +10732,7 @@ function YAML() {
       // 兼容顶层 proxies 混用无缩进和两空格缩进的节点条目。
       var directProxies = root && pair.key == "proxies";
       if (directProxies) self.proxyRecords = [];
-      var proxyList =
-        directProxies &&
-        value == "" &&
-        isClashProxyItem(lines[cursor], lineIndent);
+      var proxyList = directProxies && value == "" && isClashProxyItem(lines[cursor], lineIndent);
       var parsed = proxyList
         ? parseSeq(countIndent(lines[cursor]), lineIndent)
         : parseNestedValue(lineIndent, value, pair.key);
@@ -12449,9 +10762,7 @@ function YAML() {
       var trimmed = line.trim();
       if (lineIndent != indent && !isClashProxyItem(line, proxyIndent)) {
         if (lineIndent < indent) break;
-        errors.push(
-          "Invalid indentation at line " + (cursor + 1) + ": " + line,
-        );
+        errors.push("Invalid indentation at line " + (cursor + 1) + ": " + line);
         cursor++;
         continue;
       }
@@ -12467,10 +10778,9 @@ function YAML() {
       var item;
       var pair = parseKeyValue(itemText);
       // Stash 的 MitM 列表中，host:* 是带通配端口的标量。
-      var plainAddress =
-        /^(?:[a-z][a-z0-9+.-]*:\/\/|[a-z\d-]+(?:\.[a-z\d-]+)+:\*$)/i.test(
-          itemText,
-        );
+      var plainAddress = /^(?:[a-z][a-z0-9+.-]*:\/\/|[a-z\d-]+(?:\.[a-z\d-]+)+:\*$)/i.test(
+        itemText
+      );
       if (itemText == "") {
         item =
           cursor < lines.length && countIndent(lines[cursor]) > lineIndent
@@ -12478,12 +10788,10 @@ function YAML() {
             : null;
       } else if (pair && !plainAddress) {
         item = Object.create(null);
-        var fieldIndent =
-          lineIndent + (/^-[ \t]+/.exec(trimmed)?.[0].length ?? 2);
+        var fieldIndent = lineIndent + (/^-[ \t]+/.exec(trimmed)?.[0].length ?? 2);
         var value = parseNestedValue(fieldIndent, pair.value, pair.key);
         if (pair.key == "<<") {
-          for (var source of Array.isArray(value) ? value : [value])
-            mergeInto(item, source);
+          for (var source of Array.isArray(value) ? value : [value]) mergeInto(item, source);
         } else {
           item[pair.key] = value;
         }
@@ -12500,11 +10808,7 @@ function YAML() {
         }
       } else {
         item = processValue(readFlow(itemText, lineIndent));
-        if (
-          cursor < lines.length &&
-          countIndent(lines[cursor]) > lineIndent &&
-          item === null
-        ) {
+        if (cursor < lines.length && countIndent(lines[cursor]) > lineIndent && item === null) {
           item = parseBlock(countIndent(lines[cursor]));
         }
       }
@@ -12518,7 +10822,7 @@ function YAML() {
           sourceLines
             .slice(sourceIndexes[itemStart], sourceIndexes[cursor - 1] + 1)
             .join("\n")
-            .replace(/\r$/, ""),
+            .replace(/\r$/, "")
         );
       }
     }
@@ -12551,8 +10855,7 @@ function YAML() {
     processing_time = new Date().getTime();
     lines = preProcess(str);
     cursor = 0;
-    var result =
-      lines.length == 0 ? {} : parseBlock(countIndent(lines[0]), true);
+    var result = lines.length == 0 ? {} : parseBlock(countIndent(lines[0]), true);
     processing_time = new Date().getTime() - processing_time;
     self.errors = errors;
     self.processing_time = processing_time;
@@ -12568,9 +10871,9 @@ function Tools() {
       (a, expr) =>
         OR(
           a,
-          src.map((item) => expr.test(item)),
+          src.map((item) => expr.test(item))
         ),
-      initial,
+      initial
     );
   };
 
@@ -12580,14 +10883,12 @@ function Tools() {
     },
 
     delete: (src, ...args) => {
-      return src.map((item) =>
-        args.reduce((now, expr) => now.replace(expr, ""), item),
-      );
+      return src.map((item) => args.reduce((now, expr) => now.replace(expr, ""), item));
     },
 
     trim: (src) => {
       return src.map((item) => item.trim().replace(/[^\S\r\n]{2,}/g, " "));
-    },
+    }
   };
 
   const getNodeInfo = (servers) => {
@@ -12595,10 +10896,8 @@ function Tools() {
       names: servers.map((s) => (s.match(/,\s*tag=(.*)$/) || ["", ""])[1]),
       types: servers.map((s) => {
         const type = s.slice(0, s.indexOf("=")).trim().toLowerCase();
-        return Object.prototype.hasOwnProperty.call(nodeTypeStyles, type)
-          ? type
-          : "unknown";
-      }),
+        return Object.prototype.hasOwnProperty.call(nodeTypeStyles, type) ? type : "unknown";
+      })
     };
     return nodes;
   };
@@ -12606,7 +10905,7 @@ function Tools() {
   return {
     filter,
     rename,
-    getNodeInfo,
+    getNodeInfo
   };
 }
 
