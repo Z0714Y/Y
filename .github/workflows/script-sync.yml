@@ -72,7 +72,7 @@ jobs:
           git_auth pull --rebase origin main
 
           # Go 程序读取配置、下载资源、校验内容并生成报告及变更清单。
-          TOKEN="$SYNC_TOKEN" go run Res/ThirdParty/sync.go
+          go test Res/ThirdParty/sync.go Res/ThirdParty/sync_test.go\n          TOKEN="$SYNC_TOKEN" go run Res/ThirdParty/sync.go
           unset SYNC_TOKEN
 
           # 按 config.json 中的来源顺序分组提交，包含新增、更新和旧版本删除。
