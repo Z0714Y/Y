@@ -36,7 +36,7 @@ const mainConfig = storeMainConfig
       profileSkin1: null, //用户页：自定义图标1
       profileSkin2: null, //用户页：自定义图标2
       tabIconVersion: 0, //配置大于100的数
-      tabIconPath: "", //配置图标路径
+      tabIconPath: "" //配置图标路径
     };
 
 //菜单配置
@@ -66,7 +66,7 @@ const itemMenusConfig = storeItemMenusConfig
       mblog_menus_shield: true, //屏蔽
       mblog_menus_report: true, //投诉
       mblog_menus_apeal: true, //申诉
-      mblog_menus_home: true, //返回首页
+      mblog_menus_home: true //返回首页
     };
 
 const modifyCardsUrls = ["/cardlist", "video/community_tab"];
@@ -74,7 +74,7 @@ const modifyStatusesUrls = [
   "statuses/friends/timeline",
   "statuses/unread_friends_timeline",
   "statuses/unread_hot_timeline",
-  "groups/timeline",
+  "groups/timeline"
 ];
 
 const otherUrls = {
@@ -99,7 +99,7 @@ const otherUrls = {
   "/statuses/container_timeline_topic": "topicHandler", //超话tab
   "/statuses/container_timeline?": "removeMain", //首页
   "/statuses/container_timeline_unread": "removeMain", //首页
-  "/statuses/repost_timeline": "removeRepost", //转发流
+  "/statuses/repost_timeline": "removeRepost" //转发流
 };
 
 function getModifyMethod(url) {
@@ -140,11 +140,7 @@ function checkJunkTopic(item) {
     return false;
   }
   try {
-    if (
-      ["super_topic_recommend_card", "recommend_video_card"].indexOf(
-        item.trend_name,
-      ) > -1
-    ) {
+    if (["super_topic_recommend_card", "recommend_video_card"].indexOf(item.trend_name) > -1) {
       return true;
     }
   } catch (error) {}
@@ -197,8 +193,7 @@ function topicHandler(data) {
   log("topicHandler start");
   const items = data.items;
   if (!items) return data;
-  if (!mainConfig.removeUnfollowTopic && !mainConfig.removeUnusedPart)
-    return data;
+  if (!mainConfig.removeUnfollowTopic && !mainConfig.removeUnusedPart) return data;
   let newItems = [];
   for (let c of items) {
     let addFlag = true;
@@ -238,7 +233,7 @@ function topicHandler(data) {
               "cats_top_content",
               "chaohua_home_readpost_samecity_title",
               "chaohua_discovery_banner_1",
-              "chaohua_home_readpost_samecity_content",
+              "chaohua_home_readpost_samecity_content"
             ].indexOf(anchorId) == -1
           ) {
             newSubItems.push(sub);
@@ -282,9 +277,7 @@ function removeSearchMain(data) {
 function checkSearchWindow(item) {
   if (!mainConfig.removeSearchWindow) return false;
   if (item.category != "card") return false;
-  return (
-    item.data?.itemid == "finder_window" || item.data?.itemid == "more_frame"
-  );
+  return item.data?.itemid == "finder_window" || item.data?.itemid == "more_frame";
 }
 
 //发现页
@@ -330,9 +323,7 @@ function removePage(data) {
   // 删除热搜列表置顶条目
   if (mainConfig.removePinedTrending && data.cards && data.cards.length > 0) {
     if (data.cards[0].card_group) {
-      data.cards[0].card_group = data.cards[0].card_group.filter(
-        (c) => !c.itemid.includes("t:51"),
-      );
+      data.cards[0].card_group = data.cards[0].card_group.filter((c) => !c.itemid.includes("t:51"));
     }
   }
 
@@ -510,10 +501,7 @@ function updateFollowOrder(item) {
     for (let d of item.items) {
       if (d.itemId === "mainnums_friends") {
         let s = d.click.modules[0].scheme;
-        d.click.modules[0].scheme = s.replace(
-          "231093_-_selfrecomm",
-          "231093_-_selffollowed",
-        );
+        d.click.modules[0].scheme = s.replace("231093_-_selfrecomm", "231093_-_selffollowed");
         log("updateFollowOrder success");
         return;
       }
@@ -585,7 +573,7 @@ function removeHome(data) {
         "100505_-_hongbao2022",
         "100505_-_adphoto",
         "100505_-_hongrenjie2022",
-        "100505_-_weibonight2023",
+        "100505_-_weibonight2023"
       ].indexOf(itemId) > -1
     ) {
       continue;
@@ -785,9 +773,7 @@ function Env(t, e) {
       return "undefined" != typeof $rocket;
     }
     isStash() {
-      return (
-        "undefined" != typeof $environment && $environment["stash-version"]
-      );
+      return "undefined" != typeof $environment && $environment["stash-version"];
     }
     toObj(t, e = null) {
       try {
@@ -834,7 +820,7 @@ function Env(t, e) {
           a = {
             url: `http://${n}/v1/scripting/evaluate`,
             body: { script_text: t, mock_type: "cron", timeout: r },
-            headers: { "X-Key": o, Accept: "*/*" },
+            headers: { "X-Key": o, Accept: "*/*" }
           };
         this.post(a, (t, e, i) => s(i));
       }).catch((t) => this.logErr(t));
@@ -892,7 +878,7 @@ function Env(t, e) {
                 Object(t[s]) === t[s]
                   ? t[s]
                   : (t[s] = Math.abs(e[i + 1]) >> 0 == +e[i + 1] ? [] : {}),
-              t,
+              t
             )[e[e.length - 1]] = s),
           t);
     }
@@ -942,10 +928,7 @@ function Env(t, e) {
         : this.isQuanX()
           ? $prefs.setValueForKey(t, e)
           : this.isNode()
-            ? ((this.data = this.loaddata()),
-              (this.data[e] = t),
-              this.writedata(),
-              !0)
+            ? ((this.data = this.loaddata()), (this.data[e] = t), this.writedata(), !0)
             : (this.data && this.data[e]) || null;
     }
     initGotEnv(t) {
@@ -954,15 +937,11 @@ function Env(t, e) {
         (this.ckjar = this.ckjar ? this.ckjar : new this.cktough.CookieJar()),
         t &&
           ((t.headers = t.headers ? t.headers : {}),
-          void 0 === t.headers.Cookie &&
-            void 0 === t.cookieJar &&
-            (t.cookieJar = this.ckjar)));
+          void 0 === t.headers.Cookie && void 0 === t.cookieJar && (t.cookieJar = this.ckjar)));
     }
     get(t, e = () => {}) {
       if (
-        (t.headers &&
-          (delete t.headers["Content-Type"],
-          delete t.headers["Content-Length"]),
+        (t.headers && (delete t.headers["Content-Type"], delete t.headers["Content-Length"]),
         this.isSurge() || this.isLoon())
       )
         (this.isSurge() &&
@@ -978,14 +957,13 @@ function Env(t, e) {
               e(t, s, i));
           }));
       else if (this.isQuanX())
-        (this.isNeedRewrite &&
-          ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
+        (this.isNeedRewrite && ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
           $task.fetch(t).then(
             (t) => {
               const { statusCode: s, statusCode: i, headers: r, body: o } = t;
               e(null, { status: s, statusCode: i, headers: r, body: o }, o);
             },
-            (t) => e((t && t.error) || "UndefinedError"),
+            (t) => e((t && t.error) || "UndefinedError")
           ));
       else if (this.isNode()) {
         let s = require("iconv-lite");
@@ -994,11 +972,8 @@ function Env(t, e) {
             .on("redirect", (t, e) => {
               try {
                 if (t.headers["set-cookie"]) {
-                  const s = t.headers["set-cookie"]
-                    .map(this.cktough.Cookie.parse)
-                    .toString();
-                  (s && this.ckjar.setCookieSync(s, null),
-                    (e.cookieJar = this.ckjar));
+                  const s = t.headers["set-cookie"].map(this.cktough.Cookie.parse).toString();
+                  (s && this.ckjar.setCookieSync(s, null), (e.cookieJar = this.ckjar));
                 }
               } catch (t) {
                 this.logErr(t);
@@ -1006,23 +981,14 @@ function Env(t, e) {
             })
             .then(
               (t) => {
-                const {
-                    statusCode: i,
-                    statusCode: r,
-                    headers: o,
-                    rawBody: n,
-                  } = t,
+                const { statusCode: i, statusCode: r, headers: o, rawBody: n } = t,
                   a = s.decode(n, this.encoding);
-                e(
-                  null,
-                  { status: i, statusCode: r, headers: o, rawBody: n, body: a },
-                  a,
-                );
+                e(null, { status: i, statusCode: r, headers: o, rawBody: n, body: a }, a);
               },
               (t) => {
                 const { message: i, response: r } = t;
                 e(i, r, r && s.decode(r.rawBody, this.encoding));
-              },
+              }
             ));
       }
     }
@@ -1050,14 +1016,13 @@ function Env(t, e) {
           }));
       else if (this.isQuanX())
         ((t.method = s),
-          this.isNeedRewrite &&
-            ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
+          this.isNeedRewrite && ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
           $task.fetch(t).then(
             (t) => {
               const { statusCode: s, statusCode: i, headers: r, body: o } = t;
               e(null, { status: s, statusCode: i, headers: r, body: o }, o);
             },
-            (t) => e((t && t.error) || "UndefinedError"),
+            (t) => e((t && t.error) || "UndefinedError")
           ));
       else if (this.isNode()) {
         let i = require("iconv-lite");
@@ -1067,16 +1032,12 @@ function Env(t, e) {
           (t) => {
             const { statusCode: s, statusCode: r, headers: o, rawBody: n } = t,
               a = i.decode(n, this.encoding);
-            e(
-              null,
-              { status: s, statusCode: r, headers: o, rawBody: n, body: a },
-              a,
-            );
+            e(null, { status: s, statusCode: r, headers: o, rawBody: n, body: a }, a);
           },
           (t) => {
             const { message: s, response: r } = t;
             e(s, r, r && i.decode(r.rawBody, this.encoding));
-          },
+          }
         );
       }
     }
@@ -1089,20 +1050,15 @@ function Env(t, e) {
         "m+": s.getMinutes(),
         "s+": s.getSeconds(),
         "q+": Math.floor((s.getMonth() + 3) / 3),
-        S: s.getMilliseconds(),
+        S: s.getMilliseconds()
       };
       /(y+)/.test(t) &&
-        (t = t.replace(
-          RegExp.$1,
-          (s.getFullYear() + "").substr(4 - RegExp.$1.length),
-        ));
+        (t = t.replace(RegExp.$1, (s.getFullYear() + "").substr(4 - RegExp.$1.length)));
       for (let e in i)
         new RegExp("(" + e + ")").test(t) &&
           (t = t.replace(
             RegExp.$1,
-            1 == RegExp.$1.length
-              ? i[e]
-              : ("00" + i[e]).substr(("" + i[e]).length),
+            1 == RegExp.$1.length ? i[e] : ("00" + i[e]).substr(("" + i[e]).length)
           ));
       return t;
     }
@@ -1112,8 +1068,7 @@ function Env(t, e) {
         let i = t[s];
         null != i &&
           "" !== i &&
-          ("object" == typeof i && (i = JSON.stringify(i)),
-          (e += `${s}=${i}&`));
+          ("object" == typeof i && (i = JSON.stringify(i)), (e += `${s}=${i}&`));
       }
       return ((e = e.substring(0, e.length - 1)), e);
     }
@@ -1162,14 +1117,11 @@ function Env(t, e) {
       }
     }
     log(...t) {
-      (t.length > 0 && (this.logs = [...this.logs, ...t]),
-        console.log(t.join(this.logSeparator)));
+      (t.length > 0 && (this.logs = [...this.logs, ...t]), console.log(t.join(this.logSeparator)));
     }
     logErr(t, e) {
       const s = !this.isSurge() && !this.isQuanX() && !this.isLoon();
-      s
-        ? this.log("", `❗️${this.name}, 错误!`, t.stack)
-        : this.log("", `❗️${this.name}, 错误!`, t);
+      s ? this.log("", `❗️${this.name}, 错误!`, t.stack) : this.log("", `❗️${this.name}, 错误!`, t);
     }
     wait(t) {
       return new Promise((e) => setTimeout(e, t));

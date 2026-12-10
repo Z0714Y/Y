@@ -42,17 +42,17 @@ const mainConfig = {
     "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlzuuo5g2074074n01.gif",
     "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlzl7oqg207407476m.gif",
     "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlzawwmg207407441d.gif",
-    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlyvqu3g2074074goe.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlyvqu3g2074074goe.gif"
   ],
   profileSkin2: [
     "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywluvq88g2074074gol.gif",
     "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlu5xujg2074074gok.gif",
     "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywltdtcgg207407477b.gif",
-    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlt2k73g2074074dhg.gif",
+    "http://ww4.sinaimg.cn/mw690/acf865f8ly1geywlt2k73g2074074dhg.gif"
   ],
 
   tabIconVersion: 0, //配置大于100的数才生效
-  tabIconPath: "http://5b0988e595225.cdn.sohucs.com/skin-hebe.zip", //配置图标路径
+  tabIconPath: "http://5b0988e595225.cdn.sohucs.com/skin-hebe.zip" //配置图标路径
 };
 
 //菜单配置
@@ -80,7 +80,7 @@ const itemMenusConfig = {
   mblog_menus_shield: true, //屏蔽
   mblog_menus_report: true, //投诉
   mblog_menus_apeal: true, //申诉
-  mblog_menus_home: true, //返回首页
+  mblog_menus_home: true //返回首页
 };
 
 function nobyda() {
@@ -111,7 +111,7 @@ function nobyda() {
     notify,
     write,
     read,
-    done,
+    done
   };
 }
 
