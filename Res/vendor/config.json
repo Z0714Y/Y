@@ -254,7 +254,13 @@
       "files": {
         "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo.conf": "weibo.conf",
         "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_main.js": "weibo_main.js",
-        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_config.js": "weibo_config.js"
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_config.js": "weibo_config.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js": "weibo_launch.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo.sgmodule": "weibo.sgmodule",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/bilibili/bilibili.js": "bilibili.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/bilibili/bilibili_config.js": "bilibili_config.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/customize.js": "customize.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/main/cherish.conf": "cherish.conf"
       }
     },
     {
