@@ -230,7 +230,7 @@ jobs:
 
               NAME_COUNT="$(printf '%s\n' "${ENTRIES[@]}" | awk -F '\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')"
               if [ "$NAME_COUNT" -gt 1 ]; then
-                SOURCE_PATH="${RELATIVE_PATH#Res/ThirdParty/source/}"
+                SOURCE_PATH="${RELATIVE_PATH#Res/ThirdParty/parsed/}"
                 if [[ "$SOURCE_PATH" == "$SOURCE_NAME/"* ]]; then
                   SOURCE_PATH="${SOURCE_PATH#"$SOURCE_NAME"/}"
                 else
