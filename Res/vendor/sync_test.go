@@ -69,7 +69,8 @@ func TestIsNonJavaScript(t *testing.T) {
 		{name: "Surge rules", body: "DOMAIN-SUFFIX,example.com,REJECT\nIP-CIDR,10.0.0.0/8,DIRECT", want: true},
 		{name: "Surge rules with comments", body: "# rules\nDOMAIN,example.com,REJECT", want: true},
 		{name: "Surge rules inside block comment with JavaScript", body: "/*\nDOMAIN-SUFFIX,example.com,REJECT\n*/\nconst value = 1;", want: false},
-		{name: "task configuration", body: "cron = 0 8 * * *\nscript-path = task.js", want: true},
+		{name: "rewrite configuration", body: "[rewrite_local]\n^https://example.com url reject\n[mitm]\nhostname = example.com", want: true},
+		{name: "task configuration", body: "/* comment */\n[task_local]\n0 8 */14 * * https://example.com/task.js, tag=task", want: true},
 		{name: "JavaScript", body: "const config = {};\nconsole.log(config);", want: false},
 		{name: "empty", body: " \n\t", want: false},
 	}
