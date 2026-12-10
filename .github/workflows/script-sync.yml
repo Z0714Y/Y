@@ -52,7 +52,7 @@ jobs:
         env:
           TOKEN: ${{ secrets.TOKEN }}
           GH_TOKEN: ${{ github.token }}
-          SYNC_MANIFEST: ${{ runner.temp }}/thirdparty-sync.json
+          SYNC_MANIFEST: ${{ runner.temp }}/vendor-sync.json
           CHANGELOG_FILE: ${{ runner.temp }}/source-changelog.tsv
         run: |
           set -euo pipefail
