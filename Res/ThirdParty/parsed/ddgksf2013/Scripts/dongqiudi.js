@@ -1,1 +1,1 @@
-{"sdk":[],"addata":[]}
+{ "sdk": [], "addata": [] }
