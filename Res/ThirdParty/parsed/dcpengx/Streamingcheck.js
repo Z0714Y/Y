@@ -6,19 +6,24 @@
  * 2025.6.7  修复ChatGPT检测（禁用308重定向）
  * 2025.12.22 启用Google送中检测
  */
-const NF_BASE_URL = "https://www.netflix.com/title/81280792";
+const NF_BASE_URL =
+  "https://www.netflix.com/title/81280792";
 const DISNEY_BASE_URL = "https://www.disneyplus.com";
-const DISNEY_LOCATION_BASE_URL = "https://disney.api.edge.bamgrid.com/graph/v1/device/graphql";
+const DISNEY_LOCATION_BASE_URL =
+  "https://disney.api.edge.bamgrid.com/graph/v1/device/graphql";
 const YTB_BASE_URL = "https://www.youtube.com/premium";
-const Dazn_BASE_URL = "https://startup.core.indazn.com/misl/v5/Startup";
+const Dazn_BASE_URL =
+  "https://startup.core.indazn.com/misl/v5/Startup";
 const Param_BASE_URL = "https://www.paramountplus.com/";
 
 const Discovery_token_BASE_URL =
   "https://us1-prod-direct.discoveryplus.com/token?deviceId=d1a4a5d25212400d1e6985984604d740&realm=go&shortlived=true";
-const Discovery_BASE_URL = "https://us1-prod-direct.discoveryplus.com/users/me";
+const Discovery_BASE_URL =
+  "https://us1-prod-direct.discoveryplus.com/users/me";
 
 const GPT_BASE_URL = "https://chat.openai.com/";
-const GPT_RegionL_URL = "https://chat.openai.com/cdn-cgi/trace";
+const GPT_RegionL_URL =
+  "https://chat.openai.com/cdn-cgi/trace";
 
 const Google_BASE_URL = "https://www.google.com/";
 
@@ -232,7 +237,8 @@ function disneyLocation() {
       timeout: 10000, //ms
       headers: {
         "Accept-Language": "en",
-        Authorization: "ZGlzbmV5JmJyb3dzZXImMS4wLjA.Cu56AgSfBTDag5NiRA81oLHkDZfu5L3CKadnefEAY84",
+        Authorization:
+          "ZGlzbmV5JmJyb3dzZXImMS4wLjA.Cu56AgSfBTDag5NiRA81oLHkDZfu5L3CKadnefEAY84",
         "Content-Type": "application/json",
         "User-Agent": "UA"
       },
@@ -266,7 +272,9 @@ function disneyLocation() {
         return;
       }
       if (response.status == 200) {
-        console.log("disney request result:" + response.status);
+        console.log(
+          "disney request result:" + response.status
+        );
         let resData = JSON.parse(data);
         if (resData?.extensions?.sdk?.session != null) {
           let {
@@ -275,11 +283,17 @@ function disneyLocation() {
           } = resData?.extensions?.sdk?.session;
           if (inSupportedLocation == false) {
             result["Disney"] =
-              "<b>Disneyᐩ:</b> 即将登陆 ➟ " + "⟦" + flags.get(countryCode.toUpperCase()) + "⟧ ⚠️";
+              "<b>Disneyᐩ:</b> 即将登陆 ➟ " +
+              "⟦" +
+              flags.get(countryCode.toUpperCase()) +
+              "⟧ ⚠️";
             resolve();
           } else {
             result["Disney"] =
-              "<b>Disneyᐩ:</b> 支持 ➟ " + "⟦" + flags.get(countryCode.toUpperCase()) + "⟧ 🎉";
+              "<b>Disneyᐩ:</b> 支持 ➟ " +
+              "⟦" +
+              flags.get(countryCode.toUpperCase()) +
+              "⟧ 🎉";
             resolve({ inSupportedLocation, countryCode });
           }
         } else {
@@ -310,10 +324,15 @@ function disneyHomePage() {
         resolve(errormsg);
         return;
       }
-      if (response.status != 200 || data.indexOf("unavailable") != -1) {
+      if (
+        response.status != 200 ||
+        data.indexOf("unavailable") != -1
+      ) {
         resolve();
       } else {
-        let match = data.match(/Region: ([A-Za-z]{2})[\s\S]*?CNBL: ([12])/);
+        let match = data.match(
+          /Region: ([A-Za-z]{2})[\s\S]*?CNBL: ([12])/
+        );
         if (!match) {
           resolve();
         } else {
@@ -342,19 +361,30 @@ function ytbTest() {
       console.log("----------YTB--------------");
       if (errormsg) {
         console.log("YTB request failed:" + errormsg);
-        result["YouTube"] = "<b>YouTube Premium: </b>检测失败 ❗️";
+        result["YouTube"] =
+          "<b>YouTube Premium: </b>检测失败 ❗️";
         resolve(errormsg);
         return;
       }
       if (response.status !== 200) {
-        result["YouTube"] = "<b>YouTube Premium: </b>检测失败 ❗️";
+        result["YouTube"] =
+          "<b>YouTube Premium: </b>检测失败 ❗️";
         resolve(response.status);
       } else {
         console.log("YTB request data:" + response.status);
-        if (data.indexOf("Premium is not available in your country") !== -1) {
-          result["YouTube"] = "<b>YouTube Premium: </b>未支持 🚫";
+        if (
+          data.indexOf(
+            "Premium is not available in your country"
+          ) !== -1
+        ) {
+          result["YouTube"] =
+            "<b>YouTube Premium: </b>未支持 🚫";
           resolve("YTB test failed");
-        } else if (data.indexOf("Premium is not available in your country") == -1) {
+        } else if (
+          data.indexOf(
+            "Premium is not available in your country"
+          ) == -1
+        ) {
           let region = "";
           let re = new RegExp('"GL":"(.*?)"', "gm");
           let ret = re.exec(data);
@@ -374,7 +404,8 @@ function ytbTest() {
             "⟧ 🎉";
           resolve(region);
         } else {
-          result["YouTube"] = "<b>YouTube Premium: </b>检测超时 🚦";
+          result["YouTube"] =
+            "<b>YouTube Premium: </b>检测超时 🚦";
           resolve("timeout");
         }
       }
@@ -414,12 +445,19 @@ function daznTest() {
       if (response.status == 200) {
         console.log("Dazn request data:" + response.status);
         let region = "";
-        let re = new RegExp('"GeolocatedCountry":"(.*?)"', "gm");
+        let re = new RegExp(
+          '"GeolocatedCountry":"(.*?)"',
+          "gm"
+        );
         let ret = re.exec(data);
         if (ret != null && ret.length === 2) {
           region = ret[1];
           result["Dazn"] =
-            "<b>Dazn: </b>支持 " + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉";
+            "<b>Dazn: </b>支持 " +
+            arrow +
+            "⟦" +
+            flags.get(region.toUpperCase()) +
+            "⟧ 🎉";
         } else {
           result["Dazn"] = "<b>Dazn: </b>未支持 🚫";
         }
@@ -447,7 +485,8 @@ function parmTest() {
       console.log("----------PARAM--------------");
       if (errormsg) {
         console.log("Param request error:" + errormsg);
-        result["Paramountᐩ"] = "<b>Paramountᐩ: </b>检测失败 ❗️";
+        result["Paramountᐩ"] =
+          "<b>Paramountᐩ: </b>检测失败 ❗️";
         resolve(errormsg);
         return;
       }
@@ -456,10 +495,12 @@ function parmTest() {
         result["Paramount"] = "<b>Paramountᐩ: </b>支持 🎉 ";
         resolve();
       } else if (response.status == 302) {
-        result["Paramount"] = "<b>Paramountᐩ: </b>未支持 🚫";
+        result["Paramount"] =
+          "<b>Paramountᐩ: </b>未支持 🚫";
         resolve();
       } else {
-        result["Paramount"] = "<b>Paramountᐩ: </b>检测失败 ❗️";
+        result["Paramount"] =
+          "<b>Paramountᐩ: </b>检测失败 ❗️";
         resolve();
       }
     });
@@ -479,13 +520,19 @@ function discoveryTest() {
     };
     $httpClient.get(params, (errormsg, response, data) => {
       if (errormsg) {
-        console.log("Discovery token request error:" + errormsg);
+        console.log(
+          "Discovery token request error:" + errormsg
+        );
         resolve(errormsg);
         return;
       }
       if (response.status == 200) {
-        console.log("----------Discory token--------------");
-        console.log("discovery_token request result:" + data);
+        console.log(
+          "----------Discory token--------------"
+        );
+        console.log(
+          "discovery_token request result:" + data
+        );
         let d = JSON.parse(data);
         let token = d["data"]["attributes"]["token"];
         const cookievalid = `_gcl_au=1.1.858579665.1632206782; _rdt_uuid=1632206782474.6a9ad4f2-8ef7-4a49-9d60-e071bce45e88; _scid=d154b864-8b7e-4f46-90e0-8b56cff67d05; _pin_unauth=dWlkPU1qWTRNR1ZoTlRBdE1tSXdNaTAwTW1Nd0xUbGxORFV0WWpZMU0yVXdPV1l6WldFeQ; _sctr=1|1632153600000; aam_fw=aam%3D9354365%3Baam%3D9040990; aam_uuid=24382050115125439381416006538140778858; st=${token}; gi_ls=0; _uetvid=a25161a01aa711ec92d47775379d5e4d; AMCV_BC501253513148ED0A490D45%40AdobeOrg=-1124106680%7CMCIDTS%7C18894%7CMCMID%7C24223296309793747161435877577673078228%7CMCAAMLH-1633011393%7C9%7CMCAAMB-1633011393%7CRKhpRz8krg2tLO6pguXWp5olkAcUniQYPHaMWWgdJ3xzPWQmdj0y%7CMCOPTOUT-1632413793s%7CNONE%7CvVersion%7C5.2.0; ass=19ef15da-95d6-4b1d-8fa2-e9e099c9cc38.1632408400.1632406594`;
@@ -503,29 +550,41 @@ function discoveryTest() {
         $httpClient.get(p, (emsg, res, resData) => {
           console.log("----------Discory--------------");
           if (emsg) {
-            console.log("Discovery request error:" + errormsg);
-            result["Discovery"] = "<b>Discoveryᐩ: </b>检测失败 ❗️";
+            console.log(
+              "Discovery request error:" + errormsg
+            );
+            result["Discovery"] =
+              "<b>Discoveryᐩ: </b>检测失败 ❗️";
             resolve(emsg);
             return;
           }
           if (res.status == 200) {
-            console.log("Discovery request result:" + resData);
+            console.log(
+              "Discovery request result:" + resData
+            );
             let resD = JSON.parse(resData);
-            let locationd = resD["data"]["attributes"]["currentLocationTerritory"];
+            let locationd =
+              resD["data"]["attributes"][
+                "currentLocationTerritory"
+              ];
             if (locationd == "us") {
-              result["Discovery"] = "<b>Discoveryᐩ: </b>支持 🎉 ";
+              result["Discovery"] =
+                "<b>Discoveryᐩ: </b>支持 🎉 ";
               resolve();
             } else {
-              result["Discovery"] = "<b>Discoveryᐩ: </b>未支持 🚫";
+              result["Discovery"] =
+                "<b>Discoveryᐩ: </b>未支持 🚫";
               resolve();
             }
           } else {
-            result["Discovery"] = "<b>Discoveryᐩ: </b>检测失败 ❗️";
+            result["Discovery"] =
+              "<b>Discoveryᐩ: </b>检测失败 ❗️";
             resolve(res.status);
           }
         });
       } else {
-        result["Discovery"] = "<b>Discoveryᐩ: </b>检测失败 ❗️";
+        result["Discovery"] =
+          "<b>Discoveryᐩ: </b>检测失败 ❗️";
         resolve(response.status);
       }
     });
@@ -555,10 +614,14 @@ function nfTest() {
         result["Netflix"] = "<b>Netflix: </b>未支持 🚫";
         resolve("403 Not Available");
       } else if (response.status == 404) {
-        result["Netflix"] = "<b>Netflix: </b>支持自制剧集 ⚠️";
+        result["Netflix"] =
+          "<b>Netflix: </b>支持自制剧集 ⚠️";
         resolve("404 Not Found");
       } else if (response.status == 200) {
-        console.log("NF request result:" + JSON.stringify(response.headers));
+        console.log(
+          "NF request result:" +
+            JSON.stringify(response.headers)
+        );
         let ourl = response.headers["X-Originating-URL"];
         if (ourl == undefined) {
           ourl = response.headers["X-Originating-Url"];
@@ -568,7 +631,10 @@ function nfTest() {
         }
         if (ourl == undefined) {
           console.log("未知地区");
-          result["Netflix"] = "<b>Netflix: </b>完整支持" + arrow + "⟦未知地区⟧ 🎉";
+          result["Netflix"] =
+            "<b>Netflix: </b>完整支持" +
+            arrow +
+            "⟦未知地区⟧ 🎉";
           resolve(region);
         } else {
           console.log("X-Originating-URL:" + ourl);
@@ -578,7 +644,11 @@ function nfTest() {
             region = "us";
           }
           result["Netflix"] =
-            "<b>Netflix: </b>完整支持" + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉";
+            "<b>Netflix: </b>完整支持" +
+            arrow +
+            "⟦" +
+            flags.get(region.toUpperCase()) +
+            "⟧ 🎉";
           resolve(region);
         }
       } else {
@@ -782,21 +852,32 @@ function gptTest() {
           timeout: 5000 //ms
         };
         $httpClient.get(p, (emsg, resheader, resData) => {
-          console.log("----------GPT RegionL--------------");
+          console.log(
+            "----------GPT RegionL--------------"
+          );
           if (emsg) {
-            console.log("GPT RegionL request error:" + errormsg);
-            result["ChatGPT"] = "<b>ChatGPT: </b>检测失败 ❗️";
+            console.log(
+              "GPT RegionL request error:" + errormsg
+            );
+            result["ChatGPT"] =
+              "<b>ChatGPT: </b>检测失败 ❗️";
             resolve(emsg);
             return;
           }
 
           console.log("ChatGPT Region Test");
-          let region = resData.split("loc=")[1].split("\n")[0];
+          let region = resData
+            .split("loc=")[1]
+            .split("\n")[0];
           console.log("ChatGPT Region: " + region);
           let res = support_countryCodes.indexOf(region);
           if (res != -1) {
             result["ChatGPT"] =
-              "<b>ChatGPT: </b>支持 " + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉";
+              "<b>ChatGPT: </b>支持 " +
+              arrow +
+              "⟦" +
+              flags.get(region.toUpperCase()) +
+              "⟧ 🎉";
             console.log("支持 ChatGPT");
             resolve(region);
           } else {
@@ -824,7 +905,8 @@ function googleToCN() {
       headers: {
         "User-Agent":
           "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
-        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        Accept:
+          "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "zh-CN,zh-Hans;q=0.9", // 必须！
         "Accept-Encoding": "gzip, deflate, br"
       }
@@ -834,13 +916,18 @@ function googleToCN() {
       console.log("----------Google2CN--------------");
       if (errormsg) {
         console.log("Google2CN request failed:" + errormsg);
-        result["Google2CN"] = "<b>Google: </b>送中检测失败 ❗️";
+        result["Google2CN"] =
+          "<b>Google: </b>送中检测失败 ❗️";
         resolve(errormsg);
         return;
       }
-      const location = response.headers["Location"] || response.headers["location"];
+      const location =
+        response.headers["Location"] ||
+        response.headers["location"];
       const finalURL =
-        response.headers["X-Final-URL"] || response.headers["x-final-url"] || params.url;
+        response.headers["X-Final-URL"] ||
+        response.headers["x-final-url"] ||
+        params.url;
 
       // 如果被重定向到 google.cn，或返回 400/403 且内容含 google.cn
       if (
@@ -851,11 +938,15 @@ function googleToCN() {
         data.includes("www.google.cn")
       ) {
         console.log("节点已被送中");
-        result["Google2CN"] = "<b>Google 送中: </b>送中" + arrow + "已被送中 ⚠️";
+        result["Google2CN"] =
+          "<b>Google 送中: </b>送中" +
+          arrow +
+          "已被送中 ⚠️";
         resolve("404 Not Found");
       } else {
         console.log("节点未被送中");
-        result["Google2CN"] = "<b>Google: </b>送中" + arrow + "未被送中 🎉";
+        result["Google2CN"] =
+          "<b>Google: </b>送中" + arrow + "未被送中 🎉";
         resolve(response.status);
 
         /*            if (response.status == 400) {
