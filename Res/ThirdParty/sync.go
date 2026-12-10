@@ -42,15 +42,15 @@ type config struct {
 }
 
 type result struct {
-	Source string `json:"source"`
-	Key    string `json:"key"`
-	Target string `json:"target"`
-	Name   string `json:"name"`
-	Type   string `json:"type"`
-	Status string `json:"status"`
-	HTTP   string `json:"http"`
-	URL    string `json:"url"`
-	Error  string `json:"error"`
+	Source    string `json:"source"`
+	Key       string `json:"key"`
+	Target    string `json:"target"`
+	Name      string `json:"name"`
+	Type      string `json:"type"`
+	Status    string `json:"status"`
+	HTTP      string `json:"http"`
+	URL       string `json:"url"`
+	Error     string `json:"error"`
 	Format    string `json:"format"`
 	RawStatus string `json:"raw_status"`
 	RawDiff   string `json:"raw_diff"`
@@ -147,7 +147,7 @@ func run() error {
 	m := manifest{}
 	for i, src := range cfg.Sources {
 		if err := validateSource(src); err != nil {
-			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
+			fmt.Printf("::error title=配置错误::%s: %v\\n", src.Name, err)
 			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
 			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
 			continue
@@ -432,7 +432,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 			httpCode = "-"
 		}
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, URL: remoteURL, Error: err.Error(), Format: "不适用"})
-		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\n", src.Name, name, httpCode, err)
+		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\\n", src.Name, name, httpCode, err)
 		return false
 	}
 
@@ -440,7 +440,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	rawStatus, rawDiff, err := syncOne(rawTarget, body)
 	if err != nil {
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
-		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\n", src.Name, name, err)
+		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\\n", src.Name, name, err)
 		return false
 	}
 	if rawStatus != "无变化" {
@@ -454,7 +454,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 			parsedBody = formatted
 		} else {
 			formatStatus = "失败"
-			fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\n", name)
+			fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\\n", name)
 		}
 	}
 
@@ -463,7 +463,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
 	if err != nil {
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: rawStatus, RawDiff: rawDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存处理文件失败: " + err.Error(), Format: formatStatus})
-		fmt.Printf("::error title=写入失败::%s/%s 处理文件 | %v\n", src.Name, name, err)
+		fmt.Printf("::error title=写入失败::%s/%s 处理文件 | %v\\n", src.Name, name, err)
 		return false
 	}
 	if parsedStatus != "无变化" {
@@ -471,7 +471,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	}
 	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "-", Format: formatStatus})
 	if rawStatus != "无变化" || parsedStatus != "无变化" {
-		fmt.Printf("%s %s/%s\n", parsedStatus, src.Name, name)
+		fmt.Printf("%s %s/%s\\n", parsedStatus, src.Name, name)
 	}
 	return true
 }
@@ -555,29 +555,14 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 	}
 }
 
-func removeOne(file string) (bool, string, error) {
-	old, err := os.ReadFile(file)
-	if os.IsNotExist(err) {
-		return false, "", nil
-	}
-	if err != nil {
-		return false, "", err
-	}
-	diff := makeDiff(old, nil, false)
-	if err := os.Remove(file); err != nil {
-		return false, "", err
-	}
-	return true, diff, nil
-}
-
 func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string) {
 	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: kind, Status: "写入失败", HTTP: "-", URL: rawURL, Error: message, Format: "不适用"})
-	fmt.Printf("::error title=写入失败::%s/%s | %s\n", src.Name, name, message)
+	fmt.Printf("::error title=写入失败::%s/%s | %s\\n", src.Name, name, message)
 }
 
 func (s *syncer) addFailure(src source, name, kind, rawURL, message string) {
 	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: kind, Status: "下载失败", HTTP: "-", URL: rawURL, Error: message, Format: "不适用"})
-	fmt.Printf("::warning title=同步失败::%s/%s | %s\n", src.Name, name, message)
+	fmt.Printf("::warning title=同步失败::%s/%s | %s\\n", src.Name, name, message)
 }
 
 func fileType(name string) string {
@@ -619,7 +604,7 @@ func formatJS(body []byte) ([]byte, bool) {
 	if err = in.Close(); err != nil {
 		return body, false
 	}
-	cmd := exec.Command("sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", prettier, "--no-config", "--no-editorconfig", "--ignore-path", "/dev/null", "--parser", formatParser(body), "--tab-width", "2", "--end-of-line", "lf", in.Name())
+	cmd := exec.Command("sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", prettier, "--no-config", "--no-editorconfig", "--ignore-path", "/dev/null", "--parser", formatParser(body), "--print-width", "100", "--tab-width", "2", "--trailing-comma", "none", "--end-of-line", "lf", in.Name())
 	cmd.Dir = os.TempDir()
 	var out, stderr bytes.Buffer
 	cmd.Stdout = &out
@@ -713,7 +698,7 @@ func writeJSON(file string, value any) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(file, append(data, '\n'), 0600)
+	return os.WriteFile(file, append(data, '\\n'), 0600)
 }
 
 func writeChangelog(file string, changes []change) error {
@@ -726,7 +711,7 @@ func writeChangelog(file string, changes []change) error {
 		if !allowed[c.Source] || !c.Parsed || c.Diff == "" {
 			continue
 		}
-		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, c.Diff, c.Path)
+		fmt.Fprintf(&b, "%s\\t%s\\t%s\\t%s\\t%s\\t%s\\n", c.Key, c.Source, c.Status, c.Name, c.Diff, c.Path)
 	}
 	return os.WriteFile(file, []byte(b.String()), 0600)
 }
@@ -771,7 +756,7 @@ func writeReport(results []result) error {
 	}
 	sort.Strings(dirs)
 
-	b.WriteString("## 更新\n\n")
+	b.WriteString("## 更新\\n\\n")
 	hasUpdate := false
 	for _, dir := range dirs {
 		parsedDir := strings.Replace(dir, "Res/ThirdParty/source/", "Res/ThirdParty/parsed/", 1)
@@ -781,38 +766,38 @@ func writeReport(results []result) error {
 			}
 			if r.RawStatus == "新增成功" || r.RawStatus == "更新成功" || r.RawStatus == "删除成功" {
 				hasUpdate = true
-				fmt.Fprintf(&b, "- 原始 %s/%s · %s\n", dir, r.Name, r.RawStatus)
+				fmt.Fprintf(&b, "- 原始 %s/%s · %s\\n", dir, r.Name, r.RawStatus)
 				writeDiff(&b, r.RawDiff)
 			}
 			if r.Status == "新增成功" || r.Status == "更新成功" || r.Status == "删除成功" {
 				hasUpdate = true
-				fmt.Fprintf(&b, "- 处理 %s/%s · %s\n", parsedDir, r.Name, r.Status)
+				fmt.Fprintf(&b, "- 处理 %s/%s · %s\\n", parsedDir, r.Name, r.Status)
 				writeDiff(&b, r.Diff)
 			}
 		}
 	}
 	if !hasUpdate {
-		b.WriteString("无\n")
+		b.WriteString("无\\n")
 	}
 
-	b.WriteString("\n## 失败\n\n")
+	b.WriteString("\\n## 失败\\n\\n")
 	if failed+writeFailed+formatFailed == 0 {
-		b.WriteString("无\n")
+		b.WriteString("无\\n")
 	} else {
 		for _, r := range results {
 			switch {
 			case r.Status == "下载失败":
-				fmt.Fprintf(&b, "- %s/%s · HTTP %s · %s\n", r.Target, r.Name, r.HTTP, r.Error)
+				fmt.Fprintf(&b, "- %s/%s · HTTP %s · %s\\n", r.Target, r.Name, r.HTTP, r.Error)
 			case r.Status == "写入失败":
-				fmt.Fprintf(&b, "- %s/%s · %s\n", r.Target, r.Name, r.Error)
+				fmt.Fprintf(&b, "- %s/%s · %s\\n", r.Target, r.Name, r.Error)
 			case r.Format == "失败":
-				fmt.Fprintf(&b, "- %s/%s · 格式化失败，处理目录保留原始下载内容\n", r.Target, r.Name)
+				fmt.Fprintf(&b, "- %s/%s · 格式化失败，处理目录保留原始下载内容\\n", r.Target, r.Name)
 			}
 		}
 	}
-	fmt.Fprintf(&b, "\n## 统计\n\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\n", len(dirs), total, plugins, scripts, other)
-	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
-	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d\n", failed, writeFailed, formatFailed)
+	fmt.Fprintf(&b, "\\n## 统计\\n\\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\\n", len(dirs), total, plugins, scripts, other)
+	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\\n", added, updated, deleted, unchanged)
+	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d\\n", failed, writeFailed, formatFailed)
 	return atomicWrite(reportPath, []byte(b.String()))
 }
 
@@ -824,9 +809,9 @@ func writeDiff(b *strings.Builder, file string) {
 	if err != nil || len(diff) == 0 {
 		return
 	}
-	b.WriteString("  <details>\n  <summary>展开差异</summary>\n\n  " + strings.Repeat("`", 3) + "diff\n")
+	b.WriteString("  <details>\\n  <summary>展开差异</summary>\\n\\n  " + strings.Repeat("`", 3) + "diff\\n")
 	b.Write(diff)
-	b.WriteString("\n  " + strings.Repeat("`", 3) + "\n  </details>\n")
+	b.WriteString("\\n  " + strings.Repeat("`", 3) + "\\n  </details>\\n")
 }
 
 func printSummary(results []result) {
@@ -848,8 +833,8 @@ func printSummary(results []result) {
 		}
 	}
 	fmt.Println("========== ThirdParty Sync ==========")
-	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 下载失败：%d | 写入失败：%d\n",
+	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 下载失败：%d | 写入失败：%d\\n",
 		len(results), added, updated, deleted, unchanged, failed, writeFailed)
-	fmt.Printf("报告：%s\n", reportPath)
+	fmt.Printf("报告：%s\\n", reportPath)
 	fmt.Println("=====================================")
 }
