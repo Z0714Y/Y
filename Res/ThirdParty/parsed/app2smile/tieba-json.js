@@ -19,11 +19,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
   let adCmd = getUrlParamValue(url, "adcmd");
   if (!adCmd) {
     console.log(`url:${url}`);
-    $notification.post(
-      notifyTitle,
-      "贴吧-tiebaads/commonbatch",
-      "adCmd参数不存在",
-    );
+    $notification.post(notifyTitle, "贴吧-tiebaads/commonbatch", "adCmd参数不存在");
   } else {
     console.log(`commonbatch:${adCmd}`);
     if (body.error_code === 0) {
@@ -76,9 +72,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
     if (!body.advertisement_config?.advertisement_str) {
       console.log("无需处理advertisement_config");
     } else {
-      console.log(
-        `advertisement_str:${body.advertisement_config.advertisement_str}`,
-      );
+      console.log(`advertisement_str:${body.advertisement_config.advertisement_str}`);
       body.advertisement_config = null;
     }
   } else {
@@ -89,7 +83,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
   // 部分广告配置在abtest中
   if (body.cloud_control_data_info?.common_config?.external_abtest_switch) {
     console.log(
-      `去除external_abtest_switch:${body.cloud_control_data_info.common_config.external_abtest_switch}`,
+      `去除external_abtest_switch:${body.cloud_control_data_info.common_config.external_abtest_switch}`
     );
     body.cloud_control_data_info.common_config.external_abtest_switch = null;
   }
@@ -105,7 +99,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
             "platform_baidu_bqt_init",
             "platform_jy_init",
             "platform_ubix_init",
-            "platform_hw_init",
+            "platform_hw_init"
           ].includes(item.name)
         ) {
           if (item.type !== "0") {
@@ -127,27 +121,19 @@ if (url.includes("c/f/ad/getSplashAd")) {
   }
 
   if ("screen_fill_data_result" in body) {
-    if (
-      body.screen_fill_data_result.screen_fill_advertisement_bear_switch === "1"
-    ) {
+    if (body.screen_fill_data_result.screen_fill_advertisement_bear_switch === "1") {
       body.screen_fill_data_result.screen_fill_advertisement_bear_switch = "0";
       console.log("开屏不展示小熊广告");
     } else {
       console.log("无需修改screen_fill_advertisement_bear_switch");
     }
-    if (
-      body.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch ===
-      "1"
-    ) {
-      body.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch =
-        "0";
+    if (body.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch === "1") {
+      body.screen_fill_data_result.screen_fill_advertisement_plj_cpc_switch = "0";
       console.log("开屏不展示序章CPC");
     } else {
       console.log("无需修改screen_fill_advertisement_plj_cpc_switch");
     }
-    if (
-      body.screen_fill_data_result.screen_fill_advertisement_plj_switch === "1"
-    ) {
+    if (body.screen_fill_data_result.screen_fill_advertisement_plj_switch === "1") {
       body.screen_fill_data_result.screen_fill_advertisement_plj_switch = "0";
       console.log("开屏不展示序章");
     } else {
@@ -155,11 +141,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
     }
   } else {
     console.log(`body:${$response.body}`);
-    $notification.post(
-      notifyTitle,
-      "贴吧-sync",
-      "无screen_fill_data_result字段",
-    );
+    $notification.post(notifyTitle, "贴吧-sync", "无screen_fill_data_result字段");
   }
 
   if ("ad_stlog_switch" in body) {
@@ -227,8 +209,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
     console.log("无需处理postList中的outer_item");
   }
   removeGoodsInfo(body.banner_list?.app);
-  const bannerGoodsInfoLength =
-    body.banner_list?.pb_banner_ad?.goods_info?.length;
+  const bannerGoodsInfoLength = body.banner_list?.pb_banner_ad?.goods_info?.length;
   if (bannerGoodsInfoLength) {
     console.log(`去除pb_banner_ad的goods_info:${bannerGoodsInfoLength}`);
     body.banner_list.pb_banner_ad.goods_info = [];
@@ -253,7 +234,7 @@ if (url.includes("c/f/ad/getSplashAd")) {
 body = JSON.stringify(body);
 
 $done({
-  body,
+  body
 });
 
 function getUrlParamValue(url, queryName) {
@@ -261,7 +242,7 @@ function getUrlParamValue(url, queryName) {
     url
       .substring(url.indexOf("?") + 1)
       .split("&")
-      .map((pair) => pair.split("=")),
+      .map((pair) => pair.split("="))
   )[queryName];
 }
 
