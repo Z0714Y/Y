@@ -11,25 +11,20 @@
     for (const part of raw.split("&")) {
       const eq = part.indexOf("=");
       if (eq > 0)
-        out[decodeURIComponent(part.slice(0, eq).trim())] =
-          decodeURIComponent(part.slice(eq + 1).trim());
+        out[decodeURIComponent(part.slice(0, eq).trim())] = decodeURIComponent(
+          part.slice(eq + 1).trim()
+        );
     }
     return out;
   }
-  const ARGS = parseArgs(
-    typeof $argument !== "undefined" ? $argument : ""
-  );
-  const ENABLE_CUT_TABS =
-    ARGS.cut_tabs === "1" || ARGS.cut_tabs === "true";
-  const ENABLE_DROP_MORE =
-    ARGS.drop_more !== "0" && ARGS.drop_more !== "false";
+  const ARGS = parseArgs(typeof $argument !== "undefined" ? $argument : "");
+  const ENABLE_CUT_TABS = ARGS.cut_tabs === "1" || ARGS.cut_tabs === "true";
+  const ENABLE_DROP_MORE = ARGS.drop_more !== "0" && ARGS.drop_more !== "false";
 
   const TAB_DROP_KEYS = ENABLE_CUT_TABS
     ? ["smallvideo_entrance", "goods_entrance"]
     : [];
-  const TAB_DROP_TITLES = ENABLE_CUT_TABS
-    ? ["短剧", "好物"]
-    : [];
+  const TAB_DROP_TITLES = ENABLE_CUT_TABS ? ["短剧", "好物"] : [];
   const TAB_CUT_WHITELIST = "0;2;4";
   const AD_ANY = [
     "AdResponseInfo",
@@ -39,13 +34,9 @@
     "PreloadResourceInfo",
     "AdFeedInfo"
   ];
-  const DROP_MODULES = ENABLE_DROP_MORE
-    ? ["user_center_more_function"]
-    : [];
+  const DROP_MODULES = ENABLE_DROP_MORE ? ["user_center_more_function"] : [];
   const AD_MODULE_IDS = ["outerPaster"];
-  const FEED_MODULE_TAGS = [
-    "waterfall_feeds_module_mergeid"
-  ];
+  const FEED_MODULE_TAGS = ["waterfall_feeds_module_mergeid"];
   const MARKERS = [
     "AdFeedInfo",
     "AdResponseInfo",
@@ -128,19 +119,13 @@
       m = n.length;
     outer: for (let i = s; i <= e - m; i++) {
       if (h[i] !== f) continue;
-      for (let j = 1; j < m; j++)
-        if (h[i + j] !== n[j]) continue outer;
+      for (let j = 1; j < m; j++) if (h[i + j] !== n[j]) continue outer;
       return i;
     }
     return -1;
   }
   function u32(b, p) {
-    return (
-      ((b[p] << 24) >>> 0) +
-      (b[p + 1] << 16) +
-      (b[p + 2] << 8) +
-      b[p + 3]
-    );
+    return ((b[p] << 24) >>> 0) + (b[p + 1] << 16) + (b[p + 2] << 8) + b[p + 3];
   }
   function put32(b, p, v) {
     b[p] = (v >>> 24) & 255;
@@ -152,43 +137,33 @@
     if (!x) return null;
     const tag = Object.prototype.toString.call(x);
     if (tag === "[object Uint8Array]") return x;
-    if (tag === "[object ArrayBuffer]")
-      return new Uint8Array(x);
+    if (tag === "[object ArrayBuffer]") return new Uint8Array(x);
     if (ArrayBuffer.isView(x))
-      return new Uint8Array(
-        x.buffer,
-        x.byteOffset,
-        x.byteLength
-      );
+      return new Uint8Array(x.buffer, x.byteOffset, x.byteLength);
     return null;
   }
   function toBuf(u) {
-    return u.buffer.slice(
-      u.byteOffset,
-      u.byteOffset + u.byteLength
-    );
+    return u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
   }
 
   const LB = [
-    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31,
-    35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67,
+    83, 99, 115, 131, 163, 195, 227, 258
   ];
   const LE = [
-    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3,
-    3, 4, 4, 4, 4, 5, 5, 5, 5, 0
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5,
+    5, 5, 5, 0
   ];
   const DB = [
-    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129,
-    193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097,
-    6145, 8193, 12289, 16385, 24577
+    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513,
+    769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577
   ];
   const DE = [
-    0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8,
-    8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13
+    0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10,
+    11, 11, 12, 12, 13, 13
   ];
   const CLO = [
-    16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2,
-    14, 1, 15
+    16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15
   ];
   function huff(len, n) {
     const count = new Uint16Array(16),
@@ -196,10 +171,8 @@
       sym = new Uint16Array(n);
     for (let i = 0; i < n; i++) count[len[i]]++;
     count[0] = 0;
-    for (let i = 1; i < 16; i++)
-      offs[i] = offs[i - 1] + count[i - 1];
-    for (let i = 0; i < n; i++)
-      if (len[i]) sym[offs[len[i]]++] = i;
+    for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+    for (let i = 0; i < n; i++) if (len[i]) sym[offs[len[i]]++] = i;
     return { count: count, sym: sym };
   }
   function inflate(src, start) {
@@ -218,8 +191,7 @@
     }
     function bits(n) {
       while (bc < n) {
-        if (ip >= src.length)
-          throw new Error("inflate eof");
+        if (ip >= src.length) throw new Error("inflate eof");
         bb |= src[ip++] << bc;
         bc += 8;
       }
@@ -235,8 +207,7 @@
       for (let l = 1; l < 16; l++) {
         code |= bits(1);
         const c = h.count[l];
-        if (code - c < first)
-          return h.sym[index + (code - first)];
+        if (code - c < first) return h.sym[index + (code - first)];
         index += c;
         first += c;
         first <<= 1;
@@ -254,8 +225,7 @@
         bc = 0;
         const n = src[ip] | (src[ip + 1] << 8);
         ip += 4;
-        if (ip + n > src.length)
-          throw new Error("inflate stored");
+        if (ip + n > src.length) throw new Error("inflate stored");
         room(n);
         out.set(src.subarray(ip, ip + n), op);
         op += n;
@@ -266,8 +236,7 @@
           if (!fl) {
             const l = new Uint8Array(288);
             for (let i = 0; i < 288; i++)
-              l[i] =
-                i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
+              l[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
             fl = huff(l, 288);
             const d = new Uint8Array(30).fill(5);
             fd = huff(d, 30);
@@ -294,8 +263,7 @@
                 r = 3 + bits(2);
               } else if (s === 17) r = 3 + bits(3);
               else r = 11 + bits(7);
-              if (i + r > nl + nd)
-                throw new Error("inflate rep");
+              if (i + r > nl + nd) throw new Error("inflate rep");
               while (r--) ls[i++] = v;
             }
           }
@@ -317,8 +285,7 @@
             const dist = DB[ds] + bits(DE[ds]);
             if (dist > op) throw new Error("inflate back");
             room(len);
-            for (let i = 0; i < len; i++, op++)
-              out[op] = out[op - dist];
+            for (let i = 0; i < len; i++, op++) out[op] = out[op - dist];
           }
         }
       } else throw new Error("inflate type");
@@ -342,16 +309,14 @@
     }
     if (f & 2) p += 2;
     const r = inflate(b, p);
-    if (r.end + 8 > b.length)
-      throw new Error("gzip trailer");
+    if (r.end + 8 > b.length) throw new Error("gzip trailer");
     const isize =
       (b[r.end + 4] |
         (b[r.end + 5] << 8) |
         (b[r.end + 6] << 16) |
         (b[r.end + 7] << 24)) >>>
       0;
-    if (isize !== r.data.length >>> 0)
-      throw new Error("gzip size");
+    if (isize !== r.data.length >>> 0) throw new Error("gzip size");
     return r.data;
   }
   let CRC = null;
@@ -366,15 +331,12 @@
       }
     }
     let c = 0xffffffff;
-    for (let i = 0; i < b.length; i++)
-      c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8);
+    for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8);
     return (c ^ 0xffffffff) >>> 0;
   }
   function gzip(d) {
     const blocks = Math.max(1, Math.ceil(d.length / 65535));
-    const o = new Uint8Array(
-      10 + blocks * 5 + d.length + 8
-    );
+    const o = new Uint8Array(10 + blocks * 5 + d.length + 8);
     o.set([0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 255]);
     let p = 10;
     for (let i = 0; i < blocks; i++) {
@@ -482,14 +444,11 @@
     const l = rv(b, s + 1, e);
     if (l < 21 || VP + l > e) return null;
     const p = VP;
-    if (find(b, TYPE, p, p + TYPE.length) !== p)
-      return null;
+    if (find(b, TYPE, p, p + TYPE.length) !== p) return null;
     const t = ascii(b, p, p + l);
     if (!t) return null;
     ANYV = p + l;
-    return t.slice(
-      Math.max(t.lastIndexOf("."), t.lastIndexOf("/")) + 1
-    );
+    return t.slice(Math.max(t.lastIndexOf("."), t.lastIndexOf("/")) + 1);
   }
 
   let MARK = {},
@@ -500,12 +459,7 @@
     for (const m of MARKERS) {
       const nb = utf8(m),
         arr = [];
-      for (
-        let p = s;
-        (p = find(b, nb, p, e)) >= 0;
-        p += nb.length
-      )
-        arr.push(p);
+      for (let p = s; (p = find(b, nb, p, e)) >= 0; p += nb.length) arr.push(p);
       MARK[m] = arr;
       ALL = ALL.concat(arr);
     }
@@ -538,8 +492,7 @@
     let level = [kids];
     for (const f of [2, 5, 1]) {
       const next = [];
-      for (const k of level)
-        for (const c of kidsOf(b, k, f)) next.push(c);
+      for (const k of level) for (const c of kidsOf(b, k, f)) next.push(c);
       level = next;
       if (!level.length) break;
     }
@@ -564,25 +517,13 @@
     if (anyName(b, k.vs, k.e)) return true;
     const w = parse(b, k.vs, k.e);
     return (
-      !!w &&
-      w.some(
-        (z) =>
-          z.f === 2 && z.w === 2 && anyName(b, z.vs, z.e)
-      )
+      !!w && w.some((z) => z.f === 2 && z.w === 2 && anyName(b, z.vs, z.e))
     );
   }
   function isAdElement(b, x, kids) {
     for (const k of kids) {
-      if (
-        k.w !== 2 ||
-        (k.f !== 1 && k.f !== 2 && k.f !== 10)
-      )
-        continue;
-      if (
-        k.f === 10 &&
-        has("AdFeedInfo", k.vs, k.e) &&
-        wrapsAny(b, k)
-      )
+      if (k.w !== 2 || (k.f !== 1 && k.f !== 2 && k.f !== 10)) continue;
+      if (k.f === 10 && has("AdFeedInfo", k.vs, k.e) && wrapsAny(b, k))
         return true;
       const t = anyName(b, k.vs, k.e);
       if (t && AD_ANY.indexOf(t) >= 0) return true;
@@ -592,12 +533,7 @@
     if (f1 && f2 && f2.e - f2.vs > 3 && f2.e - f2.vs < 64) {
       const t = ascii(b, f2.vs, f2.e),
         id = ascii(b, f1.vs, f1.e);
-      if (
-        t &&
-        id &&
-        DROP_MODULES.indexOf(t) >= 0 &&
-        /\.\d+\.\d+$/.test(id)
-      )
+      if (t && id && DROP_MODULES.indexOf(t) >= 0 && /\.\d+\.\d+$/.test(id))
         return true;
       if (
         t &&
@@ -619,8 +555,7 @@
     if (
       (!f1 ||
         f1.e === f1.vs ||
-        AD_MODULE_IDS.indexOf(ascii(b, f1.vs, f1.e)) >=
-          0) &&
+        AD_MODULE_IDS.indexOf(ascii(b, f1.vs, f1.e)) >= 0) &&
       has("AdFeedInfo", x.vs, x.e) &&
       adAtPath(b, kids)
     )
@@ -630,11 +565,9 @@
     return false;
   }
   function tabFix(b, x) {
-    if (anyName(b, x.vs, x.e) !== "GetTabListRsp")
-      return null;
+    if (anyName(b, x.vs, x.e) !== "GetTabListRsp") return null;
     const rest = parse(b, ANYV, x.e);
-    const v =
-      rest && rest.find((r) => r.f === 2 && r.w === 2);
+    const v = rest && rest.find((r) => r.f === 2 && r.w === 2);
     if (!v) return null;
     const vf = parse(b, v.vs, v.e);
     if (!vf) return null;
@@ -646,12 +579,10 @@
       let key = "",
         title = "";
       for (const r of ik) {
-        if (r.f === 3 && r.w === 2)
-          title = text(b, r.vs, r.e) || "";
+        if (r.f === 3 && r.w === 2) title = text(b, r.vs, r.e) || "";
         if (r.f === 22 && r.w === 2) {
           const rk = parse(b, r.vs, r.e),
-            k1 =
-              rk && rk.find((z) => z.f === 1 && z.w === 2);
+            k1 = rk && rk.find((z) => z.f === 1 && z.w === 2);
           if (k1) key = ascii(b, k1.vs, k1.e) || "";
         }
       }
@@ -673,19 +604,14 @@
         parts = [];
       if (idx > 0) parts.push(ev(16), ev(idx));
       for (const r of ik)
-        if (!(r.f === 2 && r.w === 0))
-          parts.push(b.subarray(r.s, r.e));
+        if (!(r.f === 2 && r.w === 0)) parts.push(b.subarray(r.s, r.e));
       edits.set(it, lenField(1, concat(parts)));
       idx++;
     }
     const nv = rebuild(b, v.vs, v.e, vf, edits);
     return lenField(
       x.f,
-      concat([
-        b.subarray(x.vs, v.s),
-        lenField(2, nv),
-        b.subarray(v.e, x.e)
-      ])
+      concat([b.subarray(x.vs, v.s), lenField(2, nv), b.subarray(v.e, x.e)])
     );
   }
   function clean(b, s, e, depth) {
@@ -694,12 +620,7 @@
     if (!fs) return null;
     const edits = new Map();
     for (const x of fs) {
-      if (
-        x.w !== 2 ||
-        x.e - x.vs < 2 ||
-        !has(null, x.vs, x.e)
-      )
-        continue;
+      if (x.w !== 2 || x.e - x.vs < 2 || !has(null, x.vs, x.e)) continue;
       const kids = parse(b, x.vs, x.e);
       if (!kids || !kids.length) continue;
       if (isAdElement(b, x, kids)) {
@@ -728,33 +649,22 @@
         if (x.f !== 7 || x.w !== 2) return false;
         const k = parse(b, x.vs, x.e),
           v = k && k.find((z) => z.f === 2 && z.w === 2);
-        return (
-          !!v &&
-          ascii(b, v.vs, v.e) === "teenager_popup_ctrl"
-        );
+        return !!v && ascii(b, v.vs, v.e) === "teenager_popup_ctrl";
       });
       if (isCtrl) {
         const edits = new Map();
-        for (const x of top)
-          if (x.f === 1) edits.set(x, DROP);
+        for (const x of top) if (x.f === 1) edits.set(x, DROP);
         return rebuild(b, s, e, top, edits);
       }
     }
     if (find(b, PC_PAGE, s, e) >= 0) {
       const f5 = top.find(
-        (x) =>
-          x.f === 5 &&
-          x.w === 2 &&
-          find(b, PC_PAGE, x.vs, x.e) >= 0
+        (x) => x.f === 5 && x.w === 2 && find(b, PC_PAGE, x.vs, x.e) >= 0
       );
       if (f5) {
         const edits = new Map();
         for (const x of top)
-          if (
-            x.w === 2 &&
-            x !== f5 &&
-            find(b, AD_FEED, x.vs, x.e) >= 0
-          )
+          if (x.w === 2 && x !== f5 && find(b, AD_FEED, x.vs, x.e) >= 0)
             edits.set(x, DROP);
         const cf5 = clean(b, f5.vs, f5.e, 1);
         if (cf5) edits.set(f5, lenField(5, cf5));
@@ -768,16 +678,12 @@
      只在 GetChannelList 响应（含 EditChannelListActivity）里生效；任何解析不确定都原样放行。 */
   function txChanClean(b, s0, e0) {
     const KEY = [
-      110, 97, 118, 105, 95, 97, 100, 100, 99, 104, 97, 110,
-      95, 98, 116, 110, 95
+      110, 97, 118, 105, 95, 97, 100, 100, 99, 104, 97, 110, 95, 98, 116, 110,
+      95
     ];
     function hasKey(s, e) {
       const lim = e - KEY.length;
-      for (
-        let i = s;
-        (i = b.indexOf(110, i)) >= 0 && i <= lim;
-        i++
-      ) {
+      for (let i = s; (i = b.indexOf(110, i)) >= 0 && i <= lim; i++) {
         let ok = true;
         for (let j = 1; j < KEY.length; j++)
           if (b[i + j] !== KEY[j]) {
@@ -815,14 +721,7 @@
         if (w === 0) {
           const v = rd(p, e);
           if (v < 0) return null;
-          out.push({
-            f: f,
-            w: w,
-            s: ts,
-            vs: p,
-            e: P,
-            v: v
-          });
+          out.push({ f: f, w: w, s: ts, vs: p, e: P, v: v });
           p = P;
         } else if (w === 2) {
           const l = rd(p, e);
@@ -881,20 +780,13 @@
           const q = fields(z.vs, z.e),
             u = q && q.find((y) => y.f === 2 && y.w === 2);
           if (u) url = asc(u.vs, u.e) || "";
-        } else if (
-          z.f === 17 &&
-          z.w === 2 &&
-          hasKey(z.vs, z.e)
-        )
-          btn = true;
+        } else if (z.f === 17 && z.w === 2 && hasKey(z.vs, z.e)) btn = true;
       }
       return (
         btn &&
         f5 === 1 &&
         f7 === 2 &&
-        /^https?:\/\/[^\/]+\/(?:s\/topic\/|magic-act\/)/.test(
-          url
-        )
+        /^https?:\/\/[^\/]+\/(?:s\/topic\/|magic-act\/)/.test(url)
       );
     }
     function walk(s, e, d) {
@@ -925,13 +817,8 @@
     return walk(s0, e0, 0);
   }
   function txChanFrame(u8) {
-    if (u8.length < 200 || u8[0] !== 0x09 || u8[1] !== 0x30)
-      return null;
-    const total =
-        ((u8[4] << 24) >>> 0) +
-        (u8[5] << 16) +
-        (u8[6] << 8) +
-        u8[7],
+    if (u8.length < 200 || u8[0] !== 0x09 || u8[1] !== 0x30) return null;
+    const total = ((u8[4] << 24) >>> 0) + (u8[5] << 16) + (u8[6] << 8) + u8[7],
       he = 16 + ((u8[8] << 8) | u8[9]);
     if (total !== u8.length || he >= total) return null;
     const body = txChanClean(u8, he, total);
@@ -948,16 +835,11 @@
   }
   function isChanList(u8, s) {
     const m = [
-      69, 100, 105, 116, 67, 104, 97, 110, 110, 101, 108,
-      76, 105, 115, 116, 65, 99, 116, 105, 118, 105, 116,
-      121
+      69, 100, 105, 116, 67, 104, 97, 110, 110, 101, 108, 76, 105, 115, 116, 65,
+      99, 116, 105, 118, 105, 116, 121
     ];
     const lim = u8.length - m.length;
-    for (
-      let i = s;
-      (i = u8.indexOf(69, i)) >= 0 && i <= lim;
-      i++
-    ) {
+    for (let i = s; (i = u8.indexOf(69, i)) >= 0 && i <= lim; i++) {
       let ok = true;
       for (let j = 1; j < m.length; j++)
         if (u8[i + j] !== m[j]) {
@@ -969,8 +851,7 @@
     return false;
   }
   function trpcFrame(u8) {
-    if (u8.length < 16 || u8[0] !== 0x09 || u8[1] !== 0x30)
-      return null;
+    if (u8.length < 16 || u8[0] !== 0x09 || u8[1] !== 0x30) return null;
     const total = u32(u8, 4),
       hl = (u8[8] << 8) | u8[9];
     if (total !== u8.length || 16 + hl > total) return null;
@@ -1020,24 +901,11 @@
       if (kp >= 0) {
         const out = u8.slice();
         let p = kp + key.length;
-        while (
-          p < out.length &&
-          (out[p] < 48 || out[p] > 57)
-        )
-          p++;
+        while (p < out.length && (out[p] < 48 || out[p] > 57)) p++;
         const s = p;
-        while (
-          p < out.length &&
-          out[p] >= 48 &&
-          out[p] <= 57
-        )
-          p++;
+        while (p < out.length && out[p] >= 48 && out[p] <= 57) p++;
         if (p > s) {
-          const id = utf8(
-            ("0000000000000000000" + Date.now()).slice(
-              -(p - s)
-            )
-          );
+          const id = utf8(("0000000000000000000" + Date.now()).slice(-(p - s)));
           if (id.length === p - s) {
             out.set(id, s);
             return gz ? gzip(out) : out;
@@ -1048,11 +916,7 @@
     if (!func || BLOCK_FUNCS.indexOf(func) < 0) return null;
     const nb = utf8(func.slice(func.lastIndexOf("/") + 1)),
       out = u8.slice();
-    for (
-      let p = fr.hs;
-      (p = find(out, nb, p, fr.he)) >= 0;
-      p += nb.length
-    )
+    for (let p = fr.hs; (p = find(out, nb, p, fr.he)) >= 0; p += nb.length)
       out[p] = out[p] === 0x58 ? 0x59 : 0x58;
     return gz ? gzip(out) : out;
   }
@@ -1167,13 +1031,9 @@
   function jIntEnc(tag, v) {
     if (v === 0) return new Uint8Array(jHeadEnc(tag, 12));
     if (v >= -128 && v <= 127)
-      return new Uint8Array(
-        jHeadEnc(tag, 0).concat([v & 255])
-      );
+      return new Uint8Array(jHeadEnc(tag, 0).concat([v & 255]));
     if (v >= -32768 && v <= 32767)
-      return new Uint8Array(
-        jHeadEnc(tag, 1).concat([(v >> 8) & 255, v & 255])
-      );
+      return new Uint8Array(jHeadEnc(tag, 1).concat([(v >> 8) & 255, v & 255]));
     return new Uint8Array(
       jHeadEnc(tag, 2).concat([
         (v >>> 24) & 255,
@@ -1218,10 +1078,8 @@
     if (!sc || !/^[0-9A-F]{32,}$/.test(sc)) return null;
     const edits = new Map();
     for (const x of fs) {
-      if (x.tag === 4 && x.t !== 12)
-        edits.set(x, jIntEnc(4, 0));
-      if ((x.tag === 6 || x.tag === 10) && x.t === 10)
-        edits.set(x, DROP);
+      if (x.tag === 4 && x.t !== 12) edits.set(x, jIntEnc(4, 0));
+      if ((x.tag === 6 || x.tag === 10) && x.t === 10) edits.set(x, DROP);
     }
     return jRebuild(b, s, e, fs, edits);
   }
@@ -1247,10 +1105,7 @@
     }
     if (q !== m.e || !dropped) return null;
     const enc = concat(
-      [
-        new Uint8Array(jHeadEnc(1, 8)),
-        jIntEnc(0, keep.length)
-      ].concat(keep)
+      [new Uint8Array(jHeadEnc(1, 8)), jIntEnc(0, keep.length)].concat(keep)
     );
     const edits = new Map();
     edits.set(m, enc);
@@ -1259,20 +1114,10 @@
   function fixRollAds(b, s, e) {
     const fs = jFields(b, s, e),
       l = fs.find((x) => x.tag === 2 && x.t === 9);
-    if (
-      !l ||
-      jInt(b, l.vs) <= 0 ||
-      find(b, utf8("livemsg"), l.vs, l.e) < 0
-    )
+    if (!l || jInt(b, l.vs) <= 0 || find(b, utf8("livemsg"), l.vs, l.e) < 0)
       return null;
     const edits = new Map();
-    edits.set(
-      l,
-      concat([
-        new Uint8Array(jHeadEnc(2, 9)),
-        jIntEnc(0, 0)
-      ])
-    );
+    edits.set(l, concat([new Uint8Array(jHeadEnc(2, 9)), jIntEnc(0, 0)]));
     return jRebuild(b, s, e, fs, edits);
   }
   function fixPauseAd(b, s, e) {
@@ -1297,13 +1142,7 @@
     const le = new Map();
     le.set(
       l,
-      jSimpleList(
-        1,
-        concat([
-          new Uint8Array(jHeadEnc(0, 9)),
-          jIntEnc(0, 0)
-        ])
-      )
+      jSimpleList(1, concat([new Uint8Array(jHeadEnc(0, 9)), jIntEnc(0, 0)]))
     );
     const nw = concat([
       b.subarray(w.s, w.vs),
@@ -1330,10 +1169,7 @@
       )
         edits.set(
           x,
-          concat([
-            new Uint8Array(jHeadEnc(x.tag, 9)),
-            jIntEnc(0, 0)
-          ])
+          concat([new Uint8Array(jHeadEnc(x.tag, 9)), jIntEnc(0, 0)])
         );
     }
     return edits.size ? jRebuild(b, s, e, fs, edits) : null;
@@ -1341,12 +1177,7 @@
   function onJce(raw) {
     const b = raw,
       n = b.length;
-    if (
-      n < 100 ||
-      b[0] !== 0x13 ||
-      u32(b, 1) !== n ||
-      b[n - 1] !== 0x03
-    )
+    if (n < 100 || b[0] !== 0x13 || u32(b, 1) !== n || b[n - 1] !== 0x03)
       return null;
     const cmd = (b[8] << 16) | (b[9] << 8) | b[10];
     const fix =
@@ -1396,11 +1227,7 @@
     put32(ni, 1, ni.length);
     const head = b.slice(0, gz);
     put32(head, gz - 4, ni.length);
-    const out = concat([
-      head,
-      gzip(ni),
-      new Uint8Array([0x03])
-    ]);
+    const out = concat([head, gzip(ni), new Uint8Array([0x03])]);
     put32(out, 1, out.length);
     return out;
   }
@@ -1413,11 +1240,9 @@
     } catch (x) {
       return null;
     }
-    if (!o || typeof o !== "object" || Array.isArray(o))
-      return null;
+    if (!o || typeof o !== "object" || Array.isArray(o)) return null;
     const fc =
-      o.feature_config &&
-      typeof o.feature_config === "object"
+      o.feature_config && typeof o.feature_config === "object"
         ? o.feature_config
         : {};
     if (
@@ -1457,10 +1282,7 @@
       ev(11276),
       lenField(4, utf8(SIMPLE_KEY))
     ]);
-    return concat([
-      lenField(1, utf8(SIMPLE_KEY)),
-      lenField(2, v)
-    ]);
+    return concat([lenField(1, utf8(SIMPLE_KEY)), lenField(2, v)]);
   }
   function patchNoQuic(js) {
     let o;
@@ -1536,20 +1358,14 @@
       if (
         x.f !== 3 ||
         x.w !== 2 ||
-        !AB_NEEDLES.some(
-          (kb) => find(u8, kb, x.vs, x.e) >= 0
-        )
+        !AB_NEEDLES.some((kb) => find(u8, kb, x.vs, x.e) >= 0)
       )
         continue;
       const ef = parse(u8, x.vs, x.e);
-      const k =
-          ef && ef.find((z) => z.f === 1 && z.w === 2),
+      const k = ef && ef.find((z) => z.f === 1 && z.w === 2),
         v = ef && ef.find((z) => z.f === 2 && z.w === 2);
       const key = k && v ? ascii(u8, k.vs, k.e) : null;
-      if (
-        !key ||
-        !Object.prototype.hasOwnProperty.call(AB_PATCH, key)
-      )
+      if (!key || !Object.prototype.hasOwnProperty.call(AB_PATCH, key))
         continue;
       const vf = parse(u8, v.vs, v.e),
         j = vf && vf.find((z) => z.f === 1 && z.w === 2);
@@ -1563,19 +1379,14 @@
       const nv = rebuild(u8, v.vs, v.e, vf, vm);
       const em = new Map();
       em.set(v, lenField(2, nv));
-      edits.set(
-        x,
-        lenField(3, rebuild(u8, x.vs, x.e, ef, em))
-      );
+      edits.set(x, lenField(3, rebuild(u8, x.vs, x.e, ef, em)));
     }
     let out = rebuild(u8, 0, u8.length, top, edits);
     if (
       ENABLE_CUT_TABS &&
       !out &&
       !found &&
-      top.some(
-        (x) => x.f === 1 && x.w === 0 && x.v === 100
-      ) &&
+      top.some((x) => x.f === 1 && x.w === 0 && x.v === 100) &&
       top.some((x) => x.f === 3 && x.w === 2)
     )
       out = concat([u8, lenField(3, simpleModeEntry())]);
@@ -1587,8 +1398,7 @@
     if (!headers || typeof headers !== "object") return "";
     const low = target.toLowerCase();
     for (const k of Object.keys(headers)) {
-      if (k.toLowerCase() === low)
-        return String(headers[k] || "");
+      if (k.toLowerCase() === low) return String(headers[k] || "");
     }
     return "";
   }
@@ -1603,9 +1413,7 @@
   function main() {
     const url = ($request && $request.url) || "",
       host = (url.split("/")[2] || "").split(":")[0];
-    const isResp =
-      typeof $response !== "undefined" &&
-      $response !== null;
+    const isResp = typeof $response !== "undefined" && $response !== null;
     try {
       if (!isResp) {
         const rawBody = $request
@@ -1613,8 +1421,7 @@
             ? $request.bodyBytes
             : $request.body
           : null;
-        const b =
-          host === "i.video.qq.com" ? toU8(rawBody) : null;
+        const b = host === "i.video.qq.com" ? toU8(rawBody) : null;
         const r = b && b.length ? onTrpcRequest(b) : null;
         doneBinary(r);
         return;
@@ -1625,8 +1432,7 @@
           return;
         }
         let s = "";
-        if (typeof $response.body === "string")
-          s = $response.body;
+        if (typeof $response.body === "string") s = $response.body;
         else {
           const ub = toU8(
             $response.bodyBytes !== undefined
@@ -1648,21 +1454,17 @@
       const b = toU8(rawResp);
       let r = null;
       if (b && b.length) {
-        if (host === "i.video.qq.com")
-          r = onTrpcResponse(b);
+        if (host === "i.video.qq.com") r = onTrpcResponse(b);
         else if (host === "iacc.qq.com") r = onJce(b);
         else if (
           host === "config.ab.qq.com" &&
-          url
-            .split("?")[0]
-            .endsWith("/tab/GetTabRemoteConfig")
+          url.split("?")[0].endsWith("/tab/GetTabRemoteConfig")
         ) {
           const ua = getHeaderCaseInsensitive(
             $request && $request.headers,
             "user-agent"
           );
-          if (!ua || /live4iphone|qqlive/i.test(ua))
-            r = onAbConfig(b);
+          if (!ua || /live4iphone|qqlive/i.test(ua)) r = onAbConfig(b);
         }
       }
       doneBinary(r);

@@ -31,15 +31,10 @@ function tbpure() {
       (typeof $prefs !== "undefined" &&
         typeof $persistentStore === "undefined"));
   const url =
-    (typeof $request !== "undefined" &&
-      $request &&
-      $request.url) ||
-    "";
+    (typeof $request !== "undefined" && $request && $request.url) || "";
   const rStore = (k) => {
     try {
-      return IS_QX
-        ? $prefs.valueForKey(k)
-        : $persistentStore.read(k);
+      return IS_QX ? $prefs.valueForKey(k) : $persistentStore.read(k);
     } catch (_) {
       return null;
     }
@@ -47,25 +42,18 @@ function tbpure() {
   const wStore = (v, k) => {
     try {
       if (IS_QX)
-        return v
-          ? $prefs.setValueForKey(v, k)
-          : $prefs.removeValueForKey(k);
+        return v ? $prefs.setValueForKey(v, k) : $prefs.removeValueForKey(k);
       return $persistentStore.write(v, k);
     } catch (_) {
       return false;
     }
   };
   const echo = (status, type, body) => {
-    const headers = {
-      "Content-Type": type,
-      "Cache-Control": "no-store"
-    };
+    const headers = { "Content-Type": type, "Cache-Control": "no-store" };
     return IS_QX
       ? $done({
           status:
-            "HTTP/1.1 " +
-            status +
-            (status === 200 ? " OK" : " Bad Request"),
+            "HTTP/1.1 " + status + (status === 200 ? " OK" : " Bad Request"),
           headers,
           body
         })
@@ -80,35 +68,24 @@ function tbpure() {
     if (url.includes("/tbpure/")) return settingsPage();
     const OK = '"ret":["SUCCESS::调用成功"]';
     const EMPTY_PAGE =
-      '{"data":{"data":{},"structure":{"root":[]}},' +
-      OK +
-      ',"v":"1.0"}';
+      '{"data":{"data":{},"structure":{"root":[]}},' + OK + ',"v":"1.0"}';
     const GW = (p) =>
-      new RegExp(
-        "^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\." +
-          p
-      );
+      new RegExp("^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\." + p);
     const LOCAL = [
       [
-        GW(
-          "alsc\\.eleme\\.bootup\\.screen\\.data\\.get\\/"
-        ),
+        GW("alsc\\.eleme\\.bootup\\.screen\\.data\\.get\\/"),
         '{"data":{"code":0,"data":{"fields":{"cacheStrategy":1,"items":[],"ext":{},"content":{"compareThresholdValue":0}},"items":[]},"message":"SUCCESS"},' +
           OK +
           ',"v":"1.0"}'
       ],
       [
-        GW(
-          "alsc\\.eleme\\.trigger\\.respond(?:\\.v\\d+)?\\/"
-        ),
+        GW("alsc\\.eleme\\.trigger\\.respond(?:\\.v\\d+)?\\/"),
         '{"data":{"code":"500","errorName":"TRIGGER_DECISION_EMPTY","isSuccess":false,"msg":"触点供给决策空"},' +
           OK +
           ',"v":"1.0"}'
       ],
       [
-        GW(
-          "alsc\\.eleme\\.trigger\\.opportunity\\.query\\/"
-        ),
+        GW("alsc\\.eleme\\.trigger\\.opportunity\\.query\\/"),
         '{"data":{"code":"200","data":{"events":{},"features":[],"opportunities":[]},"errorName":"SUCCESS","isSuccess":true,"msg":"请求成功"},' +
           OK +
           ',"v":"1.0"}'
@@ -121,17 +98,10 @@ function tbpure() {
           OK +
           ',"v":"1.0"}'
       ],
-      [
-        GW(
-          "alsc\\.eleme\\.(?:secondfloor|cart\\.feeds)\\/"
-        ),
-        EMPTY_PAGE
-      ],
+      [GW("alsc\\.eleme\\.(?:secondfloor|cart\\.feeds)\\/"), EMPTY_PAGE],
       [
         GW("alsc\\.eleme\\.bottomtab\\/"),
-        '{"data":{"fields":{},"userTracks":{}},' +
-          OK +
-          ',"v":"1.0"}'
+        '{"data":{"fields":{},"userTracks":{}},' + OK + ',"v":"1.0"}'
       ],
       [
         GW(
@@ -148,9 +118,7 @@ function tbpure() {
       if (re.test(url))
         return echo(
           200,
-          body[0] === "{"
-            ? "application/json"
-            : "text/plain",
+          body[0] === "{" ? "application/json" : "text/plain",
           body
         );
     return $done({});
@@ -164,8 +132,7 @@ function tbpure() {
       return $done({});
     }
   }
-  if (typeof raw !== "string" || raw.length < 10)
-    return $done({});
+  if (typeof raw !== "string" || raw.length < 10) return $done({});
 
   const del = (o, keys) => {
     let hit = false;
@@ -209,8 +176,7 @@ function tbpure() {
             if (c === '"') inStr = true;
             else if (c === "{" || c === "[") depth++;
             else if (c === "}" || c === "]") {
-              if (--depth === 0)
-                return { k: i, start: j, end: q + 1 };
+              if (--depth === 0) return { k: i, start: j, end: q + 1 };
             }
           }
           return null;
@@ -233,13 +199,7 @@ function tbpure() {
         else if (c === '"') inStr = false;
         continue;
       }
-      if (
-        c === " " ||
-        c === "\n" ||
-        c === "\r" ||
-        c === "\t"
-      )
-        continue;
+      if (c === " " || c === "\n" || c === "\r" || c === "\t") continue;
       if (b < 0) b = q;
       if (c === '"') inStr = true;
       else if (c === "{" || c === "[") depth++;
@@ -271,10 +231,7 @@ function tbpure() {
   const send = (obj, dropHeaders) => {
     const body = JSON.stringify(obj);
     if (!dropHeaders) return $done({ body });
-    const headers = Object.assign(
-      {},
-      $response.headers || {}
-    );
+    const headers = Object.assign({}, $response.headers || {});
     for (const hk of Object.keys(headers))
       if (dropHeaders.test(hk)) delete headers[hk];
     return $done({ headers, body });
@@ -337,10 +294,7 @@ function tbpure() {
         '"home_recommendList_refreshEnable_tianjiang":"{\\"enable\\":\\"0\\"}"'
       );
     if (next === raw) return $done({});
-    const headers = Object.assign(
-      {},
-      $response.headers || {}
-    );
+    const headers = Object.assign({}, $response.headers || {});
     for (const hk of Object.keys(headers))
       if (
         /^(?:content-length|etag|content-md5|x-oss-hash-crc64ecma|last-modified)$/i.test(
@@ -351,9 +305,7 @@ function tbpure() {
     return $done({ headers, body: next });
   }
 
-  if (
-    url.includes("alsc-config.ele.me/api/config/app/route")
-  ) {
+  if (url.includes("alsc-config.ele.me/api/config/app/route")) {
     const NS = [
       "popupWindow_globalConfig",
       "et_home_return",
@@ -370,11 +322,7 @@ function tbpure() {
     if (!hasAny(raw, NS)) return $done({});
     const obj = JSON.parse(raw),
       DROP_NS = new Set(NS);
-    if (
-      !obj ||
-      !obj.data ||
-      !Array.isArray(obj.data.allNamespaces)
-    )
+    if (!obj || !obj.data || !Array.isArray(obj.data.allNamespaces))
       return $done({});
     let ch = false;
     // 开过 v16–v18 实验开关的手机：底栏开关原样放行，让 App 换回服务器原值（eleme_tabbar_update=1）
@@ -384,14 +332,11 @@ function tbpure() {
       filt(
         obj.data,
         "allNamespaces",
-        (it) =>
-          !DROP_NS.has(String((it && it.namespace) || ""))
+        (it) => !DROP_NS.has(String((it && it.namespace) || ""))
       )
     )
       ch = true;
-    return ch
-      ? send(obj, /^(?:content-length|etag)$/i)
-      : $done({});
+    return ch ? send(obj, /^(?:content-length|etag)$/i) : $done({});
   }
 
   // ── 订单详情页：地图上的免单 / 开卡浮标、「本单限时福利」红包、底部商品推荐流 ──
@@ -400,39 +345,15 @@ function tbpure() {
     const AD_MARK = "ALSC_ELEMAP_GAMEWINDOW";
     let out = raw;
     if (url.includes("order.detail.tb.window")) {
-      const sp = span(
-        out,
-        0,
-        out.length,
-        "orderDetailTbWindow"
-      );
-      if (
-        sp &&
-        out[sp.start] === "[" &&
-        sp.end - sp.start > 2
-      )
-        out =
-          out.slice(0, sp.start) + "[]" + out.slice(sp.end);
+      const sp = span(out, 0, out.length, "orderDetailTbWindow");
+      if (sp && out[sp.start] === "[" && sp.end - sp.start > 2)
+        out = out.slice(0, sp.start) + "[]" + out.slice(sp.end);
     } else {
-      if (!hasAny(raw, [AD_MARK, '"order_detail_feeds"']))
-        return $done({});
+      if (!hasAny(raw, [AD_MARK, '"order_detail_feeds"'])) return $done({});
       // 页头里的地图浮标：triggerService 只删带浮标广告位的那几项；afterPurchaseService（购后浮标）带广告位才整段删
-      let svc = span(
-        out,
-        0,
-        out.length,
-        "order_detail_services"
-      );
-      if (
-        svc &&
-        out.slice(svc.start, svc.end).includes(AD_MARK)
-      ) {
-        const tr = span(
-          out,
-          svc.start,
-          svc.end,
-          "triggerService"
-        );
+      let svc = span(out, 0, out.length, "order_detail_services");
+      if (svc && out.slice(svc.start, svc.end).includes(AD_MARK)) {
+        const tr = span(out, svc.start, svc.end, "triggerService");
         if (tr && out[tr.start] === "[") {
           const els = elems(out, tr.start, tr.end);
           const keep = els.filter(
@@ -442,70 +363,28 @@ function tbpure() {
             out =
               out.slice(0, tr.start) +
               "[" +
-              keep
-                .map((e) => out.slice(e[0], e[1]))
-                .join(",") +
+              keep.map((e) => out.slice(e[0], e[1])).join(",") +
               "]" +
               out.slice(tr.end);
         }
-        svc = span(
-          out,
-          0,
-          out.length,
-          "order_detail_services"
-        );
-        const ap =
-          svc &&
-          span(
-            out,
-            svc.start,
-            svc.end,
-            "afterPurchaseService"
-          );
-        if (
-          ap &&
-          out.slice(ap.start, ap.end).includes(AD_MARK)
-        )
+        svc = span(out, 0, out.length, "order_detail_services");
+        const ap = svc && span(out, svc.start, svc.end, "afterPurchaseService");
+        if (ap && out.slice(ap.start, ap.end).includes(AD_MARK))
           out = dropMember(out, ap);
       }
       // 页面底部商品推荐流：清空列表并告诉 App 没有下一页
-      const fd = span(
-        out,
-        0,
-        out.length,
-        "order_detail_feeds"
-      );
+      const fd = span(out, 0, out.length, "order_detail_feeds");
       if (fd) {
         const it = span(out, fd.start, fd.end, "items");
-        if (
-          it &&
-          out[it.start] === "[" &&
-          it.end - it.start > 2
-        ) {
-          out =
-            out.slice(0, it.start) +
-            "[]" +
-            out.slice(it.end);
-          const fd2 = span(
-            out,
-            0,
-            out.length,
-            "order_detail_feeds"
-          );
-          const eb =
-            fd2 &&
-            span(out, fd2.start, fd2.end, "extendBlock");
+        if (it && out[it.start] === "[" && it.end - it.start > 2) {
+          out = out.slice(0, it.start) + "[]" + out.slice(it.end);
+          const fd2 = span(out, 0, out.length, "order_detail_feeds");
+          const eb = fd2 && span(out, fd2.start, fd2.end, "extendBlock");
           if (eb) {
             const seg = out.slice(eb.start, eb.end),
-              seg2 = seg.replace(
-                /"hasMore":\s*true/,
-                '"hasMore":false'
-              );
+              seg2 = seg.replace(/"hasMore":\s*true/, '"hasMore":false');
             if (seg2 !== seg)
-              out =
-                out.slice(0, eb.start) +
-                seg2 +
-                out.slice(eb.end);
+              out = out.slice(0, eb.start) + seg2 + out.slice(eb.end);
           }
         }
       }
@@ -589,8 +468,7 @@ function tbpure() {
             ch = true;
           }
           for (const m of o[k]) dropHb(m, depth + 1);
-        } else if (v && typeof v === "object")
-          dropHb(v, depth + 1);
+        } else if (v && typeof v === "object") dropHb(v, depth + 1);
       }
     };
     // 红包助手：设置里关掉「保留」才去掉（平台消息清空后 App 只会显示「暂无消息」空白）
@@ -600,8 +478,7 @@ function tbpure() {
 
   // ── 商超子底栏「领福利」、天天红包推销、首页弹窗投放 ──
   if (url.includes("pizzaservice.getresourcesdata")) {
-    if (!raw.includes("retail_bottom_tab"))
-      return $done({});
+    if (!raw.includes("retail_bottom_tab")) return $done({});
     const obj = JSON.parse(raw),
       inner = obj && obj.data && obj.data.data;
     return inner &&
@@ -648,18 +525,14 @@ function tbpure() {
   ) {
     const obj = JSON.parse(raw),
       inner = obj && obj.data && obj.data.data;
-    if (!inner || typeof inner !== "object")
-      return $done({});
+    if (!inner || typeof inner !== "object") return $done({});
     const KEEP = new Set([
       "emod-eat-coupon-center-get-coupon",
       "emod-coupon-center-coupon-list"
     ]);
     const isPage = url.includes("rights.page.recall");
-    const tgt = isPage
-      ? inner.componentListRecallResult
-      : inner;
-    if (!tgt || !Array.isArray(tgt.componentData))
-      return $done({});
+    const tgt = isPage ? inner.componentListRecallResult : inner;
+    if (!tgt || !Array.isArray(tgt.componentData)) return $done({});
     // 只净化「天天红包」领券中心；悦享频道（svip-vic）、超级吃货卡（svip-mall）等会员页原样放行，清空会白屏或显示「活动太火爆啦」
     const rh = ($request && $request.headers) || {};
     let pageUrl = "";
@@ -669,9 +542,7 @@ function tbpure() {
     try {
       pageUrl = decodeURIComponent(pageUrl);
     } catch (_) {}
-    const pageName = String(
-      (inner.pageConfig && inner.pageConfig.name) || ""
-    );
+    const pageName = String((inner.pageConfig && inner.pageConfig.name) || "");
     if (!(
       pageUrl.includes("eat-coupon-center") ||
       pageName === "天天红包" ||
@@ -689,8 +560,7 @@ function tbpure() {
         continue;
       }
       const arr =
-        c.componentName ===
-          "emod-eat-coupon-center-get-coupon" &&
+        c.componentName === "emod-eat-coupon-center-get-coupon" &&
         c.resourceRecallDataMap &&
         c.resourceRecallDataMap.item &&
         c.resourceRecallDataMap.item.data;
@@ -699,13 +569,11 @@ function tbpure() {
           const rc =
             e &&
             e.ET_RIGHTS_CENTER_PAGE &&
-            e.ET_RIGHTS_CENTER_PAGE
-              .RC_RED_PACKET_DAILY_RIGHTS_CENTER;
+            e.ET_RIGHTS_CENTER_PAGE.RC_RED_PACKET_DAILY_RIGHTS_CENTER;
           if (del(rc, ["skuSellResult"])) ch = true;
         }
       kept.push(c);
-      if (c.spComponentId)
-        ids.push(String(c.spComponentId));
+      if (c.spComponentId) ids.push(String(c.spComponentId));
     }
     if (kept.length !== tgt.componentData.length) {
       tgt.componentData = kept;
@@ -736,11 +604,7 @@ function tbpure() {
           r,
           "blocks",
           (b) =>
-            !(
-              b &&
-              (b.code === "SEARCH_HOT_WORDS" ||
-                b.code === "HOT_BOARDS")
-            )
+            !(b && (b.code === "SEARCH_HOT_WORDS" || b.code === "HOT_BOARDS"))
         )
       )
         ch = true;
@@ -756,9 +620,7 @@ function tbpure() {
         "kingkongs",
         (it) =>
           !isDropKk(
-            String(
-              (it && (it.name || it.title)) || ""
-            ).trim(),
+            String((it && (it.name || it.title)) || "").trim(),
             String((it && it.bizCode) || "")
           )
       )
@@ -805,9 +667,7 @@ function tbpure() {
           sc,
           "abExperiments",
           (e) =>
-            !String((e && e.bucketValue) || "").includes(
-              "isSecondFloor=true"
-            )
+            !String((e && e.bucketValue) || "").includes("isSecondFloor=true")
         )
       )
         ch = true;
@@ -828,8 +688,7 @@ function tbpure() {
   // ── 首页（miniapp.homepagev1 / .meishi / miniapp.collection.homepagev1）──
   if (url.includes("homepagev")) {
     const isFeed =
-      url.includes("collection.homepagev") ||
-      url.includes("homepagev1.meishi");
+      url.includes("collection.homepagev") || url.includes("homepagev1.meishi");
     if (
       isFeed &&
       !hasAny(raw, [
@@ -849,10 +708,7 @@ function tbpure() {
     const obj = JSON.parse(raw),
       pd = obj && obj.data;
     if (!pd || typeof pd !== "object") return $done({});
-    const dm =
-      pd.data && typeof pd.data === "object"
-        ? pd.data
-        : null;
+    const dm = pd.data && typeof pd.data === "object" ? pd.data : null;
     let ch = false;
     const DROP = new Set([
       "suspension_template",
@@ -877,11 +733,7 @@ function tbpure() {
     ]);
     if (
       pd.structure &&
-      filt(
-        pd.structure,
-        "root",
-        (n) => !DROP.has(String((n && n.code) || ""))
-      )
+      filt(pd.structure, "root", (n) => !DROP.has(String((n && n.code) || "")))
     )
       ch = true;
     if (dm && del(dm, DROP)) ch = true;
@@ -895,12 +747,7 @@ function tbpure() {
       }
 
       const FK = "frontend_page_filter_recommend";
-      if (
-        !isStatic &&
-        cfg.kk_mode === "none" &&
-        dm[FK] &&
-        dm[FK].fields
-      )
+      if (!isStatic && cfg.kk_mode === "none" && dm[FK] && dm[FK].fields)
         wStore(JSON.stringify(dm[FK]), FILT_KEY);
       else if (isStatic && !(dm[FK] && dm[FK].fields)) {
         try {
@@ -912,9 +759,7 @@ function tbpure() {
         } catch (_) {}
       }
 
-      const hwComp =
-        dm.frontend_top_search_bar ||
-        dm.home_hotplace_words;
+      const hwComp = dm.frontend_top_search_bar || dm.home_hotplace_words;
       const hw = hwComp && hwComp.fields;
       if (hw) {
         for (const k of [
@@ -981,24 +826,17 @@ function tbpure() {
                   first,
                   {
                     countPerRow: 5.0,
-                    dynamicKingKongRange: [
-                      5,
-                      Math.min(d, 15)
-                    ]
+                    dynamicKingKongRange: [5, Math.min(d, 15)]
                   }
                 ]
               : [first];
         };
-        const rawS = Array.isArray(mk.staticKingKong)
-          ? mk.staticKingKong
-          : [];
+        const rawS = Array.isArray(mk.staticKingKong) ? mk.staticKingKong : [];
         const rawD = Array.isArray(mk.dynamicKingKong)
           ? mk.dynamicKingKong
           : [];
         const titleOf = (it) =>
-          String(
-            it.title || it.entryName || it.name || ""
-          ).trim();
+          String(it.title || it.entryName || it.name || "").trim();
         // 记下见过的按钮，给设置页「自选显示」当候选
         let pool = [];
         try {
@@ -1007,12 +845,10 @@ function tbpure() {
           pool = [];
         }
         const pMap = new Map();
-        for (const b of getBuiltinKk())
-          pMap.set(b.title, b);
+        for (const b of getBuiltinKk()) pMap.set(b.title, b);
         if (Array.isArray(pool))
           for (const p of pool)
-            if (p && p.title)
-              pMap.set(String(p.title).trim(), p);
+            if (p && p.title) pMap.set(String(p.title).trim(), p);
         let dirty = false;
         for (const it of rawS.concat(rawD)) {
           if (!it || typeof it !== "object") continue;
@@ -1042,9 +878,7 @@ function tbpure() {
         }
         if (dirty)
           wStore(
-            JSON.stringify(
-              Array.from(pMap.values()).slice(0, 32)
-            ),
+            JSON.stringify(Array.from(pMap.values()).slice(0, 32)),
             POOL_KEY
           );
 
@@ -1074,9 +908,7 @@ function tbpure() {
             if (!it || typeof it !== "object") continue;
             const t = titleOf(it);
             if (t && !lMap.has(t)) {
-              const cp = Object.assign({}, it, {
-                title: t
-              });
+              const cp = Object.assign({}, it, { title: t });
               stripB(cp);
               lMap.set(t, cp);
             }
@@ -1086,10 +918,7 @@ function tbpure() {
           for (const rn of cfg.kk_list) {
             const tgt = ALIAS[rn] || rn,
               cand =
-                lMap.get(rn) ||
-                lMap.get(tgt) ||
-                pMap.get(rn) ||
-                pMap.get(tgt);
+                lMap.get(rn) || lMap.get(tgt) || pMap.get(rn) || pMap.get(tgt);
             if (cand && !used.has(cand.title)) {
               used.add(cand.title);
               picked.push(Object.assign({}, cand));
@@ -1099,32 +928,22 @@ function tbpure() {
           else {
             mk.staticKingKong = picked
               .slice(0, 5)
-              .map((x) =>
-                Object.assign(x, { type: "statickingkong" })
-              );
+              .map((x) => Object.assign(x, { type: "statickingkong" }));
             mk.dynamicKingKong = picked
               .slice(5, 20)
-              .map((x) =>
-                Object.assign(x, {
-                  type: "dynamickingkong"
-                })
-              );
+              .map((x) => Object.assign(x, { type: "dynamickingkong" }));
             mk.fallback = false;
             fixLayout();
             ch = true;
           }
         } else {
           for (const it of rawS)
-            if (it && typeof it === "object" && stripB(it))
-              ch = true;
+            if (it && typeof it === "object" && stripB(it)) ch = true;
           const nd = rawD.filter(
             (it) =>
               it &&
               typeof it === "object" &&
-              !isDropKk(
-                titleOf(it),
-                String(it.bizCode || "")
-              )
+              !isDropKk(titleOf(it), String(it.bizCode || ""))
           );
           for (const it of nd) if (stripB(it)) ch = true;
           if (nd.length !== rawD.length) {
@@ -1182,10 +1001,7 @@ function tbpure() {
     const obj = JSON.parse(raw),
       pd = obj && obj.data;
     if (!pd || typeof pd !== "object") return $done({});
-    const dm =
-      pd.data && typeof pd.data === "object"
-        ? pd.data
-        : null;
+    const dm = pd.data && typeof pd.data === "object" ? pd.data : null;
     const isFeedApi = url.includes("minecenterfeeds");
     let ch = false;
     const MINE_DROP = new Set([
@@ -1196,17 +1012,13 @@ function tbpure() {
       "eat_personal_promotiona_popup"
     ]);
     // 「我的关注 · 常点的店」卡片（AI 点外卖版有内容、排在更多功能上面；普通版是空的不显示），设置里可打开
-    if (!getCfg().show_follow)
-      MINE_DROP.add("eat_personal_myfollow");
+    if (!getCfg().show_follow) MINE_DROP.add("eat_personal_myfollow");
     // 翻页接口保留空的 eat_personal_feeds 节点（只清空内容），避免整页结构为空被 App 当成出错重试
     if (
       pd.structure &&
       filt(pd.structure, "root", (n) => {
         const c = String((n && n.code) || "");
-        return (
-          !MINE_DROP.has(c) ||
-          (isFeedApi && c === "eat_personal_feeds")
-        );
+        return !MINE_DROP.has(c) || (isFeedApi && c === "eat_personal_feeds");
       })
     )
       ch = true;
@@ -1223,30 +1035,20 @@ function tbpure() {
           fd.fields.items = [];
           ch = true;
         }
-        if (
-          fd.extendBlock &&
-          typeof fd.extendBlock === "object"
-        ) {
+        if (fd.extendBlock && typeof fd.extendBlock === "object") {
           if (fd.extendBlock.hasMore !== false) {
             fd.extendBlock.hasMore = false;
             ch = true;
           }
-          if (del(fd.extendBlock, ["tasteProfileCard"]))
-            ch = true;
+          if (del(fd.extendBlock, ["tasteProfileCard"])) ch = true;
         }
-        if (
-          fd.customized &&
-          fd.customized.hasNext !== false
-        ) {
+        if (fd.customized && fd.customized.hasNext !== false) {
           fd.customized.hasNext = false;
           ch = true;
         }
       }
       for (const k of Object.keys(dm))
-        if (
-          k !== "eat_personal_feeds" &&
-          MINE_DROP.has(k)
-        ) {
+        if (k !== "eat_personal_feeds" && MINE_DROP.has(k)) {
           delete dm[k];
           ch = true;
         }
@@ -1274,19 +1076,11 @@ function tbpure() {
     }
     // 超级吃货卡「购卡即享优惠」（开关打开时保留）
     const rc =
-      dm.eat_personal_cards_multi &&
-      dm.eat_personal_cards_multi.fields;
+      dm.eat_personal_cards_multi && dm.eat_personal_cards_multi.fields;
     if (rc && Array.isArray(rc.items))
       for (const it of rc.items) {
         if (!it) continue;
-        if (
-          del(it, [
-            "badge",
-            "cdpLogExtInfo",
-            "cdpLogExtInfos"
-          ])
-        )
-          ch = true;
+        if (del(it, ["badge", "cdpLogExtInfo", "cdpLogExtInfos"])) ch = true;
         if (
           !keepVip &&
           it.bizType === "vipCard" &&
@@ -1294,16 +1088,14 @@ function tbpure() {
           filt(
             it,
             "subTitles",
-            (x) =>
-              !(x && String(x.title || "").includes("购卡"))
+            (x) => !(x && String(x.title || "").includes("购卡"))
           )
         )
           ch = true;
       }
     // 「全部功能」：去活动中心与推广项，第一个放「去广告设置」
     const nf =
-      dm.eat_personal_more_functions &&
-      dm.eat_personal_more_functions.fields;
+      dm.eat_personal_more_functions && dm.eat_personal_more_functions.fields;
     if (nf && typeof nf === "object") {
       if (
         Array.isArray(nf.items) &&
@@ -1323,15 +1115,11 @@ function tbpure() {
         needLogin: "0",
         position: 1,
         title: "去广告设置",
-        image:
-          "https://nr-op.elemecdn.com/image/mussel-1776429866260677.png",
+        image: "https://nr-op.elemecdn.com/image/mussel-1776429866260677.png",
         jumpUrl:
           "eleme://web?target_name=&navType=0&animation_type=1&title=%E5%8E%BB%E5%B9%BF%E5%91%8A%E8%AE%BE%E7%BD%AE&navColor=&url=https%3A%2F%2Fshopping.ele.me%2Ftbpure%2Fsettings",
         userTrack: {
-          bizParamMap: {
-            groupName: "常用功能",
-            realtitle: "去广告设置"
-          }
+          bizParamMap: { groupName: "常用功能", realtitle: "去广告设置" }
         }
       };
       // v10：翻页布局（moreFunctionsInlineMode 不是 true）直接显示 items 全部功能，没有「全部功能」入口，设置项放进 items 第一个
@@ -1340,12 +1128,8 @@ function tbpure() {
         Array.isArray(nf.items) &&
         !nf.items.some((it) => it && it.allFunctionsEntry)
       ) {
-        const rest = nf.items.filter(
-          (it) => it && it.title !== "去广告设置"
-        );
-        nf.items = [Object.assign({}, setItem)].concat(
-          rest
-        );
+        const rest = nf.items.filter((it) => it && it.title !== "去广告设置");
+        nf.items = [Object.assign({}, setItem)].concat(rest);
         nf.items.forEach((it, idx) => {
           it.position = idx + 1;
         });
@@ -1365,25 +1149,18 @@ function tbpure() {
             continue;
           const ci = g.items.filter((it) => {
             const t = String((it && it.title) || "").trim();
-            if (
-              !t ||
-              t === "去广告设置" ||
-              DROP_FUNC.has(t)
-            )
-              return false;
+            if (!t || t === "去广告设置" || DROP_FUNC.has(t)) return false;
             del(it, ["badge"]);
             return true;
           });
-          if (!groups.length)
-            ci.unshift(Object.assign({}, setItem));
+          if (!groups.length) ci.unshift(Object.assign({}, setItem));
           if (ci.length) {
             g.items = ci;
             groups.push(g);
           }
         }
         let pos = 1;
-        for (const g of groups)
-          for (const it of g.items) it.position = pos++;
+        for (const g of groups) for (const it of g.items) it.position = pos++;
         nf.allFunctions = groups;
         ch = true;
       }
@@ -1398,9 +1175,7 @@ function tbpure() {
       IMM =
         "&tms_force=true&_wx_statusbar_hidden=true&wx_navbar_hidden=true&disableNav=YES&status_bar_transparent=true";
     const img = (id) =>
-      "https://nr-op.elemecdn.com/image/mussel-" +
-      id +
-      ".png";
+      "https://nr-op.elemecdn.com/image/mussel-" + id + ".png";
     const web = (u, ex) =>
       "eleme://web?target_name=&navType=0&animation_type=1&title=&navColor=&url=" +
       encodeURIComponent(u) +
@@ -1527,14 +1302,7 @@ function tbpure() {
         title: "咖啡馆",
         bizCode: "DJCY#21",
         herfUrl: img("170062381737457"),
-        actionUrl: ch(
-          "009efe",
-          "Coffee",
-          "咖啡馆",
-          2110055,
-          3110287,
-          "DJCY#21"
-        )
+        actionUrl: ch("009efe", "Coffee", "咖啡馆", 2110055, 3110287, "DJCY#21")
       },
       {
         title: "跑腿",
@@ -1618,22 +1386,14 @@ function tbpure() {
       const sv = JSON.parse(rStore(SET_KEY) || "null");
       if (sv && sv.keep_hb === false) c.keep_hb = false;
       if (sv && sv.keep_vip === true) c.keep_vip = true;
-      if (sv && sv.show_search === false)
-        c.show_search = false;
-      if (sv && sv.show_follow === true)
-        c.show_follow = true;
-      if (
-        sv &&
-        (sv.kk_mode === "none" || sv.kk_mode === "custom")
-      ) {
+      if (sv && sv.show_search === false) c.show_search = false;
+      if (sv && sv.show_follow === true) c.show_follow = true;
+      if (sv && (sv.kk_mode === "none" || sv.kk_mode === "custom")) {
         c.kk_mode = sv.kk_mode;
         c.kk_list = Array.isArray(sv.kk_list)
-          ? sv.kk_list
-              .map((x) => String(x || "").trim())
-              .filter(Boolean)
+          ? sv.kk_list.map((x) => String(x || "").trim()).filter(Boolean)
           : [];
-        if (c.kk_mode === "custom" && !c.kk_list.length)
-          c.kk_mode = "none";
+        if (c.kk_mode === "custom" && !c.kk_list.length) c.kk_mode = "none";
       }
     } catch (_) {}
     return (getCfg.c = c);
@@ -1643,11 +1403,7 @@ function tbpure() {
     const reply = echo;
     if (/\/tbpure\/reset/.test(url)) {
       wStore("", SET_KEY);
-      return reply(
-        200,
-        "application/json; charset=utf-8",
-        '{"ok":true}'
-      );
+      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
     }
     if (/\/tbpure\/save/.test(url)) {
       let rawP = "";
@@ -1657,21 +1413,13 @@ function tbpure() {
           rawP = decodeURIComponent(qm[1]);
         } catch (_) {}
       }
-      if (
-        !rawP &&
-        $request &&
-        typeof $request.body === "string"
-      )
+      if (!rawP && $request && typeof $request.body === "string")
         rawP = $request.body;
       let inc;
       try {
         inc = JSON.parse(rawP || "{}");
       } catch (_) {
-        return reply(
-          400,
-          "application/json; charset=utf-8",
-          '{"ok":false}'
-        );
+        return reply(400, "application/json; charset=utf-8", '{"ok":false}');
       }
       const mode =
         inc.kk_mode === "none" || inc.kk_mode === "custom"
@@ -1680,20 +1428,14 @@ function tbpure() {
       const list = Array.isArray(inc.kk_list)
         ? Array.from(
             new Set(
-              inc.kk_list
-                .map((x) => String(x || "").trim())
-                .filter(Boolean)
+              inc.kk_list.map((x) => String(x || "").trim()).filter(Boolean)
             )
           )
         : [];
       wStore(
         JSON.stringify({
-          kk_mode:
-            mode === "custom" && !list.length
-              ? "none"
-              : mode,
-          kk_list:
-            mode === "custom" ? list.slice(0, 20) : [],
+          kk_mode: mode === "custom" && !list.length ? "none" : mode,
+          kk_list: mode === "custom" ? list.slice(0, 20) : [],
           keep_hb: inc.keep_hb !== false,
           keep_vip: inc.keep_vip === true,
           show_search: inc.show_search !== false,
@@ -1701,11 +1443,7 @@ function tbpure() {
         }),
         SET_KEY
       );
-      return reply(
-        200,
-        "application/json; charset=utf-8",
-        '{"ok":true}'
-      );
+      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
     }
     const cfg = getCfg();
     let pool = [];
@@ -1725,13 +1463,12 @@ function tbpure() {
       }
     };
     for (const b of getBuiltinKk()) addN(b.title);
-    if (Array.isArray(pool))
-      for (const p of pool) addN(p && p.title);
+    if (Array.isArray(pool)) for (const p of pool) addN(p && p.title);
     for (const t of cfg.kk_list) addN(t);
-    const D = JSON.stringify({
-      cur: cfg,
-      options: names
-    }).replace(/</g, "\\u003c");
+    const D = JSON.stringify({ cur: cfg, options: names }).replace(
+      /</g,
+      "\\u003c"
+    );
     const html =
       '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>去广告设置</title><style>' +
       ":root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--acc:#ff3b30;--pill:#f2f2f7;--sel:#ff6200}" +

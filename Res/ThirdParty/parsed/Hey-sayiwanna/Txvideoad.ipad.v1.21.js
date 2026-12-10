@@ -1,17 +1,11 @@
 /* Txvideoad.ipad.v1.21.js（v1.21：删除顶部频道栏里被强推的新剧 / 活动专题标签；原位兼容 Loon 插件对象参数与二进制 Uint8Array 响应，Surge 下行为完全不变） */
 (() => {
   const _normU8 = (u) =>
-    u &&
-    u.byteOffset === 0 &&
-    u.byteLength === u.buffer.byteLength
+    u && u.byteOffset === 0 && u.byteLength === u.buffer.byteLength
       ? u
       : new Uint8Array(u);
   let _done = (o) =>
-    $done(
-      o && o.body instanceof Uint8Array
-        ? { body: _normU8(o.body) }
-        : o
-    );
+    $done(o && o.body instanceof Uint8Array ? { body: _normU8(o.body) } : o);
   function _holdUntil(name, def, usedKey, fallback) {
     const _now = Date.now();
     let _hold = def;
@@ -23,19 +17,16 @@
       const _n = Number($argument[name]);
       if (!Number.isNaN(_n)) _hold = Math.min(6000, _n);
     } else if (typeof $argument === "string") {
-      const _m = new RegExp(
-        "(?:^|&)" + name + "=(\\d{1,5})(?:&|$)"
-      ).exec($argument);
+      const _m = new RegExp("(?:^|&)" + name + "=(\\d{1,5})(?:&|$)").exec(
+        $argument
+      );
       if (_m) _hold = Math.min(6000, Number(_m[1]));
     }
-    if (!(_hold > 0) || typeof setTimeout !== "function")
-      return;
+    if (!(_hold > 0) || typeof setTimeout !== "function") return;
     let _lt = 0,
       _used = "";
     try {
-      _lt = Number(
-        $persistentStore.read("txhd_launch_ts") || 0
-      );
+      _lt = Number($persistentStore.read("txhd_launch_ts") || 0);
       _used = String($persistentStore.read(usedKey) || "");
     } catch (err) {
       return;
@@ -53,10 +44,7 @@
     if (!(_target > _now)) return;
     const _real = _done;
     _done = (o) =>
-      setTimeout(
-        () => _real(o),
-        Math.max(0, _target - Date.now())
-      );
+      setTimeout(() => _real(o), Math.max(0, _target - Date.now()));
   }
   if (
     typeof $request !== "undefined" &&
@@ -74,10 +62,7 @@
       }
     if (/live4iphone|qqlive/i.test(_rua)) {
       try {
-        $persistentStore.write(
-          String(Date.now()),
-          "txhd_launch_ts"
-        );
+        $persistentStore.write(String(Date.now()), "txhd_launch_ts");
       } catch (err) {}
     }
     _done({});
@@ -88,9 +73,7 @@
     return;
   }
   const _raw0 =
-    $response.bodyBytes !== undefined
-      ? $response.bodyBytes
-      : $response.body;
+    $response.bodyBytes !== undefined ? $response.bodyBytes : $response.body;
   if (!_raw0) {
     _done({});
     return;
@@ -101,11 +84,7 @@
       : _raw0 instanceof ArrayBuffer
         ? new Uint8Array(_raw0)
         : ArrayBuffer.isView(_raw0)
-          ? new Uint8Array(
-              _raw0.buffer,
-              _raw0.byteOffset,
-              _raw0.byteLength
-            )
+          ? new Uint8Array(_raw0.buffer, _raw0.byteOffset, _raw0.byteLength)
           : null;
   if (!_b0 || _b0.length < 100) {
     _done({});
@@ -128,10 +107,7 @@
     return false;
   }
   const _url =
-    (typeof $request !== "undefined" &&
-      $request &&
-      $request.url) ||
-    "";
+    (typeof $request !== "undefined" && $request && $request.url) || "";
   const _host = (_url.split("/")[2] || "").split(":")[0];
   if (_host === "i.video.qq.com") {
     if (_b0[0] === 0x09 && _b0[1] === 0x30) {
@@ -222,30 +198,10 @@
       }
       if (
         !_hasAscii(_b0, _hs, _b0.length, "Ad") &&
-        !_hasAscii(
-          _b0,
-          _hs,
-          _b0.length,
-          "VIPActivityEntry"
-        ) &&
-        !_hasAscii(
-          _b0,
-          _hs,
-          _b0.length,
-          "mod_trailer_ad"
-        ) &&
-        !_hasAscii(
-          _b0,
-          _hs,
-          _b0.length,
-          "mod_recommend_ad"
-        ) &&
-        !_hasAscii(
-          _b0,
-          _hs,
-          _b0.length,
-          "personal_center_page"
-        ) &&
+        !_hasAscii(_b0, _hs, _b0.length, "VIPActivityEntry") &&
+        !_hasAscii(_b0, _hs, _b0.length, "mod_trailer_ad") &&
+        !_hasAscii(_b0, _hs, _b0.length, "mod_recommend_ad") &&
+        !_hasAscii(_b0, _hs, _b0.length, "personal_center_page") &&
         !_hasAscii(_b0, _hs, _b0.length, "ad_block_") &&
         !_hasAscii(_b0, _hs, _b0.length, "mod_ad")
       ) {
@@ -262,11 +218,7 @@
       return;
     }
     const _cmd = (_b0[8] << 16) | (_b0[9] << 8) | _b0[10];
-    if (
-      _cmd !== 129196 &&
-      _cmd !== 129513 &&
-      _cmd !== 129279
-    ) {
+    if (_cmd !== 129196 && _cmd !== 129513 && _cmd !== 129279) {
       _done({});
       return;
     }
@@ -296,8 +248,7 @@
     _done({});
     return;
   }
-  const _argRaw =
-    typeof $argument === "string" ? $argument : "";
+  const _argRaw = typeof $argument === "string" ? $argument : "";
   const ENABLE_DROP_MORE =
     typeof $argument === "object" &&
     $argument !== null &&
@@ -308,9 +259,7 @@
           $argument.drop_more === "0" ||
           $argument.drop_more === "false"
         )
-      : !/(?:^|&)drop_more=(?:0|false)(?:&|$)/.test(
-          _argRaw
-        );
+      : !/(?:^|&)drop_more=(?:0|false)(?:&|$)/.test(_argRaw);
   const AD_ANY = [
     "AdResponseInfo",
     "InnerAdPromotionEventList",
@@ -325,9 +274,7 @@
     "AdFeedImagePoster",
     "VIPActivityEntry"
   ];
-  const DROP_MODULES = ENABLE_DROP_MORE
-    ? ["user_center_more_function"]
-    : [];
+  const DROP_MODULES = ENABLE_DROP_MORE ? ["user_center_more_function"] : [];
   const MARKERS = [
     "AdFeed",
     "AdFocusPoster",
@@ -349,16 +296,12 @@
    只在 GetChannelList 响应（含 EditChannelListActivity）里生效；任何解析不确定都原样放行。 */
   function txChanClean(b, s0, e0) {
     const KEY = [
-      110, 97, 118, 105, 95, 97, 100, 100, 99, 104, 97, 110,
-      95, 98, 116, 110, 95
+      110, 97, 118, 105, 95, 97, 100, 100, 99, 104, 97, 110, 95, 98, 116, 110,
+      95
     ];
     function hasKey(s, e) {
       const lim = e - KEY.length;
-      for (
-        let i = s;
-        (i = b.indexOf(110, i)) >= 0 && i <= lim;
-        i++
-      ) {
+      for (let i = s; (i = b.indexOf(110, i)) >= 0 && i <= lim; i++) {
         let ok = true;
         for (let j = 1; j < KEY.length; j++)
           if (b[i + j] !== KEY[j]) {
@@ -396,14 +339,7 @@
         if (w === 0) {
           const v = rd(p, e);
           if (v < 0) return null;
-          out.push({
-            f: f,
-            w: w,
-            s: ts,
-            vs: p,
-            e: P,
-            v: v
-          });
+          out.push({ f: f, w: w, s: ts, vs: p, e: P, v: v });
           p = P;
         } else if (w === 2) {
           const l = rd(p, e);
@@ -462,20 +398,13 @@
           const q = fields(z.vs, z.e),
             u = q && q.find((y) => y.f === 2 && y.w === 2);
           if (u) url = asc(u.vs, u.e) || "";
-        } else if (
-          z.f === 17 &&
-          z.w === 2 &&
-          hasKey(z.vs, z.e)
-        )
-          btn = true;
+        } else if (z.f === 17 && z.w === 2 && hasKey(z.vs, z.e)) btn = true;
       }
       return (
         btn &&
         f5 === 1 &&
         f7 === 2 &&
-        /^https?:\/\/[^\/]+\/(?:s\/topic\/|magic-act\/)/.test(
-          url
-        )
+        /^https?:\/\/[^\/]+\/(?:s\/topic\/|magic-act\/)/.test(url)
       );
     }
     function walk(s, e, d) {
@@ -506,13 +435,8 @@
     return walk(s0, e0, 0);
   }
   function txChanFrame(u8) {
-    if (u8.length < 200 || u8[0] !== 0x09 || u8[1] !== 0x30)
-      return null;
-    const total =
-        ((u8[4] << 24) >>> 0) +
-        (u8[5] << 16) +
-        (u8[6] << 8) +
-        u8[7],
+    if (u8.length < 200 || u8[0] !== 0x09 || u8[1] !== 0x30) return null;
+    const total = ((u8[4] << 24) >>> 0) + (u8[5] << 16) + (u8[6] << 8) + u8[7],
       he = 16 + ((u8[8] << 8) | u8[9]);
     if (total !== u8.length || he >= total) return null;
     const body = txChanClean(u8, he, total);
@@ -529,16 +453,11 @@
   }
   function isChanList(u8, s) {
     const m = [
-      69, 100, 105, 116, 67, 104, 97, 110, 110, 101, 108,
-      76, 105, 115, 116, 65, 99, 116, 105, 118, 105, 116,
-      121
+      69, 100, 105, 116, 67, 104, 97, 110, 110, 101, 108, 76, 105, 115, 116, 65,
+      99, 116, 105, 118, 105, 116, 121
     ];
     const lim = u8.length - m.length;
-    for (
-      let i = s;
-      (i = u8.indexOf(69, i)) >= 0 && i <= lim;
-      i++
-    ) {
+    for (let i = s; (i = u8.indexOf(69, i)) >= 0 && i <= lim; i++) {
       let ok = true;
       for (let j = 1; j < m.length; j++)
         if (u8[i + j] !== m[j]) {
@@ -562,8 +481,7 @@
       } else if (c >= 0xd800 && c <= 0xdbff && i + 1 < n) {
         const c2 = s.charCodeAt(i + 1);
         if (c2 >= 0xdc00 && c2 <= 0xdfff) {
-          c =
-            0x10000 + (((c & 0x3ff) << 10) | (c2 & 0x3ff));
+          c = 0x10000 + (((c & 0x3ff) << 10) | (c2 & 0x3ff));
           i++;
           out[p++] = 0xf0 | (c >> 18);
           out[p++] = 0x80 | ((c >> 12) & 63);
@@ -598,13 +516,8 @@
         if (i + 1 >= e) return null;
         const c1 = b[i++],
           c2 = b[i++];
-        if ((c1 & 0xc0) !== 0x80 || (c2 & 0xc0) !== 0x80)
-          return null;
-        codes.push(
-          ((c0 & 0x0f) << 12) |
-            ((c1 & 0x3f) << 6) |
-            (c2 & 0x3f)
-        );
+        if ((c1 & 0xc0) !== 0x80 || (c2 & 0xc0) !== 0x80) return null;
+        codes.push(((c0 & 0x0f) << 12) | ((c1 & 0x3f) << 6) | (c2 & 0x3f));
       } else if ((c0 & 0xf8) === 0xf0) {
         if (i + 2 >= e) return null;
         const c1 = b[i++],
@@ -622,21 +535,15 @@
             ((c2 & 0x3f) << 6) |
             (c3 & 0x3f)) -
           0x10000;
-        codes.push(
-          0xd800 | (cp >> 10),
-          0xdc00 | (cp & 0x3ff)
-        );
+        codes.push(0xd800 | (cp >> 10), 0xdc00 | (cp & 0x3ff));
       } else return null;
       if (codes.length >= 2048) {
         chunks.push(String.fromCharCode.apply(null, codes));
         codes.length = 0;
       }
     }
-    if (codes.length)
-      chunks.push(String.fromCharCode.apply(null, codes));
-    return chunks.length === 1
-      ? chunks[0]
-      : chunks.join("");
+    if (codes.length) chunks.push(String.fromCharCode.apply(null, codes));
+    return chunks.length === 1 ? chunks[0] : chunks.join("");
   }
   function ascii(b, s, e) {
     let r = "";
@@ -649,8 +556,7 @@
   }
   function concat(parts) {
     let n = 0;
-    for (let i = 0; i < parts.length; i++)
-      n += parts[i].length;
+    for (let i = 0; i < parts.length; i++) n += parts[i].length;
     const o = new Uint8Array(n);
     let k = 0;
     for (let i = 0; i < parts.length; i++) {
@@ -676,12 +582,7 @@
     return -1;
   }
   function u32(b, p) {
-    return (
-      ((b[p] << 24) >>> 0) +
-      (b[p + 1] << 16) +
-      (b[p + 2] << 8) +
-      b[p + 3]
-    );
+    return ((b[p] << 24) >>> 0) + (b[p + 1] << 16) + (b[p + 2] << 8) + b[p + 3];
   }
   function put32(b, p, v) {
     b[p] = (v >>> 24) & 255;
@@ -690,31 +591,26 @@
     b[p + 3] = v & 255;
   }
   function toBuf(u) {
-    return u.buffer.slice(
-      u.byteOffset,
-      u.byteLength + u.byteOffset
-    );
+    return u.buffer.slice(u.byteOffset, u.byteLength + u.byteOffset);
   }
   const LB = [
-    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31,
-    35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67,
+    83, 99, 115, 131, 163, 195, 227, 258
   ];
   const LE = [
-    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3,
-    3, 4, 4, 4, 4, 5, 5, 5, 5, 0
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5,
+    5, 5, 5, 0
   ];
   const DB = [
-    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129,
-    193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097,
-    6145, 8193, 12289, 16385, 24577
+    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513,
+    769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577
   ];
   const DE = [
-    0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8,
-    8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13
+    0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10,
+    11, 11, 12, 12, 13, 13
   ];
   const CLO = [
-    16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2,
-    14, 1, 15
+    16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15
   ];
   function huff(len, n) {
     const count = new Uint16Array(16),
@@ -722,10 +618,8 @@
       sym = new Uint16Array(n);
     for (let i = 0; i < n; i++) count[len[i]]++;
     count[0] = 0;
-    for (let i = 1; i < 16; i++)
-      offs[i] = offs[i - 1] + count[i - 1];
-    for (let i = 0; i < n; i++)
-      if (len[i]) sym[offs[len[i]]++] = i;
+    for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+    for (let i = 0; i < n; i++) if (len[i]) sym[offs[len[i]]++] = i;
     const fast = new Uint16Array(512);
     let code = 0,
       idx = 0;
@@ -740,8 +634,7 @@
           tmp >>= 1;
         }
         const entry = (l << 11) | s;
-        for (let fill = rev; fill < 512; fill += 1 << l)
-          fast[fill] = entry;
+        for (let fill = rev; fill < 512; fill += 1 << l) fast[fill] = entry;
       }
       code <<= 1;
     }
@@ -792,8 +685,7 @@
       for (let l = 1; l < 16; l++) {
         code |= bits(1);
         const c = h.count[l];
-        if (code - c < first)
-          return h.sym[index + (code - first)];
+        if (code - c < first) return h.sym[index + (code - first)];
         index += c;
         first += c;
         first <<= 1;
@@ -822,8 +714,7 @@
           if (!fl) {
             const l = new Uint8Array(288);
             for (let i = 0; i < 288; i++)
-              l[i] =
-                i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
+              l[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
             fl = huff(l, 288);
             fd = huff(new Uint8Array(30).fill(5), 30);
           }
@@ -867,15 +758,10 @@
               dist = DB[ds] + bits(DE[ds]);
             room(len);
             if (dist >= len) {
-              out.copyWithin(
-                op,
-                op - dist,
-                op - dist + len
-              );
+              out.copyWithin(op, op - dist, op - dist + len);
               op += len;
             } else {
-              for (let i = 0; i < len; i++, op++)
-                out[op] = out[op - dist];
+              for (let i = 0; i < len; i++, op++) out[op] = out[op - dist];
             }
           }
         }
@@ -885,8 +771,7 @@
     return { data: out.subarray(0, op), end: ip };
   }
   function gunzip(b) {
-    if (b[0] !== 0x1f || b[1] !== 0x8b || b[2] !== 8)
-      throw new Error("gz");
+    if (b[0] !== 0x1f || b[1] !== 0x8b || b[2] !== 8) throw new Error("gz");
     const f = b[3];
     let p = 10;
     if (f & 4) p += 2 + (b[p] | (b[p + 1] << 8));
@@ -913,15 +798,12 @@
       }
     }
     let c = 0xffffffff;
-    for (let i = 0; i < b.length; i++)
-      c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8);
+    for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8);
     return (c ^ 0xffffffff) >>> 0;
   }
   function gzip(d) {
     const blocks = Math.max(1, Math.ceil(d.length / 65535));
-    const o = new Uint8Array(
-      10 + blocks * 5 + d.length + 8
-    );
+    const o = new Uint8Array(10 + blocks * 5 + d.length + 8);
     o.set([0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 255]);
     let p = 10;
     for (let i = 0; i < blocks; i++) {
@@ -1034,14 +916,11 @@
   }
   function isIdentTail(c) {
     return (
-      (c >= 97 && c <= 122) ||
-      (c >= 65 && c <= 90) ||
-      (c >= 48 && c <= 57)
+      (c >= 97 && c <= 122) || (c >= 65 && c <= 90) || (c >= 48 && c <= 57)
     );
   }
   function indexMarkers(b, s, e) {
-    if (!MARKER_BYTES)
-      MARKER_BYTES = MARKERS.map((m) => [m, utf8(m)]);
+    if (!MARKER_BYTES) MARKER_BYTES = MARKERS.map((m) => [m, utf8(m)]);
     MARK = {};
     ALL = [];
     for (let k = 0; k < MARKER_BYTES.length; k++) {
@@ -1049,13 +928,8 @@
         nb = MARKER_BYTES[k][1],
         arr = [];
       if (m === "_ad") {
-        for (
-          let q = s + 2;
-          (q = b.indexOf(0x64, q)) >= 0 && q < e;
-          q++
-        ) {
-          if (b[q - 2] !== 0x5f || b[q - 1] !== 0x61)
-            continue;
+        for (let q = s + 2; (q = b.indexOf(0x64, q)) >= 0 && q < e; q++) {
+          if (b[q - 2] !== 0x5f || b[q - 1] !== 0x61) continue;
           const p = q - 2,
             nxt = p + 3 < e ? b[p + 3] : 0;
           if (isIdentTail(nxt)) continue;
@@ -1082,20 +956,11 @@
           )
             continue;
           let idStart = p;
-          while (
-            idStart > s &&
-            p - idStart < 48 &&
-            isIdentChar(b[idStart - 1])
-          )
+          while (idStart > s && p - idStart < 48 && isIdentChar(b[idStart - 1]))
             idStart--;
           if (
             p - idStart >= 12 &&
-            _hasAscii(
-              b,
-              idStart,
-              idStart + 12,
-              "view_ad_ssp_"
-            )
+            _hasAscii(b, idStart, idStart + 12, "view_ad_ssp_")
           )
             continue;
           arr.push(p);
@@ -1103,11 +968,7 @@
           q += 2;
         }
       } else {
-        for (
-          let p = s;
-          (p = find(b, nb, p, e)) >= 0;
-          p += nb.length
-        ) {
+        for (let p = s; (p = find(b, nb, p, e)) >= 0; p += nb.length) {
           arr.push(p);
           ALL.push(p);
         }
@@ -1134,14 +995,10 @@
     const l = rv(b, s + 1, e);
     if (l < 21 || VP + l > e) return null;
     const p = VP;
-    if (!_hasAscii(b, p, p + 20, "type.googleapis.com/"))
-      return null;
+    if (!_hasAscii(b, p, p + 20, "type.googleapis.com/")) return null;
     const t = ascii(b, p, p + l);
     return t
-      ? t.slice(
-          Math.max(t.lastIndexOf("."), t.lastIndexOf("/")) +
-            1
-        )
+      ? t.slice(Math.max(t.lastIndexOf("."), t.lastIndexOf("/")) + 1)
       : null;
   }
   function kidsOf(b, recs, f) {
@@ -1159,8 +1016,7 @@
     let level = [kids];
     for (const f of [2, 5, 1]) {
       const next = [];
-      for (const k of level)
-        for (const c of kidsOf(b, k, f)) next.push(c);
+      for (const k of level) for (const c of kidsOf(b, k, f)) next.push(c);
       level = next;
       if (!level.length) break;
     }
@@ -1170,11 +1026,7 @@
     if (anyName(b, k.vs, k.e)) return true;
     const w = parse(b, k.vs, k.e);
     return (
-      !!w &&
-      w.some(
-        (z) =>
-          z.f === 2 && z.w === 2 && anyName(b, z.vs, z.e)
-      )
+      !!w && w.some((z) => z.f === 2 && z.w === 2 && anyName(b, z.vs, z.e))
     );
   }
   function adBlock(b, k) {
@@ -1183,9 +1035,7 @@
         x.w === 2 &&
         (((x.f === 3 || x.f === 4) &&
           AD_ANY.indexOf(anyName(b, x.vs, x.e)) >= 0) ||
-          (x.f === 10 &&
-            has("AdFeed", x.vs, x.e) &&
-            wrapsAny(b, x)))
+          (x.f === 10 && has("AdFeed", x.vs, x.e) && wrapsAny(b, x)))
     );
   }
   function adAtPath(b, kids) {
@@ -1198,17 +1048,8 @@
   function isAdElement(b, x, kids) {
     for (let i = 0; i < kids.length; i++) {
       const k = kids[i];
-      if (
-        k.w !== 2 ||
-        (k.f !== 1 && k.f !== 2 && k.f !== 10)
-      )
-        continue;
-      if (
-        k.f === 10 &&
-        has("AdFeed", k.vs, x.e) &&
-        wrapsAny(b, k)
-      )
-        return true;
+      if (k.w !== 2 || (k.f !== 1 && k.f !== 2 && k.f !== 10)) continue;
+      if (k.f === 10 && has("AdFeed", k.vs, x.e) && wrapsAny(b, k)) return true;
       const t = anyName(b, k.vs, k.e);
       if (t) {
         if (AD_ANY.indexOf(t) >= 0) return true;
@@ -1224,44 +1065,25 @@
     }
     if (x.f === 2 && has("VIPActivityEntry", x.vs, x.e)) {
       const f4 = kids.find((k) => k.f === 4 && k.w === 2);
-      if (f4 && ascii(b, f4.vs, f4.e) === "vip_bar_section")
-        return true;
+      if (f4 && ascii(b, f4.vs, f4.e) === "vip_bar_section") return true;
     }
     if (
       x.f === 1 &&
       has("InnerAd", x.vs, x.e) &&
-      _hasAscii(
-        b,
-        x.vs,
-        x.e,
-        "InnerAdOperateCarouselExtraInfo"
-      )
+      _hasAscii(b, x.vs, x.e, "InnerAdOperateCarouselExtraInfo")
     )
       return true;
     const f1 = kids.find((k) => k.f === 1 && k.w === 2),
       f2 = kids.find((k) => k.f === 2 && k.w === 2);
     if (f1 && f2) {
-      if (
-        x.f === 1 &&
-        f1.e - f1.vs < 64 &&
-        !kids.some((z) => z.f > 2)
-      ) {
+      if (x.f === 1 && f1.e - f1.vs < 64 && !kids.some((z) => z.f > 2)) {
         const slotId = ascii(b, f1.vs, f1.e);
-        if (
-          slotId &&
-          /(?:^ad_|_ad_|_ad$|^mod_ad)/.test(slotId)
-        )
-          return true;
+        if (slotId && /(?:^ad_|_ad_|_ad$|^mod_ad)/.test(slotId)) return true;
       }
       if (f2.e - f2.vs > 3 && f2.e - f2.vs < 64) {
         const t = ascii(b, f2.vs, f2.e),
           id = ascii(b, f1.vs, f1.e);
-        if (
-          t &&
-          id &&
-          DROP_MODULES.indexOf(t) >= 0 &&
-          /\.\d+\.\d+$/.test(id)
-        )
+        if (t && id && DROP_MODULES.indexOf(t) >= 0 && /\.\d+\.\d+$/.test(id))
           return true;
         if (
           t &&
@@ -1276,8 +1098,7 @@
         if (
           id &&
           /^(?:ad_block_\d+|mod_adfeed)$/.test(id) &&
-          (has("AdFeed", x.vs, x.e) ||
-            has("InnerAd", x.vs, x.e))
+          (has("AdFeed", x.vs, x.e) || has("InnerAd", x.vs, x.e))
         )
           return true;
         if (
@@ -1298,17 +1119,13 @@
       }
     }
     if (
-      (!f1 ||
-        f1.e === f1.vs ||
-        ascii(b, f1.vs, f1.e) === "outerPaster") &&
-      (has("AdFeed", x.vs, x.e) ||
-        has("InnerAd", x.vs, x.e)) &&
+      (!f1 || f1.e === f1.vs || ascii(b, f1.vs, f1.e) === "outerPaster") &&
+      (has("AdFeed", x.vs, x.e) || has("InnerAd", x.vs, x.e)) &&
       adAtPath(b, kids)
     )
       return true;
     if (adOnlyAtPath(b, kids)) return true;
-    if ((x.f === 1 || x.f === 3) && adBlock(b, kids))
-      return true;
+    if ((x.f === 1 || x.f === 3) && adBlock(b, kids)) return true;
     return false;
   }
   function clean(b, s, e, depth, preFs) {
@@ -1318,12 +1135,7 @@
     const edits = new Map();
     for (let i = 0; i < fs.length; i++) {
       const x = fs[i];
-      if (
-        x.w !== 2 ||
-        x.e - x.vs < 2 ||
-        !has(null, x.vs, x.e)
-      )
-        continue;
+      if (x.w !== 2 || x.e - x.vs < 2 || !has(null, x.vs, x.e)) continue;
       const kids = parse(b, x.vs, x.e);
       if (!kids || !kids.length) continue;
       if (isAdElement(b, x, kids)) {
@@ -1336,12 +1148,7 @@
     return rebuild(b, s, e, fs, edits);
   }
   function transform(b, s, e) {
-    const hasPc = _hasAscii(
-      b,
-      s,
-      e,
-      "personal_center_page"
-    );
+    const hasPc = _hasAscii(b, s, e, "personal_center_page");
     if (!ALL.length && !hasPc) return null;
     const top = parse(b, s, e);
     if (!top) return null;
@@ -1355,11 +1162,7 @@
       if (f5) {
         const edits = new Map();
         for (const x of top)
-          if (
-            x.w === 2 &&
-            x !== f5 &&
-            _hasAscii(b, x.vs, x.e, "pb.AdFeed")
-          )
+          if (x.w === 2 && x !== f5 && _hasAscii(b, x.vs, x.e, "pb.AdFeed"))
             edits.set(x, DROP);
         const cf5 = clean(b, f5.vs, f5.e, 1);
         if (cf5) edits.set(f5, lenField(5, cf5));
@@ -1375,29 +1178,18 @@
       u8 = gunzip(u8);
       gz = true;
     }
-    if (u8.length < 16 || u8[0] !== 0x09 || u8[1] !== 0x30)
-      return null;
+    if (u8.length < 16 || u8[0] !== 0x09 || u8[1] !== 0x30) return null;
     const total = u32(u8, 4),
       hl = (u8[8] << 8) | u8[9],
       he = 16 + hl;
-    if (
-      total !== u8.length ||
-      he > total ||
-      total - he < 64
-    )
-      return null;
+    if (total !== u8.length || he > total || total - he < 64) return null;
     if (isChanList(u8, he)) {
       const rc = txChanFrame(u8);
       return rc ? (gz ? gzip(rc) : rc) : null;
     }
     const headEnd = Math.min(total, he + 260);
     if (
-      _hasAscii(
-        u8,
-        he,
-        headEnd,
-        "pb.PBChannelListResponse"
-      ) ||
+      _hasAscii(u8, he, headEnd, "pb.PBChannelListResponse") ||
       _hasAscii(u8, he, headEnd, "pb.GetTabListRsp")
     )
       return null;
@@ -1529,13 +1321,9 @@
   function jIntEnc(tag, v) {
     if (v === 0) return new Uint8Array(jHeadEnc(tag, 12));
     if (v >= -128 && v <= 127)
-      return new Uint8Array(
-        jHeadEnc(tag, 0).concat([v & 255])
-      );
+      return new Uint8Array(jHeadEnc(tag, 0).concat([v & 255]));
     if (v >= -32768 && v <= 32767)
-      return new Uint8Array(
-        jHeadEnc(tag, 1).concat([(v >> 8) & 255, v & 255])
-      );
+      return new Uint8Array(jHeadEnc(tag, 1).concat([(v >> 8) & 255, v & 255]));
     return new Uint8Array(
       jHeadEnc(tag, 2).concat([
         (v >>> 24) & 255,
@@ -1547,13 +1335,8 @@
   }
   function jStrEnc(tag, d) {
     if (d.length < 256)
-      return concat([
-        new Uint8Array(jHeadEnc(tag, 6).concat([d.length])),
-        d
-      ]);
-    const h = new Uint8Array(
-      jHeadEnc(tag, 7).concat([0, 0, 0, 0])
-    );
+      return concat([new Uint8Array(jHeadEnc(tag, 6).concat([d.length])), d]);
+    const h = new Uint8Array(jHeadEnc(tag, 7).concat([0, 0, 0, 0]));
     put32(h, h.length - 4, d.length);
     return concat([h, d]);
   }
@@ -1590,10 +1373,7 @@
   function fixPauseAd(b, s, e) {
     const fs = jFields(b, s, e),
       edits = new Map();
-    const w = fs.find(
-      (x) =>
-        x.tag === 1 && x.t === 10 && b[x.e - 1] === 0x0b
-    );
+    const w = fs.find((x) => x.tag === 1 && x.t === 10 && b[x.e - 1] === 0x0b);
     if (w) {
       const ws = jFields(b, w.vs, w.e - 1),
         l = ws.find((x) => x.tag === 1 && x.t === 13);
@@ -1610,9 +1390,7 @@
         ) {
           const we = new Map();
           const c0 = ws.find(
-            (x) =>
-              x.tag === 0 &&
-              (x.t === 0 || x.t === 1 || x.t === 2)
+            (x) => x.tag === 0 && (x.t === 0 || x.t === 1 || x.t === 2)
           );
           if (c0) we.set(c0, jIntEnc(0, 0));
           let inner = null;
@@ -1621,18 +1399,13 @@
           } catch (err) {
             inner = null;
           }
-          const list =
-            inner &&
-            inner.find((x) => x.tag === 0 && x.t === 9);
+          const list = inner && inner.find((x) => x.tag === 0 && x.t === 9);
           if (list && jInt(b, list.vs) > 0) {
             we.set(
               l,
               jSimpleList(
                 1,
-                concat([
-                  new Uint8Array(jHeadEnc(0, 9)),
-                  jIntEnc(0, 0)
-                ])
+                concat([new Uint8Array(jHeadEnc(0, 9)), jIntEnc(0, 0)])
               )
             );
           } else {
@@ -1649,10 +1422,7 @@
         }
       }
     }
-    const f8 = fs.find(
-      (x) =>
-        x.tag === 8 && x.t === 10 && b[x.e - 1] === 0x0b
-    );
+    const f8 = fs.find((x) => x.tag === 8 && x.t === 10 && b[x.e - 1] === 0x0b);
     if (f8 && _hasAscii(b, f8.vs, f8.e, '"aid"')) {
       const f8s = jFields(b, f8.vs, f8.e - 1),
         ordList = f8s.find((x) => x.tag === 0 && x.t === 9);
@@ -1660,10 +1430,7 @@
         const e8 = new Map();
         e8.set(
           ordList,
-          concat([
-            new Uint8Array(jHeadEnc(0, 9)),
-            jIntEnc(0, 0)
-          ])
+          concat([new Uint8Array(jHeadEnc(0, 9)), jIntEnc(0, 0)])
         );
         edits.set(
           f8,
@@ -1693,10 +1460,7 @@
       )
         edits.set(
           x,
-          concat([
-            new Uint8Array(jHeadEnc(x.tag, 9)),
-            jIntEnc(0, 0)
-          ])
+          concat([new Uint8Array(jHeadEnc(x.tag, 9)), jIntEnc(0, 0)])
         );
     return edits.size ? jRebuild(b, s, e, fs, edits) : null;
   }
@@ -1761,11 +1525,7 @@
     return new Uint8Array(o);
   }
   function pbLen(f, bytes) {
-    return concat([
-      pbVarEnc(f * 8 + 2),
-      pbVarEnc(bytes.length),
-      bytes
-    ]);
+    return concat([pbVarEnc(f * 8 + 2), pbVarEnc(bytes.length), bytes]);
   }
   function pbOne(b, list, f) {
     const x = list.filter((z) => z.f === f);
@@ -1785,10 +1545,7 @@
     return concat(parts);
   }
   function ownSplashArg() {
-    if (
-      typeof $argument === "object" &&
-      $argument !== null
-    ) {
+    if (typeof $argument === "object" && $argument !== null) {
       return Boolean(
         $argument.own_splash &&
         $argument.own_splash !== "0" &&
@@ -1803,17 +1560,11 @@
     if (!ownSplashArg()) return false;
     let t = 0;
     try {
-      t = Number(
-        $persistentStore.read("txhd_own_splash_ts") || 0
-      );
+      t = Number($persistentStore.read("txhd_own_splash_ts") || 0);
     } catch (err) {
       return false;
     }
-    return (
-      t > 0 &&
-      Date.now() - t >= 0 &&
-      Date.now() - t < 6 * 86400000
-    );
+    return t > 0 && Date.now() - t >= 0 && Date.now() - t < 6 * 86400000;
   }
   function ownSplashMark(ok) {
     try {
@@ -1825,8 +1576,7 @@
   }
   function ownSplashOrder(b, o) {
     const md5 = "8395b5f29fe4e2c62deccf51c736aa86",
-      sha =
-        "039ab23e4fb8c3fb56fb2633e3b1e8c85079ce9c25428be60f1e94320710780c";
+      sha = "039ab23e4fb8c3fb56fb2633e3b1e8c85079ce9c25428be60f1e94320710780c";
     const url =
       "http://pgdt.gtimg.cn/141/20204/snscosdownload/SZ/reserved/7478686473706c6173686c6f676f31380000008d00004eec?ck=" +
       md5 +
@@ -1860,13 +1610,11 @@
               return pbLen(
                 2,
                 pbRebuild(b, z.vs, z.ve, (q) => {
-                  if (q.f !== 3 || q.w !== 2)
-                    return undefined;
+                  if (q.f !== 3 || q.w !== 2) return undefined;
                   return pbLen(
                     3,
                     pbRebuild(b, q.vs, q.ve, (r) => {
-                      if (r.f !== 1 || r.w !== 2)
-                        return undefined;
+                      if (r.f !== 1 || r.w !== 2) return undefined;
                       if (!/^https?:\/\//.test(pbStr(b, r)))
                         throw new Error("ourl");
                       hit++;
@@ -1888,17 +1636,14 @@
     const orders = l6.filter((x) => x.f === 3 && x.w === 2),
       days = l6.filter((x) => x.f === 1 && x.w === 2),
       sch = l6.filter((x) => x.f === 2 && x.w === 2);
-    if (!orders.length || !days.length)
-      throw new Error("o6");
+    if (!orders.length || !days.length) throw new Error("o6");
     const refIds = new Set();
     const dayInfo = days.map((d) => {
       const fs = pbFields(b, d.vs, d.ve),
         e4 = fs.filter((x) => x.f === 4 && x.w === 2),
         e5 = fs.filter((x) => x.f === 5 && x.w === 2),
         dt = pbOne(b, fs, 1);
-      const ids = e4.map((x) =>
-        pbStr(b, pbOne(b, pbFields(b, x.vs, x.ve), 1))
-      );
+      const ids = e4.map((x) => pbStr(b, pbOne(b, pbFields(b, x.vs, x.ve), 1)));
       ids.forEach((i) => refIds.add(i));
       return { d, dt, e4, e5, ids };
     });
@@ -1908,22 +1653,12 @@
       const of = pbFields(b, o.vs, o.ve);
       const id = pbStr(
         b,
-        pbOne(
-          b,
-          pbFields(
-            b,
-            pbOne(b, of, 1).vs,
-            pbOne(b, of, 1).ve
-          ),
-          1
-        )
+        pbOne(b, pbFields(b, pbOne(b, of, 1).vs, pbOne(b, of, 1).ve), 1)
       );
       if (!refIds.has(id)) continue;
       const c2 = of.find((x) => x.f === 2 && x.w === 2);
       if (!c2) continue;
-      const c22 = pbFields(b, c2.vs, c2.ve).find(
-        (x) => x.f === 2 && x.w === 2
-      );
+      const c22 = pbFields(b, c2.vs, c2.ve).find((x) => x.f === 2 && x.w === 2);
       if (!c22) continue;
       const l22 = pbFields(b, c22.vs, c22.ve),
         t = l22.find((x) => x.f === 1 && x.w === 0),
@@ -1931,11 +1666,7 @@
       if (!t || t.val !== 4 || !cr) continue;
       const crl = pbFields(b, cr.vs, cr.ve),
         kind = crl.find((x) => x.f === 2 && x.w === 0);
-      if (
-        !kind ||
-        kind.val !== 1 ||
-        !crl.find((x) => x.f === 3 && x.w === 2)
-      )
+      if (!kind || kind.val !== 1 || !crl.find((x) => x.f === 3 && x.w === 2))
         continue;
       tpl = o;
       tid = id;
@@ -1970,31 +1701,22 @@
         pbLen(
           2,
           pbRebuild(b, sch[0].vs, sch[0].ve, (x) =>
-            x.f === 1 && x.w === 2
-              ? pbLen(1, utf8(tid))
-              : undefined
+            x.f === 1 && x.w === 2 ? pbLen(1, utf8(tid)) : undefined
           )
         )
       );
     parts.push(pbLen(3, ownSplashOrder(b, tpl)));
     for (const x of l6)
-      if (x.f !== 1 && x.f !== 2 && x.f !== 3)
-        parts.push(b.subarray(x.s, x.e));
+      if (x.f !== 1 && x.f !== 2 && x.f !== 3) parts.push(b.subarray(x.s, x.e));
     return concat(parts);
   }
   function onSplashPreload(u8) {
-    if (u8.length < 200 || u8[0] !== 0x09 || u8[1] !== 0x30)
-      return null;
+    if (u8.length < 200 || u8[0] !== 0x09 || u8[1] !== 0x30) return null;
     const total = u32(u8, 4),
       he = 16 + ((u8[8] << 8) | u8[9]);
     if (total !== u8.length || he >= total) return null;
     const top = pbFields(u8, he, total);
-    if (
-      top.length !== 1 ||
-      top[0].f !== 2 ||
-      top[0].w !== 2
-    )
-      return null;
+    if (top.length !== 1 || top[0].f !== 2 || top[0].w !== 2) return null;
     const l2 = pbFields(u8, top[0].vs, top[0].ve),
       f6 = l2.filter((x) => x.f === 6 && x.w === 2);
     if (f6.length !== 1) return null;
@@ -2009,9 +1731,7 @@
     const nl2 = concat(
       l2
         .filter((x) => x.f !== 6 || n6)
-        .map((x) =>
-          x.f === 6 ? pbLen(6, n6) : u8.subarray(x.s, x.e)
-        )
+        .map((x) => (x.f === 6 ? pbLen(6, n6) : u8.subarray(x.s, x.e)))
     );
     const out = concat([u8.subarray(0, he), pbLen(2, nl2)]);
     put32(out, 4, out.length);
@@ -2019,18 +1739,13 @@
     return out;
   }
   function ownSplashEmpty(u8, he) {
-    const out = concat([
-      u8.subarray(0, he),
-      pbLen(2, new Uint8Array(0))
-    ]);
+    const out = concat([u8.subarray(0, he), pbLen(2, new Uint8Array(0))]);
     put32(out, 4, out.length);
     return out;
   }
   function fixAdSdkConfig(b, s, e) {
     const fs = jFields(b, s, e),
-      jf = fs.find(
-        (x) => x.tag === 1 && (x.t === 6 || x.t === 7)
-      );
+      jf = fs.find((x) => x.tag === 1 && (x.t === 6 || x.t === 7));
     if (!jf) return null;
     const js = jUtf8Str(b, jf);
     if (!js) return null;
@@ -2040,14 +1755,11 @@
     } catch (err) {
       return null;
     }
-    if (!o || typeof o !== "object" || !o.splashConfig)
-      return null;
+    if (!o || typeof o !== "object" || !o.splashConfig) return null;
     const sp = o.splashConfig;
     const _own = ownSplashReady();
     sp.splashAdClose = false;
-    sp.coldLaunchAdTotalTimeoutIntervalMS = _own
-      ? 1900
-      : 1000;
+    sp.coldLaunchAdTotalTimeoutIntervalMS = _own ? 1900 : 1000;
     sp.hotLaunchAdTotalTimeoutIntervalMS = 0;
     sp.splashRealtimePollTimeout = _own ? 300 : 0;
     sp.hotSplashRealtimePollTimeout = 0;
@@ -2063,28 +1775,16 @@
     sp.disableLocalOrderSelection = !_own;
     sp.isQuicNetworkFrame = false;
     sp.splashQuicStrategy = 0;
-    if (
-      o.richMediaConfig &&
-      typeof o.richMediaConfig === "object"
-    )
+    if (o.richMediaConfig && typeof o.richMediaConfig === "object")
       o.richMediaConfig.splashRichAdTimeoutInterval = 0;
-    if (
-      o.pendantAdConfig &&
-      typeof o.pendantAdConfig === "object"
-    ) {
+    if (o.pendantAdConfig && typeof o.pendantAdConfig === "object") {
       o.pendantAdConfig.openStatus = false;
       o.pendantAdConfig.showTimesPerDay = 0;
       o.pendantAdConfig.openPage = [];
     }
-    if (
-      o.feedAdConfig &&
-      typeof o.feedAdConfig === "object"
-    )
+    if (o.feedAdConfig && typeof o.feedAdConfig === "object")
       o.feedAdConfig.enableFilterCachedFeedsAd = true;
-    if (
-      o.insideVideoAdConfig &&
-      typeof o.insideVideoAdConfig === "object"
-    ) {
+    if (o.insideVideoAdConfig && typeof o.insideVideoAdConfig === "object") {
       o.insideVideoAdConfig.enableVideoCache = false;
       o.insideVideoAdConfig.maxVideoCacheCount = 0;
       o.insideVideoAdConfig.maxRewardAdCacheCount = 0;
@@ -2105,9 +1805,7 @@
     const top = parse(u8, 0, u8.length);
     if (
       !top ||
-      !top.some(
-        (x) => x.f === 1 && x.w === 0 && x.v === 100
-      ) ||
+      !top.some((x) => x.f === 1 && x.w === 0 && x.v === 100) ||
       !top.some((x) => x.f === 3 && x.w === 2)
     )
       return null;
@@ -2116,17 +1814,11 @@
     let out = null,
       found = false;
     for (const x of top) {
-      if (
-        x.f !== 3 ||
-        x.w !== 2 ||
-        find(u8, kb, x.vs, x.e) < 0
-      )
-        continue;
+      if (x.f !== 3 || x.w !== 2 || find(u8, kb, x.vs, x.e) < 0) continue;
       const ef = parse(u8, x.vs, x.e),
         k = ef && ef.find((z) => z.f === 1 && z.w === 2),
         v = ef && ef.find((z) => z.f === 2 && z.w === 2);
-      if (!k || !v || ascii(u8, k.vs, k.e) !== KEY)
-        continue;
+      if (!k || !v || ascii(u8, k.vs, k.e) !== KEY) continue;
       found = true;
       const vf = parse(u8, v.vs, v.e),
         j = vf && vf.find((z) => z.f === 1 && z.w === 2);
@@ -2139,15 +1831,10 @@
       }
       if (!o || typeof o !== "object") return null;
       const lc =
-        o.launch_config &&
-        typeof o.launch_config === "object"
+        o.launch_config && typeof o.launch_config === "object"
           ? o.launch_config
           : {};
-      if (
-        o.enable === 1 &&
-        lc.enable === 1 &&
-        lc.delay_create_tab_enable === 1
-      )
+      if (o.enable === 1 && lc.enable === 1 && lc.delay_create_tab_enable === 1)
         return null;
       o.enable = 1;
       lc.enable = 1;
@@ -2158,15 +1845,9 @@
       const vm = new Map();
       vm.set(j, lenField(1, utf8(JSON.stringify(o))));
       const em = new Map();
-      em.set(
-        v,
-        lenField(2, rebuild(u8, v.vs, v.e, vf, vm))
-      );
+      em.set(v, lenField(2, rebuild(u8, v.vs, v.e, vf, vm)));
       const ed = new Map();
-      ed.set(
-        x,
-        lenField(3, rebuild(u8, x.vs, x.e, ef, em))
-      );
+      ed.set(x, lenField(3, rebuild(u8, x.vs, x.e, ef, em)));
       out = rebuild(u8, 0, u8.length, top, ed);
       break;
     }
@@ -2208,12 +1889,7 @@
   }
   function onJce(b) {
     const n = b.length;
-    if (
-      n < 100 ||
-      b[0] !== 0x13 ||
-      u32(b, 1) !== n ||
-      b[n - 1] !== 0x03
-    )
+    if (n < 100 || b[0] !== 0x13 || u32(b, 1) !== n || b[n - 1] !== 0x03)
       return null;
     const cmd = (b[8] << 16) | (b[9] << 8) | b[10];
     const fix =
@@ -2225,12 +1901,7 @@
             ? fixSplash
             : null;
     if (!fix) return null;
-    const gz = find(
-      b,
-      [0x1f, 0x8b, 0x08],
-      60,
-      Math.min(n, 140)
-    );
+    const gz = find(b, [0x1f, 0x8b, 0x08], 60, Math.min(n, 140));
     if (gz < 4) return null;
     const inner = gunzip(b.subarray(gz, n - 1)),
       m = inner.length;
@@ -2259,11 +1930,7 @@
     put32(ni, 1, ni.length);
     const head = b.slice(0, gz);
     put32(head, gz - 4, ni.length);
-    const out = concat([
-      head,
-      gzip(ni),
-      new Uint8Array([0x03])
-    ]);
+    const out = concat([head, gzip(ni), new Uint8Array([0x03])]);
     put32(out, 1, out.length);
     return out;
   }
@@ -2271,19 +1938,13 @@
     let r = null;
     if (_host === "i.video.qq.com") r = onTrpcResponse(_b0);
     else if (_host === "iacc.qq.com") r = onJce(_b0);
-    else if (_host === "bypass.video.qq.com")
-      r = onRawPbResponse(_b0);
-    else if (_host === "config.ab.qq.com")
-      r = onAbConfig(_b0);
+    else if (_host === "bypass.video.qq.com") r = onRawPbResponse(_b0);
+    else if (_host === "config.ab.qq.com") r = onAbConfig(_b0);
     if (!r) {
       _done({});
       return;
     }
-    _done(
-      typeof $task !== "undefined"
-        ? { bodyBytes: toBuf(r) }
-        : { body: r }
-    );
+    _done(typeof $task !== "undefined" ? { bodyBytes: toBuf(r) } : { body: r });
   } catch (e) {
     _done({});
   }
