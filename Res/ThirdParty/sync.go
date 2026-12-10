@@ -217,8 +217,8 @@ func run() error {
 				defer wg.Done()
 				for index := range jobs {
 					task := tasks[index]
-					if s.syncFile(task.src, task.groupID, task.remoteURL, task.name) {
-						tasks[index].prefix = task.prefix
+					if !s.syncFile(task.src, task.groupID, task.remoteURL, task.name) {
+						tasks[index].prefix = ""
 					}
 				}
 			}()
