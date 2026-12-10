@@ -170,6 +170,7 @@ func run() error {
 
 	m := manifest{}
 	var tasks []syncTask
+	seenTargets := make(map[string]string, len(cfg.Sources))
 	for i, src := range cfg.Sources {
 		if err := validateSource(src); err != nil {
 			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
@@ -177,6 +178,14 @@ func run() error {
 			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
 			continue
 		}
+		if previous, ok := seenTargets[src.Target]; ok {
+			err := fmt.Errorf("target 与来源 %s 冲突", previous)
+			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
+			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
+			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
+			continue
+		}
+		seenTargets[src.Target] = src.Name
 		g := group{Name: src.Name, Target: src.Target, Key: src.Key}
 		keys := make([]string, 0, len(src.Files))
 		for rawURL := range src.Files {
