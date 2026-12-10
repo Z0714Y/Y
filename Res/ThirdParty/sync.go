@@ -1,0 +1,716 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"net/url"
+	"os"
+	"os/exec"
+	"path"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+)
+
+const (
+	configPath = "Res/ThirdParty/config.json"
+	reportPath = "Res/ThirdParty/report.md"
+	maxSize = 50 << 20
+)
+
+type source struct {
+	Name   string                     `json:"name"`
+	Key    string                     `json:"key"`
+	Target string                     `json:"target"`
+	UA     string                     `json:"ua"`
+	Files  map[string]json.RawMessage `json:"files"`
+}
+
+type config struct {
+	Sources []source `json:"sources"`
+}
+
+type result struct {
+	Source string `json:"source"`
+	Key    string `json:"key"`
+	Target string `json:"target"`
+	Name   string `json:"name"`
+	Type   string `json:"type"`
+	Status string `json:"status"`
+	HTTP   string `json:"http"`
+	URL    string `json:"url"`
+	Error  string `json:"error"`
+	Format string `json:"format"`
+	Diff   string `json:"diff"`
+}
+
+type change struct {
+	Source string `json:"source"`
+	Key    string `json:"key"`
+	Group  int    `json:"group"`
+	Name   string `json:"name"`
+	Path   string `json:"path"`
+	Status string `json:"status"`
+	Diff   string `json:"diff"`
+}
+
+type group struct {
+	Name    string   `json:"name"`
+	Target  string   `json:"target"`
+	Key     string   `json:"key"`
+	Changed []string `json:"changed"`
+}
+
+type manifest struct {
+	Groups  []group  `json:"groups"`
+	Changes []change `json:"changes"`
+}
+
+type treeEntry struct {
+	Path string `json:"path"`
+	Type string `json:"type"`
+}
+
+type treeResponse struct {
+	Truncated bool        `json:"truncated"`
+	Tree      []treeEntry `json:"tree"`
+}
+
+type dynamic struct {
+	Prefix string `json:"prefix"`
+}
+
+type syncer struct {
+	client  *http.Client
+	token   string
+	results []result
+	changes []change
+	trees   map[string][]string
+}
+
+var versionRE = regexp.MustCompile(`^(.+)\.v([0-9]+(?:\.[0-9]+)*)\.js$`)
+
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, "::error::", err)
+		os.Exit(1)
+	}
+}
+
+func run() error {
+	data, err := os.ReadFile(configPath)
+	if err != nil {
+		return err
+	}
+	var cfg config
+	if err = json.Unmarshal(data, &cfg); err != nil {
+		return fmt.Errorf("解析配置失败: %w", err)
+	}
+	if len(cfg.Sources) == 0 {
+		return errors.New("config.json 中没有 sources")
+	}
+
+	transport := &http.Transport{
+		DialContext: (&net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
+		TLSHandshakeTimeout: 10 * time.Second,
+		ResponseHeaderTimeout: 20 * time.Second,
+	}
+	s := &syncer{
+		client: &http.Client{
+			Transport: transport,
+			Timeout: 45 * time.Second,
+			CheckRedirect: func(req *http.Request, via []*http.Request) error {
+				if req.URL.Scheme != "https" || len(via) >= 5 {
+					return errors.New("拒绝非 HTTPS 或过多重定向")
+				}
+				return nil
+			},
+		},
+		token: os.Getenv("TOKEN"),
+		trees: make(map[string][]string),
+	}
+
+	m := manifest{}
+	for i, src := range cfg.Sources {
+		if err := validateSource(src); err != nil {
+			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
+			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
+			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
+			continue
+		}
+		g := group{Name: src.Name, Target: src.Target, Key: src.Key}
+		keys := make([]string, 0, len(src.Files))
+		for rawURL := range src.Files {
+			keys = append(keys, rawURL)
+		}
+		sort.Strings(keys)
+
+		for _, rawURL := range keys {
+			var fixed string
+			if json.Unmarshal(src.Files[rawURL], &fixed) == nil && fixed != "" {
+				s.syncFile(src, i, rawURL, fixed)
+				continue
+			}
+			prefixes, err := readPrefixes(src.Files[rawURL])
+			if err != nil {
+				s.addFailure(src, "-", "其他", rawURL, "配置值必须是文件名、prefix 对象或 prefix 数组: "+err.Error())
+				continue
+			}
+			paths, err := s.treeFiles(rawURL)
+			if err != nil {
+				for _, prefix := range prefixes {
+					s.addFailure(src, prefix, "脚本", rawURL, "获取上游文件列表失败: "+err.Error())
+				}
+				continue
+			}
+			for _, prefix := range prefixes {
+				remote := latestFile(paths, prefix)
+				if remote == "" {
+					s.addFailure(src, prefix, "脚本", rawURL, "未找到匹配的版本文件")
+					continue
+				}
+				u := "https://raw.githubusercontent.com/" + strings.TrimPrefix(strings.TrimPrefix(rawURL, "https://github.com/"), "/")
+				parsed, _ := url.Parse(u)
+				parts := strings.Split(strings.Trim(parsed.Path, "/"), "/")
+				_ = parsed
+				_ = parts
+				remoteURL, err := rawTreeURL(rawURL, remote)
+				if err != nil {
+					s.addFailure(src, prefix, "脚本", rawURL, err.Error())
+					continue
+				}
+				name := path.Base(remote)
+				if s.syncFile(src, i, remoteURL, name) {
+					s.removeOldVersions(src, i, prefix, name, rawURL)
+				}
+			}
+		}
+		m.Groups = append(m.Groups, g)
+	}
+
+	m.Changes = s.changes
+	for i := range m.Groups {
+		for _, c := range s.changes {
+			if c.Group == i {
+				m.Groups[i].Changed = append(m.Groups[i].Changed, c.Path)
+			}
+		}
+	}
+	if err := writeJSON(os.Getenv("SYNC_MANIFEST"), m); err != nil {
+		return fmt.Errorf("写入同步清单失败: %w", err)
+	}
+	if err := writeChangelog(os.Getenv("CHANGELOG_FILE"), s.changes); err != nil {
+		return fmt.Errorf("写入更新记录失败: %w", err)
+	}
+	if err := writeReport(s.results); err != nil {
+		return fmt.Errorf("生成同步报告失败: %w", err)
+	}
+	printSummary(s.results)
+	return nil
+}
+
+func validateSource(src source) error {
+	if strings.TrimSpace(src.Name) == "" || !regexp.MustCompile(`^[a-z0-9]{2}$`).MatchString(src.Key) {
+		return errors.New("来源名称或两位 key 无效")
+	}
+	target := filepath.Clean(src.Target)
+	if target != src.Target || !strings.HasPrefix(target, "Res/ThirdParty/source/") {
+		return errors.New("target 必须位于 Res/ThirdParty/source/ 下")
+	}
+	if len(src.Files) == 0 {
+		return errors.New("files 为空")
+	}
+	return nil
+}
+
+func readPrefixes(raw json.RawMessage) ([]string, error) {
+	var obj dynamic
+	if json.Unmarshal(raw, &obj) == nil && obj.Prefix != "" {
+		return []string{obj.Prefix}, nil
+	}
+	var arr []string
+	if json.Unmarshal(raw, &arr) == nil && len(arr) > 0 {
+		for _, p := range arr {
+			if p == "" {
+				return nil, errors.New("prefix 不能为空")
+			}
+		}
+		return arr, nil
+	}
+	return nil, errors.New("无法识别动态文件配置")
+}
+
+func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error) {
+	u, err := url.Parse(rawURL)
+	if err != nil || u.Scheme != "https" || u.Host == "" {
+		return nil, 0, "", errors.New("仅允许有效 HTTPS URL")
+	}
+	var lastErr error
+	for attempt := 0; attempt < 3; attempt++ {
+		ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
+		req, reqErr := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+		if reqErr != nil {
+			cancel()
+			return nil, 0, "", reqErr
+		}
+		req.Header.Set("User-Agent", ua)
+		if req.Header.Get("User-Agent") == "" {
+			req.Header.Set("User-Agent", "ThirdParty-Sync/1.0")
+		}
+		if accept != "" {
+			req.Header.Set("Accept", accept)
+		}
+		if strings.HasPrefix(rawURL, "https://api.github.com/repos/Z0714Y/Y/contents/") {
+			if s.token == "" {
+				cancel()
+				return nil, 0, "", errors.New("未配置 TOKEN，无法读取私有仓库文件")
+			}
+			req.Header.Set("Authorization", "Bearer "+s.token)
+			req.Header.Set("Accept", "application/vnd.github.raw")
+		}
+		resp, doErr := s.client.Do(req)
+		if doErr != nil {
+			cancel()
+			lastErr = doErr
+			if attempt < 2 {
+				time.Sleep(2 * time.Second)
+				continue
+			}
+			break
+		}
+		body, readErr := io.ReadAll(io.LimitReader(resp.Body, maxSize+1))
+		resp.Body.Close()
+		cancel()
+		if readErr != nil {
+			lastErr = readErr
+			if attempt < 2 {
+				time.Sleep(2 * time.Second)
+				continue
+			}
+			break
+		}
+		if len(body) > maxSize {
+			return nil, resp.StatusCode, resp.Request.URL.String(), errors.New("响应超过 50 MiB 限制")
+		}
+		if resp.StatusCode >= 200 && resp.StatusCode < 300 {
+			if len(body) == 0 {
+				return nil, resp.StatusCode, resp.Request.URL.String(), errors.New("响应内容为空")
+			}
+			return body, resp.StatusCode, resp.Request.URL.String(), nil
+		}
+		lastErr = fmt.Errorf("HTTP %d", resp.StatusCode)
+		if resp.StatusCode < 500 && resp.StatusCode != 429 {
+			return nil, resp.StatusCode, resp.Request.URL.String(), lastErr
+		}
+		if attempt < 2 {
+			time.Sleep(2 * time.Second)
+		}
+	}
+	return nil, 0, "", lastErr
+}
+
+func (s *syncer) treeFiles(rawURL string) ([]string, error) {
+	u, err := url.Parse(rawURL)
+	if err != nil || u.Host != "github.com" {
+		return nil, errors.New("动态目录 URL 必须是 github.com/tree 链接")
+	}
+	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
+	if len(parts) < 4 || parts[2] != "tree" {
+		return nil, errors.New("动态目录 URL 格式应为 /owner/repo/tree/branch/path")
+	}
+	owner, repo, branch := parts[0], parts[1], parts[3]
+	dir := strings.Join(parts[4:], "/")
+	cacheKey := owner + "/" + repo + "/" + branch
+	all, ok := s.trees[cacheKey]
+	if !ok {
+		api := "https://api.github.com/repos/" + owner + "/" + repo + "/git/trees/" + url.PathEscape(branch) + "?recursive=1"
+		body, _, _, err := s.request(api, "", "application/vnd.github+json")
+		if err != nil {
+			return nil, err
+		}
+		var tree treeResponse
+		if err := json.Unmarshal(body, &tree); err != nil {
+			return nil, err
+		}
+		if tree.Truncated {
+			return nil, errors.New("GitHub Tree API 返回截断结果")
+		}
+		for _, item := range tree.Tree {
+			if item.Type == "blob" {
+				all = append(all, item.Path)
+			}
+		}
+		s.trees[cacheKey] = all
+	}
+	var matched []string
+	for _, p := range all {
+		if strings.HasPrefix(p, dir+"/") || dir == "" {
+			matched = append(matched, p)
+		}
+	}
+	return matched, nil
+}
+
+func latestFile(paths []string, prefix string) string {
+	var found []string
+	for _, p := range paths {
+		name := path.Base(p)
+		m := versionRE.FindStringSubmatch(name)
+		if m != nil && m[1] == prefix {
+			found = append(found, p)
+		}
+	}
+	sort.Slice(found, func(i, j int) bool {
+		a := versionRE.FindStringSubmatch(path.Base(found[i]))[2]
+		b := versionRE.FindStringSubmatch(path.Base(found[j]))[2]
+		return compareVersion(a, b) < 0
+	})
+	if len(found) == 0 {
+		return ""
+	}
+	return found[len(found)-1]
+}
+
+func compareVersion(a, b string) int {
+	aa, bb := strings.Split(a, "."), strings.Split(b, ".")
+	n := len(aa)
+	if len(bb) > n {
+		n = len(bb)
+	}
+	for i := 0; i < n; i++ {
+		x, y := 0, 0
+		if i < len(aa) {
+			x, _ = strconv.Atoi(aa[i])
+		}
+		if i < len(bb) {
+			y, _ = strconv.Atoi(bb[i])
+		}
+		if x < y {
+			return -1
+		}
+		if x > y {
+			return 1
+		}
+	}
+	return 0
+}
+
+func rawTreeURL(dirURL, remotePath string) (string, error) {
+	u, err := url.Parse(dirURL)
+	if err != nil {
+		return "", err
+	}
+	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
+	if len(parts) < 4 {
+		return "", errors.New("动态目录 URL 无法解析")
+	}
+	return "https://raw.githubusercontent.com/" + parts[0] + "/" + parts[1] + "/" + parts[3] + "/" + strings.TrimPrefix(remotePath, "/"), nil
+}
+
+func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool {
+	if filepath.Base(name) != name || name == "." || name == ".." || strings.ContainsAny(name, "/\\") {
+		s.addFailure(src, name, fileType(name), remoteURL, "本地文件名无效")
+		return false
+	}
+	body, status, effective, err := s.request(remoteURL, src.UA, "")
+	if err != nil {
+		httpCode := strconv.Itoa(status)
+		if status == 0 {
+			httpCode = "-"
+		}
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, URL: remoteURL, Error: err.Error(), Format: "不适用"})
+		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\n", src.Name, name, httpCode, err)
+		return false
+	}
+	_ = effective
+	formatStatus := "成功"
+	if strings.HasSuffix(strings.ToLower(name), ".js") {
+		if formatted, ok := formatJS(body); ok {
+			body = formatted
+		} else {
+			formatStatus = "失败"
+			fmt.Printf("::warning title=格式化失败::%s | 保留原始内容\n", name)
+		}
+	}
+
+	target := filepath.Join(src.Target, name)
+	old, readErr := os.ReadFile(target)
+	if readErr == nil && bytes.Equal(old, body) {
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "无变化", HTTP: strconv.Itoa(status), URL: remoteURL, Error: "-", Format: formatStatus})
+		return true
+	}
+	statusText := "新增成功"
+	if readErr == nil {
+		statusText = "更新成功"
+	} else if !os.IsNotExist(readErr) {
+		s.addFailure(src, name, fileType(name), remoteURL, "读取本地文件失败: "+readErr.Error())
+		return false
+	}
+	if err := atomicWrite(target, body); err != nil {
+		s.addFailure(src, name, fileType(name), remoteURL, "写入失败: "+err.Error())
+		return false
+	}
+	diff := makeDiff(old, body, readErr != nil)
+	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: statusText, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "-", Format: formatStatus, Diff: diff})
+	s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(target), Status: statusText, Diff: diff})
+	fmt.Printf("%s %s/%s\n", statusText, src.Name, name)
+	return true
+}
+
+func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, rawURL string) {
+	entries, err := os.ReadDir(src.Target)
+	if err != nil {
+		return
+	}
+	for _, entry := range entries {
+		if entry.IsDir() || entry.Name() == current {
+			continue
+		}
+		m := versionRE.FindStringSubmatch(entry.Name())
+		if m == nil || m[1] != prefix {
+			continue
+		}
+		full := filepath.Join(src.Target, entry.Name())
+		old, err := os.ReadFile(full)
+		if err != nil {
+			continue
+		}
+		diff := makeDiff(old, nil, false)
+		if err := os.Remove(full); err != nil {
+			continue
+		}
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: entry.Name(), Type: "脚本", Status: "删除成功", HTTP: "-", URL: rawURL, Error: "-", Format: "不适用", Diff: diff})
+		s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: entry.Name(), Path: filepath.ToSlash(full), Status: "删除成功", Diff: diff})
+	}
+}
+
+func (s *syncer) addFailure(src source, name, kind, rawURL, message string) {
+	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: kind, Status: "下载失败", HTTP: "-", URL: rawURL, Error: message, Format: "不适用"})
+	fmt.Printf("::warning title=同步失败::%s/%s | %s\n", src.Name, name, message)
+}
+
+func fileType(name string) string {
+	lower := strings.ToLower(name)
+	if strings.HasSuffix(lower, ".plugin") || strings.HasSuffix(lower, ".lpx") || strings.HasSuffix(lower, ".sgmodule") {
+		return "插件"
+	}
+	if strings.HasSuffix(lower, ".js") {
+		return "脚本"
+	}
+	return "其他"
+}
+
+func formatJS(body []byte) ([]byte, bool) {
+	if _, err := exec.LookPath("prettier"); err != nil {
+		return body, false
+	}
+	in, err := os.CreateTemp("", "prettier-input-*.js")
+	if err != nil {
+		return body, false
+	}
+	defer os.Remove(in.Name())
+	if _, err = in.Write(body); err != nil {
+		in.Close()
+		return body, false
+	}
+	in.Close()
+	os.Chmod(in.Name(), 0644)
+	cmd := exec.Command("sudo", "-u", "nobody", "--", "prettier", "--parser", "babel", "--tab-width", "2", "--end-of-line", "lf", in.Name())
+	var out bytes.Buffer
+	cmd.Stdout = &out
+	cmd.Stderr = io.Discard
+	if err := cmd.Run(); err != nil || out.Len() == 0 {
+		return body, false
+	}
+	return out.Bytes(), true
+}
+
+func atomicWrite(file string, data []byte) error {
+	if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(filepath.Dir(file), ".sync-*.tmp")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(tmp.Name())
+	if err = tmp.Chmod(0644); err == nil {
+		_, err = tmp.Write(data)
+	}
+	if err == nil {
+		err = tmp.Sync()
+	}
+	if closeErr := tmp.Close(); err == nil {
+		err = closeErr
+	}
+	if err != nil {
+		return err
+	}
+	want := sha256.Sum256(data)
+	gotData, err := os.ReadFile(tmp.Name())
+	if err != nil {
+		return err
+	}
+	got := sha256.Sum256(gotData)
+	if hex.EncodeToString(want[:]) != hex.EncodeToString(got[:]) {
+		return errors.New("临时文件 SHA-256 校验失败")
+	}
+	return os.Rename(tmp.Name(), file)
+}
+
+func makeDiff(old, current []byte, added bool) string {
+	oldFile, err := os.CreateTemp("", "sync-old-*.tmp")
+	if err != nil {
+		return ""
+	}
+	defer os.Remove(oldFile.Name())
+	newFile, err := os.CreateTemp("", "sync-new-*.tmp")
+	if err != nil {
+		oldFile.Close()
+		return ""
+	}
+	defer os.Remove(newFile.Name())
+	if !added {
+		oldFile.Write(old)
+	}
+	newFile.Write(current)
+	oldFile.Close()
+	newFile.Close()
+	diffFile, err := os.CreateTemp("", "sync-diff-*.patch")
+	if err != nil {
+		return ""
+	}
+	diffPath := diffFile.Name()
+	diffFile.Close()
+	cmd := exec.Command("diff", "-U3", "--label", "旧版", "--label", "新版", oldFile.Name(), newFile.Name())
+	out, _ := cmd.Output()
+	if len(out) == 0 {
+		os.Remove(diffPath)
+		return ""
+	}
+	if err := os.WriteFile(diffPath, out, 0600); err != nil {
+		os.Remove(diffPath)
+		return ""
+	}
+	return diffPath
+}
+
+func writeJSON(file string, value any) error {
+	if file == "" {
+		file = filepath.Join(os.TempDir(), "thirdparty-sync.json")
+	}
+	data, err := json.MarshalIndent(value, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(file, append(data, '\n'), 0600)
+}
+
+func writeChangelog(file string, changes []change) error {
+	if file == "" {
+		file = filepath.Join(os.TempDir(), "source-changelog.tsv")
+	}
+	var b strings.Builder
+	allowed := map[string]bool{"KOP-XIAO": true, "zmqcherish": true, "RuCu6": true, "kelee": true, "ddgksf2013": true, "test": true}
+	for _, c := range changes {
+		if !allowed[c.Source] || c.Diff == "" {
+			continue
+		}
+		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, c.Diff, c.Path)
+	}
+	return os.WriteFile(file, []byte(b.String()), 0600)
+}
+
+func writeReport(results []result) error {
+	var b strings.Builder
+	total, plugins, scripts, other := 0, 0, 0, 0
+	added, updated, unchanged, deleted, failed, formatFailed := 0, 0, 0, 0, 0, 0
+	dirs := make([]string, 0)
+	seen := map[string]bool{}
+	for _, r := range results {
+		total++
+		switch r.Type {
+		case "插件":
+			plugins++
+		case "脚本":
+			scripts++
+		default:
+			other++
+		}
+		if !seen[r.Target] {
+			seen[r.Target] = true
+			dirs = append(dirs, r.Target)
+		}
+		switch r.Status {
+		case "新增成功":
+			added++
+		case "更新成功":
+			updated++
+		case "无变化":
+			unchanged++
+		case "删除成功":
+			deleted++
+		case "下载失败":
+			failed++
+		}
+		if r.Format == "失败" {
+			formatFailed++
+		}
+	}
+	sort.Strings(dirs)
+	b.WriteString("## 更新\n\n")
+	hasUpdate := false
+	for _, dir := range dirs {
+		for _, r := range results {
+			if r.Target == dir && (r.Status == "新增成功" || r.Status == "更新成功" || r.Status == "删除成功") {
+				if !hasUpdate {
+					hasUpdate = true
+				}
+				label := r.Status
+				fmt.Fprintf(&b, "- %s/%s · %s\n", dir, r.Name, label)
+			}
+		}
+	}
+	if !hasUpdate {
+		b.WriteString("无\n")
+	}
+	b.WriteString("\n## 失败\n\n")
+	if failed == 0 && formatFailed == 0 {
+		b.WriteString("无\n")
+	} else {
+		for _, r := range results {
+			if r.Status == "下载失败" {
+				fmt.Fprintf(&b, "- %s/%s · %s · %s\n", r.Target, r.Name, r.HTTP, r.Error)
+			} else if r.Format == "失败" {
+				fmt.Fprintf(&b, "- %s/%s · 格式化失败，保留原始内容\n", r.Target, r.Name)
+			}
+		}
+	}
+	fmt.Fprintf(&b, "\n## 统计\n\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\n", len(dirs), total, plugins, scripts, other)
+	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
+	fmt.Fprintf(&b, "下载失败 %d · 格式化失败 %d\n", failed, formatFailed)
+	return atomicWrite(reportPath, []byte(b.String()))
+}
+
+func printSummary(results []result) {
+	counts := map[string]int{}
+	for _, r := range results {
+		counts[r.Status]++
+	}
+	fmt.Println("========== ThirdParty Sync ==========")
+	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 失败：%d\n",
+		len(results), counts["新增成功"], counts["更新成功"], counts["删除成功"], counts["无变化"], counts["下载失败"])
+	fmt.Printf("报告：%s\n", reportPath)
+	fmt.Println("=====================================")
+}
