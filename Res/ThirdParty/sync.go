@@ -99,7 +99,7 @@ type syncer struct {
 	trees   map[string][]string
 }
 
-var versionRE = regexp.MustCompile(`^(.+)\.v([0-9]+(?:\.[0-9]+)*)\.js$`)
+var versionRE = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
 
 func main() {
 	if err := run(); err != nil {
