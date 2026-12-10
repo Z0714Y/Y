@@ -117,6 +117,7 @@ type syncTask struct {
 
 var versionRE = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
 
+// main 启动第三方资源同步流程。
 func main() {
 	if err := run(); err != nil {
 		fmt.Fprintln(os.Stderr, "::error::", err)
@@ -124,6 +125,7 @@ func main() {
 	}
 }
 
+// run 读取配置、构建任务、并发同步资源并生成报告。
 func run() error {
 	data, err := os.ReadFile(configPath)
 	if err != nil {
@@ -284,6 +286,7 @@ func run() error {
 	return nil
 }
 
+// validateSource 检查资源来源配置是否合法。
 func validateSource(src source) error {
 	if strings.TrimSpace(src.Name) == "" || !regexp.MustCompile(`^[a-z0-9]{2}$`).MatchString(src.Key) {
 		return errors.New("来源名称或两位 key 无效")
@@ -298,6 +301,7 @@ func validateSource(src source) error {
 	return nil
 }
 
+// readPrefixes 解析动态文件配置中的文件名前缀。
 func readPrefixes(raw json.RawMessage) ([]string, error) {
 	var obj dynamic
 	if json.Unmarshal(raw, &obj) == nil && obj.Prefix != "" {
@@ -315,6 +319,7 @@ func readPrefixes(raw json.RawMessage) ([]string, error) {
 	return nil, errors.New("无法识别动态文件配置")
 }
 
+// request 通过 HTTPS 请求资源，并处理重试、响应大小和访问限制。
 func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error) {
 	u, err := url.Parse(rawURL)
 	if err != nil || u.Scheme != "https" || u.Host == "" {
@@ -384,6 +389,7 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 	return nil, 0, "", lastErr
 }
 
+// treeFiles 获取并缓存 GitHub 目录中的文件列表。
 func (s *syncer) treeFiles(rawURL string) ([]string, error) {
 	u, err := url.Parse(rawURL)
 	if err != nil || u.Host != "github.com" {
@@ -426,6 +432,7 @@ func (s *syncer) treeFiles(rawURL string) ([]string, error) {
 	return matched, nil
 }
 
+// latestFile 根据前缀选择版本号最高的文件。
 func latestFile(paths []string, prefix string) string {
 	var found []string
 	for _, p := range paths {
@@ -450,6 +457,7 @@ func latestFile(paths []string, prefix string) string {
 	return found[len(found)-1]
 }
 
+// compareVersion 按数字段比较两个版本号。
 func compareVersion(a, b string) int {
 	aa, bb := strings.Split(a, "."), strings.Split(b, ".")
 	n := len(aa)
@@ -474,6 +482,7 @@ func compareVersion(a, b string) int {
 	return 0
 }
 
+// rawTreeURL 将 GitHub 目录链接转换为文件原始内容链接。
 func rawTreeURL(dirURL, remotePath string) (string, error) {
 	u, err := url.Parse(dirURL)
 	if err != nil {
@@ -486,6 +495,7 @@ func rawTreeURL(dirURL, remotePath string) (string, error) {
 	return "https://raw.githubusercontent.com/" + parts[0] + "/" + parts[1] + "/" + parts[3] + "/" + strings.TrimPrefix(remotePath, "/"), nil
 }
 
+// syncFile 下载资源、格式化 JavaScript，并分别写入原始目录和处理目录。
 func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool {
 	if filepath.Base(name) != name || name == "." || name == ".." || strings.ContainsAny(name, "/\\") {
 		s.addFailure(src, name, fileType(name), remoteURL, "本地文件名无效")
@@ -558,6 +568,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	return true
 }
 
+// syncOne 比较并写入单个文件，返回变更状态和差异文件。
 func syncOne(file string, body []byte) (string, string, error) {
 	old, err := os.ReadFile(file)
 	if err != nil && !os.IsNotExist(err) {
@@ -577,6 +588,7 @@ func syncOne(file string, body []byte) (string, string, error) {
 	return status, diff, nil
 }
 
+// removeOldVersions 删除同一前缀下不再使用的旧版本文件。
 func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, rawURL string) {
 	parsedDir := strings.Replace(src.Target, "Res/ThirdParty/source/", "Res/ThirdParty/parsed/", 1)
 	names := map[string]bool{}
@@ -637,6 +649,7 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 	}
 }
 
+// removeOne 删除单个文件并生成删除差异。
 func removeOne(file string) (bool, string, error) {
 	old, err := os.ReadFile(file)
 	if os.IsNotExist(err) {
@@ -652,6 +665,7 @@ func removeOne(file string) (bool, string, error) {
 	return true, diff, nil
 }
 
+// addWriteFailure 记录文件写入失败结果并输出警告。
 func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -659,6 +673,7 @@ func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string)
 	fmt.Printf("::error title=写入失败::%s/%s | %s\n", src.Name, name, message)
 }
 
+// addFailure 记录资源同步失败结果并输出警告。
 func (s *syncer) addFailure(src source, name, kind, rawURL, message string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -666,6 +681,7 @@ func (s *syncer) addFailure(src source, name, kind, rawURL, message string) {
 	fmt.Printf("::warning title=同步失败::%s/%s | %s\n", src.Name, name, message)
 }
 
+// fileType 根据文件扩展名识别资源类型。
 func fileType(name string) string {
 	lower := strings.ToLower(name)
 	if strings.HasSuffix(lower, ".plugin") || strings.HasSuffix(lower, ".lpx") || strings.HasSuffix(lower, ".sgmodule") {
@@ -677,6 +693,7 @@ func fileType(name string) string {
 	return "其他"
 }
 
+// formatParser 根据文件内容选择 Prettier 解析器。
 func formatParser(body []byte) string {
 	if json.Valid(body) {
 		return "json"
@@ -684,6 +701,7 @@ func formatParser(body []byte) string {
 	return "babel"
 }
 
+// formatJS 使用 Prettier 格式化 JavaScript，失败时返回原始内容。
 func formatJS(body []byte) ([]byte, bool) {
 	prettier, err := exec.LookPath("prettier")
 	if err != nil {
@@ -721,6 +739,7 @@ func formatJS(body []byte) ([]byte, bool) {
 	return out.Bytes(), true
 }
 
+// atomicWrite 通过临时文件和校验安全写入目标文件。
 func atomicWrite(file string, data []byte) error {
 	if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
 		return err
@@ -754,6 +773,7 @@ func atomicWrite(file string, data []byte) error {
 	return os.Rename(tmp.Name(), file)
 }
 
+// makeDiff 生成旧内容与新内容之间的差异文件。
 func makeDiff(old, current []byte, added bool) string {
 	oldFile, err := os.CreateTemp("", "sync-old-*.tmp")
 	if err != nil {
@@ -791,6 +811,7 @@ func makeDiff(old, current []byte, added bool) string {
 	return diffPath
 }
 
+// writeJSON 将数据序列化为 JSON 并写入文件。
 func writeJSON(file string, value any) error {
 	if file == "" {
 		file = filepath.Join(os.TempDir(), "thirdparty-sync.json")
@@ -802,6 +823,7 @@ func writeJSON(file string, value any) error {
 	return os.WriteFile(file, append(data, '\n'), 0600)
 }
 
+// writeChangelog 将指定来源的处理文件变更写入更新记录。
 func writeChangelog(file string, changes []change) error {
 	if file == "" {
 		file = filepath.Join(os.TempDir(), "source-changelog.tsv")
@@ -817,6 +839,7 @@ func writeChangelog(file string, changes []change) error {
 	return os.WriteFile(file, []byte(b.String()), 0600)
 }
 
+// writeReport 汇总同步结果并生成 Markdown 报告。
 func writeReport(results []result) error {
 	var b strings.Builder
 	total, plugins, scripts, other := 0, 0, 0, 0
@@ -902,6 +925,7 @@ func writeReport(results []result) error {
 	return atomicWrite(reportPath, []byte(b.String()))
 }
 
+// writeDiff 将差异文件嵌入 Markdown 报告。
 func writeDiff(b *strings.Builder, file string) {
 	if file == "" {
 		return
@@ -915,6 +939,7 @@ func writeDiff(b *strings.Builder, file string) {
 	b.WriteString("\n  " + strings.Repeat("`", 3) + "\n  </details>\n")
 }
 
+// printSummary 在终端输出本次同步的统计结果。
 func printSummary(results []result) {
 	added, updated, deleted, unchanged, failed, writeFailed := 0, 0, 0, 0, 0, 0
 	for _, r := range results {
