@@ -20,6 +20,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -95,11 +96,21 @@ type dynamic struct {
 }
 
 type syncer struct {
-	client  *http.Client
-	token   string
-	results []result
-	changes []change
-	trees   map[string][]string
+	client    *http.Client
+	token     string
+	results   []result
+	changes   []change
+	trees     map[string][]string
+	mu        sync.Mutex
+	formatSem chan struct{}
+}
+
+type syncTask struct {
+	src      source
+	groupID  int
+	remoteURL string
+	name     string
+	prefix   string
 }
 
 var versionRE = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
@@ -142,9 +153,11 @@ func run() error {
 		},
 		token: os.Getenv("TOKEN"),
 		trees: make(map[string][]string),
+		formatSem: make(chan struct{}, 3),
 	}
 
 	m := manifest{}
+	var tasks []syncTask
 	for i, src := range cfg.Sources {
 		if err := validateSource(src); err != nil {
 			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
@@ -162,7 +175,7 @@ func run() error {
 		for _, rawURL := range keys {
 			var fixed string
 			if json.Unmarshal(src.Files[rawURL], &fixed) == nil && fixed != "" {
-				s.syncFile(src, i, rawURL, fixed)
+				tasks = append(tasks, syncTask{src: src, groupID: i, remoteURL: rawURL, name: fixed})
 				continue
 			}
 			prefixes, err := readPrefixes(src.Files[rawURL])
@@ -189,12 +202,38 @@ func run() error {
 					continue
 				}
 				name := path.Base(remote)
-				if s.syncFile(src, i, remoteURL, name) {
-					s.removeOldVersions(src, i, prefix, name, rawURL)
-				}
+				tasks = append(tasks, syncTask{src: src, groupID: i, remoteURL: remoteURL, name: name, prefix: prefix})
 			}
 		}
 		m.Groups = append(m.Groups, g)
+	}
+
+	if len(tasks) > 0 {
+		jobs := make(chan int)
+		var wg sync.WaitGroup
+		for i := 0; i < 10; i++ {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				for index := range jobs {
+					task := tasks[index]
+					if s.syncFile(task.src, task.groupID, task.remoteURL, task.name) {
+						tasks[index].prefix = task.prefix
+					}
+				}
+			}()
+		}
+		for i := range tasks {
+			jobs <- i
+		}
+		close(jobs)
+		wg.Wait()
+
+		for _, task := range tasks {
+			if task.prefix != "" {
+				s.removeOldVersions(task.src, task.groupID, task.prefix, task.name, task.remoteURL)
+			}
+		}
 	}
 
 	m.Changes = s.changes
@@ -431,22 +470,17 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		if status == 0 {
 			httpCode = "-"
 		}
+		s.mu.Lock()
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, URL: remoteURL, Error: err.Error(), Format: "不适用"})
+		s.mu.Unlock()
 		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\n", src.Name, name, httpCode, err)
 		return false
 	}
 
-	rawTarget := filepath.Join(src.Target, name)
-	rawStatus, rawDiff, err := syncOne(rawTarget, body)
-	if err != nil {
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
-		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\n", src.Name, name, err)
-		return false
+	if strings.HasSuffix(strings.ToLower(name), ".js") {
+		s.formatSem <- struct{}{}
+		defer func() { <-s.formatSem }()
 	}
-	if rawStatus != "无变化" {
-		s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(rawTarget), Status: rawStatus})
-	}
-
 	parsedBody := body
 	formatStatus := "成功"
 	if strings.HasSuffix(strings.ToLower(name), ".js") {
@@ -456,6 +490,19 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 			formatStatus = "失败"
 			fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\n", name)
 		}
+	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	rawTarget := filepath.Join(src.Target, name)
+	rawStatus, rawDiff, err := syncOne(rawTarget, body)
+	if err != nil {
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
+		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\n", src.Name, name, err)
+		return false
+	}
+	if rawStatus != "无变化" {
+		s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(rawTarget), Status: rawStatus})
 	}
 
 	parsedDir := strings.Replace(src.Target, "Res/ThirdParty/source/", "Res/ThirdParty/parsed/", 1)
@@ -571,11 +618,15 @@ func removeOne(file string) (bool, string, error) {
 }
 
 func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: kind, Status: "写入失败", HTTP: "-", URL: rawURL, Error: message, Format: "不适用"})
 	fmt.Printf("::error title=写入失败::%s/%s | %s\n", src.Name, name, message)
 }
 
 func (s *syncer) addFailure(src source, name, kind, rawURL, message string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: kind, Status: "下载失败", HTTP: "-", URL: rawURL, Error: message, Format: "不适用"})
 	fmt.Printf("::warning title=同步失败::%s/%s | %s\n", src.Name, name, message)
 }
