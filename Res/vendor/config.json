@@ -262,7 +262,7 @@
     {
       "name": "Peng-YM",
       "key": "pe",
-      "target": "Res/vendor/source/dcpengx",
+      "target": "Res/vendor/source/Peng-YM",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.js": "github-private-repo.js",
