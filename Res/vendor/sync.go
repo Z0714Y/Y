@@ -109,13 +109,15 @@ type dynamicPrefix struct {
 }
 
 type syncer struct {
-	client    *http.Client
-	token     string
-	results   []result
-	changes   []change
-	trees     map[string][]string
-	mu        sync.Mutex
-	formatSem chan struct{}
+	client        *http.Client
+	token         string
+	results       []result
+	changes       []change
+	trees         map[string][]string
+	releaseAssets map[string]map[string]string
+	releaseMu     sync.Mutex
+	mu            sync.Mutex
+	formatSem     chan struct{}
 }
 
 type syncTask struct {
@@ -170,8 +172,9 @@ func run() error {
 			},
 		},
 		token: os.Getenv("TOKEN"),
-		trees: make(map[string][]string),
-		formatSem: make(chan struct{}, formatWorkers),
+		trees:         make(map[string][]string),
+		releaseAssets: make(map[string]map[string]string),
+		formatSem:     make(chan struct{}, formatWorkers),
 	}
 
 	m := manifest{}
@@ -352,6 +355,13 @@ func readPrefixes(raw json.RawMessage) ([]dynamicPrefix, error) {
 
 // request 通过 HTTPS 请求资源，并处理重试、响应大小和访问限制。
 func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error) {
+	if strings.Contains(rawURL, "/releases/latest-prerelease/download/") {
+		resolved, err := s.latestPrereleaseURL(rawURL)
+		if err != nil {
+			return nil, 0, "", err
+		}
+		rawURL = resolved
+	}
 	u, err := url.Parse(rawURL)
 	if err != nil || u.Scheme != "https" || u.Host == "" {
 		return nil, 0, "", errors.New("仅允许有效 HTTPS URL")
@@ -417,6 +427,58 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 	}
 	return nil, 0, "", lastErr
+}
+
+// latestPrereleaseURL 将动态预发布链接解析为最新预发布版本的资源地址。
+func (s *syncer) latestPrereleaseURL(rawURL string) (string, error) {
+	u, err := url.Parse(rawURL)
+	if err != nil || u.Host != "github.com" {
+		return "", errors.New("动态预发布 URL 无效")
+	}
+	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
+	if len(parts) != 6 || parts[2] != "releases" || parts[3] != "latest-prerelease" || parts[4] != "download" {
+		return "", errors.New("动态预发布 URL 格式应为 /owner/repo/releases/latest-prerelease/download/asset")
+	}
+	repo := parts[0] + "/" + parts[1]
+	asset := parts[5]
+
+	s.releaseMu.Lock()
+	defer s.releaseMu.Unlock()
+	if downloadURL := s.releaseAssets[repo][asset]; downloadURL != "" {
+		return downloadURL, nil
+	}
+
+	api := "https://api.github.com/repos/" + repo + "/releases?per_page=100"
+	body, _, _, err := s.request(api, "", "application/vnd.github+json")
+	if err != nil {
+		return "", fmt.Errorf("获取 %s 预发布版本失败: %w", repo, err)
+	}
+	var releases []struct {
+		Draft      bool `json:"draft"`
+		Prerelease bool `json:"prerelease"`
+		Assets     []struct {
+			Name               string `json:"name"`
+			BrowserDownloadURL string `json:"browser_download_url"`
+		} `json:"assets"`
+	}
+	if err := json.Unmarshal(body, &releases); err != nil {
+		return "", fmt.Errorf("解析 %s Release 列表失败: %w", repo, err)
+	}
+	for _, release := range releases {
+		if release.Draft || !release.Prerelease {
+			continue
+		}
+		assets := make(map[string]string, len(release.Assets))
+		for _, item := range release.Assets {
+			assets[item.Name] = item.BrowserDownloadURL
+		}
+		s.releaseAssets[repo] = assets
+		if downloadURL := assets[asset]; downloadURL != "" {
+			return downloadURL, nil
+		}
+		return "", fmt.Errorf("%s 最新预发布版本中不存在资源 %s", repo, asset)
+	}
+	return "", fmt.Errorf("%s 没有可用的预发布版本", repo)
 }
 
 // treeFiles 获取并缓存 GitHub 目录中的文件列表。
