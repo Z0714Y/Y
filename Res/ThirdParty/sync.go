@@ -29,7 +29,7 @@ const (
 	reportPath      = "Res/ThirdParty/report.md"
 	maxSize         = 50 << 20
 	downloadWorkers = 30
-	formatWorkers   = 3
+	formatWorkers   = 8
 )
 
 type source struct {
