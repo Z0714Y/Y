@@ -27,9 +27,12 @@ import (
 const (
 	configPath      = "Res/vendor/config.json"
 	reportPath      = "Res/vendor/report.md"
-	maxSize         = 50 << 20
-	downloadWorkers = 30
-	formatWorkers   = 8
+	maxSize              = 50 << 20
+	downloadWorkers      = 30
+	formatWorkers        = 8
+	maxIdleConns         = 50
+	maxIdleConnsPerHost  = 30
+	maxConnsPerHost      = 30
 )
 
 type source struct {
