@@ -1675,6 +1675,41 @@
         "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.stash.stoverride": "modules/script-hub.beta.stash.stoverride",
         "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.surge.sgmodule": "modules/script-hub.beta.surge.sgmodule"
       }
+    },
+    {
+      "name": "Biliverse",
+      "key": "bu",
+      "target": "Res/vendor/source/Biliverse",
+      "ua": "",
+      "files": {
+        "https://raw.githubusercontent.com/Biliverse/ADBlock/main/modules/BiliBili.ADBlock.Workers.plugin": "ADBlock/modules/BiliBili.ADBlock.Workers.plugin",
+        "https://raw.githubusercontent.com/Biliverse/ADBlock/main/modules/BiliBili.ADBlock.Workers.sgmodule": "ADBlock/modules/BiliBili.ADBlock.Workers.sgmodule",
+        "https://raw.githubusercontent.com/Biliverse/ADBlock/main/modules/BiliBili.ADBlock.Workers.yaml": "ADBlock/modules/BiliBili.ADBlock.Workers.yaml",
+        "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/BiliIntl.Enhanced.beta.sgmodule": "Enhanced/unreleased/BiliIntl.Enhanced.beta.sgmodule",
+        "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/BiliIntl.Enhanced.plugin": "Enhanced/unreleased/BiliIntl.Enhanced.plugin",
+        "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/BiliIntl.Enhanced.response.beta.js": "Enhanced/unreleased/BiliIntl.Enhanced.response.beta.js",
+        "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/BiliIntl.Enhanced.sgmodule": "Enhanced/unreleased/BiliIntl.Enhanced.sgmodule",
+        "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/BiliIntl.Enhanced.snippet": "Enhanced/unreleased/BiliIntl.Enhanced.snippet",
+        "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/database/BiliIntl.Enhanced.json": "Enhanced/unreleased/database/BiliIntl.Enhanced.json",
+        "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/database/Default.json": "Enhanced/unreleased/database/Default.json",
+        "https://raw.githubusercontent.com/Biliverse/Enhanced/main/template/Biliverse.Enhanced.BoxJS.json": "Enhanced/template/Biliverse.Enhanced.BoxJS.json",
+        "https://raw.githubusercontent.com/Biliverse/Enhanced/main/template/Biliverse.Enhanced.PreferencePanes.json": "Enhanced/template/Biliverse.Enhanced.PreferencePanes.json",
+        "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/BiliIntl.Global.beta.sgmodule": "Global/unreleased/BiliIntl.Global.beta.sgmodule",
+        "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/BiliIntl.Global.request.beta.js": "Global/unreleased/BiliIntl.Global.request.beta.js",
+        "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/database/BiliIntl.Global.json": "Global/unreleased/database/BiliIntl.Global.json",
+        "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/database/Default.json": "Global/unreleased/database/Default.json",
+        "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/modules/BiliIntl.Global.plugin": "Global/unreleased/modules/BiliIntl.Global.plugin",
+        "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/modules/BiliIntl.Global.sgmodule": "Global/unreleased/modules/BiliIntl.Global.sgmodule",
+        "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/modules/BiliIntl.Global.snippet": "Global/unreleased/modules/BiliIntl.Global.snippet",
+        "https://raw.githubusercontent.com/Biliverse/Redirect/main/modules/BiliBili.Redirect.V2.beta.sgmodule": "Redirect/modules/BiliBili.Redirect.V2.beta.sgmodule",
+        "https://raw.githubusercontent.com/Biliverse/Roaming/main/database/BiliBili.Roaming.json": "Roaming/database/BiliBili.Roaming.json",
+        "https://raw.githubusercontent.com/Biliverse/Roaming/main/js/BiliBili.Roaming.request.beta.js": "Roaming/js/BiliBili.Roaming.request.beta.js",
+        "https://raw.githubusercontent.com/Biliverse/Roaming/main/js/BiliBili.Roaming.response.beta.js": "Roaming/js/BiliBili.Roaming.response.beta.js",
+        "https://raw.githubusercontent.com/Biliverse/Roaming/main/modules/BiliBili.Roaming.beta.sgmodule": "Roaming/modules/BiliBili.Roaming.beta.sgmodule",
+        "https://raw.githubusercontent.com/Biliverse/BoxJs/main/BiliBili.boxjs.beta.json": "BoxJs/BiliBili.boxjs.beta.json",
+        "https://raw.githubusercontent.com/Biliverse/BoxJs/main/BiliBili.boxjs.json": "BoxJs/BiliBili.boxjs.json",
+        "https://raw.githubusercontent.com/Biliverse/BoxJs/main/BiliIntl.boxjs.beta.json": "BoxJs/BiliIntl.boxjs.beta.json"
+      }
     }
   ]
 }
