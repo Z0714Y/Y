@@ -620,7 +620,23 @@
       "ua": "",
       "files": {
         "https://github.com/Maasea/sgmodule/raw/master/YouTube.Enhance.sgmodule": "Surge/module/YouTube.Enhance.sgmodule",
-        "https://github.com/Maasea/sgmodule/raw/master/Script/Youtube/youtube.response.js": "js/Youtube/youtube.response.js"
+        "https://github.com/Maasea/sgmodule/raw/master/Script/Youtube/youtube.response.js": "js/Youtube/youtube.response.js",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Alidns.sgmodule": "Surge/module/Alidns.sgmodule",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Bilibili.Helper.sgmodule": "Surge/module/Bilibili.Helper.sgmodule",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/KeepAds.sgmodule": "Surge/module/KeepAds.sgmodule",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/SRSS.sgmodule": "Surge/module/SRSS.sgmodule",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/URLRewrite.sgmodule": "Surge/module/URLRewrite.sgmodule",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/WeRead.sgmodule": "Surge/module/WeRead.sgmodule",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Tools/alidns.js": "js/Tools/alidns.js",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.js": "js/Bilibili/bilibili.helper.js",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Bilibili/bilibili.helper.v2.js": "js/Bilibili/bilibili.helper.v2.js",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Keep/basic.js": "js/Keep/basic.js",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Keep/course.js": "js/Keep/course.js",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Keep/kad.js": "js/Keep/kad.js",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Keep/my.js": "js/Keep/my.js",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/SRSS/dist/srss.js": "js/SRSS/srss.js",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/WeRead/weread.js": "js/WeRead/weread.js",
+        "https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js": "js/Youtube/youtube.request.js"
       }
     },
     {
