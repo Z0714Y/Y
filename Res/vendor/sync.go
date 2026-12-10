@@ -24,10 +24,6 @@ import (
 	"time"
 )
 
-const configPath = "Res/vendor/config.json"
-const reportPath = "Res/vendor/report.md"
-const maxSize = 50 << 20
-
 // 下载任务的最大并发数。
 const downloadWorkers = 30
 // JavaScript 格式化任务的最大并发数。
@@ -134,7 +130,7 @@ func main() {
 
 // run 读取配置、构建任务、并发同步资源并生成报告。
 func run() error {
-	data, err := os.ReadFile(configPath)
+	data, err := os.ReadFile("Res/vendor/config.json")
 	if err != nil {
 		return err
 	}
@@ -365,7 +361,7 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 			}
 			break
 		}
-		body, readErr := io.ReadAll(io.LimitReader(resp.Body, maxSize+1))
+		body, readErr := io.ReadAll(resp.Body)
 		resp.Body.Close()
 		cancel()
 		if readErr != nil {
@@ -375,9 +371,6 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 				continue
 			}
 			break
-		}
-		if len(body) > maxSize {
-			return nil, resp.StatusCode, resp.Request.URL.String(), errors.New("响应超过 50 MiB 限制")
 		}
 		if resp.StatusCode >= 200 && resp.StatusCode < 300 {
 			if len(body) == 0 {
@@ -928,7 +921,7 @@ func writeReport(results []result) error {
 	fmt.Fprintf(&b, "\n## 统计\n\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\n", len(dirs), total, plugins, scripts, other)
 	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
 	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d\n", failed, writeFailed, formatFailed)
-	return atomicWrite(reportPath, []byte(b.String()))
+	return atomicWrite("Res/vendor/report.md", []byte(b.String()))
 }
 
 // writeDiff 将差异文件嵌入 Markdown 报告。
@@ -967,6 +960,6 @@ func printSummary(results []result) {
 	fmt.Println("========== ThirdParty Sync ==========")
 	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 下载失败：%d | 写入失败：%d\n",
 		len(results), added, updated, deleted, unchanged, failed, writeFailed)
-	fmt.Printf("报告：%s\n", reportPath)
+	fmt.Println("报告：Res/vendor/report.md")
 	fmt.Println("=====================================")
 }
