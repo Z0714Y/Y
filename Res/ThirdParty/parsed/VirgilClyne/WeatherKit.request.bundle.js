@@ -159,9 +159,7 @@ class t {
   static timeEnd = (e = "default") => t.#a.delete(e);
   static timeLog = (e = "default") => {
     const a = t.#a.get(e);
-    a
-      ? t.log(`${e}: ${Date.now() - a}ms`)
-      : t.warn(`Timer "${e}" doesn’t exist`);
+    a ? t.log(`${e}: ${Date.now() - a}ms`) : t.warn(`Timer "${e}" doesn’t exist`);
   };
   static warn(...e) {
     t.#n < 2 || ((e = e.map((e) => `⚠️ ${e}`)), t.log(...e));
@@ -169,13 +167,7 @@ class t {
 }
 class a {
   static escape(e) {
-    const t = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    };
+    const t = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
     return e.replace(/[&<>"']/g, (e) => t[e]);
   }
   static get(e = {}, t = "", n = void 0) {
@@ -216,11 +208,7 @@ class a {
     return null === t || t === Object.prototype;
   }
   static omit(e = {}, t = []) {
-    return (
-      Array.isArray(t) || (t = [t.toString()]),
-      t.forEach((t) => a.unset(e, t)),
-      e
-    );
+    return (Array.isArray(t) || (t = [t.toString()]), t.forEach((t) => a.unset(e, t)), e);
   }
   static pick(e = {}, t = []) {
     Array.isArray(t) || (t = [t.toString()]);
@@ -233,11 +221,8 @@ class a {
       (t
         .slice(0, -1)
         .reduce(
-          (e, a, n) =>
-            Object(e[a]) === e[a]
-              ? e[a]
-              : (e[a] = /^\d+$/.test(t[n + 1]) ? [] : {}),
-          e,
+          (e, a, n) => (Object(e[a]) === e[a] ? e[a] : (e[a] = /^\d+$/.test(t[n + 1]) ? [] : {})),
+          e
         )[t[t.length - 1]] = n),
       e
     );
@@ -249,21 +234,12 @@ class a {
       .filter(Boolean);
   }
   static unescape(e) {
-    const t = {
-      "&amp;": "&",
-      "&lt;": "<",
-      "&gt;": ">",
-      "&quot;": '"',
-      "&#39;": "'",
-    };
+    const t = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
     return e.replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, (e) => t[e]);
   }
   static unset(e = {}, t = "") {
     Array.isArray(t) || (t = a.toPath(t));
-    return t.reduce(
-      (e, a, n) => (n === t.length - 1 ? (delete e[a], !0) : Object(e)[a]),
-      e,
-    );
+    return t.reduce((e, a, n) => (n === t.length - 1 ? (delete e[a], !0) : Object(e)[a]), e);
   }
 }
 class n {
@@ -279,11 +255,8 @@ class n {
             .filter(Boolean)
             .map((e) => {
               const [t = "", a = ""] = e.split("=", 2);
-              return [
-                n.#i(t).replace(/\[([^\[\]]+)\]/g, ".$1"),
-                n.#i(a).replace(/\"/g, ""),
-              ];
-            }),
+              return [n.#i(t).replace(/\[([^\[\]]+)\]/g, ".$1"), n.#i(a).replace(/\"/g, "")];
+            })
         );
         Object.keys(i).forEach((e) => a.set(t, e, i[e]));
         break;
@@ -309,9 +282,7 @@ class n {
     const t = [];
     return (
       Object.keys(e).forEach((a) => n.#o(e, a, t)),
-      0 === t.length
-        ? ""
-        : t.map(([e, t]) => `${n.#s(n.#c(e))}=${n.#s(t)}`).join("&")
+      0 === t.length ? "" : t.map(([e, t]) => `${n.#s(n.#c(e))}=${n.#s(t)}`).join("&")
     );
   }
   static #o(e, t, r) {
@@ -329,10 +300,7 @@ class n {
   }
   static #c(e) {
     const [t, ...n] = a.toPath(e);
-    return n.reduce(
-      (e, t) => (/^\d+$/.test(t) ? `${e}[${t}]` : `${e}.${t}`),
-      t,
-    );
+    return n.reduce((e, t) => (/^\d+$/.test(t) ? `${e}[${t}]` : `${e}.${t}`), t);
   }
   static #r(e) {
     if (null === e || "object" != typeof e || Array.isArray(e)) return !1;
@@ -349,10 +317,7 @@ class n {
 (t.debug("☑️ $argument"),
   (globalThis.$argument = n.parse(globalThis.$argument)),
   globalThis.$argument.LogLevel && (t.logLevel = globalThis.$argument.LogLevel),
-  t.debug(
-    "✅ $argument",
-    `$argument: ${JSON.stringify(globalThis.$argument)}`,
-  ));
+  t.debug("✅ $argument", `$argument: ${JSON.stringify(globalThis.$argument)}`));
 const r = {
   100: "Continue",
   101: "Switching Protocols",
@@ -413,33 +378,23 @@ const r = {
   507: "Insufficient Storage",
   508: "Loop Detected",
   510: "Not Extended",
-  511: "Network Authentication Required",
+  511: "Network Authentication Required"
 };
 function i(n = {}) {
   switch (e) {
     case "Surge":
       (n.policy && a.set(n, "headers.X-Surge-Policy", n.policy),
-        t.log(
-          "🚩 执行结束!",
-          `🕛 ${new Date().getTime() / 1e3 - $script.startTime} 秒`,
-        ),
+        t.log("🚩 执行结束!", `🕛 ${new Date().getTime() / 1e3 - $script.startTime} 秒`),
         $done(n));
       break;
     case "Loon":
       (n.policy && (n.node = n.policy),
-        t.log(
-          "🚩 执行结束!",
-          `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`,
-        ),
+        t.log("🚩 执行结束!", `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`),
         $done(n));
       break;
     case "Stash":
-      (n.policy &&
-        a.set(n, "headers.X-Stash-Selected-Proxy", encodeURI(n.policy)),
-        t.log(
-          "🚩 执行结束!",
-          `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`,
-        ),
+      (n.policy && a.set(n, "headers.X-Stash-Selected-Proxy", encodeURI(n.policy)),
+        t.log("🚩 执行结束!", `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`),
         $done(n));
       break;
     case "Egern":
@@ -449,13 +404,7 @@ function i(n = {}) {
     case "Quantumult X":
       switch (
         (n.policy && a.set(n, "opts.policy", n.policy),
-        typeof (n = a.pick(n, [
-          "status",
-          "url",
-          "headers",
-          "body",
-          "bodyBytes",
-        ])).status)
+        typeof (n = a.pick(n, ["status", "url", "headers", "body", "bodyBytes"])).status)
       ) {
         case "number":
           n.status = `HTTP/1.1 ${n.status} ${r[n.status]}`;
@@ -464,16 +413,14 @@ function i(n = {}) {
         case "undefined":
           break;
         default:
-          throw new TypeError(
-            `${Function.name}: 参数类型错误, status 必须为数字或字符串`,
-          );
+          throw new TypeError(`${Function.name}: 参数类型错误, status 必须为数字或字符串`);
       }
       (n.body instanceof ArrayBuffer
         ? ((n.bodyBytes = n.body), (n.body = void 0))
         : ArrayBuffer.isView(n.body)
           ? ((n.bodyBytes = n.body.buffer.slice(
               n.body.byteOffset,
-              n.body.byteLength + n.body.byteOffset,
+              n.body.byteLength + n.body.byteOffset
             )),
             (n.body = void 0))
           : n.body && (n.bodyBytes = void 0),
@@ -497,12 +444,9 @@ async function o(t, n = {}) {
       t = { ...n, url: t };
       break;
     default:
-      throw new TypeError(
-        `${Function.name}: 参数类型错误, resource 必须为对象或字符串`,
-      );
+      throw new TypeError(`${Function.name}: 参数类型错误, resource 必须为对象或字符串`);
   }
-  (t.method ||
-    ((t.method = "GET"), (t.body ?? t.bodyBytes) && (t.method = "POST")),
+  (t.method || ((t.method = "GET"), (t.body ?? t.bodyBytes) && (t.method = "POST")),
     delete t.headers?.Host,
     delete t.headers?.[":authority"],
     delete t.headers?.["Content-Length"],
@@ -540,11 +484,8 @@ async function o(t, n = {}) {
             a.set(t, "headers.X-Surge-Proxy", t.policy);
         }
       switch (
-        ("boolean" == typeof t.redirection &&
-          (t["auto-redirect"] = t.redirection),
-        t.bodyBytes &&
-          !t.body &&
-          ((t.body = t.bodyBytes), (t.bodyBytes = void 0)),
+        ("boolean" == typeof t.redirection && (t["auto-redirect"] = t.redirection),
+        t.bodyBytes && !t.body && ((t.body = t.bodyBytes), (t.bodyBytes = void 0)),
         (t.headers?.Accept || t.headers?.accept)?.split(";")?.[0])
       ) {
         case "application/protobuf":
@@ -571,14 +512,13 @@ async function o(t, n = {}) {
     case "Quantumult X":
       return (
         t.policy && a.set(t, "opts.policy", t.policy),
-        "boolean" == typeof t["auto-redirect"] &&
-          a.set(t, "opts.redirection", t["auto-redirect"]),
+        "boolean" == typeof t["auto-redirect"] && a.set(t, "opts.redirection", t["auto-redirect"]),
         t.body instanceof ArrayBuffer
           ? ((t.bodyBytes = t.body), (t.body = void 0))
           : ArrayBuffer.isView(t.body)
             ? ((t.bodyBytes = t.body.buffer.slice(
                 t.body.byteOffset,
-                t.body.byteLength + t.body.byteOffset,
+                t.body.byteLength + t.body.byteOffset
               )),
               (t.body = void 0))
             : t.body && (t.bodyBytes = void 0),
@@ -589,9 +529,7 @@ async function o(t, n = {}) {
                 ((e.ok = /^2\d\d$/.test(e.statusCode)),
                 (e.status = e.statusCode),
                 (e.statusText = r[e.status]),
-                (
-                  e.headers?.["Content-Type"] ?? e.headers?.["content-type"]
-                )?.split(";")?.[0])
+                (e.headers?.["Content-Type"] ?? e.headers?.["content-type"])?.split(";")?.[0])
               ) {
                 case "application/protobuf":
                 case "application/x-protobuf":
@@ -605,13 +543,13 @@ async function o(t, n = {}) {
               }
               return ((e.bodyBytes = void 0), e);
             },
-            (e) => Promise.reject(e.error),
+            (e) => Promise.reject(e.error)
           ),
           new Promise((e, a) => {
             setTimeout(() => {
               a(new Error(`${Function.name}: 请求超时, 请检查网络后重试`));
             }, t.timeout);
-          }),
+          })
         ])
       );
     default: {
@@ -623,10 +561,7 @@ async function o(t, n = {}) {
         case "Node.js":
           if ("function" != typeof globalThis.fetch)
             throw new Error(`${Function.name}: 当前运行环境不支持 Fetch API`);
-          ((t.redirect = t.redirection ? "follow" : "manual"),
-            (a = t),
-            (n = t.timeout),
-            (r = !0));
+          ((t.redirect = t.redirection ? "follow" : "manual"), (a = t), (n = t.timeout), (r = !0));
           break;
         default: {
           if (
@@ -663,7 +598,7 @@ async function o(t, n = {}) {
           } catch {
             a = Array.from(e.headers.entries()).reduce(
               (e, [t, a]) => ((e[t] = e[t] ? [...e[t], a] : [a]), e),
-              {},
+              {}
             );
           }
           return {
@@ -676,9 +611,9 @@ async function o(t, n = {}) {
             headers: Object.fromEntries(
               Object.entries(a).map(([e, t]) => [
                 e,
-                "set-cookie" !== e.toLowerCase() ? t.toString() : t,
-              ]),
-            ),
+                "set-cookie" !== e.toLowerCase() ? t.toString() : t
+              ])
+            )
           };
         });
       return Promise.race([
@@ -687,7 +622,7 @@ async function o(t, n = {}) {
           setTimeout(() => {
             t(new Error(`${Function.name}: 请求超时, 请检查网络后重试`));
           }, n);
-        }),
+        })
       ]);
     }
   }
@@ -746,9 +681,7 @@ class s {
         const { key: e, path: i } = t.match(s.#u)?.groups;
         t = e;
         let o = s.getItem(t, {});
-        ("object" != typeof o && (o = {}),
-          a.set(o, i, n),
-          (r = s.setItem(t, o)));
+        ("object" != typeof o && (o = {}), a.set(o, i, n), (r = s.setItem(t, o)));
         break;
       }
       default:
@@ -785,9 +718,7 @@ class s {
         const { key: e, path: r } = t.match(s.#u)?.groups;
         t = e;
         let i = s.getItem(t);
-        ("object" != typeof i && (i = {}),
-          a.unset(i, r),
-          (n = s.setItem(t, i)));
+        ("object" != typeof i && (i = {}), a.unset(i, r), (n = s.setItem(t, i)));
         break;
       }
       default:
@@ -850,7 +781,7 @@ class c {
   #l = {
     Headers: {
       "Content-Type": "application/json",
-      "Cache-Control": "max-age=31536000, public, s-maxage=31536000",
+      "Cache-Control": "max-age=31536000, public, s-maxage=31536000"
     },
     Language: {
       en: "en-US",
@@ -879,7 +810,7 @@ class c {
       "zh-hk": "zh-Hant-HK",
       "zh-mo": "zh-Hant-HK",
       "zh-hant-hk": "zh-Hant-HK",
-      "zh-hant-mo": "zh-Hant-HK",
+      "zh-hant-mo": "zh-Hant-HK"
     },
     AirQualityScale: {
       "HK.AQHI": {
@@ -902,7 +833,7 @@ class c {
                 color: "#04DE71",
                 categoryName: "低",
                 recommendation: "可如常活动。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 2,
@@ -910,7 +841,7 @@ class c {
                 color: "#04DE71",
                 categoryName: "低",
                 recommendation: "可如常活动。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 3,
@@ -918,34 +849,31 @@ class c {
                 color: "#58E156",
                 categoryName: "低",
                 recommendation: "可如常活动。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 4,
                 range: [4, 4],
                 color: "#FFE620",
                 categoryName: "中",
-                recommendation:
-                  "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
-                glyph: "aqi.medium",
+                recommendation: "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 5,
                 range: [5, 5],
                 color: "#FFBE10",
                 categoryName: "中",
-                recommendation:
-                  "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
-                glyph: "aqi.medium",
+                recommendation: "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 6,
                 range: [6, 6],
                 color: "#FF9500",
                 categoryName: "中",
-                recommendation:
-                  "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
-                glyph: "aqi.medium",
+                recommendation: "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 7,
@@ -954,7 +882,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心脏病或呼吸系统疾病患者、儿童及长者应减少户外体力消耗，以及减少在户外逗留的时间，特别在交通繁忙地方。心脏病或呼吸系统疾病患者在参与体育活动前应咨询医生意见，在体能活动期间应多作歇息。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 8,
@@ -963,7 +891,7 @@ class c {
                 categoryName: "甚高",
                 recommendation:
                   "心脏病或呼吸系统疾病患者、儿童及长者应尽量减少户外体力消耗，以及尽量减少在户外逗留的时间，特别在交通繁忙地方。从事重体力劳动的户外工作僱员的僱主应评估户外工作的风险，并採取适当的预防措施保障僱员的健康。一般市民应减少户外体力消耗，以及减少在户外逗留的时间，特别在交通繁忙地方。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 9,
@@ -972,7 +900,7 @@ class c {
                 categoryName: "甚高",
                 recommendation:
                   "心脏病或呼吸系统疾病患者、儿童及长者应尽量减少户外体力消耗，以及尽量减少在户外逗留的时间，特别在交通繁忙地方。从事重体力劳动的户外工作僱员的僱主应评估户外工作的风险，并採取适当的预防措施保障僱员的健康。一般市民应减少户外体力消耗，以及减少在户外逗留的时间，特别在交通繁忙地方。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 10,
@@ -981,7 +909,7 @@ class c {
                 categoryName: "甚高",
                 recommendation:
                   "心脏病或呼吸系统疾病患者、儿童及长者应尽量减少户外体力消耗，以及尽量减少在户外逗留的时间，特别在交通繁忙地方。从事重体力劳动的户外工作僱员的僱主应评估户外工作的风险，并採取适当的预防措施保障僱员的健康。一般市民应减少户外体力消耗，以及减少在户外逗留的时间，特别在交通繁忙地方。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 11,
@@ -990,8 +918,8 @@ class c {
                 categoryName: "严重",
                 recommendation:
                   "心脏病或呼吸系统疾病患者、儿童及长者应避免户外体力消耗，以及避免在户外逗留，特别在交通繁忙地方。从事重体力劳动的户外工作雇员的雇主应评估户外工作的风险，并采取适当的预防措施保障雇员的健康。一般市民应尽量减少户外体力消耗，以及尽量减少在户外逗留的时间，特别在交通繁忙地方。",
-                glyph: "aqi.high",
-              },
+                glyph: "aqi.high"
+              }
             ],
             gradient: {
               stops: [
@@ -1001,10 +929,10 @@ class c {
                 { location: 6, color: "#FF9500" },
                 { location: 7, color: "#FA114F" },
                 { location: 8, color: "#D11343" },
-                { location: 9.5, color: "#80172B" },
-              ],
-            },
-          },
+                { location: 9.5, color: "#80172B" }
+              ]
+            }
+          }
         },
         "zh-Hant-HK": {
           name: "HK.AQHI",
@@ -1025,7 +953,7 @@ class c {
                 color: "#04DE71",
                 categoryName: "低",
                 recommendation: "可如常活動。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 2,
@@ -1033,7 +961,7 @@ class c {
                 color: "#04DE71",
                 categoryName: "低",
                 recommendation: "可如常活動。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 3,
@@ -1041,34 +969,31 @@ class c {
                 color: "#58E156",
                 categoryName: "低",
                 recommendation: "可如常活動。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 4,
                 range: [4, 4],
                 color: "#FFE620",
                 categoryName: "中",
-                recommendation:
-                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
-                glyph: "aqi.medium",
+                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 5,
                 range: [5, 5],
                 color: "#FFBE10",
                 categoryName: "中",
-                recommendation:
-                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
-                glyph: "aqi.medium",
+                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 6,
                 range: [6, 6],
                 color: "#FF9500",
                 categoryName: "中",
-                recommendation:
-                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
-                glyph: "aqi.medium",
+                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 7,
@@ -1077,7 +1002,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心臟病或呼吸系統疾病患者、兒童及長者應減少戶外體力消耗，以及減少在戶外逗留的時間，特別在交通繁忙地方。心臟病或呼吸系統疾病患者在參與體育活動前應諮詢醫生意見，在體能活動期間應多作歇息。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 8,
@@ -1086,7 +1011,7 @@ class c {
                 categoryName: "甚高",
                 recommendation:
                   "心臟病或呼吸系統疾病患者、兒童及長者應盡量減少戶外體力消耗，以及盡量減少在戶外逗留的時間，特別在交通繁忙地方。從事重體力勞動的戶外工作僱員的僱主應評估戶外工作的風險，並採取適當的預防措施保障僱員的健康。一般市民應減少戶外體力消耗，以及減少在戶外逗留的時間，特別在交通繁忙地方。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 9,
@@ -1095,7 +1020,7 @@ class c {
                 categoryName: "甚高",
                 recommendation:
                   "心臟病或呼吸系統疾病患者、兒童及長者應盡量減少戶外體力消耗，以及盡量減少在戶外逗留的時間，特別在交通繁忙地方。從事重體力勞動的戶外工作僱員的僱主應評估戶外工作的風險，並採取適當的預防措施保障僱員的健康。一般市民應減少戶外體力消耗，以及減少在戶外逗留的時間，特別在交通繁忙地方。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 10,
@@ -1104,7 +1029,7 @@ class c {
                 categoryName: "甚高",
                 recommendation:
                   "心臟病或呼吸系統疾病患者、兒童及長者應盡量減少戶外體力消耗，以及盡量減少在戶外逗留的時間，特別在交通繁忙地方。從事重體力勞動的戶外工作僱員的僱主應評估戶外工作的風險，並採取適當的預防措施保障僱員的健康。一般市民應減少戶外體力消耗，以及減少在戶外逗留的時間，特別在交通繁忙地方。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 11,
@@ -1113,8 +1038,8 @@ class c {
                 categoryName: "嚴重",
                 recommendation:
                   "心臟病或呼吸系統疾病患者、兒童及長者應避免戶外體力消耗，以及避免在戶外逗留，特別在交通繁忙地方。從事重體力勞動的戶外工作僱員的僱主應評估戶外工作的風險，並採取適當的預防措施保障僱員的健康。一般市民應盡量減少戶外體力消耗，以及盡量減少在戶外逗留的時間，特別在交通繁忙地方。",
-                glyph: "aqi.high",
-              },
+                glyph: "aqi.high"
+              }
             ],
             gradient: {
               stops: [
@@ -1124,10 +1049,10 @@ class c {
                 { location: 6, color: "#FF9500" },
                 { location: 7, color: "#FA114F" },
                 { location: 8, color: "#D11343" },
-                { location: 9.5, color: "#80172B" },
-              ],
-            },
-          },
+                { location: 9.5, color: "#80172B" }
+              ]
+            }
+          }
         },
         "zh-Hant-TW": {
           name: "HK.AQHI",
@@ -1148,7 +1073,7 @@ class c {
                 color: "#04DE71",
                 categoryName: "低",
                 recommendation: "可如常活動。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 2,
@@ -1156,7 +1081,7 @@ class c {
                 color: "#04DE71",
                 categoryName: "低",
                 recommendation: "可如常活動。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 3,
@@ -1164,34 +1089,31 @@ class c {
                 color: "#58E156",
                 categoryName: "低",
                 recommendation: "可如常活動。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 4,
                 range: [4, 4],
                 color: "#FFE620",
                 categoryName: "中",
-                recommendation:
-                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
-                glyph: "aqi.medium",
+                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 5,
                 range: [5, 5],
                 color: "#FFBE10",
                 categoryName: "中",
-                recommendation:
-                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
-                glyph: "aqi.medium",
+                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 6,
                 range: [6, 6],
                 color: "#FF9500",
                 categoryName: "中",
-                recommendation:
-                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
-                glyph: "aqi.medium",
+                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 7,
@@ -1200,7 +1122,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心臟病或呼吸系統疾病患者、兒童及長者應減少戶外體力消耗，以及減少在戶外逗留的時間，特別在交通繁忙地方。心臟病或呼吸系統疾病患者在參與體育活動前應諮詢醫生意見，在體能活動期間應多作歇息。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 8,
@@ -1209,7 +1131,7 @@ class c {
                 categoryName: "甚高",
                 recommendation:
                   "心臟病或呼吸系統疾病患者、兒童及長者應盡量減少戶外體力消耗，以及盡量減少在戶外逗留的時間，特別在交通繁忙地方。從事重體力勞動的戶外工作僱員的僱主應評估戶外工作的風險，並採取適當的預防措施保障僱員的健康。一般市民應減少戶外體力消耗，以及減少在戶外逗留的時間，特別在交通繁忙地方。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 9,
@@ -1218,7 +1140,7 @@ class c {
                 categoryName: "甚高",
                 recommendation:
                   "心臟病或呼吸系統疾病患者、兒童及長者應盡量減少戶外體力消耗，以及盡量減少在戶外逗留的時間，特別在交通繁忙地方。從事重體力勞動的戶外工作僱員的僱主應評估戶外工作的風險，並採取適當的預防措施保障僱員的健康。一般市民應減少戶外體力消耗，以及減少在戶外逗留的時間，特別在交通繁忙地方。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 10,
@@ -1227,7 +1149,7 @@ class c {
                 categoryName: "甚高",
                 recommendation:
                   "心臟病或呼吸系統疾病患者、兒童及長者應盡量減少戶外體力消耗，以及盡量減少在戶外逗留的時間，特別在交通繁忙地方。從事重體力勞動的戶外工作僱員的僱主應評估戶外工作的風險，並採取適當的預防措施保障僱員的健康。一般市民應減少戶外體力消耗，以及減少在戶外逗留的時間，特別在交通繁忙地方。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 11,
@@ -1236,8 +1158,8 @@ class c {
                 categoryName: "嚴重",
                 recommendation:
                   "心臟病或呼吸系統疾病患者、兒童及長者應避免戶外體力消耗，以及避免在戶外逗留，特別在交通繁忙地方。從事重體力勞動的戶外工作僱員的僱主應評估戶外工作的風險，並採取適當的預防措施保障僱員的健康。一般市民應盡量減少戶外體力消耗，以及盡量減少在戶外逗留的時間，特別在交通繁忙地方。",
-                glyph: "aqi.high",
-              },
+                glyph: "aqi.high"
+              }
             ],
             gradient: {
               stops: [
@@ -1247,10 +1169,10 @@ class c {
                 { location: 6, color: "#FF9500" },
                 { location: 7, color: "#FA114F" },
                 { location: 8, color: "#D11343" },
-                { location: 9.5, color: "#80172B" },
-              ],
-            },
-          },
+                { location: 9.5, color: "#80172B" }
+              ]
+            }
+          }
         },
         "en-US": {
           name: "HK.AQHI",
@@ -1271,7 +1193,7 @@ class c {
                 color: "#04DE71",
                 categoryName: "Low",
                 recommendation: "No response action is required.",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 2,
@@ -1279,7 +1201,7 @@ class c {
                 color: "#04DE71",
                 categoryName: "Low",
                 recommendation: "No response action is required.",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 3,
@@ -1287,7 +1209,7 @@ class c {
                 color: "#58E156",
                 categoryName: "Low",
                 recommendation: "No response action is required.",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 4,
@@ -1296,7 +1218,7 @@ class c {
                 categoryName: "Moderate",
                 recommendation:
                   "No response action is normally required. Individuals who are experiencing symptoms are advised to consider reducing outdoor physical exertion.",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 5,
@@ -1305,7 +1227,7 @@ class c {
                 categoryName: "Moderate",
                 recommendation:
                   "No response action is normally required. Individuals who are experiencing symptoms are advised to consider reducing outdoor physical exertion.",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 6,
@@ -1314,7 +1236,7 @@ class c {
                 categoryName: "Moderate",
                 recommendation:
                   "No response action is normally required. Individuals who are experiencing symptoms are advised to consider reducing outdoor physical exertion.",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 7,
@@ -1323,7 +1245,7 @@ class c {
                 categoryName: "High",
                 recommendation:
                   "People with existing heart or respiratory illnesses, Children and the elderly are advised to reduce outdoor physical exertion, and to reduce the time of their stay outdoors, especially in areas with heavy traffic. People with existing heart or respiratory illnesses should also seek advice from a medical doctor before participating in sport activities and take more breaks during physical activities.",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 8,
@@ -1332,7 +1254,7 @@ class c {
                 categoryName: "Very High",
                 recommendation:
                   "People with existing heart or respiratory illnesses, Children and the elderly are advised to reduce to the minimum outdoor physical exertion, and to reduce to the minimum the time of their stay outdoors, especially in areas with heavy traffic. Employers of outdoor workers performing heavy manual work are advised to assess the risk of outdoor work, and take appropriate preventive measures to protect the health of their employees. The general public is advised to reduce outdoor physical exertion, and to reduce the time of their stay outdoors, especially in areas with heavy traffic.",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 9,
@@ -1341,7 +1263,7 @@ class c {
                 categoryName: "Very High",
                 recommendation:
                   "People with existing heart or respiratory illnesses, Children and the elderly are advised to reduce to the minimum outdoor physical exertion, and to reduce to the minimum the time of their stay outdoors, especially in areas with heavy traffic. Employers of outdoor workers performing heavy manual work are advised to assess the risk of outdoor work, and take appropriate preventive measures to protect the health of their employees. The general public is advised to reduce outdoor physical exertion, and to reduce the time of their stay outdoors, especially in areas with heavy traffic.",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 10,
@@ -1350,7 +1272,7 @@ class c {
                 categoryName: "Very High",
                 recommendation:
                   "People with existing heart or respiratory illnesses, Children and the elderly are advised to reduce to the minimum outdoor physical exertion, and to reduce to the minimum the time of their stay outdoors, especially in areas with heavy traffic. Employers of outdoor workers performing heavy manual work are advised to assess the risk of outdoor work, and take appropriate preventive measures to protect the health of their employees. The general public is advised to reduce outdoor physical exertion, and to reduce the time of their stay outdoors, especially in areas with heavy traffic.",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 11,
@@ -1359,8 +1281,8 @@ class c {
                 categoryName: "Serious",
                 recommendation:
                   "People with existing heart or respiratory illnesses, Children and the elderly are advised to avoid outdoor physical exertion, and to avoid staying outdoors, especially in areas with heavy traffic. Employers of outdoor workers performing heavy manual work are advised to assess the risk of outdoor work, and take appropriate preventive measures to protect the health of their employees. The general public is advised to reduce to the minimum outdoor physical exertion, and to reduce to the minimum the time of their stay outdoors, especially in areas with heavy traffic.",
-                glyph: "aqi.high",
-              },
+                glyph: "aqi.high"
+              }
             ],
             gradient: {
               stops: [
@@ -1370,11 +1292,11 @@ class c {
                 { location: 6, color: "#FF9500" },
                 { location: 7, color: "#FA114F" },
                 { location: 8, color: "#D11343" },
-                { location: 9.5, color: "#80172B" },
-              ],
-            },
-          },
-        },
+                { location: 9.5, color: "#80172B" }
+              ]
+            }
+          }
+        }
       },
       "CN.AQHI": {
         "zh-Hans-CN": {
@@ -1396,25 +1318,23 @@ class c {
                 color: "#2094FA",
                 categoryName: "极低",
                 recommendation: "适宜进行户外活动。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 2,
                 range: [2, 2],
                 color: "#04DE71",
                 categoryName: "低",
-                recommendation:
-                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
-                glyph: "aqi.low",
+                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 3,
                 range: [3, 3],
                 color: "#CCFF66",
                 categoryName: "低",
-                recommendation:
-                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
-                glyph: "aqi.low",
+                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 4,
@@ -1423,7 +1343,7 @@ class c {
                 categoryName: "中",
                 recommendation:
                   "心肺疾病患者应减少长时间、高强度的户外活动，并遵照医嘱进行身体锻炼。",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 5,
@@ -1432,7 +1352,7 @@ class c {
                 categoryName: "中",
                 recommendation:
                   "心肺疾病患者应减少长时间、高强度的户外活动，并遵照医嘱进行身体锻炼。",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 6,
@@ -1441,7 +1361,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 7,
@@ -1450,7 +1370,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 8,
@@ -1459,7 +1379,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 9,
@@ -1468,7 +1388,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 10,
@@ -1477,7 +1397,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 11,
@@ -1486,8 +1406,8 @@ class c {
                 categoryName: "极高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应避免户外活动，避免体力消耗。一般人群应尽量减少户外活动，特别是在交通繁忙的地方。",
-                glyph: "aqi.high",
-              },
+                glyph: "aqi.high"
+              }
             ],
             gradient: {
               stops: [
@@ -1497,10 +1417,10 @@ class c {
                 { location: 4, color: "#FFE620" },
                 { location: 6, color: "#FA114F" },
                 { location: 8, color: "#BD143D" },
-                { location: 10, color: "#80172B" },
-              ],
-            },
-          },
+                { location: 10, color: "#80172B" }
+              ]
+            }
+          }
         },
         "zh-Hant-HK": {
           name: "CN.AQHI",
@@ -1521,25 +1441,23 @@ class c {
                 color: "#2094FA",
                 categoryName: "极低",
                 recommendation: "适宜进行户外活动。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 2,
                 range: [2, 2],
                 color: "#04DE71",
                 categoryName: "低",
-                recommendation:
-                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
-                glyph: "aqi.low",
+                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 3,
                 range: [3, 3],
                 color: "#CCFF66",
                 categoryName: "低",
-                recommendation:
-                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
-                glyph: "aqi.low",
+                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 4,
@@ -1548,7 +1466,7 @@ class c {
                 categoryName: "中",
                 recommendation:
                   "心肺疾病患者应减少长时间、高强度的户外活动，并遵照医嘱进行身体锻炼。",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 5,
@@ -1557,7 +1475,7 @@ class c {
                 categoryName: "中",
                 recommendation:
                   "心肺疾病患者应减少长时间、高强度的户外活动，并遵照医嘱进行身体锻炼。",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 6,
@@ -1566,7 +1484,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 7,
@@ -1575,7 +1493,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 8,
@@ -1584,7 +1502,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 9,
@@ -1593,7 +1511,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 10,
@@ -1602,7 +1520,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 11,
@@ -1611,8 +1529,8 @@ class c {
                 categoryName: "极高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应避免户外活动，避免体力消耗。一般人群应尽量减少户外活动，特别是在交通繁忙的地方。",
-                glyph: "aqi.high",
-              },
+                glyph: "aqi.high"
+              }
             ],
             gradient: {
               stops: [
@@ -1622,10 +1540,10 @@ class c {
                 { location: 4, color: "#FFE620" },
                 { location: 6, color: "#FA114F" },
                 { location: 8, color: "#BD143D" },
-                { location: 10, color: "#80172B" },
-              ],
-            },
-          },
+                { location: 10, color: "#80172B" }
+              ]
+            }
+          }
         },
         "zh-Hant-TW": {
           name: "CN.AQHI",
@@ -1646,25 +1564,23 @@ class c {
                 color: "#2094FA",
                 categoryName: "极低",
                 recommendation: "适宜进行户外活动。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 2,
                 range: [2, 2],
                 color: "#04DE71",
                 categoryName: "低",
-                recommendation:
-                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
-                glyph: "aqi.low",
+                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 3,
                 range: [3, 3],
                 color: "#CCFF66",
                 categoryName: "低",
-                recommendation:
-                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
-                glyph: "aqi.low",
+                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 4,
@@ -1673,7 +1589,7 @@ class c {
                 categoryName: "中",
                 recommendation:
                   "心肺疾病患者应减少长时间、高强度的户外活动，并遵照医嘱进行身体锻炼。",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 5,
@@ -1682,7 +1598,7 @@ class c {
                 categoryName: "中",
                 recommendation:
                   "心肺疾病患者应减少长时间、高强度的户外活动，并遵照医嘱进行身体锻炼。",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 6,
@@ -1691,7 +1607,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 7,
@@ -1700,7 +1616,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 8,
@@ -1709,7 +1625,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 9,
@@ -1718,7 +1634,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 10,
@@ -1727,7 +1643,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 11,
@@ -1736,8 +1652,8 @@ class c {
                 categoryName: "极高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应避免户外活动，避免体力消耗。一般人群应尽量减少户外活动，特别是在交通繁忙的地方。",
-                glyph: "aqi.high",
-              },
+                glyph: "aqi.high"
+              }
             ],
             gradient: {
               stops: [
@@ -1747,10 +1663,10 @@ class c {
                 { location: 4, color: "#FFE620" },
                 { location: 6, color: "#FA114F" },
                 { location: 8, color: "#BD143D" },
-                { location: 10, color: "#80172B" },
-              ],
-            },
-          },
+                { location: 10, color: "#80172B" }
+              ]
+            }
+          }
         },
         "en-US": {
           name: "CN.AQHI",
@@ -1771,25 +1687,23 @@ class c {
                 color: "#2094FA",
                 categoryName: "极低",
                 recommendation: "适宜进行户外活动。",
-                glyph: "aqi.low",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 2,
                 range: [2, 2],
                 color: "#04DE71",
                 categoryName: "低",
-                recommendation:
-                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
-                glyph: "aqi.low",
+                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 3,
                 range: [3, 3],
                 color: "#CCFF66",
                 categoryName: "低",
-                recommendation:
-                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
-                glyph: "aqi.low",
+                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                glyph: "aqi.low"
               },
               {
                 categoryNumber: 4,
@@ -1798,7 +1712,7 @@ class c {
                 categoryName: "中",
                 recommendation:
                   "心肺疾病患者应减少长时间、高强度的户外活动，并遵照医嘱进行身体锻炼。",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 5,
@@ -1807,7 +1721,7 @@ class c {
                 categoryName: "中",
                 recommendation:
                   "心肺疾病患者应减少长时间、高强度的户外活动，并遵照医嘱进行身体锻炼。",
-                glyph: "aqi.medium",
+                glyph: "aqi.medium"
               },
               {
                 categoryNumber: 6,
@@ -1816,7 +1730,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 7,
@@ -1825,7 +1739,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 8,
@@ -1834,7 +1748,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 9,
@@ -1843,7 +1757,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 10,
@@ -1852,7 +1766,7 @@ class c {
                 categoryName: "高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应尽量减少户外活动，特别是在交通繁忙的地方。一般人群应减少长时间、高强度的户外活动。",
-                glyph: "aqi.high",
+                glyph: "aqi.high"
               },
               {
                 categoryNumber: 11,
@@ -1861,8 +1775,8 @@ class c {
                 categoryName: "极高",
                 recommendation:
                   "心肺疾病患者、老人、儿童及孕妇应避免户外活动，避免体力消耗。一般人群应尽量减少户外活动，特别是在交通繁忙的地方。",
-                glyph: "aqi.high",
-              },
+                glyph: "aqi.high"
+              }
             ],
             gradient: {
               stops: [
@@ -1872,23 +1786,18 @@ class c {
                 { location: 4, color: "#FFE620" },
                 { location: 6, color: "#FA114F" },
                 { location: 8, color: "#BD143D" },
-                { location: 10, color: "#80172B" },
-              ],
-            },
-          },
-        },
-      },
-    },
+                { location: 10, color: "#80172B" }
+              ]
+            }
+          }
+        }
+      }
+    }
   };
   Build(e, t) {
     const a = this.#d(e),
       n = this.#l.AirQualityScale[t]?.[a];
-    if (n)
-      return {
-        status: 200,
-        headers: { ...this.#l.Headers },
-        body: JSON.stringify(n),
-      };
+    if (n) return { status: 200, headers: { ...this.#l.Headers }, body: JSON.stringify(n) };
   }
   #d(e) {
     return this.#l.Language[e?.toLowerCase()];
@@ -1911,20 +1820,11 @@ class u {
         i = n < t.length ? t[n].forecastStart : Number.POSITIVE_INFINITY;
       r === i
         ? (Object.hasOwn(t[n], "daytimeForecast") &&
-            (t[n].daytimeForecast = {
-              ...e[a].daytimeForecast,
-              ...t[n].daytimeForecast,
-            }),
+            (t[n].daytimeForecast = { ...e[a].daytimeForecast, ...t[n].daytimeForecast }),
           Object.hasOwn(t[n], "overnightForecast") &&
-            (t[n].overnightForecast = {
-              ...e[a].overnightForecast,
-              ...t[n].overnightForecast,
-            }),
+            (t[n].overnightForecast = { ...e[a].overnightForecast, ...t[n].overnightForecast }),
           Object.hasOwn(t[n], "restOfDayForecast") &&
-            (t[n].restOfDayForecast = {
-              ...e[a].restOfDayForecast,
-              ...t[n].restOfDayForecast,
-            }),
+            (t[n].restOfDayForecast = { ...e[a].restOfDayForecast, ...t[n].restOfDayForecast }),
           Object.assign(e[a], t[n]),
           a++,
           n++)
@@ -2121,22 +2021,12 @@ class d {
       return d.#m(e, a) >= a && d.#m(e, n) <= n;
     });
     return n
-      ? (t.info("✅ CategoryIndex", `categoryIndex: ${n.categoryIndex}`),
-        n.categoryIndex)
+      ? (t.info("✅ CategoryIndex", `categoryIndex: ${n.categoryIndex}`), n.categoryIndex)
       : (t.error("CategoryIndex", `找不到index: ${e}对应的category`), -1);
   }
   static CompareCategoryIndexes(e, a) {
-    t.info(
-      "☑️ CompareCategoryIndexes",
-      `todayCategoryIndex: ${e}`,
-      `yesterdayCategoryIndex: ${a}`,
-    );
-    const {
-        UNKNOWN: n,
-        SAME: r,
-        WORSE: i,
-        BETTER: o,
-      } = d.Config.CompareCategoryIndexes,
+    t.info("☑️ CompareCategoryIndexes", `todayCategoryIndex: ${e}`, `yesterdayCategoryIndex: ${a}`);
+    const { UNKNOWN: n, SAME: r, WORSE: i, BETTER: o } = d.Config.CompareCategoryIndexes,
       s = Number(e),
       c = Number(a);
     if ([s, c].every((e) => Number.isFinite(e) && e > 0)) {
@@ -2154,30 +2044,23 @@ class d {
     const r = d.Config.Units.Friendly,
       i = e.map((e) => {
         const i = n[e.pollutantType];
-        if (!i)
-          return (
-            t.info("ConvertUnits", `No scale for ${e.pollutantType}, skip`),
-            e
-          );
+        if (!i) return (t.info("ConvertUnits", `No scale for ${e.pollutantType}, skip`), e);
         t.info("ConvertUnits", `Converting ${e.pollutantType}`);
         const o = d.ConvertUnit(
           e.amount,
           e.units,
           i.units,
           a?.[e.pollutantType] || -1,
-          i?.stpConversionFactor || -1,
+          i?.stpConversionFactor || -1
         );
         return o < 0
           ? (t.error(
               "ConvertUnits",
               `无法转换${e.pollutantType}的单位`,
-              `${e.amount} ${r[e.units] ?? e.units} (STP conversion factor: ${a?.[e.pollutantType] || -1}) -> ${o} ${r[i.units] ?? i.units} (STP conversion factor: ${i?.stpConversionFactor || -1})`,
+              `${e.amount} ${r[e.units] ?? e.units} (STP conversion factor: ${a?.[e.pollutantType] || -1}) -> ${o} ${r[i.units] ?? i.units} (STP conversion factor: ${i?.stpConversionFactor || -1})`
             ),
             e)
-          : (t.info(
-              "ConvertUnits",
-              `Converted ${e.pollutantType}: ${o} ${r[i.units] ?? i.units}`,
-            ),
+          : (t.info("ConvertUnits", `Converted ${e.pollutantType}: ${o} ${r[i.units] ?? i.units}`),
             { ...e, amount: o, units: i.units });
       });
     return (t.info("✅ ConvertUnits"), i);
@@ -2207,7 +2090,7 @@ class d {
       t.info("☑️ GetStpConversionFactors"),
       t.info(
         "✅ GetStpConversionFactors",
-        `STP conversion factors for ${e?.metadata?.providerName}: US`,
+        `STP conversion factors for ${e?.metadata?.providerName}: US`
       ),
       d.Config.STP_ConversionFactors.US
     );
@@ -2215,9 +2098,7 @@ class d {
   static Pollutants2AQI(e, a, n = {}) {
     t.info("☑️ Pollutants2AQI");
     const r = n?.algorithm ?? a?.AirQuality?.Calculate?.Algorithm,
-      i =
-        n?.forcePrimaryPollutant ??
-        a?.AirQuality?.Current?.Index?.ForceCNPrimaryPollutants,
+      i = n?.forcePrimaryPollutant ?? a?.AirQuality?.Current?.Index?.ForceCNPrimaryPollutants,
       o = n?.allowOverRange ?? a?.AirQuality?.Calculate?.AllowOverRange,
       s = d.#g(e),
       c = d.Config.Scales[r] ?? d.Config.Scales.UBA;
@@ -2226,18 +2107,12 @@ class d {
         return e;
       case "EU_EAQI":
         (t.info("☑️ PollutantsToEAQI"),
-          (e = d.#h(e.pollutants, c, {
-            stpConversionFactors: s,
-            allowOverRange: !1,
-          })),
+          (e = d.#h(e.pollutants, c, { stpConversionFactors: s, allowOverRange: !1 })),
           t.info("✅ PollutantsToEAQI"));
         break;
       case "WAQI_InstantCast_US":
         (t.info("☑️ PollutantsToInstantCastUS", `allowOverRange: ${o}`),
-          (e = d.#h(e.pollutants, c, {
-            stpConversionFactors: s,
-            allowOverRange: o,
-          })),
+          (e = d.#h(e.pollutants, c, { stpConversionFactors: s, allowOverRange: o })),
           t.info("✅ PollutantsToInstantCastUS"));
         break;
       case "WAQI_InstantCast_CN":
@@ -2245,22 +2120,16 @@ class d {
         (t.info(
           "☑️ PollutantsToInstantCastCN",
           `allowOverRange: ${o}`,
-          `forcePrimaryPollutant: ${i}`,
+          `forcePrimaryPollutant: ${i}`
         ),
-          (e = d.#h(e.pollutants, c, {
-            stpConversionFactors: s,
-            allowOverRange: o,
-          })));
+          (e = d.#h(e.pollutants, c, { stpConversionFactors: s, allowOverRange: o })));
         const a = !i && e.index <= 50;
         (a &&
           t.info(
             "PollutantsToInstantCastCN",
-            `Max index of pollutants ${e.primaryPollutant} = ${e.index} is <= 50, primaryPollutant will be set to NOT_AVAILABLE.`,
+            `Max index of pollutants ${e.primaryPollutant} = ${e.index} is <= 50, primaryPollutant will be set to NOT_AVAILABLE.`
           ),
-          (e = {
-            ...e,
-            primaryPollutant: a ? "NOT_AVAILABLE" : e.primaryPollutant,
-          }),
+          (e = { ...e, primaryPollutant: a ? "NOT_AVAILABLE" : e.primaryPollutant }),
           t.info("✅ PollutantsToInstantCastCN"));
         break;
       }
@@ -2282,10 +2151,7 @@ class d {
         break;
       default:
         (t.info("☑️ PollutantsToUBA"),
-          (e = d.#h(e.pollutants, c, {
-            stpConversionFactors: s,
-            allowOverRange: !0,
-          })),
+          (e = d.#h(e.pollutants, c, { stpConversionFactors: s, allowOverRange: !0 })),
           (e = { ...e, index: e.categoryIndex }),
           t.info("✅ PollutantsToUBA"));
     }
@@ -2298,20 +2164,10 @@ class d {
       c = n && r?.metadata && !r.metadata.temporarilyUnavailable,
       u = c ? r?.scale : e?.scale,
       l = s.find((e) => d.ScaleMatches(u, e)),
-      m =
-        a?.metadata && !a.metadata.temporarilyUnavailable
-          ? a.pollutants
-          : e?.pollutants;
+      m = a?.metadata && !a.metadata.temporarilyUnavailable ? a.pollutants : e?.pollutants;
     if ((t.info("✅ ConvertPollutants"), s.includes(l))) {
-      if (
-        c &&
-        "Calculate" === i?.AirQuality?.Current?.Index?.Provider &&
-        "Scale" === o
-      )
-        return (
-          t.info("ConvertPollutants", "Use pollutants from iRingo"),
-          r.pollutants
-        );
+      if (c && "Calculate" === i?.AirQuality?.Current?.Index?.Provider && "Scale" === o)
+        return (t.info("ConvertPollutants", "Use pollutants from iRingo"), r.pollutants);
       {
         const a = ((e) => {
           const t = d.Config.Scales;
@@ -2346,7 +2202,7 @@ class d {
                     CO: { units: t, stpConversionFactor: -1 },
                     C6H6: { units: t, stpConversionFactor: -1 },
                     NH3: { units: t, stpConversionFactor: -1 },
-                    NO: { units: t, stpConversionFactor: -1 },
+                    NO: { units: t, stpConversionFactor: -1 }
                   },
                   s = {
                     OZONE: { units: a, stpConversionFactor: n.OZONE },
@@ -2355,7 +2211,7 @@ class d {
                     CO: { units: a, stpConversionFactor: n.CO },
                     C6H6: { units: a, stpConversionFactor: n.C6H6 },
                     NH3: { units: a, stpConversionFactor: n.NH3 },
-                    NO: { units: a, stpConversionFactor: n.NO },
+                    NO: { units: a, stpConversionFactor: n.NO }
                   },
                   c = {
                     OZONE: { units: a, stpConversionFactor: r.OZONE },
@@ -2364,7 +2220,7 @@ class d {
                     CO: { units: a, stpConversionFactor: r.CO },
                     C6H6: { units: a, stpConversionFactor: r.C6H6 },
                     NH3: { units: a, stpConversionFactor: r.NH3 },
-                    NO: { units: a, stpConversionFactor: r.NO },
+                    NO: { units: a, stpConversionFactor: r.NO }
                   };
                 switch (o) {
                   case "ugm3":
@@ -2382,7 +2238,7 @@ class d {
                   default:
                     return e;
                 }
-              })(a.pollutants),
+              })(a.pollutants)
             )
           : (t.error("ConvertPollutants", `Unsupported scale name: ${l}`), m);
       }
@@ -2396,16 +2252,13 @@ class d {
     switch (
       (t.info(
         "☑️ chooseAlogrithm",
-        `currentIndexProvider: ${a?.AirQuality?.Comparison?.Yesterday?.IndexProvider}`,
+        `currentIndexProvider: ${a?.AirQuality?.Comparison?.Yesterday?.IndexProvider}`
       ),
       a?.AirQuality?.Comparison?.Yesterday?.IndexProvider)
     ) {
       case "Calculate":
         return (
-          t.info(
-            "✅ chooseAlogrithm",
-            `algorithm: ${a?.AirQuality?.Calculate?.Algorithm}`,
-          ),
+          t.info("✅ chooseAlogrithm", `algorithm: ${a?.AirQuality?.Calculate?.Algorithm}`),
           a?.AirQuality?.Calculate?.Algorithm
         );
       case "QWeather":
@@ -2427,10 +2280,9 @@ class d {
             "WAQI_InstantCast_US"
           );
         {
-          const n = [
-            a.EU_EAQI.weatherKitScale.name,
-            a.UBA.weatherKitScale.name,
-          ].find((t) => d.ScaleMatches(e?.scale, t));
+          const n = [a.EU_EAQI.weatherKitScale.name, a.UBA.weatherKitScale.name].find((t) =>
+            d.ScaleMatches(e?.scale, t)
+          );
           return n
             ? (t.info("✅ chooseAlogrithm", `algorithm: ${n}`), n)
             : (t.error("chooseAlogrithm", "没有找到合适的内置算法"), "");
@@ -2477,28 +2329,18 @@ class d {
     }
   }
   static #y(e, a, n, r) {
-    if (!n)
-      return (
-        t.warn("PollutantsToIndexes", `标准未定义污染物${a}，index将标记为-1`),
-        -1
-      );
+    if (!n) return (t.warn("PollutantsToIndexes", `标准未定义污染物${a}，index将标记为-1`), -1);
     const { add: i, subtract: o, multiply: s, divide: c } = l;
     t.debug(`${a}: ${e.amount} ${r[e.units] ?? e.units}`);
     const u = n.ranges.min.amounts[0];
     if (e.amount < u)
       return (
-        t.error(
-          "PollutantsToIndexes",
-          `${a}的含量无效：${e.amount} ${r[n.units]}需要 >= ${u}`,
-        ),
+        t.error("PollutantsToIndexes", `${a}的含量无效：${e.amount} ${r[n.units]}需要 >= ${u}`),
         n.ranges.min.indexes[0]
       );
     const m = e.amount > n.ranges.max.amounts[1];
     m &&
-      (t.warn(
-        "PollutantsToIndexes",
-        `检测到爆表指数！${a}：${e.amount} ${r[n.units]}`,
-      ),
+      (t.warn("PollutantsToIndexes", `检测到爆表指数！${a}：${e.amount} ${r[n.units]}`),
       t.warn("PollutantsToIndexes", "注意身体！"));
     const { indexes: g, amounts: h } = m
       ? n.ranges.max
@@ -2513,12 +2355,7 @@ class d {
   }
   static #I(e = [], t) {
     return e.map((e) => {
-      const a = d.#y(
-        e,
-        e.pollutantType,
-        t?.[e.pollutantType],
-        d.Config.Units.Friendly,
-      );
+      const a = d.#y(e, e.pollutantType, t?.[e.pollutantType], d.Config.Units.Friendly);
       return ((e.index = a), e);
     });
   }
@@ -2537,31 +2374,17 @@ class d {
       .sort((e, t) => t.index - e.index);
     if (0 === r.length)
       return (
-        t.debug(
-          `pollutants: ${JSON.stringify(e)}`,
-          `indexesWithCategory: ${JSON.stringify(r)}`,
-        ),
+        t.debug(`pollutants: ${JSON.stringify(e)}`, `indexesWithCategory: ${JSON.stringify(r)}`),
         t.error("PrimaryPollutant", "找不到有效的index"),
         n
       );
-    const i = r.reduce(
-        (e, { categoryIndex: t }) => (t > e ? t : e),
-        Number.NEGATIVE_INFINITY,
-      ),
+    const i = r.reduce((e, { categoryIndex: t }) => (t > e ? t : e), Number.NEGATIVE_INFINITY),
       o = r.filter(({ categoryIndex: e }) => e === i);
     o.length > 1 &&
-      (t.warn(
-        "PrimaryPollutant",
-        `检测到多个同级别的污染物，maxCategoryIndex：${i}`,
-      ),
-      o.map(({ pollutantType: e, index: a }) =>
-        t.warn("GetPrimaryPollutants", `${e}：${a}`),
-      ));
+      (t.warn("PrimaryPollutant", `检测到多个同级别的污染物，maxCategoryIndex：${i}`),
+      o.map(({ pollutantType: e, index: a }) => t.warn("GetPrimaryPollutants", `${e}：${a}`)));
     const s = o[0];
-    return (
-      t.info("✅ PrimaryPollutant", `primaryPollutant: ${JSON.stringify(s)}`),
-      s
-    );
+    return (t.info("✅ PrimaryPollutant", `primaryPollutant: ${JSON.stringify(s)}`), s);
   }
   static #h(e, a, n = {}) {
     t.info("☑️ PollutantsToAirQuality");
@@ -2576,16 +2399,10 @@ class d {
     let o = [];
     (r && (o = d.ConvertUnits(e, r, a.pollutants)),
       (o = d.#I(o, a.pollutants)),
-      t.debug(
-        "PollutantsToAirQuality",
-        `convertedPollutants: ${JSON.stringify(o)}`,
-      ));
+      t.debug("PollutantsToAirQuality", `convertedPollutants: ${JSON.stringify(o)}`));
     const s = d.PrimaryPollutant(o, a.categories),
       c = a?.weatherKitScale?.maxIndex,
-      u =
-        i || !Number.isFinite(c)
-          ? Math.round(s.index)
-          : Math.min(Math.round(s.index), c);
+      u = i || !Number.isFinite(c) ? Math.round(s.index) : Math.min(Math.round(s.index), c);
     return (
       t.info("✅ PollutantsToAirQuality"),
       {
@@ -2595,7 +2412,7 @@ class d {
         pollutants: o,
         metadata: { providerName: "iRingo", temporarilyUnavailable: !1 },
         primaryPollutant: s.pollutantType,
-        scale: d.ToWeatherKitScale(a.weatherKitScale),
+        scale: d.ToWeatherKitScale(a.weatherKitScale)
       }
     );
   }
@@ -2613,11 +2430,7 @@ class d {
         const a = o.find(({ pollutantType: t }) => t === e);
         return a
           ? a.units !== i
-            ? (t.warn(
-                "PollutantsToAQHI",
-                `${e} 单位不是 µg/m³（${a.units}），跳过`,
-              ),
-              null)
+            ? (t.warn("PollutantsToAQHI", `${e} 单位不是 µg/m³（${a.units}），跳过`), null)
             : a.amount
           : null;
       },
@@ -2632,7 +2445,7 @@ class d {
       y = l + m + g + p;
     (t.info(
       "PollutantsToAQHI",
-      `%AR: NO2=${l.toFixed(4)}, SO2=${m.toFixed(4)}, O3=${g.toFixed(4)}, PM=${p.toFixed(4)} (PM10=${h.toFixed(4)}, PM2.5=${N.toFixed(4)}), total=${y.toFixed(4)}`,
+      `%AR: NO2=${l.toFixed(4)}, SO2=${m.toFixed(4)}, O3=${g.toFixed(4)}, PM=${p.toFixed(4)} (PM10=${h.toFixed(4)}, PM2.5=${N.toFixed(4)}), total=${y.toFixed(4)}`
     ),
       o.forEach((e) => {
         switch (e.pollutantType) {
@@ -2658,13 +2471,10 @@ class d {
     const I = d.CategoryIndex(y, a.categories),
       C = o.reduce((e, t) => (t.index > e.index ? t : e), {
         pollutantType: "NOT_AVAILABLE",
-        index: -1,
+        index: -1
       });
     return (
-      t.info(
-        "✅ PollutantsToAQHI",
-        `AQHI: ${I}, primaryPollutant: ${C.pollutantType}`,
-      ),
+      t.info("✅ PollutantsToAQHI", `AQHI: ${I}, primaryPollutant: ${C.pollutantType}`),
       {
         index: y,
         isSignificant: I >= a.categories.significantIndex,
@@ -2672,14 +2482,12 @@ class d {
         pollutants: o,
         metadata: { providerName: "iRingo", temporarilyUnavailable: !1 },
         primaryPollutant: C.pollutantType,
-        scale: d.ToWeatherKitScale(a.weatherKitScale),
+        scale: d.ToWeatherKitScale(a.weatherKitScale)
       }
     );
   }
   static #p(e, a, n = {}) {
-    if (
-      (t.info("☑️ PollutantsToAQHIMulti"), !Array.isArray(e) || 0 === e.length)
-    )
+    if ((t.info("☑️ PollutantsToAQHIMulti"), !Array.isArray(e) || 0 === e.length))
       return (
         t.debug(`pollutants: ${JSON.stringify(e)}`),
         t.error("PollutantsToAQHIMulti", "pollutants无效"),
@@ -2692,11 +2500,7 @@ class d {
         const a = o.find(({ pollutantType: t }) => t === e);
         return a
           ? a.units !== i
-            ? (t.warn(
-                "PollutantsToAQHIMulti",
-                `${e} 单位不是 µg/m³（${a.units}），跳过`,
-              ),
-              null)
+            ? (t.warn("PollutantsToAQHIMulti", `${e} 单位不是 µg/m³（${a.units}），跳过`), null)
             : a.amount
           : null;
       },
@@ -2706,7 +2510,7 @@ class d {
         NO2: (u.NO2 || 0) * Math.max(s("NO2") || 0, 0),
         PM10: (u.PM10 || 0) * Math.max(s("PM10") || 0, 0),
         PM2_5: (u.PM2_5 || 0) * Math.max(s("PM2_5") || 0, 0),
-        SO2: (u.SO2 || 0) * Math.max(s("SO2") || 0, 0),
+        SO2: (u.SO2 || 0) * Math.max(s("SO2") || 0, 0)
       },
       m = l.PM10 > 0 && (l.PM2_5 <= 0 || l.PM10 > 1.2 * l.PM2_5),
       g = m ? l.PM10 : l.PM2_5,
@@ -2714,7 +2518,7 @@ class d {
       N = (c || 0) * h;
     (t.info(
       "PollutantsToAQHIMulti",
-      `risk: O3=${l.OZONE.toFixed(4)}, NO2=${l.NO2.toFixed(4)}, PM10=${l.PM10.toFixed(4)}, PM2.5=${l.PM2_5.toFixed(4)}, usePM10=${m}, SO2=${l.SO2.toFixed(4)}, totalWeighted=${h.toFixed(4)}, totalRisk=${N.toFixed(4)}`,
+      `risk: O3=${l.OZONE.toFixed(4)}, NO2=${l.NO2.toFixed(4)}, PM10=${l.PM10.toFixed(4)}, PM2.5=${l.PM2_5.toFixed(4)}, usePM10=${m}, SO2=${l.SO2.toFixed(4)}, totalWeighted=${h.toFixed(4)}, totalRisk=${N.toFixed(4)}`
     ),
       o.forEach((e) => {
         switch (e.pollutantType) {
@@ -2740,13 +2544,10 @@ class d {
     const p = d.CategoryIndex(N, a.categories),
       y = o.reduce((e, t) => (t.index > e.index ? t : e), {
         pollutantType: "NOT_AVAILABLE",
-        index: -1,
+        index: -1
       });
     return (
-      t.info(
-        "✅ PollutantsToAQHIMulti",
-        `AQHI: ${p}, primaryPollutant: ${y.pollutantType}`,
-      ),
+      t.info("✅ PollutantsToAQHIMulti", `AQHI: ${p}, primaryPollutant: ${y.pollutantType}`),
       {
         index: N,
         isSignificant: p >= a.categories.significantIndex,
@@ -2754,7 +2555,7 @@ class d {
         pollutants: o,
         metadata: { providerName: "iRingo", temporarilyUnavailable: !1 },
         primaryPollutant: y.pollutantType,
-        scale: d.ToWeatherKitScale(a.weatherKitScale),
+        scale: d.ToWeatherKitScale(a.weatherKitScale)
       }
     );
   }
@@ -2769,8 +2570,8 @@ class d {
             { categoryIndex: 2, indexes: [1, 1.99] },
             { categoryIndex: 3, indexes: [2, 2.99] },
             { categoryIndex: 4, indexes: [3, 3.99] },
-            { categoryIndex: 5, indexes: [4, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 5, indexes: [4, Number.POSITIVE_INFINITY] }
+          ]
         },
         pollutants: {
           NO2: {
@@ -2784,12 +2585,9 @@ class d {
                 { indexes: [1, 1.99], amounts: [11, 30] },
                 { indexes: [2, 2.99], amounts: [31, 60] },
                 { indexes: [3, 3.99], amounts: [61, 100] },
-                {
-                  indexes: [4, Number.POSITIVE_INFINITY],
-                  amounts: [101, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                { indexes: [4, Number.POSITIVE_INFINITY], amounts: [101, Number.POSITIVE_INFINITY] }
+              ]
+            }
           },
           PM10: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -2802,12 +2600,9 @@ class d {
                 { indexes: [1, 1.99], amounts: [10, 27] },
                 { indexes: [2, 2.99], amounts: [28, 54] },
                 { indexes: [3, 3.99], amounts: [55, 90] },
-                {
-                  indexes: [4, Number.POSITIVE_INFINITY],
-                  amounts: [91, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                { indexes: [4, Number.POSITIVE_INFINITY], amounts: [91, Number.POSITIVE_INFINITY] }
+              ]
+            }
           },
           PM2_5: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -2820,12 +2615,9 @@ class d {
                 { indexes: [1, 1.99], amounts: [6, 15] },
                 { indexes: [2, 2.99], amounts: [16, 30] },
                 { indexes: [3, 3.99], amounts: [31, 50] },
-                {
-                  indexes: [4, Number.POSITIVE_INFINITY],
-                  amounts: [51, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                { indexes: [4, Number.POSITIVE_INFINITY], amounts: [51, Number.POSITIVE_INFINITY] }
+              ]
+            }
           },
           OZONE: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -2838,12 +2630,9 @@ class d {
                 { indexes: [1, 1.99], amounts: [25, 72] },
                 { indexes: [2, 2.99], amounts: [73, 144] },
                 { indexes: [3, 3.99], amounts: [145, 240] },
-                {
-                  indexes: [4, Number.POSITIVE_INFINITY],
-                  amounts: [241, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                { indexes: [4, Number.POSITIVE_INFINITY], amounts: [241, Number.POSITIVE_INFINITY] }
+              ]
+            }
           },
           SO2: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -2856,14 +2645,11 @@ class d {
                 { indexes: [1, 1.99], amounts: [11, 30] },
                 { indexes: [2, 2.99], amounts: [31, 60] },
                 { indexes: [3, 3.99], amounts: [61, 100] },
-                {
-                  indexes: [4, Number.POSITIVE_INFINITY],
-                  amounts: [101, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
-          },
-        },
+                { indexes: [4, Number.POSITIVE_INFINITY], amounts: [101, Number.POSITIVE_INFINITY] }
+              ]
+            }
+          }
+        }
       },
       EU_EAQI: {
         weatherKitScale: { name: "EU.EAQI", maxIndex: 60 },
@@ -2875,8 +2661,8 @@ class d {
             { categoryIndex: 3, indexes: [20, 29] },
             { categoryIndex: 4, indexes: [30, 39] },
             { categoryIndex: 5, indexes: [40, 49] },
-            { categoryIndex: 6, indexes: [50, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 6, indexes: [50, Number.POSITIVE_INFINITY] }
+          ]
         },
         pollutants: {
           PM2_5: {
@@ -2893,10 +2679,10 @@ class d {
                 { indexes: [40, 49], amounts: [91, 140] },
                 {
                   indexes: [50, Number.POSITIVE_INFINITY],
-                  amounts: [141, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [141, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           PM10: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -2912,10 +2698,10 @@ class d {
                 { indexes: [40, 49], amounts: [196, 270] },
                 {
                   indexes: [50, Number.POSITIVE_INFINITY],
-                  amounts: [271, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [271, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           OZONE: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -2931,10 +2717,10 @@ class d {
                 { indexes: [40, 49], amounts: [161, 180] },
                 {
                   indexes: [50, Number.POSITIVE_INFINITY],
-                  amounts: [181, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [181, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           NO2: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -2950,10 +2736,10 @@ class d {
                 { indexes: [40, 49], amounts: [101, 150] },
                 {
                   indexes: [50, Number.POSITIVE_INFINITY],
-                  amounts: [151, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [151, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           SO2: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -2967,14 +2753,11 @@ class d {
                 { indexes: [20, 29], amounts: [41, 125] },
                 { indexes: [30, 39], amounts: [126, 190] },
                 { indexes: [40, 49], amounts: [191, 275] },
-                {
-                  indexes: [50, Number.POSITIVE_INFINITY],
-                  amounts: [276, Number.MAX_VALUE],
-                },
-              ],
-            },
-          },
-        },
+                { indexes: [50, Number.POSITIVE_INFINITY], amounts: [276, Number.MAX_VALUE] }
+              ]
+            }
+          }
+        }
       },
       HJ6332012: {
         weatherKitScale: { name: "HJ6332012" },
@@ -2986,8 +2769,8 @@ class d {
             { categoryIndex: 3, indexes: [101, 150] },
             { categoryIndex: 4, indexes: [151, 200] },
             { categoryIndex: 5, indexes: [201, 300] },
-            { categoryIndex: 6, indexes: [301, 500] },
-          ],
+            { categoryIndex: 6, indexes: [301, 500] }
+          ]
         },
         pollutants: {
           SO2_24H: {
@@ -3003,9 +2786,9 @@ class d {
                 { indexes: [151, 200], amounts: [476, 800] },
                 { indexes: [201, 300], amounts: [801, 1600] },
                 { indexes: [301, 400], amounts: [1601, 2100] },
-                { indexes: [401, 500], amounts: [2101, 2620] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [2101, 2620] }
+              ]
+            }
           },
           SO2: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3017,9 +2800,9 @@ class d {
                 { indexes: [0, 50], amounts: [0, 150] },
                 { indexes: [51, 100], amounts: [151, 500] },
                 { indexes: [101, 150], amounts: [501, 650] },
-                { indexes: [151, 200], amounts: [651, 800] },
-              ],
-            },
+                { indexes: [151, 200], amounts: [651, 800] }
+              ]
+            }
           },
           NO2_24H: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3034,9 +2817,9 @@ class d {
                 { indexes: [151, 200], amounts: [181, 280] },
                 { indexes: [201, 300], amounts: [281, 565] },
                 { indexes: [301, 400], amounts: [566, 750] },
-                { indexes: [401, 500], amounts: [751, 940] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [751, 940] }
+              ]
+            }
           },
           NO2: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3051,9 +2834,9 @@ class d {
                 { indexes: [151, 200], amounts: [701, 1200] },
                 { indexes: [201, 300], amounts: [1201, 2340] },
                 { indexes: [301, 400], amounts: [2341, 3090] },
-                { indexes: [401, 500], amounts: [3091, 3840] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [3091, 3840] }
+              ]
+            }
           },
           PM10_24H: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3068,9 +2851,9 @@ class d {
                 { indexes: [151, 200], amounts: [251, 350] },
                 { indexes: [201, 300], amounts: [351, 420] },
                 { indexes: [301, 400], amounts: [421, 500] },
-                { indexes: [401, 500], amounts: [501, 600] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [501, 600] }
+              ]
+            }
           },
           CO_24H: {
             units: "MILLIGRAMS_PER_CUBIC_METER",
@@ -3085,9 +2868,9 @@ class d {
                 { indexes: [151, 200], amounts: [15, 24] },
                 { indexes: [201, 300], amounts: [25, 36] },
                 { indexes: [301, 400], amounts: [37, 48] },
-                { indexes: [401, 500], amounts: [49, 60] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [49, 60] }
+              ]
+            }
           },
           CO: {
             units: "MILLIGRAMS_PER_CUBIC_METER",
@@ -3102,9 +2885,9 @@ class d {
                 { indexes: [151, 200], amounts: [36, 60] },
                 { indexes: [201, 300], amounts: [61, 90] },
                 { indexes: [301, 400], amounts: [91, 120] },
-                { indexes: [401, 500], amounts: [121, 150] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [121, 150] }
+              ]
+            }
           },
           OZONE: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3119,9 +2902,9 @@ class d {
                 { indexes: [151, 200], amounts: [301, 400] },
                 { indexes: [201, 300], amounts: [401, 800] },
                 { indexes: [301, 400], amounts: [801, 1e3] },
-                { indexes: [401, 500], amounts: [1001, 1200] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [1001, 1200] }
+              ]
+            }
           },
           OZONE_8H: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3134,9 +2917,9 @@ class d {
                 { indexes: [51, 100], amounts: [101, 160] },
                 { indexes: [101, 150], amounts: [161, 215] },
                 { indexes: [151, 200], amounts: [216, 265] },
-                { indexes: [201, 300], amounts: [266, 800] },
-              ],
-            },
+                { indexes: [201, 300], amounts: [266, 800] }
+              ]
+            }
           },
           PM2_5_24H: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3151,11 +2934,11 @@ class d {
                 { indexes: [151, 200], amounts: [116, 150] },
                 { indexes: [201, 300], amounts: [151, 250] },
                 { indexes: [301, 400], amounts: [251, 350] },
-                { indexes: [401, 500], amounts: [351, 500] },
-              ],
-            },
-          },
-        },
+                { indexes: [401, 500], amounts: [351, 500] }
+              ]
+            }
+          }
+        }
       },
       HJ6332025_DRAFT: {
         weatherKitScale: { name: "HJ6332012" },
@@ -3167,8 +2950,8 @@ class d {
             { categoryIndex: 3, indexes: [101, 150] },
             { categoryIndex: 4, indexes: [151, 200] },
             { categoryIndex: 5, indexes: [201, 300] },
-            { categoryIndex: 6, indexes: [301, 500] },
-          ],
+            { categoryIndex: 6, indexes: [301, 500] }
+          ]
         },
         pollutants: {
           SO2_24H: {
@@ -3184,30 +2967,24 @@ class d {
                 { indexes: [151, 200], amounts: [476, 800] },
                 { indexes: [201, 300], amounts: [801, 1600] },
                 { indexes: [301, 400], amounts: [1601, 2100] },
-                { indexes: [401, 500], amounts: [2101, 2620] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [2101, 2620] }
+              ]
+            }
           },
           SO2: {
             units: "MICROGRAMS_PER_CUBIC_METER",
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 150] },
-              max: {
-                indexes: [200, 200],
-                amounts: [801, Number.POSITIVE_INFINITY],
-              },
+              max: { indexes: [200, 200], amounts: [801, Number.POSITIVE_INFINITY] },
               value: [
                 { indexes: [0, 50], amounts: [0, 150] },
                 { indexes: [51, 100], amounts: [151, 500] },
                 { indexes: [101, 150], amounts: [501, 650] },
                 { indexes: [151, 200], amounts: [651, 800] },
-                {
-                  indexes: [200, 200],
-                  amounts: [801, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                { indexes: [200, 200], amounts: [801, Number.POSITIVE_INFINITY] }
+              ]
+            }
           },
           NO2_24H: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3222,9 +2999,9 @@ class d {
                 { indexes: [151, 200], amounts: [181, 280] },
                 { indexes: [201, 300], amounts: [281, 565] },
                 { indexes: [301, 400], amounts: [566, 750] },
-                { indexes: [401, 500], amounts: [751, 940] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [751, 940] }
+              ]
+            }
           },
           NO2: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3239,9 +3016,9 @@ class d {
                 { indexes: [151, 200], amounts: [701, 1200] },
                 { indexes: [201, 300], amounts: [1201, 2340] },
                 { indexes: [301, 400], amounts: [2341, 3090] },
-                { indexes: [401, 500], amounts: [3091, 3840] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [3091, 3840] }
+              ]
+            }
           },
           CO_24H: {
             units: "MILLIGRAMS_PER_CUBIC_METER",
@@ -3256,9 +3033,9 @@ class d {
                 { indexes: [151, 200], amounts: [15, 24] },
                 { indexes: [201, 300], amounts: [25, 36] },
                 { indexes: [301, 400], amounts: [37, 48] },
-                { indexes: [401, 500], amounts: [49, 60] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [49, 60] }
+              ]
+            }
           },
           CO: {
             units: "MILLIGRAMS_PER_CUBIC_METER",
@@ -3273,31 +3050,25 @@ class d {
                 { indexes: [151, 200], amounts: [36, 60] },
                 { indexes: [201, 300], amounts: [61, 90] },
                 { indexes: [301, 400], amounts: [91, 120] },
-                { indexes: [401, 500], amounts: [121, 150] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [121, 150] }
+              ]
+            }
           },
           OZONE_8H: {
             units: "MICROGRAMS_PER_CUBIC_METER",
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 100] },
-              max: {
-                indexes: [300, 300],
-                amounts: [801, Number.POSITIVE_INFINITY],
-              },
+              max: { indexes: [300, 300], amounts: [801, Number.POSITIVE_INFINITY] },
               value: [
                 { indexes: [0, 50], amounts: [0, 100] },
                 { indexes: [51, 100], amounts: [101, 160] },
                 { indexes: [101, 150], amounts: [161, 215] },
                 { indexes: [151, 200], amounts: [216, 265] },
                 { indexes: [201, 300], amounts: [266, 800] },
-                {
-                  indexes: [300, 300],
-                  amounts: [801, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                { indexes: [300, 300], amounts: [801, Number.POSITIVE_INFINITY] }
+              ]
+            }
           },
           OZONE: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3312,9 +3083,9 @@ class d {
                 { indexes: [151, 200], amounts: [301, 400] },
                 { indexes: [201, 300], amounts: [401, 800] },
                 { indexes: [301, 400], amounts: [801, 1e3] },
-                { indexes: [401, 500], amounts: [1001, 1200] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [1001, 1200] }
+              ]
+            }
           },
           PM10_24H: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3329,9 +3100,9 @@ class d {
                 { indexes: [151, 200], amounts: [251, 350] },
                 { indexes: [201, 300], amounts: [351, 420] },
                 { indexes: [301, 400], amounts: [421, 500] },
-                { indexes: [401, 500], amounts: [501, 600] },
-              ],
-            },
+                { indexes: [401, 500], amounts: [501, 600] }
+              ]
+            }
           },
           PM2_5_24H: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3346,11 +3117,11 @@ class d {
                 { indexes: [151, 200], amounts: [116, 150] },
                 { indexes: [201, 300], amounts: [151, 250] },
                 { indexes: [301, 400], amounts: [251, 350] },
-                { indexes: [401, 500], amounts: [351, 500] },
-              ],
-            },
-          },
-        },
+                { indexes: [401, 500], amounts: [351, 500] }
+              ]
+            }
+          }
+        }
       },
       EPA_NowCast: {
         weatherKitScale: { name: "EPA_NowCast" },
@@ -3362,8 +3133,8 @@ class d {
             { categoryIndex: 3, indexes: [101, 150] },
             { categoryIndex: 4, indexes: [151, 200] },
             { categoryIndex: 5, indexes: [201, 300] },
-            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] }
+          ]
         },
         pollutants: {
           OZONE_8H: {
@@ -3380,10 +3151,10 @@ class d {
                 { indexes: [201, 300], amounts: [0.106, 0.2] },
                 {
                   indexes: [301, Number.POSITIVE_INFINITY],
-                  amounts: [0.201, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [0.201, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           OZONE: {
             units: "PARTS_PER_MILLION",
@@ -3398,10 +3169,10 @@ class d {
                 { indexes: [301, 500], amounts: [0.405, 0.604] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [0.605, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [0.605, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           PM2_5_24H: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3418,10 +3189,10 @@ class d {
                 { indexes: [301, 500], amounts: [225.5, 325.4] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [325.5, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [325.5, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           PM10_24H: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3438,10 +3209,10 @@ class d {
                 { indexes: [301, 500], amounts: [425, 604] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [605, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [605, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           CO_8H: {
             units: "PARTS_PER_MILLION",
@@ -3458,10 +3229,10 @@ class d {
                 { indexes: [301, 500], amounts: [30.5, 50.4] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [50.5, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [50.5, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           SO2: {
             units: "PARTS_PER_BILLION",
@@ -3478,10 +3249,10 @@ class d {
                 { indexes: [301, 500], amounts: [605, 1004] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [1005, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [1005, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           NO2: {
             units: "PARTS_PER_BILLION",
@@ -3498,12 +3269,12 @@ class d {
                 { indexes: [301, 500], amounts: [1250, 2049] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [2050, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
-          },
-        },
+                  amounts: [2050, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
+          }
+        }
       },
       WAQI_InstantCast_US: {
         weatherKitScale: { name: "EPA_NowCast", maxIndex: 500 },
@@ -3515,8 +3286,8 @@ class d {
             { categoryIndex: 3, indexes: [101, 150] },
             { categoryIndex: 4, indexes: [151, 200] },
             { categoryIndex: 5, indexes: [201, 300] },
-            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] }
+          ]
         },
         pollutants: {
           OZONE: {
@@ -3534,10 +3305,10 @@ class d {
                 { indexes: [301, 500], amounts: [405.1, 605] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [605.1, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [605.1, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           PM2_5: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3554,10 +3325,10 @@ class d {
                 { indexes: [301, 500], amounts: [225.5, 325.4] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [325.5, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [325.5, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           PM10: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3574,10 +3345,10 @@ class d {
                 { indexes: [301, 500], amounts: [425, 604] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [605, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [605, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           CO: {
             units: "PARTS_PER_BILLION",
@@ -3594,10 +3365,10 @@ class d {
                 { indexes: [301, 500], amounts: [30401, 50400] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [50401, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [50401, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           SO2: {
             units: "PARTS_PER_BILLION",
@@ -3614,10 +3385,10 @@ class d {
                 { indexes: [301, 500], amounts: [605, 1004] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [1005, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [1005, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           NO2: {
             units: "PARTS_PER_BILLION",
@@ -3634,12 +3405,12 @@ class d {
                 { indexes: [301, 500], amounts: [1250, 2049] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [2050, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
-          },
-        },
+                  amounts: [2050, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
+          }
+        }
       },
       WAQI_InstantCast_CN: {
         weatherKitScale: { name: "HJ6332012", maxIndex: 500 },
@@ -3651,8 +3422,8 @@ class d {
             { categoryIndex: 3, indexes: [101, 150] },
             { categoryIndex: 4, indexes: [151, 200] },
             { categoryIndex: 5, indexes: [201, 300] },
-            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] }
+          ]
         },
         pollutants: {
           SO2: {
@@ -3671,10 +3442,10 @@ class d {
                 { indexes: [401, 500], amounts: [2101, 2620] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [2602, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [2602, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           NO2: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3692,10 +3463,10 @@ class d {
                 { indexes: [401, 500], amounts: [3091, 3840] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [3841, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [3841, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           PM10: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3713,10 +3484,10 @@ class d {
                 { indexes: [401, 500], amounts: [501, 600] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [601, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [601, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           CO: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3734,10 +3505,10 @@ class d {
                 { indexes: [401, 500], amounts: [120001, 15e4] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [150001, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [150001, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           OZONE: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3755,10 +3526,10 @@ class d {
                 { indexes: [401, 500], amounts: [1001, 1200] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [1201, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [1201, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           PM2_5: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3776,12 +3547,12 @@ class d {
                 { indexes: [401, 500], amounts: [351, 500] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [501, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
-          },
-        },
+                  amounts: [501, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
+          }
+        }
       },
       WAQI_InstantCast_CN_25_DRAFT: {
         weatherKitScale: { name: "HJ6332012", maxIndex: 500 },
@@ -3793,8 +3564,8 @@ class d {
             { categoryIndex: 3, indexes: [101, 150] },
             { categoryIndex: 4, indexes: [151, 200] },
             { categoryIndex: 5, indexes: [201, 300] },
-            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] }
+          ]
         },
         pollutants: {
           SO2: {
@@ -3802,21 +3573,15 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 150] },
-              max: {
-                indexes: [200, 200],
-                amounts: [801, Number.POSITIVE_INFINITY],
-              },
+              max: { indexes: [200, 200], amounts: [801, Number.POSITIVE_INFINITY] },
               value: [
                 { indexes: [0, 50], amounts: [0, 150] },
                 { indexes: [51, 100], amounts: [151, 500] },
                 { indexes: [101, 150], amounts: [501, 650] },
                 { indexes: [151, 200], amounts: [651, 800] },
-                {
-                  indexes: [200, 200],
-                  amounts: [801, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                { indexes: [200, 200], amounts: [801, Number.POSITIVE_INFINITY] }
+              ]
+            }
           },
           NO2: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3834,10 +3599,10 @@ class d {
                 { indexes: [401, 500], amounts: [3091, 3840] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [3841, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [3841, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           CO: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3855,10 +3620,10 @@ class d {
                 { indexes: [401, 500], amounts: [120001, 15e4] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [150001, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [150001, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           OZONE: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3876,10 +3641,10 @@ class d {
                 { indexes: [401, 500], amounts: [1001, 1200] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [1201, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [1201, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           PM10: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3897,10 +3662,10 @@ class d {
                 { indexes: [401, 500], amounts: [501, 600] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [601, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
+                  amounts: [601, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
           },
           PM2_5: {
             units: "MICROGRAMS_PER_CUBIC_METER",
@@ -3918,12 +3683,12 @@ class d {
                 { indexes: [401, 500], amounts: [351, 500] },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [501, Number.POSITIVE_INFINITY],
-                },
-              ],
-            },
-          },
-        },
+                  amounts: [501, Number.POSITIVE_INFINITY]
+                }
+              ]
+            }
+          }
+        }
       },
       HK_AQHI: {
         weatherKitScale: { name: "HK.AQHI" },
@@ -3940,32 +3705,23 @@ class d {
             { categoryIndex: 8, indexes: [12.82, 14.94] },
             { categoryIndex: 9, indexes: [14.95, 17.08] },
             { categoryIndex: 10, indexes: [17.09, 19.21] },
-            { categoryIndex: 11, indexes: [19.22, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 11, indexes: [19.22, Number.POSITIVE_INFINITY] }
+          ]
         },
         betas: {
           NO2: 0.0004462559,
           SO2: 0.0001393235,
           O3: 0.0004888034,
           PM10: 0.0002821751,
-          PM2_5: 0.0002180567,
+          PM2_5: 0.0002180567
         },
         pollutants: {
           NO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
           SO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          OZONE: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-          PM10: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-          PM2_5: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-        },
+          OZONE: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
+          PM10: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
+          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+        }
       },
       CA_AQHI: {
         weatherKitScale: { name: "CA.AQHI" },
@@ -3982,18 +3738,15 @@ class d {
             { categoryIndex: 8, indexes: [7.29, 8.32] },
             { categoryIndex: 9, indexes: [8.33, 9.36] },
             { categoryIndex: 10, indexes: [9.37, 10.4] },
-            { categoryIndex: 11, indexes: [10.41, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 11, indexes: [10.41, Number.POSITIVE_INFINITY] }
+          ]
         },
         betas: { NO2: 871e-6, O3: 537e-6, PM2_5: 487e-6 },
         pollutants: {
           NO2: { units: "PARTS_PER_BILLION", stpConversionFactor: -1 },
           OZONE: { units: "PARTS_PER_BILLION", stpConversionFactor: -1 },
-          PM2_5: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-        },
+          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+        }
       },
       CN_DEATH_AQHI: {
         weatherKitScale: { name: "CN.AQHI" },
@@ -4010,22 +3763,16 @@ class d {
             { categoryIndex: 8, indexes: [14.029, 16.032] },
             { categoryIndex: 9, indexes: [16.033, 18.036] },
             { categoryIndex: 10, indexes: [18.037, 20.04] },
-            { categoryIndex: 11, indexes: [20.041, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 11, indexes: [20.041, Number.POSITIVE_INFINITY] }
+          ]
         },
         betas: { NO2: 9e-4, SO2: 59e-5, O3: 24e-5, PM2_5: 22e-5 },
         pollutants: {
           NO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
           SO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          OZONE: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-          PM2_5: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-        },
+          OZONE: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
+          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+        }
       },
       CN_DEATH_HK_AQHI: {
         weatherKitScale: { name: "CN.AQHI" },
@@ -4042,32 +3789,17 @@ class d {
             { categoryIndex: 8, indexes: [14.029, 16.032] },
             { categoryIndex: 9, indexes: [16.033, 18.036] },
             { categoryIndex: 10, indexes: [18.037, 20.04] },
-            { categoryIndex: 11, indexes: [20.041, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 11, indexes: [20.041, Number.POSITIVE_INFINITY] }
+          ]
         },
-        betas: {
-          NO2: 9e-4,
-          SO2: 59e-5,
-          O3: 24e-5,
-          PM10: 0.0002821751,
-          PM2_5: 0.0002180567,
-        },
+        betas: { NO2: 9e-4, SO2: 59e-5, O3: 24e-5, PM10: 0.0002821751, PM2_5: 0.0002180567 },
         pollutants: {
           NO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
           SO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          OZONE: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-          PM10: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-          PM2_5: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-        },
+          OZONE: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
+          PM10: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
+          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+        }
       },
       AQHI_Multi_CN: {
         weatherKitScale: { name: "CA.AQHI" },
@@ -4084,28 +3816,17 @@ class d {
             { categoryIndex: 8, indexes: [40.9172, 46.7624] },
             { categoryIndex: 9, indexes: [46.7625, 52.6077] },
             { categoryIndex: 10, indexes: [52.6078, 58.453] },
-            { categoryIndex: 11, indexes: [58.4531, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 11, indexes: [58.4531, Number.POSITIVE_INFINITY] }
+          ]
         },
         beta: 0.369991,
-        weights: {
-          O3: 0.271273,
-          NO2: 0.390781,
-          PM2_5: 0.120648,
-          SO2: 0.217224,
-        },
+        weights: { O3: 0.271273, NO2: 0.390781, PM2_5: 0.120648, SO2: 0.217224 },
         pollutants: {
           NO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
           SO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          OZONE: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-          PM2_5: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-        },
+          OZONE: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
+          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+        }
       },
       AQHI_Multi_CN_HK: {
         weatherKitScale: { name: "CA.AQHI" },
@@ -4122,34 +3843,19 @@ class d {
             { categoryIndex: 8, indexes: [40.9172, 46.7624] },
             { categoryIndex: 9, indexes: [46.7625, 52.6077] },
             { categoryIndex: 10, indexes: [52.6078, 58.453] },
-            { categoryIndex: 11, indexes: [58.4531, Number.POSITIVE_INFINITY] },
-          ],
+            { categoryIndex: 11, indexes: [58.4531, Number.POSITIVE_INFINITY] }
+          ]
         },
         beta: 0.369991,
-        weights: {
-          O3: 0.271273,
-          NO2: 0.390781,
-          PM10: 0.156123,
-          PM2_5: 0.120648,
-          SO2: 0.217224,
-        },
+        weights: { O3: 0.271273, NO2: 0.390781, PM10: 0.156123, PM2_5: 0.120648, SO2: 0.217224 },
         pollutants: {
           NO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
           SO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          OZONE: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-          PM10: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-          PM2_5: {
-            units: "MICROGRAMS_PER_CUBIC_METER",
-            stpConversionFactor: -1,
-          },
-        },
-      },
+          OZONE: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
+          PM10: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
+          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+        }
+      }
     },
     Pollutants: {
       co: "CO",
@@ -4160,27 +3866,22 @@ class d {
       nox: "NOX",
       pm25: "PM2_5",
       pm10: "PM10",
-      other: "NOT_AVAILABLE",
+      other: "NOT_AVAILABLE"
     },
-    CompareCategoryIndexes: {
-      BETTER: "BETTER",
-      SAME: "SAME",
-      UNKNOWN: "UNKNOWN",
-      WORSE: "WORSE",
-    },
+    CompareCategoryIndexes: { BETTER: "BETTER", SAME: "SAME", UNKNOWN: "UNKNOWN", WORSE: "WORSE" },
     Units: {
       WeatherKit: {
         ugm3: "MICROGRAMS_PER_CUBIC_METER",
         mgm3: "MILLIGRAMS_PER_CUBIC_METER",
         ppb: "PARTS_PER_BILLION",
-        ppm: "PARTS_PER_MILLION",
+        ppm: "PARTS_PER_MILLION"
       },
       Friendly: {
         MICROGRAMS_PER_CUBIC_METER: "μg/m3",
         MILLIGRAMS_PER_CUBIC_METER: "mg/m3",
         PARTS_PER_BILLION: "ppb",
-        PARTS_PER_MILLION: "ppm",
-      },
+        PARTS_PER_MILLION: "ppm"
+      }
     },
     STP_ConversionFactors: {
       US: {
@@ -4190,7 +3891,7 @@ class d {
         CO: 1.14491990608754,
         C6H6: 3.192940861982224,
         NH3: 0.696148908267651,
-        NO: 1.226507201073285,
+        NO: 1.226507201073285
       },
       EU: {
         OZONE: 1.995358823128092,
@@ -4199,27 +3900,21 @@ class d {
         CO: 1.164447791233157,
         C6H6: 3.247400027289784,
         NH3: 0.708022503837626,
-        NO: 1.247426648473478,
-      },
-    },
+        NO: 1.247426648473478
+      }
+    }
   };
   static ConvertUnit(e, a, n, r = -1, i = -1) {
     t.info("☑️ ConvertUnit");
     const o = d.Config.Units.Friendly;
-    if (
-      (t.info(`Convert ${e} from ${o[a]} with ${r} to ${o[n]} with ${i}`),
-      e < 0)
-    )
+    if ((t.info(`Convert ${e} from ${o[a]} with ${r} to ${o[n]} with ${i}`), e < 0))
       return (t.error("ConvertUnit", `Amount ${e} < 0`), -1);
     const s = Number(e.toFixed(15)),
       { ugm3: c, mgm3: u, ppb: m, ppm: g } = d.Config.Units.WeatherKit,
       h = [m, g],
       N = [...h, c, u];
     if (!N.includes(a) || !N.includes(n))
-      return (
-        t.error("ConvertUnit", "不支持的单位", `from: ${a}`, `to: ${n}`),
-        -1
-      );
+      return (t.error("ConvertUnit", "不支持的单位", `from: ${a}`, `to: ${n}`), -1);
     const p = h.includes(a),
       y = h.includes(n),
       I = p && y;
@@ -4230,17 +3925,15 @@ class d {
             "ConvertUnit",
             "无效的STP conversion factor",
             `fromStpConversionFactor: ${r}`,
-            `toStpConversionFactor: ${i}`,
+            `toStpConversionFactor: ${i}`
           ),
           -1
         );
       const e = d.ConvertUnit(s, a, c, r);
       return d.ConvertUnit(e, c, n, -1, i);
     }
-    if (!I && p && r <= 0)
-      return (t.error("ConvertUnit", `fromStpConversionFactor ${r} <= 0`), -1);
-    if (!I && y && i <= 0)
-      return (t.error("ConvertUnit", `toStpConversionFactor ${i} <= 0`), -1);
+    if (!I && p && r <= 0) return (t.error("ConvertUnit", `fromStpConversionFactor ${r} <= 0`), -1);
+    if (!I && y && i <= 0) return (t.error("ConvertUnit", `toStpConversionFactor ${i} <= 0`), -1);
     const { multiply: C, divide: x } = l;
     switch (a) {
       case g:
@@ -4314,8 +4007,7 @@ var g, h, N, p, y, I, C, x, f, A, S, T, E, O, v, b, R, _, P, M, w, F, U;
   new Float64Array(m.buffer),
   new Uint16Array(new Uint8Array([1, 0]).buffer)[0],
   (function (e) {
-    ((e[(e.UTF8_BYTES = 1)] = "UTF8_BYTES"),
-      (e[(e.UTF16_STRING = 2)] = "UTF16_STRING"));
+    ((e[(e.UTF8_BYTES = 1)] = "UTF8_BYTES"), (e[(e.UTF16_STRING = 2)] = "UTF16_STRING"));
   })(g || (g = {})),
   (function (e) {
     ((e[(e.UNKNOWN = 0)] = "UNKNOWN"),
@@ -4518,8 +4210,7 @@ var g, h, N, p, y, I, C, x, f, A, S, T, E, O, v, b, R, _, P, M, w, F, U;
       (e[(e.UNKNOWN6 = 6)] = "UNKNOWN6"),
       (e[(e.UNKNOWN7 = 7)] = "UNKNOWN7"),
       (e[(e.UNKNOWN8 = 8)] = "UNKNOWN8"),
-      (e[(e.TEMPERATURE_FEELS_LIKE_DETAILS = 9)] =
-        "TEMPERATURE_FEELS_LIKE_DETAILS"),
+      (e[(e.TEMPERATURE_FEELS_LIKE_DETAILS = 9)] = "TEMPERATURE_FEELS_LIKE_DETAILS"),
       (e[(e.UNKNOWN10 = 10)] = "UNKNOWN10"),
       (e[(e.TRENDS = 11)] = "TRENDS"),
       (e[(e.UV_DETAILS = 12)] = "UV_DETAILS"),
@@ -4590,7 +4281,7 @@ class W {
       nox: "NOX",
       pm25: "PM2_5",
       pm10: "PM10",
-      other: "NOT_AVAILABLE",
+      other: "NOT_AVAILABLE"
     },
     WeatherCondition: {
       晴朗: "CLEAR",
@@ -4603,7 +4294,7 @@ class W {
       下雪: "SNOW",
       中雪: "SNOW",
       大雪: "HEAVY_SNOW",
-      冰雹: "HAIL",
+      冰雹: "HAIL"
     },
     PrecipitationType: {
       晴朗: "CLEAR",
@@ -4612,55 +4303,43 @@ class W {
       雨: "RAIN",
       snow: "SNOW",
       雪: "SNOW",
-      冰雹: "HAIL",
+      冰雹: "HAIL"
     },
     Precipitation: {
-      Level: {
-        INVALID: -1,
-        NO: 0,
-        LIGHT: 1,
-        MODERATE: 2,
-        HEAVY: 3,
-        EXTREME: 4,
-      },
+      Level: { INVALID: -1, NO: 0, LIGHT: 1, MODERATE: 2, HEAVY: 3, EXTREME: 4 },
       Range: {
         radar: {
           NO: [0, 0.031],
           LIGHT: [0.031, 0.25],
           MODERATE: [0.25, 0.35],
           HEAVY: [0.35, 0.48],
-          EXTREME: [0.48, Number.MAX_VALUE],
+          EXTREME: [0.48, Number.MAX_VALUE]
         },
         mmph: {
           NO: [0, 0.08],
           LIGHT: [0.08, 3.44],
           MODERATE: [3.44, 11.33],
           HEAVY: [11.33, 51.3],
-          EXTREME: [51.3, Number.MAX_VALUE],
+          EXTREME: [51.3, Number.MAX_VALUE]
         },
         precipitation: {
           NO: [0, 0.01],
           LIGHT: [0.01, 0.6],
           MODERATE: [0.6, 1.65],
           HEAVY: [1.65, 8],
-          EXTREME: [8, 205],
-        },
-      },
-    },
+          EXTREME: [8, 205]
+        }
+      }
+    }
   };
   static WeatherCondition(e) {
     t.info("☑️ WeatherCondition", `sentence: ${e}`);
-    const a =
-      Object.entries(W.#C.WeatherCondition).find(([t]) => e.includes(t))?.[1] ??
-      "CLEAR";
+    const a = Object.entries(W.#C.WeatherCondition).find(([t]) => e.includes(t))?.[1] ?? "CLEAR";
     return (t.info(`✅ WeatherCondition: ${a}`), a);
   }
   static PrecipitationType(e) {
     t.info("☑️ PrecipitationType", `sentence: ${e}`);
-    const a =
-      Object.entries(W.#C.PrecipitationType).find(([t]) =>
-        e.includes(t),
-      )?.[1] ?? "CLEAR";
+    const a = Object.entries(W.#C.PrecipitationType).find(([t]) => e.includes(t))?.[1] ?? "CLEAR";
     return (t.info(`✅ PrecipitationType: ${a}`), a);
   }
   static Minute(e = [], a = "", n = "mmph") {
@@ -4669,12 +4348,8 @@ class W {
     return (
       (e = e.map((e, t) => {
         if (
-          ((e.precipitationIntensity =
-            Math.trunc(1e6 * e.precipitationIntensity) / 1e6),
-          (e.perceivedPrecipitationIntensity = W.#x(
-            e.precipitationIntensity,
-            n,
-          )),
+          ((e.precipitationIntensity = Math.trunc(1e6 * e.precipitationIntensity) / 1e6),
+          (e.perceivedPrecipitationIntensity = W.#x(e.precipitationIntensity, n)),
           e.perceivedPrecipitationIntensity > 2)
         ) {
           switch (r) {
@@ -4724,10 +4399,7 @@ class W {
               e.condition = `POSSIBLE_${r}`;
           }
           ((e.summaryCondition = r), (e.clear = !1));
-        } else
-          ((e.condition = "CLEAR"),
-            (e.summaryCondition = "CLEAR"),
-            (e.clear = !0));
+        } else ((e.condition = "CLEAR"), (e.summaryCondition = "CLEAR"), (e.clear = !0));
         return e;
       })),
       t.info("✅ Minute"),
@@ -4743,7 +4415,7 @@ class W {
         precipitationChance: 0,
         precipitationIntensity: 0,
         maxCondition: "",
-        clear: !0,
+        clear: !0
       },
       r = Math.min(71, e.length);
     for (let i = 0; i < r; i++) {
@@ -4767,10 +4439,7 @@ class W {
         default:
           o.summaryCondition !== s.summaryCondition
             ? ((n.endTime = o.startTime),
-              t.debug(
-                `Summaries[${i}]`,
-                JSON.stringify({ ...s, ...n }, null, 2),
-              ),
+              t.debug(`Summaries[${i}]`, JSON.stringify({ ...s, ...n }, null, 2)),
               a.push({ ...n }),
               (n.startTime = o.startTime),
               (n.condition = o.summaryCondition),
@@ -4778,39 +4447,28 @@ class W {
               (n.precipitationIntensity = o.precipitationIntensity),
               (n.maxCondition = o.condition),
               (n.clear = o.clear))
-            : ((n.precipitationChance = Math.max(
-                n.precipitationChance,
-                o.precipitationChance,
-              )),
+            : ((n.precipitationChance = Math.max(n.precipitationChance, o.precipitationChance)),
               (n.precipitationIntensity = Math.max(
                 n.precipitationIntensity,
-                o.precipitationIntensity,
+                o.precipitationIntensity
               )),
               n.precipitationIntensity === o.precipitationIntensity &&
                 (n.maxCondition = o.condition));
       }
     }
-    return (
-      t.debug(`Summaries: ${JSON.stringify(a, null, 2)}`),
-      t.info("✅ Summary"),
-      a
-    );
+    return (t.debug(`Summaries: ${JSON.stringify(a, null, 2)}`), t.info("✅ Summary"), a);
   }
   static Condition(e = []) {
     t.info("☑️ Condition");
     const a = [];
     if (!e.length)
-      return (
-        t.debug(`Conditions: ${JSON.stringify(a, null, 2)}`),
-        t.info("✅ Condition"),
-        a
-      );
+      return (t.debug(`Conditions: ${JSON.stringify(a, null, 2)}`), t.info("✅ Condition"), a);
     for (let n = 1; n < e.length; n++)
       if (e[n - 1].clear === e[n].clear)
         return (
           t.warn(
             "Condition",
-            `Adjacent summaries have the same clear state at indexes ${n - 1} and ${n}`,
+            `Adjacent summaries have the same clear state at indexes ${n - 1} and ${n}`
           ),
           t.debug(`Conditions: ${JSON.stringify(a, null, 2)}`),
           t.info("✅ Condition"),
@@ -4829,10 +4487,10 @@ class W {
                 forecastToken: "START_STOP",
                 parameters: [
                   { date: r.startTime, type: "FIRST_AT" },
-                  { date: r.endTime, type: "SECOND_AT" },
+                  { date: r.endTime, type: "SECOND_AT" }
                 ],
                 startTime: n.startTime,
-                endTime: n.endTime,
+                endTime: n.endTime
               })
             : a.push({
                 beginCondition: r.maxCondition,
@@ -4840,7 +4498,7 @@ class W {
                 forecastToken: "START",
                 parameters: [{ date: r.startTime, type: "FIRST_AT" }],
                 startTime: n.startTime,
-                endTime: n.endTime,
+                endTime: n.endTime
               })
           : a.push({
               beginCondition: n.maxCondition,
@@ -4848,7 +4506,7 @@ class W {
               forecastToken: "CLEAR",
               parameters: [],
               startTime: n.startTime,
-              endTime: 0,
+              endTime: 0
             })
         : r
           ? i
@@ -4858,10 +4516,10 @@ class W {
                 forecastToken: "STOP_START",
                 parameters: [
                   { date: n.endTime, type: "FIRST_AT" },
-                  { date: i.startTime, type: "SECOND_AT" },
+                  { date: i.startTime, type: "SECOND_AT" }
                 ],
                 startTime: n.startTime,
-                endTime: n.endTime,
+                endTime: n.endTime
               })
             : a.push({
                 beginCondition: n.maxCondition,
@@ -4869,7 +4527,7 @@ class W {
                 forecastToken: "STOP",
                 parameters: [{ date: n.endTime, type: "FIRST_AT" }],
                 startTime: n.startTime,
-                endTime: n.endTime,
+                endTime: n.endTime
               })
           : a.push({
               beginCondition: n.maxCondition,
@@ -4877,27 +4535,18 @@ class W {
               forecastToken: "CONSTANT",
               parameters: [],
               startTime: n.startTime,
-              endTime: 0,
+              endTime: 0
             });
     }
     const n = a.filter((e) => {
-      const a = [e.beginCondition, e.endCondition].every(
-        (e) => "number" == typeof S[e],
-      );
+      const a = [e.beginCondition, e.endCondition].every((e) => "number" == typeof S[e]);
       return (
         a ||
-          t.warn(
-            "Condition",
-            `Unsupported ConditionType: ${e.beginCondition}/${e.endCondition}`,
-          ),
+          t.warn("Condition", `Unsupported ConditionType: ${e.beginCondition}/${e.endCondition}`),
         a
       );
     });
-    return (
-      t.debug(`Conditions: ${JSON.stringify(n, null, 2)}`),
-      t.info("✅ Condition"),
-      n
-    );
+    return (t.debug(`Conditions: ${JSON.stringify(n, null, 2)}`), t.info("✅ Condition"), n);
   }
   static #x(e, t = "mmph") {
     const a = W.#C.Precipitation.Range[t];
@@ -4908,15 +4557,8 @@ class W {
         : e > a.LIGHT[0] && e <= a.LIGHT[1]
           ? (n = Math.min(1, (e - a.LIGHT[0]) / (a.LIGHT[1] - a.LIGHT[0])))
           : e > a.MODERATE[0] && e <= a.MODERATE[1]
-            ? (n =
-                1 +
-                Math.min(
-                  1,
-                  (e - a.MODERATE[0]) / (a.MODERATE[1] - a.MODERATE[0]),
-                ))
-            : e > a.HEAVY[0] &&
-              (n =
-                2 + Math.min(1, (e - a.HEAVY[0]) / (a.HEAVY[1] - a.HEAVY[0]))),
+            ? (n = 1 + Math.min(1, (e - a.MODERATE[0]) / (a.MODERATE[1] - a.MODERATE[0])))
+            : e > a.HEAVY[0] && (n = 2 + Math.min(1, (e - a.HEAVY[0]) / (a.HEAVY[1] - a.HEAVY[0]))),
       (n = Math.trunc(1e3 * n) / 1e3),
       n
     );
@@ -5002,7 +4644,7 @@ class $ {
       "zh-hant-tw": "zh_TW",
       "zh-hk": "zh_TW",
       "zh-mo": "zh_TW",
-      "zh-tw": "zh_TW",
+      "zh-tw": "zh_TW"
     },
     Pollutants: {
       co: "CO",
@@ -5013,7 +4655,7 @@ class $ {
       nox: "NOX",
       pm25: "PM2_5",
       pm10: "PM10",
-      other: "NOT_AVAILABLE",
+      other: "NOT_AVAILABLE"
     },
     WeatherAlert: {
       Events: {
@@ -5034,7 +4676,7 @@ class $ {
         15: "森林火险",
         16: "雷雨大风",
         17: "春季沙尘天气趋势预警",
-        18: "沙尘",
+        18: "沙尘"
       },
       Severities: {
         "00": "unknown",
@@ -5046,26 +4688,11 @@ class $ {
         2: "severe",
         3: "moderate",
         4: "minor",
-        5: "unknown",
+        5: "unknown"
       },
-      Sources: {
-        1: "US National Weather Service",
-        2: "Environment and Climate Change Canada",
-      },
-      Certainties: {
-        1: "observed",
-        2: "likely",
-        3: "possible",
-        4: "unlikely",
-        5: "unknown",
-      },
-      Urgencies: {
-        1: "immediate",
-        2: "expected",
-        3: "future",
-        4: "past",
-        5: "unknown",
-      },
+      Sources: { 1: "US National Weather Service", 2: "Environment and Climate Change Canada" },
+      Certainties: { 1: "observed", 2: "likely", 3: "possible", 4: "unlikely", 5: "unknown" },
+      Urgencies: { 1: "immediate", 2: "expected", 3: "future", 4: "past", 5: "unknown" },
       Categories: {
         1: "Geo",
         2: "Met",
@@ -5078,8 +4705,8 @@ class $ {
         9: "Transport",
         10: "Infra",
         11: "CBRNE",
-        12: "Other",
-      },
+        12: "Other"
+      }
     },
     Availability: {
       Minutely: [
@@ -5151,20 +4778,17 @@ class $ {
         "CO",
         "GY",
         "PY",
-        "AR",
+        "AR"
       ],
-      AirQuality: ["CN", "HK", "MO"],
-    },
+      AirQuality: ["CN", "HK", "MO"]
+    }
   };
   async #A() {
-    if (
-      (t.info("☑️ RealTime"),
-      "ok" === this.#f.realtime?.result?.realtime?.status)
-    )
+    if ((t.info("☑️ RealTime"), "ok" === this.#f.realtime?.result?.realtime?.status))
       return (t.info("✅ RealTime", "Using cache"), this.#f.realtime);
     const e = {
       url: `${this.endpoint}/realtime?lang=${this.language}&alert=true`,
-      headers: this.headers,
+      headers: this.headers
     };
     try {
       const a = await o(e).then((e) => JSON.parse(e?.body ?? "{}"));
@@ -5177,10 +4801,7 @@ class $ {
             case "error":
             case void 0:
               throw Error(
-                JSON.stringify({
-                  status: a?.result?.realtime?.status,
-                  reason: a?.result?.realtime,
-                }),
+                JSON.stringify({ status: a?.result?.realtime?.status, reason: a?.result?.realtime })
               );
           }
           if ("ok" === a?.result?.alert?.status) this.#f.alert = a.result.alert;
@@ -5198,14 +4819,11 @@ class $ {
     return {};
   }
   async Minutely() {
-    if (
-      (t.info("☑️ Minutely"),
-      !this.#l.Availability.Minutely.includes(this.country))
-    )
+    if ((t.info("☑️ Minutely"), !this.#l.Availability.Minutely.includes(this.country)))
       return void t.warn("Minutely", `Unsupported country: ${this.country}`);
     const e = {
       url: `${this.endpoint}/minutely?unit=metric:v2&lang=${this.language}`,
-      headers: this.headers,
+      headers: this.headers
     };
     let a;
     try {
@@ -5226,10 +4844,10 @@ class $ {
                   readTime: e,
                   reportedTime: t?.server_time,
                   temporarilyUnavailable: !1,
-                  sourceType: "MODELED",
+                  sourceType: "MODELED"
                 };
-              t.result.minutely.probability = t.result.minutely.probability.map(
-                (e) => Math.round(100 * e),
+              t.result.minutely.probability = t.result.minutely.probability.map((e) =>
+                Math.round(100 * e)
               );
               let r = new Date(1e3 * t?.server_time).setSeconds(0, 0);
               ((r = r.valueOf() / 1e3 - 60),
@@ -5238,36 +4856,30 @@ class $ {
                   condition: [],
                   forecastEnd: 0,
                   forecastStart: r,
-                  minutes: t?.result?.minutely?.precipitation_2h?.map(
-                    (e, a) => {
-                      const n = {
-                        perceivedPrecipitationIntensity: 0,
-                        precipitationChance: 0,
-                        precipitationIntensity: e,
-                        startTime: r + 60 * a,
-                      };
-                      return (
-                        (n.precipitationChance =
-                          a < 30
-                            ? t?.result?.minutely?.probability?.[0]
-                            : a < 60
-                              ? t?.result?.minutely?.probability?.[1]
-                              : a < 90
-                                ? t?.result?.minutely?.probability?.[2]
-                                : t?.result?.minutely?.probability?.[3]),
-                        n
-                      );
-                    },
-                  ),
-                  summary: [],
+                  minutes: t?.result?.minutely?.precipitation_2h?.map((e, a) => {
+                    const n = {
+                      perceivedPrecipitationIntensity: 0,
+                      precipitationChance: 0,
+                      precipitationIntensity: e,
+                      startTime: r + 60 * a
+                    };
+                    return (
+                      (n.precipitationChance =
+                        a < 30
+                          ? t?.result?.minutely?.probability?.[0]
+                          : a < 60
+                            ? t?.result?.minutely?.probability?.[1]
+                            : a < 90
+                              ? t?.result?.minutely?.probability?.[2]
+                              : t?.result?.minutely?.probability?.[3]),
+                      n
+                    );
+                  }),
+                  summary: []
                 }),
                 (a.minutes.length = Math.min(85, a.minutes.length)),
                 (a.forecastEnd = r + 60 * a.minutes.length),
-                (a.minutes = W.Minute(
-                  a.minutes,
-                  t?.result?.minutely?.description,
-                  "mmph",
-                )),
+                (a.minutes = W.Minute(a.minutes, t?.result?.minutely?.description, "mmph")),
                 (a.summary = W.Summary(a.minutes)),
                 (a.condition = W.Condition(a.summary)));
               break;
@@ -5276,10 +4888,7 @@ class $ {
             case "failed":
             case void 0:
               throw Error(
-                JSON.stringify({
-                  status: t?.result?.minutely?.status,
-                  reason: t?.result?.minutely,
-                }),
+                JSON.stringify({ status: t?.result?.minutely?.status, reason: t?.result?.minutely })
               );
           }
           break;
@@ -5302,7 +4911,7 @@ class $ {
       detailsUrl: `https://weatherkit.apple.com/alertDetails/index.html?ids=${this.latitude},${this.longitude}&lang=${encodeURIComponent(this.weatherKitLanguage)}&party=ColorfulClouds`,
       alerts: [],
       areaName: "",
-      source: "彩云天气",
+      source: "彩云天气"
     };
     let a = e;
     try {
@@ -5323,7 +4932,7 @@ class $ {
         detailsUrl: `https://weatherkit.apple.com/alertDetails/index.html?ids=${this.latitude},${this.longitude}&lang=${encodeURIComponent(this.weatherKitLanguage)}&party=ColorfulClouds`,
         alerts: [],
         areaName: "",
-        source: "彩云天气",
+        source: "彩云天气"
       },
       a = new URL("https://singer.caiyunhub.com/v3/cap_alert/location");
     (a.searchParams.set("token", this.token),
@@ -5336,13 +4945,7 @@ class $ {
       const a = await o(n),
         i = JSON.parse(a?.body ?? "{}");
       if (!1 === a?.ok)
-        return (
-          t.warn(
-            "WeatherAlertV3CAP",
-            `upstreamStatus: ${a.statusCode ?? a.status}`,
-          ),
-          e
-        );
+        return (t.warn("WeatherAlertV3CAP", `upstreamStatus: ${a.statusCode ?? a.status}`), e);
       if (!Array.isArray(i?.alerts))
         throw Error(JSON.stringify(i?.error ?? i?.reason ?? i?.code ?? i));
       r = { ...e, ...this.#T(i) };
@@ -5357,7 +4960,7 @@ class $ {
     t.info("☑️ Hourly", `hourlysteps: ${e}`, `begin: ${a}`);
     const n = {
       url: `${this.endpoint}/hourly?hourlysteps=${e}&lang=${this.language}`,
-      headers: this.headers,
+      headers: this.headers
     };
     a && (n.url += `&begin=${a}`);
     try {
@@ -5370,10 +4973,7 @@ class $ {
             case "error":
             case void 0:
               throw Error(
-                JSON.stringify({
-                  status: e?.result?.hourly?.status,
-                  reason: e?.result?.hourly,
-                }),
+                JSON.stringify({ status: e?.result?.hourly?.status, reason: e?.result?.hourly })
               );
           }
           break;
@@ -5393,7 +4993,7 @@ class $ {
     t.info("☑️ Daily");
     const n = {
       url: `${this.endpoint}/daily?dailysteps=${e}&lang=${this.language}`,
-      headers: this.headers,
+      headers: this.headers
     };
     let r;
     a && (n.url += `&begin=${a}`);
@@ -5416,29 +5016,19 @@ class $ {
                   readTime: a,
                   reportedTime: t?.server_time,
                   temporarilyUnavailable: !1,
-                  sourceType: "STATION",
+                  sourceType: "STATION"
                 },
-                days: [],
+                days: []
               };
               for (let a = 0; a < e; a++) {
-                const e =
-                  (new Date(t?.result?.daily?.skycon?.[a]?.date).getTime() /
-                    1e3) |
-                  0;
+                const e = (new Date(t?.result?.daily?.skycon?.[a]?.date).getTime() / 1e3) | 0;
                 r.days.push({
                   forecastStart: e,
                   forecastEnd: e + 86400,
-                  ...u.ConvertWeatherCodeField(
-                    t?.result?.daily?.skycon?.[a]?.value,
-                  ),
-                  humidityMax: Math.round(
-                    100 * t?.result?.daily?.humidity?.[a]?.max,
-                  ),
-                  humidityMin: Math.round(
-                    100 * t?.result?.daily?.humidity?.[a]?.min,
-                  ),
-                  precipitationChance:
-                    t?.result?.daily?.precipitation?.[a]?.probability,
+                  ...u.ConvertWeatherCodeField(t?.result?.daily?.skycon?.[a]?.value),
+                  humidityMax: Math.round(100 * t?.result?.daily?.humidity?.[a]?.max),
+                  humidityMin: Math.round(100 * t?.result?.daily?.humidity?.[a]?.min),
+                  precipitationChance: t?.result?.daily?.precipitation?.[a]?.probability,
                   temperatureMax: t?.result?.daily?.temperature?.[a]?.max,
                   temperatureMin: t?.result?.daily?.temperature?.[a]?.min,
                   visibilityMax: 1e3 * t?.result?.daily?.visibility?.[a]?.max,
@@ -5449,40 +5039,26 @@ class $ {
                     forecastStart: e + 28800,
                     forecastEnd: e + 28800 + 43200,
                     cloudCover: t?.result?.daily?.cloudrate?.[a]?.avg,
-                    ...u.ConvertWeatherCodeField(
-                      t?.result?.daily?.skycon_08h_20h?.[a]?.value,
-                    ),
-                    precipitationChance:
-                      t?.result?.daily?.precipitation_08h_20h?.[a]?.probability,
-                    temperatureMax:
-                      t?.result?.daily?.temperature_08h_20h?.[a]?.max,
-                    temperatureMin:
-                      t?.result?.daily?.temperature_08h_20h?.[a]?.min,
-                    windDirection:
-                      t?.result?.daily?.wind_08h_20h?.[a]?.avg?.direction,
+                    ...u.ConvertWeatherCodeField(t?.result?.daily?.skycon_08h_20h?.[a]?.value),
+                    precipitationChance: t?.result?.daily?.precipitation_08h_20h?.[a]?.probability,
+                    temperatureMax: t?.result?.daily?.temperature_08h_20h?.[a]?.max,
+                    temperatureMin: t?.result?.daily?.temperature_08h_20h?.[a]?.min,
+                    windDirection: t?.result?.daily?.wind_08h_20h?.[a]?.avg?.direction,
                     windSpeed: t?.result?.daily?.wind_08h_20h?.[a]?.avg?.speed,
-                    windSpeedMax:
-                      t?.result?.daily?.wind_08h_20h?.[a]?.max?.speed,
+                    windSpeedMax: t?.result?.daily?.wind_08h_20h?.[a]?.max?.speed
                   },
                   overnightForecast: {
                     forecastStart: e + 72e3,
                     forecastEnd: e + 72e3 + 43200,
                     cloudCover: t?.result?.daily?.cloudrate?.[a]?.avg,
-                    ...u.ConvertWeatherCodeField(
-                      t?.result?.daily?.skycon_20h_32h?.[a]?.value,
-                    ),
-                    precipitationChance:
-                      t?.result?.daily?.precipitation_20h_32h?.[a]?.probability,
-                    temperatureMax:
-                      t?.result?.daily?.temperature_20h_32h?.[a]?.max,
-                    temperatureMin:
-                      t?.result?.daily?.temperature_20h_32h?.[a]?.min,
-                    windDirection:
-                      t?.result?.daily?.wind_20h_32h?.[a]?.avg?.direction,
+                    ...u.ConvertWeatherCodeField(t?.result?.daily?.skycon_20h_32h?.[a]?.value),
+                    precipitationChance: t?.result?.daily?.precipitation_20h_32h?.[a]?.probability,
+                    temperatureMax: t?.result?.daily?.temperature_20h_32h?.[a]?.max,
+                    temperatureMin: t?.result?.daily?.temperature_20h_32h?.[a]?.min,
+                    windDirection: t?.result?.daily?.wind_20h_32h?.[a]?.avg?.direction,
                     windSpeed: t?.result?.daily?.wind_20h_32h?.[a]?.avg?.speed,
-                    windSpeedMax:
-                      t?.result?.daily?.wind_20h_32h?.[a]?.max?.speed,
-                  },
+                    windSpeedMax: t?.result?.daily?.wind_20h_32h?.[a]?.max?.speed
+                  }
                 });
               }
               break;
@@ -5490,10 +5066,7 @@ class $ {
             case "error":
             case void 0:
               throw Error(
-                JSON.stringify({
-                  status: t?.result?.daily?.status,
-                  reason: t?.result?.daily,
-                }),
+                JSON.stringify({ status: t?.result?.daily?.status, reason: t?.result?.daily })
               );
           }
           break;
@@ -5522,7 +5095,7 @@ class $ {
       providerLogo: L("彩云天气", this.version),
       temporarilyUnavailable: a,
       readTime: n,
-      sourceType: "MODELED",
+      sourceType: "MODELED"
     };
   }
   #v(e = {}, a = "") {
@@ -5536,7 +5109,7 @@ class $ {
                 amount: d.ConvertUnit(i ?? -1, n, r),
                 pollutantType: this.#l.Pollutants[t],
                 units: r,
-                index: "HJ6332012" === a ? e.co_iaqi_chn : void 0,
+                index: "HJ6332012" === a ? e.co_iaqi_chn : void 0
               };
             case "no":
             case "no2":
@@ -5549,7 +5122,7 @@ class $ {
                 amount: i ?? -1,
                 pollutantType: this.#l.Pollutants[t],
                 units: r,
-                index: "HJ6332012" === a ? e[`${t}_iaqi_chn`] : void 0,
+                index: "HJ6332012" === a ? e[`${t}_iaqi_chn`] : void 0
               };
             default:
               return null;
@@ -5563,25 +5136,18 @@ class $ {
     const n = {
       metadata: this.#O(void 0, void 0, !0),
       pollutants: [],
-      previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN,
+      previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN
     };
     if (!this.#l.Availability.AirQuality.includes(this.country))
-      return (
-        t.warn("CurrentAirQuality", `Unsupported country: ${this.country}`),
-        n
-      );
+      return (t.warn("CurrentAirQuality", `Unsupported country: ${this.country}`), n);
     const r = await this.#A();
-    if (!r.result)
-      return (t.error("CurrentAirQuality", "无法获取realtime数据"), n);
+    if (!r.result) return (t.error("CurrentAirQuality", "无法获取realtime数据"), n);
     if ("" === r.result.realtime.air_quality.description.usa)
       return (t.error("CurrentAirQuality", "不支持的位置"), n);
     const i = {
       metadata: this.#O(r.result.realtime.air_quality.obs_time, r.location),
-      pollutants: this.#v(
-        r.result.realtime.air_quality,
-        e ? void 0 : "HJ6332012",
-      ),
-      previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN,
+      pollutants: this.#v(r.result.realtime.air_quality, e ? void 0 : "HJ6332012"),
+      previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN
     };
     if (e) {
       const e = d.Config.Scales.EPA_NowCast,
@@ -5593,7 +5159,7 @@ class $ {
           index: a,
           isSignificant: n >= e.categories.significantIndex,
           primaryPollutant: "NOT_AVAILABLE",
-          scale: d.ToWeatherKitScale(e.weatherKitScale),
+          scale: d.ToWeatherKitScale(e.weatherKitScale)
         };
       return (t.info("✅ CurrentAirQuality"), o);
     }
@@ -5606,7 +5172,7 @@ class $ {
       c &&
         t.info(
           "CurrentAirQuality",
-          `Max index of pollutants ${s.pollutantType} = ${s.index} is <= 50, primaryPollutant will be set to NOT_AVAILABLE.`,
+          `Max index of pollutants ${s.pollutantType} = ${s.index} is <= 50, primaryPollutant will be set to NOT_AVAILABLE.`
         );
       const u = {
         ...i,
@@ -5614,7 +5180,7 @@ class $ {
         index: n,
         isSignificant: o >= e.categories.significantIndex,
         primaryPollutant: c ? "NOT_AVAILABLE" : s.pollutantType,
-        scale: d.ToWeatherKitScale(e.weatherKitScale),
+        scale: d.ToWeatherKitScale(e.weatherKitScale)
       };
       return (t.info("✅ CurrentAirQuality"), u);
     }
@@ -5629,14 +5195,13 @@ class $ {
           cloudCover: Math.round(100 * e.result.realtime.cloudrate),
           ...u.ConvertWeatherCodeField(e.result.realtime.skycon),
           humidity: Math.round(100 * e.result.realtime.humidity),
-          perceivedPrecipitationIntensity:
-            e.result.realtime.precipitation.local.intensity,
+          perceivedPrecipitationIntensity: e.result.realtime.precipitation.local.intensity,
           pressure: e.result.realtime.pressure / 100,
           temperature: e.result.realtime.temperature,
           temperatureApparent: e.result.realtime.apparent_temperature,
           visibility: 1e3 * e.result.realtime.visibility,
           windDirection: e.result.realtime.wind.direction,
-          windSpeed: e.result.realtime.wind.speed,
+          windSpeed: e.result.realtime.wind.speed
         })
       : (t.error("CurrentWeather", "无法获取realtime数"),
         { metadata: this.#O(void 0, void 0, !0) });
@@ -5649,7 +5214,7 @@ class $ {
         previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN,
         pollutants: [],
         primaryPollutant: "NOT_AVAILABLE",
-        scale: d.ToWeatherKitScale(n.weatherKitScale),
+        scale: d.ToWeatherKitScale(n.weatherKitScale)
       };
     if (!a.result)
       return (
@@ -5657,9 +5222,7 @@ class $ {
         { ...r, categoryIndex: -1, metadata: this.#O(void 0, void 0, !0) }
       );
     const { usa: i, chn: o } = a.result.hourly.air_quality.aqi[0].value;
-    0 === i &&
-      0 === o &&
-      t.warn("YesterdayAirQuality", "usa和chn的AQI值都为0，不支持的位置？");
+    0 === i && 0 === o && t.warn("YesterdayAirQuality", "usa和chn的AQI值都为0，不支持的位置？");
     const s = e ? i : o,
       c = d.CategoryIndex(s, n.categories),
       u = c >= n.categories.significantIndex;
@@ -5671,7 +5234,7 @@ class $ {
         index: s,
         categoryIndex: c,
         isSignificant: u,
-        metadata: this.#O(a.result.server_time, a.location),
+        metadata: this.#O(a.result.server_time, a.location)
       }
     );
   }
@@ -5682,26 +5245,20 @@ class $ {
       ? (t.info("✅ ForecastHourly"),
         {
           metadata: this.#O(n.result.server_time, n.location),
-          hours: Array.from(
-            { length: n.result.hourly.skycon.length },
-            (e, t) => ({
-              cloudCover: n.result.hourly.cloudrate[t].value,
-              ...u.ConvertWeatherCodeField(n.result.hourly.skycon[t].value),
-              forecastStart:
-                (new Date(n.result.hourly.skycon[t].datetime).getTime() / 1e3) |
-                0,
-              humidity: Math.round(100 * n.result.hourly.humidity[t].value),
-              precipitationAmount: n.result.hourly.precipitation[t].value,
-              precipitationChance: n.result.hourly.precipitation[t].probability,
-              pressure: n.result.hourly.pressure[t].value / 100,
-              temperature: n.result.hourly.temperature[t].value,
-              temperatureApparent:
-                n.result.hourly.apparent_temperature[t].value,
-              visibility: 1e3 * n.result.hourly.visibility[t].value,
-              windDirection: n.result.hourly.wind[t].direction,
-              windSpeed: n.result.hourly.wind[t].speed,
-            }),
-          ),
+          hours: Array.from({ length: n.result.hourly.skycon.length }, (e, t) => ({
+            cloudCover: n.result.hourly.cloudrate[t].value,
+            ...u.ConvertWeatherCodeField(n.result.hourly.skycon[t].value),
+            forecastStart: (new Date(n.result.hourly.skycon[t].datetime).getTime() / 1e3) | 0,
+            humidity: Math.round(100 * n.result.hourly.humidity[t].value),
+            precipitationAmount: n.result.hourly.precipitation[t].value,
+            precipitationChance: n.result.hourly.precipitation[t].probability,
+            pressure: n.result.hourly.pressure[t].value / 100,
+            temperature: n.result.hourly.temperature[t].value,
+            temperatureApparent: n.result.hourly.apparent_temperature[t].value,
+            visibility: 1e3 * n.result.hourly.visibility[t].value,
+            windDirection: n.result.hourly.wind[t].direction,
+            windSpeed: n.result.hourly.wind[t].speed
+          }))
         })
       : (t.error("ForecastHourly", "Failed to get hourly data"),
         { metadata: this.#O(void 0, void 0, !0) });
@@ -5733,7 +5290,7 @@ class $ {
           ...(r ? { source: r } : {}),
           standard: "",
           ...(a ? { token: a } : {}),
-          urgency: "unknown",
+          urgency: "unknown"
         };
       })
       .filter(Boolean);
@@ -5742,7 +5299,7 @@ class $ {
       {
         alerts: a,
         areaName: a.find((e) => e?.areaName)?.areaName ?? "",
-        source: a.find((e) => e?.source)?.source || "彩云天气",
+        source: a.find((e) => e?.source)?.source || "彩云天气"
       }
     );
   }
@@ -5756,9 +5313,7 @@ class $ {
           n = this.#b(e?.expires_time),
           r = this.#b(e?.onset_time) || a,
           i = Array.isArray(e?.areas) ? e.areas.find((e) => e) : void 0,
-          o = Array.isArray(i?.geocodes)
-            ? i.geocodes.find((e) => e?.value)
-            : void 0,
+          o = Array.isArray(i?.geocodes) ? i.geocodes.find((e) => e?.value) : void 0,
           s =
             String(e?.sender_name ?? "").trim() ||
             this.#l.WeatherAlert.Sources[Number(e?.source)] ||
@@ -5767,8 +5322,7 @@ class $ {
         return {
           ...(o?.value ? { areaId: String(o.value).trim() } : {}),
           ...(i?.area_desc ? { areaName: String(i.area_desc).trim() } : {}),
-          certainty:
-            this.#l.WeatherAlert.Certainties[Number(e?.certainty)] || "unknown",
+          certainty: this.#l.WeatherAlert.Certainties[Number(e?.certainty)] || "unknown",
           description: String(e?.headline ?? "").trim(),
           effectiveTime: a,
           eventOnsetTime: r,
@@ -5785,12 +5339,10 @@ class $ {
             c ||
             "Other",
           reportedAt: t,
-          severity:
-            this.#l.WeatherAlert.Severities[Number(e?.severity)] || "unknown",
+          severity: this.#l.WeatherAlert.Severities[Number(e?.severity)] || "unknown",
           ...(s ? { source: s } : {}),
           standard: "",
-          urgency:
-            this.#l.WeatherAlert.Urgencies[Number(e?.urgency)] || "unknown",
+          urgency: this.#l.WeatherAlert.Urgencies[Number(e?.urgency)] || "unknown"
         };
       })
       .filter(Boolean);
@@ -5799,7 +5351,7 @@ class $ {
       {
         alerts: a,
         areaName: a.find((e) => e?.areaName)?.areaName ?? "",
-        source: a.find((e) => e?.source)?.source || "彩云天气",
+        source: a.find((e) => e?.source)?.source || "彩云天气"
       }
     );
   }
@@ -5828,8 +5380,7 @@ class H {
           String(e.language ?? "")
             .trim()
             .toLowerCase()
-        ] ??
-        (String(e.language ?? "").trim() ? e.language : this.#l.Language[""])),
+        ] ?? (String(e.language ?? "").trim() ? e.language : this.#l.Language[""])),
       (this.latitude = e.latitude),
       (this.longitude = e.longitude),
       (this.country = e.country),
@@ -5857,7 +5408,7 @@ class H {
       "zh-hant-tw": "zh-hant",
       "zh-hk": "zh-hant",
       "zh-mo": "zh-hant",
-      "zh-tw": "zh-hant",
+      "zh-tw": "zh-hant"
     },
     Pollutants: {
       co: "CO",
@@ -5872,13 +5423,13 @@ class H {
       other: "NOT_AVAILABLE",
       na: "NOT_AVAILABLE",
       undefined: "NOT_AVAILABLE",
-      null: "NOT_AVAILABLE",
+      null: "NOT_AVAILABLE"
     },
     Units: {
       "μg/m3": "MICROGRAMS_PER_CUBIC_METER",
       "mg/m3": "MILLIGRAMS_PER_CUBIC_METER",
       ppb: "PARTS_PER_BILLION",
-      ppm: "PARTS_PER_MILLION",
+      ppm: "PARTS_PER_MILLION"
     },
     WeatherAlert: {
       EventCategories: [
@@ -5899,8 +5450,8 @@ class H {
             [2378, 2378],
             [2399, 2400],
             [3140, 3140],
-            [3144, 3144],
-          ],
+            [3144, 3144]
+          ]
         },
         {
           category: "Safety",
@@ -5908,8 +5459,8 @@ class H {
             [1044, 1045],
             [1218, 1218],
             [2419, 2420],
-            [2713, 2713],
-          ],
+            [2713, 2713]
+          ]
         },
         { category: "Security", codes: [] },
         { category: "Rescue", codes: [] },
@@ -5930,8 +5481,8 @@ class H {
             [2349, 2349],
             [2414, 2414],
             [2743, 2743],
-            [3139, 3139],
-          ],
+            [3139, 3139]
+          ]
         },
         {
           category: "Health",
@@ -5943,8 +5494,8 @@ class H {
             [1071, 1072],
             [1082, 1082],
             [1210, 1210],
-            [2851, 2851],
-          ],
+            [2851, 2851]
+          ]
         },
         {
           category: "Env",
@@ -5959,8 +5510,8 @@ class H {
             [2374, 2374],
             [2389, 2389],
             [2413, 2413],
-            [2527, 2527],
-          ],
+            [2527, 2527]
+          ]
         },
         {
           category: "Transport",
@@ -5977,8 +5528,8 @@ class H {
             [2415, 2415],
             [2554, 2554],
             [2722, 2723],
-            [2791, 2797],
-          ],
+            [2791, 2797]
+          ]
         },
         {
           category: "Infra",
@@ -5986,8 +5537,8 @@ class H {
             [1081, 1081],
             [1203, 1204],
             [1216, 1216],
-            [1221, 1221],
-          ],
+            [1221, 1221]
+          ]
         },
         { category: "CBRNE", codes: [] },
         {
@@ -5996,8 +5547,8 @@ class H {
             [2166, 2166],
             [3106, 3106],
             [3147, 3147],
-            [9999, 9999],
-          ],
+            [9999, 9999]
+          ]
         },
         {
           category: "Met",
@@ -6047,10 +5598,10 @@ class H {
             [2839, 2853],
             [2873, 2874],
             [3101, 3107],
-            [3131, 3148],
-          ],
-        },
-      ],
+            [3131, 3148]
+          ]
+        }
+      ]
     },
     Availability: {
       Minutely: ["CN", "HK", "MO"],
@@ -6093,9 +5644,9 @@ class H {
         "TW",
         "TH",
         "GB",
-        "US",
-      ],
-    },
+        "US"
+      ]
+    }
   };
   static async GetLocationsGrid(e, a) {
     t.info("☑️ GetLocationsGrid");
@@ -6106,7 +5657,7 @@ class H {
       t.info("⚠️ GetLocationsGrid", "Cache not found or stale, fetching...");
       const r = await o({
         headers: n?.etag ? { "If-None-Match": n?.etag } : void 0,
-        url: "https://raw.githubusercontent.com/NSRingo/QWeather-Location-Grid/refs/heads/main/data/qweather-china-city-list-grid.json",
+        url: "https://raw.githubusercontent.com/NSRingo/QWeather-Location-Grid/refs/heads/main/data/qweather-china-city-list-grid.json"
       });
       if (304 === r.status)
         return (
@@ -6116,14 +5667,7 @@ class H {
         );
       const i = JSON.parse(r.body);
       return (
-        a({
-          ...e,
-          locationsGrid: {
-            etag: r.headers.ETag,
-            lastUpdated: Date.now(),
-            data: i,
-          },
-        }),
+        a({ ...e, locationsGrid: { etag: r.headers.ETag, lastUpdated: Date.now(), data: i } }),
         t.info("✅ GetLocationsGrid"),
         i
       );
@@ -6137,9 +5681,7 @@ class H {
           i = ((n - t) * Math.PI) / 180,
           o =
             Math.sin(r / 2) ** 2 +
-            Math.cos((e * Math.PI) / 180) *
-              Math.cos((a * Math.PI) / 180) *
-              Math.sin(i / 2) ** 2;
+            Math.cos((e * Math.PI) / 180) * Math.cos((a * Math.PI) / 180) * Math.sin(i / 2) ** 2;
         return 12742 * Math.atan2(Math.sqrt(o), Math.sqrt(1 - o));
       },
       s = ((e, t) => {
@@ -6147,8 +5689,7 @@ class H {
           const n = Math.floor(t / r),
             i = Math.floor(e / r),
             o = [];
-          for (let e = -a; e <= a; e++)
-            for (let t = -a; t <= a; t++) o.push(`${n + e},${i + t}`);
+          for (let e = -a; e <= a; e++) for (let t = -a; t <= a; t++) o.push(`${n + e},${i + t}`);
           return o;
         })(e, t, 2);
         let n = null,
@@ -6171,7 +5712,7 @@ class H {
       if ("https:" !== t.protocol || "www.qweather.com" !== t.hostname) return;
       if ("?from=AppleWeatherService" !== t.search || t.hash) return;
       return decodeURIComponent(t.pathname).match(
-        /^\/{1,2}(?:en\/)?severe-weather\/([^/]+)\.html$/,
+        /^\/{1,2}(?:en\/)?severe-weather\/([^/]+)\.html$/
       )?.[1];
     } catch {
       return;
@@ -6193,10 +5734,7 @@ class H {
   }
   static ExtractWeatherAlertPage(e) {
     const t = String(e ?? "");
-    let a = H.#P(
-      t,
-      /<h1[^>]*class=["'][^"']*c-submenu__location[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i,
-    );
+    let a = H.#P(t, /<h1[^>]*class=["'][^"']*c-submenu__location[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i);
     if (!a) {
       a = H.#P(t, /<title>([\s\S]*?)<\/title>/i)
         .replace(/\s*(?:severe weather warning|灾害预警|天气预警).*$/i, "")
@@ -6204,62 +5742,41 @@ class H {
     }
     const n = H.#P(
         t,
-        /<span[^>]*class=["'][^"']*c-submenu__location-adm[^"']*["'][^>]*>([\s\S]*?)<\/span>/i,
+        /<span[^>]*class=["'][^"']*c-submenu__location-adm[^"']*["'][^>]*>([\s\S]*?)<\/span>/i
       ),
-      r = H.#P(
-        t,
-        /<a[^>]*class=["'][^"']*data-source__txt[^"']*["'][^>]*>([\s\S]*?)<\/a>/i,
-      )
+      r = H.#P(t, /<a[^>]*class=["'][^"']*data-source__txt[^"']*["'][^>]*>([\s\S]*?)<\/a>/i)
         .replace(/^(?:预警数据来源|Warning data source)\s*[:：]\s*/i, "")
         .trim(),
       i = Array.from(
-        t.matchAll(
-          /<div[^>]*class=["']([^"']*\bc-city-warning-events\b[^"']*)["'][^>]*>/gi,
-        ),
-        (e) => ({
-          index: e.index,
-          contentStart: e.index + e[0].length,
-          className: e[1],
-        }),
+        t.matchAll(/<div[^>]*class=["']([^"']*\bc-city-warning-events\b[^"']*)["'][^>]*>/gi),
+        (e) => ({ index: e.index, contentStart: e.index + e[0].length, className: e[1] })
       ),
       o = [];
     for (const [e, a] of i.entries()) {
       let n = e + 1 < i.length ? i[e + 1].index : t.length;
-      const s = t.indexOf(
-        '<div class="c-city-warning-around">',
-        a.contentStart,
-      );
+      const s = t.indexOf('<div class="c-city-warning-around">', a.contentStart);
       -1 !== s && s < n && (n = s);
       const c = t.slice(a.contentStart, n),
         u = H.#P(c, /<h3[^>]*>([\s\S]*?)<\/h3>/i),
-        l = H.#P(
-          c,
-          /<p[^>]*>\s*((?:Issue\s+date|发布\s*日期)\s*[:：][\s\S]*?)<\/p>/i,
-        )
+        l = H.#P(c, /<p[^>]*>\s*((?:Issue\s+date|发布\s*日期)\s*[:：][\s\S]*?)<\/p>/i)
           .replace(/^(?:Issue\s+date|发布\s*日期)\s*[:：]\s*/i, "")
           .trim(),
-        d = H.#P(
-          c,
-          /<p[^>]*class=["'][^"']*warning-events__txt[^"']*["'][^>]*>([\s\S]*?)<\/p>/i,
-        ),
+        d = H.#P(c, /<p[^>]*class=["'][^"']*warning-events__txt[^"']*["'][^>]*>([\s\S]*?)<\/p>/i),
         m =
           c.match(
-            /<div[^>]*class=["'][^"']*warning-explain[^"']*["'][^>]*>([\s\S]*?)<\/div>/i,
+            /<div[^>]*class=["'][^"']*warning-explain[^"']*["'][^>]*>([\s\S]*?)<\/div>/i
           )?.[1] ?? "",
         g = H.#P(m, /<h4[^>]*>[\s\S]*?<\/h4>\s*<p[^>]*>([\s\S]*?)<\/p>/i),
         h =
           c.match(
-            /<div[^>]*class=["'][^"']*warning-defense__txt[^"']*["'][^>]*>([\s\S]*?)<\/div>/i,
+            /<div[^>]*class=["'][^"']*warning-defense__txt[^"']*["'][^>]*>([\s\S]*?)<\/div>/i
           )?.[1] ?? "",
         N = Array.from(h.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi), (e) =>
           H.#M(e[1])
             .replace(/^\s*\d+[.、]\s*/, "")
-            .trim(),
+            .trim()
         ).filter(Boolean),
-        p =
-          l && !/(?:Z|[+-]\d{2}:?\d{2})$/i.test(l)
-            ? `${l.replace(" ", "T")}+08:00`
-            : l,
+        p = l && !/(?:Z|[+-]\d{2}:?\d{2})$/i.test(l) ? `${l.replace(" ", "T")}+08:00` : l,
         y = new Date(p);
       if ((!u && !d) || Number.isNaN(y.getTime())) continue;
       const I = u || d,
@@ -6289,67 +5806,53 @@ class H {
         reportedAt: y.toISOString(),
         severity: A,
         source: x,
-        standard: g,
+        standard: g
       });
     }
     return {
       alerts: o,
       areaName: a || n,
-      source: o.find((e) => e?.source)?.source || r || "QWeather",
+      source: o.find((e) => e?.source)?.source || r || "QWeather"
     };
   }
   static async FetchWeatherAlertPage(e, a = "zh-CN", n = {}) {
     const r = H.BuildWeatherAlertPageURL(e, a),
-      i = Object.fromEntries(
-        Object.entries(n).map(([e, t]) => [e.toLowerCase(), t]),
-      ),
+      i = Object.fromEntries(Object.entries(n).map(([e, t]) => [e.toLowerCase(), t])),
       s = {
         Accept: "text/html,application/xhtml+xml",
         "Accept-Language": i["accept-language"] ?? a,
-        Referer: "https://www.qweather.com/",
+        Referer: "https://www.qweather.com/"
       };
     (i["user-agent"] && (s["User-Agent"] = i["user-agent"]),
-      t.info(
-        "☑️ QWeather.FetchWeatherAlertPage",
-        `url: ${r}`,
-        `language: ${a}`,
-      ));
+      t.info("☑️ QWeather.FetchWeatherAlertPage", `url: ${r}`, `language: ${a}`));
     const c = await o({ url: r.toString(), headers: s, "auto-cookie": !1 }),
       u = c.headers?.["Content-Type"] ?? c.headers?.["content-type"] ?? "";
     if (
       (t.info(
         "QWeather.FetchWeatherAlertPage",
         `status: ${c.statusCode ?? c.status}`,
-        `contentType: ${u || "undefined"}`,
+        `contentType: ${u || "undefined"}`
       ),
       !c.ok)
     )
       return (
-        t.warn(
-          "QWeather.FetchWeatherAlertPage",
-          `upstreamStatus: ${c.statusCode ?? c.status}`,
-        ),
+        t.warn("QWeather.FetchWeatherAlertPage", `upstreamStatus: ${c.statusCode ?? c.status}`),
         { alerts: [], areaName: "", source: "QWeather" }
       );
     if (!u.toLowerCase().includes("text/html"))
       return (
-        t.warn(
-          "QWeather.FetchWeatherAlertPage",
-          `unexpectedContentType: ${u || "undefined"}`,
-        ),
+        t.warn("QWeather.FetchWeatherAlertPage", `unexpectedContentType: ${u || "undefined"}`),
         { alerts: [], areaName: "", source: "QWeather" }
       );
     const l = String(c.body ?? ""),
       d = new TextEncoder().encode(l).byteLength;
-    if (
-      (t.debug("QWeather.FetchWeatherAlertPage", `bodyBytes: ${d}`), d > H.#_)
-    )
+    if ((t.debug("QWeather.FetchWeatherAlertPage", `bodyBytes: ${d}`), d > H.#_))
       throw new RangeError("QWeather alert page is too large");
     const m = H.ExtractWeatherAlertPage(l);
     t.info(
       "✅ QWeather.FetchWeatherAlertPage",
       `alerts: ${m.alerts.length}`,
-      `source: ${m.source}`,
+      `source: ${m.source}`
     );
     const g = e.match(/-(\d+)$/)?.[1];
     return {
@@ -6357,15 +5860,15 @@ class H {
       alerts: m.alerts.map((e) => ({
         ...e,
         ...(g && !e.areaId ? { areaId: g } : {}),
-        ...(m.areaName && !e.areaName ? { areaName: m.areaName } : {}),
-      })),
+        ...(m.areaName && !e.areaName ? { areaName: m.areaName } : {})
+      }))
     };
   }
   async GeoAPI(e = "city/lookup") {
     t.info("☑️ GeoAPI");
     const a = {
       url: `${this.endpoint}/geo/v2/${e}?location=${this.longitude},${this.latitude}`,
-      headers: this.headers,
+      headers: this.headers
     };
     let n;
     try {
@@ -6376,7 +5879,7 @@ class H {
         latitude: e?.location?.[0]?.lat,
         longitude: e?.location?.[0]?.lon,
         providerName: "和风天气",
-        locationID: e?.location?.[0]?.id,
+        locationID: e?.location?.[0]?.id
       };
     } catch (e) {
       t.error(`GeoAPI: ${e}`);
@@ -6388,27 +5891,22 @@ class H {
   async WeatherAlert() {
     t.info("☑️ WeatherAlert");
     const e = {
-        metadata: {
-          attributionUrl: "https://developer.qweather.com/attribution.html",
-        },
+        metadata: { attributionUrl: "https://developer.qweather.com/attribution.html" },
         detailsUrl: `https://weatherkit.apple.com/alertDetails/index.html?ids=${this.latitude},${this.longitude}&lang=${encodeURIComponent(this.weatherKitLanguage)}&party=QWeather`,
         alerts: [],
         areaName: "",
-        source: "国家预警信息发布中心",
+        source: "国家预警信息发布中心"
       },
       a = {
         url: `${this.endpoint}/weatheralert/v1/current/${this.latitude}/${this.longitude}?lang=${this.language}`,
-        headers: { ...this.headers, Accept: "application/json" },
+        headers: { ...this.headers, Accept: "application/json" }
       };
     let n = e;
     try {
       const r = await o(a),
         i = JSON.parse(r?.body ?? "{}");
       if (!1 === r?.ok)
-        return (
-          t.warn("WeatherAlert", `upstreamStatus: ${r.statusCode ?? r.status}`),
-          e
-        );
+        return (t.warn("WeatherAlert", `upstreamStatus: ${r.statusCode ?? r.status}`), e);
       if (!i?.metadata || !Array.isArray(i?.alerts))
         throw Error(JSON.stringify(i?.error ?? i?.code ?? i));
       n = { ...e, ...this.#S(i) };
@@ -6428,14 +5926,11 @@ class H {
       detailsUrl: H.BuildAppleAlertDetailsURL(a, this.weatherKitLanguage),
       alerts: [],
       areaName: "",
-      source: "QWeather",
+      source: "QWeather"
     };
     let r = n;
     try {
-      r = {
-        ...n,
-        ...(await H.FetchWeatherAlertPage(a, this.weatherKitLanguage)),
-      };
+      r = { ...n, ...(await H.FetchWeatherAlertPage(a, this.weatherKitLanguage)) };
     } catch (e) {
       t.error(`WeatherAlertWeb: ${e}`);
     } finally {
@@ -6447,7 +5942,7 @@ class H {
     t.info("☑️ WeatherNow");
     const e = {
       url: `${this.endpoint}/v7/weather/now?location=${this.longitude},${this.latitude}`,
-      headers: this.headers,
+      headers: this.headers
     };
     let a;
     try {
@@ -6467,7 +5962,7 @@ class H {
               readTime: e,
               reportedTime: (new Date(t?.now?.pubTime).getTime() / 1e3) | 0,
               temporarilyUnavailable: !1,
-              sourceType: "STATION",
+              sourceType: "STATION"
             },
             cloudCover: Number.parseInt(t?.now?.cloud, 10),
             ...u.ConvertWeatherCodeField(t?.now?.text),
@@ -6479,7 +5974,7 @@ class H {
             temperatureDewPoint: Number.parseFloat(t?.now?.dew),
             visibility: 1e3 * Number.parseFloat(t?.now?.vis),
             windDirection: Number.parseInt(t?.now?.wind360, 10),
-            windSpeed: Number.parseFloat(t?.now?.windSpeed),
+            windSpeed: Number.parseFloat(t?.now?.windSpeed)
           };
           break;
         }
@@ -6505,7 +6000,7 @@ class H {
     t.info("☑️ AirNow");
     const e = {
       url: `${this.endpoint}/v7/air/now?location=${this.longitude},${this.latitude}`,
-      headers: this.headers,
+      headers: this.headers
     };
     let a;
     try {
@@ -6525,16 +6020,15 @@ class H {
               readTime: e,
               reportedTime: (new Date(t?.now?.pubTime).getTime() / 1e3) | 0,
               temporarilyUnavailable: !1,
-              sourceType: "STATION",
+              sourceType: "STATION"
             },
             categoryIndex: Number.parseInt(t?.now?.level, 10),
             index: Number.parseInt(t?.now?.aqi, 10),
             isSignificant: !1,
             pollutants: this.#F(t?.now),
             previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN,
-            primaryPollutant:
-              this.#l.Pollutants[t?.now?.primary] || "NOT_AVAILABLE",
-            scale: "HJ6332012",
+            primaryPollutant: this.#l.Pollutants[t?.now?.primary] || "NOT_AVAILABLE",
+            scale: "HJ6332012"
           }),
             t?.refer?.sources?.[0] &&
               (a.metadata.providerName += `\n数据源: ${t?.refer?.sources?.[0]}`));
@@ -6561,16 +6055,12 @@ class H {
   async #U() {
     if (
       (t.info("☑️ AirQualityCurrent"),
-      this.#f.airQualityCurrent?.metadata?.tag &&
-        !this.#f.airQualityCurrent?.error)
+      this.#f.airQualityCurrent?.metadata?.tag && !this.#f.airQualityCurrent?.error)
     )
-      return (
-        t.info("✅ AirQualityCurrent", "Using cache"),
-        this.#f.airQualityCurrent
-      );
+      return (t.info("✅ AirQualityCurrent", "Using cache"), this.#f.airQualityCurrent);
     const e = {
       url: `${this.endpoint}/airquality/v1/current/${this.latitude}/${this.longitude}`,
-      headers: this.headers,
+      headers: this.headers
     };
     try {
       const t = await o(e).then((e) => JSON.parse(e?.body ?? "{}"));
@@ -6584,14 +6074,11 @@ class H {
     return {};
   }
   async Minutely() {
-    if (
-      (t.info("☑️ Minutely"),
-      !this.#l.Availability.Minutely.includes(this.country))
-    )
+    if ((t.info("☑️ Minutely"), !this.#l.Availability.Minutely.includes(this.country)))
       return void t.warn("Minutely", `Unsupported country: ${this.country}`);
     const e = {
       url: `${this.endpoint}/v7/minutely/5m?location=${this.longitude},${this.latitude}`,
-      headers: this.headers,
+      headers: this.headers
     };
     let a;
     try {
@@ -6614,7 +6101,7 @@ class H {
                 readTime: e,
                 reportedTime: n,
                 temporarilyUnavailable: !1,
-                sourceType: "MODELED",
+                sourceType: "MODELED"
               },
               condition: [],
               forecastEnd: 0,
@@ -6625,18 +6112,13 @@ class H {
                     perceivedPrecipitationIntensity: 0,
                     precipitationChance: 0,
                     precipitationIntensity: 12 * Number.parseFloat(e.precip),
-                    startTime: new Date(e.fxTime) / 1e3,
+                    startTime: new Date(e.fxTime) / 1e3
                   };
                   let n = [{ ...a }, { ...a }, { ...a }, { ...a }, { ...a }];
-                  return (
-                    (n = n.map(
-                      (e, t) => ((e.startTime = e.startTime + 60 * t), e),
-                    )),
-                    n
-                  );
+                  return ((n = n.map((e, t) => ((e.startTime = e.startTime + 60 * t), e))), n);
                 })
                 .flat(Number.POSITIVE_INFINITY),
-              summary: [],
+              summary: []
             }),
             (a.minutes.length = Math.min(85, a.minutes.length)),
             (a.forecastEnd = r + 60 * a.minutes.length),
@@ -6667,7 +6149,7 @@ class H {
     t.info("☑️ Hourly", `host: ${this.host}`);
     const a = {
       url: `${this.endpoint}/v7/weather/${e}h?location=${this.longitude},${this.latitude}`,
-      headers: this.headers,
+      headers: this.headers
     };
     let n;
     try {
@@ -6687,7 +6169,7 @@ class H {
               readTime: t,
               reportedTime: Math.trunc(new Date(e?.updateTime).getTime() / 1e3),
               temporarilyUnavailable: !1,
-              sourceType: "STATION",
+              sourceType: "STATION"
             },
             hours: e?.hourly?.map((e) => ({
               cloudCover: Number.parseInt(e?.cloud, 10),
@@ -6701,8 +6183,8 @@ class H {
               temperature: Number.parseFloat(e?.temp),
               temperatureDewPoint: Number.parseFloat(e?.dew),
               windDirection: Number.parseInt(e?.wind360, 10),
-              windSpeed: Number.parseFloat(e?.windSpeed),
-            })),
+              windSpeed: Number.parseFloat(e?.windSpeed)
+            }))
           };
           break;
         }
@@ -6728,7 +6210,7 @@ class H {
     t.info("☑️ Daily", `host: ${this.host}`);
     const a = {
       url: `${this.endpoint}/v7/weather/${e}d?location=${this.longitude},${this.latitude}`,
-      headers: this.headers,
+      headers: this.headers
     };
     let n;
     try {
@@ -6748,7 +6230,7 @@ class H {
               readTime: t,
               reportedTime: Math.trunc(a.getTime() / 1e3),
               temporarilyUnavailable: !1,
-              sourceType: "STATION",
+              sourceType: "STATION"
             },
             i = a.getTimezoneOffset();
           n = {
@@ -6775,17 +6257,17 @@ class H {
                   forecastEnd: t + 25200 + 43200,
                   ...u.ConvertWeatherCodeField(e?.textDay),
                   windDirection: Number.parseInt(e?.wind360Day, 10),
-                  windSpeed: Number.parseFloat(e?.windSpeedDay),
+                  windSpeed: Number.parseFloat(e?.windSpeedDay)
                 },
                 overnightForecast: {
                   forecastStart: t + 68400,
                   forecastEnd: t + 68400 + 43200,
                   ...u.ConvertWeatherCodeField(e?.textNight),
                   windDirection: Number.parseInt(e?.wind360Night, 10),
-                  windSpeed: Number.parseFloat(e?.windSpeedNight),
-                },
+                  windSpeed: Number.parseFloat(e?.windSpeedNight)
+                }
               };
-            }),
+            })
           };
           break;
         }
@@ -6820,16 +6302,16 @@ class H {
           mm: a.getMinutes().toString().padStart(2, "0"),
           sss: a.getMilliseconds().toString().padStart(3, "0"),
           ss: a.getSeconds().toString().padStart(2, "0"),
-          S: `${Math.floor(a.getMonth() / 3) + 1}`,
+          S: `${Math.floor(a.getMonth() / 3) + 1}`
         };
       for (const [t, a] of Object.entries(n)) e = e.replace(t, a);
       return e;
-    })("yyyyMMdd", Date.now() - 864e5),
+    })("yyyyMMdd", Date.now() - 864e5)
   ) {
     t.info("☑️ HistoricalAir", `locationID: ${e}`, `date: ${a}`);
     const n = {
       url: `${this.endpoint}/v7/historical/air?location=${e}&date=${a}`,
-      headers: this.headers,
+      headers: this.headers
     };
     try {
       const e = await o(n).then((e) => JSON.parse(e?.body ?? "{}"));
@@ -6856,9 +6338,7 @@ class H {
   }
   #S(e) {
     t.info("☑️ CreateWeatherAlerts");
-    const a = (Array.isArray(e?.alerts) ? e.alerts : [])
-      .map((e) => this.#$(e))
-      .filter(Boolean);
+    const a = (Array.isArray(e?.alerts) ? e.alerts : []).map((e) => this.#$(e)).filter(Boolean);
     return (
       t.info("✅ CreateWeatherAlerts"),
       {
@@ -6866,13 +6346,10 @@ class H {
         areaName: a.find((e) => e?.areaName)?.areaName ?? "",
         source:
           a.find((e) => e?.source)?.source ||
-          (Array.isArray(e?.metadata?.attributions)
-            ? e.metadata.attributions
-            : []
-          ).find(
-            (e) => e && !/延迟|过时|disclaimer|delayed|outdated/i.test(e),
+          (Array.isArray(e?.metadata?.attributions) ? e.metadata.attributions : []).find(
+            (e) => e && !/延迟|过时|disclaimer|delayed|outdated/i.test(e)
           ) ||
-          "国家预警信息发布中心",
+          "国家预警信息发布中心"
       }
     );
   }
@@ -6882,9 +6359,7 @@ class H {
     const a = this.#b(e?.effectiveTime) || t,
       n = this.#b(e?.expiresTime || e?.expireTime),
       r = this.#b(e?.eventOnsetTime || e?.onsetTime || e?.effectiveTime) || a,
-      i = this.#b(
-        e?.eventEndTime || e?.endTime || e?.expiresTime || e?.expireTime,
-      ),
+      i = this.#b(e?.eventEndTime || e?.endTime || e?.expiresTime || e?.expireTime),
       o = String(e?.senderName ?? "").trim(),
       s = String(e?.areaId ?? e?.areaCode ?? "").trim(),
       c = String(e?.areaName ?? "").trim(),
@@ -6905,12 +6380,13 @@ class H {
       ...(e?.importance ? { importance: e.importance } : {}),
       issuedTime: t,
       ...(d ? { eventName: d } : {}),
-      message: (
-        String(e?.description ?? "").trim() || String(e?.headline ?? "").trim()
-      ).replace(/^\p{Ll}/u, (e) => e.toUpperCase()),
+      message: (String(e?.description ?? "").trim() || String(e?.headline ?? "").trim()).replace(
+        /^\p{Ll}/u,
+        (e) => e.toUpperCase()
+      ),
       phenomenon:
         (this.#l.WeatherAlert.EventCategories.find(({ codes: e }) =>
-          e.some(([e, t]) => l >= e && l <= t),
+          e.some(([e, t]) => l >= e && l <= t)
         )?.category ??
           d) ||
         "Other",
@@ -6923,7 +6399,7 @@ class H {
       severity: e?.severity ?? "unknown",
       standard: "",
       ...(u ? { token: u } : {}),
-      urgency: e?.urgency ?? "unknown",
+      urgency: e?.urgency ?? "unknown"
     };
   }
   #O(e = "https://www.qweather.com/", t = "MODELED", a = !1) {
@@ -6938,24 +6414,18 @@ class H {
       attributionUrl: e,
       temporarilyUnavailable: a,
       readTime: n,
-      sourceType: t,
+      sourceType: t
     };
   }
   #v(e, a) {
-    (t.info("☑️ CreatePollutants"),
-      t.debug(`pollutantsObj: ${JSON.stringify(e)}`));
+    (t.info("☑️ CreatePollutants"), t.debug(`pollutantsObj: ${JSON.stringify(e)}`));
     const n = e
       .filter((e) => "ppmC" !== e.concentration.unit)
       .map(({ code: e, concentration: n, subIndexes: r = [] }) => {
         const { value: i, unit: o } = n,
           s = this.#l.Pollutants[e],
           c = r.find((e) => e.code === a);
-        a &&
-          !c &&
-          t.warn(
-            "CreatePollutants",
-            `No index for ${s} was found for required scale`,
-          );
+        a && !c && t.warn("CreatePollutants", `No index for ${s} was found for required scale`);
         const u = d.Config.Units.Friendly,
           { ugm3: l, mgm3: m, ppb: g, ppm: h } = d.Config.Units.WeatherKit;
         switch (o) {
@@ -6964,29 +6434,28 @@ class H {
               pollutantType: s,
               amount: d.ConvertUnit(i, m, l),
               units: l,
-              index: a ? (c?.aqi ?? -1) : void 0,
+              index: a ? (c?.aqi ?? -1) : void 0
             };
           case u.PARTS_PER_MILLION:
             return {
               pollutantType: s,
               amount: d.ConvertUnit(i, h, g),
               units: g,
-              index: a ? (c?.aqi ?? -1) : void 0,
+              index: a ? (c?.aqi ?? -1) : void 0
             };
           default:
             return {
               pollutantType: s,
               amount: i,
               units: this.#l.Units[o],
-              index: a ? (c?.aqi ?? -1) : void 0,
+              index: a ? (c?.aqi ?? -1) : void 0
             };
         }
       });
     return (t.info("✅ CreatePollutants"), n);
   }
   #F(e) {
-    (t.info("☑️ CreatePollutantsV7"),
-      t.debug(`pollutantsObj: ${JSON.stringify(e)}`));
+    (t.info("☑️ CreatePollutantsV7"), t.debug(`pollutantsObj: ${JSON.stringify(e)}`));
     const { mgm3: a, ugm3: n } = d.Config.Units.WeatherKit,
       r = Object.entries(e)
         .map(([e, t]) => {
@@ -6996,7 +6465,7 @@ class H {
               return {
                 amount: d.ConvertUnit(r ?? -1, a, n),
                 pollutantType: this.#l.Pollutants[e],
-                units: n,
+                units: n
               };
             case "no":
             case "no2":
@@ -7005,11 +6474,7 @@ class H {
             case "nox":
             case "pm25":
             case "pm10":
-              return {
-                amount: r ?? -1,
-                pollutantType: this.#l.Pollutants[e],
-                units: n,
-              };
+              return { amount: r ?? -1, pollutantType: this.#l.Pollutants[e], units: n };
             default:
               return null;
           }
@@ -7025,10 +6490,10 @@ class H {
           metadata: this.#O(
             `https://www.qweather.com/air/a/${this.latitude},${this.longitude}?from=AppleWeatherService`,
             void 0,
-            !0,
+            !0
           ),
           pollutants: [],
-          previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN,
+          previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN
         }
       );
     t.info("☑️ CurrentAirQuality");
@@ -7040,10 +6505,10 @@ class H {
           metadata: this.#O(
             `https://www.qweather.com/air/a/${this.latitude},${this.longitude}?from=AppleWeatherService`,
             void 0,
-            !0,
+            !0
           ),
           pollutants: [],
-          previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN,
+          previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN
         }
       );
     const n = ((e) => {
@@ -7072,17 +6537,17 @@ class H {
       })(n?.code),
       i = {
         metadata: this.#O(
-          `https://www.qweather.com/air/a/${this.latitude},${this.longitude}?from=AppleWeatherService`,
+          `https://www.qweather.com/air/a/${this.latitude},${this.longitude}?from=AppleWeatherService`
         ),
         pollutants: this.#v(a.pollutants, n?.code),
-        previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN,
+        previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN
       };
     if (!n?.code || !r?.categories)
       return (
         t.error(
           "AirQuality",
           "No supported index found",
-          `airQualityCurrent.indexes[].code = ${JSON.stringify(a.indexes?.map(({ code: e }) => e))}`,
+          `airQualityCurrent.indexes[].code = ${JSON.stringify(a.indexes?.map(({ code: e }) => e))}`
         ),
         {
           ...i,
@@ -7090,7 +6555,7 @@ class H {
           isSignificant: !1,
           categoryIndex: -1,
           primaryPollutant: "NOT_AVAILABLE",
-          scale: d.ToWeatherKitScale(d.Config.Scales.HJ6332012.weatherKitScale),
+          scale: d.ToWeatherKitScale(d.Config.Scales.HJ6332012.weatherKitScale)
         }
       );
     const o = Number(n.aqi),
@@ -7102,18 +6567,18 @@ class H {
         "NOT_AVAILABLE" !== u ||
         t.info(
           "CurrentAirQuality",
-          "Max index of pollutants is <= 50, primaryPollutant will be NOT_AVAILABLE.",
+          "Max index of pollutants is <= 50, primaryPollutant will be NOT_AVAILABLE."
         ));
     const l = {
       metadata: this.#O(
-        `https://www.qweather.com/air/a/${this.latitude},${this.longitude}?from=AppleWeatherService`,
+        `https://www.qweather.com/air/a/${this.latitude},${this.longitude}?from=AppleWeatherService`
       ),
       categoryIndex: c,
       index: o,
       isSignificant: c >= r.categories.significantIndex,
       ...i,
       primaryPollutant: u,
-      scale: d.ToWeatherKitScale(r.weatherKitScale),
+      scale: d.ToWeatherKitScale(r.weatherKitScale)
     };
     if ("NOT_AVAILABLE" === l.primaryPollutant) {
       const a = d.PrimaryPollutant(i.pollutants, r.categories),
@@ -7121,7 +6586,7 @@ class H {
       (n &&
         t.info(
           "CurrentAirQuality",
-          `Max index of pollutants ${a.pollutantType} = ${a.index} is <= 50, primaryPollutant will be set to NOT_AVAILABLE.`,
+          `Max index of pollutants ${a.pollutantType} = ${a.index} is <= 50, primaryPollutant will be set to NOT_AVAILABLE.`
         ),
         n || (l.primaryPollutant = a.pollutantType));
     }
@@ -7129,43 +6594,28 @@ class H {
   }
   async YesterdayAirQuality(e) {
     t.info("☑️ YesterdayAirQuality", `locationInfo ${JSON.stringify(e)}`);
-    const a = {
-      metadata: this.#O(void 0, void 0, !0),
-      categoryIndex: -1,
-      pollutants: [],
-    };
+    const a = { metadata: this.#O(void 0, void 0, !0), categoryIndex: -1, pollutants: [] };
     if (!this.#l.Availability.AirQuality.includes(this.country))
-      return (
-        t.warn("YesterdayAirQuality", `Unsupported country: ${this.country}`),
-        a
-      );
+      return (t.warn("YesterdayAirQuality", `Unsupported country: ${this.country}`), a);
     if (!e || "TW" === e.iso || 9 !== e.id.length)
       return (t.error("YesterdayAirQuality", "Unsupported location"), a);
     const n = await this.#L(e.id);
     if (!n.airHourly)
-      return (
-        t.error("YesterdayAirQuality", `Failed to get HistoricalAir(${e.id})`),
-        a
-      );
+      return (t.error("YesterdayAirQuality", `Failed to get HistoricalAir(${e.id})`), a);
     const r = new Date().getHours(),
       i = Number.parseInt(n.airHourly[r].level, 10),
       o = Number.parseInt(n.airHourly[r].aqi, 10),
       s = this.#F(n.airHourly[r]);
     return (
       t.debug(`hour: ${r}`, `index: ${o}`),
-      t.info(
-        "✅ YesterdayAirQuality",
-        `pollutants: ${JSON.stringify(s)}`,
-        `categoryIndex: ${i}`,
-      ),
+      t.info("✅ YesterdayAirQuality", `pollutants: ${JSON.stringify(s)}`, `categoryIndex: ${i}`),
       {
         metadata: this.#O(n.fxLink),
         categoryIndex: i,
         index: o,
         pollutants: s,
-        primaryPollutant:
-          this.#l.Pollutants[n.airHourly[r].primary] || "NOT_AVAILABLE",
-        scale: d.ToWeatherKitScale(d.Config.Scales.HJ6332012.weatherKitScale),
+        primaryPollutant: this.#l.Pollutants[n.airHourly[r].primary] || "NOT_AVAILABLE",
+        scale: d.ToWeatherKitScale(d.Config.Scales.HJ6332012.weatherKitScale)
       }
     );
   }
@@ -7190,9 +6640,7 @@ class H {
       .replace(/&nbsp;|&#160;/gi, " ")
       .replace(/&apos;/gi, "&#39;")
       .replace(/&#(\d+);/g, (e, t) => String.fromCodePoint(Number(t)))
-      .replace(/&#x([0-9a-f]+);/gi, (e, t) =>
-        String.fromCodePoint(Number.parseInt(t, 16)),
-      );
+      .replace(/&#x([0-9a-f]+);/gi, (e, t) => String.fromCodePoint(Number.parseInt(t, 16)));
     return a
       .unescape(t)
       .replace(/\r/g, "")
@@ -7209,17 +6657,13 @@ class H {
   static #w(e) {
     const t = String(e ?? "").trim(),
       a = t.match(/^(.+?)发布\s*[:：]?\s*(.+)$/);
-    if (a?.[1] && a?.[2])
-      return { eventName: a[2].trim(), source: a[1].trim() };
+    if (a?.[1] && a?.[2]) return { eventName: a[2].trim(), source: a[1].trim() };
     const n = t.match(/^(.+?)\s+issued\b[\s\S]*\s+by\s+(.+)$/i);
-    if (n?.[1] && n?.[2])
-      return { eventName: n[1].trim(), source: n[2].trim() };
+    if (n?.[1] && n?.[2]) return { eventName: n[1].trim(), source: n[2].trim() };
     const r = t.match(/^(.+?)\s+issued\b\s*[:：]?\s*(.+)$/i);
     if (r?.[1] && r?.[2]) {
       const e = r[2].trim();
-      return /^(?:for\b|\d{1,2}[/:.-]|\p{L}+\s+(?:\d{1,2}\b|at\b|until\b))/iu.test(
-        e,
-      )
+      return /^(?:for\b|\d{1,2}[/:.-]|\p{L}+\s+(?:\d{1,2}\b|at\b|until\b))/iu.test(e)
         ? { eventName: r[1].trim(), source: "" }
         : { eventName: e, source: r[1].trim() };
     }
@@ -7238,8 +6682,7 @@ class D {
     for (let n = 0; n < e.length; n++) {
       const r = e[n],
         i = D.#D(r, t, a, n);
-      (D.#K(r, t, a, n, i),
-        !r || i < 0 || !t[i] ? D.#B(n) : (a.add(i), D.#k(r, t[i], n, i)));
+      (D.#K(r, t, a, n, i), !r || i < 0 || !t[i] ? D.#B(n) : (a.add(i), D.#k(r, t[i], n, i)));
     }
     return e;
   }
@@ -7253,11 +6696,7 @@ class D {
       D.#Y(
         e,
         "eventOnsetTime",
-        t.eventOnsetTime ??
-          t.effectiveTime ??
-          t.issuedTime ??
-          e.effectiveTime ??
-          e.issuedTime,
+        t.eventOnsetTime ?? t.effectiveTime ?? t.issuedTime ?? e.effectiveTime ?? e.issuedTime
       ),
       D.#Y(e, "eventEndTime", t.eventEndTime ?? i ?? e.expireTime),
       D.#Y(e, "expireTime", i ?? t.eventEndTime),
@@ -7344,13 +6783,13 @@ class D {
         `appleAlerts: ${JSON.stringify(
           e.map((e, t) => D.#G(e, t)),
           null,
-          2,
+          2
         )}`,
         `sourceAlerts: ${JSON.stringify(
           a.map((e, t) => D.#G(e, t)),
           null,
-          2,
-        )}`,
+          2
+        )}`
       );
   }
   static #K(e, a, n, r, i) {
@@ -7364,16 +6803,11 @@ class D {
       `usedSameIndexFallback: ${i === r && (o[0]?.score ?? 0) < 30}`,
       `candidates: ${JSON.stringify(o, null, 2)}`,
       `appleAlert: ${JSON.stringify(D.#G(e, r), null, 2)}`,
-      `sourceAlert: ${JSON.stringify(i >= 0 ? D.#G(a[i], i) : void 0, null, 2)}`,
+      `sourceAlert: ${JSON.stringify(i >= 0 ? D.#G(a[i], i) : void 0, null, 2)}`
     );
   }
   static #B(e) {
-    D.#Q() &&
-      t.debug(
-        "mergeAlerts",
-        `appleAlertIndex: ${e}`,
-        "skip: no matched source alert",
-      );
+    D.#Q() && t.debug("mergeAlerts", `appleAlertIndex: ${e}`, "skip: no matched source alert");
   }
   static #X(e, a, n, r) {
     if (!D.#Q()) return;
@@ -7383,14 +6817,13 @@ class D {
       `appleAlertIndex: ${n}`,
       `sourceAlertIndex: ${r}`,
       `changed: ${JSON.stringify(D.#se(e, i), null, 2)}`,
-      `after: ${JSON.stringify(i, null, 2)}`,
+      `after: ${JSON.stringify(i, null, 2)}`
     );
   }
   static #oe(e, t, a) {
     const n = [];
     for (let r = 0; r < t.length; r++)
-      a.has(r) ||
-        n.push({ index: r, score: D.#ie(e, t[r]), sourceAlert: D.#G(t[r], r) });
+      a.has(r) || n.push({ index: r, score: D.#ie(e, t[r]), sourceAlert: D.#G(t[r], r) });
     return n.sort((e, t) => t.score - e.score);
   }
   static #ie(e, t) {
@@ -7452,14 +6885,13 @@ class D {
       expireTime: e?.expireTime,
       issuedTime: e?.issuedTime,
       responses: e?.responses,
-      guidelines: e?.guidelines,
+      guidelines: e?.guidelines
     };
   }
   static #se(e, t) {
     const a = {};
     for (const n of Object.keys(t))
-      JSON.stringify(e[n]) !== JSON.stringify(t[n]) &&
-        (a[n] = { before: e[n], after: t[n] });
+      JSON.stringify(e[n]) !== JSON.stringify(t[n]) && (a[n] = { before: e[n], after: t[n] });
     return a;
   }
   static Build(e, t) {
@@ -7467,15 +6899,9 @@ class D {
     return e.alerts.map((n, r) => {
       const i = D.#ue(`${t.identifier}:${n.identifier ?? r}`),
         o = [];
-      for (const e of [
-        n.message,
-        n.standard,
-        n.guidelines?.filter(Boolean).join("\n"),
-      ])
+      for (const e of [n.message, n.standard, n.guidelines?.filter(Boolean).join("\n")])
         e && o.push({ language: t.language, text: e });
-      !o.length &&
-        n.description &&
-        o.push({ language: t.language, text: n.description });
+      !o.length && n.description && o.push({ language: t.language, text: n.description });
       const s = D.#re(n.guidelines, n.responses),
         c = n.areaId || a,
         u = n.areaName || e.areaName,
@@ -7513,7 +6939,7 @@ class D {
         severity: n.severity,
         source: h,
         ...(n.token ? { token: n.token } : {}),
-        urgency: n.urgency || "unknown",
+        urgency: n.urgency || "unknown"
       };
     });
   }
@@ -7583,9 +7009,7 @@ class D {
                   a.includes("watch") ||
                   a.includes("followup")
                 ? "monitor"
-                : /评估|检查/.test(t) ||
-                    a.includes("assess") ||
-                    a.includes("inspect")
+                : /评估|检查/.test(t) || a.includes("assess") || a.includes("inspect")
                   ? "assess"
                   : /解除|恢复正常/.test(t) || a.includes("allclear")
                     ? "allClear"
@@ -7770,40 +7194,27 @@ var K = {
         "forecastDaily",
         "forecastHourly",
         "forecastNextHour",
-        "weatherAlerts",
+        "weatherAlerts"
       ],
       Weather: { Replace: ["CN"], Provider: "ColorfulClouds" },
       WeatherAlerts: { Provider: "QWeatherWeb" },
       NextHour: { Provider: "ColorfulClouds" },
       AirQuality: {
         Current: {
-          Pollutants: {
-            Provider: "ColorfulClouds",
-            Units: { Replace: [], Mode: "Scale" },
-          },
-          Index: {
-            Replace: ["HJ6332012"],
-            Provider: "Calculate",
-            ForceCNPrimaryPollutants: !0,
-          },
+          Pollutants: { Provider: "ColorfulClouds", Units: { Replace: [], Mode: "Scale" } },
+          Index: { Replace: ["HJ6332012"], Provider: "Calculate", ForceCNPrimaryPollutants: !0 }
         },
         Comparison: {
           ReplaceWhenCurrentChange: !1,
-          Yesterday: {
-            PollutantsProvider: "QWeather",
-            IndexProvider: "ColorfulCloudsUS",
-          },
+          Yesterday: { PollutantsProvider: "QWeather", IndexProvider: "ColorfulCloudsUS" }
         },
-        Calculate: { Algorithm: "EU_EAQI", AllowOverRange: !0 },
+        Calculate: { Algorithm: "EU_EAQI", AllowOverRange: !0 }
       },
       API: {
         WAQI: { Token: null },
-        QWeather: {
-          Token: "bdd98ec1d87747f3a2e8b1741a5af796",
-          Host: "devapi.qweather.com",
-        },
-        ColorfulClouds: { Token: "Y2FpeXVuX25vdGlmeQ==" },
-      },
+        QWeather: { Token: "bdd98ec1d87747f3a2e8b1741a5af796", Host: "devapi.qweather.com" },
+        ColorfulClouds: { Token: "Y2FpeXVuX25vdGlmeQ==" }
+      }
     },
     Configs: {
       Availability: {
@@ -7812,7 +7223,7 @@ var K = {
           "dailyForecast",
           "hourlyForecast",
           "minuteForecast",
-          "weatherAlerts",
+          "weatherAlerts"
         ],
         v2: [
           "airQuality",
@@ -7825,8 +7236,8 @@ var K = {
           "forecastNextHour",
           "weatherAlerts",
           "weatherAlertNotifications",
-          "news",
-        ],
+          "news"
+        ]
       },
       DataSets: {
         airQuality: "airQuality",
@@ -7838,9 +7249,9 @@ var K = {
         weatherAlerts: "weatherAlerts",
         weatherChange: "weatherChanges",
         trendComparison: "historicalComparisons",
-        locationInfo: "locationInfo",
-      },
-    },
+        locationInfo: "locationInfo"
+      }
+    }
   },
   Default: {
     Settings: { LogLevel: "WARN" },
@@ -8023,10 +7434,10 @@ var K = {
         YE: "143571",
         ZA: "143472",
         ZM: "143622",
-        ZW: "143605",
-      },
-    },
-  },
+        ZW: "143605"
+      }
+    }
+  }
 };
 function B(e = new URL($request.url)) {
   t.info("☑️ parseWeatherKitURL");
@@ -8037,7 +7448,7 @@ function B(e = new URL($request.url)) {
     latitude: void 0,
     longitude: void 0,
     country: void 0,
-    dataSets: [],
+    dataSets: []
   };
   switch (e.pathname) {
     case "/api/v1/weatherAlerts": {
@@ -8045,7 +7456,7 @@ function B(e = new URL($request.url)) {
         .get("ids")
         ?.trim()
         .match(
-          /^(?<latitude>-?(?:\d+(?:\.\d+)?|\.\d+)),(?<longitude>-?(?:\d+(?:\.\d+)?|\.\d+))$/,
+          /^(?<latitude>-?(?:\d+(?:\.\d+)?|\.\d+)),(?<longitude>-?(?:\d+(?:\.\d+)?|\.\d+))$/
         )?.groups;
       if (
         ((a.version = "v1"),
@@ -8067,22 +7478,18 @@ function B(e = new URL($request.url)) {
     }
     default: {
       const t = e.pathname.match(
-        /^\/api\/(?<version>v1)\/airQualityScale\/(?<language>[A-Z0-9]+(?:-[A-Z0-9]+)*)\/(?<scale>[^/]+)$/i,
+        /^\/api\/(?<version>v1)\/airQualityScale\/(?<language>[A-Z0-9]+(?:-[A-Z0-9]+)*)\/(?<scale>[^/]+)$/i
       )?.groups;
       if (t) {
-        ((a.version = t.version),
-          (a.language = t.language),
-          (a.scale = t.scale));
+        ((a.version = t.version), (a.language = t.language), (a.scale = t.scale));
         break;
       }
       const n = e.pathname.match(
-          /^\/api\/(?<version>v1|v2|v3)\/(availability|weather)\/(?<locale>[A-Z0-9]+(?:-[A-Z0-9]+)*)\/(?<latitude>-?\d+\.?\d*)\/(?<longitude>-?\d+\.?\d*)$/i,
+          /^\/api\/(?<version>v1|v2|v3)\/(availability|weather)\/(?<locale>[A-Z0-9]+(?:-[A-Z0-9]+)*)\/(?<latitude>-?\d+\.?\d*)\/(?<longitude>-?\d+\.?\d*)$/i
         )?.groups,
         r = n?.locale?.split("-") || [];
       let i;
-      (r.length > 1 &&
-        /^[A-Z]{2}$/i.test(r.at(-1)) &&
-        (i = r.pop().toUpperCase()),
+      (r.length > 1 && /^[A-Z]{2}$/i.test(r.at(-1)) && (i = r.pop().toUpperCase()),
         (a.version = n?.version),
         (a.language = r.join("-") || void 0),
         (a.latitude = n?.latitude),
@@ -8096,7 +7503,7 @@ function B(e = new URL($request.url)) {
     t.info(
       "✅ parseWeatherKitURL",
       `🟧version: ${a.version} 🟧language: ${a.language} 🟧country: ${a.country}`,
-      `🟧latitude: ${a.latitude} 🟧longitude: ${a.longitude}`,
+      `🟧latitude: ${a.latitude} 🟧longitude: ${a.longitude}`
     ),
     a
   );
@@ -8108,12 +7515,12 @@ function k(e, n, r) {
   const i = {
     Settings: r?.Default?.Settings || {},
     Configs: r?.Default?.Configs || {},
-    Caches: {},
+    Caches: {}
   };
   t.debug(
     "Default",
     "Root.Settings类型: " + typeof i.Settings,
-    `Root.Settings: ${JSON.stringify(i.Settings)}`,
+    `Root.Settings: ${JSON.stringify(i.Settings)}`
   );
   const o = s.getItem(e, {});
   switch (
@@ -8121,19 +7528,17 @@ function k(e, n, r) {
       (t.debug(
         "☑️ PersistentStore",
         "PersistentStore类型: " + typeof o,
-        `PersistentStore内容: ${JSON.stringify(o || {})}`,
+        `PersistentStore内容: ${JSON.stringify(o || {})}`
       ),
       n.forEach((e) => {
-        ("string" == typeof o?.[e]?.Settings &&
-          (o[e].Settings = JSON.parse(o[e].Settings || "{}")),
-          "string" == typeof o?.[e]?.Caches &&
-            (o[e].Caches = JSON.parse(o[e].Caches || "{}")));
+        ("string" == typeof o?.[e]?.Settings && (o[e].Settings = JSON.parse(o[e].Settings || "{}")),
+          "string" == typeof o?.[e]?.Caches && (o[e].Caches = JSON.parse(o[e].Caches || "{}")));
       }),
       o.LogLevel && (t.logLevel = o.LogLevel),
       t.debug(
         "✅ PersistentStore",
         "Root.Settings类型: " + typeof i.Settings,
-        `Root.Settings: ${JSON.stringify(i.Settings)}`,
+        `Root.Settings: ${JSON.stringify(i.Settings)}`
       )),
     n.forEach((e) => {
       (a.merge(i.Configs, r?.[e]?.Configs), a.merge(i.Caches, o?.[e]?.Caches));
@@ -8175,15 +7580,11 @@ function k(e, n, r) {
     t.debug(
       "✅ Merge",
       "Root.Settings类型: " + typeof i.Settings,
-      `Root.Settings: ${JSON.stringify(i.Settings)}`,
+      `Root.Settings: ${JSON.stringify(i.Settings)}`
     ),
     Q(i.Settings, (e, a) => {
       if (
-        (t.debug(
-          "☑️ traverseObject",
-          `${e}: ${typeof a}`,
-          `${e}: ${JSON.stringify(a)}`,
-        ),
+        (t.debug("☑️ traverseObject", `${e}: ${typeof a}`, `${e}: ${JSON.stringify(a)}`),
         "string" == typeof a)
       )
         switch (a) {
@@ -8212,7 +7613,7 @@ function k(e, n, r) {
     t.debug(
       "✅ traverseObject",
       "Root.Settings类型: " + typeof i.Settings,
-      `Root.Settings: ${JSON.stringify(i.Settings)}`,
+      `Root.Settings: ${JSON.stringify(i.Settings)}`
     ),
     t.debug("✅ getStorage"),
     i
@@ -8233,18 +7634,13 @@ async function V(e) {
   const r = new URL(e.url);
   t.info(`url: ${r.toJSON()}`);
   const i = B(r),
-    o = (e.headers?.["Content-Type"] ?? e.headers?.["content-type"])?.split(
-      ";",
-    )?.[0];
+    o = (e.headers?.["Content-Type"] ?? e.headers?.["content-type"])?.split(";")?.[0];
   t.info(`FORMAT: ${o}`);
   const { Settings: u, Caches: l } = (function (e, n, r) {
     t.info("☑️ Set Environment Variables");
     const { Settings: i, Caches: o, Configs: s } = k(e, n, r);
     if (
-      (t.info(
-        "typeof Settings: " + typeof i,
-        `Settings: ${JSON.stringify(i, null, 2)}`,
-      ),
+      (t.info("typeof Settings: " + typeof i, `Settings: ${JSON.stringify(i, null, 2)}`),
       c("DataSets"),
       c("Weather.Replace"),
       c("AirQuality.Current.Index.Replace"),
@@ -8253,10 +7649,7 @@ async function V(e) {
       s.i18n)
     )
       for (const e in s.i18n) s.i18n[e] = new Map(s.i18n[e]);
-    return (
-      t.info("✅ Set Environment Variables"),
-      { Settings: i, Caches: o, Configs: s }
-    );
+    return (t.info("✅ Set Environment Variables"), { Settings: i, Caches: o, Configs: s });
     function c(e) {
       const t = a.get(i, e);
       Array.isArray(t) || a.set(i, e, t ? [t] : []);
@@ -8293,9 +7686,7 @@ async function V(e) {
         case "application/grpc":
         case "application/grpc+proto":
         case "application/octet-stream": {
-          let t = e.bodyBytes
-            ? new Uint8Array(e.bodyBytes)
-            : (e.body ?? new Uint8Array());
+          let t = e.bodyBytes ? new Uint8Array(e.bodyBytes) : (e.body ?? new Uint8Array());
           e.body = t;
           break;
         }
@@ -8318,16 +7709,10 @@ async function V(e) {
                   t.info("☑️ QWeather.FetchWeatherAlertPage", `ids: ${e}`);
                   const n = await H.FetchWeatherAlertPage(e, a.language, r);
                   i = D.Build(n, {
-                    attributionUrl: H.BuildWeatherAlertPageURL(
-                      e,
-                      a.language,
-                      !1,
-                    ),
+                    attributionUrl: H.BuildWeatherAlertPageURL(e, a.language, !1),
                     identifier: e,
                     language: a.language,
-                    countryCode: e.match(/-([0-9]+)$/)?.[1]?.startsWith("101")
-                      ? "CN"
-                      : "",
+                    countryCode: e.match(/-([0-9]+)$/)?.[1]?.startsWith("101") ? "CN" : ""
                   });
                   break;
                 }
@@ -8335,19 +7720,14 @@ async function V(e) {
                   switch (n?.WeatherAlerts?.Provider) {
                     case "ColorfulClouds": {
                       t.info("☑️ ColorfulClouds.WeatherAlert", `ids: ${e}`);
-                      const r = new $(
-                          a,
-                          n?.API?.ColorfulClouds?.Token ||
-                            "Y2FpeXVuX25vdGlmeQ==",
-                        ),
+                      const r = new $(a, n?.API?.ColorfulClouds?.Token || "Y2FpeXVuX25vdGlmeQ=="),
                         o = await r.WeatherAlert();
                       i = D.Build(o, {
                         attributionUrl:
-                          o?.metadata?.attributionUrl ??
-                          "https://www.caiyunapp.com/h5",
+                          o?.metadata?.attributionUrl ?? "https://www.caiyunapp.com/h5",
                         identifier: `${a.latitude},${a.longitude}`,
                         language: a.language,
-                        countryCode: a.country,
+                        countryCode: a.country
                       });
                       break;
                     }
@@ -8355,15 +7735,14 @@ async function V(e) {
                     case "QWeather": {
                       const e = new H(
                         a,
-                        n?.API?.QWeather?.Token ||
-                          "bdd98ec1d87747f3a2e8b1741a5af796",
-                        n?.API?.QWeather?.Host,
+                        n?.API?.QWeather?.Token || "bdd98ec1d87747f3a2e8b1741a5af796",
+                        n?.API?.QWeather?.Host
                       );
                       i = D.Build(await e.WeatherAlert(), {
                         attributionUrl: "https://www.12379.cn/",
                         identifier: `${a.latitude},${a.longitude}`,
                         language: a.language,
-                        countryCode: a.country,
+                        countryCode: a.country
                       });
                       break;
                     }
@@ -8380,9 +7759,9 @@ async function V(e) {
                 headers: {
                   "Access-Control-Allow-Origin": "*",
                   "Cache-Control": "max-age=0",
-                  "Content-Type": "application/json",
+                  "Content-Type": "application/json"
                 },
-                body: JSON.stringify(i),
+                body: JSON.stringify(i)
               }
             );
           })(r.searchParams.get("ids")?.trim(), i, u, e.headers);
@@ -8392,10 +7771,7 @@ async function V(e) {
               const { version: e, language: t } = i,
                 a = i.scale?.replace(/\.\d+$/, "");
               if (e && t && a)
-                switch (
-                  ((r.pathname = `/api/${e}/airQualityScale/${t}/${a}`),
-                  r.pathname)
-                ) {
+                switch (((r.pathname = `/api/${e}/airQualityScale/${t}/${a}`), r.pathname)) {
                   case `/api/v1/airQualityScale/${t}/HK.AQHI`:
                   case `/api/v1/airQualityScale/${t}/CN.AQHI`:
                     n = new c().Build(t, a);
@@ -8404,12 +7780,8 @@ async function V(e) {
             }
             case r.pathname.startsWith("/api/v2/weather/"):
               switch (!0) {
-                case e.headers["User-Agent"]?.startsWith(
-                  "WeatherKit_Weather_macOS_Version",
-                ):
-                case e.headers["user-agent"]?.startsWith(
-                  "WeatherKit_Weather_macOS_Version",
-                ):
+                case e.headers["User-Agent"]?.startsWith("WeatherKit_Weather_macOS_Version"):
+                case e.headers["user-agent"]?.startsWith("WeatherKit_Weather_macOS_Version"):
                   if (r.searchParams.has("country"));
                   else {
                     const e = s.getItem("@iRingo.Location.Caches")?.pep?.gcc;
@@ -8420,11 +7792,7 @@ async function V(e) {
     case "CONNECT":
     case "TRACE":
   }
-  return (
-    (e.url = r.toString()),
-    t.debug(`$request.url: ${e.url}`),
-    { $request: e, $response: n }
-  );
+  return ((e.url = r.toString()), t.debug(`$request.url: ${e.url}`), { $request: e, $response: n });
 }
 let Y;
 (async () => {
@@ -8435,10 +7803,8 @@ let Y;
     switch (typeof Y) {
       case "object":
         if (
-          (Y.headers?.["Content-Encoding"] &&
-            (Y.headers["Content-Encoding"] = "identity"),
-          Y.headers?.["content-encoding"] &&
-            (Y.headers["content-encoding"] = "identity"),
+          (Y.headers?.["Content-Encoding"] && (Y.headers["Content-Encoding"] = "identity"),
+          Y.headers?.["content-encoding"] && (Y.headers["content-encoding"] = "identity"),
           "Quantumult X" === e)
         )
           (Y.status || (Y.status = "HTTP/1.1 200 OK"),
