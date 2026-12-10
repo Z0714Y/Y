@@ -814,7 +814,7 @@ func makeDiff(old, current []byte, added bool) string {
 // writeJSON 将数据序列化为 JSON 并写入文件。
 func writeJSON(file string, value any) error {
 	if file == "" {
-		file = filepath.Join(os.TempDir(), "thirdparty-sync.json")
+		file = filepath.Join(os.TempDir(), "vendor-sync.json")
 	}
 	data, err := json.MarshalIndent(value, "", "  ")
 	if err != nil {
