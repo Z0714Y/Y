@@ -25,8 +25,7 @@
         "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js": "RedPaper_remove_ads.js",
         "https://kelee.one/Resource/JavaScript/Zhihu/Zhihu_remove_ads.js": "Zhihu_remove_ads.js",
         "https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx": "Amap_remove_ads.lpx"
-      },
-      "latest": []
+      }
     },
     {
       "name": "RuCu6",
@@ -58,8 +57,7 @@
         "https://rucu6.pages.dev/Scripts/xiaohongshu.js": "xiaohongshu.js",
         "https://rucu6.pages.dev/Scripts/zhihu.js": "zhihu.js",
         "https://rucu6.pages.dev/Scripts/webpage/pornhub.js": "pornhub.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "ddgksf2013",
@@ -77,8 +75,7 @@
         "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/TieBaAds.conf": "TieBaAds.conf",
         "https://ddgksf2013.top/rewrite/BiliBiliAds.conf": "BiliBiliAds.conf",
         "https://ddgksf2013.top/rewrite/XiaoHongShuAds.conf": "XiaoHongShuAds.conf"
-      },
-      "latest": []
+      }
     },
     {
       "name": "ddgksf2013",
@@ -178,8 +175,7 @@
         "https://ddgksf2013.top/scripts/bilibili.ads.js": "bilibili.ads.js",
         "https://ddgksf2013.top/scripts/redbook.ads.js": "redbook.ads.js",
         "https://ddgksf2013.top/scripts/zhihu.ads.js": "zhihu.ads.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "KOP-XIAO",
@@ -189,8 +185,7 @@
       "files": {
         "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js": "resource-parser.js",
         "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js": "streaming-ui-check.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "test",
@@ -200,8 +195,7 @@
       "files": {
         "https://api.github.com/repos/Z0714Y/Y/contents/Scripts/sources/testA.js?ref=main": "testA.js",
         "https://api.github.com/repos/Z0714Y/Y/contents/Scripts/sources/testB.js?ref=main": "testB.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "zmqcherish",
@@ -212,8 +206,7 @@
         "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo.conf": "weibo.conf",
         "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_main.js": "weibo_main.js",
         "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_config.js": "weibo_config.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "fmz200",
@@ -223,8 +216,7 @@
       "files": {
         "https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Loon/plugin/weibo.plugin": "weibo.plugin",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js": "weibo_ads.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "app2smile",
@@ -237,8 +229,7 @@
         "https://github.com/app2smile/rules/raw/refs/heads/master/plugin/tieba.plugin": "tieba.plugin",
         "https://github.com/app2smile/rules/raw/refs/heads/master/js/tieba-json.js": "tieba-json.js",
         "https://github.com/app2smile/rules/raw/refs/heads/master/js/tieba-proto.js": "tieba-proto.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "kokoryh",
@@ -253,8 +244,7 @@
         "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.protobuf.request.js": "bilibili.protobuf.request.js",
         "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.protobuf.response.js": "bilibili.protobuf.response.js",
         "https://github.com/kokoryh/Sparkle/raw/master/dist/webpage.missav.js": "webpage.missav.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "dcpengx",
@@ -267,8 +257,7 @@
         "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/GitHub%20Private%20Access/GitHub%20Private%20Access.lpx": "GitHub_Private_Access.lpx",
         "https://raw.githubusercontent.com/dcpengx/Loon/main/JavaScript/Streamingcheck.js": "Streamingcheck.js",
         "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/tg-redirect/tg-redirect.plugin": "tg-redirect.plugin"
-      },
-      "latest": []
+      }
     },
     {
       "name": "Peng-YM",
@@ -278,8 +267,7 @@
       "files": {
         "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.js": "github-private-repo.js",
         "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.plugin": "github-private-repo.plugin"
-      },
-      "latest": []
+      }
     },
     {
       "name": "VirgilClyne",
@@ -298,8 +286,7 @@
         "https://github.com/DualSubs/YouTube/releases/latest/download/response.bundle.js": "DualSubs.response.bundle.js",
         "https://github.com/DualSubs/Universal/releases/latest/download/Composite.Subtitles.response.bundle.js": "Subtitles.response.bundle.js",
         "https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js": "Translate.response.bundle.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "Maasea",
@@ -309,8 +296,7 @@
       "files": {
         "https://github.com/Maasea/sgmodule/raw/master/YouTube.Enhance.sgmodule": "YouTube.Enhance.sgmodule",
         "https://github.com/Maasea/sgmodule/raw/master/Script/Youtube/youtube.response.js": "youtube.response.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "ZenmoFeiShi",
@@ -320,8 +306,7 @@
       "files": {
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet": "Youtube.ZenmoFeiShi.snippet",
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/youtube.response.js": "youtube.response.ZenmoFeiShi.js"
-      },
-      "latest": []
+      }
     },
     {
       "name": "Hey-sayiwanna",
