@@ -338,34 +338,24 @@
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.sgmodule": "TencentVideoAdBlock.sgmodule",
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule": "TencentVideoHD-iPad.sgmodule",
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf": "WeiboPure.qx.conf",
-        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.sgmodule": "WeiboPure.sgmodule"
-      },
-      "latest": [
-        {
-          "url": "JD",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.sgmodule": "WeiboPure.sgmodule",
+        "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/JD": {
           "prefix": "JDPure"
         },
-        {
-          "url": "PDD",
+        "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/PDD": {
           "prefix": "PDDPure"
         },
-        {
-          "url": "TaobaoFlash",
+        "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/TaobaoFlash": {
           "prefix": "TaobaoFlashPure"
         },
-        {
-          "url": "TencentVideo",
-          "prefix": "Txvideoad.ipad"
-        },
-        {
-          "url": "TencentVideo",
-          "prefix": "Txvideoad.surge"
-        },
-        {
-          "url": "Weibo",
+        "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/TencentVideo": [
+          "Txvideoad.ipad",
+          "Txvideoad.surge"
+        ],
+        "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/Weibo": {
           "prefix": "WeiboPure"
         }
-      ]
+      }
     }
   ]
 }
