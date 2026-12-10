@@ -1,5 +1,5 @@
 # NAME: Proxy.txt
-# UPDATED: 2026-12-10 17:12:53
+# UPDATED: 2026-12-11 05:21:09
 # REPO: https://github.com/Z0714Y/Y
 # DOMAIN-SUFFIX: 37188
 # DOMAIN-KEYWORD: 63
@@ -7,8 +7,6 @@
 # IP-CIDR: 13
 # IP-CIDR6: 6
 # IP-ASN: 5
-# ADDED: 38
-# REMOVED: 15
 # TOTAL: 37283 (自定义:116条 + greatfire:35662条 + gfwlist:1491条 + telegram:14条)
 
 DOMAIN-SUFFIX,4.gp
