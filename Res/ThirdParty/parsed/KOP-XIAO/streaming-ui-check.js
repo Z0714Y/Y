@@ -23,17 +23,21 @@ event-interaction https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/
 const BASE_URL = "https://www.netflix.com/title/";
 const BASE_URL_YTB = "https://www.youtube.com/premium";
 const BASE_URL_DISNEY = "https://www.disneyplus.com";
-const BASE_URL_Dazn = "https://startup.core.indazn.com/misl/v5/Startup";
+const BASE_URL_Dazn =
+  "https://startup.core.indazn.com/misl/v5/Startup";
 const BASE_URL_Param = "https://www.paramountplus.com/";
 const FILM_ID = 81280792;
 const BASE_URL_Discovery_token =
   "https://us1-prod-direct.discoveryplus.com/token?deviceId=d1a4a5d25212400d1e6985984604d740&realm=go&shortlived=true";
-const BASE_URL_Discovery = "https://us1-prod-direct.discoveryplus.com/users/me";
+const BASE_URL_Discovery =
+  "https://us1-prod-direct.discoveryplus.com/users/me";
 const BASE_URL_GPT = "https://chat.openai.com/";
-const Region_URL_GPT = "https://chat.openai.com/cdn-cgi/trace";
+const Region_URL_GPT =
+  "https://chat.openai.com/cdn-cgi/trace";
 
 const link = {
-  "media-url": "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/img/southpark/7.png"
+  "media-url":
+    "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/img/southpark/7.png"
 };
 const policy_name = "Netflix"; //填入你的 netflix 策略组名
 
@@ -209,14 +213,23 @@ const message = {
     testChatGPT()
   ]);
   console.log("NetFlix Result:" + result["Netflix"]);
-  console.log(`testDisneyPlus: region=${region}, status=${status}`);
+  console.log(
+    `testDisneyPlus: region=${region}, status=${status}`
+  );
   if (status == STATUS_COMING) {
     //console.log(1)
     result["Disney"] =
-      "<b>Disneyᐩ:</b> 即将登陆 ➟ " + "⟦" + flags.get(region.toUpperCase()) + "⟧ ⚠️";
+      "<b>Disneyᐩ:</b> 即将登陆 ➟ " +
+      "⟦" +
+      flags.get(region.toUpperCase()) +
+      "⟧ ⚠️";
   } else if (status == STATUS_AVAILABLE) {
     //console.log(2)
-    result["Disney"] = "<b>Disneyᐩ:</b> 支持 ➟ " + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉";
+    result["Disney"] =
+      "<b>Disneyᐩ:</b> 支持 ➟ " +
+      "⟦" +
+      flags.get(region.toUpperCase()) +
+      "⟧ 🎉";
     console.log(result["Disney"]);
   } else if (status == STATUS_NOT_AVAILABLE) {
     //console.log(3)
@@ -256,7 +269,9 @@ const message = {
         $done();
       }
       if (resolve.ret) {
-        let output = JSON.stringify(resolve.ret[message.content])
+        let output = JSON.stringify(
+          resolve.ret[message.content]
+        )
           ? JSON.stringify(resolve.ret[message.content])
               .replace(/\"|\[|\]/g, "")
               .replace(/\,/g, " ➟ ")
@@ -285,7 +300,10 @@ const message = {
           `</p>`;
         //$notify(typeof(output),output)
         console.log(output);
-        $done({ title: result["title"], htmlMessage: content });
+        $done({
+          title: result["title"],
+          htmlMessage: content
+        });
       }
       //$done();|
     },
@@ -303,7 +321,9 @@ const message = {
         $done();
       }
       if (resolve.ret) {
-        let output = JSON.stringify(resolve.ret[message.content])
+        let output = JSON.stringify(
+          resolve.ret[message.content]
+        )
           ? JSON.stringify(resolve.ret[message.content])
               .replace(/\"|\[|\]/g, "")
               .replace(/\,/g, " ➟ ")
@@ -332,7 +352,10 @@ const message = {
           `</p>`;
         //$notify(typeof(output),output)
         console.log(output);
-        $done({ title: result["title"], htmlMessage: content });
+        $done({
+          title: result["title"],
+          htmlMessage: content
+        });
       }
       //$done();|
     },
@@ -356,16 +379,20 @@ const message = {
 
 async function testDisneyPlus() {
   try {
-    let { region, cnbl } = await Promise.race([testHomePage(), timeout(7000)]);
+    let { region, cnbl } = await Promise.race([
+      testHomePage(),
+      timeout(7000)
+    ]);
     console.log(`homepage: region=${region}, cnbl=${cnbl}`);
     // 即将登陆
     //  if (cnbl == 2) {
     //    return { region, status: STATUS_COMING }
     //  }
-    let { countryCode, inSupportedLocation, accessToken } = await Promise.race([
-      getLocationInfo(),
-      timeout(7000)
-    ]);
+    let { countryCode, inSupportedLocation, accessToken } =
+      await Promise.race([
+        getLocationInfo(),
+        timeout(7000)
+      ]);
     console.log(
       `getLocationInfo: countryCode=${countryCode}, inSupportedLocation=${inSupportedLocation}`
     );
@@ -373,14 +400,20 @@ async function testDisneyPlus() {
     region = countryCode ?? region;
     console.log("region:" + region);
     // 即将登陆
-    if (inSupportedLocation === false || inSupportedLocation === "false") {
+    if (
+      inSupportedLocation === false ||
+      inSupportedLocation === "false"
+    ) {
       return { region, status: STATUS_COMING };
     } else {
       // 支持解锁
       return { region, status: STATUS_AVAILABLE };
     }
 
-    let support = await Promise.race([testPublicGraphqlAPI(accessToken), timeout(7000)]);
+    let support = await Promise.race([
+      testPublicGraphqlAPI(accessToken),
+      timeout(7000)
+    ]);
     if (!support) {
       return { status: STATUS_NOT_AVAILABLE };
     }
@@ -412,7 +445,8 @@ function getLocationInfo() {
       opts: opts,
       headers: {
         "Accept-Language": "en",
-        Authorization: "ZGlzbmV5JmJyb3dzZXImMS4wLjA.Cu56AgSfBTDag5NiRA81oLHkDZfu5L3CKadnefEAY84",
+        Authorization:
+          "ZGlzbmV5JmJyb3dzZXImMS4wLjA.Cu56AgSfBTDag5NiRA81oLHkDZfu5L3CKadnefEAY84",
         "Content-Type": "application/json",
         "User-Agent": UA
       },
@@ -455,7 +489,11 @@ function getLocationInfo() {
               location: { countryCode }
             }
           } = JSON.parse(data)?.extensions?.sdk;
-          resolve({ inSupportedLocation, countryCode, accessToken });
+          resolve({
+            inSupportedLocation,
+            countryCode,
+            accessToken
+          });
         }
       },
       (reason) => {
@@ -479,12 +517,20 @@ function testHomePage() {
     $task.fetch(opts0).then(
       (response) => {
         let data = response.body;
-        console.log("DisneyPlus: homepage" + response.statusCode);
-        if (response.statusCode !== 200 || data.indexOf("not available in your region") !== -1) {
+        console.log(
+          "DisneyPlus: homepage" + response.statusCode
+        );
+        if (
+          response.statusCode !== 200 ||
+          data.indexOf("not available in your region") !==
+            -1
+        ) {
           reject("Not Available");
           return;
         } else {
-          let match = data.match(/Region: ([A-Za-z]{2})[\s\S]*?CNBL: ([12])/);
+          let match = data.match(
+            /Region: ([A-Za-z]{2})[\s\S]*?CNBL: ([12])/
+          );
           if (!match) {
             resolve({ region: "", cnbl: "" });
             return;
@@ -518,7 +564,10 @@ function testPublicGraphqlAPI(accessToken) {
       body: JSON.stringify({
         query:
           "query($preferredLanguages: [String!]!, $version: String) {globalization(version: $version) { uiLanguage(preferredLanguages: $preferredLanguages) }}",
-        variables: { version: "1.5.0", preferredLanguages: ["en"] }
+        variables: {
+          version: "1.5.0",
+          preferredLanguages: ["en"]
+        }
       })
     };
 
@@ -558,7 +607,8 @@ function testNf(filmId) {
         //$notify("nf:"+response.statusCode)
         console.log("nf:" + response.statusCode);
         if (response.statusCode === 404) {
-          result["Netflix"] = "<b>Netflix: </b>支持自制剧集 ⚠️";
+          result["Netflix"] =
+            "<b>Netflix: </b>支持自制剧集 ⚠️";
           console.log("nf:" + result["Netflix"]);
           resolve("Not Found");
           return;
@@ -578,7 +628,11 @@ function testNf(filmId) {
           }
           console.log("nf:" + region);
           result["Netflix"] =
-            "<b>Netflix: </b>完整支持" + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉";
+            "<b>Netflix: </b>完整支持" +
+            arrow +
+            "⟦" +
+            flags.get(region.toUpperCase()) +
+            "⟧ 🎉";
           //$notify("nf:"+result["Netflix"])
           resolve("nf:" + result["Netflix"]);
           return;
@@ -610,11 +664,21 @@ function testYTB() {
       console.log("ytb:" + response.statusCode);
       if (response.statusCode !== 200) {
         //reject('Error')
-        result["YouTube"] = "<b>YouTube Premium: </b>检测失败 ❗️";
-      } else if (data.indexOf("Premium is not available in your country") !== -1) {
+        result["YouTube"] =
+          "<b>YouTube Premium: </b>检测失败 ❗️";
+      } else if (
+        data.indexOf(
+          "Premium is not available in your country"
+        ) !== -1
+      ) {
         //resolve('Not Available')
-        result["YouTube"] = "<b>YouTube Premium: </b>未支持 🚫";
-      } else if (data.indexOf("Premium is not available in your country") == -1) {
+        result["YouTube"] =
+          "<b>YouTube Premium: </b>未支持 🚫";
+      } else if (
+        data.indexOf(
+          "Premium is not available in your country"
+        ) == -1
+      ) {
         //console.log(data.split("countryCode")[1])
         let region = "";
         let re = new RegExp('"GL":"(.*?)"', "gm");
@@ -628,12 +692,17 @@ function testYTB() {
         }
         //resolve(region)
         result["YouTube"] =
-          "<b>YouTube Premium: </b>支持 " + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉";
+          "<b>YouTube Premium: </b>支持 " +
+          arrow +
+          "⟦" +
+          flags.get(region.toUpperCase()) +
+          "⟧ 🎉";
         console.log("ytb:" + region + result["YouTube"]);
       }
     },
     (reason) => {
-      result["YouTube"] = "<b>YouTube Premium: </b>检测超时 🚦";
+      result["YouTube"] =
+        "<b>YouTube Premium: </b>检测超时 🚦";
       //resolve("timeout")
     }
   );
@@ -676,12 +745,19 @@ function testDazn() {
         //console.log(data.split("countryCode")[1])
         //console.log(data)
         let region = "";
-        let re = new RegExp('"GeolocatedCountry":"(.*?)"', "gm");
+        let re = new RegExp(
+          '"GeolocatedCountry":"(.*?)"',
+          "gm"
+        );
         let ret = re.exec(data);
         if (ret != null && ret.length === 2) {
           region = ret[1];
           result["Dazn"] =
-            "<b>Dazn: </b>支持 " + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉";
+            "<b>Dazn: </b>支持 " +
+            arrow +
+            "⟦" +
+            flags.get(region.toUpperCase()) +
+            "⟧ 🎉";
         } else {
           result["Dazn"] = "<b>Dazn: </b>未支持 🚫";
         }
@@ -715,12 +791,14 @@ function testParam() {
         result["Paramount"] = "<b>Paramountᐩ: </b>支持 🎉 ";
       } else if (response.statusCode == 302) {
         //resolve('Not Available')
-        result["Paramount"] = "<b>Paramountᐩ: </b>未支持 🚫";
+        result["Paramount"] =
+          "<b>Paramountᐩ: </b>未支持 🚫";
       }
       console.log("Paramountᐩ:" + result["Paramount"]);
     },
     (reason) => {
-      result["Paramount"] = "<b>Paramountᐩ: </b>检测超时 🚦";
+      result["Paramount"] =
+        "<b>Paramountᐩ: </b>检测超时 🚦";
       //resolve("timeout")
     }
   );
@@ -760,16 +838,23 @@ function testDiscovery() {
           };
           $task.fetch(option1).then(
             (response) => {
-              console.log("Discovery+ Check:" + response.statusCode);
+              console.log(
+                "Discovery+ Check:" + response.statusCode
+              );
               let data = JSON.parse(response.body);
-              let locationd = data["data"]["attributes"]["currentLocationTerritory"];
+              let locationd =
+                data["data"]["attributes"][
+                  "currentLocationTerritory"
+                ];
               if (locationd == "us") {
-                result["Discovery"] = "<b>Discoveryᐩ: </b>支持 🎉 ";
+                result["Discovery"] =
+                  "<b>Discoveryᐩ: </b>支持 🎉 ";
                 console.log("支持Discoveryᐩ");
                 resolve("支持Discoveryᐩ");
                 return;
               } else {
-                result["Discovery"] = "<b>Discoveryᐩ: </b>未支持 🚫";
+                result["Discovery"] =
+                  "<b>Discoveryᐩ: </b>未支持 🚫";
                 console.log("不支持Discoveryᐩ");
                 resolve("不支持Discoveryᐩ");
                 return;
@@ -981,17 +1066,25 @@ function testChatGPT() {
           $task.fetch(option1).then(
             (response) => {
               console.log("ChatGPT Region Test");
-              let region = response.body.split("loc=")[1].split("\n")[0];
+              let region = response.body
+                .split("loc=")[1]
+                .split("\n")[0];
               console.log("ChatGPT Region: " + region);
-              let res = support_countryCodes.indexOf(region);
+              let res =
+                support_countryCodes.indexOf(region);
               if (res != -1) {
                 result["ChatGPT"] =
-                  "<b>ChatGPT: </b>支持 " + arrow + "⟦" + flags.get(region.toUpperCase()) + "⟧ 🎉";
+                  "<b>ChatGPT: </b>支持 " +
+                  arrow +
+                  "⟦" +
+                  flags.get(region.toUpperCase()) +
+                  "⟧ 🎉";
                 console.log("支持 ChatGPT");
                 resolve("支持 ChatGPT");
                 return;
               } else {
-                result["ChatGPT"] = "<b>ChatGPT: </b>未支持 🚫";
+                result["ChatGPT"] =
+                  "<b>ChatGPT: </b>未支持 🚫";
                 console.log("不支持 ChatGPT");
                 resolve("不支持 ChatGPT");
                 return;
