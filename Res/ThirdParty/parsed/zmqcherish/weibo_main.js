@@ -69,10 +69,7 @@ const itemMenusConfig = storeItemMenusConfig
       mblog_menus_home: true //返回首页
     };
 
-const modifyCardsUrls = [
-  "/cardlist",
-  "video/community_tab"
-];
+const modifyCardsUrls = ["/cardlist", "video/community_tab"];
 const modifyStatusesUrls = [
   "statuses/friends/timeline",
   "statuses/unread_friends_timeline",
@@ -128,10 +125,7 @@ function isAd(data) {
   if (!data) {
     return false;
   }
-  if (
-    data.mblogtypename == "广告" ||
-    data.mblogtypename == "热推"
-  ) {
+  if (data.mblogtypename == "广告" || data.mblogtypename == "热推") {
     return true;
   }
   if (data.promotion && data.promotion.type == "ad") {
@@ -147,10 +141,9 @@ function checkJunkTopic(item) {
   }
   try {
     if (
-      [
-        "super_topic_recommend_card",
-        "recommend_video_card"
-      ].indexOf(item.trend_name) > -1
+      ["super_topic_recommend_card", "recommend_video_card"].indexOf(
+        item.trend_name
+      ) > -1
     ) {
       return true;
     }
@@ -204,10 +197,7 @@ function topicHandler(data) {
   log("topicHandler start");
   const items = data.items;
   if (!items) return data;
-  if (
-    !mainConfig.removeUnfollowTopic &&
-    !mainConfig.removeUnusedPart
-  )
+  if (!mainConfig.removeUnfollowTopic && !mainConfig.removeUnusedPart)
     return data;
   let newItems = [];
   for (let c of items) {
@@ -218,11 +208,7 @@ function topicHandler(data) {
         continue;
       }
       let btns = c?.data?.buttons;
-      if (
-        btns &&
-        btns.length > 0 &&
-        btns[0].type == "follow"
-      ) {
+      if (btns && btns.length > 0 && btns[0].type == "follow") {
         addFlag = false;
       }
     } else {
@@ -263,10 +249,7 @@ function topicHandler(data) {
         let cData = c.data;
         if (cData?.top?.title == "正在活跃") {
           addFlag = false;
-        } else if (
-          cData?.itemid.indexOf("infeed_may_interest_in") >
-          -1
-        ) {
+        } else if (cData?.itemid.indexOf("infeed_may_interest_in") > -1) {
           addFlag = false;
         }
       }
@@ -300,8 +283,7 @@ function checkSearchWindow(item) {
   if (!mainConfig.removeSearchWindow) return false;
   if (item.category != "card") return false;
   return (
-    item.data?.itemid == "finder_window" ||
-    item.data?.itemid == "more_frame"
+    item.data?.itemid == "finder_window" || item.data?.itemid == "more_frame"
   );
 }
 
@@ -346,16 +328,11 @@ function removePage(data) {
   removeCards(data);
 
   // 删除热搜列表置顶条目
-  if (
-    mainConfig.removePinedTrending &&
-    data.cards &&
-    data.cards.length > 0
-  ) {
+  if (mainConfig.removePinedTrending && data.cards && data.cards.length > 0) {
     if (data.cards[0].card_group) {
-      data.cards[0].card_group =
-        data.cards[0].card_group.filter(
-          (c) => !c.itemid.includes("t:51")
-        );
+      data.cards[0].card_group = data.cards[0].card_group.filter(
+        (c) => !c.itemid.includes("t:51")
+      );
     }
   }
 
@@ -476,10 +453,7 @@ function itemExtendHandler(data) {
       let title = data.trend.titles.title;
       if (mainConfig.removeRelate && title === "相关推荐") {
         delete data.trend;
-      } else if (
-        mainConfig.removeGood &&
-        title === "博主好物种草"
-      ) {
+      } else if (mainConfig.removeGood && title === "博主好物种草") {
         delete data.trend;
       }
     }
@@ -508,8 +482,7 @@ function itemExtendHandler(data) {
 
   //广告 暂时判断逻辑根据图片	https://h5.sinaimg.cn/upload/1007/25/2018/05/03/timeline_icon_ad_delete.png
   try {
-    let picUrl =
-      data.trend.extra_struct.extBtnInfo.btn_picurl;
+    let picUrl = data.trend.extra_struct.extBtnInfo.btn_picurl;
     if (picUrl.indexOf("timeline_icon_ad_delete") > -1) {
       delete data.trend;
     }
@@ -648,8 +621,7 @@ function removeMediaHomelist(data) {
 function removeComments(data) {
   let delType = ["广告"];
   if (mainConfig.removeRelateItem) delType.push("相关内容");
-  if (mainConfig.removeRecommendItem)
-    delType.push(...["推荐", "热推"]);
+  if (mainConfig.removeRecommendItem) delType.push(...["推荐", "热推"]);
   // if(delType.length === 0) return;
   let items = data.datas || [];
   if (items.length === 0) return;
@@ -673,14 +645,10 @@ function containerHandler(data) {
     }
   }
   if (mainConfig.removeInterestTopic && data.itemid) {
-    if (
-      data.itemid.indexOf("infeed_may_interest_in") > -1
-    ) {
+    if (data.itemid.indexOf("infeed_may_interest_in") > -1) {
       log("remove 感兴趣的超话");
       data.card_group = [];
-    } else if (
-      data.itemid.indexOf("infeed_friends_recommend") > -1
-    ) {
+    } else if (data.itemid.indexOf("infeed_friends_recommend") > -1) {
       log("remove 超话好友关注");
       data.card_group = [];
     }
@@ -702,9 +670,7 @@ function userHandler(data) {
     let isAdd = true;
     if (item.category == "group") {
       try {
-        if (
-          item.items[0]["data"]["desc"] == "可能感兴趣的人"
-        ) {
+        if (item.items[0]["data"]["desc"] == "可能感兴趣的人") {
           isAdd = false;
         }
       } catch (error) {}
@@ -804,18 +770,13 @@ function Env(t, e) {
         this.log("", `🔔${this.name}, 开始!`));
     }
     isNode() {
-      return (
-        "undefined" != typeof module && !!module.exports
-      );
+      return "undefined" != typeof module && !!module.exports;
     }
     isQuanX() {
       return "undefined" != typeof $task;
     }
     isSurge() {
-      return (
-        "undefined" != typeof $httpClient &&
-        "undefined" == typeof $loon
-      );
+      return "undefined" != typeof $httpClient && "undefined" == typeof $loon;
     }
     isLoon() {
       return "undefined" != typeof $loon;
@@ -825,8 +786,7 @@ function Env(t, e) {
     }
     isStash() {
       return (
-        "undefined" != typeof $environment &&
-        $environment["stash-version"]
+        "undefined" != typeof $environment && $environment["stash-version"]
       );
     }
     toObj(t, e = null) {
@@ -866,23 +826,14 @@ function Env(t, e) {
     }
     runScript(t, e) {
       return new Promise((s) => {
-        let i = this.getdata(
-          "@chavy_boxjs_userCfgs.httpapi"
-        );
+        let i = this.getdata("@chavy_boxjs_userCfgs.httpapi");
         i = i ? i.replace(/\n/g, "").trim() : i;
-        let r = this.getdata(
-          "@chavy_boxjs_userCfgs.httpapi_timeout"
-        );
-        ((r = r ? 1 * r : 20),
-          (r = e && e.timeout ? e.timeout : r));
+        let r = this.getdata("@chavy_boxjs_userCfgs.httpapi_timeout");
+        ((r = r ? 1 * r : 20), (r = e && e.timeout ? e.timeout : r));
         const [o, n] = i.split("@"),
           a = {
             url: `http://${n}/v1/scripting/evaluate`,
-            body: {
-              script_text: t,
-              mock_type: "cron",
-              timeout: r
-            },
+            body: { script_text: t, mock_type: "cron", timeout: r },
             headers: { "X-Key": o, Accept: "*/*" }
           };
         this.post(a, (t, e, i) => s(i));
@@ -892,14 +843,9 @@ function Env(t, e) {
       if (!this.isNode()) return {};
       {
         ((this.fs = this.fs ? this.fs : require("fs")),
-          (this.path = this.path
-            ? this.path
-            : require("path")));
+          (this.path = this.path ? this.path : require("path")));
         const t = this.path.resolve(this.dataFile),
-          e = this.path.resolve(
-            process.cwd(),
-            this.dataFile
-          ),
+          e = this.path.resolve(process.cwd(), this.dataFile),
           s = this.fs.existsSync(t),
           i = !s && this.fs.existsSync(e);
         if (!s && !i) return {};
@@ -916,14 +862,9 @@ function Env(t, e) {
     writedata() {
       if (this.isNode()) {
         ((this.fs = this.fs ? this.fs : require("fs")),
-          (this.path = this.path
-            ? this.path
-            : require("path")));
+          (this.path = this.path ? this.path : require("path")));
         const t = this.path.resolve(this.dataFile),
-          e = this.path.resolve(
-            process.cwd(),
-            this.dataFile
-          ),
+          e = this.path.resolve(process.cwd(), this.dataFile),
           s = this.fs.existsSync(t),
           i = !s && this.fs.existsSync(e),
           r = JSON.stringify(this.data);
@@ -937,25 +878,20 @@ function Env(t, e) {
     lodash_get(t, e, s) {
       const i = e.replace(/\[(\d+)\]/g, ".$1").split(".");
       let r = t;
-      for (const t of i)
-        if (((r = Object(r)[t]), void 0 === r)) return s;
+      for (const t of i) if (((r = Object(r)[t]), void 0 === r)) return s;
       return r;
     }
     lodash_set(t, e, s) {
       return Object(t) !== t
         ? t
-        : (Array.isArray(e) ||
-            (e = e.toString().match(/[^.[\]]+/g) || []),
+        : (Array.isArray(e) || (e = e.toString().match(/[^.[\]]+/g) || []),
           (e
             .slice(0, -1)
             .reduce(
               (t, s, i) =>
                 Object(t[s]) === t[s]
                   ? t[s]
-                  : (t[s] =
-                      Math.abs(e[i + 1]) >> 0 == +e[i + 1]
-                        ? []
-                        : {}),
+                  : (t[s] = Math.abs(e[i + 1]) >> 0 == +e[i + 1] ? [] : {}),
               t
             )[e[e.length - 1]] = s),
           t);
@@ -983,12 +919,10 @@ function Env(t, e) {
           n = i ? ("null" === o ? null : o || "{}") : "{}";
         try {
           const e = JSON.parse(n);
-          (this.lodash_set(e, r, t),
-            (s = this.setval(JSON.stringify(e), i)));
+          (this.lodash_set(e, r, t), (s = this.setval(JSON.stringify(e), i)));
         } catch (e) {
           const o = {};
-          (this.lodash_set(o, r, t),
-            (s = this.setval(JSON.stringify(o), i)));
+          (this.lodash_set(o, r, t), (s = this.setval(JSON.stringify(o), i)));
         }
       } else s = this.setval(t, e);
       return s;
@@ -1016,12 +950,8 @@ function Env(t, e) {
     }
     initGotEnv(t) {
       ((this.got = this.got ? this.got : require("got")),
-        (this.cktough = this.cktough
-          ? this.cktough
-          : require("tough-cookie")),
-        (this.ckjar = this.ckjar
-          ? this.ckjar
-          : new this.cktough.CookieJar()),
+        (this.cktough = this.cktough ? this.cktough : require("tough-cookie")),
+        (this.ckjar = this.ckjar ? this.ckjar : new this.cktough.CookieJar()),
         t &&
           ((t.headers = t.headers ? t.headers : {}),
           void 0 === t.headers.Cookie &&
@@ -1038,41 +968,22 @@ function Env(t, e) {
         (this.isSurge() &&
           this.isNeedRewrite &&
           ((t.headers = t.headers || {}),
-          Object.assign(t.headers, {
-            "X-Surge-Skip-Scripting": !1
-          })),
+          Object.assign(t.headers, { "X-Surge-Skip-Scripting": !1 })),
           $httpClient.get(t, (t, s, i) => {
             (!t &&
               s &&
               ((s.body = i),
-              (s.statusCode = s.status
-                ? s.status
-                : s.statusCode),
+              (s.statusCode = s.status ? s.status : s.statusCode),
               (s.status = s.statusCode)),
               e(t, s, i));
           }));
       else if (this.isQuanX())
         (this.isNeedRewrite &&
-          ((t.opts = t.opts || {}),
-          Object.assign(t.opts, { hints: !1 })),
+          ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
           $task.fetch(t).then(
             (t) => {
-              const {
-                statusCode: s,
-                statusCode: i,
-                headers: r,
-                body: o
-              } = t;
-              e(
-                null,
-                {
-                  status: s,
-                  statusCode: i,
-                  headers: r,
-                  body: o
-                },
-                o
-              );
+              const { statusCode: s, statusCode: i, headers: r, body: o } = t;
+              e(null, { status: s, statusCode: i, headers: r, body: o }, o);
             },
             (t) => e((t && t.error) || "UndefinedError")
           ));
@@ -1104,79 +1015,47 @@ function Env(t, e) {
                   a = s.decode(n, this.encoding);
                 e(
                   null,
-                  {
-                    status: i,
-                    statusCode: r,
-                    headers: o,
-                    rawBody: n,
-                    body: a
-                  },
+                  { status: i, statusCode: r, headers: o, rawBody: n, body: a },
                   a
                 );
               },
               (t) => {
                 const { message: i, response: r } = t;
-                e(
-                  i,
-                  r,
-                  r && s.decode(r.rawBody, this.encoding)
-                );
+                e(i, r, r && s.decode(r.rawBody, this.encoding));
               }
             ));
       }
     }
     post(t, e = () => {}) {
-      const s = t.method
-        ? t.method.toLocaleLowerCase()
-        : "post";
+      const s = t.method ? t.method.toLocaleLowerCase() : "post";
       if (
         (t.body &&
           t.headers &&
           !t.headers["Content-Type"] &&
-          (t.headers["Content-Type"] =
-            "application/x-www-form-urlencoded"),
+          (t.headers["Content-Type"] = "application/x-www-form-urlencoded"),
         t.headers && delete t.headers["Content-Length"],
         this.isSurge() || this.isLoon())
       )
         (this.isSurge() &&
           this.isNeedRewrite &&
           ((t.headers = t.headers || {}),
-          Object.assign(t.headers, {
-            "X-Surge-Skip-Scripting": !1
-          })),
+          Object.assign(t.headers, { "X-Surge-Skip-Scripting": !1 })),
           $httpClient[s](t, (t, s, i) => {
             (!t &&
               s &&
               ((s.body = i),
-              (s.statusCode = s.status
-                ? s.status
-                : s.statusCode),
+              (s.statusCode = s.status ? s.status : s.statusCode),
               (s.status = s.statusCode)),
               e(t, s, i));
           }));
       else if (this.isQuanX())
         ((t.method = s),
           this.isNeedRewrite &&
-            ((t.opts = t.opts || {}),
-            Object.assign(t.opts, { hints: !1 })),
+            ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
           $task.fetch(t).then(
             (t) => {
-              const {
-                statusCode: s,
-                statusCode: i,
-                headers: r,
-                body: o
-              } = t;
-              e(
-                null,
-                {
-                  status: s,
-                  statusCode: i,
-                  headers: r,
-                  body: o
-                },
-                o
-              );
+              const { statusCode: s, statusCode: i, headers: r, body: o } = t;
+              e(null, { status: s, statusCode: i, headers: r, body: o }, o);
             },
             (t) => e((t && t.error) || "UndefinedError")
           ));
@@ -1186,32 +1065,17 @@ function Env(t, e) {
         const { url: r, ...o } = t;
         this.got[s](r, o).then(
           (t) => {
-            const {
-                statusCode: s,
-                statusCode: r,
-                headers: o,
-                rawBody: n
-              } = t,
+            const { statusCode: s, statusCode: r, headers: o, rawBody: n } = t,
               a = i.decode(n, this.encoding);
             e(
               null,
-              {
-                status: s,
-                statusCode: r,
-                headers: o,
-                rawBody: n,
-                body: a
-              },
+              { status: s, statusCode: r, headers: o, rawBody: n, body: a },
               a
             );
           },
           (t) => {
             const { message: s, response: r } = t;
-            e(
-              s,
-              r,
-              r && i.decode(r.rawBody, this.encoding)
-            );
+            e(s, r, r && i.decode(r.rawBody, this.encoding));
           }
         );
       }
@@ -1230,9 +1094,7 @@ function Env(t, e) {
       /(y+)/.test(t) &&
         (t = t.replace(
           RegExp.$1,
-          (s.getFullYear() + "").substr(
-            4 - RegExp.$1.length
-          )
+          (s.getFullYear() + "").substr(4 - RegExp.$1.length)
         ));
       for (let e in i)
         new RegExp("(" + e + ")").test(t) &&
@@ -1275,14 +1137,8 @@ function Env(t, e) {
           if (this.isQuanX()) {
             let e = t["open-url"] || t.url || t.openUrl,
               s = t["media-url"] || t.mediaUrl,
-              i =
-                t["update-pasteboard"] ||
-                t.updatePasteboard;
-            return {
-              "open-url": e,
-              "media-url": s,
-              "update-pasteboard": i
-            };
+              i = t["update-pasteboard"] || t.updatePasteboard;
+            return { "open-url": e, "media-url": s, "update-pasteboard": i };
           }
           if (this.isSurge()) {
             let e = t.url || t.openUrl || t["open-url"];
@@ -1297,10 +1153,7 @@ function Env(t, e) {
             : this.isQuanX() && $notify(e, s, i, o(r))),
         !this.isMuteLog)
       ) {
-        let t = [
-          "",
-          "==============📣系统通知📣=============="
-        ];
+        let t = ["", "==============📣系统通知📣=============="];
         (t.push(e),
           s && t.push(s),
           i && t.push(i),
@@ -1313,10 +1166,7 @@ function Env(t, e) {
         console.log(t.join(this.logSeparator)));
     }
     logErr(t, e) {
-      const s =
-        !this.isSurge() &&
-        !this.isQuanX() &&
-        !this.isLoon();
+      const s = !this.isSurge() && !this.isQuanX() && !this.isLoon();
       s
         ? this.log("", `❗️${this.name}, 错误!`, t.stack)
         : this.log("", `❗️${this.name}, 错误!`, t);
