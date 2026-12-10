@@ -1,17 +1,5 @@
-# 工作流说明
-# 1. 功能目标
-#  从多个作者及资源站点同步脚本、插件、规则等资源到 Y 仓库，生成同步报告，并发布指定来源的代号化更新记录。
-# 2. 数据来源
-#  资源 URL 和目标目录定义在本工作流中；.github/scripts/script-sources.sh 登记来源名称，并按固定顺序分配两位来源代号。
-# 3. 处理流程
-#  启动后先同步 Y/main，再按来源分组下载资源；检查 HTTP 状态和文件内容，下载失败或空文件会记录并跳过，不阻断其他资源。
-#  仅对 .js 文件执行 Prettier 格式化；格式化失败时保留原始下载内容。写入后通过 SHA-256 校验，并按来源分组提交。
-#  仅写入新增或内容变化的文件；内容相同的资源不会写入或提交。
-# 4. 输出结果
-#  资源及总报告保存到 Y/Scripts/sources/，报告文件为 report.md；资源变更按来源分组提交到 Y/main。
-# 5. 触发方式
-#  每天北京时间 05:00 定时运行，也支持手动运行。
-#  所有触发方式均仅在资源或报告内容变化时提交；无变化时不创建空提交。
+# 功能：读取 Res/ThirdParty/config.json，同步第三方资源并发布匿名更新记录。
+# 新增、删除来源或资源只需修改 config.json；同步逻辑由 Go 程序统一处理。
 
 name: script-sync.yml
 
@@ -38,6 +26,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+
       - name: Install Prettier
         run: npm install -g prettier@3.6.2 --silent --no-audit --no-fund --ignore-scripts
 
@@ -58,12 +51,15 @@ jobs:
         env:
           TOKEN: ${{ secrets.TOKEN }}
           GH_TOKEN: ${{ github.token }}
-          EVENT_NAME: ${{ github.event_name }}
+          SYNC_MANIFEST: ${{ runner.temp }}/thirdparty-sync.json
+          CHANGELOG_FILE: ${{ runner.temp }}/source-changelog.tsv
         run: |
           set -euo pipefail
+
           SYNC_TOKEN="$TOKEN"
           GIT_TOKEN="$GH_TOKEN"
           unset TOKEN GH_TOKEN
+
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GIT_TOKEN" | base64 -w0)"
           git_auth() {
             GIT_CONFIG_COUNT=1 \
@@ -71,697 +67,41 @@ jobs:
             GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
             git "$@"
           }
-          PRETTIER_BIN="$(command -v prettier)"
-          # 1. 初始化运行状态、统计计数器及本次运行的临时记录文件
-          CURRENT_SOURCE=""
-          TARGET_DIR=""
-          CHANGELOG_KEY=""
-          # 是否需要推送主仓库（0=否，1=是）
-          CHANGED=0
-          # 保存当前来源组中需要加入 Git 暂存区的文件路径
-          GROUP_FILES=()
-          # 保存当前请求头参数及资源处理、耗时、匿名更新记录的文件路径
-          CURL_UA_ARGS=()
-          RESULTS_FILE="${RUNNER_TEMP:-/tmp}/sync-results.tsv"
-          TIMING_FILE="${RUNNER_TEMP:-/tmp}/sync-timings.tsv"
-          CHANGELOG_FILE="${RUNNER_TEMP:-/tmp}/source-changelog.tsv"
-          : > "$RESULTS_FILE"
-          : > "$TIMING_FILE"
-          : > "$CHANGELOG_FILE"
 
-          # 在加载来源登记模块及任何文件修改之前同步远程 main，确保使用最新来源清单并避免报告 Rebase 冲突
+          # 先同步 main，避免基于旧版本生成提交。
           git_auth pull --rebase origin main
-          FORMAT_US=0
-          PROCESS_US=0
-          COMMIT_US=0
-          REPORT_US=0
 
-          # 2. 加载独立来源登记模块，并按登记顺序分配唯一的两位匿名编号
-          source .github/scripts/script-sources.sh
-          register_sources
+          # Go 程序读取配置、下载资源、校验内容并生成报告及变更清单。
+          TOKEN="$SYNC_TOKEN" go run Res/ThirdParty/sync.go
+          unset SYNC_TOKEN
 
-          # 设置自动提交使用的 Git 身份
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # 3. 统一写入单个资源的处理结果；字段顺序与报告读取顺序保持一致
-          record_result() {
-            printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$@" >> "$RESULTS_FILE"
-          }
-
-          # 4. 同步单个资源；参数依次为远程 URL、本地文件名及可选认证标记 token
-          sync_file() {
-            local REMOTE_URL="$1"
-            local LOCAL_NAME="$2"
-            local TARGET_PATH="$TARGET_DIR/$LOCAL_NAME"
-            local TMP_PATH
-            local CURL_ERROR
-            local HTTP_STATUS=""
-            local CURL_EXIT=0
-            local AUTH_ARGS=()
-            local FILE_TYPE="其他"
-            local RESULT_STATUS=""
-            local ERROR_MESSAGE="-"
-            local FORMAT_STATUS="成功"
-            local DIFF_PATH="-"
-            local CURL_META=""
-            local CURL_TIME="0"
-            local EFFECTIVE_URL="$REMOTE_URL"
-            local EFFECTIVE_HOST=""
-            local STAGE_START=""
-            local EXPECTED_SHA=""
-            local ACTUAL_SHA=""
-            local WRITE_REQUIRED=0
-
-            case "$LOCAL_NAME" in
-              *.plugin|*.lpx) FILE_TYPE="插件" ;;
-              *.js) FILE_TYPE="脚本" ;;
-            esac
-
-            # 每次下载使用独立临时文件，避免并发或同名资源互相覆盖
-            mkdir -p "$(dirname "$TARGET_PATH")"
-            TMP_PATH=$(mktemp "$(dirname "$TARGET_PATH")/.sync-file.XXXXXX")
-            CURL_ERROR="${TMP_PATH}.curl-error"
-
-            # 根据可选认证标记构造请求认证参数
-            # 私有仓库文件通过 TOKEN 请求 GitHub Contents API 原始内容
-            if [[ "${3:-}" == "token" ]]; then
-              if [[ -z "${SYNC_TOKEN:-}" ]]; then
-                ERROR_MESSAGE="未配置TOKEN密钥"
-                record_result "$TARGET_DIR" "$LOCAL_NAME" "$FILE_TYPE" "下载失败" "未请求" "0" "$REMOTE_URL" "$ERROR_MESSAGE" "不适用" "-"
-                rm -f "$TMP_PATH" "$CURL_ERROR"
-                echo "::warning title=下载失败::$LOCAL_NAME | 未配置TOKEN密钥"
-                return 0
-              fi
-              AUTH_ARGS=(-H "Authorization: Bearer ${SYNC_TOKEN}" -H "Accept: application/vnd.github.raw")
+          # 按 config.json 中的来源顺序分组提交，包含新增、更新和旧版本删除。
+          CHANGED=0
+          GROUP_COUNT="$(jq '.groups | length' "$SYNC_MANIFEST")"
+          for ((INDEX = 0; INDEX < GROUP_COUNT; INDEX++)); do
+            mapfile -t GROUP_FILES < <(jq -r --argjson i "$INDEX" '.groups[$i].changed[]?' "$SYNC_MANIFEST")
+            if [ "${#GROUP_FILES[@]}" -eq 0 ]; then
+              continue
             fi
 
-            # 在条件语句中捕获 curl 退出码，确保单个请求失败可被记录而不会中断整个同步步骤
-            if CURL_META=$(curl --fail --location --silent --show-error \
-              --proto '=https' --proto-redir '=https' --max-filesize 52428800 \
-              "${CURL_UA_ARGS[@]}" "${AUTH_ARGS[@]}" \
-              --connect-timeout 10 --max-time 45 \
-              --retry 2 --retry-delay 2 --retry-max-time 20 \
-              -o "$TMP_PATH" -w $'%{http_code}\t%{time_total}\t%{url_effective}' "$REMOTE_URL" 2>"$CURL_ERROR"); then
-              CURL_EXIT=0
-            else
-              CURL_EXIT=$?
-            fi
-            IFS=$'\t' read -r HTTP_STATUS CURL_TIME EFFECTIVE_URL <<< "$CURL_META"
-            EFFECTIVE_HOST="${EFFECTIVE_URL#*://}"
-            EFFECTIVE_HOST="${EFFECTIVE_HOST%%/*}"
-            printf '%s\t%s\t%s\n' "$EFFECTIVE_HOST" "${CURL_TIME:-0}" "${HTTP_STATUS:-未知}" >> "$TIMING_FILE"
-
-            # 下载失败时记录最终 HTTP 状态、curl 退出码、请求 URL 和错误信息
-            if [ "$CURL_EXIT" -ne 0 ] || [[ ! "$HTTP_STATUS" =~ ^2[0-9][0-9]$ ]]; then
-              echo "::warning title=下载失败::$LOCAL_NAME | HTTP ${HTTP_STATUS:-未知} | curl退出码 $CURL_EXIT | $REMOTE_URL"
-              if [ -s "$CURL_ERROR" ]; then
-                ERROR_MESSAGE=$(tr '\r\n\t' '   ' < "$CURL_ERROR" | sed 's/|/\\|/g')
-                sed 's/^/curl: /' "$CURL_ERROR"
-              else
-                ERROR_MESSAGE="HTTP请求失败"
-              fi
-              record_result "$TARGET_DIR" "$LOCAL_NAME" "$FILE_TYPE" "下载失败" "${HTTP_STATUS:-未知}" "$CURL_EXIT" "$REMOTE_URL" "$ERROR_MESSAGE" "不适用"
-              rm -f "$TMP_PATH" "$CURL_ERROR"
-              echo "skip $LOCAL_NAME"
-              return 0
-            fi
-            rm -f "$CURL_ERROR"
-
-            # 空响应不允许覆盖已有文件，也不作为成功资源写入
-            if [ ! -s "$TMP_PATH" ]; then
-              echo "::warning title=下载失败::$LOCAL_NAME | HTTP $HTTP_STATUS | 文件内容为空 | $REMOTE_URL"
-              record_result "$TARGET_DIR" "$LOCAL_NAME" "$FILE_TYPE" "下载失败" "$HTTP_STATUS" "0" "$REMOTE_URL" "HTTP成功但文件内容为空" "不适用"
-              rm -f "$TMP_PATH"
-              echo "skip $LOCAL_NAME"
-              rm -f "$CURL_ERROR"
-              return 0
-            fi
-
-            STAGE_START="${EPOCHREALTIME/./}"
-            # 仅格式化 .js 文件；使用 Prettier，统一 2 空格缩进和 LF 换行
-            # 格式化失败或结果为空时保留原始下载内容
-            if [[ "$LOCAL_NAME" == *.js ]]; then
-              local FORMATTED_PATH="${TMP_PATH}.formatted"
-              local FORMAT_INPUT
-              local FORMAT_OUTPUT
-              FORMAT_INPUT="$(mktemp /tmp/prettier-input.XXXXXX)"
-              FORMAT_OUTPUT="$(mktemp /tmp/prettier-output.XXXXXX)"
-              cp "$TMP_PATH" "$FORMAT_INPUT"
-              chmod 644 "$FORMAT_INPUT"
-              if sudo -u nobody -- bash -c 'cd /tmp && env -i PATH="$1" HOME=/tmp "$2" --parser babel --tab-width 2 --end-of-line lf "$3"' _ "$PATH" "$PRETTIER_BIN" "$FORMAT_INPUT" > "$FORMAT_OUTPUT" 2>/dev/null &&
-                [ -s "$FORMAT_OUTPUT" ]; then
-                cat "$FORMAT_OUTPUT" > "$FORMATTED_PATH"
-                mv "$FORMATTED_PATH" "$TMP_PATH"
-              else
-                rm -f "$FORMATTED_PATH"
-                FORMAT_STATUS="失败"
-                echo "::warning title=格式化失败::$LOCAL_NAME | Prettier格式化失败或结果为空，保留下载的原始文件"
-              fi
-              rm -f "$FORMAT_INPUT" "$FORMAT_OUTPUT"
-            fi
-
-            FORMAT_US=$((FORMAT_US + ${EPOCHREALTIME/./} - STAGE_START))
-            STAGE_START="${EPOCHREALTIME/./}"
-
-            # 比较下载结果；新增和变化时保存差异，供 Logs 展开查看
-            if [ ! -f "$TARGET_PATH" ]; then
-              RESULT_STATUS="新增成功"
-              WRITE_REQUIRED=1
-              DIFF_PATH=$(mktemp "${RUNNER_TEMP:-/tmp}/sync-diff.XXXXXX")
-              diff -U3 --label "旧版" --label "新版" /dev/null "$TMP_PATH" > "$DIFF_PATH" || [ "$?" -eq 1 ]
-            elif ! diff -q "$TARGET_PATH" "$TMP_PATH" > /dev/null; then
-              RESULT_STATUS="更新成功"
-              WRITE_REQUIRED=1
-              DIFF_PATH=$(mktemp "${RUNNER_TEMP:-/tmp}/sync-diff.XXXXXX")
-              diff -U3 --label "旧版" --label "新版" "$TARGET_PATH" "$TMP_PATH" > "$DIFF_PATH" || [ "$?" -eq 1 ]
-            else
-              RESULT_STATUS="无变化"
-              rm -f "$TMP_PATH"
-            fi
-
-            # 写入前记录下载文件哈希；临时文件与目标文件同目录，确保替换位于同一文件系统
-            if [ "$WRITE_REQUIRED" -eq 1 ]; then
-              EXPECTED_SHA=$(sha256sum "$TMP_PATH" | awk '{print $1}')
-              if [[ ! "$EXPECTED_SHA" =~ ^[[:xdigit:]]{64}$ ]]; then
-                RESULT_STATUS="写入失败"
-                ERROR_MESSAGE="无法计算临时文件SHA-256"
-                rm -f "$TMP_PATH"
-                record_result "$TARGET_DIR" "$LOCAL_NAME" "$FILE_TYPE" "$RESULT_STATUS" "$HTTP_STATUS" "$CURL_EXIT" "$REMOTE_URL" "$ERROR_MESSAGE" "$FORMAT_STATUS" "$DIFF_PATH"
-                echo "::error title=文件写入失败::$LOCAL_NAME | $ERROR_MESSAGE"
-                return 0
-              fi
-
-              # 替换前再次校验临时文件；同目录原子重命名不会改变内容，失败时旧文件保持不变
-              ACTUAL_SHA=$(sha256sum "$TMP_PATH" | awk '{print $1}')
-              if [[ ! "$EXPECTED_SHA" =~ ^[[:xdigit:]]{64}$ ]] || [[ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]]; then
-                RESULT_STATUS="写入失败"
-                ERROR_MESSAGE="临时文件SHA-256校验失败"
-                rm -f "$TMP_PATH"
-                record_result "$TARGET_DIR" "$LOCAL_NAME" "$FILE_TYPE" "$RESULT_STATUS" "$HTTP_STATUS" "$CURL_EXIT" "$REMOTE_URL" "$ERROR_MESSAGE" "$FORMAT_STATUS" "$DIFF_PATH"
-                echo "::error title=文件写入失败::$LOCAL_NAME | $ERROR_MESSAGE"
-                return 0
-              fi
-
-              # 临时文件与目标文件位于同一目录，mv 使用原子替换；失败时原目标文件不变
-              if ! mv -f -- "$TMP_PATH" "$TARGET_PATH"; then
-                RESULT_STATUS="写入失败"
-                ERROR_MESSAGE="mv替换目标文件失败"
-                rm -f "$TMP_PATH"
-                record_result "$TARGET_DIR" "$LOCAL_NAME" "$FILE_TYPE" "$RESULT_STATUS" "$HTTP_STATUS" "$CURL_EXIT" "$REMOTE_URL" "$ERROR_MESSAGE" "$FORMAT_STATUS" "$DIFF_PATH"
-                echo "::error title=文件写入失败::$LOCAL_NAME | $ERROR_MESSAGE"
-                return 0
-              fi
-
-              GROUP_FILES+=("$TARGET_PATH")
-              CHANGED=1
-            fi
-
-            PROCESS_US=$((PROCESS_US + ${EPOCHREALTIME/./} - STAGE_START))
-            # 写入资源处理结果；仅新增或更新的资源进入公开来源 Changelog
-            record_result "$TARGET_DIR" "$LOCAL_NAME" "$FILE_TYPE" "$RESULT_STATUS" "$HTTP_STATUS" "$CURL_EXIT" "$REMOTE_URL" "-" "$FORMAT_STATUS" "$DIFF_PATH"
-            # 仅允许指定四组来源进入公开仓库 Changelog
-            case "$CURRENT_SOURCE" in
-              KOP-XIAO|zmqcherish|RuCu6|kelee|ddgksf2013|test)
-                case "$RESULT_STATUS" in
-                  新增成功|更新成功)
-                    printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$CHANGELOG_KEY" "$CURRENT_SOURCE" "$RESULT_STATUS" "$LOCAL_NAME" "$DIFF_PATH" "$TARGET_DIR/$LOCAL_NAME" >> "$CHANGELOG_FILE"
-                    ;;
-                  无变化)
-                    ;;
-                esac
-                ;;
-            esac
-            echo "$RESULT_STATUS $LOCAL_NAME"
-          }
-
-          # 按上游目录中的版本号选择最新脚本，写入本地固定文件名
-          sync_latest() {
-            local REMOTE_DIR="$1"
-            local PREFIX="$2"
-            local LOCAL_NAME="$3"
-            local REMOTE_PATH
-            if [[ "${TREE_OK:-0}" != "1" ]]; then
-              record_result "$TARGET_DIR" "$LOCAL_NAME" "脚本" "下载失败" "不可用" "0" "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/$REMOTE_DIR" "上游文件列表获取失败" "不适用" "-"
-              echo "::warning title=未能获取上游版本::$PREFIX"
-              return 0
-            fi
-            REMOTE_PATH=$(jq -r --arg dir "$REMOTE_DIR" --arg prefix "$PREFIX" '
-              .tree[] | select(.type == "blob") | .path
-              | select(startswith($dir + "/" + $prefix))
-              | select(test("\\.v[0-9]+(\\.[0-9]+)*\\.js$"))
-            ' "$TREE_FILE" | sort -V | tail -n 1)
-            if [[ -z "$REMOTE_PATH" ]]; then
-              echo "::warning title=未找到上游版本::$PREFIX | $REMOTE_DIR"
-              record_result "$TARGET_DIR" "$LOCAL_NAME" "脚本" "下载失败" "未找到" "0" "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/$REMOTE_DIR" "未找到匹配的版本文件" "不适用" "-"
-              return 0
-            fi
-            sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/$REMOTE_PATH" "$LOCAL_NAME"
-          }
-
-          # 5. 按来源分组提交；仅提交实际发生变化的文件
-          commit_group() {
-            local NAME="$1"
-            local COMMIT_START="${EPOCHREALTIME/./}"
-            if [ ${#GROUP_FILES[@]} -gt 0 ]; then
-              local LIST=""
-              local F
-              for F in "${GROUP_FILES[@]}"; do
-                LIST+="- $(basename "$F")"$'\n'
-              done
-              git add -- "${GROUP_FILES[@]}"
-              if ! git diff --cached --quiet; then
-                git commit -m "Sync $NAME" -m "$LIST"
-              fi
-            fi
-            GROUP_FILES=()
-            COMMIT_US=$((COMMIT_US + ${EPOCHREALTIME/./} - COMMIT_START))
-          }
-
-          # 6. 根据来源配置切换请求 User-Agent
-          set_ua_none() { CURL_UA_ARGS=(); }
-          set_ua_loon() { CURL_UA_ARGS=(-A "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0"); }
-          set_ua_qx() { CURL_UA_ARGS=(-A "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)"); }
-
-          # 7. 生成全仓库资源状态报告
-          generate_reports() {
-            local REPORT_START="${EPOCHREALTIME/./}"
-            local REPORT="Scripts/sources/report.md"
-            local REPORT_TMP="${RUNNER_TEMP:-/tmp}/others-report.md"
-            local DIR R_DIR R_FILE R_TYPE R_STATUS R_HTTP R_CURL R_URL R_ERROR R_FORMAT R_DIFF REL_DIR
-            # 将目标目录和文件名组合为真实仓库路径；根目录来源不得重复拼接 Scripts/sources
-            report_path() {
-              REL_DIR="${1#Scripts/sources}"
-              REL_DIR="${REL_DIR#/}"
-              if [[ -n "$REL_DIR" ]]; then
-                printf 'Scripts/sources/%s/%s' "$REL_DIR" "$2"
-              else
-                printf 'Scripts/sources/%s' "$2"
-              fi
-            }
-            local TOTAL=0 PLUGIN=0 SCRIPT=0 OTHER=0 SUCCESS=0 ADDED=0 UPDATED=0 UNCHANGED=0 FAILED=0 WRITE_FAILED=0 FORMAT_FAILED=0
-            DIRS=()
-            mapfile -t DIRS < <(cut -f1 "$RESULTS_FILE" | sort -u)
-
-            while IFS=$'\t' read -r R_DIR R_FILE R_TYPE R_STATUS R_HTTP R_CURL R_URL R_ERROR R_FORMAT R_DIFF; do
-              TOTAL=$((TOTAL + 1))
-              case "$R_TYPE" in 插件) PLUGIN=$((PLUGIN + 1)) ;; 脚本) SCRIPT=$((SCRIPT + 1)) ;; *) OTHER=$((OTHER + 1)) ;; esac
-              case "$R_STATUS" in
-                新增成功) SUCCESS=$((SUCCESS + 1)); ADDED=$((ADDED + 1)) ;;
-                更新成功) SUCCESS=$((SUCCESS + 1)); UPDATED=$((UPDATED + 1)) ;;
-                无变化) SUCCESS=$((SUCCESS + 1)); UNCHANGED=$((UNCHANGED + 1)) ;;
-                下载失败) FAILED=$((FAILED + 1)) ;;
-                写入失败) WRITE_FAILED=$((WRITE_FAILED + 1)) ;;
-              esac
-              [ "$R_FORMAT" = "失败" ] && FORMAT_FAILED=$((FORMAT_FAILED + 1))
-            done < "$RESULTS_FILE"
-
-            {
-              echo "## 更新"; echo
-              if [ "$ADDED" -eq 0 ] && [ "$UPDATED" -eq 0 ]; then
-                echo "无"
-              else
-                for DIR in "${DIRS[@]}"; do
-                  while IFS=$'\t' read -r R_DIR R_FILE R_TYPE R_STATUS R_HTTP R_CURL R_URL R_ERROR R_FORMAT R_DIFF; do
-                    [ "$R_DIR" = "$DIR" ] || continue
-                    case "$R_STATUS" in 新增成功|更新成功) ;; *) continue ;; esac
-                    R_ADDED=0
-                    R_REMOVED=0
-                    if [[ -n "$R_DIFF" && -f "$R_DIFF" ]]; then
-                      R_ADDED=$(awk 'NR > 2 && /^\+/ {n++} END {print n+0}' "$R_DIFF")
-                      R_REMOVED=$(awk 'NR > 2 && /^-/ {n++} END {print n+0}' "$R_DIFF")
-                    fi
-                    echo "- $(report_path "$R_DIR" "$R_FILE") · $R_STATUS · +$R_ADDED / -$R_REMOVED"
-                    if [[ -n "$R_DIFF" && -f "$R_DIFF" ]]; then
-                      printf '\n<details>\n<summary>展开差异（+%s / -%s）</summary>\n\n' "$R_ADDED" "$R_REMOVED"
-                      printf '\140\140\140diff\n'
-                      sed '1,2d' "$R_DIFF" | awk '
-                        function flush_changes() {
-                          for (i = 1; i <= added_count; i++) print added[i]
-                          for (i = 1; i <= removed_count; i++) print removed[i]
-                          added_count = 0
-                          removed_count = 0
-                        }
-                        /^\+/ { added[++added_count] = $0; next }
-                        /^-/ { removed[++removed_count] = $0; next }
-                        { flush_changes(); print }
-                        END { flush_changes() }
-                      '
-                      printf '\140\140\140\n'
-                      echo '</details>'
-                    fi
-                  done < "$RESULTS_FILE"
-                done
-              fi
-              echo
-              echo "## 失败"; echo
-              if [ "$FAILED" -eq 0 ] && [ "$WRITE_FAILED" -eq 0 ] && [ "$FORMAT_FAILED" -eq 0 ]; then
-                echo "无"
-              else
-                for DIR in "${DIRS[@]}"; do
-                  while IFS=$'\t' read -r R_DIR R_FILE R_TYPE R_STATUS R_HTTP R_CURL R_URL R_ERROR R_FORMAT R_DIFF; do
-                    [ "$R_DIR" = "$DIR" ] || continue
-                    if [ "$R_STATUS" = "下载失败" ]; then
-                      R_ERROR=${R_ERROR//|/\\\\|}
-                      echo "- $(report_path "$R_DIR" "$R_FILE") · HTTP $R_HTTP / curl $R_CURL · $R_ERROR"
-                    elif [ "$R_STATUS" = "写入失败" ]; then
-                      echo "- $(report_path "$R_DIR" "$R_FILE") · $R_ERROR"
-                    elif [ "$R_FORMAT" = "失败" ]; then
-                      echo "- $(report_path "$R_DIR" "$R_FILE") · 格式化失败，保留原始下载内容"
-                    fi
-                  done < "$RESULTS_FILE"
-                done
-              fi
-              echo
-              echo "## 统计"; echo
-              echo "目录 ${#DIRS[@]} · 资源 $TOTAL · 插件 $PLUGIN · 脚本 $SCRIPT · 其他 $OTHER"
-              echo "成功 $SUCCESS · 新增 $ADDED · 更新 $UPDATED · 无变化 $UNCHANGED"
-              echo "下载失败 $FAILED · 写入失败 $WRITE_FAILED · 格式化失败 $FORMAT_FAILED"
-            } > "$REPORT_TMP"
-
-            mkdir -p Scripts/sources
-            if [ ! -f "$REPORT" ] || ! diff -q "$REPORT" "$REPORT_TMP" > /dev/null; then
-              mv "$REPORT_TMP" "$REPORT"
-              git add -- "$REPORT"
-              CHANGED=1
-            else
-              rm -f "$REPORT_TMP"
-            fi
-
-            REPORT_US=$((REPORT_US + ${EPOCHREALTIME/./} - REPORT_START))
-
-            # 提交总报告更新
+            NAME="$(jq -r --argjson i "$INDEX" '.groups[$i].name' "$SYNC_MANIFEST")"
+            git add -- "${GROUP_FILES[@]}"
             if ! git diff --cached --quiet; then
-              git commit -m "Update Scripts/sources sync report"
+              LIST=""
+              for FILE in "${GROUP_FILES[@]}"; do
+                LIST+="- $FILE"$'\n'
+              done
+              git commit -m "Sync $NAME" -m "$LIST"
+              CHANGED=1
             fi
-          }
-          # 8. 输出按主机统计的请求耗时、资源数量、格式化结果及失败明细
-          print_summary() {
-            echo "性能统计："
-            awk -F '\t' '{ count[$1]++; total[$1]+=$2; if ($3=="429") limited[$1]++ } END { for (host in count) printf "Host：%s | 请求：%d | curl耗时：%.3fs | 平均：%.3fs | 最终HTTP 429：%d\n", host,count[host],total[host],total[host]/count[host],limited[host] }' "$TIMING_FILE" | sort
-            awk -v fmt="$FORMAT_US" -v proc="$PROCESS_US" -v commit="$COMMIT_US" -v report="$REPORT_US" 'BEGIN { printf "格式化：%.3fs | 比较与写入：%.3fs | Commit：%.3fs | 报告：%.3fs\n", fmt/1000000,proc/1000000,commit/1000000,report/1000000 }'
-            awk -F '\t' -v dirs="${#DIRS[@]}" '{ total++; if ($3=="插件") plugin++; else if ($3=="脚本") script++; else other++; if ($4=="新增成功") {success++;added++} else if ($4=="更新成功") {success++;updated++} else if ($4=="无变化") {success++;unchanged++} else if ($4=="下载失败") failed++; else if ($4=="写入失败") write_failed++; if ($9=="失败") format_failed++ } END { printf "\n========== Script Sync Report ==========\n资源目录：%d\n资源总数：%d\n插件数量：%d\n脚本数量：%d\n其他数量：%d\n下载成功：%d\n新增文件：%d\n更新文件：%d\n无变化：%d\n下载失败：%d\n写入失败：%d\n格式化失败：%d\n", dirs,total,plugin,script,other,success,added,updated,unchanged,failed,write_failed,format_failed; printf "=========================================\n" }' "$RESULTS_FILE"
-            if grep -q $'\t下载失败\t' "$RESULTS_FILE"; then echo "失败资源明细："; awk -F '\t' '$4=="下载失败" {printf "%s/%s | HTTP %s | curl %s | %s | %s\n",$1,$2,$5,$6,$7,$8}' "$RESULTS_FILE"; fi
-          }
+          done
 
-          # 9. 来源清单：每组依次设置来源、目标目录和 User-Agent，再执行该组资源下载
-          # KOP-XIAO
-          set_source "KOP-XIAO" "Scripts/sources/KOP-XIAO"
-          set_ua_none
-          sync_file "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js" resource-parser.js
-          sync_file "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js" streaming-ui-check.js
-          commit_group "KOP-XIAO"
-
-          # test
-          set_source "test" "Scripts/sources/test"
-          set_ua_none
-          sync_file "https://api.github.com/repos/Z0714Y/Y/contents/Scripts/sources/testA.js?ref=main" testA.js token
-          sync_file "https://api.github.com/repos/Z0714Y/Y/contents/Scripts/sources/testB.js?ref=main" testB.js token
-          commit_group "test"
-
-          # zmqcherish
-          set_source "zmqcherish" "Scripts/sources/zmqcherish"
-          set_ua_none
-          sync_file "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo.conf" weibo.conf
-          sync_file "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_main.js" weibo_main.js
-          sync_file "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_config.js" weibo_config.js
-          commit_group "zmqcherish"
-
-          # fmz200
-          set_source "fmz200" "Scripts/sources/fmz200"
-          set_ua_none
-          sync_file "https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Loon/plugin/weibo.plugin" weibo.plugin
-          sync_file "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js" weibo_ads.js
-          commit_group "fmz200"
-
-          # app2smile
-          set_source "app2smile" "Scripts/sources/app2smile"
-          set_ua_none
-          sync_file "https://github.com/app2smile/rules/raw/refs/heads/master/module/tieba-qx.conf" tieba-qx.conf
-          sync_file "https://github.com/app2smile/rules/raw/refs/heads/master/module/tieba.sgmodule" tieba.sgmodule
-          sync_file "https://github.com/app2smile/rules/raw/refs/heads/master/plugin/tieba.plugin" tieba.plugin
-          sync_file "https://github.com/app2smile/rules/raw/refs/heads/master/js/tieba-json.js" tieba-json.js
-          sync_file "https://github.com/app2smile/rules/raw/refs/heads/master/js/tieba-proto.js" tieba-proto.js
-          commit_group "app2smile"
-
-          # kokoryh
-          set_source "kokoryh" "Scripts/sources/kokoryh"
-          set_ua_none
-          sync_file "https://github.com/kokoryh/Sparkle/raw/master/release/loon/plugin/bilibili.lpx" bilibili.lpx
-          sync_file "https://github.com/kokoryh/Sparkle/raw/master/release/surge/module/bilibili.sgmodule" bilibili.sgmodule
-          sync_file "https://github.com/kokoryh/Sparkle/raw/master/release/surge/module/missav.sgmodule" missav.sgmodule
-          sync_file "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.json.js" bilibili.json.js
-          sync_file "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.protobuf.request.js" bilibili.protobuf.request.js
-          sync_file "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.protobuf.response.js" bilibili.protobuf.response.js
-          sync_file "https://github.com/kokoryh/Sparkle/raw/master/dist/webpage.missav.js" webpage.missav.js
-          commit_group "kokoryh"
-
-          # dcpengx 与 Peng-YM（同目录，分两个Commit）
-          set_source "dcpengx" "Scripts/sources/dcpengx"
-          set_ua_none
-          sync_file "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/Streamingcheck/Streaming_check.plugin" Streaming_check.plugin
-          sync_file "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/ddgksf2Loon/ddgksf2Loon.lpx" ddgksf2Loon.lpx
-          sync_file "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/GitHub%20Private%20Access/GitHub%20Private%20Access.lpx" GitHub_Private_Access.lpx
-          sync_file "https://raw.githubusercontent.com/dcpengx/Loon/main/JavaScript/Streamingcheck.js" Streamingcheck.js
-          sync_file "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/tg-redirect/tg-redirect.plugin" tg-redirect.plugin
-          commit_group "dcpengx"
-          set_source "Peng-YM" "Scripts/sources/dcpengx"
-          sync_file "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.js" github-private-repo.js
-          sync_file "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.plugin" github-private-repo.plugin
-          commit_group "Peng-YM"
-
-          # kelee
-          set_source "kelee" "Scripts/sources/kelee"
-          set_ua_loon
-          sync_file "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js" Weibo_remove_ads.js
-          sync_file "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js" Bilibili_proto_response_kokoryh.js
-          sync_file "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js" Bilibili_proto_request_kokoryh.js
-          sync_file "https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js" 12306_remove_ads.js
-          sync_file "https://kelee.one/Resource/JavaScript/IPATool/AppStoreAPI.js" AppStoreAPI.js
-          sync_file "https://kelee.one/Resource/JavaScript/IPATool/Installer.js" IPATool.Installer.js
-          sync_file "https://kelee.one/Resource/JavaScript/IThome/IThome_remove_ads.js" IThome_remove_ads.js
-          sync_file "https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_response.js" YouTube_remove_ads_response.js
-          sync_file "https://kelee.one/Resource/JavaScript/Soul/Soul_remove_ads.js" Soul_remove_ads.js
-          sync_file "https://kelee.one/Resource/JavaScript/BaiduSearch/BaiduSearchHomePage_remove_ads.js" BaiduSearchHomePage_remove_ads.js
-          sync_file "https://kelee.one/Resource/JavaScript/NodeLinkCheck/NodeLinkCheck.js" NodeLinkCheck.js
-          sync_file "https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx" Amap_remove_ads.lpx
-          sync_file "https://kelee.one/Resource/JavaScript/Node_detection_tool/NetworkEntryAndExitQueries.js" NetworkEntryAndExitQueries.js
-          sync_file "https://kelee.one/Resource/JavaScript/Node_detection_tool/LocationDetection.js" LocationDetection.js
-          sync_file "https://kelee.one/Resource/JavaScript/SodaMusic/SodaMusic_remove_ads.js" SodaMusic_remove_ads.js
-          sync_file "https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js" Taobao_remove_ads.js
-          sync_file "https://kelee.one/Resource/JavaScript/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js" NeteaseCloudMusic_remove_ads.js
-          sync_file "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js" RedPaper_remove_ads.js
-          sync_file "https://kelee.one/Resource/JavaScript/Zhihu/Zhihu_remove_ads.js" Zhihu_remove_ads.js
-          commit_group "kelee"
-
-          # VirgilClyne 哔哩哔哩|天气|YouTube字幕
-          set_source "VirgilClyne" "Scripts/sources/VirgilClyne"
-          set_ua_none
-          sync_file "https://github.com/BiliUniverse/ADBlock/releases/latest/download/BiliBili.ADBlock.plugin" BiliBili.ADBlock.plugin
-          sync_file "https://github.com/BiliUniverse/ADBlock/releases/latest/download/BiliBili.ADBlock.snippet" BiliBili.ADBlock.snippet
-          sync_file "https://github.com/BiliUniverse/ADBlock/releases/latest/download/request.bundle.js" BiliUniverse.request.bundle.js
-          sync_file "https://github.com/BiliUniverse/ADBlock/releases/latest/download/response.bundle.js" BiliUniverse.response.bundle.js
-          sync_file "https://github.com/BiliUniverse/Redirect/releases/latest/download/BiliBili.Redirect.plugin" BiliBili.Redirect.plugin
-          sync_file "https://github.com/NSRingo/WeatherKit/releases/latest/download/request.bundle.js" WeatherKit.request.bundle.js
-          sync_file "https://github.com/NSRingo/WeatherKit/releases/latest/download/response.bundle.js" WeatherKit.response.bundle.js
-          sync_file "https://github.com/DualSubs/YouTube/releases/latest/download/request.bundle.js" DualSubs.request.bundle.js
-          sync_file "https://github.com/DualSubs/YouTube/releases/latest/download/response.bundle.js" DualSubs.response.bundle.js
-          sync_file "https://github.com/DualSubs/Universal/releases/latest/download/Composite.Subtitles.response.bundle.js" Subtitles.response.bundle.js
-          sync_file "https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js" Translate.response.bundle.js
-          commit_group "VirgilClyne"
-
-          # Maasea
-          set_source "Maasea" "Scripts/sources/Maasea"
-          set_ua_none
-          sync_file "https://github.com/Maasea/sgmodule/raw/master/YouTube.Enhance.sgmodule" YouTube.Enhance.sgmodule
-          sync_file "https://github.com/Maasea/sgmodule/raw/master/Script/Youtube/youtube.response.js" youtube.response.js
-          commit_group "Maasea"
-
-          # ZenmoFeiShi
-          set_source "ZenmoFeiShi" "Scripts/sources/ZenmoFeiShi"
-          set_ua_none
-          sync_file "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet" Youtube.ZenmoFeiShi.snippet
-          sync_file "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/youtube.response.js" youtube.response.ZenmoFeiShi.js
-          commit_group "ZenmoFeiShi"
-
-          # RuCu6
-          set_source "RuCu6" "Scripts/sources/RuCu6"
-          set_ua_loon
-          sync_file "https://rucu6.pages.dev/Plugins/youtube_gholts.lpx" youtube_gholts.lpx
-          sync_file "https://rucu6.pages.dev/Scripts/youtube/request_gholts.js" request_gholts.js
-          sync_file "https://rucu6.pages.dev/Scripts/youtube/response_gholts.js" response_gholts.js
-          sync_file "https://rucu6.pages.dev/Scripts/youtube/key_gholts.js" key_gholts.js
-          sync_file "https://rucu6.pages.dev/Scripts/youtube/ump_gholts.js" ump_gholts.js
-          sync_file "https://rucu6.pages.dev/Plugins/bilibili.lpx" bilibili.lpx
-          sync_file "https://rucu6.pages.dev/Plugins/weibo.lpx" weibo.lpx
-          sync_file "https://rucu6.pages.dev/Plugins/amap.lpx" amap.lpx
-          sync_file "https://rucu6.pages.dev/Plugins/xiaohongshu.lpx" xiaohongshu.lpx
-          sync_file "https://rucu6.pages.dev/Plugins/zhihu.lpx" zhihu.lpx
-          sync_file "https://rucu6.pages.dev/Plugins/cainiao.lpx" cainiao.lpx
-          sync_file "https://rucu6.pages.dev/Plugins/caiyun.lpx" caiyun.lpx
-          sync_file "https://rucu6.pages.dev/Plugins/cloudmusic.lpx" cloudmusic.lpx
-          sync_file "https://rucu6.pages.dev/Plugins/myblockads.lpx" myblockads.lpx
-          sync_file "https://rucu6.pages.dev/Plugins/webpage.lpx" webpage.lpx
-          sync_file "https://rucu6.pages.dev/Scripts/amap.js" amap.js
-          sync_file "https://rucu6.pages.dev/Scripts/bilibili/json.js" bilibili.json.js
-          sync_file "https://rucu6.pages.dev/Scripts/cainiao.js" cainiao.js
-          sync_file "https://rucu6.pages.dev/Scripts/break/caiyun.js" break.caiyun.js
-          sync_file "https://rucu6.pages.dev/Scripts/music163.js" music163.js
-          sync_file "https://rucu6.pages.dev/Scripts/weibo.js" weibo.js
-          sync_file "https://rucu6.pages.dev/Scripts/xiaohongshu.js" xiaohongshu.js
-          sync_file "https://rucu6.pages.dev/Scripts/zhihu.js" zhihu.js
-          sync_file "https://rucu6.pages.dev/Scripts/webpage/pornhub.js" pornhub.js
-          commit_group "RuCu6"
-
-          # ddgksf2013 Rewrite
-          set_source "ddgksf2013" "Scripts/sources/ddgksf2013/Rewrite"
-          set_ua_qx
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf" Weibo.conf
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Applet.conf" Applet.conf
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeChat.conf" WeChat.conf
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Ximalaya.conf" Ximalaya.conf
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf" YoutubeAds.conf
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/AmapAds.conf" AmapAds.conf
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf" SmzdmAds.conf
-          sync_file "https://ddgksf2013.top/rewrite/BiliBiliAds.conf" BiliBiliAds.conf
-          sync_file "https://ddgksf2013.top/rewrite/XiaoHongShuAds.conf" XiaoHongShuAds.conf
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/TieBaAds.conf" TieBaAds.conf
-          commit_group "ddgksf2013/Rewrite"
-
-          # ddgksf2013 Scripts
-          set_source "ddgksf2013" "Scripts/sources/ddgksf2013/Scripts"
-          set_ua_qx
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js" weibo_json.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/12306.js" 12306.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/123pan.js" 123pan.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/18comic.js" 18comic.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/555.js" 555.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/555Ad.js" 555Ad.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/60a.js" 60a.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/60s.js" 60s.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ForceInstall.js" ForceInstall.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/Olympic2024.js" Olympic2024.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/abchina.js" abchina.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/adguard.js" adguard.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ahfs.js" ahfs.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ali.js" ali.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/alidrive.js" alidrive.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/amap.js" amap.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/amdc.js" amdc.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/applet.js" applet.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/baishitv.js" baishitv.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bdcloud.js" bdcloud.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bdys.js" bdys.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_cc.js" bilibili_cc.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_space_10.js" bilibili_space_10.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_startup_direct.js" bilibili_startup_direct.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_switch.js" bilibili_switch.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_tmp.js" bilibili_tmp.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bimi.js" bimi.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bing.js" bing.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/block100.js" block100.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js" cainiao_json.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/caixinads.js" caixinads.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/caiyun.js" caiyun.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/caiyun_json.js" caiyun_json.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/chelaile.js" chelaile.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/clear_qxdns_cache.js" clear_qxdns_cache.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cmccjs.js" cmccjs.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cokemv.js" cokemv.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js" coolapk.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/csdn.js" csdn.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ctrip.js" ctrip.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ctripAds.js" ctripAds.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cupbox.js" cupbox.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ddys.js" ddys.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/debao.js" debao.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/deleteAeapi.js" deleteAeapi.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/deleteHeader.js" deleteHeader.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/demo.js" demo.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/dict.js" dict.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/dongqiudi.js" dongqiudi.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/douban.js" douban.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/dsx.js" dsx.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/endlessgoogle.js" endlessgoogle.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/fly.js" fly.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/free_app_detect.js" free_app_detect.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/freeok.js" freeok.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/gimytv.js" gimytv.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/hanglvzongheng.js" hanglvzongheng.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ithome.js" ithome.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/jabi.js" jabi.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/jd_json.js" jd_json.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/jd_price.js" jd_price.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/jianshu.js" jianshu.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/keepStyle.js" keepStyle.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/lezhu.js" lezhu.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/libvio.js" libvio.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/liwo.js" liwo.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/manhuatailite.js" manhuatailite.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/mmjz.js" mmjz.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/netflix.js" netflix.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/nicegram_body.js" nicegram_body.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/nivod.js" nivod.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/nmtk.js" nmtk.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/one.js" one.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pinganads.js" pinganads.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pixivAds.js" pixivAds.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pornhub.js" pornhub.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pupumarket.js" pupumarket.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pushCode.js" pushCode.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/qianoo.js" qianoo.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/qidian.js" qidian.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/quark.js" quark.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/reddit.js" reddit.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/setu.js" setu.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/shunfeng_json.js" shunfeng_json.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/shuxiangmendi.js" shuxiangmendi.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/smzdm_json.js" smzdm_json.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/spotify-proto.js" spotify-proto.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/stay.js" stay.js
-          sync_file "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/tb_price.js" tb_price.js
-          sync_file "https://ddgksf2013.top/scripts/bilibili.ads.js" bilibili.ads.js
-          sync_file "https://ddgksf2013.top/scripts/redbook.ads.js" redbook.ads.js
-          sync_file "https://ddgksf2013.top/scripts/zhihu.ads.js" zhihu.ads.js
-          commit_group "ddgksf2013/Scripts"
-
-          # Hey-sayiwanna
-          set_source "Hey-sayiwanna" "Scripts/sources/Hey-sayiwanna"
-          set_ua_none
-          TREE_FILE="$(mktemp "${RUNNER_TEMP:-/tmp}/hey-sayiwanna-tree.XXXXXX")"
-          TREE_OK=0
-          if curl --fail --location --silent --show-error --proto '=https' --connect-timeout 10 --max-time 30 --retry 2 --retry-delay 2 \
-            "https://api.github.com/repos/Hey-sayiwanna/Surge-Modules/git/trees/main?recursive=1" -o "$TREE_FILE" &&
-            jq -e '.truncated == false and (.tree | type == "array")' "$TREE_FILE" > /dev/null; then
-            TREE_OK=1
-          else
-            echo "::warning title=上游列表获取失败::Hey-sayiwanna 版本脚本将记录为下载失败，其他来源继续同步。"
+          # 总报告只有内容变化时才提交。
+          git add -- Res/ThirdParty/report.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Update ThirdParty sync report"
+            CHANGED=1
           fi
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleDirect.sgmodule" AppleDirect.sgmodule
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf" JDPure.qx.conf
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.list" JDPure.qx.list
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule" JDPure.sgmodule
-          sync_latest "JD" "JDPure" JDPure.v18.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule" PDDPure.sgmodule
-          sync_latest "PDD" "PDDPure" PDDPure.v8.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.v3.js" PDDPure.v3.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.sgmodule" TaobaoFlashPure.sgmodule
-          sync_latest "TaobaoFlash" "TaobaoFlashPure" TaobaoFlashPure.v20.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.sgmodule" TencentVideoAdBlock.sgmodule
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule" TencentVideoHD-iPad.sgmodule
-          sync_latest "TencentVideo" "Txvideoad.ipad" Txvideoad.ipad.v1.21.js
-          sync_latest "TencentVideo" "Txvideoad.surge" Txvideoad.surge.v1.21.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf" WeiboPure.qx.conf
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.sgmodule" WeiboPure.sgmodule
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.v19.js" WeiboPure.v19.js
-          sync_file "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.v20.js" WeiboPure.v20.js
-          sync_latest "Weibo" "WeiboPure" WeiboPure.v23.js
-          rm -f "$TREE_FILE"
-          commit_group "Hey-sayiwanna"
-          # 10. 同步收尾：生成总报告、输出运行统计，并根据待发布记录设置公开发布标记
-          generate_reports
-
-          print_summary
 
           if [ -s "$CHANGELOG_FILE" ]; then
             echo "has_changelog=true" >> "$GITHUB_OUTPUT"
@@ -769,14 +109,12 @@ jobs:
             echo "has_changelog=false" >> "$GITHUB_OUTPUT"
           fi
 
-          # 11. 所有触发方式均仅在内容变化时提交；无变化直接结束
           if [ "$CHANGED" -eq 0 ]; then
             echo "No changes; skip commit and push."
             exit 0
           fi
 
-          # 12. 推送主仓库：将本次已创建的资源分组 Commit 和报告 Commit 推送到 main
-          PUSH_START="${EPOCHREALTIME/./}"
+          # 推送失败时先同步远程 main，再变基重试。
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
             if git_auth push origin HEAD:main; then
@@ -797,11 +135,7 @@ jobs:
             echo "::error::main 分支推送在 5 次尝试后仍然失败。"
             exit 1
           fi
-          PUSH_US=$(("${EPOCHREALTIME/./}" - PUSH_START))
-          printf "Pull与Push：%.3fs\n" "$(awk -v t="$PUSH_US" 'BEGIN { printf "%.3f", t/1000000 }')"
 
-
-      # 发布阶段：仅在存在待发布记录时检出公开仓库并写入匿名 Logs
       - name: Checkout public logs
         id: r_checkout
         if: steps.sync.outputs.has_changelog == 'true'
@@ -831,52 +165,36 @@ jobs:
             GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
             git "$@"
           }
-          # 初始化公开仓库的 Git 提交身份及 TSV 字段分隔符
+
           cd R-public
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           TAB="$(printf '\t')"
 
-          # 输出差异时按新增行、删除行的顺序排列；上下文行保持原位置
           print_diff() {
-            sed '1,2d; s/`/\\`/g' "$1" | awk '
+            sed '1,2d; s/\x60/\\\x60/g' "$1" | awk '
               function flush_changes() {
                 for (i = 1; i <= added_count; i++) print added[i]
                 for (i = 1; i <= removed_count; i++) print removed[i]
                 added_count = 0
                 removed_count = 0
               }
-              /^\+/ {
-                added[++added_count] = $0
-                next
-              }
-              /^-/ {
-                removed[++removed_count] = $0
-                next
-              }
-              {
-                flush_changes()
-                print
-              }
-              END {
-                flush_changes()
-              }
+              /^\+/ { added[++added_count] = $0; next }
+              /^-/ { removed[++removed_count] = $0; next }
+              { flush_changes(); print }
+              END { flush_changes() }
             '
           }
 
-          # 检查同步步骤生成的记录文件，避免空文件或路径错误被静默忽略
           if [[ ! -s "$CHANGELOG_FILE" ]]; then
             echo "::error::Logs 记录文件不存在或为空：$CHANGELOG_FILE"
             exit 1
           fi
 
-          # 按本次待发布记录中的来源编号分别生成或追加 Logs 分支根目录文件
           mapfile -t CHANGELOG_KEYS < <(cut -f1 "$CHANGELOG_FILE" | sort -u)
           for KEY in "${CHANGELOG_KEYS[@]}"; do
-            # 发布阶段再次限制来源编号，防止其他来源进入公开仓库
             case "$KEY" in ko|zm|ru|ke|dd|te) ;; *) continue ;; esac
             FILE="$KEY.md"
-            # 按状态排序：新增、修改优先；无变化排在后面；同状态保持原始记录顺序
             mapfile -t ENTRIES < <(awk -F '\t' -v key="$KEY" '
               $1 == key {
                 rank = ($3 == "无变化" ? 1 : 0)
@@ -884,29 +202,31 @@ jobs:
               }
             ' "$CHANGELOG_FILE" | sort -t "$TAB" -k1,1n -k2,2n | cut -f3-)
             [ "${#ENTRIES[@]}" -gt 0 ] || continue
-            CHANGELOG_TMP=$(mktemp)
-            UPDATE_TIME=$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')
+
+            CHANGELOG_TMP="$(mktemp)"
+            UPDATE_TIME="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
             printf '**%s · %s**\n\n' "$UPDATE_TIME" "$KEY" > "$CHANGELOG_TMP"
             IFS="$TAB" read -r _ _ COMMIT_TITLE _ _ <<< "${ENTRIES[0]}"
-            # Commit 标题保留原始文件名，不从文件名中删除来源名称
             [ -n "$COMMIT_TITLE" ] || COMMIT_TITLE="Update ${#ENTRIES[@]} files"
             COMMIT_TITLE="$KEY $COMMIT_TITLE"
             if [ "${#ENTRIES[@]}" -gt 1 ]; then
               COMMIT_TITLE+=" 等 ${#ENTRIES[@]} 项"
             fi
-            # 根据资源状态、原始文件名和差异文件生成 Commit 正文及可折叠 Logs 条目
+
             COMMIT_BODY=""
             for ENTRY in "${ENTRIES[@]}"; do
               IFS="$TAB" read -r SOURCE_NAME STATUS NAME DIFF_PATH RELATIVE_PATH <<< "$ENTRY"
               case "$STATUS" in
                 新增成功) LABEL="新增" ;;
                 更新成功) LABEL="修改" ;;
+                删除成功) LABEL="删除" ;;
                 无变化) LABEL="无变化" ;;
+                *) continue ;;
               esac
-              # 默认显示原始文件名；同名时使用匿名来源代号和来源内部相对路径
-              NAME_COUNT=$(printf '%s\n' "${ENTRIES[@]}" | awk -F '\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')
+
+              NAME_COUNT="$(printf '%s\n' "${ENTRIES[@]}" | awk -F '\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')"
               if [ "$NAME_COUNT" -gt 1 ]; then
-                SOURCE_PATH="${RELATIVE_PATH#Scripts/sources/}"
+                SOURCE_PATH="${RELATIVE_PATH#Res/ThirdParty/source/}"
                 if [[ "$SOURCE_PATH" == "$SOURCE_NAME/"* ]]; then
                   SOURCE_PATH="${SOURCE_PATH#"$SOURCE_NAME"/}"
                 else
@@ -916,26 +236,26 @@ jobs:
               else
                 PUBLIC_NAME="$NAME"
               fi
+
               if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
-                ADDED=$(awk 'NR > 2 && /^\+/ {n++} END {print n+0}' "$DIFF_PATH")
-                REMOVED=$(awk 'NR > 2 && /^-/ {n++} END {print n+0}' "$DIFF_PATH")
+                ADDED="$(awk 'NR > 2 && /^\+/ {n++} END {print n+0}' "$DIFF_PATH")"
+                REMOVED="$(awk 'NR > 2 && /^-/ {n++} END {print n+0}' "$DIFF_PATH")"
               else
                 ADDED=0
                 REMOVED=0
               fi
-              COMMIT_BODY+="${LABEL}: ${PUBLIC_NAME} · +${ADDED} / -${REMOVED}"$'\n'
+              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · +$ADDED / -$REMOVED"$'\n'
               printf '**%s**（%s） · +%s / -%s\n\n' "$PUBLIC_NAME" "$LABEL" "$ADDED" "$REMOVED" >> "$CHANGELOG_TMP"
+
               if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
                 printf '<details>\n<summary>展开差异（+%s / -%s）</summary>\n\n' "$ADDED" "$REMOVED" >> "$CHANGELOG_TMP"
-                echo '```diff' >> "$CHANGELOG_TMP"
+                echo ' ```diff' | sed 's/^ //' >> "$CHANGELOG_TMP"
                 print_diff "$DIFF_PATH" >> "$CHANGELOG_TMP"
-                echo '```' >> "$CHANGELOG_TMP"
-                echo '</details>' >> "$CHANGELOG_TMP"
-                echo >> "$CHANGELOG_TMP"
+                printf '\n```\n</details>\n\n' >> "$CHANGELOG_TMP"
               fi
             done
-            COUNT_LABEL="更新数量"
-            printf '%s：%s\n' "$COUNT_LABEL" "${#ENTRIES[@]}" >> "$CHANGELOG_TMP"
+
+            printf '更新数量：%s\n' "${#ENTRIES[@]}" >> "$CHANGELOG_TMP"
             if [ -f "$FILE" ]; then
               sed '/./,$!d' "$FILE" >> "$CHANGELOG_TMP"
             fi
@@ -945,9 +265,9 @@ jobs:
               echo "Logs $FILE unchanged; skip commit."
               continue
             fi
-            git commit -m "$COMMIT_TITLE" -m "$COMMIT_BODY" -m "$COUNT_LABEL：${#ENTRIES[@]}"
+            git commit -m "$COMMIT_TITLE" -m "$COMMIT_BODY" -m "更新数量：${#ENTRIES[@]}"
           done
-          # 推送失败时先同步远程 Logs，再重放本次提交并重试。
+
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
             if git_auth push origin HEAD:Logs; then
@@ -967,7 +287,6 @@ jobs:
             exit 1
           fi
 
-      # 公开仓库检出或 Logs 推送失败时，将失败提示追加到主仓库总报告
       - name: Record public logs failure
         if: steps.r_checkout.outcome == 'failure' || steps.publish.outcome == 'failure'
         shell: bash
@@ -983,19 +302,21 @@ jobs:
             git "$@"
           }
           MESSAGE="- R 来源更新记录推送失败，请检查 TOKEN 权限及 R 仓库状态。"
-          if grep -Fqx -- "$MESSAGE" Scripts/sources/report.md 2>/dev/null; then
+          REPORT="Res/ThirdParty/report.md"
+          if grep -Fqx -- "$MESSAGE" "$REPORT" 2>/dev/null; then
             echo "该失败信息已经记录，无需重复写入。"
             exit 0
           fi
 
-          printf '\n%s\n' "$MESSAGE" >> Scripts/sources/report.md
-          git add -- Scripts/sources/report.md
+          printf '\n%s\n' "$MESSAGE" >> "$REPORT"
+          git add -- "$REPORT"
           if git diff --cached --quiet; then
-            echo "报告没有变化，无需提交。"
             exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record public logs publish failure"
 
-          git commit -m "Record logs publish failure"
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
             if git_auth push origin HEAD:main; then
