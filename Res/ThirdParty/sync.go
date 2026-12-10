@@ -28,7 +28,7 @@ const (
 	configPath      = "Res/ThirdParty/config.json"
 	reportPath      = "Res/ThirdParty/report.md"
 	maxSize         = 50 << 20
-	downloadWorkers = 10
+	downloadWorkers = 20
 	formatWorkers   = 3
 )
 
@@ -140,8 +140,8 @@ func run() error {
 	transport := &http.Transport{
 		DialContext: (&net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
 		MaxIdleConns: 50,
-		MaxIdleConnsPerHost: 10,
-		MaxConnsPerHost: 10,
+		MaxIdleConnsPerHost: 20,
+		MaxConnsPerHost: 20,
 		TLSHandshakeTimeout: 10 * time.Second,
 		ResponseHeaderTimeout: 20 * time.Second,
 	}
