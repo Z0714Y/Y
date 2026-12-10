@@ -27,12 +27,12 @@ import (
 const (
 	configPath      = "Res/vendor/config.json"
 	reportPath      = "Res/vendor/report.md"
-	maxSize              = 50 << 20
-	downloadWorkers      = 30
-	formatWorkers        = 8
-	maxIdleConns         = 50
-	maxIdleConnsPerHost  = 30
-	maxConnsPerHost      = 30
+	maxSize             = 50 << 20
+	downloadWorkers     = 30
+	formatWorkers       = 8
+	maxIdleConns        = 50
+	maxIdleConnsPerHost = 30
+	maxConnsPerHost     = 30
 )
 
 type source struct {
@@ -144,9 +144,9 @@ func run() error {
 
 	transport := &http.Transport{
 		DialContext: (&net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
-		MaxIdleConns: 50,
-		MaxIdleConnsPerHost: 30,
-		MaxConnsPerHost: 30,
+		MaxIdleConns: maxIdleConns,
+		MaxIdleConnsPerHost: maxIdleConnsPerHost,
+		MaxConnsPerHost: maxConnsPerHost,
 		TLSHandshakeTimeout: 10 * time.Second,
 		ResponseHeaderTimeout: 20 * time.Second,
 	}
