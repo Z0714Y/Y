@@ -59,3 +59,25 @@ func TestFormatParser(t *testing.T) {
 		})
 	}
 }
+
+func TestIsNonJavaScript(t *testing.T) {
+	tests := []struct {
+		name string
+		body string
+		want bool
+	}{
+		{name: "Surge rules", body: "DOMAIN-SUFFIX,example.com,REJECT\\nIP-CIDR,10.0.0.0/8,DIRECT", want: true},
+		{name: "Surge rules with comments", body: "# rules\\nDOMAIN,example.com,REJECT", want: true},
+		{name: "Surge rules inside block comment with JavaScript", body: "/*\\nDOMAIN-SUFFIX,example.com,REJECT\\n*/\\nconst value = 1;", want: false},
+		{name: "task configuration", body: "cron = 0 8 * * *\\nscript-path = task.js", want: true},
+		{name: "JavaScript", body: "const config = {};\\nconsole.log(config);", want: false},
+		{name: "empty", body: " \\n\\t", want: false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := isNonJavaScript([]byte(tt.body)); got != tt.want {
+				t.Fatalf("isNonJavaScript() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
