@@ -32,9 +32,7 @@ if (url.includes("/mobile.12306.cn/otsmobile/app/mgs/")) {
   } else {
     $done({});
   }
-} else if (
-  url.includes("/mobilepaas.abchina.com.cn:441/mgw")
-) {
+} else if (url.includes("/mobilepaas.abchina.com.cn:441/mgw")) {
   // 中国农业银行开屏广告
   const listbankabc = [
     "com.bankabc.recommendcenter.homepage.gethpadverinfo",

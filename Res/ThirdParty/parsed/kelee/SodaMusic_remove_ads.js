@@ -4,10 +4,7 @@ by 可莉
 */
 
 (() => {
-  if (
-    typeof $response === "undefined" ||
-    !$response?.body
-  ) {
+  if (typeof $response === "undefined" || !$response?.body) {
     console.log("无响应体或$response未定义");
     return $done({});
   }
@@ -25,11 +22,7 @@ by 可莉
   if (Array.isArray(body?.media)) {
     const originalLength = body.media.length;
     body.media = body.media.filter((item) => {
-      if (
-        item &&
-        typeof item === "object" &&
-        "type" in item
-      ) {
+      if (item && typeof item === "object" && "type" in item) {
         return item.type !== "video";
       }
       return true;
@@ -37,9 +30,7 @@ by 可莉
     modified = originalLength !== body.media.length;
 
     if (modified) {
-      console.log(
-        `移除了 ${originalLength - body.media.length} 条视频内容`
-      );
+      console.log(`移除了 ${originalLength - body.media.length} 条视频内容`);
     }
   }
 

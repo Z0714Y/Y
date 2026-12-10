@@ -1,9 +1,6 @@
-const { name, displayVersion, bundleId, fileName } =
-  Object.fromEntries(
-    new URL(
-      decodeURIComponent(decodeURIComponent($request.url))
-    ).searchParams
-  );
+const { name, displayVersion, bundleId, fileName } = Object.fromEntries(
+  new URL(decodeURIComponent(decodeURIComponent($request.url))).searchParams
+);
 
 const url = `http://localhost:8000/${fileName}`;
 

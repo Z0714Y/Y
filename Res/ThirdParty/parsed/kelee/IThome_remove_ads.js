@@ -29,9 +29,7 @@
 
     if (Array.isArray(body?.data?.list)) {
       const originalLength = body.data.list.length;
-      body.data.list = body.data.list.filter(
-        (item) => item.feedType !== 10002
-      );
+      body.data.list = body.data.list.filter((item) => item.feedType !== 10002);
       modified ||= originalLength !== body.data.list.length;
     }
   };
@@ -42,9 +40,7 @@
 
     if (Array.isArray(body?.data?.list)) {
       const originalLength = body.data.list.length;
-      body.data.list = body.data.list.filter(
-        (item) => item.feedType !== 10003
-      );
+      body.data.list = body.data.list.filter((item) => item.feedType !== 10003);
       modified ||= originalLength !== body.data.list.length;
     }
   };
@@ -58,15 +54,11 @@
         item.feedContent?.focusNewsData &&
         Array.isArray(item.feedContent.focusNewsData)
       ) {
-        const originalLength =
-          item.feedContent.focusNewsData.length;
-        item.feedContent.focusNewsData =
-          item.feedContent.focusNewsData.filter(
-            (ad) => !ad.isAd
-          );
-        modified ||=
-          originalLength !==
-          item.feedContent.focusNewsData.length;
+        const originalLength = item.feedContent.focusNewsData.length;
+        item.feedContent.focusNewsData = item.feedContent.focusNewsData.filter(
+          (ad) => !ad.isAd
+        );
+        modified ||= originalLength !== item.feedContent.focusNewsData.length;
       }
     });
   };
@@ -77,10 +69,7 @@
 
     const originalLength = body.data.list.length;
     body.data.list = body.data.list.filter((item) => {
-      if (
-        item.feedContent?.flag === 2 ||
-        item.feedType === 10004
-      ) {
+      if (item.feedContent?.flag === 2 || item.feedType === 10004) {
         return false;
       }
 
@@ -89,9 +78,7 @@
         Array.isArray(item.feedContent.smallTags)
       ) {
         const hasAdTag = item.feedContent.smallTags.some(
-          (tag) =>
-            typeof tag.text === "string" &&
-            tag.text === "广告"
+          (tag) => typeof tag.text === "string" && tag.text === "广告"
         );
         if (hasAdTag) {
           return false;
