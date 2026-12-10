@@ -1,5 +1,3 @@
-
-
 var body = $response.body.replace(
   /<head>/,
   `<head>
@@ -11,6 +9,6 @@ var body = $response.body.replace(
       a[href*="/dsf88.cc"]{
         display: none !important;
       }
-    </style>`
+    </style>`,
 );
 $done({ body });
