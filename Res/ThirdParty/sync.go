@@ -51,8 +51,10 @@ type result struct {
 	HTTP   string `json:"http"`
 	URL    string `json:"url"`
 	Error  string `json:"error"`
-	Format string `json:"format"`
-	Diff   string `json:"diff"`
+	Format    string `json:"format"`
+	RawStatus string `json:"raw_status"`
+	RawDiff   string `json:"raw_diff"`
+	Diff      string `json:"diff"`
 }
 
 type change struct {
@@ -63,6 +65,7 @@ type change struct {
 	Path   string `json:"path"`
 	Status string `json:"status"`
 	Diff   string `json:"diff"`
+	Parsed bool   `json:"parsed"`
 }
 
 type group struct {
@@ -422,78 +425,74 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		s.addFailure(src, name, fileType(name), remoteURL, "本地文件名无效")
 		return false
 	}
-	body, status, effective, err := s.request(remoteURL, src.UA, "")
+	body, status, _, err := s.request(remoteURL, src.UA, "")
 	if err != nil {
 		httpCode := strconv.Itoa(status)
 		if status == 0 {
 			httpCode = "-"
 		}
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, URL: remoteURL, Error: err.Error(), Format: "不适用"})
-		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\n", src.Name, name, httpCode, err)
+		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\\n", src.Name, name, httpCode, err)
 		return false
 	}
-	_ = effective
+
+	rawTarget := filepath.Join(src.Target, name)
+	rawStatus, rawDiff, err := syncOne(rawTarget, body)
+	if err != nil {
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
+		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\\n", src.Name, name, err)
+		return false
+	}
+	if rawStatus != "无变化" {
+		s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(rawTarget), Status: rawStatus})
+	}
+
+	parsedBody := body
 	formatStatus := "成功"
 	if strings.HasSuffix(strings.ToLower(name), ".js") {
 		if formatted, ok := formatJS(body); ok {
-			body = formatted
+			parsedBody = formatted
 		} else {
 			formatStatus = "失败"
-			fmt.Printf("::warning title=格式化失败::%s | 保留原始内容\n", name)
+			fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\\n", name)
 		}
 	}
 
-	target := filepath.Join(src.Target, name)
-	old, readErr := os.ReadFile(target)
-	if readErr == nil && bytes.Equal(old, body) {
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "无变化", HTTP: strconv.Itoa(status), URL: remoteURL, Error: "-", Format: formatStatus})
-		return true
-	}
-	statusText := "新增成功"
-	if readErr == nil {
-		statusText = "更新成功"
-	} else if !os.IsNotExist(readErr) {
-		s.addWriteFailure(src, name, fileType(name), remoteURL, "读取本地文件失败: "+readErr.Error())
+	parsedDir := strings.Replace(src.Target, "Res/ThirdParty/source/", "Res/ThirdParty/parsed/", 1)
+	parsedTarget := filepath.Join(parsedDir, name)
+	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
+	if err != nil {
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: rawStatus, RawDiff: rawDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存处理文件失败: " + err.Error(), Format: formatStatus})
+		fmt.Printf("::error title=写入失败::%s/%s 处理文件 | %v\\n", src.Name, name, err)
 		return false
 	}
-	if err := atomicWrite(target, body); err != nil {
-		s.addWriteFailure(src, name, fileType(name), remoteURL, "写入失败: "+err.Error())
-		return false
+	if parsedStatus != "无变化" {
+		s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(parsedTarget), Status: parsedStatus, Diff: parsedDiff, Parsed: true})
 	}
-	diff := makeDiff(old, body, readErr != nil)
-	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: statusText, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "-", Format: formatStatus, Diff: diff})
-	s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(target), Status: statusText, Diff: diff})
-	fmt.Printf("%s %s/%s\n", statusText, src.Name, name)
+	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "-", Format: formatStatus})
+	if rawStatus != "无变化" || parsedStatus != "无变化" {
+		fmt.Printf("%s %s/%s\\n", parsedStatus, src.Name, name)
+	}
 	return true
 }
 
-func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, rawURL string) {
-	entries, err := os.ReadDir(src.Target)
-	if err != nil {
-		return
+func syncOne(file string, body []byte) (string, string, error) {
+	old, err := os.ReadFile(file)
+	if err != nil && !os.IsNotExist(err) {
+		return "写入失败", "", err
 	}
-	for _, entry := range entries {
-		if entry.IsDir() || entry.Name() == current {
-			continue
-		}
-		m := versionRE.FindStringSubmatch(entry.Name())
-		if m == nil || m[1] != prefix {
-			continue
-		}
-		full := filepath.Join(src.Target, entry.Name())
-		old, err := os.ReadFile(full)
-		if err != nil {
-			s.addWriteFailure(src, entry.Name(), "脚本", rawURL, "读取旧版本失败: "+err.Error())
-			continue
-		}
-		diff := makeDiff(old, nil, false)
-		if err := os.Remove(full); err != nil {
-			s.addWriteFailure(src, entry.Name(), "脚本", rawURL, "删除旧版本失败: "+err.Error())
-			continue
-		}
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: entry.Name(), Type: "脚本", Status: "删除成功", HTTP: "-", URL: rawURL, Error: "-", Format: "不适用", Diff: diff})
-		s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: entry.Name(), Path: filepath.ToSlash(full), Status: "删除成功", Diff: diff})
+	if err == nil && bytes.Equal(old, body) {
+		return "无变化", "", nil
 	}
+	status := "新增成功"
+	if err == nil {
+		status = "更新成功"
+	}
+	diff := makeDiff(old, body, os.IsNotExist(err))
+	if err := atomicWrite(file, body); err != nil {
+		return "写入失败", "", err
+	}
+	return status, diff, nil
 }
 
 func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string) {
