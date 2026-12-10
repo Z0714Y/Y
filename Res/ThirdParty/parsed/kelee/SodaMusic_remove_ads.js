@@ -37,8 +37,8 @@ by 可莉
   $done(
     modified
       ? {
-          body: JSON.stringify(body),
+          body: JSON.stringify(body)
         }
-      : {},
+      : {}
   );
 })();

@@ -21,22 +21,18 @@ if (url.includes("/chat/limitInfo")) {
     "爆弹喵",
     "星球实验室",
     "兴趣群组",
-    "群聊派对",
+    "群聊派对"
   ];
   if (obj?.data?.gameInfo?.gameCards?.length > 0) {
     obj.data.gameInfo.gameCards = obj.data.gameInfo.gameCards.filter(
-      (card) => !gamesToRemove.includes(card.title),
+      (card) => !gamesToRemove.includes(card.title)
     );
   }
   if (obj.data?.coreCards?.length > 0) {
-    obj.data.coreCards = obj.data.coreCards.filter(
-      (card) => !gamesToRemove.includes(card.title),
-    );
+    obj.data.coreCards = obj.data.coreCards.filter((card) => !gamesToRemove.includes(card.title));
     obj.data.coreCards.forEach((card) => {
       if (card?.secondCards?.length > 0) {
-        card.secondCards = card.secondCards.filter(
-          (sc) => !gamesToRemove.includes(sc.title),
-        );
+        card.secondCards = card.secondCards.filter((sc) => !gamesToRemove.includes(sc.title));
       }
     });
     obj.data.coreCards = obj.data.coreCards.map((card) => {
@@ -48,9 +44,7 @@ if (url.includes("/chat/limitInfo")) {
   }
 } else if (url.includes("/homepage/diamond/position/info")) {
   if (obj?.data?.length > 0) {
-    obj.data = obj.data.filter(
-      (item) => !["GIFT_WALL", "PET_PLANET", "SHOP"]?.includes(item.code),
-    );
+    obj.data = obj.data.filter((item) => !["GIFT_WALL", "PET_PLANET", "SHOP"]?.includes(item.code));
   }
 } else if (url.includes("/chatroom/chatClassifyRoomList")) {
   if (obj?.data?.roomList?.length > 0) {

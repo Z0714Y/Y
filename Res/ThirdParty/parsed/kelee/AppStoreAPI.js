@@ -102,9 +102,7 @@ const getMAc = (key) => {
   let uniqueId = $.cache.get(key);
 
   if (!uniqueId) {
-    uniqueId = Array.from({ length: 6 }, generateHexPair)
-      .join("")
-      .toUpperCase();
+    uniqueId = Array.from({ length: 6 }, generateHexPair).join("").toUpperCase();
 
     $.cache.set(key, uniqueId);
   }
@@ -122,11 +120,7 @@ const formatSize = (size, unit = "B") => {
     unitIndex++;
   }
   const formattedSize =
-    bytes < 10
-      ? bytes.toFixed(2)
-      : bytes < 100
-        ? bytes.toFixed(1)
-        : Math.round(bytes).toString();
+    bytes < 10 ? bytes.toFixed(2) : bytes < 100 ? bytes.toFixed(1) : Math.round(bytes).toString();
   return `${formattedSize} ${units[unitIndex]}`;
 };
 
@@ -142,8 +136,8 @@ const sharedState = {
   CONCURRENCY_CONFIG: {
     concurrencyLimit: 5,
     maxRetry: 2,
-    waitTime: 0.5,
-  },
+    waitTime: 0.5
+  }
 };
 
 /**
@@ -157,9 +151,7 @@ const ThirdPartyService = class {
    * @returns {string} 服务类型标识
    */
   static get type() {
-    throw new Error(
-      `抽象属性 type 定义接口类型 必须在子类 ${this.name} 中实现`,
-    );
+    throw new Error(`抽象属性 type 定义接口类型 必须在子类 ${this.name} 中实现`);
   }
 
   /**
@@ -177,11 +169,7 @@ const ThirdPartyService = class {
     // 筛选符合模式的私有方法名并提取接口名称
     return methods
       .flatMap((method) => {
-        if (
-          method.startsWith("_get") &&
-          method.endsWith(this.type) &&
-          method !== excludeMethod
-        ) {
+        if (method.startsWith("_get") && method.endsWith(this.type) && method !== excludeMethod) {
           return method.replace(regex, "$1");
         }
         return [];
@@ -197,9 +185,7 @@ const ThirdPartyService = class {
    * @returns {Promise<any>} - 接口调用结果
    */
   static async searchInterface(selset, ...args) {
-    const methodName = `_get${
-      selset.charAt(0).toUpperCase() + selset.slice(1)
-    }${this.type}`;
+    const methodName = `_get${selset.charAt(0).toUpperCase() + selset.slice(1)}${this.type}`;
 
     if (this[methodName]) {
       return await this[methodName](...args);
@@ -223,7 +209,7 @@ const ThirdPartyService = class {
       return {
         appId: id,
         data,
-        total: data.length,
+        total: data.length
       };
     } catch (error) {
       throw new Error(`${req?.url ?? req} 接口请求失败: ${error.message}`);
@@ -268,9 +254,7 @@ const VersionService = class extends ThirdPartyService {
     }
 
     return Promise.any(
-      availableInterfaces.map((interfaceName) =>
-        this.getAppVersionList(id, interfaceName),
-      ),
+      availableInterfaces.map((interfaceName) => this.getAppVersionList(id, interfaceName))
     );
   }
 
@@ -287,8 +271,8 @@ const VersionService = class extends ThirdPartyService {
         .map(({ external_identifier, bundle_version }) => [
           external_identifier,
           bundle_version,
-          today,
-        ]),
+          today
+        ])
     );
   }
 
@@ -303,8 +287,8 @@ const VersionService = class extends ThirdPartyService {
       body.data.map(({ external_identifier, bundle_version }) => [
         external_identifier,
         bundle_version,
-        today,
-      ]),
+        today
+      ])
     );
   }
 };
@@ -329,7 +313,7 @@ const AuthService = class {
       rmp: 0,
       why: "signIn",
       appleId,
-      password: `${password}${code ?? ""}`,
+      password: `${password}${code ?? ""}`
     };
     const body = $.plist.build(dataJson);
     const url = `https://auth.itunes.apple.com/auth/v1/native/fast/?guid=${dataJson.guid}`;
@@ -338,9 +322,7 @@ const AuthService = class {
 
     this.validate(parsedResp);
     $.log("✅登录成功", parsedResp?.accountInfo);
-    const cacheLoginResp = JSON.parse(
-      $.cache.get(sharedState.LOGIN_KEY) || "{}",
-    );
+    const cacheLoginResp = JSON.parse($.cache.get(sharedState.LOGIN_KEY) || "{}");
 
     const { "set-cookie": Cookie } = resp.headers;
     const storeFront = resp.headers["x-set-apple-store-front"]?.split("-")?.[0];
@@ -383,9 +365,7 @@ const AuthService = class {
    * @returns {Promise<Object>} - 刷新成功后的响应数据
    */
   static async refreshCookie() {
-    const { accountInfo = {}, password } = JSON.parse(
-      $.cache.get(sharedState.LOGIN_KEY) || "{}",
-    );
+    const { accountInfo = {}, password } = JSON.parse($.cache.get(sharedState.LOGIN_KEY) || "{}");
     const { appleId } = accountInfo;
     if (!appleId || !password) {
       throw new CustomError("Login", "❌未登录,刷新Cookie失败,请重新登录");
@@ -409,7 +389,7 @@ const AuthService = class {
       return {
         success: true,
         message: "重置成功，已清除登录信息和GUID缓存",
-        clearedKeys: [sharedState.LOGIN_KEY, sharedState.GUID],
+        clearedKeys: [sharedState.LOGIN_KEY, sharedState.GUID]
       };
     } catch (error) {
       throw new CustomError("Reset", `❌重置失败: ${error.message}`);
@@ -430,11 +410,7 @@ const AuthService = class {
 
     if (Object.hasOwn(loginResp, "failureType")) {
       const { failureType, customerMessage } = loginResp;
-      throw new CustomError("Login", [
-        "❌登录失败",
-        failureType,
-        customerMessage,
-      ]);
+      throw new CustomError("Login", ["❌登录失败", failureType, customerMessage]);
     }
 
     return true;
@@ -450,12 +426,7 @@ const StoreService = class {
    * @param {string} [country='CN'] - 搜索的国家/地区，默认中国
    * @returns {Promise<Array>} - 搜索结果数组
    */
-  static async searchApps({
-    term,
-    limit = 10,
-    country = "CN",
-    entity = "software",
-  }) {
+  static async searchApps({ term, limit = 10, country = "CN", entity = "software" }) {
     // 构建搜索 URL
     const searchUrl = new URL("https://itunes.apple.com/search");
     searchUrl.searchParams.set("term", term.trim());
@@ -483,7 +454,7 @@ const StoreService = class {
       creditDisplay: "",
       guid: getMAc(sharedState.GUID),
       salableAdamId,
-      externalVersionId,
+      externalVersionId
     };
     const resp = await $.http.post({
       url: `https://p25-buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/volumeStoreDownloadProduct?guid=${dataJson.guid}`,
@@ -492,8 +463,8 @@ const StoreService = class {
       headers: {
         Cookie,
         "X-Dsid": dsPersonId,
-        "iCloud-DSID": dsPersonId,
-      },
+        "iCloud-DSID": dsPersonId
+      }
     });
 
     const appInfo = $.plist.parse(resp.body);
@@ -534,11 +505,7 @@ const StoreService = class {
     if (!appInfo) throw new CustomError("AppInfo", "❌应用信息为空");
     if (Object.hasOwn(appInfo, "failureType")) {
       const { failureType, customerMessage } = appInfo;
-      throw new CustomError("AppInfo", [
-        "❌获取应用信息失败",
-        failureType,
-        customerMessage,
-      ]);
+      throw new CustomError("AppInfo", ["❌获取应用信息失败", failureType, customerMessage]);
     }
     if (!appInfo?.songList?.length) {
       throw new CustomError("AppInfo", "❌这个版本号的应用信息为空");
@@ -555,14 +522,11 @@ const StoreService = class {
    */
   static async getVersions({ salableAdamId, startVersionId }) {
     // 初始化 从缓存中获取应用版本列表 如果缓存中不存在则从请求获取
-    const { versionList } = await this.getAppVersionCache(
-      salableAdamId,
-      startVersionId,
-    );
+    const { versionList } = await this.getAppVersionCache(salableAdamId, startVersionId);
 
     return {
       data: versionList,
-      total: versionList.length,
+      total: versionList.length
     };
   }
 
@@ -578,7 +542,7 @@ const StoreService = class {
   static async getAppVersionCache(salableAdamId, startVersionId) {
     const cachedVersionsAll = new LRUCache(
       sharedState.MAX_APP_CACHE,
-      JSON.parse($.cache.get(sharedState.VERSION_KEY) ?? "[]"),
+      JSON.parse($.cache.get(sharedState.VERSION_KEY) ?? "[]")
     );
 
     //如果缓存中不存在该应用的版本列表 或者缓存事件过期，则从请求获取 官方，三方接口数据
@@ -588,12 +552,10 @@ const StoreService = class {
     ) {
       const [processedVersions, legacyVersions] = await Promise.all([
         this.#processVersionIdList(salableAdamId, startVersionId),
-        VersionService.concurrentGetVersionList(salableAdamId).catch(
-          ({ errors = [], error }) => {
-            $.log(...errors, error);
-            return { total: 0, data: [] };
-          },
-        ),
+        VersionService.concurrentGetVersionList(salableAdamId).catch(({ errors = [], error }) => {
+          $.log(...errors, error);
+          return { total: 0, data: [] };
+        })
       ]);
 
       if (processedVersions.length >= legacyVersions.total) {
@@ -608,14 +570,11 @@ const StoreService = class {
       }
     }
 
-    $.cache.set(
-      sharedState.VERSION_KEY,
-      JSON.stringify(cachedVersionsAll.toArray()),
-    );
+    $.cache.set(sharedState.VERSION_KEY, JSON.stringify(cachedVersionsAll.toArray()));
 
     return {
       cachedVersionsAll,
-      versionList: cachedVersionsAll.get(salableAdamId),
+      versionList: cachedVersionsAll.get(salableAdamId)
     };
   }
 
@@ -626,8 +585,10 @@ const StoreService = class {
    * @returns {Array} - 格式化后的版本ID数组，每个元素为[id, null]格式
    */
   static async #processVersionIdList(salableAdamId, startVersionId) {
-    const { externalVersionIdList, externalVersionId, displayVersion } =
-      await this.getAppInfo(salableAdamId, startVersionId);
+    const { externalVersionIdList, externalVersionId, displayVersion } = await this.getAppInfo(
+      salableAdamId,
+      startVersionId
+    );
 
     if (!externalVersionIdList.length) {
       return [[externalVersionId, displayVersion]];
@@ -643,8 +604,7 @@ const StoreService = class {
    * @throws {CustomError} - 如果购买失败，抛出错误
    */
   static async purchaseApp(salableAdamId) {
-    const { dsPersonId, passwordToken, storeFront, Cookie } =
-      await AuthService.refreshCookie();
+    const { dsPersonId, passwordToken, storeFront, Cookie } = await AuthService.refreshCookie();
 
     const dataJson = {
       appExtVrsId: "0",
@@ -655,22 +615,19 @@ const StoreService = class {
       price: "0",
       pricingParameters: "STDQ",
       productType: "C",
-      salableAdamId,
+      salableAdamId
     };
     const body = $.plist.build(dataJson);
-    const url =
-      "https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/buyProduct";
+    const url = "https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/buyProduct";
     const headers = {
       Cookie,
       "X-Token": passwordToken,
       "X-Dsid": dsPersonId,
       "iCloud-DSID": dsPersonId,
-      "X-Apple-Store-Front": storeFront,
+      "X-Apple-Store-Front": storeFront
     };
     const resp = await $.http.post({ url, body, headers }, 6);
-    const { failureType, customerMessage, jingleDocType } = $.plist.parse(
-      resp.body,
-    );
+    const { failureType, customerMessage, jingleDocType } = $.plist.parse(resp.body);
 
     switch (failureType) {
       case "5002":
@@ -718,18 +675,18 @@ const StoreService = class {
    */
   static async formatAppInfo(appInfo) {
     const {
-      metrics: { currency },
+      metrics: { currency }
     } = appInfo;
 
     const {
       songId: appId,
       URL: url,
       "artwork-urls": {
-        default: { url: icon },
+        default: { url: icon }
       },
       sinfs: [{ sinf }],
       "asset-info": { "file-size": fileSize },
-      metadata,
+      metadata
     } = appInfo.songList[0];
 
     const {
@@ -739,11 +696,11 @@ const StoreService = class {
       bundleVersion: buildVersion,
       softwareVersionExternalIdentifier: externalVersionId,
       softwareVersionExternalIdentifiers: externalVersionIdList,
-      rating: { label: minimumOsVersion },
+      rating: { label: minimumOsVersion }
     } = metadata;
 
     const {
-      accountInfo: { appleId },
+      accountInfo: { appleId }
     } = await this.getValidatedAuth();
 
     Object.assign(metadata, { appleId });
@@ -777,7 +734,7 @@ const StoreService = class {
       fileSize,
       metadata: $.plist.build(metadata),
       minimumOsVersion: minimumOsVersion.replace("+", ""),
-      currency,
+      currency
     };
   }
 };
@@ -793,7 +750,7 @@ const createResponse = (success, data = null, error = null) => ({
   success,
   data,
   error,
-  timestamp: new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" }),
+  timestamp: new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" })
 });
 
 /**
@@ -817,32 +774,31 @@ const main = async () => {
       //["* as plist", "https://esm.sh/plist"],
       [
         "* as plist",
-        "https://raw.githubusercontent.com/xiaobailian67/Surge/refs/heads/main/plist-complete.js",
+        "https://raw.githubusercontent.com/xiaobailian67/Surge/refs/heads/main/plist-complete.js"
       ],
       [
         "express",
-        "https://raw.githubusercontent.com/xiaobailian67/Surge/refs/heads/main/SimpleExpressBeta.js",
+        "https://raw.githubusercontent.com/xiaobailian67/Surge/refs/heads/main/SimpleExpressBeta.js"
       ],
       [
         //测试版本
         (e) => ({ name: e.name.slice(1) }),
-        "https://raw.githubusercontent.com/xiaobailian67/Surge/refs/heads/main/utils.js",
+        "https://raw.githubusercontent.com/xiaobailian67/Surge/refs/heads/main/utils.js"
         //"https://fastly.jsdelivr.net/gh/xiaobailian67/Surge@10f23c92f47e654821460773e60ba7377a8e8760/utils.js"
-      ],
+      ]
     );
 
     $.http.useReq((req) => {
       Object.assign(req.headers, {
-        "User-Agent":
-          "Configurator/2.15 (Macintosh; OS X 11.0.0; 16G29) AppleWebKit/2603.3.8",
-        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": "Configurator/2.15 (Macintosh; OS X 11.0.0; 16G29) AppleWebKit/2603.3.8",
+        "Content-Type": "application/x-www-form-urlencoded"
       });
       return req;
     });
 
     $.http.useRes((res) => {
       res.headers = Object.fromEntries(
-        Object.entries(res.headers).map(([k, v]) => [k.toLowerCase(), v]),
+        Object.entries(res.headers).map(([k, v]) => [k.toLowerCase(), v])
       );
       return res;
     });
@@ -865,75 +821,74 @@ const main = async () => {
             body: {
               appleId: "Apple账号 (必需)",
               password: "Apple账号密码 (必需)",
-              code: "验证码 (可选，二次验证时需要)",
-            },
+              code: "验证码 (可选，二次验证时需要)"
+            }
           },
           "POST /auth/refresh": {
             description: "刷新 token",
-            body: "无参数",
+            body: "无参数"
           },
           "POST /auth/reset": {
             description: "重置登录状态和GUID缓存",
-            body: "无参数",
+            body: "无参数"
           },
           "GET /apps/:id": {
             description: "获取应用信息（含下载地址）",
             params: {
-              id: "应用ID (必需)",
+              id: "应用ID (必需)"
             },
             query: {
-              appVerId: "应用版本ID (可选，不传则返回最新版本)",
-            },
+              appVerId: "应用版本ID (可选，不传则返回最新版本)"
+            }
           },
           "GET /apps/:id/versions": {
             description: "官方获取应用历史版本，已合并三方数据",
             params: {
-              id: "应用ID (必需)",
+              id: "应用ID (必需)"
             },
             query: {
-              appVerId: "起始版本ID (可选，不传则从最新版本开始)",
-            },
+              appVerId: "起始版本ID (可选，不传则从最新版本开始)"
+            }
           },
           "GET /apps/:id/versions/legacy": {
             description: "第三方应用历史版本",
             params: {
-              id: "应用ID (必需)",
+              id: "应用ID (必需)"
             },
             query: {
-              selset:
-                "第三方接口名称 (可选，默认 '并发返回最快的'，可选值：'Timbrd'|'Bilin')",
-            },
+              selset: "第三方接口名称 (可选，默认 '并发返回最快的'，可选值：'Timbrd'|'Bilin')"
+            }
           },
           "POST /apps/:id/purchase": {
             description: "购买应用",
             params: {
-              id: "应用ID (必需)",
+              id: "应用ID (必需)"
             },
-            body: "无参数",
+            body: "无参数"
           },
           "GET /apps/search/:term": {
             description: "搜索应用",
             params: {
-              term: "搜索关键词 (必需)",
+              term: "搜索关键词 (必需)"
             },
             query: {
               limit: "返回结果数量 (可选，默认10，范围1-20)",
-              country: "搜索的国家/地区 (可选，默认'CN')",
-            },
-          },
+              country: "搜索的国家/地区 (可选，默认'CN')"
+            }
+          }
         },
         responseFormat: {
           success: {
             success: true,
             data: "响应数据",
-            message: "成功信息 (可选)",
+            message: "成功信息 (可选)"
           },
           error: {
             success: false,
             data: null,
-            message: "错误信息",
-          },
-        },
+            message: "错误信息"
+          }
+        }
       };
       res.json(createResponse(true, data));
     });
@@ -946,7 +901,7 @@ const main = async () => {
       const result = await AuthService.login({ appleId, password, code });
       const data = {
         message: "登录成功",
-        loginData: result,
+        loginData: result
       };
       res.json(createResponse(true, data));
     });
@@ -955,7 +910,7 @@ const main = async () => {
     app.post("/auth/refresh", async (req, res, next) => {
       await AuthService.refreshCookie();
       const data = {
-        message: "Cookie 刷新成功",
+        message: "Cookie 刷新成功"
       };
       res.json(createResponse(true, data));
     });
@@ -976,7 +931,7 @@ const main = async () => {
       const appInfo = await StoreService.getAppInfo(parseInt(id), appVerId);
       const data = {
         appId: id,
-        appInfo: appInfo,
+        appInfo: appInfo
       };
       res.json(createResponse(true, data));
     });
@@ -990,13 +945,13 @@ const main = async () => {
 
       const versions = await StoreService.getVersions({
         salableAdamId: parseInt(id),
-        startVersionId: appVerId ? parseInt(appVerId) : undefined,
+        startVersionId: appVerId ? parseInt(appVerId) : undefined
       });
 
       const data = {
         appId: id,
         ...versions,
-        appVerId,
+        appVerId
       };
       res.json(createResponse(true, data));
     });
@@ -1010,11 +965,9 @@ const main = async () => {
 
       const data = selset
         ? await VersionService.getAppVersionList(id, selset)
-        : await VersionService.concurrentGetVersionList(id).catch(
-            ({ errors = [], error }) => {
-              throw errors.length ? errors.map((e) => e.message) : error;
-            },
-          );
+        : await VersionService.concurrentGetVersionList(id).catch(({ errors = [], error }) => {
+            throw errors.length ? errors.map((e) => e.message) : error;
+          });
 
       res.json(createResponse(true, data));
     });
@@ -1029,7 +982,7 @@ const main = async () => {
       const data = {
         appId: id,
         message: "购买请求已提交",
-        purchaseResult: result,
+        purchaseResult: result
       };
       res.json(createResponse(true, data));
     });
@@ -1046,13 +999,13 @@ const main = async () => {
       const searchResult = await StoreService.searchApps({
         term,
         country,
-        limit: parseInt(limit),
+        limit: parseInt(limit)
       });
 
       const data = {
         searchTerm: term,
         explicit: true,
-        ...searchResult,
+        ...searchResult
       };
       res.json(createResponse(true, data));
     });
@@ -1061,9 +1014,7 @@ const main = async () => {
     app.use((err, req, res, next) => {
       $.log("API Error:", err);
 
-      res
-        .status(err.status || 500)
-        .json(createResponse(false, null, err.message || "未知错误"));
+      res.status(err.status || 500).json(createResponse(false, null, err.message || "未知错误"));
     });
 
     const response = await app.run();

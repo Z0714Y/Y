@@ -28,20 +28,11 @@ var nodeName = inputParams.node;
  */
 var requestParams = {
   url: url,
-  node: nodeName,
+  node: nodeName
 };
 
 var message = "";
-const paras = [
-  "query",
-  "as",
-  "org",
-  "isp",
-  "countryCode",
-  "city",
-  "lon",
-  "lat",
-];
+const paras = ["query", "as", "org", "isp", "countryCode", "city", "lon", "lat"];
 const paran = [
   "远端IP地址",
   "远端IP ASN",
@@ -50,7 +41,7 @@ const paran = [
   "远端IP地区",
   "远端IP城市",
   "远端经度",
-  "远端纬度",
+  "远端纬度"
 ];
 
 $httpClient.get(requestParams, (error, response, data) => {
@@ -221,5 +212,5 @@ var flags = new Map([
   ["VG", "🇻🇬"],
   ["VI", "🇻🇮"],
   ["VN", "🇻🇳"],
-  ["ZA", "🇿🇦"],
+  ["ZA", "🇿🇦"]
 ]);

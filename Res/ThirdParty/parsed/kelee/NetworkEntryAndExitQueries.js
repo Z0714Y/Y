@@ -120,19 +120,19 @@ let content = "";
       PROXY_INFO = "",
       PROXY_PRIVACY = "",
       PROXY_POLICY = "",
-      ENTRANCE_IP = "",
+      ENTRANCE_IP = ""
     } = {},
     { CN_IPv6 = "" } = {},
-    { PROXY_IPv6 = "" } = {},
+    { PROXY_IPv6 = "" } = {}
   ] = await Promise.all(
     $.lodash_get(arg, "IPv6") == 1
       ? [
           getDirectRequestInfo({ PROXIES }),
           getProxyRequestInfo({ PROXIES }),
           getDirectInfoIPv6(),
-          getProxyInfoIPv6(),
+          getProxyInfoIPv6()
         ]
-      : [getDirectRequestInfo({ PROXIES }), getProxyRequestInfo({ PROXIES })],
+      : [getDirectRequestInfo({ PROXIES }), getProxyRequestInfo({ PROXIES })]
   );
   let continueFlag = true;
   if ($.lodash_get(arg, "TYPE") === "EVENT") {
@@ -144,10 +144,7 @@ let content = "";
       PROXY_IPv6 !== $.lodash_get(lastNetworkInfoEvent, "PROXY_IPv6")
     ) {
       // 有任何一项不同 都继续
-      $.setjson(
-        { CN_IP, PROXY_IP, CN_IPv6, PROXY_IPv6 },
-        "lastNetworkInfoEvent",
-      );
+      $.setjson({ CN_IP, PROXY_IP, CN_IPv6, PROXY_IPv6 }, "lastNetworkInfoEvent");
     } else {
       // 否则 直接结束
       $.log("入口落地查询未发生变化, 不继续");
@@ -167,21 +164,19 @@ let content = "";
       }
     }
     if (ENTRANCE_IP && ENTRANCE_IP !== PROXY_IP) {
-      const entranceDelay = parseFloat(
-        $.lodash_get(arg, "ENTRANCE_DELAY") || 0,
-      );
+      const entranceDelay = parseFloat($.lodash_get(arg, "ENTRANCE_DELAY") || 0);
       $.log(
-        `入口: ${ENTRANCE_IP} 与落地 IP: ${PROXY_IP} 不一致, 等待 ${entranceDelay} 秒后查询入口`,
+        `入口: ${ENTRANCE_IP} 与落地 IP: ${PROXY_IP} 不一致, 等待 ${entranceDelay} 秒后查询入口`
       );
       if (entranceDelay) {
         await $.wait(1000 * entranceDelay);
       }
       let [
         { CN_INFO: ENTRANCE_INFO1 = "", isCN = false } = {},
-        { PROXY_INFO: ENTRANCE_INFO2 = "" } = {},
+        { PROXY_INFO: ENTRANCE_INFO2 = "" } = {}
       ] = await Promise.all([
         getDirectInfo(ENTRANCE_IP, $.lodash_get(arg, "DOMESTIC_IPv4")),
-        getProxyInfo(ENTRANCE_IP, $.lodash_get(arg, "LANDING_IPv4")),
+        getProxyInfo(ENTRANCE_IP, $.lodash_get(arg, "LANDING_IPv4"))
       ]);
       // 国内接口的国外 IP 解析过于离谱 排除掉
       if (ENTRANCE_INFO1 && isCN) {
@@ -190,7 +185,7 @@ let content = "";
       if (ENTRANCE_INFO2) {
         if (ENTRANCE) {
           ENTRANCE = `${ENTRANCE.replace(/^(.*?):/gim, "$1¹:")}\n${maskAddr(
-            ENTRANCE_INFO2.replace(/^(.*?):/gim, "$1²:"),
+            ENTRANCE_INFO2.replace(/^(.*?):/gim, "$1²:")
           )}`;
         } else {
           ENTRANCE = `入口: ${maskIP(ENTRANCE_IP) || "-"}\n${maskAddr(ENTRANCE_INFO2)}`;
@@ -241,7 +236,7 @@ let content = "";
     }
     title = `${PROXY_POLICY}`;
     content = `${SSID}${LAN}${CN_POLICY}IP: ${maskIP(CN_IP) || "-"}${CN_IPv6}${maskAddr(
-      CN_INFO,
+      CN_INFO
     )}\n\n${ENTRANCE}落地 IP: ${maskIP(PROXY_IP) || "-"}${PROXY_IPv6}${maskAddr(PROXY_INFO)}${PROXY_PRIVACY}`;
     if (!isInteraction()) {
       content = `${content}\n执行时间: ${new Date().toTimeString().split(" ")[0]}`;
@@ -266,7 +261,7 @@ let content = "";
           }${PROXY_IPv6 ? `\n🅿 ${PROXY_IPv6.replace(/\n+/g, "")}` : ""}${SSID ? `\n${SSID}` : "\n"}${LAN}`
             .replace(/\n+/g, "\n")
             .replace(/\ +/g, " ")
-            .trim(),
+            .trim()
         );
       } else {
         await notify("入口落地查询", title, content);
@@ -290,19 +285,18 @@ let content = "";
           body: JSON.stringify(
             {
               title,
-              content,
+              content
             },
             null,
-            2,
+            2
           ),
           headers: {
             "Content-Type": "application/json; charset=UTF-8",
             "Access-Control-Allow-Origin": "*",
             "Access-Control-Allow-Methods": "POST,GET,OPTIONS,PUT,DELETE",
-            "Access-Control-Allow-Headers":
-              "Origin, X-Requested-With, Content-Type, Accept",
-          },
-        },
+            "Access-Control-Allow-Headers": "Origin, X-Requested-With, Content-Type, Accept"
+          }
+        }
       };
     } else {
       result = { title, content, ...arg };
@@ -319,7 +313,7 @@ let content = "";
       // $.log(html)
       $.done({
         title: "入口落地查询",
-        htmlMessage: html,
+        htmlMessage: html
       });
     } else {
       $.done(result);
@@ -335,7 +329,7 @@ async function getEntranceInfo() {
         const nodeName = $environment.params;
         const { ret, error } = await $configuration.sendMessage({
           action: "get_server_description",
-          content: nodeName,
+          content: nodeName
         });
         if (error) throw new Error(error);
         // $.log(JSON.stringify(ret, null, 2))
@@ -356,28 +350,25 @@ async function getEntranceInfo() {
   return { IP, POLICY };
 }
 async function getDirectRequestInfo({ PROXIES = [] } = {}) {
-  const { CN_IP, CN_INFO } = await getDirectInfo(
-    undefined,
-    $.lodash_get(arg, "DOMESTIC_IPv4"),
-  );
+  const { CN_IP, CN_INFO } = await getDirectInfo(undefined, $.lodash_get(arg, "DOMESTIC_IPv4"));
   const { POLICY } = await getRequestInfo(
     new RegExp(
-      `cip\\.cc|for${keyb}\\.${keya}${bay}\\.cn|rmb\\.${keyc}${keyd}\\.com\\.cn|api-v3\\.${keya}${bay}\\.cn|ipservice\\.ws\\.126\\.net|api\\.bilibili\\.com|api\\.live\\.bilibili\\.com|myip\\.ipip\\.net|ip\\.ip233\\.cn|ua${keye}\\.wo${keyf}x\\.cn|ip\\.im|ips\\.market\\.alicloudapi\\.com|api\\.ip\\.plus|ip\\.qtfm\\.cn|dashi\\.163\\.com|api\\.zhuishushenqi\\.com|admin-app\\.edifier\\.com`,
+      `cip\\.cc|for${keyb}\\.${keya}${bay}\\.cn|rmb\\.${keyc}${keyd}\\.com\\.cn|api-v3\\.${keya}${bay}\\.cn|ipservice\\.ws\\.126\\.net|api\\.bilibili\\.com|api\\.live\\.bilibili\\.com|myip\\.ipip\\.net|ip\\.ip233\\.cn|ua${keye}\\.wo${keyf}x\\.cn|ip\\.im|ips\\.market\\.alicloudapi\\.com|api\\.ip\\.plus|ip\\.qtfm\\.cn|dashi\\.163\\.com|api\\.zhuishushenqi\\.com|admin-app\\.edifier\\.com`
     ),
-    PROXIES,
+    PROXIES
   );
   return { CN_IP, CN_INFO, CN_POLICY: POLICY };
 }
 async function getProxyRequestInfo({ PROXIES = [] } = {}) {
   const { PROXY_IP, PROXY_INFO, PROXY_PRIVACY } = await getProxyInfo(
     undefined,
-    $.lodash_get(arg, "LANDING_IPv4"),
+    $.lodash_get(arg, "LANDING_IPv4")
   );
   let result;
   if ($.isSurge() || $.isStash()) {
     result = await getRequestInfo(
       /ipinfo\.io|ip-score\.com|ipwhois\.app|ip-api\.com|api-ipv4\.ip\.sb/,
-      PROXIES,
+      PROXIES
     );
   } else if ($.isQuanX() || $.isLoon()) {
     result = await getEntranceInfo();
@@ -387,7 +378,7 @@ async function getProxyRequestInfo({ PROXIES = [] } = {}) {
     PROXY_INFO,
     PROXY_PRIVACY,
     PROXY_POLICY: $.lodash_get(result, "POLICY"),
-    ENTRANCE_IP: $.lodash_get(result, "IP"),
+    ENTRANCE_IP: $.lodash_get(result, "IP")
   };
 }
 async function getRequestInfo(regexp, PROXIES = []) {
@@ -405,12 +396,10 @@ async function getRequestInfo(regexp, PROXIES = []) {
       }
     } else if ($.isStash()) {
       const res = await $.http.get({
-        url: `http://127.0.0.1:9090/connections`,
+        url: `http://127.0.0.1:9090/connections`
       });
 
-      let body = String(
-        $.lodash_get(res, "body") || $.lodash_get(res, "rawBody"),
-      );
+      let body = String($.lodash_get(res, "body") || $.lodash_get(res, "rawBody"));
       try {
         body = JSON.parse(body);
       } catch (e) {}
@@ -419,8 +408,7 @@ async function getRequestInfo(regexp, PROXIES = []) {
       const connection =
         connections.slice(0, 10).find((i) => {
           const dest =
-            $.lodash_get(i, "metadata.host") ||
-            $.lodash_get(i, "metadata.destinationIP");
+            $.lodash_get(i, "metadata.host") || $.lodash_get(i, "metadata.destinationIP");
           return regexp.test(dest);
         }) || {};
       const chain = $.lodash_get(connection, "metadata.chain") || [];
@@ -436,7 +424,7 @@ async function getRequestInfo(regexp, PROXIES = []) {
 
   return {
     POLICY,
-    IP,
+    IP
   };
 }
 async function getDirectInfo(ip, provider) {
@@ -448,28 +436,19 @@ async function getDirectInfo(ip, provider) {
     try {
       const res = await http({
         url: `https://cip.cc/${ip ? encodeURIComponent(ip) : ""}`,
-        headers: {
-          "User-Agent": "curl/7.16.3 (powerpc-apple-darwin9.0) libcurl/7.16.3",
-        },
+        headers: { "User-Agent": "curl/7.16.3 (powerpc-apple-darwin9.0) libcurl/7.16.3" }
       });
       let body = String($.lodash_get(res, "body"));
       const addr = body.match(/地址\s*(:|：)\s*(.*)/)[2];
       isCN = addr.includes("中国");
       CN_IP = ip || body.match(/IP\s*(:|：)\s*(.*?)\s/)[2];
       CN_INFO = [
-        [
-          "位置:",
-          isCN ? getflag("CN") : undefined,
-          addr.replace(/中国\s*/, "") || "",
-        ]
+        ["位置:", isCN ? getflag("CN") : undefined, addr.replace(/中国\s*/, "") || ""]
           .filter((i) => i)
           .join(" "),
-        [
-          "运营商:",
-          body.match(/运营商\s*(:|：)\s*(.*)/)[2].replace(/中国\s*/, "") || "",
-        ]
+        ["运营商:", body.match(/运营商\s*(:|：)\s*(.*)/)[2].replace(/中国\s*/, "") || ""]
           .filter((i) => i)
-          .join(" "),
+          .join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -482,8 +461,8 @@ async function getDirectInfo(ip, provider) {
         url: `https://ip.qtfm.cn/ip`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -494,10 +473,8 @@ async function getDirectInfo(ip, provider) {
       isCN = data?.country === "中国";
       CN_IP = ip;
       CN_INFO = [
-        ["位置:", isCN ? getflag("CN") : "", data?.region, data?.city]
-          .filter((i) => i)
-          .join(" "),
-        ["运营商:", data?.isp].filter((i) => i).join(" "),
+        ["位置:", isCN ? getflag("CN") : "", data?.region, data?.city].filter((i) => i).join(" "),
+        ["运营商:", data?.isp].filter((i) => i).join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -510,8 +487,8 @@ async function getDirectInfo(ip, provider) {
         url: `https://dashi.163.com/fgw/mailsrv-ipdetail/detail`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -523,10 +500,8 @@ async function getDirectInfo(ip, provider) {
       isCN = countryCode === "CN";
       CN_IP = ip;
       CN_INFO = [
-        ["位置:", getflag(countryCode), data?.province, data?.city]
-          .filter((i) => i)
-          .join(" "),
-        ["运营商:", data?.isp || data?.org].filter((i) => i).join(" "),
+        ["位置:", getflag(countryCode), data?.province, data?.city].filter((i) => i).join(" "),
+        ["运营商:", data?.isp || data?.org].filter((i) => i).join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -539,8 +514,8 @@ async function getDirectInfo(ip, provider) {
         url: `https://myip.ipip.net/json`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -554,13 +529,11 @@ async function getDirectInfo(ip, provider) {
           isCN ? getflag("CN") : undefined,
           $.lodash_get(body, "data.location.0"),
           $.lodash_get(body, "data.location.1"),
-          $.lodash_get(body, "data.location.2"),
+          $.lodash_get(body, "data.location.2")
         ]
           .filter((i) => i)
           .join(" "),
-        ["运营商:", $.lodash_get(body, "data.location.4")]
-          .filter((i) => i)
-          .join(" "),
+        ["运营商:", $.lodash_get(body, "data.location.4")].filter((i) => i).join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -574,8 +547,8 @@ async function getDirectInfo(ip, provider) {
         // url: `https://api.live.bilibili.com/ip_service/v1/ip_service/get_ip_addr`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -590,11 +563,11 @@ async function getDirectInfo(ip, provider) {
           isCN ? getflag("CN") : undefined,
           $.lodash_get(body, "data.country"),
           $.lodash_get(body, "data.province"),
-          $.lodash_get(body, "data.city"),
+          $.lodash_get(body, "data.city")
         ]
           .filter((i) => i)
           .join(" "),
-        ["运营商:", $.lodash_get(body, "data.isp")].filter((i) => i).join(" "),
+        ["运营商:", $.lodash_get(body, "data.isp")].filter((i) => i).join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -607,8 +580,8 @@ async function getDirectInfo(ip, provider) {
         url: `https://api.zhuishushenqi.com/user/getCity`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -623,10 +596,10 @@ async function getDirectInfo(ip, provider) {
           isCN ? getflag("CN") : undefined,
           $.lodash_get(body, "data.country"),
           $.lodash_get(body, "data.province"),
-          $.lodash_get(body, "data.city"),
+          $.lodash_get(body, "data.city")
         ]
           .filter((i) => i)
-          .join(" "),
+          .join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -639,8 +612,8 @@ async function getDirectInfo(ip, provider) {
         url: `https://admin-app.edifier.com/edifier_provider/public/user-ip`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -655,10 +628,10 @@ async function getDirectInfo(ip, provider) {
           isCN ? getflag("CN") : undefined,
           $.lodash_get(body, "data.country"),
           $.lodash_get(body, "data.province"),
-          $.lodash_get(body, "data.city"),
+          $.lodash_get(body, "data.city")
         ]
           .filter((i) => i)
-          .join(" "),
+          .join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -671,8 +644,8 @@ async function getDirectInfo(ip, provider) {
         url: `https://ipservice.ws.126.net/locate/api/getLocByIp`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -688,17 +661,13 @@ async function getDirectInfo(ip, provider) {
           getflag(countryCode),
           $.lodash_get(body, "result.country"),
           $.lodash_get(body, "result.province"),
-          $.lodash_get(body, "result.city"),
+          $.lodash_get(body, "result.city")
         ]
           .filter((i) => i)
           .join(" "),
-        [
-          "运营商:",
-          $.lodash_get(body, "result.operator") ||
-            $.lodash_get(body, "result.company"),
-        ]
+        ["运营商:", $.lodash_get(body, "result.operator") || $.lodash_get(body, "result.company")]
           .filter((i) => i)
-          .join(" "),
+          .join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -712,8 +681,8 @@ async function getDirectInfo(ip, provider) {
         headers: {
           Referer: "https://ip233.cn/",
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36 Edg/121.0.0.0",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36 Edg/121.0.0.0"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -724,18 +693,12 @@ async function getDirectInfo(ip, provider) {
       isCN = countryCode === "CN";
       CN_IP = $.lodash_get(body, "ip");
       CN_INFO = CN_INFO = [
-        [
-          "位置:",
-          getflag(countryCode),
-          $.lodash_get(body, "desc").replace(/中国\s*/, ""),
-        ]
+        ["位置:", getflag(countryCode), $.lodash_get(body, "desc").replace(/中国\s*/, "")]
           .filter((i) => i)
           .join(" "),
         $.lodash_get(arg, "ORG") == 1
-          ? ["组织:", $.lodash_get(body, "org") || "-"]
-              .filter((i) => i)
-              .join(" ")
-          : undefined,
+          ? ["组织:", $.lodash_get(body, "org") || "-"].filter((i) => i).join(" ")
+          : undefined
       ]
         .filter((i) => i)
         .join("\n");
@@ -749,37 +712,31 @@ async function getDirectInfo(ip, provider) {
         params: { ip },
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36 Edg/121.0.0.0",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36 Edg/121.0.0.0"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
         body = JSON.parse(body);
       } catch (e) {}
 
-      const countryCode = $.lodash_get(
-        body,
-        "data.showapi_res_body.en_name_short",
-      );
+      const countryCode = $.lodash_get(body, "data.showapi_res_body.en_name_short");
       isCN = countryCode === "CN";
       CN_IP = ip || $.lodash_get(body, "data.showapi_res_body.ip");
       CN_INFO = [
         [
           "位置:",
           getflag(countryCode),
-          $.lodash_get(body, "data.showapi_res_body.country").replace(
-            /\s*中国\s*/,
-            "",
-          ),
+          $.lodash_get(body, "data.showapi_res_body.country").replace(/\s*中国\s*/, ""),
           $.lodash_get(body, "data.showapi_res_body.region"),
           $.lodash_get(body, "data.showapi_res_body.city"),
-          $.lodash_get(body, "data.showapi_res_body.county"),
+          $.lodash_get(body, "data.showapi_res_body.county")
         ]
           .filter((i) => i)
           .join(" "),
         ["运营商:", $.lodash_get(body, "data.showapi_res_body.isp") || "-"]
           .filter((i) => i)
-          .join(" "),
+          .join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -798,8 +755,7 @@ async function getDirectInfo(ip, provider) {
   } else if (provider == "ali") {
     try {
       let APPCODE = $.lodash_get(arg, "DOMESTIC_IPv4_KEY");
-      if (!APPCODE)
-        throw new Error("请在 DOMESTIC_IPv4_KEY 填写阿里云 IP 接口的 APPCODE");
+      if (!APPCODE) throw new Error("请在 DOMESTIC_IPv4_KEY 填写阿里云 IP 接口的 APPCODE");
       APPCODE = APPCODE.split(/,|，/)
         .map((i) => i.trim())
         .filter((i) => i);
@@ -812,8 +768,7 @@ async function getDirectInfo(ip, provider) {
         $.log("阿里云接口需要 IP. 未提供 IP, 先使用默认 IP 查询");
         const res = await getDirectInfo();
         ali_ip = $.lodash_get(res, "CN_IP");
-        if (!ali_ip)
-          throw new Error("阿里云接口需要 IP. 未提供 IP, 使用默认 IP 查询失败");
+        if (!ali_ip) throw new Error("阿里云接口需要 IP. 未提供 IP, 使用默认 IP 查询失败");
       }
       const res = await ali(ali_ip, APPCODE);
       isCN = $.lodash_get(res, "isCN");
@@ -829,8 +784,8 @@ async function getDirectInfo(ip, provider) {
         params: { ip },
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -846,18 +801,13 @@ async function getDirectInfo(ip, provider) {
           $.lodash_get(body, "data.country").replace(/\s*中国\s*/, ""),
           $.lodash_get(body, "data.province"),
           $.lodash_get(body, "data.city"),
-          $.lodash_get(body, "data.district"),
+          $.lodash_get(body, "data.district")
         ]
           .filter((i) => i)
           .join(" "),
-        [
-          "运营商:",
-          $.lodash_get(body, "data.operator") ||
-            $.lodash_get(body, "data.isp") ||
-            "-",
-        ]
+        ["运营商:", $.lodash_get(body, "data.operator") || $.lodash_get(body, "data.isp") || "-"]
           .filter((i) => i)
-          .join(" "),
+          .join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -871,8 +821,8 @@ async function getDirectInfo(ip, provider) {
         params: { ip },
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36 Edg/121.0.0.0",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36 Edg/121.0.0.0"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -888,18 +838,14 @@ async function getDirectInfo(ip, provider) {
           getflag(countryCode),
           $.lodash_get(body, "data.country").replace(/\s*中国\s*/, ""),
           $.lodash_get(body, "data.region"),
-          $.lodash_get(body, "data.city"),
+          $.lodash_get(body, "data.city")
         ]
           .filter((i) => i)
           .join(" "),
-        ["运营商:", $.lodash_get(body, "data.isp") || "-"]
-          .filter((i) => i)
-          .join(" "),
+        ["运营商:", $.lodash_get(body, "data.isp") || "-"].filter((i) => i).join(" "),
         $.lodash_get(arg, "ORG") == 1
-          ? ["组织:", $.lodash_get(body, "org") || "-"]
-              .filter((i) => i)
-              .join(" ")
-          : undefined,
+          ? ["组织:", $.lodash_get(body, "org") || "-"].filter((i) => i).join(" ")
+          : undefined
       ]
         .filter((i) => i)
         .join("\n");
@@ -918,8 +864,8 @@ async function getDirectInfoIPv6() {
         url: `https://speed.neu6.edu.cn/getIP.php`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       CN_IPv6 = body.trim();
@@ -932,8 +878,8 @@ async function getDirectInfoIPv6() {
         url: `https://ipv6.ddnspod.com`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       CN_IPv6 = body.trim();
@@ -969,8 +915,8 @@ async function getProxyInfo(ip, provider) {
           : `https://ipinfo.io/json?token=${encodeURIComponent(token)}`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (iPhone CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1 Edg/109.0.0.0",
-        },
+            "Mozilla/5.0 (iPhone CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1 Edg/109.0.0.0"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -983,13 +929,11 @@ async function getProxyInfo(ip, provider) {
           getflag(body.country),
           body.country.replace(/\s*中国\s*/, ""),
           body.region,
-          body.city,
+          body.city
         ]
           .filter((i) => i)
           .join(" "),
-        ["运营商:", $.lodash_get(body, "org") || "-"]
-          .filter((i) => i)
-          .join(" "),
+        ["运营商:", $.lodash_get(body, "org") || "-"].filter((i) => i).join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -1005,8 +949,8 @@ async function getProxyInfo(ip, provider) {
         params: { ip },
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (iPhone CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1 Edg/109.0.0.0",
-        },
+            "Mozilla/5.0 (iPhone CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1 Edg/109.0.0.0"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -1019,7 +963,7 @@ async function getProxyInfo(ip, provider) {
           getflag($.lodash_get(body, "geoip1.countrycode")),
           $.lodash_get(body, "geoip1.country"),
           $.lodash_get(body, "geoip1.region"),
-          $.lodash_get(body, "geoip1.city"),
+          $.lodash_get(body, "geoip1.city")
         ]
           .filter((i) => i)
           .join(" "),
@@ -1028,13 +972,11 @@ async function getProxyInfo(ip, provider) {
           getflag($.lodash_get(body, "geoip2.countrycode")),
           $.lodash_get(body, "geoip2.country"),
           $.lodash_get(body, "geoip2.region"),
-          $.lodash_get(body, "geoip2.city"),
+          $.lodash_get(body, "geoip2.city")
         ]
           .filter((i) => i)
           .join(" "),
-        ["运营商:", body.isp || body.org || body.asn]
-          .filter((i) => i)
-          .join(" "),
+        ["运营商:", body.isp || body.org || body.asn].filter((i) => i).join(" ")
       ]
         .filter((i) => i)
         .join("\n");
@@ -1049,8 +991,8 @@ async function getProxyInfo(ip, provider) {
         url: `https://api-ipv4.ip.sb/geoip${ip ? `/${encodeURIComponent(ip)}` : ""}`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (iPhone CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1 Edg/109.0.0.0",
-        },
+            "Mozilla/5.0 (iPhone CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1 Edg/109.0.0.0"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -1063,23 +1005,19 @@ async function getProxyInfo(ip, provider) {
           getflag($.lodash_get(body, "country_code")),
           $.lodash_get(body, "country"),
           $.lodash_get(body, "region"),
-          $.lodash_get(body, "city"),
+          $.lodash_get(body, "city")
         ]
           .filter((i) => i)
           .join(" "),
 
         ["运营商:", body.isp || body.organization].filter((i) => i).join(" "),
         $.lodash_get(arg, "ORG") == 1
-          ? ["组织:", $.lodash_get(body, "asn_organization") || "-"]
-              .filter((i) => i)
-              .join(" ")
+          ? ["组织:", $.lodash_get(body, "asn_organization") || "-"].filter((i) => i).join(" ")
           : undefined,
 
         $.lodash_get(arg, "ASN") == 1
-          ? ["ASN:", $.lodash_get(body, "asn") || "-"]
-              .filter((i) => i)
-              .join(" ")
-          : undefined,
+          ? ["ASN:", $.lodash_get(body, "asn") || "-"].filter((i) => i).join(" ")
+          : undefined
       ]
         .filter((i) => i)
         .join("\n");
@@ -1094,23 +1032,22 @@ async function getProxyInfo(ip, provider) {
         url: `https://ipwhois.app/widget.php`,
         params: {
           lang: "zh-CN",
-          ip,
+          ip
         },
         headers: {
           Host: "ipwhois.app",
           "User-Agent":
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/116.0",
           Accept: "*/*",
-          "Accept-Language":
-            "zh-CN,zh;q=0.8,zh-TW;q=0.7,zh-HK;q=0.5,en-US;q=0.3,en;q=0.2",
+          "Accept-Language": "zh-CN,zh;q=0.8,zh-TW;q=0.7,zh-HK;q=0.5,en-US;q=0.3,en;q=0.2",
           "Accept-Encoding": "gzip, deflate, br",
           Origin: "https://ipwhois.io",
           Connection: "keep-alive",
           Referer: "https://ipwhois.io/",
           "Sec-Fetch-Dest": "empty",
           "Sec-Fetch-Mode": "cors",
-          "Sec-Fetch-Site": "cross-site",
-        },
+          "Sec-Fetch-Site": "cross-site"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -1124,24 +1061,18 @@ async function getProxyInfo(ip, provider) {
           getflag(body.country_code),
           body.country.replace(/\s*中国\s*/, ""),
           body.region,
-          body.city,
+          body.city
         ]
           .filter((i) => i)
           .join(" "),
-        ["运营商:", $.lodash_get(body, "connection.isp") || "-"]
-          .filter((i) => i)
-          .join(" "),
+        ["运营商:", $.lodash_get(body, "connection.isp") || "-"].filter((i) => i).join(" "),
         $.lodash_get(arg, "ORG") == 1
-          ? ["组织:", $.lodash_get(body, "connection.org") || "-"]
-              .filter((i) => i)
-              .join(" ")
+          ? ["组织:", $.lodash_get(body, "connection.org") || "-"].filter((i) => i).join(" ")
           : undefined,
 
         $.lodash_get(arg, "ASN") == 1
-          ? ["ASN:", $.lodash_get(body, "connection.asn") || "-"]
-              .filter((i) => i)
-              .join(" ")
-          : undefined,
+          ? ["ASN:", $.lodash_get(body, "connection.asn") || "-"].filter((i) => i).join(" ")
+          : undefined
       ]
         .filter((i) => i)
         .join("\n");
@@ -1149,14 +1080,12 @@ async function getProxyInfo(ip, provider) {
         const securityMap = {
           true: "✓",
           false: "✗",
-          "": "-",
+          "": "-"
         };
         const securityObj = $.lodash_get(body, "security") || {};
         let security = [];
         Object.keys(securityObj).forEach((key) => {
-          security.push(
-            `${key.toUpperCase()}: ${securityMap[securityObj[key]]}`,
-          );
+          security.push(`${key.toUpperCase()}: ${securityMap[securityObj[key]]}`);
         });
         if (security.length > 0) {
           PROXY_PRIVACY = `隐私安全:\n${security.join("\n")}`;
@@ -1176,8 +1105,8 @@ async function getProxyInfo(ip, provider) {
         url: `http://ip-api.com/json${p}?lang=zh-CN`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (iPhone CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1 Edg/109.0.0.0",
-        },
+            "Mozilla/5.0 (iPhone CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1 Edg/109.0.0.0"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       try {
@@ -1189,23 +1118,19 @@ async function getProxyInfo(ip, provider) {
           "位置:",
           getflag(body.countryCode),
           body.country.replace(/\s*中国\s*/, ""),
-          body.regionName
-            ? body.regionName.split(/\s+or\s+/)[0]
-            : body.regionName,
-          body.city,
+          body.regionName ? body.regionName.split(/\s+or\s+/)[0] : body.regionName,
+          body.city
         ]
           .filter((i) => i)
           .join(" "),
         ["运营商:", body.isp || body.org || body.as].filter((i) => i).join(" "),
         $.lodash_get(arg, "ORG") == 1
-          ? ["组织:", $.lodash_get(body, "org") || "-"]
-              .filter((i) => i)
-              .join(" ")
+          ? ["组织:", $.lodash_get(body, "org") || "-"].filter((i) => i).join(" ")
           : undefined,
 
         $.lodash_get(arg, "ASN") == 1
           ? ["ASN:", $.lodash_get(body, "as") || "-"].filter((i) => i).join(" ")
-          : undefined,
+          : undefined
       ]
         .filter((i) => i)
         .join("\n");
@@ -1227,8 +1152,8 @@ async function getProxyInfoIPv6(ip) {
         url: `https://v6.ident.me`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       PROXY_IPv6 = body.trim();
@@ -1243,8 +1168,8 @@ async function getProxyInfoIPv6(ip) {
         url: `https://api6.ipify.org`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       PROXY_IPv6 = body.trim();
@@ -1259,8 +1184,8 @@ async function getProxyInfoIPv6(ip) {
         url: `https://api-ipv6.ip.sb/ip`,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14",
-        },
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36 Edg/109.0.1518.14"
+        }
       });
       let body = String($.lodash_get(res, "body"));
       PROXY_IPv6 = body.trim();
@@ -1277,9 +1202,7 @@ async function ipim(ip) {
   let INFO;
   const res = await http({
     url: `https://ip.im/${ip ? encodeURIComponent(ip) : "info"}`,
-    headers: {
-      "User-Agent": "curl/7.16.3 (powerpc-apple-darwin9.0) libcurl/7.16.3",
-    },
+    headers: { "User-Agent": "curl/7.16.3 (powerpc-apple-darwin9.0) libcurl/7.16.3" }
   });
   let body = String($.lodash_get(res, "body"));
   IP = body.match(/(^|\s+)Ip\s*(:|：)\s*(.*)/m)?.[3];
@@ -1295,20 +1218,11 @@ async function ipim(ip) {
   isCN = country.includes("中国");
 
   INFO = [
-    [
-      "位置:",
-      isCN ? getflag("CN") : getflag(country),
-      country,
-      province,
-      city,
-      district,
-    ]
+    ["位置:", isCN ? getflag("CN") : getflag(country), country, province, city, district]
       .filter((i) => i)
       .join(" "),
     ["运营商:", isp || "-"].filter((i) => i).join(" "),
-    $.lodash_get(arg, "ORG") == 1
-      ? ["组织:", org || "-"].filter((i) => i).join(" ")
-      : undefined,
+    $.lodash_get(arg, "ORG") == 1 ? ["组织:", org || "-"].filter((i) => i).join(" ") : undefined
   ]
     .filter((i) => i)
     .join("\n");
@@ -1321,7 +1235,7 @@ async function ali(ip, key) {
   const res = await http({
     url: `https://ips.market.alicloudapi.com/iplocaltion`,
     params: { ip },
-    headers: { authorization: `APPCODE ${key}` },
+    headers: { authorization: `APPCODE ${key}` }
   });
   let body = String($.lodash_get(res, "body"));
   try {
@@ -1339,10 +1253,10 @@ async function ali(ip, key) {
       $.lodash_get(body, "result.nation").replace(/中国\s*/, ""),
       $.lodash_get(body, "result.province"),
       $.lodash_get(body, "result.city"),
-      $.lodash_get(body, "result.district"),
+      $.lodash_get(body, "result.district")
     ]
       .filter((i) => i)
-      .join(" "),
+      .join(" ")
   ]
     .filter((i) => i)
     .join("\n");
@@ -1367,10 +1281,7 @@ function maskAddr(addr) {
     } else {
       // 如果空格少于2个，将字符串三等分，将中间的部分替换为"*"
       const third = Math.floor(addr.length / 3);
-      result =
-        addr.substring(0, third) +
-        "*".repeat(third) +
-        addr.substring(2 * third);
+      result = addr.substring(0, third) + "*".repeat(third) + addr.substring(2 * third);
     }
     return result;
   } else {
@@ -1433,11 +1344,11 @@ const DOMAIN_RESOLVERS = {
       url: `https://8.8.4.4/resolve`,
       params: {
         name: domain,
-        type: type === "IPv6" ? "AAAA" : "A",
+        type: type === "IPv6" ? "AAAA" : "A"
       },
       headers: {
-        accept: "application/dns-json",
-      },
+        accept: "application/dns-json"
+      }
     });
     const body = JSON.parse(resp.body);
     if (body["Status"] !== 0) {
@@ -1455,11 +1366,11 @@ const DOMAIN_RESOLVERS = {
       url: `https://1.0.0.1/dns-query`,
       params: {
         name: domain,
-        type: type === "IPv6" ? "AAAA" : "A",
+        type: type === "IPv6" ? "AAAA" : "A"
       },
       headers: {
-        accept: "application/dns-json",
-      },
+        accept: "application/dns-json"
+      }
     });
     const body = JSON.parse(resp.body);
     if (body["Status"] !== 0) {
@@ -1478,11 +1389,11 @@ const DOMAIN_RESOLVERS = {
         edns_client_subnet: "223.6.6.6/24",
         name: domain,
         short: 1,
-        type: type === "IPv6" ? "AAAA" : "A",
+        type: type === "IPv6" ? "AAAA" : "A"
       },
       headers: {
-        accept: "application/dns-json",
-      },
+        accept: "application/dns-json"
+      }
     });
     const answers = JSON.parse(resp.body);
     if (answers.length === 0) {
@@ -1496,18 +1407,18 @@ const DOMAIN_RESOLVERS = {
       params: {
         ip: "119.28.28.28",
         dn: domain,
-        type: type === "IPv6" ? "AAAA" : "A",
+        type: type === "IPv6" ? "AAAA" : "A"
       },
       headers: {
-        accept: "application/dns-json",
-      },
+        accept: "application/dns-json"
+      }
     });
     const answers = resp.body.split(";").map((i) => i.split(",")[0]);
     if (answers.length === 0 || String(answers) === "0") {
       throw new Error("域名解析无结果");
     }
     return answers[answers.length - 1];
-  },
+  }
 };
 async function resolveDomain(domain) {
   let IPv4;
@@ -1538,7 +1449,7 @@ async function resolveDomain(domain) {
         } catch (e) {
           // $.logErr(`${msg} 发生错误: ${e.message || e}`)
         }
-      })(),
+      })()
     ]);
     const [v4, v6] = res;
 
@@ -1577,11 +1488,9 @@ async function getProxies() {
   if ($.isStash()) {
     try {
       const res = await $.http.get({
-        url: `http://127.0.0.1:9090/providers/proxies`,
+        url: `http://127.0.0.1:9090/providers/proxies`
       });
-      let body = String(
-        $.lodash_get(res, "body") || $.lodash_get(res, "rawBody"),
-      );
+      let body = String($.lodash_get(res, "body") || $.lodash_get(res, "rawBody"));
       try {
         body = JSON.parse(body);
       } catch (e) {}
@@ -1601,11 +1510,7 @@ async function getProxies() {
   }
   return { PROXIES };
 }
-async function httpAPI(
-  path = "/v1/requests/recent",
-  method = "GET",
-  body = null,
-) {
+async function httpAPI(path = "/v1/requests/recent", method = "GET", body = null) {
   return new Promise((resolve, reject) => {
     $httpAPI(method, path, body, (result) => {
       resolve(result);
@@ -1616,17 +1521,12 @@ function isRequest() {
   return typeof $request !== "undefined";
 }
 function isPanel() {
-  return (
-    $.isSurge() &&
-    typeof $input != "undefined" &&
-    $.lodash_get($input, "purpose") === "panel"
-  );
+  return $.isSurge() && typeof $input != "undefined" && $.lodash_get($input, "purpose") === "panel";
 }
 function isTile() {
   return (
     $.isStash() &&
-    ((typeof $script != "undefined" &&
-      $.lodash_get($script, "type") === "tile") ||
+    ((typeof $script != "undefined" && $.lodash_get($script, "type") === "tile") ||
       $.lodash_get(arg, "TYPE") === "TILE")
   );
 }
@@ -1635,9 +1535,7 @@ function isInteraction() {
     ($.isQuanX() &&
       typeof $environment != "undefined" &&
       $.lodash_get($environment, "executor") === "event-interaction") ||
-    ($.isLoon() &&
-      typeof $environment != "undefined" &&
-      $.lodash_get($environment, "params.node"))
+    ($.isLoon() && typeof $environment != "undefined" && $.lodash_get($environment, "params.node"))
   );
 }
 function getNodeOpt() {
@@ -1646,12 +1544,12 @@ function getNodeOpt() {
     if ($.isQuanX()) {
       opt = {
         opts: {
-          policy: $environment.params,
-        },
+          policy: $environment.params
+        }
       };
     } else if ($.isLoon()) {
       opt = {
-        node: $environment.params.node,
+        node: $environment.params.node
       };
     }
   }
@@ -1661,9 +1559,7 @@ function getNodeOpt() {
 async function http(opt = {}) {
   const TIMEOUT = parseFloat(opt.timeout || $.lodash_get(arg, "TIMEOUT") || 5);
   const RETRIES = parseFloat(opt.retries || $.lodash_get(arg, "RETRIES") || 1);
-  const RETRY_DELAY = parseFloat(
-    opt.retry_delay || $.lodash_get(arg, "RETRY_DELAY") || 1,
-  );
+  const RETRY_DELAY = parseFloat(opt.retry_delay || $.lodash_get(arg, "RETRY_DELAY") || 1);
 
   let timeout = TIMEOUT + 1;
   timeout = $.isSurge() ? timeout : timeout * 1000;
@@ -1676,17 +1572,15 @@ async function http(opt = {}) {
         return await Promise.race([
           $.http.get({ ...opt, timeout }),
           new Promise((_, reject) =>
-            setTimeout(() => reject(new Error("HTTP TIMEOUT")), TIMEOUT * 1000),
-          ),
+            setTimeout(() => reject(new Error("HTTP TIMEOUT")), TIMEOUT * 1000)
+          )
         ]);
       }
       return await $.http.get(opt);
     } catch (e) {
       if (count < RETRIES) {
         count++;
-        $.log(
-          `第 ${count} 次请求失败: ${e.message || e}, 等待 ${RETRY_DELAY}s 后重试`,
-        );
+        $.log(`第 ${count} 次请求失败: ${e.message || e}, 等待 ${RETRY_DELAY}s 后重试`);
         await $.wait(RETRY_DELAY * 1000);
         return await fn();
       }
@@ -1696,10 +1590,7 @@ async function http(opt = {}) {
 }
 // 通知
 async function notify(title, subt, desc, opts) {
-  if (
-    $.lodash_get(arg, "TYPE") === "EVENT" ||
-    $.lodash_get(arg, "notify") == 1
-  ) {
+  if ($.lodash_get(arg, "TYPE") === "EVENT" || $.lodash_get(arg, "notify") == 1) {
     $.msg(title, subt, desc, opts);
   } else {
     $.log("🔕", title, subt, desc, opts);

@@ -18,9 +18,7 @@
               if (
                 (typeof window < "u" && window.crypto && (c = window.crypto),
                 typeof self < "u" && self.crypto && (c = self.crypto),
-                typeof globalThis < "u" &&
-                  globalThis.crypto &&
-                  (c = globalThis.crypto),
+                typeof globalThis < "u" && globalThis.crypto && (c = globalThis.crypto),
                 !c && x !== void 0 && x.crypto && (c = x.crypto),
                 !c)
               )
@@ -46,12 +44,7 @@
                     function t() {}
                     return function (e) {
                       var r;
-                      return (
-                        (t.prototype = e),
-                        (r = new t()),
-                        (t.prototype = null),
-                        r
-                      );
+                      return ((t.prototype = e), (r = new t()), (t.prototype = null), r);
                     };
                   })(),
                 g = {},
@@ -78,18 +71,16 @@
                     init: function () {},
                     mixIn: function (t) {
                       for (var e in t) t.hasOwnProperty(e) && (this[e] = t[e]);
-                      t.hasOwnProperty("toString") &&
-                        (this.toString = t.toString);
+                      t.hasOwnProperty("toString") && (this.toString = t.toString);
                     },
                     clone: function () {
                       return this.init.prototype.extend(this);
-                    },
+                    }
                   };
                 })()),
                 i = (R.WordArray = v.extend({
                   init: function (t, e) {
-                    ((t = this.words = t || []),
-                      (this.sigBytes = e != _ ? e : 4 * t.length));
+                    ((t = this.words = t || []), (this.sigBytes = e != _ ? e : 4 * t.length));
                   },
                   toString: function (t) {
                     return (t || d).stringify(this);
@@ -104,16 +95,13 @@
                         var p = (r[m >>> 2] >>> (24 - (m % 4) * 8)) & 255;
                         e[(n + m) >>> 2] |= p << (24 - ((n + m) % 4) * 8);
                       }
-                    else
-                      for (var l = 0; l < a; l += 4)
-                        e[(n + l) >>> 2] = r[l >>> 2];
+                    else for (var l = 0; l < a; l += 4) e[(n + l) >>> 2] = r[l >>> 2];
                     return ((this.sigBytes += a), this);
                   },
                   clamp: function () {
                     var t = this.words,
                       e = this.sigBytes;
-                    ((t[e >>> 2] &= 4294967295 << (32 - (e % 4) * 8)),
-                      (t.length = h.ceil(e / 4)));
+                    ((t[e >>> 2] &= 4294967295 << (32 - (e % 4) * 8)), (t.length = h.ceil(e / 4)));
                   },
                   clone: function () {
                     var t = v.clone.call(this);
@@ -122,36 +110,26 @@
                   random: function (t) {
                     for (var e = [], r = 0; r < t; r += 4) e.push(E());
                     return new i.init(e, t);
-                  },
+                  }
                 })),
                 y = (g.enc = {}),
                 d = (y.Hex = {
                   stringify: function (t) {
-                    for (
-                      var e = t.words, r = t.sigBytes, n = [], a = 0;
-                      a < r;
-                      a++
-                    ) {
+                    for (var e = t.words, r = t.sigBytes, n = [], a = 0; a < r; a++) {
                       var m = (e[a >>> 2] >>> (24 - (a % 4) * 8)) & 255;
-                      (n.push((m >>> 4).toString(16)),
-                        n.push((15 & m).toString(16)));
+                      (n.push((m >>> 4).toString(16)), n.push((15 & m).toString(16)));
                     }
                     return n.join("");
                   },
                   parse: function (t) {
                     for (var e = t.length, r = [], n = 0; n < e; n += 2)
-                      r[n >>> 3] |=
-                        parseInt(t.substr(n, 2), 16) << (24 - (n % 8) * 4);
+                      r[n >>> 3] |= parseInt(t.substr(n, 2), 16) << (24 - (n % 8) * 4);
                     return new i.init(r, e / 2);
-                  },
+                  }
                 }),
                 B = (y.Latin1 = {
                   stringify: function (t) {
-                    for (
-                      var e = t.words, r = t.sigBytes, n = [], a = 0;
-                      a < r;
-                      a++
-                    ) {
+                    for (var e = t.words, r = t.sigBytes, n = [], a = 0; a < r; a++) {
                       var m = (e[a >>> 2] >>> (24 - (a % 4) * 8)) & 255;
                       n.push(String.fromCharCode(m));
                     }
@@ -159,10 +137,9 @@
                   },
                   parse: function (t) {
                     for (var e = t.length, r = [], n = 0; n < e; n++)
-                      r[n >>> 2] |=
-                        (255 & t.charCodeAt(n)) << (24 - (n % 4) * 8);
+                      r[n >>> 2] |= (255 & t.charCodeAt(n)) << (24 - (n % 4) * 8);
                     return new i.init(r, e);
-                  },
+                  }
                 }),
                 O = (y.Utf8 = {
                   stringify: function (t) {
@@ -174,7 +151,7 @@
                   },
                   parse: function (t) {
                     return B.parse(unescape(encodeURIComponent(t)));
-                  },
+                  }
                 }),
                 S = (R.BufferedBlockAlgorithm = v.extend({
                   reset: function () {
@@ -192,10 +169,7 @@
                       a = r.sigBytes,
                       m = this.blockSize,
                       p = a / (4 * m),
-                      l =
-                        (p = t
-                          ? h.ceil(p)
-                          : h.max((0 | p) - this._minBufferSize, 0)) * m,
+                      l = (p = t ? h.ceil(p) : h.max((0 | p) - this._minBufferSize, 0)) * m,
                       k = h.min(4 * l, a);
                     if (l) {
                       for (var C = 0; C < l; C += m) this._doProcessBlock(n, C);
@@ -207,7 +181,7 @@
                     var t = v.clone.call(this);
                     return ((t._data = this._data.clone()), t);
                   },
-                  _minBufferSize: 0,
+                  _minBufferSize: 0
                 }));
               R.Hasher = S.extend({
                 cfg: v.extend(),
@@ -233,7 +207,7 @@
                   return function (e, r) {
                     return new u.HMAC.init(t, r).finalize(e);
                   };
-                },
+                }
               });
               var u = (g.algo = {});
               return g;
@@ -259,19 +233,14 @@
                   if (
                     (c instanceof ArrayBuffer && (c = new Uint8Array(c)),
                     (c instanceof Int8Array ||
-                      (typeof Uint8ClampedArray < "u" &&
-                        c instanceof Uint8ClampedArray) ||
+                      (typeof Uint8ClampedArray < "u" && c instanceof Uint8ClampedArray) ||
                       c instanceof Int16Array ||
                       c instanceof Uint16Array ||
                       c instanceof Int32Array ||
                       c instanceof Uint32Array ||
                       c instanceof Float32Array ||
                       c instanceof Float64Array) &&
-                      (c = new Uint8Array(
-                        c.buffer,
-                        c.byteOffset,
-                        c.byteLength,
-                      )),
+                      (c = new Uint8Array(c.buffer, c.byteOffset, c.byteLength)),
                     c instanceof Uint8Array)
                   ) {
                     for (var E = c.byteLength, b = [], g = 0; g < E; g++)
@@ -345,16 +314,16 @@
                         },
                         decrypt: function (n, a, m) {
                           return e(a).decrypt(r, n, a, m);
-                        },
+                        }
                       };
                     };
-                  })(),
+                  })()
                 }));
               _.StreamCipher = v.extend({
                 _doFinalize: function () {
                   return this._process(!0);
                 },
-                blockSize: 1,
+                blockSize: 1
               });
               var i = (h.mode = {}),
                 y = (_.BlockCipherMode = c.extend({
@@ -366,7 +335,7 @@
                   },
                   init: function (e, r) {
                     ((this._cipher = e), (this._iv = r));
-                  },
+                  }
                 })),
                 d = (i.CBC = (function () {
                   var e = y.extend();
@@ -375,9 +344,8 @@
                       processBlock: function (r, n) {
                         var a = this._cipher,
                           m = a.blockSize;
-                        (a.encryptBlock(r, n),
-                          (this._prevBlock = r.slice(n, n + m)));
-                      },
+                        (a.encryptBlock(r, n), (this._prevBlock = r.slice(n, n + m)));
+                      }
                     })),
                     (e.Decryptor = e.extend({
                       processBlock: function (r, n) {
@@ -385,7 +353,7 @@
                           m = a.blockSize,
                           p = r.slice(n, n + m);
                         (a.decryptBlock(r, n), (this._prevBlock = p));
-                      },
+                      }
                     })),
                     e
                   );
@@ -408,7 +376,7 @@
                   unpad: function (e) {
                     var r = 255 & e.words[(e.sigBytes - 1) >>> 2];
                     e.sigBytes -= r;
-                  },
+                  }
                 });
               _.BlockCipher = v.extend({
                 cfg: v.cfg.extend({ mode: d, padding: B }),
@@ -423,8 +391,7 @@
                     : ((e = a.createDecryptor), (this._minBufferSize = 1)),
                     this._mode && this._mode.__creator == e
                       ? this._mode.init(this, n && n.words)
-                      : ((this._mode = e.call(a, this, n && n.words)),
-                        (this._mode.__creator = e)));
+                      : ((this._mode = e.call(a, this, n && n.words)), (this._mode.__creator = e)));
                 },
                 _doProcessBlock: function (e, r) {
                   this._mode.processBlock(e, r);
@@ -434,13 +401,12 @@
                     r = this.cfg.padding;
                   return (
                     this._xformMode == this._ENC_XFORM_MODE
-                      ? (r.pad(this._data, this.blockSize),
-                        (e = this._process(!0)))
+                      ? (r.pad(this._data, this.blockSize), (e = this._process(!0)))
                       : ((e = this._process(!0)), r.unpad(e)),
                     e
                   );
                 },
-                blockSize: 4,
+                blockSize: 4
               });
               var O = (_.CipherParams = c.extend({
                   init: function (e) {
@@ -448,16 +414,14 @@
                   },
                   toString: function (e) {
                     return (e || this.formatter).stringify(this);
-                  },
+                  }
                 })),
                 S = ((h.format = {}).OpenSSL = {
                   stringify: function (e) {
                     var r = e.ciphertext,
                       n = e.salt;
                     return (
-                      n
-                        ? E.create([1398893684, 1701076831]).concat(n).concat(r)
-                        : r
+                      n ? E.create([1398893684, 1701076831]).concat(n).concat(r) : r
                     ).toString(I);
                   },
                   parse: function (e) {
@@ -467,17 +431,12 @@
                     return (
                       a[0] == 1398893684 &&
                         a[1] == 1701076831 &&
-                        ((r = E.create(a.slice(2, 4))),
-                        a.splice(0, 4),
-                        (n.sigBytes -= 16)),
+                        ((r = E.create(a.slice(2, 4))), a.splice(0, 4), (n.sigBytes -= 16)),
                       O.create({ ciphertext: n, salt: r })
                     );
-                  },
+                  }
                 }),
-                u = {
-                  words: [1698181731, 1801809512, 946104675, 1751477816],
-                  sigBytes: 16,
-                },
+                u = { words: [1698181731, 1801809512, 946104675, 1751477816], sigBytes: 16 },
                 t = (_.SerializableCipher = c.extend({
                   cfg: c.extend({ format: S }),
                   encrypt: function (e, r, n, a) {
@@ -493,7 +452,7 @@
                       mode: this.nes,
                       padding: this.kos,
                       blockSize: e.blockSize,
-                      formatter: a.format,
+                      formatter: a.format
                     });
                   },
                   decrypt: function (e, r, n, a) {
@@ -505,7 +464,7 @@
                   },
                   _parse: function (e, r) {
                     return typeof e == "string" ? r.parse(e, this) : e;
-                  },
+                  }
                 }));
             })()
           )))),
@@ -528,12 +487,12 @@
             (((P = T.lib.BlockCipherMode.extend()).Encryptor = P.extend({
               processBlock: function (f, h) {
                 this._cipher.encryptBlock(f, h);
-              },
+              }
             })),
             (P.Decryptor = P.extend({
               processBlock: function (f, h) {
                 this._cipher.decryptBlock(f, h);
-              },
+              }
             })),
             P)),
           T.mode.nes))),
@@ -558,8 +517,7 @@
                   d = [],
                   B = [];
                 (function () {
-                  for (var u = [], t = 0; t < 256; t++)
-                    u[t] = t < 128 ? t << 1 : (t << 1) ^ 283;
+                  for (var u = [], t = 0; t < 256; t++) u[t] = t < 128 ? t << 1 : (t << 1) ^ 283;
                   var e = 0,
                     r = 0;
                   for (t = 0; t < 256; t++) {
@@ -573,18 +531,12 @@
                       (g[e] = (l << 16) | (l >>> 16)),
                       (R[e] = (l << 8) | (l >>> 24)),
                       (v[e] = l),
-                      (l =
-                        (16843009 * p) ^
-                        (65537 * m) ^
-                        (257 * a) ^
-                        (16843008 * e)),
+                      (l = (16843009 * p) ^ (65537 * m) ^ (257 * a) ^ (16843008 * e)),
                       (i[n] = (l << 24) | (l >>> 8)),
                       (y[n] = (l << 16) | (l >>> 16)),
                       (d[n] = (l << 8) | (l >>> 24)),
                       (B[n] = l),
-                      e
-                        ? ((e = a ^ u[u[u[p ^ a]]]), (r ^= u[u[r]]))
-                        : (e = r = 1));
+                      e ? ((e = a ^ u[u[u[p ^ a]]]), (r ^= u[u[r]])) : (e = r = 1));
                   }
                 })();
                 var O = [0, 1, 2, 4, 8, 16, 32, 64, 128, 27, 54],
@@ -613,18 +565,13 @@
                                     (c[(l >>> 8) & 255] << 8) |
                                     c[255 & l])
                                 : ((l =
-                                    (c[(l = (l << 8) | (l >>> 24)) >>> 24] <<
-                                      24) |
+                                    (c[(l = (l << 8) | (l >>> 24)) >>> 24] << 24) |
                                     (c[(l >>> 16) & 255] << 16) |
                                     (c[(l >>> 8) & 255] << 8) |
                                     c[255 & l]),
                                   (l ^= O[(a / e) | 0] << 24)),
                               (n[a] = n[a - e] ^ l));
-                        for (
-                          var m = (this._invKeySchedule = []), p = 0;
-                          p < r;
-                          p++
-                        ) {
+                        for (var m = (this._invKeySchedule = []), p = 0; p < r; p++) {
                           if (((a = r - p), p % 4)) var l = n[a];
                           else l = n[a - 4];
                           m[p] =
@@ -638,31 +585,13 @@
                       }
                     },
                     encryptBlock: function (u, t) {
-                      this._doCryptBlock(
-                        u,
-                        t,
-                        this._keySchedule,
-                        b,
-                        g,
-                        R,
-                        v,
-                        c,
-                      );
+                      this._doCryptBlock(u, t, this._keySchedule, b, g, R, v, c);
                     },
                     decryptBlock: function (u, t) {
                       var e = u[t + 1];
                       ((u[t + 1] = u[t + 3]),
                         (u[t + 3] = e),
-                        this._doCryptBlock(
-                          u,
-                          t,
-                          this._invKeySchedule,
-                          i,
-                          y,
-                          d,
-                          B,
-                          E,
-                        ),
+                        this._doCryptBlock(u, t, this._invKeySchedule, i, y, d, B, E),
                         (e = u[t + 1]),
                         (u[t + 1] = u[t + 3]),
                         (u[t + 3] = e));
@@ -734,12 +663,12 @@
                         (u[t + 2] = F),
                         (u[t + 3] = H));
                     },
-                    keySize: 8,
+                    keySize: 8
                   }));
                 f.AES = h._createHelper(S);
               })(),
               x.AES)));
-      })(),
+      })()
     );
   $request || $done({});
   var ne = $request.headers?.["x-aeapi"] == "true";
@@ -747,8 +676,7 @@
     try {
       if (((f = N.AES.decrypt(N.lib.WordArray.create(f))), ne)) {
         let h = new Uint8Array(f.sigBytes);
-        for (let _ = 0; _ < f.sigBytes; _++)
-          h[_] = (f.words[_ >>> 2] >>> (24 - (_ % 4) * 8)) & 255;
+        for (let _ = 0; _ < f.sigBytes; _++) h[_] = (f.words[_ >>> 2] >>> (24 - (_ % 4) * 8)) & 255;
         return JSON.parse(new TextDecoder("utf-8").decode($utils.ungzip(h)));
       }
       return JSON.parse(N.enc.Utf8.stringify(f));
@@ -759,8 +687,7 @@
   function de(f) {
     f = N.AES.encrypt(JSON.stringify(f)).ciphertext;
     let h = new Uint8Array(f.sigBytes);
-    for (let _ = 0; _ < f.sigBytes; _++)
-      h[_] = (f.words[_ >>> 2] >>> (24 - (_ % 4) * 8)) & 255;
+    for (let _ = 0; _ < f.sigBytes; _++) h[_] = (f.words[_ >>> 2] >>> (24 - (_ % 4) * 8)) & 255;
     return h;
   }
   var j = $request.url,
@@ -775,7 +702,7 @@
       "PAGE_RECOMMEND_SHORTCUT",
       "HOMEPAGE_MUSIC_PARTNER",
       "PAGE_RECOMMEND_RADAR",
-      "PAGE_RECOMMEND_RANK",
+      "PAGE_RECOMMEND_RANK"
     ];
   function ie() {
     if (ae())
@@ -789,7 +716,7 @@
           PRRR: "PAGE_RECOMMEND_RADAR",
           PRRK: "PAGE_RECOMMEND_RANK",
           PRMST: "PAGE_RECOMMEND_MY_SHEET",
-          PRCN: "PAGE_RECOMMEND_COMBINATION",
+          PRCN: "PAGE_RECOMMEND_COMBINATION"
         };
         try {
           D = JSON.parse($argument);
@@ -804,12 +731,9 @@
   var D;
   function oe(f) {
     f?.musicPackage &&
-      (f.musicPackage &&
-        ((f.musicPackage.expireTime = z), (f.musicPackage.vipLevel = 7)),
-      f.associator &&
-        ((f.associator.expireTime = z), (f.associator.vipLevel = 7)),
-      f.voiceBookVip &&
-        ((f.voiceBookVip.expireTime = z), (f.voiceBookVip.vipLevel = 7)),
+      (f.musicPackage && ((f.musicPackage.expireTime = z), (f.musicPackage.vipLevel = 7)),
+      f.associator && ((f.associator.expireTime = z), (f.associator.vipLevel = 7)),
+      f.voiceBookVip && ((f.voiceBookVip.expireTime = z), (f.voiceBookVip.vipLevel = 7)),
       (f.redplus = {
         vipCode: 300,
         expireTime: z,
@@ -819,13 +743,12 @@
         isSignDeduct: !1,
         isSignIap: !1,
         isSignIapDeduct: !1,
-        isSign: !1,
+        isSign: !1
       }),
       f.redVipLevel && (f.redVipLevel = 7));
   }
   try {
-    if (s === null)
-      throw new Error("\u89E3\u5BC6\u5931\u8D25 " + ne + " : " + re);
+    if (s === null) throw new Error("\u89E3\u5BC6\u5931\u8D25 " + ne + " : " + re);
     switch (re) {
       case "/batch":
         let h = (i, y = {}) => {
@@ -850,8 +773,7 @@
                 (i.tag.extDatas = []),
                 (i.tag.contentPicDatas = null));
             }),
-          s[E]?.data &&
-            ((s[E].data = {}), s[E].trp?.rules && (s[E].trp.rules = [])),
+          s[E]?.data && ((s[E].data = {}), s[E].trp?.rules && (s[E].trp.rules = [])),
           s[b]?.data?.topicList && (s[b].data.topicList = []),
           s[g]?.data?.songOrderEntrance && (s[g].data.songOrderEntrance = {}));
         break;
@@ -890,7 +812,7 @@
                 message: "\u{1F4A2}\u4ED6/\u5979,\u672A\u5173\u6CE8\u4F60",
                 time: 1e12,
                 active: !0,
-                boxContent: {},
+                boxContent: {}
               });
           });
         break;
@@ -913,11 +835,7 @@
             } catch {
               D = $argument;
             }
-            let i = {
-              MY: "\u6F2B\u6E38",
-              DT: "\u7B14\u8BB0",
-              FX: "\u53D1\u73B0",
-            };
+            let i = { MY: "\u6F2B\u6E38", DT: "\u7B14\u8BB0", FX: "\u53D1\u73B0" };
             R = Object.keys(D)
               .filter((y) => D[y] == 1)
               .map((y) => i[y]);
@@ -928,12 +846,12 @@
         (v && (R = ["\u6F2B\u6E38"]),
           s.data?.commonResourceList &&
             ((s.data.commonResourceList = s.data.commonResourceList.filter(
-              (i) => !R.includes(i.title),
+              (i) => !R.includes(i.title)
             )),
             s.data.commonResourceList.forEach((i) => {
               i.title === "\u53D1\u73B0" &&
                 (i.subCommonResourceList = i.subCommonResourceList.filter(
-                  (y) => !["\u76F4\u64AD"].includes(y.title),
+                  (y) => !["\u76F4\u64AD"].includes(y.title)
                 ));
             })));
         break;
@@ -949,10 +867,8 @@
         if (s.data?.blocks) {
           for (let i = 0; i < s.data.blocks.length; i++)
             if (s.data.blocks[i].showType === "BANNER") {
-              s.data.blocks[i].extInfo.banners = s.data.blocks[
-                i
-              ].extInfo.banners.filter(
-                (y) => !["\u6D3B\u52A8", "\u5E7F\u544A"].includes(y.typeTitle),
+              s.data.blocks[i].extInfo.banners = s.data.blocks[i].extInfo.banners.filter(
+                (y) => !["\u6D3B\u52A8", "\u5E7F\u544A"].includes(y.typeTitle)
               );
               break;
             }
@@ -963,44 +879,41 @@
           try {
             s.data.blockCodeOrderList = JSON.stringify(
               JSON.parse(s.data.blockCodeOrderList).filter(
-                (i) => !["PAGE_DISCOVERY_BANNER"].includes(i),
-              ),
+                (i) => !["PAGE_DISCOVERY_BANNER"].includes(i)
+              )
             );
           } catch {
             console.log("101123");
           }
         s.data?.blocks &&
           (s.data.blocks = s.data.blocks.filter(
-            (i) => !["PAGE_DISCOVERY_BANNER"].includes(i.bizCode),
+            (i) => !["PAGE_DISCOVERY_BANNER"].includes(i.bizCode)
           ));
         break;
       case "/link/page/rcmd/resource/show":
         if (
           (ie(),
           s.data?.blocks &&
-            ((s.data.blocks = s.data.blocks.filter((i) =>
-              G.includes(i.bizCode),
-            )),
+            ((s.data.blocks = s.data.blocks.filter((i) => G.includes(i.bizCode))),
             s.data.blocks.length > 0))
         ) {
           for (let i = 0; i < s.data.blocks.length; i++)
             if (s.data.blocks[i].bizCode === "PAGE_RECOMMEND_GREETING") {
               Object.keys(s.data.blocks[i].dslData).forEach((y) => {
                 s.data.blocks[i].dslData[y].commonResourceList &&
-                  (s.data.blocks[i].dslData[y].commonResourceList =
-                    s.data.blocks[i].dslData[y].commonResourceList.forEach(
-                      (d) => {
-                        (d.summary || d.extraMap || d.title) &&
-                          (d.summary && (d.summary = ""),
-                          d.extraMap && (d.extraMap = {}),
-                          d.trp_id && (d.trp_id = ""),
-                          d.log && (d.log = {}),
-                          d.icon && (d.icon = ""),
-                          d.actionUrl && (d.actionUrl = ""),
-                          d.s_ctrp && (d.s_ctrp = ""),
-                          d.resourceType && (d.resourceType = ""));
-                      },
-                    ));
+                  (s.data.blocks[i].dslData[y].commonResourceList = s.data.blocks[i].dslData[
+                    y
+                  ].commonResourceList.forEach((d) => {
+                    (d.summary || d.extraMap || d.title) &&
+                      (d.summary && (d.summary = ""),
+                      d.extraMap && (d.extraMap = {}),
+                      d.trp_id && (d.trp_id = ""),
+                      d.log && (d.log = {}),
+                      d.icon && (d.icon = ""),
+                      d.actionUrl && (d.actionUrl = ""),
+                      d.s_ctrp && (d.s_ctrp = ""),
+                      d.resourceType && (d.resourceType = ""));
+                  }));
               });
               break;
             }
@@ -1008,26 +921,22 @@
         if (s.data?.blockCodeOrderList)
           try {
             s.data.blockCodeOrderList = JSON.stringify(
-              JSON.parse(s.data.blockCodeOrderList).filter((i) =>
-                G.includes(i),
-              ),
+              JSON.parse(s.data.blockCodeOrderList).filter((i) => G.includes(i))
             );
           } catch {}
         break;
       case "/link/page/rcmd/block/resource/multi/refresh":
         if (
           s.data &&
-          (ie(),
-          (s.data = s.data.filter((i) => G.includes(i.blockCode))),
-          s.data?.length > 0)
+          (ie(), (s.data = s.data.filter((i) => G.includes(i.blockCode))), s.data?.length > 0)
         ) {
           for (let i = 0; i < s.data.length; i++)
             if (s.data[i].blockCode === "PAGE_RECOMMEND_GREETING") {
               Object.keys(s.data[i].block.dslData).forEach((y) => {
                 s.data[i].block.dslData[y].commonResourceList &&
-                  (s.data[i].block.dslData[y].commonResourceList = s.data[
-                    i
-                  ].block.dslData[y].commonResourceList.forEach((d) => {
+                  (s.data[i].block.dslData[y].commonResourceList = s.data[i].block.dslData[
+                    y
+                  ].commonResourceList.forEach((d) => {
                     (d.summary || d.extraMap || d.title) &&
                       (d.summary && (d.summary = ""),
                       d.extraMap && (d.extraMap = {}),
