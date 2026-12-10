@@ -46,8 +46,8 @@ if (url.includes("/answers/v2/") || url.includes("/articles/v2/")) {
   }
   if (obj?.config) {
     if (obj.config?.homepage_feed_tab) {
-      obj.config.homepage_feed_tab.tab_infos =
-        obj.config.homepage_feed_tab.tab_infos.filter((i) => {
+      obj.config.homepage_feed_tab.tab_infos = obj.config.homepage_feed_tab.tab_infos.filter(
+        (i) => {
           if (i.tab_type === "activity_tab") {
             i.start_time = "3818332800"; // Unix 时间戳 2090-12-31 00:00:00
             i.end_time = "3818419199"; // Unix 时间戳 2090-12-31 23:59:59
@@ -55,7 +55,8 @@ if (url.includes("/answers/v2/") || url.includes("/articles/v2/")) {
           } else {
             return false;
           }
-        });
+        }
+      );
     }
     if (obj.config?.zombie_conf) {
       obj.config.zombie_conf.zombieEnable = false;
@@ -70,8 +71,7 @@ if (url.includes("/answers/v2/") || url.includes("/articles/v2/")) {
       obj.config.zhcnh_thread_sync.isOpenLocalDNS = "0";
       obj.config.zhcnh_thread_sync.ZHBackUpIP_Switch_Open = "0";
       obj.config.zhcnh_thread_sync.dns_ip_detector_operation_lock = "1";
-      obj.config.zhcnh_thread_sync.ZHHTTPSessionManager_setupZHHTTPHeaderField =
-        "1";
+      obj.config.zhcnh_thread_sync.ZHHTTPSessionManager_setupZHHTTPHeaderField = "1";
     }
     obj.config.zvideo_max_number = 1;
     obj.config.is_show_followguide_alert = false;
@@ -85,7 +85,7 @@ if (url.includes("/answers/v2/") || url.includes("/articles/v2/")) {
   // 首页二级标签 白名单 live直播 edu人工智能AI
   if (obj?.selected_sections?.length > 0) {
     obj.selected_sections = obj.selected_sections.filter((i) =>
-      ["recommend", "section"].includes(i?.tab_type),
+      ["recommend", "section"].includes(i?.tab_type)
     );
   }
 } else if (url.includes("/moments_v3")) {
@@ -100,14 +100,13 @@ if (url.includes("/answers/v2/") || url.includes("/articles/v2/")) {
           i?.origin_data?.type?.includes("ad") ||
           i?.origin_data?.resource_type?.includes("ad") ||
           i?.origin_data?.next_guide?.title?.includes("推荐")
-        ),
+        )
     );
   }
 } else if (url.includes("/next-data")) {
   if (obj?.data?.data?.length > 0) {
     obj.data.data = obj.data.data.filter(
-      (i) =>
-        !(i?.type?.includes("ad") || i?.data?.answer_type?.includes("PAID")),
+      (i) => !(i?.type?.includes("ad") || i?.data?.answer_type?.includes("PAID"))
     );
   }
 } else if (url.includes("/next-render")) {
@@ -122,7 +121,7 @@ if (url.includes("/answers/v2/") || url.includes("/articles/v2/")) {
           i?.section_info ||
           i?.tips ||
           i?.type?.includes("ad")
-        ),
+        )
     );
   }
 } else if (url.includes("/questions/")) {
@@ -137,23 +136,19 @@ if (url.includes("/answers/v2/") || url.includes("/articles/v2/")) {
     delete obj.query_info;
   }
   if (obj?.data?.length > 0) {
-    obj.data = obj.data.filter(
-      (i) => !i?.target?.answer_type?.includes("paid"),
-    );
+    obj.data = obj.data.filter((i) => !i?.target?.answer_type?.includes("paid"));
   }
 } else if (url.includes("/root/tab")) {
   // 首页一级标签 白名单
   if (obj?.tab_list?.length > 0) {
-    obj.tab_list = obj.tab_list.filter((i) =>
-      ["follow", "hot", "recommend"].includes(i?.tab_type),
-    );
+    obj.tab_list = obj.tab_list.filter((i) => ["follow", "hot", "recommend"].includes(i?.tab_type));
   }
 } else if (url.includes("/topstory/hot-lists/everyone-seeing")) {
   // 热榜信息流
   if (obj?.data?.data?.length > 0) {
     // 合作推广
     obj.data.data = obj.data.data.filter(
-      (i) => !i.target?.metrics_area?.text?.includes("合作推广"),
+      (i) => !i.target?.metrics_area?.text?.includes("合作推广")
     );
   }
 } else if (url.includes("/topstory/hot-lists/total")) {
@@ -166,11 +161,7 @@ if (url.includes("/answers/v2/") || url.includes("/articles/v2/")) {
   // 推荐信息流
   if (obj?.data?.length > 0) {
     obj.data = obj.data.filter((i) => {
-      if (
-        i.type === "market_card" &&
-        i.fields?.header?.url &&
-        i.fields.body?.video?.id
-      ) {
+      if (i.type === "market_card" && i.fields?.header?.url && i.fields.body?.video?.id) {
         let videoID = getUrlParamValue(item.fields.header.url, "videoID");
         if (videoID) {
           i.fields.body.video.id = videoID;
@@ -188,20 +179,14 @@ if (url.includes("/answers/v2/") || url.includes("/articles/v2/")) {
           }
         } else if (i.common_card?.feed_content?.video?.id) {
           let search = '"feed_content":{"video":{"id":';
-          let str = $response.body.substring(
-            $response.body.indexOf(search) + search.length,
-          );
+          let str = $response.body.substring($response.body.indexOf(search) + search.length);
           let videoID = str.substring(0, str.indexOf(","));
           i.common_card.feed_content.video.id = videoID;
-        } else if (
-          i.common_card?.footline?.elements?.[0]?.text?.panel_text?.includes(
-            "广告",
-          )
-        ) {
+        } else if (i.common_card?.footline?.elements?.[0]?.text?.panel_text?.includes("广告")) {
           return false;
         } else if (
           i.common_card?.feed_content?.source_line?.elements?.[1]?.text?.panel_text?.includes(
-            "盐选",
+            "盐选"
           )
         ) {
           return false;
@@ -237,6 +222,6 @@ function getUrlParamValue(url, queryName) {
     url
       .substring(url.indexOf("?") + 1)
       .split("&")
-      .map((pair) => pair.split("=")),
+      .map((pair) => pair.split("="))
   )[queryName];
 }

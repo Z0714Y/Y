@@ -8,9 +8,7 @@
     if (typeof stored === "string" && stored.length > limit) return {};
     try {
       const value = JSON.parse(stored || "{}");
-      return value && typeof value === "object" && !Array.isArray(value)
-        ? value
-        : {};
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
     } catch {
       return {};
     }
@@ -29,10 +27,7 @@
     return result;
   }
   function sameBytes(a, b) {
-    return (
-      a === b ||
-      (a.length === b.length && a.every((value, i) => value === b[i]))
-    );
+    return a === b || (a.length === b.length && a.every((value, i) => value === b[i]));
   }
   function varint(value) {
     const bytes = [];
@@ -50,13 +45,11 @@
       let value = 0,
         scale = 1;
       for (let i = 0; i < 5; i++) {
-        if (offset >= bytes.length)
-          throw new Error("Truncated protobuf varint");
+        if (offset >= bytes.length) throw new Error("Truncated protobuf varint");
         const byte = bytes[offset++];
         value += (byte & 127) * scale;
         if (!(byte & 128)) {
-          if (value > 0xffffffff)
-            throw new Error("Protobuf length/tag overflow");
+          if (value > 0xffffffff) throw new Error("Protobuf length/tag overflow");
           return value;
         }
         scale *= 128;
@@ -80,11 +73,9 @@
         let count = 0,
           byte;
         do {
-          if (offset >= bytes.length || count++ === 10)
-            throw new Error("Invalid protobuf integer");
+          if (offset >= bytes.length || count++ === 10) throw new Error("Invalid protobuf integer");
           byte = bytes[offset++];
-          if (count === 10 && byte > 1)
-            throw new Error("Protobuf integer overflow");
+          if (count === 10 && byte > 1) throw new Error("Protobuf integer overflow");
         } while (byte & 128);
       } else throw new Error("Unsupported protobuf wire type " + wire);
       if (offset > bytes.length) throw new Error("Truncated protobuf field");
@@ -93,7 +84,7 @@
         no,
         wire,
         data: bytes.subarray(payloadStart, offset),
-        raw: bytes.subarray(start, offset),
+        raw: bytes.subarray(start, offset)
       });
     }
     return fields;
@@ -137,8 +128,7 @@
       }
       return parsed;
     }
-    if ($argument && typeof $argument === "object")
-      return coerceValues({ ...$argument });
+    if ($argument && typeof $argument === "object") return coerceValues({ ...$argument });
     return {};
   }
   // Loon passes every value as a string; "false" must not stay truthy.
@@ -152,8 +142,7 @@
       const text = value.trim().toLowerCase();
       if (text === "true") result[key] = true;
       else if (text === "false") result[key] = false;
-      else if (text !== "" && !Number.isNaN(Number(text)))
-        result[key] = Number(text);
+      else if (text !== "" && !Number.isNaN(Number(text))) result[key] = Number(text);
       else result[key] = value;
     }
     return result;
@@ -161,8 +150,7 @@
 
   function platformKey(request) {
     return Object.entries(request.headers ?? {}).some(
-      ([name, value]) =>
-        name.toLowerCase() === "user-agent" && /music/i.test(value),
+      ([name, value]) => name.toLowerCase() === "user-agent" && /music/i.test(value)
     )
       ? "youtubeMusic"
       : "youtube";
@@ -170,10 +158,7 @@
 
   function keyCandidates(stored) {
     if (!stored) return [];
-    return [
-      stored,
-      ...(Array.isArray(stored.previous) ? stored.previous.slice(0, 3) : []),
-    ].filter(
+    return [stored, ...(Array.isArray(stored.previous) ? stored.previous.slice(0, 3) : [])].filter(
       (pair) =>
         pair &&
         typeof pair.clientKey === "string" &&
@@ -181,7 +166,7 @@
         pair.clientKey.length > 0 &&
         pair.clientKey.length <= 5500 &&
         pair.encryptKey.length > 0 &&
-        pair.encryptKey.length <= 5500,
+        pair.encryptKey.length <= 5500
     );
   }
   function clearKeys(platform, expected, purge = false) {
@@ -196,11 +181,10 @@
             .slice(0, 3)
             .map(({ clientKey, encryptKey }) => ({
               clientKey,
-              encryptKey,
+              encryptKey
             }));
       if (previous.length) {
-        if (current.clientKey === undefined && current.encryptKey === undefined)
-          return;
+        if (current.clientKey === undefined && current.encryptKey === undefined) return;
         config[platform] = { previous };
       } else delete config[platform];
       return writeConfig(config);
@@ -229,13 +213,11 @@
 
   function decodeBase64(value) {
     const normalized = value.replace(/[-_\s=]/g, (character) =>
-      character === "-" ? "+" : character === "_" ? "/" : "",
+      character === "-" ? "+" : character === "_" ? "/" : ""
     );
     // Validate the final character even when its six bits are ignored.
     const partial = normalized.length % 4 === 1;
-    const bytes = Uint8Array.fromBase64(
-      partial ? normalized + "A" : normalized,
-    );
+    const bytes = Uint8Array.fromBase64(partial ? normalized + "A" : normalized);
     return partial ? bytes.subarray(0, -1) : bytes;
   }
 
@@ -252,9 +234,7 @@
       Array.isArray(record.itags) &&
       record.itags.length > 0 &&
       record.itags.length <= 256 &&
-      record.itags.every(
-        (itag) => Number.isInteger(itag) && itag > 0 && itag <= 0xffffffff,
-      ) &&
+      record.itags.every((itag) => Number.isInteger(itag) && itag > 0 && itag <= 0xffffffff) &&
       new Set(record.itags).size === record.itags.length &&
       (record.premiumItags === undefined ||
         (Array.isArray(record.premiumItags) &&
@@ -275,13 +255,13 @@
               [16, quality.height],
               [21, quality.height],
               [26, 3],
-              [30, 0],
+              [30, 0]
             ]
           : [
               [16, 4320],
               [26, 1],
-              [30, 0],
-            ],
+              [30, 0]
+            ]
       ),
       seen = new Set(),
       chunks = [];
@@ -327,10 +307,8 @@
       ? bytes
       : concatBytes(
           fields.map((field) =>
-            field === state
-              ? concatBytes([varint(18), varint(output.length), output])
-              : field.raw,
-          ),
+            field === state ? concatBytes([varint(18), varint(output.length), output]) : field.raw
+          )
         );
   }
   function selectQuality(fields, url) {
@@ -339,9 +317,7 @@
       if (!match) return;
       const config = fields.find((field) => field.no === 5 && field.wire === 2);
       if (!config) return;
-      const quality = readConfig(QUALITY_KEY, QUALITY_LIMIT)[
-        decodeURIComponent(match[1])
-      ];
+      const quality = readConfig(QUALITY_KEY, QUALITY_LIMIT)[decodeURIComponent(match[1])];
       if (!validQuality(quality)) return;
       const signed = bytesField(config.data, 1, true);
       if (!signed?.length) return;
@@ -360,7 +336,7 @@
       return formats.length
         ? {
             height: quality.height,
-            formats: premium.length ? premium : formats,
+            formats: premium.length ? premium : formats
           }
         : undefined;
     } catch {
@@ -370,8 +346,7 @@
   function forceHighestQuality(bytes, url) {
     const fields = wireFields(bytes);
     // Respect explicit manual quality picks on the active video.
-    if (fields.some((field) => field.no === 17 && field.wire === 2))
-      return bytes;
+    if (fields.some((field) => field.no === 17 && field.wire === 2)) return bytes;
     const states = fields.filter((field) => field.no === 1);
     const state = states[0];
     if (states.length > 1 || (state && state.wire !== 2)) return bytes;
@@ -416,8 +391,7 @@
         }
       } else if (path.endsWith("/videoplayback")) {
         const options = readOptions();
-        const body =
-          options.autoHd === false ? undefined : binaryRequestBody($request);
+        const body = options.autoHd === false ? undefined : binaryRequestBody($request);
         if (body?.length) {
           const output = forceHighestQuality(body, $request.url);
           if (output !== body) result = { body: output };
@@ -443,17 +417,14 @@
       throw new Error("YouTube requires binary-body-mode for request bodies");
     if (body != null && typeof body.length === "number" && body.length > 0)
       throw new Error(
-        "YouTube unsupported request body type: " +
-          Object.prototype.toString.call(body),
+        "YouTube unsupported request body type: " + Object.prototype.toString.call(body)
       );
     const length = Object.entries(request.headers ?? {}).find(
-      ([name]) => name.toLowerCase() === "content-length",
+      ([name]) => name.toLowerCase() === "content-length"
     )?.[1];
     if (Number(length) > 0)
       throw new Error(
-        "YouTube request body unavailable; requires-body must be enabled (body=" +
-          typeof body +
-          ")",
+        "YouTube request body unavailable; requires-body must be enabled (body=" + typeof body + ")"
       );
   }
   function emptyPlayback() {
@@ -461,13 +432,13 @@
       response: {
         status: 200,
         headers: { "Content-Type": "application/x-protobuf" },
-        body: new Uint8Array(),
-      },
+        body: new Uint8Array()
+      }
     };
   }
   function prepareLogEvent(request) {
     const names = Object.keys(request.headers ?? {}).filter(
-      (name) => name.toLowerCase() === "x-youtube-hot-hash-data",
+      (name) => name.toLowerCase() === "x-youtube-hot-hash-data"
     );
     if (!names.length || readConfig()[platformKey(request)]?.clientKey) return;
     const headers = { ...request.headers };
