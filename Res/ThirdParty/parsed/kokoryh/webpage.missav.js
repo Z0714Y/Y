@@ -67,8 +67,7 @@ var f = class extends Error {
 var l = class {
     static createInstance() {
       if (typeof $loon < "u") return new b();
-      if (typeof $task < "u")
-        throw new Error("QuantumultX is not supported");
+      if (typeof $task < "u") throw new Error("QuantumultX is not supported");
       return new y();
     }
     request;
@@ -77,10 +76,7 @@ var l = class {
     argument = {};
     #e;
     get url() {
-      return (
-        this.#e || (this.#e = new URL(this.request.url)),
-        this.#e
-      );
+      return (this.#e || (this.#e = new URL(this.request.url)), this.#e);
     }
     get path() {
       return this.url.pathname;
@@ -132,12 +128,7 @@ var l = class {
     toString() {
       let { method: e, url: t } = this.request,
         { status: s, body: o } = this.response;
-      return JSON.stringify({
-        method: e,
-        url: t,
-        status: s,
-        body: o
-      });
+      return JSON.stringify({ method: e, url: t, status: s, body: o });
     }
   },
   y = class extends l {
@@ -166,15 +157,9 @@ var l = class {
       });
     }
     setupArgument(e) {
-      if (
-        (Object.assign(this.argument, e),
-        typeof $argument == "string")
-      )
+      if ((Object.assign(this.argument, e), typeof $argument == "string"))
         try {
-          Object.assign(
-            this.argument,
-            JSON.parse($argument)
-          );
+          Object.assign(this.argument, JSON.parse($argument));
         } catch (t) {
           p.log(t);
         }
@@ -189,12 +174,7 @@ var l = class {
       let { method: t, body: s, timeout: o = 5, ...n } = e;
       return new Promise((i, a) => {
         $httpClient[t.toLowerCase()](
-          {
-            ...n,
-            body: s,
-            "binary-mode": h(s),
-            timeout: o
-          },
+          { ...n, body: s, "binary-mode": h(s), timeout: o },
           (u, c, d) => {
             if (u) return a(u);
             i(this.createResponse({ ...c, body: d }));
@@ -210,16 +190,8 @@ var l = class {
           dismiss: u,
           sound: c = !0
         } = o,
-        d = {
-          url: n,
-          text: i,
-          "media-url": a,
-          "auto-dismiss": u,
-          sound: c
-        };
-      (n
-        ? (d.action = "open-url")
-        : i && (d.action = "clipboard"),
+        d = { url: n, text: i, "media-url": a, "auto-dismiss": u, sound: c };
+      (n ? (d.action = "open-url") : i && (d.action = "clipboard"),
         $notification.post(e, t, s, d));
     }
     done(e) {
@@ -263,12 +235,7 @@ var l = class {
       );
     }
     notify(e = "", t = "", s = "", o = {}) {
-      let {
-          openUrl: n,
-          mediaUrl: i,
-          clipboard: a,
-          delay: u
-        } = o,
+      let { openUrl: n, mediaUrl: i, clipboard: a, delay: u } = o,
         c = { openUrl: n, mediaUrl: i, clipboard: a };
       $notification.post(e, t, s, c, u);
     }
