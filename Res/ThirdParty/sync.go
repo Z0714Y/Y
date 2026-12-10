@@ -619,7 +619,7 @@ func formatJS(body []byte) ([]byte, bool) {
 	if err = in.Close(); err != nil {
 		return body, false
 	}
-	cmd := exec.Command("sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", prettier, "--no-config", "--no-editorconfig", "--ignore-path", "/dev/null", "--parser", formatParser(body), "--print-width", "100", "--tab-width", "2", "--trailing-comma", "none", "--end-of-line", "lf", in.Name())
+	cmd := exec.Command("sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", prettier, "--no-config", "--no-editorconfig", "--ignore-path", "/dev/null", "--parser", formatParser(body), "--print-width", "60", "--tab-width", "2", "--trailing-comma", "none", "--end-of-line", "lf", in.Name())
 	cmd.Dir = os.TempDir()
 	var out, stderr bytes.Buffer
 	cmd.Stdout = &out
