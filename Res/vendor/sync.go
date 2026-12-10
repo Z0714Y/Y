@@ -855,7 +855,7 @@ func writeChangelog(file string, changes []change) error {
 func writeReport(results []result) error {
 	var b strings.Builder
 	beijing := time.FixedZone("UTC+8", 8*60*60)
-	fmt.Fprintf(&b, "生成时间：%s（北京时间 UTC+8）\\n\\n", time.Now().In(beijing).Format("2006-01-02 15:04:05"))
+	fmt.Fprintf(&b, "生成时间：%s（北京时间 UTC+8）\n\n", time.Now().In(beijing).Format("2006-01-02 15:04:05"))
 	total, plugins, scripts, other := 0, 0, 0, 0
 	added, updated, deleted, unchanged, failed, writeFailed, formatFailed := 0, 0, 0, 0, 0, 0, 0
 	dirs := make([]string, 0)
