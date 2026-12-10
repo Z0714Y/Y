@@ -241,6 +241,28 @@ func run() error {
 		}
 	}
 
+	sourceOrder := make(map[string]int, len(cfg.Sources))
+	for i, src := range cfg.Sources {
+		sourceOrder[src.Name] = i
+	}
+	sort.SliceStable(s.results, func(i, j int) bool {
+		a, b := s.results[i], s.results[j]
+		if sourceOrder[a.Source] != sourceOrder[b.Source] {
+			return sourceOrder[a.Source] < sourceOrder[b.Source]
+		}
+		return a.Name < b.Name
+	})
+	sort.SliceStable(s.changes, func(i, j int) bool {
+		a, b := s.changes[i], s.changes[j]
+		if a.Group != b.Group {
+			return a.Group < b.Group
+		}
+		if a.Name != b.Name {
+			return a.Name < b.Name
+		}
+		return !a.Parsed && b.Parsed
+	})
+
 	m.Changes = s.changes
 	for i := range m.Groups {
 		for _, c := range s.changes {
