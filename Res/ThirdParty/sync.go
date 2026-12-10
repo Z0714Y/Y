@@ -725,8 +725,8 @@ func printSummary(results []result) {
 		counts[r.Status]++
 	}
 	fmt.Println("========== ThirdParty Sync ==========")
-	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 失败：%d\n",
-		len(results), counts["新增成功"], counts["更新成功"], counts["删除成功"], counts["无变化"], counts["下载失败"])
+	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 下载失败：%d | 写入失败：%d\n",
+		len(results), counts["新增成功"], counts["更新成功"], counts["删除成功"], counts["无变化"], counts["下载失败"], counts["写入失败"])
 	fmt.Printf("报告：%s\n", reportPath)
 	fmt.Println("=====================================")
 }
