@@ -823,15 +823,14 @@ func writeJSON(file string, value any) error {
 	return os.WriteFile(file, append(data, '\n'), 0600)
 }
 
-// writeChangelog 将指定来源的处理文件变更写入更新记录。
+// writeChangelog 将所有来源的处理文件变更写入更新记录。
 func writeChangelog(file string, changes []change) error {
 	if file == "" {
 		file = filepath.Join(os.TempDir(), "source-changelog.tsv")
 	}
 	var b strings.Builder
-	allowed := map[string]bool{"KOP-XIAO": true, "zmqcherish": true, "RuCu6": true, "kelee": true, "ddgksf2013": true, "test": true}
 	for _, c := range changes {
-		if !allowed[c.Source] || !c.Parsed || c.Diff == "" {
+		if !c.Parsed || c.Diff == "" {
 			continue
 		}
 		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, c.Diff, c.Path)
