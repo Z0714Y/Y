@@ -6,12 +6,7 @@ import (
 )
 
 func TestLatestFile(t *testing.T) {
-	paths := []string{
-		"JD/JDPure.v2.9.js",
-		"JD/JDPure.v2.10.js",
-		"JD/JDPure.v2.8.js",
-		"JD/Other.v9.js",
-	}
+	paths := []string{"JD/JDPure.v2.9.js", "JD/JDPure.v2.10.js", "JD/JDPure.v2.8.js", "JD/Other.v9.js"}
 	if got := latestFile(paths, "JDPure"); got != "JD/JDPure.v2.10.js" {
 		t.Fatalf("latestFile() = %q", got)
 	}
@@ -20,10 +15,11 @@ func TestLatestFile(t *testing.T) {
 func TestReadPrefixes(t *testing.T) {
 	tests := []struct {
 		raw  string
-		want []string
+		want []dynamicPrefix
 	}{
-		{raw: `{"prefix":"JDPure"}`, want: []string{"JDPure"}},
-		{raw: `["Txvideoad.ipad","Txvideoad.surge"]`, want: []string{"Txvideoad.ipad", "Txvideoad.surge"}},
+		{raw: `{"prefix":"JDPure","path":"Scripts"}`, want: []dynamicPrefix{{Prefix: "JDPure", Path: "Scripts"}}},
+		{raw: `[{"prefix":"Txvideoad.ipad","path":"QuantumultX/script"},{"prefix":"Txvideoad.surge","path":"Surge/script"}]`, want: []dynamicPrefix{{Prefix: "Txvideoad.ipad", Path: "QuantumultX/script"}, {Prefix: "Txvideoad.surge", Path: "Surge/script"}}},
+		{raw: `["legacy-a","legacy-b"]`, want: []dynamicPrefix{{Prefix: "legacy-a"}, {Prefix: "legacy-b"}}},
 	}
 	for _, tt := range tests {
 		got, err := readPrefixes(json.RawMessage(tt.raw))

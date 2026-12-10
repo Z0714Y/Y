@@ -100,6 +100,12 @@ type treeResponse struct {
 
 type dynamic struct {
 	Prefix string `json:"prefix"`
+	Path   string `json:"path"`
+}
+
+type dynamicPrefix struct {
+	Prefix string `json:"prefix"`
+	Path   string `json:"path"`
 }
 
 type syncer struct {
@@ -211,19 +217,19 @@ func run() error {
 				}
 				continue
 			}
-			for _, prefix := range prefixes {
-				remote := latestFile(paths, prefix)
+			for _, item := range prefixes {
+				remote := latestFile(paths, item.Prefix)
 				if remote == "" {
-					s.addFailure(src, prefix, "脚本", rawURL, "未找到匹配的版本文件")
+					s.addFailure(src, item.Prefix, "脚本", rawURL, "未找到匹配的版本文件")
 					continue
 				}
 				remoteURL, err := rawTreeURL(rawURL, remote)
 				if err != nil {
-					s.addFailure(src, prefix, "脚本", rawURL, err.Error())
+					s.addFailure(src, item.Prefix, "脚本", rawURL, err.Error())
 					continue
 				}
-				name := path.Base(remote)
-				tasks = append(tasks, syncTask{src: src, groupID: i, remoteURL: remoteURL, name: name, prefix: prefix})
+				name := path.Join(item.Path, path.Base(remote))
+				tasks = append(tasks, syncTask{src: src, groupID: i, remoteURL: remoteURL, name: name, prefix: item.Prefix})
 			}
 		}
 		m.Groups = append(m.Groups, g)
@@ -316,19 +322,30 @@ func validateSource(src source) error {
 }
 
 // readPrefixes 解析动态文件配置中的文件名前缀。
-func readPrefixes(raw json.RawMessage) ([]string, error) {
+func readPrefixes(raw json.RawMessage) ([]dynamicPrefix, error) {
 	var obj dynamic
 	if json.Unmarshal(raw, &obj) == nil && obj.Prefix != "" {
-		return []string{obj.Prefix}, nil
+		return []dynamicPrefix{{Prefix: obj.Prefix, Path: obj.Path}}, nil
 	}
-	var arr []string
+	var arr []dynamicPrefix
 	if json.Unmarshal(raw, &arr) == nil && len(arr) > 0 {
-		for _, p := range arr {
-			if p == "" {
+		for _, item := range arr {
+			if item.Prefix == "" {
 				return nil, errors.New("prefix 不能为空")
 			}
 		}
 		return arr, nil
+	}
+	var legacy []string
+	if json.Unmarshal(raw, &legacy) == nil && len(legacy) > 0 {
+		items := make([]dynamicPrefix, 0, len(legacy))
+		for _, prefix := range legacy {
+			if prefix == "" {
+				return nil, errors.New("prefix 不能为空")
+			}
+			items = append(items, dynamicPrefix{Prefix: prefix})
+		}
+		return items, nil
 	}
 	return nil, errors.New("无法识别动态文件配置")
 }
@@ -510,8 +527,8 @@ func rawTreeURL(dirURL, remotePath string) (string, error) {
 
 // syncFile 下载资源、格式化 JavaScript，并分别写入原始目录和处理目录。
 func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool {
-	if filepath.Base(name) != name || name == "." || name == ".." || strings.ContainsAny(name, "/\\") {
-		s.addFailure(src, name, fileType(name), remoteURL, "本地文件名无效")
+	if name == "" || name == "." || name == ".." || path.IsAbs(name) || path.Clean(name) != name || strings.HasPrefix(name, "../") || strings.Contains(name, "\\") {
+		s.addFailure(src, name, fileType(name), remoteURL, "本地相对路径无效")
 		return false
 	}
 	body, status, _, err := s.request(remoteURL, src.UA, "")
@@ -542,7 +559,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		}
 	}
 
-	rawTarget := filepath.Join(src.Target, name)
+	rawTarget := filepath.Join(src.Target, filepath.FromSlash(name))
 	rawStatus, rawDiff, err := syncOne(rawTarget, body)
 	if err != nil {
 		s.mu.Lock()
@@ -558,7 +575,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	}
 
 	parsedDir := strings.Replace(src.Target, "Res/vendor/source/", "Res/vendor/parsed/", 1)
-	parsedTarget := filepath.Join(parsedDir, name)
+	parsedTarget := filepath.Join(parsedDir, filepath.FromSlash(name))
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
 	if err != nil {
 		s.mu.Lock()
@@ -603,12 +620,16 @@ func syncOne(file string, body []byte) (string, string, error) {
 
 // removeOldVersions 删除同一前缀下不再使用的旧版本文件。
 func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, rawURL string) {
-	parsedDir := strings.Replace(src.Target, "Res/vendor/source/", "Res/vendor/parsed/", 1)
+	parsedRoot := strings.Replace(src.Target, "Res/vendor/source/", "Res/vendor/parsed/", 1)
+	dir := path.Dir(current)
+	base := path.Base(current)
+	rawDir := filepath.Join(src.Target, filepath.FromSlash(dir))
+	parsedDir := filepath.Join(parsedRoot, filepath.FromSlash(dir))
 	names := map[string]bool{}
-	for _, dir := range []string{src.Target, parsedDir} {
-		entries, err := os.ReadDir(dir)
+	for _, folder := range []string{rawDir, parsedDir} {
+		entries, err := os.ReadDir(folder)
 		if err != nil && !os.IsNotExist(err) {
-			s.addWriteFailure(src, prefix, "脚本", rawURL, "读取版本目录失败: "+err.Error())
+			s.addWriteFailure(src, current, "脚本", rawURL, "读取版本目录失败: "+err.Error())
 			continue
 		}
 		for _, entry := range entries {
@@ -625,7 +646,7 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 	sort.Strings(ordered)
 
 	for _, name := range ordered {
-		if name == current {
+		if name == base {
 			continue
 		}
 		m := versionRE.FindStringSubmatch(name)
@@ -633,21 +654,25 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 			continue
 		}
 
-		rawTarget := filepath.Join(src.Target, name)
+		relativeName := name
+		if dir != "." {
+			relativeName = path.Join(dir, name)
+		}
+		rawTarget := filepath.Join(rawDir, name)
 		parsedTarget := filepath.Join(parsedDir, name)
 		rawRemoved, rawDiff, rawErr := removeOne(rawTarget)
 		parsedRemoved, parsedDiff, parsedErr := removeOne(parsedTarget)
 		if rawErr != nil {
-			s.addWriteFailure(src, name, "脚本", rawURL, "删除原始旧版本失败: "+rawErr.Error())
+			s.addWriteFailure(src, relativeName, "脚本", rawURL, "删除原始旧版本失败: "+rawErr.Error())
 		}
 		if parsedErr != nil {
-			s.addWriteFailure(src, name, "脚本", rawURL, "删除处理旧版本失败: "+parsedErr.Error())
+			s.addWriteFailure(src, relativeName, "脚本", rawURL, "删除处理旧版本失败: "+parsedErr.Error())
 		}
 		if rawRemoved {
-			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(rawTarget), Status: "删除成功"})
+			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: relativeName, Path: filepath.ToSlash(rawTarget), Status: "删除成功"})
 		}
 		if parsedRemoved {
-			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(parsedTarget), Status: "删除成功", Diff: parsedDiff, Parsed: true})
+			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: relativeName, Path: filepath.ToSlash(parsedTarget), Status: "删除成功", Diff: parsedDiff, Parsed: true})
 		}
 		if rawRemoved || parsedRemoved {
 			rawStatus, parsedStatus := "无变化", "无变化"
@@ -657,7 +682,7 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 			if parsedRemoved {
 				parsedStatus = "删除成功"
 			}
-			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: "脚本", Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: "-", URL: rawURL, Error: "-", Format: "不适用"})
+			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: relativeName, Type: "脚本", Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: "-", URL: rawURL, Error: "-", Format: "不适用"})
 		}
 	}
 }
