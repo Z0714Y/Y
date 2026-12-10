@@ -673,7 +673,10 @@ func syncOne(file string, body []byte) (string, string, error) {
 	if err == nil {
 		status = "更新成功"
 	}
-	diff := makeDiff(old, body, os.IsNotExist(err))
+	var diff string
+	if err == nil {
+		diff = makeDiff(old, body, false)
+	}
 	if err := atomicWrite(file, body); err != nil {
 		return "写入失败", "", err
 	}
