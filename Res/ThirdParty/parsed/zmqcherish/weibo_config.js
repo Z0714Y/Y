@@ -52,7 +52,8 @@ const mainConfig = {
   ],
 
   tabIconVersion: 0, //配置大于100的数才生效
-  tabIconPath: "http://5b0988e595225.cdn.sohucs.com/skin-hebe.zip" //配置图标路径
+  tabIconPath:
+    "http://5b0988e595225.cdn.sohucs.com/skin-hebe.zip" //配置图标路径
 };
 
 //菜单配置
@@ -89,7 +90,8 @@ function nobyda() {
   const isRequest = typeof $request != "undefined";
   const notify = (title, subtitle = "", message = "") => {
     if (isQuanX) $notify(title, subtitle, message);
-    if (isSurge) $notification.post(title, subtitle, message);
+    if (isSurge)
+      $notification.post(title, subtitle, message);
   };
   const write = (value, key) => {
     if (isQuanX) return $prefs.setValueForKey(value, key);
