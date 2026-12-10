@@ -180,11 +180,6 @@ func run() error {
 					s.addFailure(src, prefix, "脚本", rawURL, "未找到匹配的版本文件")
 					continue
 				}
-				u := "https://raw.githubusercontent.com/" + strings.TrimPrefix(strings.TrimPrefix(rawURL, "https://github.com/"), "/")
-				parsed, _ := url.Parse(u)
-				parts := strings.Split(strings.Trim(parsed.Path, "/"), "/")
-				_ = parsed
-				_ = parts
 				remoteURL, err := rawTreeURL(rawURL, remote)
 				if err != nil {
 					s.addFailure(src, prefix, "脚本", rawURL, err.Error())
@@ -374,7 +369,11 @@ func latestFile(paths []string, prefix string) string {
 	sort.Slice(found, func(i, j int) bool {
 		a := versionRE.FindStringSubmatch(path.Base(found[i]))[2]
 		b := versionRE.FindStringSubmatch(path.Base(found[j]))[2]
-		return compareVersion(a, b) < 0
+		cmp := compareVersion(a, b)
+		if cmp == 0 {
+			return found[i] < found[j]
+		}
+		return cmp < 0
 	})
 	if len(found) == 0 {
 		return ""
