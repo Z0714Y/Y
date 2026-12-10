@@ -24,16 +24,15 @@ import (
 	"time"
 )
 
-const (
-	configPath      = "Res/vendor/config.json"
-	reportPath      = "Res/vendor/report.md"
-	maxSize             = 50 << 20
-	downloadWorkers     = 30
-	formatWorkers       = 8
-	maxIdleConns        = 50
-	maxIdleConnsPerHost = 30
-	maxConnsPerHost     = 30
-)
+const configPath = "Res/vendor/config.json"
+const reportPath = "Res/vendor/report.md"
+const maxSize = 50 << 20
+
+const downloadWorkers = 30
+const formatWorkers = 8
+const maxIdleConns = 50
+const maxIdleConnsPerHost = 30
+const maxConnsPerHost = 30
 
 type source struct {
 	Name   string                     `json:"name"`
