@@ -14,8 +14,7 @@ try {
   if (url.includes("/search/finder?")) {
     console.log("进入发现页...");
     console.log(body);
-    resp_data.channelInfo.channels[0].titleInfo.style.selectTextColor =
-      "#333333";
+    resp_data.channelInfo.channels[0].titleInfo.style.selectTextColor = "#333333";
     processPayload(resp_data.channelInfo.channels[0].payload);
     removeChannelsTabs(resp_data.channelInfo.channels);
     if (resp_data.header?.data?.items) {
@@ -27,10 +26,7 @@ try {
   }
 
   // 2、发现页面刷新/再次点击发现按钮
-  if (
-    url.includes("/search/container_timeline?") ||
-    url.includes("/search/container_discover?")
-  ) {
+  if (url.includes("/search/container_timeline?") || url.includes("/search/container_discover?")) {
     console.log("刷新发现页...");
     processPayload(resp_data);
     if (resp_data.header?.data?.items) {
@@ -39,13 +35,9 @@ try {
   }
 
   // 3、微博热搜页面刷新
-  if (
-    url.includes("/2/page?") &&
-    resp_data.cards &&
-    resp_data.cards[0].card_group
-  ) {
+  if (url.includes("/2/page?") && resp_data.cards && resp_data.cards[0].card_group) {
     resp_data.cards[0].card_group = resp_data.cards[0].card_group.filter(
-      (group) => group.promotion == null,
+      (group) => group.promotion == null
     );
     console.log("处理微博热搜页面广告结束💕💕");
   }
@@ -57,9 +49,7 @@ try {
     for (let subItem of resp_data.items) {
       if (subItem.itemId === "hotword") {
         subItem.items = subItem.items.filter(
-          (group) =>
-            group.data.promotion == null &&
-            !group.data.itemid.includes("c_type:51"),
+          (group) => group.data.promotion == null && !group.data.itemid.includes("c_type:51")
         );
         break;
       } else if (subItem.items) {
@@ -67,19 +57,16 @@ try {
           (group) =>
             group.data.promotion == null &&
             !group.data.itemid.includes("c_type:51") &&
-            !group.data.itemid.includes("region_data"),
+            !group.data.itemid.includes("region_data")
         );
       }
     }
   }
 
   // 4、微博超话页面
-  if (
-    url.includes("/statuses/container_timeline_topicpage?") &&
-    resp_data.items
-  ) {
+  if (url.includes("/statuses/container_timeline_topicpage?") && resp_data.items) {
     resp_data.items = resp_data.items.filter(
-      (item) => !item.data || item.data.mblogtypename !== "广告",
+      (item) => !item.data || item.data.mblogtypename !== "广告"
     );
     console.log("处理微博超话页面广告结束💕💕");
   }
@@ -102,7 +89,7 @@ try {
         item?.category !== "card" &&
         item?.category !== "group" &&
         item?.category !== "wboxcard" &&
-        item?.type !== "share",
+        item?.type !== "share"
     );
     // 详情页面的关注悬浮横幅
     if (resp_data.detailInfo?.extend?.follow_data) {
@@ -140,8 +127,7 @@ try {
           if (
             resp_data.items[i].items[j].data?.card_type === 22 ||
             resp_data.items[i].items[j].data?.ad_state === 1 ||
-            resp_data.items[i].items[j].data?.content_auth_info
-              ?.content_auth_title === "广告"
+            resp_data.items[i].items[j].data?.content_auth_info?.content_auth_title === "广告"
           ) {
             resp_data.items[i].items[j] = {};
           } else {
@@ -203,7 +189,7 @@ try {
     url.includes("/statuses/container_detail_mix?")
   ) {
     resp_data.items = resp_data.items.filter(
-      (item) => item.type !== "trend" && !item.commentAdType,
+      (item) => item.type !== "trend" && !item.commentAdType
     );
     console.log("处理评论区广告结束💕💕");
   }
@@ -247,9 +233,7 @@ function processPayload(payload) {
 function removeChannelsTabs(channels) {
   // 1001：发现，1015：趋势，1016：榜单，1040：热转，1041：热问，1043：智搜
   // 1053：星品，1030：V发布，1063：世界杯，1061：神评，1046：指数
-  const channelIds = [
-    1001, 1015, 1016, 1040, 1041, 1043, 1053, 1030, 1063, 1061, 1046,
-  ];
+  const channelIds = [1001, 1015, 1016, 1040, 1041, 1043, 1053, 1030, 1063, 1061, 1046];
   // 反向遍历数组
   for (let i = channels.length - 1; i >= 0; i--) {
     if (!channelIds.includes(channels[i].id)) {
@@ -330,11 +314,7 @@ function removeCategoryFeedAds(items) {
   console.log("移除发现页热门微博广告💕");
   for (let i = items.length - 1; i >= 0; i--) {
     const item = items[i];
-    if (
-      item.category === "feed" &&
-      item.data &&
-      item.data.mblogtypename === "广告"
-    ) {
+    if (item.category === "feed" && item.data && item.data.mblogtypename === "广告") {
       items.splice(i, 1);
     }
   }
