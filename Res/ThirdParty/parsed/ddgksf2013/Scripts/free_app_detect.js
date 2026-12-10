@@ -49,7 +49,11 @@ function gofans() {
         } else {
           data = JSON.parse(data).data;
           data = data.filter((item) => {
-            return item.date == $.date && item.updated_at >= $.last_updated_at && item.price == 0;
+            return (
+              item.date == $.date &&
+              item.updated_at >= $.last_updated_at &&
+              item.price == 0
+            );
           });
           for (let item of data) {
             let message = `🛒：${item.name}\n系统：${item.kind == 1 ? "macOS" : "iOS"}\n价格：${item.original_price}\n评分：⭐️${item.rating}分 ${item.rating_count}个评分\n描述：\n${item.description}\n`;
@@ -122,7 +126,9 @@ function Env(name, opts) {
     }
 
     isNode() {
-      return "undefined" !== typeof module && !!module.exports;
+      return (
+        "undefined" !== typeof module && !!module.exports
+      );
     }
 
     isQuanX() {
@@ -130,7 +136,10 @@ function Env(name, opts) {
     }
 
     isSurge() {
-      return "undefined" !== typeof $httpClient && "undefined" === typeof $loon;
+      return (
+        "undefined" !== typeof $httpClient &&
+        "undefined" === typeof $loon
+      );
     }
 
     isLoon() {
@@ -185,11 +194,22 @@ function Env(name, opts) {
 
     runScript(script, runOpts) {
       return new Promise((resolve) => {
-        let httpapi = this.getdata("@chavy_boxjs_userCfgs.httpapi");
-        httpapi = httpapi ? httpapi.replace(/\n/g, "").trim() : httpapi;
-        let httpapi_timeout = this.getdata("@chavy_boxjs_userCfgs.httpapi_timeout");
-        httpapi_timeout = httpapi_timeout ? httpapi_timeout * 1 : 20;
-        httpapi_timeout = runOpts && runOpts.timeout ? runOpts.timeout : httpapi_timeout;
+        let httpapi = this.getdata(
+          "@chavy_boxjs_userCfgs.httpapi"
+        );
+        httpapi = httpapi
+          ? httpapi.replace(/\n/g, "").trim()
+          : httpapi;
+        let httpapi_timeout = this.getdata(
+          "@chavy_boxjs_userCfgs.httpapi_timeout"
+        );
+        httpapi_timeout = httpapi_timeout
+          ? httpapi_timeout * 1
+          : 20;
+        httpapi_timeout =
+          runOpts && runOpts.timeout
+            ? runOpts.timeout
+            : httpapi_timeout;
         const [key, addr] = httpapi.split("@");
         const opts = {
           url: `http://${addr}/v1/scripting/evaluate`,
@@ -211,14 +231,27 @@ function Env(name, opts) {
       if (this.isNode()) {
         this.fs = this.fs ? this.fs : require("fs");
         this.path = this.path ? this.path : require("path");
-        const curDirDataFilePath = this.path.resolve(this.dataFile);
-        const rootDirDataFilePath = this.path.resolve(process.cwd(), this.dataFile);
-        const isCurDirDataFile = this.fs.existsSync(curDirDataFilePath);
-        const isRootDirDataFile = !isCurDirDataFile && this.fs.existsSync(rootDirDataFilePath);
+        const curDirDataFilePath = this.path.resolve(
+          this.dataFile
+        );
+        const rootDirDataFilePath = this.path.resolve(
+          process.cwd(),
+          this.dataFile
+        );
+        const isCurDirDataFile = this.fs.existsSync(
+          curDirDataFilePath
+        );
+        const isRootDirDataFile =
+          !isCurDirDataFile &&
+          this.fs.existsSync(rootDirDataFilePath);
         if (isCurDirDataFile || isRootDirDataFile) {
-          const datPath = isCurDirDataFile ? curDirDataFilePath : rootDirDataFilePath;
+          const datPath = isCurDirDataFile
+            ? curDirDataFilePath
+            : rootDirDataFilePath;
           try {
-            return JSON.parse(this.fs.readFileSync(datPath));
+            return JSON.parse(
+              this.fs.readFileSync(datPath)
+            );
           } catch (e) {
             return {};
           }
@@ -230,23 +263,43 @@ function Env(name, opts) {
       if (this.isNode()) {
         this.fs = this.fs ? this.fs : require("fs");
         this.path = this.path ? this.path : require("path");
-        const curDirDataFilePath = this.path.resolve(this.dataFile);
-        const rootDirDataFilePath = this.path.resolve(process.cwd(), this.dataFile);
-        const isCurDirDataFile = this.fs.existsSync(curDirDataFilePath);
-        const isRootDirDataFile = !isCurDirDataFile && this.fs.existsSync(rootDirDataFilePath);
+        const curDirDataFilePath = this.path.resolve(
+          this.dataFile
+        );
+        const rootDirDataFilePath = this.path.resolve(
+          process.cwd(),
+          this.dataFile
+        );
+        const isCurDirDataFile = this.fs.existsSync(
+          curDirDataFilePath
+        );
+        const isRootDirDataFile =
+          !isCurDirDataFile &&
+          this.fs.existsSync(rootDirDataFilePath);
         const jsondata = JSON.stringify(this.data);
         if (isCurDirDataFile) {
-          this.fs.writeFileSync(curDirDataFilePath, jsondata);
+          this.fs.writeFileSync(
+            curDirDataFilePath,
+            jsondata
+          );
         } else if (isRootDirDataFile) {
-          this.fs.writeFileSync(rootDirDataFilePath, jsondata);
+          this.fs.writeFileSync(
+            rootDirDataFilePath,
+            jsondata
+          );
         } else {
-          this.fs.writeFileSync(curDirDataFilePath, jsondata);
+          this.fs.writeFileSync(
+            curDirDataFilePath,
+            jsondata
+          );
         }
       }
     }
 
     lodash_get(source, path, defaultValue = undefined) {
-      const paths = path.replace(/\[(\d+)\]/g, ".$1").split(".");
+      const paths = path
+        .replace(/\[(\d+)\]/g, ".$1")
+        .split(".");
       let result = source;
       for (const p of paths) {
         result = Object(result)[p];
@@ -259,14 +312,19 @@ function Env(name, opts) {
 
     lodash_set(obj, path, value) {
       if (Object(obj) !== obj) return obj;
-      if (!Array.isArray(path)) path = path.toString().match(/[^.[\]]+/g) || [];
+      if (!Array.isArray(path))
+        path = path.toString().match(/[^.[\]]+/g) || [];
       path
         .slice(0, -1)
         .reduce(
           (a, c, i) =>
             Object(a[c]) === a[c]
               ? a[c]
-              : (a[c] = Math.abs(path[i + 1]) >> 0 === +path[i + 1] ? [] : {}),
+              : (a[c] =
+                  Math.abs(path[i + 1]) >> 0 ===
+                  +path[i + 1]
+                    ? []
+                    : {}),
           obj
         )[path[path.length - 1]] = value;
       return obj;
@@ -276,12 +334,16 @@ function Env(name, opts) {
       let val = this.getval(key);
       // 如果以 @
       if (/^@/.test(key)) {
-        const [, objkey, paths] = /^@(.*?)\.(.*?)$/.exec(key);
+        const [, objkey, paths] = /^@(.*?)\.(.*?)$/.exec(
+          key
+        );
         const objval = objkey ? this.getval(objkey) : "";
         if (objval) {
           try {
             const objedval = JSON.parse(objval);
-            val = objedval ? this.lodash_get(objedval, paths, "") : val;
+            val = objedval
+              ? this.lodash_get(objedval, paths, "")
+              : val;
           } catch (e) {
             val = "";
           }
@@ -293,17 +355,29 @@ function Env(name, opts) {
     setdata(val, key) {
       let issuc = false;
       if (/^@/.test(key)) {
-        const [, objkey, paths] = /^@(.*?)\.(.*?)$/.exec(key);
+        const [, objkey, paths] = /^@(.*?)\.(.*?)$/.exec(
+          key
+        );
         const objdat = this.getval(objkey);
-        const objval = objkey ? (objdat === "null" ? null : objdat || "{}") : "{}";
+        const objval = objkey
+          ? objdat === "null"
+            ? null
+            : objdat || "{}"
+          : "{}";
         try {
           const objedval = JSON.parse(objval);
           this.lodash_set(objedval, paths, val);
-          issuc = this.setval(JSON.stringify(objedval), objkey);
+          issuc = this.setval(
+            JSON.stringify(objedval),
+            objkey
+          );
         } catch (e) {
           const objedval = {};
           this.lodash_set(objedval, paths, val);
-          issuc = this.setval(JSON.stringify(objedval), objkey);
+          issuc = this.setval(
+            JSON.stringify(objedval),
+            objkey
+          );
         }
       } else {
         issuc = this.setval(val, key);
@@ -341,11 +415,18 @@ function Env(name, opts) {
 
     initGotEnv(opts) {
       this.got = this.got ? this.got : require("got");
-      this.cktough = this.cktough ? this.cktough : require("tough-cookie");
-      this.ckjar = this.ckjar ? this.ckjar : new this.cktough.CookieJar();
+      this.cktough = this.cktough
+        ? this.cktough
+        : require("tough-cookie");
+      this.ckjar = this.ckjar
+        ? this.ckjar
+        : new this.cktough.CookieJar();
       if (opts) {
         opts.headers = opts.headers ? opts.headers : {};
-        if (undefined === opts.headers.Cookie && undefined === opts.cookieJar) {
+        if (
+          undefined === opts.headers.Cookie &&
+          undefined === opts.cookieJar
+        ) {
           opts.cookieJar = this.ckjar;
         }
       }
@@ -379,7 +460,12 @@ function Env(name, opts) {
         }
         $task.fetch(opts).then(
           (resp) => {
-            const { statusCode: status, statusCode, headers, body } = resp;
+            const {
+              statusCode: status,
+              statusCode,
+              headers,
+              body
+            } = resp;
             callback(
               null,
               {
@@ -399,7 +485,9 @@ function Env(name, opts) {
           .on("redirect", (resp, nextOpts) => {
             try {
               if (resp.headers["set-cookie"]) {
-                const ck = resp.headers["set-cookie"].map(this.cktough.Cookie.parse).toString();
+                const ck = resp.headers["set-cookie"]
+                  .map(this.cktough.Cookie.parse)
+                  .toString();
                 if (ck) {
                   this.ckjar.setCookieSync(ck, null);
                 }
@@ -412,7 +500,12 @@ function Env(name, opts) {
           })
           .then(
             (resp) => {
-              const { statusCode: status, statusCode, headers, body } = resp;
+              const {
+                statusCode: status,
+                statusCode,
+                headers,
+                body
+              } = resp;
               callback(
                 null,
                 {
@@ -425,7 +518,8 @@ function Env(name, opts) {
               );
             },
             (err) => {
-              const { message: error, response: resp } = err;
+              const { message: error, response: resp } =
+                err;
               callback(error, resp, resp && resp.body);
             }
           );
@@ -434,10 +528,16 @@ function Env(name, opts) {
 
     post(opts, callback = () => {}) {
       // 如果指定了请求体, 但没指定`Content-Type`, 则自动生成
-      if (opts.body && opts.headers && !opts.headers["Content-Type"]) {
-        opts.headers["Content-Type"] = "application/x-www-form-urlencoded";
+      if (
+        opts.body &&
+        opts.headers &&
+        !opts.headers["Content-Type"]
+      ) {
+        opts.headers["Content-Type"] =
+          "application/x-www-form-urlencoded";
       }
-      if (opts.headers) delete opts.headers["Content-Length"];
+      if (opts.headers)
+        delete opts.headers["Content-Length"];
       if (this.isSurge() || this.isLoon()) {
         if (this.isSurge() && this.isNeedRewrite) {
           opts.headers = opts.headers || {};
@@ -462,7 +562,12 @@ function Env(name, opts) {
         }
         $task.fetch(opts).then(
           (resp) => {
-            const { statusCode: status, statusCode, headers, body } = resp;
+            const {
+              statusCode: status,
+              statusCode,
+              headers,
+              body
+            } = resp;
             callback(
               null,
               {
@@ -481,7 +586,12 @@ function Env(name, opts) {
         const { url, ..._opts } = opts;
         this.got.post(url, _opts).then(
           (resp) => {
-            const { statusCode: status, statusCode, headers, body } = resp;
+            const {
+              statusCode: status,
+              statusCode,
+              headers,
+              body
+            } = resp;
             callback(
               null,
               {
@@ -521,12 +631,19 @@ function Env(name, opts) {
         S: now.getMilliseconds()
       };
       if (/(y+)/.test(fmt))
-        fmt = fmt.replace(RegExp.$1, (now.getFullYear() + "").substr(4 - RegExp.$1.length));
+        fmt = fmt.replace(
+          RegExp.$1,
+          (now.getFullYear() + "").substr(
+            4 - RegExp.$1.length
+          )
+        );
       for (let k in o)
         if (new RegExp("(" + k + ")").test(fmt))
           fmt = fmt.replace(
             RegExp.$1,
-            RegExp.$1.length == 1 ? o[k] : ("00" + o[k]).substr(("" + o[k]).length)
+            RegExp.$1.length == 1
+              ? o[k]
+              : ("00" + o[k]).substr(("" + o[k]).length)
           );
       return fmt;
     }
@@ -563,21 +680,32 @@ function Env(name, opts) {
           else return undefined;
         } else if (typeof rawopts === "object") {
           if (this.isLoon()) {
-            let openUrl = rawopts.openUrl || rawopts.url || rawopts["open-url"];
-            let mediaUrl = rawopts.mediaUrl || rawopts["media-url"];
+            let openUrl =
+              rawopts.openUrl ||
+              rawopts.url ||
+              rawopts["open-url"];
+            let mediaUrl =
+              rawopts.mediaUrl || rawopts["media-url"];
             return {
               openUrl,
               mediaUrl
             };
           } else if (this.isQuanX()) {
-            let openUrl = rawopts["open-url"] || rawopts.url || rawopts.openUrl;
-            let mediaUrl = rawopts["media-url"] || rawopts.mediaUrl;
+            let openUrl =
+              rawopts["open-url"] ||
+              rawopts.url ||
+              rawopts.openUrl;
+            let mediaUrl =
+              rawopts["media-url"] || rawopts.mediaUrl;
             return {
               "open-url": openUrl,
               "media-url": mediaUrl
             };
           } else if (this.isSurge()) {
-            let openUrl = rawopts.url || rawopts.openUrl || rawopts["open-url"];
+            let openUrl =
+              rawopts.url ||
+              rawopts.openUrl ||
+              rawopts["open-url"];
             return {
               url: openUrl
             };
@@ -588,13 +716,21 @@ function Env(name, opts) {
       };
       if (!this.isMute) {
         if (this.isSurge() || this.isLoon()) {
-          $notification.post(title, subt, desc, toEnvOpts(opts));
+          $notification.post(
+            title,
+            subt,
+            desc,
+            toEnvOpts(opts)
+          );
         } else if (this.isQuanX()) {
           $notify(title, subt, desc, toEnvOpts(opts));
         }
       }
       if (!this.isMuteLog) {
-        let logs = ["", "==============📣系统通知📣=============="];
+        let logs = [
+          "",
+          "==============📣系统通知📣=============="
+        ];
         logs.push(title);
         subt ? logs.push(subt) : "";
         desc ? logs.push(desc) : "";
@@ -611,7 +747,10 @@ function Env(name, opts) {
     }
 
     logErr(err, msg) {
-      const isPrintSack = !this.isSurge() && !this.isQuanX() && !this.isLoon();
+      const isPrintSack =
+        !this.isSurge() &&
+        !this.isQuanX() &&
+        !this.isLoon();
       if (!isPrintSack) {
         this.log("", `❗️${this.name}, 错误!`, err);
       } else {
@@ -620,15 +759,24 @@ function Env(name, opts) {
     }
 
     wait(time) {
-      return new Promise((resolve) => setTimeout(resolve, time));
+      return new Promise((resolve) =>
+        setTimeout(resolve, time)
+      );
     }
 
     done(val = {}) {
       const endTime = new Date().getTime();
       const costTime = (endTime - this.startTime) / 1000;
-      this.log("", `🔔${this.name}, 结束! 🕛 ${costTime} 秒`);
+      this.log(
+        "",
+        `🔔${this.name}, 结束! 🕛 ${costTime} 秒`
+      );
       this.log();
-      if (this.isSurge() || this.isQuanX() || this.isLoon()) {
+      if (
+        this.isSurge() ||
+        this.isQuanX() ||
+        this.isLoon()
+      ) {
         $done(val);
       }
     }

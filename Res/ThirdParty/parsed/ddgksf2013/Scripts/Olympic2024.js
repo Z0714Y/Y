@@ -59,7 +59,9 @@ async function getinfo() {
 async function showmsg() {
   let t = JSON.parse($.jsonBody);
   for (
-    i = 0, $.msr = "名次  国家  金\uD83E\uDD47  银\uD83E\uDD48  铜\uD83E\uDD49  总数\n";
+    i = 0,
+      $.msr =
+        "名次  国家  金\uD83E\uDD47  银\uD83E\uDD48  铜\uD83E\uDD49  总数\n";
     i < 5;
     i++
   ) {
@@ -83,7 +85,8 @@ async function showmsg() {
   (($.subt = "\n"),
     $.msg($.name, $.subt, $.msr, {
       "open-url": "https://t.me/ddgksf2021",
-      "media-url": "https://s2.loli.net/2024/07/27/vaK6ExBzHgsW98e.png"
+      "media-url":
+        "https://s2.loli.net/2024/07/27/vaK6ExBzHgsW98e.png"
     }));
 }
 (async () => {

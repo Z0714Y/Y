@@ -11,12 +11,20 @@ $task.fetch(Url).then(
   (response) => {
     body = JSON.parse(response.body);
     let info = "";
-    body["data"]["list"]["vlist"].forEach((element, index) => {
-      index++;
-      let scheme = `bilibili://av/${element["aid"]}`;
-      let play = element["play"];
-      info += index + ": " + element["title"] + "\n" + scheme + "\n";
-    });
+    body["data"]["list"]["vlist"].forEach(
+      (element, index) => {
+        index++;
+        let scheme = `bilibili://av/${element["aid"]}`;
+        let play = element["play"];
+        info +=
+          index +
+          ": " +
+          element["title"] +
+          "\n" +
+          scheme +
+          "\n";
+      }
+    );
     $notify("播放排行前10", "长按进入", info);
     $done({});
   },

@@ -19,29 +19,43 @@ function _0x134e(_0x30c9be, _0x1d0372) {
       let _0x26efbc = _0x348a4d[_0x134e31];
       if (_0x134e["sKnpOr"] === undefined) {
         var _0x508fa4 = function (_0x4a2f98) {
-          const _0x243c06 = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=";
+          const _0x243c06 =
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=";
           let _0x35646f = "",
             _0xf54e86 = "";
           for (
-            let _0x34a007 = 0x0, _0xc9a30e, _0xbcfee8, _0x2c42e9 = 0x0;
+            let _0x34a007 = 0x0,
+              _0xc9a30e,
+              _0xbcfee8,
+              _0x2c42e9 = 0x0;
             (_0xbcfee8 = _0x4a2f98["charAt"](_0x2c42e9++));
             ~_0xbcfee8 &&
-            ((_0xc9a30e = _0x34a007 % 0x4 ? _0xc9a30e * 0x40 + _0xbcfee8 : _0xbcfee8),
+            ((_0xc9a30e =
+              _0x34a007 % 0x4
+                ? _0xc9a30e * 0x40 + _0xbcfee8
+                : _0xbcfee8),
             _0x34a007++ % 0x4)
               ? (_0x35646f += String["fromCharCode"](
-                  0xff & (_0xc9a30e >> ((-0x2 * _0x34a007) & 0x6))
+                  0xff &
+                    (_0xc9a30e >>
+                      ((-0x2 * _0x34a007) & 0x6))
                 ))
               : 0x0
           ) {
             _0xbcfee8 = _0x243c06["indexOf"](_0xbcfee8);
           }
           for (
-            let _0x3eb6d1 = 0x0, _0xc06f22 = _0x35646f["length"];
+            let _0x3eb6d1 = 0x0,
+              _0xc06f22 = _0x35646f["length"];
             _0x3eb6d1 < _0xc06f22;
             _0x3eb6d1++
           ) {
             _0xf54e86 +=
-              "%" + ("00" + _0x35646f["charCodeAt"](_0x3eb6d1)["toString"](0x10))["slice"](-0x2);
+              "%" +
+              ("00" +
+                _0x35646f["charCodeAt"](_0x3eb6d1)[
+                  "toString"
+                ](0x10))["slice"](-0x2);
           }
           return decodeURIComponent(_0xf54e86);
         };
@@ -52,42 +66,67 @@ function _0x134e(_0x30c9be, _0x1d0372) {
             _0x24401f = "";
           _0x321b9e = _0x508fa4(_0x321b9e);
           let _0x8677d;
-          for (_0x8677d = 0x0; _0x8677d < 0x100; _0x8677d++) {
+          for (
+            _0x8677d = 0x0;
+            _0x8677d < 0x100;
+            _0x8677d++
+          ) {
             _0x4754b5[_0x8677d] = _0x8677d;
           }
-          for (_0x8677d = 0x0; _0x8677d < 0x100; _0x8677d++) {
+          for (
+            _0x8677d = 0x0;
+            _0x8677d < 0x100;
+            _0x8677d++
+          ) {
             ((_0x5b34aa =
               (_0x5b34aa +
                 _0x4754b5[_0x8677d] +
-                _0x1ac65f["charCodeAt"](_0x8677d % _0x1ac65f["length"])) %
+                _0x1ac65f["charCodeAt"](
+                  _0x8677d % _0x1ac65f["length"]
+                )) %
               0x100),
               (_0x496339 = _0x4754b5[_0x8677d]),
               (_0x4754b5[_0x8677d] = _0x4754b5[_0x5b34aa]),
               (_0x4754b5[_0x5b34aa] = _0x496339));
           }
           ((_0x8677d = 0x0), (_0x5b34aa = 0x0));
-          for (let _0x277db0 = 0x0; _0x277db0 < _0x321b9e["length"]; _0x277db0++) {
+          for (
+            let _0x277db0 = 0x0;
+            _0x277db0 < _0x321b9e["length"];
+            _0x277db0++
+          ) {
             ((_0x8677d = (_0x8677d + 0x1) % 0x100),
-              (_0x5b34aa = (_0x5b34aa + _0x4754b5[_0x8677d]) % 0x100),
+              (_0x5b34aa =
+                (_0x5b34aa + _0x4754b5[_0x8677d]) % 0x100),
               (_0x496339 = _0x4754b5[_0x8677d]),
               (_0x4754b5[_0x8677d] = _0x4754b5[_0x5b34aa]),
               (_0x4754b5[_0x5b34aa] = _0x496339),
               (_0x24401f += String["fromCharCode"](
                 _0x321b9e["charCodeAt"](_0x277db0) ^
-                  _0x4754b5[(_0x4754b5[_0x8677d] + _0x4754b5[_0x5b34aa]) % 0x100]
+                  _0x4754b5[
+                    (_0x4754b5[_0x8677d] +
+                      _0x4754b5[_0x5b34aa]) %
+                      0x100
+                  ]
               )));
           }
           return _0x24401f;
         };
-        ((_0x134e["tTASUh"] = _0xf9e735), (_0x30c9be = arguments), (_0x134e["sKnpOr"] = !![]));
+        ((_0x134e["tTASUh"] = _0xf9e735),
+          (_0x30c9be = arguments),
+          (_0x134e["sKnpOr"] = !![]));
       }
       const _0x54d91b = _0x348a4d[0x0],
         _0x2de71a = _0x134e31 + _0x54d91b,
         _0x1a528a = _0x30c9be[_0x2de71a];
       return (
         !_0x1a528a
-          ? (_0x134e["OGiMbo"] === undefined && (_0x134e["OGiMbo"] = !![]),
-            (_0x26efbc = _0x134e["tTASUh"](_0x26efbc, _0x5a968c)),
+          ? (_0x134e["OGiMbo"] === undefined &&
+              (_0x134e["OGiMbo"] = !![]),
+            (_0x26efbc = _0x134e["tTASUh"](
+              _0x26efbc,
+              _0x5a968c
+            )),
             (_0x30c9be[_0x2de71a] = _0x26efbc))
           : (_0x26efbc = _0x1a528a),
         _0x26efbc
@@ -97,12 +136,26 @@ function _0x134e(_0x30c9be, _0x1d0372) {
   );
 }
 const _0x19ed6c = _0x134e;
-((function (_0x24174b, _0x2ab1fa, _0x8a363, _0x51c61a, _0x2ca213, _0x12d9cf, _0xdfe501) {
+((function (
+  _0x24174b,
+  _0x2ab1fa,
+  _0x8a363,
+  _0x51c61a,
+  _0x2ca213,
+  _0x12d9cf,
+  _0xdfe501
+) {
   return (
     (_0x24174b = _0x24174b >> 0x6),
     (_0x12d9cf = "hs"),
     (_0xdfe501 = "hs"),
-    (function (_0x30cfe1, _0xd5b942, _0x3e641e, _0x47a949, _0x4a88fa) {
+    (function (
+      _0x30cfe1,
+      _0xd5b942,
+      _0x3e641e,
+      _0x47a949,
+      _0x4a88fa
+    ) {
       const _0x4c0f67 = _0x134e;
       ((_0x47a949 = "tfi"),
         (_0x12d9cf = _0x47a949 + _0x12d9cf),
@@ -124,7 +177,8 @@ const _0x19ed6c = _0x134e;
             parseInt(_0x4c0f67(0x240, "e[Ip")) / 0x7 +
             (parseInt(_0x4c0f67(0x269, "8OPc")) / 0x8) *
               (-parseInt(_0x4c0f67(0x281, "C99j")) / 0x9) +
-            (parseInt(_0x4c0f67(0x221, "m53F")) / 0xa) * (parseInt(_0x4c0f67(0x268, "e[Ip")) / 0xb);
+            (parseInt(_0x4c0f67(0x221, "m53F")) / 0xa) *
+              (parseInt(_0x4c0f67(0x268, "e[Ip")) / 0xb);
         } catch (_0x17cffd) {
           _0x47a949 = _0x3e641e;
         } finally {
@@ -136,7 +190,13 @@ const _0x19ed6c = _0x134e;
                 : (_0x2ca213 = _0x4a88fa)
               : (_0x3e641e = _0x4a88fa);
           else {
-            if (_0x3e641e == _0x2ca213["replace"](/[LRfkqeKWgUrPHJMxVw=]/g, "")) {
+            if (
+              _0x3e641e ==
+              _0x2ca213["replace"](
+                /[LRfkqeKWgUrPHJMxVw=]/g,
+                ""
+              )
+            ) {
               if (_0x47a949 === _0xd5b942) {
                 _0x1a6a84["un" + _0x12d9cf](_0x4a88fa);
                 break;
@@ -149,7 +209,15 @@ const _0x19ed6c = _0x134e;
     })(
       _0x8a363,
       _0x2ab1fa,
-      function (_0x3952f0, _0x193399, _0x342f1b, _0x163f3d, _0x491c2f, _0x2f8a82, _0x52a9a6) {
+      function (
+        _0x3952f0,
+        _0x193399,
+        _0x342f1b,
+        _0x163f3d,
+        _0x491c2f,
+        _0x2f8a82,
+        _0x52a9a6
+      ) {
         return (
           (_0x193399 = "\x73\x70\x6c\x69\x74"),
           (_0x3952f0 = arguments[0x0]),
@@ -414,74 +482,108 @@ function _0x348a() {
 let body = $response[_0x19ed6c(0x265, "HV*f")];
 if (body) {
   switch (!![]) {
-    case /api\/sns\/v\d+\/note\/widgets/[_0x19ed6c(0x276, "SAj(")](
-      $request[_0x19ed6c(0x230, "UbsI")]
-    ):
+    case /api\/sns\/v\d+\/note\/widgets/[
+      _0x19ed6c(0x276, "SAj(")
+    ]($request[_0x19ed6c(0x230, "UbsI")]):
       try {
         let obj = JSON[_0x19ed6c(0x22b, "E1LV")](body);
-        ((obj[_0x19ed6c(0x289, "&m^h")] = {}), (body = JSON[_0x19ed6c(0x1ec, "a)]g")](obj)));
+        ((obj[_0x19ed6c(0x289, "&m^h")] = {}),
+          (body = JSON[_0x19ed6c(0x1ec, "a)]g")](obj)));
       } catch (_0x14a971) {
-        console[_0x19ed6c(0x228, "*m[o")]("widgets:\x20" + _0x14a971);
+        console[_0x19ed6c(0x228, "*m[o")](
+          "widgets:\x20" + _0x14a971
+        );
       }
       break;
-    case /api\/sns\/v\d+\/note\/live_photo\/save/[_0x19ed6c(0x282, "&Y^u")](
-      $request[_0x19ed6c(0x224, "2JB6")]
-    ):
+    case /api\/sns\/v\d+\/note\/live_photo\/save/[
+      _0x19ed6c(0x282, "&Y^u")
+    ]($request[_0x19ed6c(0x224, "2JB6")]):
       try {
         let obj = JSON["parse"](body);
-        ((obj[_0x19ed6c(0x24b, "mjsQ")][_0x19ed6c(0x1de, "CH)d")] = JSON[_0x19ed6c(0x252, "*m[o")](
+        ((obj[_0x19ed6c(0x24b, "mjsQ")][
+          _0x19ed6c(0x1de, "CH)d")
+        ] = JSON[_0x19ed6c(0x252, "*m[o")](
           $[_0x19ed6c(0x216, "REr2")]($["RedBookPhotoKey"])
         )),
           (body = JSON[_0x19ed6c(0x25e, "Dk@$")](obj)));
       } catch (_0x4dd8b7) {
-        console[_0x19ed6c(0x251, ")UKv")](_0x19ed6c(0x237, "CH)d") + _0x4dd8b7);
+        console[_0x19ed6c(0x251, ")UKv")](
+          _0x19ed6c(0x237, "CH)d") + _0x4dd8b7
+        );
       }
       break;
-    case /api\/sns\/v\d+\/note\/video\/save/[_0x19ed6c(0x234, "a)]g")](
-      $request[_0x19ed6c(0x278, "#e@&")]
-    ):
+    case /api\/sns\/v\d+\/note\/video\/save/[
+      _0x19ed6c(0x234, "a)]g")
+    ]($request[_0x19ed6c(0x278, "#e@&")]):
       try {
         let obj = JSON[_0x19ed6c(0x21a, "2JB6")](body),
           tmp = JSON[_0x19ed6c(0x206, "(*gv")](
-            $[_0x19ed6c(0x238, "MdyZ")]($[_0x19ed6c(0x1fd, "EXC^")])
+            $[_0x19ed6c(0x238, "MdyZ")](
+              $[_0x19ed6c(0x1fd, "EXC^")]
+            )
           );
         for (let module of tmp) {
-          module["note_id"] == obj[_0x19ed6c(0x1fa, "TG0M")]["note_id"] && (obj["data"] = module);
+          module["note_id"] ==
+            obj[_0x19ed6c(0x1fa, "TG0M")]["note_id"] &&
+            (obj["data"] = module);
         }
         body = JSON[_0x19ed6c(0x24a, "eJ2l")](obj);
       } catch (_0x4ce23a) {
-        console[_0x19ed6c(0x22a, "Veb$")]("video:\x20" + _0x4ce23a);
+        console[_0x19ed6c(0x22a, "Veb$")](
+          "video:\x20" + _0x4ce23a
+        );
       }
       break;
-    case /api\/sns\/v\d+\/note\/comment\/list/[_0x19ed6c(0x282, "&Y^u")](
-      $request[_0x19ed6c(0x212, "![kg")]
-    ):
+    case /api\/sns\/v\d+\/note\/comment\/list/[
+      _0x19ed6c(0x282, "&Y^u")
+    ]($request[_0x19ed6c(0x212, "![kg")]):
       try {
         let obj = JSON[_0x19ed6c(0x25f, "REr2")](body);
-        for (let module of obj[_0x19ed6c(0x27b, "pHXl")]["comments"]) {
+        for (let module of obj[_0x19ed6c(0x27b, "pHXl")][
+          "comments"
+        ]) {
           if (module["pictures"]) {
-            ((module[_0x19ed6c(0x1d0, "EXC^")][_0x19ed6c(0x20b, "UbsI")] =
-              module[_0x19ed6c(0x1d5, "#MN0")][_0x19ed6c(0x27d, "mUNT")]),
-              delete module[_0x19ed6c(0x208, "2JB6")][_0x19ed6c(0x261, "E1LV")]);
+            ((module[_0x19ed6c(0x1d0, "EXC^")][
+              _0x19ed6c(0x20b, "UbsI")
+            ] =
+              module[_0x19ed6c(0x1d5, "#MN0")][
+                _0x19ed6c(0x27d, "mUNT")
+              ]),
+              delete module[_0x19ed6c(0x208, "2JB6")][
+                _0x19ed6c(0x261, "E1LV")
+              ]);
             for (let item of module["pictures"]) {
               item["meme_package"]?.["image_url"] &&
-                ((item[_0x19ed6c(0x1cd, "$Vpd")] = item[_0x19ed6c(0x231, "*m[o")]["image_url"]),
+                ((item[_0x19ed6c(0x1cd, "$Vpd")] =
+                  item[_0x19ed6c(0x231, "*m[o")][
+                    "image_url"
+                  ]),
                 (item[_0x19ed6c(0x27c, "MdyZ")] =
-                  item[_0x19ed6c(0x1ff, "jyv8")][_0x19ed6c(0x1ae, "#e@&")]));
+                  item[_0x19ed6c(0x1ff, "jyv8")][
+                    _0x19ed6c(0x1ae, "#e@&")
+                  ]));
             }
           }
         }
         body = JSON[_0x19ed6c(0x258, "#e@&")](obj);
       } catch (_0x5d5d1e) {
-        console["log"](_0x19ed6c(0x20c, "N]1p") + _0x5d5d1e);
+        console["log"](
+          _0x19ed6c(0x20c, "N]1p") + _0x5d5d1e
+        );
       }
       break;
-    case /api\/sns\/v\d+\/note\/redtube/[_0x19ed6c(0x25b, "HV*f")]($request["url"]):
+    case /api\/sns\/v\d+\/note\/redtube/[
+      _0x19ed6c(0x25b, "HV*f")
+    ]($request["url"]):
       try {
         let obj = JSON[_0x19ed6c(0x1b5, "WIYR")](body);
-        for (let module of obj[_0x19ed6c(0x1b6, "a)]g")][_0x19ed6c(0x20e, "PGqV")]) {
-          (module["related_goods_num"] && (module["related_goods_num"] = 0x0),
-            module["has_related_goods"] && (module[_0x19ed6c(0x256, "e[Ip")] = ![]),
+        for (let module of obj[_0x19ed6c(0x1b6, "a)]g")][
+          _0x19ed6c(0x20e, "PGqV")
+        ]) {
+          (module["related_goods_num"] &&
+            (module["related_goods_num"] = 0x0),
+            module["has_related_goods"] &&
+              (module[_0x19ed6c(0x256, "e[Ip")] = ![]),
             module["media_save_config"] &&
               (module["media_save_config"] = {
                 disable_save: ![],
@@ -489,7 +591,9 @@ if (body) {
                 disable_weibo_cover: !![]
               }),
             module["share_info"] &&
-              (module[_0x19ed6c(0x1b7, "C99j")][_0x19ed6c(0x263, "fD9*")] = [
+              (module[_0x19ed6c(0x1b7, "C99j")][
+                _0x19ed6c(0x263, "fD9*")
+              ] = [
                 { type: _0x19ed6c(0x1c3, "![kg") },
                 { type: _0x19ed6c(0x236, "a)]g") },
                 { type: _0x19ed6c(0x1ce, "PGqV") },
@@ -502,22 +606,34 @@ if (body) {
         }
         body = JSON[_0x19ed6c(0x259, "PGqV")](obj);
       } catch (_0x5de5b3) {
-        console[_0x19ed6c(0x270, "e[Ip")]("redtube:\x20" + _0x5de5b3);
+        console[_0x19ed6c(0x270, "e[Ip")](
+          "redtube:\x20" + _0x5de5b3
+        );
       }
       break;
-    case /api\/sns\/v\d+\/note\/(tab|video)feed/["test"]($request["url"]):
+    case /api\/sns\/v\d+\/note\/(tab|video)feed/["test"](
+      $request["url"]
+    ):
       try {
         let obj = JSON[_0x19ed6c(0x24d, "#MN0")](body),
           datas = [];
         try {
-          datas = JSON["parse"]($[_0x19ed6c(0x1c1, "Veb$")]($[_0x19ed6c(0x21c, "(*gv")]) || "[]");
+          datas = JSON["parse"](
+            $[_0x19ed6c(0x1c1, "Veb$")](
+              $[_0x19ed6c(0x21c, "(*gv")]
+            ) || "[]"
+          );
         } catch {
           datas = [];
         }
-        let modules = obj["data"][_0x19ed6c(0x20e, "PGqV")] || obj[_0x19ed6c(0x1bd, "UlNo")];
+        let modules =
+          obj["data"][_0x19ed6c(0x20e, "PGqV")] ||
+          obj[_0x19ed6c(0x1bd, "UlNo")];
         for (let module of modules) {
-          module[_0x19ed6c(0x215, "SAj(")] && (module["related_goods_num"] = 0x0);
-          module["has_related_goods"] && (module[_0x19ed6c(0x21d, "m53F")] = ![]);
+          module[_0x19ed6c(0x215, "SAj(")] &&
+            (module["related_goods_num"] = 0x0);
+          module["has_related_goods"] &&
+            (module[_0x19ed6c(0x21d, "m53F")] = ![]);
           module["media_save_config"] &&
             (module[_0x19ed6c(0x23a, "jyv8")] = {
               disable_save: ![],
@@ -525,7 +641,9 @@ if (body) {
               disable_weibo_cover: !![]
             });
           module[_0x19ed6c(0x1d4, "#e@&")] &&
-            (module["share_info"][_0x19ed6c(0x218, "EXC^")] = [
+            (module["share_info"][
+              _0x19ed6c(0x218, "EXC^")
+            ] = [
               { type: _0x19ed6c(0x213, "e[Ip") },
               { type: "generate_image" },
               { type: _0x19ed6c(0x1f6, "ZDuy") },
@@ -535,48 +653,73 @@ if (body) {
               { type: _0x19ed6c(0x22e, "VT6s") },
               { type: _0x19ed6c(0x26f, "UlNo") }
             ]);
-          Array[_0x19ed6c(0x205, "qa0@")](module[_0x19ed6c(0x1db, "$Vpd")]) &&
-            module[_0x19ed6c(0x24f, "SAj(")]["forEach"]((_0x2c8a8f) => {
-              const _0x57db6c = _0x19ed6c;
-              ((_0x2c8a8f[_0x57db6c(0x1eb, "2JB6")] = !![]), delete _0x2c8a8f["reason"]);
-            });
+          Array[_0x19ed6c(0x205, "qa0@")](
+            module[_0x19ed6c(0x1db, "$Vpd")]
+          ) &&
+            module[_0x19ed6c(0x24f, "SAj(")]["forEach"](
+              (_0x2c8a8f) => {
+                const _0x57db6c = _0x19ed6c;
+                ((_0x2c8a8f[_0x57db6c(0x1eb, "2JB6")] =
+                  !![]),
+                  delete _0x2c8a8f["reason"]);
+              }
+            );
           if (
-            module["video_info_v2"]?.["media"]?.[_0x19ed6c(0x1ba, "fD9*")]?.[
-              _0x19ed6c(0x214, "#e@&")
-            ]
+            module["video_info_v2"]?.["media"]?.[
+              _0x19ed6c(0x1ba, "fD9*")
+            ]?.[_0x19ed6c(0x214, "#e@&")]
           ) {
             let idata = {};
             ((idata[_0x19ed6c(0x1da, "&m^h")] = 0x2),
-              (idata[_0x19ed6c(0x280, "e[Ip")] = module["id"]),
+              (idata[_0x19ed6c(0x280, "e[Ip")] =
+                module["id"]),
               (idata["download_url"] =
-                module[_0x19ed6c(0x1ee, "mjsQ")]["media"][_0x19ed6c(0x219, "mUNT")][
-                  _0x19ed6c(0x288, "MdyZ")
-                ][0x0]["master_url"]),
+                module[_0x19ed6c(0x1ee, "mjsQ")]["media"][
+                  _0x19ed6c(0x219, "mUNT")
+                ][_0x19ed6c(0x288, "MdyZ")][0x0][
+                  "master_url"
+                ]),
               datas[_0x19ed6c(0x229, "UlNo")](idata));
           }
         }
         while (datas[_0x19ed6c(0x22f, "fD9*")] > 0x64) {
           datas["shift"]();
         }
-        ($[_0x19ed6c(0x25a, "SAj(")](JSON["stringify"](datas), $[_0x19ed6c(0x26c, "Dk@$")]),
+        ($[_0x19ed6c(0x25a, "SAj(")](
+          JSON["stringify"](datas),
+          $[_0x19ed6c(0x26c, "Dk@$")]
+        ),
           (body = JSON[_0x19ed6c(0x275, "2JB6")](obj)));
       } catch (_0x178c67) {
         console["log"]("videofeed:\x20" + _0x178c67);
       }
       break;
-    case /api\/sns\/v\d+\/note\/feed/[_0x19ed6c(0x22c, "*m[o")]($request[_0x19ed6c(0x1fb, "&m^h")]):
+    case /api\/sns\/v\d+\/note\/feed/[
+      _0x19ed6c(0x22c, "*m[o")
+    ]($request[_0x19ed6c(0x1fb, "&m^h")]):
       try {
         let obj = JSON[_0x19ed6c(0x227, "#LHC")](body);
         for (let module of obj["data"]) {
-          module[_0x19ed6c(0x1af, "C99j")] && (module[_0x19ed6c(0x1e5, "EXC^")] = 0x0);
-          module["has_related_goods"] && (module[_0x19ed6c(0x235, "SAj(")] = ![]);
-          Array[_0x19ed6c(0x1ed, "hws&")](module[_0x19ed6c(0x226, "Gs](")]) &&
-            module[_0x19ed6c(0x1b3, "UlNo")]["forEach"]((_0x43b6ed) => {
-              const _0x1e5d99 = _0x19ed6c;
-              ((_0x43b6ed["enable"] = !![]), delete _0x43b6ed[_0x1e5d99(0x257, "MdyZ")]);
-            });
+          module[_0x19ed6c(0x1af, "C99j")] &&
+            (module[_0x19ed6c(0x1e5, "EXC^")] = 0x0);
+          module["has_related_goods"] &&
+            (module[_0x19ed6c(0x235, "SAj(")] = ![]);
+          Array[_0x19ed6c(0x1ed, "hws&")](
+            module[_0x19ed6c(0x226, "Gs](")]
+          ) &&
+            module[_0x19ed6c(0x1b3, "UlNo")]["forEach"](
+              (_0x43b6ed) => {
+                const _0x1e5d99 = _0x19ed6c;
+                ((_0x43b6ed["enable"] = !![]),
+                  delete _0x43b6ed[
+                    _0x1e5d99(0x257, "MdyZ")
+                  ]);
+              }
+            );
           if (module["note_list"])
-            for (let item of module[_0x19ed6c(0x266, "H3lv")]) {
+            for (let item of module[
+              _0x19ed6c(0x266, "H3lv")
+            ]) {
               item[_0x19ed6c(0x271, "SAj(")] = {
                 disable_save: ![],
                 disable_watermark: !![],
@@ -586,47 +729,62 @@ if (body) {
         }
         body = JSON[_0x19ed6c(0x24e, "1HXq")](obj);
       } catch (_0x327e2d) {
-        console[_0x19ed6c(0x262, "H3lv")](_0x19ed6c(0x20d, "SAj(") + _0x327e2d);
+        console[_0x19ed6c(0x262, "H3lv")](
+          _0x19ed6c(0x20d, "SAj(") + _0x327e2d
+        );
       }
       break;
-    case /api\/sns\/v\d+\/note\/imagefeed/[_0x19ed6c(0x1cf, "m53F")](
-      $request[_0x19ed6c(0x224, "2JB6")]
-    ):
+    case /api\/sns\/v\d+\/note\/imagefeed/[
+      _0x19ed6c(0x1cf, "m53F")
+    ]($request[_0x19ed6c(0x224, "2JB6")]):
       try {
         let obj = JSON[_0x19ed6c(0x21f, "MdyZ")](body),
           datas = [];
         try {
           datas = JSON[_0x19ed6c(0x1b1, "oS)!")](
-            $[_0x19ed6c(0x1c9, "pHXl")]($["RedBookPhotoKey"]) || "[]"
+            $[_0x19ed6c(0x1c9, "pHXl")](
+              $["RedBookPhotoKey"]
+            ) || "[]"
           );
         } catch {
           datas = [];
         }
         let modules = obj["data"]["items"] || obj["data"];
         for (let module of modules) {
-          module[_0x19ed6c(0x246, "2IM2")] && (module[_0x19ed6c(0x1df, "eJ2l")] = 0x0);
-          module["has_related_goods"] && (module[_0x19ed6c(0x286, "(*gv")] = ![]);
+          module[_0x19ed6c(0x246, "2IM2")] &&
+            (module[_0x19ed6c(0x1df, "eJ2l")] = 0x0);
+          module["has_related_goods"] &&
+            (module[_0x19ed6c(0x286, "(*gv")] = ![]);
           if (module["note_list"])
-            for (let item of module[_0x19ed6c(0x242, "C99j")]) {
+            for (let item of module[
+              _0x19ed6c(0x242, "C99j")
+            ]) {
               item[_0x19ed6c(0x24c, "oS)!")] = {
                 disable_save: ![],
                 disable_watermark: !![],
                 disable_weibo_cover: !![]
               };
               if (item["images_list"])
-                for (let it of item[_0x19ed6c(0x22d, "Dk@$")]) {
+                for (let it of item[
+                  _0x19ed6c(0x22d, "Dk@$")
+                ]) {
                   if (it[_0x19ed6c(0x260, "C99j")]) {
                     let idata = {};
                     ((idata["video_id"] =
-                      it[_0x19ed6c(0x232, "e[Ip")][_0x19ed6c(0x1fc, "VT6s")][
-                        _0x19ed6c(0x1ea, "eJ2l")
-                      ]),
-                      (idata[_0x19ed6c(0x241, "UbsI")] = it["live_photo_file_id"]),
+                      it[_0x19ed6c(0x232, "e[Ip")][
+                        _0x19ed6c(0x1fc, "VT6s")
+                      ][_0x19ed6c(0x1ea, "eJ2l")]),
+                      (idata[_0x19ed6c(0x241, "UbsI")] =
+                        it["live_photo_file_id"]),
                       (idata[_0x19ed6c(0x1ca, "ByjN")] =
-                        it[_0x19ed6c(0x201, "CH)d")][_0x19ed6c(0x23b, "e[Ip")][
-                          _0x19ed6c(0x219, "mUNT")
-                        ]["h265"][0x0][_0x19ed6c(0x273, "Dk@$")]),
-                      datas[_0x19ed6c(0x249, "m53F")](idata));
+                        it[_0x19ed6c(0x201, "CH)d")][
+                          _0x19ed6c(0x23b, "e[Ip")
+                        ][_0x19ed6c(0x219, "mUNT")][
+                          "h265"
+                        ][0x0][_0x19ed6c(0x273, "Dk@$")]),
+                      datas[_0x19ed6c(0x249, "m53F")](
+                        idata
+                      ));
                   }
                 }
             }
@@ -640,34 +798,46 @@ if (body) {
         ),
           (body = JSON[_0x19ed6c(0x1e0, "s94)")](obj)));
       } catch (_0x42a31e) {
-        console[_0x19ed6c(0x1dc, "mUNT")](_0x19ed6c(0x279, "e[Ip") + _0x42a31e);
+        console[_0x19ed6c(0x1dc, "mUNT")](
+          _0x19ed6c(0x279, "e[Ip") + _0x42a31e
+        );
       }
       break;
-    case /api\/sns\/v\d+\/homefeed\/categories\?/["test"]($request[_0x19ed6c(0x20f, "E1LV")]):
+    case /api\/sns\/v\d+\/homefeed\/categories\?/["test"](
+      $request[_0x19ed6c(0x20f, "E1LV")]
+    ):
       try {
         let obj = JSON["parse"](body);
-        ((obj[_0x19ed6c(0x26d, "HV*f")][_0x19ed6c(0x1be, "HV*f")] = obj[_0x19ed6c(0x274, "E1LV")][
-          "categories"
-        ][_0x19ed6c(0x247, "m53F")](
+        ((obj[_0x19ed6c(0x26d, "HV*f")][
+          _0x19ed6c(0x1be, "HV*f")
+        ] = obj[_0x19ed6c(0x274, "E1LV")]["categories"][
+          _0x19ed6c(0x247, "m53F")
+        ](
           (_0xb2e33a) =>
             !(
-              _0xb2e33a["oid"] == _0x19ed6c(0x23f, "UbsI") ||
-              _0xb2e33a[_0x19ed6c(0x223, "(*gv")] == "homefeed.sketch" ||
+              _0xb2e33a["oid"] ==
+                _0x19ed6c(0x23f, "UbsI") ||
+              _0xb2e33a[_0x19ed6c(0x223, "(*gv")] ==
+                "homefeed.sketch" ||
               _0xb2e33a["oid"] == "homefeed.live"
             )
         )),
           (body = JSON[_0x19ed6c(0x209, "MdyZ")](obj)));
       } catch (_0x2d0356) {
-        console[_0x19ed6c(0x25d, "N]1p")]("categories:\x20" + _0x2d0356);
+        console[_0x19ed6c(0x25d, "N]1p")](
+          "categories:\x20" + _0x2d0356
+        );
       }
       break;
-    case /api\/sns\/v\d+\/search\/hint/[_0x19ed6c(0x277, "8OPc")](
-      $request[_0x19ed6c(0x1dd, "REr2")]
-    ):
+    case /api\/sns\/v\d+\/search\/hint/[
+      _0x19ed6c(0x277, "8OPc")
+    ]($request[_0x19ed6c(0x1dd, "REr2")]):
       try {
         let obj = JSON["parse"](body);
         (obj["data"]?.[_0x19ed6c(0x23c, "Gs](")] &&
-          (obj[_0x19ed6c(0x203, "EXC^")][_0x19ed6c(0x1c5, "QP3T")] = [
+          (obj[_0x19ed6c(0x203, "EXC^")][
+            _0x19ed6c(0x1c5, "QP3T")
+          ] = [
             {
               title: "搜索笔记",
               type: "firstEnterOther#itemCfRecWord#搜索笔记#1",
@@ -676,10 +846,14 @@ if (body) {
           ]),
           (body = JSON[_0x19ed6c(0x1c4, "C99j")](obj)));
       } catch (_0x4597de) {
-        console["log"](_0x19ed6c(0x204, "jyv8") + _0x4597de);
+        console["log"](
+          _0x19ed6c(0x204, "jyv8") + _0x4597de
+        );
       }
       break;
-    case /api\/sns\/v\d+\/search\/hot_list/[_0x19ed6c(0x225, "qa0@")]($request["url"]):
+    case /api\/sns\/v\d+\/search\/hot_list/[
+      _0x19ed6c(0x225, "qa0@")
+    ]($request["url"]):
       try {
         let obj = JSON[_0x19ed6c(0x1bb, "a)]g")](body);
         ((obj["data"] = {
@@ -692,12 +866,14 @@ if (body) {
         }),
           (body = JSON["stringify"](obj)));
       } catch (_0x78c951) {
-        console[_0x19ed6c(0x1d3, "hws&")](_0x19ed6c(0x217, "H3lv") + _0x78c951);
+        console[_0x19ed6c(0x1d3, "hws&")](
+          _0x19ed6c(0x217, "H3lv") + _0x78c951
+        );
       }
       break;
-    case /api\/sns\/v\d+\/search\/trending/[_0x19ed6c(0x1d9, "fD9*")](
-      $request[_0x19ed6c(0x1f5, "SAj(")]
-    ):
+    case /api\/sns\/v\d+\/search\/trending/[
+      _0x19ed6c(0x1d9, "fD9*")
+    ]($request[_0x19ed6c(0x1f5, "SAj(")]):
       try {
         let obj = JSON["parse"](body);
         ((obj[_0x19ed6c(0x1ef, "(*gv")] = {
@@ -708,15 +884,19 @@ if (body) {
         }),
           (body = JSON[_0x19ed6c(0x1ad, "SAj(")](obj)));
       } catch (_0x48d226) {
-        console[_0x19ed6c(0x267, "4T]s")](_0x19ed6c(0x1c6, "MdyZ") + _0x48d226);
+        console[_0x19ed6c(0x267, "4T]s")](
+          _0x19ed6c(0x1c6, "MdyZ") + _0x48d226
+        );
       }
       break;
-    case /api\/sns\/v\d+\/system_service\/splash_config/[_0x19ed6c(0x1cf, "m53F")](
-      $request[_0x19ed6c(0x1c2, "Gs](")]
-    ):
+    case /api\/sns\/v\d+\/system_service\/splash_config/[
+      _0x19ed6c(0x1cf, "m53F")
+    ]($request[_0x19ed6c(0x1c2, "Gs](")]):
       try {
         let obj = JSON[_0x19ed6c(0x202, "#e@&")](body);
-        (obj[_0x19ed6c(0x211, ")UKv")][_0x19ed6c(0x27a, "EXC^")]["forEach"]((_0x1fc624) => {
+        (obj[_0x19ed6c(0x211, ")UKv")][
+          _0x19ed6c(0x27a, "EXC^")
+        ]["forEach"]((_0x1fc624) => {
           const _0x6afe56 = _0x19ed6c,
             _0x39f025 = {
               OcYpl: _0x6afe56(0x243, "Gs]("),
@@ -726,8 +906,10 @@ if (body) {
               },
               uaBPj: "mSnzi"
             };
-          ((_0x1fc624[_0x6afe56(0x1d2, "e[Ip")] = _0x39f025[_0x6afe56(0x200, "Dk@$")]),
-            (_0x1fc624[_0x6afe56(0x1f4, ")UKv")] = _0x39f025[_0x6afe56(0x1fe, "Dk@$")]),
+          ((_0x1fc624[_0x6afe56(0x1d2, "e[Ip")] =
+            _0x39f025[_0x6afe56(0x200, "Dk@$")]),
+            (_0x1fc624[_0x6afe56(0x1f4, ")UKv")] =
+              _0x39f025[_0x6afe56(0x1fe, "Dk@$")]),
             _0x1fc624[_0x6afe56(0x1cc, "Dk@$")] &&
               (_0x39f025[_0x6afe56(0x27e, "#LHC")](
                 _0x39f025["uaBPj"],
@@ -738,40 +920,63 @@ if (body) {
                     disable_watermark: !![],
                     disable_weibo_cover: !![]
                   })
-                : _0x1fc624["ads"][_0x6afe56(0x23e, "Gs](")]((_0x358d94) => {
+                : _0x1fc624["ads"][
+                    _0x6afe56(0x23e, "Gs](")
+                  ]((_0x358d94) => {
                     const _0x18cc68 = _0x6afe56;
-                    ((_0x358d94[_0x18cc68(0x250, "UbsI")] = _0x18cc68(0x1bc, "jyv8")),
-                      (_0x358d94[_0x18cc68(0x285, "m53F")] = _0x39f025[_0x18cc68(0x20a, "QP3T")]));
+                    ((_0x358d94[_0x18cc68(0x250, "UbsI")] =
+                      _0x18cc68(0x1bc, "jyv8")),
+                      (_0x358d94[_0x18cc68(0x285, "m53F")] =
+                        _0x39f025[
+                          _0x18cc68(0x20a, "QP3T")
+                        ]));
                   })));
         }),
           (body = JSON["stringify"](obj)));
       } catch (_0x37d092) {
-        console["log"](_0x19ed6c(0x23d, "1HXq") + _0x37d092);
+        console["log"](
+          _0x19ed6c(0x23d, "1HXq") + _0x37d092
+        );
       }
       break;
-    case /api\/sns\/v\d+\/homefeed\?/["test"]($request["url"]):
+    case /api\/sns\/v\d+\/homefeed\?/["test"](
+      $request["url"]
+    ):
       try {
         let obj = JSON["parse"](body);
-        ((obj[_0x19ed6c(0x1c7, "4T]s")] = obj["data"][_0x19ed6c(0x26a, "8OPc")](
-          (_0x4867ed) => !_0x4867ed[_0x19ed6c(0x1e4, "MdyZ")]
+        ((obj[_0x19ed6c(0x1c7, "4T]s")] = obj["data"][
+          _0x19ed6c(0x26a, "8OPc")
+        ](
+          (_0x4867ed) =>
+            !_0x4867ed[_0x19ed6c(0x1e4, "MdyZ")]
         )),
           (body = JSON[_0x19ed6c(0x1b4, "QP3T")](obj)));
       } catch (_0x4db541) {
-        console["log"](_0x19ed6c(0x248, "$Vpd") + _0x4db541);
+        console["log"](
+          _0x19ed6c(0x248, "$Vpd") + _0x4db541
+        );
       }
       break;
-    case /api\/sns\/v\d+\/search\/notes\?/["test"]($request[_0x19ed6c(0x1dd, "REr2")]):
+    case /api\/sns\/v\d+\/search\/notes\?/["test"](
+      $request[_0x19ed6c(0x1dd, "REr2")]
+    ):
       try {
         let obj = JSON["parse"](body);
-        ((obj["data"][_0x19ed6c(0x220, "2IM2")] = obj[_0x19ed6c(0x26d, "HV*f")][
-          _0x19ed6c(0x210, "REr2")
-        ][_0x19ed6c(0x21b, "mUNT")]((_0x5198fe) => !_0x5198fe["ads"])),
+        ((obj["data"][_0x19ed6c(0x220, "2IM2")] = obj[
+          _0x19ed6c(0x26d, "HV*f")
+        ][_0x19ed6c(0x210, "REr2")][
+          _0x19ed6c(0x21b, "mUNT")
+        ]((_0x5198fe) => !_0x5198fe["ads"])),
           (body = JSON[_0x19ed6c(0x1c4, "C99j")](obj)));
       } catch (_0x169022) {
-        console["log"](_0x19ed6c(0x253, "4T]s") + _0x169022);
+        console["log"](
+          _0x19ed6c(0x253, "4T]s") + _0x169022
+        );
       }
       break;
-    case /api\/sns\/v\d+\/system_service\/config\?/[_0x19ed6c(0x1d7, "oS)!")]($request["url"]):
+    case /api\/sns\/v\d+\/system_service\/config\?/[
+      _0x19ed6c(0x1d7, "oS)!")
+    ]($request["url"]):
       try {
         let obj = JSON[_0x19ed6c(0x245, "eJ2l")](body);
         const propertiesToDelete = [
@@ -783,10 +988,13 @@ if (body) {
           _0x19ed6c(0x27f, "*m[o")
         ];
         for (const prop of propertiesToDelete) {
-          obj[_0x19ed6c(0x287, "#LHC")]?.[prop] && delete obj[_0x19ed6c(0x1d6, "UbsI")][prop];
+          obj[_0x19ed6c(0x287, "#LHC")]?.[prop] &&
+            delete obj[_0x19ed6c(0x1d6, "UbsI")][prop];
         }
         (obj["data"]?.[_0x19ed6c(0x1e6, "2JB6")] &&
-          delete obj[_0x19ed6c(0x1bf, "m53F")][_0x19ed6c(0x26e, "oS)!")],
+          delete obj[_0x19ed6c(0x1bf, "m53F")][
+            _0x19ed6c(0x26e, "oS)!")
+          ],
           (body = JSON[_0x19ed6c(0x24e, "1HXq")](obj)));
       } catch (_0x703d5) {
         console["log"](_0x19ed6c(0x1f9, "qa0@") + _0x703d5);
@@ -840,7 +1048,10 @@ function Env(n, t) {
       return "undefined" != typeof $task;
     }
     isSurge() {
-      return "undefined" != typeof $httpClient && "undefined" == typeof $loon;
+      return (
+        "undefined" != typeof $httpClient &&
+        "undefined" == typeof $loon
+      );
     }
     isShadowrocket() {
       return "undefined" != typeof $rocket;
@@ -876,20 +1087,27 @@ function Env(n, t) {
     }
     lodash_get(t, e, s) {
       let i = t;
-      for (const t of e.replace(/\[(\d+)\]/g, ".$1").split("."))
+      for (const t of e
+        .replace(/\[(\d+)\]/g, ".$1")
+        .split("."))
         if (((i = Object(i)[t]), void 0 === i)) return s;
       return i;
     }
     lodash_set(t, i, e) {
       return (
         Object(t) !== t ||
-          ((i = Array.isArray(i) ? i : i.toString().match(/[^.[\]]+/g) || [])
+          ((i = Array.isArray(i)
+            ? i
+            : i.toString().match(/[^.[\]]+/g) || [])
             .slice(0, -1)
             .reduce(
               (t, e, s) =>
                 Object(t[e]) === t[e]
                   ? t[e]
-                  : (t[e] = Math.abs(i[s + 1]) >> 0 == +i[s + 1] ? [] : {}),
+                  : (t[e] =
+                      Math.abs(i[s + 1]) >> 0 == +i[s + 1]
+                        ? []
+                        : {}),
               t
             )[i[i.length - 1]] = e),
         t
@@ -918,10 +1136,12 @@ function Env(n, t) {
           n = i ? ("null" === n ? null : n || "{}") : "{}";
         try {
           const e = JSON.parse(n);
-          (this.lodash_set(e, r, t), (s = this.setval(JSON.stringify(e), i)));
+          (this.lodash_set(e, r, t),
+            (s = this.setval(JSON.stringify(e), i)));
         } catch (e) {
           n = {};
-          (this.lodash_set(n, r, t), (s = this.setval(JSON.stringify(n), i)));
+          (this.lodash_set(n, r, t),
+            (s = this.setval(JSON.stringify(n), i)));
         }
       } else s = this.setval(t, e);
       return s;
@@ -941,21 +1161,44 @@ function Env(n, t) {
           : null;
     }
     get(t, r = () => {}) {
-      (t.headers && (delete t.headers["Content-Type"], delete t.headers["Content-Length"]),
+      (t.headers &&
+        (delete t.headers["Content-Type"],
+        delete t.headers["Content-Length"]),
         this.isSurge() || this.isShadowrocket()
           ? (this.isSurge() &&
               this.isNeedRewrite &&
               ((t.headers = t.headers || {}),
-              Object.assign(t.headers, { "X-Surge-Skip-Scripting": !1 })),
+              Object.assign(t.headers, {
+                "X-Surge-Skip-Scripting": !1
+              })),
             $httpClient.get(t, (t, e, s) => {
-              (!t && e && ((e.body = s), (e.statusCode = e.status)), r(t, e, s));
+              (!t &&
+                e &&
+                ((e.body = s), (e.statusCode = e.status)),
+                r(t, e, s));
             }))
           : this.isQuanX() &&
-            (this.isNeedRewrite && ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
+            (this.isNeedRewrite &&
+              ((t.opts = t.opts || {}),
+              Object.assign(t.opts, { hints: !1 })),
             $task.fetch(t).then(
               (t) => {
-                var { statusCode: t, statusCode: e, headers: s, body: i } = t;
-                r(null, { status: t, statusCode: e, headers: s, body: i }, i);
+                var {
+                  statusCode: t,
+                  statusCode: e,
+                  headers: s,
+                  body: i
+                } = t;
+                r(
+                  null,
+                  {
+                    status: t,
+                    statusCode: e,
+                    headers: s,
+                    body: i
+                  },
+                  i
+                );
               },
               (t) => r(t)
             )));
@@ -964,23 +1207,45 @@ function Env(n, t) {
       (t.body &&
         t.headers &&
         !t.headers["Content-Type"] &&
-        (t.headers["Content-Type"] = "application/x-www-form-urlencoded"),
+        (t.headers["Content-Type"] =
+          "application/x-www-form-urlencoded"),
         t.headers && delete t.headers["Content-Length"],
         this.isSurge() || this.isShadowrocket()
           ? (this.isSurge() &&
               this.isNeedRewrite &&
               ((t.headers = t.headers || {}),
-              Object.assign(t.headers, { "X-Surge-Skip-Scripting": !1 })),
+              Object.assign(t.headers, {
+                "X-Surge-Skip-Scripting": !1
+              })),
             $httpClient.post(t, (t, e, s) => {
-              (!t && e && ((e.body = s), (e.statusCode = e.status)), r(t, e, s));
+              (!t &&
+                e &&
+                ((e.body = s), (e.statusCode = e.status)),
+                r(t, e, s));
             }))
           : this.isQuanX() &&
             ((t.method = "POST"),
-            this.isNeedRewrite && ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
+            this.isNeedRewrite &&
+              ((t.opts = t.opts || {}),
+              Object.assign(t.opts, { hints: !1 })),
             $task.fetch(t).then(
               (t) => {
-                var { statusCode: t, statusCode: e, headers: s, body: i } = t;
-                r(null, { status: t, statusCode: e, headers: s, body: i }, i);
+                var {
+                  statusCode: t,
+                  statusCode: e,
+                  headers: s,
+                  body: i
+                } = t;
+                r(
+                  null,
+                  {
+                    status: t,
+                    statusCode: e,
+                    headers: s,
+                    body: i
+                  },
+                  i
+                );
               },
               (t) => r(t)
             )));
@@ -998,12 +1263,19 @@ function Env(n, t) {
           S: e.getMilliseconds()
         };
       for (s in (/(y+)/.test(t) &&
-        (t = t.replace(RegExp.$1, (e.getFullYear() + "").substr(4 - RegExp.$1.length))),
+        (t = t.replace(
+          RegExp.$1,
+          (e.getFullYear() + "").substr(
+            4 - RegExp.$1.length
+          )
+        )),
       i))
         new RegExp("(" + s + ")").test(t) &&
           (t = t.replace(
             RegExp.$1,
-            1 == RegExp.$1.length ? i[s] : ("00" + i[s]).substr(("" + i[s]).length)
+            1 == RegExp.$1.length
+              ? i[s]
+              : ("00" + i[s]).substr(("" + i[s]).length)
           ));
       return t;
     }
@@ -1022,16 +1294,24 @@ function Env(n, t) {
             : "object" == typeof t
               ? this.isShadowrocket()
                 ? {
-                    openUrl: t.openUrl || t.url || t["open-url"],
+                    openUrl:
+                      t.openUrl || t.url || t["open-url"],
                     mediaUrl: t.mediaUrl || t["media-url"]
                   }
                 : this.isQuanX()
                   ? {
-                      "open-url": t["open-url"] || t.url || t.openUrl,
-                      "media-url": t["media-url"] || t.mediaUrl
+                      "open-url":
+                        t["open-url"] || t.url || t.openUrl,
+                      "media-url":
+                        t["media-url"] || t.mediaUrl
                     }
                   : this.isSurge()
-                    ? { url: t.url || t.openUrl || t["open-url"] }
+                    ? {
+                        url:
+                          t.url ||
+                          t.openUrl ||
+                          t["open-url"]
+                      }
                     : void 0
               : void 0)
         );
@@ -1048,10 +1328,13 @@ function Env(n, t) {
           (this.logs = this.logs.concat(r))));
     }
     log(...t) {
-      (0 < t.length && (this.logs = [...this.logs, ...t]), console.log(t.join(this.logSeparator)));
+      (0 < t.length && (this.logs = [...this.logs, ...t]),
+        console.log(t.join(this.logSeparator)));
     }
     logErr(t, e) {
-      !this.isSurge() && !this.isQuanX() && !this.isShadowrocket()
+      !this.isSurge() &&
+      !this.isQuanX() &&
+      !this.isShadowrocket()
         ? this.log("", `❗️${this.name}, 错误!`, t.stack)
         : this.log("", `❗️${this.name}, 错误!`, t);
     }
@@ -1060,7 +1343,10 @@ function Env(n, t) {
     }
     done(t = {}) {
       (new Date().getTime(), this.startTime);
-      (this.isSurge() || this.isQuanX() || this.isShadowrocket()) && $done(t);
+      (this.isSurge() ||
+        this.isQuanX() ||
+        this.isShadowrocket()) &&
+        $done(t);
     }
   })(n, t);
 }

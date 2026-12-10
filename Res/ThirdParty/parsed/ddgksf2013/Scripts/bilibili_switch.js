@@ -10,7 +10,8 @@ let $ = nobyda();
 let run = EnvInfo();
 
 async function SwitchRegion(title, url, body) {
-  const Group = $.read("BiliArea_Policy") || "📺 DomesticMedia"; //Your blibli policy group name.
+  const Group =
+    $.read("BiliArea_Policy") || "📺 DomesticMedia"; //Your blibli policy group name.
   const CN = $.read("BiliArea_CN") || "DIRECT"; //Your China sub-policy name.
   const TW = $.read("BiliArea_TW") || "🇹🇼 sub-policy"; //Your Taiwan sub-policy name.
   const HK = $.read("BiliArea_HK") || "🇭🇰 sub-policy"; //Your HongKong sub-policy name.
@@ -19,18 +20,37 @@ async function SwitchRegion(title, url, body) {
   const current = await $.getPolicy(Group);
   const area = (() => {
     let select = {};
-    let chtMatch = title && title.split("").some((v) => zhHans().includes(v));
-    if (/\u6e2f[\u4e00-\u9fa5]+\u5340|%20%E6%B8%AF&/.test(title || url)) {
-      const test = /\u53f0[\u4e00-\u9fa5]+\u5340/.test(title);
-      if (current != HK && (current == TW && test ? 0 : 1)) select = { policy: HK, mode: "香港" };
-    } else if (/\u53f0[\u4e00-\u9fa5]+\u5340|%20%E5%8F%B0&/.test(title || url)) {
-      if (current != TW) select = { policy: TW, mode: "台湾" };
+    let chtMatch =
+      title &&
+      title.split("").some((v) => zhHans().includes(v));
+    if (
+      /\u6e2f[\u4e00-\u9fa5]+\u5340|%20%E6%B8%AF&/.test(
+        title || url
+      )
+    ) {
+      const test = /\u53f0[\u4e00-\u9fa5]+\u5340/.test(
+        title
+      );
+      if (current != HK && (current == TW && test ? 0 : 1))
+        select = { policy: HK, mode: "香港" };
+    } else if (
+      /\u53f0[\u4e00-\u9fa5]+\u5340|%20%E5%8F%B0&/.test(
+        title || url
+      )
+    ) {
+      if (current != TW)
+        select = { policy: TW, mode: "台湾" };
     } else if (body.code === -404 || chtMatch) {
-      if (current != DF) select = { policy: DF, mode: "后备" };
+      if (current != DF)
+        select = { policy: DF, mode: "后备" };
     } else if (current != CN) {
       select = { policy: CN, mode: "直连" };
     }
-    if ($.isQuanX && current === "direct" && select.policy === "DIRECT") {
+    if (
+      $.isQuanX &&
+      current === "direct" &&
+      select.policy === "DIRECT"
+    ) {
       select = {}; //prevent loopback in some cases
     }
     return select;
@@ -52,9 +72,15 @@ async function SwitchRegion(title, url, body) {
       }
     })();
     if ($.read("BiliAreaNotify") === "true") {
-      console.log(`${title || ""}\n模式: 策略组使用"${area.mode}"子策略\n走向: ${msg}`);
+      console.log(
+        `${title || ""}\n模式: 策略组使用"${area.mode}"子策略\n走向: ${msg}`
+      );
     } else {
-      $.notify(title || "", ``, `模式: 策略组使用"${area.mode}"子策略\n走向: ${msg}`);
+      $.notify(
+        title || "",
+        ``,
+        `模式: 策略组使用"${area.mode}"子策略\n走向: ${msg}`
+      );
     }
     if (change) {
       return true;
@@ -69,17 +95,34 @@ function EnvInfo() {
     let t = JSON.parse($response.body || "{}"),
       l = t.data || t.result || {};
     t.data &&
-      (["activity_tab", "activity_entrance", "payment", "commodity_rec"].forEach((e) => {
+      ([
+        "activity_tab",
+        "activity_entrance",
+        "payment",
+        "commodity_rec"
+      ].forEach((e) => {
         delete t.data[e];
       }),
-      t.data.modules && (t.data.modules = t.data.modules.filter((e) => "pugv" != e.style)));
+      t.data.modules &&
+        (t.data.modules = t.data.modules.filter(
+          (e) => "pugv" != e.style
+        )));
     let a =
-      [l.title, l.series && l.series.series_title, l.season_title].filter((e) =>
-        /\u5340\uff09/.test(e)
-      )[0] || l.title;
-    SwitchRegion(a, null, t).then(() => $done({ body: JSON.stringify(t) }));
+      [
+        l.title,
+        l.series && l.series.series_title,
+        l.season_title
+      ].filter((e) => /\u5340\uff09/.test(e))[0] || l.title;
+    SwitchRegion(a, null, t).then(() =>
+      $done({ body: JSON.stringify(t) })
+    );
   } else {
-    let i = { url: e.replace(/%20(%E6%B8%AF|%E5%8F%B0|%E4%B8%AD)&/g, "&") };
+    let i = {
+      url: e.replace(
+        /%20(%E6%B8%AF|%E5%8F%B0|%E4%B8%AD)&/g,
+        "&"
+      )
+    };
     SwitchRegion(null, e, {}).then(() => $done(i));
   }
 }
@@ -88,7 +131,9 @@ function nobyda() {
   const isHTTP = typeof $httpClient != "undefined";
   const isLoon = typeof $loon != "undefined";
   const isQuanX = typeof $task != "undefined";
-  const isSurge = typeof $network != "undefined" && typeof $script != "undefined";
+  const isSurge =
+    typeof $network != "undefined" &&
+    typeof $script != "undefined";
   const ssid = (() => {
     if (isQuanX && typeof $environment !== "undefined") {
       return $environment.ssid;
@@ -103,7 +148,8 @@ function nobyda() {
   const notify = (title, subtitle, message) => {
     console.log(`${title}\n${subtitle}\n${message}`);
     if (isQuanX) $notify(title, subtitle, message);
-    if (isHTTP) $notification.post(title, subtitle, message);
+    if (isHTTP)
+      $notification.post(title, subtitle, message);
   };
   const read = (key) => {
     if (isQuanX) return $prefs.valueForKey(key);
@@ -133,7 +179,8 @@ function nobyda() {
       });
     }
     if (isLoon) {
-      if (typeof $config.getPolicy === "undefined") return 3;
+      if (typeof $config.getPolicy === "undefined")
+        return 3;
       const getName = $config.getPolicy(groupName);
       return getName || 2;
     }
@@ -169,7 +216,10 @@ function nobyda() {
         );
       });
     }
-    if (isLoon && typeof $config.getPolicy !== "undefined") {
+    if (
+      isLoon &&
+      typeof $config.getPolicy !== "undefined"
+    ) {
       const set = $config.setSelectPolicy(group, policy);
       return set || 0;
     }
@@ -194,13 +244,18 @@ function nobyda() {
       options["method"] = "GET";
       $task.fetch(options).then(
         (response) => {
-          callback(null, adapterStatus(response), response.body);
+          callback(
+            null,
+            adapterStatus(response),
+            response.body
+          );
         },
         (reason) => callback(reason.error, null, null)
       );
     }
     if (isHTTP) {
-      if (isSurge) options.headers["X-Surge-Skip-Scripting"] = false;
+      if (isSurge)
+        options.headers["X-Surge-Skip-Scripting"] = false;
       $httpClient.get(options, (error, response, body) => {
         callback(error, adapterStatus(response), body);
       });

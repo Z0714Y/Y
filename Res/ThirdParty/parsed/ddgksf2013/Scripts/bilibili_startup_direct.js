@@ -25,7 +25,8 @@ hostname=api.bilibili.com
 
 //⚠️已自动获取野比配置的策略组，无需手动更改，DomesticMedia自行替换为自己的B站策略组名称
 
-const Group = $prefs.valueForKey("BiliArea_Policy") || "港台番剧";
+const Group =
+  $prefs.valueForKey("BiliArea_Policy") || "港台番剧";
 
 const message = {
   action: "set_policy_state",

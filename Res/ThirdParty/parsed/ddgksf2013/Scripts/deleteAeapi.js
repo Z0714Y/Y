@@ -17,4 +17,5 @@ function deleteHeader(e, d) {
     }
 }
 var modifiedHeaders = $request.headers;
-(deleteHeader(modifiedHeaders, "X-AEAPI"), $done({ headers: modifiedHeaders }));
+(deleteHeader(modifiedHeaders, "X-AEAPI"),
+  $done({ headers: modifiedHeaders }));

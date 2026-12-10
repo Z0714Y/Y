@@ -3,8 +3,10 @@ const responseBody = $response.body;
 
 (async () => {
   const regeList = /.*?\/v3\/accounts\/.+?\/apps$/;
-  const regeMainPage = /.*?\/v2\/accounts\/.+?\/apps\/.+?\/builds\/.+/;
-  const regBiulds = /.*?\/v2\/accounts\/.+?\/apps\/.+?\/platforms\/ios\/trains\/.+?\/builds/;
+  const regeMainPage =
+    /.*?\/v2\/accounts\/.+?\/apps\/.+?\/builds\/.+/;
+  const regBiulds =
+    /.*?\/v2\/accounts\/.+?\/apps\/.+?\/platforms\/ios\/trains\/.+?\/builds/;
   if (regeList.test(url)) {
     $done({ body: list(responseBody) });
     return;
@@ -45,7 +47,9 @@ function info(responseBody) {
     build.compatible = true;
     build.permission = "install";
 
-    build.compatibilityData.compatibleDeviceFamilies.push(family);
+    build.compatibilityData.compatibleDeviceFamilies.push(
+      family
+    );
   }
 
   let build = body.data.currentBuild;
@@ -54,7 +58,9 @@ function info(responseBody) {
   build.compatible = true;
   build.permission = "install";
 
-  build.compatibilityData.compatibleDeviceFamilies.push(family);
+  build.compatibilityData.compatibleDeviceFamilies.push(
+    family
+  );
   return JSON.stringify(body);
 }
 

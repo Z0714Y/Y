@@ -385,29 +385,43 @@ function _0x2c12(_0x14ee17, _0x53c4fe) {
       let _0x57412d = _0x29a94c[_0x2c1207];
       if (_0x2c12["HCEtwO"] === undefined) {
         var _0x119ce8 = function (_0x462a17) {
-          const _0x3d1bae = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=";
+          const _0x3d1bae =
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=";
           let _0x516142 = "",
             _0x2265de = "";
           for (
-            let _0x2cbd46 = 0x0, _0x445e6b, _0x2852e5, _0x3ebb9b = 0x0;
+            let _0x2cbd46 = 0x0,
+              _0x445e6b,
+              _0x2852e5,
+              _0x3ebb9b = 0x0;
             (_0x2852e5 = _0x462a17["charAt"](_0x3ebb9b++));
             ~_0x2852e5 &&
-            ((_0x445e6b = _0x2cbd46 % 0x4 ? _0x445e6b * 0x40 + _0x2852e5 : _0x2852e5),
+            ((_0x445e6b =
+              _0x2cbd46 % 0x4
+                ? _0x445e6b * 0x40 + _0x2852e5
+                : _0x2852e5),
             _0x2cbd46++ % 0x4)
               ? (_0x516142 += String["fromCharCode"](
-                  0xff & (_0x445e6b >> ((-0x2 * _0x2cbd46) & 0x6))
+                  0xff &
+                    (_0x445e6b >>
+                      ((-0x2 * _0x2cbd46) & 0x6))
                 ))
               : 0x0
           ) {
             _0x2852e5 = _0x3d1bae["indexOf"](_0x2852e5);
           }
           for (
-            let _0x5d7dd6 = 0x0, _0x33ad3e = _0x516142["length"];
+            let _0x5d7dd6 = 0x0,
+              _0x33ad3e = _0x516142["length"];
             _0x5d7dd6 < _0x33ad3e;
             _0x5d7dd6++
           ) {
             _0x2265de +=
-              "%" + ("00" + _0x516142["charCodeAt"](_0x5d7dd6)["toString"](0x10))["slice"](-0x2);
+              "%" +
+              ("00" +
+                _0x516142["charCodeAt"](_0x5d7dd6)[
+                  "toString"
+                ](0x10))["slice"](-0x2);
           }
           return decodeURIComponent(_0x2265de);
         };
@@ -418,42 +432,67 @@ function _0x2c12(_0x14ee17, _0x53c4fe) {
             _0x293c70 = "";
           _0x2b269d = _0x119ce8(_0x2b269d);
           let _0x39a48d;
-          for (_0x39a48d = 0x0; _0x39a48d < 0x100; _0x39a48d++) {
+          for (
+            _0x39a48d = 0x0;
+            _0x39a48d < 0x100;
+            _0x39a48d++
+          ) {
             _0x75584a[_0x39a48d] = _0x39a48d;
           }
-          for (_0x39a48d = 0x0; _0x39a48d < 0x100; _0x39a48d++) {
+          for (
+            _0x39a48d = 0x0;
+            _0x39a48d < 0x100;
+            _0x39a48d++
+          ) {
             ((_0x4416b1 =
               (_0x4416b1 +
                 _0x75584a[_0x39a48d] +
-                _0x2b6404["charCodeAt"](_0x39a48d % _0x2b6404["length"])) %
+                _0x2b6404["charCodeAt"](
+                  _0x39a48d % _0x2b6404["length"]
+                )) %
               0x100),
               (_0x22a7af = _0x75584a[_0x39a48d]),
               (_0x75584a[_0x39a48d] = _0x75584a[_0x4416b1]),
               (_0x75584a[_0x4416b1] = _0x22a7af));
           }
           ((_0x39a48d = 0x0), (_0x4416b1 = 0x0));
-          for (let _0x5c108f = 0x0; _0x5c108f < _0x2b269d["length"]; _0x5c108f++) {
+          for (
+            let _0x5c108f = 0x0;
+            _0x5c108f < _0x2b269d["length"];
+            _0x5c108f++
+          ) {
             ((_0x39a48d = (_0x39a48d + 0x1) % 0x100),
-              (_0x4416b1 = (_0x4416b1 + _0x75584a[_0x39a48d]) % 0x100),
+              (_0x4416b1 =
+                (_0x4416b1 + _0x75584a[_0x39a48d]) % 0x100),
               (_0x22a7af = _0x75584a[_0x39a48d]),
               (_0x75584a[_0x39a48d] = _0x75584a[_0x4416b1]),
               (_0x75584a[_0x4416b1] = _0x22a7af),
               (_0x293c70 += String["fromCharCode"](
                 _0x2b269d["charCodeAt"](_0x5c108f) ^
-                  _0x75584a[(_0x75584a[_0x39a48d] + _0x75584a[_0x4416b1]) % 0x100]
+                  _0x75584a[
+                    (_0x75584a[_0x39a48d] +
+                      _0x75584a[_0x4416b1]) %
+                      0x100
+                  ]
               )));
           }
           return _0x293c70;
         };
-        ((_0x2c12["DwuioV"] = _0x591f16), (_0x14ee17 = arguments), (_0x2c12["HCEtwO"] = !![]));
+        ((_0x2c12["DwuioV"] = _0x591f16),
+          (_0x14ee17 = arguments),
+          (_0x2c12["HCEtwO"] = !![]));
       }
       const _0x1ccb59 = _0x29a94c[0x0],
         _0xa88968 = _0x2c1207 + _0x1ccb59,
         _0x5e627c = _0x14ee17[_0xa88968];
       return (
         !_0x5e627c
-          ? (_0x2c12["dRmFIX"] === undefined && (_0x2c12["dRmFIX"] = !![]),
-            (_0x57412d = _0x2c12["DwuioV"](_0x57412d, _0x5dc5e5)),
+          ? (_0x2c12["dRmFIX"] === undefined &&
+              (_0x2c12["dRmFIX"] = !![]),
+            (_0x57412d = _0x2c12["DwuioV"](
+              _0x57412d,
+              _0x5dc5e5
+            )),
             (_0x14ee17[_0xa88968] = _0x57412d))
           : (_0x57412d = _0x5e627c),
         _0x57412d
@@ -462,12 +501,26 @@ function _0x2c12(_0x14ee17, _0x53c4fe) {
     _0x2c12(_0x14ee17, _0x53c4fe)
   );
 }
-((function (_0x57d889, _0x46494f, _0x5754cb, _0x1bded8, _0x266c93, _0x29ae6c, _0x2ded45) {
+((function (
+  _0x57d889,
+  _0x46494f,
+  _0x5754cb,
+  _0x1bded8,
+  _0x266c93,
+  _0x29ae6c,
+  _0x2ded45
+) {
   return (
     (_0x57d889 = _0x57d889 >> 0x8),
     (_0x29ae6c = "hs"),
     (_0x2ded45 = "hs"),
-    (function (_0x27d1c4, _0x1d78ee, _0x2873e7, _0x4fa2f8, _0x3c58f6) {
+    (function (
+      _0x27d1c4,
+      _0x1d78ee,
+      _0x2873e7,
+      _0x4fa2f8,
+      _0x3c58f6
+    ) {
       const _0x50b3a7 = _0x2c12;
       ((_0x4fa2f8 = "tfi"),
         (_0x29ae6c = _0x4fa2f8 + _0x29ae6c),
@@ -480,13 +533,15 @@ function _0x2c12(_0x14ee17, _0x53c4fe) {
       while (!![] && --_0x1bded8 + _0x1d78ee) {
         try {
           _0x4fa2f8 =
-            (parseInt(_0x50b3a7(0x73, "bm)*")) / 0x1) * (parseInt(_0x50b3a7(0x90, "yJF9")) / 0x2) +
+            (parseInt(_0x50b3a7(0x73, "bm)*")) / 0x1) *
+              (parseInt(_0x50b3a7(0x90, "yJF9")) / 0x2) +
             parseInt(_0x50b3a7(0x106, "#@I]")) / 0x3 +
             (-parseInt(_0x50b3a7(0x75, "&)bz")) / 0x4) *
               (-parseInt(_0x50b3a7(0x130, "IkWc")) / 0x5) +
             -parseInt(_0x50b3a7(0x120, "V9bb")) / 0x6 +
             -parseInt(_0x50b3a7(0x118, "JZ0B")) / 0x7 +
-            (-parseInt(_0x50b3a7(0xe7, "40vx")) / 0x8) * (parseInt(_0x50b3a7(0xda, "vnPQ")) / 0x9) +
+            (-parseInt(_0x50b3a7(0xe7, "40vx")) / 0x8) *
+              (parseInt(_0x50b3a7(0xda, "vnPQ")) / 0x9) +
             (-parseInt(_0x50b3a7(0x101, ")zTp")) / 0xa) *
               (-parseInt(_0x50b3a7(0xf5, "HV(D")) / 0xb);
         } catch (_0x485bc8) {
@@ -500,7 +555,13 @@ function _0x2c12(_0x14ee17, _0x53c4fe) {
                 : (_0x266c93 = _0x3c58f6)
               : (_0x2873e7 = _0x3c58f6);
           else {
-            if (_0x2873e7 == _0x266c93["replace"](/[TuNRxLpVgeOJSnGXtFH=]/g, "")) {
+            if (
+              _0x2873e7 ==
+              _0x266c93["replace"](
+                /[TuNRxLpVgeOJSnGXtFH=]/g,
+                ""
+              )
+            ) {
               if (_0x4fa2f8 === _0x1d78ee) {
                 _0xb93336["un" + _0x29ae6c](_0x3c58f6);
                 break;
@@ -513,7 +574,15 @@ function _0x2c12(_0x14ee17, _0x53c4fe) {
     })(
       _0x5754cb,
       _0x46494f,
-      function (_0x293389, _0x490d0a, _0x50a72a, _0x1add4a, _0x500729, _0x2ce7f8, _0x47ed3e) {
+      function (
+        _0x293389,
+        _0x490d0a,
+        _0x50a72a,
+        _0x1add4a,
+        _0x500729,
+        _0x2ce7f8,
+        _0x47ed3e
+      ) {
         return (
           (_0x490d0a = "\x73\x70\x6c\x69\x74"),
           (_0x293389 = arguments[0x0]),
@@ -531,20 +600,28 @@ _0x29a9) && (_0xodA = `\xd7d`);
 let body = $response[_0x23a96a(0x9e, ")zTp")];
 if (body) {
   switch (!![]) {
-    case /appview\/v2\/answer/[_0x23a96a(0xbf, "hGsP")]($request[_0x23a96a(0xd9, "u!lE")]):
+    case /appview\/v2\/answer/[_0x23a96a(0xbf, "hGsP")](
+      $request[_0x23a96a(0xd9, "u!lE")]
+    ):
       try {
       } catch (_0x4179de) {
-        console[_0x23a96a(0xa8, "XsCu")](_0x23a96a(0xa2, "IkWc") + _0x4179de);
+        console[_0x23a96a(0xa8, "XsCu")](
+          _0x23a96a(0xa2, "IkWc") + _0x4179de
+        );
       }
       break;
     case /com\/moments_v3/["test"]($request["url"]):
       try {
         let obj = JSON[_0x23a96a(0xe2, "7]YL")](body);
-        ((obj[_0x23a96a(0x87, "^7kn")] = obj[_0x23a96a(0xc1, "V9bb")][_0x23a96a(0x8b, "4H%x")](
+        ((obj[_0x23a96a(0x87, "^7kn")] = obj[
+          _0x23a96a(0xc1, "V9bb")
+        ][_0x23a96a(0x8b, "4H%x")](
           (_0x100305) =>
             !(
-              _0x100305[_0x23a96a(0xb1, "bp*n")] == _0x23a96a(0xc9, "u!lE") ||
-              _0x100305[_0x23a96a(0xee, "F9FM")] == _0x23a96a(0x8f, "V9bb")
+              _0x100305[_0x23a96a(0xb1, "bp*n")] ==
+                _0x23a96a(0xc9, "u!lE") ||
+              _0x100305[_0x23a96a(0xee, "F9FM")] ==
+                _0x23a96a(0x8f, "V9bb")
             )
         )),
           (body = JSON["stringify"](obj)));
@@ -552,97 +629,144 @@ if (body) {
         console["log"](_0x23a96a(0x7f, "G3Lk") + _0x1e40d6);
       }
       break;
-    case /notifications\/v3/["test"]($request[_0x23a96a(0x72, "nU0!")]):
+    case /notifications\/v3/["test"](
+      $request[_0x23a96a(0x72, "nU0!")]
+    ):
       try {
         let obj = JSON[_0x23a96a(0xa3, "zuM@")](body),
           newItems = [];
         for (let item of obj[_0x23a96a(0xf7, "Rq%g")]) {
           if (item["detail_title"] === "官方帐号消息") {
-            let unread_count = item[_0x23a96a(0xc8, "n@Xp")];
+            let unread_count =
+              item[_0x23a96a(0xc8, "n@Xp")];
             (unread_count > 0x0
-              ? (item[_0x23a96a(0x7d, "nU0!")][_0x23a96a(0x12e, "MXn%")] =
-                  _0x23a96a(0xe9, "snFt") + unread_count + "条")
-              : (item["content"][_0x23a96a(0xe1, "vnPQ")] = _0x23a96a(0xef, "9%Kz")),
+              ? (item[_0x23a96a(0x7d, "nU0!")][
+                  _0x23a96a(0x12e, "MXn%")
+                ] =
+                  _0x23a96a(0xe9, "snFt") +
+                  unread_count +
+                  "条")
+              : (item["content"][_0x23a96a(0xe1, "vnPQ")] =
+                  _0x23a96a(0xef, "9%Kz")),
               (item[_0x23a96a(0xe6, "G3Lk")] = !![]),
               (item["unread_count"] = 0x0),
               newItems[_0x23a96a(0xae, "2&^q")](item));
           } else
-            item[_0x23a96a(0x8c, "#@I]")] !== "活动助手" && newItems[_0x23a96a(0x77, "G3Lk")](item);
+            item[_0x23a96a(0x8c, "#@I]")] !== "活动助手" &&
+              newItems[_0x23a96a(0x77, "G3Lk")](item);
         }
-        ((obj["data"] = newItems), (body = JSON[_0x23a96a(0x6c, "0H#^")](obj)));
+        ((obj["data"] = newItems),
+          (body = JSON[_0x23a96a(0x6c, "0H#^")](obj)));
       } catch (_0x4efec3) {
-        console["log"](_0x23a96a(0x10a, "A2LK") + _0x4efec3);
+        console["log"](
+          _0x23a96a(0x10a, "A2LK") + _0x4efec3
+        );
       }
       break;
-    case /user-credit\/basis/[_0x23a96a(0x138, "AuBk")]($request[_0x23a96a(0x93, "V9bb")]):
+    case /user-credit\/basis/[_0x23a96a(0x138, "AuBk")](
+      $request[_0x23a96a(0x93, "V9bb")]
+    ):
       try {
         let obj = JSON["parse"](body);
-        ((obj[_0x23a96a(0xa0, "xsZ[")][_0x23a96a(0xec, "7pPT")] = 0x3e6),
+        ((obj[_0x23a96a(0xa0, "xsZ[")][
+          _0x23a96a(0xec, "7pPT")
+        ] = 0x3e6),
           (body = JSON[_0x23a96a(0xeb, "Xhat")](obj)));
       } catch (_0x37d749) {
-        console["log"](_0x23a96a(0x105, "#HAe") + _0x37d749);
+        console["log"](
+          _0x23a96a(0x105, "#HAe") + _0x37d749
+        );
       }
       break;
-    case /bazaar\/vip_tab\/modules/[_0x23a96a(0x103, "bp*n")]($request["url"]):
+    case /bazaar\/vip_tab\/modules/[
+      _0x23a96a(0x103, "bp*n")
+    ]($request["url"]):
       try {
         let obj = JSON["parse"](body);
-        ((obj["data"] = obj["data"][_0x23a96a(0xc5, "HV(D")](
+        ((obj["data"] = obj["data"][
+          _0x23a96a(0xc5, "HV(D")
+        ](
           (_0x4365f5) =>
             !(
               _0x4365f5["type"] == "FCT14A" ||
-              _0x4365f5[_0x23a96a(0xff, "xsZ[")] == _0x23a96a(0x96, "9%Kz") ||
+              _0x4365f5[_0x23a96a(0xff, "xsZ[")] ==
+                _0x23a96a(0x96, "9%Kz") ||
               _0x4365f5[_0x23a96a(0x89, "MXG0")] == "FCT07A"
             )
         )),
           (body = JSON[_0x23a96a(0xeb, "Xhat")](obj)));
       } catch (_0x5de77f) {
-        console[_0x23a96a(0xea, "JZ0B")](_0x23a96a(0xd4, "V#cb") + _0x5de77f);
+        console[_0x23a96a(0xea, "JZ0B")](
+          _0x23a96a(0xd4, "V#cb") + _0x5de77f
+        );
       }
       break;
     case /questions\/\d+\/feeds/["test"]($request["url"]):
       try {
-        body = body["replace"](/ad_info"/g, "ddgksf2013\x22");
+        body = body["replace"](
+          /ad_info"/g,
+          "ddgksf2013\x22"
+        );
       } catch (_0x5d1e6d) {
-        console[_0x23a96a(0xfd, "A2LK")](_0x23a96a(0x12a, "IkWc") + _0x5d1e6d);
+        console[_0x23a96a(0xfd, "A2LK")](
+          _0x23a96a(0x12a, "IkWc") + _0x5d1e6d
+        );
       }
       break;
-    case /next-data/[_0x23a96a(0xe0, "s1K6")]($request[_0x23a96a(0xb2, "4xrW")]):
+    case /next-data/[_0x23a96a(0xe0, "s1K6")](
+      $request[_0x23a96a(0xb2, "4xrW")]
+    ):
       try {
         let obj = JSON["parse"](body),
           items = [];
-        for (let item of obj[_0x23a96a(0x125, "u!lE")][_0x23a96a(0xf3, "#@I]")]) {
+        for (let item of obj[_0x23a96a(0x125, "u!lE")][
+          _0x23a96a(0xf3, "#@I]")
+        ]) {
           if (item[_0x23a96a(0xc0, "snFt")] == "normal") {
-            if (item["data"]?.["link_cards"]) item["data"]["link_cards"] = [];
+            if (item["data"]?.["link_cards"])
+              item["data"]["link_cards"] = [];
             items["push"](item);
           }
         }
-        ((obj[_0x23a96a(0x80, "#HAe")][_0x23a96a(0xbe, "hGsP")] = items),
+        ((obj[_0x23a96a(0x80, "#HAe")][
+          _0x23a96a(0xbe, "hGsP")
+        ] = items),
           (body = JSON["stringify"](obj)));
       } catch (_0x438938) {
         console["log"]("zhihu\x20next-data" + _0x438938);
       }
       break;
-    case /next-render/["test"]($request[_0x23a96a(0xcf, "JZ0B")]):
+    case /next-render/["test"](
+      $request[_0x23a96a(0xcf, "JZ0B")]
+    ):
       try {
         let obj = JSON[_0x23a96a(0xba, "0H#^")](body),
           items = [];
         for (let item of obj[_0x23a96a(0xf7, "Rq%g")]) {
           if (item["type"] == "answer") {
-            if (item[_0x23a96a(0xfc, "n@Xp")]?.[_0x23a96a(0xf8, "IkWc")])
+            if (
+              item[_0x23a96a(0xfc, "n@Xp")]?.[
+                _0x23a96a(0xf8, "IkWc")
+              ]
+            )
               delete item[_0x23a96a(0xf0, "xsZ[")];
             items[_0x23a96a(0x85, "MXG0")](item);
           }
         }
-        ((obj["data"] = items), (body = JSON[_0x23a96a(0xe4, "hGsP")](obj)));
+        ((obj["data"] = items),
+          (body = JSON[_0x23a96a(0xe4, "hGsP")](obj)));
       } catch (_0x5a90ba) {
         console["log"](_0x23a96a(0xe8, "ZuqP") + _0x5a90ba);
       }
       break;
-    case /bazaar\/vip_tab\/header/[_0x23a96a(0xd6, "V9bb")]($request[_0x23a96a(0xa6, "4H%x")]):
+    case /bazaar\/vip_tab\/header/[_0x23a96a(0xd6, "V9bb")](
+      $request[_0x23a96a(0xa6, "4H%x")]
+    ):
       try {
         let obj = JSON[_0x23a96a(0xa7, "HV(D")](body);
         ((obj[_0x23a96a(0x110, "IkWc")] = {
-          day_url: "https://pic1.zhimg.com/v2-4812630bc27d642f7cafcd6cdeca3d7a_r.png",
+          day_url:
+            "https://pic1.zhimg.com/v2-4812630bc27d642f7cafcd6cdeca3d7a_r.png",
           night_url: _0x23a96a(0x83, "rMzn")
         }),
           (obj[_0x23a96a(0x69, "HV(D")] = {
@@ -653,13 +777,19 @@ if (body) {
           (obj[_0x23a96a(0x104, "MXn%")] = null),
           (body = JSON[_0x23a96a(0x84, "Rq%g")](obj)));
       } catch (_0x3161f9) {
-        console[_0x23a96a(0xf6, "#@I]")](_0x23a96a(0x78, "V9bb") + _0x3161f9);
+        console[_0x23a96a(0xf6, "#@I]")](
+          _0x23a96a(0x78, "V9bb") + _0x3161f9
+        );
       }
       break;
-    case /topstory\/hot-lists/[_0x23a96a(0xbf, "hGsP")]($request[_0x23a96a(0x102, "#@I]")]):
+    case /topstory\/hot-lists/[_0x23a96a(0xbf, "hGsP")](
+      $request[_0x23a96a(0x102, "#@I]")]
+    ):
       try {
         let obj = JSON[_0x23a96a(0x12d, "s1K6")](body);
-        ((obj[_0x23a96a(0x11d, "(DO8")]["data"] = obj["data"]["data"][_0x23a96a(0x94, "xsZ[")](
+        ((obj[_0x23a96a(0x11d, "(DO8")]["data"] = obj[
+          "data"
+        ]["data"][_0x23a96a(0x94, "xsZ[")](
           (_0x479297) => !_0x479297[_0x23a96a(0xb8, "#@I]")]
         )),
           (body = JSON["stringify"](obj)));
@@ -667,7 +797,9 @@ if (body) {
         console["log"](_0x23a96a(0xaf, "rMzn") + _0x10da0e);
       }
       break;
-    case /topstory\/recommend/[_0x23a96a(0x9d, "vnPQ")]($request["url"]):
+    case /topstory\/recommend/[_0x23a96a(0x9d, "vnPQ")](
+      $request["url"]
+    ):
       try {
         let obj = JSON[_0x23a96a(0xf9, "n@Xp")](body);
         const propsToDelete = [
@@ -692,54 +824,83 @@ if (body) {
           if (
             item[_0x23a96a(0x11c, "snFt")]("ad") ||
             item["promotion_extra"] != null ||
-            item[_0x23a96a(0xf2, "n@Xp")] == _0x23a96a(0x114, "u!lE") ||
-            item[_0x23a96a(0x68, "MXG0")]?.[_0x23a96a(0xff, "xsZ[")] == _0x23a96a(0xac, "7]YL") ||
-            item["extra"]?.["type"] == _0x23a96a(0x12f, "snFt")
+            item[_0x23a96a(0xf2, "n@Xp")] ==
+              _0x23a96a(0x114, "u!lE") ||
+            item[_0x23a96a(0x68, "MXG0")]?.[
+              _0x23a96a(0xff, "xsZ[")
+            ] == _0x23a96a(0xac, "7]YL") ||
+            item["extra"]?.["type"] ==
+              _0x23a96a(0x12f, "snFt")
           )
             continue;
           else {
             if (
               item["type"] == "common_card" &&
-              item[_0x23a96a(0x6e, "4xrW")]?.[_0x23a96a(0xce, "*Xoz")] == _0x23a96a(0xe3, "#@I]")
+              item[_0x23a96a(0x6e, "4xrW")]?.[
+                _0x23a96a(0xce, "*Xoz")
+              ] == _0x23a96a(0xe3, "#@I]")
             ) {
               let videoUrl =
-                  item[_0x23a96a(0x11f, "Xhat")]["feed_content"][_0x23a96a(0xc2, "snFt")][
+                  item[_0x23a96a(0x11f, "Xhat")][
+                    "feed_content"
+                  ][_0x23a96a(0xc2, "snFt")][
                     "customized_page_url"
                   ],
-                videoID = videoUrl[_0x23a96a(0x9f, "MXG0")](/[?&]videoID=(\d+)/)[0x1];
+                videoID = videoUrl[_0x23a96a(0x9f, "MXG0")](
+                  /[?&]videoID=(\d+)/
+                )[0x1];
               (videoID &&
-                (item[_0x23a96a(0x129, "u!lE")][_0x23a96a(0x108, "u!lE")][_0x23a96a(0x115, "Xhat")][
-                  "id"
-                ] = videoID),
+                (item[_0x23a96a(0x129, "u!lE")][
+                  _0x23a96a(0x108, "u!lE")
+                ][_0x23a96a(0x115, "Xhat")]["id"] =
+                  videoID),
                 items[_0x23a96a(0xdb, "bp*n")](item));
             } else {
               if (
-                item[_0x23a96a(0x123, "#@I]")] == _0x23a96a(0x128, "A2LK") &&
-                item["common_card"]?.[_0x23a96a(0x97, "yJF9")]?.[_0x23a96a(0x100, "IkWc")]?.["id"]
+                item[_0x23a96a(0x123, "#@I]")] ==
+                  _0x23a96a(0x128, "A2LK") &&
+                item["common_card"]?.[
+                  _0x23a96a(0x97, "yJF9")
+                ]?.[_0x23a96a(0x100, "IkWc")]?.["id"]
               ) {
-                let search = "\x22feed_content\x22:{\x22video\x22:{\x22id\x22:",
-                  str = $response[_0x23a96a(0xc7, "9%Kz")][_0x23a96a(0xb4, "^7kn")](
-                    $response[_0x23a96a(0x81, "n@Xp")]["indexOf"](search) +
+                let search =
+                    "\x22feed_content\x22:{\x22video\x22:{\x22id\x22:",
+                  str = $response[_0x23a96a(0xc7, "9%Kz")][
+                    _0x23a96a(0xb4, "^7kn")
+                  ](
+                    $response[_0x23a96a(0x81, "n@Xp")][
+                      "indexOf"
+                    ](search) +
                       search[_0x23a96a(0x6b, "ZuqP")]
                   ),
-                  videoID = str[_0x23a96a(0x134, "F9FM")](0x0, str["indexOf"](","));
-                ((item[_0x23a96a(0xb6, "UHfx")][_0x23a96a(0xbc, "A2LK")][_0x23a96a(0x12b, "S&KK")][
-                  "id"
-                ] = videoID),
+                  videoID = str[_0x23a96a(0x134, "F9FM")](
+                    0x0,
+                    str["indexOf"](",")
+                  );
+                ((item[_0x23a96a(0xb6, "UHfx")][
+                  _0x23a96a(0xbc, "A2LK")
+                ][_0x23a96a(0x12b, "S&KK")]["id"] =
+                  videoID),
                   items["push"](item));
               } else {
                 if (
-                  item[_0x23a96a(0xd3, "AuBk")]?.["feed_content"]?.[_0x23a96a(0xcd, "4H%x")]?.[
+                  item[_0x23a96a(0xd3, "AuBk")]?.[
+                    "feed_content"
+                  ]?.[_0x23a96a(0xcd, "4H%x")]?.[
                     _0x23a96a(0x124, "MXG0")
                   ]
                 ) {
                   var find = ![];
-                  (propsToDelete[_0x23a96a(0x137, "u!lE")]((_0x2d91c2) => {
-                    const _0x5e121d = _0x23a96a;
-                    item[_0x5e121d(0xca, "vnPQ")][_0x5e121d(0x11a, "Rq%g")]["title"][
-                      _0x5e121d(0x107, "rMzn")
-                    ]["includes"](_0x2d91c2) && (find = !![]);
-                  }),
+                  (propsToDelete[_0x23a96a(0x137, "u!lE")](
+                    (_0x2d91c2) => {
+                      const _0x5e121d = _0x23a96a;
+                      item[_0x5e121d(0xca, "vnPQ")][
+                        _0x5e121d(0x11a, "Rq%g")
+                      ]["title"][_0x5e121d(0x107, "rMzn")][
+                        "includes"
+                      ](_0x2d91c2) && (find = !![]);
+                    }
+                  ),
                     !find && items["push"](item));
                 } else items["push"](item);
               }
@@ -747,19 +908,30 @@ if (body) {
           }
         }
         obj["data"] = items;
-        for (let i = 0x0; i < obj["data"][_0x23a96a(0xb5, "4H%x")]; i++) {
+        for (
+          let i = 0x0;
+          i < obj["data"][_0x23a96a(0xb5, "4H%x")];
+          i++
+        ) {
           obj["data"][i]["offset"] = i + 0x1;
         }
         body = JSON[_0x23a96a(0x131, "bm)*")](obj);
       } catch (_0x4ce298) {
-        console[_0x23a96a(0x82, "bp*n")]("zhihu\x20recommend" + _0x4ce298);
+        console[_0x23a96a(0x82, "bp*n")](
+          "zhihu\x20recommend" + _0x4ce298
+        );
       }
       break;
-    case /unlimited\/go\/my_card/[_0x23a96a(0x10f, "Rq%g")]($request[_0x23a96a(0x99, "AuBk")]):
+    case /unlimited\/go\/my_card/[_0x23a96a(0x10f, "Rq%g")](
+      $request[_0x23a96a(0x99, "AuBk")]
+    ):
       try {
         let obj = JSON[_0x23a96a(0x11e, "7pPT")](body);
         ((obj["title"] = "盐选会员"),
-          (obj[_0x23a96a(0xe5, "hGsP")] = _0x23a96a(0x70, "7pPT")),
+          (obj[_0x23a96a(0xe5, "hGsP")] = _0x23a96a(
+            0x70,
+            "7pPT"
+          )),
           (obj["card_jump_url"] = ""),
           (obj[_0x23a96a(0xb7, "zuM@")] = ""),
           (body = JSON[_0x23a96a(0xb3, "n@Xp")](obj)));
@@ -767,16 +939,23 @@ if (body) {
         console["log"](_0x23a96a(0xa1, "n@Xp") + _0x1c15c6);
       }
       break;
-    case /people\/self/[_0x23a96a(0x122, "n@Xp")]($request[_0x23a96a(0xc6, "*Xoz")]):
+    case /people\/self/[_0x23a96a(0x122, "n@Xp")](
+      $request[_0x23a96a(0xc6, "*Xoz")]
+    ):
       try {
         let obj = JSON["parse"](body);
-        ((obj[_0x23a96a(0xf4, "^7kn")][_0x23a96a(0x95, "A2LK")] = !![]),
+        ((obj[_0x23a96a(0xf4, "^7kn")][
+          _0x23a96a(0x95, "A2LK")
+        ] = !![]),
           (obj[_0x23a96a(0x98, "2&^q")]["vip_icon"] = {
             url: _0x23a96a(0x79, "JZ0B"),
             night_mode_url: _0x23a96a(0xfe, "2&^q")
           }),
           (obj["vip_info"]["entrance"] = {
-            icon: { url: _0x23a96a(0x135, "nU0!"), night_mode_url: _0x23a96a(0x74, "vnPQ") },
+            icon: {
+              url: _0x23a96a(0x135, "nU0!"),
+              night_mode_url: _0x23a96a(0x74, "vnPQ")
+            },
             title: _0x23a96a(0x9a, "MXn%"),
             expires_day: "2039-12-24",
             sub_title: null,
@@ -798,7 +977,9 @@ if (body) {
               jump_url: _0x23a96a(0x10d, "*Xoz")
             }
           }),
-          (obj[_0x23a96a(0x6a, "Xhat")][_0x23a96a(0xed, "MXn%")] = {
+          (obj[_0x23a96a(0x6a, "Xhat")][
+            _0x23a96a(0xed, "MXn%")
+          ] = {
             title: _0x23a96a(0xc3, "^7kn"),
             sub_title: _0x23a96a(0xcb, "V9bb"),
             jump_url: _0x23a96a(0xd1, "MXn%"),
@@ -806,23 +987,39 @@ if (body) {
           }),
           (body = JSON["stringify"](obj)));
       } catch (_0x3a114c) {
-        console[_0x23a96a(0x6f, "V#cb")]("zhihu\x20people" + _0x3a114c);
+        console[_0x23a96a(0x6f, "V#cb")](
+          "zhihu\x20people" + _0x3a114c
+        );
       }
       break;
-    case /commercial_api\/real_time_launch/[_0x23a96a(0x112, "5Vjd")]($request["url"]):
+    case /commercial_api\/real_time_launch/[
+      _0x23a96a(0x112, "5Vjd")
+    ]($request["url"]):
       try {
-        body = body[_0x23a96a(0x86, "%dk[")](/img_play_duration\\":\d+/g, _0x23a96a(0x8d, "zuM@"))[
-          "replace"
-        ](/launch_timeout\\":\d+/g, "launch_timeout\x22:0");
+        body = body[_0x23a96a(0x86, "%dk[")](
+          /img_play_duration\\":\d+/g,
+          _0x23a96a(0x8d, "zuM@")
+        )["replace"](
+          /launch_timeout\\":\d+/g,
+          "launch_timeout\x22:0"
+        );
       } catch (_0x1c834f) {
-        console[_0x23a96a(0x82, "bp*n")]("zhihu\x20openad" + _0x1c834f);
+        console[_0x23a96a(0x82, "bp*n")](
+          "zhihu\x20openad" + _0x1c834f
+        );
       }
       break;
-    case /search\/recommend_query/[_0x23a96a(0xcc, "^7kn")]($request[_0x23a96a(0xdf, "9%Kz")]):
+    case /search\/recommend_query/[_0x23a96a(0xcc, "^7kn")](
+      $request[_0x23a96a(0xdf, "9%Kz")]
+    ):
       try {
         let obj = JSON["parse"](body);
-        (obj["recommend_queries"]?.[_0x23a96a(0x117, "S&KK")] &&
-          (obj[_0x23a96a(0xdd, "IkWc")][_0x23a96a(0x9c, "s1K6")] = [
+        (obj["recommend_queries"]?.[
+          _0x23a96a(0x117, "S&KK")
+        ] &&
+          (obj[_0x23a96a(0xdd, "IkWc")][
+            _0x23a96a(0x9c, "s1K6")
+          ] = [
             {
               query: "",
               real_query: "",
@@ -833,53 +1030,82 @@ if (body) {
           ]),
           (body = JSON[_0x23a96a(0xbb, "40vx")](obj)));
       } catch (_0x1764ee) {
-        console[_0x23a96a(0xd0, "zyo2")](_0x23a96a(0x6d, "A2LK") + _0x1764ee);
+        console[_0x23a96a(0xd0, "zyo2")](
+          _0x23a96a(0x6d, "A2LK") + _0x1764ee
+        );
       }
       break;
-    case /search\/tabs/[_0x23a96a(0x103, "bp*n")]($request[_0x23a96a(0x111, "MXn%")]):
+    case /search\/tabs/[_0x23a96a(0x103, "bp*n")](
+      $request[_0x23a96a(0x111, "MXn%")]
+    ):
       try {
         let obj = JSON["parse"](body);
-        ((obj[_0x23a96a(0xb0, "7pPT")] = obj[_0x23a96a(0xd7, "snFt")]["filter"](
-          (_0x2eea12) => !(_0x2eea12["t"] == _0x23a96a(0xfb, "MXn%"))
+        ((obj[_0x23a96a(0xb0, "7pPT")] = obj[
+          _0x23a96a(0xd7, "snFt")
+        ]["filter"](
+          (_0x2eea12) =>
+            !(_0x2eea12["t"] == _0x23a96a(0xfb, "MXn%"))
         )),
           (body = JSON[_0x23a96a(0x7e, "5Vjd")](obj)));
       } catch (_0x2f4569) {
         console["log"]("zhihu\x20search/tabs" + _0x2f4569);
       }
       break;
-    case /search\/preset_words/[_0x23a96a(0xd8, "nU0!")]($request["url"]):
+    case /search\/preset_words/[_0x23a96a(0xd8, "nU0!")](
+      $request["url"]
+    ):
       try {
         let obj = JSON[_0x23a96a(0x66, "S&KK")](body);
-        (obj[_0x23a96a(0xb9, "yJF9")]?.[_0x23a96a(0xab, "40vx")] &&
-          obj[_0x23a96a(0x10e, "5Vjd")]["words"][_0x23a96a(0x132, "rMzn")]((_0x1c852d) => {
+        (obj[_0x23a96a(0xb9, "yJF9")]?.[
+          _0x23a96a(0xab, "40vx")
+        ] &&
+          obj[_0x23a96a(0x10e, "5Vjd")]["words"][
+            _0x23a96a(0x132, "rMzn")
+          ]((_0x1c852d) => {
             const _0x249c25 = _0x23a96a;
             ((_0x1c852d["begin_ts"] = 0xb2d05e00),
-              (_0x1c852d[_0x249c25(0x109, "0H#^")] = 0xb2d06c10));
+              (_0x1c852d[_0x249c25(0x109, "0H#^")] =
+                0xb2d06c10));
           }),
           obj[_0x23a96a(0x10b, "40vx")]?.["force_words"] &&
-            obj["preset_words"][_0x23a96a(0x91, "bm)*")][_0x23a96a(0x10c, "4d9S")]((_0x2a421e) => {
+            obj["preset_words"][_0x23a96a(0x91, "bm)*")][
+              _0x23a96a(0x10c, "4d9S")
+            ]((_0x2a421e) => {
               const _0x484b56 = _0x23a96a;
-              ((_0x2a421e[_0x484b56(0x127, "JZ0B")] = 0xb2d05e00),
-                (_0x2a421e[_0x484b56(0x133, "4H%x")] = 0xb2d06c10));
+              ((_0x2a421e[_0x484b56(0x127, "JZ0B")] =
+                0xb2d05e00),
+                (_0x2a421e[_0x484b56(0x133, "4H%x")] =
+                  0xb2d06c10));
             }),
           (body = JSON[_0x23a96a(0x121, "vnPQ")](obj)));
       } catch (_0x2272ed) {
-        console[_0x23a96a(0x76, "4d9S")](_0x23a96a(0x119, "V#cb") + _0x2272ed);
+        console[_0x23a96a(0x76, "4d9S")](
+          _0x23a96a(0x119, "V#cb") + _0x2272ed
+        );
       }
       break;
-    case /search\/hot_search/["test"]($request[_0x23a96a(0x8a, "##AR")]):
+    case /search\/hot_search/["test"](
+      $request[_0x23a96a(0x8a, "##AR")]
+    ):
       try {
         let obj = JSON[_0x23a96a(0xfa, "ZuqP")](body);
-        (obj[_0x23a96a(0xd5, "4d9S")] && (obj[_0x23a96a(0xa9, "rMzn")] = []),
+        (obj[_0x23a96a(0xd5, "4d9S")] &&
+          (obj[_0x23a96a(0xa9, "rMzn")] = []),
           (body = JSON[_0x23a96a(0x126, "ZuqP")](obj)));
       } catch (_0x3a26bd) {
-        console[_0x23a96a(0xa5, "9%Kz")](_0x23a96a(0x92, "40vx") + _0x3a26bd);
+        console[_0x23a96a(0xa5, "9%Kz")](
+          _0x23a96a(0x92, "40vx") + _0x3a26bd
+        );
       }
       break;
-    case /bazaar\/vip_tab\/tabs/[_0x23a96a(0xbf, "hGsP")]($request["url"]):
+    case /bazaar\/vip_tab\/tabs/[_0x23a96a(0xbf, "hGsP")](
+      $request["url"]
+    ):
       try {
         let obj = JSON[_0x23a96a(0xc4, "XsCu")](body);
-        ((obj = obj["filter"]((_0x1a8987) => !(_0x1a8987["value"] == "vip_buy"))),
+        ((obj = obj["filter"](
+          (_0x1a8987) => !(_0x1a8987["value"] == "vip_buy")
+        )),
           (body = JSON["stringify"](obj)));
       } catch (_0x2ce863) {
         console["log"](_0x23a96a(0x88, "9%Kz") + _0x2ce863);

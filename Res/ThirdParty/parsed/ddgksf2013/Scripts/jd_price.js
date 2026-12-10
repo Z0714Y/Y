@@ -44,7 +44,8 @@ if (url.indexOf(path2) != -1) {
   let msg = "";
   request_history_price(shareUrl)
     .then((data) => {
-      if (data.priceTrend.series.length == 0) throw new Error("Whoops!");
+      if (data.priceTrend.series.length == 0)
+        throw new Error("Whoops!");
       msg = priceSummary(data.priceTrend);
     })
     .catch((error) => (msg = "暂无价格信息"))
@@ -83,7 +84,13 @@ function priceSummary(data) {
 }
 
 function historySummary(list) {
-  let currentPrice, lowest30, lowest90, lowest180, lowest360, price11, price618;
+  let currentPrice,
+    lowest30,
+    lowest90,
+    lowest180,
+    lowest360,
+    price11,
+    price618;
   list = list.reverse().slice(0, 360);
   list.forEach((item, index) => {
     const date = getExactTime(item.x);
@@ -161,22 +168,36 @@ function historySummary(list) {
       lowest180.price = price;
       lowest180.Price = `¥${String(price)}`;
       lowest180.Date = date;
-      lowest180.Difference = difference(currentPrice, price);
+      lowest180.Difference = difference(
+        currentPrice,
+        price
+      );
     }
     if (index < 360 && price < lowest360.price) {
       lowest360.price = price;
       lowest360.Price = `¥${String(price)}`;
       lowest360.Date = date;
-      lowest360.Difference = difference(currentPrice, price);
+      lowest360.Difference = difference(
+        currentPrice,
+        price
+      );
     }
   });
-  return [lowest30, lowest90, lowest180, lowest360, price618, price11];
+  return [
+    lowest30,
+    lowest90,
+    lowest180,
+    lowest360,
+    price618,
+    price11
+  ];
 }
 
 async function request_history_price(share_url) {
   const options = {
     headers: {
-      "User-Agent": "bijiago/1.4.2 (com.bijiago.app; build:65; iOS 14.5.1) Alamofire/4.9.1",
+      "User-Agent":
+        "bijiago/1.4.2 (com.bijiago.app; build:65; iOS 14.5.1) Alamofire/4.9.1",
       "Content-Type": "application/x-www-form-urlencoded"
     }
   };
@@ -196,7 +217,8 @@ async function request_history_price(share_url) {
 
   const priceTrend = (rid, dq_id) => {
     return new Promise(function (resolve, reject) {
-      options.url = "https://app.bijiago.com/service/product";
+      options.url =
+        "https://app.bijiago.com/service/product";
       options.body = `app_platform=ios&app_version=10000&append_promo=1&dp_id=${dq_id}&from=url&opt=priceTrend&rid=${rid}`;
       $tool.post(options, function (error, response, data) {
         if (!error) {
@@ -208,14 +230,20 @@ async function request_history_price(share_url) {
     });
   };
   const ridData = await rid;
-  const priceTrendData = await priceTrend(ridData.rid, ridData.product.dp_id);
+  const priceTrendData = await priceTrend(
+    ridData.rid,
+    ridData.product.dp_id
+  );
   return priceTrendData;
 }
 
 function getExactTime(time) {
   var date = new Date(time * 1000);
   var year = date.getFullYear() + "-";
-  var month = (date.getMonth() + 1 < 10 ? "0" + (date.getMonth() + 1) : date.getMonth() + 1) + "-";
+  var month =
+    (date.getMonth() + 1 < 10
+      ? "0" + (date.getMonth() + 1)
+      : date.getMonth() + 1) + "-";
   var dates = date.getDate();
   return year + month + dates;
 }
@@ -241,9 +269,13 @@ function add(arg1, arg2) {
     d2 = arg2Arr.length == 2 ? arg2Arr[1] : "";
   var maxLen = Math.max(d1.length, d2.length);
   var m = Math.pow(10, maxLen);
-  var result = Number(((arg1 * m + arg2 * m) / m).toFixed(maxLen));
+  var result = Number(
+    ((arg1 * m + arg2 * m) / m).toFixed(maxLen)
+  );
   var d = arguments[2];
-  return typeof d === "number" ? Number(result.toFixed(d)) : result;
+  return typeof d === "number"
+    ? Number(result.toFixed(d))
+    : result;
 }
 
 function getSpace(length) {
@@ -268,7 +300,8 @@ function adword_obj() {
         color: "#f23030",
         newALContent: true,
         hasFold: true,
-        class: "com.jd.app.server.warecoresoa.domain.AdWordInfo.AdWordInfo",
+        class:
+          "com.jd.app.server.warecoresoa.domain.AdWordInfo.AdWordInfo",
         adLinkContent: "",
         adLink: ""
       }
@@ -293,8 +326,12 @@ function tool() {
   })();
   const notify = (title, subtitle, message) => {
     if (isQuanX) $notify(title, subtitle, message);
-    if (isSurge) $notification.post(title, subtitle, message);
-    if (node) console.log(JSON.stringify({ title, subtitle, message }));
+    if (isSurge)
+      $notification.post(title, subtitle, message);
+    if (node)
+      console.log(
+        JSON.stringify({ title, subtitle, message })
+      );
   };
   const write = (value, key) => {
     if (isQuanX) return $prefs.setValueForKey(value, key);
@@ -316,11 +353,16 @@ function tool() {
   };
   const get = (options, callback) => {
     if (isQuanX) {
-      if (typeof options == "string") options = { url: options };
+      if (typeof options == "string")
+        options = { url: options };
       options["method"] = "GET";
       $task.fetch(options).then(
         (response) => {
-          callback(null, adapterStatus(response), response.body);
+          callback(
+            null,
+            adapterStatus(response),
+            response.body
+          );
         },
         (reason) => callback(reason.error, null, null)
       );
@@ -337,11 +379,16 @@ function tool() {
   };
   const post = (options, callback) => {
     if (isQuanX) {
-      if (typeof options == "string") options = { url: options };
+      if (typeof options == "string")
+        options = { url: options };
       options["method"] = "POST";
       $task.fetch(options).then(
         (response) => {
-          callback(null, adapterStatus(response), response.body);
+          callback(
+            null,
+            adapterStatus(response),
+            response.body
+          );
         },
         (reason) => callback(reason.error, null, null)
       );
@@ -352,12 +399,24 @@ function tool() {
       });
     }
     if (node) {
-      node.request.post(options, (error, response, body) => {
-        callback(error, adapterStatus(response), body);
-      });
+      node.request.post(
+        options,
+        (error, response, body) => {
+          callback(error, adapterStatus(response), body);
+        }
+      );
     }
   };
-  return { isQuanX, isSurge, isResponse, notify, write, read, get, post };
+  return {
+    isQuanX,
+    isSurge,
+    isResponse,
+    notify,
+    write,
+    read,
+    get,
+    post
+  };
 }
 
 Array.prototype.insert = function (index, item) {
@@ -378,15 +437,23 @@ Date.prototype.format = function (fmt) {
   for (var k in o) {
     if (new RegExp("(" + k + ")").test(fmt)) {
       if (k == "y+") {
-        fmt = fmt.replace(RegExp.$1, ("" + o[k]).substr(4 - RegExp.$1.length));
+        fmt = fmt.replace(
+          RegExp.$1,
+          ("" + o[k]).substr(4 - RegExp.$1.length)
+        );
       } else if (k == "S+") {
         var lens = RegExp.$1.length;
         lens = lens == 1 ? 3 : lens;
-        fmt = fmt.replace(RegExp.$1, ("00" + o[k]).substr(("" + o[k]).length - 1, lens));
+        fmt = fmt.replace(
+          RegExp.$1,
+          ("00" + o[k]).substr(("" + o[k]).length - 1, lens)
+        );
       } else {
         fmt = fmt.replace(
           RegExp.$1,
-          RegExp.$1.length == 1 ? o[k] : ("00" + o[k]).substr(("" + o[k]).length)
+          RegExp.$1.length == 1
+            ? o[k]
+            : ("00" + o[k]).substr(("" + o[k]).length)
         );
       }
     }

@@ -78,14 +78,16 @@ async function signin() {
         "X-Requested-With": "XMLHttpRequest",
         "Accept-Encoding": "gzip, deflate",
         Connection: "close",
-        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "Content-Type":
+          "application/x-www-form-urlencoded; charset=UTF-8",
         Origin: "http://wap.js.10086.cn",
         hgvhv: "null",
         Referer: signheaders.Referer,
         Host: "wap.js.10086.cn",
         "User-Agent": signheaders["User-Agent"],
         "Accept-Language": "en-us",
-        Accept: "application/json, text/javascript, */*; q=0.01"
+        Accept:
+          "application/json, text/javascript, */*; q=0.01"
       },
       body: "reqUrl=act2204&method=sign&operType=2&actCode=2204&deskey=&extendParams=&mywaytoopen="
     };
@@ -113,14 +115,16 @@ async function signinRed() {
         "X-Requested-With": "XMLHttpRequest",
         "Accept-Encoding": "gzip, deflate",
         Connection: "close",
-        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "Content-Type":
+          "application/x-www-form-urlencoded; charset=UTF-8",
         Origin: "http://wap.js.10086.cn",
         hgvhv: "null",
         Referer: signheaders.Referer,
         Host: "wap.js.10086.cn",
         "User-Agent": signheaders["User-Agent"],
         "Accept-Language": "en-us",
-        Accept: "application/json, text/javascript, */*; q=0.01"
+        Accept:
+          "application/json, text/javascript, */*; q=0.01"
       },
       body: "reqUrl=act2204&method=drawForSign&operType=3&actCode=2204&deskey=&extendParams=&mywaytoopen="
     };

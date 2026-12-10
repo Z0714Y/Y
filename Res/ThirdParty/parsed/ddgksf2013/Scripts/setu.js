@@ -37,7 +37,10 @@ $task.fetch(request).then((response) => {
   if (obj.code == 0) {
     for (i = 0; i < obj.data.length; i++) {
       let pictureURL = encodeURI(obj.data[i].url);
-      $notify("每日色图", "", "cuttlefish", { "open-url": pictureURL, "media-url": pictureURL }); // Success
+      $notify("每日色图", "", "cuttlefish", {
+        "open-url": pictureURL,
+        "media-url": pictureURL
+      }); // Success
     }
   } else {
     $notify("Title", "Subtitle", reason.error); // Error!

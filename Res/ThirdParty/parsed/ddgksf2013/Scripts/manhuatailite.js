@@ -26,5 +26,8 @@ var cuttlefish = {
   tgchannel: "https://t.me/ddgksf2021",
   feedback: "https://t.me/ddgksf2013_bot"
 };
-var body = $response.body.replace(/price":\d+/g, 'price":0');
+var body = $response.body.replace(
+  /price":\d+/g,
+  'price":0'
+);
 $done({ body });

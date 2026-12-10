@@ -14,4 +14,5 @@ function setHeaderValue(e, a, d) {
   r in e ? (e[r] = d) : (e[a] = d);
 }
 var modifiedHeaders = $request.headers;
-(setHeaderValue(modifiedHeaders, "X-RevenueCat-ETag", ""), $done({ headers: modifiedHeaders }));
+(setHeaderValue(modifiedHeaders, "X-RevenueCat-ETag", ""),
+  $done({ headers: modifiedHeaders }));

@@ -13,24 +13,34 @@ const version = "V2.0.124";
 let body = $response.body;
 if (body) {
   switch (!0) {
-    case /pgc\/season\/app\/related\/recommend\?/.test($request.url):
+    case /pgc\/season\/app\/related\/recommend\?/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body);
-        (a.result?.cards?.length && (a.result.cards = a.result.cards.filter((a) => 2 != a.type)),
+        (a.result?.cards?.length &&
+          (a.result.cards = a.result.cards.filter(
+            (a) => 2 != a.type
+          )),
           (body = JSON.stringify(a)));
       } catch (a) {
         console.log(`bilibili recommend:` + a);
       }
       break;
-    case /^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/skin\?/.test($request.url):
+    case /^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/skin\?/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body);
-        (delete a.data?.common_equip, (body = JSON.stringify(a)));
+        (delete a.data?.common_equip,
+          (body = JSON.stringify(a)));
       } catch (a) {
         console.log(`bilibili skin:` + a);
       }
       break;
-    case /^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\?/.test($request.url):
+    case /^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\?/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body),
           b = [];
@@ -39,7 +49,11 @@ if (body) {
           else if (
             !c.hasOwnProperty("ad_info") &&
             -1 === c.card_goto?.indexOf("ad") &&
-            ["small_cover_v2", "large_cover_v1", "large_cover_single_v9"].includes(c.card_type)
+            [
+              "small_cover_v2",
+              "large_cover_v1",
+              "large_cover_single_v9"
+            ].includes(c.card_type)
           )
             b.push(c);
           else continue;
@@ -48,28 +62,39 @@ if (body) {
         console.log(`bilibili index:` + a);
       }
       break;
-    case /^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story\?/.test($request.url):
+    case /^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story\?/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body),
           b = [];
         for (let c of a.data.items)
-          c.hasOwnProperty("ad_info") || -1 !== c.card_goto.indexOf("ad") || b.push(c);
+          c.hasOwnProperty("ad_info") ||
+            -1 !== c.card_goto.indexOf("ad") ||
+            b.push(c);
         ((a.data.items = b), (body = JSON.stringify(a)));
       } catch (a) {
         console.log(`bilibili Story:` + a);
       }
       break;
-    case /^https?:\/\/app\.bilibili\.com\/x\/v\d\/account\/teenagers\/status\?/.test($request.url):
+    case /^https?:\/\/app\.bilibili\.com\/x\/v\d\/account\/teenagers\/status\?/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body);
-        ((a.data.teenagers_status = 0), (body = JSON.stringify(a)));
+        ((a.data.teenagers_status = 0),
+          (body = JSON.stringify(a)));
       } catch (a) {
         console.log(`bilibili teenagers:` + a);
       }
       break;
-    case /^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab/.test($request.url):
+    case /^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab/.test(
+      $request.url
+    ):
       try {
-        const a = new Set([177, 178, 179, 181, 102, 104, 106, 486, 488, 489]);
+        const a = new Set([
+          177, 178, 179, 181, 102, 104, 106, 486, 488, 489
+        ]);
         let b = JSON.parse(body);
         if (b.data?.tab) {
           var dataTab = [];
@@ -90,7 +115,8 @@ if (body) {
               default_selected: 1
             }
           ),
-            -1 == JSON.stringify(b.data.tab).indexOf("pgc/home")
+            -1 ==
+            JSON.stringify(b.data.tab).indexOf("pgc/home")
               ? dataTab.push({
                   id: 774,
                   name: "\u756A\u5267",
@@ -145,12 +171,15 @@ if (body) {
         console.log(`bilibili tabprocess:` + a);
       }
       break;
-    case /^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine/.test($request.url):
+    case /^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body);
         const b = new Set([
-          396, 397, 398, 399, 407, 410, 402, 404, 425, 426, 427, 428, 430, 432, 433, 434, 494, 495,
-          496, 497, 500, 501, 2830, 3072, 3084
+          396, 397, 398, 399, 407, 410, 402, 404, 425, 426,
+          427, 428, 430, 432, 433, 434, 494, 495, 496, 497,
+          500, 501, 2830, 3072, 3084
         ]);
         (a.data.sections_v2.forEach((c, d) => {
           let e = c.items.filter((a) => b.has(a.id));
@@ -159,14 +188,19 @@ if (body) {
             delete a.data.sections_v2[d].be_up_title,
             delete a.data.sections_v2[d].tip_icon,
             delete a.data.sections_v2[d].tip_title,
-            ("\u521B\u4F5C\u4E2D\u5FC3" == a.data.sections_v2[d].title ||
-              "\u5275\u4F5C\u4E2D\u5FC3" == a.data.sections_v2[d].title) &&
-              (delete a.data.sections_v2[d].title, delete a.data.sections_v2[d].type));
+            ("\u521B\u4F5C\u4E2D\u5FC3" ==
+              a.data.sections_v2[d].title ||
+              "\u5275\u4F5C\u4E2D\u5FC3" ==
+                a.data.sections_v2[d].title) &&
+              (delete a.data.sections_v2[d].title,
+              delete a.data.sections_v2[d].type));
         }),
           delete a.data.vip_section_v2,
           delete a.data.vip_section,
-          a.data.hasOwnProperty("live_tip") && (a.data.live_tip = {}),
-          a.data.hasOwnProperty("answer") && (a.data.answer = {}),
+          a.data.hasOwnProperty("live_tip") &&
+            (a.data.live_tip = {}),
+          a.data.hasOwnProperty("answer") &&
+            (a.data.answer = {}),
           a.data.vip.status ||
             ((a.data.vip_type = 2),
             (a.data.vip.type = 2),
@@ -184,27 +218,35 @@ if (body) {
       try {
         let a = JSON.parse(body);
         ((a.data.activity_banner_info = null),
-          a.data?.shopping_info && (a.data.shopping_info = { is_show: 0 }),
+          a.data?.shopping_info &&
+            (a.data.shopping_info = { is_show: 0 }),
           a.data?.new_tab_info?.outer_list &&
             a.data.new_tab_info.outer_list.length &&
-            (a.data.new_tab_info.outer_list = a.data.new_tab_info.outer_list.filter(
-              (a) => 33 != a.biz_id
-            )),
+            (a.data.new_tab_info.outer_list =
+              a.data.new_tab_info.outer_list.filter(
+                (a) => 33 != a.biz_id
+              )),
           (body = JSON.stringify(a)));
       } catch (a) {
         console.log(`bilibili live broadcast:` + a);
       }
       break;
-    case /^https?:\/\/app\.bilibili\.com\/x\/resource\/top\/activity/.test($request.url):
+    case /^https?:\/\/app\.bilibili\.com\/x\/resource\/top\/activity/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body);
-        (a.data && ((a.data.hash = "ddgksf2013"), (a.data.online.icon = "")),
+        (a.data &&
+          ((a.data.hash = "ddgksf2013"),
+          (a.data.online.icon = "")),
           (body = JSON.stringify(a)));
       } catch (a) {
         console.log(`bilibili right corner:` + a);
       }
       break;
-    case /ecommerce-user\/get_shopping_info\?/.test($request.url):
+    case /ecommerce-user\/get_shopping_info\?/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body);
         (a.data &&
@@ -220,7 +262,9 @@ if (body) {
         console.log(`bilibili shopping info:` + a);
       }
       break;
-    case /^https?:\/\/app\.bilibili\.com\/x\/v2\/search\/square/.test($request.url):
+    case /^https?:\/\/app\.bilibili\.com\/x\/v2\/search\/square/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body);
         ((a.data = {
@@ -233,7 +277,9 @@ if (body) {
         console.log(`bilibili hot search:` + a);
       }
       break;
-    case /https?:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\?/.test($request.url):
+    case /https?:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\?/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body);
         (a.data.vip.status ||
@@ -246,15 +292,23 @@ if (body) {
         console.log(`bilibili 1080p:` + a);
       }
       break;
-    case /pgc\/page\/(bangumi|cinema\/tab\?)/.test($request.url):
+    case /pgc\/page\/(bangumi|cinema\/tab\?)/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body);
         (a.result.modules.forEach((a) => {
           (a.style.startsWith("banner") &&
-            (a.items = a.items.filter((a) => -1 != a.link.indexOf("play"))),
+            (a.items = a.items.filter(
+              (a) => -1 != a.link.indexOf("play")
+            )),
             a.style.startsWith("function") &&
-              ((a.items = a.items.filter((a) => -1 == a.blink.indexOf("bilibili.com"))),
-              [1283, 241, 1441, 1284].includes(a.module_id) && (a.items = [])),
+              ((a.items = a.items.filter(
+                (a) => -1 == a.blink.indexOf("bilibili.com")
+              )),
+              [1283, 241, 1441, 1284].includes(
+                a.module_id
+              ) && (a.items = [])),
             a.style.startsWith("tip") && (a.items = []));
         }),
           (body = JSON.stringify(a)));
@@ -262,15 +316,21 @@ if (body) {
         console.log(`bilibili fanju:` + a);
       }
       break;
-    case /^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list/.test($request.url):
+    case /^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list/.test(
+      $request.url
+    ):
       try {
         let a = JSON.parse(body);
         if (a.data && a.data.list)
           for (let b of a.data.list)
-            ((b.duration = 0), (b.begin_time = 2240150400), (b.end_time = 2240150400));
+            ((b.duration = 0),
+              (b.begin_time = 2240150400),
+              (b.end_time = 2240150400));
         if (a.data && a.data.show)
           for (let b of a.data.show)
-            ((b.duration = 0), (b.stime = 2240150400), (b.etime = 2240150400));
+            ((b.duration = 0),
+              (b.stime = 2240150400),
+              (b.etime = 2240150400));
         body = JSON.stringify(a);
       } catch (a) {
         console.log(`bilibili openad:` + a);
@@ -283,7 +343,9 @@ if (body) {
         let a = JSON.parse(body);
         (a.data &&
           a.data.card_list &&
-          (a.data.card_list = a.data.card_list.filter((a) => "banner_v1" != a.card_type)),
+          (a.data.card_list = a.data.card_list.filter(
+            (a) => "banner_v1" != a.card_type
+          )),
           (body = JSON.stringify(a)));
       } catch (a) {
         console.log(`bilibili xlive:` + a);
