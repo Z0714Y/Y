@@ -1,0 +1,371 @@
+{
+  "sources": [
+    {
+      "name": "kelee",
+      "key": "ke",
+      "target": "Res/ThirdParty/source/kelee",
+      "ua": "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0",
+      "files": {
+        "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js": "Weibo_remove_ads.js",
+        "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js": "Bilibili_proto_response_kokoryh.js",
+        "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js": "Bilibili_proto_request_kokoryh.js",
+        "https://kelee.one/Resource/JavaScript/12306/12306_remove_ads.js": "12306_remove_ads.js",
+        "https://kelee.one/Resource/JavaScript/IPATool/AppStoreAPI.js": "AppStoreAPI.js",
+        "https://kelee.one/Resource/JavaScript/IPATool/Installer.js": "IPATool.Installer.js",
+        "https://kelee.one/Resource/JavaScript/IThome/IThome_remove_ads.js": "IThome_remove_ads.js",
+        "https://kelee.one/Resource/JavaScript/YouTube/YouTube_remove_ads/YouTube_remove_ads_response.js": "YouTube_remove_ads_response.js",
+        "https://kelee.one/Resource/JavaScript/Soul/Soul_remove_ads.js": "Soul_remove_ads.js",
+        "https://kelee.one/Resource/JavaScript/BaiduSearch/BaiduSearchHomePage_remove_ads.js": "BaiduSearchHomePage_remove_ads.js",
+        "https://kelee.one/Resource/JavaScript/NodeLinkCheck/NodeLinkCheck.js": "NodeLinkCheck.js",
+        "https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx": "Amap_remove_ads.lpx",
+        "https://kelee.one/Resource/JavaScript/Node_detection_tool/NetworkEntryAndExitQueries.js": "NetworkEntryAndExitQueries.js",
+        "https://kelee.one/Resource/JavaScript/Node_detection_tool/LocationDetection.js": "LocationDetection.js",
+        "https://kelee.one/Resource/JavaScript/SodaMusic/SodaMusic_remove_ads.js": "SodaMusic_remove_ads.js",
+        "https://kelee.one/Resource/JavaScript/Taobao/Taobao_remove_ads.js": "Taobao_remove_ads.js",
+        "https://kelee.one/Resource/JavaScript/NeteaseCloudMusic/NeteaseCloudMusic_remove_ads.js": "NeteaseCloudMusic_remove_ads.js",
+        "https://kelee.one/Resource/JavaScript/RedPaper/RedPaper_remove_ads.js": "RedPaper_remove_ads.js",
+        "https://kelee.one/Resource/JavaScript/Zhihu/Zhihu_remove_ads.js": "Zhihu_remove_ads.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "RuCu6",
+      "key": "ru",
+      "target": "Res/ThirdParty/source/RuCu6",
+      "ua": "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0",
+      "files": {
+        "https://rucu6.pages.dev/Plugins/youtube_gholts.lpx": "youtube_gholts.lpx",
+        "https://rucu6.pages.dev/Scripts/youtube/request_gholts.js": "request_gholts.js",
+        "https://rucu6.pages.dev/Scripts/youtube/response_gholts.js": "response_gholts.js",
+        "https://rucu6.pages.dev/Scripts/youtube/key_gholts.js": "key_gholts.js",
+        "https://rucu6.pages.dev/Scripts/youtube/ump_gholts.js": "ump_gholts.js",
+        "https://rucu6.pages.dev/Plugins/bilibili.lpx": "bilibili.lpx",
+        "https://rucu6.pages.dev/Plugins/weibo.lpx": "weibo.lpx",
+        "https://rucu6.pages.dev/Plugins/amap.lpx": "amap.lpx",
+        "https://rucu6.pages.dev/Plugins/xiaohongshu.lpx": "xiaohongshu.lpx",
+        "https://rucu6.pages.dev/Plugins/zhihu.lpx": "zhihu.lpx",
+        "https://rucu6.pages.dev/Plugins/cainiao.lpx": "cainiao.lpx",
+        "https://rucu6.pages.dev/Plugins/caiyun.lpx": "caiyun.lpx",
+        "https://rucu6.pages.dev/Plugins/cloudmusic.lpx": "cloudmusic.lpx",
+        "https://rucu6.pages.dev/Plugins/myblockads.lpx": "myblockads.lpx",
+        "https://rucu6.pages.dev/Plugins/webpage.lpx": "webpage.lpx",
+        "https://rucu6.pages.dev/Scripts/amap.js": "amap.js",
+        "https://rucu6.pages.dev/Scripts/bilibili/json.js": "bilibili.json.js",
+        "https://rucu6.pages.dev/Scripts/cainiao.js": "cainiao.js",
+        "https://rucu6.pages.dev/Scripts/break/caiyun.js": "break.caiyun.js",
+        "https://rucu6.pages.dev/Scripts/music163.js": "music163.js",
+        "https://rucu6.pages.dev/Scripts/weibo.js": "weibo.js",
+        "https://rucu6.pages.dev/Scripts/xiaohongshu.js": "xiaohongshu.js",
+        "https://rucu6.pages.dev/Scripts/zhihu.js": "zhihu.js",
+        "https://rucu6.pages.dev/Scripts/webpage/pornhub.js": "pornhub.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "ddgksf2013",
+      "key": "dd",
+      "target": "Res/ThirdParty/source/ddgksf2013/Rewrite",
+      "ua": "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)",
+      "files": {
+        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf": "Weibo.conf",
+        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Applet.conf": "Applet.conf",
+        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeChat.conf": "WeChat.conf",
+        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Ximalaya.conf": "Ximalaya.conf",
+        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/YoutubeAds.conf": "YoutubeAds.conf",
+        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/AmapAds.conf": "AmapAds.conf",
+        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf": "SmzdmAds.conf",
+        "https://ddgksf2013.top/rewrite/BiliBiliAds.conf": "BiliBiliAds.conf",
+        "https://ddgksf2013.top/rewrite/XiaoHongShuAds.conf": "XiaoHongShuAds.conf",
+        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/TieBaAds.conf": "TieBaAds.conf"
+      },
+      "latest": []
+    },
+    {
+      "name": "ddgksf2013",
+      "key": "dd",
+      "target": "Res/ThirdParty/source/ddgksf2013/Scripts",
+      "ua": "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)",
+      "files": {
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js": "weibo_json.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/12306.js": "12306.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/123pan.js": "123pan.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/18comic.js": "18comic.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/555.js": "555.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/555Ad.js": "555Ad.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/60a.js": "60a.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/60s.js": "60s.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ForceInstall.js": "ForceInstall.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/Olympic2024.js": "Olympic2024.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/abchina.js": "abchina.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/adguard.js": "adguard.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ahfs.js": "ahfs.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ali.js": "ali.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/alidrive.js": "alidrive.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/amap.js": "amap.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/amdc.js": "amdc.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/applet.js": "applet.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/baishitv.js": "baishitv.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bdcloud.js": "bdcloud.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bdys.js": "bdys.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_cc.js": "bilibili_cc.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_space_10.js": "bilibili_space_10.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_startup_direct.js": "bilibili_startup_direct.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_switch.js": "bilibili_switch.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_tmp.js": "bilibili_tmp.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bimi.js": "bimi.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bing.js": "bing.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/block100.js": "block100.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cainiao_json.js": "cainiao_json.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/caixinads.js": "caixinads.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/caiyun.js": "caiyun.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/caiyun_json.js": "caiyun_json.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/chelaile.js": "chelaile.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/clear_qxdns_cache.js": "clear_qxdns_cache.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cmccjs.js": "cmccjs.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cokemv.js": "cokemv.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js": "coolapk.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/csdn.js": "csdn.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ctrip.js": "ctrip.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ctripAds.js": "ctripAds.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/cupbox.js": "cupbox.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ddys.js": "ddys.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/debao.js": "debao.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/deleteAeapi.js": "deleteAeapi.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/deleteHeader.js": "deleteHeader.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/demo.js": "demo.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/dict.js": "dict.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/dongqiudi.js": "dongqiudi.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/douban.js": "douban.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/dsx.js": "dsx.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/endlessgoogle.js": "endlessgoogle.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/fly.js": "fly.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/free_app_detect.js": "free_app_detect.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/freeok.js": "freeok.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/gimytv.js": "gimytv.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/hanglvzongheng.js": "hanglvzongheng.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/ithome.js": "ithome.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/jabi.js": "jabi.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/jd_json.js": "jd_json.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/jd_price.js": "jd_price.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/jianshu.js": "jianshu.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/keepStyle.js": "keepStyle.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/lezhu.js": "lezhu.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/libvio.js": "libvio.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/liwo.js": "liwo.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/manhuatailite.js": "manhuatailite.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/mmjz.js": "mmjz.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/netflix.js": "netflix.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/nicegram_body.js": "nicegram_body.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/nivod.js": "nivod.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/nmtk.js": "nmtk.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/one.js": "one.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pinganads.js": "pinganads.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pixivAds.js": "pixivAds.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pornhub.js": "pornhub.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pupumarket.js": "pupumarket.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pushCode.js": "pushCode.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/qianoo.js": "qianoo.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/qidian.js": "qidian.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/quark.js": "quark.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/reddit.js": "reddit.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/setu.js": "setu.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/shunfeng_json.js": "shunfeng_json.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/shuxiangmendi.js": "shuxiangmendi.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/smzdm_json.js": "smzdm_json.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/spotify-proto.js": "spotify-proto.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/stay.js": "stay.js",
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/tb_price.js": "tb_price.js",
+        "https://ddgksf2013.top/scripts/bilibili.ads.js": "bilibili.ads.js",
+        "https://ddgksf2013.top/scripts/redbook.ads.js": "redbook.ads.js",
+        "https://ddgksf2013.top/scripts/zhihu.ads.js": "zhihu.ads.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "KOP-XIAO",
+      "key": "ko",
+      "target": "Res/ThirdParty/source/KOP-XIAO",
+      "ua": "",
+      "files": {
+        "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js": "resource-parser.js",
+        "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js": "streaming-ui-check.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "test",
+      "key": "te",
+      "target": "Res/ThirdParty/source/test",
+      "ua": "",
+      "files": {
+        "https://api.github.com/repos/Z0714Y/Y/contents/Scripts/sources/testA.js?ref=main": "testA.js",
+        "https://api.github.com/repos/Z0714Y/Y/contents/Scripts/sources/testB.js?ref=main": "testB.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "zmqcherish",
+      "key": "zm",
+      "target": "Res/ThirdParty/source/zmqcherish",
+      "ua": "",
+      "files": {
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo.conf": "weibo.conf",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_main.js": "weibo_main.js",
+        "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo_config.js": "weibo_config.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "fmz200",
+      "key": "fm",
+      "target": "Res/ThirdParty/source/fmz200",
+      "ua": "",
+      "files": {
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Loon/plugin/weibo.plugin": "weibo.plugin",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js": "weibo_ads.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "app2smile",
+      "key": "ap",
+      "target": "Res/ThirdParty/source/app2smile",
+      "ua": "",
+      "files": {
+        "https://github.com/app2smile/rules/raw/refs/heads/master/module/tieba-qx.conf": "tieba-qx.conf",
+        "https://github.com/app2smile/rules/raw/refs/heads/master/module/tieba.sgmodule": "tieba.sgmodule",
+        "https://github.com/app2smile/rules/raw/refs/heads/master/plugin/tieba.plugin": "tieba.plugin",
+        "https://github.com/app2smile/rules/raw/refs/heads/master/js/tieba-json.js": "tieba-json.js",
+        "https://github.com/app2smile/rules/raw/refs/heads/master/js/tieba-proto.js": "tieba-proto.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "kokoryh",
+      "key": "ry",
+      "target": "Res/ThirdParty/source/kokoryh",
+      "ua": "",
+      "files": {
+        "https://github.com/kokoryh/Sparkle/raw/master/release/loon/plugin/bilibili.lpx": "bilibili.lpx",
+        "https://github.com/kokoryh/Sparkle/raw/master/release/surge/module/bilibili.sgmodule": "bilibili.sgmodule",
+        "https://github.com/kokoryh/Sparkle/raw/master/release/surge/module/missav.sgmodule": "missav.sgmodule",
+        "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.json.js": "bilibili.json.js",
+        "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.protobuf.request.js": "bilibili.protobuf.request.js",
+        "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.protobuf.response.js": "bilibili.protobuf.response.js",
+        "https://github.com/kokoryh/Sparkle/raw/master/dist/webpage.missav.js": "webpage.missav.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "dcpengx",
+      "key": "dc",
+      "target": "Res/ThirdParty/source/dcpengx",
+      "ua": "",
+      "files": {
+        "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/Streamingcheck/Streaming_check.plugin": "Streaming_check.plugin",
+        "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/ddgksf2Loon/ddgksf2Loon.lpx": "ddgksf2Loon.lpx",
+        "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/GitHub%20Private%20Access/GitHub%20Private%20Access.lpx": "GitHub_Private_Access.lpx",
+        "https://raw.githubusercontent.com/dcpengx/Loon/main/JavaScript/Streamingcheck.js": "Streamingcheck.js",
+        "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/tg-redirect/tg-redirect.plugin": "tg-redirect.plugin"
+      },
+      "latest": []
+    },
+    {
+      "name": "Peng-YM",
+      "key": "pe",
+      "target": "Res/ThirdParty/source/dcpengx",
+      "ua": "",
+      "files": {
+        "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.js": "github-private-repo.js",
+        "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.plugin": "github-private-repo.plugin"
+      },
+      "latest": []
+    },
+    {
+      "name": "VirgilClyne",
+      "key": "vi",
+      "target": "Res/ThirdParty/source/VirgilClyne",
+      "ua": "",
+      "files": {
+        "https://github.com/BiliUniverse/ADBlock/releases/latest/download/BiliBili.ADBlock.plugin": "BiliBili.ADBlock.plugin",
+        "https://github.com/BiliUniverse/ADBlock/releases/latest/download/BiliBili.ADBlock.snippet": "BiliBili.ADBlock.snippet",
+        "https://github.com/BiliUniverse/ADBlock/releases/latest/download/request.bundle.js": "BiliUniverse.request.bundle.js",
+        "https://github.com/BiliUniverse/ADBlock/releases/latest/download/response.bundle.js": "BiliUniverse.response.bundle.js",
+        "https://github.com/BiliUniverse/Redirect/releases/latest/download/BiliBili.Redirect.plugin": "BiliBili.Redirect.plugin",
+        "https://github.com/NSRingo/WeatherKit/releases/latest/download/request.bundle.js": "WeatherKit.request.bundle.js",
+        "https://github.com/NSRingo/WeatherKit/releases/latest/download/response.bundle.js": "WeatherKit.response.bundle.js",
+        "https://github.com/DualSubs/YouTube/releases/latest/download/request.bundle.js": "DualSubs.request.bundle.js",
+        "https://github.com/DualSubs/YouTube/releases/latest/download/response.bundle.js": "DualSubs.response.bundle.js",
+        "https://github.com/DualSubs/Universal/releases/latest/download/Composite.Subtitles.response.bundle.js": "Subtitles.response.bundle.js",
+        "https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js": "Translate.response.bundle.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "Maasea",
+      "key": "ma",
+      "target": "Res/ThirdParty/source/Maasea",
+      "ua": "",
+      "files": {
+        "https://github.com/Maasea/sgmodule/raw/master/YouTube.Enhance.sgmodule": "YouTube.Enhance.sgmodule",
+        "https://github.com/Maasea/sgmodule/raw/master/Script/Youtube/youtube.response.js": "youtube.response.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "ZenmoFeiShi",
+      "key": "ze",
+      "target": "Res/ThirdParty/source/ZenmoFeiShi",
+      "ua": "",
+      "files": {
+        "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet": "Youtube.ZenmoFeiShi.snippet",
+        "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/youtube.response.js": "youtube.response.ZenmoFeiShi.js"
+      },
+      "latest": []
+    },
+    {
+      "name": "Hey-sayiwanna",
+      "key": "he",
+      "target": "Res/ThirdParty/source/Hey-sayiwanna",
+      "ua": "",
+      "files": {
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleDirect.sgmodule": "AppleDirect.sgmodule",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf": "JDPure.qx.conf",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.list": "JDPure.qx.list",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule": "JDPure.sgmodule",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule": "PDDPure.sgmodule",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.sgmodule": "TaobaoFlashPure.sgmodule",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.sgmodule": "TencentVideoAdBlock.sgmodule",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule": "TencentVideoHD-iPad.sgmodule",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf": "WeiboPure.qx.conf",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.sgmodule": "WeiboPure.sgmodule"
+      },
+      "latest": [
+        {
+          "url": "JD",
+          "prefix": "JDPure"
+        },
+        {
+          "url": "PDD",
+          "prefix": "PDDPure"
+        },
+        {
+          "url": "TaobaoFlash",
+          "prefix": "TaobaoFlashPure"
+        },
+        {
+          "url": "TencentVideo",
+          "prefix": "Txvideoad.ipad"
+        },
+        {
+          "url": "TencentVideo",
+          "prefix": "Txvideoad.surge"
+        },
+        {
+          "url": "Weibo",
+          "prefix": "WeiboPure"
+        }
+      ]
+    }
+  ]
+}
