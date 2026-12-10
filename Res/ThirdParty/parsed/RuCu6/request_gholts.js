@@ -5,20 +5,30 @@
   function readConfig(key = CONFIG_KEY, limit = Infinity) {
     // Propagate read errors; do not treat them as empty config.
     const stored = $persistentStore.read(key);
-    if (typeof stored === "string" && stored.length > limit) return {};
+    if (typeof stored === "string" && stored.length > limit)
+      return {};
     try {
       const value = JSON.parse(stored || "{}");
-      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+      return value &&
+        typeof value === "object" &&
+        !Array.isArray(value)
+        ? value
+        : {};
     } catch {
       return {};
     }
   }
   function writeConfig(config) {
-    return $persistentStore.write(JSON.stringify(config), CONFIG_KEY);
+    return $persistentStore.write(
+      JSON.stringify(config),
+      CONFIG_KEY
+    );
   }
 
   function concatBytes(chunks) {
-    const result = new Uint8Array(chunks.reduce((n, b) => n + b.length, 0));
+    const result = new Uint8Array(
+      chunks.reduce((n, b) => n + b.length, 0)
+    );
     let offset = 0;
     for (const bytes of chunks) {
       result.set(bytes, offset);
@@ -27,7 +37,11 @@
     return result;
   }
   function sameBytes(a, b) {
-    return a === b || (a.length === b.length && a.every((value, i) => value === b[i]));
+    return (
+      a === b ||
+      (a.length === b.length &&
+        a.every((value, i) => value === b[i]))
+    );
   }
   function varint(value) {
     const bytes = [];
@@ -45,11 +59,13 @@
       let value = 0,
         scale = 1;
       for (let i = 0; i < 5; i++) {
-        if (offset >= bytes.length) throw new Error("Truncated protobuf varint");
+        if (offset >= bytes.length)
+          throw new Error("Truncated protobuf varint");
         const byte = bytes[offset++];
         value += (byte & 127) * scale;
         if (!(byte & 128)) {
-          if (value > 0xffffffff) throw new Error("Protobuf length/tag overflow");
+          if (value > 0xffffffff)
+            throw new Error("Protobuf length/tag overflow");
           return value;
         }
         scale *= 128;
@@ -73,13 +89,20 @@
         let count = 0,
           byte;
         do {
-          if (offset >= bytes.length || count++ === 10) throw new Error("Invalid protobuf integer");
+          if (offset >= bytes.length || count++ === 10)
+            throw new Error("Invalid protobuf integer");
           byte = bytes[offset++];
-          if (count === 10 && byte > 1) throw new Error("Protobuf integer overflow");
+          if (count === 10 && byte > 1)
+            throw new Error("Protobuf integer overflow");
         } while (byte & 128);
-      } else throw new Error("Unsupported protobuf wire type " + wire);
-      if (offset > bytes.length) throw new Error("Truncated protobuf field");
-      if (fieldNumber !== undefined && no !== fieldNumber) continue;
+      } else
+        throw new Error(
+          "Unsupported protobuf wire type " + wire
+        );
+      if (offset > bytes.length)
+        throw new Error("Truncated protobuf field");
+      if (fieldNumber !== undefined && no !== fieldNumber)
+        continue;
       fields.push({
         no,
         wire,
@@ -128,7 +151,8 @@
       }
       return parsed;
     }
-    if ($argument && typeof $argument === "object") return coerceValues({ ...$argument });
+    if ($argument && typeof $argument === "object")
+      return coerceValues({ ...$argument });
     return {};
   }
   // Loon passes every value as a string; "false" must not stay truthy.
@@ -142,7 +166,8 @@
       const text = value.trim().toLowerCase();
       if (text === "true") result[key] = true;
       else if (text === "false") result[key] = false;
-      else if (text !== "" && !Number.isNaN(Number(text))) result[key] = Number(text);
+      else if (text !== "" && !Number.isNaN(Number(text)))
+        result[key] = Number(text);
       else result[key] = value;
     }
     return result;
@@ -150,7 +175,9 @@
 
   function platformKey(request) {
     return Object.entries(request.headers ?? {}).some(
-      ([name, value]) => name.toLowerCase() === "user-agent" && /music/i.test(value)
+      ([name, value]) =>
+        name.toLowerCase() === "user-agent" &&
+        /music/i.test(value)
     )
       ? "youtubeMusic"
       : "youtube";
@@ -158,7 +185,12 @@
 
   function keyCandidates(stored) {
     if (!stored) return [];
-    return [stored, ...(Array.isArray(stored.previous) ? stored.previous.slice(0, 3) : [])].filter(
+    return [
+      stored,
+      ...(Array.isArray(stored.previous)
+        ? stored.previous.slice(0, 3)
+        : [])
+    ].filter(
       (pair) =>
         pair &&
         typeof pair.clientKey === "string" &&
@@ -170,10 +202,14 @@
     );
   }
   function clearKeys(platform, expected, purge = false) {
-    if (platform === undefined || expected === undefined) return;
+    if (platform === undefined || expected === undefined)
+      return;
     const config = readConfig();
     if (!Object.hasOwn(config, platform)) return;
-    if (JSON.stringify(config[platform]) === JSON.stringify(expected)) {
+    if (
+      JSON.stringify(config[platform]) ===
+      JSON.stringify(expected)
+    ) {
       const current = expected;
       const previous = purge
         ? []
@@ -184,7 +220,11 @@
               encryptKey
             }));
       if (previous.length) {
-        if (current.clientKey === undefined && current.encryptKey === undefined) return;
+        if (
+          current.clientKey === undefined &&
+          current.encryptKey === undefined
+        )
+          return;
         config[platform] = { previous };
       } else delete config[platform];
       return writeConfig(config);
@@ -212,12 +252,20 @@
   }
 
   function decodeBase64(value) {
-    const normalized = value.replace(/[-_\s=]/g, (character) =>
-      character === "-" ? "+" : character === "_" ? "/" : ""
+    const normalized = value.replace(
+      /[-_\s=]/g,
+      (character) =>
+        character === "-"
+          ? "+"
+          : character === "_"
+            ? "/"
+            : ""
     );
     // Validate the final character even when its six bits are ignored.
     const partial = normalized.length % 4 === 1;
-    const bytes = Uint8Array.fromBase64(partial ? normalized + "A" : normalized);
+    const bytes = Uint8Array.fromBase64(
+      partial ? normalized + "A" : normalized
+    );
     return partial ? bytes.subarray(0, -1) : bytes;
   }
 
@@ -234,13 +282,22 @@
       Array.isArray(record.itags) &&
       record.itags.length > 0 &&
       record.itags.length <= 256 &&
-      record.itags.every((itag) => Number.isInteger(itag) && itag > 0 && itag <= 0xffffffff) &&
+      record.itags.every(
+        (itag) =>
+          Number.isInteger(itag) &&
+          itag > 0 &&
+          itag <= 0xffffffff
+      ) &&
       new Set(record.itags).size === record.itags.length &&
       (record.premiumItags === undefined ||
         (Array.isArray(record.premiumItags) &&
-          record.premiumItags.length <= record.itags.length &&
-          new Set(record.premiumItags).size === record.premiumItags.length &&
-          record.premiumItags.every((itag) => record.itags.includes(itag))))
+          record.premiumItags.length <=
+            record.itags.length &&
+          new Set(record.premiumItags).size ===
+            record.premiumItags.length &&
+          record.premiumItags.every((itag) =>
+            record.itags.includes(itag)
+          )))
     );
   }
 
@@ -267,9 +324,11 @@
       chunks = [];
     let changed = false;
     for (const field of fields) {
-      const value = field.wire === 0 ? values.get(field.no) : undefined;
+      const value =
+        field.wire === 0 ? values.get(field.no) : undefined;
       if (value !== undefined) {
-        if (readInteger(field.data) === value) chunks.push(field.raw);
+        if (readInteger(field.data) === value)
+          chunks.push(field.raw);
         else {
           chunks.push(varint(field.no * 8), varint(value));
           changed = true;
@@ -288,9 +347,14 @@
     for (const field of fields) {
       if (field.wire !== 0) continue;
       // Field 40: enabledTrackTypesBitfield (bit 1 = video; 1 = audio-only).
-      if (field.no === 40 && (readInteger(field.data) & 2) === 0) return true;
+      if (
+        field.no === 40 &&
+        (readInteger(field.data) & 2) === 0
+      )
+        return true;
       // Field 34: visibility (5 = muted inline feed preview).
-      if (field.no === 34 && readInteger(field.data) === 5) return true;
+      if (field.no === 34 && readInteger(field.data) === 5)
+        return true;
     }
     return false;
   }
@@ -299,7 +363,8 @@
     const fields = wireFields(bytes);
     const states = fields.filter((field) => field.no === 2);
     const state = states[0];
-    if (states.length !== 1 || state.wire !== 2) return bytes;
+    if (states.length !== 1 || state.wire !== 2)
+      return bytes;
     const abr = wireFields(state.data);
     if (shouldPreserveQuality(abr)) return bytes;
     const output = setQuality(state.data, abr, undefined);
@@ -307,7 +372,13 @@
       ? bytes
       : concatBytes(
           fields.map((field) =>
-            field === state ? concatBytes([varint(18), varint(output.length), output]) : field.raw
+            field === state
+              ? concatBytes([
+                  varint(18),
+                  varint(output.length),
+                  output
+                ])
+              : field.raw
           )
         );
   }
@@ -315,9 +386,14 @@
     try {
       const match = /[?&]id=([^&]+)/.exec(url);
       if (!match) return;
-      const config = fields.find((field) => field.no === 5 && field.wire === 2);
+      const config = fields.find(
+        (field) => field.no === 5 && field.wire === 2
+      );
       if (!config) return;
-      const quality = readConfig(QUALITY_KEY, QUALITY_LIMIT)[decodeURIComponent(match[1])];
+      const quality = readConfig(
+        QUALITY_KEY,
+        QUALITY_LIMIT
+      )[decodeURIComponent(match[1])];
       if (!validQuality(quality)) return;
       const signed = bytesField(config.data, 1, true);
       if (!signed?.length) return;
@@ -326,12 +402,15 @@
         premium = [];
       for (const field of wireFields(signed, 6)) {
         if (field.wire !== 2) continue;
-        const itag = wireFields(field.data, 1).find((f) => f.wire === 0);
+        const itag = wireFields(field.data, 1).find(
+          (f) => f.wire === 0
+        );
         if (!itag) continue;
         const id = readInteger(itag.data);
         if (!quality.itags.includes(id)) continue;
         formats.push(field.data);
-        if (quality.premiumItags?.includes(id)) premium.push(field.data);
+        if (quality.premiumItags?.includes(id))
+          premium.push(field.data);
       }
       return formats.length
         ? {
@@ -346,10 +425,16 @@
   function forceHighestQuality(bytes, url) {
     const fields = wireFields(bytes);
     // Respect explicit manual quality picks on the active video.
-    if (fields.some((field) => field.no === 17 && field.wire === 2)) return bytes;
+    if (
+      fields.some(
+        (field) => field.no === 17 && field.wire === 2
+      )
+    )
+      return bytes;
     const states = fields.filter((field) => field.no === 1);
     const state = states[0];
-    if (states.length > 1 || (state && state.wire !== 2)) return bytes;
+    if (states.length > 1 || (state && state.wire !== 2))
+      return bytes;
     const stateBytes = state?.data ?? new Uint8Array();
     const abr = wireFields(stateBytes);
     if (shouldPreserveQuality(abr)) return bytes;
@@ -359,13 +444,26 @@
     const chunks = [];
     for (const field of fields) {
       if (field === state && output !== stateBytes)
-        chunks.push(varint(10), varint(output.length), output);
+        chunks.push(
+          varint(10),
+          varint(output.length),
+          output
+        );
       else chunks.push(field.raw);
     }
-    if (!state) chunks.push(varint(10), varint(output.length), output);
+    if (!state)
+      chunks.push(
+        varint(10),
+        varint(output.length),
+        output
+      );
     if (quality)
       for (const format of quality.formats)
-        chunks.push(varint(17 * 8 + 2), varint(format.length), format);
+        chunks.push(
+          varint(17 * 8 + 2),
+          varint(format.length),
+          format
+        );
     return concatBytes(chunks);
   }
 
@@ -373,27 +471,45 @@
     try {
       const path = $request.url.split("?")[0];
       let result;
-      if (path.endsWith("/player/ad_break")) result = emptyPlayback();
-      else if (path.endsWith("/log_event")) result = prepareLogEvent($request);
+      if (path.endsWith("/player/ad_break"))
+        result = emptyPlayback();
+      else if (path.endsWith("/log_event"))
+        result = prepareLogEvent($request);
       else if (path.endsWith("/initplayback")) {
         // Redirect discovery uses bodyless GETs.
-        if ($request.method !== "GET" && $request.method !== "HEAD") {
+        if (
+          $request.method !== "GET" &&
+          $request.method !== "HEAD"
+        ) {
           const body = binaryRequestBody($request);
-          const encrypted = body?.length ? bytesField(body, 3) : undefined;
-          const encryptKey = encrypted && bytesField(encrypted, 5);
+          const encrypted = body?.length
+            ? bytesField(body, 3)
+            : undefined;
+          const encryptKey =
+            encrypted && bytesField(encrypted, 5);
           if (body?.length && encryptKey?.length) {
-            checkPlaybackKey(encryptKey, platformKey($request));
+            checkPlaybackKey(
+              encryptKey,
+              platformKey($request)
+            );
             if (readOptions().autoHd !== false) {
               const output = preferInitialQuality(body);
-              if (output !== body) result = { body: output };
+              if (output !== body)
+                result = { body: output };
             }
           }
         }
       } else if (path.endsWith("/videoplayback")) {
         const options = readOptions();
-        const body = options.autoHd === false ? undefined : binaryRequestBody($request);
+        const body =
+          options.autoHd === false
+            ? undefined
+            : binaryRequestBody($request);
         if (body?.length) {
-          const output = forceHighestQuality(body, $request.url);
+          const output = forceHighestQuality(
+            body,
+            $request.url
+          );
           if (output !== body) result = { body: output };
         }
       }
@@ -407,40 +523,63 @@
     const body = request.body;
     // JSC byte views may use another Uint8Array constructor.
     if (ArrayBuffer.isView(body))
-      return new Uint8Array(body.buffer, body.byteOffset, body.byteLength);
+      return new Uint8Array(
+        body.buffer,
+        body.byteOffset,
+        body.byteLength
+      );
     if (
       body instanceof ArrayBuffer ||
-      Object.prototype.toString.call(body) === "[object ArrayBuffer]"
+      Object.prototype.toString.call(body) ===
+        "[object ArrayBuffer]"
     )
       return new Uint8Array(body);
     if (typeof body === "string" && body.length)
-      throw new Error("YouTube requires binary-body-mode for request bodies");
-    if (body != null && typeof body.length === "number" && body.length > 0)
       throw new Error(
-        "YouTube unsupported request body type: " + Object.prototype.toString.call(body)
+        "YouTube requires binary-body-mode for request bodies"
       );
-    const length = Object.entries(request.headers ?? {}).find(
+    if (
+      body != null &&
+      typeof body.length === "number" &&
+      body.length > 0
+    )
+      throw new Error(
+        "YouTube unsupported request body type: " +
+          Object.prototype.toString.call(body)
+      );
+    const length = Object.entries(
+      request.headers ?? {}
+    ).find(
       ([name]) => name.toLowerCase() === "content-length"
     )?.[1];
     if (Number(length) > 0)
       throw new Error(
-        "YouTube request body unavailable; requires-body must be enabled (body=" + typeof body + ")"
+        "YouTube request body unavailable; requires-body must be enabled (body=" +
+          typeof body +
+          ")"
       );
   }
   function emptyPlayback() {
     return {
       response: {
         status: 200,
-        headers: { "Content-Type": "application/x-protobuf" },
+        headers: {
+          "Content-Type": "application/x-protobuf"
+        },
         body: new Uint8Array()
       }
     };
   }
   function prepareLogEvent(request) {
     const names = Object.keys(request.headers ?? {}).filter(
-      (name) => name.toLowerCase() === "x-youtube-hot-hash-data"
+      (name) =>
+        name.toLowerCase() === "x-youtube-hot-hash-data"
     );
-    if (!names.length || readConfig()[platformKey(request)]?.clientKey) return;
+    if (
+      !names.length ||
+      readConfig()[platformKey(request)]?.clientKey
+    )
+      return;
     const headers = { ...request.headers };
     for (const name of names) delete headers[name];
     return { headers };
@@ -449,7 +588,13 @@
     const expected = readConfig()[platform];
     for (const pair of keyCandidates(expected)) {
       try {
-        if (sameBytes(encryptKey, decodeBase64(pair.encryptKey))) return true;
+        if (
+          sameBytes(
+            encryptKey,
+            decodeBase64(pair.encryptKey)
+          )
+        )
+          return true;
       } catch {
         // Keep other in-flight keys when one entry is malformed.
       }

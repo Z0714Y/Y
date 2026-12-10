@@ -5,8 +5,13 @@ let optimizeCdn = false;
 let cdnHost = "";
 if (typeof $argument !== "undefined") {
   try {
-    const arg = typeof $argument === "string" ? JSON.parse($argument) : $argument;
-    optimizeCdn = arg?.optimizeCdn === true || arg?.optimizeCdn === "true";
+    const arg =
+      typeof $argument === "string"
+        ? JSON.parse($argument)
+        : $argument;
+    optimizeCdn =
+      arg?.optimizeCdn === true ||
+      arg?.optimizeCdn === "true";
     if (typeof arg?.cdnHost === "string") {
       cdnHost = arg.cdnHost;
     }
@@ -21,18 +26,28 @@ if (url.includes("/x/resource/show/tab/v2")) {
     const sortLists = ["首页", "动态", "关注", "我的"];
     obj.data.bottom = obj.data.bottom
       .filter((i) => sortLists?.includes(i?.name))
-      .sort((a, b) => sortLists.indexOf(a?.name) - sortLists.indexOf(b?.name));
+      .sort(
+        (a, b) =>
+          sortLists.indexOf(a?.name) -
+          sortLists.indexOf(b?.name)
+      );
   }
   // 首页导航栏
   if (obj?.data?.tab?.length > 0) {
     const sortLists = ["推荐", "热门", "影视", "动画"];
     obj.data.tab = obj.data.tab
       .filter((i) => sortLists?.includes(i?.name))
-      .sort((a, b) => sortLists.indexOf(a?.name) - sortLists.indexOf(b?.name));
+      .sort(
+        (a, b) =>
+          sortLists.indexOf(a?.name) -
+          sortLists.indexOf(b?.name)
+      );
   }
   // 右上角按钮
   if (obj?.data?.top?.length > 0) {
-    obj.data.top = obj.data.top.filter((i) => i?.name === "消息");
+    obj.data.top = obj.data.top.filter(
+      (i) => i?.name === "消息"
+    );
     if (obj?.data?.top?.[0]?.pos) {
       obj.data.top[0].pos = 1;
     }
@@ -54,15 +69,17 @@ if (url.includes("/x/resource/show/tab/v2")) {
   // iPad 我的页面
   if (obj?.data?.ipad_recommend_sections?.length > 0) {
     const itemList = [789, 790]; // 789我的关注 790我的消息 791我的钱包 792直播中心 793大会员 794我的课程 2542我的游戏
-    obj.data.ipad_recommend_sections = obj.data.ipad_recommend_sections.filter((i) =>
-      itemList?.includes(i.id)
-    );
+    obj.data.ipad_recommend_sections =
+      obj.data.ipad_recommend_sections.filter((i) =>
+        itemList?.includes(i.id)
+      );
   }
   if (obj?.data?.ipad_more_sections?.length > 0) {
     const itemList = [797, 798]; // 797我的客服 798设置 1070青少年守护
-    obj.data.ipad_more_sections = obj.data.ipad_more_sections.filter((i) =>
-      itemList?.includes(i.id)
-    );
+    obj.data.ipad_more_sections =
+      obj.data.ipad_more_sections.filter((i) =>
+        itemList?.includes(i.id)
+      );
   }
   // iPhone 我的页面
   if (obj?.data?.sections_v2?.length > 0) {
@@ -74,7 +91,11 @@ if (url.includes("/x/resource/show/tab/v2")) {
       if (item?.style) {
         if (item?.style === 1 || item?.style === 2) {
           if (item?.title) {
-            if (["创作中心", "推荐服务", "我的服务"].includes(item?.title)) {
+            if (
+              ["创作中心", "推荐服务", "我的服务"].includes(
+                item?.title
+              )
+            ) {
               continue;
             } else if (item?.title === "更多服务") {
               if (item?.title) {
@@ -83,9 +104,13 @@ if (url.includes("/x/resource/show/tab/v2")) {
               if (item?.items?.length > 0) {
                 let newItems = [];
                 for (let i of item.items) {
-                  if (/user_center\/feedback/g.test(i?.uri)) {
+                  if (
+                    /user_center\/feedback/g.test(i?.uri)
+                  ) {
                     newItems.push(i); // 联系客服
-                  } else if (/user_center\/setting/g.test(i?.uri)) {
+                  } else if (
+                    /user_center\/setting/g.test(i?.uri)
+                  ) {
                     newItems.push(i); // 设置
                   } else {
                     continue;
@@ -118,7 +143,8 @@ if (url.includes("/x/resource/show/tab/v2")) {
         bg_style: 1,
         bg_color: "#FB7299",
         border_color: "",
-        image: "https://i0.hdslb.com/bfs/vip/8d4f8bfc713826a5412a0a27eaaac4d6b9ede1d9.png"
+        image:
+          "https://i0.hdslb.com/bfs/vip/8d4f8bfc713826a5412a0a27eaaac4d6b9ede1d9.png"
       };
       obj.data.vip.nickname_color = "#FB7299";
       obj.data.vip.role = 3;
@@ -142,7 +168,11 @@ if (url.includes("/x/resource/show/tab/v2")) {
   if (obj?.data?.items?.length > 0) {
     // 白名单
     const isStory = url.includes("/feed/index/story");
-    const cardTypes = ["small_cover_v2", "large_cover_single_v9", "large_cover_v1"];
+    const cardTypes = [
+      "small_cover_v2",
+      "large_cover_single_v9",
+      "large_cover_v1"
+    ];
     let newItems = [];
     for (let item of obj.data.items) {
       if (item?.ad_info) {
@@ -151,7 +181,11 @@ if (url.includes("/x/resource/show/tab/v2")) {
       if (item?.goto === "av") {
         // 常规模式
         if (item?.card_goto === "av") {
-          if (!isStory && (item?.banner_item || !cardTypes.includes(item?.card_type))) {
+          if (
+            !isStory &&
+            (item?.banner_item ||
+              !cardTypes.includes(item?.card_type))
+          ) {
             continue;
           }
           if (optimizeCdn && item?.uri) {
@@ -163,7 +197,10 @@ if (url.includes("/x/resource/show/tab/v2")) {
         }
       } else if (item?.goto === "vertical_av") {
         // 竖屏模式
-        if (item?.card_goto === "av" || item?.card_goto === "vertical_av") {
+        if (
+          item?.card_goto === "av" ||
+          item?.card_goto === "vertical_av"
+        ) {
           if (item?.creative_entrance) {
             delete item.creative_entrance; // 话题推荐
           }
@@ -201,7 +238,12 @@ if (url.includes("/x/resource/show/tab/v2")) {
 } else if (url.includes("/x/v2/splash")) {
   // 开屏广告
   if (obj?.data) {
-    const item = ["account", "event_list", "preload", "show"];
+    const item = [
+      "account",
+      "event_list",
+      "preload",
+      "show"
+    ];
     item.forEach((i) => {
       delete obj.data[i];
     });
@@ -226,19 +268,28 @@ if (url.includes("/x/resource/show/tab/v2")) {
       }
     }
   }
-} else if (url.includes("/pgc/page/bangumi") || url.includes("/pgc/page/cinema/tab")) {
+} else if (
+  url.includes("/pgc/page/bangumi") ||
+  url.includes("/pgc/page/cinema/tab")
+) {
   // 观影页
   if (obj.result?.modules?.length > 0) {
     obj.result.modules.forEach((i) => {
       if (i?.style?.startsWith("banner")) {
         if (i?.items?.length > 0) {
-          i.items = i.items.filter((ii) => ii?.link?.includes("play"));
+          i.items = i.items.filter((ii) =>
+            ii?.link?.includes("play")
+          );
         }
       } else if (i?.style?.startsWith("function")) {
         if (i?.items?.length > 0) {
-          i.items = i.items.filter((ii) => ii?.blink?.startsWith("bilibili"));
+          i.items = i.items.filter((ii) =>
+            ii?.blink?.startsWith("bilibili")
+          );
         }
-      } else if ([241, 1283, 1284, 1441].includes(i?.module_id)) {
+      } else if (
+        [241, 1283, 1284, 1441].includes(i?.module_id)
+      ) {
         if (i?.items?.length > 0) {
           i.items = [];
         }
@@ -279,32 +330,54 @@ function optimizeMediaUri(uri, host) {
     /^https?:\/\/(?:upos-\w+-(?!302)[^/]+|(?:upos|proxy)-tf-[^/]+)\.(?:bilivideo|akamaized)\.(?:com|net)\/upgcxcode/;
   const MCDN_REGEX =
     /^https?:\/\/(?:(?:\d{1,3}\.){3}\d{1,3}|[^/]+\.mcdn\.bilivideo\.(?:cn|com|net))(?::\d{1,5})?\/v\d\/resource/;
-  const MIRROR_HOST_TO_REWRITE_REGEX = /^upos-\w+-mirror(?!cos|ali)/;
-  const PRIORITY = { MIRROR: 1, PCDN: 2, OS: 3, MCDN: 4, UNKNOWN: 5 };
+  const MIRROR_HOST_TO_REWRITE_REGEX =
+    /^upos-\w+-mirror(?!cos|ali)/;
+  const PRIORITY = {
+    MIRROR: 1,
+    PCDN: 2,
+    OS: 3,
+    MCDN: 4,
+    UNKNOWN: 5
+  };
   function classify(u) {
     if (u.pathname.startsWith("/upgcxcode/")) {
       const os = u.searchParams.get("os") || "";
-      if (P2P_HOSTS.includes(u.hostname) || PCDN_OS.includes(os)) return "PCDN";
-      if (MIRROR_REGEX.test(u.href)) return u.hostname.includes("mirror") ? "MIRROR" : "OS";
+      if (
+        P2P_HOSTS.includes(u.hostname) ||
+        PCDN_OS.includes(os)
+      )
+        return "PCDN";
+      if (MIRROR_REGEX.test(u.href))
+        return u.hostname.includes("mirror")
+          ? "MIRROR"
+          : "OS";
       return "PCDN";
     }
     if (MCDN_REGEX.test(u.href)) return "MCDN";
     if (
-      P2P_HOST_SUFFIXES.some((suffix) => u.hostname.endsWith(suffix)) &&
+      P2P_HOST_SUFFIXES.some((suffix) =>
+        u.hostname.endsWith(suffix)
+      ) &&
       u.pathname.startsWith("/v1/resource/")
     )
       return "MCDN";
     return "UNKNOWN";
   }
   function rewrite(u, type) {
-    if (type === "PCDN" || (type === "MIRROR" && MIRROR_HOST_TO_REWRITE_REGEX.test(u.hostname))) {
+    if (
+      type === "PCDN" ||
+      (type === "MIRROR" &&
+        MIRROR_HOST_TO_REWRITE_REGEX.test(u.hostname))
+    ) {
       u.protocol = "http:";
       u.port = "";
       u.host = target;
       return u.href;
     }
     if (type === "MCDN") {
-      const next = new URL("http://proxy-tf-all-ws.bilivideo.com/");
+      const next = new URL(
+        "http://proxy-tf-all-ws.bilivideo.com/"
+      );
       next.searchParams.set("url", u.href);
       return next.href;
     }
@@ -319,7 +392,10 @@ function optimizeMediaUri(uri, host) {
       .map((original) => {
         const u = new URL(original);
         const type = classify(u);
-        return { url: rewrite(u, type), priority: PRIORITY[type] };
+        return {
+          url: rewrite(u, type),
+          priority: PRIORITY[type]
+        };
       })
       .sort((a, b) => a.priority - b.priority)
       .map(({ url }) => url);
@@ -334,13 +410,18 @@ function optimizeMediaUri(uri, host) {
   const { video, audio, dolby, solution } = preload.dash;
   if (Array.isArray(video)) video.forEach(optimizeResource);
   if (Array.isArray(audio)) audio.forEach(optimizeResource);
-  if (Array.isArray(dolby?.audio)) dolby.audio.forEach(optimizeResource);
+  if (Array.isArray(dolby?.audio))
+    dolby.audio.forEach(optimizeResource);
   if (solution) {
     Object.values(solution).forEach((value) => {
-      if (Array.isArray(value?.video)) value.video.forEach(optimizeResource);
+      if (Array.isArray(value?.video))
+        value.video.forEach(optimizeResource);
     });
   }
-  urlObj.searchParams.set("player_preload", JSON.stringify(preload));
+  urlObj.searchParams.set(
+    "player_preload",
+    JSON.stringify(preload)
+  );
   return urlObj.href;
 }
 

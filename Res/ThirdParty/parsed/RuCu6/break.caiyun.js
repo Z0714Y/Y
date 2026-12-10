@@ -46,7 +46,9 @@ if (typeof $response === "undefined") {
         obj.vip_info.svip.expires_time = "3742732800";
       }
     }
-  } else if (url.includes("/wrapper.cyapi.cn/v1/activity")) {
+  } else if (
+    url.includes("/wrapper.cyapi.cn/v1/activity")
+  ) {
     // 彩云推广
     if (["&type_id=A03&"].includes(url)) {
       // 天气助手 彩云ai
