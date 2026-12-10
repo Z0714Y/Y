@@ -232,7 +232,8 @@
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js": "resource-parser.js",
-        "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js": "streaming-ui-check.js"
+        "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js": "streaming-ui-check.js",
+        "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/nf-ui-check.js": "nf-ui-check.js"
       }
     },
     {
