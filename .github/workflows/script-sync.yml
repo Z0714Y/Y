@@ -1,4 +1,4 @@
-# 功能：读取 Res/thirdparty/config.json，同步第三方资源并发布匿名更新记录。
+# 功能：读取 Res/vendor/config.json，同步第三方资源并发布匿名更新记录。
 # 新增、删除来源或资源只需修改 config.json；同步逻辑由 Go 程序统一处理。
 
 name: script-sync.yml
@@ -73,8 +73,8 @@ jobs:
           git_auth pull --rebase origin main
 
           # Go 程序读取配置、下载资源、校验内容并生成报告及变更清单。
-          GO111MODULE=off go test Res/thirdparty/sync.go Res/thirdparty/sync_test.go
-          GO111MODULE=off TOKEN="$SYNC_TOKEN" go run Res/thirdparty/sync.go
+          GO111MODULE=off go test Res/vendor/sync.go Res/vendor/sync_test.go
+          GO111MODULE=off TOKEN="$SYNC_TOKEN" go run Res/vendor/sync.go
           unset SYNC_TOKEN
 
           git config user.name "github-actions[bot]"
@@ -102,7 +102,7 @@ jobs:
           done
 
           # 总报告只有内容变化时才提交。
-          git add -- Res/thirdparty/report.md
+          git add -- Res/vendor/report.md
           if ! git diff --cached --quiet; then
             git commit -m "Update ThirdParty sync report"
             CHANGED=1
@@ -231,7 +231,7 @@ jobs:
 
               NAME_COUNT="$(printf '%s\n' "${ENTRIES[@]}" | awk -F '\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')"
               if [ "$NAME_COUNT" -gt 1 ]; then
-                SOURCE_PATH="${RELATIVE_PATH#Res/thirdparty/parsed/}"
+                SOURCE_PATH="${RELATIVE_PATH#Res/vendor/parsed/}"
                 if [[ "$SOURCE_PATH" == "$SOURCE_NAME/"* ]]; then
                   SOURCE_PATH="${SOURCE_PATH#"$SOURCE_NAME"/}"
                 else
@@ -307,7 +307,7 @@ jobs:
             git "$@"
           }
           MESSAGE="- R 来源更新记录推送失败，请检查 TOKEN 权限及 R 仓库状态。"
-          REPORT="Res/thirdparty/report.md"
+          REPORT="Res/vendor/report.md"
           if grep -Fqx -- "$MESSAGE" "$REPORT" 2>/dev/null; then
             echo "该失败信息已经记录，无需重复写入。"
             exit 0
