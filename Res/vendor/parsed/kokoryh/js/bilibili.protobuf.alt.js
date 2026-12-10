@@ -1,0 +1,13246 @@
+let protobuf;
+(!(function (g) {
+  "use strict";
+  var r, e, i;
+  ((r = {
+    1: [
+      function (e, t, i) {
+        t.exports = function (e, t) {
+          for (
+            var i = Array(arguments.length - 1), n = 0, r = 2, o = !0;
+            r < arguments.length;
+          )
+            i[n++] = arguments[r++];
+          return new Promise(function (r, d) {
+            i[n] = function (e) {
+              if (o)
+                if (((o = !1), e)) d(e);
+                else {
+                  for (
+                    var t = Array(arguments.length - 1), i = 0;
+                    i < t.length;
+                  )
+                    t[i++] = arguments[i];
+                  r.apply(null, t);
+                }
+            };
+            try {
+              e.apply(t || null, i);
+            } catch (e) {
+              o && ((o = !1), d(e));
+            }
+          });
+        };
+      },
+      {}
+    ],
+    2: [
+      function (e, t, i) {
+        i.length = function (e) {
+          var t = e.length;
+          if (!t) return 0;
+          for (var i = 0; 1 < --t % 4 && "=" == (e[0 | t] || "");) ++i;
+          return Math.ceil(3 * e.length) / 4 - i;
+        };
+        for (var n = Array(64), r = Array(123), o = 0; o < 64;)
+          r[
+            (n[o] =
+              o < 26
+                ? o + 65
+                : o < 52
+                  ? o + 71
+                  : o < 62
+                    ? o - 4
+                    : (o - 59) | 43)
+          ] = o++;
+        i.encode = function (e, t, i) {
+          for (var r, o = null, d = [], s = 0, p = 0; t < i;) {
+            var a = e[t++];
+            switch (p) {
+              case 0:
+                ((d[s++] = n[a >> 2]), (r = (3 & a) << 4), (p = 1));
+                break;
+              case 1:
+                ((d[s++] = n[r | (a >> 4)]), (r = (15 & a) << 2), (p = 2));
+                break;
+              case 2:
+                ((d[s++] = n[r | (a >> 6)]), (d[s++] = n[63 & a]), (p = 0));
+            }
+            8191 < s &&
+              ((o = o || []).push(String.fromCharCode.apply(String, d)),
+              (s = 0));
+          }
+          return (
+            p && ((d[s++] = n[r]), (d[s++] = 61), 1 === p && (d[s++] = 61)),
+            o
+              ? (s && o.push(String.fromCharCode.apply(String, d.slice(0, s))),
+                o.join(""))
+              : String.fromCharCode.apply(String, d.slice(0, s))
+          );
+        };
+        var d = "invalid encoding";
+        ((i.decode = function (e, t, i) {
+          for (var n, o = i, s = 0, p = 0; p < e.length;) {
+            var a = e.charCodeAt(p++);
+            if (61 == a && 1 < s) break;
+            if ((a = r[a]) === g) throw Error(d);
+            switch (s) {
+              case 0:
+                ((n = a), (s = 1));
+                break;
+              case 1:
+                ((t[i++] = (n << 2) | ((48 & a) >> 4)), (n = a), (s = 2));
+                break;
+              case 2:
+                ((t[i++] = ((15 & n) << 4) | ((60 & a) >> 2)),
+                  (n = a),
+                  (s = 3));
+                break;
+              case 3:
+                ((t[i++] = ((3 & n) << 6) | a), (s = 0));
+            }
+          }
+          if (1 === s) throw Error(d);
+          return i - o;
+        }),
+          (i.test = function (e) {
+            return /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(
+              e
+            );
+          }));
+      },
+      {}
+    ],
+    3: [
+      function (e, t, i) {
+        (t.exports = function (e, t) {
+          "string" == typeof e && ((t = e), (e = g));
+          var i = [];
+          function n(e) {
+            if ("string" != typeof e) {
+              var t = r();
+              if (((t = "return " + t), e)) {
+                for (
+                  var o = Object.keys(e),
+                    d = Array(o.length + 1),
+                    s = Array(o.length),
+                    p = 0;
+                  p < o.length;
+                )
+                  ((d[p] = o[p]), (s[p] = e[o[p++]]));
+                return ((d[p] = t), Function.apply(null, d).apply(null, s));
+              }
+              return Function(t)();
+            }
+            for (var a = Array(arguments.length - 1), l = 0; l < a.length;)
+              a[l] = arguments[++l];
+            if (
+              ((l = 0),
+              (e = e.replace(/%([%dfijs])/g, function (e, t) {
+                var i = a[l++];
+                switch (t) {
+                  case "d":
+                  case "f":
+                    return "" + +("" + i);
+                  case "i":
+                    return "" + Math.floor(i);
+                  case "j":
+                    return JSON.stringify(i);
+                  case "s":
+                    return "" + i;
+                }
+                return "%";
+              })),
+              l !== a.length)
+            )
+              throw Error("parameter count mismatch");
+            return (i.push(e), n);
+          }
+          function r(n) {
+            return (
+              "function " +
+              (n || t || "") +
+              "(" +
+              ((e && e.join(",")) || "") +
+              "){\n  " +
+              i.join("\n  ") +
+              "\n}"
+            );
+          }
+          return ((n.toString = r), n);
+        }).verbose = !1;
+      },
+      {}
+    ],
+    4: [
+      function (e, t, i) {
+        function n() {
+          this.t = {};
+        }
+        (((t.exports = n).prototype.on = function (e, t, i) {
+          return (
+            (this.t[e] || (this.t[e] = [])).push({ fn: t, ctx: i || this }),
+            this
+          );
+        }),
+          (n.prototype.off = function (e, t) {
+            if (e === g) this.t = {};
+            else if (t === g) this.t[e] = [];
+            else
+              for (var i = this.t[e], n = 0; n < i.length;)
+                i[n].fn === t ? i.splice(n, 1) : ++n;
+            return this;
+          }),
+          (n.prototype.emit = function (e) {
+            var t = this.t[e];
+            if (t) {
+              for (var i = [], n = 1; n < arguments.length;)
+                i.push(arguments[n++]);
+              for (n = 0; n < t.length;) t[n].fn.apply(t[n++].ctx, i);
+            }
+            return this;
+          }));
+      },
+      {}
+    ],
+    5: [
+      function (e, t, i) {
+        t.exports = o;
+        var n = e(1),
+          r = e(7)("fs");
+        function o(e, t, i) {
+          return (
+            (t = "function" == typeof t ? ((i = t), {}) : t || {}),
+            i
+              ? !t.xhr && r && r.readFile
+                ? r.readFile(e, function (n, r) {
+                    return n && "undefined" != typeof XMLHttpRequest
+                      ? o.xhr(e, t, i)
+                      : n
+                        ? i(n)
+                        : i(null, t.binary ? r : r.toString("utf8"));
+                  })
+                : o.xhr(e, t, i)
+              : n(o, this, e, t)
+          );
+        }
+        o.xhr = function (e, t, i) {
+          var n = new XMLHttpRequest();
+          ((n.onreadystatechange = function () {
+            if (4 !== n.readyState) return g;
+            if (0 !== n.status && 200 !== n.status)
+              return i(Error("status " + n.status));
+            if (t.binary) {
+              if (!(e = n.response))
+                for (var e = [], r = 0; r < n.responseText.length; ++r)
+                  e.push(255 & n.responseText.charCodeAt(r));
+              return i(
+                null,
+                "undefined" != typeof Uint8Array ? new Uint8Array(e) : e
+              );
+            }
+            return i(null, n.responseText);
+          }),
+            t.binary &&
+              ("overrideMimeType" in n &&
+                n.overrideMimeType("text/plain; charset=x-user-defined"),
+              (n.responseType = "arraybuffer")),
+            n.open("GET", e),
+            n.send());
+        };
+      },
+      { 1: 1, 7: 7 }
+    ],
+    6: [
+      function (e, t, i) {
+        function n(e) {
+          function t(e, t, i, n) {
+            var r = t < 0 ? 1 : 0;
+            e(
+              0 === (t = r ? -t : t)
+                ? 0 < 1 / t
+                  ? 0
+                  : 2147483648
+                : isNaN(t)
+                  ? 2143289344
+                  : 34028234663852886e22 < t
+                    ? ((r << 31) | 2139095040) >>> 0
+                    : t < 11754943508222875e-54
+                      ? ((r << 31) | Math.round(t / 1401298464324817e-60)) >>> 0
+                      : ((r << 31) |
+                          ((127 + (e = Math.floor(Math.log(t) / Math.LN2))) <<
+                            23) |
+                          (8388607 &
+                            Math.round(t * Math.pow(2, -e) * 8388608))) >>>
+                        0,
+              i,
+              n
+            );
+          }
+          function i(e, t, i) {
+            return (
+              (t = 2 * ((e = e(t, i)) >> 31) + 1),
+              (i = (e >>> 23) & 255),
+              (e &= 8388607),
+              255 == i
+                ? e
+                  ? NaN
+                  : (1 / 0) * t
+                : 0 == i
+                  ? 1401298464324817e-60 * t * e
+                  : t * Math.pow(2, i - 150) * (8388608 + e)
+            );
+          }
+          function n(e, t, i) {
+            ((y[0] = e),
+              (t[i] = u[0]),
+              (t[i + 1] = u[1]),
+              (t[i + 2] = u[2]),
+              (t[i + 3] = u[3]));
+          }
+          function p(e, t, i) {
+            ((y[0] = e),
+              (t[i] = u[3]),
+              (t[i + 1] = u[2]),
+              (t[i + 2] = u[1]),
+              (t[i + 3] = u[0]));
+          }
+          function a(e, t) {
+            return (
+              (u[0] = e[t]),
+              (u[1] = e[t + 1]),
+              (u[2] = e[t + 2]),
+              (u[3] = e[t + 3]),
+              y[0]
+            );
+          }
+          function l(e, t) {
+            return (
+              (u[3] = e[t]),
+              (u[2] = e[t + 1]),
+              (u[1] = e[t + 2]),
+              (u[0] = e[t + 3]),
+              y[0]
+            );
+          }
+          var y, u, c, f, g;
+          function h(e, t, i, n, r, o) {
+            var d,
+              s = n < 0 ? 1 : 0;
+            0 === (n = s ? -n : n)
+              ? (e(0, r, o + t), e(0 < 1 / n ? 0 : 2147483648, r, o + i))
+              : isNaN(n)
+                ? (e(0, r, o + t), e(2146959360, r, o + i))
+                : 17976931348623157e292 < n
+                  ? (e(0, r, o + t),
+                    e(((s << 31) | 2146435072) >>> 0, r, o + i))
+                  : n < 22250738585072014e-324
+                    ? (e((d = n / 5e-324) >>> 0, r, o + t),
+                      e(((s << 31) | (d / 4294967296)) >>> 0, r, o + i))
+                    : (e(
+                        (4503599627370496 *
+                          (d =
+                            n *
+                            Math.pow(
+                              2,
+                              -(n =
+                                1024 ===
+                                (n = Math.floor(Math.log(n) / Math.LN2))
+                                  ? 1023
+                                  : n)
+                            ))) >>>
+                          0,
+                        r,
+                        o + t
+                      ),
+                      e(
+                        ((s << 31) |
+                          ((n + 1023) << 20) |
+                          ((1048576 * d) & 1048575)) >>>
+                          0,
+                        r,
+                        o + i
+                      ));
+          }
+          function m(e, t, i, n, r) {
+            return (
+              (t = e(n, r + t)),
+              (n = 2 * ((e = e(n, r + i)) >> 31) + 1),
+              (i = 4294967296 * (1048575 & e) + t),
+              2047 == (r = (e >>> 20) & 2047)
+                ? i
+                  ? NaN
+                  : (1 / 0) * n
+                : 0 == r
+                  ? 5e-324 * n * i
+                  : n * Math.pow(2, r - 1075) * (i + 4503599627370496)
+            );
+          }
+          function b(e, t, i) {
+            ((c[0] = e),
+              (t[i] = f[0]),
+              (t[i + 1] = f[1]),
+              (t[i + 2] = f[2]),
+              (t[i + 3] = f[3]),
+              (t[i + 4] = f[4]),
+              (t[i + 5] = f[5]),
+              (t[i + 6] = f[6]),
+              (t[i + 7] = f[7]));
+          }
+          function _(e, t, i) {
+            ((c[0] = e),
+              (t[i] = f[7]),
+              (t[i + 1] = f[6]),
+              (t[i + 2] = f[5]),
+              (t[i + 3] = f[4]),
+              (t[i + 4] = f[3]),
+              (t[i + 5] = f[2]),
+              (t[i + 6] = f[1]),
+              (t[i + 7] = f[0]));
+          }
+          function v(e, t) {
+            return (
+              (f[0] = e[t]),
+              (f[1] = e[t + 1]),
+              (f[2] = e[t + 2]),
+              (f[3] = e[t + 3]),
+              (f[4] = e[t + 4]),
+              (f[5] = e[t + 5]),
+              (f[6] = e[t + 6]),
+              (f[7] = e[t + 7]),
+              c[0]
+            );
+          }
+          function T(e, t) {
+            return (
+              (f[7] = e[t]),
+              (f[6] = e[t + 1]),
+              (f[5] = e[t + 2]),
+              (f[4] = e[t + 3]),
+              (f[3] = e[t + 4]),
+              (f[2] = e[t + 5]),
+              (f[1] = e[t + 6]),
+              (f[0] = e[t + 7]),
+              c[0]
+            );
+          }
+          return (
+            "undefined" != typeof Float32Array
+              ? ((y = new Float32Array([-0])),
+                (g = 128 === (u = new Uint8Array(y.buffer))[3]),
+                (e.writeFloatLE = g ? n : p),
+                (e.writeFloatBE = g ? p : n),
+                (e.readFloatLE = g ? a : l),
+                (e.readFloatBE = g ? l : a))
+              : ((e.writeFloatLE = t.bind(null, r)),
+                (e.writeFloatBE = t.bind(null, o)),
+                (e.readFloatLE = i.bind(null, d)),
+                (e.readFloatBE = i.bind(null, s))),
+            "undefined" != typeof Float64Array
+              ? ((c = new Float64Array([-0])),
+                (g = 128 === (f = new Uint8Array(c.buffer))[7]),
+                (e.writeDoubleLE = g ? b : _),
+                (e.writeDoubleBE = g ? _ : b),
+                (e.readDoubleLE = g ? v : T),
+                (e.readDoubleBE = g ? T : v))
+              : ((e.writeDoubleLE = h.bind(null, r, 0, 4)),
+                (e.writeDoubleBE = h.bind(null, o, 4, 0)),
+                (e.readDoubleLE = m.bind(null, d, 0, 4)),
+                (e.readDoubleBE = m.bind(null, s, 4, 0))),
+            e
+          );
+        }
+        function r(e, t, i) {
+          ((t[i] = 255 & e),
+            (t[i + 1] = (e >>> 8) & 255),
+            (t[i + 2] = (e >>> 16) & 255),
+            (t[i + 3] = e >>> 24));
+        }
+        function o(e, t, i) {
+          ((t[i] = e >>> 24),
+            (t[i + 1] = (e >>> 16) & 255),
+            (t[i + 2] = (e >>> 8) & 255),
+            (t[i + 3] = 255 & e));
+        }
+        function d(e, t) {
+          return (
+            (e[t] | (e[t + 1] << 8) | (e[t + 2] << 16) | (e[t + 3] << 24)) >>> 0
+          );
+        }
+        function s(e, t) {
+          return (
+            ((e[t] << 24) | (e[t + 1] << 16) | (e[t + 2] << 8) | e[t + 3]) >>> 0
+          );
+        }
+        t.exports = n(n);
+      },
+      {}
+    ],
+    7: [
+      function (t, i, n) {
+        function r(t) {
+          try {
+            var i = eval("require")(t);
+            if (i && (i.length || Object.keys(i).length)) return i;
+          } catch (t) {}
+          return null;
+        }
+        i.exports = r;
+      },
+      {}
+    ],
+    8: [
+      function (e, t, i) {
+        var n = (i.isAbsolute = function (e) {
+            return /^(?:\/|\w+:)/.test(e);
+          }),
+          r = (i.normalize = function (e) {
+            var t = (e = e.replace(/\\/g, "/").replace(/\/{2,}/g, "/")).split(
+                "/"
+              ),
+              i = n(e);
+            ((e = ""), i && (e = t.shift() + "/"));
+            for (var r = 0; r < t.length;)
+              ".." === t[r]
+                ? 0 < r && ".." !== t[r - 1]
+                  ? t.splice(--r, 2)
+                  : i
+                    ? t.splice(r, 1)
+                    : ++r
+                : "." === t[r]
+                  ? t.splice(r, 1)
+                  : ++r;
+            return e + t.join("/");
+          });
+        i.resolve = function (e, t, i) {
+          return (
+            i || (t = r(t)),
+            !n(t) &&
+            (e = (e = i ? e : r(e)).replace(/(?:\/|^)[^/]+$/, "")).length
+              ? r(e + "/" + t)
+              : t
+          );
+        };
+      },
+      {}
+    ],
+    9: [
+      function (e, t, i) {
+        t.exports = function (e, t, i) {
+          var n = i || 8192,
+            r = n >>> 1,
+            o = null,
+            d = n;
+          return function (i) {
+            return i < 1 || r < i
+              ? e(i)
+              : (n < d + i && ((o = e(n)), (d = 0)),
+                (i = t.call(o, d, (d += i))),
+                7 & d && (d = 1 + (7 | d)),
+                i);
+          };
+        };
+      },
+      {}
+    ],
+    10: [
+      function (e, t, i) {
+        ((i.length = function (e) {
+          for (var t, i = 0, n = 0; n < e.length; ++n)
+            (t = e.charCodeAt(n)) < 128
+              ? (i += 1)
+              : t < 2048
+                ? (i += 2)
+                : 55296 == (64512 & t) && 56320 == (64512 & e.charCodeAt(n + 1))
+                  ? (++n, (i += 4))
+                  : (i += 3);
+          return i;
+        }),
+          (i.read = function (e, t, i) {
+            if (i - t < 1) return "";
+            for (var n, r = null, o = [], d = 0; t < i;)
+              ((n = e[t++]) < 128
+                ? (o[d++] = n)
+                : 191 < n && n < 224
+                  ? (o[d++] = ((31 & n) << 6) | (63 & e[t++]))
+                  : 239 < n && n < 365
+                    ? ((n =
+                        (((7 & n) << 18) |
+                          ((63 & e[t++]) << 12) |
+                          ((63 & e[t++]) << 6) |
+                          (63 & e[t++])) -
+                        65536),
+                      (o[d++] = 55296 + (n >> 10)),
+                      (o[d++] = 56320 + (1023 & n)))
+                    : (o[d++] =
+                        ((15 & n) << 12) |
+                        ((63 & e[t++]) << 6) |
+                        (63 & e[t++])),
+                8191 < d &&
+                  ((r = r || []).push(String.fromCharCode.apply(String, o)),
+                  (d = 0)));
+            return r
+              ? (d && r.push(String.fromCharCode.apply(String, o.slice(0, d))),
+                r.join(""))
+              : String.fromCharCode.apply(String, o.slice(0, d));
+          }),
+          (i.write = function (e, t, i) {
+            for (var n, r, o = i, d = 0; d < e.length; ++d)
+              (n = e.charCodeAt(d)) < 128
+                ? (t[i++] = n)
+                : (n < 2048
+                    ? (t[i++] = (n >> 6) | 192)
+                    : (55296 == (64512 & n) &&
+                      56320 == (64512 & (r = e.charCodeAt(d + 1)))
+                        ? (++d,
+                          (t[i++] =
+                            ((n = 65536 + ((1023 & n) << 10) + (1023 & r)) >>
+                              18) |
+                            240),
+                          (t[i++] = ((n >> 12) & 63) | 128))
+                        : (t[i++] = (n >> 12) | 224),
+                      (t[i++] = ((n >> 6) & 63) | 128)),
+                  (t[i++] = (63 & n) | 128));
+            return i - o;
+          }));
+      },
+      {}
+    ],
+    11: [
+      function (e, t, i) {
+        var n = e(14),
+          r = e(33);
+        function o(e, t, i, r) {
+          var o = !1;
+          if (t.resolvedType)
+            if (t.resolvedType instanceof n) {
+              e("switch(d%s){", r);
+              for (
+                var d = t.resolvedType.values, s = Object.keys(d), p = 0;
+                p < s.length;
+                ++p
+              )
+                (d[s[p]] !== t.typeDefault ||
+                  o ||
+                  (e("default:")(
+                    'if(typeof(d%s)==="number"){m%s=d%s;break}',
+                    r,
+                    r,
+                    r
+                  ),
+                  t.repeated || e("break"),
+                  (o = !0)),
+                  e("case%j:", s[p])("case %i:", d[s[p]])("m%s=%j", r, d[s[p]])(
+                    "break"
+                  ));
+              e("}");
+            } else
+              e('if(typeof d%s!=="object")', r)(
+                "throw TypeError(%j)",
+                t.fullName + ": object expected"
+              )("m%s=types[%i].fromObject(d%s)", r, i, r);
+          else {
+            var a = !1;
+            switch (t.type) {
+              case "double":
+              case "float":
+                e("m%s=Number(d%s)", r, r);
+                break;
+              case "uint32":
+              case "fixed32":
+                e("m%s=d%s>>>0", r, r);
+                break;
+              case "int32":
+              case "sint32":
+              case "sfixed32":
+                e("m%s=d%s|0", r, r);
+                break;
+              case "uint64":
+                a = !0;
+              case "int64":
+              case "sint64":
+              case "fixed64":
+              case "sfixed64":
+                e("if(util.Long)")(
+                  "(m%s=util.Long.fromValue(d%s)).unsigned=%j",
+                  r,
+                  r,
+                  a
+                )('else if(typeof d%s==="string")', r)(
+                  "m%s=parseInt(d%s,10)",
+                  r,
+                  r
+                )('else if(typeof d%s==="number")', r)(
+                  "m%s=d%s",
+                  r,
+                  r
+                )('else if(typeof d%s==="object")', r)(
+                  "m%s=new util.LongBits(d%s.low>>>0,d%s.high>>>0).toNumber(%s)",
+                  r,
+                  r,
+                  r,
+                  a ? "true" : ""
+                );
+                break;
+              case "bytes":
+                e('if(typeof d%s==="string")', r)(
+                  "util.base64.decode(d%s,m%s=util.newBuffer(util.base64.length(d%s)),0)",
+                  r,
+                  r,
+                  r
+                )("else if(d%s.length >= 0)", r)("m%s=d%s", r, r);
+                break;
+              case "string":
+                e("m%s=String(d%s)", r, r);
+                break;
+              case "bool":
+                e("m%s=Boolean(d%s)", r, r);
+            }
+          }
+          return e;
+        }
+        function d(e, t, i, r) {
+          if (t.resolvedType)
+            t.resolvedType instanceof n
+              ? e(
+                  "d%s=o.enums===String?(types[%i].values[m%s]===undefined?m%s:types[%i].values[m%s]):m%s",
+                  r,
+                  i,
+                  r,
+                  r,
+                  i,
+                  r,
+                  r
+                )
+              : e("d%s=types[%i].toObject(m%s,o)", r, i, r);
+          else {
+            var o = !1;
+            switch (t.type) {
+              case "double":
+              case "float":
+                e("d%s=o.json&&!isFinite(m%s)?String(m%s):m%s", r, r, r, r);
+                break;
+              case "uint64":
+                o = !0;
+              case "int64":
+              case "sint64":
+              case "fixed64":
+              case "sfixed64":
+                e('if(typeof m%s==="number")', r)(
+                  "d%s=o.longs===String?String(m%s):m%s",
+                  r,
+                  r,
+                  r
+                )("else")(
+                  "d%s=o.longs===String?util.Long.prototype.toString.call(m%s):o.longs===Number?new util.LongBits(m%s.low>>>0,m%s.high>>>0).toNumber(%s):m%s",
+                  r,
+                  r,
+                  r,
+                  r,
+                  o ? "true" : "",
+                  r
+                );
+                break;
+              case "bytes":
+                e(
+                  "d%s=o.bytes===String?util.base64.encode(m%s,0,m%s.length):o.bytes===Array?Array.prototype.slice.call(m%s):m%s",
+                  r,
+                  r,
+                  r,
+                  r,
+                  r
+                );
+                break;
+              default:
+                e("d%s=m%s", r, r);
+            }
+          }
+          return e;
+        }
+        ((i.fromObject = function (e) {
+          var t = e.fieldsArray,
+            i = r.codegen(
+              ["d"],
+              e.name + "$fromObject"
+            )("if(d instanceof this.ctor)")("return d");
+          if (!t.length) return i("return new this.ctor");
+          i("var m=new this.ctor");
+          for (var d = 0; d < t.length; ++d) {
+            var s = t[d].resolve(),
+              p = r.safeProp(s.name);
+            s.map
+              ? (i("if(d%s){", p)('if(typeof d%s!=="object")', p)(
+                  "throw TypeError(%j)",
+                  s.fullName + ": object expected"
+                )("m%s={}", p)(
+                  "for(var ks=Object.keys(d%s),i=0;i<ks.length;++i){",
+                  p
+                ),
+                o(i, s, d, p + "[ks[i]]")("}")("}"))
+              : s.repeated
+                ? (i("if(d%s){", p)("if(!Array.isArray(d%s))", p)(
+                    "throw TypeError(%j)",
+                    s.fullName + ": array expected"
+                  )("m%s=[]", p)("for(var i=0;i<d%s.length;++i){", p),
+                  o(i, s, d, p + "[i]")("}")("}"))
+                : (s.resolvedType instanceof n || i("if(d%s!=null){", p),
+                  o(i, s, d, p),
+                  s.resolvedType instanceof n || i("}"));
+          }
+          return i("return m");
+        }),
+          (i.toObject = function (e) {
+            var t = e.fieldsArray.slice().sort(r.compareFieldsById);
+            if (!t.length) return r.codegen()("return {}");
+            for (
+              var i = r.codegen(["m", "o"], e.name + "$toObject")("if(!o)")(
+                  "o={}"
+                )("var d={}"),
+                o = [],
+                s = [],
+                p = [],
+                a = 0;
+              a < t.length;
+              ++a
+            )
+              t[a].partOf ||
+                (t[a].resolve().repeated ? o : t[a].map ? s : p).push(t[a]);
+            if (o.length) {
+              for (i("if(o.arrays||o.defaults){"), a = 0; a < o.length; ++a)
+                i("d%s=[]", r.safeProp(o[a].name));
+              i("}");
+            }
+            if (s.length) {
+              for (i("if(o.objects||o.defaults){"), a = 0; a < s.length; ++a)
+                i("d%s={}", r.safeProp(s[a].name));
+              i("}");
+            }
+            if (p.length) {
+              for (i("if(o.defaults){"), a = 0; a < p.length; ++a) {
+                var l,
+                  y = p[a],
+                  u = r.safeProp(y.name);
+                y.resolvedType instanceof n
+                  ? i(
+                      "d%s=o.enums===String?%j:%j",
+                      u,
+                      y.resolvedType.valuesById[y.typeDefault],
+                      y.typeDefault
+                    )
+                  : y.long
+                    ? i("if(util.Long){")(
+                        "var n=new util.Long(%i,%i,%j)",
+                        y.typeDefault.low,
+                        y.typeDefault.high,
+                        y.typeDefault.unsigned
+                      )(
+                        "d%s=o.longs===String?n.toString():o.longs===Number?n.toNumber():n",
+                        u
+                      )("}else")(
+                        "d%s=o.longs===String?%j:%i",
+                        u,
+                        y.typeDefault.toString(),
+                        y.typeDefault.toNumber()
+                      )
+                    : y.bytes
+                      ? ((l =
+                          "[" +
+                          Array.prototype.slice.call(y.typeDefault).join(",") +
+                          "]"),
+                        i(
+                          "if(o.bytes===String)d%s=%j",
+                          u,
+                          String.fromCharCode.apply(String, y.typeDefault)
+                        )("else{")("d%s=%s", u, l)(
+                          "if(o.bytes!==Array)d%s=util.newBuffer(d%s)",
+                          u,
+                          u
+                        )("}"))
+                      : i("d%s=%j", u, y.typeDefault);
+              }
+              i("}");
+            }
+            var c = !1;
+            for (a = 0; a < t.length; ++a) {
+              y = t[a];
+              var f = e.i.indexOf(y);
+              ((u = r.safeProp(y.name)),
+                y.map
+                  ? (c || ((c = !0), i("var ks2")),
+                    i(
+                      "if(m%s&&(ks2=Object.keys(m%s)).length){",
+                      u,
+                      u
+                    )(
+                      "d%s={}",
+                      u
+                    )("for(var j=0;j<ks2.length;++j){"),
+                    d(i, y, f, u + "[ks2[j]]")("}"))
+                  : y.repeated
+                    ? (i("if(m%s&&m%s.length){", u, u)("d%s=[]", u)(
+                        "for(var j=0;j<m%s.length;++j){",
+                        u
+                      ),
+                      d(i, y, f, u + "[j]")("}"))
+                    : (i("if(m%s!=null&&m.hasOwnProperty(%j)){", u, y.name),
+                      d(i, y, f, u),
+                      y.partOf &&
+                        i("if(o.oneofs)")(
+                          "d%s=%j",
+                          r.safeProp(y.partOf.name),
+                          y.name
+                        )),
+                i("}"));
+            }
+            return i("return d");
+          }));
+      },
+      { 14: 14, 33: 33 }
+    ],
+    12: [
+      function (e, t, i) {
+        t.exports = function (e) {
+          var t = o.codegen(
+            ["r", "l"],
+            e.name + "$decode"
+          )("if(!(r instanceof Reader))")("r=Reader.create(r)")(
+            "var c=l===undefined?r.len:r.pos+l,m=new this.ctor" +
+              (e.fieldsArray.filter(function (e) {
+                return e.map;
+              }).length
+                ? ",k,value"
+                : "")
+          )("while(r.pos<c){")("var t=r.uint32()");
+          (e.group && t("if((t&7)===4)")("break"), t("switch(t>>>3){"));
+          for (var i = 0; i < e.fieldsArray.length; ++i) {
+            var d = e.i[i].resolve(),
+              s = d.resolvedType instanceof n ? "int32" : d.type,
+              p = "m" + o.safeProp(d.name);
+            (t("case %i: {", d.id),
+              d.map
+                ? (t("if(%s===util.emptyObject)", p)("%s={}", p)(
+                    "var c2 = r.uint32()+r.pos"
+                  ),
+                  r.defaults[d.keyType] !== g
+                    ? t("k=%j", r.defaults[d.keyType])
+                    : t("k=null"),
+                  r.defaults[s] !== g
+                    ? t("value=%j", r.defaults[s])
+                    : t("value=null"),
+                  t("while(r.pos<c2){")("var tag2=r.uint32()")(
+                    "switch(tag2>>>3){"
+                  )(
+                    "case 1: k=r.%s(); break",
+                    d.keyType
+                  )("case 2:"),
+                  r.basic[s] === g
+                    ? t("value=types[%i].decode(r,r.uint32())", i)
+                    : t("value=r.%s()", s),
+                  t("break")("default:")("r.skipType(tag2&7)")("break")("}")(
+                    "}"
+                  ),
+                  r.long[d.keyType] !== g
+                    ? t('%s[typeof k==="object"?util.longToHash(k):k]=value', p)
+                    : t("%s[k]=value", p))
+                : d.repeated
+                  ? (t("if(!(%s&&%s.length))", p, p)("%s=[]", p),
+                    r.packed[s] !== g &&
+                      t("if((t&7)===2){")("var c2=r.uint32()+r.pos")(
+                        "while(r.pos<c2)"
+                      )(
+                        "%s.push(r.%s())",
+                        p,
+                        s
+                      )("}else"),
+                    r.basic[s] === g
+                      ? t(
+                          d.resolvedType.group
+                            ? "%s.push(types[%i].decode(r))"
+                            : "%s.push(types[%i].decode(r,r.uint32()))",
+                          p,
+                          i
+                        )
+                      : t("%s.push(r.%s())", p, s))
+                  : r.basic[s] === g
+                    ? t(
+                        d.resolvedType.group
+                          ? "%s=types[%i].decode(r)"
+                          : "%s=types[%i].decode(r,r.uint32())",
+                        p,
+                        i
+                      )
+                    : t("%s=r.%s()", p, s),
+              t("break")("}"));
+          }
+          for (
+            t("default:")("r.skipType(t&7)")("break")("}")("}"), i = 0;
+            i < e.i.length;
+            ++i
+          ) {
+            var a = e.i[i];
+            a.required &&
+              t("if(!m.hasOwnProperty(%j))", a.name)(
+                "throw util.ProtocolError(%j,{instance:m})",
+                "missing required '" + a.name + "'"
+              );
+          }
+          return t("return m");
+        };
+        var n = e(14),
+          r = e(32),
+          o = e(33);
+      },
+      { 14: 14, 32: 32, 33: 33 }
+    ],
+    13: [
+      function (e, t, i) {
+        t.exports = function (e) {
+          for (
+            var t,
+              i = o.codegen(["m", "w"], e.name + "$encode")("if(!w)")(
+                "w=Writer.create()"
+              ),
+              s = e.fieldsArray.slice().sort(o.compareFieldsById),
+              p = 0;
+            p < s.length;
+            ++p
+          ) {
+            var a = s[p].resolve(),
+              l = e.i.indexOf(a),
+              y = a.resolvedType instanceof n ? "int32" : a.type,
+              u = r.basic[y];
+            ((t = "m" + o.safeProp(a.name)),
+              a.map
+                ? (i(
+                    "if(%s!=null&&Object.hasOwnProperty.call(m,%j)){",
+                    t,
+                    a.name
+                  )("for(var ks=Object.keys(%s),i=0;i<ks.length;++i){", t)(
+                    "w.uint32(%i).fork().uint32(%i).%s(ks[i])",
+                    ((a.id << 3) | 2) >>> 0,
+                    8 | r.mapKey[a.keyType],
+                    a.keyType
+                  ),
+                  u === g
+                    ? i(
+                        "types[%i].encode(%s[ks[i]],w.uint32(18).fork()).ldelim().ldelim()",
+                        l,
+                        t
+                      )
+                    : i(".uint32(%i).%s(%s[ks[i]]).ldelim()", 16 | u, y, t),
+                  i("}")("}"))
+                : a.repeated
+                  ? (i("if(%s!=null&&%s.length){", t, t),
+                    a.packed && r.packed[y] !== g
+                      ? i("w.uint32(%i).fork()", ((a.id << 3) | 2) >>> 0)(
+                          "for(var i=0;i<%s.length;++i)",
+                          t
+                        )(
+                          "w.%s(%s[i])",
+                          y,
+                          t
+                        )("w.ldelim()")
+                      : (i("for(var i=0;i<%s.length;++i)", t),
+                        u === g
+                          ? d(i, a, l, t + "[i]")
+                          : i(
+                              "w.uint32(%i).%s(%s[i])",
+                              ((a.id << 3) | u) >>> 0,
+                              y,
+                              t
+                            )),
+                    i("}"))
+                  : (a.optional &&
+                      i(
+                        "if(%s!=null&&Object.hasOwnProperty.call(m,%j))",
+                        t,
+                        a.name
+                      ),
+                    u === g
+                      ? d(i, a, l, t)
+                      : i(
+                          "w.uint32(%i).%s(%s)",
+                          ((a.id << 3) | u) >>> 0,
+                          y,
+                          t
+                        )));
+          }
+          return i("return w");
+        };
+        var n = e(14),
+          r = e(32),
+          o = e(33);
+        function d(e, t, i, n) {
+          t.resolvedType.group
+            ? e(
+                "types[%i].encode(%s,w.uint32(%i)).uint32(%i)",
+                i,
+                n,
+                ((t.id << 3) | 3) >>> 0,
+                ((t.id << 3) | 4) >>> 0
+              )
+            : e(
+                "types[%i].encode(%s,w.uint32(%i).fork()).ldelim()",
+                i,
+                n,
+                ((t.id << 3) | 2) >>> 0
+              );
+        }
+      },
+      { 14: 14, 32: 32, 33: 33 }
+    ],
+    14: [
+      function (e, t, i) {
+        t.exports = d;
+        var n = e(22),
+          r =
+            ((((d.prototype = Object.create(n.prototype)).constructor =
+              d).className = "Enum"),
+            e(21)),
+          o = e(33);
+        function d(e, t, i, r, o, d) {
+          if ((n.call(this, e, i), t && "object" != typeof t))
+            throw TypeError("values must be an object");
+          if (
+            ((this.valuesById = {}),
+            (this.values = Object.create(this.valuesById)),
+            (this.comment = r),
+            (this.comments = o || {}),
+            (this.valuesOptions = d),
+            (this.reserved = g),
+            t)
+          )
+            for (var s = Object.keys(t), p = 0; p < s.length; ++p)
+              "number" == typeof t[s[p]] &&
+                (this.valuesById[(this.values[s[p]] = t[s[p]])] = s[p]);
+        }
+        ((d.fromJSON = function (e, t) {
+          return (
+            ((e = new d(
+              e,
+              t.values,
+              t.options,
+              t.comment,
+              t.comments
+            )).reserved = t.reserved),
+            e
+          );
+        }),
+          (d.prototype.toJSON = function (e) {
+            return (
+              (e = !!e && !!e.keepComments),
+              o.toObject([
+                "options",
+                this.options,
+                "valuesOptions",
+                this.valuesOptions,
+                "values",
+                this.values,
+                "reserved",
+                this.reserved && this.reserved.length ? this.reserved : g,
+                "comment",
+                e ? this.comment : g,
+                "comments",
+                e ? this.comments : g
+              ])
+            );
+          }),
+          (d.prototype.add = function (e, t, i, n) {
+            if (!o.isString(e)) throw TypeError("name must be a string");
+            if (!o.isInteger(t)) throw TypeError("id must be an integer");
+            if (this.values[e] !== g)
+              throw Error("duplicate name '" + e + "' in " + this);
+            if (this.isReservedId(t))
+              throw Error("id " + t + " is reserved in " + this);
+            if (this.isReservedName(e))
+              throw Error("name '" + e + "' is reserved in " + this);
+            if (this.valuesById[t] !== g) {
+              if (!this.options || !this.options.allow_alias)
+                throw Error("duplicate id " + t + " in " + this);
+              this.values[e] = t;
+            } else this.valuesById[(this.values[e] = t)] = e;
+            return (
+              n &&
+                (this.valuesOptions === g && (this.valuesOptions = {}),
+                (this.valuesOptions[e] = n || null)),
+              (this.comments[e] = i || null),
+              this
+            );
+          }),
+          (d.prototype.remove = function (e) {
+            if (!o.isString(e)) throw TypeError("name must be a string");
+            var t = this.values[e];
+            if (null == t)
+              throw Error("name '" + e + "' does not exist in " + this);
+            return (
+              delete this.valuesById[t],
+              delete this.values[e],
+              delete this.comments[e],
+              this.valuesOptions && delete this.valuesOptions[e],
+              this
+            );
+          }),
+          (d.prototype.isReservedId = function (e) {
+            return r.isReservedId(this.reserved, e);
+          }),
+          (d.prototype.isReservedName = function (e) {
+            return r.isReservedName(this.reserved, e);
+          }));
+      },
+      { 21: 21, 22: 22, 33: 33 }
+    ],
+    15: [
+      function (e, t, i) {
+        t.exports = a;
+        var n,
+          r = e(22),
+          o =
+            ((((a.prototype = Object.create(r.prototype)).constructor =
+              a).className = "Field"),
+            e(14)),
+          d = e(32),
+          s = e(33),
+          p = /^required|optional|repeated$/;
+        function a(e, t, i, n, o, a, l) {
+          if (
+            (s.isObject(n)
+              ? ((l = o), (a = n), (n = o = g))
+              : s.isObject(o) && ((l = a), (a = o), (o = g)),
+            r.call(this, e, a),
+            !s.isInteger(t) || t < 0)
+          )
+            throw TypeError("id must be a non-negative integer");
+          if (!s.isString(i)) throw TypeError("type must be a string");
+          if (n !== g && !p.test((n = n.toString().toLowerCase())))
+            throw TypeError("rule must be a string rule");
+          if (o !== g && !s.isString(o))
+            throw TypeError("extend must be a string");
+          ((this.rule =
+            (n = "proto3_optional" === n ? "optional" : n) && "optional" !== n
+              ? n
+              : g),
+            (this.type = i),
+            (this.id = t),
+            (this.extend = o || g),
+            (this.required = "required" === n),
+            (this.optional = !this.required),
+            (this.repeated = "repeated" === n),
+            (this.map = !1),
+            (this.message = null),
+            (this.partOf = null),
+            (this.typeDefault = null),
+            (this.defaultValue = null),
+            (this.long = !!s.Long && d.long[i] !== g),
+            (this.bytes = "bytes" === i),
+            (this.resolvedType = null),
+            (this.extensionField = null),
+            (this.declaringField = null),
+            (this.n = null),
+            (this.comment = l));
+        }
+        ((a.fromJSON = function (e, t) {
+          return new a(e, t.id, t.type, t.rule, t.extend, t.options, t.comment);
+        }),
+          Object.defineProperty(a.prototype, "packed", {
+            get: function () {
+              return (
+                null === this.n && (this.n = !1 !== this.getOption("packed")),
+                this.n
+              );
+            }
+          }),
+          (a.prototype.setOption = function (e, t, i) {
+            return (
+              "packed" === e && (this.n = null),
+              r.prototype.setOption.call(this, e, t, i)
+            );
+          }),
+          (a.prototype.toJSON = function (e) {
+            return (
+              (e = !!e && !!e.keepComments),
+              s.toObject([
+                "rule",
+                ("optional" !== this.rule && this.rule) || g,
+                "type",
+                this.type,
+                "id",
+                this.id,
+                "extend",
+                this.extend,
+                "options",
+                this.options,
+                "comment",
+                e ? this.comment : g
+              ])
+            );
+          }),
+          (a.prototype.resolve = function () {
+            var e;
+            return this.resolved
+              ? this
+              : ((this.typeDefault = d.defaults[this.type]) === g
+                  ? ((this.resolvedType = (
+                      this.declaringField || this
+                    ).parent.lookupTypeOrEnum(this.type)),
+                    this.resolvedType instanceof n
+                      ? (this.typeDefault = null)
+                      : (this.typeDefault =
+                          this.resolvedType.values[
+                            Object.keys(this.resolvedType.values)[0]
+                          ]))
+                  : this.options &&
+                    this.options.proto3_optional &&
+                    (this.typeDefault = null),
+                this.options &&
+                  null != this.options.default &&
+                  ((this.typeDefault = this.options.default),
+                  this.resolvedType instanceof o &&
+                    "string" == typeof this.typeDefault &&
+                    (this.typeDefault =
+                      this.resolvedType.values[this.typeDefault])),
+                this.options &&
+                  ((!0 !== this.options.packed &&
+                    (this.options.packed === g ||
+                      !this.resolvedType ||
+                      this.resolvedType instanceof o)) ||
+                    delete this.options.packed,
+                  Object.keys(this.options).length || (this.options = g)),
+                this.long
+                  ? ((this.typeDefault = s.Long.fromNumber(
+                      this.typeDefault,
+                      "u" == (this.type[0] || "")
+                    )),
+                    Object.freeze && Object.freeze(this.typeDefault))
+                  : this.bytes &&
+                    "string" == typeof this.typeDefault &&
+                    (s.base64.test(this.typeDefault)
+                      ? s.base64.decode(
+                          this.typeDefault,
+                          (e = s.newBuffer(s.base64.length(this.typeDefault))),
+                          0
+                        )
+                      : s.utf8.write(
+                          this.typeDefault,
+                          (e = s.newBuffer(s.utf8.length(this.typeDefault))),
+                          0
+                        ),
+                    (this.typeDefault = e)),
+                this.map
+                  ? (this.defaultValue = s.emptyObject)
+                  : this.repeated
+                    ? (this.defaultValue = s.emptyArray)
+                    : (this.defaultValue = this.typeDefault),
+                this.parent instanceof n &&
+                  (this.parent.ctor.prototype[this.name] = this.defaultValue),
+                r.prototype.resolve.call(this));
+          }),
+          (a.d = function (e, t, i, n) {
+            return (
+              "function" == typeof t
+                ? (t = s.decorateType(t).name)
+                : t && "object" == typeof t && (t = s.decorateEnum(t).name),
+              function (r, o) {
+                s.decorateType(r.constructor).add(
+                  new a(o, e, t, i, { default: n })
+                );
+              }
+            );
+          }),
+          (a.r = function (e) {
+            n = e;
+          }));
+      },
+      { 14: 14, 22: 22, 32: 32, 33: 33 }
+    ],
+    16: [
+      function (e, t, i) {
+        var n = (t.exports = e(17));
+        ((n.build = "light"),
+          (n.load = function (e, t, i) {
+            return (t =
+              "function" == typeof t
+                ? ((i = t), new n.Root())
+                : t || new n.Root()).load(e, i);
+          }),
+          (n.loadSync = function (e, t) {
+            return (t = t || new n.Root()).loadSync(e);
+          }),
+          (n.encoder = e(13)),
+          (n.decoder = e(12)),
+          (n.verifier = e(36)),
+          (n.converter = e(11)),
+          (n.ReflectionObject = e(22)),
+          (n.Namespace = e(21)),
+          (n.Root = e(26)),
+          (n.Enum = e(14)),
+          (n.Type = e(31)),
+          (n.Field = e(15)),
+          (n.OneOf = e(23)),
+          (n.MapField = e(18)),
+          (n.Service = e(30)),
+          (n.Method = e(20)),
+          (n.Message = e(19)),
+          (n.wrappers = e(37)),
+          (n.types = e(32)),
+          (n.util = e(33)),
+          n.ReflectionObject.r(n.Root),
+          n.Namespace.r(n.Type, n.Service, n.Enum),
+          n.Root.r(n.Type),
+          n.Field.r(n.Type));
+      },
+      {
+        11: 11,
+        12: 12,
+        13: 13,
+        14: 14,
+        15: 15,
+        17: 17,
+        18: 18,
+        19: 19,
+        20: 20,
+        21: 21,
+        22: 22,
+        23: 23,
+        26: 26,
+        30: 30,
+        31: 31,
+        32: 32,
+        33: 33,
+        36: 36,
+        37: 37
+      }
+    ],
+    17: [
+      function (e, t, i) {
+        var n = i;
+        function r() {
+          (n.util.r(), n.Writer.r(n.BufferWriter), n.Reader.r(n.BufferReader));
+        }
+        ((n.build = "minimal"),
+          (n.Writer = e(38)),
+          (n.BufferWriter = e(39)),
+          (n.Reader = e(24)),
+          (n.BufferReader = e(25)),
+          (n.util = e(35)),
+          (n.rpc = e(28)),
+          (n.roots = e(27)),
+          (n.configure = r),
+          r());
+      },
+      { 24: 24, 25: 25, 27: 27, 28: 28, 35: 35, 38: 38, 39: 39 }
+    ],
+    18: [
+      function (e, t, i) {
+        t.exports = d;
+        var n = e(15),
+          r =
+            ((((d.prototype = Object.create(n.prototype)).constructor =
+              d).className = "MapField"),
+            e(32)),
+          o = e(33);
+        function d(e, t, i, r, d, s) {
+          if ((n.call(this, e, t, r, g, g, d, s), !o.isString(i)))
+            throw TypeError("keyType must be a string");
+          ((this.keyType = i), (this.resolvedKeyType = null), (this.map = !0));
+        }
+        ((d.fromJSON = function (e, t) {
+          return new d(e, t.id, t.keyType, t.type, t.options, t.comment);
+        }),
+          (d.prototype.toJSON = function (e) {
+            return (
+              (e = !!e && !!e.keepComments),
+              o.toObject([
+                "keyType",
+                this.keyType,
+                "type",
+                this.type,
+                "id",
+                this.id,
+                "extend",
+                this.extend,
+                "options",
+                this.options,
+                "comment",
+                e ? this.comment : g
+              ])
+            );
+          }),
+          (d.prototype.resolve = function () {
+            if (this.resolved) return this;
+            if (r.mapKey[this.keyType] === g)
+              throw Error("invalid key type: " + this.keyType);
+            return n.prototype.resolve.call(this);
+          }),
+          (d.d = function (e, t, i) {
+            return (
+              "function" == typeof i
+                ? (i = o.decorateType(i).name)
+                : i && "object" == typeof i && (i = o.decorateEnum(i).name),
+              function (n, r) {
+                o.decorateType(n.constructor).add(new d(r, e, t, i));
+              }
+            );
+          }));
+      },
+      { 15: 15, 32: 32, 33: 33 }
+    ],
+    19: [
+      function (e, t, i) {
+        t.exports = r;
+        var n = e(35);
+        function r(e) {
+          if (e)
+            for (var t = Object.keys(e), i = 0; i < t.length; ++i)
+              this[t[i]] = e[t[i]];
+        }
+        ((r.create = function (e) {
+          return this.$type.create(e);
+        }),
+          (r.encode = function (e, t) {
+            return this.$type.encode(e, t);
+          }),
+          (r.encodeDelimited = function (e, t) {
+            return this.$type.encodeDelimited(e, t);
+          }),
+          (r.decode = function (e) {
+            return this.$type.decode(e);
+          }),
+          (r.decodeDelimited = function (e) {
+            return this.$type.decodeDelimited(e);
+          }),
+          (r.verify = function (e) {
+            return this.$type.verify(e);
+          }),
+          (r.fromObject = function (e) {
+            return this.$type.fromObject(e);
+          }),
+          (r.toObject = function (e, t) {
+            return this.$type.toObject(e, t);
+          }),
+          (r.prototype.toJSON = function () {
+            return this.$type.toObject(this, n.toJSONOptions);
+          }));
+      },
+      { 35: 35 }
+    ],
+    20: [
+      function (e, t, i) {
+        t.exports = o;
+        var n = e(22),
+          r =
+            ((((o.prototype = Object.create(n.prototype)).constructor =
+              o).className = "Method"),
+            e(33));
+        function o(e, t, i, o, d, s, p, a, l) {
+          if (
+            (r.isObject(d)
+              ? ((p = d), (d = s = g))
+              : r.isObject(s) && ((p = s), (s = g)),
+            t !== g && !r.isString(t))
+          )
+            throw TypeError("type must be a string");
+          if (!r.isString(i)) throw TypeError("requestType must be a string");
+          if (!r.isString(o)) throw TypeError("responseType must be a string");
+          (n.call(this, e, p),
+            (this.type = t || "rpc"),
+            (this.requestType = i),
+            (this.requestStream = !!d || g),
+            (this.responseType = o),
+            (this.responseStream = !!s || g),
+            (this.resolvedRequestType = null),
+            (this.resolvedResponseType = null),
+            (this.comment = a),
+            (this.parsedOptions = l));
+        }
+        ((o.fromJSON = function (e, t) {
+          return new o(
+            e,
+            t.type,
+            t.requestType,
+            t.responseType,
+            t.requestStream,
+            t.responseStream,
+            t.options,
+            t.comment,
+            t.parsedOptions
+          );
+        }),
+          (o.prototype.toJSON = function (e) {
+            return (
+              (e = !!e && !!e.keepComments),
+              r.toObject([
+                "type",
+                ("rpc" !== this.type && this.type) || g,
+                "requestType",
+                this.requestType,
+                "requestStream",
+                this.requestStream,
+                "responseType",
+                this.responseType,
+                "responseStream",
+                this.responseStream,
+                "options",
+                this.options,
+                "comment",
+                e ? this.comment : g,
+                "parsedOptions",
+                this.parsedOptions
+              ])
+            );
+          }),
+          (o.prototype.resolve = function () {
+            return this.resolved
+              ? this
+              : ((this.resolvedRequestType = this.parent.lookupType(
+                  this.requestType
+                )),
+                (this.resolvedResponseType = this.parent.lookupType(
+                  this.responseType
+                )),
+                n.prototype.resolve.call(this));
+          }));
+      },
+      { 22: 22, 33: 33 }
+    ],
+    21: [
+      function (e, t, i) {
+        t.exports = y;
+        var n,
+          r,
+          o,
+          d = e(22),
+          s =
+            ((((y.prototype = Object.create(d.prototype)).constructor =
+              y).className = "Namespace"),
+            e(15)),
+          p = e(33),
+          a = e(23);
+        function l(e, t) {
+          if (!e || !e.length) return g;
+          for (var i = {}, n = 0; n < e.length; ++n)
+            i[e[n].name] = e[n].toJSON(t);
+          return i;
+        }
+        function y(e, t) {
+          (d.call(this, e, t), (this.nested = g), (this.e = null));
+        }
+        function u(e) {
+          return ((e.e = null), e);
+        }
+        ((y.fromJSON = function (e, t) {
+          return new y(e, t.options).addJSON(t.nested);
+        }),
+          (y.arrayToJSON = l),
+          (y.isReservedId = function (e, t) {
+            if (e)
+              for (var i = 0; i < e.length; ++i)
+                if ("string" != typeof e[i] && e[i][0] <= t && e[i][1] > t)
+                  return !0;
+            return !1;
+          }),
+          (y.isReservedName = function (e, t) {
+            if (e) for (var i = 0; i < e.length; ++i) if (e[i] === t) return !0;
+            return !1;
+          }),
+          Object.defineProperty(y.prototype, "nestedArray", {
+            get: function () {
+              return this.e || (this.e = p.toArray(this.nested));
+            }
+          }),
+          (y.prototype.toJSON = function (e) {
+            return p.toObject([
+              "options",
+              this.options,
+              "nested",
+              l(this.nestedArray, e)
+            ]);
+          }),
+          (y.prototype.addJSON = function (e) {
+            if (e)
+              for (var t, i = Object.keys(e), d = 0; d < i.length; ++d)
+                ((t = e[i[d]]),
+                  this.add(
+                    (t.fields !== g
+                      ? n
+                      : t.values !== g
+                        ? o
+                        : t.methods !== g
+                          ? r
+                          : t.id !== g
+                            ? s
+                            : y
+                    ).fromJSON(i[d], t)
+                  ));
+            return this;
+          }),
+          (y.prototype.get = function (e) {
+            return (this.nested && this.nested[e]) || null;
+          }),
+          (y.prototype.getEnum = function (e) {
+            if (this.nested && this.nested[e] instanceof o)
+              return this.nested[e].values;
+            throw Error("no such enum: " + e);
+          }),
+          (y.prototype.add = function (e) {
+            if (!(
+              (e instanceof s && e.extend !== g) ||
+              e instanceof n ||
+              e instanceof a ||
+              e instanceof o ||
+              e instanceof r ||
+              e instanceof y
+            ))
+              throw TypeError("object must be a valid nested object");
+            if (this.nested) {
+              var t = this.get(e.name);
+              if (t) {
+                if (
+                  !(t instanceof y && e instanceof y) ||
+                  t instanceof n ||
+                  t instanceof r
+                )
+                  throw Error("duplicate name '" + e.name + "' in " + this);
+                for (var i = t.nestedArray, d = 0; d < i.length; ++d)
+                  e.add(i[d]);
+                (this.remove(t),
+                  this.nested || (this.nested = {}),
+                  e.setOptions(t.options, !0));
+              }
+            } else this.nested = {};
+            return ((this.nested[e.name] = e).onAdd(this), u(this));
+          }),
+          (y.prototype.remove = function (e) {
+            if (!(e instanceof d))
+              throw TypeError("object must be a ReflectionObject");
+            if (e.parent !== this)
+              throw Error(e + " is not a member of " + this);
+            return (
+              delete this.nested[e.name],
+              Object.keys(this.nested).length || (this.nested = g),
+              e.onRemove(this),
+              u(this)
+            );
+          }),
+          (y.prototype.define = function (e, t) {
+            if (p.isString(e)) e = e.split(".");
+            else if (!Array.isArray(e)) throw TypeError("illegal path");
+            if (e && e.length && "" === e[0])
+              throw Error("path must be relative");
+            for (var i = this; 0 < e.length;) {
+              var n = e.shift();
+              if (i.nested && i.nested[n]) {
+                if (!((i = i.nested[n]) instanceof y))
+                  throw Error("path conflicts with non-namespace objects");
+              } else i.add((i = new y(n)));
+            }
+            return (t && i.addJSON(t), i);
+          }),
+          (y.prototype.resolveAll = function () {
+            for (var e = this.nestedArray, t = 0; t < e.length;)
+              e[t] instanceof y ? e[t++].resolveAll() : e[t++].resolve();
+            return this.resolve();
+          }),
+          (y.prototype.lookup = function (e, t, i) {
+            if (
+              ("boolean" == typeof t
+                ? ((i = t), (t = g))
+                : t && !Array.isArray(t) && (t = [t]),
+              p.isString(e) && e.length)
+            ) {
+              if ("." === e) return this.root;
+              e = e.split(".");
+            } else if (!e.length) return this;
+            if ("" === e[0]) return this.root.lookup(e.slice(1), t);
+            var n = this.get(e[0]);
+            if (n) {
+              if (1 === e.length) {
+                if (!t || ~t.indexOf(n.constructor)) return n;
+              } else if (n instanceof y && (n = n.lookup(e.slice(1), t, !0)))
+                return n;
+            } else
+              for (var r = 0; r < this.nestedArray.length; ++r)
+                if (this.e[r] instanceof y && (n = this.e[r].lookup(e, t, !0)))
+                  return n;
+            return null === this.parent || i ? null : this.parent.lookup(e, t);
+          }),
+          (y.prototype.lookupType = function (e) {
+            var t = this.lookup(e, [n]);
+            if (t) return t;
+            throw Error("no such type: " + e);
+          }),
+          (y.prototype.lookupEnum = function (e) {
+            var t = this.lookup(e, [o]);
+            if (t) return t;
+            throw Error("no such Enum '" + e + "' in " + this);
+          }),
+          (y.prototype.lookupTypeOrEnum = function (e) {
+            var t = this.lookup(e, [n, o]);
+            if (t) return t;
+            throw Error("no such Type or Enum '" + e + "' in " + this);
+          }),
+          (y.prototype.lookupService = function (e) {
+            var t = this.lookup(e, [r]);
+            if (t) return t;
+            throw Error("no such Service '" + e + "' in " + this);
+          }),
+          (y.r = function (e, t, i) {
+            ((n = e), (r = t), (o = i));
+          }));
+      },
+      { 15: 15, 22: 22, 23: 23, 33: 33 }
+    ],
+    22: [
+      function (e, t, i) {
+        (t.exports = o).className = "ReflectionObject";
+        var n,
+          r = e(33);
+        function o(e, t) {
+          if (!r.isString(e)) throw TypeError("name must be a string");
+          if (t && !r.isObject(t)) throw TypeError("options must be an object");
+          ((this.options = t),
+            (this.parsedOptions = null),
+            (this.name = e),
+            (this.parent = null),
+            (this.resolved = !1),
+            (this.comment = null),
+            (this.filename = null));
+        }
+        (Object.defineProperties(o.prototype, {
+          root: {
+            get: function () {
+              for (var e = this; null !== e.parent;) e = e.parent;
+              return e;
+            }
+          },
+          fullName: {
+            get: function () {
+              for (var e = [this.name], t = this.parent; t;)
+                (e.unshift(t.name), (t = t.parent));
+              return e.join(".");
+            }
+          }
+        }),
+          (o.prototype.toJSON = function () {
+            throw Error();
+          }),
+          (o.prototype.onAdd = function (e) {
+            (this.parent && this.parent !== e && this.parent.remove(this),
+              (this.parent = e),
+              (this.resolved = !1),
+              (e = e.root) instanceof n && e.u(this));
+          }),
+          (o.prototype.onRemove = function (e) {
+            ((e = e.root) instanceof n && e.o(this),
+              (this.parent = null),
+              (this.resolved = !1));
+          }),
+          (o.prototype.resolve = function () {
+            return (
+              this.resolved || (this.root instanceof n && (this.resolved = !0)),
+              this
+            );
+          }),
+          (o.prototype.getOption = function (e) {
+            return this.options ? this.options[e] : g;
+          }),
+          (o.prototype.setOption = function (e, t, i) {
+            return (
+              (i && this.options && this.options[e] !== g) ||
+                ((this.options || (this.options = {}))[e] = t),
+              this
+            );
+          }),
+          (o.prototype.setParsedOption = function (e, t, i) {
+            this.parsedOptions || (this.parsedOptions = []);
+            var n,
+              o,
+              d = this.parsedOptions;
+            return (
+              i
+                ? (n = d.find(function (t) {
+                    return Object.prototype.hasOwnProperty.call(t, e);
+                  }))
+                  ? ((o = n[e]), r.setProperty(o, i, t))
+                  : (((n = {})[e] = r.setProperty({}, i, t)), d.push(n))
+                : (((o = {})[e] = t), d.push(o)),
+              this
+            );
+          }),
+          (o.prototype.setOptions = function (e, t) {
+            if (e)
+              for (var i = Object.keys(e), n = 0; n < i.length; ++n)
+                this.setOption(i[n], e[i[n]], t);
+            return this;
+          }),
+          (o.prototype.toString = function () {
+            var e = this.constructor.className,
+              t = this.fullName;
+            return t.length ? e + " " + t : e;
+          }),
+          (o.r = function (e) {
+            n = e;
+          }));
+      },
+      { 33: 33 }
+    ],
+    23: [
+      function (e, t, i) {
+        t.exports = d;
+        var n = e(22),
+          r =
+            ((((d.prototype = Object.create(n.prototype)).constructor =
+              d).className = "OneOf"),
+            e(15)),
+          o = e(33);
+        function d(e, t, i, r) {
+          if (
+            (Array.isArray(t) || ((i = t), (t = g)),
+            n.call(this, e, i),
+            t !== g && !Array.isArray(t))
+          )
+            throw TypeError("fieldNames must be an Array");
+          ((this.oneof = t || []), (this.fieldsArray = []), (this.comment = r));
+        }
+        function s(e) {
+          if (e.parent)
+            for (var t = 0; t < e.fieldsArray.length; ++t)
+              e.fieldsArray[t].parent || e.parent.add(e.fieldsArray[t]);
+        }
+        ((d.fromJSON = function (e, t) {
+          return new d(e, t.oneof, t.options, t.comment);
+        }),
+          (d.prototype.toJSON = function (e) {
+            return (
+              (e = !!e && !!e.keepComments),
+              o.toObject([
+                "options",
+                this.options,
+                "oneof",
+                this.oneof,
+                "comment",
+                e ? this.comment : g
+              ])
+            );
+          }),
+          (d.prototype.add = function (e) {
+            if (e instanceof r)
+              return (
+                e.parent && e.parent !== this.parent && e.parent.remove(e),
+                this.oneof.push(e.name),
+                this.fieldsArray.push(e),
+                s((e.partOf = this)),
+                this
+              );
+            throw TypeError("field must be a Field");
+          }),
+          (d.prototype.remove = function (e) {
+            if (!(e instanceof r)) throw TypeError("field must be a Field");
+            var t = this.fieldsArray.indexOf(e);
+            if (t < 0) throw Error(e + " is not a member of " + this);
+            return (
+              this.fieldsArray.splice(t, 1),
+              -1 < (t = this.oneof.indexOf(e.name)) && this.oneof.splice(t, 1),
+              (e.partOf = null),
+              this
+            );
+          }),
+          (d.prototype.onAdd = function (e) {
+            n.prototype.onAdd.call(this, e);
+            for (var t = 0; t < this.oneof.length; ++t) {
+              var i = e.get(this.oneof[t]);
+              i && !i.partOf && (i.partOf = this).fieldsArray.push(i);
+            }
+            s(this);
+          }),
+          (d.prototype.onRemove = function (e) {
+            for (var t, i = 0; i < this.fieldsArray.length; ++i)
+              (t = this.fieldsArray[i]).parent && t.parent.remove(t);
+            n.prototype.onRemove.call(this, e);
+          }),
+          (d.d = function () {
+            for (var e = Array(arguments.length), t = 0; t < arguments.length;)
+              e[t] = arguments[t++];
+            return function (t, i) {
+              (o.decorateType(t.constructor).add(new d(i, e)),
+                Object.defineProperty(t, i, {
+                  get: o.oneOfGetter(e),
+                  set: o.oneOfSetter(e)
+                }));
+            };
+          }));
+      },
+      { 15: 15, 22: 22, 33: 33 }
+    ],
+    24: [
+      function (e, t, i) {
+        t.exports = p;
+        var n,
+          r = e(35),
+          o = r.LongBits,
+          d = r.utf8;
+        function s(e, t) {
+          return RangeError(
+            "index out of range: " + e.pos + " + " + (t || 1) + " > " + e.len
+          );
+        }
+        function p(e) {
+          ((this.buf = e), (this.pos = 0), (this.len = e.length));
+        }
+        function a() {
+          return r.Buffer
+            ? function (e) {
+                return (p.create = function (e) {
+                  return r.Buffer.isBuffer(e) ? new n(e) : y(e);
+                })(e);
+              }
+            : y;
+        }
+        var l,
+          y =
+            "undefined" != typeof Uint8Array
+              ? function (e) {
+                  if (e instanceof Uint8Array || Array.isArray(e))
+                    return new p(e);
+                  throw Error("illegal buffer");
+                }
+              : function (e) {
+                  if (Array.isArray(e)) return new p(e);
+                  throw Error("illegal buffer");
+                };
+        function u() {
+          var e = new o(0, 0),
+            t = 0;
+          if (!(4 < this.len - this.pos)) {
+            for (; t < 3; ++t) {
+              if (this.pos >= this.len) throw s(this);
+              if (
+                ((e.lo =
+                  (e.lo | ((127 & this.buf[this.pos]) << (7 * t))) >>> 0),
+                this.buf[this.pos++] < 128)
+              )
+                return e;
+            }
+            return (
+              (e.lo = (e.lo | ((127 & this.buf[this.pos++]) << (7 * t))) >>> 0),
+              e
+            );
+          }
+          for (; t < 4; ++t)
+            if (
+              ((e.lo = (e.lo | ((127 & this.buf[this.pos]) << (7 * t))) >>> 0),
+              this.buf[this.pos++] < 128)
+            )
+              return e;
+          if (
+            ((e.lo = (e.lo | ((127 & this.buf[this.pos]) << 28)) >>> 0),
+            (e.hi = (e.hi | ((127 & this.buf[this.pos]) >> 4)) >>> 0),
+            this.buf[this.pos++] < 128)
+          )
+            return e;
+          if (((t = 0), 4 < this.len - this.pos)) {
+            for (; t < 5; ++t)
+              if (
+                ((e.hi =
+                  (e.hi | ((127 & this.buf[this.pos]) << (7 * t + 3))) >>> 0),
+                this.buf[this.pos++] < 128)
+              )
+                return e;
+          } else
+            for (; t < 5; ++t) {
+              if (this.pos >= this.len) throw s(this);
+              if (
+                ((e.hi =
+                  (e.hi | ((127 & this.buf[this.pos]) << (7 * t + 3))) >>> 0),
+                this.buf[this.pos++] < 128)
+              )
+                return e;
+            }
+          throw Error("invalid varint encoding");
+        }
+        function c(e, t) {
+          return (
+            (e[t - 4] |
+              (e[t - 3] << 8) |
+              (e[t - 2] << 16) |
+              (e[t - 1] << 24)) >>>
+            0
+          );
+        }
+        function f() {
+          if (this.pos + 8 > this.len) throw s(this, 8);
+          return new o(
+            c(this.buf, (this.pos += 4)),
+            c(this.buf, (this.pos += 4))
+          );
+        }
+        ((p.create = a()),
+          (p.prototype.h =
+            r.Array.prototype.subarray || r.Array.prototype.slice),
+          (p.prototype.uint32 =
+            ((l = 4294967295),
+            function () {
+              if (
+                ((l = (127 & this.buf[this.pos]) >>> 0),
+                this.buf[this.pos++] < 128 ||
+                  ((l = (l | ((127 & this.buf[this.pos]) << 7)) >>> 0),
+                  this.buf[this.pos++] < 128 ||
+                    ((l = (l | ((127 & this.buf[this.pos]) << 14)) >>> 0),
+                    this.buf[this.pos++] < 128 ||
+                      ((l = (l | ((127 & this.buf[this.pos]) << 21)) >>> 0),
+                      this.buf[this.pos++] < 128 ||
+                        ((l = (l | ((15 & this.buf[this.pos]) << 28)) >>> 0),
+                        this.buf[this.pos++] < 128 ||
+                          !((this.pos += 5) > this.len))))))
+              )
+                return l;
+              throw ((this.pos = this.len), s(this, 10));
+            })),
+          (p.prototype.int32 = function () {
+            return 0 | this.uint32();
+          }),
+          (p.prototype.sint32 = function () {
+            var e = this.uint32();
+            return ((e >>> 1) ^ -(1 & e)) | 0;
+          }),
+          (p.prototype.bool = function () {
+            return 0 !== this.uint32();
+          }),
+          (p.prototype.fixed32 = function () {
+            if (this.pos + 4 > this.len) throw s(this, 4);
+            return c(this.buf, (this.pos += 4));
+          }),
+          (p.prototype.sfixed32 = function () {
+            if (this.pos + 4 > this.len) throw s(this, 4);
+            return 0 | c(this.buf, (this.pos += 4));
+          }),
+          (p.prototype.float = function () {
+            if (this.pos + 4 > this.len) throw s(this, 4);
+            var e = r.float.readFloatLE(this.buf, this.pos);
+            return ((this.pos += 4), e);
+          }),
+          (p.prototype.double = function () {
+            if (this.pos + 8 > this.len) throw s(this, 4);
+            var e = r.float.readDoubleLE(this.buf, this.pos);
+            return ((this.pos += 8), e);
+          }),
+          (p.prototype.bytes = function () {
+            var e = this.uint32(),
+              t = this.pos,
+              i = this.pos + e;
+            if (i > this.len) throw s(this, e);
+            return (
+              (this.pos += e),
+              Array.isArray(this.buf)
+                ? this.buf.slice(t, i)
+                : t === i
+                  ? new this.buf.constructor(0)
+                  : this.h.call(this.buf, t, i)
+            );
+          }),
+          (p.prototype.string = function () {
+            var e = this.bytes();
+            return d.read(e, 0, e.length);
+          }),
+          (p.prototype.skip = function (e) {
+            if ("number" == typeof e) {
+              if (this.pos + e > this.len) throw s(this, e);
+              this.pos += e;
+            } else
+              do {
+                if (this.pos >= this.len) throw s(this);
+              } while (128 & this.buf[this.pos++]);
+            return this;
+          }),
+          (p.prototype.skipType = function (e) {
+            switch (e) {
+              case 0:
+                this.skip();
+                break;
+              case 1:
+                this.skip(8);
+                break;
+              case 2:
+                this.skip(this.uint32());
+                break;
+              case 3:
+                for (; 4 != (e = 7 & this.uint32());) this.skipType(e);
+                break;
+              case 5:
+                this.skip(4);
+                break;
+              default:
+                throw Error(
+                  "invalid wire type " + e + " at offset " + this.pos
+                );
+            }
+            return this;
+          }),
+          (p.r = function (e) {
+            ((n = e), (p.create = a()), n.r());
+            var t = r.Long ? "toLong" : "toNumber";
+            r.merge(p.prototype, {
+              int64: function () {
+                return u.call(this)[t](!1);
+              },
+              uint64: function () {
+                return u.call(this)[t](!0);
+              },
+              sint64: function () {
+                return u.call(this).zzDecode()[t](!1);
+              },
+              fixed64: function () {
+                return f.call(this)[t](!0);
+              },
+              sfixed64: function () {
+                return f.call(this)[t](!1);
+              }
+            });
+          }));
+      },
+      { 35: 35 }
+    ],
+    25: [
+      function (e, t, i) {
+        t.exports = o;
+        var n = e(24),
+          r =
+            (((o.prototype = Object.create(n.prototype)).constructor = o),
+            e(35));
+        function o(e) {
+          n.call(this, e);
+        }
+        ((o.r = function () {
+          r.Buffer && (o.prototype.h = r.Buffer.prototype.slice);
+        }),
+          (o.prototype.string = function () {
+            var e = this.uint32();
+            return this.buf.utf8Slice
+              ? this.buf.utf8Slice(
+                  this.pos,
+                  (this.pos = Math.min(this.pos + e, this.len))
+                )
+              : this.buf.toString(
+                  "utf-8",
+                  this.pos,
+                  (this.pos = Math.min(this.pos + e, this.len))
+                );
+          }),
+          o.r());
+      },
+      { 24: 24, 35: 35 }
+    ],
+    26: [
+      function (e, t, i) {
+        t.exports = y;
+        var n,
+          r,
+          o,
+          d = e(21),
+          s =
+            ((((y.prototype = Object.create(d.prototype)).constructor =
+              y).className = "Root"),
+            e(15)),
+          p = e(14),
+          a = e(23),
+          l = e(33);
+        function y(e) {
+          (d.call(this, "", e), (this.deferred = []), (this.files = []));
+        }
+        function u() {}
+        ((y.fromJSON = function (e, t) {
+          return (
+            (t = t || new y()),
+            e.options && t.setOptions(e.options),
+            t.addJSON(e.nested)
+          );
+        }),
+          (y.prototype.resolvePath = l.path.resolve),
+          (y.prototype.fetch = l.fetch),
+          (y.prototype.load = function e(t, i, n) {
+            "function" == typeof i && ((n = i), (i = g));
+            var d = this;
+            if (!n) return l.asPromise(e, d, t, i);
+            var s = n === u;
+            function p(e, t) {
+              if (n) {
+                var i = n;
+                if (((n = null), s)) throw e;
+                i(e, t);
+              }
+            }
+            function a(e) {
+              var t = e.lastIndexOf("google/protobuf/");
+              return -1 < t && (e = e.substring(t)) in o ? e : null;
+            }
+            function y(e, t) {
+              try {
+                if (
+                  (l.isString(t) && "{" == (t[0] || "") && (t = JSON.parse(t)),
+                  l.isString(t))
+                ) {
+                  r.filename = e;
+                  var n,
+                    o = r(t, d, i),
+                    y = 0;
+                  if (o.imports)
+                    for (; y < o.imports.length; ++y)
+                      (n = a(o.imports[y]) || d.resolvePath(e, o.imports[y])) &&
+                        c(n);
+                  if (o.weakImports)
+                    for (y = 0; y < o.weakImports.length; ++y)
+                      (n =
+                        a(o.weakImports[y]) ||
+                        d.resolvePath(e, o.weakImports[y])) && c(n, !0);
+                } else d.setOptions(t.options).addJSON(t.nested);
+              } catch (e) {
+                p(e);
+              }
+              s || f || p(null, d);
+            }
+            function c(e, t) {
+              if (!~d.files.indexOf(e))
+                if ((d.files.push(e), e in o))
+                  s
+                    ? y(e, o[e])
+                    : (++f,
+                      setTimeout(function () {
+                        (--f, y(e, o[e]));
+                      }));
+                else if (s) {
+                  var i;
+                  try {
+                    i = l.fs.readFileSync(e).toString("utf8");
+                  } catch (i) {
+                    return void (t || p(i));
+                  }
+                  y(e, i);
+                } else
+                  (++f,
+                    d.fetch(e, function (i, r) {
+                      (--f, n && (i ? (t ? f || p(null, d) : p(i)) : y(e, r)));
+                    }));
+            }
+            var f = 0;
+            l.isString(t) && (t = [t]);
+            for (var h, m = 0; m < t.length; ++m)
+              (h = d.resolvePath("", t[m])) && c(h);
+            return s ? d : (f || p(null, d), g);
+          }),
+          (y.prototype.loadSync = function (e, t) {
+            if (l.isNode) return this.load(e, t, u);
+            throw Error("not supported");
+          }),
+          (y.prototype.resolveAll = function () {
+            if (this.deferred.length)
+              throw Error(
+                "unresolvable extensions: " +
+                  this.deferred
+                    .map(function (e) {
+                      return (
+                        "'extend " + e.extend + "' in " + e.parent.fullName
+                      );
+                    })
+                    .join(", ")
+              );
+            return d.prototype.resolveAll.call(this);
+          }));
+        var c = /^[A-Z]/;
+        function f(e, t) {
+          var i,
+            n = t.parent.lookup(t.extend);
+          if (n)
+            return (
+              (((i = new s(
+                t.fullName,
+                t.id,
+                t.type,
+                t.rule,
+                g,
+                t.options
+              )).declaringField = t).extensionField = i),
+              n.add(i),
+              1
+            );
+        }
+        ((y.prototype.u = function (e) {
+          if (e instanceof s)
+            e.extend === g ||
+              e.extensionField ||
+              f(0, e) ||
+              this.deferred.push(e);
+          else if (e instanceof p)
+            c.test(e.name) && (e.parent[e.name] = e.values);
+          else if (!(e instanceof a)) {
+            if (e instanceof n)
+              for (var t = 0; t < this.deferred.length;)
+                f(0, this.deferred[t]) ? this.deferred.splice(t, 1) : ++t;
+            for (var i = 0; i < e.nestedArray.length; ++i) this.u(e.e[i]);
+            c.test(e.name) && (e.parent[e.name] = e);
+          }
+        }),
+          (y.prototype.o = function (e) {
+            var t;
+            if (e instanceof s)
+              e.extend !== g &&
+                (e.extensionField
+                  ? (e.extensionField.parent.remove(e.extensionField),
+                    (e.extensionField = null))
+                  : -1 < (t = this.deferred.indexOf(e)) &&
+                    this.deferred.splice(t, 1));
+            else if (e instanceof p) c.test(e.name) && delete e.parent[e.name];
+            else if (e instanceof d) {
+              for (var i = 0; i < e.nestedArray.length; ++i) this.o(e.e[i]);
+              c.test(e.name) && delete e.parent[e.name];
+            }
+          }),
+          (y.r = function (e, t, i) {
+            ((n = e), (r = t), (o = i));
+          }));
+      },
+      { 14: 14, 15: 15, 21: 21, 23: 23, 33: 33 }
+    ],
+    27: [
+      function (e, t, i) {
+        t.exports = {};
+      },
+      {}
+    ],
+    28: [
+      function (e, t, i) {
+        i.Service = e(29);
+      },
+      { 29: 29 }
+    ],
+    29: [
+      function (e, t, i) {
+        t.exports = r;
+        var n = e(35);
+        function r(e, t, i) {
+          if ("function" != typeof e)
+            throw TypeError("rpcImpl must be a function");
+          (n.EventEmitter.call(this),
+            (this.rpcImpl = e),
+            (this.requestDelimited = !!t),
+            (this.responseDelimited = !!i));
+        }
+        ((((r.prototype = Object.create(n.EventEmitter.prototype)).constructor =
+          r).prototype.rpcCall = function e(t, i, r, o, d) {
+          if (!o) throw TypeError("request must be specified");
+          var s = this;
+          if (!d) return n.asPromise(e, s, t, i, r, o);
+          if (!s.rpcImpl)
+            return (
+              setTimeout(function () {
+                d(Error("already ended"));
+              }, 0),
+              g
+            );
+          try {
+            return s.rpcImpl(
+              t,
+              i[s.requestDelimited ? "encodeDelimited" : "encode"](o).finish(),
+              function (e, i) {
+                if (e) return (s.emit("error", e, t), d(e));
+                if (null === i) return (s.end(!0), g);
+                if (!(i instanceof r))
+                  try {
+                    i =
+                      r[s.responseDelimited ? "decodeDelimited" : "decode"](i);
+                  } catch (e) {
+                    return (s.emit("error", e, t), d(e));
+                  }
+                return (s.emit("data", i, t), d(null, i));
+              }
+            );
+          } catch (e) {
+            return (
+              s.emit("error", e, t),
+              setTimeout(function () {
+                d(e);
+              }, 0),
+              g
+            );
+          }
+        }),
+          (r.prototype.end = function (e) {
+            return (
+              this.rpcImpl &&
+                (e || this.rpcImpl(null, null, null),
+                (this.rpcImpl = null),
+                this.emit("end").off()),
+              this
+            );
+          }));
+      },
+      { 35: 35 }
+    ],
+    30: [
+      function (e, t, i) {
+        t.exports = s;
+        var n = e(21),
+          r =
+            ((((s.prototype = Object.create(n.prototype)).constructor =
+              s).className = "Service"),
+            e(20)),
+          o = e(33),
+          d = e(28);
+        function s(e, t) {
+          (n.call(this, e, t), (this.methods = {}), (this.f = null));
+        }
+        function p(e) {
+          return ((e.f = null), e);
+        }
+        ((s.fromJSON = function (e, t) {
+          var i = new s(e, t.options);
+          if (t.methods)
+            for (var n = Object.keys(t.methods), o = 0; o < n.length; ++o)
+              i.add(r.fromJSON(n[o], t.methods[n[o]]));
+          return (t.nested && i.addJSON(t.nested), (i.comment = t.comment), i);
+        }),
+          (s.prototype.toJSON = function (e) {
+            var t = n.prototype.toJSON.call(this, e),
+              i = !!e && !!e.keepComments;
+            return o.toObject([
+              "options",
+              (t && t.options) || g,
+              "methods",
+              n.arrayToJSON(this.methodsArray, e) || {},
+              "nested",
+              (t && t.nested) || g,
+              "comment",
+              i ? this.comment : g
+            ]);
+          }),
+          Object.defineProperty(s.prototype, "methodsArray", {
+            get: function () {
+              return this.f || (this.f = o.toArray(this.methods));
+            }
+          }),
+          (s.prototype.get = function (e) {
+            return this.methods[e] || n.prototype.get.call(this, e);
+          }),
+          (s.prototype.resolveAll = function () {
+            for (var e = this.methodsArray, t = 0; t < e.length; ++t)
+              e[t].resolve();
+            return n.prototype.resolve.call(this);
+          }),
+          (s.prototype.add = function (e) {
+            if (this.get(e.name))
+              throw Error("duplicate name '" + e.name + "' in " + this);
+            return e instanceof r
+              ? p(((this.methods[e.name] = e).parent = this))
+              : n.prototype.add.call(this, e);
+          }),
+          (s.prototype.remove = function (e) {
+            if (e instanceof r) {
+              if (this.methods[e.name] !== e)
+                throw Error(e + " is not a member of " + this);
+              return (delete this.methods[e.name], (e.parent = null), p(this));
+            }
+            return n.prototype.remove.call(this, e);
+          }),
+          (s.prototype.create = function (e, t, i) {
+            for (
+              var n, r = new d.Service(e, t, i), s = 0;
+              s < this.methodsArray.length;
+              ++s
+            ) {
+              var p = o
+                .lcFirst((n = this.f[s]).resolve().name)
+                .replace(/[^$\w_]/g, "");
+              r[p] = o.codegen(
+                ["r", "c"],
+                o.isReserved(p) ? p + "_" : p
+              )("return this.rpcCall(m,q,s,r,c)")({
+                m: n,
+                q: n.resolvedRequestType.ctor,
+                s: n.resolvedResponseType.ctor
+              });
+            }
+            return r;
+          }));
+      },
+      { 20: 20, 21: 21, 28: 28, 33: 33 }
+    ],
+    31: [
+      function (e, t, i) {
+        t.exports = _;
+        var n = e(21),
+          r =
+            ((((_.prototype = Object.create(n.prototype)).constructor =
+              _).className = "Type"),
+            e(14)),
+          o = e(23),
+          d = e(15),
+          s = e(18),
+          p = e(30),
+          a = e(19),
+          l = e(24),
+          y = e(38),
+          u = e(33),
+          c = e(13),
+          f = e(12),
+          h = e(36),
+          m = e(11),
+          b = e(37);
+        function _(e, t) {
+          (n.call(this, e, t),
+            (this.fields = {}),
+            (this.oneofs = g),
+            (this.extensions = g),
+            (this.reserved = g),
+            (this.group = g),
+            (this.c = null),
+            (this.i = null),
+            (this.a = null),
+            (this.l = null));
+        }
+        function v(e) {
+          return (
+            (e.c = e.i = e.a = null),
+            delete e.encode,
+            delete e.decode,
+            delete e.verify,
+            e
+          );
+        }
+        (Object.defineProperties(_.prototype, {
+          fieldsById: {
+            get: function () {
+              if (!this.c) {
+                this.c = {};
+                for (
+                  var e = Object.keys(this.fields), t = 0;
+                  t < e.length;
+                  ++t
+                ) {
+                  var i = this.fields[e[t]],
+                    n = i.id;
+                  if (this.c[n])
+                    throw Error("duplicate id " + n + " in " + this);
+                  this.c[n] = i;
+                }
+              }
+              return this.c;
+            }
+          },
+          fieldsArray: {
+            get: function () {
+              return this.i || (this.i = u.toArray(this.fields));
+            }
+          },
+          oneofsArray: {
+            get: function () {
+              return this.a || (this.a = u.toArray(this.oneofs));
+            }
+          },
+          ctor: {
+            get: function () {
+              return this.l || (this.ctor = _.generateConstructor(this)());
+            },
+            set: function (e) {
+              for (
+                var t = e.prototype,
+                  i =
+                    (t instanceof a ||
+                      (((e.prototype = new a()).constructor = e),
+                      u.merge(e.prototype, t)),
+                    (e.$type = e.prototype.$type = this),
+                    u.merge(e, a, !0),
+                    (this.l = e),
+                    0);
+                i < this.fieldsArray.length;
+                ++i
+              )
+                this.i[i].resolve();
+              var n = {};
+              for (i = 0; i < this.oneofsArray.length; ++i)
+                n[this.a[i].resolve().name] = {
+                  get: u.oneOfGetter(this.a[i].oneof),
+                  set: u.oneOfSetter(this.a[i].oneof)
+                };
+              i && Object.defineProperties(e.prototype, n);
+            }
+          }
+        }),
+          (_.generateConstructor = function (e) {
+            for (
+              var t, i = u.codegen(["p"], e.name), n = 0;
+              n < e.fieldsArray.length;
+              ++n
+            )
+              (t = e.i[n]).map
+                ? i("this%s={}", u.safeProp(t.name))
+                : t.repeated && i("this%s=[]", u.safeProp(t.name));
+            return i(
+              "if(p)for(var ks=Object.keys(p),i=0;i<ks.length;++i)if(p[ks[i]]!=null)"
+            )("this[ks[i]]=p[ks[i]]");
+          }),
+          (_.fromJSON = function (e, t) {
+            for (
+              var i = new _(e, t.options),
+                a =
+                  ((i.extensions = t.extensions),
+                  (i.reserved = t.reserved),
+                  Object.keys(t.fields)),
+                l = 0;
+              l < a.length;
+              ++l
+            )
+              i.add(
+                (void 0 !== t.fields[a[l]].keyType ? s : d).fromJSON(
+                  a[l],
+                  t.fields[a[l]]
+                )
+              );
+            if (t.oneofs)
+              for (a = Object.keys(t.oneofs), l = 0; l < a.length; ++l)
+                i.add(o.fromJSON(a[l], t.oneofs[a[l]]));
+            if (t.nested)
+              for (a = Object.keys(t.nested), l = 0; l < a.length; ++l) {
+                var y = t.nested[a[l]];
+                i.add(
+                  (y.id !== g
+                    ? d
+                    : y.fields !== g
+                      ? _
+                      : y.values !== g
+                        ? r
+                        : y.methods !== g
+                          ? p
+                          : n
+                  ).fromJSON(a[l], y)
+                );
+              }
+            return (
+              t.extensions &&
+                t.extensions.length &&
+                (i.extensions = t.extensions),
+              t.reserved && t.reserved.length && (i.reserved = t.reserved),
+              t.group && (i.group = !0),
+              t.comment && (i.comment = t.comment),
+              i
+            );
+          }),
+          (_.prototype.toJSON = function (e) {
+            var t = n.prototype.toJSON.call(this, e),
+              i = !!e && !!e.keepComments;
+            return u.toObject([
+              "options",
+              (t && t.options) || g,
+              "oneofs",
+              n.arrayToJSON(this.oneofsArray, e),
+              "fields",
+              n.arrayToJSON(
+                this.fieldsArray.filter(function (e) {
+                  return !e.declaringField;
+                }),
+                e
+              ) || {},
+              "extensions",
+              this.extensions && this.extensions.length ? this.extensions : g,
+              "reserved",
+              this.reserved && this.reserved.length ? this.reserved : g,
+              "group",
+              this.group || g,
+              "nested",
+              (t && t.nested) || g,
+              "comment",
+              i ? this.comment : g
+            ]);
+          }),
+          (_.prototype.resolveAll = function () {
+            for (var e = this.fieldsArray, t = 0; t < e.length;)
+              e[t++].resolve();
+            var i = this.oneofsArray;
+            for (t = 0; t < i.length;) i[t++].resolve();
+            return n.prototype.resolveAll.call(this);
+          }),
+          (_.prototype.get = function (e) {
+            return (
+              this.fields[e] ||
+              (this.oneofs && this.oneofs[e]) ||
+              (this.nested && this.nested[e]) ||
+              null
+            );
+          }),
+          (_.prototype.add = function (e) {
+            if (this.get(e.name))
+              throw Error("duplicate name '" + e.name + "' in " + this);
+            if (e instanceof d && e.extend === g) {
+              if ((this.c || this.fieldsById)[e.id])
+                throw Error("duplicate id " + e.id + " in " + this);
+              if (this.isReservedId(e.id))
+                throw Error("id " + e.id + " is reserved in " + this);
+              if (this.isReservedName(e.name))
+                throw Error("name '" + e.name + "' is reserved in " + this);
+              return (
+                e.parent && e.parent.remove(e),
+                ((this.fields[e.name] = e).message = this),
+                e.onAdd(this),
+                v(this)
+              );
+            }
+            return e instanceof o
+              ? (this.oneofs || (this.oneofs = {}),
+                (this.oneofs[e.name] = e).onAdd(this),
+                v(this))
+              : n.prototype.add.call(this, e);
+          }),
+          (_.prototype.remove = function (e) {
+            if (e instanceof d && e.extend === g) {
+              if (this.fields && this.fields[e.name] === e)
+                return (
+                  delete this.fields[e.name],
+                  (e.parent = null),
+                  e.onRemove(this),
+                  v(this)
+                );
+              throw Error(e + " is not a member of " + this);
+            }
+            if (e instanceof o) {
+              if (this.oneofs && this.oneofs[e.name] === e)
+                return (
+                  delete this.oneofs[e.name],
+                  (e.parent = null),
+                  e.onRemove(this),
+                  v(this)
+                );
+              throw Error(e + " is not a member of " + this);
+            }
+            return n.prototype.remove.call(this, e);
+          }),
+          (_.prototype.isReservedId = function (e) {
+            return n.isReservedId(this.reserved, e);
+          }),
+          (_.prototype.isReservedName = function (e) {
+            return n.isReservedName(this.reserved, e);
+          }),
+          (_.prototype.create = function (e) {
+            return new this.ctor(e);
+          }),
+          (_.prototype.setup = function () {
+            for (
+              var e = this.fullName, t = [], i = 0;
+              i < this.fieldsArray.length;
+              ++i
+            )
+              t.push(this.i[i].resolve().resolvedType);
+            var n;
+            return (
+              (this.encode = c(this)({ Writer: y, types: t, util: u })),
+              (this.decode = f(this)({ Reader: l, types: t, util: u })),
+              (this.verify = h(this)({ types: t, util: u })),
+              (this.fromObject = m.fromObject(this)({ types: t, util: u })),
+              (this.toObject = m.toObject(this)({ types: t, util: u })),
+              (e = b[e]) &&
+                (((n = Object.create(this)).fromObject = this.fromObject),
+                (this.fromObject = e.fromObject.bind(n)),
+                (n.toObject = this.toObject),
+                (this.toObject = e.toObject.bind(n))),
+              this
+            );
+          }),
+          (_.prototype.encode = function (e, t) {
+            return this.setup().encode(e, t);
+          }),
+          (_.prototype.encodeDelimited = function (e, t) {
+            return this.encode(e, t && t.len ? t.fork() : t).ldelim();
+          }),
+          (_.prototype.decode = function (e, t) {
+            return this.setup().decode(e, t);
+          }),
+          (_.prototype.decodeDelimited = function (e) {
+            return (
+              e instanceof l || (e = l.create(e)),
+              this.decode(e, e.uint32())
+            );
+          }),
+          (_.prototype.verify = function (e) {
+            return this.setup().verify(e);
+          }),
+          (_.prototype.fromObject = function (e) {
+            return this.setup().fromObject(e);
+          }),
+          (_.prototype.toObject = function (e, t) {
+            return this.setup().toObject(e, t);
+          }),
+          (_.d = function (e) {
+            return function (t) {
+              u.decorateType(t, e);
+            };
+          }));
+      },
+      {
+        11: 11,
+        12: 12,
+        13: 13,
+        14: 14,
+        15: 15,
+        18: 18,
+        19: 19,
+        21: 21,
+        23: 23,
+        24: 24,
+        30: 30,
+        33: 33,
+        36: 36,
+        37: 37,
+        38: 38
+      }
+    ],
+    32: [
+      function (e, t, i) {
+        e = e(33);
+        var n = [
+          "double",
+          "float",
+          "int32",
+          "uint32",
+          "sint32",
+          "fixed32",
+          "sfixed32",
+          "int64",
+          "uint64",
+          "sint64",
+          "fixed64",
+          "sfixed64",
+          "bool",
+          "string",
+          "bytes"
+        ];
+        function r(e, t) {
+          var i = 0,
+            r = {};
+          for (t |= 0; i < e.length;) r[n[i + t]] = e[i++];
+          return r;
+        }
+        ((i.basic = r([1, 5, 0, 0, 0, 5, 5, 0, 0, 0, 1, 1, 0, 2, 2])),
+          (i.defaults = r([
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            !1,
+            "",
+            e.emptyArray,
+            null
+          ])),
+          (i.long = r([0, 0, 0, 1, 1], 7)),
+          (i.mapKey = r([0, 0, 0, 5, 5, 0, 0, 0, 1, 1, 0, 2], 2)),
+          (i.packed = r([1, 5, 0, 0, 0, 5, 5, 0, 0, 0, 1, 1, 0])));
+      },
+      { 33: 33 }
+    ],
+    33: [
+      function (e, t, i) {
+        var n,
+          r,
+          o = (t.exports = e(35)),
+          d = e(27),
+          s =
+            ((o.codegen = e(3)),
+            (o.fetch = e(5)),
+            (o.path = e(8)),
+            (o.fs = o.inquire("fs")),
+            (o.toArray = function (e) {
+              if (e) {
+                for (
+                  var t = Object.keys(e), i = Array(t.length), n = 0;
+                  n < t.length;
+                )
+                  i[n] = e[t[n++]];
+                return i;
+              }
+              return [];
+            }),
+            (o.toObject = function (e) {
+              for (var t = {}, i = 0; i < e.length;) {
+                var n = e[i++],
+                  r = e[i++];
+                r !== g && (t[n] = r);
+              }
+              return t;
+            }),
+            /\\/g),
+          p = /"/g,
+          a =
+            ((o.isReserved = function (e) {
+              return /^(?:do|if|in|for|let|new|try|var|case|else|enum|eval|false|null|this|true|void|with|break|catch|class|const|super|throw|while|yield|delete|export|import|public|return|static|switch|typeof|default|extends|finally|package|private|continue|debugger|function|arguments|interface|protected|implements|instanceof)$/.test(
+                e
+              );
+            }),
+            (o.safeProp = function (e) {
+              return !/^[$\w_]+$/.test(e) || o.isReserved(e)
+                ? '["' + e.replace(s, "\\\\").replace(p, '\\"') + '"]'
+                : "." + e;
+            }),
+            (o.ucFirst = function (e) {
+              return (e[0] || "").toUpperCase() + e.substring(1);
+            }),
+            /_([a-z])/g),
+          l =
+            ((o.camelCase = function (e) {
+              return (
+                e.substring(0, 1) +
+                e.substring(1).replace(a, function (e, t) {
+                  return t.toUpperCase();
+                })
+              );
+            }),
+            (o.compareFieldsById = function (e, t) {
+              return e.id - t.id;
+            }),
+            (o.decorateType = function (t, i) {
+              return t.$type
+                ? (i &&
+                    t.$type.name !== i &&
+                    (o.decorateRoot.remove(t.$type),
+                    (t.$type.name = i),
+                    o.decorateRoot.add(t.$type)),
+                  t.$type)
+                : ((i = new (n = n || e(31))(i || t.name)),
+                  o.decorateRoot.add(i),
+                  (i.ctor = t),
+                  Object.defineProperty(t, "$type", {
+                    value: i,
+                    enumerable: !1
+                  }),
+                  Object.defineProperty(t.prototype, "$type", {
+                    value: i,
+                    enumerable: !1
+                  }),
+                  i);
+            }),
+            0);
+        ((o.decorateEnum = function (t) {
+          var i;
+          return (
+            t.$type ||
+            ((i = new (r = r || e(14))("Enum" + l++, t)),
+            o.decorateRoot.add(i),
+            Object.defineProperty(t, "$type", { value: i, enumerable: !1 }),
+            i)
+          );
+        }),
+          (o.setProperty = function (e, t, i) {
+            if ("object" != typeof e) throw TypeError("dst must be an object");
+            if (t)
+              return (function e(t, i, n) {
+                var r = i.shift();
+                return (
+                  "__proto__" !== r &&
+                    (0 < i.length
+                      ? (t[r] = e(t[r] || {}, i, n))
+                      : ((i = t[r]) && (n = [].concat(i).concat(n)),
+                        (t[r] = n))),
+                  t
+                );
+              })(e, (t = t.split(".")), i);
+            throw TypeError("path must be specified");
+          }),
+          Object.defineProperty(o, "decorateRoot", {
+            get: function () {
+              return d.decorated || (d.decorated = new (e(26))());
+            }
+          }));
+      },
+      { 14: 14, 26: 26, 27: 27, 3: 3, 31: 31, 35: 35, 5: 5, 8: 8 }
+    ],
+    34: [
+      function (e, t, i) {
+        t.exports = r;
+        var n = e(35);
+        function r(e, t) {
+          ((this.lo = e >>> 0), (this.hi = t >>> 0));
+        }
+        var o = (r.zero = new r(0, 0)),
+          d =
+            ((o.toNumber = function () {
+              return 0;
+            }),
+            (o.zzEncode = o.zzDecode =
+              function () {
+                return this;
+              }),
+            (o.length = function () {
+              return 1;
+            }),
+            (r.zeroHash = "\0\0\0\0\0\0\0\0"),
+            (r.fromNumber = function (e) {
+              var t, i;
+              return 0 === e
+                ? o
+                : ((i = (e = (t = e < 0) ? -e : e) >>> 0),
+                  (e = ((e - i) / 4294967296) >>> 0),
+                  t &&
+                    ((e = ~e >>> 0),
+                    (i = ~i >>> 0),
+                    4294967295 < ++i && ((i = 0), 4294967295 < ++e && (e = 0))),
+                  new r(i, e));
+            }),
+            (r.from = function (e) {
+              if ("number" == typeof e) return r.fromNumber(e);
+              if (n.isString(e)) {
+                if (!n.Long) return r.fromNumber(parseInt(e, 10));
+                e = n.Long.fromString(e);
+              }
+              return e.low || e.high ? new r(e.low >>> 0, e.high >>> 0) : o;
+            }),
+            (r.prototype.toNumber = function (e) {
+              var t;
+              return !e && this.hi >>> 31
+                ? ((e = (1 + ~this.lo) >>> 0),
+                  (t = ~this.hi >>> 0),
+                  -(e + 4294967296 * (t = e ? t : (t + 1) >>> 0)))
+                : this.lo + 4294967296 * this.hi;
+            }),
+            (r.prototype.toLong = function (e) {
+              return n.Long
+                ? new n.Long(0 | this.lo, 0 | this.hi, !!e)
+                : { low: 0 | this.lo, high: 0 | this.hi, unsigned: !!e };
+            }),
+            String.prototype.charCodeAt);
+        ((r.fromHash = function (e) {
+          return "\0\0\0\0\0\0\0\0" === e
+            ? o
+            : new r(
+                (d.call(e, 0) |
+                  (d.call(e, 1) << 8) |
+                  (d.call(e, 2) << 16) |
+                  (d.call(e, 3) << 24)) >>>
+                  0,
+                (d.call(e, 4) |
+                  (d.call(e, 5) << 8) |
+                  (d.call(e, 6) << 16) |
+                  (d.call(e, 7) << 24)) >>>
+                  0
+              );
+        }),
+          (r.prototype.toHash = function () {
+            return String.fromCharCode(
+              255 & this.lo,
+              (this.lo >>> 8) & 255,
+              (this.lo >>> 16) & 255,
+              this.lo >>> 24,
+              255 & this.hi,
+              (this.hi >>> 8) & 255,
+              (this.hi >>> 16) & 255,
+              this.hi >>> 24
+            );
+          }),
+          (r.prototype.zzEncode = function () {
+            var e = this.hi >> 31;
+            return (
+              (this.hi = (((this.hi << 1) | (this.lo >>> 31)) ^ e) >>> 0),
+              (this.lo = ((this.lo << 1) ^ e) >>> 0),
+              this
+            );
+          }),
+          (r.prototype.zzDecode = function () {
+            var e = -(1 & this.lo);
+            return (
+              (this.lo = (((this.lo >>> 1) | (this.hi << 31)) ^ e) >>> 0),
+              (this.hi = ((this.hi >>> 1) ^ e) >>> 0),
+              this
+            );
+          }),
+          (r.prototype.length = function () {
+            var e = this.lo,
+              t = ((this.lo >>> 28) | (this.hi << 4)) >>> 0,
+              i = this.hi >>> 24;
+            return 0 == i
+              ? 0 == t
+                ? e < 16384
+                  ? e < 128
+                    ? 1
+                    : 2
+                  : e < 2097152
+                    ? 3
+                    : 4
+                : t < 16384
+                  ? t < 128
+                    ? 5
+                    : 6
+                  : t < 2097152
+                    ? 7
+                    : 8
+              : i < 128
+                ? 9
+                : 10;
+          }));
+      },
+      { 35: 35 }
+    ],
+    35: [
+      function (e, t, i) {
+        var n = i;
+        function r(e, t, i) {
+          for (var n = Object.keys(t), r = 0; r < n.length; ++r)
+            (e[n[r]] !== g && i) || (e[n[r]] = t[n[r]]);
+          return e;
+        }
+        function o(e) {
+          function t(e, i) {
+            if (!(this instanceof t)) return new t(e, i);
+            (Object.defineProperty(this, "message", {
+              get: function () {
+                return e;
+              }
+            }),
+              Error.captureStackTrace
+                ? Error.captureStackTrace(this, t)
+                : Object.defineProperty(this, "stack", {
+                    value: Error().stack || ""
+                  }),
+              i && r(this, i));
+          }
+          return (
+            (t.prototype = Object.create(Error.prototype, {
+              constructor: {
+                value: t,
+                writable: !0,
+                enumerable: !1,
+                configurable: !0
+              },
+              name: { get: () => e, set: g, enumerable: !1, configurable: !0 },
+              toString: {
+                value() {
+                  return this.name + ": " + this.message;
+                },
+                writable: !0,
+                enumerable: !1,
+                configurable: !0
+              }
+            })),
+            t
+          );
+        }
+        ((n.asPromise = e(1)),
+          (n.base64 = e(2)),
+          (n.EventEmitter = e(4)),
+          (n.float = e(6)),
+          (n.inquire = e(7)),
+          (n.utf8 = e(10)),
+          (n.pool = e(9)),
+          (n.LongBits = e(34)),
+          (n.isNode = !!(
+            "undefined" != typeof global &&
+            global &&
+            global.process &&
+            global.process.versions &&
+            global.process.versions.node
+          )),
+          (n.global =
+            (n.isNode && global) ||
+            ("undefined" != typeof window && window) ||
+            ("undefined" != typeof self && self) ||
+            this),
+          (n.emptyArray = Object.freeze ? Object.freeze([]) : []),
+          (n.emptyObject = Object.freeze ? Object.freeze({}) : {}),
+          (n.isInteger =
+            Number.isInteger ||
+            function (e) {
+              return "number" == typeof e && isFinite(e) && Math.floor(e) === e;
+            }),
+          (n.isString = function (e) {
+            return "string" == typeof e || e instanceof String;
+          }),
+          (n.isObject = function (e) {
+            return e && "object" == typeof e;
+          }),
+          (n.isset = n.isSet =
+            function (e, t) {
+              var i = e[t];
+              return (
+                null != i &&
+                e.hasOwnProperty(t) &&
+                ("object" != typeof i ||
+                  0 < (Array.isArray(i) ? i : Object.keys(i)).length)
+              );
+            }),
+          (n.Buffer = (function () {
+            try {
+              var e = n.inquire("buffer").Buffer;
+              return e.prototype.utf8Write ? e : null;
+            } catch (e) {
+              return null;
+            }
+          })()),
+          (n.v = null),
+          (n.b = null),
+          (n.newBuffer = function (e) {
+            return "number" == typeof e
+              ? n.Buffer
+                ? n.b(e)
+                : new n.Array(e)
+              : n.Buffer
+                ? n.v(e)
+                : "undefined" == typeof Uint8Array
+                  ? e
+                  : new Uint8Array(e);
+          }),
+          (n.Array = "undefined" != typeof Uint8Array ? Uint8Array : Array),
+          (n.Long =
+            (n.global.dcodeIO && n.global.dcodeIO.Long) ||
+            n.global.Long ||
+            n.inquire("long")),
+          (n.key2Re = /^true|false|0|1$/),
+          (n.key32Re = /^-?(?:0|[1-9][0-9]*)$/),
+          (n.key64Re = /^(?:[\\x00-\\xff]{8}|-?(?:0|[1-9][0-9]*))$/),
+          (n.longToHash = function (e) {
+            return e ? n.LongBits.from(e).toHash() : n.LongBits.zeroHash;
+          }),
+          (n.longFromHash = function (e, t) {
+            return (
+              (e = n.LongBits.fromHash(e)),
+              n.Long ? n.Long.fromBits(e.lo, e.hi, t) : e.toNumber(!!t)
+            );
+          }),
+          (n.merge = r),
+          (n.lcFirst = function (e) {
+            return (e[0] || "").toLowerCase() + e.substring(1);
+          }),
+          (n.newError = o),
+          (n.ProtocolError = o("ProtocolError")),
+          (n.oneOfGetter = function (e) {
+            for (var t = {}, i = 0; i < e.length; ++i) t[e[i]] = 1;
+            return function () {
+              for (var e = Object.keys(this), i = e.length - 1; -1 < i; --i)
+                if (1 === t[e[i]] && this[e[i]] !== g && null !== this[e[i]])
+                  return e[i];
+            };
+          }),
+          (n.oneOfSetter = function (e) {
+            return function (t) {
+              for (var i = 0; i < e.length; ++i)
+                e[i] !== t && delete this[e[i]];
+            };
+          }),
+          (n.toJSONOptions = {
+            longs: String,
+            enums: String,
+            bytes: String,
+            json: !0
+          }),
+          (n.r = function () {
+            var e = n.Buffer;
+            e
+              ? ((n.v =
+                  (e.from !== Uint8Array.from && e.from) ||
+                  function (t, i) {
+                    return new e(t, i);
+                  }),
+                (n.b =
+                  e.allocUnsafe ||
+                  function (t) {
+                    return new e(t);
+                  }))
+              : (n.v = n.b = null);
+          }));
+      },
+      { 1: 1, 10: 10, 2: 2, 34: 34, 4: 4, 6: 6, 7: 7, 9: 9 }
+    ],
+    36: [
+      function (e, t, i) {
+        t.exports = function (e) {
+          var t = r.codegen(
+              ["m"],
+              e.name + "$verify"
+            )('if(typeof m!=="object"||m===null)')(
+              "return%j",
+              "object expected"
+            ),
+            i = {};
+          e.oneofsArray.length && t("var p={}");
+          for (var n = 0; n < e.fieldsArray.length; ++n) {
+            var s,
+              p = e.i[n].resolve(),
+              a = "m" + r.safeProp(p.name);
+            (p.optional && t("if(%s!=null&&m.hasOwnProperty(%j)){", a, p.name),
+              p.map
+                ? (t("if(!util.isObject(%s))", a)("return%j", o(p, "object"))(
+                    "var k=Object.keys(%s)",
+                    a
+                  )("for(var i=0;i<k.length;++i){"),
+                  (function (e, t, i) {
+                    switch (t.keyType) {
+                      case "int32":
+                      case "uint32":
+                      case "sint32":
+                      case "fixed32":
+                      case "sfixed32":
+                        e("if(!util.key32Re.test(%s))", i)(
+                          "return%j",
+                          o(t, "integer key")
+                        );
+                        break;
+                      case "int64":
+                      case "uint64":
+                      case "sint64":
+                      case "fixed64":
+                      case "sfixed64":
+                        e("if(!util.key64Re.test(%s))", i)(
+                          "return%j",
+                          o(t, "integer|Long key")
+                        );
+                        break;
+                      case "bool":
+                        e("if(!util.key2Re.test(%s))", i)(
+                          "return%j",
+                          o(t, "boolean key")
+                        );
+                    }
+                  })(t, p, "k[i]"),
+                  d(t, p, n, a + "[k[i]]")("}"))
+                : p.repeated
+                  ? (t("if(!Array.isArray(%s))", a)("return%j", o(p, "array"))(
+                      "for(var i=0;i<%s.length;++i){",
+                      a
+                    ),
+                    d(t, p, n, a + "[i]")("}"))
+                  : (p.partOf &&
+                      ((s = r.safeProp(p.partOf.name)),
+                      1 === i[p.partOf.name] &&
+                        t("if(p%s===1)", s)(
+                          "return%j",
+                          p.partOf.name + ": multiple values"
+                        ),
+                      (i[p.partOf.name] = 1),
+                      t("p%s=1", s)),
+                    d(t, p, n, a)),
+              p.optional && t("}"));
+          }
+          return t("return null");
+        };
+        var n = e(14),
+          r = e(33);
+        function o(e, t) {
+          return (
+            e.name +
+            ": " +
+            t +
+            (e.repeated && "array" !== t
+              ? "[]"
+              : e.map && "object" !== t
+                ? "{k:" + e.keyType + "}"
+                : "") +
+            " expected"
+          );
+        }
+        function d(e, t, i, r) {
+          if (t.resolvedType)
+            if (t.resolvedType instanceof n) {
+              e("switch(%s){", r)("default:")("return%j", o(t, "enum value"));
+              for (
+                var d = Object.keys(t.resolvedType.values), s = 0;
+                s < d.length;
+                ++s
+              )
+                e("case %i:", t.resolvedType.values[d[s]]);
+              e("break")("}");
+            } else
+              e("{")("var e=types[%i].verify(%s);", i, r)("if(e)")(
+                "return%j+e",
+                t.name + "."
+              )("}");
+          else
+            switch (t.type) {
+              case "int32":
+              case "uint32":
+              case "sint32":
+              case "fixed32":
+              case "sfixed32":
+                e("if(!util.isInteger(%s))", r)("return%j", o(t, "integer"));
+                break;
+              case "int64":
+              case "uint64":
+              case "sint64":
+              case "fixed64":
+              case "sfixed64":
+                e(
+                  "if(!util.isInteger(%s)&&!(%s&&util.isInteger(%s.low)&&util.isInteger(%s.high)))",
+                  r,
+                  r,
+                  r,
+                  r
+                )("return%j", o(t, "integer|Long"));
+                break;
+              case "float":
+              case "double":
+                e('if(typeof %s!=="number")', r)("return%j", o(t, "number"));
+                break;
+              case "bool":
+                e('if(typeof %s!=="boolean")', r)("return%j", o(t, "boolean"));
+                break;
+              case "string":
+                e("if(!util.isString(%s))", r)("return%j", o(t, "string"));
+                break;
+              case "bytes":
+                e(
+                  'if(!(%s&&typeof %s.length==="number"||util.isString(%s)))',
+                  r,
+                  r,
+                  r
+                )("return%j", o(t, "buffer"));
+            }
+          return e;
+        }
+      },
+      { 14: 14, 33: 33 }
+    ],
+    37: [
+      function (e, t, i) {
+        var n = e(19);
+        i[".google.protobuf.Any"] = {
+          fromObject: function (e) {
+            if (e && e["@type"]) {
+              var t,
+                i = e["@type"].substring(1 + e["@type"].lastIndexOf("/"));
+              if ((i = this.lookup(i)))
+                return (
+                  ~(t =
+                    "." == (e["@type"][0] || "")
+                      ? e["@type"].slice(1)
+                      : e["@type"]).indexOf("/") || (t = "/" + t),
+                  this.create({
+                    type_url: t,
+                    value: i.encode(i.fromObject(e)).finish()
+                  })
+                );
+            }
+            return this.fromObject(e);
+          },
+          toObject: function (e, t) {
+            var i,
+              r,
+              o = "",
+              d = "";
+            return (
+              t &&
+                t.json &&
+                e.type_url &&
+                e.value &&
+                ((d = e.type_url.substring(1 + e.type_url.lastIndexOf("/"))),
+                (o = e.type_url.substring(0, 1 + e.type_url.lastIndexOf("/"))),
+                (i = this.lookup(d)) && (e = i.decode(e.value))),
+              !(e instanceof this.ctor) && e instanceof n
+                ? ((i = e.$type.toObject(e, t)),
+                  (r =
+                    "." === e.$type.fullName[0]
+                      ? e.$type.fullName.slice(1)
+                      : e.$type.fullName),
+                  (i["@type"] = d =
+                    (o = "" === o ? "type.googleapis.com/" : o) + r),
+                  i)
+                : this.toObject(e, t)
+            );
+          }
+        };
+      },
+      { 19: 19 }
+    ],
+    38: [
+      function (e, t, i) {
+        t.exports = y;
+        var n,
+          r = e(35),
+          o = r.LongBits,
+          d = r.base64,
+          s = r.utf8;
+        function p(e, t, i) {
+          ((this.fn = e), (this.len = t), (this.next = g), (this.val = i));
+        }
+        function a() {}
+        function l(e) {
+          ((this.head = e.head),
+            (this.tail = e.tail),
+            (this.len = e.len),
+            (this.next = e.states));
+        }
+        function y() {
+          ((this.len = 0),
+            (this.head = new p(a, 0, 0)),
+            (this.tail = this.head),
+            (this.states = null));
+        }
+        function u() {
+          return r.Buffer
+            ? function () {
+                return (y.create = function () {
+                  return new n();
+                })();
+              }
+            : function () {
+                return new y();
+              };
+        }
+        function c(e, t, i) {
+          t[i] = 255 & e;
+        }
+        function f(e, t) {
+          ((this.len = e), (this.next = g), (this.val = t));
+        }
+        function h(e, t, i) {
+          for (; e.hi;)
+            ((t[i++] = (127 & e.lo) | 128),
+              (e.lo = ((e.lo >>> 7) | (e.hi << 25)) >>> 0),
+              (e.hi >>>= 7));
+          for (; 127 < e.lo;)
+            ((t[i++] = (127 & e.lo) | 128), (e.lo = e.lo >>> 7));
+          t[i++] = e.lo;
+        }
+        function m(e, t, i) {
+          ((t[i] = 255 & e),
+            (t[i + 1] = (e >>> 8) & 255),
+            (t[i + 2] = (e >>> 16) & 255),
+            (t[i + 3] = e >>> 24));
+        }
+        ((y.create = u()),
+          (y.alloc = function (e) {
+            return new r.Array(e);
+          }),
+          r.Array !== Array &&
+            (y.alloc = r.pool(y.alloc, r.Array.prototype.subarray)),
+          (y.prototype.p = function (e, t, i) {
+            return (
+              (this.tail = this.tail.next = new p(e, t, i)),
+              (this.len += t),
+              this
+            );
+          }),
+          ((f.prototype = Object.create(p.prototype)).fn = function (e, t, i) {
+            for (; 127 < e;) ((t[i++] = (127 & e) | 128), (e >>>= 7));
+            t[i] = e;
+          }),
+          (y.prototype.uint32 = function (e) {
+            return (
+              (this.len += (this.tail = this.tail.next =
+                new f(
+                  (e >>>= 0) < 128
+                    ? 1
+                    : e < 16384
+                      ? 2
+                      : e < 2097152
+                        ? 3
+                        : e < 268435456
+                          ? 4
+                          : 5,
+                  e
+                )).len),
+              this
+            );
+          }),
+          (y.prototype.int32 = function (e) {
+            return e < 0 ? this.p(h, 10, o.fromNumber(e)) : this.uint32(e);
+          }),
+          (y.prototype.sint32 = function (e) {
+            return this.uint32(((e << 1) ^ (e >> 31)) >>> 0);
+          }),
+          (y.prototype.int64 = y.prototype.uint64 =
+            function (e) {
+              return ((e = o.from(e)), this.p(h, e.length(), e));
+            }),
+          (y.prototype.sint64 = function (e) {
+            return ((e = o.from(e).zzEncode()), this.p(h, e.length(), e));
+          }),
+          (y.prototype.bool = function (e) {
+            return this.p(c, 1, e ? 1 : 0);
+          }),
+          (y.prototype.sfixed32 = y.prototype.fixed32 =
+            function (e) {
+              return this.p(m, 4, e >>> 0);
+            }),
+          (y.prototype.sfixed64 = y.prototype.fixed64 =
+            function (e) {
+              return ((e = o.from(e)), this.p(m, 4, e.lo).p(m, 4, e.hi));
+            }),
+          (y.prototype.float = function (e) {
+            return this.p(r.float.writeFloatLE, 4, e);
+          }),
+          (y.prototype.double = function (e) {
+            return this.p(r.float.writeDoubleLE, 8, e);
+          }));
+        var b = r.Array.prototype.set
+          ? function (e, t, i) {
+              t.set(e, i);
+            }
+          : function (e, t, i) {
+              for (var n = 0; n < e.length; ++n) t[i + n] = e[n];
+            };
+        ((y.prototype.bytes = function (e) {
+          var t,
+            i = e.length >>> 0;
+          return i
+            ? (r.isString(e) &&
+                ((t = y.alloc((i = d.length(e)))), d.decode(e, t, 0), (e = t)),
+              this.uint32(i).p(b, i, e))
+            : this.p(c, 1, 0);
+        }),
+          (y.prototype.string = function (e) {
+            var t = s.length(e);
+            return t ? this.uint32(t).p(s.write, t, e) : this.p(c, 1, 0);
+          }),
+          (y.prototype.fork = function () {
+            return (
+              (this.states = new l(this)),
+              (this.head = this.tail = new p(a, 0, 0)),
+              (this.len = 0),
+              this
+            );
+          }),
+          (y.prototype.reset = function () {
+            return (
+              this.states
+                ? ((this.head = this.states.head),
+                  (this.tail = this.states.tail),
+                  (this.len = this.states.len),
+                  (this.states = this.states.next))
+                : ((this.head = this.tail = new p(a, 0, 0)), (this.len = 0)),
+              this
+            );
+          }),
+          (y.prototype.ldelim = function () {
+            var e = this.head,
+              t = this.tail,
+              i = this.len;
+            return (
+              this.reset().uint32(i),
+              i &&
+                ((this.tail.next = e.next), (this.tail = t), (this.len += i)),
+              this
+            );
+          }),
+          (y.prototype.finish = function () {
+            for (
+              var e = this.head.next,
+                t = this.constructor.alloc(this.len),
+                i = 0;
+              e;
+            )
+              (e.fn(e.val, t, i), (i += e.len), (e = e.next));
+            return t;
+          }),
+          (y.r = function (e) {
+            ((n = e), (y.create = u()), n.r());
+          }));
+      },
+      { 35: 35 }
+    ],
+    39: [
+      function (e, t, i) {
+        t.exports = o;
+        var n = e(38),
+          r =
+            (((o.prototype = Object.create(n.prototype)).constructor = o),
+            e(35));
+        function o() {
+          n.call(this);
+        }
+        function d(e, t, i) {
+          e.length < 40
+            ? r.utf8.write(e, t, i)
+            : t.utf8Write
+              ? t.utf8Write(e, i)
+              : t.write(e, i);
+        }
+        ((o.r = function () {
+          ((o.alloc = r.b),
+            (o.writeBytesBuffer =
+              r.Buffer &&
+              r.Buffer.prototype instanceof Uint8Array &&
+              "set" === r.Buffer.prototype.set.name
+                ? function (e, t, i) {
+                    t.set(e, i);
+                  }
+                : function (e, t, i) {
+                    if (e.copy) e.copy(t, i, 0, e.length);
+                    else for (var n = 0; n < e.length;) t[i++] = e[n++];
+                  }));
+        }),
+          (o.prototype.bytes = function (e) {
+            var t = (e = r.isString(e) ? r.v(e, "base64") : e).length >>> 0;
+            return (
+              this.uint32(t),
+              t && this.p(o.writeBytesBuffer, t, e),
+              this
+            );
+          }),
+          (o.prototype.string = function (e) {
+            var t = r.Buffer.byteLength(e);
+            return (this.uint32(t), t && this.p(d, t, e), this);
+          }),
+          o.r());
+      },
+      { 35: 35, 38: 38 }
+    ]
+  }),
+    (e = {}),
+    (i = (function t(i) {
+      var n = e[i];
+      return (
+        n || r[i][0].call((n = e[i] = { exports: {} }), t, n, n.exports),
+        n.exports
+      );
+    })(16)),
+    (protobuf = i.util.global.protobuf = i),
+    "function" == typeof define &&
+      define.amd &&
+      define(["long"], function (e) {
+        return (e && e.isLong && ((i.util.Long = e), i.configure()), i);
+      }),
+    "object" == typeof module &&
+      module &&
+      module.exports &&
+      (module.exports = i));
+})(),
+  (function (e, t) {
+    "object" == typeof exports && "undefined" != typeof module
+      ? t(exports)
+      : "function" == typeof define && define.amd
+        ? define(["exports"], t)
+        : t(
+            ((e =
+              "undefined" != typeof globalThis ? globalThis : e || self).pako =
+              {})
+          );
+  })(this, function (e) {
+    "use strict";
+    function t(e) {
+      let t = e.length;
+      for (; --t >= 0;) e[t] = 0;
+    }
+    const i = new Uint8Array([
+        0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4,
+        5, 5, 5, 5, 0
+      ]),
+      n = new Uint8Array([
+        0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10,
+        10, 11, 11, 12, 12, 13, 13
+      ]),
+      r = new Uint8Array([
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 7
+      ]),
+      o = new Uint8Array([
+        16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15
+      ]),
+      d = new Array(576);
+    t(d);
+    const s = new Array(60);
+    t(s);
+    const p = new Array(512);
+    t(p);
+    const a = new Array(256);
+    t(a);
+    const l = new Array(29);
+    t(l);
+    const y = new Array(30);
+    function u(e, t, i, n, r) {
+      ((this.static_tree = e),
+        (this.extra_bits = t),
+        (this.extra_base = i),
+        (this.elems = n),
+        (this.max_length = r),
+        (this.has_stree = e && e.length));
+    }
+    let c, f, g;
+    function h(e, t) {
+      ((this.dyn_tree = e), (this.max_code = 0), (this.stat_desc = t));
+    }
+    t(y);
+    const m = (e) => (e < 256 ? p[e] : p[256 + (e >>> 7)]),
+      b = (e, t) => {
+        ((e.pending_buf[e.pending++] = 255 & t),
+          (e.pending_buf[e.pending++] = (t >>> 8) & 255));
+      },
+      _ = (e, t, i) => {
+        e.bi_valid > 16 - i
+          ? ((e.bi_buf |= (t << e.bi_valid) & 65535),
+            b(e, e.bi_buf),
+            (e.bi_buf = t >> (16 - e.bi_valid)),
+            (e.bi_valid += i - 16))
+          : ((e.bi_buf |= (t << e.bi_valid) & 65535), (e.bi_valid += i));
+      },
+      v = (e, t, i) => {
+        _(e, i[2 * t], i[2 * t + 1]);
+      },
+      T = (e, t) => {
+        let i = 0;
+        do {
+          ((i |= 1 & e), (e >>>= 1), (i <<= 1));
+        } while (--t > 0);
+        return i >>> 1;
+      },
+      w = (e, t, i) => {
+        const n = new Array(16);
+        let r,
+          o,
+          d = 0;
+        for (r = 1; r <= 15; r++) n[r] = d = (d + i[r - 1]) << 1;
+        for (o = 0; o <= t; o++) {
+          let t = e[2 * o + 1];
+          0 !== t && (e[2 * o] = T(n[t]++, t));
+        }
+      },
+      S = (e) => {
+        let t;
+        for (t = 0; t < 286; t++) e.dyn_ltree[2 * t] = 0;
+        for (t = 0; t < 30; t++) e.dyn_dtree[2 * t] = 0;
+        for (t = 0; t < 19; t++) e.bl_tree[2 * t] = 0;
+        ((e.dyn_ltree[512] = 1),
+          (e.opt_len = e.static_len = 0),
+          (e.last_lit = e.matches = 0));
+      },
+      C = (e) => {
+        (e.bi_valid > 8
+          ? b(e, e.bi_buf)
+          : e.bi_valid > 0 && (e.pending_buf[e.pending++] = e.bi_buf),
+          (e.bi_buf = 0),
+          (e.bi_valid = 0));
+      },
+      k = (e, t, i, n) => {
+        const r = 2 * t,
+          o = 2 * i;
+        return e[r] < e[o] || (e[r] === e[o] && n[t] <= n[i]);
+      },
+      A = (e, t, i) => {
+        const n = e.heap[i];
+        let r = i << 1;
+        for (
+          ;
+          r <= e.heap_len &&
+          (r < e.heap_len && k(t, e.heap[r + 1], e.heap[r], e.depth) && r++,
+          !k(t, n, e.heap[r], e.depth));
+        )
+          ((e.heap[i] = e.heap[r]), (i = r), (r <<= 1));
+        e.heap[i] = n;
+      },
+      I = (e, t, r) => {
+        let o,
+          d,
+          s,
+          p,
+          u = 0;
+        if (0 !== e.last_lit)
+          do {
+            ((o =
+              (e.pending_buf[e.d_buf + 2 * u] << 8) |
+              e.pending_buf[e.d_buf + 2 * u + 1]),
+              (d = e.pending_buf[e.l_buf + u]),
+              u++,
+              0 === o
+                ? v(e, d, t)
+                : ((s = a[d]),
+                  v(e, s + 256 + 1, t),
+                  (p = i[s]),
+                  0 !== p && ((d -= l[s]), _(e, d, p)),
+                  o--,
+                  (s = m(o)),
+                  v(e, s, r),
+                  (p = n[s]),
+                  0 !== p && ((o -= y[s]), _(e, o, p))));
+          } while (u < e.last_lit);
+        v(e, 256, t);
+      },
+      x = (e, t) => {
+        const i = t.dyn_tree,
+          n = t.stat_desc.static_tree,
+          r = t.stat_desc.has_stree,
+          o = t.stat_desc.elems;
+        let d,
+          s,
+          p,
+          a = -1;
+        for (e.heap_len = 0, e.heap_max = 573, d = 0; d < o; d++)
+          0 !== i[2 * d]
+            ? ((e.heap[++e.heap_len] = a = d), (e.depth[d] = 0))
+            : (i[2 * d + 1] = 0);
+        for (; e.heap_len < 2;)
+          ((p = e.heap[++e.heap_len] = a < 2 ? ++a : 0),
+            (i[2 * p] = 1),
+            (e.depth[p] = 0),
+            e.opt_len--,
+            r && (e.static_len -= n[2 * p + 1]));
+        for (t.max_code = a, d = e.heap_len >> 1; d >= 1; d--) A(e, i, d);
+        p = o;
+        do {
+          ((d = e.heap[1]),
+            (e.heap[1] = e.heap[e.heap_len--]),
+            A(e, i, 1),
+            (s = e.heap[1]),
+            (e.heap[--e.heap_max] = d),
+            (e.heap[--e.heap_max] = s),
+            (i[2 * p] = i[2 * d] + i[2 * s]),
+            (e.depth[p] =
+              (e.depth[d] >= e.depth[s] ? e.depth[d] : e.depth[s]) + 1),
+            (i[2 * d + 1] = i[2 * s + 1] = p),
+            (e.heap[1] = p++),
+            A(e, i, 1));
+        } while (e.heap_len >= 2);
+        ((e.heap[--e.heap_max] = e.heap[1]),
+          ((e, t) => {
+            const i = t.dyn_tree,
+              n = t.max_code,
+              r = t.stat_desc.static_tree,
+              o = t.stat_desc.has_stree,
+              d = t.stat_desc.extra_bits,
+              s = t.stat_desc.extra_base,
+              p = t.stat_desc.max_length;
+            let a,
+              l,
+              y,
+              u,
+              c,
+              f,
+              g = 0;
+            for (u = 0; u <= 15; u++) e.bl_count[u] = 0;
+            for (
+              i[2 * e.heap[e.heap_max] + 1] = 0, a = e.heap_max + 1;
+              a < 573;
+              a++
+            )
+              ((l = e.heap[a]),
+                (u = i[2 * i[2 * l + 1] + 1] + 1),
+                u > p && ((u = p), g++),
+                (i[2 * l + 1] = u),
+                l > n ||
+                  (e.bl_count[u]++,
+                  (c = 0),
+                  l >= s && (c = d[l - s]),
+                  (f = i[2 * l]),
+                  (e.opt_len += f * (u + c)),
+                  o && (e.static_len += f * (r[2 * l + 1] + c))));
+            if (0 !== g) {
+              do {
+                for (u = p - 1; 0 === e.bl_count[u];) u--;
+                (e.bl_count[u]--,
+                  (e.bl_count[u + 1] += 2),
+                  e.bl_count[p]--,
+                  (g -= 2));
+              } while (g > 0);
+              for (u = p; 0 !== u; u--)
+                for (l = e.bl_count[u]; 0 !== l;)
+                  ((y = e.heap[--a]),
+                    y > n ||
+                      (i[2 * y + 1] !== u &&
+                        ((e.opt_len += (u - i[2 * y + 1]) * i[2 * y]),
+                        (i[2 * y + 1] = u)),
+                      l--));
+            }
+          })(e, t),
+          w(i, a, e.bl_count));
+      },
+      E = (e, t, i) => {
+        let n,
+          r,
+          o = -1,
+          d = t[1],
+          s = 0,
+          p = 7,
+          a = 4;
+        for (
+          0 === d && ((p = 138), (a = 3)), t[2 * (i + 1) + 1] = 65535, n = 0;
+          n <= i;
+          n++
+        )
+          ((r = d),
+            (d = t[2 * (n + 1) + 1]),
+            (++s < p && r === d) ||
+              (s < a
+                ? (e.bl_tree[2 * r] += s)
+                : 0 !== r
+                  ? (r !== o && e.bl_tree[2 * r]++, e.bl_tree[32]++)
+                  : s <= 10
+                    ? e.bl_tree[34]++
+                    : e.bl_tree[36]++,
+              (s = 0),
+              (o = r),
+              0 === d
+                ? ((p = 138), (a = 3))
+                : r === d
+                  ? ((p = 6), (a = 3))
+                  : ((p = 7), (a = 4))));
+      },
+      R = (e, t, i) => {
+        let n,
+          r,
+          o = -1,
+          d = t[1],
+          s = 0,
+          p = 7,
+          a = 4;
+        for (0 === d && ((p = 138), (a = 3)), n = 0; n <= i; n++)
+          if (((r = d), (d = t[2 * (n + 1) + 1]), !(++s < p && r === d))) {
+            if (s < a)
+              do {
+                v(e, r, e.bl_tree);
+              } while (0 != --s);
+            else
+              0 !== r
+                ? (r !== o && (v(e, r, e.bl_tree), s--),
+                  v(e, 16, e.bl_tree),
+                  _(e, s - 3, 2))
+                : s <= 10
+                  ? (v(e, 17, e.bl_tree), _(e, s - 3, 3))
+                  : (v(e, 18, e.bl_tree), _(e, s - 11, 7));
+            ((s = 0),
+              (o = r),
+              0 === d
+                ? ((p = 138), (a = 3))
+                : r === d
+                  ? ((p = 6), (a = 3))
+                  : ((p = 7), (a = 4)));
+          }
+      };
+    let O = !1;
+    const D = (e, t, i, n) => {
+      (_(e, 0 + (n ? 1 : 0), 3),
+        ((e, t, i, n) => {
+          (C(e),
+            b(e, i),
+            b(e, ~i),
+            e.pending_buf.set(e.window.subarray(t, t + i), e.pending),
+            (e.pending += i));
+        })(e, t, i));
+    };
+    var L = {
+        _tr_init: (e) => {
+          (O ||
+            ((() => {
+              let e, t, o, h, m;
+              const b = new Array(16);
+              for (o = 0, h = 0; h < 28; h++)
+                for (l[h] = o, e = 0; e < 1 << i[h]; e++) a[o++] = h;
+              for (a[o - 1] = h, m = 0, h = 0; h < 16; h++)
+                for (y[h] = m, e = 0; e < 1 << n[h]; e++) p[m++] = h;
+              for (m >>= 7; h < 30; h++)
+                for (y[h] = m << 7, e = 0; e < 1 << (n[h] - 7); e++)
+                  p[256 + m++] = h;
+              for (t = 0; t <= 15; t++) b[t] = 0;
+              for (e = 0; e <= 143;) ((d[2 * e + 1] = 8), e++, b[8]++);
+              for (; e <= 255;) ((d[2 * e + 1] = 9), e++, b[9]++);
+              for (; e <= 279;) ((d[2 * e + 1] = 7), e++, b[7]++);
+              for (; e <= 287;) ((d[2 * e + 1] = 8), e++, b[8]++);
+              for (w(d, 287, b), e = 0; e < 30; e++)
+                ((s[2 * e + 1] = 5), (s[2 * e] = T(e, 5)));
+              ((c = new u(d, i, 257, 286, 15)),
+                (f = new u(s, n, 0, 30, 15)),
+                (g = new u(new Array(0), r, 0, 19, 7)));
+            })(),
+            (O = !0)),
+            (e.l_desc = new h(e.dyn_ltree, c)),
+            (e.d_desc = new h(e.dyn_dtree, f)),
+            (e.bl_desc = new h(e.bl_tree, g)),
+            (e.bi_buf = 0),
+            (e.bi_valid = 0),
+            S(e));
+        },
+        _tr_stored_block: D,
+        _tr_flush_block: (e, t, i, n) => {
+          let r,
+            p,
+            a = 0;
+          (e.level > 0
+            ? (2 === e.strm.data_type &&
+                (e.strm.data_type = ((e) => {
+                  let t,
+                    i = 4093624447;
+                  for (t = 0; t <= 31; t++, i >>>= 1)
+                    if (1 & i && 0 !== e.dyn_ltree[2 * t]) return 0;
+                  if (
+                    0 !== e.dyn_ltree[18] ||
+                    0 !== e.dyn_ltree[20] ||
+                    0 !== e.dyn_ltree[26]
+                  )
+                    return 1;
+                  for (t = 32; t < 256; t++)
+                    if (0 !== e.dyn_ltree[2 * t]) return 1;
+                  return 0;
+                })(e)),
+              x(e, e.l_desc),
+              x(e, e.d_desc),
+              (a = ((e) => {
+                let t;
+                for (
+                  E(e, e.dyn_ltree, e.l_desc.max_code),
+                    E(e, e.dyn_dtree, e.d_desc.max_code),
+                    x(e, e.bl_desc),
+                    t = 18;
+                  t >= 3 && 0 === e.bl_tree[2 * o[t] + 1];
+                  t--
+                );
+                return ((e.opt_len += 3 * (t + 1) + 5 + 5 + 4), t);
+              })(e)),
+              (r = (e.opt_len + 3 + 7) >>> 3),
+              (p = (e.static_len + 3 + 7) >>> 3),
+              p <= r && (r = p))
+            : (r = p = i + 5),
+            i + 4 <= r && -1 !== t
+              ? D(e, t, i, n)
+              : 4 === e.strategy || p === r
+                ? (_(e, 2 + (n ? 1 : 0), 3), I(e, d, s))
+                : (_(e, 4 + (n ? 1 : 0), 3),
+                  ((e, t, i, n) => {
+                    let r;
+                    for (
+                      _(e, t - 257, 5), _(e, i - 1, 5), _(e, n - 4, 4), r = 0;
+                      r < n;
+                      r++
+                    )
+                      _(e, e.bl_tree[2 * o[r] + 1], 3);
+                    (R(e, e.dyn_ltree, t - 1), R(e, e.dyn_dtree, i - 1));
+                  })(e, e.l_desc.max_code + 1, e.d_desc.max_code + 1, a + 1),
+                  I(e, e.dyn_ltree, e.dyn_dtree)),
+            S(e),
+            n && C(e));
+        },
+        _tr_tally: (e, t, i) => (
+          (e.pending_buf[e.d_buf + 2 * e.last_lit] = (t >>> 8) & 255),
+          (e.pending_buf[e.d_buf + 2 * e.last_lit + 1] = 255 & t),
+          (e.pending_buf[e.l_buf + e.last_lit] = 255 & i),
+          e.last_lit++,
+          0 === t
+            ? e.dyn_ltree[2 * i]++
+            : (e.matches++,
+              t--,
+              e.dyn_ltree[2 * (a[i] + 256 + 1)]++,
+              e.dyn_dtree[2 * m(t)]++),
+          e.last_lit === e.lit_bufsize - 1
+        ),
+        _tr_align: (e) => {
+          (_(e, 2, 3),
+            v(e, 256, d),
+            ((e) => {
+              16 === e.bi_valid
+                ? (b(e, e.bi_buf), (e.bi_buf = 0), (e.bi_valid = 0))
+                : e.bi_valid >= 8 &&
+                  ((e.pending_buf[e.pending++] = 255 & e.bi_buf),
+                  (e.bi_buf >>= 8),
+                  (e.bi_valid -= 8));
+            })(e));
+        }
+      },
+      N = (e, t, i, n) => {
+        let r = (65535 & e) | 0,
+          o = ((e >>> 16) & 65535) | 0,
+          d = 0;
+        for (; 0 !== i;) {
+          ((d = i > 2e3 ? 2e3 : i), (i -= d));
+          do {
+            ((r = (r + t[n++]) | 0), (o = (o + r) | 0));
+          } while (--d);
+          ((r %= 65521), (o %= 65521));
+        }
+        return r | (o << 16) | 0;
+      };
+    const P = new Uint32Array(
+      (() => {
+        let e,
+          t = [];
+        for (var i = 0; i < 256; i++) {
+          e = i;
+          for (var n = 0; n < 8; n++)
+            e = 1 & e ? 3988292384 ^ (e >>> 1) : e >>> 1;
+          t[i] = e;
+        }
+        return t;
+      })()
+    );
+    var B = (e, t, i, n) => {
+        const r = P,
+          o = n + i;
+        e ^= -1;
+        for (let i = n; i < o; i++) e = (e >>> 8) ^ r[255 & (e ^ t[i])];
+        return -1 ^ e;
+      },
+      M = {
+        2: "need dictionary",
+        1: "stream end",
+        0: "",
+        "-1": "file error",
+        "-2": "stream error",
+        "-3": "data error",
+        "-4": "insufficient memory",
+        "-5": "buffer error",
+        "-6": "incompatible version"
+      },
+      U = {
+        Z_NO_FLUSH: 0,
+        Z_PARTIAL_FLUSH: 1,
+        Z_SYNC_FLUSH: 2,
+        Z_FULL_FLUSH: 3,
+        Z_FINISH: 4,
+        Z_BLOCK: 5,
+        Z_TREES: 6,
+        Z_OK: 0,
+        Z_STREAM_END: 1,
+        Z_NEED_DICT: 2,
+        Z_ERRNO: -1,
+        Z_STREAM_ERROR: -2,
+        Z_DATA_ERROR: -3,
+        Z_MEM_ERROR: -4,
+        Z_BUF_ERROR: -5,
+        Z_NO_COMPRESSION: 0,
+        Z_BEST_SPEED: 1,
+        Z_BEST_COMPRESSION: 9,
+        Z_DEFAULT_COMPRESSION: -1,
+        Z_FILTERED: 1,
+        Z_HUFFMAN_ONLY: 2,
+        Z_RLE: 3,
+        Z_FIXED: 4,
+        Z_DEFAULT_STRATEGY: 0,
+        Z_BINARY: 0,
+        Z_TEXT: 1,
+        Z_UNKNOWN: 2,
+        Z_DEFLATED: 8
+      };
+    const {
+        _tr_init: j,
+        _tr_stored_block: F,
+        _tr_flush_block: V,
+        _tr_tally: z,
+        _tr_align: G
+      } = L,
+      {
+        Z_NO_FLUSH: H,
+        Z_PARTIAL_FLUSH: Z,
+        Z_FULL_FLUSH: W,
+        Z_FINISH: J,
+        Z_BLOCK: Y,
+        Z_OK: q,
+        Z_STREAM_END: K,
+        Z_STREAM_ERROR: $,
+        Z_DATA_ERROR: X,
+        Z_BUF_ERROR: Q,
+        Z_DEFAULT_COMPRESSION: ee,
+        Z_FILTERED: te,
+        Z_HUFFMAN_ONLY: ie,
+        Z_RLE: ne,
+        Z_FIXED: re,
+        Z_DEFAULT_STRATEGY: oe,
+        Z_UNKNOWN: de,
+        Z_DEFLATED: se
+      } = U,
+      pe = 258,
+      ae = 262,
+      le = 103,
+      ye = 113,
+      ue = 666,
+      ce = (e, t) => ((e.msg = M[t]), t),
+      fe = (e) => (e << 1) - (e > 4 ? 9 : 0),
+      ge = (e) => {
+        let t = e.length;
+        for (; --t >= 0;) e[t] = 0;
+      };
+    let he = (e, t, i) => ((t << e.hash_shift) ^ i) & e.hash_mask;
+    const me = (e) => {
+        const t = e.state;
+        let i = t.pending;
+        (i > e.avail_out && (i = e.avail_out),
+          0 !== i &&
+            (e.output.set(
+              t.pending_buf.subarray(t.pending_out, t.pending_out + i),
+              e.next_out
+            ),
+            (e.next_out += i),
+            (t.pending_out += i),
+            (e.total_out += i),
+            (e.avail_out -= i),
+            (t.pending -= i),
+            0 === t.pending && (t.pending_out = 0)));
+      },
+      be = (e, t) => {
+        (V(
+          e,
+          e.block_start >= 0 ? e.block_start : -1,
+          e.strstart - e.block_start,
+          t
+        ),
+          (e.block_start = e.strstart),
+          me(e.strm));
+      },
+      _e = (e, t) => {
+        e.pending_buf[e.pending++] = t;
+      },
+      ve = (e, t) => {
+        ((e.pending_buf[e.pending++] = (t >>> 8) & 255),
+          (e.pending_buf[e.pending++] = 255 & t));
+      },
+      Te = (e, t, i, n) => {
+        let r = e.avail_in;
+        return (
+          r > n && (r = n),
+          0 === r
+            ? 0
+            : ((e.avail_in -= r),
+              t.set(e.input.subarray(e.next_in, e.next_in + r), i),
+              1 === e.state.wrap
+                ? (e.adler = N(e.adler, t, r, i))
+                : 2 === e.state.wrap && (e.adler = B(e.adler, t, r, i)),
+              (e.next_in += r),
+              (e.total_in += r),
+              r)
+        );
+      },
+      we = (e, t) => {
+        let i,
+          n,
+          r = e.max_chain_length,
+          o = e.strstart,
+          d = e.prev_length,
+          s = e.nice_match;
+        const p = e.strstart > e.w_size - ae ? e.strstart - (e.w_size - ae) : 0,
+          a = e.window,
+          l = e.w_mask,
+          y = e.prev,
+          u = e.strstart + pe;
+        let c = a[o + d - 1],
+          f = a[o + d];
+        (e.prev_length >= e.good_match && (r >>= 2),
+          s > e.lookahead && (s = e.lookahead));
+        do {
+          if (
+            ((i = t),
+            a[i + d] === f &&
+              a[i + d - 1] === c &&
+              a[i] === a[o] &&
+              a[++i] === a[o + 1])
+          ) {
+            ((o += 2), i++);
+            do {} while (
+              a[++o] === a[++i] &&
+              a[++o] === a[++i] &&
+              a[++o] === a[++i] &&
+              a[++o] === a[++i] &&
+              a[++o] === a[++i] &&
+              a[++o] === a[++i] &&
+              a[++o] === a[++i] &&
+              a[++o] === a[++i] &&
+              o < u
+            );
+            if (((n = pe - (u - o)), (o = u - pe), n > d)) {
+              if (((e.match_start = t), (d = n), n >= s)) break;
+              ((c = a[o + d - 1]), (f = a[o + d]));
+            }
+          }
+        } while ((t = y[t & l]) > p && 0 != --r);
+        return d <= e.lookahead ? d : e.lookahead;
+      },
+      Se = (e) => {
+        const t = e.w_size;
+        let i, n, r, o, d;
+        do {
+          if (
+            ((o = e.window_size - e.lookahead - e.strstart),
+            e.strstart >= t + (t - ae))
+          ) {
+            (e.window.set(e.window.subarray(t, t + t), 0),
+              (e.match_start -= t),
+              (e.strstart -= t),
+              (e.block_start -= t),
+              (n = e.hash_size),
+              (i = n));
+            do {
+              ((r = e.head[--i]), (e.head[i] = r >= t ? r - t : 0));
+            } while (--n);
+            ((n = t), (i = n));
+            do {
+              ((r = e.prev[--i]), (e.prev[i] = r >= t ? r - t : 0));
+            } while (--n);
+            o += t;
+          }
+          if (0 === e.strm.avail_in) break;
+          if (
+            ((n = Te(e.strm, e.window, e.strstart + e.lookahead, o)),
+            (e.lookahead += n),
+            e.lookahead + e.insert >= 3)
+          )
+            for (
+              d = e.strstart - e.insert,
+                e.ins_h = e.window[d],
+                e.ins_h = he(e, e.ins_h, e.window[d + 1]);
+              e.insert &&
+              ((e.ins_h = he(e, e.ins_h, e.window[d + 3 - 1])),
+              (e.prev[d & e.w_mask] = e.head[e.ins_h]),
+              (e.head[e.ins_h] = d),
+              d++,
+              e.insert--,
+              !(e.lookahead + e.insert < 3));
+            );
+        } while (e.lookahead < ae && 0 !== e.strm.avail_in);
+      },
+      Ce = (e, t) => {
+        let i, n;
+        for (;;) {
+          if (e.lookahead < ae) {
+            if ((Se(e), e.lookahead < ae && t === H)) return 1;
+            if (0 === e.lookahead) break;
+          }
+          if (
+            ((i = 0),
+            e.lookahead >= 3 &&
+              ((e.ins_h = he(e, e.ins_h, e.window[e.strstart + 3 - 1])),
+              (i = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h]),
+              (e.head[e.ins_h] = e.strstart)),
+            0 !== i &&
+              e.strstart - i <= e.w_size - ae &&
+              (e.match_length = we(e, i)),
+            e.match_length >= 3)
+          )
+            if (
+              ((n = z(e, e.strstart - e.match_start, e.match_length - 3)),
+              (e.lookahead -= e.match_length),
+              e.match_length <= e.max_lazy_match && e.lookahead >= 3)
+            ) {
+              e.match_length--;
+              do {
+                (e.strstart++,
+                  (e.ins_h = he(e, e.ins_h, e.window[e.strstart + 3 - 1])),
+                  (i = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h]),
+                  (e.head[e.ins_h] = e.strstart));
+              } while (0 != --e.match_length);
+              e.strstart++;
+            } else
+              ((e.strstart += e.match_length),
+                (e.match_length = 0),
+                (e.ins_h = e.window[e.strstart]),
+                (e.ins_h = he(e, e.ins_h, e.window[e.strstart + 1])));
+          else
+            ((n = z(e, 0, e.window[e.strstart])), e.lookahead--, e.strstart++);
+          if (n && (be(e, !1), 0 === e.strm.avail_out)) return 1;
+        }
+        return (
+          (e.insert = e.strstart < 2 ? e.strstart : 2),
+          t === J
+            ? (be(e, !0), 0 === e.strm.avail_out ? 3 : 4)
+            : e.last_lit && (be(e, !1), 0 === e.strm.avail_out)
+              ? 1
+              : 2
+        );
+      },
+      ke = (e, t) => {
+        let i, n, r;
+        for (;;) {
+          if (e.lookahead < ae) {
+            if ((Se(e), e.lookahead < ae && t === H)) return 1;
+            if (0 === e.lookahead) break;
+          }
+          if (
+            ((i = 0),
+            e.lookahead >= 3 &&
+              ((e.ins_h = he(e, e.ins_h, e.window[e.strstart + 3 - 1])),
+              (i = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h]),
+              (e.head[e.ins_h] = e.strstart)),
+            (e.prev_length = e.match_length),
+            (e.prev_match = e.match_start),
+            (e.match_length = 2),
+            0 !== i &&
+              e.prev_length < e.max_lazy_match &&
+              e.strstart - i <= e.w_size - ae &&
+              ((e.match_length = we(e, i)),
+              e.match_length <= 5 &&
+                (e.strategy === te ||
+                  (3 === e.match_length &&
+                    e.strstart - e.match_start > 4096)) &&
+                (e.match_length = 2)),
+            e.prev_length >= 3 && e.match_length <= e.prev_length)
+          ) {
+            ((r = e.strstart + e.lookahead - 3),
+              (n = z(e, e.strstart - 1 - e.prev_match, e.prev_length - 3)),
+              (e.lookahead -= e.prev_length - 1),
+              (e.prev_length -= 2));
+            do {
+              ++e.strstart <= r &&
+                ((e.ins_h = he(e, e.ins_h, e.window[e.strstart + 3 - 1])),
+                (i = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h]),
+                (e.head[e.ins_h] = e.strstart));
+            } while (0 != --e.prev_length);
+            if (
+              ((e.match_available = 0),
+              (e.match_length = 2),
+              e.strstart++,
+              n && (be(e, !1), 0 === e.strm.avail_out))
+            )
+              return 1;
+          } else if (e.match_available) {
+            if (
+              ((n = z(e, 0, e.window[e.strstart - 1])),
+              n && be(e, !1),
+              e.strstart++,
+              e.lookahead--,
+              0 === e.strm.avail_out)
+            )
+              return 1;
+          } else ((e.match_available = 1), e.strstart++, e.lookahead--);
+        }
+        return (
+          e.match_available &&
+            ((n = z(e, 0, e.window[e.strstart - 1])), (e.match_available = 0)),
+          (e.insert = e.strstart < 2 ? e.strstart : 2),
+          t === J
+            ? (be(e, !0), 0 === e.strm.avail_out ? 3 : 4)
+            : e.last_lit && (be(e, !1), 0 === e.strm.avail_out)
+              ? 1
+              : 2
+        );
+      };
+    function Ae(e, t, i, n, r) {
+      ((this.good_length = e),
+        (this.max_lazy = t),
+        (this.nice_length = i),
+        (this.max_chain = n),
+        (this.func = r));
+    }
+    const Ie = [
+      new Ae(0, 0, 0, 0, (e, t) => {
+        let i = 65535;
+        for (i > e.pending_buf_size - 5 && (i = e.pending_buf_size - 5); ;) {
+          if (e.lookahead <= 1) {
+            if ((Se(e), 0 === e.lookahead && t === H)) return 1;
+            if (0 === e.lookahead) break;
+          }
+          ((e.strstart += e.lookahead), (e.lookahead = 0));
+          const n = e.block_start + i;
+          if (
+            (0 === e.strstart || e.strstart >= n) &&
+            ((e.lookahead = e.strstart - n),
+            (e.strstart = n),
+            be(e, !1),
+            0 === e.strm.avail_out)
+          )
+            return 1;
+          if (
+            e.strstart - e.block_start >= e.w_size - ae &&
+            (be(e, !1), 0 === e.strm.avail_out)
+          )
+            return 1;
+        }
+        return (
+          (e.insert = 0),
+          t === J
+            ? (be(e, !0), 0 === e.strm.avail_out ? 3 : 4)
+            : (e.strstart > e.block_start && (be(e, !1), e.strm.avail_out), 1)
+        );
+      }),
+      new Ae(4, 4, 8, 4, Ce),
+      new Ae(4, 5, 16, 8, Ce),
+      new Ae(4, 6, 32, 32, Ce),
+      new Ae(4, 4, 16, 16, ke),
+      new Ae(8, 16, 32, 32, ke),
+      new Ae(8, 16, 128, 128, ke),
+      new Ae(8, 32, 128, 256, ke),
+      new Ae(32, 128, 258, 1024, ke),
+      new Ae(32, 258, 258, 4096, ke)
+    ];
+    function xe() {
+      ((this.strm = null),
+        (this.status = 0),
+        (this.pending_buf = null),
+        (this.pending_buf_size = 0),
+        (this.pending_out = 0),
+        (this.pending = 0),
+        (this.wrap = 0),
+        (this.gzhead = null),
+        (this.gzindex = 0),
+        (this.method = se),
+        (this.last_flush = -1),
+        (this.w_size = 0),
+        (this.w_bits = 0),
+        (this.w_mask = 0),
+        (this.window = null),
+        (this.window_size = 0),
+        (this.prev = null),
+        (this.head = null),
+        (this.ins_h = 0),
+        (this.hash_size = 0),
+        (this.hash_bits = 0),
+        (this.hash_mask = 0),
+        (this.hash_shift = 0),
+        (this.block_start = 0),
+        (this.match_length = 0),
+        (this.prev_match = 0),
+        (this.match_available = 0),
+        (this.strstart = 0),
+        (this.match_start = 0),
+        (this.lookahead = 0),
+        (this.prev_length = 0),
+        (this.max_chain_length = 0),
+        (this.max_lazy_match = 0),
+        (this.level = 0),
+        (this.strategy = 0),
+        (this.good_match = 0),
+        (this.nice_match = 0),
+        (this.dyn_ltree = new Uint16Array(1146)),
+        (this.dyn_dtree = new Uint16Array(122)),
+        (this.bl_tree = new Uint16Array(78)),
+        ge(this.dyn_ltree),
+        ge(this.dyn_dtree),
+        ge(this.bl_tree),
+        (this.l_desc = null),
+        (this.d_desc = null),
+        (this.bl_desc = null),
+        (this.bl_count = new Uint16Array(16)),
+        (this.heap = new Uint16Array(573)),
+        ge(this.heap),
+        (this.heap_len = 0),
+        (this.heap_max = 0),
+        (this.depth = new Uint16Array(573)),
+        ge(this.depth),
+        (this.l_buf = 0),
+        (this.lit_bufsize = 0),
+        (this.last_lit = 0),
+        (this.d_buf = 0),
+        (this.opt_len = 0),
+        (this.static_len = 0),
+        (this.matches = 0),
+        (this.insert = 0),
+        (this.bi_buf = 0),
+        (this.bi_valid = 0));
+    }
+    const Ee = (e) => {
+        if (!e || !e.state) return ce(e, $);
+        ((e.total_in = e.total_out = 0), (e.data_type = de));
+        const t = e.state;
+        return (
+          (t.pending = 0),
+          (t.pending_out = 0),
+          t.wrap < 0 && (t.wrap = -t.wrap),
+          (t.status = t.wrap ? 42 : ye),
+          (e.adler = 2 === t.wrap ? 0 : 1),
+          (t.last_flush = H),
+          j(t),
+          q
+        );
+      },
+      Re = (e) => {
+        const t = Ee(e);
+        var i;
+        return (
+          t === q &&
+            (((i = e.state).window_size = 2 * i.w_size),
+            ge(i.head),
+            (i.max_lazy_match = Ie[i.level].max_lazy),
+            (i.good_match = Ie[i.level].good_length),
+            (i.nice_match = Ie[i.level].nice_length),
+            (i.max_chain_length = Ie[i.level].max_chain),
+            (i.strstart = 0),
+            (i.block_start = 0),
+            (i.lookahead = 0),
+            (i.insert = 0),
+            (i.match_length = i.prev_length = 2),
+            (i.match_available = 0),
+            (i.ins_h = 0)),
+          t
+        );
+      },
+      Oe = (e, t, i, n, r, o) => {
+        if (!e) return $;
+        let d = 1;
+        if (
+          (t === ee && (t = 6),
+          n < 0 ? ((d = 0), (n = -n)) : n > 15 && ((d = 2), (n -= 16)),
+          r < 1 ||
+            r > 9 ||
+            i !== se ||
+            n < 8 ||
+            n > 15 ||
+            t < 0 ||
+            t > 9 ||
+            o < 0 ||
+            o > re)
+        )
+          return ce(e, $);
+        8 === n && (n = 9);
+        const s = new xe();
+        return (
+          (e.state = s),
+          (s.strm = e),
+          (s.wrap = d),
+          (s.gzhead = null),
+          (s.w_bits = n),
+          (s.w_size = 1 << s.w_bits),
+          (s.w_mask = s.w_size - 1),
+          (s.hash_bits = r + 7),
+          (s.hash_size = 1 << s.hash_bits),
+          (s.hash_mask = s.hash_size - 1),
+          (s.hash_shift = ~~((s.hash_bits + 3 - 1) / 3)),
+          (s.window = new Uint8Array(2 * s.w_size)),
+          (s.head = new Uint16Array(s.hash_size)),
+          (s.prev = new Uint16Array(s.w_size)),
+          (s.lit_bufsize = 1 << (r + 6)),
+          (s.pending_buf_size = 4 * s.lit_bufsize),
+          (s.pending_buf = new Uint8Array(s.pending_buf_size)),
+          (s.d_buf = 1 * s.lit_bufsize),
+          (s.l_buf = 3 * s.lit_bufsize),
+          (s.level = t),
+          (s.strategy = o),
+          (s.method = i),
+          Re(e)
+        );
+      };
+    var De = Oe,
+      Le = (e, t) =>
+        e && e.state ? (2 !== e.state.wrap ? $ : ((e.state.gzhead = t), q)) : $,
+      Ne = (e, t) => {
+        let i, n;
+        if (!e || !e.state || t > Y || t < 0) return e ? ce(e, $) : $;
+        const r = e.state;
+        if (
+          !e.output ||
+          (!e.input && 0 !== e.avail_in) ||
+          (r.status === ue && t !== J)
+        )
+          return ce(e, 0 === e.avail_out ? Q : $);
+        r.strm = e;
+        const o = r.last_flush;
+        if (((r.last_flush = t), 42 === r.status))
+          if (2 === r.wrap)
+            ((e.adler = 0),
+              _e(r, 31),
+              _e(r, 139),
+              _e(r, 8),
+              r.gzhead
+                ? (_e(
+                    r,
+                    (r.gzhead.text ? 1 : 0) +
+                      (r.gzhead.hcrc ? 2 : 0) +
+                      (r.gzhead.extra ? 4 : 0) +
+                      (r.gzhead.name ? 8 : 0) +
+                      (r.gzhead.comment ? 16 : 0)
+                  ),
+                  _e(r, 255 & r.gzhead.time),
+                  _e(r, (r.gzhead.time >> 8) & 255),
+                  _e(r, (r.gzhead.time >> 16) & 255),
+                  _e(r, (r.gzhead.time >> 24) & 255),
+                  _e(
+                    r,
+                    9 === r.level ? 2 : r.strategy >= ie || r.level < 2 ? 4 : 0
+                  ),
+                  _e(r, 255 & r.gzhead.os),
+                  r.gzhead.extra &&
+                    r.gzhead.extra.length &&
+                    (_e(r, 255 & r.gzhead.extra.length),
+                    _e(r, (r.gzhead.extra.length >> 8) & 255)),
+                  r.gzhead.hcrc &&
+                    (e.adler = B(e.adler, r.pending_buf, r.pending, 0)),
+                  (r.gzindex = 0),
+                  (r.status = 69))
+                : (_e(r, 0),
+                  _e(r, 0),
+                  _e(r, 0),
+                  _e(r, 0),
+                  _e(r, 0),
+                  _e(
+                    r,
+                    9 === r.level ? 2 : r.strategy >= ie || r.level < 2 ? 4 : 0
+                  ),
+                  _e(r, 3),
+                  (r.status = ye)));
+          else {
+            let t = (se + ((r.w_bits - 8) << 4)) << 8,
+              i = -1;
+            ((i =
+              r.strategy >= ie || r.level < 2
+                ? 0
+                : r.level < 6
+                  ? 1
+                  : 6 === r.level
+                    ? 2
+                    : 3),
+              (t |= i << 6),
+              0 !== r.strstart && (t |= 32),
+              (t += 31 - (t % 31)),
+              (r.status = ye),
+              ve(r, t),
+              0 !== r.strstart &&
+                (ve(r, e.adler >>> 16), ve(r, 65535 & e.adler)),
+              (e.adler = 1));
+          }
+        if (69 === r.status)
+          if (r.gzhead.extra) {
+            for (
+              i = r.pending;
+              r.gzindex < (65535 & r.gzhead.extra.length) &&
+              (r.pending !== r.pending_buf_size ||
+                (r.gzhead.hcrc &&
+                  r.pending > i &&
+                  (e.adler = B(e.adler, r.pending_buf, r.pending - i, i)),
+                me(e),
+                (i = r.pending),
+                r.pending !== r.pending_buf_size));
+            )
+              (_e(r, 255 & r.gzhead.extra[r.gzindex]), r.gzindex++);
+            (r.gzhead.hcrc &&
+              r.pending > i &&
+              (e.adler = B(e.adler, r.pending_buf, r.pending - i, i)),
+              r.gzindex === r.gzhead.extra.length &&
+                ((r.gzindex = 0), (r.status = 73)));
+          } else r.status = 73;
+        if (73 === r.status)
+          if (r.gzhead.name) {
+            i = r.pending;
+            do {
+              if (
+                r.pending === r.pending_buf_size &&
+                (r.gzhead.hcrc &&
+                  r.pending > i &&
+                  (e.adler = B(e.adler, r.pending_buf, r.pending - i, i)),
+                me(e),
+                (i = r.pending),
+                r.pending === r.pending_buf_size)
+              ) {
+                n = 1;
+                break;
+              }
+              ((n =
+                r.gzindex < r.gzhead.name.length
+                  ? 255 & r.gzhead.name.charCodeAt(r.gzindex++)
+                  : 0),
+                _e(r, n));
+            } while (0 !== n);
+            (r.gzhead.hcrc &&
+              r.pending > i &&
+              (e.adler = B(e.adler, r.pending_buf, r.pending - i, i)),
+              0 === n && ((r.gzindex = 0), (r.status = 91)));
+          } else r.status = 91;
+        if (91 === r.status)
+          if (r.gzhead.comment) {
+            i = r.pending;
+            do {
+              if (
+                r.pending === r.pending_buf_size &&
+                (r.gzhead.hcrc &&
+                  r.pending > i &&
+                  (e.adler = B(e.adler, r.pending_buf, r.pending - i, i)),
+                me(e),
+                (i = r.pending),
+                r.pending === r.pending_buf_size)
+              ) {
+                n = 1;
+                break;
+              }
+              ((n =
+                r.gzindex < r.gzhead.comment.length
+                  ? 255 & r.gzhead.comment.charCodeAt(r.gzindex++)
+                  : 0),
+                _e(r, n));
+            } while (0 !== n);
+            (r.gzhead.hcrc &&
+              r.pending > i &&
+              (e.adler = B(e.adler, r.pending_buf, r.pending - i, i)),
+              0 === n && (r.status = le));
+          } else r.status = le;
+        if (
+          (r.status === le &&
+            (r.gzhead.hcrc
+              ? (r.pending + 2 > r.pending_buf_size && me(e),
+                r.pending + 2 <= r.pending_buf_size &&
+                  (_e(r, 255 & e.adler),
+                  _e(r, (e.adler >> 8) & 255),
+                  (e.adler = 0),
+                  (r.status = ye)))
+              : (r.status = ye)),
+          0 !== r.pending)
+        ) {
+          if ((me(e), 0 === e.avail_out)) return ((r.last_flush = -1), q);
+        } else if (0 === e.avail_in && fe(t) <= fe(o) && t !== J)
+          return ce(e, Q);
+        if (r.status === ue && 0 !== e.avail_in) return ce(e, Q);
+        if (
+          0 !== e.avail_in ||
+          0 !== r.lookahead ||
+          (t !== H && r.status !== ue)
+        ) {
+          let i =
+            r.strategy === ie
+              ? ((e, t) => {
+                  let i;
+                  for (;;) {
+                    if (0 === e.lookahead && (Se(e), 0 === e.lookahead)) {
+                      if (t === H) return 1;
+                      break;
+                    }
+                    if (
+                      ((e.match_length = 0),
+                      (i = z(e, 0, e.window[e.strstart])),
+                      e.lookahead--,
+                      e.strstart++,
+                      i && (be(e, !1), 0 === e.strm.avail_out))
+                    )
+                      return 1;
+                  }
+                  return (
+                    (e.insert = 0),
+                    t === J
+                      ? (be(e, !0), 0 === e.strm.avail_out ? 3 : 4)
+                      : e.last_lit && (be(e, !1), 0 === e.strm.avail_out)
+                        ? 1
+                        : 2
+                  );
+                })(r, t)
+              : r.strategy === ne
+                ? ((e, t) => {
+                    let i, n, r, o;
+                    const d = e.window;
+                    for (;;) {
+                      if (e.lookahead <= pe) {
+                        if ((Se(e), e.lookahead <= pe && t === H)) return 1;
+                        if (0 === e.lookahead) break;
+                      }
+                      if (
+                        ((e.match_length = 0),
+                        e.lookahead >= 3 &&
+                          e.strstart > 0 &&
+                          ((r = e.strstart - 1),
+                          (n = d[r]),
+                          n === d[++r] && n === d[++r] && n === d[++r]))
+                      ) {
+                        o = e.strstart + pe;
+                        do {} while (
+                          n === d[++r] &&
+                          n === d[++r] &&
+                          n === d[++r] &&
+                          n === d[++r] &&
+                          n === d[++r] &&
+                          n === d[++r] &&
+                          n === d[++r] &&
+                          n === d[++r] &&
+                          r < o
+                        );
+                        ((e.match_length = pe - (o - r)),
+                          e.match_length > e.lookahead &&
+                            (e.match_length = e.lookahead));
+                      }
+                      if (
+                        (e.match_length >= 3
+                          ? ((i = z(e, 1, e.match_length - 3)),
+                            (e.lookahead -= e.match_length),
+                            (e.strstart += e.match_length),
+                            (e.match_length = 0))
+                          : ((i = z(e, 0, e.window[e.strstart])),
+                            e.lookahead--,
+                            e.strstart++),
+                        i && (be(e, !1), 0 === e.strm.avail_out))
+                      )
+                        return 1;
+                    }
+                    return (
+                      (e.insert = 0),
+                      t === J
+                        ? (be(e, !0), 0 === e.strm.avail_out ? 3 : 4)
+                        : e.last_lit && (be(e, !1), 0 === e.strm.avail_out)
+                          ? 1
+                          : 2
+                    );
+                  })(r, t)
+                : Ie[r.level].func(r, t);
+          if (((3 !== i && 4 !== i) || (r.status = ue), 1 === i || 3 === i))
+            return (0 === e.avail_out && (r.last_flush = -1), q);
+          if (
+            2 === i &&
+            (t === Z
+              ? G(r)
+              : t !== Y &&
+                (F(r, 0, 0, !1),
+                t === W &&
+                  (ge(r.head),
+                  0 === r.lookahead &&
+                    ((r.strstart = 0), (r.block_start = 0), (r.insert = 0)))),
+            me(e),
+            0 === e.avail_out)
+          )
+            return ((r.last_flush = -1), q);
+        }
+        return t !== J
+          ? q
+          : r.wrap <= 0
+            ? K
+            : (2 === r.wrap
+                ? (_e(r, 255 & e.adler),
+                  _e(r, (e.adler >> 8) & 255),
+                  _e(r, (e.adler >> 16) & 255),
+                  _e(r, (e.adler >> 24) & 255),
+                  _e(r, 255 & e.total_in),
+                  _e(r, (e.total_in >> 8) & 255),
+                  _e(r, (e.total_in >> 16) & 255),
+                  _e(r, (e.total_in >> 24) & 255))
+                : (ve(r, e.adler >>> 16), ve(r, 65535 & e.adler)),
+              me(e),
+              r.wrap > 0 && (r.wrap = -r.wrap),
+              0 !== r.pending ? q : K);
+      },
+      Pe = (e) => {
+        if (!e || !e.state) return $;
+        const t = e.state.status;
+        return 42 !== t &&
+          69 !== t &&
+          73 !== t &&
+          91 !== t &&
+          t !== le &&
+          t !== ye &&
+          t !== ue
+          ? ce(e, $)
+          : ((e.state = null), t === ye ? ce(e, X) : q);
+      },
+      Be = (e, t) => {
+        let i = t.length;
+        if (!e || !e.state) return $;
+        const n = e.state,
+          r = n.wrap;
+        if (2 === r || (1 === r && 42 !== n.status) || n.lookahead) return $;
+        if (
+          (1 === r && (e.adler = N(e.adler, t, i, 0)),
+          (n.wrap = 0),
+          i >= n.w_size)
+        ) {
+          0 === r &&
+            (ge(n.head), (n.strstart = 0), (n.block_start = 0), (n.insert = 0));
+          let e = new Uint8Array(n.w_size);
+          (e.set(t.subarray(i - n.w_size, i), 0), (t = e), (i = n.w_size));
+        }
+        const o = e.avail_in,
+          d = e.next_in,
+          s = e.input;
+        for (
+          e.avail_in = i, e.next_in = 0, e.input = t, Se(n);
+          n.lookahead >= 3;
+        ) {
+          let e = n.strstart,
+            t = n.lookahead - 2;
+          do {
+            ((n.ins_h = he(n, n.ins_h, n.window[e + 3 - 1])),
+              (n.prev[e & n.w_mask] = n.head[n.ins_h]),
+              (n.head[n.ins_h] = e),
+              e++);
+          } while (--t);
+          ((n.strstart = e), (n.lookahead = 2), Se(n));
+        }
+        return (
+          (n.strstart += n.lookahead),
+          (n.block_start = n.strstart),
+          (n.insert = n.lookahead),
+          (n.lookahead = 0),
+          (n.match_length = n.prev_length = 2),
+          (n.match_available = 0),
+          (e.next_in = d),
+          (e.input = s),
+          (e.avail_in = o),
+          (n.wrap = r),
+          q
+        );
+      };
+    const Me = (e, t) => Object.prototype.hasOwnProperty.call(e, t);
+    var Ue = function (e) {
+        const t = Array.prototype.slice.call(arguments, 1);
+        for (; t.length;) {
+          const i = t.shift();
+          if (i) {
+            if ("object" != typeof i)
+              throw new TypeError(i + "must be non-object");
+            for (const t in i) Me(i, t) && (e[t] = i[t]);
+          }
+        }
+        return e;
+      },
+      je = (e) => {
+        let t = 0;
+        for (let i = 0, n = e.length; i < n; i++) t += e[i].length;
+        const i = new Uint8Array(t);
+        for (let t = 0, n = 0, r = e.length; t < r; t++) {
+          let r = e[t];
+          (i.set(r, n), (n += r.length));
+        }
+        return i;
+      };
+    let Fe = !0;
+    try {
+      String.fromCharCode.apply(null, new Uint8Array(1));
+    } catch (e) {
+      Fe = !1;
+    }
+    const Ve = new Uint8Array(256);
+    for (let e = 0; e < 256; e++)
+      Ve[e] =
+        e >= 252
+          ? 6
+          : e >= 248
+            ? 5
+            : e >= 240
+              ? 4
+              : e >= 224
+                ? 3
+                : e >= 192
+                  ? 2
+                  : 1;
+    Ve[254] = Ve[254] = 1;
+    var ze = (e) => {
+        if ("function" == typeof TextEncoder && TextEncoder.prototype.encode)
+          return new TextEncoder().encode(e);
+        let t,
+          i,
+          n,
+          r,
+          o,
+          d = e.length,
+          s = 0;
+        for (r = 0; r < d; r++)
+          ((i = e.charCodeAt(r)),
+            55296 == (64512 & i) &&
+              r + 1 < d &&
+              ((n = e.charCodeAt(r + 1)),
+              56320 == (64512 & n) &&
+                ((i = 65536 + ((i - 55296) << 10) + (n - 56320)), r++)),
+            (s += i < 128 ? 1 : i < 2048 ? 2 : i < 65536 ? 3 : 4));
+        for (t = new Uint8Array(s), o = 0, r = 0; o < s; r++)
+          ((i = e.charCodeAt(r)),
+            55296 == (64512 & i) &&
+              r + 1 < d &&
+              ((n = e.charCodeAt(r + 1)),
+              56320 == (64512 & n) &&
+                ((i = 65536 + ((i - 55296) << 10) + (n - 56320)), r++)),
+            i < 128
+              ? (t[o++] = i)
+              : i < 2048
+                ? ((t[o++] = 192 | (i >>> 6)), (t[o++] = 128 | (63 & i)))
+                : i < 65536
+                  ? ((t[o++] = 224 | (i >>> 12)),
+                    (t[o++] = 128 | ((i >>> 6) & 63)),
+                    (t[o++] = 128 | (63 & i)))
+                  : ((t[o++] = 240 | (i >>> 18)),
+                    (t[o++] = 128 | ((i >>> 12) & 63)),
+                    (t[o++] = 128 | ((i >>> 6) & 63)),
+                    (t[o++] = 128 | (63 & i))));
+        return t;
+      },
+      Ge = (e, t) => {
+        const i = t || e.length;
+        if ("function" == typeof TextDecoder && TextDecoder.prototype.decode)
+          return new TextDecoder().decode(e.subarray(0, t));
+        let n, r;
+        const o = new Array(2 * i);
+        for (r = 0, n = 0; n < i;) {
+          let t = e[n++];
+          if (t < 128) {
+            o[r++] = t;
+            continue;
+          }
+          let d = Ve[t];
+          if (d > 4) ((o[r++] = 65533), (n += d - 1));
+          else {
+            for (t &= 2 === d ? 31 : 3 === d ? 15 : 7; d > 1 && n < i;)
+              ((t = (t << 6) | (63 & e[n++])), d--);
+            d > 1
+              ? (o[r++] = 65533)
+              : t < 65536
+                ? (o[r++] = t)
+                : ((t -= 65536),
+                  (o[r++] = 55296 | ((t >> 10) & 1023)),
+                  (o[r++] = 56320 | (1023 & t)));
+          }
+        }
+        return ((e, t) => {
+          if (t < 65534 && e.subarray && Fe)
+            return String.fromCharCode.apply(
+              null,
+              e.length === t ? e : e.subarray(0, t)
+            );
+          let i = "";
+          for (let n = 0; n < t; n++) i += String.fromCharCode(e[n]);
+          return i;
+        })(o, r);
+      },
+      He = (e, t) => {
+        (t = t || e.length) > e.length && (t = e.length);
+        let i = t - 1;
+        for (; i >= 0 && 128 == (192 & e[i]);) i--;
+        return i < 0 || 0 === i ? t : i + Ve[e[i]] > t ? i : t;
+      },
+      Ze = function () {
+        ((this.input = null),
+          (this.next_in = 0),
+          (this.avail_in = 0),
+          (this.total_in = 0),
+          (this.output = null),
+          (this.next_out = 0),
+          (this.avail_out = 0),
+          (this.total_out = 0),
+          (this.msg = ""),
+          (this.state = null),
+          (this.data_type = 2),
+          (this.adler = 0));
+      };
+    const We = Object.prototype.toString,
+      {
+        Z_NO_FLUSH: Je,
+        Z_SYNC_FLUSH: Ye,
+        Z_FULL_FLUSH: qe,
+        Z_FINISH: Ke,
+        Z_OK: $e,
+        Z_STREAM_END: Xe,
+        Z_DEFAULT_COMPRESSION: Qe,
+        Z_DEFAULT_STRATEGY: et,
+        Z_DEFLATED: tt
+      } = U;
+    function it(e) {
+      this.options = Ue(
+        {
+          level: Qe,
+          method: tt,
+          chunkSize: 16384,
+          windowBits: 15,
+          memLevel: 8,
+          strategy: et
+        },
+        e || {}
+      );
+      let t = this.options;
+      (t.raw && t.windowBits > 0
+        ? (t.windowBits = -t.windowBits)
+        : t.gzip &&
+          t.windowBits > 0 &&
+          t.windowBits < 16 &&
+          (t.windowBits += 16),
+        (this.err = 0),
+        (this.msg = ""),
+        (this.ended = !1),
+        (this.chunks = []),
+        (this.strm = new Ze()),
+        (this.strm.avail_out = 0));
+      let i = De(
+        this.strm,
+        t.level,
+        t.method,
+        t.windowBits,
+        t.memLevel,
+        t.strategy
+      );
+      if (i !== $e) throw new Error(M[i]);
+      if ((t.header && Le(this.strm, t.header), t.dictionary)) {
+        let e;
+        if (
+          ((e =
+            "string" == typeof t.dictionary
+              ? ze(t.dictionary)
+              : "[object ArrayBuffer]" === We.call(t.dictionary)
+                ? new Uint8Array(t.dictionary)
+                : t.dictionary),
+          (i = Be(this.strm, e)),
+          i !== $e)
+        )
+          throw new Error(M[i]);
+        this._dict_set = !0;
+      }
+    }
+    function nt(e, t) {
+      const i = new it(t);
+      if ((i.push(e, !0), i.err)) throw i.msg || M[i.err];
+      return i.result;
+    }
+    ((it.prototype.push = function (e, t) {
+      const i = this.strm,
+        n = this.options.chunkSize;
+      let r, o;
+      if (this.ended) return !1;
+      for (
+        o = t === ~~t ? t : !0 === t ? Ke : Je,
+          "string" == typeof e
+            ? (i.input = ze(e))
+            : "[object ArrayBuffer]" === We.call(e)
+              ? (i.input = new Uint8Array(e))
+              : (i.input = e),
+          i.next_in = 0,
+          i.avail_in = i.input.length;
+        ;
+      )
+        if (
+          (0 === i.avail_out &&
+            ((i.output = new Uint8Array(n)),
+            (i.next_out = 0),
+            (i.avail_out = n)),
+          (o === Ye || o === qe) && i.avail_out <= 6)
+        )
+          (this.onData(i.output.subarray(0, i.next_out)), (i.avail_out = 0));
+        else {
+          if (((r = Ne(i, o)), r === Xe))
+            return (
+              i.next_out > 0 && this.onData(i.output.subarray(0, i.next_out)),
+              (r = Pe(this.strm)),
+              this.onEnd(r),
+              (this.ended = !0),
+              r === $e
+            );
+          if (0 !== i.avail_out) {
+            if (o > 0 && i.next_out > 0)
+              (this.onData(i.output.subarray(0, i.next_out)),
+                (i.avail_out = 0));
+            else if (0 === i.avail_in) break;
+          } else this.onData(i.output);
+        }
+      return !0;
+    }),
+      (it.prototype.onData = function (e) {
+        this.chunks.push(e);
+      }),
+      (it.prototype.onEnd = function (e) {
+        (e === $e && (this.result = je(this.chunks)),
+          (this.chunks = []),
+          (this.err = e),
+          (this.msg = this.strm.msg));
+      }));
+    var rt = {
+        Deflate: it,
+        deflate: nt,
+        deflateRaw: function (e, t) {
+          return (((t = t || {}).raw = !0), nt(e, t));
+        },
+        gzip: function (e, t) {
+          return (((t = t || {}).gzip = !0), nt(e, t));
+        },
+        constants: U
+      },
+      ot = function (e, t) {
+        let i,
+          n,
+          r,
+          o,
+          d,
+          s,
+          p,
+          a,
+          l,
+          y,
+          u,
+          c,
+          f,
+          g,
+          h,
+          m,
+          b,
+          _,
+          v,
+          T,
+          w,
+          S,
+          C,
+          k;
+        const A = e.state;
+        ((i = e.next_in),
+          (C = e.input),
+          (n = i + (e.avail_in - 5)),
+          (r = e.next_out),
+          (k = e.output),
+          (o = r - (t - e.avail_out)),
+          (d = r + (e.avail_out - 257)),
+          (s = A.dmax),
+          (p = A.wsize),
+          (a = A.whave),
+          (l = A.wnext),
+          (y = A.window),
+          (u = A.hold),
+          (c = A.bits),
+          (f = A.lencode),
+          (g = A.distcode),
+          (h = (1 << A.lenbits) - 1),
+          (m = (1 << A.distbits) - 1));
+        e: do {
+          (c < 15 &&
+            ((u += C[i++] << c), (c += 8), (u += C[i++] << c), (c += 8)),
+            (b = f[u & h]));
+          t: for (;;) {
+            if (
+              ((_ = b >>> 24),
+              (u >>>= _),
+              (c -= _),
+              (_ = (b >>> 16) & 255),
+              0 === _)
+            )
+              k[r++] = 65535 & b;
+            else {
+              if (!(16 & _)) {
+                if (0 == (64 & _)) {
+                  b = f[(65535 & b) + (u & ((1 << _) - 1))];
+                  continue t;
+                }
+                if (32 & _) {
+                  A.mode = 12;
+                  break e;
+                }
+                ((e.msg = "invalid literal/length code"), (A.mode = 30));
+                break e;
+              }
+              ((v = 65535 & b),
+                (_ &= 15),
+                _ &&
+                  (c < _ && ((u += C[i++] << c), (c += 8)),
+                  (v += u & ((1 << _) - 1)),
+                  (u >>>= _),
+                  (c -= _)),
+                c < 15 &&
+                  ((u += C[i++] << c), (c += 8), (u += C[i++] << c), (c += 8)),
+                (b = g[u & m]));
+              i: for (;;) {
+                if (
+                  ((_ = b >>> 24),
+                  (u >>>= _),
+                  (c -= _),
+                  (_ = (b >>> 16) & 255),
+                  !(16 & _))
+                ) {
+                  if (0 == (64 & _)) {
+                    b = g[(65535 & b) + (u & ((1 << _) - 1))];
+                    continue i;
+                  }
+                  ((e.msg = "invalid distance code"), (A.mode = 30));
+                  break e;
+                }
+                if (
+                  ((T = 65535 & b),
+                  (_ &= 15),
+                  c < _ &&
+                    ((u += C[i++] << c),
+                    (c += 8),
+                    c < _ && ((u += C[i++] << c), (c += 8))),
+                  (T += u & ((1 << _) - 1)),
+                  T > s)
+                ) {
+                  ((e.msg = "invalid distance too far back"), (A.mode = 30));
+                  break e;
+                }
+                if (((u >>>= _), (c -= _), (_ = r - o), T > _)) {
+                  if (((_ = T - _), _ > a && A.sane)) {
+                    ((e.msg = "invalid distance too far back"), (A.mode = 30));
+                    break e;
+                  }
+                  if (((w = 0), (S = y), 0 === l)) {
+                    if (((w += p - _), _ < v)) {
+                      v -= _;
+                      do {
+                        k[r++] = y[w++];
+                      } while (--_);
+                      ((w = r - T), (S = k));
+                    }
+                  } else if (l < _) {
+                    if (((w += p + l - _), (_ -= l), _ < v)) {
+                      v -= _;
+                      do {
+                        k[r++] = y[w++];
+                      } while (--_);
+                      if (((w = 0), l < v)) {
+                        ((_ = l), (v -= _));
+                        do {
+                          k[r++] = y[w++];
+                        } while (--_);
+                        ((w = r - T), (S = k));
+                      }
+                    }
+                  } else if (((w += l - _), _ < v)) {
+                    v -= _;
+                    do {
+                      k[r++] = y[w++];
+                    } while (--_);
+                    ((w = r - T), (S = k));
+                  }
+                  for (; v > 2;)
+                    ((k[r++] = S[w++]),
+                      (k[r++] = S[w++]),
+                      (k[r++] = S[w++]),
+                      (v -= 3));
+                  v && ((k[r++] = S[w++]), v > 1 && (k[r++] = S[w++]));
+                } else {
+                  w = r - T;
+                  do {
+                    ((k[r++] = k[w++]),
+                      (k[r++] = k[w++]),
+                      (k[r++] = k[w++]),
+                      (v -= 3));
+                  } while (v > 2);
+                  v && ((k[r++] = k[w++]), v > 1 && (k[r++] = k[w++]));
+                }
+                break;
+              }
+            }
+            break;
+          }
+        } while (i < n && r < d);
+        ((v = c >> 3),
+          (i -= v),
+          (c -= v << 3),
+          (u &= (1 << c) - 1),
+          (e.next_in = i),
+          (e.next_out = r),
+          (e.avail_in = i < n ? n - i + 5 : 5 - (i - n)),
+          (e.avail_out = r < d ? d - r + 257 : 257 - (r - d)),
+          (A.hold = u),
+          (A.bits = c));
+      };
+    const dt = new Uint16Array([
+        3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59,
+        67, 83, 99, 115, 131, 163, 195, 227, 258, 0, 0
+      ]),
+      st = new Uint8Array([
+        16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18, 19, 19,
+        19, 19, 20, 20, 20, 20, 21, 21, 21, 21, 16, 72, 78
+      ]),
+      pt = new Uint16Array([
+        1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385,
+        513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577,
+        0, 0
+      ]),
+      at = new Uint8Array([
+        16, 16, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23,
+        24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 64, 64
+      ]);
+    var lt = (e, t, i, n, r, o, d, s) => {
+      const p = s.bits;
+      let a,
+        l,
+        y,
+        u,
+        c,
+        f,
+        g = 0,
+        h = 0,
+        m = 0,
+        b = 0,
+        _ = 0,
+        v = 0,
+        T = 0,
+        w = 0,
+        S = 0,
+        C = 0,
+        k = null,
+        A = 0;
+      const I = new Uint16Array(16),
+        x = new Uint16Array(16);
+      let E,
+        R,
+        O,
+        D = null,
+        L = 0;
+      for (g = 0; g <= 15; g++) I[g] = 0;
+      for (h = 0; h < n; h++) I[t[i + h]]++;
+      for (_ = p, b = 15; b >= 1 && 0 === I[b]; b--);
+      if ((_ > b && (_ = b), 0 === b))
+        return ((r[o++] = 20971520), (r[o++] = 20971520), (s.bits = 1), 0);
+      for (m = 1; m < b && 0 === I[m]; m++);
+      for (_ < m && (_ = m), w = 1, g = 1; g <= 15; g++)
+        if (((w <<= 1), (w -= I[g]), w < 0)) return -1;
+      if (w > 0 && (0 === e || 1 !== b)) return -1;
+      for (x[1] = 0, g = 1; g < 15; g++) x[g + 1] = x[g] + I[g];
+      for (h = 0; h < n; h++) 0 !== t[i + h] && (d[x[t[i + h]]++] = h);
+      if (
+        (0 === e
+          ? ((k = D = d), (f = 19))
+          : 1 === e
+            ? ((k = dt), (A -= 257), (D = st), (L -= 257), (f = 256))
+            : ((k = pt), (D = at), (f = -1)),
+        (C = 0),
+        (h = 0),
+        (g = m),
+        (c = o),
+        (v = _),
+        (T = 0),
+        (y = -1),
+        (S = 1 << _),
+        (u = S - 1),
+        (1 === e && S > 852) || (2 === e && S > 592))
+      )
+        return 1;
+      for (;;) {
+        ((E = g - T),
+          d[h] < f
+            ? ((R = 0), (O = d[h]))
+            : d[h] > f
+              ? ((R = D[L + d[h]]), (O = k[A + d[h]]))
+              : ((R = 96), (O = 0)),
+          (a = 1 << (g - T)),
+          (l = 1 << v),
+          (m = l));
+        do {
+          ((l -= a), (r[c + (C >> T) + l] = (E << 24) | (R << 16) | O | 0));
+        } while (0 !== l);
+        for (a = 1 << (g - 1); C & a;) a >>= 1;
+        if ((0 !== a ? ((C &= a - 1), (C += a)) : (C = 0), h++, 0 == --I[g])) {
+          if (g === b) break;
+          g = t[i + d[h]];
+        }
+        if (g > _ && (C & u) !== y) {
+          for (
+            0 === T && (T = _), c += m, v = g - T, w = 1 << v;
+            v + T < b && ((w -= I[v + T]), !(w <= 0));
+          )
+            (v++, (w <<= 1));
+          if (((S += 1 << v), (1 === e && S > 852) || (2 === e && S > 592)))
+            return 1;
+          ((y = C & u), (r[y] = (_ << 24) | (v << 16) | (c - o) | 0));
+        }
+      }
+      return (
+        0 !== C && (r[c + C] = ((g - T) << 24) | (64 << 16) | 0),
+        (s.bits = _),
+        0
+      );
+    };
+    const {
+        Z_FINISH: yt,
+        Z_BLOCK: ut,
+        Z_TREES: ct,
+        Z_OK: ft,
+        Z_STREAM_END: gt,
+        Z_NEED_DICT: ht,
+        Z_STREAM_ERROR: mt,
+        Z_DATA_ERROR: bt,
+        Z_MEM_ERROR: _t,
+        Z_BUF_ERROR: vt,
+        Z_DEFLATED: Tt
+      } = U,
+      wt = 12,
+      St = 30,
+      Ct = (e) =>
+        ((e >>> 24) & 255) +
+        ((e >>> 8) & 65280) +
+        ((65280 & e) << 8) +
+        ((255 & e) << 24);
+    function kt() {
+      ((this.mode = 0),
+        (this.last = !1),
+        (this.wrap = 0),
+        (this.havedict = !1),
+        (this.flags = 0),
+        (this.dmax = 0),
+        (this.check = 0),
+        (this.total = 0),
+        (this.head = null),
+        (this.wbits = 0),
+        (this.wsize = 0),
+        (this.whave = 0),
+        (this.wnext = 0),
+        (this.window = null),
+        (this.hold = 0),
+        (this.bits = 0),
+        (this.length = 0),
+        (this.offset = 0),
+        (this.extra = 0),
+        (this.lencode = null),
+        (this.distcode = null),
+        (this.lenbits = 0),
+        (this.distbits = 0),
+        (this.ncode = 0),
+        (this.nlen = 0),
+        (this.ndist = 0),
+        (this.have = 0),
+        (this.next = null),
+        (this.lens = new Uint16Array(320)),
+        (this.work = new Uint16Array(288)),
+        (this.lendyn = null),
+        (this.distdyn = null),
+        (this.sane = 0),
+        (this.back = 0),
+        (this.was = 0));
+    }
+    const At = (e) => {
+        if (!e || !e.state) return mt;
+        const t = e.state;
+        return (
+          (e.total_in = e.total_out = t.total = 0),
+          (e.msg = ""),
+          t.wrap && (e.adler = 1 & t.wrap),
+          (t.mode = 1),
+          (t.last = 0),
+          (t.havedict = 0),
+          (t.dmax = 32768),
+          (t.head = null),
+          (t.hold = 0),
+          (t.bits = 0),
+          (t.lencode = t.lendyn = new Int32Array(852)),
+          (t.distcode = t.distdyn = new Int32Array(592)),
+          (t.sane = 1),
+          (t.back = -1),
+          ft
+        );
+      },
+      It = (e) => {
+        if (!e || !e.state) return mt;
+        const t = e.state;
+        return ((t.wsize = 0), (t.whave = 0), (t.wnext = 0), At(e));
+      },
+      xt = (e, t) => {
+        let i;
+        if (!e || !e.state) return mt;
+        const n = e.state;
+        return (
+          t < 0
+            ? ((i = 0), (t = -t))
+            : ((i = 1 + (t >> 4)), t < 48 && (t &= 15)),
+          t && (t < 8 || t > 15)
+            ? mt
+            : (null !== n.window && n.wbits !== t && (n.window = null),
+              (n.wrap = i),
+              (n.wbits = t),
+              It(e))
+        );
+      },
+      Et = (e, t) => {
+        if (!e) return mt;
+        const i = new kt();
+        ((e.state = i), (i.window = null));
+        const n = xt(e, t);
+        return (n !== ft && (e.state = null), n);
+      };
+    let Rt,
+      Ot,
+      Dt = !0;
+    const Lt = (e) => {
+        if (Dt) {
+          ((Rt = new Int32Array(512)), (Ot = new Int32Array(32)));
+          let t = 0;
+          for (; t < 144;) e.lens[t++] = 8;
+          for (; t < 256;) e.lens[t++] = 9;
+          for (; t < 280;) e.lens[t++] = 7;
+          for (; t < 288;) e.lens[t++] = 8;
+          for (
+            lt(1, e.lens, 0, 288, Rt, 0, e.work, { bits: 9 }), t = 0;
+            t < 32;
+          )
+            e.lens[t++] = 5;
+          (lt(2, e.lens, 0, 32, Ot, 0, e.work, { bits: 5 }), (Dt = !1));
+        }
+        ((e.lencode = Rt),
+          (e.lenbits = 9),
+          (e.distcode = Ot),
+          (e.distbits = 5));
+      },
+      Nt = (e, t, i, n) => {
+        let r;
+        const o = e.state;
+        return (
+          null === o.window &&
+            ((o.wsize = 1 << o.wbits),
+            (o.wnext = 0),
+            (o.whave = 0),
+            (o.window = new Uint8Array(o.wsize))),
+          n >= o.wsize
+            ? (o.window.set(t.subarray(i - o.wsize, i), 0),
+              (o.wnext = 0),
+              (o.whave = o.wsize))
+            : ((r = o.wsize - o.wnext),
+              r > n && (r = n),
+              o.window.set(t.subarray(i - n, i - n + r), o.wnext),
+              (n -= r)
+                ? (o.window.set(t.subarray(i - n, i), 0),
+                  (o.wnext = n),
+                  (o.whave = o.wsize))
+                : ((o.wnext += r),
+                  o.wnext === o.wsize && (o.wnext = 0),
+                  o.whave < o.wsize && (o.whave += r))),
+          0
+        );
+      };
+    var Pt = It,
+      Bt = Et,
+      Mt = (e, t) => {
+        let i,
+          n,
+          r,
+          o,
+          d,
+          s,
+          p,
+          a,
+          l,
+          y,
+          u,
+          c,
+          f,
+          g,
+          h,
+          m,
+          b,
+          _,
+          v,
+          T,
+          w,
+          S,
+          C = 0;
+        const k = new Uint8Array(4);
+        let A, I;
+        const x = new Uint8Array([
+          16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15
+        ]);
+        if (!e || !e.state || !e.output || (!e.input && 0 !== e.avail_in))
+          return mt;
+        ((i = e.state),
+          i.mode === wt && (i.mode = 13),
+          (d = e.next_out),
+          (r = e.output),
+          (p = e.avail_out),
+          (o = e.next_in),
+          (n = e.input),
+          (s = e.avail_in),
+          (a = i.hold),
+          (l = i.bits),
+          (y = s),
+          (u = p),
+          (S = ft));
+        e: for (;;)
+          switch (i.mode) {
+            case 1:
+              if (0 === i.wrap) {
+                i.mode = 13;
+                break;
+              }
+              for (; l < 16;) {
+                if (0 === s) break e;
+                (s--, (a += n[o++] << l), (l += 8));
+              }
+              if (2 & i.wrap && 35615 === a) {
+                ((i.check = 0),
+                  (k[0] = 255 & a),
+                  (k[1] = (a >>> 8) & 255),
+                  (i.check = B(i.check, k, 2, 0)),
+                  (a = 0),
+                  (l = 0),
+                  (i.mode = 2));
+                break;
+              }
+              if (
+                ((i.flags = 0),
+                i.head && (i.head.done = !1),
+                !(1 & i.wrap) || (((255 & a) << 8) + (a >> 8)) % 31)
+              ) {
+                ((e.msg = "incorrect header check"), (i.mode = St));
+                break;
+              }
+              if ((15 & a) !== Tt) {
+                ((e.msg = "unknown compression method"), (i.mode = St));
+                break;
+              }
+              if (((a >>>= 4), (l -= 4), (w = 8 + (15 & a)), 0 === i.wbits))
+                i.wbits = w;
+              else if (w > i.wbits) {
+                ((e.msg = "invalid window size"), (i.mode = St));
+                break;
+              }
+              ((i.dmax = 1 << i.wbits),
+                (e.adler = i.check = 1),
+                (i.mode = 512 & a ? 10 : wt),
+                (a = 0),
+                (l = 0));
+              break;
+            case 2:
+              for (; l < 16;) {
+                if (0 === s) break e;
+                (s--, (a += n[o++] << l), (l += 8));
+              }
+              if (((i.flags = a), (255 & i.flags) !== Tt)) {
+                ((e.msg = "unknown compression method"), (i.mode = St));
+                break;
+              }
+              if (57344 & i.flags) {
+                ((e.msg = "unknown header flags set"), (i.mode = St));
+                break;
+              }
+              (i.head && (i.head.text = (a >> 8) & 1),
+                512 & i.flags &&
+                  ((k[0] = 255 & a),
+                  (k[1] = (a >>> 8) & 255),
+                  (i.check = B(i.check, k, 2, 0))),
+                (a = 0),
+                (l = 0),
+                (i.mode = 3));
+            case 3:
+              for (; l < 32;) {
+                if (0 === s) break e;
+                (s--, (a += n[o++] << l), (l += 8));
+              }
+              (i.head && (i.head.time = a),
+                512 & i.flags &&
+                  ((k[0] = 255 & a),
+                  (k[1] = (a >>> 8) & 255),
+                  (k[2] = (a >>> 16) & 255),
+                  (k[3] = (a >>> 24) & 255),
+                  (i.check = B(i.check, k, 4, 0))),
+                (a = 0),
+                (l = 0),
+                (i.mode = 4));
+            case 4:
+              for (; l < 16;) {
+                if (0 === s) break e;
+                (s--, (a += n[o++] << l), (l += 8));
+              }
+              (i.head && ((i.head.xflags = 255 & a), (i.head.os = a >> 8)),
+                512 & i.flags &&
+                  ((k[0] = 255 & a),
+                  (k[1] = (a >>> 8) & 255),
+                  (i.check = B(i.check, k, 2, 0))),
+                (a = 0),
+                (l = 0),
+                (i.mode = 5));
+            case 5:
+              if (1024 & i.flags) {
+                for (; l < 16;) {
+                  if (0 === s) break e;
+                  (s--, (a += n[o++] << l), (l += 8));
+                }
+                ((i.length = a),
+                  i.head && (i.head.extra_len = a),
+                  512 & i.flags &&
+                    ((k[0] = 255 & a),
+                    (k[1] = (a >>> 8) & 255),
+                    (i.check = B(i.check, k, 2, 0))),
+                  (a = 0),
+                  (l = 0));
+              } else i.head && (i.head.extra = null);
+              i.mode = 6;
+            case 6:
+              if (
+                1024 & i.flags &&
+                ((c = i.length),
+                c > s && (c = s),
+                c &&
+                  (i.head &&
+                    ((w = i.head.extra_len - i.length),
+                    i.head.extra ||
+                      (i.head.extra = new Uint8Array(i.head.extra_len)),
+                    i.head.extra.set(n.subarray(o, o + c), w)),
+                  512 & i.flags && (i.check = B(i.check, n, c, o)),
+                  (s -= c),
+                  (o += c),
+                  (i.length -= c)),
+                i.length)
+              )
+                break e;
+              ((i.length = 0), (i.mode = 7));
+            case 7:
+              if (2048 & i.flags) {
+                if (0 === s) break e;
+                c = 0;
+                do {
+                  ((w = n[o + c++]),
+                    i.head &&
+                      w &&
+                      i.length < 65536 &&
+                      (i.head.name += String.fromCharCode(w)));
+                } while (w && c < s);
+                if (
+                  (512 & i.flags && (i.check = B(i.check, n, c, o)),
+                  (s -= c),
+                  (o += c),
+                  w)
+                )
+                  break e;
+              } else i.head && (i.head.name = null);
+              ((i.length = 0), (i.mode = 8));
+            case 8:
+              if (4096 & i.flags) {
+                if (0 === s) break e;
+                c = 0;
+                do {
+                  ((w = n[o + c++]),
+                    i.head &&
+                      w &&
+                      i.length < 65536 &&
+                      (i.head.comment += String.fromCharCode(w)));
+                } while (w && c < s);
+                if (
+                  (512 & i.flags && (i.check = B(i.check, n, c, o)),
+                  (s -= c),
+                  (o += c),
+                  w)
+                )
+                  break e;
+              } else i.head && (i.head.comment = null);
+              i.mode = 9;
+            case 9:
+              if (512 & i.flags) {
+                for (; l < 16;) {
+                  if (0 === s) break e;
+                  (s--, (a += n[o++] << l), (l += 8));
+                }
+                if (a !== (65535 & i.check)) {
+                  ((e.msg = "header crc mismatch"), (i.mode = St));
+                  break;
+                }
+                ((a = 0), (l = 0));
+              }
+              (i.head &&
+                ((i.head.hcrc = (i.flags >> 9) & 1), (i.head.done = !0)),
+                (e.adler = i.check = 0),
+                (i.mode = wt));
+              break;
+            case 10:
+              for (; l < 32;) {
+                if (0 === s) break e;
+                (s--, (a += n[o++] << l), (l += 8));
+              }
+              ((e.adler = i.check = Ct(a)), (a = 0), (l = 0), (i.mode = 11));
+            case 11:
+              if (0 === i.havedict)
+                return (
+                  (e.next_out = d),
+                  (e.avail_out = p),
+                  (e.next_in = o),
+                  (e.avail_in = s),
+                  (i.hold = a),
+                  (i.bits = l),
+                  ht
+                );
+              ((e.adler = i.check = 1), (i.mode = wt));
+            case wt:
+              if (t === ut || t === ct) break e;
+            case 13:
+              if (i.last) {
+                ((a >>>= 7 & l), (l -= 7 & l), (i.mode = 27));
+                break;
+              }
+              for (; l < 3;) {
+                if (0 === s) break e;
+                (s--, (a += n[o++] << l), (l += 8));
+              }
+              switch (((i.last = 1 & a), (a >>>= 1), (l -= 1), 3 & a)) {
+                case 0:
+                  i.mode = 14;
+                  break;
+                case 1:
+                  if ((Lt(i), (i.mode = 20), t === ct)) {
+                    ((a >>>= 2), (l -= 2));
+                    break e;
+                  }
+                  break;
+                case 2:
+                  i.mode = 17;
+                  break;
+                case 3:
+                  ((e.msg = "invalid block type"), (i.mode = St));
+              }
+              ((a >>>= 2), (l -= 2));
+              break;
+            case 14:
+              for (a >>>= 7 & l, l -= 7 & l; l < 32;) {
+                if (0 === s) break e;
+                (s--, (a += n[o++] << l), (l += 8));
+              }
+              if ((65535 & a) != ((a >>> 16) ^ 65535)) {
+                ((e.msg = "invalid stored block lengths"), (i.mode = St));
+                break;
+              }
+              if (
+                ((i.length = 65535 & a),
+                (a = 0),
+                (l = 0),
+                (i.mode = 15),
+                t === ct)
+              )
+                break e;
+            case 15:
+              i.mode = 16;
+            case 16:
+              if (((c = i.length), c)) {
+                if ((c > s && (c = s), c > p && (c = p), 0 === c)) break e;
+                (r.set(n.subarray(o, o + c), d),
+                  (s -= c),
+                  (o += c),
+                  (p -= c),
+                  (d += c),
+                  (i.length -= c));
+                break;
+              }
+              i.mode = wt;
+              break;
+            case 17:
+              for (; l < 14;) {
+                if (0 === s) break e;
+                (s--, (a += n[o++] << l), (l += 8));
+              }
+              if (
+                ((i.nlen = 257 + (31 & a)),
+                (a >>>= 5),
+                (l -= 5),
+                (i.ndist = 1 + (31 & a)),
+                (a >>>= 5),
+                (l -= 5),
+                (i.ncode = 4 + (15 & a)),
+                (a >>>= 4),
+                (l -= 4),
+                i.nlen > 286 || i.ndist > 30)
+              ) {
+                ((e.msg = "too many length or distance symbols"),
+                  (i.mode = St));
+                break;
+              }
+              ((i.have = 0), (i.mode = 18));
+            case 18:
+              for (; i.have < i.ncode;) {
+                for (; l < 3;) {
+                  if (0 === s) break e;
+                  (s--, (a += n[o++] << l), (l += 8));
+                }
+                ((i.lens[x[i.have++]] = 7 & a), (a >>>= 3), (l -= 3));
+              }
+              for (; i.have < 19;) i.lens[x[i.have++]] = 0;
+              if (
+                ((i.lencode = i.lendyn),
+                (i.lenbits = 7),
+                (A = { bits: i.lenbits }),
+                (S = lt(0, i.lens, 0, 19, i.lencode, 0, i.work, A)),
+                (i.lenbits = A.bits),
+                S)
+              ) {
+                ((e.msg = "invalid code lengths set"), (i.mode = St));
+                break;
+              }
+              ((i.have = 0), (i.mode = 19));
+            case 19:
+              for (; i.have < i.nlen + i.ndist;) {
+                for (
+                  ;
+                  (C = i.lencode[a & ((1 << i.lenbits) - 1)]),
+                    (h = C >>> 24),
+                    (m = (C >>> 16) & 255),
+                    (b = 65535 & C),
+                    !(h <= l);
+                ) {
+                  if (0 === s) break e;
+                  (s--, (a += n[o++] << l), (l += 8));
+                }
+                if (b < 16) ((a >>>= h), (l -= h), (i.lens[i.have++] = b));
+                else {
+                  if (16 === b) {
+                    for (I = h + 2; l < I;) {
+                      if (0 === s) break e;
+                      (s--, (a += n[o++] << l), (l += 8));
+                    }
+                    if (((a >>>= h), (l -= h), 0 === i.have)) {
+                      ((e.msg = "invalid bit length repeat"), (i.mode = St));
+                      break;
+                    }
+                    ((w = i.lens[i.have - 1]),
+                      (c = 3 + (3 & a)),
+                      (a >>>= 2),
+                      (l -= 2));
+                  } else if (17 === b) {
+                    for (I = h + 3; l < I;) {
+                      if (0 === s) break e;
+                      (s--, (a += n[o++] << l), (l += 8));
+                    }
+                    ((a >>>= h),
+                      (l -= h),
+                      (w = 0),
+                      (c = 3 + (7 & a)),
+                      (a >>>= 3),
+                      (l -= 3));
+                  } else {
+                    for (I = h + 7; l < I;) {
+                      if (0 === s) break e;
+                      (s--, (a += n[o++] << l), (l += 8));
+                    }
+                    ((a >>>= h),
+                      (l -= h),
+                      (w = 0),
+                      (c = 11 + (127 & a)),
+                      (a >>>= 7),
+                      (l -= 7));
+                  }
+                  if (i.have + c > i.nlen + i.ndist) {
+                    ((e.msg = "invalid bit length repeat"), (i.mode = St));
+                    break;
+                  }
+                  for (; c--;) i.lens[i.have++] = w;
+                }
+              }
+              if (i.mode === St) break;
+              if (0 === i.lens[256]) {
+                ((e.msg = "invalid code -- missing end-of-block"),
+                  (i.mode = St));
+                break;
+              }
+              if (
+                ((i.lenbits = 9),
+                (A = { bits: i.lenbits }),
+                (S = lt(1, i.lens, 0, i.nlen, i.lencode, 0, i.work, A)),
+                (i.lenbits = A.bits),
+                S)
+              ) {
+                ((e.msg = "invalid literal/lengths set"), (i.mode = St));
+                break;
+              }
+              if (
+                ((i.distbits = 6),
+                (i.distcode = i.distdyn),
+                (A = { bits: i.distbits }),
+                (S = lt(2, i.lens, i.nlen, i.ndist, i.distcode, 0, i.work, A)),
+                (i.distbits = A.bits),
+                S)
+              ) {
+                ((e.msg = "invalid distances set"), (i.mode = St));
+                break;
+              }
+              if (((i.mode = 20), t === ct)) break e;
+            case 20:
+              i.mode = 21;
+            case 21:
+              if (s >= 6 && p >= 258) {
+                ((e.next_out = d),
+                  (e.avail_out = p),
+                  (e.next_in = o),
+                  (e.avail_in = s),
+                  (i.hold = a),
+                  (i.bits = l),
+                  ot(e, u),
+                  (d = e.next_out),
+                  (r = e.output),
+                  (p = e.avail_out),
+                  (o = e.next_in),
+                  (n = e.input),
+                  (s = e.avail_in),
+                  (a = i.hold),
+                  (l = i.bits),
+                  i.mode === wt && (i.back = -1));
+                break;
+              }
+              for (
+                i.back = 0;
+                (C = i.lencode[a & ((1 << i.lenbits) - 1)]),
+                  (h = C >>> 24),
+                  (m = (C >>> 16) & 255),
+                  (b = 65535 & C),
+                  !(h <= l);
+              ) {
+                if (0 === s) break e;
+                (s--, (a += n[o++] << l), (l += 8));
+              }
+              if (m && 0 == (240 & m)) {
+                for (
+                  _ = h, v = m, T = b;
+                  (C = i.lencode[T + ((a & ((1 << (_ + v)) - 1)) >> _)]),
+                    (h = C >>> 24),
+                    (m = (C >>> 16) & 255),
+                    (b = 65535 & C),
+                    !(_ + h <= l);
+                ) {
+                  if (0 === s) break e;
+                  (s--, (a += n[o++] << l), (l += 8));
+                }
+                ((a >>>= _), (l -= _), (i.back += _));
+              }
+              if (
+                ((a >>>= h), (l -= h), (i.back += h), (i.length = b), 0 === m)
+              ) {
+                i.mode = 26;
+                break;
+              }
+              if (32 & m) {
+                ((i.back = -1), (i.mode = wt));
+                break;
+              }
+              if (64 & m) {
+                ((e.msg = "invalid literal/length code"), (i.mode = St));
+                break;
+              }
+              ((i.extra = 15 & m), (i.mode = 22));
+            case 22:
+              if (i.extra) {
+                for (I = i.extra; l < I;) {
+                  if (0 === s) break e;
+                  (s--, (a += n[o++] << l), (l += 8));
+                }
+                ((i.length += a & ((1 << i.extra) - 1)),
+                  (a >>>= i.extra),
+                  (l -= i.extra),
+                  (i.back += i.extra));
+              }
+              ((i.was = i.length), (i.mode = 23));
+            case 23:
+              for (
+                ;
+                (C = i.distcode[a & ((1 << i.distbits) - 1)]),
+                  (h = C >>> 24),
+                  (m = (C >>> 16) & 255),
+                  (b = 65535 & C),
+                  !(h <= l);
+              ) {
+                if (0 === s) break e;
+                (s--, (a += n[o++] << l), (l += 8));
+              }
+              if (0 == (240 & m)) {
+                for (
+                  _ = h, v = m, T = b;
+                  (C = i.distcode[T + ((a & ((1 << (_ + v)) - 1)) >> _)]),
+                    (h = C >>> 24),
+                    (m = (C >>> 16) & 255),
+                    (b = 65535 & C),
+                    !(_ + h <= l);
+                ) {
+                  if (0 === s) break e;
+                  (s--, (a += n[o++] << l), (l += 8));
+                }
+                ((a >>>= _), (l -= _), (i.back += _));
+              }
+              if (((a >>>= h), (l -= h), (i.back += h), 64 & m)) {
+                ((e.msg = "invalid distance code"), (i.mode = St));
+                break;
+              }
+              ((i.offset = b), (i.extra = 15 & m), (i.mode = 24));
+            case 24:
+              if (i.extra) {
+                for (I = i.extra; l < I;) {
+                  if (0 === s) break e;
+                  (s--, (a += n[o++] << l), (l += 8));
+                }
+                ((i.offset += a & ((1 << i.extra) - 1)),
+                  (a >>>= i.extra),
+                  (l -= i.extra),
+                  (i.back += i.extra));
+              }
+              if (i.offset > i.dmax) {
+                ((e.msg = "invalid distance too far back"), (i.mode = St));
+                break;
+              }
+              i.mode = 25;
+            case 25:
+              if (0 === p) break e;
+              if (((c = u - p), i.offset > c)) {
+                if (((c = i.offset - c), c > i.whave && i.sane)) {
+                  ((e.msg = "invalid distance too far back"), (i.mode = St));
+                  break;
+                }
+                (c > i.wnext
+                  ? ((c -= i.wnext), (f = i.wsize - c))
+                  : (f = i.wnext - c),
+                  c > i.length && (c = i.length),
+                  (g = i.window));
+              } else ((g = r), (f = d - i.offset), (c = i.length));
+              (c > p && (c = p), (p -= c), (i.length -= c));
+              do {
+                r[d++] = g[f++];
+              } while (--c);
+              0 === i.length && (i.mode = 21);
+              break;
+            case 26:
+              if (0 === p) break e;
+              ((r[d++] = i.length), p--, (i.mode = 21));
+              break;
+            case 27:
+              if (i.wrap) {
+                for (; l < 32;) {
+                  if (0 === s) break e;
+                  (s--, (a |= n[o++] << l), (l += 8));
+                }
+                if (
+                  ((u -= p),
+                  (e.total_out += u),
+                  (i.total += u),
+                  u &&
+                    (e.adler = i.check =
+                      i.flags
+                        ? B(i.check, r, u, d - u)
+                        : N(i.check, r, u, d - u)),
+                  (u = p),
+                  (i.flags ? a : Ct(a)) !== i.check)
+                ) {
+                  ((e.msg = "incorrect data check"), (i.mode = St));
+                  break;
+                }
+                ((a = 0), (l = 0));
+              }
+              i.mode = 28;
+            case 28:
+              if (i.wrap && i.flags) {
+                for (; l < 32;) {
+                  if (0 === s) break e;
+                  (s--, (a += n[o++] << l), (l += 8));
+                }
+                if (a !== (4294967295 & i.total)) {
+                  ((e.msg = "incorrect length check"), (i.mode = St));
+                  break;
+                }
+                ((a = 0), (l = 0));
+              }
+              i.mode = 29;
+            case 29:
+              S = gt;
+              break e;
+            case St:
+              S = bt;
+              break e;
+            case 31:
+              return _t;
+            default:
+              return mt;
+          }
+        return (
+          (e.next_out = d),
+          (e.avail_out = p),
+          (e.next_in = o),
+          (e.avail_in = s),
+          (i.hold = a),
+          (i.bits = l),
+          (i.wsize ||
+            (u !== e.avail_out && i.mode < St && (i.mode < 27 || t !== yt))) &&
+            Nt(e, e.output, e.next_out, u - e.avail_out),
+          (y -= e.avail_in),
+          (u -= e.avail_out),
+          (e.total_in += y),
+          (e.total_out += u),
+          (i.total += u),
+          i.wrap &&
+            u &&
+            (e.adler = i.check =
+              i.flags
+                ? B(i.check, r, u, e.next_out - u)
+                : N(i.check, r, u, e.next_out - u)),
+          (e.data_type =
+            i.bits +
+            (i.last ? 64 : 0) +
+            (i.mode === wt ? 128 : 0) +
+            (20 === i.mode || 15 === i.mode ? 256 : 0)),
+          ((0 === y && 0 === u) || t === yt) && S === ft && (S = vt),
+          S
+        );
+      },
+      Ut = (e) => {
+        if (!e || !e.state) return mt;
+        let t = e.state;
+        return (t.window && (t.window = null), (e.state = null), ft);
+      },
+      jt = (e, t) => {
+        if (!e || !e.state) return mt;
+        const i = e.state;
+        return 0 == (2 & i.wrap) ? mt : ((i.head = t), (t.done = !1), ft);
+      },
+      Ft = (e, t) => {
+        const i = t.length;
+        let n, r, o;
+        return e && e.state
+          ? ((n = e.state),
+            0 !== n.wrap && 11 !== n.mode
+              ? mt
+              : 11 === n.mode && ((r = 1), (r = N(r, t, i, 0)), r !== n.check)
+                ? bt
+                : ((o = Nt(e, t, i, i)),
+                  o ? ((n.mode = 31), _t) : ((n.havedict = 1), ft)))
+          : mt;
+      },
+      Vt = function () {
+        ((this.text = 0),
+          (this.time = 0),
+          (this.xflags = 0),
+          (this.os = 0),
+          (this.extra = null),
+          (this.extra_len = 0),
+          (this.name = ""),
+          (this.comment = ""),
+          (this.hcrc = 0),
+          (this.done = !1));
+      };
+    const zt = Object.prototype.toString,
+      {
+        Z_NO_FLUSH: Gt,
+        Z_FINISH: Ht,
+        Z_OK: Zt,
+        Z_STREAM_END: Wt,
+        Z_NEED_DICT: Jt,
+        Z_STREAM_ERROR: Yt,
+        Z_DATA_ERROR: qt,
+        Z_MEM_ERROR: Kt
+      } = U;
+    function $t(e) {
+      this.options = Ue({ chunkSize: 65536, windowBits: 15, to: "" }, e || {});
+      const t = this.options;
+      (t.raw &&
+        t.windowBits >= 0 &&
+        t.windowBits < 16 &&
+        ((t.windowBits = -t.windowBits),
+        0 === t.windowBits && (t.windowBits = -15)),
+        !(t.windowBits >= 0 && t.windowBits < 16) ||
+          (e && e.windowBits) ||
+          (t.windowBits += 32),
+        t.windowBits > 15 &&
+          t.windowBits < 48 &&
+          0 == (15 & t.windowBits) &&
+          (t.windowBits |= 15),
+        (this.err = 0),
+        (this.msg = ""),
+        (this.ended = !1),
+        (this.chunks = []),
+        (this.strm = new Ze()),
+        (this.strm.avail_out = 0));
+      let i = Bt(this.strm, t.windowBits);
+      if (i !== Zt) throw new Error(M[i]);
+      if (
+        ((this.header = new Vt()),
+        jt(this.strm, this.header),
+        t.dictionary &&
+          ("string" == typeof t.dictionary
+            ? (t.dictionary = ze(t.dictionary))
+            : "[object ArrayBuffer]" === zt.call(t.dictionary) &&
+              (t.dictionary = new Uint8Array(t.dictionary)),
+          t.raw && ((i = Ft(this.strm, t.dictionary)), i !== Zt)))
+      )
+        throw new Error(M[i]);
+    }
+    function Xt(e, t) {
+      const i = new $t(t);
+      if ((i.push(e), i.err)) throw i.msg || M[i.err];
+      return i.result;
+    }
+    (($t.prototype.push = function (e, t) {
+      const i = this.strm,
+        n = this.options.chunkSize,
+        r = this.options.dictionary;
+      let o, d, s;
+      if (this.ended) return !1;
+      for (
+        d = t === ~~t ? t : !0 === t ? Ht : Gt,
+          "[object ArrayBuffer]" === zt.call(e)
+            ? (i.input = new Uint8Array(e))
+            : (i.input = e),
+          i.next_in = 0,
+          i.avail_in = i.input.length;
+        ;
+      ) {
+        for (
+          0 === i.avail_out &&
+            ((i.output = new Uint8Array(n)),
+            (i.next_out = 0),
+            (i.avail_out = n)),
+            o = Mt(i, d),
+            o === Jt &&
+              r &&
+              ((o = Ft(i, r)),
+              o === Zt ? (o = Mt(i, d)) : o === qt && (o = Jt));
+          i.avail_in > 0 && o === Wt && i.state.wrap > 0 && 0 !== e[i.next_in];
+        )
+          (Pt(i), (o = Mt(i, d)));
+        switch (o) {
+          case Yt:
+          case qt:
+          case Jt:
+          case Kt:
+            return (this.onEnd(o), (this.ended = !0), !1);
+        }
+        if (((s = i.avail_out), i.next_out && (0 === i.avail_out || o === Wt)))
+          if ("string" === this.options.to) {
+            let e = He(i.output, i.next_out),
+              t = i.next_out - e,
+              r = Ge(i.output, e);
+            ((i.next_out = t),
+              (i.avail_out = n - t),
+              t && i.output.set(i.output.subarray(e, e + t), 0),
+              this.onData(r));
+          } else
+            this.onData(
+              i.output.length === i.next_out
+                ? i.output
+                : i.output.subarray(0, i.next_out)
+            );
+        if (o !== Zt || 0 !== s) {
+          if (o === Wt)
+            return ((o = Ut(this.strm)), this.onEnd(o), (this.ended = !0), !0);
+          if (0 === i.avail_in) break;
+        }
+      }
+      return !0;
+    }),
+      ($t.prototype.onData = function (e) {
+        this.chunks.push(e);
+      }),
+      ($t.prototype.onEnd = function (e) {
+        (e === Zt &&
+          ("string" === this.options.to
+            ? (this.result = this.chunks.join(""))
+            : (this.result = je(this.chunks))),
+          (this.chunks = []),
+          (this.err = e),
+          (this.msg = this.strm.msg));
+      }));
+    var Qt = {
+      Inflate: $t,
+      inflate: Xt,
+      inflateRaw: function (e, t) {
+        return (((t = t || {}).raw = !0), Xt(e, t));
+      },
+      ungzip: Xt,
+      constants: U
+    };
+    const { Deflate: ei, deflate: ti, deflateRaw: ii, gzip: ni } = rt,
+      { Inflate: ri, inflate: oi, inflateRaw: di, ungzip: si } = Qt;
+    var pi = ei,
+      ai = ti,
+      li = ii,
+      yi = ni,
+      ui = ri,
+      ci = oi,
+      fi = di,
+      gi = si,
+      hi = U,
+      mi = {
+        Deflate: pi,
+        deflate: ai,
+        deflateRaw: li,
+        gzip: yi,
+        Inflate: ui,
+        inflate: ci,
+        inflateRaw: fi,
+        ungzip: gi,
+        constants: hi
+      };
+    ((e.Deflate = pi),
+      (e.Inflate = ui),
+      (e.constants = hi),
+      (e.default = mi),
+      (e.deflate = ai),
+      (e.deflateRaw = li),
+      (e.gzip = yi),
+      (e.inflate = ci),
+      (e.inflateRaw = fi),
+      (e.ungzip = gi),
+      Object.defineProperty(e, "__esModule", { value: !0 }));
+  }));
+const biliJson = {
+    nested: {
+      bilibili: {
+        nested: {
+          ad: {
+            nested: {
+              v1: {
+                options: { java_package: "com.smile.bilibili.model" },
+                nested: {
+                  AdDto: {
+                    fields: {
+                      creativeId: { type: "int64", id: 1 },
+                      adCb: { type: "string", id: 2 },
+                      cmMark: { type: "int32", id: 4 },
+                      topViewId: { type: "int64", id: 5 },
+                      creativeType: { type: "int32", id: 6 },
+                      cardType: { type: "int32", id: 7 },
+                      creativeStyle: { type: "int32", id: 8 },
+                      isAd: { type: "bool", id: 9 }
+                    }
+                  },
+                  SourceContentDto: {
+                    fields: { adContent: { type: "AdDto", id: 9 } }
+                  },
+                  AdsControlDto: {
+                    fields: {
+                      hasDanmu: { type: "int32", id: 1 },
+                      cids: { rule: "repeated", type: "int64", id: 2 }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          app: {
+            nested: {
+              archive: {
+                nested: {
+                  v1: {
+                    options: { java_package: "com.smile.bilibili.model" },
+                    nested: {
+                      Arc: {
+                        fields: {
+                          aid: { type: "int64", id: 1 },
+                          videos: { type: "int64", id: 2 },
+                          typeId: { type: "int32", id: 3 },
+                          typeName: { type: "string", id: 4 },
+                          copyright: { type: "int32", id: 5 },
+                          pic: { type: "string", id: 6 },
+                          title: { type: "string", id: 7 },
+                          pubdate: { type: "int64", id: 8 },
+                          ctime: { type: "int64", id: 9 },
+                          desc: { type: "string", id: 10 },
+                          state: { type: "int32", id: 11 },
+                          access: { type: "int32", id: 12 },
+                          attribute: { type: "int32", id: 13 },
+                          tag: { type: "string", id: 14 },
+                          tags: { rule: "repeated", type: "string", id: 15 },
+                          duration: { type: "int64", id: 16 },
+                          missionId: { type: "int64", id: 17 },
+                          orderId: { type: "int64", id: 18 },
+                          redirectUrl: { type: "string", id: 19 },
+                          forward: { type: "int64", id: 20 },
+                          rights: { type: "Rights", id: 21 },
+                          author: { type: "Author", id: 22 },
+                          stat: { type: "Stat", id: 23 },
+                          reportResult: { type: "string", id: 24 },
+                          dynamic: { type: "string", id: 25 },
+                          firstCid: { type: "int64", id: 26 },
+                          dimension: { type: "Dimension", id: 27 },
+                          staffInfo: {
+                            rule: "repeated",
+                            type: "StaffInfo",
+                            id: 28
+                          },
+                          seasonId: { type: "int64", id: 29 },
+                          attributeV2: { type: "int64", id: 30 },
+                          shortLinkV2: { type: "string", id: 40 },
+                          upFromV2: { type: "int32", id: 41 },
+                          firstFrame: { type: "string", id: 42 }
+                        }
+                      },
+                      Rights: {
+                        fields: {
+                          bp: { type: "int32", id: 1 },
+                          elec: { type: "int32", id: 2 },
+                          download: { type: "int32", id: 3 },
+                          movie: { type: "int32", id: 4 },
+                          pay: { type: "int32", id: 5 },
+                          hd5: { type: "int32", id: 6 },
+                          noReprint: { type: "int32", id: 7 },
+                          autoplay: { type: "int32", id: 8 },
+                          ugcPay: { type: "int32", id: 9 },
+                          isCooperation: { type: "int32", id: 10 },
+                          ugcPayPreview: { type: "int32", id: 11 },
+                          noBackground: { type: "int32", id: 12 }
+                        }
+                      },
+                      Author: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          name: { type: "string", id: 2 },
+                          face: { type: "string", id: 3 }
+                        }
+                      },
+                      Stat: {
+                        fields: {
+                          aid: { type: "int64", id: 1 },
+                          view: { type: "int32", id: 2 },
+                          danmaku: { type: "int32", id: 3 },
+                          reply: { type: "int32", id: 4 },
+                          fav: { type: "int32", id: 5 },
+                          coin: { type: "int32", id: 6 },
+                          share: { type: "int32", id: 7 },
+                          nowRank: { type: "int32", id: 8 },
+                          hisRank: { type: "int32", id: 9 },
+                          like: { type: "int32", id: 10 },
+                          dislike: { type: "int32", id: 11 }
+                        }
+                      },
+                      StaffInfo: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          title: { type: "string", id: 2 },
+                          attribute: { type: "int64", id: 3 }
+                        }
+                      },
+                      Dimension: {
+                        fields: {
+                          width: { type: "int64", id: 1 },
+                          height: { type: "int64", id: 2 },
+                          rotate: { type: "int64", id: 3 }
+                        }
+                      },
+                      Page: {
+                        fields: {
+                          cid: { type: "int64", id: 1 },
+                          page: { type: "int32", id: 2 },
+                          from: { type: "string", id: 3 },
+                          part: { type: "string", id: 4 },
+                          duration: { type: "int64", id: 5 },
+                          vid: { type: "string", id: 6 },
+                          desc: { type: "string", id: 7 },
+                          webLink: { type: "string", id: 8 },
+                          dimension: { type: "Dimension", id: 9 },
+                          firstFrame: { type: "string", id: 10 }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              dynamic: {
+                nested: {
+                  v2: {
+                    options: { java_package: "com.smile.bilibili.model" },
+                    nested: {
+                      AdditionalButton: {
+                        fields: {
+                          type: { type: "AddButtonType", id: 1 },
+                          jumpStyle: { type: "AdditionalButtonStyle", id: 2 },
+                          jumpUrl: { type: "string", id: 3 },
+                          uncheck: { type: "AdditionalButtonStyle", id: 4 },
+                          check: { type: "AdditionalButtonStyle", id: 5 },
+                          status: { type: "AdditionalButtonStatus", id: 6 },
+                          clickType: {
+                            type: "AdditionalButtonClickType",
+                            id: 7
+                          }
+                        }
+                      },
+                      AddButtonType: {
+                        values: { bt_none: 0, bt_jump: 1, bt_button: 2 }
+                      },
+                      AdditionalButtonStatus: {
+                        values: { none: 0, uncheck: 1, check: 2 }
+                      },
+                      AdditionalButtonClickType: {
+                        values: { click_none: 0, click_up: 1 }
+                      },
+                      AdditionalButtonInteractive: {
+                        fields: {
+                          popups: { type: "string", id: 1 },
+                          confirm: { type: "string", id: 2 },
+                          cancel: { type: "string", id: 3 },
+                          desc: { type: "string", id: 4 }
+                        }
+                      },
+                      AdditionalButtonStyle: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          text: { type: "string", id: 2 },
+                          interactive: {
+                            type: "AdditionalButtonInteractive",
+                            id: 3
+                          },
+                          bgStyle: { type: "AddButtonBgStyle", id: 4 },
+                          toast: { type: "string", id: 5 },
+                          disable: { type: "DisableState", id: 6 },
+                          share: { type: "AdditionalButtonShare", id: 7 }
+                        }
+                      },
+                      AddButtonBgStyle: {
+                        values: { fill: 0, stroke: 1, gray: 2 }
+                      },
+                      DisableState: { values: { highlight: 0, gary: 1 } },
+                      AdditionalButtonShare: {
+                        fields: {
+                          show: { type: "AdditionalShareShowType", id: 1 },
+                          icon: { type: "string", id: 2 },
+                          text: { type: "string", id: 3 }
+                        }
+                      },
+                      AdditionalShareShowType: {
+                        values: { st_none: 0, st_show: 1 }
+                      },
+                      AdditionalPGC: {
+                        fields: {
+                          headText: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          imageUrl: { type: "string", id: 3 },
+                          descText1: { type: "string", id: 4 },
+                          descText2: { type: "string", id: 5 },
+                          url: { type: "string", id: 6 },
+                          button: { type: "AdditionalButton", id: 7 },
+                          headIcon: { type: "string", id: 8 },
+                          style: { type: "ImageStyle", id: 9 },
+                          type: { type: "string", id: 10 }
+                        }
+                      },
+                      ImageStyle: {
+                        values: { add_style_vertical: 0, add_style_square: 1 }
+                      },
+                      AdditionalType: {
+                        values: {
+                          additional_none: 0,
+                          additional_type_pgc: 1,
+                          additional_type_goods: 2,
+                          additional_type_vote: 3,
+                          additional_type_common: 4,
+                          additional_type_esport: 5,
+                          additional_type_up_rcmd: 6,
+                          additional_type_ugc: 7,
+                          additional_type_up_reservation: 8
+                        }
+                      },
+                      AdditionCommon: {
+                        fields: {
+                          headText: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          imageUrl: { type: "string", id: 3 },
+                          descText1: { type: "string", id: 4 },
+                          descText2: { type: "string", id: 5 },
+                          url: { type: "string", id: 6 },
+                          button: { type: "AdditionalButton", id: 7 },
+                          headIcon: { type: "string", id: 8 },
+                          style: { type: "ImageStyle", id: 9 },
+                          type: { type: "string", id: 10 },
+                          cardType: { type: "string", id: 11 }
+                        }
+                      },
+                      AdditionEsport: {
+                        oneofs: { item: { oneof: ["additionEsportMoba"] } },
+                        fields: {
+                          style: { type: "EspaceStyle", id: 1 },
+                          additionEsportMoba: {
+                            type: "AdditionEsportMoba",
+                            id: 2
+                          },
+                          type: { type: "string", id: 3 },
+                          cardType: { type: "string", id: 4 }
+                        }
+                      },
+                      AdditionEsportMoba: {
+                        fields: {
+                          headText: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          matchTeam: {
+                            rule: "repeated",
+                            type: "MatchTeam",
+                            id: 3
+                          },
+                          additionEsportMobaStatus: {
+                            type: "AdditionEsportMobaStatus",
+                            id: 4
+                          },
+                          uri: { type: "string", id: 5 },
+                          button: { type: "AdditionalButton", id: 6 },
+                          subTitle: { type: "string", id: 7 },
+                          type: { type: "string", id: 10 },
+                          cardType: { type: "string", id: 11 },
+                          headIcon: { type: "string", id: 12 }
+                        }
+                      },
+                      AdditionEsportMobaStatus: {
+                        fields: {
+                          additionEsportMobaStatusDesc: {
+                            rule: "repeated",
+                            type: "AdditionEsportMobaStatusDesc",
+                            id: 1
+                          },
+                          title: { type: "string", id: 2 },
+                          status: { type: "int32", id: 3 },
+                          color: { type: "string", id: 4 },
+                          nightColor: { type: "string", id: 5 }
+                        }
+                      },
+                      AdditionEsportMobaStatusDesc: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          color: { type: "string", id: 2 },
+                          nightColor: { type: "string", id: 3 }
+                        }
+                      },
+                      AdditionGoods: {
+                        fields: {
+                          rcmdDesc: { type: "string", id: 1 },
+                          goodsItems: {
+                            rule: "repeated",
+                            type: "GoodsItem",
+                            id: 2
+                          },
+                          cardType: { type: "string", id: 3 },
+                          icon: { type: "string", id: 4 },
+                          uri: { type: "string", id: 5 },
+                          sourceType: { type: "int32", id: 6 },
+                          jumpType: { type: "GoodsJumpType", id: 7 },
+                          appName: { type: "string", id: 8 },
+                          adMarkIcon: { type: "string", id: 9 }
+                        }
+                      },
+                      GoodsJumpType: {
+                        values: { goods_none: 0, goods_schema: 1, goods_url: 2 }
+                      },
+                      AdditionUgc: {
+                        fields: {
+                          headText: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          cover: { type: "string", id: 3 },
+                          descText1: { type: "string", id: 4 },
+                          descText2: { type: "string", id: 5 },
+                          uri: { type: "string", id: 6 },
+                          duration: { type: "string", id: 7 },
+                          lineFeed: { type: "bool", id: 8 },
+                          cardType: { type: "string", id: 9 }
+                        }
+                      },
+                      AdditionUP: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          descText1: { type: "HighlightText", id: 2 },
+                          descText2: { type: "string", id: 3 },
+                          url: { type: "string", id: 4 },
+                          button: { type: "AdditionalButton", id: 5 },
+                          cardType: { type: "string", id: 6 },
+                          reserveTotal: { type: "int64", id: 7 },
+                          actSkin: { type: "AdditionalActSkin", id: 8 },
+                          rid: { type: "int64", id: 9 },
+                          lotteryType: {
+                            type: "ReserveRelationLotteryType",
+                            id: 10
+                          },
+                          descText3: { type: "HighlightText", id: 11 },
+                          upMid: { type: "int64", id: 12 },
+                          userInfo: { type: "AdditionUserInfo", id: 13 },
+                          dynamicId: { type: "string", id: 14 },
+                          showText2: { type: "bool", id: 15 },
+                          dynType: { type: "int64", id: 16 },
+                          businessId: { type: "string", id: 17 },
+                          badgeText: { type: "string", id: 18 },
+                          isPremiere: { type: "bool", id: 19 }
+                        }
+                      },
+                      ReserveRelationLotteryType: {
+                        values: {
+                          eserve_relation_lottery_type_default: 0,
+                          reserve_relation_lottery_type_cron: 1
+                        }
+                      },
+                      AdditionalActSkin: {
+                        fields: {
+                          svga: { type: "string", id: 1 },
+                          lastImage: { type: "string", id: 2 },
+                          playTimes: { type: "int64", id: 3 }
+                        }
+                      },
+                      AdditionUserInfo: {
+                        fields: {
+                          name: { type: "string", id: 1 },
+                          face: { type: "string", id: 2 }
+                        }
+                      },
+                      AdditionVote: {
+                        fields: {
+                          imageUrl: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          text1: { type: "string", id: 3 },
+                          buttonText: { type: "string", id: 4 },
+                          url: { type: "string", id: 5 }
+                        }
+                      },
+                      AdditionVote2: {
+                        oneofs: {
+                          item: {
+                            oneof: [
+                              "additionVoteWord",
+                              "additionVotePic",
+                              "additionVoteDefaule"
+                            ]
+                          }
+                        },
+                        fields: {
+                          additionVoteType: { type: "AdditionVoteType", id: 1 },
+                          voteId: { type: "int64", id: 2 },
+                          title: { type: "string", id: 3 },
+                          label: { type: "string", id: 4 },
+                          deadline: { type: "int64", id: 5 },
+                          openText: { type: "string", id: 6 },
+                          closeText: { type: "string", id: 7 },
+                          votedText: { type: "string", id: 8 },
+                          state: { type: "AdditionVoteState", id: 9 },
+                          additionVoteWord: {
+                            type: "AdditionVoteWord",
+                            id: 10
+                          },
+                          additionVotePic: { type: "AdditionVotePic", id: 11 },
+                          additionVoteDefaule: {
+                            type: "AdditionVoteDefaule",
+                            id: 12
+                          },
+                          bizType: { type: "int32", id: 13 },
+                          total: { type: "int64", id: 14 },
+                          cardType: { type: "string", id: 15 },
+                          tips: { type: "string", id: 16 },
+                          uri: { type: "string", id: 17 },
+                          isVoted: { type: "bool", id: 18 },
+                          choiceCnt: { type: "int32", id: 19 },
+                          defauleSelectShare: { type: "bool", id: 20 }
+                        }
+                      },
+                      AdditionVoteDefaule: {
+                        fields: {
+                          cover: { rule: "repeated", type: "string", id: 1 }
+                        }
+                      },
+                      AdditionVotePic: {
+                        fields: {
+                          item: {
+                            rule: "repeated",
+                            type: "AdditionVotePicItem",
+                            id: 1
+                          }
+                        }
+                      },
+                      AdditionVotePicItem: {
+                        fields: {
+                          optIdx: { type: "int32", id: 1 },
+                          cover: { type: "string", id: 2 },
+                          isVote: { type: "bool", id: 3 },
+                          total: { type: "int32", id: 4 },
+                          persent: { type: "double", id: 5 },
+                          title: { type: "string", id: 6 },
+                          isMaxOption: { type: "bool", id: 7 }
+                        }
+                      },
+                      AdditionVoteState: {
+                        values: {
+                          addition_vote_state_none: 0,
+                          addition_vote_state_open: 1,
+                          addition_vote_state_close: 2
+                        }
+                      },
+                      AdditionVoteType: {
+                        values: {
+                          addition_vote_type_none: 0,
+                          addition_vote_type_word: 1,
+                          addition_vote_type_pic: 2,
+                          addition_vote_type_default: 3
+                        }
+                      },
+                      AdditionVoteWord: {
+                        fields: {
+                          item: {
+                            rule: "repeated",
+                            type: "AdditionVoteWordItem",
+                            id: 1
+                          }
+                        }
+                      },
+                      AdditionVoteWordItem: {
+                        fields: {
+                          optIdx: { type: "int32", id: 1 },
+                          title: { type: "string", id: 2 },
+                          isVote: { type: "bool", id: 3 },
+                          total: { type: "int32", id: 4 },
+                          persent: { type: "double", id: 5 },
+                          isMaxOption: { type: "bool", id: 6 }
+                        }
+                      },
+                      CardVideoUpList: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          list: { rule: "repeated", type: "UpListItem", id: 2 },
+                          footprint: { type: "string", id: 3 },
+                          showLiveNum: { type: "int32", id: 4 },
+                          moreLabel: { type: "UpListMoreLabel", id: 5 },
+                          titleSwitch: { type: "int32", id: 6 },
+                          showMoreLabel: { type: "bool", id: 7 },
+                          showInPersonal: { type: "bool", id: 8 },
+                          showMoreButton: { type: "bool", id: 9 },
+                          listSecond: {
+                            rule: "repeated",
+                            type: "UpListItem",
+                            id: 10
+                          }
+                        }
+                      },
+                      CmtShowItem: {
+                        fields: {
+                          uid: { type: "int64", id: 1 },
+                          uname: { type: "string", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          comment: { type: "string", id: 4 }
+                        }
+                      },
+                      DecoCardFan: {
+                        fields: {
+                          isFan: { type: "int32", id: 1 },
+                          number: { type: "int32", id: 2 },
+                          numberStr: { type: "string", id: 3 },
+                          color: { type: "string", id: 4 }
+                        }
+                      },
+                      DecorateCard: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          cardUrl: { type: "string", id: 2 },
+                          jumpUrl: { type: "string", id: 3 },
+                          fan: { type: "DecoCardFan", id: 4 }
+                        }
+                      },
+                      Description: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          type: { type: "DescType", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          emojiType: { type: "EmojiType", id: 4 },
+                          goodsType: { type: "string", id: 5 },
+                          iconUrl: { type: "string", id: 6 },
+                          iconName: { type: "string", id: 7 },
+                          rid: { type: "string", id: 8 },
+                          goods: { type: "ModuleDescGoods", id: 9 },
+                          origText: { type: "string", id: 10 },
+                          emojiSize: { type: "int32", id: 11 },
+                          emojiSizeSpec: { type: "EmojiSizeSpec", id: 12 }
+                        }
+                      },
+                      EmojiSizeSpec: {
+                        fields: { width: { type: "int64", id: 1 } }
+                      },
+                      EmojiType: {
+                        values: {
+                          emoji_none: 0,
+                          emoji_old: 1,
+                          emoji_new: 2,
+                          vip: 3
+                        }
+                      },
+                      DescType: {
+                        values: {
+                          desc_type_none: 0,
+                          desc_type_text: 1,
+                          desc_type_aite: 2,
+                          desc_type_lottery: 3,
+                          desc_type_vote: 4,
+                          desc_type_topic: 5,
+                          desc_type_goods: 6,
+                          desc_type_bv: 7,
+                          desc_type_av: 8,
+                          desc_type_emoji: 9,
+                          desc_type_user: 10,
+                          desc_type_cv: 11,
+                          desc_type_vc: 12,
+                          desc_type_web: 13,
+                          desc_type_taobao: 14,
+                          desc_type_mail: 15,
+                          desc_type_ogv_season: 16,
+                          desc_type_ogv_ep: 17,
+                          desc_type_search_word: 18
+                        }
+                      },
+                      Dimension: {
+                        fields: {
+                          height: { type: "int64", id: 1 },
+                          width: { type: "int64", id: 2 },
+                          rotate: { type: "int64", id: 3 },
+                          forceHorizontal: { type: "bool", id: 4 }
+                        }
+                      },
+                      DynAllReply: {
+                        fields: {
+                          dynamicList: { type: "DynamicList", id: 1 },
+                          upList: { type: "CardVideoUpList", id: 2 },
+                          topicList: { type: "TopicList", id: 3 },
+                          unfollow: { type: "Unfollow", id: 4 },
+                          regionRcmd: { type: "DynRegionRcmd", id: 5 },
+                          config: { type: "Config", id: 6 }
+                        }
+                      },
+                      Config: {
+                        fields: {
+                          storyVerticalExp: { type: "bool", id: 1 },
+                          detailViewBits: { type: "int64", id: 2 }
+                        }
+                      },
+                      DynRegionRcmd: {
+                        fields: {
+                          items: {
+                            rule: "repeated",
+                            type: "DynRegionRcmdItem",
+                            id: 1
+                          },
+                          opts: { type: "RcmdOption", id: 2 }
+                        }
+                      },
+                      RcmdOption: {
+                        fields: { showTitle: { type: "bool", id: 1 } }
+                      },
+                      DynRegionRcmdItem: {
+                        fields: {
+                          rid: { type: "int64", id: 1 },
+                          title: { type: "string", id: 2 },
+                          items: { rule: "repeated", type: "ModuleRcmd", id: 3 }
+                        }
+                      },
+                      ModuleRcmd: {
+                        fields: {
+                          author: { type: "RcmdAuthor", id: 1 },
+                          items: { rule: "repeated", type: "RcmdItem", id: 2 },
+                          serverInfo: { type: "string", id: 3 }
+                        }
+                      },
+                      RcmdAuthor: {
+                        fields: {
+                          author: { type: "UserInfo", id: 1 },
+                          desc: { type: "string", id: 2 },
+                          relation: { type: "Relation", id: 3 }
+                        }
+                      },
+                      RcmdItem: {
+                        oneofs: { item: { oneof: ["rcmdArchive"] } },
+                        fields: {
+                          type: { type: "RcmdType", id: 1 },
+                          rcmdArchive: { type: "RcmdArchive", id: 2 }
+                        }
+                      },
+                      RcmdArchive: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          cover: { type: "string", id: 2 },
+                          coverLeftIcon1: { type: "CoverIcon", id: 3 },
+                          coverLeftText1: { type: "string", id: 4 },
+                          uri: { type: "string", id: 5 },
+                          isPgc: { type: "bool", id: 6 },
+                          aid: { type: "int64", id: 7 },
+                          badge: { type: "IconBadge", id: 8 },
+                          coverLeftIcon2: { type: "CoverIcon", id: 9 },
+                          coverLeftText2: { type: "string", id: 10 },
+                          coverLeftIcon3: { type: "CoverIcon", id: 11 },
+                          coverLeftText3: { type: "string", id: 12 },
+                          desc: { type: "string", id: 13 },
+                          trackId: { type: "string", id: 14 },
+                          rcmdReason: { type: "RcmdReason", id: 15 }
+                        }
+                      },
+                      RcmdReason: {
+                        fields: {
+                          campusName: { type: "string", id: 1 },
+                          style: { type: "RcmdReasonStyle", id: 2 },
+                          rcmdReason: { type: "string", id: 3 },
+                          upName: { type: "string", id: 4 }
+                        }
+                      },
+                      RcmdReasonStyle: {
+                        values: {
+                          rcmd_reason_style_none: 0,
+                          rcmd_reason_style_campus_nearby: 1,
+                          rcmd_reason_style_campus_up: 2,
+                          rcmd_reason_style_campus_near_up_mix: 3
+                        }
+                      },
+                      CoverIcon: {
+                        values: {
+                          cover_icon_none: 0,
+                          cover_icon_play: 1,
+                          cover_icon_danmaku: 2,
+                          cover_icon_up: 3
+                        }
+                      },
+                      IconBadge: {
+                        fields: {
+                          iconBgUrl: { type: "string", id: 1 },
+                          text: { type: "string", id: 2 }
+                        }
+                      },
+                      RcmdType: {
+                        values: { rcmd_archive: 0, rcmd_dynamic: 1 }
+                      },
+                      DynamicItem: {
+                        fields: {
+                          cardType: { type: "DynamicType", id: 1 },
+                          itemType: { type: "DynamicType", id: 2 },
+                          modules: { rule: "repeated", type: "Module", id: 3 },
+                          extend: { type: "Extend", id: 4 },
+                          hasFold: { type: "int32", id: 5 },
+                          serverInfo: { type: "string", id: 6 }
+                        }
+                      },
+                      DynamicType: {
+                        values: {
+                          dyn_none: 0,
+                          forward: 1,
+                          av: 2,
+                          pgc: 3,
+                          courses: 4,
+                          fold: 5,
+                          word: 6,
+                          draw: 7,
+                          article: 8,
+                          music: 9,
+                          common_square: 10,
+                          common_vertical: 11,
+                          live: 12,
+                          medialist: 13,
+                          courses_season: 14,
+                          ad: 15,
+                          applet: 16,
+                          subscription: 17,
+                          live_rcmd: 18,
+                          banner: 19,
+                          ugc_season: 20,
+                          subscription_new: 21,
+                          story: 22,
+                          topic_rcmd: 23,
+                          cour_up: 24,
+                          topic_set: 25,
+                          notice: 26
+                        }
+                      },
+                      DynamicList: {
+                        fields: {
+                          list: {
+                            rule: "repeated",
+                            type: "DynamicItem",
+                            id: 1
+                          },
+                          updateNum: { type: "int64", id: 2 },
+                          historyOffset: { type: "string", id: 3 },
+                          updateBaseline: { type: "string", id: 4 },
+                          hasMore: { type: "bool", id: 5 }
+                        }
+                      },
+                      DynExtendType: {
+                        values: {
+                          dyn_ext_type_none: 0,
+                          dyn_ext_type_topic: 1,
+                          dyn_ext_type_lbs: 2,
+                          dyn_ext_type_hot: 3,
+                          dyn_ext_type_game: 4,
+                          dyn_ext_type_common: 5,
+                          dyn_ext_type_biliCut: 6,
+                          dyn_ext_type_ogv: 7,
+                          dyn_ext_type_auto_ogv: 8
+                        }
+                      },
+                      DynModuleType: {
+                        values: {
+                          module_none: 0,
+                          module_author: 1,
+                          module_dispute: 2,
+                          module_desc: 3,
+                          module_dynamic: 4,
+                          module_forward: 5,
+                          module_likeUser: 6,
+                          module_extend: 7,
+                          module_additional: 8,
+                          module_stat: 9,
+                          module_fold: 10,
+                          module_comment: 11,
+                          module_interaction: 12,
+                          module_author_forward: 13,
+                          module_ad: 14,
+                          module_banner: 15,
+                          module_item_null: 16,
+                          module_share_info: 17,
+                          module_recommend: 18,
+                          module_stat_forward: 19,
+                          module_top: 20,
+                          module_bottom: 21,
+                          module_story: 22,
+                          module_topic: 23,
+                          module_topic_details_ext: 24,
+                          module_top_tag: 25,
+                          module_topic_brief: 26,
+                          module_title: 27,
+                          module_button: 28,
+                          module_notice: 29,
+                          module_opus_summary: 30,
+                          module_copyright: 31,
+                          module_paragraph: 32,
+                          module_blocked: 33
+                        }
+                      },
+                      EspaceStyle: { values: { moba: 0 } },
+                      Extend: {
+                        fields: {
+                          dynIdStr: { type: "string", id: 1 },
+                          businessId: { type: "string", id: 2 },
+                          origDynIdStr: { type: "string", id: 3 },
+                          origName: { type: "string", id: 4 },
+                          origImgUrl: { type: "string", id: 5 },
+                          origDesc: {
+                            rule: "repeated",
+                            type: "Description",
+                            id: 6
+                          },
+                          desc: {
+                            rule: "repeated",
+                            type: "Description",
+                            id: 7
+                          },
+                          origDynType: { type: "DynamicType", id: 8 },
+                          shareType: { type: "string", id: 9 },
+                          shareScene: { type: "string", id: 10 },
+                          isFastShare: { type: "bool", id: 11 },
+                          rType: { type: "int32", id: 12 },
+                          dynType: { type: "int64", id: 13 },
+                          uid: { type: "int64", id: 14 },
+                          cardUrl: { type: "string", id: 15 },
+                          sourceContent: {
+                            type: "google.protobuf.Any",
+                            id: 16
+                          },
+                          origFace: { type: "string", id: 17 },
+                          reply: { type: "ExtendReply", id: 18 },
+                          trackId: { type: "string", id: 19 },
+                          opusSummary: { type: "ModuleOpusSummary", id: 20 },
+                          onlyFansProperty: {
+                            type: "OnlyFansProperty",
+                            id: 21
+                          },
+                          featureGate: { type: "DynFeatureGate", id: 22 },
+                          isInAudit: { type: "bool", id: 23 }
+                        }
+                      },
+                      ExtendReply: {
+                        fields: {
+                          uri: { type: "string", id: 1 },
+                          params: {
+                            rule: "repeated",
+                            type: "ExtendReplyParam",
+                            id: 2
+                          }
+                        }
+                      },
+                      ExtendReplyParam: {
+                        fields: {
+                          key: { type: "string", id: 1 },
+                          value: { type: "string", id: 2 }
+                        }
+                      },
+                      ExtInfoCommon: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 },
+                          poiType: { type: "int32", id: 4 },
+                          type: { type: "DynExtendType", id: 5 },
+                          subModule: { type: "string", id: 6 },
+                          actionText: { type: "string", id: 7 },
+                          actionUrl: { type: "string", id: 8 },
+                          rid: { type: "int64", id: 9 },
+                          isShowLight: { type: "bool", id: 10 }
+                        }
+                      },
+                      ExtInfoGame: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 }
+                        }
+                      },
+                      ExtInfoHot: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 }
+                        }
+                      },
+                      ExtInfoLBS: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 },
+                          poiType: { type: "int32", id: 4 }
+                        }
+                      },
+                      ExtInfoOGV: {
+                        fields: {
+                          infoOgv: { rule: "repeated", type: "InfoOGV", id: 1 }
+                        }
+                      },
+                      ExtInfoTopic: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 }
+                        }
+                      },
+                      GoodsItem: {
+                        fields: {
+                          cover: { type: "string", id: 1 },
+                          schemaPackageName: { type: "string", id: 2 },
+                          sourceType: { type: "int32", id: 3 },
+                          jumpUrl: { type: "string", id: 4 },
+                          jumpDesc: { type: "string", id: 5 },
+                          title: { type: "string", id: 6 },
+                          brief: { type: "string", id: 7 },
+                          price: { type: "string", id: 8 },
+                          itemId: { type: "int64", id: 9 },
+                          schemaUrl: { type: "string", id: 10 },
+                          openWhiteList: {
+                            rule: "repeated",
+                            type: "string",
+                            id: 11
+                          },
+                          userWebV2: { type: "bool", id: 12 },
+                          adMark: { type: "string", id: 13 },
+                          appName: { type: "string", id: 14 },
+                          jumpType: { type: "GoodsJumpType", id: 15 }
+                        }
+                      },
+                      HighlightText: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          textStyle: { type: "HighlightTextStyle", id: 2 },
+                          jumpUrl: { type: "string", id: 3 },
+                          icon: { type: "string", id: 4 }
+                        }
+                      },
+                      HighlightTextStyle: {
+                        values: { style_none: 0, style_highlight: 1 }
+                      },
+                      InfoOGV: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 },
+                          subModule: { type: "string", id: 4 }
+                        }
+                      },
+                      InteractionItem: {
+                        fields: {
+                          iconType: { type: "LocalIconType", id: 1 },
+                          desc: {
+                            rule: "repeated",
+                            type: "Description",
+                            id: 2
+                          },
+                          uri: { type: "string", id: 3 },
+                          dynamicId: { type: "string", id: 4 },
+                          commentMid: { type: "int64", id: 6 },
+                          faces: {
+                            rule: "repeated",
+                            type: "InteractionFace",
+                            id: 7
+                          },
+                          stat: { type: "InteractionStat", id: 8 },
+                          icon: { type: "string", id: 9 },
+                          tailIcon: { type: "string", id: 10 },
+                          tailDesc: {
+                            rule: "repeated",
+                            type: "Description",
+                            id: 11
+                          }
+                        }
+                      },
+                      LocalIconType: {
+                        values: {
+                          local_icon_comment: 0,
+                          local_icon_like: 1,
+                          local_icon_avatar: 2,
+                          local_icon_cover: 3,
+                          local_icon_like_and_forward: 4
+                        }
+                      },
+                      InteractionFace: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          face: { type: "string", id: 2 }
+                        }
+                      },
+                      InteractionStat: {
+                        fields: {
+                          like: { type: "int64", id: 1 },
+                          forward: { type: "int64", id: 2 }
+                        }
+                      },
+                      LikeAnimation: {
+                        fields: {
+                          begin: { type: "string", id: 1 },
+                          proc: { type: "string", id: 2 },
+                          end: { type: "string", id: 3 },
+                          likeIconId: { type: "int64", id: 4 }
+                        }
+                      },
+                      LikeInfo: {
+                        fields: {
+                          animation: { type: "LikeAnimation", id: 1 },
+                          isLike: { type: "bool", id: 2 }
+                        }
+                      },
+                      LikeUser: {
+                        fields: {
+                          uid: { type: "int64", id: 1 },
+                          uname: { type: "string", id: 2 },
+                          uri: { type: "string", id: 3 }
+                        }
+                      },
+                      LiveInfo: {
+                        fields: {
+                          isLiving: { type: "int32", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          liveState: { type: "LiveState", id: 3 }
+                        }
+                      },
+                      LiveState: {
+                        values: { live_none: 0, live_live: 1, live_rotation: 2 }
+                      },
+                      MatchTeam: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          name: { type: "string", id: 2 },
+                          cover: { type: "string", id: 3 },
+                          color: { type: "string", id: 4 },
+                          nightColor: { type: "string", id: 5 }
+                        }
+                      },
+                      MdlDynApplet: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          title: { type: "string", id: 4 },
+                          subTitle: { type: "string", id: 5 },
+                          cover: { type: "string", id: 6 },
+                          icon: { type: "string", id: 7 },
+                          label: { type: "string", id: 8 },
+                          buttonTitle: { type: "string", id: 9 }
+                        }
+                      },
+                      MdlDynArchive: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          cover: { type: "string", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          coverLeftText1: { type: "string", id: 4 },
+                          coverLeftText2: { type: "string", id: 5 },
+                          coverLeftText3: { type: "string", id: 6 },
+                          avid: { type: "int64", id: 7 },
+                          cid: { type: "int64", id: 8 },
+                          mediaType: { type: "MediaType", id: 9 },
+                          dimension: { type: "Dimension", id: 10 },
+                          badge: {
+                            rule: "repeated",
+                            type: "VideoBadge",
+                            id: 11
+                          },
+                          canPlay: { type: "bool", id: 12 },
+                          stype: { type: "VideoType", id: 13 },
+                          isPGC: { type: "bool", id: 14 },
+                          inlineURL: { type: "string", id: 15 },
+                          episodeId: { type: "int64", id: 16 },
+                          subType: { type: "int32", id: 17 },
+                          pgcSeasonId: { type: "int64", id: 18 },
+                          playIcon: { type: "string", id: 19 },
+                          duration: { type: "int64", id: 20 },
+                          jumpUrl: { type: "string", id: 21 },
+                          isPreview: { type: "bool", id: 22 },
+                          badgeCategory: {
+                            rule: "repeated",
+                            type: "VideoBadge",
+                            id: 23
+                          },
+                          isFeature: { type: "bool", id: 24 },
+                          reserveType: { type: "ReserveType", id: 25 },
+                          bvid: { type: "string", id: 26 },
+                          view: { type: "int32", id: 27 },
+                          showPremiereBadge: { type: "bool", id: 28 },
+                          premiereCard: { type: "bool", id: 29 },
+                          showProgress: { type: "bool", id: 30 },
+                          partDuration: { type: "int64", id: 31 },
+                          partProgress: { type: "int64", id: 32 }
+                        }
+                      },
+                      MediaType: {
+                        values: {
+                          MediaTypeNone: 0,
+                          MediaTypeUGC: 1,
+                          MediaTypePGC: 2,
+                          MediaTypeLive: 3,
+                          MediaTypeVCS: 4
+                        }
+                      },
+                      VideoType: {
+                        values: {
+                          video_type_general: 0,
+                          video_type_dynamic: 1,
+                          video_type_playback: 2,
+                          video_type_story: 3
+                        }
+                      },
+                      ReserveType: {
+                        values: { reserve_none: 0, reserve_recall: 1 }
+                      },
+                      MdlDynArticle: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          title: { type: "string", id: 3 },
+                          desc: { type: "string", id: 4 },
+                          covers: { rule: "repeated", type: "string", id: 5 },
+                          label: { type: "string", id: 6 },
+                          templateID: { type: "int32", id: 7 }
+                        }
+                      },
+                      MdlDynCommon: {
+                        fields: {
+                          oid: { type: "int64", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          title: { type: "string", id: 3 },
+                          desc: { type: "string", id: 4 },
+                          cover: { type: "string", id: 5 },
+                          label: { type: "string", id: 6 },
+                          bizType: { type: "int32", id: 7 },
+                          sketchID: { type: "int64", id: 8 },
+                          style: { type: "MdlDynCommonType", id: 9 },
+                          badge: {
+                            rule: "repeated",
+                            type: "VideoBadge",
+                            id: 10
+                          },
+                          button: { type: "AdditionalButton", id: 11 }
+                        }
+                      },
+                      MdlDynCommonType: {
+                        values: {
+                          mdl_dyn_common_none: 0,
+                          mdl_dyn_common_square: 1,
+                          mdl_dyn_common_vertica: 2
+                        }
+                      },
+                      MdlDynCourBatch: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          cover: { type: "string", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          text1: { type: "string", id: 4 },
+                          text2: { type: "string", id: 5 },
+                          badge: { type: "VideoBadge", id: 6 },
+                          playIcon: { type: "string", id: 7 },
+                          canPlay: { type: "bool", id: 8 },
+                          isPreview: { type: "bool", id: 9 },
+                          coverLeftText1: { type: "string", id: 10 },
+                          coverLeftText2: { type: "string", id: 11 },
+                          coverLeftText3: { type: "string", id: 12 },
+                          avid: { type: "int64", id: 13 },
+                          cid: { type: "int64", id: 14 },
+                          epid: { type: "int64", id: 15 },
+                          duration: { type: "int64", id: 16 },
+                          seasonId: { type: "int64", id: 17 }
+                        }
+                      },
+                      MdlDynCourSeason: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          cover: { type: "string", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          text1: { type: "string", id: 4 },
+                          desc: { type: "string", id: 5 },
+                          badge: { type: "VideoBadge", id: 6 },
+                          playIcon: { type: "string", id: 7 },
+                          canPlay: { type: "bool", id: 8 },
+                          isPreview: { type: "bool", id: 9 },
+                          avid: { type: "int64", id: 10 },
+                          cid: { type: "int64", id: 11 },
+                          epid: { type: "int64", id: 12 },
+                          duration: { type: "int64", id: 13 },
+                          seasonId: { type: "int64", id: 14 }
+                        }
+                      },
+                      MdlDynDraw: {
+                        fields: {
+                          items: {
+                            rule: "repeated",
+                            type: "MdlDynDrawItem",
+                            id: 1
+                          },
+                          uri: { type: "string", id: 2 },
+                          id: { type: "int64", id: 3 },
+                          isDrawFirst: { type: "bool", id: 4 },
+                          isBigCover: { type: "bool", id: 5 },
+                          isArticleCover: { type: "bool", id: 6 }
+                        }
+                      },
+                      MdlDynDrawItem: {
+                        fields: {
+                          src: { type: "string", id: 1 },
+                          width: { type: "int64", id: 2 },
+                          height: { type: "int64", id: 3 },
+                          size: { type: "float", id: 4 },
+                          tags: {
+                            rule: "repeated",
+                            type: "MdlDynDrawTag",
+                            id: 5
+                          }
+                        }
+                      },
+                      MdlDynDrawTag: {
+                        fields: {
+                          type: { type: "MdlDynDrawTagType", id: 1 },
+                          item: { type: "MdlDynDrawTagItem", id: 2 }
+                        }
+                      },
+                      MdlDynDrawTagType: {
+                        values: {
+                          mdl_draw_tag_none: 0,
+                          mdl_draw_tag_common: 1,
+                          mdl_draw_tag_goods: 2,
+                          mdl_draw_tag_user: 3,
+                          mdl_draw_tag_topic: 4,
+                          mdl_draw_tag_lbs: 5
+                        }
+                      },
+                      MdlDynDrawTagItem: {
+                        fields: {
+                          url: { type: "string", id: 1 },
+                          text: { type: "string", id: 2 },
+                          x: { type: "int64", id: 3 },
+                          y: { type: "int64", id: 4 },
+                          orientation: { type: "int32", id: 5 },
+                          source: { type: "int32", id: 6 },
+                          itemId: { type: "int64", id: 7 },
+                          mid: { type: "int64", id: 8 },
+                          tid: { type: "int64", id: 9 },
+                          poi: { type: "string", id: 10 },
+                          schemaUrl: { type: "string", id: 11 }
+                        }
+                      },
+                      MdlDynForward: {
+                        fields: {
+                          item: { type: "DynamicItem", id: 1 },
+                          rtype: { type: "int32", id: 2 }
+                        }
+                      },
+                      MdlDynLive: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          title: { type: "string", id: 3 },
+                          cover: { type: "string", id: 4 },
+                          coverLabel: { type: "string", id: 5 },
+                          coverLabel2: { type: "string", id: 6 },
+                          liveState: { type: "LiveState", id: 7 },
+                          badge: { type: "VideoBadge", id: 8 },
+                          reserveType: { type: "ReserveType", id: 9 }
+                        }
+                      },
+                      MdlDynLiveRcmd: {
+                        fields: {
+                          content: { type: "string", id: 1 },
+                          reserveType: { type: "ReserveType", id: 2 },
+                          pendant: { type: "LivePendant", id: 3 }
+                        }
+                      },
+                      LivePendant: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          icon: { type: "string", id: 2 },
+                          pendantId: { type: "int64", id: 3 }
+                        }
+                      },
+                      MdlDynMedialist: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          title: { type: "string", id: 3 },
+                          subTitle: { type: "string", id: 4 },
+                          cover: { type: "string", id: 5 },
+                          coverType: { type: "int32", id: 6 },
+                          badge: { type: "VideoBadge", id: 7 },
+                          coverBottomRightIcon: { type: "string", id: 8 }
+                        }
+                      },
+                      MdlDynMusic: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          upId: { type: "int64", id: 3 },
+                          title: { type: "string", id: 4 },
+                          cover: { type: "string", id: 5 },
+                          label1: { type: "string", id: 6 },
+                          upper: { type: "string", id: 7 }
+                        }
+                      },
+                      MdlDynPGC: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          cover: { type: "string", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          coverLeftText1: { type: "string", id: 4 },
+                          coverLeftText2: { type: "string", id: 5 },
+                          coverLeftText3: { type: "string", id: 6 },
+                          cid: { type: "int64", id: 7 },
+                          seasonId: { type: "int64", id: 8 },
+                          epid: { type: "int64", id: 9 },
+                          aid: { type: "int64", id: 10 },
+                          mediaType: { type: "MediaType", id: 11 },
+                          subType: { type: "VideoSubType", id: 12 },
+                          isPreview: { type: "bool", id: 13 },
+                          dimension: { type: "Dimension", id: 14 },
+                          badge: {
+                            rule: "repeated",
+                            type: "VideoBadge",
+                            id: 15
+                          },
+                          canPlay: { type: "bool", id: 16 },
+                          season: { type: "PGCSeason", id: 17 },
+                          playIcon: { type: "string", id: 18 },
+                          duration: { type: "int64", id: 19 },
+                          jumpUrl: { type: "string", id: 20 },
+                          badgeCategory: {
+                            rule: "repeated",
+                            type: "VideoBadge",
+                            id: 21
+                          },
+                          isFeature: { type: "bool", id: 22 }
+                        }
+                      },
+                      VideoSubType: {
+                        values: {
+                          VideoSubTypeNone: 0,
+                          VideoSubTypeBangumi: 1,
+                          VideoSubTypeMovie: 2,
+                          VideoSubTypeDocumentary: 3,
+                          VideoSubTypeDomestic: 4,
+                          VideoSubTypeTeleplay: 5
+                        }
+                      },
+                      MdlDynSubscription: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          adId: { type: "int64", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          title: { type: "string", id: 4 },
+                          cover: { type: "string", id: 5 },
+                          adTitle: { type: "string", id: 6 },
+                          badge: { type: "VideoBadge", id: 7 },
+                          tips: { type: "string", id: 8 }
+                        }
+                      },
+                      MdlDynSubscriptionNew: {
+                        oneofs: {
+                          item: { oneof: ["dynSubscription", "dynLiveRcmd"] }
+                        },
+                        fields: {
+                          style: { type: "MdlDynSubscriptionNewStyle", id: 1 },
+                          dynSubscription: {
+                            type: "MdlDynSubscription",
+                            id: 2
+                          },
+                          dynLiveRcmd: { type: "MdlDynLiveRcmd", id: 3 }
+                        }
+                      },
+                      MdlDynSubscriptionNewStyle: {
+                        values: {
+                          mdl_dyn_subscription_new_style_nont: 0,
+                          mdl_dyn_subscription_new_style_live: 1,
+                          mdl_dyn_subscription_new_style_draw: 2
+                        }
+                      },
+                      MdlDynUGCSeason: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          cover: { type: "string", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          coverLeftText1: { type: "string", id: 4 },
+                          coverLeftText2: { type: "string", id: 5 },
+                          coverLeftText3: { type: "string", id: 6 },
+                          id: { type: "int64", id: 7 },
+                          inlineURL: { type: "string", id: 8 },
+                          canPlay: { type: "bool", id: 9 },
+                          playIcon: { type: "string", id: 10 },
+                          avid: { type: "int64", id: 11 },
+                          cid: { type: "int64", id: 12 },
+                          dimension: { type: "Dimension", id: 13 },
+                          duration: { type: "int64", id: 14 },
+                          jumpUrl: { type: "string", id: 15 },
+                          badge: {
+                            rule: "repeated",
+                            type: "VideoBadge",
+                            id: 16
+                          }
+                        }
+                      },
+                      Module: {
+                        oneofs: {
+                          moduleItem: {
+                            oneof: [
+                              "moduleAuthor",
+                              "moduleDispute",
+                              "moduleDesc",
+                              "moduleDynamic",
+                              "moduleLikeUser",
+                              "moduleExtend",
+                              "moduleAdditional",
+                              "moduleStat",
+                              "moduleFold",
+                              "moduleComment",
+                              "moduleInteraction",
+                              "moduleAuthorForward",
+                              "moduleAd",
+                              "moduleBanner",
+                              "moduleItemNull",
+                              "moduleShareInfo",
+                              "moduleRecommend",
+                              "moduleTop",
+                              "moduleButtom",
+                              "moduleStat1",
+                              "moduleStory",
+                              "moduleTopic",
+                              "moduleTopicDetailsExt",
+                              "moduleTopTag",
+                              "moduleTopicBrief",
+                              "moduleTitle",
+                              "moduleButton",
+                              "moduleNotice",
+                              "moduleOpusSummary",
+                              "moduleCopyright",
+                              "moduleParagraph",
+                              "moduleBlocked"
+                            ]
+                          }
+                        },
+                        fields: {
+                          moduleType: { type: "DynModuleType", id: 1 },
+                          moduleAuthor: { type: "ModuleAuthor", id: 2 },
+                          moduleDispute: { type: "ModuleDispute", id: 3 },
+                          moduleDesc: { type: "ModuleDesc", id: 4 },
+                          moduleDynamic: { type: "ModuleDynamic", id: 5 },
+                          moduleLikeUser: { type: "ModuleLikeUser", id: 6 },
+                          moduleExtend: { type: "ModuleExtend", id: 7 },
+                          moduleAdditional: { type: "ModuleAdditional", id: 8 },
+                          moduleStat: { type: "ModuleStat", id: 9 },
+                          moduleFold: { type: "ModuleFold", id: 10 },
+                          moduleComment: { type: "ModuleComment", id: 11 },
+                          moduleInteraction: {
+                            type: "ModuleInteraction",
+                            id: 12
+                          },
+                          moduleAuthorForward: {
+                            type: "ModuleAuthorForward",
+                            id: 13
+                          },
+                          moduleAd: { type: "ModuleAd", id: 14 },
+                          moduleBanner: { type: "ModuleBanner", id: 15 },
+                          moduleItemNull: { type: "ModuleItemNull", id: 16 },
+                          moduleShareInfo: { type: "ModuleShareInfo", id: 17 },
+                          moduleRecommend: { type: "ModuleRecommend", id: 18 },
+                          moduleTop: { type: "ModuleTop", id: 19 },
+                          moduleButtom: { type: "ModuleButtom", id: 20 },
+                          moduleStat1: { type: "ModuleStat", id: 21 },
+                          moduleStory: { type: "ModuleStory", id: 22 },
+                          moduleTopic: { type: "ModuleTopic", id: 23 },
+                          moduleTopicDetailsExt: {
+                            type: "ModuleTopicDetailsExt",
+                            id: 24
+                          },
+                          moduleTopTag: { type: "ModuleTopTag", id: 25 },
+                          moduleTopicBrief: {
+                            type: "ModuleTopicBrief",
+                            id: 26
+                          },
+                          moduleTitle: { type: "ModuleTitle", id: 27 },
+                          moduleButton: { type: "ModuleButton", id: 28 },
+                          moduleNotice: { type: "ModuleNotice", id: 29 },
+                          moduleOpusSummary: {
+                            type: "ModuleOpusSummary",
+                            id: 30
+                          },
+                          moduleCopyright: { type: "ModuleCopyright", id: 31 },
+                          moduleParagraph: { type: "ModuleParagraph", id: 32 },
+                          moduleBlocked: { type: "ModuleBlocked", id: 33 }
+                        }
+                      },
+                      ModuleButton: {
+                        fields: { btn: { type: "IconButton", id: 1 } }
+                      },
+                      ModuleTitle: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          rightBtn: { type: "IconButton", id: 2 },
+                          titleStyle: { type: "int32", id: 3 }
+                        }
+                      },
+                      IconButton: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          iconHead: { type: "string", id: 2 },
+                          iconTail: { type: "string", id: 3 },
+                          jumpUri: { type: "string", id: 4 },
+                          routerAction: { type: "RouterAction", id: 5 }
+                        }
+                      },
+                      RouterAction: { values: { OPEN: 0, EMBED: 1 } },
+                      ModuleTopicBrief: {
+                        fields: { topic: { type: "TopicItem", id: 1 } }
+                      },
+                      TopicItem: {
+                        fields: {
+                          topicId: { type: "int64", id: 1 },
+                          topicName: { type: "string", id: 2 },
+                          url: { type: "string", id: 3 },
+                          desc: { type: "string", id: 4 },
+                          desc2: { type: "string", id: 5 },
+                          rcmdDesc: { type: "string", id: 6 },
+                          button: { type: "IconButton", id: 7 }
+                        }
+                      },
+                      ModuleTopicDetailsExt: {
+                        fields: { commentGuide: { type: "string", id: 1 } }
+                      },
+                      ModuleTopTag: {
+                        fields: { tagName: { type: "string", id: 1 } }
+                      },
+                      ModuleTopic: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          name: { type: "string", id: 2 },
+                          url: { type: "string", id: 3 }
+                        }
+                      },
+                      ModuleTop: {
+                        fields: {
+                          tpList: {
+                            rule: "repeated",
+                            type: "ThreePointItem",
+                            id: 1
+                          },
+                          archive: { type: "MdlDynArchive", id: 2 },
+                          author: { type: "ModuleAuthor", id: 3 },
+                          hiddenNavBar: { type: "bool", id: 4 }
+                        }
+                      },
+                      ModuleButtom: {
+                        fields: {
+                          moduleStat: { type: "ModuleStat", id: 1 },
+                          commentBox: { type: "bool", id: 2 },
+                          commentBoxMsg: { type: "string", id: 3 },
+                          interactionIcons: {
+                            rule: "repeated",
+                            type: "int32",
+                            id: 4
+                          },
+                          faces: {
+                            rule: "repeated",
+                            type: "InteractionFace",
+                            id: 5
+                          }
+                        }
+                      },
+                      ModuleStory: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          items: { rule: "repeated", type: "StoryItem", id: 2 },
+                          showPublishEntrance: { type: "bool", id: 3 },
+                          foldState: { type: "int64", id: 4 },
+                          uri: { type: "string", id: 5 },
+                          cover: { type: "string", id: 6 },
+                          publishText: { type: "string", id: 7 }
+                        }
+                      },
+                      StoryItem: {
+                        oneofs: { item: { oneof: ["storyArchive"] } },
+                        fields: {
+                          author: { type: "UserInfo", id: 1 },
+                          desc: { type: "string", id: 2 },
+                          status: { type: "int64", id: 3 },
+                          type: { type: "RcmdType", id: 4 },
+                          storyArchive: { type: "StoryArchive", id: 5 }
+                        }
+                      },
+                      StoryArchive: {
+                        fields: {
+                          cover: { type: "string", id: 1 },
+                          aid: { type: "int64", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          dimension: { type: "Dimension", id: 4 }
+                        }
+                      },
+                      ModuleAd: {
+                        fields: {
+                          sourceContent: { type: "google.protobuf.Any", id: 1 },
+                          moduleAuthor: { type: "ModuleAuthor", id: 2 },
+                          adContentType: { type: "int32", id: 3 },
+                          coverLeftText1: { type: "string", id: 4 },
+                          coverLeftText2: { type: "string", id: 5 },
+                          coverLeftText3: { type: "string", id: 6 }
+                        }
+                      },
+                      ModuleAdditional: {
+                        oneofs: {
+                          item: {
+                            oneof: [
+                              "pgc",
+                              "goods",
+                              "vote",
+                              "common",
+                              "esport",
+                              "vote2",
+                              "ugc",
+                              "up"
+                            ]
+                          }
+                        },
+                        fields: {
+                          type: { type: "AdditionalType", id: 1 },
+                          pgc: { type: "AdditionalPGC", id: 2 },
+                          goods: { type: "AdditionGoods", id: 3 },
+                          vote: { type: "AdditionVote", id: 4 },
+                          common: { type: "AdditionCommon", id: 5 },
+                          esport: { type: "AdditionEsport", id: 6 },
+                          vote2: { type: "AdditionVote2", id: 8 },
+                          ugc: { type: "AdditionUgc", id: 9 },
+                          up: { type: "AdditionUP", id: 10 },
+                          rid: { type: "int64", id: 7 },
+                          needWriteCalender: { type: "bool", id: 11 }
+                        }
+                      },
+                      ModuleAuthor: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          ptimeLabelText: { type: "string", id: 2 },
+                          author: { type: "UserInfo", id: 3 },
+                          decorateCard: { type: "DecorateCard", id: 4 },
+                          uri: { type: "string", id: 5 },
+                          tpList: {
+                            rule: "repeated",
+                            type: "ThreePointItem",
+                            id: 6
+                          },
+                          badgeType: { type: "ModuleAuthorBadgeType", id: 7 },
+                          badgeButton: {
+                            type: "ModuleAuthorBadgeButton",
+                            id: 8
+                          },
+                          attend: { type: "int32", id: 9 },
+                          relation: { type: "Relation", id: 10 },
+                          weight: { type: "Weight", id: 11 },
+                          showFollow: { type: "bool", id: 12 },
+                          isTop: { type: "bool", id: 13 },
+                          ptimeLocationText: { type: "string", id: 14 },
+                          showLevel: { type: "bool", id: 15 },
+                          onlyFans: { type: "OnlyFans", id: 16 }
+                        }
+                      },
+                      ModuleAuthorBadgeType: {
+                        values: {
+                          module_author_badge_type_none: 0,
+                          module_author_badge_type_threePoint: 1,
+                          module_author_badge_type_button: 2,
+                          module_author_badge_type_weight: 3
+                        }
+                      },
+                      Weight: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          items: {
+                            rule: "repeated",
+                            type: "WeightItem",
+                            id: 2
+                          },
+                          icon: { type: "string", id: 3 }
+                        }
+                      },
+                      WeightItem: {
+                        oneofs: {
+                          item: { oneof: ["weightButton", "weightDislike"] }
+                        },
+                        fields: {
+                          type: { type: "WeightType", id: 1 },
+                          weightButton: { type: "WeightButton", id: 2 },
+                          weightDislike: { type: "WeightDislike", id: 3 }
+                        }
+                      },
+                      WeightDislike: {
+                        fields: {
+                          feedBackType: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 }
+                        }
+                      },
+                      WeightButton: {
+                        fields: {
+                          jumpUrl: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 }
+                        }
+                      },
+                      WeightType: {
+                        values: {
+                          weight_none: 0,
+                          weight_dislike: 1,
+                          weight_jump: 2
+                        }
+                      },
+                      ModuleAuthorBadgeButton: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          state: { type: "int32", id: 3 },
+                          id: { type: "int64", id: 4 }
+                        }
+                      },
+                      ModuleAuthorForward: {
+                        fields: {
+                          title: {
+                            rule: "repeated",
+                            type: "ModuleAuthorForwardTitle",
+                            id: 1
+                          },
+                          url: { type: "string", id: 2 },
+                          uid: { type: "int64", id: 3 },
+                          ptimeLabelText: { type: "string", id: 4 },
+                          showFollow: { type: "bool", id: 5 },
+                          faceUrl: { type: "string", id: 6 },
+                          relation: { type: "Relation", id: 7 },
+                          tpList: {
+                            rule: "repeated",
+                            type: "ThreePointItem",
+                            id: 8
+                          }
+                        }
+                      },
+                      ModuleAuthorForwardTitle: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          url: { type: "string", id: 2 }
+                        }
+                      },
+                      ModuleBanner: {
+                        oneofs: { item: { oneof: ["user"] } },
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          type: { type: "ModuleBannerType", id: 2 },
+                          user: { type: "ModuleBannerUser", id: 3 },
+                          dislikeText: { type: "string", id: 4 },
+                          dislikeIcon: { type: "string", id: 5 }
+                        }
+                      },
+                      ModuleBannerType: {
+                        values: {
+                          module_banner_type_none: 0,
+                          module_banner_type_user: 1
+                        }
+                      },
+                      ModuleBannerUser: {
+                        fields: {
+                          list: {
+                            rule: "repeated",
+                            type: "ModuleBannerUserItem",
+                            id: 1
+                          }
+                        }
+                      },
+                      ModuleBannerUserItem: {
+                        fields: {
+                          face: { type: "string", id: 1 },
+                          name: { type: "string", id: 2 },
+                          uid: { type: "int64", id: 3 },
+                          liveState: { type: "LiveState", id: 4 },
+                          official: { type: "OfficialVerify", id: 5 },
+                          vip: { type: "VipInfo", id: 6 },
+                          label: { type: "string", id: 7 },
+                          button: { type: "AdditionalButton", id: 8 },
+                          uri: { type: "string", id: 9 },
+                          relation: { type: "Relation", id: 10 }
+                        }
+                      },
+                      ModuleComment: {
+                        fields: {
+                          cmtShowItem: {
+                            rule: "repeated",
+                            type: "CmtShowItem",
+                            id: 1
+                          }
+                        }
+                      },
+                      ModuleDesc: {
+                        fields: {
+                          desc: {
+                            rule: "repeated",
+                            type: "Description",
+                            id: 1
+                          },
+                          jumpUri: { type: "string", id: 2 },
+                          text: { type: "string", id: 3 }
+                        }
+                      },
+                      ModuleDescGoods: {
+                        fields: {
+                          sourceType: { type: "int32", id: 1 },
+                          jumpUrl: { type: "string", id: 2 },
+                          schemaUrl: { type: "string", id: 3 },
+                          itemId: { type: "int64", id: 4 },
+                          openWhiteList: {
+                            rule: "repeated",
+                            type: "string",
+                            id: 5
+                          },
+                          userWebV2: { type: "bool", id: 6 },
+                          adMark: { type: "string", id: 7 },
+                          schemaPackageName: { type: "string", id: 8 },
+                          goodsJumpType: { type: "GoodsJumpType", id: 9 },
+                          appName: { type: "string", id: 10 }
+                        }
+                      },
+                      ModuleDispute: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          desc: { type: "string", id: 2 },
+                          uri: { type: "string", id: 3 }
+                        }
+                      },
+                      ModuleDynamic: {
+                        oneofs: {
+                          moduleItem: {
+                            oneof: [
+                              "dynArchive",
+                              "dynPgc",
+                              "dynCourSeason",
+                              "dynCourBatch",
+                              "dynForward",
+                              "dynDraw",
+                              "dynArticle",
+                              "dynMusic",
+                              "dynCommon",
+                              "dynCommonLive",
+                              "dynMedialist",
+                              "dynApplet",
+                              "dynSubscription",
+                              "dynLiveRcmd",
+                              "dynUgcSeason",
+                              "dynSubscriptionNew",
+                              "mdlDynCourUp",
+                              "mdlDynTopicSet"
+                            ]
+                          }
+                        },
+                        fields: {
+                          type: { type: "ModuleDynamicType", id: 1 },
+                          dynArchive: { type: "MdlDynArchive", id: 2 },
+                          dynPgc: { type: "MdlDynPGC", id: 3 },
+                          dynCourSeason: { type: "MdlDynCourSeason", id: 4 },
+                          dynCourBatch: { type: "MdlDynCourBatch", id: 5 },
+                          dynForward: { type: "MdlDynForward", id: 6 },
+                          dynDraw: { type: "MdlDynDraw", id: 7 },
+                          dynArticle: { type: "MdlDynArticle", id: 8 },
+                          dynMusic: { type: "MdlDynMusic", id: 9 },
+                          dynCommon: { type: "MdlDynCommon", id: 10 },
+                          dynCommonLive: { type: "MdlDynLive", id: 11 },
+                          dynMedialist: { type: "MdlDynMedialist", id: 12 },
+                          dynApplet: { type: "MdlDynApplet", id: 13 },
+                          dynSubscription: {
+                            type: "MdlDynSubscription",
+                            id: 14
+                          },
+                          dynLiveRcmd: { type: "MdlDynLiveRcmd", id: 15 },
+                          dynUgcSeason: { type: "MdlDynUGCSeason", id: 16 },
+                          dynSubscriptionNew: {
+                            type: "MdlDynSubscriptionNew",
+                            id: 17
+                          },
+                          mdlDynCourUp: { type: "MdlDynCourUp", id: 18 },
+                          mdlDynTopicSet: { type: "MdlDynTopicSet", id: 19 }
+                        }
+                      },
+                      MdlDynTopicSet: {
+                        fields: {
+                          topics: {
+                            rule: "repeated",
+                            type: "TopicItem",
+                            id: 1
+                          },
+                          moreBtn: { type: "IconButton", id: 2 },
+                          topicSetId: { type: "int64", id: 3 },
+                          pushId: { type: "int64", id: 4 }
+                        }
+                      },
+                      MdlDynCourUp: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          desc: { type: "string", id: 2 },
+                          cover: { type: "string", id: 3 },
+                          uri: { type: "string", id: 4 },
+                          text1: { type: "string", id: 5 },
+                          badge: { type: "VideoBadge", id: 6 },
+                          playIcon: { type: "string", id: 7 },
+                          canPlay: { type: "bool", id: 8 },
+                          isPreview: { type: "bool", id: 9 },
+                          avid: { type: "int64", id: 10 },
+                          cid: { type: "int64", id: 11 },
+                          epid: { type: "int64", id: 12 },
+                          duration: { type: "int64", id: 13 },
+                          seasonId: { type: "int64", id: 14 }
+                        }
+                      },
+                      ModuleDynamicType: {
+                        values: {
+                          mdl_dyn_archive: 0,
+                          mdl_dyn_pgc: 1,
+                          mdl_dyn_cour_season: 2,
+                          mdl_dyn_cour_batch: 3,
+                          mdl_dyn_forward: 4,
+                          mdl_dyn_draw: 5,
+                          mdl_dyn_article: 6,
+                          mdl_dyn_music: 7,
+                          mdl_dyn_common: 8,
+                          mdl_dyn_live: 9,
+                          mdl_dyn_medialist: 10,
+                          mdl_dyn_applet: 11,
+                          mdl_dyn_subscription: 12,
+                          mdl_dyn_live_rcmd: 13,
+                          mdl_dyn_ugc_season: 14,
+                          mdl_dyn_subscription_new: 15,
+                          mdl_dyn_cour_up: 16,
+                          mdl_dyn_topic_set: 17
+                        }
+                      },
+                      ModuleExtend: {
+                        fields: {
+                          extend: {
+                            rule: "repeated",
+                            type: "ModuleExtendItem",
+                            id: 1
+                          },
+                          uri: { type: "string", id: 2 }
+                        }
+                      },
+                      ModuleExtendItem: {
+                        oneofs: {
+                          extend: {
+                            oneof: [
+                              "extInfoTopic",
+                              "extInfoLbs",
+                              "extInfoHot",
+                              "extInfoGame",
+                              "extInfoCommon",
+                              "extInfoOgv"
+                            ]
+                          }
+                        },
+                        fields: {
+                          type: { type: "DynExtendType", id: 1 },
+                          extInfoTopic: { type: "ExtInfoTopic", id: 2 },
+                          extInfoLbs: { type: "ExtInfoLBS", id: 3 },
+                          extInfoHot: { type: "ExtInfoHot", id: 4 },
+                          extInfoGame: { type: "ExtInfoGame", id: 5 },
+                          extInfoCommon: { type: "ExtInfoCommon", id: 6 },
+                          extInfoOgv: { type: "ExtInfoOGV", id: 7 }
+                        }
+                      },
+                      ModuleFold: {
+                        fields: {
+                          foldType: { type: "FoldType", id: 1 },
+                          text: { type: "string", id: 2 },
+                          foldIds: { type: "string", id: 3 },
+                          foldUsers: {
+                            rule: "repeated",
+                            type: "UserInfo",
+                            id: 4
+                          },
+                          topicMergedResource: {
+                            type: "TopicMergedResource",
+                            id: 5
+                          }
+                        }
+                      },
+                      FoldType: {
+                        values: {
+                          FoldTypeZore: 0,
+                          FoldTypePublish: 1,
+                          FoldTypeFrequent: 2,
+                          FoldTypeUnite: 3,
+                          FoldTypeLimit: 4,
+                          FoldTypeTopicMerged: 5
+                        }
+                      },
+                      ModuleInteraction: {
+                        fields: {
+                          interactionItem: {
+                            rule: "repeated",
+                            type: "InteractionItem",
+                            id: 1
+                          }
+                        }
+                      },
+                      ModuleItemNull: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          text: { type: "string", id: 2 }
+                        }
+                      },
+                      ModuleLikeUser: {
+                        fields: {
+                          likeUsers: {
+                            rule: "repeated",
+                            type: "LikeUser",
+                            id: 1
+                          },
+                          displayText: { type: "string", id: 2 }
+                        }
+                      },
+                      ModuleRecommend: {
+                        fields: {
+                          moduleTitle: { type: "string", id: 1 },
+                          image: { type: "string", id: 2 },
+                          tag: { type: "string", id: 3 },
+                          title: { type: "string", id: 4 },
+                          jumpUrl: { type: "string", id: 5 },
+                          ad: { type: "string", id: 6 }
+                        }
+                      },
+                      ModuleShareInfo: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          shareChannels: {
+                            rule: "repeated",
+                            type: "ShareChannel",
+                            id: 2
+                          },
+                          shareOrigin: { type: "string", id: 3 },
+                          oid: { type: "string", id: 4 },
+                          sid: { type: "string", id: 5 }
+                        }
+                      },
+                      ModuleStat: {
+                        fields: {
+                          repost: { type: "int64", id: 1 },
+                          like: { type: "int64", id: 2 },
+                          reply: { type: "int64", id: 3 },
+                          likeInfo: { type: "LikeInfo", id: 4 },
+                          noComment: { type: "bool", id: 5 },
+                          noForward: { type: "bool", id: 6 },
+                          replyUrl: { type: "string", id: 7 },
+                          noCommentText: { type: "string", id: 8 },
+                          noForwardText: { type: "string", id: 9 },
+                          favorite: { type: "int64", id: 10 },
+                          isFavorite: { type: "bool", id: 11 }
+                        }
+                      },
+                      Nameplate: {
+                        fields: {
+                          nid: { type: "int64", id: 1 },
+                          name: { type: "string", id: 2 },
+                          image: { type: "string", id: 3 },
+                          imageSmall: { type: "string", id: 4 },
+                          level: { type: "string", id: 5 },
+                          condition: { type: "string", id: 6 }
+                        }
+                      },
+                      OfficialVerify: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          desc: { type: "string", id: 2 },
+                          isAtten: { type: "int32", id: 3 }
+                        }
+                      },
+                      PGCSeason: {
+                        fields: {
+                          isFinish: { type: "int32", id: 1 },
+                          title: { type: "string", id: 2 },
+                          type: { type: "int32", id: 3 }
+                        }
+                      },
+                      Relation: {
+                        fields: {
+                          status: { type: "RelationStatus", id: 1 },
+                          isFollow: { type: "int32", id: 2 },
+                          isFollowed: { type: "int32", id: 3 },
+                          title: { type: "string", id: 4 }
+                        }
+                      },
+                      RelationStatus: {
+                        values: {
+                          relation_status_none: 0,
+                          relation_status_nofollow: 1,
+                          relation_status_follow: 2,
+                          relation_status_followed: 3,
+                          relation_status_mutual_concern: 4,
+                          relation_status_special: 5
+                        }
+                      },
+                      ShareChannel: {
+                        fields: {
+                          name: { type: "string", id: 1 },
+                          image: { type: "string", id: 2 },
+                          channel: { type: "string", id: 3 },
+                          reserve: { type: "ShareReserve", id: 4 }
+                        }
+                      },
+                      ShareReserve: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          desc: { type: "string", id: 2 },
+                          qrCodeIcon: { type: "string", id: 3 },
+                          qrCodeText: { type: "string", id: 4 },
+                          qrCodeUrl: { type: "string", id: 5 },
+                          userInfo: { type: "AdditionUserInfo", id: 6 }
+                        }
+                      },
+                      ThreePointAttention: {
+                        fields: {
+                          attentionIcon: { type: "string", id: 1 },
+                          attentionText: { type: "string", id: 2 },
+                          notAttentionIcon: { type: "string", id: 3 },
+                          notAttentionText: { type: "string", id: 4 },
+                          status: { type: "ThreePointAttentionStatus", id: 5 }
+                        }
+                      },
+                      ThreePointAttentionStatus: {
+                        values: { tp_not_attention: 0, tp_attention: 1 }
+                      },
+                      ThreePointAutoPlay: {
+                        fields: {
+                          openIcon: { type: "string", id: 1 },
+                          openText: { type: "string", id: 2 },
+                          closeIcon: { type: "string", id: 3 },
+                          closeText: { type: "string", id: 4 },
+                          openTextV2: { type: "string", id: 5 },
+                          closeTextV2: { type: "string", id: 6 },
+                          onlyIcon: { type: "string", id: 7 },
+                          onlyText: { type: "string", id: 8 },
+                          openIconV2: { type: "string", id: 9 },
+                          closeIconV2: { type: "string", id: 10 }
+                        }
+                      },
+                      ThreePointDefault: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          id: { type: "string", id: 4 },
+                          toast: { type: "ThreePointDefaultToast", id: 5 }
+                        }
+                      },
+                      ThreePointDefaultToast: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          desc: { type: "string", id: 2 }
+                        }
+                      },
+                      ThreePointDislike: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 }
+                        }
+                      },
+                      ThreePointFavorite: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          id: { type: "int64", id: 3 },
+                          isFavourite: { type: "bool", id: 4 },
+                          cancelIcon: { type: "string", id: 5 },
+                          cancelTitle: { type: "string", id: 6 }
+                        }
+                      },
+                      ThreePointItem: {
+                        oneofs: {
+                          item: {
+                            oneof: [
+                              "default",
+                              "autoPlayer",
+                              "share",
+                              "attention",
+                              "wait",
+                              "dislike",
+                              "favorite",
+                              "threePointTop",
+                              "threePointComment",
+                              "threePointHide",
+                              "threePointTopicIrrelevant",
+                              "threePointDynEdit",
+                              "threePointDynCoin"
+                            ]
+                          }
+                        },
+                        fields: {
+                          type: { type: "ThreePointType", id: 1 },
+                          default: { type: "ThreePointDefault", id: 2 },
+                          autoPlayer: { type: "ThreePointAutoPlay", id: 3 },
+                          share: { type: "ThreePointShare", id: 4 },
+                          attention: { type: "ThreePointAttention", id: 5 },
+                          wait: { type: "ThreePointWait", id: 6 },
+                          dislike: { type: "ThreePointDislike", id: 7 },
+                          favorite: { type: "ThreePointFavorite", id: 8 },
+                          threePointTop: { type: "ThreePointTop", id: 9 },
+                          threePointComment: {
+                            type: "ThreePointComment",
+                            id: 10
+                          },
+                          threePointHide: { type: "ThreePointHide", id: 11 },
+                          threePointTopicIrrelevant: {
+                            type: "ThreePointTopicIrrelevant",
+                            id: 12
+                          },
+                          threePointDynEdit: {
+                            type: "ThreePointDynEdit",
+                            id: 13
+                          },
+                          threePointDynCoin: {
+                            type: "ThreePointDynCoin",
+                            id: 14
+                          }
+                        }
+                      },
+                      ThreePointTopicIrrelevant: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          toast: { type: "string", id: 3 },
+                          topicId: { type: "int64", id: 4 },
+                          resId: { type: "int64", id: 5 },
+                          resType: { type: "int64", id: 6 },
+                          reason: { type: "string", id: 7 }
+                        }
+                      },
+                      ThreePointHide: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          interactive: {
+                            type: "ThreePointHideInteractive",
+                            id: 3
+                          },
+                          blookFid: { type: "int64", id: 4 },
+                          blookType: { type: "string", id: 5 }
+                        }
+                      },
+                      ThreePointHideInteractive: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          confirm: { type: "string", id: 2 },
+                          cancel: { type: "string", id: 3 },
+                          toast: { type: "string", id: 4 }
+                        }
+                      },
+                      ThreePointComment: {
+                        fields: {
+                          upSelection: { type: "CommentDetail", id: 1 },
+                          upClose: { type: "CommentDetail", id: 2 },
+                          icon: { type: "string", id: 3 },
+                          title: { type: "string", id: 4 }
+                        }
+                      },
+                      CommentDetail: {
+                        fields: {
+                          canModify: { type: "bool", id: 1 },
+                          status: { type: "int64", id: 2 }
+                        }
+                      },
+                      ThreePointTop: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          type: { type: "TopType", id: 3 }
+                        }
+                      },
+                      TopType: { values: { top_none: 0, top_cancel: 1 } },
+                      ThreePointShare: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          channel: {
+                            rule: "repeated",
+                            type: "ThreePointShareChannel",
+                            id: 3
+                          },
+                          channelName: { type: "string", id: 4 },
+                          reserve: { type: "ShareReserve", id: 5 }
+                        }
+                      },
+                      ThreePointShareChannel: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 }
+                        }
+                      },
+                      ThreePointType: {
+                        values: {
+                          tp_none: 0,
+                          background: 1,
+                          auto_play: 2,
+                          share: 3,
+                          wait: 4,
+                          attention: 5,
+                          report: 6,
+                          delete: 7,
+                          dislike: 8,
+                          favorite: 9,
+                          top: 10,
+                          comment: 11,
+                          hide: 12,
+                          campus_delete: 13,
+                          topic_irrelevant: 14,
+                          batch_cancel: 15,
+                          topic_set_cancel: 16,
+                          dynamic_edit: 17,
+                          create_video: 18,
+                          coin: 19
+                        }
+                      },
+                      ThreePointWait: {
+                        fields: {
+                          additionIcon: { type: "string", id: 1 },
+                          additionText: { type: "string", id: 2 },
+                          noAdditionIcon: { type: "string", id: 3 },
+                          noAdditionText: { type: "string", id: 4 },
+                          id: { type: "int64", id: 5 }
+                        }
+                      },
+                      TopicButton: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          jumpUri: { type: "string", id: 3 },
+                          redDot: { type: "bool", id: 4 }
+                        }
+                      },
+                      TopicList: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          topicListItem: {
+                            rule: "repeated",
+                            type: "TopicListItem",
+                            id: 2
+                          },
+                          actButton: { type: "TopicButton", id: 3 },
+                          moreButton: { type: "TopicButton", id: 4 },
+                          serverInfo: { type: "string", id: 5 },
+                          subTitle: { type: "string", id: 6 },
+                          expStyle: { type: "int32", id: 7 },
+                          titleIcon: { type: "string", id: 8 }
+                        }
+                      },
+                      TopicListItem: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          iconTitle: { type: "string", id: 2 },
+                          topicId: { type: "int64", id: 3 },
+                          topicName: { type: "string", id: 4 },
+                          url: { type: "string", id: 5 },
+                          pos: { type: "int64", id: 6 },
+                          serverInfo: { type: "string", id: 7 },
+                          headIconUrl: { type: "string", id: 8 },
+                          upMid: { type: "int64", id: 9 },
+                          tailIconUrl: { type: "string", id: 10 },
+                          extension: { type: "string", id: 11 },
+                          position: { type: "int64", id: 12 }
+                        }
+                      },
+                      Unfollow: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          list: {
+                            rule: "repeated",
+                            type: "UnfollowUserItem",
+                            id: 2
+                          },
+                          trackId: { type: "string", id: 3 }
+                        }
+                      },
+                      UnfollowUserItem: {
+                        fields: {
+                          hasUpdate: { type: "bool", id: 1 },
+                          face: { type: "string", id: 2 },
+                          name: { type: "string", id: 3 },
+                          uid: { type: "int64", id: 4 },
+                          pos: { type: "int32", id: 5 },
+                          liveState: { type: "LiveState", id: 6 },
+                          official: { type: "OfficialVerify", id: 7 },
+                          vip: { type: "VipInfo", id: 8 },
+                          sign: { type: "string", id: 9 },
+                          label: { type: "string", id: 10 },
+                          button: { type: "AdditionalButton", id: 11 },
+                          uri: { type: "string", id: 12 }
+                        }
+                      },
+                      UpListItem: {
+                        fields: {
+                          hasUpdate: { type: "bool", id: 1 },
+                          face: { type: "string", id: 2 },
+                          name: { type: "string", id: 3 },
+                          uid: { type: "int64", id: 4 },
+                          pos: { type: "int64", id: 5 },
+                          userItemType: { type: "UserItemType", id: 6 },
+                          displayStyleDay: { type: "UserItemStyle", id: 7 },
+                          displayStyleNight: { type: "UserItemStyle", id: 8 },
+                          styleId: { type: "int64", id: 9 },
+                          liveState: { type: "LiveState", id: 10 },
+                          separator: { type: "bool", id: 11 },
+                          uri: { type: "string", id: 12 },
+                          isRecall: { type: "bool", id: 13 }
+                        }
+                      },
+                      UserItemType: {
+                        values: {
+                          user_item_type_none: 0,
+                          user_item_type_live: 1,
+                          user_item_type_live_custom: 2,
+                          user_item_type_normal: 3,
+                          user_item_type_extend: 4,
+                          user_item_type_premiere_reserve: 5,
+                          user_item_type_premiere: 6
+                        }
+                      },
+                      UpListMoreLabel: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 }
+                        }
+                      },
+                      UserInfo: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          name: { type: "string", id: 2 },
+                          face: { type: "string", id: 3 },
+                          official: { type: "OfficialVerify", id: 4 },
+                          vip: { type: "VipInfo", id: 5 },
+                          live: { type: "LiveInfo", id: 6 },
+                          uri: { type: "string", id: 7 },
+                          pendant: { type: "UserPendant", id: 8 },
+                          nameplate: { type: "Nameplate", id: 9 },
+                          level: { type: "int32", id: 10 },
+                          sign: { type: "string", id: 11 },
+                          faceNft: { type: "int32", id: 12 },
+                          faceNftNew: { type: "int32", id: 13 },
+                          nftInfo: { type: "NFTInfo", id: 14 },
+                          isSeniorMember: { type: "int32", id: 15 },
+                          avatar: {
+                            type: "bilibili.dagw.component.avatar.v1.AvatarItem",
+                            id: 16
+                          }
+                        }
+                      },
+                      UserItemStyle: {
+                        fields: {
+                          rectText: { type: "string", id: 1 },
+                          rectTextColor: { type: "string", id: 2 },
+                          rectIcon: { type: "string", id: 3 },
+                          rectBgColor: { type: "string", id: 4 },
+                          outerAnimation: { type: "string", id: 5 }
+                        }
+                      },
+                      UserPendant: {
+                        fields: {
+                          pid: { type: "int64", id: 1 },
+                          name: { type: "string", id: 2 },
+                          image: { type: "string", id: 3 },
+                          expire: { type: "int64", id: 4 }
+                        }
+                      },
+                      VideoBadge: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          textColor: { type: "string", id: 2 },
+                          textColorNight: { type: "string", id: 3 },
+                          bgColor: { type: "string", id: 4 },
+                          bgColorNight: { type: "string", id: 5 },
+                          borderColor: { type: "string", id: 6 },
+                          borderColorNight: { type: "string", id: 7 },
+                          bgStyle: { type: "int32", id: 8 },
+                          bgAlpha: { type: "int32", id: 9 },
+                          bgAlphaNight: { type: "int32", id: 10 }
+                        }
+                      },
+                      VipInfo: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          status: { type: "int32", id: 2 },
+                          dueDate: { type: "int64", id: 3 },
+                          label: { type: "VipLabel", id: 4 },
+                          themeType: { type: "int32", id: 5 },
+                          avatarSubscript: { type: "int32", id: 6 },
+                          nicknameColor: { type: "string", id: 7 }
+                        }
+                      },
+                      VipLabel: {
+                        fields: {
+                          path: { type: "string", id: 1 },
+                          text: { type: "string", id: 2 },
+                          labelTheme: { type: "string", id: 3 }
+                        }
+                      },
+                      NFTInfo: {
+                        fields: {
+                          regionType: { type: "NFTRegionType", id: 1 },
+                          regionIcon: { type: "string", id: 2 },
+                          regionShowStatus: { type: "NFTShowStatus", id: 3 }
+                        }
+                      },
+                      NFTRegionType: {
+                        values: {
+                          nft_region_default: 0,
+                          nft_region_mainlang: 1,
+                          nft_region_gat: 2
+                        }
+                      },
+                      NFTShowStatus: {
+                        values: {
+                          nft_show_default: 0,
+                          nft_show_zoominmainlang: 1,
+                          nft_show_raw: 2
+                        }
+                      },
+                      ModuleOpusSummary: {
+                        fields: {
+                          title: { type: "Paragraph", id: 1 },
+                          summary: { type: "Paragraph", id: 2 },
+                          summaryJumpBtnText: { type: "string", id: 3 },
+                          covers: {
+                            rule: "repeated",
+                            type: "MdlDynDrawItem",
+                            id: 4
+                          }
+                        }
+                      },
+                      Paragraph: {
+                        oneofs: {
+                          content: { oneof: ["text", "pic", "line", "card"] }
+                        },
+                        fields: {
+                          paraType: { type: "ParagraphType", id: 1 },
+                          paraFormat: { type: "ParagraphFormat", id: 2 },
+                          text: { type: "TextParagraph", id: 3 },
+                          pic: { type: "PicParagraph", id: 4 },
+                          line: { type: "LineParagraph", id: 5 },
+                          card: { type: "CardParagraph", id: 6 }
+                        }
+                      },
+                      ParagraphType: {
+                        values: {
+                          INVALID: 0,
+                          TEXT: 1,
+                          PICTURES: 2,
+                          LINE: 3,
+                          REFERENCE: 4,
+                          SORTED_LIST: 5,
+                          UNSORTED_LIST: 6,
+                          LINK_CARD: 7
+                        }
+                      },
+                      ParagraphFormat: {
+                        fields: {
+                          align: { type: "ParagraphAlign", id: 1 },
+                          listFormat: { type: "ListFormat", id: 2 }
+                        }
+                      },
+                      ParagraphAlign: {
+                        values: { LEFT: 0, MIDDLE: 1, RIGHT: 2 }
+                      },
+                      ListFormat: {
+                        fields: {
+                          level: { type: "int32", id: 1 },
+                          order: { type: "int32", id: 2 },
+                          theme: { type: "string", id: 3 }
+                        }
+                      },
+                      TextParagraph: {
+                        fields: {
+                          nodes: { rule: "repeated", type: "TextNode", id: 1 }
+                        }
+                      },
+                      TextNode: {
+                        oneofs: { text: { oneof: ["word", "emote", "link"] } },
+                        fields: {
+                          nodeType: { type: "TextNodeType", id: 1 },
+                          rawText: { type: "string", id: 2 },
+                          word: { type: "WordNode", id: 3 },
+                          emote: { type: "EmoteNode", id: 4 },
+                          link: { type: "LinkNode", id: 5 }
+                        }
+                      },
+                      TextNodeType: {
+                        values: {
+                          INVALID1: 0,
+                          WORDS: 1,
+                          EMOTE: 2,
+                          AT: 3,
+                          BIZ_LINK: 4
+                        }
+                      },
+                      WordNode: {
+                        fields: {
+                          words: { type: "string", id: 1 },
+                          fontSize: { type: "double", id: 2 },
+                          color: { type: "Colors", id: 3 },
+                          style: { type: "WordNodeStyle", id: 4 }
+                        }
+                      },
+                      Colors: {
+                        fields: {
+                          colorDay: { type: "string", id: 1 },
+                          colorNight: { type: "string", id: 2 }
+                        }
+                      },
+                      WordNodeStyle: {
+                        fields: {
+                          bold: { type: "bool", id: 1 },
+                          italic: { type: "bool", id: 2 },
+                          strikethrough: { type: "bool", id: 3 },
+                          underline: { type: "bool", id: 4 }
+                        }
+                      },
+                      EmoteNode: {
+                        fields: {
+                          rawText: { type: "WordNode", id: 1 },
+                          emoteUrl: { type: "string", id: 2 },
+                          emoteWidth: { type: "EmoteSize", id: 3 }
+                        }
+                      },
+                      EmoteSize: {
+                        fields: {
+                          width: { type: "double", id: 1 },
+                          emojiSize: { type: "int32", id: 2 }
+                        }
+                      },
+                      LinkNode: {
+                        fields: {
+                          showText: { type: "WordNode", id: 1 },
+                          link: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 },
+                          iconSuffix: { type: "string", id: 4 },
+                          linkType: { type: "string", id: 5 },
+                          linkTypeEnum: { type: "LinkNodeType", id: 6 },
+                          bizId: { type: "string", id: 7 },
+                          timestamp: { type: "int64", id: 8 },
+                          goodsItem: { type: "GoodsItem", id: 9 }
+                        }
+                      },
+                      LinkNodeType: {
+                        values: {
+                          INVALID2: 0,
+                          VIDEO: 1,
+                          RESERVE: 2,
+                          VOTE: 3,
+                          LIVE: 4,
+                          LOTTERY: 5,
+                          MATCH: 6,
+                          GOODS: 7,
+                          OGV_SS: 8,
+                          OGV_EP: 9,
+                          MANGA: 10,
+                          CHEESE: 11,
+                          VIDEO_TS: 12,
+                          AT1: 13,
+                          HASH_TAG: 14,
+                          ARTICLE: 15,
+                          URL: 16,
+                          MAIL: 17,
+                          LBS: 18,
+                          ACTIVITY: 19,
+                          ATTACH_CARD_OFFICIAL_ACTIVITY: 20,
+                          GAME: 21,
+                          DECORATION: 22,
+                          UP_TOPIC: 23,
+                          UP_ACTIVITY: 24,
+                          UP_MAOER: 25,
+                          MEMBER_GOODS: 26,
+                          OPENMALL_UP_ITEMS: 27
+                        }
+                      },
+                      PicParagraph: {
+                        fields: {
+                          pics: { type: "MdlDynDraw", id: 1 },
+                          style: { type: "PicParagraphStyle", id: 2 }
+                        }
+                      },
+                      PicParagraphStyle: {
+                        values: { INVALID3: 0, NINE_CELL: 1, BIG_SCROLL: 2 }
+                      },
+                      LineParagraph: {
+                        fields: { pic: { type: "MdlDynDrawItem", id: 1 } }
+                      },
+                      CardParagraph: {
+                        fields: {
+                          additionalCard: { type: "ModuleAdditional", id: 1 }
+                        }
+                      },
+                      OnlyFansProperty: {
+                        fields: {
+                          hasPrivilege: { type: "bool", id: 1 },
+                          isOnlyFans: { type: "bool", id: 2 }
+                        }
+                      },
+                      DynFeatureGate: {
+                        fields: { enhancedInteraction: { type: "bool", id: 1 } }
+                      },
+                      ModuleNotice: {
+                        fields: {
+                          identity: { type: "string", id: 1 },
+                          icon: { type: "string", id: 2 },
+                          title: { type: "string", id: 3 },
+                          url: { type: "string", id: 4 },
+                          noticeType: { type: "int32", id: 5 }
+                        }
+                      },
+                      ModuleCopyright: {
+                        fields: {
+                          leftText: { type: "string", id: 1 },
+                          rightText: { type: "string", id: 2 }
+                        }
+                      },
+                      ModuleParagraph: {
+                        fields: {
+                          paragraph: { type: "Paragraph", id: 1 },
+                          isArticleTitle: { type: "bool", id: 2 },
+                          paraSpacing: { type: "ParaSpacing", id: 3 }
+                        }
+                      },
+                      ParaSpacing: {
+                        fields: {
+                          spacingBeforePara: { type: "double", id: 1 },
+                          spacingAfterPara: { type: "double", id: 2 },
+                          lineSpacing: { type: "double", id: 3 }
+                        }
+                      },
+                      ModuleBlocked: {
+                        fields: {
+                          icon: { type: "ImageSet", id: 1 },
+                          bgImg: { type: "ImageSet", id: 2 },
+                          hintMessage: { type: "string", id: 3 },
+                          actBtn: { type: "IconButton", id: 4 },
+                          blockStyle: { type: "MdlBlockedStyle", id: 5 }
+                        }
+                      },
+                      MdlBlockedStyle: {
+                        values: {
+                          BLOCKED_STYLE_DEFAULT: 0,
+                          BLOCKED_STYLE_IN_AUDIT: 1
+                        }
+                      },
+                      ImageSet: {
+                        fields: {
+                          imgDay: { type: "string", id: 1 },
+                          imgDark: { type: "string", id: 2 }
+                        }
+                      },
+                      OnlyFans: {
+                        fields: {
+                          isOnlyFans: { type: "bool", id: 1 },
+                          badge: { type: "IconBadge", id: 2 }
+                        }
+                      },
+                      TopicMergedResource: {
+                        fields: {
+                          mergeType: { type: "int32", id: 1 },
+                          mergedResCnt: { type: "int32", id: 2 }
+                        }
+                      },
+                      ThreePointDynCoin: {
+                        fields: {
+                          hadCoin: { type: "bool", id: 1 },
+                          coinNum: { type: "int64", id: 2 },
+                          coinBusiness: { type: "string", id: 3 },
+                          oid: { type: "int64", id: 4 }
+                        }
+                      },
+                      ThreePointDynEdit: {
+                        fields: {
+                          dynId: { type: "int64", id: 1 },
+                          originId: { type: "int64", id: 2 },
+                          isOriginDeleted: { type: "bool", id: 3 },
+                          url: { type: "string", id: 4 }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              playurl: {
+                nested: {
+                  v1: {
+                    options: { java_package: "com.smile.bilibili.model" },
+                    nested: {
+                      PlayViewReply: {
+                        fields: {
+                          videoInfo: { type: "VideoInfo", id: 1 },
+                          playConf: { type: "PlayAbilityConf", id: 2 },
+                          upgradeLimit: { type: "UpgradeLimit", id: 3 },
+                          chronos: { type: "Chronos", id: 4 },
+                          playArc: { type: "PlayArcConf", id: 5 },
+                          event: { type: "Event", id: 6 },
+                          ab: { type: "AB", id: 7 },
+                          playLimit: { type: "PlayLimit", id: 8 }
+                        }
+                      },
+                      VideoInfo: {
+                        fields: {
+                          quality: { type: "int32", id: 1 },
+                          format: { type: "string", id: 2 },
+                          timelength: { type: "int64", id: 3 },
+                          videoCodecid: { type: "int32", id: 4 },
+                          streamList: {
+                            rule: "repeated",
+                            type: "Stream",
+                            id: 5
+                          },
+                          dashAudio: {
+                            rule: "repeated",
+                            type: "DashItem",
+                            id: 6
+                          },
+                          dolby: { type: "DolbyItem", id: 7 },
+                          volume: { type: "VolumeInfo", id: 8 },
+                          lossLessItem: { type: "LossLessItem", id: 9 }
+                        }
+                      },
+                      LossLessItem: {
+                        fields: {
+                          isLosslessAudio: { type: "bool", id: 1 },
+                          audio: { type: "DashItem", id: 2 },
+                          needVip: { type: "bool", id: 3 }
+                        }
+                      },
+                      Stream: {
+                        oneofs: {
+                          content: { oneof: ["dashVideo", "segmentVideo"] }
+                        },
+                        fields: {
+                          streamInfo: { type: "StreamInfo", id: 1 },
+                          dashVideo: { type: "DashVideo", id: 2 },
+                          segmentVideo: { type: "SegmentVideo", id: 3 }
+                        }
+                      },
+                      StreamInfo: {
+                        fields: {
+                          quality: { type: "int32", id: 1 },
+                          format: { type: "string", id: 2 },
+                          description: { type: "string", id: 3 },
+                          errCode: { type: "PlayErr", id: 4 },
+                          limit: { type: "StreamLimit", id: 5 },
+                          needVip: { type: "bool", id: 6 },
+                          needLogin: { type: "bool", id: 7 },
+                          intact: { type: "bool", id: 8 },
+                          noRexcode: { type: "bool", id: 9 },
+                          attribute: { type: "int64", id: 10 },
+                          newDescription: { type: "string", id: 11 },
+                          displayDesc: { type: "string", id: 12 },
+                          superscript: { type: "string", id: 13 },
+                          vipFree: { type: "bool", id: 14 },
+                          subtitle: { type: "string", id: 15 },
+                          scheme: { type: "Scheme", id: 16 },
+                          supportDrm: { type: "bool", id: 17 }
+                        }
+                      },
+                      Scheme: {
+                        fields: {
+                          actionType: { type: "ActionType", id: 1 },
+                          toast: { type: "string", id: 2 }
+                        }
+                      },
+                      ActionType: { values: { UNKNOWN: 0, SHOW_TOAST: 1 } },
+                      PlayErr: {
+                        values: { NoErr: 0, WithMultiDeviceLoginErr: 1 }
+                      },
+                      StreamLimit: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          msg: { type: "string", id: 3 }
+                        }
+                      },
+                      DashVideo: {
+                        fields: {
+                          baseUrl: { type: "string", id: 1 },
+                          backupUrl: {
+                            rule: "repeated",
+                            type: "string",
+                            id: 2
+                          },
+                          bandwidth: { type: "int32", id: 3 },
+                          codecid: { type: "int32", id: 4 },
+                          md5: { type: "string", id: 5 },
+                          size: { type: "int64", id: 6 },
+                          audioId: { type: "int32", id: 7 },
+                          noRexcode: { type: "bool", id: 8 },
+                          frameRate: { type: "string", id: 9 },
+                          width: { type: "int32", id: 10 },
+                          height: { type: "int32", id: 11 },
+                          widevinePssh: { type: "string", id: 12 }
+                        }
+                      },
+                      SegmentVideo: {
+                        fields: {
+                          segment: {
+                            rule: "repeated",
+                            type: "ResponseUrl",
+                            id: 1
+                          }
+                        }
+                      },
+                      ResponseUrl: {
+                        fields: {
+                          order: { type: "int32", id: 1 },
+                          length: { type: "int64", id: 2 },
+                          size: { type: "int64", id: 3 },
+                          url: { type: "string", id: 4 },
+                          backupUrl: {
+                            rule: "repeated",
+                            type: "string",
+                            id: 5
+                          },
+                          md5: { type: "string", id: 6 }
+                        }
+                      },
+                      DashItem: {
+                        fields: {
+                          id: { type: "int32", id: 1 },
+                          baseUrl: { type: "string", id: 2 },
+                          backupUrl: {
+                            rule: "repeated",
+                            type: "string",
+                            id: 3
+                          },
+                          bandwidth: { type: "int32", id: 4 },
+                          codecid: { type: "int32", id: 5 },
+                          md5: { type: "string", id: 6 },
+                          size: { type: "int64", id: 7 },
+                          frameRate: { type: "string", id: 8 },
+                          widevinePssh: { type: "string", id: 9 }
+                        }
+                      },
+                      DolbyItem: {
+                        fields: {
+                          type: { type: "Type", id: 1 },
+                          audio: { rule: "repeated", type: "DashItem", id: 2 }
+                        }
+                      },
+                      Type: { values: { NONE: 0, COMMON: 1, ATMOS: 2 } },
+                      VolumeInfo: {
+                        fields: {
+                          measuredI: { type: "double", id: 1 },
+                          measuredLra: { type: "double", id: 2 },
+                          measuredTp: { type: "double", id: 3 },
+                          measuredThreshold: { type: "double", id: 4 },
+                          targetOffset: { type: "double", id: 5 },
+                          targetI: { type: "double", id: 6 },
+                          targetTp: { type: "double", id: 7 }
+                        }
+                      },
+                      PlayAbilityConf: {
+                        fields: {
+                          backgroundPlayConf: { type: "CloudConf", id: 1 },
+                          flipConf: { type: "CloudConf", id: 2 },
+                          castConf: { type: "CloudConf", id: 3 },
+                          feedbackConf: { type: "CloudConf", id: 4 },
+                          subtitleConf: { type: "CloudConf", id: 5 },
+                          playbackRateConf: { type: "CloudConf", id: 6 },
+                          timeUpConf: { type: "CloudConf", id: 7 },
+                          playbackModeConf: { type: "CloudConf", id: 8 },
+                          scaleModeConf: { type: "CloudConf", id: 9 },
+                          likeConf: { type: "CloudConf", id: 10 },
+                          dislikeConf: { type: "CloudConf", id: 11 },
+                          coinConf: { type: "CloudConf", id: 12 },
+                          elecConf: { type: "CloudConf", id: 13 },
+                          shareConf: { type: "CloudConf", id: 14 },
+                          screenShotConf: { type: "CloudConf", id: 15 },
+                          lockScreenConf: { type: "CloudConf", id: 16 },
+                          recommendConf: { type: "CloudConf", id: 17 },
+                          playbackSpeedConf: { type: "CloudConf", id: 18 },
+                          definitionConf: { type: "CloudConf", id: 19 },
+                          selectionsConf: { type: "CloudConf", id: 20 },
+                          nextConf: { type: "CloudConf", id: 21 },
+                          editDmConf: { type: "CloudConf", id: 22 },
+                          smallWindowConf: { type: "CloudConf", id: 23 },
+                          shakeConf: { type: "CloudConf", id: 24 },
+                          outerDmConf: { type: "CloudConf", id: 25 },
+                          innerDmConf: { type: "CloudConf", id: 26 },
+                          panoramaConf: { type: "CloudConf", id: 27 },
+                          dolbyConf: { type: "CloudConf", id: 28 },
+                          colorFilterConf: { type: "CloudConf", id: 29 },
+                          lossLessConf: { type: "CloudConf", id: 30 }
+                        }
+                      },
+                      CloudConf: {
+                        fields: {
+                          show: { type: "bool", id: 1 },
+                          confType: { type: "ConfType", id: 2 },
+                          fieldValue: { type: "FieldValue", id: 3 },
+                          confValue: { type: "ConfValue", id: 4 }
+                        }
+                      },
+                      ConfType: {
+                        values: {
+                          NoType: 0,
+                          FLIPCONF: 1,
+                          CASTCONF: 2,
+                          FEEDBACK: 3,
+                          SUBTITLE: 4,
+                          PLAYBACKRATE: 5,
+                          TIMEUP: 6,
+                          PLAYBACKMODE: 7,
+                          SCALEMODE: 8,
+                          BACKGROUNDPLAY: 9,
+                          LIKE: 10,
+                          DISLIKE: 11,
+                          COIN: 12,
+                          ELEC: 13,
+                          SHARE: 14,
+                          SCREENSHOT: 15,
+                          LOCKSCREEN: 16,
+                          RECOMMEND: 17,
+                          PLAYBACKSPEED: 18,
+                          DEFINITION: 19,
+                          SELECTIONS: 20,
+                          NEXT: 21,
+                          EDITDM: 22,
+                          SMALLWINDOW: 23,
+                          SHAKE: 24,
+                          OUTERDM: 25,
+                          INNERDM: 26,
+                          PANORAMA: 27,
+                          DOLBY: 28,
+                          COLORFILTER: 29,
+                          LOSSLESS: 30
+                        }
+                      },
+                      FieldValue: {
+                        oneofs: { value: { oneof: ["switch"] } },
+                        fields: { switch: { type: "bool", id: 1 } }
+                      },
+                      ConfValue: {
+                        oneofs: { value: { oneof: ["switch", "selected"] } },
+                        fields: {
+                          switch: { type: "bool", id: 1 },
+                          selected: { type: "int64", id: 2 }
+                        }
+                      },
+                      UpgradeLimit: {
+                        fields: {
+                          code: { type: "int32", id: 1 },
+                          message: { type: "string", id: 2 },
+                          image: { type: "string", id: 3 },
+                          button: { type: "UpgradeButton", id: 4 }
+                        }
+                      },
+                      UpgradeButton: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          link: { type: "string", id: 2 }
+                        }
+                      },
+                      Chronos: {
+                        fields: {
+                          md5: { type: "string", id: 1 },
+                          file: { type: "string", id: 2 }
+                        }
+                      },
+                      PlayArcConf: {
+                        fields: {
+                          backgroundPlayConf: { type: "ArcConf", id: 1 },
+                          flipConf: { type: "ArcConf", id: 2 },
+                          castConf: { type: "ArcConf", id: 3 },
+                          feedbackConf: { type: "ArcConf", id: 4 },
+                          subtitleConf: { type: "ArcConf", id: 5 },
+                          playbackRateConf: { type: "ArcConf", id: 6 },
+                          timeUpConf: { type: "ArcConf", id: 7 },
+                          playbackModeConf: { type: "ArcConf", id: 8 },
+                          scaleModeConf: { type: "ArcConf", id: 9 },
+                          likeConf: { type: "ArcConf", id: 10 },
+                          dislikeConf: { type: "ArcConf", id: 11 },
+                          coinConf: { type: "ArcConf", id: 12 },
+                          elecConf: { type: "ArcConf", id: 13 },
+                          shareConf: { type: "ArcConf", id: 14 },
+                          screenShotConf: { type: "ArcConf", id: 15 },
+                          lockScreenConf: { type: "ArcConf", id: 16 },
+                          recommendConf: { type: "ArcConf", id: 17 },
+                          playbackSpeedConf: { type: "ArcConf", id: 18 },
+                          definitionConf: { type: "ArcConf", id: 19 },
+                          selectionsConf: { type: "ArcConf", id: 20 },
+                          nextConf: { type: "ArcConf", id: 21 },
+                          editDmConf: { type: "ArcConf", id: 22 },
+                          smallWindowConf: { type: "ArcConf", id: 23 },
+                          shakeConf: { type: "ArcConf", id: 24 },
+                          outerDmConf: { type: "ArcConf", id: 25 },
+                          innerDmConf: { type: "ArcConf", id: 26 },
+                          panoramaConf: { type: "ArcConf", id: 27 },
+                          dolbyConf: { type: "ArcConf", id: 28 },
+                          screenRecordingConf: { type: "ArcConf", id: 29 },
+                          colorFilterConf: { type: "ArcConf", id: 30 },
+                          lossLessConf: { type: "ArcConf", id: 31 }
+                        }
+                      },
+                      ArcConf: {
+                        fields: {
+                          isSupport: { type: "bool", id: 1 },
+                          disabled: { type: "bool", id: 2 },
+                          extraContent: { type: "ExtraContent", id: 3 },
+                          unsupportScene: {
+                            rule: "repeated",
+                            type: "int64",
+                            id: 4
+                          }
+                        }
+                      },
+                      ExtraContent: {
+                        fields: {
+                          disabledReason: { type: "string", id: 1 },
+                          disabledCode: { type: "int64", id: 2 }
+                        }
+                      },
+                      Event: { fields: { shake: { type: "Shake", id: 1 } } },
+                      Shake: { fields: { file: { type: "string", id: 1 } } },
+                      AB: {
+                        fields: {
+                          glance: { type: "Glance", id: 1 },
+                          group: { type: "Group", id: 2 }
+                        }
+                      },
+                      Group: { values: { UnknownGroup: 0, A: 1, B: 2, C: 3 } },
+                      Glance: {
+                        fields: {
+                          canWatch: { type: "bool", id: 1 },
+                          times: { type: "int64", id: 2 },
+                          duration: { type: "int64", id: 3 }
+                        }
+                      },
+                      PlayLimit: {
+                        fields: {
+                          code: { type: "PlayLimitCode", id: 1 },
+                          message: { type: "string", id: 2 },
+                          subMessage: { type: "string", id: 3 },
+                          button: { type: "ButtonStyle", id: 4 }
+                        }
+                      },
+                      PlayLimitCode: {
+                        values: { PLCUnkown: 0, PLCUgcNotPayed: 1 }
+                      },
+                      ButtonStyle: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          textColor: { type: "string", id: 2 },
+                          bgColor: { type: "string", id: 3 },
+                          jumpLink: { type: "string", id: 4 }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              view: {
+                nested: {
+                  v1: {
+                    options: { java_package: "com.smile.bilibili.model" },
+                    nested: {
+                      ViewReply: {
+                        fields: {
+                          arc: { type: "bilibili.app.archive.v1.Arc", id: 1 },
+                          pages: { rule: "repeated", type: "ViewPage", id: 2 },
+                          ownerExt: { type: "OnwerExt", id: 3 },
+                          reqUser: { type: "ReqUser", id: 4 },
+                          tag: { rule: "repeated", type: "Tag", id: 5 },
+                          tIcon: { keyType: "string", type: "TIcon", id: 6 },
+                          season: { type: "Season", id: 7 },
+                          elecRank: { type: "ElecRank", id: 8 },
+                          history: { type: "History", id: 9 },
+                          relates: { rule: "repeated", type: "Relate", id: 10 },
+                          dislike: { type: "Dislike", id: 11 },
+                          playerIcon: { type: "PlayerIcon", id: 12 },
+                          vipActive: { type: "string", id: 13 },
+                          bvid: { type: "string", id: 14 },
+                          honor: { type: "Honor", id: 15 },
+                          relateTab: {
+                            rule: "repeated",
+                            type: "RelateTab",
+                            id: 16
+                          },
+                          activityUrl: { type: "string", id: 17 },
+                          bgm: { rule: "repeated", type: "Bgm", id: 18 },
+                          staff: { rule: "repeated", type: "Staff", id: 19 },
+                          argueMsg: { type: "string", id: 20 },
+                          shortLink: { type: "string", id: 21 },
+                          playParam: { type: "int32", id: 22 },
+                          label: { type: "Label", id: 23 },
+                          ugcSeason: { type: "UgcSeason", id: 24 },
+                          config: { type: "Config", id: 25 },
+                          shareSubtitle: { type: "string", id: 26 },
+                          interaction: { type: "Interaction", id: 27 },
+                          ecode: { type: "ECode", id: 28 },
+                          customConfig: { type: "CustomConfig", id: 29 },
+                          cms: { rule: "repeated", type: "CM", id: 30 },
+                          cmConfig: { type: "CMConfig", id: 31 },
+                          tab: { type: "Tab", id: 32 },
+                          rank: { type: "Rank", id: 33 },
+                          tfPanelCustomized: {
+                            type: "TFPanelCustomized",
+                            id: 34
+                          },
+                          upAct: { type: "UpAct", id: 35 },
+                          userGarb: { type: "UserGarb", id: 36 },
+                          activitySeason: { type: "ActivitySeason", id: 37 },
+                          badgeUrl: { type: "string", id: 38 },
+                          liveOrderInfo: { type: "LiveOrderInfo", id: 39 },
+                          descV2: { rule: "repeated", type: "DescV2", id: 40 },
+                          cmIpad: { type: "CmIpad", id: 41 },
+                          sticker: {
+                            rule: "repeated",
+                            type: "ViewMaterial",
+                            id: 42
+                          },
+                          upLikeImg: { type: "UpLikeImg", id: 43 },
+                          likeCustom: { type: "LikeCustom", id: 44 },
+                          descTag: { rule: "repeated", type: "Tag", id: 45 },
+                          specialCell: { type: "SpecialCell", id: 46 },
+                          online: { type: "Online", id: 47 },
+                          cmUnderPlayer: {
+                            type: "google.protobuf.Any",
+                            id: 48
+                          },
+                          videoSource: {
+                            rule: "repeated",
+                            type: "ViewMaterial",
+                            id: 49
+                          },
+                          specialCellNew: {
+                            rule: "repeated",
+                            type: "SpecialCell",
+                            id: 50
+                          },
+                          premiere: { type: "PremiereResource", id: 51 },
+                          refreshSpecialCell: { type: "bool", id: 52 },
+                          materialLeft: { type: "MaterialLeft", id: 53 },
+                          notesCount: { type: "int64", id: 54 },
+                          pullAction: { type: "PullClientAction", id: 55 },
+                          arcExtra: { type: "ArcExtra", id: 56 },
+                          pagination: { type: "PaginationReply", id: 57 },
+                          likeAnimation: { type: "LikeAnimation", id: 58 },
+                          replyPreface: { type: "ReplyStyle", id: 59 },
+                          refreshPage: { type: "RefreshPage", id: 60 },
+                          controlConfig: { type: "ControlConfig", id: 62 },
+                          upViewMaterial: { type: "UpViewMaterial", id: 63 },
+                          userRelation: { type: "UserRelation", id: 64 },
+                          coinStyle: { type: "CoinStyle", id: 65 },
+                          rabbitYear: { type: "RabbitYear", id: 66 }
+                        }
+                      },
+                      MaterialLeft: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          text: { type: "string", id: 2 },
+                          url: { type: "string", id: 3 },
+                          leftType: { type: "string", id: 4 },
+                          param: { type: "string", id: 5 },
+                          operationalType: { type: "string", id: 6 },
+                          staticIcon: { type: "string", id: 7 }
+                        }
+                      },
+                      PremiereResource: {
+                        fields: {
+                          premiere: { type: "Premiere", id: 1 },
+                          reserve: { type: "PremiereReserve", id: 2 },
+                          text: { type: "PremiereText", id: 3 }
+                        }
+                      },
+                      PremiereText: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          subtitle_: { type: "string", id: 2 },
+                          onlineText_: { type: "string", id: 3 },
+                          onlineIcon_: { type: "string", id: 4 },
+                          onlineIconDark_: { type: "string", id: 5 },
+                          introTitle: { type: "string", id: 6 },
+                          introIcon: { type: "string", id: 7 },
+                          guidancePulldown: { type: "string", id: 8 },
+                          guidanceEntry: { type: "string", id: 9 },
+                          introIconNight: { type: "string", id: 10 }
+                        }
+                      },
+                      PremiereReserve: {
+                        fields: {
+                          reserveId: { type: "int64", id: 1 },
+                          count: { type: "int64", id: 2 },
+                          isFollow: { type: "bool", id: 3 }
+                        }
+                      },
+                      Premiere: {
+                        fields: {
+                          premiereState: { type: "PremiereState", id: 1 },
+                          serviceTime: { type: "int64", id: 3 },
+                          startTime: { type: "int64", id: 2 },
+                          roomId: { type: "int64", id: 4 }
+                        }
+                      },
+                      PremiereState: {
+                        values: {
+                          premiere_none: 0,
+                          premiere_before: 1,
+                          premiere_in: 2,
+                          premiere_after: 3
+                        }
+                      },
+                      Online: {
+                        fields: {
+                          onlineShow: { type: "bool", id: 1 },
+                          playerOnlineLogo: { type: "string", id: 2 }
+                        }
+                      },
+                      SpecialCell: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          iconNight: { type: "string", id: 2 },
+                          text: { type: "string", id: 3 },
+                          textColor: { type: "string", id: 4 },
+                          textColorNight: { type: "string", id: 5 },
+                          jumpUrl: { type: "string", id: 6 },
+                          cellType: { type: "string", id: 7 },
+                          cellBgcolor: { type: "string", id: 8 },
+                          cellBgcolorNight: { type: "string", id: 9 },
+                          param: { type: "string", id: 10 },
+                          pageTitle: { type: "string", id: 11 },
+                          jumpType: { type: "string", id: 12 },
+                          endIcon: { type: "string", id: 13 },
+                          endIconNight: { type: "string", id: 14 },
+                          notesCount: { type: "int64", id: 15 },
+                          cellFluid: { type: "CellFluid", id: 16 }
+                        }
+                      },
+                      LikeCustom: {
+                        fields: {
+                          likeSwitch: { type: "bool", id: 1 },
+                          fullToHalfProgress: { type: "int64", id: 2 },
+                          nonFullProgress: { type: "int64", id: 3 },
+                          updateCount: { type: "int64", id: 4 },
+                          immediatelyUpgrade: { type: "bool", id: 5 },
+                          likeComment: { type: "LikeComment", id: 6 }
+                        }
+                      },
+                      UpLikeImg: {
+                        fields: {
+                          preImg: { type: "string", id: 1 },
+                          sucImg: { type: "string", id: 2 },
+                          content: { type: "string", id: 3 },
+                          type: { type: "int64", id: 4 }
+                        }
+                      },
+                      ViewMaterial: {
+                        fields: {
+                          oid: { type: "int64", id: 1 },
+                          mid: { type: "int64", id: 2 },
+                          title: { type: "string", id: 3 },
+                          author: { type: "string", id: 4 },
+                          jumpUrl: { type: "string", id: 5 }
+                        }
+                      },
+                      CmIpad: {
+                        fields: {
+                          cm: { type: "CM", id: 1 },
+                          author: {
+                            type: "bilibili.app.archive.v1.Author",
+                            id: 2
+                          },
+                          stat: { type: "bilibili.app.archive.v1.Stat", id: 3 },
+                          duration: { type: "int64", id: 4 },
+                          aid: { type: "int64", id: 5 }
+                        }
+                      },
+                      DescV2: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          type: { type: "DescType", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          rid: { type: "int64", id: 4 }
+                        }
+                      },
+                      DescType: {
+                        values: {
+                          DescTypeUnknown: 0,
+                          DescTypeText: 1,
+                          DescTypeAt: 2
+                        }
+                      },
+                      LiveOrderInfo: {
+                        fields: {
+                          sid: { type: "int64", id: 1 },
+                          text: { type: "string", id: 2 },
+                          livePlanStartTime: { type: "int64", id: 3 },
+                          isFollow: { type: "bool", id: 4 },
+                          followCount: { type: "int64", id: 5 },
+                          style: { type: "string", id: 6 }
+                        }
+                      },
+                      Season: {
+                        fields: {
+                          allowDownload: { type: "string", id: 1 },
+                          seasonId: { type: "int64", id: 2 },
+                          isJump: { type: "int32", id: 3 },
+                          title: { type: "string", id: 4 },
+                          cover: { type: "string", id: 5 },
+                          isFinish: { type: "int32", id: 6 },
+                          newestEpId: { type: "int64", id: 7 },
+                          newestEpIndex: { type: "string", id: 8 },
+                          totalCount: { type: "int64", id: 9 },
+                          weekday: { type: "int32", id: 10 },
+                          userSeason: { type: "UserSeason", id: 11 },
+                          player: { type: "SeasonPlayer", id: 12 },
+                          ogvPlayurl: { type: "string", id: 13 }
+                        }
+                      },
+                      SeasonPlayer: {
+                        fields: {
+                          aid: { type: "int64", id: 1 },
+                          vid: { type: "string", id: 2 },
+                          cid: { type: "int64", id: 3 },
+                          from: { type: "string", id: 4 }
+                        }
+                      },
+                      UserSeason: {
+                        fields: { attention: { type: "string", id: 1 } }
+                      },
+                      Tag: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          name: { type: "string", id: 2 },
+                          likes: { type: "int64", id: 3 },
+                          hates: { type: "int64", id: 4 },
+                          liked: { type: "int32", id: 5 },
+                          hated: { type: "int32", id: 6 },
+                          uri: { type: "string", id: 7 },
+                          tagType: { type: "string", id: 8 }
+                        }
+                      },
+                      TIcon: { fields: { icon: { type: "string", id: 1 } } },
+                      ECode: { values: { DEFAULT: 0, CODE404: 1 } },
+                      ViewPage: {
+                        fields: {
+                          page: { type: "bilibili.app.archive.v1.Page", id: 1 },
+                          audio: { type: "Audio", id: 2 },
+                          dm: { type: "DM", id: 3 },
+                          downloadTitle: { type: "string", id: 4 },
+                          downloadSubtitle: { type: "string", id: 5 }
+                        }
+                      },
+                      Audio: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          coverUrl: { type: "string", id: 2 },
+                          songId: { type: "int64", id: 3 },
+                          playCount: { type: "int64", id: 4 },
+                          replyCount: { type: "int64", id: 5 },
+                          upperId: { type: "int64", id: 6 },
+                          entrance: { type: "string", id: 7 },
+                          songAttr: { type: "int64", id: 8 }
+                        }
+                      },
+                      DM: {
+                        fields: {
+                          closed: { type: "bool", id: 1 },
+                          realName: { type: "bool", id: 2 },
+                          count: { type: "int64", id: 3 }
+                        }
+                      },
+                      OnwerExt: {
+                        fields: {
+                          officialVerify: { type: "OfficialVerify", id: 1 },
+                          live: { type: "Live", id: 2 },
+                          vip: { type: "Vip", id: 3 },
+                          assists: { rule: "repeated", type: "int64", id: 4 },
+                          fans: { type: "int64", id: 5 },
+                          arcCount: { type: "string", id: 6 },
+                          nftFaceIcon: { type: "NftFaceIcon", id: 7 }
+                        }
+                      },
+                      OfficialVerify: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          desc: { type: "string", id: 2 }
+                        }
+                      },
+                      Live: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          roomid: { type: "int64", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          endpageUri: { type: "string", id: 4 }
+                        }
+                      },
+                      Vip: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          dueDate: { type: "int64", id: 2 },
+                          dueRemark: { type: "string", id: 3 },
+                          accessStatus: { type: "int32", id: 4 },
+                          vipStatus: { type: "int32", id: 5 },
+                          vipStatusWarn: { type: "string", id: 6 },
+                          themeType: { type: "int32", id: 7 },
+                          label: { type: "VipLabel", id: 8 }
+                        }
+                      },
+                      VipLabel: {
+                        fields: {
+                          path: { type: "string", id: 1 },
+                          text: { type: "string", id: 2 },
+                          labelTheme: { type: "string", id: 3 }
+                        }
+                      },
+                      ReqUser: {
+                        fields: {
+                          attention: { type: "int32", id: 1 },
+                          guestAttention: { type: "int32", id: 2 },
+                          favorite: { type: "int32", id: 3 },
+                          like: { type: "int32", id: 4 },
+                          dislike: { type: "int32", id: 5 },
+                          coin: { type: "int32", id: 6 },
+                          attentionLevel: { type: "int32", id: 7 },
+                          favSeason: { type: "int32", id: 8 },
+                          elecPlusBtn: { type: "Button", id: 9 }
+                        }
+                      },
+                      ElecRank: {
+                        fields: {
+                          list: {
+                            rule: "repeated",
+                            type: "ElecRankItem",
+                            id: 1
+                          },
+                          count: { type: "int64", id: 2 },
+                          text: { type: "string", id: 3 }
+                        }
+                      },
+                      ElecRankItem: {
+                        fields: {
+                          avatar: { type: "string", id: 1 },
+                          nickname: { type: "string", id: 2 },
+                          message: { type: "string", id: 3 },
+                          mid: { type: "int64", id: 4 }
+                        }
+                      },
+                      History: {
+                        fields: {
+                          cid: { type: "int64", id: 1 },
+                          progress: { type: "int64", id: 2 }
+                        }
+                      },
+                      Relate: {
+                        fields: {
+                          aid: { type: "int64", id: 1 },
+                          pic: { type: "string", id: 2 },
+                          title: { type: "string", id: 3 },
+                          author: {
+                            type: "bilibili.app.archive.v1.Author",
+                            id: 4
+                          },
+                          stat: { type: "bilibili.app.archive.v1.Stat", id: 5 },
+                          duration: { type: "int64", id: 6 },
+                          goto: { type: "string", id: 7 },
+                          param: { type: "string", id: 8 },
+                          uri: { type: "string", id: 9 },
+                          jumpUrl: { type: "string", id: 10 },
+                          rating: { type: "double", id: 11 },
+                          reserve: { type: "string", id: 12 },
+                          from: { type: "string", id: 13 },
+                          desc: { type: "string", id: 14 },
+                          rcmdReason: { type: "string", id: 15 },
+                          badge: { type: "string", id: 16 },
+                          cid: { type: "int64", id: 17 },
+                          seasonType: { type: "int32", id: 18 },
+                          ratingCount: { type: "int32", id: 19 },
+                          tagName: { type: "string", id: 20 },
+                          packInfo: { type: "PackInfo", id: 21 },
+                          notice: { type: "Notice", id: 22 },
+                          button: { type: "Button", id: 23 },
+                          trackid: { type: "string", id: 24 },
+                          newCard: { type: "int32", id: 25 },
+                          rcmdReasonStyle: { type: "ReasonStyle", id: 26 },
+                          coverGif: { type: "string", id: 27 },
+                          cm: { type: "CM", id: 28 },
+                          reserveStatus: { type: "int64", id: 29 },
+                          rcmdReasonExtra_: { type: "string", id: 30 },
+                          recThreePoint: { type: "RecThreePoint", id: 31 },
+                          uniqueId: { type: "string", id: 32 },
+                          materialId: { type: "int64", id: 33 },
+                          fromSourceType: { type: "int64", id: 34 },
+                          fromSourceId: { type: "string", id: 35 },
+                          dimension: {
+                            type: "bilibili.app.archive.v1.Dimension",
+                            id: 36
+                          },
+                          cover: { type: "string", id: 37 },
+                          badgeStyle: { type: "ReasonStyle", id: 38 },
+                          powerIconStyle: { type: "PowerIconStyle", id: 39 },
+                          reserveStatusText: { type: "string", id: 40 },
+                          dislikeReportData: { type: "string", id: 41 },
+                          firstFrame: { type: "string", id: 43 },
+                          gameRecommendReason: { type: "string", id: 44 },
+                          wikiInfoGame: { type: "WikiInfo", id: 45 },
+                          liveInfo: { type: "LiveInfo", id: 46 }
+                        }
+                      },
+                      PowerIconStyle: {
+                        fields: {
+                          iconUrl: { type: "string", id: 1 },
+                          iconNightUrl: { type: "string", id: 2 },
+                          iconWidth: { type: "int64", id: 3 },
+                          iconHeight: { type: "int64", id: 4 }
+                        }
+                      },
+                      RecThreePoint: {
+                        fields: {
+                          dislike: { type: "RecDislike", id: 1 },
+                          feedback: { type: "RecDislike", id: 2 },
+                          watchLater: { type: "bool", id: 3 }
+                        }
+                      },
+                      RecDislike: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          subTitle: { type: "string", id: 2 },
+                          closedSubTitle: { type: "string", id: 3 },
+                          pasteText: { type: "string", id: 4 },
+                          closedPasteText: { type: "string", id: 5 },
+                          dislikeReason: {
+                            rule: "repeated",
+                            type: "DislikeReasons",
+                            id: 6
+                          },
+                          toast: { type: "string", id: 7 },
+                          closedToast: { type: "string", id: 8 }
+                        }
+                      },
+                      PackInfo: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 }
+                        }
+                      },
+                      Notice: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          desc: { type: "string", id: 2 }
+                        }
+                      },
+                      Button: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 }
+                        }
+                      },
+                      ReasonStyle: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          textColor: { type: "string", id: 2 },
+                          bgColor: { type: "string", id: 3 },
+                          borderColor: { type: "string", id: 4 },
+                          textColorNight: { type: "string", id: 5 },
+                          bgColorNight: { type: "string", id: 6 },
+                          borderColorNight: { type: "string", id: 7 },
+                          bgStyle: { type: "int32", id: 8 },
+                          selected: { type: "int32", id: 9 }
+                        }
+                      },
+                      CM: {
+                        fields: {
+                          sourceContent: { type: "google.protobuf.Any", id: 1 }
+                        }
+                      },
+                      Dislike: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          subtitle: { type: "string", id: 2 },
+                          reasons: {
+                            rule: "repeated",
+                            type: "DislikeReasons",
+                            id: 3
+                          }
+                        }
+                      },
+                      DislikeReasons: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          mid: { type: "int64", id: 2 },
+                          rid: { type: "int32", id: 3 },
+                          tagId: { type: "int64", id: 4 },
+                          name: { type: "string", id: 5 }
+                        }
+                      },
+                      PlayerIcon: {
+                        fields: {
+                          url1: { type: "string", id: 1 },
+                          hash1: { type: "string", id: 2 },
+                          url2: { type: "string", id: 3 },
+                          hash2: { type: "string", id: 4 },
+                          dragLeftPng: { type: "string", id: 5 },
+                          middlePng: { type: "string", id: 6 },
+                          dragRightPng: { type: "string", id: 7 },
+                          dragData: { type: "IconData", id: 8 },
+                          nodragData: { type: "IconData", id: 9 }
+                        }
+                      },
+                      Honor: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          iconNight: { type: "string", id: 2 },
+                          text: { type: "string", id: 3 },
+                          textExtra: { type: "string", id: 4 },
+                          textColor: { type: "string", id: 5 },
+                          textColorNight: { type: "string", id: 6 },
+                          bgColor: { type: "string", id: 7 },
+                          bgColorNight: { type: "string", id: 8 },
+                          url: { type: "string", id: 9 },
+                          urlText: { type: "string", id: 10 },
+                          category: { type: "string", id: 11 }
+                        }
+                      },
+                      RelateTab: {
+                        fields: {
+                          id: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 }
+                        }
+                      },
+                      Bgm: {
+                        fields: {
+                          sid: { type: "int64", id: 1 },
+                          mid: { type: "int64", id: 2 },
+                          title: { type: "string", id: 3 },
+                          author: { type: "string", id: 4 },
+                          jumpUrl: { type: "string", id: 5 },
+                          cover: { type: "string", id: 6 }
+                        }
+                      },
+                      Staff: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          title: { type: "string", id: 2 },
+                          face: { type: "string", id: 3 },
+                          name: { type: "string", id: 4 },
+                          officialVerify: { type: "OfficialVerify", id: 5 },
+                          vip: { type: "Vip", id: 6 },
+                          attention: { type: "int32", id: 7 },
+                          labelStyle: { type: "int32", id: 8 }
+                        }
+                      },
+                      Label: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 },
+                          iconNight: { type: "string", id: 4 },
+                          iconWidth: { type: "int64", id: 5 },
+                          iconHeight: { type: "int64", id: 6 },
+                          lottie: { type: "string", id: 7 },
+                          lottieNight: { type: "string", id: 8 }
+                        }
+                      },
+                      UgcSeason: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          title: { type: "string", id: 2 },
+                          cover: { type: "string", id: 3 },
+                          intro: { type: "string", id: 4 },
+                          sections: {
+                            rule: "repeated",
+                            type: "Section",
+                            id: 5
+                          },
+                          stat: { type: "UgcSeasonStat", id: 6 },
+                          labelText: { type: "string", id: 7 },
+                          labelTextColor: { type: "string", id: 8 },
+                          labelBgColor: { type: "string", id: 9 },
+                          labelTextNightColor: { type: "string", id: 10 },
+                          labelBgNightColor: { type: "string", id: 11 },
+                          descRight: { type: "string", id: 12 },
+                          epCount: { type: "int64", id: 13 },
+                          seasonType: { type: "SeasonType", id: 14 },
+                          showContinualButton: { type: "bool", id: 15 },
+                          epNum: { type: "int64", id: 16 },
+                          seasonPay: { type: "bool", id: 17 },
+                          goodsInfo: { type: "GoodsInfo", id: 18 },
+                          payButton: { type: "ButtonStyle", id: 19 },
+                          labelTextNew: { type: "string", id: 20 },
+                          activity: { type: "UgcSeasonActivity", id: 21 },
+                          seasonAbility: {
+                            rule: "repeated",
+                            type: "string",
+                            id: 22
+                          }
+                        }
+                      },
+                      SeasonType: { values: { Unknown: 0, Base: 1, Good: 2 } },
+                      Section: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          title: { type: "string", id: 2 },
+                          type: { type: "int64", id: 3 },
+                          episodes: { rule: "repeated", type: "Episode", id: 4 }
+                        }
+                      },
+                      Episode: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          aid: { type: "int64", id: 2 },
+                          cid: { type: "int64", id: 3 },
+                          title: { type: "string", id: 4 },
+                          cover: { type: "string", id: 5 },
+                          coverRightText: { type: "string", id: 6 },
+                          page: { type: "bilibili.app.archive.v1.Page", id: 7 },
+                          stat: { type: "bilibili.app.archive.v1.Stat", id: 8 },
+                          bvid: { type: "string", id: 9 },
+                          author: {
+                            type: "bilibili.app.archive.v1.Author",
+                            id: 10
+                          },
+                          authorDesc: { type: "string", id: 11 },
+                          firstFrame: { type: "string", id: 16 }
+                        }
+                      },
+                      UgcSeasonStat: {
+                        fields: {
+                          seasonId: { type: "int64", id: 1 },
+                          view: { type: "int32", id: 2 },
+                          danmaku: { type: "int32", id: 3 },
+                          reply: { type: "int32", id: 4 },
+                          fav: { type: "int32", id: 5 },
+                          coin: { type: "int32", id: 6 },
+                          share: { type: "int32", id: 7 },
+                          nowRank: { type: "int32", id: 8 },
+                          hisRank: { type: "int32", id: 9 },
+                          like: { type: "int32", id: 10 }
+                        }
+                      },
+                      Config: {
+                        fields: {
+                          relatesTitle: { type: "string", id: 1 },
+                          relatesStyle: { type: "int32", id: 2 },
+                          relateGifExp: { type: "int32", id: 3 },
+                          endPageHalf: { type: "int32", id: 4 },
+                          endPageFull: { type: "int32", id: 5 },
+                          autoSwindow: { type: "bool", id: 6 },
+                          popupInfo_: { type: "bool", id: 7 },
+                          abtestSmallWindow: { type: "string", id: 8 },
+                          recThreePointStyle: { type: "int32", id: 9 },
+                          isAbsoluteTime: { type: "bool", id: 10 },
+                          newSwindow: { type: "bool", id: 11 },
+                          relatesBiserial: { type: "bool", id: 12 },
+                          listenerConf: { type: "ListenerConfig", id: 13 },
+                          relatesFeedStyle: { type: "string", id: 14 },
+                          relatesFeedPopup: { type: "bool", id: 15 },
+                          relatesHasNext: { type: "bool", id: 16 },
+                          localPlay: { type: "int32", id: 17 },
+                          playStory: { type: "bool", id: 18 },
+                          arcPlayStory: { type: "bool", id: 19 },
+                          storyIcon: { type: "string", id: 20 },
+                          landscapeStory: { type: "bool", id: 21 },
+                          arcLandscapeStory: { type: "bool", id: 22 },
+                          landscapeIcon: { type: "string", id: 23 },
+                          showListenButton: { type: "bool", id: 24 },
+                          validShowM: { type: "int64", id: 25 },
+                          validShowN: { type: "int64", id: 26 },
+                          dmTreasureBoxControl: { type: "bool", id: 27 }
+                        }
+                      },
+                      ListenerConfig: {
+                        fields: {
+                          jumpStyle: { type: "int64", id: 1 },
+                          guideBar: { type: "ListenerGuideBar", id: 2 }
+                        }
+                      },
+                      ListenerGuideBar: {
+                        fields: {
+                          showStrategy: { type: "int64", id: 1 },
+                          icon: { type: "string", id: 2 },
+                          text: { type: "string", id: 3 },
+                          btnText: { type: "string", id: 4 },
+                          showTime: { type: "int64", id: 5 },
+                          backgroundTime: { type: "int64", id: 6 }
+                        }
+                      },
+                      Interaction: {
+                        fields: {
+                          historyNode: { type: "Node", id: 1 },
+                          graphVersion: { type: "int64", id: 2 },
+                          msg: { type: "string", id: 3 },
+                          evaluation: { type: "string", id: 4 },
+                          mark: { type: "int64", id: 5 }
+                        }
+                      },
+                      Node: {
+                        fields: {
+                          nodeId: { type: "int64", id: 1 },
+                          title: { type: "string", id: 2 },
+                          cid: { type: "int64", id: 3 }
+                        }
+                      },
+                      CustomConfig: {
+                        fields: { redirectUrl: { type: "string", id: 1 } }
+                      },
+                      CMConfig: {
+                        fields: {
+                          adsControl: { type: "google.protobuf.Any", id: 1 }
+                        }
+                      },
+                      Tab: {
+                        fields: {
+                          background: { type: "string", id: 1 },
+                          otype: { type: "TabOtype", id: 2 },
+                          oid: { type: "int64", id: 3 },
+                          uri: { type: "string", id: 4 },
+                          style: { type: "TabStyle", id: 5 },
+                          text: { type: "string", id: 6 },
+                          textColor: { type: "string", id: 7 },
+                          textColorSelected: { type: "string", id: 8 },
+                          pic: { type: "string", id: 9 },
+                          id: { type: "int64", id: 10 },
+                          adTabInfo: { type: "google.protobuf.Any", id: 11 }
+                        }
+                      },
+                      TabOtype: {
+                        values: {
+                          UnknownOtype: 0,
+                          URL: 1,
+                          TopicNA: 2,
+                          CmURI: 3
+                        }
+                      },
+                      TabStyle: {
+                        values: { UnknownStyle: 0, Text: 1, Pic: 2 }
+                      },
+                      Rank: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          iconNight: { type: "string", id: 2 },
+                          text: { type: "string", id: 3 }
+                        }
+                      },
+                      TFPanelCustomized: {
+                        fields: {
+                          rightBtnImg: { type: "string", id: 1 },
+                          rightBtnText: { type: "string", id: 2 },
+                          rightBtnTextColor: { type: "string", id: 3 },
+                          rightBtnLink: { type: "string", id: 4 },
+                          mainLabel: { type: "string", id: 5 },
+                          operator: { type: "string", id: 6 },
+                          subPanel: {
+                            keyType: "string",
+                            type: "subTFPanel",
+                            id: 7
+                          }
+                        }
+                      },
+                      subTFPanel: {
+                        fields: {
+                          rightBtnImg: { type: "string", id: 1 },
+                          rightBtnText: { type: "string", id: 2 },
+                          rightBtnTextColor: { type: "string", id: 3 },
+                          rightBtnLink: { type: "string", id: 4 },
+                          mainLabel: { type: "string", id: 5 },
+                          operator: { type: "string", id: 6 }
+                        }
+                      },
+                      UpAct: {
+                        fields: {
+                          sid: { type: "int64", id: 1 },
+                          mid: { type: "int64", id: 2 },
+                          title: { type: "string", id: 3 },
+                          statement: { type: "string", id: 4 },
+                          image: { type: "string", id: 5 },
+                          url: { type: "string", id: 6 },
+                          button: { type: "string", id: 7 }
+                        }
+                      },
+                      UserGarb: {
+                        fields: {
+                          urlImageAniCut: { type: "string", id: 1 },
+                          likeToast: { type: "string", id: 2 }
+                        }
+                      },
+                      ActivitySeason: {
+                        fields: {
+                          arc: { type: "bilibili.app.archive.v1.Arc", id: 1 },
+                          pages: { rule: "repeated", type: "ViewPage", id: 2 },
+                          ownerExt: { type: "OnwerExt", id: 3 },
+                          reqUser: { type: "ReqUser", id: 4 },
+                          elecRank: { type: "ElecRank", id: 5 },
+                          history: { type: "History", id: 6 },
+                          bvid: { type: "string", id: 7 },
+                          honor: { type: "Honor", id: 8 },
+                          staff: { rule: "repeated", type: "Staff", id: 9 },
+                          ugcSeason: { type: "UgcSeason", id: 10 },
+                          tab: { type: "Tab", id: 11 },
+                          rank: { type: "Rank", id: 12 },
+                          order: { type: "Order", id: 13 },
+                          supportDislike: { type: "bool", id: 14 },
+                          operationRelate: { type: "OperationRelate", id: 15 },
+                          activityResource: {
+                            type: "ActivityResource",
+                            id: 16
+                          },
+                          shortLink: { type: "string", id: 17 },
+                          label: { type: "Label", id: 18 },
+                          dislike: { type: "Dislike", id: 19 },
+                          playerIcon: { type: "PlayerIcon", id: 20 },
+                          shareSubtitle: { type: "string", id: 21 },
+                          cmConfig: { type: "CMConfig", id: 22 },
+                          tfPanelCustomized: {
+                            type: "TFPanelCustomized",
+                            id: 23
+                          },
+                          argueMsg: { type: "string", id: 24 },
+                          ecode: { type: "ECode", id: 25 },
+                          customConfig: { type: "CustomConfig", id: 26 },
+                          badgeUrl: { type: "string", id: 27 },
+                          descV2: { rule: "repeated", type: "DescV2", id: 28 },
+                          config: { type: "Config", id: 29 },
+                          online: { type: "Online", id: 30 },
+                          arcExtra: { type: "ArcExtra", id: 31 },
+                          replyPreface: { type: "ReplyStyle", id: 32 },
+                          upLikeImg: { type: "UpLikeImg", id: 33 },
+                          specialCellNew: {
+                            rule: "repeated",
+                            type: "SpecialCell",
+                            id: 34
+                          },
+                          likeAnimation: { type: "LikeAnimation", id: 35 },
+                          userGarb: { type: "UserGarb", id: 36 },
+                          controlConfig: { type: "ControlConfig", id: 37 },
+                          coinStyle: { type: "CoinStyle", id: 38 },
+                          rabbitYear: { type: "RabbitYear", id: 39 }
+                        }
+                      },
+                      Order: {
+                        oneofs: {
+                          orderParam: { oneof: ["reserve", "favSeason"] }
+                        },
+                        fields: {
+                          status: { type: "bool", id: 1 },
+                          title: { type: "string", id: 2 },
+                          buttonTitle: { type: "string", id: 3 },
+                          buttonSelectedTitle: { type: "string", id: 4 },
+                          seasonStatView: { type: "int64", id: 5 },
+                          seasonStatDanmaku: { type: "int64", id: 6 },
+                          orderType: { type: "BizType", id: 7 },
+                          reserve: { type: "BizReserveActivityParam", id: 8 },
+                          favSeason: { type: "BizFavSeasonParam", id: 9 },
+                          intro: { type: "string", id: 10 }
+                        }
+                      },
+                      BizType: {
+                        values: {
+                          BizTypeNone: 0,
+                          BizTypeFollowVideo: 1,
+                          BizTypeReserveActivity: 2,
+                          BizTypeJumpLink: 3,
+                          BizTypeFavSeason: 4,
+                          BizTypeReserveGame: 5
+                        }
+                      },
+                      BizReserveActivityParam: {
+                        fields: {
+                          activityId: { type: "int64", id: 1 },
+                          from: { type: "string", id: 2 },
+                          type: { type: "string", id: 3 },
+                          oid: { type: "int64", id: 4 },
+                          reserveId: { type: "int64", id: 5 }
+                        }
+                      },
+                      BizFavSeasonParam: {
+                        fields: { seasonId: { type: "int64", id: 1 } }
+                      },
+                      OperationRelate: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          relateItem: {
+                            rule: "repeated",
+                            type: "RelateItem",
+                            id: 2
+                          },
+                          aiRelateItem: {
+                            rule: "repeated",
+                            type: "Relate",
+                            id: 3
+                          }
+                        }
+                      },
+                      RelateItem: {
+                        fields: {
+                          url: { type: "string", id: 1 },
+                          cover: { type: "string", id: 2 },
+                          useDefaultBrowser: { type: "bool", id: 3 }
+                        }
+                      },
+                      ActivityResource: {
+                        fields: {
+                          modPoolName: { type: "string", id: 1 },
+                          modResourceName: { type: "string", id: 2 },
+                          bgColor: { type: "string", id: 3 },
+                          selectedBgColor: { type: "string", id: 4 },
+                          textColor: { type: "string", id: 5 },
+                          lightTextColor: { type: "string", id: 6 },
+                          darkTextColor: { type: "string", id: 7 },
+                          dividerColor: { type: "string", id: 8 }
+                        }
+                      },
+                      GoodsInfo: {
+                        fields: {
+                          goodsId: { type: "string", id: 1 },
+                          category: { type: "Category", id: 2 },
+                          goodsPrice: { type: "int64", id: 3 },
+                          payState: { type: "PayState", id: 4 },
+                          goodsName: { type: "string", id: 5 },
+                          priceFmt: { type: "string", id: 6 }
+                        }
+                      },
+                      Category: {
+                        values: { CategoryUnknown: 0, CategorySeason: 1 }
+                      },
+                      PayState: {
+                        values: { PayStateUnknown: 0, PayStateActive: 1 }
+                      },
+                      ButtonStyle: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          textColor: { type: "string", id: 2 },
+                          textColorNight: { type: "string", id: 3 },
+                          bgColor: { type: "string", id: 4 },
+                          bgColorNight: { type: "string", id: 5 },
+                          jumpLink: { type: "string", id: 6 }
+                        }
+                      },
+                      UgcSeasonActivity: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          oid: { type: "int64", id: 2 },
+                          activityId: { type: "int64", id: 3 },
+                          title: { type: "string", id: 4 },
+                          intro: { type: "string", id: 5 },
+                          dayCount: { type: "int32", id: 6 },
+                          userCount: { type: "int32", id: 7 },
+                          joinDeadline: { type: "int64", id: 8 },
+                          activityDeadline: { type: "int64", id: 9 },
+                          checkinViewTime: { type: "int32", id: 10 },
+                          newActivity: { type: "bool", id: 11 },
+                          userActivity: { type: "UserActivity", id: 12 },
+                          seasonShow: { type: "SeasonShow", id: 13 }
+                        }
+                      },
+                      UserActivity: {
+                        fields: {
+                          userState: { type: "int32", id: 1 },
+                          lastCheckinDate: { type: "int64", id: 2 },
+                          checkinToday: { type: "int32", id: 3 },
+                          userDayCount: { type: "int32", id: 4 },
+                          userViewTime: { type: "int32", id: 5 },
+                          portrait: { type: "string", id: 6 }
+                        }
+                      },
+                      SeasonShow: {
+                        fields: {
+                          buttonText: { type: "string", id: 1 },
+                          joinText: { type: "string", id: 2 },
+                          ruleText: { type: "string", id: 3 },
+                          checkinText: { type: "string", id: 4 },
+                          checkinPrompt: { type: "string", id: 5 }
+                        }
+                      },
+                      PullClientAction: {
+                        fields: {
+                          type: { type: "string", id: 1 },
+                          pullAction: { type: "bool", id: 2 },
+                          params: { type: "string", id: 3 }
+                        }
+                      },
+                      ArcExtra: {
+                        fields: { arcPubLocation: { type: "string", id: 1 } }
+                      },
+                      PaginationReply: {
+                        fields: {
+                          next: { type: "string", id: 1 },
+                          prev: { type: "string", id: 2 }
+                        }
+                      },
+                      LikeAnimation: {
+                        fields: {
+                          likeIcon: { type: "string", id: 1 },
+                          likedIcon: { type: "string", id: 2 },
+                          likeAnimation: { type: "string", id: 3 }
+                        }
+                      },
+                      ReplyStyle: {
+                        fields: {
+                          badgeUrl: { type: "string", id: 1 },
+                          badgeText: { type: "string", id: 2 },
+                          badgeType: { type: "int64", id: 3 }
+                        }
+                      },
+                      RefreshPage: {
+                        fields: {
+                          refreshable: { type: "int32", id: 1 },
+                          refreshIcon: { type: "int32", id: 2 },
+                          refreshText: { type: "string", id: 3 },
+                          refreshShow: { type: "float", id: 4 }
+                        }
+                      },
+                      ControlConfig: {
+                        fields: {
+                          likeShow: { type: "Control", id: 1 },
+                          dislikeShow: { type: "Control", id: 2 },
+                          coinShow: { type: "Control", id: 3 },
+                          favShow: { type: "Control", id: 4 },
+                          shareShow: { type: "Control", id: 5 },
+                          toastShow: { type: "Control", id: 6 },
+                          materialShow: { type: "Control", id: 7 },
+                          danmuShow: { type: "Control", id: 8 }
+                        }
+                      },
+                      Control: { fields: { limit: { type: "bool", id: 1 } } },
+                      WikiInfo: {
+                        fields: {
+                          wikiLabel: { type: "string", id: 1 },
+                          wikiUrl: { type: "string", id: 2 }
+                        }
+                      },
+                      LiveInfo: {
+                        fields: {
+                          areaName: { type: "string", id: 1 },
+                          watchedShow: { type: "int64", id: 2 },
+                          liveStatus: { type: "int64", id: 3 },
+                          iconType: { type: "int64", id: 4 }
+                        }
+                      },
+                      LikeComment: {
+                        fields: {
+                          reply: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 }
+                        }
+                      },
+                      UpViewMaterial: {
+                        fields: {
+                          likeInfo: { type: "InteractArea", id: 1 },
+                          dataCenterInfo: { type: "string", id: 2 }
+                        }
+                      },
+                      InteractArea: {
+                        fields: {
+                          list: { rule: "repeated", type: "User", id: 1 },
+                          text: { type: "string", id: 2 }
+                        }
+                      },
+                      User: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          name: { type: "string", id: 2 },
+                          face: { type: "string", id: 3 },
+                          follower: { type: "int64", id: 4 },
+                          isAttention: { type: "int64", id: 5 },
+                          isInterrelation: { type: "int64", id: 6 },
+                          isFollow: { type: "int64", id: 7 },
+                          interactDesc: { type: "string", id: 8 }
+                        }
+                      },
+                      UserRelation: {
+                        fields: { likeInfo: { type: "InteractArea", id: 1 } }
+                      },
+                      CoinStyle: {
+                        fields: {
+                          coinAppZipIcon: { type: "string", id: 1 },
+                          coinAppIcon1: { type: "string", id: 2 },
+                          coinAppIcon2: { type: "string", id: 3 },
+                          coinAppIcon3: { type: "string", id: 4 },
+                          coinAppIcon4: { type: "string", id: 5 }
+                        }
+                      },
+                      RabbitYear: {
+                        fields: {
+                          playerAutomate: { type: "PlayerAutomate", id: 1 },
+                          dmSummon: { type: "DmSummon", id: 2 },
+                          halfScreen: { type: "HalfScreen", id: 3 },
+                          specialDm: { type: "SpecialDm", id: 4 }
+                        }
+                      },
+                      PlayerAutomate: {
+                        fields: {
+                          dailyMax: { type: "int64", id: 1 },
+                          url: { type: "string", id: 2 }
+                        }
+                      },
+                      DmSummon: {
+                        fields: {
+                          title: { rule: "repeated", type: "string", id: 1 },
+                          url: { type: "string", id: 2 },
+                          errMsg: { type: "string", id: 3 },
+                          longContent: { type: "string", id: 4 },
+                          shortContent: { type: "string", id: 5 }
+                        }
+                      },
+                      HalfScreen: {
+                        fields: {
+                          dailyMax: { type: "int64", id: 1 },
+                          url: { type: "string", id: 2 }
+                        }
+                      },
+                      SpecialDm: {
+                        fields: {
+                          start: { type: "int64", id: 1 },
+                          end: { type: "int64", id: 2 },
+                          isDisplay: { type: "bool", id: 3 }
+                        }
+                      },
+                      CellFluid: {
+                        fields: {
+                          topBaseColor: { type: "string", id: 1 },
+                          topSplitColor: { type: "string", id: 2 },
+                          topTextColor: { type: "string", id: 3 }
+                        }
+                      },
+                      NftFaceIcon: {
+                        fields: {
+                          regionType: { type: "int32", id: 1 },
+                          icon: { type: "string", id: 2 },
+                          showStatus: { type: "int32", id: 3 }
+                        }
+                      },
+                      IconData: {
+                        fields: {
+                          metaJson: { type: "string", id: 1 },
+                          spritsImg: { type: "string", id: 2 }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              viewunite: {
+                nested: {
+                  common: {
+                    options: { java_package: "com.smile.bilibili.model" },
+                    nested: {
+                      Owner: {
+                        fields: {
+                          avatar: {
+                            type: "bilibili.dagw.component.avatar.v1.AvatarItem",
+                            id: 1
+                          },
+                          url: { type: "string", id: 2 },
+                          title: { type: "string", id: 3 },
+                          fans: { type: "string", id: 4 },
+                          arcCount: { type: "string", id: 5 },
+                          attention: { type: "int32", id: 6 },
+                          attentionRelation: {
+                            type: "AttentionRelationStatus",
+                            id: 7
+                          },
+                          pubLocation: { type: "string", id: 8 },
+                          vip: { type: "Vip", id: 9 },
+                          titleUrl: { type: "string", id: 10 },
+                          face: { type: "string", id: 11 },
+                          mid: { type: "int64", id: 12 },
+                          officialVerify: { type: "OfficialVerify", id: 13 },
+                          live: { type: "Live", id: 14 },
+                          fansNum: { type: "int64", id: 15 },
+                          assists: { rule: "repeated", type: "int64", id: 16 }
+                        }
+                      },
+                      UgcIntroduction: {
+                        fields: {
+                          tags: { rule: "repeated", type: "Tag", id: 1 },
+                          rating: { type: "Rating", id: 2 },
+                          rank: { type: "Rank", id: 3 },
+                          bgm: {
+                            rule: "repeated",
+                            type: "ViewMaterial",
+                            id: 4
+                          },
+                          sticker: {
+                            rule: "repeated",
+                            type: "ViewMaterial",
+                            id: 5
+                          },
+                          videoSource: {
+                            rule: "repeated",
+                            type: "ViewMaterial",
+                            id: 6
+                          },
+                          pubdate: { type: "int64", id: 7 },
+                          desc: { rule: "repeated", type: "DescV2", id: 8 }
+                        }
+                      },
+                      AttentionRelationStatus: {
+                        values: {
+                          ARS_NONE: 0,
+                          ARS_N0RELATION: 1,
+                          ARS_FOLLOWHIM: 2,
+                          ARS_FOLLOWME: 3,
+                          ARS_BUDDY: 4,
+                          ARS_SPECIAL: 5,
+                          ARS_CANCELBLOCK: 6
+                        }
+                      },
+                      Stat: {
+                        fields: {
+                          vt: { type: "StatInfo", id: 1 },
+                          danmaku: { type: "StatInfo", id: 2 },
+                          reply: { type: "int64", id: 3 },
+                          fav: { type: "int64", id: 4 },
+                          coin: { type: "int64", id: 5 },
+                          share: { type: "int64", id: 6 },
+                          like: { type: "int64", id: 7 },
+                          follow: { type: "int64", id: 8 }
+                        }
+                      },
+                      StatInfo: {
+                        fields: {
+                          value: { type: "int64", id: 1 },
+                          text: { type: "string", id: 2 },
+                          pureText: { type: "string", id: 3 },
+                          icon: { type: "string", id: 4 }
+                        }
+                      },
+                      Module: {
+                        oneofs: {
+                          data: {
+                            oneof: [
+                              "ogvIntroduction",
+                              "ugcIntroduction",
+                              "kingPosition",
+                              "headline",
+                              "ogvTitle",
+                              "honor",
+                              "userList",
+                              "staffs",
+                              "activityReserve",
+                              "liveOrder",
+                              "sectionData",
+                              "deliveryData",
+                              "followLayer",
+                              "ogvSeasons",
+                              "ugcSeasons",
+                              "ogvLiveReserve",
+                              "combinationEp",
+                              "sponsor",
+                              "activityEntranceModule",
+                              "serialSeason",
+                              "relates",
+                              "banner",
+                              "audio",
+                              "likeComment"
+                            ]
+                          }
+                        },
+                        fields: {
+                          type: { type: "ModuleType", id: 1 },
+                          ogvIntroduction: { type: "OgvIntroduction", id: 2 },
+                          ugcIntroduction: { type: "UgcIntroduction", id: 3 },
+                          kingPosition: { type: "KingPosition", id: 4 },
+                          headline: { type: "Headline", id: 5 },
+                          ogvTitle: { type: "OgvTitle", id: 6 },
+                          honor: { type: "Honor", id: 7 },
+                          userList: { type: "UserList", id: 8 },
+                          staffs: { type: "Staffs", id: 9 },
+                          activityReserve: { type: "ActivityReserve", id: 10 },
+                          liveOrder: { type: "LiveOrder", id: 11 },
+                          sectionData: { type: "SectionData", id: 12 },
+                          deliveryData: { type: "DeliveryData", id: 13 },
+                          followLayer: { type: "FollowLayer", id: 14 },
+                          ogvSeasons: { type: "OgvSeasons", id: 15 },
+                          ugcSeasons: { type: "UgcSeasons", id: 16 },
+                          ogvLiveReserve: { type: "OgvLiveReserve", id: 17 },
+                          combinationEp: { type: "CombinationEp", id: 18 },
+                          sponsor: { type: "Sponsor", id: 19 },
+                          activityEntranceModule: {
+                            type: "ActivityEntranceModule",
+                            id: 20
+                          },
+                          serialSeason: { type: "SerialSeason", id: 21 },
+                          relates: { type: "Relates", id: 22 },
+                          banner: { type: "Banner", id: 23 },
+                          audio: { type: "Audio", id: 24 },
+                          likeComment: { type: "LikeComment", id: 25 }
+                        }
+                      },
+                      OgvIntroduction: {
+                        fields: {
+                          followers: { type: "string", id: 1 },
+                          score: { type: "string", id: 2 },
+                          playData: { type: "StatInfo", id: 3 }
+                        }
+                      },
+                      ModuleType: {
+                        values: {
+                          UNKNOWN: 0,
+                          OGV_INTRODUCTION: 1,
+                          OGV_TITLE: 2,
+                          UGC_HEADLINE: 3,
+                          UGC_INTRODUCTION: 4,
+                          KING_POSITION: 5,
+                          MASTER_USER_LIST: 6,
+                          STAFFS: 7,
+                          HONOR: 8,
+                          OWNER: 9,
+                          PAGE: 10,
+                          ACTIVITY_RESERVE: 11,
+                          LIVE_ORDER: 12,
+                          POSITIVE: 13,
+                          SECTION: 14,
+                          RELATE: 15,
+                          PUGV: 16,
+                          COLLECTION_CARD: 17,
+                          ACTIVITY: 18,
+                          CHARACTER: 19,
+                          FOLLOW_LAYER: 20,
+                          OGV_SEASONS: 21,
+                          UGC_SEASON: 22,
+                          OGV_LIVE_RESERVE: 23,
+                          COMBINATION_EPISODE: 24,
+                          SPONSOR: 25,
+                          ACTIVITY_ENTRANCE: 26,
+                          THEATRE_HOT_TOPIC: 27,
+                          RELATED_RECOMMEND: 28,
+                          PAY_BAR: 29,
+                          BANNER: 30,
+                          AUDIO: 31,
+                          AGG_CARD: 32,
+                          SINGLE_EP: 33,
+                          LIKE_COMMENT: 34,
+                          ATTENTION_RECOMMEND: 35,
+                          COVENANTER: 36
+                        }
+                      },
+                      Tag: {
+                        fields: {
+                          tagId: { type: "int64", id: 1 },
+                          name: { type: "string", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          tagType: { type: "string", id: 4 }
+                        }
+                      },
+                      Rating: {
+                        fields: {
+                          score: { type: "string", id: 1 },
+                          count: { type: "int32", id: 2 }
+                        }
+                      },
+                      Rank: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          iconNight: { type: "string", id: 2 },
+                          text: { type: "string", id: 3 }
+                        }
+                      },
+                      ViewMaterial: {
+                        fields: {
+                          oid: { type: "int64", id: 1 },
+                          mid: { type: "int64", id: 2 },
+                          title: { type: "string", id: 3 },
+                          author: { type: "string", id: 4 },
+                          jumpUrl: { type: "string", id: 5 }
+                        }
+                      },
+                      DescV2: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          type: { type: "DescType", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          rid: { type: "int64", id: 4 }
+                        }
+                      },
+                      DescType: {
+                        values: {
+                          DescTypeUnknown: 0,
+                          DescTypeText: 1,
+                          DescTypeAt: 2
+                        }
+                      },
+                      KingPosition: {
+                        fields: {
+                          kingPos: { rule: "repeated", type: "KingPos", id: 1 },
+                          extend: { rule: "repeated", type: "KingPos", id: 2 }
+                        }
+                      },
+                      KingPos: {
+                        oneofs: {
+                          extend: { oneof: ["likeExtend", "coinExtend"] }
+                        },
+                        fields: {
+                          disable: { type: "bool", id: 1 },
+                          icon: { type: "string", id: 2 },
+                          kingPositionType: { type: "KingPositionType", id: 3 },
+                          disableToast: { type: "string", id: 4 },
+                          checkedToast: { type: "string", id: 5 },
+                          likeExtend: { type: "LikeExtend", id: 6 },
+                          coinExtend: { type: "CoinExtend", id: 7 }
+                        }
+                      },
+                      KingPositionType: {
+                        values: {
+                          KING_POS_UNSPECIFIED: 0,
+                          LIKE: 1,
+                          DISLIKE: 2,
+                          COIN: 3,
+                          FAV: 4,
+                          SHARE: 5,
+                          CACHE: 6,
+                          DANMAKU: 7
+                        }
+                      },
+                      CoinExtend: {
+                        fields: {
+                          coinAppZipIcon: { type: "string", id: 1 },
+                          coinAppIcon1: { type: "string", id: 2 },
+                          coinAppIcon2: { type: "string", id: 3 },
+                          coinAppIcon3: { type: "string", id: 4 },
+                          coinAppIcon4: { type: "string", id: 5 }
+                        }
+                      },
+                      LikeExtend: {
+                        fields: {
+                          tripleLike: { type: "UpLikeImg", id: 1 },
+                          likeAnimation: { type: "string", id: 2 },
+                          playerAnimation: { type: "PlayerAnimation", id: 3 },
+                          resource: { type: "ActivityResource", id: 4 }
+                        }
+                      },
+                      UpLikeImg: {
+                        fields: {
+                          preImg: { type: "string", id: 1 },
+                          sucImg: { type: "string", id: 2 },
+                          content: { type: "string", id: 3 },
+                          type: { type: "int64", id: 4 }
+                        }
+                      },
+                      PlayerAnimation: {
+                        fields: {
+                          playerIcon: { type: "string", id: 1 },
+                          playerTripleIcon: { type: "string", id: 2 }
+                        }
+                      },
+                      ActivityResource: {
+                        fields: {
+                          modPoolName: { type: "string", id: 1 },
+                          modResourceName: { type: "string", id: 2 }
+                        }
+                      },
+                      Headline: {
+                        fields: {
+                          label: { type: "Label", id: 1 },
+                          content: { type: "string", id: 2 }
+                        }
+                      },
+                      Label: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 },
+                          iconNight: { type: "string", id: 4 },
+                          iconWidth: { type: "int64", id: 5 },
+                          iconHeight: { type: "int64", id: 6 },
+                          lottie: { type: "string", id: 7 },
+                          lottieNight: { type: "string", id: 8 }
+                        }
+                      },
+                      OgvTitle: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          badgeInfo: { type: "BadgeInfo", id: 2 },
+                          isShowBtnAnimation: { type: "int32", id: 3 },
+                          followVideoIsReserveLive: { type: "int32", id: 4 },
+                          reserveId: { type: "int64", id: 5 },
+                          titleDeliveryButton: {
+                            type: "TitleDeliveryButton",
+                            id: 6
+                          }
+                        }
+                      },
+                      BadgeInfo: {
+                        fields: {
+                          text: { type: "string", id: 1 },
+                          textColor: { type: "string", id: 2 },
+                          textColorNight: { type: "string", id: 3 },
+                          bgColor: { type: "string", id: 4 },
+                          bgColorNight: { type: "string", id: 5 },
+                          borderColor: { type: "string", id: 6 },
+                          borderColorNight: { type: "string", id: 7 },
+                          bgStyle: { type: "int32", id: 8 },
+                          img: { type: "string", id: 9 },
+                          type: { type: "int32", id: 10 }
+                        }
+                      },
+                      TitleDeliveryButton: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 },
+                          link: { type: "string", id: 3 },
+                          report: { keyType: "string", type: "string", id: 4 }
+                        }
+                      },
+                      Honor: {
+                        fields: {
+                          icon: { type: "string", id: 1 },
+                          iconNight: { type: "string", id: 2 },
+                          text: { type: "string", id: 3 },
+                          textExtra: { type: "string", id: 4 },
+                          textColor: { type: "string", id: 5 },
+                          textColorNight: { type: "string", id: 6 },
+                          bgColor: { type: "string", id: 7 },
+                          bgColorNight: { type: "string", id: 8 },
+                          url: { type: "string", id: 9 },
+                          urlText: { type: "string", id: 10 },
+                          type: { type: "HonorType", id: 11 },
+                          honorJumpType: { type: "HonorJumpType", id: 12 },
+                          report: { keyType: "string", type: "string", id: 13 }
+                        }
+                      },
+                      HonorJumpType: {
+                        values: {
+                          HONOR_JUMP_TYPE_UNKNOWN: 0,
+                          HONOR_OPEN_URL: 1,
+                          HONOR_HALF_SCREEN: 2
+                        }
+                      },
+                      HonorType: {
+                        values: {
+                          HONOR_NONE: 0,
+                          PLAYLET: 1,
+                          ARGUE: 2,
+                          NOTICE: 3,
+                          GUIDANCE: 4,
+                          HONOR_BILI_RANK: 5,
+                          HONOR_WEEKLY_RANK: 6,
+                          HONOR_DAILY_RANK: 7,
+                          HONOR_CHANNEL: 8,
+                          HONOR_MUSIC: 9,
+                          HONOR_REPLY: 10
+                        }
+                      },
+                      UserList: {
+                        fields: {
+                          list: { rule: "repeated", type: "User", id: 1 },
+                          title: { type: "string", id: 2 }
+                        }
+                      },
+                      User: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          name: { type: "string", id: 2 },
+                          face: { type: "string", id: 3 },
+                          follower: { type: "int64", id: 4 }
+                        }
+                      },
+                      Staffs: {
+                        fields: {
+                          staff: { rule: "repeated", type: "Staff", id: 1 },
+                          title: { type: "string", id: 2 }
+                        }
+                      },
+                      Staff: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          attention: { type: "int32", id: 2 },
+                          title: { type: "string", id: 3 },
+                          name: { type: "string", id: 4 },
+                          face: { type: "string", id: 5 },
+                          official: { type: "OfficialVerify", id: 6 },
+                          vip: { type: "Vip", id: 7 },
+                          labelStyle: { type: "int32", id: 8 },
+                          fans: { type: "string", id: 9 }
+                        }
+                      },
+                      OfficialVerify: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          desc: { type: "string", id: 2 }
+                        }
+                      },
+                      Vip: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          vipStatus: { type: "int32", id: 2 },
+                          themeType: { type: "int32", id: 3 },
+                          label: { type: "VipLabel", id: 4 },
+                          isVip: { type: "int32", id: 5 }
+                        }
+                      },
+                      VipLabel: {
+                        fields: {
+                          path: { type: "string", id: 1 },
+                          text: { type: "string", id: 2 },
+                          labelTheme: { type: "string", id: 3 }
+                        }
+                      },
+                      ActivityReserve: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          vt: { type: "StatInfo", id: 2 },
+                          danmaku: { type: "StatInfo", id: 3 },
+                          button: { type: "ReserveButton", id: 4 }
+                        }
+                      },
+                      ReserveButton: {
+                        oneofs: {
+                          orderParam: {
+                            oneof: ["bizReserveActivityParam", "bizFavParam"]
+                          }
+                        },
+                        fields: {
+                          status: { type: "bool", id: 1 },
+                          text: { type: "string", id: 3 },
+                          selectedText: { type: "string", id: 4 },
+                          orderType: { type: "ReserveBizType", id: 7 },
+                          bizReserveActivityParam: {
+                            type: "BizReserveActivityParam",
+                            id: 8
+                          },
+                          bizFavParam: { type: "BizFavParam", id: 9 }
+                        }
+                      },
+                      ReserveBizType: {
+                        values: {
+                          BizTypeNone: 0,
+                          BizTypeReserveActivity: 1,
+                          BizTypeFavSeason: 2
+                        }
+                      },
+                      BizReserveActivityParam: {
+                        fields: {
+                          activityId: { type: "int64", id: 1 },
+                          from: { type: "string", id: 2 },
+                          type: { type: "string", id: 3 },
+                          oid: { type: "int64", id: 4 },
+                          reserveId: { type: "int64", id: 5 }
+                        }
+                      },
+                      BizFavParam: {
+                        fields: { seasonId: { type: "int64", id: 1 } }
+                      },
+                      LiveOrder: {
+                        fields: {
+                          sid: { type: "int64", id: 1 },
+                          text: { type: "string", id: 2 },
+                          livePlanStartTime: { type: "int64", id: 3 },
+                          isFollow: { type: "bool", id: 4 },
+                          followCount: { type: "int64", id: 5 }
+                        }
+                      },
+                      SectionData: {
+                        fields: {
+                          id: { type: "int32", id: 1 },
+                          sectionId: { type: "int32", id: 2 },
+                          title: { type: "string", id: 3 },
+                          canOrdDesc: { type: "int32", id: 4 },
+                          more: { type: "string", id: 5 },
+                          episodeIds: {
+                            rule: "repeated",
+                            type: "int32",
+                            id: 6
+                          },
+                          episodes: {
+                            rule: "repeated",
+                            type: "ViewEpisode",
+                            id: 7
+                          },
+                          splitText: { type: "string", id: 8 },
+                          moduleStyle: { type: "Style", id: 9 },
+                          moreBottomDesc: { type: "string", id: 10 },
+                          seasons: {
+                            rule: "repeated",
+                            type: "SerialSeason",
+                            id: 11
+                          },
+                          moreLeft: { type: "Button", id: 12 },
+                          type: { type: "int32", id: 13 },
+                          report: { keyType: "string", type: "string", id: 14 }
+                        }
+                      },
+                      ViewEpisode: {
+                        fields: {
+                          epId: { type: "int64", id: 1 },
+                          badge: { type: "string", id: 2 },
+                          badgeType: { type: "int32", id: 3 },
+                          badgeInfo: { type: "BadgeInfo", id: 4 },
+                          duration: { type: "int32", id: 5 },
+                          status: { type: "int32", id: 6 },
+                          cover: { type: "string", id: 7 },
+                          aid: { type: "int64", id: 8 },
+                          title: { type: "string", id: 9 },
+                          movieTitle: { type: "string", id: 10 },
+                          subtitle: { type: "string", id: 11 },
+                          longTitle: { type: "string", id: 12 },
+                          toastTitle: { type: "string", id: 13 },
+                          cid: { type: "int64", id: 14 },
+                          from: { type: "string", id: 15 },
+                          shareUrl: { type: "string", id: 16 },
+                          shareCopy: { type: "string", id: 17 },
+                          shortLink: { type: "string", id: 18 },
+                          vid: { type: "string", id: 19 },
+                          releaseDate: { type: "string", id: 20 },
+                          dimension: { type: "Dimension", id: 21 },
+                          rights: { type: "Rights", id: 22 },
+                          interaction: { type: "Interaction", id: 23 },
+                          bvid: { type: "string", id: 24 },
+                          archiveAttr: { type: "int32", id: 25 },
+                          link: { type: "string", id: 26 },
+                          linkType: { type: "string", id: 27 },
+                          bmid: { type: "string", id: 28 },
+                          pubTime: { type: "int64", id: 29 },
+                          pv: { type: "int32", id: 30 },
+                          epIndex: { type: "int32", id: 31 },
+                          sectionIndex: { type: "int32", id: 32 },
+                          upInfos: { rule: "repeated", type: "Staff", id: 33 },
+                          upInfo: { type: "Staff", id: 34 },
+                          dialogType: { type: "string", id: 35 },
+                          toastType: { type: "string", id: 36 },
+                          multiViewEps: {
+                            rule: "repeated",
+                            type: "MultiViewEp",
+                            id: 37
+                          },
+                          isSubView: { type: "bool", id: 38 },
+                          isViewHide: { type: "bool", id: 39 },
+                          jumpLink: { type: "string", id: 40 },
+                          statForUnity: { type: "Stat", id: 41 },
+                          report: { keyType: "string", type: "string", id: 42 }
+                        }
+                      },
+                      Dimension: {
+                        fields: {
+                          width: { type: "int64", id: 1 },
+                          height: { type: "int64", id: 2 },
+                          rotate: { type: "int64", id: 3 }
+                        }
+                      },
+                      Rights: {
+                        fields: {
+                          allowDownload: { type: "int32", id: 1 },
+                          allowReview: { type: "int32", id: 2 },
+                          canWatch: { type: "int32", id: 3 },
+                          resource: { type: "string", id: 4 },
+                          allowDm: { type: "int32", id: 5 },
+                          allowDemand: { type: "int32", id: 6 },
+                          areaLimit: { type: "int32", id: 7 }
+                        }
+                      },
+                      Interaction: {
+                        fields: {
+                          epId: { type: "int64", id: 1 },
+                          historyNode: { type: "HistoryNode", id: 2 },
+                          graphVersion: { type: "int64", id: 3 },
+                          msg: { type: "string", id: 4 },
+                          isInteraction: { type: "bool", id: 5 }
+                        }
+                      },
+                      HistoryNode: {
+                        fields: {
+                          nodeId: { type: "int64", id: 1 },
+                          title: { type: "string", id: 2 },
+                          cid: { type: "int64", id: 3 }
+                        }
+                      },
+                      Style: {
+                        fields: {
+                          line: { type: "int32", id: 1 },
+                          hidden: { type: "int32", id: 2 },
+                          showPages: { rule: "repeated", type: "string", id: 3 }
+                        }
+                      },
+                      SerialSeason: {
+                        fields: {
+                          seasonId: { type: "int32", id: 1 },
+                          title: { type: "string", id: 2 },
+                          seasonTitle: { type: "string", id: 3 },
+                          isNew: { type: "int32", id: 4 },
+                          cover: { type: "string", id: 5 },
+                          badge: { type: "string", id: 6 },
+                          badgeType: { type: "int32", id: 7 },
+                          badgeInfo: { type: "BadgeInfo", id: 8 },
+                          link: { type: "string", id: 9 },
+                          resource: { type: "string", id: 10 },
+                          newEp: { type: "NewEp", id: 11 }
+                        }
+                      },
+                      NewEp: {
+                        fields: {
+                          id: { type: "int32", id: 1 },
+                          title: { type: "string", id: 2 },
+                          desc: { type: "string", id: 3 },
+                          isNew: { type: "int32", id: 4 },
+                          more: { type: "string", id: 5 },
+                          cover: { type: "string", id: 6 },
+                          indexShow: { type: "string", id: 7 }
+                        }
+                      },
+                      Button: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          leftStrikethroughText: { type: "string", id: 2 },
+                          type: { type: "string", id: 3 },
+                          link: { type: "string", id: 4 },
+                          badgeInfo: { type: "BadgeInfo", id: 5 },
+                          subTitle: { type: "string", id: 6 }
+                        }
+                      },
+                      DeliveryData: {
+                        oneofs: {
+                          data: {
+                            oneof: [
+                              "activity",
+                              "characters",
+                              "theatreHotTopic",
+                              "aggEps"
+                            ]
+                          }
+                        },
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          moduleStyle: { type: "Style", id: 2 },
+                          more: { type: "string", id: 3 },
+                          activity: { type: "Activity", id: 4 },
+                          characters: { type: "Characters", id: 5 },
+                          theatreHotTopic: { type: "TheatreHotTopic", id: 6 },
+                          aggEps: { type: "AggEps", id: 7 },
+                          id: { type: "int32", id: 8 },
+                          report: { keyType: "string", type: "string", id: 9 }
+                        }
+                      },
+                      Activity: {
+                        fields: {
+                          id: { type: "int32", id: 1 },
+                          title: { type: "string", id: 2 },
+                          link: { type: "string", id: 3 },
+                          cover: { type: "string", id: 4 },
+                          type: { type: "int32", id: 5 },
+                          ab: { type: "string", id: 6 },
+                          showName: { type: "string", id: 7 },
+                          picurl: { type: "string", id: 8 },
+                          picurlSelected: { type: "string", id: 9 },
+                          h5Link: { type: "string", id: 10 },
+                          jumpMode: { type: "string", id: 11 },
+                          items: { rule: "repeated", type: "Item", id: 12 }
+                        }
+                      },
+                      Item: {
+                        fields: {
+                          link: { type: "string", id: 1 },
+                          cover: { type: "string", id: 2 }
+                        }
+                      },
+                      Characters: {
+                        fields: {
+                          groups: {
+                            rule: "repeated",
+                            type: "CharacterGroup",
+                            id: 1
+                          }
+                        }
+                      },
+                      CharacterGroup: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          characters: {
+                            rule: "repeated",
+                            type: "Celebrity",
+                            id: 2
+                          }
+                        }
+                      },
+                      Celebrity: {
+                        fields: {
+                          id: { type: "int32", id: 1 },
+                          name: { type: "string", id: 2 },
+                          role: { type: "string", id: 3 },
+                          avatar: { type: "string", id: 4 },
+                          shortDesc: { type: "string", id: 5 },
+                          desc: { type: "string", id: 6 },
+                          characterAvatar: { type: "string", id: 7 },
+                          link: { type: "string", id: 8 },
+                          mid: { type: "int64", id: 9 },
+                          isFollow: { type: "int32", id: 10 },
+                          occupationName: { type: "string", id: 11 },
+                          occupationType: { type: "OccupationType", id: 12 },
+                          relateAttr: { type: "int32", id: 13 },
+                          smallAvatar: { type: "string", id: 14 },
+                          report: { keyType: "string", type: "string", id: 15 }
+                        }
+                      },
+                      OccupationType: {
+                        values: { STAFF: 0, CAST: 1, UNKNOWN_TYPE: -1 }
+                      },
+                      TheatreHotTopic: {
+                        fields: {
+                          theatreId: { type: "int64", id: 1 },
+                          theatreSetId: { type: "int64", id: 2 },
+                          theatreTitle: { type: "string", id: 3 },
+                          backgroundImageUrl: { type: "string", id: 4 },
+                          theatreUrl: { type: "string", id: 5 },
+                          hotTopicId: { type: "int64", id: 6 },
+                          hotTopicSetId: { type: "int64", id: 7 },
+                          hotTopicTitle: { type: "string", id: 8 },
+                          hotTopicUrl: { type: "string", id: 9 },
+                          isSubscribe: { type: "int32", id: 10 },
+                          report: { keyType: "string", type: "string", id: 11 }
+                        }
+                      },
+                      AggEps: {
+                        fields: {
+                          aggEpCards: {
+                            rule: "repeated",
+                            type: "AggEpCard",
+                            id: 1
+                          },
+                          placeIndex: { type: "int32", id: 2 }
+                        }
+                      },
+                      AggEpCard: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          cover: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 },
+                          num: { type: "int32", id: 4 },
+                          jumpUrl: { type: "string", id: 5 }
+                        }
+                      },
+                      MultiViewEp: {
+                        fields: { epId: { type: "int64", id: 1 } }
+                      },
+                      FollowLayer: {
+                        fields: {
+                          staff: { type: "Staff", id: 1 },
+                          desc: { type: "Desc", id: 2 },
+                          report: { keyType: "string", type: "string", id: 3 }
+                        }
+                      },
+                      Desc: {
+                        fields: {
+                          info: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 }
+                        }
+                      },
+                      OgvSeasons: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          serialSeason: {
+                            rule: "repeated",
+                            type: "SerialSeason",
+                            id: 2
+                          },
+                          style: { type: "SerialSeasonCoverStyle", id: 3 }
+                        }
+                      },
+                      SerialSeasonCoverStyle: {
+                        values: {
+                          TITLE: 0,
+                          PICTURE: 1,
+                          SERIAL_SEASON_COVER_STYLE_UNKNOWN: -1
+                        }
+                      },
+                      UgcSeasons: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          title: { type: "string", id: 2 },
+                          cover: { type: "string", id: 3 },
+                          supernatantTitle: { type: "string", id: 4 },
+                          section: {
+                            rule: "repeated",
+                            type: "UgcSection",
+                            id: 5
+                          },
+                          unionTitle: { type: "string", id: 6 },
+                          head: { type: "SeasonHead", id: 7 },
+                          epCount: { type: "int64", id: 8 },
+                          seasonType: { type: "SeasonType", id: 9 },
+                          activity: { type: "UgcSeasonActivity", id: 10 },
+                          seasonAbility: {
+                            rule: "repeated",
+                            type: "string",
+                            id: 11
+                          },
+                          seasonTitle: { type: "string", id: 12 }
+                        }
+                      },
+                      SeasonType: { values: { Unknown: 0, Base: 1, Good: 2 } },
+                      UgcSection: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          title: { type: "string", id: 2 },
+                          type: { type: "int64", id: 3 },
+                          episodes: {
+                            rule: "repeated",
+                            type: "UgcEpisode",
+                            id: 4
+                          }
+                        }
+                      },
+                      UgcEpisode: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          aid: { type: "int64", id: 2 },
+                          cid: { type: "int64", id: 3 },
+                          title: { type: "string", id: 4 },
+                          cover: { type: "string", id: 5 },
+                          coverRightText: { type: "string", id: 6 },
+                          page: { type: "Page", id: 7 },
+                          vt: { type: "StatInfo", id: 8 },
+                          danmaku: { type: "StatInfo", id: 9 }
+                        }
+                      },
+                      Page: {
+                        fields: {
+                          cid: { type: "int64", id: 1 },
+                          part: { type: "string", id: 2 },
+                          duration: { type: "int64", id: 3 },
+                          desc: { type: "string", id: 4 },
+                          dimension: { type: "Dimension", id: 5 },
+                          dlTitle: { type: "string", id: 6 },
+                          dlSubtitle: { type: "string", id: 7 }
+                        }
+                      },
+                      SeasonHead: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          intro: { type: "string", id: 2 },
+                          vt: { type: "StatInfo", id: 3 },
+                          danmaku: { type: "StatInfo", id: 4 }
+                        }
+                      },
+                      UgcSeasonActivity: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          oid: { type: "int64", id: 2 },
+                          activityId: { type: "int64", id: 3 },
+                          title: { type: "string", id: 4 },
+                          intro: { type: "string", id: 5 },
+                          dayCount: { type: "int32", id: 6 },
+                          userCount: { type: "int32", id: 7 },
+                          joinDeadline: { type: "int64", id: 8 },
+                          activityDeadline: { type: "int64", id: 9 },
+                          checkinViewTime: { type: "int32", id: 10 },
+                          newActivity: { type: "bool", id: 11 },
+                          userActivity: { type: "UserActivity", id: 12 },
+                          seasonShow: { type: "SeasonShow", id: 13 }
+                        }
+                      },
+                      UserActivity: {
+                        fields: {
+                          userState: { type: "int32", id: 1 },
+                          lastCheckinDate: { type: "int64", id: 2 },
+                          checkinToday: { type: "int32", id: 3 },
+                          userDayCount: { type: "int32", id: 4 },
+                          userViewTime: { type: "int32", id: 5 },
+                          portrait: { type: "string", id: 6 }
+                        }
+                      },
+                      SeasonShow: {
+                        fields: {
+                          buttonText: { type: "string", id: 1 },
+                          joinText: { type: "string", id: 2 },
+                          ruleText: { type: "string", id: 3 },
+                          checkinText: { type: "string", id: 4 },
+                          checkinPrompt: { type: "string", id: 5 }
+                        }
+                      },
+                      OgvLiveReserve: {
+                        fields: {
+                          reserveId: { type: "int64", id: 1 },
+                          title: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 },
+                          nightIcon: { type: "string", id: 4 },
+                          clickButton: { type: "string", id: 5 },
+                          link: { type: "string", id: 6 },
+                          followVideoIsReserveLive: { type: "int32", id: 7 },
+                          bgColor: { type: "string", id: 8 },
+                          nightBgColor: { type: "string", id: 9 },
+                          textColor: { type: "string", id: 10 },
+                          nightTextColor: { type: "string", id: 11 },
+                          btBgColor: { type: "string", id: 12 },
+                          btFrameColor: { type: "string", id: 13 },
+                          nightBtBgColor: { type: "string", id: 14 },
+                          nightBtFrameColor: { type: "string", id: 15 },
+                          activeType: { type: "int32", id: 16 },
+                          reserveStatus: { type: "int32", id: 17 },
+                          btTextColor: { type: "string", id: 18 },
+                          nightBtTextColor: { type: "string", id: 19 },
+                          report: { keyType: "string", type: "string", id: 20 }
+                        }
+                      },
+                      CombinationEp: {
+                        fields: {
+                          id: { type: "int32", id: 1 },
+                          sectionId: { type: "int32", id: 2 },
+                          title: { type: "string", id: 3 },
+                          canOrdDesc: { type: "int32", id: 4 },
+                          more: { type: "string", id: 5 },
+                          episodeIds: {
+                            rule: "repeated",
+                            type: "int32",
+                            id: 6
+                          },
+                          episodes: {
+                            rule: "repeated",
+                            type: "ViewEpisode",
+                            id: 7
+                          },
+                          splitText: { type: "string", id: 8 },
+                          moduleStyle: { type: "Style", id: 9 },
+                          serialSeason: {
+                            rule: "repeated",
+                            type: "SerialSeason",
+                            id: 10
+                          },
+                          sectionData: { type: "SectionData", id: 11 }
+                        }
+                      },
+                      Sponsor: {
+                        fields: {
+                          total: { type: "int64", id: 1 },
+                          week: { type: "int64", id: 2 },
+                          rankList: {
+                            rule: "repeated",
+                            type: "SponsorRank",
+                            id: 3
+                          },
+                          mine: { type: "Mine", id: 4 },
+                          pointActivity: { type: "PointActivity", id: 5 },
+                          pendants: {
+                            rule: "repeated",
+                            type: "Pendant",
+                            id: 6
+                          },
+                          threshold: {
+                            rule: "repeated",
+                            type: "Threshold",
+                            id: 7
+                          }
+                        }
+                      },
+                      SponsorRank: {
+                        fields: {
+                          uid: { type: "int64", id: 1 },
+                          msg: { type: "string", id: 2 },
+                          uname: { type: "string", id: 3 },
+                          face: { type: "string", id: 4 },
+                          vip: { type: "Vip", id: 5 }
+                        }
+                      },
+                      Mine: {
+                        fields: {
+                          amount: { type: "double", id: 1 },
+                          rank: { type: "int32", id: 2 },
+                          msg: { type: "string", id: 3 }
+                        }
+                      },
+                      PointActivity: {
+                        fields: {
+                          tip: { type: "string", id: 1 },
+                          content: { type: "string", id: 2 },
+                          link: { type: "string", id: 3 }
+                        }
+                      },
+                      Pendant: {
+                        fields: {
+                          pid: { type: "int32", id: 1 },
+                          name: { type: "string", id: 2 },
+                          image: { type: "string", id: 3 }
+                        }
+                      },
+                      Threshold: {
+                        fields: {
+                          bp: { type: "int32", id: 1 },
+                          days: { type: "int32", id: 2 },
+                          daysText: { type: "string", id: 3 }
+                        }
+                      },
+                      ActivityEntranceModule: {
+                        fields: {
+                          activityEntrance: {
+                            rule: "repeated",
+                            type: "ActivityEntrance",
+                            id: 1
+                          }
+                        }
+                      },
+                      ActivityEntrance: {
+                        fields: {
+                          activityCover: { type: "string", id: 1 },
+                          activityTitle: { type: "string", id: 2 },
+                          wordTag: { type: "string", id: 3 },
+                          activitySubtitle: { type: "string", id: 4 },
+                          activityLink: { type: "string", id: 5 },
+                          activityType: { type: "int32", id: 6 },
+                          reserveId: { type: "int32", id: 7 },
+                          status: { type: "int32", id: 8 },
+                          upperList: { rule: "repeated", type: "User", id: 9 },
+                          report: { keyType: "string", type: "string", id: 10 }
+                        }
+                      },
+                      Relates: {
+                        fields: {
+                          cards: {
+                            rule: "repeated",
+                            type: "RelateCard",
+                            id: 1
+                          },
+                          config: { type: "RelateConfig", id: 2 }
+                        }
+                      },
+                      RelateCard: {
+                        oneofs: {
+                          card: {
+                            oneof: [
+                              "relateAVCard",
+                              "relateBangumiCard",
+                              "relateBangumiResourceCard",
+                              "relateGameCard",
+                              "relateCMCard",
+                              "relateLiveCard",
+                              "relateBangumiAvCard",
+                              "relatedAICard"
+                            ]
+                          }
+                        },
+                        fields: {
+                          relateCardType: { type: "RelateCardType", id: 1 },
+                          relateAVCard: { type: "RelateAVCard", id: 2 },
+                          relateBangumiCard: {
+                            type: "RelateBangumiCard",
+                            id: 3
+                          },
+                          relateBangumiResourceCard: {
+                            type: "RelateBangumiResourceCard",
+                            id: 4
+                          },
+                          relateGameCard: { type: "RelateGameCard", id: 5 },
+                          relateCMCard: { type: "RelateCMCard", id: 6 },
+                          relateLiveCard: { type: "RelateLiveCard", id: 7 },
+                          relateBangumiAvCard: {
+                            type: "RelateBangumiAvCard",
+                            id: 8
+                          },
+                          relatedAICard: { type: "RelatedAICard", id: 9 },
+                          threePoint: { type: "RelateThreePoint", id: 10 },
+                          cmStock: { type: "google.protobuf.Any", id: 11 },
+                          basicInfo: { type: "CardBasicInfo", id: 12 }
+                        }
+                      },
+                      RelateCardType: {
+                        values: {
+                          CARD_TYPE_UNKNOWN: 0,
+                          AV: 1,
+                          BANGUMI: 2,
+                          RESOURCE: 3,
+                          GAME: 4,
+                          CM: 5,
+                          LIVE: 6,
+                          AI_RECOMMEND: 7,
+                          BANGUMI_AV: 8,
+                          BANGUMI_UGC: 9,
+                          SPECIAL: 10
+                        }
+                      },
+                      RelateAVCard: {
+                        fields: {
+                          duration: { type: "int64", id: 1 },
+                          cid: { type: "int64", id: 2 },
+                          dimension: { type: "Dimension", id: 3 },
+                          stat: { type: "Stat", id: 4 },
+                          jumpUrl: { type: "string", id: 5 },
+                          showUpName: { type: "bool", id: 6 },
+                          rcmdReason: { type: "BadgeInfo", id: 7 }
+                        }
+                      },
+                      RelateBangumiCard: {
+                        fields: {
+                          seasonId: { type: "int32", id: 1 },
+                          seasonType: { type: "int32", id: 2 },
+                          newEp: { type: "NewEp", id: 3 },
+                          stat: { type: "Stat", id: 4 },
+                          rating: { type: "Rating", id: 5 },
+                          rcmdReason: { type: "string", id: 6 },
+                          badgeInfo: { type: "BadgeInfo", id: 7 },
+                          gotoType: { type: "string", id: 8 },
+                          report: { keyType: "string", type: "string", id: 9 }
+                        }
+                      },
+                      RelateBangumiResourceCard: {
+                        fields: {
+                          type: { type: "int32", id: 1 },
+                          scover: { type: "string", id: 2 },
+                          reType: { type: "int32", id: 3 },
+                          reValue: { type: "string", id: 4 },
+                          corner: { type: "string", id: 5 },
+                          card: { type: "int32", id: 6 },
+                          siz: { type: "string", id: 7 },
+                          position: { type: "int32", id: 8 },
+                          rcmdReason: { type: "string", id: 9 },
+                          label: { type: "string", id: 10 },
+                          report: { keyType: "string", type: "string", id: 11 },
+                          gotoType: { type: "string", id: 12 }
+                        }
+                      },
+                      RelateGameCard: {
+                        fields: {
+                          reserveStatus: { type: "int64", id: 1 },
+                          reserveStatusText: { type: "string", id: 2 },
+                          reserve: { type: "string", id: 3 },
+                          rating: { type: "float", id: 4 },
+                          tagName: { type: "string", id: 5 },
+                          rankInfo: { type: "RankInfo", id: 6 },
+                          packInfo: { type: "Button", id: 7 },
+                          notice: { type: "Button", id: 8 },
+                          powerIconStyle: { type: "PowerIconStyle", id: 9 },
+                          gameRcmdReason: { type: "string", id: 10 },
+                          wikiInfo: { type: "WikiInfo", id: 11 },
+                          badge: { type: "BadgeInfo", id: 12 }
+                        }
+                      },
+                      RankInfo: {
+                        fields: {
+                          iconUrlNight: { type: "string", id: 1 },
+                          iconUrlDay: { type: "string", id: 2 },
+                          bkgNightColor: { type: "string", id: 3 },
+                          bkgDayColor: { type: "string", id: 4 },
+                          fontNightColor: { type: "string", id: 5 },
+                          fontDayColor: { type: "string", id: 6 },
+                          rankContent: { type: "string", id: 7 },
+                          rankLink: { type: "string", id: 8 }
+                        }
+                      },
+                      PowerIconStyle: {
+                        fields: {
+                          iconUrl: { type: "string", id: 1 },
+                          iconNightUrl: { type: "string", id: 2 },
+                          iconWidth: { type: "int64", id: 3 },
+                          iconHeight: { type: "int64", id: 4 }
+                        }
+                      },
+                      WikiInfo: {
+                        fields: {
+                          wikiLabel: { type: "string", id: 1 },
+                          wikiUrl: { type: "string", id: 2 }
+                        }
+                      },
+                      RelateCMCard: {
+                        fields: {
+                          aid: { type: "int64", id: 1 },
+                          sourceContent: { type: "google.protobuf.Any", id: 2 },
+                          duration: { type: "int64", id: 3 },
+                          stat: { type: "Stat", id: 4 }
+                        }
+                      },
+                      RelateLiveCard: {
+                        fields: {
+                          iconType: { type: "int64", id: 1 },
+                          areaName: { type: "string", id: 2 },
+                          watchedShow: { type: "int64", id: 3 },
+                          liveStatus: { type: "int64", id: 4 }
+                        }
+                      },
+                      RelateBangumiAvCard: {
+                        fields: {
+                          badge: { type: "BadgeInfo", id: 1 },
+                          stat: { type: "Stat", id: 2 },
+                          rating: { type: "Rating", id: 3 }
+                        }
+                      },
+                      RelatedAICard: {
+                        fields: {
+                          aid: { type: "int64", id: 1 },
+                          duration: { type: "int64", id: 2 },
+                          upInfo: { type: "Staff", id: 3 },
+                          stat: { type: "Stat", id: 4 },
+                          report: { keyType: "string", type: "string", id: 5 },
+                          gotoType: { type: "string", id: 6 }
+                        }
+                      },
+                      RelateThreePoint: {
+                        fields: {
+                          dislike: { type: "RelateDislike", id: 1 },
+                          feedback: { type: "RelateDislike", id: 2 },
+                          watchLater: { type: "bool", id: 3 },
+                          dislikeReportData: { type: "string", id: 4 }
+                        }
+                      },
+                      RelateDislike: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          subTitle: { type: "string", id: 2 },
+                          closedSubTitle: { type: "string", id: 3 },
+                          pasteText: { type: "string", id: 4 },
+                          closedPasteText: { type: "string", id: 5 },
+                          dislikeReason: {
+                            rule: "repeated",
+                            type: "DislikeReasons",
+                            id: 6
+                          },
+                          toast: { type: "string", id: 7 },
+                          closedToast: { type: "string", id: 8 }
+                        }
+                      },
+                      DislikeReasons: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          mid: { type: "int64", id: 2 },
+                          rid: { type: "int32", id: 3 },
+                          tagId: { type: "int64", id: 4 },
+                          name: { type: "string", id: 5 }
+                        }
+                      },
+                      CardBasicInfo: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          desc: { type: "string", id: 2 },
+                          cover: { type: "string", id: 3 },
+                          uri: { type: "string", id: 4 },
+                          trackId: { type: "string", id: 5 },
+                          uniqueId: { type: "string", id: 6 },
+                          fromSourceType: { type: "int64", id: 7 },
+                          fromSourceId: { type: "string", id: 8 },
+                          materialId: { type: "int64", id: 9 },
+                          coverGif: { type: "string", id: 10 },
+                          author: { type: "Owner", id: 11 },
+                          id: { type: "int64", id: 12 },
+                          from: { type: "string", id: 13 },
+                          fromSpmidSuffix: { type: "string", id: 14 },
+                          reportFlowData: { type: "string", id: 15 }
+                        }
+                      },
+                      RelateConfig: {
+                        fields: {
+                          validShowM: { type: "int64", id: 1 },
+                          validShowN: { type: "int64", id: 2 },
+                          pagination: { type: "Pagination", id: 3 },
+                          canLoadMore: { type: "bool", id: 4 }
+                        }
+                      },
+                      Pagination: {
+                        fields: {
+                          pageSize: { type: "int32", id: 1 },
+                          next: { type: "string", id: 2 }
+                        }
+                      },
+                      Banner: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          relateItem: {
+                            rule: "repeated",
+                            type: "RelateItem",
+                            id: 2
+                          }
+                        }
+                      },
+                      RelateItem: {
+                        fields: {
+                          url: { type: "string", id: 1 },
+                          cover: { type: "string", id: 2 },
+                          useDefaultBrowser: { type: "bool", id: 3 }
+                        }
+                      },
+                      Audio: {
+                        fields: {
+                          audioInfo: {
+                            keyType: "int64",
+                            type: "AudioInfo",
+                            id: 1
+                          }
+                        }
+                      },
+                      AudioInfo: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          coverUrl: { type: "string", id: 2 },
+                          songId: { type: "int64", id: 3 },
+                          playCount: { type: "int64", id: 4 },
+                          replyCount: { type: "int64", id: 5 },
+                          upperId: { type: "int64", id: 6 },
+                          entrance: { type: "string", id: 7 },
+                          songAttr: { type: "int64", id: 8 }
+                        }
+                      },
+                      LikeComment: {
+                        fields: {
+                          reply: { type: "string", id: 1 },
+                          title: { type: "string", id: 2 }
+                        }
+                      },
+                      Live: {
+                        fields: {
+                          mid: { type: "int64", id: 1 },
+                          roomId: { type: "int64", id: 2 },
+                          uri: { type: "string", id: 3 },
+                          endpageUri: { type: "string", id: 4 }
+                        }
+                      }
+                    }
+                  },
+                  ugcanymodel: {
+                    options: { java_package: "com.smile.bilibili.model" },
+                    nested: {
+                      ViewUgcAny: {
+                        fields: {
+                          premiere: { type: "PremiereResource", id: 1 },
+                          dislike: { type: "Dislike", id: 2 },
+                          shortLink: { type: "string", id: 3 },
+                          shareSubtitle: { type: "string", id: 4 },
+                          pages: {
+                            rule: "repeated",
+                            type: "bilibili.app.viewunite.common.Page",
+                            id: 5
+                          },
+                          elecRank: { type: "ElecRank", id: 6 }
+                        }
+                      },
+                      PremiereResource: {
+                        fields: {
+                          premiere: { type: "Premiere", id: 1 },
+                          reserve: { type: "PremiereReserve", id: 2 },
+                          text: { type: "PremiereText", id: 3 }
+                        }
+                      },
+                      Premiere: {
+                        fields: {
+                          premiereState: { type: "PremiereState", id: 1 },
+                          startTime: { type: "int64", id: 2 },
+                          serviceTime: { type: "int64", id: 3 },
+                          roomId: { type: "int64", id: 4 }
+                        }
+                      },
+                      PremiereState: {
+                        values: {
+                          premiere_none: 0,
+                          premiere_before: 1,
+                          premiere_in: 2,
+                          premiere_after: 3
+                        }
+                      },
+                      PremiereReserve: {
+                        fields: {
+                          reserveId: { type: "int64", id: 1 },
+                          count: { type: "int64", id: 2 },
+                          isFollow: { type: "bool", id: 3 }
+                        }
+                      },
+                      PremiereText: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          subtitle: { type: "string", id: 2 },
+                          onlineText: { type: "string", id: 3 },
+                          onlineIcon: { type: "string", id: 4 },
+                          onlineIconDark: { type: "string", id: 5 },
+                          introTitle: { type: "string", id: 6 },
+                          introIcon: { type: "string", id: 7 },
+                          guidancePulldown: { type: "string", id: 8 },
+                          guidanceEntry: { type: "string", id: 9 },
+                          introIconNight: { type: "string", id: 10 }
+                        }
+                      },
+                      Dislike: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          subtitle: { type: "string", id: 2 },
+                          reasons: {
+                            rule: "repeated",
+                            type: "DislikeReason",
+                            id: 3
+                          }
+                        }
+                      },
+                      DislikeReason: {
+                        fields: {
+                          id: { type: "int64", id: 1 },
+                          mid: { type: "int64", id: 2 },
+                          rid: { type: "int32", id: 3 },
+                          tagId: { type: "int64", id: 4 },
+                          name: { type: "string", id: 5 }
+                        }
+                      },
+                      ElecRank: {
+                        fields: {
+                          list: {
+                            rule: "repeated",
+                            type: "ElecRankItem",
+                            id: 1
+                          },
+                          count: { type: "int64", id: 2 },
+                          text: { type: "string", id: 3 }
+                        }
+                      },
+                      ElecRankItem: {
+                        fields: {
+                          avatar: { type: "string", id: 1 },
+                          nickname: { type: "string", id: 2 },
+                          message: { type: "string", id: 3 },
+                          mid: { type: "int64", id: 4 }
+                        }
+                      }
+                    }
+                  },
+                  v1: {
+                    options: { java_package: "com.smile.bilibili.model" },
+                    nested: {
+                      ViewReply: {
+                        fields: {
+                          viewBase: { type: "ViewBase", id: 1 },
+                          arc: { type: "Arc", id: 2 },
+                          reqUser: { type: "ReqUser", id: 3 },
+                          owner: {
+                            type: "bilibili.app.viewunite.common.Owner",
+                            id: 4
+                          },
+                          tab: { type: "Tab", id: 5 },
+                          supplement: { type: "google.protobuf.Any", id: 6 },
+                          cm: { type: "CM", id: 7 },
+                          ecode: { type: "ECode", id: 8 },
+                          ecodeConfig: { type: "ECodeConfig", id: 9 },
+                          report: { keyType: "string", type: "string", id: 10 }
+                        }
+                      },
+                      ECode: {
+                        values: {
+                          CODE_DEFAULT: 0,
+                          CODE_404: 1,
+                          CODE_TEENAGER: 78301
+                        }
+                      },
+                      Arc: {
+                        fields: {
+                          aid: { type: "int64", id: 1 },
+                          cid: { type: "int64", id: 2 },
+                          duration: { type: "int64", id: 3 },
+                          stat: {
+                            type: "bilibili.app.viewunite.common.Stat",
+                            id: 4
+                          },
+                          bvid: { type: "string", id: 5 },
+                          copyright: { type: "int32", id: 6 },
+                          right: { type: "Rights", id: 7 },
+                          cover: { type: "string", id: 8 },
+                          typeId: { type: "int64", id: 9 },
+                          title: { type: "string", id: 10 }
+                        }
+                      },
+                      CM: {
+                        fields: {
+                          cmUnderPlayer: { type: "google.protobuf.Any", id: 1 },
+                          adsControl: { type: "google.protobuf.Any", id: 2 },
+                          sourceContent: {
+                            rule: "repeated",
+                            type: "google.protobuf.Any",
+                            id: 3
+                          }
+                        }
+                      },
+                      ViewBase: {
+                        fields: {
+                          bizType: { type: "BizType", id: 1 },
+                          pageType: { type: "PageCategory", id: 2 },
+                          control: { type: "PageControl", id: 3 },
+                          activityResource: { type: "ActivityResource", id: 4 },
+                          config: { type: "Config", id: 5 }
+                        }
+                      },
+                      BizType: {
+                        values: {
+                          BIZ_TYPE_UNKNOWN: 0,
+                          BIZ_TYPE_UGC: 1,
+                          BIZ_TYPE_PGC: 2,
+                          BIZ_TYPE_PUGV: 3
+                        }
+                      },
+                      PageCategory: {
+                        values: { COMMON_PAGE: 0, ACTIVITY_PAGE: 1 }
+                      },
+                      ReqUser: {
+                        fields: {
+                          favorite: { type: "int32", id: 1 },
+                          like: { type: "int32", id: 2 },
+                          coin: { type: "int32", id: 3 },
+                          favSeason: { type: "int32", id: 4 },
+                          follow: { type: "int32", id: 5 },
+                          dislike: { type: "int32", id: 6 },
+                          elecPlusBtn: { type: "Button", id: 7 },
+                          chargingPlus: { type: "ChargingPlus", id: 8 }
+                        }
+                      },
+                      Tab: {
+                        fields: {
+                          tabModule: {
+                            rule: "repeated",
+                            type: "TabModule",
+                            id: 1
+                          },
+                          tabBg: { type: "string", id: 2 },
+                          danmakuEntrance: { type: "TabControl", id: 3 }
+                        }
+                      },
+                      ECodeConfig: {
+                        fields: { redirectUrl: { type: "string", id: 1 } }
+                      },
+                      Rights: {
+                        fields: {
+                          onlyVipDownload: { type: "bool", id: 1 },
+                          noReprint: { type: "bool", id: 2 },
+                          download: { type: "bool", id: 3 }
+                        }
+                      },
+                      PageControl: {
+                        fields: {
+                          toastShow: { type: "Control", id: 1 },
+                          materialShow: { type: "Control", id: 2 },
+                          upShow: { type: "Control", id: 3 }
+                        }
+                      },
+                      Control: { fields: { limit: { type: "bool", id: 1 } } },
+                      ActivityResource: {
+                        fields: {
+                          darkTextColor: { type: "string", id: 1 },
+                          dividerColor: { type: "string", id: 2 },
+                          bgColor: { type: "string", id: 3 },
+                          selectedBgColor: { type: "string", id: 4 },
+                          textColor: { type: "string", id: 5 },
+                          lightTextColor: { type: "string", id: 6 }
+                        }
+                      },
+                      Config: {
+                        fields: {
+                          online: { type: "Online", id: 1 },
+                          playerIcon: { type: "PlayerIcon", id: 2 },
+                          storyEntrance: { type: "StoryEntrance", id: 3 }
+                        }
+                      },
+                      Online: {
+                        fields: { onlineShow: { type: "bool", id: 1 } }
+                      },
+                      PlayerIcon: {
+                        fields: {
+                          url1: { type: "string", id: 1 },
+                          hash1: { type: "string", id: 2 },
+                          url2: { type: "string", id: 3 },
+                          hash2: { type: "string", id: 4 },
+                          dragLeftPng: { type: "string", id: 5 },
+                          middlePng: { type: "string", id: 6 },
+                          dragRightPng: { type: "string", id: 7 },
+                          dragData: { type: "IconData", id: 8 },
+                          nodragData: { type: "IconData", id: 9 }
+                        }
+                      },
+                      IconData: {
+                        fields: {
+                          metaJson: { type: "string", id: 1 },
+                          spritsImg: { type: "string", id: 2 }
+                        }
+                      },
+                      StoryEntrance: {
+                        fields: {
+                          arcPlayStory: { type: "bool", id: 1 },
+                          storyIcon: { type: "string", id: 2 },
+                          arcLandscapeStory: { type: "bool", id: 3 },
+                          landscapeIcon: { type: "string", id: 4 },
+                          playStory: { type: "bool", id: 5 }
+                        }
+                      },
+                      Button: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          uri: { type: "string", id: 2 },
+                          icon: { type: "string", id: 3 },
+                          jumpShowType: { type: "JumpShowType", id: 4 }
+                        }
+                      },
+                      JumpShowType: {
+                        values: {
+                          JST_DEFAULT: 0,
+                          JST_FULLSCREEN: 1,
+                          JST_HALFSCREEN: 2
+                        }
+                      },
+                      ChargingPlus: {
+                        fields: {
+                          pass: { type: "bool", id: 1 },
+                          playToast: {
+                            rule: "repeated",
+                            type: "PlayToast",
+                            id: 2
+                          }
+                        }
+                      },
+                      PlayToast: {
+                        fields: {
+                          business: { type: "PlayToastEnum", id: 1 },
+                          iconUrl: { type: "string", id: 2 },
+                          text: { type: "string", id: 3 }
+                        }
+                      },
+                      PlayToastEnum: {
+                        values: {
+                          PLAYTOAST_UNKNOWN: 0,
+                          PLAYTOAST_CHARGINGPLUS: 1
+                        }
+                      },
+                      TabModule: {
+                        oneofs: {
+                          tab: {
+                            oneof: ["introduction", "replyTab", "activityTab"]
+                          }
+                        },
+                        fields: {
+                          introduction: { type: "IntroductionTab", id: 2 },
+                          replyTab: { type: "ReplyTab", id: 3 },
+                          activityTab: { type: "ActivityTab", id: 4 },
+                          tabType: { type: "TabType", id: 1 }
+                        }
+                      },
+                      TabType: {
+                        values: {
+                          TAB_NONE: 0,
+                          TAB_INTRODUCTION: 1,
+                          TAB_REPLY: 2,
+                          TAB_OGV_ACTIVITY: 3
+                        }
+                      },
+                      IntroductionTab: {
+                        fields: {
+                          title: { type: "string", id: 1 },
+                          modules: {
+                            rule: "repeated",
+                            type: "bilibili.app.viewunite.common.Module",
+                            id: 2
+                          }
+                        }
+                      },
+                      ReplyTab: {
+                        fields: {
+                          replyStyle: { type: "ReplyStyle", id: 1 },
+                          title: { type: "string", id: 2 },
+                          control: { type: "TabControl", id: 3 }
+                        }
+                      },
+                      ReplyStyle: {
+                        fields: {
+                          badgeUrl: { type: "string", id: 1 },
+                          badgeText: { type: "string", id: 2 },
+                          badgeType: { type: "int64", id: 3 }
+                        }
+                      },
+                      TabControl: {
+                        fields: {
+                          limit: { type: "bool", id: 1 },
+                          disable: { type: "bool", id: 2 },
+                          disableClickTip: { type: "string", id: 3 }
+                        }
+                      },
+                      ActivityTab: {
+                        fields: {
+                          id: { type: "int32", id: 1 },
+                          title: { type: "string", id: 2 },
+                          type: { type: "int32", id: 3 },
+                          showName: { type: "string", id: 4 },
+                          picurl: { type: "string", id: 5 },
+                          picurlSelected: { type: "string", id: 6 },
+                          h5Link: { type: "string", id: 7 },
+                          link: { type: "string", id: 8 },
+                          linkType: { type: "int32", id: 9 },
+                          bizKey: { type: "int64", id: 10 },
+                          desc: { type: "string", id: 11 },
+                          actExt: { type: "string", id: 12 },
+                          report: { keyType: "string", type: "string", id: 13 }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          dagw: {
+            nested: {
+              component: {
+                nested: {
+                  avatar: {
+                    nested: {
+                      common: {
+                        options: { java_package: "com.smile.bilibili.model" },
+                        nested: {
+                          SizeSpec: {
+                            fields: {
+                              width: { type: "double", id: 1 },
+                              height: { type: "double", id: 2 }
+                            }
+                          },
+                          MaskProperty: {
+                            fields: {
+                              generalSpec: { type: "LayerGeneralSpec", id: 1 },
+                              maskSrc: { type: "ResourceSource", id: 2 }
+                            }
+                          },
+                          LayerGeneralSpec: {
+                            fields: {
+                              posSpec: { type: "PositionSpec", id: 1 },
+                              sizeSpec: { type: "SizeSpec", id: 2 },
+                              renderSpec: { type: "BasicRenderSpec", id: 3 }
+                            }
+                          },
+                          BasicRenderSpec: {
+                            fields: { opacity: { type: "double", id: 1 } }
+                          },
+                          PositionSpec: {
+                            fields: {
+                              coordinatePos: { type: "CoordinatePos", id: 1 },
+                              axisX: { type: "double", id: 2 },
+                              axisY: { type: "double", id: 3 }
+                            }
+                          },
+                          CoordinatePos: {
+                            values: {
+                              INVALID_COORDINATE: 0,
+                              DEFAULT_COORDINATE: 1,
+                              CENTRAL_COORDINATE: 2
+                            }
+                          },
+                          ResourceSource: {
+                            oneofs: {
+                              res: { oneof: ["remoteRes", "local", "draw"] }
+                            },
+                            fields: {
+                              srcType: { type: "SourceType", id: 1 },
+                              placeholder: { type: "LocalRes", id: 2 },
+                              remoteRes: { type: "RemoteRes", id: 3 },
+                              local: { type: "LocalRes", id: 4 },
+                              draw: { type: "NativeDrawRes", id: 5 }
+                            }
+                          },
+                          SourceType: {
+                            values: {
+                              SRC_TYPE_INVALID: 0,
+                              SRC_TYPE_URL: 1,
+                              SRC_TYPE_LOCAL: 2,
+                              SRC_TYPE_DRAW: 3
+                            }
+                          },
+                          LocalRes: {
+                            values: {
+                              LOCAL_RES_INVALID: 0,
+                              LOCAL_RES_ICON_VIP: 1,
+                              LOCAL_RES_ICON_SMALL_VIP: 2,
+                              LOCAL_RES_ICON_PERSONAL_VERIFY: 3,
+                              LOCAL_RES_ICON_ENTERPRISE_VERIFY: 4,
+                              LOCAL_RES_ICON_NFT_MAINLAND: 5,
+                              LOCAL_RES_DEFAULT_AVATAR: 6
+                            }
+                          },
+                          RemoteRes: {
+                            fields: {
+                              url: { type: "string", id: 1 },
+                              bfsStyle: { type: "string", id: 2 }
+                            }
+                          },
+                          NativeDrawRes: {
+                            fields: {
+                              drawType: { type: "NativeDraw", id: 1 },
+                              fillMode: { type: "FillMode", id: 2 },
+                              colorConfig: { type: "ColorConfig", id: 3 },
+                              edgeWeight: { type: "double", id: 4 }
+                            }
+                          },
+                          NativeDraw: {
+                            values: {
+                              DRAW_INVALID: 0,
+                              DRAW_CIRCLE: 1,
+                              DRAW_RECTANGLE: 2
+                            }
+                          },
+                          FillMode: {
+                            values: {
+                              FILL_MODE_INVALID: 0,
+                              FILL_MODE_INTERNAL: 1,
+                              FILL_MODE_EDGE: 2
+                            }
+                          },
+                          ColorConfig: {
+                            fields: {
+                              isDarkModeAware: { type: "bool", id: 1 },
+                              day: { type: "ColorSpec", id: 2 },
+                              night: { type: "ColorSpec", id: 3 }
+                            }
+                          },
+                          ColorSpec: {
+                            fields: { argb: { type: "string", id: 1 } }
+                          }
+                        }
+                      },
+                      v1: {
+                        options: { java_package: "com.smile.bilibili.model" },
+                        nested: {
+                          AvatarItem: {
+                            fields: {
+                              containerSize: {
+                                type: "bilibili.dagw.component.avatar.common.SizeSpec",
+                                id: 1
+                              },
+                              layers: {
+                                rule: "repeated",
+                                type: "LayerGroup",
+                                id: 2
+                              },
+                              fallbackLayers: { type: "LayerGroup", id: 3 },
+                              mid: { type: "int64", id: 4 }
+                            }
+                          },
+                          LayerGroup: {
+                            fields: {
+                              groupId: { type: "string", id: 1 },
+                              layers: {
+                                rule: "repeated",
+                                type: "Layer",
+                                id: 2
+                              },
+                              groupMask: {
+                                type: "bilibili.dagw.component.avatar.common.MaskProperty",
+                                id: 3
+                              },
+                              isCriticalGroup: { type: "bool", id: 4 }
+                            }
+                          },
+                          Layer: {
+                            fields: {
+                              layerId: { type: "string", id: 1 },
+                              visible: { type: "bool", id: 2 },
+                              generalSpec: {
+                                type: "bilibili.dagw.component.avatar.common.LayerGeneralSpec",
+                                id: 3
+                              },
+                              layerConfig: { type: "LayerConfig", id: 4 },
+                              resource: { type: "BasicLayerResource", id: 5 }
+                            }
+                          },
+                          LayerConfig: {
+                            fields: {
+                              isCritical: { type: "bool", id: 2 },
+                              allowOverPaint: { type: "bool", id: 3 },
+                              layerMask: {
+                                type: "bilibili.dagw.component.avatar.common.MaskProperty",
+                                id: 4
+                              }
+                            }
+                          },
+                          TagConfigType: {
+                            values: {
+                              TAG_CFG_INVALID: 0,
+                              TAG_CFG_GENERAL: 1,
+                              TAG_CFG_GYRO: 2,
+                              TAG_CFG_COMMENT_DOUBLE_CLICK: 3,
+                              TAG_CFG_IN_LIVE: 4
+                            }
+                          },
+                          GeneralConfig: {
+                            fields: {
+                              webCssStyle: {
+                                keyType: "string",
+                                type: "string",
+                                id: 1
+                              }
+                            }
+                          },
+                          GyroConfig: {
+                            fields: { gyroscope: { type: "NFTImageV2", id: 1 } }
+                          },
+                          NFTImageV2: {
+                            fields: {
+                              gyroscope: {
+                                rule: "repeated",
+                                type: "GyroscopeEntityV2",
+                                id: 1
+                              }
+                            }
+                          },
+                          GyroscopeEntityV2: {
+                            fields: {
+                              displayType: { type: "string", id: 1 },
+                              contents: {
+                                rule: "repeated",
+                                type: "GyroscopeContentV2",
+                                id: 2
+                              }
+                            }
+                          },
+                          GyroscopeContentV2: {
+                            fields: {
+                              fileUrl: { type: "string", id: 1 },
+                              scale: { type: "float", id: 2 },
+                              physicalOrientation: {
+                                rule: "repeated",
+                                type: "PhysicalOrientationV2",
+                                id: 3
+                              }
+                            }
+                          },
+                          PhysicalOrientationV2: {
+                            fields: {
+                              type: { type: "string", id: 1 },
+                              angle: { rule: "repeated", type: "float", id: 2 },
+                              animations: {
+                                rule: "repeated",
+                                type: "PhysicalOrientationAnimation",
+                                id: 3
+                              }
+                            }
+                          },
+                          PhysicalOrientationAnimation: {
+                            fields: {
+                              type: { type: "string", id: 1 },
+                              value: { rule: "repeated", type: "float", id: 2 },
+                              bezier: { type: "string", id: 3 }
+                            }
+                          },
+                          CommentDoubleClickConfig: {
+                            fields: {
+                              interaction: { type: "Interaction", id: 1 },
+                              animationScale: { type: "double", id: 2 }
+                            }
+                          },
+                          Interaction: {
+                            fields: {
+                              nftId: { type: "string", id: 1 },
+                              enabled: { type: "bool", id: 2 },
+                              itype: { type: "string", id: 3 },
+                              metadataUrl: { type: "string", id: 4 }
+                            }
+                          },
+                          LiveAnimeConfig: {
+                            fields: { isLive: { type: "bool", id: 1 } }
+                          },
+                          BasicLayerResource: {
+                            oneofs: {
+                              payload: {
+                                oneof: [
+                                  "resImage",
+                                  "resAnimation",
+                                  "resNativeDraw"
+                                ]
+                              }
+                            },
+                            fields: {
+                              resType: { type: "ResType", id: 1 },
+                              resImage: { type: "ResImage", id: 2 },
+                              resAnimation: { type: "ResAnimation", id: 3 },
+                              resNativeDraw: { type: "ResNativeDraw", id: 4 }
+                            }
+                          },
+                          ResType: {
+                            values: {
+                              RES_TYPE_INVALID: 0,
+                              RES_TYPE_PLUGIN: 1,
+                              RES_TYPE_EMPTY: 2,
+                              RES_TYPE_IMAGE: 3,
+                              RES_TYPE_ANIMATION: 4,
+                              RES_TYPE_NATIVE_DRAW: 5
+                            }
+                          },
+                          ResImage: {
+                            fields: {
+                              imageSrc: {
+                                type: "bilibili.dagw.component.avatar.common.ResourceSource",
+                                id: 1
+                              }
+                            }
+                          },
+                          ResAnimation: {
+                            fields: {
+                              webpSrc: {
+                                type: "bilibili.dagw.component.avatar.common.ResourceSource",
+                                id: 1
+                              }
+                            }
+                          },
+                          ResNativeDraw: {
+                            fields: {
+                              drawSrc: {
+                                type: "bilibili.dagw.component.avatar.common.ResourceSource",
+                                id: 1
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      google: {
+        nested: {
+          protobuf: {
+            nested: {
+              Any: {
+                fields: {
+                  type_url: { type: "string", id: 1 },
+                  value: { type: "bytes", id: 2 }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  url = $request.url;
+let headers = $response.headers;
+const isQuanX = "undefined" != typeof $task,
+  binaryBody = isQuanX ? new Uint8Array($response.bodyBytes) : $response.body,
+  requestHeader = $request.headers,
+  ua = requestHeader["User-Agent"] || requestHeader["user-agent"],
+  isIpad = ua.includes("bili-hd");
+let gzipStrName = "grpc-encoding";
+headers[gzipStrName] || (gzipStrName = "Grpc-Encoding");
+const isGzipCompress = "gzip" === headers[gzipStrName],
+  unGzipBody = isGzipCompress
+    ? pako.ungzip(binaryBody.slice(5))
+    : binaryBody.slice(5);
+let body;
+headers[gzipStrName] = "identity";
+const biliRoot = protobuf.Root.fromJSON(biliJson);
+let needProcessFlag = !1;
+if (url.includes("Dynamic/DynAll")) {
+  const e = biliRoot.lookupType("bilibili.app.dynamic.DynAllReply");
+  let t = e.decode(unGzipBody);
+  if (
+    (t.topicList && ((needProcessFlag = !0), (t.topicList = null)),
+    isIpad ||
+      (t.upList &&
+        (0 !== t.upList.showLiveNum
+          ? t.upList.listSecond?.length &&
+            ((t.upList.listSecond[t.upList.listSecond.length - 1].separator =
+              !0),
+            t.upList.list.unshift(...t.upList.listSecond),
+            (t.upList.listSecond = null))
+          : ((needProcessFlag = !0), (t.upList = null)))),
+    t.dynamicList?.list?.length)
+  ) {
+    let e = 0,
+      i = /(拼多多.*补贴)/,
+      n = /(互动抽奖)/,
+      r = /(kokoryh)/,
+      o = [
+        198297, 1903032, 1950658, 2689967, 16235896, 33261052, 316381099,
+        698029620
+      ];
+    ((t.dynamicList.list = t.dynamicList.list.filter((t) => {
+      let d = JSON.stringify(t.extend.origDesc),
+        s = n.test(d);
+      return (
+        !!((s && 1 !== t.cardType) || r.test(d)) ||
+        !(
+          15 === t.cardType ||
+          18 === t.cardType ||
+          s ||
+          (2 !== t.cardType &&
+            o.includes(t.modules[0].moduleAuthor?.author?.mid)) ||
+          i.test(d)
+        ) ||
+        (e++, !1)
+      );
+    })),
+      e && (needProcessFlag = !0));
+  } else;
+  needProcessFlag && (body = processNewBody(e.encode(t).finish()));
+} else if (url.includes("View/View")) {
+  const e = biliRoot.lookupType("bilibili.app.view.ViewReply");
+  let t = e.decode(unGzipBody);
+  if (isIpad) t.cmIpad && ((needProcessFlag = !0), (t.cmIpad = void 0));
+  else {
+    let e = ["cms", "materialLeft", "specialCellNew", "reqUser"];
+    if (
+      (e.forEach((e) => {
+        t[e] && ((needProcessFlag = !0), (t[e] = null));
+      }),
+      t.cmConfig?.adsControl?.value &&
+        ((needProcessFlag = !0), (t.cmConfig = null)),
+      t.relates?.length)
+    ) {
+      let e = 0;
+      ((t.relates = t.relates.filter((t) => "cm" !== t.goto || (e++, !1))),
+        e && (needProcessFlag = !0));
+    } else;
+  }
+  if (needProcessFlag) {
+    let i = t.tIcon;
+    for (const e in i) null === i[e] && delete i[e];
+    body = processNewBody(e.encode(t).finish());
+  }
+} else if (url.includes("PlayURL/PlayView")) {
+  const e = biliRoot.lookupType("bilibili.app.playurl.PlayViewReply");
+  let t = e.decode(unGzipBody);
+  const i = t.playArc?.backgroundPlayConf;
+  !i ||
+    (i.isSupport && !i.disabled) ||
+    ((t.playArc.backgroundPlayConf.isSupport = !0),
+    (t.playArc.backgroundPlayConf.disabled = !1),
+    (t.playArc.backgroundPlayConf.extraContent = null),
+    (needProcessFlag = !0),
+    (body = processNewBody(e.encode(t).finish())));
+} else $notification.post("bilibili-proto", "路径匹配错误:", url);
+function processNewBody(e) {
+  const t = e.length;
+  let i = new Uint8Array(5 + t);
+  return (i.set(intToUint8Array(t), 1), i.set(e, 5), i);
+}
+function intToUint8Array(e) {
+  let t = new ArrayBuffer(4);
+  return (new DataView(t).setUint32(0, e, !1), new Uint8Array(t));
+}
+needProcessFlag
+  ? isQuanX
+    ? $done({
+        bodyBytes: body.buffer.slice(
+          body.byteOffset,
+          body.byteLength + body.byteOffset
+        ),
+        headers: headers
+      })
+    : $done({ body: body, headers: headers })
+  : $done({});

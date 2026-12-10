@@ -1,0 +1,9 @@
+#!name=BoxJs
+#!desc=http://boxjs.com
+#!category=Plugin
+
+[General]
+force-http-engine-hosts = %INSERT% boxjs.com
+
+[Script]
+BoxJs = type=http-request,pattern=https?:\/\/boxjs\.com,requires-body=true,timeout=120,script-path=https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js

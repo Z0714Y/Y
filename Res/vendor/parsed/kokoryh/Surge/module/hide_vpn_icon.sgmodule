@@ -1,0 +1,6 @@
+#!name=Hide VPN Icon
+#!desc=隐藏状态栏上的 VPN 图标
+#!category=Extra
+
+[General]
+hide-vpn-icon = true

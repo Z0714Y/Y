@@ -1,0 +1,6 @@
+#!name=TUN Mode
+#!desc=开启TUN模式
+#!category=Extra
+
+[General]
+compatibility-mode = 3
