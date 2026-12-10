@@ -704,7 +704,7 @@ func writeChangelog(file string, changes []change) error {
 	var b strings.Builder
 	allowed := map[string]bool{"KOP-XIAO": true, "zmqcherish": true, "RuCu6": true, "kelee": true, "ddgksf2013": true, "test": true}
 	for _, c := range changes {
-		if !allowed[c.Source] || c.Diff == "" {
+		if !allowed[c.Source] || !c.Parsed || c.Diff == "" {
 			continue
 		}
 		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, c.Diff, c.Path)
@@ -732,19 +732,19 @@ func writeReport(results []result) error {
 			seen[r.Target] = true
 			dirs = append(dirs, r.Target)
 		}
-		switch r.Status {
-		case "新增成功":
-			added++
-		case "更新成功":
-			updated++
-		case "删除成功":
-			deleted++
-		case "无变化":
-			unchanged++
-		case "下载失败":
+		switch {
+		case r.Status == "下载失败":
 			failed++
-		case "写入失败":
+		case r.Status == "写入失败":
 			writeFailed++
+		case r.RawStatus == "删除成功" || r.Status == "删除成功":
+			deleted++
+		case r.RawStatus == "新增成功" || r.Status == "新增成功":
+			added++
+		case r.RawStatus == "更新成功" || r.Status == "更新成功":
+			updated++
+		default:
+			unchanged++
 		}
 		if r.Format == "失败" {
 			formatFailed++
@@ -755,18 +755,20 @@ func writeReport(results []result) error {
 	b.WriteString("## 更新\n\n")
 	hasUpdate := false
 	for _, dir := range dirs {
+		parsedDir := strings.Replace(dir, "Res/ThirdParty/source/", "Res/ThirdParty/parsed/", 1)
 		for _, r := range results {
-			if r.Target != dir || (r.Status != "新增成功" && r.Status != "更新成功" && r.Status != "删除成功") {
+			if r.Target != dir {
 				continue
 			}
-			hasUpdate = true
-			fmt.Fprintf(&b, "- %s/%s · %s\n", dir, r.Name, r.Status)
-			if r.Diff != "" {
-				if diff, err := os.ReadFile(r.Diff); err == nil && len(diff) > 0 {
-					b.WriteString("  <details>\n  <summary>展开差异</summary>\n\n  " + strings.Repeat("`", 3) + "diff\n")
-					b.Write(diff)
-					b.WriteString("\n  " + strings.Repeat("`", 3) + "\n  </details>\n")
-				}
+			if r.RawStatus == "新增成功" || r.RawStatus == "更新成功" || r.RawStatus == "删除成功" {
+				hasUpdate = true
+				fmt.Fprintf(&b, "- 原始 %s/%s · %s\n", dir, r.Name, r.RawStatus)
+				writeDiff(&b, r.RawDiff)
+			}
+			if r.Status == "新增成功" || r.Status == "更新成功" || r.Status == "删除成功" {
+				hasUpdate = true
+				fmt.Fprintf(&b, "- 处理 %s/%s · %s\n", parsedDir, r.Name, r.Status)
+				writeDiff(&b, r.Diff)
 			}
 		}
 	}
@@ -785,7 +787,7 @@ func writeReport(results []result) error {
 			case r.Status == "写入失败":
 				fmt.Fprintf(&b, "- %s/%s · %s\n", r.Target, r.Name, r.Error)
 			case r.Format == "失败":
-				fmt.Fprintf(&b, "- %s/%s · 格式化失败，保留原始下载内容\n", r.Target, r.Name)
+				fmt.Fprintf(&b, "- %s/%s · 格式化失败，处理目录保留原始下载内容\n", r.Target, r.Name)
 			}
 		}
 	}
@@ -793,6 +795,19 @@ func writeReport(results []result) error {
 	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
 	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d\n", failed, writeFailed, formatFailed)
 	return atomicWrite(reportPath, []byte(b.String()))
+}
+
+func writeDiff(b *strings.Builder, file string) {
+	if file == "" {
+		return
+	}
+	diff, err := os.ReadFile(file)
+	if err != nil || len(diff) == 0 {
+		return
+	}
+	b.WriteString("  <details>\n  <summary>展开差异</summary>\n\n  " + strings.Repeat("`", 3) + "diff\n")
+	b.Write(diff)
+	b.WriteString("\n  " + strings.Repeat("`", 3) + "\n  </details>\n")
 }
 
 func printSummary(results []result) {
