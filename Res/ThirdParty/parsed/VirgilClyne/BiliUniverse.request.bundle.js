@@ -13,9 +13,13 @@ const e = (() => {
       return "Shadowrocket";
     case e("Egern"):
       return "Egern";
-    case Boolean(globalThis.$environment?.["surge-version"]):
+    case Boolean(
+      globalThis.$environment?.["surge-version"]
+    ):
       return "Surge";
-    case Boolean(globalThis.$environment?.["stash-version"]):
+    case Boolean(
+      globalThis.$environment?.["stash-version"]
+    ):
       return "Stash";
     case e("Cloudflare"):
       return "Worker";
@@ -50,7 +54,8 @@ class t {
     }
   };
   static debug = (...e) => {
-    t.#a < 4 || ((e = e.map((e) => `🅱️ ${e}`)), t.log(...e));
+    t.#a < 4 ||
+      ((e = e.map((e) => `🅱️ ${e}`)), t.log(...e));
   };
   static error(...n) {
     if (!(t.#a < 1)) {
@@ -75,7 +80,8 @@ class t {
   static group = (e) => t.#t.unshift(e);
   static groupEnd = () => t.#t.shift();
   static info(...e) {
-    t.#a < 3 || ((e = e.map((e) => `ℹ️ ${e}`)), t.log(...e));
+    t.#a < 3 ||
+      ((e = e.map((e) => `ℹ️ ${e}`)), t.log(...e));
   }
   static #a = 3;
   static get logLevel() {
@@ -159,15 +165,24 @@ class t {
   static timeEnd = (e = "default") => t.#n.delete(e);
   static timeLog = (e = "default") => {
     const n = t.#n.get(e);
-    n ? t.log(`${e}: ${Date.now() - n}ms`) : t.warn(`Timer "${e}" doesn’t exist`);
+    n
+      ? t.log(`${e}: ${Date.now() - n}ms`)
+      : t.warn(`Timer "${e}" doesn’t exist`);
   };
   static warn(...e) {
-    t.#a < 2 || ((e = e.map((e) => `⚠️ ${e}`)), t.log(...e));
+    t.#a < 2 ||
+      ((e = e.map((e) => `⚠️ ${e}`)), t.log(...e));
   }
 }
 class n {
   static escape(e) {
-    const t = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    const t = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
     return e.replace(/[&<>"']/g, (e) => t[e]);
   }
   static get(e = {}, t = "", a = void 0) {
@@ -187,13 +202,18 @@ class n {
               e[t] = n.merge(r, i);
               break;
             case i instanceof Map && r instanceof Map:
-              if (i.size > 0) for (const [e, t] of i) r.set(e, t);
+              if (i.size > 0)
+                for (const [e, t] of i) r.set(e, t);
               break;
             case i instanceof Set && r instanceof Set:
               if (i.size > 0) for (const e of i) r.add(e);
               break;
-            case i instanceof Map && 0 === i.size && void 0 !== r:
-            case i instanceof Set && 0 === i.size && void 0 !== r:
+            case i instanceof Map &&
+              0 === i.size &&
+              void 0 !== r:
+            case i instanceof Set &&
+              0 === i.size &&
+              void 0 !== r:
               break;
             case void 0 !== i:
               e[t] = i;
@@ -207,11 +227,17 @@ class n {
     return null === t || t === Object.prototype;
   }
   static omit(e = {}, t = []) {
-    return (Array.isArray(t) || (t = [t.toString()]), t.forEach((t) => n.unset(e, t)), e);
+    return (
+      Array.isArray(t) || (t = [t.toString()]),
+      t.forEach((t) => n.unset(e, t)),
+      e
+    );
   }
   static pick(e = {}, t = []) {
     Array.isArray(t) || (t = [t.toString()]);
-    const n = Object.entries(e).filter(([e, n]) => t.includes(e));
+    const n = Object.entries(e).filter(([e, n]) =>
+      t.includes(e)
+    );
     return Object.fromEntries(n);
   }
   static set(e, t, a) {
@@ -220,7 +246,10 @@ class n {
       (t
         .slice(0, -1)
         .reduce(
-          (e, n, a) => (Object(e[n]) === e[n] ? e[n] : (e[n] = /^\d+$/.test(t[a + 1]) ? [] : {})),
+          (e, n, a) =>
+            Object(e[n]) === e[n]
+              ? e[n]
+              : (e[n] = /^\d+$/.test(t[a + 1]) ? [] : {}),
           e
         )[t[t.length - 1]] = a),
       e
@@ -233,12 +262,27 @@ class n {
       .filter(Boolean);
   }
   static unescape(e) {
-    const t = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
-    return e.replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, (e) => t[e]);
+    const t = {
+      "&amp;": "&",
+      "&lt;": "<",
+      "&gt;": ">",
+      "&quot;": '"',
+      "&#39;": "'"
+    };
+    return e.replace(
+      /&amp;|&lt;|&gt;|&quot;|&#39;/g,
+      (e) => t[e]
+    );
   }
   static unset(e = {}, t = "") {
     Array.isArray(t) || (t = n.toPath(t));
-    return t.reduce((e, n, a) => (a === t.length - 1 ? (delete e[n], !0) : Object(e)[n]), e);
+    return t.reduce(
+      (e, n, a) =>
+        a === t.length - 1
+          ? (delete e[n], !0)
+          : Object(e)[n],
+      e
+    );
   }
 }
 class a {
@@ -254,7 +298,10 @@ class a {
             .filter(Boolean)
             .map((e) => {
               const [t = "", n = ""] = e.split("=", 2);
-              return [a.#r(t).replace(/\[([^\[\]]+)\]/g, ".$1"), a.#r(n).replace(/\"/g, "")];
+              return [
+                a.#r(t).replace(/\[([^\[\]]+)\]/g, ".$1"),
+                a.#r(n).replace(/\"/g, "")
+              ];
             })
         );
         Object.keys(r).forEach((e) => n.set(t, e, r[e]));
@@ -266,7 +313,10 @@ class a {
             break;
           default: {
             const a = {};
-            (Object.keys(e).forEach((t) => n.set(a, t, e[t])), (t = a));
+            (Object.keys(e).forEach((t) =>
+              n.set(a, t, e[t])
+            ),
+              (t = a));
             break;
           }
         }
@@ -281,7 +331,11 @@ class a {
     const t = [];
     return (
       Object.keys(e).forEach((n) => a.#s(e, n, t)),
-      0 === t.length ? "" : t.map(([e, t]) => `${a.#o(a.#l(e))}=${a.#o(t)}`).join("&")
+      0 === t.length
+        ? ""
+        : t
+            .map(([e, t]) => `${a.#o(a.#l(e))}=${a.#o(t)}`)
+            .join("&")
     );
   }
   static #s(e, t, i) {
@@ -293,16 +347,27 @@ class a {
               void 0 !== n && a.#s(e, `${t}[${r}]`, i);
             })
           : a.#i(r)
-            ? Object.keys(r).forEach((n) => a.#s(e, `${t}.${n}`, i))
+            ? Object.keys(r).forEach((n) =>
+                a.#s(e, `${t}.${n}`, i)
+              )
             : i.push([t, String(r)])
         : i.push([t, ""]));
   }
   static #l(e) {
     const [t, ...a] = n.toPath(e);
-    return a.reduce((e, t) => (/^\d+$/.test(t) ? `${e}[${t}]` : `${e}.${t}`), t);
+    return a.reduce(
+      (e, t) =>
+        /^\d+$/.test(t) ? `${e}[${t}]` : `${e}.${t}`,
+      t
+    );
   }
   static #i(e) {
-    if (null === e || "object" != typeof e || Array.isArray(e)) return !1;
+    if (
+      null === e ||
+      "object" != typeof e ||
+      Array.isArray(e)
+    )
+      return !1;
     const t = Object.getPrototypeOf(e);
     return null === t || t === Object.prototype;
   }
@@ -315,8 +380,12 @@ class a {
 }
 (t.debug("☑️ $argument"),
   (globalThis.$argument = a.parse(globalThis.$argument)),
-  globalThis.$argument.LogLevel && (t.logLevel = globalThis.$argument.LogLevel),
-  t.debug("✅ $argument", `$argument: ${JSON.stringify(globalThis.$argument)}`));
+  globalThis.$argument.LogLevel &&
+    (t.logLevel = globalThis.$argument.LogLevel),
+  t.debug(
+    "✅ $argument",
+    `$argument: ${JSON.stringify(globalThis.$argument)}`
+  ));
 const i = {
   100: "Continue",
   101: "Switching Protocols",
@@ -382,18 +451,33 @@ const i = {
 function r(a = {}) {
   switch (e) {
     case "Surge":
-      (a.policy && n.set(a, "headers.X-Surge-Policy", a.policy),
-        t.log("🚩 执行结束!", `🕛 ${new Date().getTime() / 1e3 - $script.startTime} 秒`),
+      (a.policy &&
+        n.set(a, "headers.X-Surge-Policy", a.policy),
+        t.log(
+          "🚩 执行结束!",
+          `🕛 ${new Date().getTime() / 1e3 - $script.startTime} 秒`
+        ),
         $done(a));
       break;
     case "Loon":
       (a.policy && (a.node = a.policy),
-        t.log("🚩 执行结束!", `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`),
+        t.log(
+          "🚩 执行结束!",
+          `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`
+        ),
         $done(a));
       break;
     case "Stash":
-      (a.policy && n.set(a, "headers.X-Stash-Selected-Proxy", encodeURI(a.policy)),
-        t.log("🚩 执行结束!", `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`),
+      (a.policy &&
+        n.set(
+          a,
+          "headers.X-Stash-Selected-Proxy",
+          encodeURI(a.policy)
+        ),
+        t.log(
+          "🚩 执行结束!",
+          `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`
+        ),
         $done(a));
       break;
     case "Egern":
@@ -403,7 +487,13 @@ function r(a = {}) {
     case "Quantumult X":
       switch (
         (a.policy && n.set(a, "opts.policy", a.policy),
-        typeof (a = n.pick(a, ["status", "url", "headers", "body", "bodyBytes"])).status)
+        typeof (a = n.pick(a, [
+          "status",
+          "url",
+          "headers",
+          "body",
+          "bodyBytes"
+        ])).status)
       ) {
         case "number":
           a.status = `HTTP/1.1 ${a.status} ${i[a.status]}`;
@@ -412,7 +502,9 @@ function r(a = {}) {
         case "undefined":
           break;
         default:
-          throw new TypeError(`${Function.name}: 参数类型错误, status 必须为数字或字符串`);
+          throw new TypeError(
+            `${Function.name}: 参数类型错误, status 必须为数字或字符串`
+          );
       }
       (a.body instanceof ArrayBuffer
         ? ((a.bodyBytes = a.body), (a.body = void 0))
@@ -446,7 +538,8 @@ class s {
         const { key: e, path: a } = t.match(s.#c)?.groups;
         t = e;
         let r = s.getItem(t, {});
-        ("object" != typeof r && (r = {}), (i = n.get(r, a)));
+        ("object" != typeof r && (r = {}),
+          (i = n.get(r, a)));
         try {
           i = JSON.parse(i);
         } catch {}
@@ -468,7 +561,8 @@ class s {
             ((s.data = s.data ?? {}), (i = s.data[t]));
             break;
           case "Node.js":
-            ((s.data = s.nodeBackend.load(s.dataFile)), (i = s.data?.[t]));
+            ((s.data = s.nodeBackend.load(s.dataFile)),
+              (i = s.data?.[t]));
             break;
           default:
             i = s.data?.[t] || null;
@@ -488,7 +582,9 @@ class s {
         const { key: e, path: r } = t.match(s.#c)?.groups;
         t = e;
         let o = s.getItem(t, {});
-        ("object" != typeof o && (o = {}), n.set(o, r, a), (i = s.setItem(t, o)));
+        ("object" != typeof o && (o = {}),
+          n.set(o, r, a),
+          (i = s.setItem(t, o)));
         break;
       }
       default:
@@ -504,7 +600,9 @@ class s {
             i = $prefs.setValueForKey(a, t);
             break;
           case "Worker":
-            ((s.data = s.data ?? {}), (s.data[t] = a), (i = !0));
+            ((s.data = s.data ?? {}),
+              (s.data[t] = a),
+              (i = !0));
             break;
           case "Node.js":
             ((s.data = s.nodeBackend.load(s.dataFile)),
@@ -525,7 +623,9 @@ class s {
         const { key: e, path: i } = t.match(s.#c)?.groups;
         t = e;
         let r = s.getItem(t);
-        ("object" != typeof r && (r = {}), n.unset(r, i), (a = s.setItem(t, r)));
+        ("object" != typeof r && (r = {}),
+          n.unset(r, i),
+          (a = s.setItem(t, r)));
         break;
       }
       default:
@@ -544,7 +644,9 @@ class s {
             a = $prefs.removeValueForKey(t);
             break;
           case "Worker":
-            ((s.data = s.data ?? {}), delete s.data[t], (a = !0));
+            ((s.data = s.data ?? {}),
+              delete s.data[t],
+              (a = !0));
             break;
           case "Node.js":
             ((s.data = s.nodeBackend.load(s.dataFile)),
@@ -581,7 +683,9 @@ class s {
     return t;
   }
 }
-/*! pako 2.1.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */ function o(e) {
+/*! pako 2.1.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */ function o(
+  e
+) {
   let t = e.length;
   for (; --t >= 0;) e[t] = 0;
 }
@@ -590,13 +694,20 @@ const l = 256,
   d = 30,
   u = 15,
   h = new Uint8Array([
-    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3,
+    3, 4, 4, 4, 4, 5, 5, 5, 5, 0
   ]),
   m = new Uint8Array([
-    0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13
+    0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8,
+    8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13
   ]),
-  p = new Uint8Array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 7]),
-  g = new Uint8Array([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]),
+  p = new Uint8Array([
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 7
+  ]),
+  g = new Uint8Array([
+    16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2,
+    14, 1, 15
+  ]),
   f = new Array(576);
 o(f);
 const k = new Array(60);
@@ -618,12 +729,15 @@ function v(e, t, n, a, i) {
 }
 let T, B, D;
 function x(e, t) {
-  ((this.dyn_tree = e), (this.max_code = 0), (this.stat_desc = t));
+  ((this.dyn_tree = e),
+    (this.max_code = 0),
+    (this.stat_desc = t));
 }
 o(_);
 const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
   N = (e, t) => {
-    ((e.pending_buf[e.pending++] = 255 & t), (e.pending_buf[e.pending++] = (t >>> 8) & 255));
+    ((e.pending_buf[e.pending++] = 255 & t),
+      (e.pending_buf[e.pending++] = (t >>> 8) & 255));
   },
   R = (e, t, n) => {
     e.bi_valid > 16 - n
@@ -631,7 +745,8 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
         N(e, e.bi_buf),
         (e.bi_buf = t >> (16 - e.bi_valid)),
         (e.bi_valid += n - 16))
-      : ((e.bi_buf |= (t << e.bi_valid) & 65535), (e.bi_valid += n));
+      : ((e.bi_buf |= (t << e.bi_valid) & 65535),
+        (e.bi_valid += n));
   },
   U = (e, t, n) => {
     R(e, n[2 * t], n[2 * t + 1]);
@@ -648,7 +763,8 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
     let i,
       r,
       s = 0;
-    for (i = 1; i <= u; i++) ((s = (s + n[i - 1]) << 1), (a[i] = s));
+    for (i = 1; i <= u; i++)
+      ((s = (s + n[i - 1]) << 1), (a[i] = s));
     for (r = 0; r <= t; r++) {
       let t = e[2 * r + 1];
       0 !== t && (e[2 * r] = E(a[t]++, t));
@@ -659,10 +775,15 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
     for (t = 0; t < c; t++) e.dyn_ltree[2 * t] = 0;
     for (t = 0; t < d; t++) e.dyn_dtree[2 * t] = 0;
     for (t = 0; t < 19; t++) e.bl_tree[2 * t] = 0;
-    ((e.dyn_ltree[512] = 1), (e.opt_len = e.static_len = 0), (e.sym_next = e.matches = 0));
+    ((e.dyn_ltree[512] = 1),
+      (e.opt_len = e.static_len = 0),
+      (e.sym_next = e.matches = 0));
   },
   F = (e) => {
-    (e.bi_valid > 8 ? N(e, e.bi_buf) : e.bi_valid > 0 && (e.pending_buf[e.pending++] = e.bi_buf),
+    (e.bi_valid > 8
+      ? N(e, e.bi_buf)
+      : e.bi_valid > 0 &&
+        (e.pending_buf[e.pending++] = e.bi_buf),
       (e.bi_buf = 0),
       (e.bi_valid = 0));
   },
@@ -677,7 +798,9 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
     for (
       ;
       i <= e.heap_len &&
-      (i < e.heap_len && P(t, e.heap[i + 1], e.heap[i], e.depth) && i++,
+      (i < e.heap_len &&
+        P(t, e.heap[i + 1], e.heap[i], e.depth) &&
+        i++,
       !P(t, a, e.heap[i], e.depth));
     )
       ((e.heap[n] = e.heap[i]), (n = i), (i <<= 1));
@@ -692,7 +815,8 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
     if (0 !== e.sym_next)
       do {
         ((a = 255 & e.pending_buf[e.sym_buf + o++]),
-          (a += (255 & e.pending_buf[e.sym_buf + o++]) << 8),
+          (a +=
+            (255 & e.pending_buf[e.sym_buf + o++]) << 8),
           (i = e.pending_buf[e.sym_buf + o++]),
           0 === a
             ? U(e, i, t)
@@ -717,15 +841,22 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
       o,
       l,
       c = -1;
-    for (e.heap_len = 0, e.heap_max = 573, s = 0; s < r; s++)
-      0 !== n[2 * s] ? ((e.heap[++e.heap_len] = c = s), (e.depth[s] = 0)) : (n[2 * s + 1] = 0);
+    for (
+      e.heap_len = 0, e.heap_max = 573, s = 0;
+      s < r;
+      s++
+    )
+      0 !== n[2 * s]
+        ? ((e.heap[++e.heap_len] = c = s), (e.depth[s] = 0))
+        : (n[2 * s + 1] = 0);
     for (; e.heap_len < 2;)
       ((l = e.heap[++e.heap_len] = c < 2 ? ++c : 0),
         (n[2 * l] = 1),
         (e.depth[l] = 0),
         e.opt_len--,
         i && (e.static_len -= a[2 * l + 1]));
-    for (t.max_code = c, s = e.heap_len >> 1; s >= 1; s--) V(e, n, s);
+    for (t.max_code = c, s = e.heap_len >> 1; s >= 1; s--)
+      V(e, n, s);
     l = r;
     do {
       ((s = e.heap[1]),
@@ -735,7 +866,10 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
         (e.heap[--e.heap_max] = s),
         (e.heap[--e.heap_max] = o),
         (n[2 * l] = n[2 * s] + n[2 * o]),
-        (e.depth[l] = (e.depth[s] >= e.depth[o] ? e.depth[s] : e.depth[o]) + 1),
+        (e.depth[l] =
+          (e.depth[s] >= e.depth[o]
+            ? e.depth[s]
+            : e.depth[o]) + 1),
         (n[2 * s + 1] = n[2 * o + 1] = l),
         (e.heap[1] = l++),
         V(e, n, 1));
@@ -757,7 +891,12 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
           g,
           f = 0;
         for (m = 0; m <= u; m++) e.bl_count[m] = 0;
-        for (n[2 * e.heap[e.heap_max] + 1] = 0, c = e.heap_max + 1; c < 573; c++)
+        for (
+          n[2 * e.heap[e.heap_max] + 1] = 0,
+            c = e.heap_max + 1;
+          c < 573;
+          c++
+        )
           ((d = e.heap[c]),
             (m = n[2 * n[2 * d + 1] + 1] + 1),
             m > l && ((m = l), f++),
@@ -768,18 +907,24 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
               d >= o && (p = s[d - o]),
               (g = n[2 * d]),
               (e.opt_len += g * (m + p)),
-              r && (e.static_len += g * (i[2 * d + 1] + p))));
+              r &&
+                (e.static_len += g * (i[2 * d + 1] + p))));
         if (0 !== f) {
           do {
             for (m = l - 1; 0 === e.bl_count[m];) m--;
-            (e.bl_count[m]--, (e.bl_count[m + 1] += 2), e.bl_count[l]--, (f -= 2));
+            (e.bl_count[m]--,
+              (e.bl_count[m + 1] += 2),
+              e.bl_count[l]--,
+              (f -= 2));
           } while (f > 0);
           for (m = l; 0 !== m; m--)
             for (d = e.bl_count[m]; 0 !== d;)
               ((h = e.heap[--c]),
                 h > a ||
                   (n[2 * h + 1] !== m &&
-                    ((e.opt_len += (m - n[2 * h + 1]) * n[2 * h]), (n[2 * h + 1] = m)),
+                    ((e.opt_len +=
+                      (m - n[2 * h + 1]) * n[2 * h]),
+                    (n[2 * h + 1] = m)),
                   d--));
         }
       })(e, t),
@@ -793,20 +938,31 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
       o = 0,
       l = 7,
       c = 4;
-    for (0 === s && ((l = 138), (c = 3)), t[2 * (n + 1) + 1] = 65535, a = 0; a <= n; a++)
+    for (
+      0 === s && ((l = 138), (c = 3)),
+        t[2 * (n + 1) + 1] = 65535,
+        a = 0;
+      a <= n;
+      a++
+    )
       ((i = s),
         (s = t[2 * (a + 1) + 1]),
         (++o < l && i === s) ||
           (o < c
             ? (e.bl_tree[2 * i] += o)
             : 0 !== i
-              ? (i !== r && e.bl_tree[2 * i]++, e.bl_tree[32]++)
+              ? (i !== r && e.bl_tree[2 * i]++,
+                e.bl_tree[32]++)
               : o <= 10
                 ? e.bl_tree[34]++
                 : e.bl_tree[36]++,
           (o = 0),
           (r = i),
-          0 === s ? ((l = 138), (c = 3)) : i === s ? ((l = 6), (c = 3)) : ((l = 7), (c = 4))));
+          0 === s
+            ? ((l = 138), (c = 3))
+            : i === s
+              ? ((l = 6), (c = 3))
+              : ((l = 7), (c = 4))));
   },
   j = (e, t, n) => {
     let a,
@@ -816,21 +972,35 @@ const S = (e) => (e < 256 ? b[e] : b[256 + (e >>> 7)]),
       o = 0,
       l = 7,
       c = 4;
-    for (0 === s && ((l = 138), (c = 3)), a = 0; a <= n; a++)
-      if (((i = s), (s = t[2 * (a + 1) + 1]), !(++o < l && i === s))) {
+    for (
+      0 === s && ((l = 138), (c = 3)), a = 0;
+      a <= n;
+      a++
+    )
+      if (
+        ((i = s),
+        (s = t[2 * (a + 1) + 1]),
+        !(++o < l && i === s))
+      ) {
         if (o < c)
           do {
             U(e, i, e.bl_tree);
           } while (0 !== --o);
         else
           0 !== i
-            ? (i !== r && (U(e, i, e.bl_tree), o--), U(e, 16, e.bl_tree), R(e, o - 3, 2))
+            ? (i !== r && (U(e, i, e.bl_tree), o--),
+              U(e, 16, e.bl_tree),
+              R(e, o - 3, 2))
             : o <= 10
               ? (U(e, 17, e.bl_tree), R(e, o - 3, 3))
               : (U(e, 18, e.bl_tree), R(e, o - 11, 7));
         ((o = 0),
           (r = i),
-          0 === s ? ((l = 138), (c = 3)) : i === s ? ((l = 6), (c = 3)) : ((l = 7), (c = 4)));
+          0 === s
+            ? ((l = 138), (c = 3))
+            : i === s
+              ? ((l = 6), (c = 3))
+              : ((l = 7), (c = 4)));
       }
   };
 let W = !1;
@@ -839,7 +1009,11 @@ const z = (e, t, n, a) => {
     F(e),
     N(e, n),
     N(e, ~n),
-    n && e.pending_buf.set(e.window.subarray(t, t + n), e.pending),
+    n &&
+      e.pending_buf.set(
+        e.window.subarray(t, t + n),
+        e.pending
+      ),
     (e.pending += n));
 };
 var C = (e, t, n, a) => {
@@ -851,9 +1025,17 @@ var C = (e, t, n, a) => {
           (e.strm.data_type = ((e) => {
             let t,
               n = 4093624447;
-            for (t = 0; t <= 31; t++, n >>>= 1) if (1 & n && 0 !== e.dyn_ltree[2 * t]) return 0;
-            if (0 !== e.dyn_ltree[18] || 0 !== e.dyn_ltree[20] || 0 !== e.dyn_ltree[26]) return 1;
-            for (t = 32; t < l; t++) if (0 !== e.dyn_ltree[2 * t]) return 1;
+            for (t = 0; t <= 31; t++, n >>>= 1)
+              if (1 & n && 0 !== e.dyn_ltree[2 * t])
+                return 0;
+            if (
+              0 !== e.dyn_ltree[18] ||
+              0 !== e.dyn_ltree[20] ||
+              0 !== e.dyn_ltree[26]
+            )
+              return 1;
+            for (t = 32; t < l; t++)
+              if (0 !== e.dyn_ltree[2 * t]) return 1;
             return 0;
           })(e)),
         O(e, e.l_desc),
@@ -868,7 +1050,10 @@ var C = (e, t, n, a) => {
             t >= 3 && 0 === e.bl_tree[2 * g[t] + 1];
             t--
           );
-          return ((e.opt_len += 3 * (t + 1) + 5 + 5 + 4), t);
+          return (
+            (e.opt_len += 3 * (t + 1) + 5 + 5 + 4),
+            t
+          );
         })(e)),
         (i = (e.opt_len + 3 + 7) >>> 3),
         (r = (e.static_len + 3 + 7) >>> 3),
@@ -881,10 +1066,23 @@ var C = (e, t, n, a) => {
           : (R(e, 4 + (a ? 1 : 0), 3),
             ((e, t, n, a) => {
               let i;
-              for (R(e, t - 257, 5), R(e, n - 1, 5), R(e, a - 4, 4), i = 0; i < a; i++)
+              for (
+                R(e, t - 257, 5),
+                  R(e, n - 1, 5),
+                  R(e, a - 4, 4),
+                  i = 0;
+                i < a;
+                i++
+              )
                 R(e, e.bl_tree[2 * g[i] + 1], 3);
-              (j(e, e.dyn_ltree, t - 1), j(e, e.dyn_dtree, n - 1));
-            })(e, e.l_desc.max_code + 1, e.d_desc.max_code + 1, s + 1),
+              (j(e, e.dyn_ltree, t - 1),
+                j(e, e.dyn_dtree, n - 1));
+            })(
+              e,
+              e.l_desc.max_code + 1,
+              e.d_desc.max_code + 1,
+              s + 1
+            ),
             I(e, e.dyn_ltree, e.dyn_dtree)),
       $(e),
       a && F(e));
@@ -895,17 +1093,30 @@ var C = (e, t, n, a) => {
         ((() => {
           let e, t, n, a, i;
           const r = new Array(16);
-          for (n = 0, a = 0; a < 28; a++) for (w[a] = n, e = 0; e < 1 << h[a]; e++) y[n++] = a;
+          for (n = 0, a = 0; a < 28; a++)
+            for (w[a] = n, e = 0; e < 1 << h[a]; e++)
+              y[n++] = a;
           for (y[n - 1] = a, i = 0, a = 0; a < 16; a++)
-            for (_[a] = i, e = 0; e < 1 << m[a]; e++) b[i++] = a;
+            for (_[a] = i, e = 0; e < 1 << m[a]; e++)
+              b[i++] = a;
           for (i >>= 7; a < d; a++)
-            for (_[a] = i << 7, e = 0; e < 1 << (m[a] - 7); e++) b[256 + i++] = a;
+            for (
+              _[a] = i << 7, e = 0;
+              e < 1 << (m[a] - 7);
+              e++
+            )
+              b[256 + i++] = a;
           for (t = 0; t <= u; t++) r[t] = 0;
-          for (e = 0; e <= 143;) ((f[2 * e + 1] = 8), e++, r[8]++);
-          for (; e <= 255;) ((f[2 * e + 1] = 9), e++, r[9]++);
-          for (; e <= 279;) ((f[2 * e + 1] = 7), e++, r[7]++);
-          for (; e <= 287;) ((f[2 * e + 1] = 8), e++, r[8]++);
-          for (L(f, 287, r), e = 0; e < d; e++) ((k[2 * e + 1] = 5), (k[2 * e] = E(e, 5)));
+          for (e = 0; e <= 143;)
+            ((f[2 * e + 1] = 8), e++, r[8]++);
+          for (; e <= 255;)
+            ((f[2 * e + 1] = 9), e++, r[9]++);
+          for (; e <= 279;)
+            ((f[2 * e + 1] = 7), e++, r[7]++);
+          for (; e <= 287;)
+            ((f[2 * e + 1] = 8), e++, r[8]++);
+          for (L(f, 287, r), e = 0; e < d; e++)
+            ((k[2 * e + 1] = 5), (k[2 * e] = E(e, 5)));
           ((T = new v(f, h, 257, c, u)),
             (B = new v(k, m, 0, d, u)),
             (D = new v(new Array(0), p, 0, 19, 7)));
@@ -926,7 +1137,10 @@ var C = (e, t, n, a) => {
       (e.pending_buf[e.sym_buf + e.sym_next++] = n),
       0 === t
         ? e.dyn_ltree[2 * n]++
-        : (e.matches++, t--, e.dyn_ltree[2 * (y[n] + l + 1)]++, e.dyn_dtree[2 * S(t)]++),
+        : (e.matches++,
+          t--,
+          e.dyn_ltree[2 * (y[n] + l + 1)]++,
+          e.dyn_dtree[2 * S(t)]++),
       e.sym_next === e.sym_end
     ),
     _tr_align: (e) => {
@@ -934,9 +1148,14 @@ var C = (e, t, n, a) => {
         U(e, 256, f),
         ((e) => {
           16 === e.bi_valid
-            ? (N(e, e.bi_buf), (e.bi_buf = 0), (e.bi_valid = 0))
+            ? (N(e, e.bi_buf),
+              (e.bi_buf = 0),
+              (e.bi_valid = 0))
             : e.bi_valid >= 8 &&
-              ((e.pending_buf[e.pending++] = 255 & e.bi_buf), (e.bi_buf >>= 8), (e.bi_valid -= 8));
+              ((e.pending_buf[e.pending++] =
+                255 & e.bi_buf),
+              (e.bi_buf >>= 8),
+              (e.bi_valid -= 8));
         })(e));
     }
   };
@@ -959,7 +1178,8 @@ const H = new Uint32Array(
       t = [];
     for (var n = 0; n < 256; n++) {
       e = n;
-      for (var a = 0; a < 8; a++) e = 1 & e ? 3988292384 ^ (e >>> 1) : e >>> 1;
+      for (var a = 0; a < 8; a++)
+        e = 1 & e ? 3988292384 ^ (e >>> 1) : e >>> 1;
       t[n] = e;
     }
     return t;
@@ -969,7 +1189,8 @@ var K = (e, t, n, a) => {
     const i = H,
       r = a + n;
     e ^= -1;
-    for (let n = a; n < r; n++) e = (e >>> 8) ^ i[255 & (e ^ t[n])];
+    for (let n = a; n < r; n++)
+      e = (e >>> 8) ^ i[255 & (e ^ t[n])];
     return -1 ^ e;
   },
   X = {
@@ -1013,7 +1234,13 @@ var K = (e, t, n, a) => {
     Z_UNKNOWN: 2,
     Z_DEFLATED: 8
   };
-const { _tr_init: G, _tr_stored_block: q, _tr_flush_block: Y, _tr_tally: Q, _tr_align: ee } = M,
+const {
+    _tr_init: G,
+    _tr_stored_block: q,
+    _tr_flush_block: Y,
+    _tr_tally: Q,
+    _tr_align: ee
+  } = M,
   {
     Z_NO_FLUSH: te,
     Z_PARTIAL_FLUSH: ne,
@@ -1059,13 +1286,20 @@ const { _tr_init: G, _tr_stored_block: q, _tr_flush_block: Y, _tr_tally: Q, _tr_
       ((n = e.prev[--a]), (e.prev[a] = n >= i ? n - i : 0));
     } while (--t);
   };
-let Ne = (e, t, n) => ((t << e.hash_shift) ^ n) & e.hash_mask;
+let Ne = (e, t, n) =>
+  ((t << e.hash_shift) ^ n) & e.hash_mask;
 const Re = (e) => {
     const t = e.state;
     let n = t.pending;
     (n > e.avail_out && (n = e.avail_out),
       0 !== n &&
-        (e.output.set(t.pending_buf.subarray(t.pending_out, t.pending_out + n), e.next_out),
+        (e.output.set(
+          t.pending_buf.subarray(
+            t.pending_out,
+            t.pending_out + n
+          ),
+          e.next_out
+        ),
         (e.next_out += n),
         (t.pending_out += n),
         (e.total_out += n),
@@ -1074,7 +1308,12 @@ const Re = (e) => {
         0 === t.pending && (t.pending_out = 0)));
   },
   Ue = (e, t) => {
-    (Y(e, e.block_start >= 0 ? e.block_start : -1, e.strstart - e.block_start, t),
+    (Y(
+      e,
+      e.block_start >= 0 ? e.block_start : -1,
+      e.strstart - e.block_start,
+      t
+    ),
       (e.block_start = e.strstart),
       Re(e.strm));
   },
@@ -1082,7 +1321,8 @@ const Re = (e) => {
     e.pending_buf[e.pending++] = t;
   },
   Le = (e, t) => {
-    ((e.pending_buf[e.pending++] = (t >>> 8) & 255), (e.pending_buf[e.pending++] = 255 & t));
+    ((e.pending_buf[e.pending++] = (t >>> 8) & 255),
+      (e.pending_buf[e.pending++] = 255 & t));
   },
   $e = (e, t, n, a) => {
     let i = e.avail_in;
@@ -1091,10 +1331,14 @@ const Re = (e) => {
       0 === i
         ? 0
         : ((e.avail_in -= i),
-          t.set(e.input.subarray(e.next_in, e.next_in + i), n),
+          t.set(
+            e.input.subarray(e.next_in, e.next_in + i),
+            n
+          ),
           1 === e.state.wrap
             ? (e.adler = Z(e.adler, t, i, n))
-            : 2 === e.state.wrap && (e.adler = K(e.adler, t, i, n)),
+            : 2 === e.state.wrap &&
+              (e.adler = K(e.adler, t, i, n)),
           (e.next_in += i),
           (e.total_in += i),
           i)
@@ -1107,16 +1351,26 @@ const Re = (e) => {
       r = e.strstart,
       s = e.prev_length,
       o = e.nice_match;
-    const l = e.strstart > e.w_size - we ? e.strstart - (e.w_size - we) : 0,
+    const l =
+        e.strstart > e.w_size - we
+          ? e.strstart - (e.w_size - we)
+          : 0,
       c = e.window,
       d = e.w_mask,
       u = e.prev,
       h = e.strstart + ye;
     let m = c[r + s - 1],
       p = c[r + s];
-    (e.prev_length >= e.good_match && (i >>= 2), o > e.lookahead && (o = e.lookahead));
+    (e.prev_length >= e.good_match && (i >>= 2),
+      o > e.lookahead && (o = e.lookahead));
     do {
-      if (((n = t), c[n + s] === p && c[n + s - 1] === m && c[n] === c[r] && c[++n] === c[r + 1])) {
+      if (
+        ((n = t),
+        c[n + s] === p &&
+          c[n + s - 1] === m &&
+          c[n] === c[r] &&
+          c[++n] === c[r + 1])
+      ) {
         ((r += 2), n++);
         do {} while (
           c[++r] === c[++n] &&
@@ -1155,7 +1409,12 @@ const Re = (e) => {
       )
         break;
       if (
-        ((n = $e(e.strm, e.window, e.strstart + e.lookahead, a)),
+        ((n = $e(
+          e.strm,
+          e.window,
+          e.strstart + e.lookahead,
+          a
+        )),
         (e.lookahead += n),
         e.lookahead + e.insert >= 3)
       )
@@ -1177,17 +1436,29 @@ const Re = (e) => {
     let n,
       a,
       i,
-      r = e.pending_buf_size - 5 > e.w_size ? e.w_size : e.pending_buf_size - 5,
+      r =
+        e.pending_buf_size - 5 > e.w_size
+          ? e.w_size
+          : e.pending_buf_size - 5,
       s = 0,
       o = e.strm.avail_in;
     do {
-      if (((n = 65535), (i = (e.bi_valid + 42) >> 3), e.strm.avail_out < i)) break;
+      if (
+        ((n = 65535),
+        (i = (e.bi_valid + 42) >> 3),
+        e.strm.avail_out < i)
+      )
+        break;
       if (
         ((i = e.strm.avail_out - i),
         (a = e.strstart - e.block_start),
-        n > a + e.strm.avail_in && (n = a + e.strm.avail_in),
+        n > a + e.strm.avail_in &&
+          (n = a + e.strm.avail_in),
         n > i && (n = i),
-        n < r && ((0 === n && t !== ie) || t === te || n !== a + e.strm.avail_in))
+        n < r &&
+          ((0 === n && t !== ie) ||
+            t === te ||
+            n !== a + e.strm.avail_in))
       )
         break;
       ((s = t === ie && n === a + e.strm.avail_in ? 1 : 0),
@@ -1199,7 +1470,13 @@ const Re = (e) => {
         Re(e.strm),
         a &&
           (a > n && (a = n),
-          e.strm.output.set(e.window.subarray(e.block_start, e.block_start + a), e.strm.next_out),
+          e.strm.output.set(
+            e.window.subarray(
+              e.block_start,
+              e.block_start + a
+            ),
+            e.strm.next_out
+          ),
           (e.strm.next_out += a),
           (e.strm.avail_out -= a),
           (e.strm.total_out += a),
@@ -1216,45 +1493,92 @@ const Re = (e) => {
       o &&
         (o >= e.w_size
           ? ((e.matches = 2),
-            e.window.set(e.strm.input.subarray(e.strm.next_in - e.w_size, e.strm.next_in), 0),
+            e.window.set(
+              e.strm.input.subarray(
+                e.strm.next_in - e.w_size,
+                e.strm.next_in
+              ),
+              0
+            ),
             (e.strstart = e.w_size),
             (e.insert = e.strstart))
           : (e.window_size - e.strstart <= o &&
               ((e.strstart -= e.w_size),
-              e.window.set(e.window.subarray(e.w_size, e.w_size + e.strstart), 0),
+              e.window.set(
+                e.window.subarray(
+                  e.w_size,
+                  e.w_size + e.strstart
+                ),
+                0
+              ),
               e.matches < 2 && e.matches++,
-              e.insert > e.strstart && (e.insert = e.strstart)),
-            e.window.set(e.strm.input.subarray(e.strm.next_in - o, e.strm.next_in), e.strstart),
+              e.insert > e.strstart &&
+                (e.insert = e.strstart)),
+            e.window.set(
+              e.strm.input.subarray(
+                e.strm.next_in - o,
+                e.strm.next_in
+              ),
+              e.strstart
+            ),
             (e.strstart += o),
-            (e.insert += o > e.w_size - e.insert ? e.w_size - e.insert : o)),
+            (e.insert +=
+              o > e.w_size - e.insert
+                ? e.w_size - e.insert
+                : o)),
         (e.block_start = e.strstart)),
-      e.high_water < e.strstart && (e.high_water = e.strstart),
+      e.high_water < e.strstart &&
+        (e.high_water = e.strstart),
       s
         ? 4
-        : t !== te && t !== ie && 0 === e.strm.avail_in && e.strstart === e.block_start
+        : t !== te &&
+            t !== ie &&
+            0 === e.strm.avail_in &&
+            e.strstart === e.block_start
           ? 2
           : ((i = e.window_size - e.strstart),
             e.strm.avail_in > i &&
               e.block_start >= e.w_size &&
               ((e.block_start -= e.w_size),
               (e.strstart -= e.w_size),
-              e.window.set(e.window.subarray(e.w_size, e.w_size + e.strstart), 0),
+              e.window.set(
+                e.window.subarray(
+                  e.w_size,
+                  e.w_size + e.strstart
+                ),
+                0
+              ),
               e.matches < 2 && e.matches++,
               (i += e.w_size),
-              e.insert > e.strstart && (e.insert = e.strstart)),
+              e.insert > e.strstart &&
+                (e.insert = e.strstart)),
             i > e.strm.avail_in && (i = e.strm.avail_in),
             i &&
               ($e(e.strm, e.window, e.strstart, i),
               (e.strstart += i),
-              (e.insert += i > e.w_size - e.insert ? e.w_size - e.insert : i)),
-            e.high_water < e.strstart && (e.high_water = e.strstart),
+              (e.insert +=
+                i > e.w_size - e.insert
+                  ? e.w_size - e.insert
+                  : i)),
+            e.high_water < e.strstart &&
+              (e.high_water = e.strstart),
             (i = (e.bi_valid + 42) >> 3),
-            (i = e.pending_buf_size - i > 65535 ? 65535 : e.pending_buf_size - i),
+            (i =
+              e.pending_buf_size - i > 65535
+                ? 65535
+                : e.pending_buf_size - i),
             (r = i > e.w_size ? e.w_size : i),
             (a = e.strstart - e.block_start),
-            (a >= r || ((a || t === ie) && t !== te && 0 === e.strm.avail_in && a <= i)) &&
+            (a >= r ||
+              ((a || t === ie) &&
+                t !== te &&
+                0 === e.strm.avail_in &&
+                a <= i)) &&
               ((n = a > i ? i : a),
-              (s = t === ie && 0 === e.strm.avail_in && n === a ? 1 : 0),
+              (s =
+                t === ie && 0 === e.strm.avail_in && n === a
+                  ? 1
+                  : 0),
               q(e, e.block_start, n, s),
               (e.block_start += n),
               Re(e.strm)),
@@ -1271,22 +1595,39 @@ const Re = (e) => {
       if (
         ((n = 0),
         e.lookahead >= 3 &&
-          ((e.ins_h = Ne(e, e.ins_h, e.window[e.strstart + 3 - 1])),
-          (n = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h]),
+          ((e.ins_h = Ne(
+            e,
+            e.ins_h,
+            e.window[e.strstart + 3 - 1]
+          )),
+          (n = e.prev[e.strstart & e.w_mask] =
+            e.head[e.ins_h]),
           (e.head[e.ins_h] = e.strstart)),
-        0 !== n && e.strstart - n <= e.w_size - we && (e.match_length = Fe(e, n)),
+        0 !== n &&
+          e.strstart - n <= e.w_size - we &&
+          (e.match_length = Fe(e, n)),
         e.match_length >= 3)
       )
         if (
-          ((a = Q(e, e.strstart - e.match_start, e.match_length - 3)),
+          ((a = Q(
+            e,
+            e.strstart - e.match_start,
+            e.match_length - 3
+          )),
           (e.lookahead -= e.match_length),
-          e.match_length <= e.max_lazy_match && e.lookahead >= 3)
+          e.match_length <= e.max_lazy_match &&
+            e.lookahead >= 3)
         ) {
           e.match_length--;
           do {
             (e.strstart++,
-              (e.ins_h = Ne(e, e.ins_h, e.window[e.strstart + 3 - 1])),
-              (n = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h]),
+              (e.ins_h = Ne(
+                e,
+                e.ins_h,
+                e.window[e.strstart + 3 - 1]
+              )),
+              (n = e.prev[e.strstart & e.w_mask] =
+                e.head[e.ins_h]),
               (e.head[e.ins_h] = e.strstart));
           } while (0 !== --e.match_length);
           e.strstart++;
@@ -1294,9 +1635,17 @@ const Re = (e) => {
           ((e.strstart += e.match_length),
             (e.match_length = 0),
             (e.ins_h = e.window[e.strstart]),
-            (e.ins_h = Ne(e, e.ins_h, e.window[e.strstart + 1])));
-      else ((a = Q(e, 0, e.window[e.strstart])), e.lookahead--, e.strstart++);
-      if (a && (Ue(e, !1), 0 === e.strm.avail_out)) return 1;
+            (e.ins_h = Ne(
+              e,
+              e.ins_h,
+              e.window[e.strstart + 1]
+            )));
+      else
+        ((a = Q(e, 0, e.window[e.strstart])),
+          e.lookahead--,
+          e.strstart++);
+      if (a && (Ue(e, !1), 0 === e.strm.avail_out))
+        return 1;
     }
     return (
       (e.insert = e.strstart < 2 ? e.strstart : 2),
@@ -1317,8 +1666,13 @@ const Re = (e) => {
       if (
         ((n = 0),
         e.lookahead >= 3 &&
-          ((e.ins_h = Ne(e, e.ins_h, e.window[e.strstart + 3 - 1])),
-          (n = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h]),
+          ((e.ins_h = Ne(
+            e,
+            e.ins_h,
+            e.window[e.strstart + 3 - 1]
+          )),
+          (n = e.prev[e.strstart & e.w_mask] =
+            e.head[e.ins_h]),
           (e.head[e.ins_h] = e.strstart)),
         (e.prev_length = e.match_length),
         (e.prev_match = e.match_start),
@@ -1328,18 +1682,30 @@ const Re = (e) => {
           e.strstart - n <= e.w_size - we &&
           ((e.match_length = Fe(e, n)),
           e.match_length <= 5 &&
-            (e.strategy === he || (3 === e.match_length && e.strstart - e.match_start > 4096)) &&
+            (e.strategy === he ||
+              (3 === e.match_length &&
+                e.strstart - e.match_start > 4096)) &&
             (e.match_length = 2)),
-        e.prev_length >= 3 && e.match_length <= e.prev_length)
+        e.prev_length >= 3 &&
+          e.match_length <= e.prev_length)
       ) {
         ((i = e.strstart + e.lookahead - 3),
-          (a = Q(e, e.strstart - 1 - e.prev_match, e.prev_length - 3)),
+          (a = Q(
+            e,
+            e.strstart - 1 - e.prev_match,
+            e.prev_length - 3
+          )),
           (e.lookahead -= e.prev_length - 1),
           (e.prev_length -= 2));
         do {
           ++e.strstart <= i &&
-            ((e.ins_h = Ne(e, e.ins_h, e.window[e.strstart + 3 - 1])),
-            (n = e.prev[e.strstart & e.w_mask] = e.head[e.ins_h]),
+            ((e.ins_h = Ne(
+              e,
+              e.ins_h,
+              e.window[e.strstart + 3 - 1]
+            )),
+            (n = e.prev[e.strstart & e.w_mask] =
+              e.head[e.ins_h]),
             (e.head[e.ins_h] = e.strstart));
         } while (0 !== --e.prev_length);
         if (
@@ -1358,10 +1724,15 @@ const Re = (e) => {
           0 === e.strm.avail_out)
         )
           return 1;
-      } else ((e.match_available = 1), e.strstart++, e.lookahead--);
+      } else
+        ((e.match_available = 1),
+          e.strstart++,
+          e.lookahead--);
     }
     return (
-      e.match_available && ((a = Q(e, 0, e.window[e.strstart - 1])), (e.match_available = 0)),
+      e.match_available &&
+        ((a = Q(e, 0, e.window[e.strstart - 1])),
+        (e.match_available = 0)),
       (e.insert = e.strstart < 2 ? e.strstart : 2),
       t === ie
         ? (Ue(e, !0), 0 === e.strm.avail_out ? 3 : 4)
@@ -1511,7 +1882,9 @@ const ze = (e) => {
     let s = 1;
     if (
       (t === ue && (t = 6),
-      a < 0 ? ((s = 0), (a = -a)) : a > 15 && ((s = 2), (a -= 16)),
+      a < 0
+        ? ((s = 0), (a = -a))
+        : a > 15 && ((s = 2), (a -= 16)),
       i < 1 ||
         i > 9 ||
         n !== be ||
@@ -1558,27 +1931,52 @@ var He = {
   deflateInit2: Ze,
   deflateReset: Me,
   deflateResetKeep: Ce,
-  deflateSetHeader: (e, t) => (ze(e) || 2 !== e.state.wrap ? le : ((e.state.gzhead = t), se)),
+  deflateSetHeader: (e, t) =>
+    ze(e) || 2 !== e.state.wrap
+      ? le
+      : ((e.state.gzhead = t), se),
   deflate: (e, t) => {
     if (ze(e) || t > re || t < 0) return e ? Be(e, le) : le;
     const n = e.state;
-    if (!e.output || (0 !== e.avail_in && !e.input) || (n.status === Te && t !== ie))
+    if (
+      !e.output ||
+      (0 !== e.avail_in && !e.input) ||
+      (n.status === Te && t !== ie)
+    )
       return Be(e, 0 === e.avail_out ? de : le);
     const a = n.last_flush;
     if (((n.last_flush = t), 0 !== n.pending)) {
-      if ((Re(e), 0 === e.avail_out)) return ((n.last_flush = -1), se);
-    } else if (0 === e.avail_in && De(t) <= De(a) && t !== ie) return Be(e, de);
-    if (n.status === Te && 0 !== e.avail_in) return Be(e, de);
-    if ((n.status === _e && 0 === n.wrap && (n.status = ve), n.status === _e)) {
+      if ((Re(e), 0 === e.avail_out))
+        return ((n.last_flush = -1), se);
+    } else if (
+      0 === e.avail_in &&
+      De(t) <= De(a) &&
+      t !== ie
+    )
+      return Be(e, de);
+    if (n.status === Te && 0 !== e.avail_in)
+      return Be(e, de);
+    if (
+      (n.status === _e && 0 === n.wrap && (n.status = ve),
+      n.status === _e)
+    ) {
       let t = (be + ((n.w_bits - 8) << 4)) << 8,
         a = -1;
       if (
-        ((a = n.strategy >= me || n.level < 2 ? 0 : n.level < 6 ? 1 : 6 === n.level ? 2 : 3),
+        ((a =
+          n.strategy >= me || n.level < 2
+            ? 0
+            : n.level < 6
+              ? 1
+              : 6 === n.level
+                ? 2
+                : 3),
         (t |= a << 6),
         0 !== n.strstart && (t |= 32),
         (t += 31 - (t % 31)),
         Le(n, t),
-        0 !== n.strstart && (Le(n, e.adler >>> 16), Le(n, 65535 & e.adler)),
+        0 !== n.strstart &&
+          (Le(n, e.adler >>> 16), Le(n, 65535 & e.adler)),
         (e.adler = 1),
         (n.status = ve),
         Re(e),
@@ -1587,7 +1985,13 @@ var He = {
         return ((n.last_flush = -1), se);
     }
     if (57 === n.status)
-      if (((e.adler = 0), Ee(n, 31), Ee(n, 139), Ee(n, 8), n.gzhead))
+      if (
+        ((e.adler = 0),
+        Ee(n, 31),
+        Ee(n, 139),
+        Ee(n, 8),
+        n.gzhead)
+      )
         (Ee(
           n,
           (n.gzhead.text ? 1 : 0) +
@@ -1600,12 +2004,26 @@ var He = {
           Ee(n, (n.gzhead.time >> 8) & 255),
           Ee(n, (n.gzhead.time >> 16) & 255),
           Ee(n, (n.gzhead.time >> 24) & 255),
-          Ee(n, 9 === n.level ? 2 : n.strategy >= me || n.level < 2 ? 4 : 0),
+          Ee(
+            n,
+            9 === n.level
+              ? 2
+              : n.strategy >= me || n.level < 2
+                ? 4
+                : 0
+          ),
           Ee(n, 255 & n.gzhead.os),
           n.gzhead.extra &&
             n.gzhead.extra.length &&
-            (Ee(n, 255 & n.gzhead.extra.length), Ee(n, (n.gzhead.extra.length >> 8) & 255)),
-          n.gzhead.hcrc && (e.adler = K(e.adler, n.pending_buf, n.pending, 0)),
+            (Ee(n, 255 & n.gzhead.extra.length),
+            Ee(n, (n.gzhead.extra.length >> 8) & 255)),
+          n.gzhead.hcrc &&
+            (e.adler = K(
+              e.adler,
+              n.pending_buf,
+              n.pending,
+              0
+            )),
           (n.gzindex = 0),
           (n.status = 69));
       else if (
@@ -1614,7 +2032,14 @@ var He = {
         Ee(n, 0),
         Ee(n, 0),
         Ee(n, 0),
-        Ee(n, 9 === n.level ? 2 : n.strategy >= me || n.level < 2 ? 4 : 0),
+        Ee(
+          n,
+          9 === n.level
+            ? 2
+            : n.strategy >= me || n.level < 2
+              ? 4
+              : 0
+        ),
         Ee(n, 3),
         (n.status = ve),
         Re(e),
@@ -1628,11 +2053,22 @@ var He = {
         for (; n.pending + a > n.pending_buf_size;) {
           let i = n.pending_buf_size - n.pending;
           if (
-            (n.pending_buf.set(n.gzhead.extra.subarray(n.gzindex, n.gzindex + i), n.pending),
+            (n.pending_buf.set(
+              n.gzhead.extra.subarray(
+                n.gzindex,
+                n.gzindex + i
+              ),
+              n.pending
+            ),
             (n.pending = n.pending_buf_size),
             n.gzhead.hcrc &&
               n.pending > t &&
-              (e.adler = K(e.adler, n.pending_buf, n.pending - t, t)),
+              (e.adler = K(
+                e.adler,
+                n.pending_buf,
+                n.pending - t,
+                t
+              )),
             (n.gzindex += i),
             Re(e),
             0 !== n.pending)
@@ -1641,9 +2077,19 @@ var He = {
           ((t = 0), (a -= i));
         }
         let i = new Uint8Array(n.gzhead.extra);
-        (n.pending_buf.set(i.subarray(n.gzindex, n.gzindex + a), n.pending),
+        (n.pending_buf.set(
+          i.subarray(n.gzindex, n.gzindex + a),
+          n.pending
+        ),
           (n.pending += a),
-          n.gzhead.hcrc && n.pending > t && (e.adler = K(e.adler, n.pending_buf, n.pending - t, t)),
+          n.gzhead.hcrc &&
+            n.pending > t &&
+            (e.adler = K(
+              e.adler,
+              n.pending_buf,
+              n.pending - t,
+              t
+            )),
           (n.gzindex = 0));
       }
       n.status = 73;
@@ -1657,17 +2103,32 @@ var He = {
             if (
               (n.gzhead.hcrc &&
                 n.pending > a &&
-                (e.adler = K(e.adler, n.pending_buf, n.pending - a, a)),
+                (e.adler = K(
+                  e.adler,
+                  n.pending_buf,
+                  n.pending - a,
+                  a
+                )),
               Re(e),
               0 !== n.pending)
             )
               return ((n.last_flush = -1), se);
             a = 0;
           }
-          ((t = n.gzindex < n.gzhead.name.length ? 255 & n.gzhead.name.charCodeAt(n.gzindex++) : 0),
+          ((t =
+            n.gzindex < n.gzhead.name.length
+              ? 255 & n.gzhead.name.charCodeAt(n.gzindex++)
+              : 0),
             Ee(n, t));
         } while (0 !== t);
-        (n.gzhead.hcrc && n.pending > a && (e.adler = K(e.adler, n.pending_buf, n.pending - a, a)),
+        (n.gzhead.hcrc &&
+          n.pending > a &&
+          (e.adler = K(
+            e.adler,
+            n.pending_buf,
+            n.pending - a,
+            a
+          )),
           (n.gzindex = 0));
       }
       n.status = 91;
@@ -1681,7 +2142,12 @@ var He = {
             if (
               (n.gzhead.hcrc &&
                 n.pending > a &&
-                (e.adler = K(e.adler, n.pending_buf, n.pending - a, a)),
+                (e.adler = K(
+                  e.adler,
+                  n.pending_buf,
+                  n.pending - a,
+                  a
+                )),
               Re(e),
               0 !== n.pending)
             )
@@ -1690,23 +2156,41 @@ var He = {
           }
           ((t =
             n.gzindex < n.gzhead.comment.length
-              ? 255 & n.gzhead.comment.charCodeAt(n.gzindex++)
+              ? 255 &
+                n.gzhead.comment.charCodeAt(n.gzindex++)
               : 0),
             Ee(n, t));
         } while (0 !== t);
-        n.gzhead.hcrc && n.pending > a && (e.adler = K(e.adler, n.pending_buf, n.pending - a, a));
+        n.gzhead.hcrc &&
+          n.pending > a &&
+          (e.adler = K(
+            e.adler,
+            n.pending_buf,
+            n.pending - a,
+            a
+          ));
       }
       n.status = 103;
     }
     if (103 === n.status) {
       if (n.gzhead.hcrc) {
-        if (n.pending + 2 > n.pending_buf_size && (Re(e), 0 !== n.pending))
+        if (
+          n.pending + 2 > n.pending_buf_size &&
+          (Re(e), 0 !== n.pending)
+        )
           return ((n.last_flush = -1), se);
-        (Ee(n, 255 & e.adler), Ee(n, (e.adler >> 8) & 255), (e.adler = 0));
+        (Ee(n, 255 & e.adler),
+          Ee(n, (e.adler >> 8) & 255),
+          (e.adler = 0));
       }
-      if (((n.status = ve), Re(e), 0 !== n.pending)) return ((n.last_flush = -1), se);
+      if (((n.status = ve), Re(e), 0 !== n.pending))
+        return ((n.last_flush = -1), se);
     }
-    if (0 !== e.avail_in || 0 !== n.lookahead || (t !== te && n.status !== Te)) {
+    if (
+      0 !== e.avail_in ||
+      0 !== n.lookahead ||
+      (t !== te && n.status !== Te)
+    ) {
       let a =
         0 === n.level
           ? Ve(n, t)
@@ -1714,7 +2198,10 @@ var He = {
             ? ((e, t) => {
                 let n;
                 for (;;) {
-                  if (0 === e.lookahead && (Pe(e), 0 === e.lookahead)) {
+                  if (
+                    0 === e.lookahead &&
+                    (Pe(e), 0 === e.lookahead)
+                  ) {
                     if (t === te) return 1;
                     break;
                   }
@@ -1723,15 +2210,18 @@ var He = {
                     (n = Q(e, 0, e.window[e.strstart])),
                     e.lookahead--,
                     e.strstart++,
-                    n && (Ue(e, !1), 0 === e.strm.avail_out))
+                    n &&
+                      (Ue(e, !1), 0 === e.strm.avail_out))
                   )
                     return 1;
                 }
                 return (
                   (e.insert = 0),
                   t === ie
-                    ? (Ue(e, !0), 0 === e.strm.avail_out ? 3 : 4)
-                    : e.sym_next && (Ue(e, !1), 0 === e.strm.avail_out)
+                    ? (Ue(e, !0),
+                      0 === e.strm.avail_out ? 3 : 4)
+                    : e.sym_next &&
+                        (Ue(e, !1), 0 === e.strm.avail_out)
                       ? 1
                       : 2
                 );
@@ -1742,7 +2232,11 @@ var He = {
                   const s = e.window;
                   for (;;) {
                     if (e.lookahead <= ye) {
-                      if ((Pe(e), e.lookahead <= ye && t === te)) return 1;
+                      if (
+                        (Pe(e),
+                        e.lookahead <= ye && t === te)
+                      )
+                        return 1;
                       if (0 === e.lookahead) break;
                     }
                     if (
@@ -1751,7 +2245,9 @@ var He = {
                         e.strstart > 0 &&
                         ((i = e.strstart - 1),
                         (a = s[i]),
-                        a === s[++i] && a === s[++i] && a === s[++i]))
+                        a === s[++i] &&
+                          a === s[++i] &&
+                          a === s[++i]))
                     ) {
                       r = e.strstart + ye;
                       do {} while (
@@ -1766,31 +2262,52 @@ var He = {
                         i < r
                       );
                       ((e.match_length = ye - (r - i)),
-                        e.match_length > e.lookahead && (e.match_length = e.lookahead));
+                        e.match_length > e.lookahead &&
+                          (e.match_length = e.lookahead));
                     }
                     if (
                       (e.match_length >= 3
-                        ? ((n = Q(e, 1, e.match_length - 3)),
+                        ? ((n = Q(
+                            e,
+                            1,
+                            e.match_length - 3
+                          )),
                           (e.lookahead -= e.match_length),
                           (e.strstart += e.match_length),
                           (e.match_length = 0))
-                        : ((n = Q(e, 0, e.window[e.strstart])), e.lookahead--, e.strstart++),
-                      n && (Ue(e, !1), 0 === e.strm.avail_out))
+                        : ((n = Q(
+                            e,
+                            0,
+                            e.window[e.strstart]
+                          )),
+                          e.lookahead--,
+                          e.strstart++),
+                      n &&
+                        (Ue(e, !1), 0 === e.strm.avail_out))
                     )
                       return 1;
                   }
                   return (
                     (e.insert = 0),
                     t === ie
-                      ? (Ue(e, !0), 0 === e.strm.avail_out ? 3 : 4)
-                      : e.sym_next && (Ue(e, !1), 0 === e.strm.avail_out)
+                      ? (Ue(e, !0),
+                        0 === e.strm.avail_out ? 3 : 4)
+                      : e.sym_next &&
+                          (Ue(e, !1),
+                          0 === e.strm.avail_out)
                         ? 1
                         : 2
                   );
                 })(n, t)
               : je[n.level].func(n, t);
-      if (((3 !== a && 4 !== a) || (n.status = Te), 1 === a || 3 === a))
-        return (0 === e.avail_out && (n.last_flush = -1), se);
+      if (
+        ((3 !== a && 4 !== a) || (n.status = Te),
+        1 === a || 3 === a)
+      )
+        return (
+          0 === e.avail_out && (n.last_flush = -1),
+          se
+        );
       if (
         2 === a &&
         (t === ne
@@ -1799,7 +2316,10 @@ var He = {
             (q(n, 0, 0, !1),
             t === ae &&
               (xe(n.head),
-              0 === n.lookahead && ((n.strstart = 0), (n.block_start = 0), (n.insert = 0)))),
+              0 === n.lookahead &&
+                ((n.strstart = 0),
+                (n.block_start = 0),
+                (n.insert = 0)))),
         Re(e),
         0 === e.avail_out)
       )
@@ -1818,7 +2338,8 @@ var He = {
               Ee(n, (e.total_in >> 8) & 255),
               Ee(n, (e.total_in >> 16) & 255),
               Ee(n, (e.total_in >> 24) & 255))
-            : (Le(n, e.adler >>> 16), Le(n, 65535 & e.adler)),
+            : (Le(n, e.adler >>> 16),
+              Le(n, 65535 & e.adler)),
           Re(e),
           n.wrap > 0 && (n.wrap = -n.wrap),
           0 !== n.pending ? se : oe);
@@ -1833,16 +2354,34 @@ var He = {
     if (ze(e)) return le;
     const a = e.state,
       i = a.wrap;
-    if (2 === i || (1 === i && a.status !== _e) || a.lookahead) return le;
-    if ((1 === i && (e.adler = Z(e.adler, t, n, 0)), (a.wrap = 0), n >= a.w_size)) {
-      0 === i && (xe(a.head), (a.strstart = 0), (a.block_start = 0), (a.insert = 0));
+    if (
+      2 === i ||
+      (1 === i && a.status !== _e) ||
+      a.lookahead
+    )
+      return le;
+    if (
+      (1 === i && (e.adler = Z(e.adler, t, n, 0)),
+      (a.wrap = 0),
+      n >= a.w_size)
+    ) {
+      0 === i &&
+        (xe(a.head),
+        (a.strstart = 0),
+        (a.block_start = 0),
+        (a.insert = 0));
       let e = new Uint8Array(a.w_size);
-      (e.set(t.subarray(n - a.w_size, n), 0), (t = e), (n = a.w_size));
+      (e.set(t.subarray(n - a.w_size, n), 0),
+        (t = e),
+        (n = a.w_size));
     }
     const r = e.avail_in,
       s = e.next_in,
       o = e.input;
-    for (e.avail_in = n, e.next_in = 0, e.input = t, Pe(a); a.lookahead >= 3;) {
+    for (
+      e.avail_in = n, e.next_in = 0, e.input = t, Pe(a);
+      a.lookahead >= 3;
+    ) {
       let e = a.strstart,
         t = a.lookahead - 2;
       do {
@@ -1869,13 +2408,15 @@ var He = {
   },
   deflateInfo: "pako deflate (from Nodeca project)"
 };
-const Ke = (e, t) => Object.prototype.hasOwnProperty.call(e, t);
+const Ke = (e, t) =>
+  Object.prototype.hasOwnProperty.call(e, t);
 var Xe = function (e) {
     const t = Array.prototype.slice.call(arguments, 1);
     for (; t.length;) {
       const n = t.shift();
       if (n) {
-        if ("object" != typeof n) throw new TypeError(n + "must be non-object");
+        if ("object" != typeof n)
+          throw new TypeError(n + "must be non-object");
         for (const t in n) Ke(n, t) && (e[t] = n[t]);
       }
     }
@@ -1883,7 +2424,8 @@ var Xe = function (e) {
   },
   Je = (e) => {
     let t = 0;
-    for (let n = 0, a = e.length; n < a; n++) t += e[n].length;
+    for (let n = 0, a = e.length; n < a; n++)
+      t += e[n].length;
     const n = new Uint8Array(t);
     for (let t = 0, a = 0, i = e.length; t < i; t++) {
       let i = e[t];
@@ -1899,10 +2441,24 @@ try {
 }
 const qe = new Uint8Array(256);
 for (let e = 0; e < 256; e++)
-  qe[e] = e >= 252 ? 6 : e >= 248 ? 5 : e >= 240 ? 4 : e >= 224 ? 3 : e >= 192 ? 2 : 1;
+  qe[e] =
+    e >= 252
+      ? 6
+      : e >= 248
+        ? 5
+        : e >= 240
+          ? 4
+          : e >= 224
+            ? 3
+            : e >= 192
+              ? 2
+              : 1;
 qe[254] = qe[254] = 1;
 var Ye = (e) => {
-    if ("function" == typeof TextEncoder && TextEncoder.prototype.encode)
+    if (
+      "function" == typeof TextEncoder &&
+      TextEncoder.prototype.encode
+    )
       return new TextEncoder().encode(e);
     let t,
       n,
@@ -1916,18 +2472,26 @@ var Ye = (e) => {
         55296 == (64512 & n) &&
           i + 1 < s &&
           ((a = e.charCodeAt(i + 1)),
-          56320 == (64512 & a) && ((n = 65536 + ((n - 55296) << 10) + (a - 56320)), i++)),
-        (o += n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4));
+          56320 == (64512 & a) &&
+            ((n =
+              65536 + ((n - 55296) << 10) + (a - 56320)),
+            i++)),
+        (o +=
+          n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4));
     for (t = new Uint8Array(o), r = 0, i = 0; r < o; i++)
       ((n = e.charCodeAt(i)),
         55296 == (64512 & n) &&
           i + 1 < s &&
           ((a = e.charCodeAt(i + 1)),
-          56320 == (64512 & a) && ((n = 65536 + ((n - 55296) << 10) + (a - 56320)), i++)),
+          56320 == (64512 & a) &&
+            ((n =
+              65536 + ((n - 55296) << 10) + (a - 56320)),
+            i++)),
         n < 128
           ? (t[r++] = n)
           : n < 2048
-            ? ((t[r++] = 192 | (n >>> 6)), (t[r++] = 128 | (63 & n)))
+            ? ((t[r++] = 192 | (n >>> 6)),
+              (t[r++] = 128 | (63 & n)))
             : n < 65536
               ? ((t[r++] = 224 | (n >>> 12)),
                 (t[r++] = 128 | ((n >>> 6) & 63)),
@@ -1940,7 +2504,10 @@ var Ye = (e) => {
   },
   Qe = (e, t) => {
     const n = t || e.length;
-    if ("function" == typeof TextDecoder && TextDecoder.prototype.decode)
+    if (
+      "function" == typeof TextDecoder &&
+      TextDecoder.prototype.decode
+    )
       return new TextDecoder().decode(e.subarray(0, t));
     let a, i;
     const r = new Array(2 * n);
@@ -1953,20 +2520,29 @@ var Ye = (e) => {
       let s = qe[t];
       if (s > 4) ((r[i++] = 65533), (a += s - 1));
       else {
-        for (t &= 2 === s ? 31 : 3 === s ? 15 : 7; s > 1 && a < n;)
+        for (
+          t &= 2 === s ? 31 : 3 === s ? 15 : 7;
+          s > 1 && a < n;
+        )
           ((t = (t << 6) | (63 & e[a++])), s--);
         s > 1
           ? (r[i++] = 65533)
           : t < 65536
             ? (r[i++] = t)
-            : ((t -= 65536), (r[i++] = 55296 | ((t >> 10) & 1023)), (r[i++] = 56320 | (1023 & t)));
+            : ((t -= 65536),
+              (r[i++] = 55296 | ((t >> 10) & 1023)),
+              (r[i++] = 56320 | (1023 & t)));
       }
     }
     return ((e, t) => {
       if (t < 65534 && e.subarray && Ge)
-        return String.fromCharCode.apply(null, e.length === t ? e : e.subarray(0, t));
+        return String.fromCharCode.apply(
+          null,
+          e.length === t ? e : e.subarray(0, t)
+        );
       let n = "";
-      for (let a = 0; a < t; a++) n += String.fromCharCode(e[a]);
+      for (let a = 0; a < t; a++)
+        n += String.fromCharCode(e[a]);
       return n;
     })(r, i);
   },
@@ -2004,22 +2580,42 @@ const nt = Object.prototype.toString,
   } = J;
 function ht(e) {
   this.options = Xe(
-    { level: ct, method: ut, chunkSize: 16384, windowBits: 15, memLevel: 8, strategy: dt },
+    {
+      level: ct,
+      method: ut,
+      chunkSize: 16384,
+      windowBits: 15,
+      memLevel: 8,
+      strategy: dt
+    },
     e || {}
   );
   let t = this.options;
   (t.raw && t.windowBits > 0
     ? (t.windowBits = -t.windowBits)
-    : t.gzip && t.windowBits > 0 && t.windowBits < 16 && (t.windowBits += 16),
+    : t.gzip &&
+      t.windowBits > 0 &&
+      t.windowBits < 16 &&
+      (t.windowBits += 16),
     (this.err = 0),
     (this.msg = ""),
     (this.ended = !1),
     (this.chunks = []),
     (this.strm = new tt()),
     (this.strm.avail_out = 0));
-  let n = He.deflateInit2(this.strm, t.level, t.method, t.windowBits, t.memLevel, t.strategy);
+  let n = He.deflateInit2(
+    this.strm,
+    t.level,
+    t.method,
+    t.windowBits,
+    t.memLevel,
+    t.strategy
+  );
   if (n !== ot) throw new Error(X[n]);
-  if ((t.header && He.deflateSetHeader(this.strm, t.header), t.dictionary)) {
+  if (
+    (t.header && He.deflateSetHeader(this.strm, t.header),
+    t.dictionary)
+  ) {
     let e;
     if (
       ((e =
@@ -2057,14 +2653,19 @@ function mt(e, t) {
     ;
   )
     if (
-      (0 === n.avail_out && ((n.output = new Uint8Array(a)), (n.next_out = 0), (n.avail_out = a)),
+      (0 === n.avail_out &&
+        ((n.output = new Uint8Array(a)),
+        (n.next_out = 0),
+        (n.avail_out = a)),
       (r === it || r === rt) && n.avail_out <= 6)
     )
-      (this.onData(n.output.subarray(0, n.next_out)), (n.avail_out = 0));
+      (this.onData(n.output.subarray(0, n.next_out)),
+        (n.avail_out = 0));
     else {
       if (((i = He.deflate(n, r)), i === lt))
         return (
-          n.next_out > 0 && this.onData(n.output.subarray(0, n.next_out)),
+          n.next_out > 0 &&
+            this.onData(n.output.subarray(0, n.next_out)),
           (i = He.deflateEnd(this.strm)),
           this.onEnd(i),
           (this.ended = !0),
@@ -2072,7 +2673,8 @@ function mt(e, t) {
         );
       if (0 !== n.avail_out) {
         if (r > 0 && n.next_out > 0)
-          (this.onData(n.output.subarray(0, n.next_out)), (n.avail_out = 0));
+          (this.onData(n.output.subarray(0, n.next_out)),
+            (n.avail_out = 0));
         else if (0 === n.avail_in) break;
       } else this.onData(n.output);
     }
@@ -2099,7 +2701,30 @@ var pt = {
 };
 const gt = 16209;
 var ft = function (e, t) {
-  let n, a, i, r, s, o, l, c, d, u, h, m, p, g, f, k, b, y, w, _, v, T, B, D;
+  let n,
+    a,
+    i,
+    r,
+    s,
+    o,
+    l,
+    c,
+    d,
+    u,
+    h,
+    m,
+    p,
+    g,
+    f,
+    k,
+    b,
+    y,
+    w,
+    _,
+    v,
+    T,
+    B,
+    D;
   const x = e.state;
   ((n = e.next_in),
     (B = e.input),
@@ -2120,9 +2745,20 @@ var ft = function (e, t) {
     (f = (1 << x.lenbits) - 1),
     (k = (1 << x.distbits) - 1));
   e: do {
-    (m < 15 && ((h += B[n++] << m), (m += 8), (h += B[n++] << m), (m += 8)), (b = p[h & f]));
+    (m < 15 &&
+      ((h += B[n++] << m),
+      (m += 8),
+      (h += B[n++] << m),
+      (m += 8)),
+      (b = p[h & f]));
     t: for (;;) {
-      if (((y = b >>> 24), (h >>>= y), (m -= y), (y = (b >>> 16) & 255), 0 === y))
+      if (
+        ((y = b >>> 24),
+        (h >>>= y),
+        (m -= y),
+        (y = (b >>> 16) & 255),
+        0 === y)
+      )
         D[i++] = 65535 & b;
       else {
         if (!(16 & y)) {
@@ -2131,7 +2767,8 @@ var ft = function (e, t) {
               x.mode = 16191;
               break e;
             }
-            ((e.msg = "invalid literal/length code"), (x.mode = gt));
+            ((e.msg = "invalid literal/length code"),
+              (x.mode = gt));
             break e;
           }
           b = p[(65535 & b) + (h & ((1 << y) - 1))];
@@ -2145,24 +2782,41 @@ var ft = function (e, t) {
               (w += h & ((1 << y) - 1)),
               (h >>>= y),
               (m -= y)),
-            m < 15 && ((h += B[n++] << m), (m += 8), (h += B[n++] << m), (m += 8)),
+            m < 15 &&
+              ((h += B[n++] << m),
+              (m += 8),
+              (h += B[n++] << m),
+              (m += 8)),
             b = g[h & k];
           ;
         ) {
-          if (((y = b >>> 24), (h >>>= y), (m -= y), (y = (b >>> 16) & 255), 16 & y)) {
+          if (
+            ((y = b >>> 24),
+            (h >>>= y),
+            (m -= y),
+            (y = (b >>> 16) & 255),
+            16 & y)
+          ) {
             if (
               ((_ = 65535 & b),
               (y &= 15),
-              m < y && ((h += B[n++] << m), (m += 8), m < y && ((h += B[n++] << m), (m += 8))),
+              m < y &&
+                ((h += B[n++] << m),
+                (m += 8),
+                m < y && ((h += B[n++] << m), (m += 8))),
               (_ += h & ((1 << y) - 1)),
               _ > o)
             ) {
-              ((e.msg = "invalid distance too far back"), (x.mode = gt));
+              ((e.msg = "invalid distance too far back"),
+                (x.mode = gt));
               break e;
             }
-            if (((h >>>= y), (m -= y), (y = i - r), _ > y)) {
+            if (
+              ((h >>>= y), (m -= y), (y = i - r), _ > y)
+            ) {
               if (((y = _ - y), y > c && x.sane)) {
-                ((e.msg = "invalid distance too far back"), (x.mode = gt));
+                ((e.msg = "invalid distance too far back"),
+                  (x.mode = gt));
                 break e;
               }
               if (((v = 0), (T = u), 0 === d)) {
@@ -2194,19 +2848,31 @@ var ft = function (e, t) {
                 } while (--y);
                 ((v = i - _), (T = D));
               }
-              for (; w > 2;) ((D[i++] = T[v++]), (D[i++] = T[v++]), (D[i++] = T[v++]), (w -= 3));
-              w && ((D[i++] = T[v++]), w > 1 && (D[i++] = T[v++]));
+              for (; w > 2;)
+                ((D[i++] = T[v++]),
+                  (D[i++] = T[v++]),
+                  (D[i++] = T[v++]),
+                  (w -= 3));
+              w &&
+                ((D[i++] = T[v++]),
+                w > 1 && (D[i++] = T[v++]));
             } else {
               v = i - _;
               do {
-                ((D[i++] = D[v++]), (D[i++] = D[v++]), (D[i++] = D[v++]), (w -= 3));
+                ((D[i++] = D[v++]),
+                  (D[i++] = D[v++]),
+                  (D[i++] = D[v++]),
+                  (w -= 3));
               } while (w > 2);
-              w && ((D[i++] = D[v++]), w > 1 && (D[i++] = D[v++]));
+              w &&
+                ((D[i++] = D[v++]),
+                w > 1 && (D[i++] = D[v++]));
             }
             break;
           }
           if (64 & y) {
-            ((e.msg = "invalid distance code"), (x.mode = gt));
+            ((e.msg = "invalid distance code"),
+              (x.mode = gt));
             break e;
           }
           b = g[(65535 & b) + (h & ((1 << y) - 1))];
@@ -2228,20 +2894,24 @@ var ft = function (e, t) {
 };
 const kt = 15,
   bt = new Uint16Array([
-    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131,
-    163, 195, 227, 258, 0, 0
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31,
+    35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227,
+    258, 0, 0
   ]),
   yt = new Uint8Array([
-    16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 20,
-    21, 21, 21, 21, 16, 72, 78
+    16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18,
+    18, 18, 19, 19, 19, 19, 20, 20, 20, 20, 21, 21, 21, 21,
+    16, 72, 78
   ]),
   wt = new Uint16Array([
-    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049,
-    3073, 4097, 6145, 8193, 12289, 16385, 24577, 0, 0
+    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129,
+    193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097,
+    6145, 8193, 12289, 16385, 24577, 0, 0
   ]),
   _t = new Uint8Array([
-    16, 16, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21, 22, 22, 23, 23, 24, 24, 25, 25, 26, 26,
-    27, 27, 28, 28, 29, 29, 64, 64
+    16, 16, 16, 16, 17, 17, 18, 18, 19, 19, 20, 20, 21, 21,
+    22, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28,
+    29, 29, 64, 64
   ]);
 var vt = (e, t, n, a, i, r, s, o) => {
   const l = o.bits;
@@ -2272,12 +2942,19 @@ var vt = (e, t, n, a, i, r, s, o) => {
   for (f = 0; f < a; f++) x[t[n + f]]++;
   for (y = l, b = kt; b >= 1 && 0 === x[b]; b--);
   if ((y > b && (y = b), 0 === b))
-    return ((i[r++] = 20971520), (i[r++] = 20971520), (o.bits = 1), 0);
+    return (
+      (i[r++] = 20971520),
+      (i[r++] = 20971520),
+      (o.bits = 1),
+      0
+    );
   for (k = 1; k < b && 0 === x[k]; k++);
-  for (y < k && (y = k), v = 1, g = 1; g <= kt; g++) if (((v <<= 1), (v -= x[g]), v < 0)) return -1;
+  for (y < k && (y = k), v = 1, g = 1; g <= kt; g++)
+    if (((v <<= 1), (v -= x[g]), v < 0)) return -1;
   if (v > 0 && (0 === e || 1 !== b)) return -1;
   for (S[1] = 0, g = 1; g < kt; g++) S[g + 1] = S[g] + x[g];
-  for (f = 0; f < a; f++) 0 !== t[n + f] && (s[S[t[n + f]]++] = f);
+  for (f = 0; f < a; f++)
+    0 !== t[n + f] && (s[S[t[n + f]]++] = f);
   if (
     (0 === e
       ? ((D = E = s), (p = 20))
@@ -2307,10 +2984,15 @@ var vt = (e, t, n, a, i, r, s, o) => {
       (d = 1 << w),
       (k = d));
     do {
-      ((d -= c), (i[m + (B >> _) + d] = (N << 24) | (R << 16) | U));
+      ((d -= c),
+        (i[m + (B >> _) + d] = (N << 24) | (R << 16) | U));
     } while (0 !== d);
     for (c = 1 << (g - 1); B & c;) c >>= 1;
-    if ((0 !== c ? ((B &= c - 1), (B += c)) : (B = 0), f++, 0 === --x[g])) {
+    if (
+      (0 !== c ? ((B &= c - 1), (B += c)) : (B = 0),
+      f++,
+      0 === --x[g])
+    ) {
       if (g === b) break;
       g = t[n + s[f]];
     }
@@ -2320,11 +3002,20 @@ var vt = (e, t, n, a, i, r, s, o) => {
         w + _ < b && ((v -= x[w + _]), !(v <= 0));
       )
         (w++, (v <<= 1));
-      if (((T += 1 << w), (1 === e && T > 852) || (2 === e && T > 592))) return 1;
-      ((u = B & h), (i[u] = (y << 24) | (w << 16) | (m - r)));
+      if (
+        ((T += 1 << w),
+        (1 === e && T > 852) || (2 === e && T > 592))
+      )
+        return 1;
+      ((u = B & h),
+        (i[u] = (y << 24) | (w << 16) | (m - r)));
     }
   }
-  return (0 !== B && (i[m + B] = ((g - _) << 24) | (64 << 16)), (o.bits = y), 0);
+  return (
+    0 !== B && (i[m + B] = ((g - _) << 24) | (64 << 16)),
+    (o.bits = y),
+    0
+  );
 };
 const {
     Z_FINISH: Tt,
@@ -2348,7 +3039,11 @@ const {
   jt = 16200,
   Wt = 16206,
   zt = 16209,
-  Ct = (e) => ((e >>> 24) & 255) + ((e >>> 8) & 65280) + ((65280 & e) << 8) + ((255 & e) << 24);
+  Ct = (e) =>
+    ((e >>> 24) & 255) +
+    ((e >>> 8) & 65280) +
+    ((65280 & e) << 8) +
+    ((255 & e) << 24);
 function Mt() {
   ((this.strm = null),
     (this.mode = 0),
@@ -2390,7 +3085,12 @@ function Mt() {
 const Zt = (e) => {
     if (!e) return 1;
     const t = e.state;
-    return !t || t.strm !== e || t.mode < Ft || t.mode > 16211 ? 1 : 0;
+    return !t ||
+      t.strm !== e ||
+      t.mode < Ft ||
+      t.mode > 16211
+      ? 1
+      : 0;
   },
   Ht = (e) => {
     if (Zt(e)) return Rt;
@@ -2417,17 +3117,26 @@ const Zt = (e) => {
   Kt = (e) => {
     if (Zt(e)) return Rt;
     const t = e.state;
-    return ((t.wsize = 0), (t.whave = 0), (t.wnext = 0), Ht(e));
+    return (
+      (t.wsize = 0),
+      (t.whave = 0),
+      (t.wnext = 0),
+      Ht(e)
+    );
   },
   Xt = (e, t) => {
     let n;
     if (Zt(e)) return Rt;
     const a = e.state;
     return (
-      t < 0 ? ((n = 0), (t = -t)) : ((n = 5 + (t >> 4)), t < 48 && (t &= 15)),
+      t < 0
+        ? ((n = 0), (t = -t))
+        : ((n = 5 + (t >> 4)), t < 48 && (t &= 15)),
       t && (t < 8 || t > 15)
         ? Rt
-        : (null !== a.window && a.wbits !== t && (a.window = null),
+        : (null !== a.window &&
+            a.wbits !== t &&
+            (a.window = null),
           (a.wrap = n),
           (a.wbits = t),
           Kt(e))
@@ -2436,7 +3145,10 @@ const Zt = (e) => {
   Jt = (e, t) => {
     if (!e) return Rt;
     const n = new Mt();
-    ((e.state = n), (n.strm = e), (n.window = null), (n.mode = Ft));
+    ((e.state = n),
+      (n.strm = e),
+      (n.window = null),
+      (n.mode = Ft));
     const a = Xt(e, t);
     return (a !== xt && (e.state = null), a);
   };
@@ -2445,16 +3157,26 @@ let Gt,
   Yt = !0;
 const Qt = (e) => {
     if (Yt) {
-      ((Gt = new Int32Array(512)), (qt = new Int32Array(32)));
+      ((Gt = new Int32Array(512)),
+        (qt = new Int32Array(32)));
       let t = 0;
       for (; t < 144;) e.lens[t++] = 8;
       for (; t < 256;) e.lens[t++] = 9;
       for (; t < 280;) e.lens[t++] = 7;
       for (; t < 288;) e.lens[t++] = 8;
-      for (vt(1, e.lens, 0, 288, Gt, 0, e.work, { bits: 9 }), t = 0; t < 32;) e.lens[t++] = 5;
-      (vt(2, e.lens, 0, 32, qt, 0, e.work, { bits: 5 }), (Yt = !1));
+      for (
+        vt(1, e.lens, 0, 288, Gt, 0, e.work, { bits: 9 }),
+          t = 0;
+        t < 32;
+      )
+        e.lens[t++] = 5;
+      (vt(2, e.lens, 0, 32, qt, 0, e.work, { bits: 5 }),
+        (Yt = !1));
     }
-    ((e.lencode = Gt), (e.lenbits = 9), (e.distcode = qt), (e.distbits = 5));
+    ((e.lencode = Gt),
+      (e.lenbits = 9),
+      (e.distcode = qt),
+      (e.distbits = 5));
   },
   en = (e, t, n, a) => {
     let i;
@@ -2466,12 +3188,19 @@ const Qt = (e) => {
         (r.whave = 0),
         (r.window = new Uint8Array(r.wsize))),
       a >= r.wsize
-        ? (r.window.set(t.subarray(n - r.wsize, n), 0), (r.wnext = 0), (r.whave = r.wsize))
+        ? (r.window.set(t.subarray(n - r.wsize, n), 0),
+          (r.wnext = 0),
+          (r.whave = r.wsize))
         : ((i = r.wsize - r.wnext),
           i > a && (i = a),
-          r.window.set(t.subarray(n - a, n - a + i), r.wnext),
+          r.window.set(
+            t.subarray(n - a, n - a + i),
+            r.wnext
+          ),
           (a -= i)
-            ? (r.window.set(t.subarray(n - a, n), 0), (r.wnext = a), (r.whave = r.wsize))
+            ? (r.window.set(t.subarray(n - a, n), 0),
+              (r.wnext = a),
+              (r.whave = r.wsize))
             : ((r.wnext += i),
               r.wnext === r.wsize && (r.wnext = 0),
               r.whave < r.wsize && (r.whave += i))),
@@ -2510,8 +3239,16 @@ var tn = {
       B = 0;
     const D = new Uint8Array(4);
     let x, S;
-    const N = new Uint8Array([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]);
-    if (Zt(e) || !e.output || (!e.input && 0 !== e.avail_in)) return Rt;
+    const N = new Uint8Array([
+      16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2,
+      14, 1, 15
+    ]);
+    if (
+      Zt(e) ||
+      !e.output ||
+      (!e.input && 0 !== e.avail_in)
+    )
+      return Rt;
     ((n = e.state),
       n.mode === Vt && (n.mode = It),
       (s = e.next_out),
@@ -2547,12 +3284,18 @@ var tn = {
               (n.mode = 16181));
             break;
           }
-          if ((n.head && (n.head.done = !1), !(1 & n.wrap) || (((255 & c) << 8) + (c >> 8)) % 31)) {
-            ((e.msg = "incorrect header check"), (n.mode = zt));
+          if (
+            (n.head && (n.head.done = !1),
+            !(1 & n.wrap) ||
+              (((255 & c) << 8) + (c >> 8)) % 31)
+          ) {
+            ((e.msg = "incorrect header check"),
+              (n.mode = zt));
             break;
           }
           if ((15 & c) !== $t) {
-            ((e.msg = "unknown compression method"), (n.mode = zt));
+            ((e.msg = "unknown compression method"),
+              (n.mode = zt));
             break;
           }
           if (
@@ -2562,7 +3305,8 @@ var tn = {
             0 === n.wbits && (n.wbits = v),
             v > 15 || v > n.wbits)
           ) {
-            ((e.msg = "invalid window size"), (n.mode = zt));
+            ((e.msg = "invalid window size"),
+              (n.mode = zt));
             break;
           }
           ((n.dmax = 1 << n.wbits),
@@ -2578,17 +3322,21 @@ var tn = {
             (o--, (c += a[r++] << d), (d += 8));
           }
           if (((n.flags = c), (255 & n.flags) !== $t)) {
-            ((e.msg = "unknown compression method"), (n.mode = zt));
+            ((e.msg = "unknown compression method"),
+              (n.mode = zt));
             break;
           }
           if (57344 & n.flags) {
-            ((e.msg = "unknown header flags set"), (n.mode = zt));
+            ((e.msg = "unknown header flags set"),
+              (n.mode = zt));
             break;
           }
           (n.head && (n.head.text = (c >> 8) & 1),
             512 & n.flags &&
               4 & n.wrap &&
-              ((D[0] = 255 & c), (D[1] = (c >>> 8) & 255), (n.check = K(n.check, D, 2, 0))),
+              ((D[0] = 255 & c),
+              (D[1] = (c >>> 8) & 255),
+              (n.check = K(n.check, D, 2, 0))),
             (c = 0),
             (d = 0),
             (n.mode = 16182));
@@ -2613,10 +3361,14 @@ var tn = {
             if (0 === o) break e;
             (o--, (c += a[r++] << d), (d += 8));
           }
-          (n.head && ((n.head.xflags = 255 & c), (n.head.os = c >> 8)),
+          (n.head &&
+            ((n.head.xflags = 255 & c),
+            (n.head.os = c >> 8)),
             512 & n.flags &&
               4 & n.wrap &&
-              ((D[0] = 255 & c), (D[1] = (c >>> 8) & 255), (n.check = K(n.check, D, 2, 0))),
+              ((D[0] = 255 & c),
+              (D[1] = (c >>> 8) & 255),
+              (n.check = K(n.check, D, 2, 0))),
             (c = 0),
             (d = 0),
             (n.mode = 16184));
@@ -2630,7 +3382,9 @@ var tn = {
               n.head && (n.head.extra_len = c),
               512 & n.flags &&
                 4 & n.wrap &&
-                ((D[0] = 255 & c), (D[1] = (c >>> 8) & 255), (n.check = K(n.check, D, 2, 0))),
+                ((D[0] = 255 & c),
+                (D[1] = (c >>> 8) & 255),
+                (n.check = K(n.check, D, 2, 0))),
               (c = 0),
               (d = 0));
           } else n.head && (n.head.extra = null);
@@ -2643,9 +3397,14 @@ var tn = {
             m &&
               (n.head &&
                 ((v = n.head.extra_len - n.length),
-                n.head.extra || (n.head.extra = new Uint8Array(n.head.extra_len)),
+                n.head.extra ||
+                  (n.head.extra = new Uint8Array(
+                    n.head.extra_len
+                  )),
                 n.head.extra.set(a.subarray(r, r + m), v)),
-              512 & n.flags && 4 & n.wrap && (n.check = K(n.check, a, m, r)),
+              512 & n.flags &&
+                4 & n.wrap &&
+                (n.check = K(n.check, a, m, r)),
               (o -= m),
               (r += m),
               (n.length -= m)),
@@ -2659,10 +3418,15 @@ var tn = {
             m = 0;
             do {
               ((v = a[r + m++]),
-                n.head && v && n.length < 65536 && (n.head.name += String.fromCharCode(v)));
+                n.head &&
+                  v &&
+                  n.length < 65536 &&
+                  (n.head.name += String.fromCharCode(v)));
             } while (v && m < o);
             if (
-              (512 & n.flags && 4 & n.wrap && (n.check = K(n.check, a, m, r)),
+              (512 & n.flags &&
+                4 & n.wrap &&
+                (n.check = K(n.check, a, m, r)),
               (o -= m),
               (r += m),
               v)
@@ -2676,10 +3440,16 @@ var tn = {
             m = 0;
             do {
               ((v = a[r + m++]),
-                n.head && v && n.length < 65536 && (n.head.comment += String.fromCharCode(v)));
+                n.head &&
+                  v &&
+                  n.length < 65536 &&
+                  (n.head.comment +=
+                    String.fromCharCode(v)));
             } while (v && m < o);
             if (
-              (512 & n.flags && 4 & n.wrap && (n.check = K(n.check, a, m, r)),
+              (512 & n.flags &&
+                4 & n.wrap &&
+                (n.check = K(n.check, a, m, r)),
               (o -= m),
               (r += m),
               v)
@@ -2694,12 +3464,15 @@ var tn = {
               (o--, (c += a[r++] << d), (d += 8));
             }
             if (4 & n.wrap && c !== (65535 & n.check)) {
-              ((e.msg = "header crc mismatch"), (n.mode = zt));
+              ((e.msg = "header crc mismatch"),
+                (n.mode = zt));
               break;
             }
             ((c = 0), (d = 0));
           }
-          (n.head && ((n.head.hcrc = (n.flags >> 9) & 1), (n.head.done = !0)),
+          (n.head &&
+            ((n.head.hcrc = (n.flags >> 9) & 1),
+            (n.head.done = !0)),
             (e.adler = n.check = 0),
             (n.mode = Vt));
           break;
@@ -2708,7 +3481,10 @@ var tn = {
             if (0 === o) break e;
             (o--, (c += a[r++] << d), (d += 8));
           }
-          ((e.adler = n.check = Ct(c)), (c = 0), (d = 0), (n.mode = Pt));
+          ((e.adler = n.check = Ct(c)),
+            (c = 0),
+            (d = 0),
+            (n.mode = Pt));
         case Pt:
           if (0 === n.havedict)
             return (
@@ -2732,7 +3508,9 @@ var tn = {
             if (0 === o) break e;
             (o--, (c += a[r++] << d), (d += 8));
           }
-          switch (((n.last = 1 & c), (c >>>= 1), (d -= 1), 3 & c)) {
+          switch (
+            ((n.last = 1 & c), (c >>>= 1), (d -= 1), 3 & c)
+          ) {
             case 0:
               n.mode = 16193;
               break;
@@ -2746,7 +3524,8 @@ var tn = {
               n.mode = 16196;
               break;
             case 3:
-              ((e.msg = "invalid block type"), (n.mode = zt));
+              ((e.msg = "invalid block type"),
+                (n.mode = zt));
           }
           ((c >>>= 2), (d -= 2));
           break;
@@ -2756,15 +3535,26 @@ var tn = {
             (o--, (c += a[r++] << d), (d += 8));
           }
           if ((65535 & c) != ((c >>> 16) ^ 65535)) {
-            ((e.msg = "invalid stored block lengths"), (n.mode = zt));
+            ((e.msg = "invalid stored block lengths"),
+              (n.mode = zt));
             break;
           }
-          if (((n.length = 65535 & c), (c = 0), (d = 0), (n.mode = Ot), t === Dt)) break e;
+          if (
+            ((n.length = 65535 & c),
+            (c = 0),
+            (d = 0),
+            (n.mode = Ot),
+            t === Dt)
+          )
+            break e;
         case Ot:
           n.mode = 16195;
         case 16195:
           if (((m = n.length), m)) {
-            if ((m > o && (m = o), m > l && (m = l), 0 === m)) break e;
+            if (
+              (m > o && (m = o), m > l && (m = l), 0 === m)
+            )
+              break e;
             (i.set(a.subarray(r, r + m), s),
               (o -= m),
               (r += m),
@@ -2792,7 +3582,9 @@ var tn = {
             (d -= 4),
             n.nlen > 286 || n.ndist > 30)
           ) {
-            ((e.msg = "too many length or distance symbols"), (n.mode = zt));
+            ((e.msg =
+              "too many length or distance symbols"),
+              (n.mode = zt));
             break;
           }
           ((n.have = 0), (n.mode = 16197));
@@ -2802,18 +3594,30 @@ var tn = {
               if (0 === o) break e;
               (o--, (c += a[r++] << d), (d += 8));
             }
-            ((n.lens[N[n.have++]] = 7 & c), (c >>>= 3), (d -= 3));
+            ((n.lens[N[n.have++]] = 7 & c),
+              (c >>>= 3),
+              (d -= 3));
           }
           for (; n.have < 19;) n.lens[N[n.have++]] = 0;
           if (
             ((n.lencode = n.lendyn),
             (n.lenbits = 7),
             (x = { bits: n.lenbits }),
-            (T = vt(0, n.lens, 0, 19, n.lencode, 0, n.work, x)),
+            (T = vt(
+              0,
+              n.lens,
+              0,
+              19,
+              n.lencode,
+              0,
+              n.work,
+              x
+            )),
             (n.lenbits = x.bits),
             T)
           ) {
-            ((e.msg = "invalid code lengths set"), (n.mode = zt));
+            ((e.msg = "invalid code lengths set"),
+              (n.mode = zt));
             break;
           }
           ((n.have = 0), (n.mode = 16198));
@@ -2830,7 +3634,10 @@ var tn = {
               if (0 === o) break e;
               (o--, (c += a[r++] << d), (d += 8));
             }
-            if (b < 16) ((c >>>= f), (d -= f), (n.lens[n.have++] = b));
+            if (b < 16)
+              ((c >>>= f),
+                (d -= f),
+                (n.lens[n.have++] = b));
             else {
               if (16 === b) {
                 for (S = f + 2; d < S;) {
@@ -2838,25 +3645,40 @@ var tn = {
                   (o--, (c += a[r++] << d), (d += 8));
                 }
                 if (((c >>>= f), (d -= f), 0 === n.have)) {
-                  ((e.msg = "invalid bit length repeat"), (n.mode = zt));
+                  ((e.msg = "invalid bit length repeat"),
+                    (n.mode = zt));
                   break;
                 }
-                ((v = n.lens[n.have - 1]), (m = 3 + (3 & c)), (c >>>= 2), (d -= 2));
+                ((v = n.lens[n.have - 1]),
+                  (m = 3 + (3 & c)),
+                  (c >>>= 2),
+                  (d -= 2));
               } else if (17 === b) {
                 for (S = f + 3; d < S;) {
                   if (0 === o) break e;
                   (o--, (c += a[r++] << d), (d += 8));
                 }
-                ((c >>>= f), (d -= f), (v = 0), (m = 3 + (7 & c)), (c >>>= 3), (d -= 3));
+                ((c >>>= f),
+                  (d -= f),
+                  (v = 0),
+                  (m = 3 + (7 & c)),
+                  (c >>>= 3),
+                  (d -= 3));
               } else {
                 for (S = f + 7; d < S;) {
                   if (0 === o) break e;
                   (o--, (c += a[r++] << d), (d += 8));
                 }
-                ((c >>>= f), (d -= f), (v = 0), (m = 11 + (127 & c)), (c >>>= 7), (d -= 7));
+                ((c >>>= f),
+                  (d -= f),
+                  (v = 0),
+                  (m = 11 + (127 & c)),
+                  (c >>>= 7),
+                  (d -= 7));
               }
               if (n.have + m > n.nlen + n.ndist) {
-                ((e.msg = "invalid bit length repeat"), (n.mode = zt));
+                ((e.msg = "invalid bit length repeat"),
+                  (n.mode = zt));
                 break;
               }
               for (; m--;) n.lens[n.have++] = v;
@@ -2864,28 +3686,50 @@ var tn = {
           }
           if (n.mode === zt) break;
           if (0 === n.lens[256]) {
-            ((e.msg = "invalid code -- missing end-of-block"), (n.mode = zt));
+            ((e.msg =
+              "invalid code -- missing end-of-block"),
+              (n.mode = zt));
             break;
           }
           if (
             ((n.lenbits = 9),
             (x = { bits: n.lenbits }),
-            (T = vt(1, n.lens, 0, n.nlen, n.lencode, 0, n.work, x)),
+            (T = vt(
+              1,
+              n.lens,
+              0,
+              n.nlen,
+              n.lencode,
+              0,
+              n.work,
+              x
+            )),
             (n.lenbits = x.bits),
             T)
           ) {
-            ((e.msg = "invalid literal/lengths set"), (n.mode = zt));
+            ((e.msg = "invalid literal/lengths set"),
+              (n.mode = zt));
             break;
           }
           if (
             ((n.distbits = 6),
             (n.distcode = n.distdyn),
             (x = { bits: n.distbits }),
-            (T = vt(2, n.lens, n.nlen, n.ndist, n.distcode, 0, n.work, x)),
+            (T = vt(
+              2,
+              n.lens,
+              n.nlen,
+              n.ndist,
+              n.distcode,
+              0,
+              n.work,
+              x
+            )),
             (n.distbits = x.bits),
             T)
           ) {
-            ((e.msg = "invalid distances set"), (n.mode = zt));
+            ((e.msg = "invalid distances set"),
+              (n.mode = zt));
             break;
           }
           if (((n.mode = At), t === Dt)) break e;
@@ -2925,7 +3769,10 @@ var tn = {
           if (k && !(240 & k)) {
             for (
               y = f, w = k, _ = b;
-              (B = n.lencode[_ + ((c & ((1 << (y + w)) - 1)) >> y)]),
+              (B =
+                n.lencode[
+                  _ + ((c & ((1 << (y + w)) - 1)) >> y)
+                ]),
                 (f = B >>> 24),
                 (k = (B >>> 16) & 255),
                 (b = 65535 & B),
@@ -2936,7 +3783,13 @@ var tn = {
             }
             ((c >>>= y), (d -= y), (n.back += y));
           }
-          if (((c >>>= f), (d -= f), (n.back += f), (n.length = b), 0 === k)) {
+          if (
+            ((c >>>= f),
+            (d -= f),
+            (n.back += f),
+            (n.length = b),
+            0 === k)
+          ) {
             n.mode = 16205;
             break;
           }
@@ -2945,7 +3798,8 @@ var tn = {
             break;
           }
           if (64 & k) {
-            ((e.msg = "invalid literal/length code"), (n.mode = zt));
+            ((e.msg = "invalid literal/length code"),
+              (n.mode = zt));
             break;
           }
           ((n.extra = 15 & k), (n.mode = 16201));
@@ -2976,7 +3830,10 @@ var tn = {
           if (!(240 & k)) {
             for (
               y = f, w = k, _ = b;
-              (B = n.distcode[_ + ((c & ((1 << (y + w)) - 1)) >> y)]),
+              (B =
+                n.distcode[
+                  _ + ((c & ((1 << (y + w)) - 1)) >> y)
+                ]),
                 (f = B >>> 24),
                 (k = (B >>> 16) & 255),
                 (b = 65535 & B),
@@ -2987,11 +3844,16 @@ var tn = {
             }
             ((c >>>= y), (d -= y), (n.back += y));
           }
-          if (((c >>>= f), (d -= f), (n.back += f), 64 & k)) {
-            ((e.msg = "invalid distance code"), (n.mode = zt));
+          if (
+            ((c >>>= f), (d -= f), (n.back += f), 64 & k)
+          ) {
+            ((e.msg = "invalid distance code"),
+              (n.mode = zt));
             break;
           }
-          ((n.offset = b), (n.extra = 15 & k), (n.mode = 16203));
+          ((n.offset = b),
+            (n.extra = 15 & k),
+            (n.mode = 16203));
         case 16203:
           if (n.extra) {
             for (S = n.extra; d < S;) {
@@ -3004,21 +3866,28 @@ var tn = {
               (n.back += n.extra));
           }
           if (n.offset > n.dmax) {
-            ((e.msg = "invalid distance too far back"), (n.mode = zt));
+            ((e.msg = "invalid distance too far back"),
+              (n.mode = zt));
             break;
           }
           n.mode = 16204;
         case 16204:
           if (0 === l) break e;
           if (((m = h - l), n.offset > m)) {
-            if (((m = n.offset - m), m > n.whave && n.sane)) {
-              ((e.msg = "invalid distance too far back"), (n.mode = zt));
+            if (
+              ((m = n.offset - m), m > n.whave && n.sane)
+            ) {
+              ((e.msg = "invalid distance too far back"),
+                (n.mode = zt));
               break;
             }
-            (m > n.wnext ? ((m -= n.wnext), (p = n.wsize - m)) : (p = n.wnext - m),
+            (m > n.wnext
+              ? ((m -= n.wnext), (p = n.wsize - m))
+              : (p = n.wnext - m),
               m > n.length && (m = n.length),
               (g = n.window));
-          } else ((g = i), (p = s - n.offset), (m = n.length));
+          } else
+            ((g = i), (p = s - n.offset), (m = n.length));
           (m > l && (m = l), (l -= m), (n.length -= m));
           do {
             i[s++] = g[p++];
@@ -3041,11 +3910,16 @@ var tn = {
               (n.total += h),
               4 & n.wrap &&
                 h &&
-                (e.adler = n.check = n.flags ? K(n.check, i, h, s - h) : Z(n.check, i, h, s - h)),
+                (e.adler = n.check =
+                  n.flags
+                    ? K(n.check, i, h, s - h)
+                    : Z(n.check, i, h, s - h)),
               (h = l),
-              4 & n.wrap && (n.flags ? c : Ct(c)) !== n.check)
+              4 & n.wrap &&
+                (n.flags ? c : Ct(c)) !== n.check)
             ) {
-              ((e.msg = "incorrect data check"), (n.mode = zt));
+              ((e.msg = "incorrect data check"),
+                (n.mode = zt));
               break;
             }
             ((c = 0), (d = 0));
@@ -3057,8 +3931,12 @@ var tn = {
               if (0 === o) break e;
               (o--, (c += a[r++] << d), (d += 8));
             }
-            if (4 & n.wrap && c !== (4294967295 & n.total)) {
-              ((e.msg = "incorrect length check"), (n.mode = zt));
+            if (
+              4 & n.wrap &&
+              c !== (4294967295 & n.total)
+            ) {
+              ((e.msg = "incorrect length check"),
+                (n.mode = zt));
               break;
             }
             ((c = 0), (d = 0));
@@ -3082,7 +3960,10 @@ var tn = {
       (e.avail_in = o),
       (n.hold = c),
       (n.bits = d),
-      (n.wsize || (h !== e.avail_out && n.mode < zt && (n.mode < Wt || t !== Tt))) &&
+      (n.wsize ||
+        (h !== e.avail_out &&
+          n.mode < zt &&
+          (n.mode < Wt || t !== Tt))) &&
         en(e, e.output, e.next_out, h - e.avail_out),
       (u -= e.avail_in),
       (h -= e.avail_out),
@@ -3092,25 +3973,35 @@ var tn = {
       4 & n.wrap &&
         h &&
         (e.adler = n.check =
-          n.flags ? K(n.check, i, h, e.next_out - h) : Z(n.check, i, h, e.next_out - h)),
+          n.flags
+            ? K(n.check, i, h, e.next_out - h)
+            : Z(n.check, i, h, e.next_out - h)),
       (e.data_type =
         n.bits +
         (n.last ? 64 : 0) +
         (n.mode === Vt ? 128 : 0) +
         (n.mode === At || n.mode === Ot ? 256 : 0)),
-      ((0 === u && 0 === h) || t === Tt) && T === xt && (T = Lt),
+      ((0 === u && 0 === h) || t === Tt) &&
+        T === xt &&
+        (T = Lt),
       T
     );
   },
   inflateEnd: (e) => {
     if (Zt(e)) return Rt;
     let t = e.state;
-    return (t.window && (t.window = null), (e.state = null), xt);
+    return (
+      t.window && (t.window = null),
+      (e.state = null),
+      xt
+    );
   },
   inflateGetHeader: (e, t) => {
     if (Zt(e)) return Rt;
     const n = e.state;
-    return 2 & n.wrap ? ((n.head = t), (t.done = !1), xt) : Rt;
+    return 2 & n.wrap
+      ? ((n.head = t), (t.done = !1), xt)
+      : Rt;
   },
   inflateSetDictionary: (e, t) => {
     const n = t.length;
@@ -3120,9 +4011,13 @@ var tn = {
       : ((a = e.state),
         0 !== a.wrap && a.mode !== Pt
           ? Rt
-          : a.mode === Pt && ((i = 1), (i = Z(i, t, n, 0)), i !== a.check)
+          : a.mode === Pt &&
+              ((i = 1), (i = Z(i, t, n, 0)), i !== a.check)
             ? Ut
-            : ((r = en(e, t, n, n)), r ? ((a.mode = 16210), Et) : ((a.havedict = 1), xt)));
+            : ((r = en(e, t, n, n)),
+              r
+                ? ((a.mode = 16210), Et)
+                : ((a.havedict = 1), xt)));
   },
   inflateInfo: "pako inflate (from Nodeca project)"
 };
@@ -3150,14 +4045,22 @@ const an = Object.prototype.toString,
     Z_MEM_ERROR: hn
   } = J;
 function mn(e) {
-  this.options = Xe({ chunkSize: 65536, windowBits: 15, to: "" }, e || {});
+  this.options = Xe(
+    { chunkSize: 65536, windowBits: 15, to: "" },
+    e || {}
+  );
   const t = this.options;
   (t.raw &&
     t.windowBits >= 0 &&
     t.windowBits < 16 &&
-    ((t.windowBits = -t.windowBits), 0 === t.windowBits && (t.windowBits = -15)),
-    !(t.windowBits >= 0 && t.windowBits < 16) || (e && e.windowBits) || (t.windowBits += 32),
-    t.windowBits > 15 && t.windowBits < 48 && (15 & t.windowBits || (t.windowBits |= 15)),
+    ((t.windowBits = -t.windowBits),
+    0 === t.windowBits && (t.windowBits = -15)),
+    !(t.windowBits >= 0 && t.windowBits < 16) ||
+      (e && e.windowBits) ||
+      (t.windowBits += 32),
+    t.windowBits > 15 &&
+      t.windowBits < 48 &&
+      (15 & t.windowBits || (t.windowBits |= 15)),
     (this.err = 0),
     (this.msg = ""),
     (this.ended = !1),
@@ -3172,9 +4075,15 @@ function mn(e) {
     t.dictionary &&
       ("string" == typeof t.dictionary
         ? (t.dictionary = Ye(t.dictionary))
-        : "[object ArrayBuffer]" === an.call(t.dictionary) &&
+        : "[object ArrayBuffer]" ===
+            an.call(t.dictionary) &&
           (t.dictionary = new Uint8Array(t.dictionary)),
-      t.raw && ((n = tn.inflateSetDictionary(this.strm, t.dictionary)), n !== on)))
+      t.raw &&
+        ((n = tn.inflateSetDictionary(
+          this.strm,
+          t.dictionary
+        )),
+        n !== on)))
   )
     throw new Error(X[n]);
 }
@@ -3191,19 +4100,29 @@ function pn(e, t) {
   if (this.ended) return !1;
   for (
     s = t === ~~t ? t : !0 === t ? sn : rn,
-      "[object ArrayBuffer]" === an.call(e) ? (n.input = new Uint8Array(e)) : (n.input = e),
+      "[object ArrayBuffer]" === an.call(e)
+        ? (n.input = new Uint8Array(e))
+        : (n.input = e),
       n.next_in = 0,
       n.avail_in = n.input.length;
     ;
   ) {
     for (
-      0 === n.avail_out && ((n.output = new Uint8Array(a)), (n.next_out = 0), (n.avail_out = a)),
+      0 === n.avail_out &&
+        ((n.output = new Uint8Array(a)),
+        (n.next_out = 0),
+        (n.avail_out = a)),
         r = tn.inflate(n, s),
         r === cn &&
           i &&
           ((r = tn.inflateSetDictionary(n, i)),
-          r === on ? (r = tn.inflate(n, s)) : r === un && (r = cn));
-      n.avail_in > 0 && r === ln && n.state.wrap > 0 && 0 !== e[n.next_in];
+          r === on
+            ? (r = tn.inflate(n, s))
+            : r === un && (r = cn));
+      n.avail_in > 0 &&
+      r === ln &&
+      n.state.wrap > 0 &&
+      0 !== e[n.next_in];
     )
       (tn.inflateReset(n), (r = tn.inflate(n, s)));
     switch (r) {
@@ -3213,7 +4132,10 @@ function pn(e, t) {
       case hn:
         return (this.onEnd(r), (this.ended = !0), !1);
     }
-    if (((o = n.avail_out), n.next_out && (0 === n.avail_out || r === ln)))
+    if (
+      ((o = n.avail_out),
+      n.next_out && (0 === n.avail_out || r === ln))
+    )
       if ("string" === this.options.to) {
         let e = et(n.output, n.next_out),
           t = n.next_out - e,
@@ -3223,9 +4145,19 @@ function pn(e, t) {
           t && n.output.set(n.output.subarray(e, e + t), 0),
           this.onData(i));
       } else
-        this.onData(n.output.length === n.next_out ? n.output : n.output.subarray(0, n.next_out));
+        this.onData(
+          n.output.length === n.next_out
+            ? n.output
+            : n.output.subarray(0, n.next_out)
+        );
     if (r !== on || 0 !== o) {
-      if (r === ln) return ((r = tn.inflateEnd(this.strm)), this.onEnd(r), (this.ended = !0), !0);
+      if (r === ln)
+        return (
+          (r = tn.inflateEnd(this.strm)),
+          this.onEnd(r),
+          (this.ended = !0),
+          !0
+        );
       if (0 === n.avail_in) break;
     }
   }
@@ -3251,8 +4183,18 @@ var gn = {
   },
   ungzip: pn
 };
-const { Deflate: fn, deflate: kn, deflateRaw: bn, gzip: yn } = pt,
-  { Inflate: wn, inflate: _n, inflateRaw: vn, ungzip: Tn } = gn;
+const {
+    Deflate: fn,
+    deflate: kn,
+    deflateRaw: bn,
+    gzip: yn
+  } = pt,
+  {
+    Inflate: wn,
+    inflate: _n,
+    inflateRaw: vn,
+    ungzip: Tn
+  } = gn;
 var Bn = {
   Deflate: fn,
   deflate: kn,
@@ -3286,34 +4228,53 @@ class xn {
       i = 0,
       r = 0;
     for (; r < e.length;) {
-      if (r + 5 > e.length) throw new Error("Invalid gRPC-Web frame header");
+      if (r + 5 > e.length)
+        throw new Error("Invalid gRPC-Web frame header");
       const t = e[r],
         s = xn.#u(e, r + 1);
-      if (((r += 5), r + s > e.length)) throw new Error("Invalid gRPC-Web frame length");
+      if (((r += 5), r + s > e.length))
+        throw new Error("Invalid gRPC-Web frame length");
       let o = e.slice(r, r + s);
       r += s;
       const l = !(128 & ~t),
         c = !(1 & ~t);
-      if (126 & t) throw new Error(`Unsupported gRPC-Web frame flag: ${t}`);
+      if (126 & t)
+        throw new Error(
+          `Unsupported gRPC-Web frame flag: ${t}`
+        );
       if (l) {
         if (r !== e.length)
-          throw new Error("Invalid gRPC-Web response: trailer frame must be last");
+          throw new Error(
+            "Invalid gRPC-Web response: trailer frame must be last"
+          );
         (c && (o = xn.#d(o)), Object.assign(n, xn.#h(o)));
       } else {
-        if (i > 0) throw new Error("Invalid gRPC-Web unary response: multiple data frames");
+        if (i > 0)
+          throw new Error(
+            "Invalid gRPC-Web unary response: multiple data frames"
+          );
         ((i += 1), (a = c ? xn.#d(o) : o));
       }
     }
-    return (t.log("✅ gRPC.decodeWeb"), { header: n, bodyBytes: a });
+    return (
+      t.log("✅ gRPC.decodeWeb"),
+      { header: n, bodyBytes: a }
+    );
   }
   static encode(e = new Uint8Array([]), n = "identity") {
     t.log("☑️ gRPC.encode");
     const a = new Uint8Array(5),
       i = xn.#m(e.length);
-    if ((a.set(i, 1), "gzip" === n)) (a.set([1], 0), (e = Bn.gzip(e)));
+    if ((a.set(i, 1), "gzip" === n))
+      (a.set([1], 0), (e = Bn.gzip(e)));
     else a.set([0], 0);
     const r = new Uint8Array(a.length + e.length);
-    return (r.set(a, 0), r.set(e, 5), t.log("✅ gRPC.encode"), r);
+    return (
+      r.set(a, 0),
+      r.set(e, 5),
+      t.log("✅ gRPC.encode"),
+      r
+    );
   }
   static #d = (t = new Uint8Array([])) => {
     switch (e) {
@@ -3326,7 +4287,10 @@ class xn {
     }
   };
   static #u = (e = new Uint8Array([]), t = 0) =>
-    new DataView(e.buffer, e.byteOffset + t, 4).getUint32(0, !1);
+    new DataView(e.buffer, e.byteOffset + t, 4).getUint32(
+      0,
+      !1
+    );
   static #h = (e = new Uint8Array([])) => {
     const t = Dn.decode(e),
       n = {};
@@ -3342,7 +4306,10 @@ class xn {
   };
   static #m = (e = 0) => {
     const t = new ArrayBuffer(4);
-    return (new DataView(t).setUint32(0, e, !1), new Uint8Array(t));
+    return (
+      new DataView(t).setUint32(0, e, !1),
+      new Uint8Array(t)
+    );
   };
 }
 var Sn =
@@ -3356,7 +4323,11 @@ var Sn =
           ? self
           : {};
 function Nn(e) {
-  return e && e.__esModule && Object.prototype.hasOwnProperty.call(e, "default") ? e.default : e;
+  return e &&
+    e.__esModule &&
+    Object.prototype.hasOwnProperty.call(e, "default")
+    ? e.default
+    : e;
 }
 var Rn = { exports: {} };
 var Un,
@@ -3371,11 +4342,23 @@ function Ln() {
           (function (e, t) {
             var n;
             if (
-              ("undefined" != typeof window && window.crypto && (n = window.crypto),
-              "undefined" != typeof self && self.crypto && (n = self.crypto),
-              "undefined" != typeof globalThis && globalThis.crypto && (n = globalThis.crypto),
-              !n && "undefined" != typeof window && window.msCrypto && (n = window.msCrypto),
-              !n && void 0 !== Sn && Sn.crypto && (n = Sn.crypto),
+              ("undefined" != typeof window &&
+                window.crypto &&
+                (n = window.crypto),
+              "undefined" != typeof self &&
+                self.crypto &&
+                (n = self.crypto),
+              "undefined" != typeof globalThis &&
+                globalThis.crypto &&
+                (n = globalThis.crypto),
+              !n &&
+                "undefined" != typeof window &&
+                window.msCrypto &&
+                (n = window.msCrypto),
+              !n &&
+                void 0 !== Sn &&
+                Sn.crypto &&
+                (n = Sn.crypto),
               !n)
             )
               try {
@@ -3383,9 +4366,13 @@ function Ln() {
               } catch (e) {}
             var a = function () {
                 if (n) {
-                  if ("function" == typeof n.getRandomValues)
+                  if (
+                    "function" == typeof n.getRandomValues
+                  )
                     try {
-                      return n.getRandomValues(new Uint32Array(1))[0];
+                      return n.getRandomValues(
+                        new Uint32Array(1)
+                      )[0];
                     } catch (e) {}
                   if ("function" == typeof n.randomBytes)
                     try {
@@ -3402,7 +4389,12 @@ function Ln() {
                   function e() {}
                   return function (t) {
                     var n;
-                    return ((e.prototype = t), (n = new e()), (e.prototype = null), n);
+                    return (
+                      (e.prototype = t),
+                      (n = new e()),
+                      (e.prototype = null),
+                      n
+                    );
                   };
                 })(),
               r = {},
@@ -3412,9 +4404,13 @@ function Ln() {
                   var t = i(this);
                   return (
                     e && t.mixIn(e),
-                    (t.hasOwnProperty("init") && this.init !== t.init) ||
+                    (t.hasOwnProperty("init") &&
+                      this.init !== t.init) ||
                       (t.init = function () {
-                        t.$super.init.apply(this, arguments);
+                        t.$super.init.apply(
+                          this,
+                          arguments
+                        );
                       }),
                     (t.init.prototype = t),
                     (t.$super = this),
@@ -3427,8 +4423,10 @@ function Ln() {
                 },
                 init: function () {},
                 mixIn: function (e) {
-                  for (var t in e) e.hasOwnProperty(t) && (this[t] = e[t]);
-                  e.hasOwnProperty("toString") && (this.toString = e.toString);
+                  for (var t in e)
+                    e.hasOwnProperty(t) && (this[t] = e[t]);
+                  e.hasOwnProperty("toString") &&
+                    (this.toString = e.toString);
                 },
                 clone: function () {
                   return this.init.prototype.extend(this);
@@ -3436,7 +4434,9 @@ function Ln() {
               }),
               l = (s.WordArray = o.extend({
                 init: function (e, n) {
-                  ((e = this.words = e || []), (this.sigBytes = n != t ? n : 4 * e.length));
+                  ((e = this.words = e || []),
+                    (this.sigBytes =
+                      n != t ? n : 4 * e.length));
                 },
                 toString: function (e) {
                   return (e || d).stringify(this);
@@ -3448,70 +4448,118 @@ function Ln() {
                     i = e.sigBytes;
                   if ((this.clamp(), a % 4))
                     for (var r = 0; r < i; r++) {
-                      var s = (n[r >>> 2] >>> (24 - (r % 4) * 8)) & 255;
-                      t[(a + r) >>> 2] |= s << (24 - ((a + r) % 4) * 8);
+                      var s =
+                        (n[r >>> 2] >>>
+                          (24 - (r % 4) * 8)) &
+                        255;
+                      t[(a + r) >>> 2] |=
+                        s << (24 - ((a + r) % 4) * 8);
                     }
-                  else for (var o = 0; o < i; o += 4) t[(a + o) >>> 2] = n[o >>> 2];
+                  else
+                    for (var o = 0; o < i; o += 4)
+                      t[(a + o) >>> 2] = n[o >>> 2];
                   return ((this.sigBytes += i), this);
                 },
                 clamp: function () {
                   var t = this.words,
                     n = this.sigBytes;
-                  ((t[n >>> 2] &= 4294967295 << (32 - (n % 4) * 8)), (t.length = e.ceil(n / 4)));
+                  ((t[n >>> 2] &=
+                    4294967295 << (32 - (n % 4) * 8)),
+                    (t.length = e.ceil(n / 4)));
                 },
                 clone: function () {
                   var e = o.clone.call(this);
-                  return ((e.words = this.words.slice(0)), e);
+                  return (
+                    (e.words = this.words.slice(0)),
+                    e
+                  );
                 },
                 random: function (e) {
-                  for (var t = [], n = 0; n < e; n += 4) t.push(a());
+                  for (var t = [], n = 0; n < e; n += 4)
+                    t.push(a());
                   return new l.init(t, e);
                 }
               })),
               c = (r.enc = {}),
               d = (c.Hex = {
                 stringify: function (e) {
-                  for (var t = e.words, n = e.sigBytes, a = [], i = 0; i < n; i++) {
-                    var r = (t[i >>> 2] >>> (24 - (i % 4) * 8)) & 255;
-                    (a.push((r >>> 4).toString(16)), a.push((15 & r).toString(16)));
+                  for (
+                    var t = e.words,
+                      n = e.sigBytes,
+                      a = [],
+                      i = 0;
+                    i < n;
+                    i++
+                  ) {
+                    var r =
+                      (t[i >>> 2] >>> (24 - (i % 4) * 8)) &
+                      255;
+                    (a.push((r >>> 4).toString(16)),
+                      a.push((15 & r).toString(16)));
                   }
                   return a.join("");
                 },
                 parse: function (e) {
-                  for (var t = e.length, n = [], a = 0; a < t; a += 2)
-                    n[a >>> 3] |= parseInt(e.substr(a, 2), 16) << (24 - (a % 8) * 4);
+                  for (
+                    var t = e.length, n = [], a = 0;
+                    a < t;
+                    a += 2
+                  )
+                    n[a >>> 3] |=
+                      parseInt(e.substr(a, 2), 16) <<
+                      (24 - (a % 8) * 4);
                   return new l.init(n, t / 2);
                 }
               }),
               u = (c.Latin1 = {
                 stringify: function (e) {
-                  for (var t = e.words, n = e.sigBytes, a = [], i = 0; i < n; i++) {
-                    var r = (t[i >>> 2] >>> (24 - (i % 4) * 8)) & 255;
+                  for (
+                    var t = e.words,
+                      n = e.sigBytes,
+                      a = [],
+                      i = 0;
+                    i < n;
+                    i++
+                  ) {
+                    var r =
+                      (t[i >>> 2] >>> (24 - (i % 4) * 8)) &
+                      255;
                     a.push(String.fromCharCode(r));
                   }
                   return a.join("");
                 },
                 parse: function (e) {
-                  for (var t = e.length, n = [], a = 0; a < t; a++)
-                    n[a >>> 2] |= (255 & e.charCodeAt(a)) << (24 - (a % 4) * 8);
+                  for (
+                    var t = e.length, n = [], a = 0;
+                    a < t;
+                    a++
+                  )
+                    n[a >>> 2] |=
+                      (255 & e.charCodeAt(a)) <<
+                      (24 - (a % 4) * 8);
                   return new l.init(n, t);
                 }
               }),
               h = (c.Utf8 = {
                 stringify: function (e) {
                   try {
-                    return decodeURIComponent(escape(u.stringify(e)));
+                    return decodeURIComponent(
+                      escape(u.stringify(e))
+                    );
                   } catch (e) {
                     throw new Error("Malformed UTF-8 data");
                   }
                 },
                 parse: function (e) {
-                  return u.parse(unescape(encodeURIComponent(e)));
+                  return u.parse(
+                    unescape(encodeURIComponent(e))
+                  );
                 }
               }),
               m = (s.BufferedBlockAlgorithm = o.extend({
                 reset: function () {
-                  ((this._data = new l.init()), (this._nDataBytes = 0));
+                  ((this._data = new l.init()),
+                    (this._nDataBytes = 0));
                 },
                 _append: function (e) {
                   ("string" == typeof e && (e = h.parse(e)),
@@ -3525,33 +4573,52 @@ function Ln() {
                     r = a.sigBytes,
                     s = this.blockSize,
                     o = r / (4 * s),
-                    c = (o = t ? e.ceil(o) : e.max((0 | o) - this._minBufferSize, 0)) * s,
+                    c =
+                      (o = t
+                        ? e.ceil(o)
+                        : e.max(
+                            (0 | o) - this._minBufferSize,
+                            0
+                          )) * s,
                     d = e.min(4 * c, r);
                   if (c) {
-                    for (var u = 0; u < c; u += s) this._doProcessBlock(i, u);
-                    ((n = i.splice(0, c)), (a.sigBytes -= d));
+                    for (var u = 0; u < c; u += s)
+                      this._doProcessBlock(i, u);
+                    ((n = i.splice(0, c)),
+                      (a.sigBytes -= d));
                   }
                   return new l.init(n, d);
                 },
                 clone: function () {
                   var e = o.clone.call(this);
-                  return ((e._data = this._data.clone()), e);
+                  return (
+                    (e._data = this._data.clone()),
+                    e
+                  );
                 },
                 _minBufferSize: 0
               }));
             s.Hasher = m.extend({
               cfg: o.extend(),
               init: function (e) {
-                ((this.cfg = this.cfg.extend(e)), this.reset());
+                ((this.cfg = this.cfg.extend(e)),
+                  this.reset());
               },
               reset: function () {
                 (m.reset.call(this), this._doReset());
               },
               update: function (e) {
-                return (this._append(e), this._process(), this);
+                return (
+                  this._append(e),
+                  this._process(),
+                  this
+                );
               },
               finalize: function (e) {
-                return (e && this._append(e), this._doFinalize());
+                return (
+                  e && this._append(e),
+                  this._doFinalize()
+                );
               },
               blockSize: 16,
               _createHelper: function (e) {
@@ -3588,18 +4655,23 @@ var Fn,
             r = t.algo,
             s = [];
           !(function () {
-            for (var t = 0; t < 64; t++) s[t] = (4294967296 * e.abs(e.sin(t + 1))) | 0;
+            for (var t = 0; t < 64; t++)
+              s[t] = (4294967296 * e.abs(e.sin(t + 1))) | 0;
           })();
           var o = (r.MD5 = i.extend({
             _doReset: function () {
-              this._hash = new a.init([1732584193, 4023233417, 2562383102, 271733878]);
+              this._hash = new a.init([
+                1732584193, 4023233417, 2562383102,
+                271733878
+              ]);
             },
             _doProcessBlock: function (e, t) {
               for (var n = 0; n < 16; n++) {
                 var a = t + n,
                   i = e[a];
                 e[a] =
-                  (16711935 & ((i << 8) | (i >>> 24))) | (4278255360 & ((i << 24) | (i >>> 8)));
+                  (16711935 & ((i << 8) | (i >>> 24))) |
+                  (4278255360 & ((i << 24) | (i >>> 8)));
               }
               var r = this._hash.words,
                 o = e[t + 0],
@@ -3637,7 +4709,15 @@ var Fn,
                 (S = l(S, N, R, U, T, 7, s[12])),
                 (U = l(U, S, N, R, B, 12, s[13])),
                 (R = l(R, U, S, N, D, 17, s[14])),
-                (S = c(S, (N = l(N, R, U, S, x, 22, s[15])), R, U, h, 5, s[16])),
+                (S = c(
+                  S,
+                  (N = l(N, R, U, S, x, 22, s[15])),
+                  R,
+                  U,
+                  h,
+                  5,
+                  s[16]
+                )),
                 (U = c(U, S, N, R, k, 9, s[17])),
                 (R = c(R, U, S, N, v, 14, s[18])),
                 (N = c(N, R, U, S, o, 20, s[19])),
@@ -3652,7 +4732,15 @@ var Fn,
                 (S = c(S, N, R, U, B, 5, s[28])),
                 (U = c(U, S, N, R, m, 9, s[29])),
                 (R = c(R, U, S, N, b, 14, s[30])),
-                (S = d(S, (N = c(N, R, U, S, T, 20, s[31])), R, U, f, 4, s[32])),
+                (S = d(
+                  S,
+                  (N = c(N, R, U, S, T, 20, s[31])),
+                  R,
+                  U,
+                  f,
+                  4,
+                  s[32]
+                )),
                 (U = d(U, S, N, R, y, 11, s[33])),
                 (R = d(R, U, S, N, v, 16, s[34])),
                 (N = d(N, R, U, S, D, 23, s[35])),
@@ -3667,7 +4755,15 @@ var Fn,
                 (S = d(S, N, R, U, w, 4, s[44])),
                 (U = d(U, S, N, R, T, 11, s[45])),
                 (R = d(R, U, S, N, x, 16, s[46])),
-                (S = u(S, (N = d(N, R, U, S, m, 23, s[47])), R, U, o, 6, s[48])),
+                (S = u(
+                  S,
+                  (N = d(N, R, U, S, m, 23, s[47])),
+                  R,
+                  U,
+                  o,
+                  6,
+                  s[48]
+                )),
                 (U = u(U, S, N, R, b, 10, s[49])),
                 (R = u(R, U, S, N, D, 15, s[50])),
                 (N = u(N, R, U, S, f, 21, s[51])),
@@ -3697,15 +4793,22 @@ var Fn,
               var r = e.floor(a / 4294967296),
                 s = a;
               ((n[15 + (((i + 64) >>> 9) << 4)] =
-                (16711935 & ((r << 8) | (r >>> 24))) | (4278255360 & ((r << 24) | (r >>> 8)))),
+                (16711935 & ((r << 8) | (r >>> 24))) |
+                (4278255360 & ((r << 24) | (r >>> 8)))),
                 (n[14 + (((i + 64) >>> 9) << 4)] =
-                  (16711935 & ((s << 8) | (s >>> 24))) | (4278255360 & ((s << 24) | (s >>> 8)))),
+                  (16711935 & ((s << 8) | (s >>> 24))) |
+                  (4278255360 & ((s << 24) | (s >>> 8)))),
                 (t.sigBytes = 4 * (n.length + 1)),
                 this._process());
-              for (var o = this._hash, l = o.words, c = 0; c < 4; c++) {
+              for (
+                var o = this._hash, l = o.words, c = 0;
+                c < 4;
+                c++
+              ) {
                 var d = l[c];
                 l[c] =
-                  (16711935 & ((d << 8) | (d >>> 24))) | (4278255360 & ((d << 24) | (d >>> 8)));
+                  (16711935 & ((d << 8) | (d >>> 24))) |
+                  (4278255360 & ((d << 24) | (d >>> 8)));
               }
               return o;
             },
@@ -3730,7 +4833,8 @@ var Fn,
             var o = e + (n ^ (t | ~a)) + i + s;
             return ((o << r) | (o >>> (32 - r))) + t;
           }
-          ((t.MD5 = i._createHelper(o)), (t.HmacMD5 = i._createHmacHelper(o)));
+          ((t.MD5 = i._createHelper(o)),
+            (t.HmacMD5 = i._createHmacHelper(o)));
         })(Math),
         Fn.MD5))),
     Rn.exports),
@@ -3744,25 +4848,37 @@ function In(e) {
   return t;
 }
 function On(e) {
-  return null !== e && "object" == typeof e && !Array.isArray(e);
+  return (
+    null !== e && "object" == typeof e && !Array.isArray(e)
+  );
 }
-let An = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(""),
+let An =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(
+      ""
+    ),
   jn = [];
-for (let e = 0; e < An.length; e++) jn[An[e].charCodeAt(0)] = e;
+for (let e = 0; e < An.length; e++)
+  jn[An[e].charCodeAt(0)] = e;
 var Wn, zn;
 function Cn() {
   let e = 0,
     t = 0;
   for (let n = 0; n < 28; n += 7) {
     let a = this.buf[this.pos++];
-    if (((e |= (127 & a) << n), !(128 & a))) return (this.assertBounds(), [e, t]);
+    if (((e |= (127 & a) << n), !(128 & a)))
+      return (this.assertBounds(), [e, t]);
   }
   let n = this.buf[this.pos++];
-  if (((e |= (15 & n) << 28), (t = (112 & n) >> 4), !(128 & n)))
+  if (
+    ((e |= (15 & n) << 28),
+    (t = (112 & n) >> 4),
+    !(128 & n))
+  )
     return (this.assertBounds(), [e, t]);
   for (let n = 3; n <= 31; n += 7) {
     let a = this.buf[this.pos++];
-    if (((t |= (127 & a) << n), !(128 & a))) return (this.assertBounds(), [e, t]);
+    if (((t |= (127 & a) << n), !(128 & a)))
+      return (this.assertBounds(), [e, t]);
   }
   throw new Error("invalid varint");
 }
@@ -3790,10 +4906,17 @@ function Mn(e, t, n) {
   (function (e) {
     ((e.symbol = Symbol.for("protobuf-ts/unknown")),
       (e.onRead = (n, a, i, r, s) => {
-        (t(a) ? a[e.symbol] : (a[e.symbol] = [])).push({ no: i, wireType: r, data: s });
+        (t(a) ? a[e.symbol] : (a[e.symbol] = [])).push({
+          no: i,
+          wireType: r,
+          data: s
+        });
       }),
       (e.onWrite = (t, n, a) => {
-        for (let { no: t, wireType: i, data: r } of e.list(n)) a.tag(t, i).raw(r);
+        for (let { no: t, wireType: i, data: r } of e.list(
+          n
+        ))
+          a.tag(t, i).raw(r);
       }),
       (e.list = (n, a) => {
         if (t(n)) {
@@ -3822,9 +4945,17 @@ function Hn(e) {
     i = 0;
   function r(t, r) {
     const s = Number(e.slice(t, r));
-    ((i *= n), (a = a * n + s), a >= Zn && ((i += (a / Zn) | 0), (a %= Zn)));
+    ((i *= n),
+      (a = a * n + s),
+      a >= Zn && ((i += (a / Zn) | 0), (a %= Zn)));
   }
-  return (r(-24, -18), r(-18, -12), r(-12, -6), r(-6), [t, a, i]);
+  return (
+    r(-24, -18),
+    r(-18, -12),
+    r(-12, -6),
+    r(-6),
+    [t, a, i]
+  );
 }
 function Kn(e, t) {
   if (t >>> 0 <= 2097151) return "" + (Zn * t + (e >>> 0));
@@ -3849,7 +4980,8 @@ function Xn(e, t) {
     for (; e > 127;) (t.push((127 & e) | 128), (e >>>= 7));
     t.push(e);
   } else {
-    for (let n = 0; n < 9; n++) (t.push((127 & e) | 128), (e >>= 7));
+    for (let n = 0; n < 9; n++)
+      (t.push((127 & e) | 128), (e >>= 7));
     t.push(1);
   }
 }
@@ -3857,14 +4989,27 @@ function Jn() {
   let e = this.buf[this.pos++],
     t = 127 & e;
   if (!(128 & e)) return (this.assertBounds(), t);
-  if (((e = this.buf[this.pos++]), (t |= (127 & e) << 7), !(128 & e)))
+  if (
+    ((e = this.buf[this.pos++]),
+    (t |= (127 & e) << 7),
+    !(128 & e))
+  )
     return (this.assertBounds(), t);
-  if (((e = this.buf[this.pos++]), (t |= (127 & e) << 14), !(128 & e)))
+  if (
+    ((e = this.buf[this.pos++]),
+    (t |= (127 & e) << 14),
+    !(128 & e))
+  )
     return (this.assertBounds(), t);
-  if (((e = this.buf[this.pos++]), (t |= (127 & e) << 21), !(128 & e)))
+  if (
+    ((e = this.buf[this.pos++]),
+    (t |= (127 & e) << 21),
+    !(128 & e))
+  )
     return (this.assertBounds(), t);
   ((e = this.buf[this.pos++]), (t |= (15 & e) << 28));
-  for (let t = 5; 128 & e && t < 10; t++) e = this.buf[this.pos++];
+  for (let t = 5; 128 & e && t < 10; t++)
+    e = this.buf[this.pos++];
   if (128 & e) throw new Error("invalid varint");
   return (this.assertBounds(), t >>> 0);
 }
@@ -3906,7 +5051,8 @@ class ta {
   }
   toNumber() {
     let e = this.hi * Qn + (this.lo >>> 0);
-    if (!Number.isSafeInteger(e)) throw new Error("cannot convert to safe number");
+    if (!Number.isSafeInteger(e))
+      throw new Error("cannot convert to safe number");
     return e;
   }
 }
@@ -3916,35 +5062,49 @@ class na extends ta {
       switch (typeof e) {
         case "string":
           if ("0" == e) return this.ZERO;
-          if ("" == e) throw new Error("string is no integer");
+          if ("" == e)
+            throw new Error("string is no integer");
           e = Gn.C(e);
         case "number":
           if (0 === e) return this.ZERO;
           e = Gn.C(e);
         case "bigint":
           if (!e) return this.ZERO;
-          if (e < Gn.UMIN) throw new Error("signed value for ulong");
-          if (e > Gn.UMAX) throw new Error("ulong too large");
-          return (Gn.V.setBigUint64(0, e, !0), new na(Gn.V.getInt32(0, !0), Gn.V.getInt32(4, !0)));
+          if (e < Gn.UMIN)
+            throw new Error("signed value for ulong");
+          if (e > Gn.UMAX)
+            throw new Error("ulong too large");
+          return (
+            Gn.V.setBigUint64(0, e, !0),
+            new na(
+              Gn.V.getInt32(0, !0),
+              Gn.V.getInt32(4, !0)
+            )
+          );
       }
     else
       switch (typeof e) {
         case "string":
           if ("0" == e) return this.ZERO;
-          if (((e = e.trim()), !Yn.test(e))) throw new Error("string is no integer");
+          if (((e = e.trim()), !Yn.test(e)))
+            throw new Error("string is no integer");
           let [t, n, a] = Hn(e);
           if (t) throw new Error("signed value for ulong");
           return new na(n, a);
         case "number":
           if (0 == e) return this.ZERO;
-          if (!Number.isSafeInteger(e)) throw new Error("number is no integer");
-          if (e < 0) throw new Error("signed value for ulong");
+          if (!Number.isSafeInteger(e))
+            throw new Error("number is no integer");
+          if (e < 0)
+            throw new Error("signed value for ulong");
           return new na(e, e / Qn);
       }
     throw new Error("unknown value " + typeof e);
   }
   toString() {
-    return Gn ? this.toBigInt().toString() : Kn(this.lo, this.hi);
+    return Gn
+      ? this.toBigInt().toString()
+      : Kn(this.lo, this.hi);
   }
   toBigInt() {
     return (
@@ -3962,32 +5122,47 @@ class aa extends ta {
       switch (typeof e) {
         case "string":
           if ("0" == e) return this.ZERO;
-          if ("" == e) throw new Error("string is no integer");
+          if ("" == e)
+            throw new Error("string is no integer");
           e = Gn.C(e);
         case "number":
           if (0 === e) return this.ZERO;
           e = Gn.C(e);
         case "bigint":
           if (!e) return this.ZERO;
-          if (e < Gn.MIN) throw new Error("signed long too small");
-          if (e > Gn.MAX) throw new Error("signed long too large");
-          return (Gn.V.setBigInt64(0, e, !0), new aa(Gn.V.getInt32(0, !0), Gn.V.getInt32(4, !0)));
+          if (e < Gn.MIN)
+            throw new Error("signed long too small");
+          if (e > Gn.MAX)
+            throw new Error("signed long too large");
+          return (
+            Gn.V.setBigInt64(0, e, !0),
+            new aa(
+              Gn.V.getInt32(0, !0),
+              Gn.V.getInt32(4, !0)
+            )
+          );
       }
     else
       switch (typeof e) {
         case "string":
           if ("0" == e) return this.ZERO;
-          if (((e = e.trim()), !Yn.test(e))) throw new Error("string is no integer");
+          if (((e = e.trim()), !Yn.test(e)))
+            throw new Error("string is no integer");
           let [t, n, a] = Hn(e);
           if (t) {
-            if (a > ea || (a == ea && 0 != n)) throw new Error("signed long too small");
-          } else if (a >= ea) throw new Error("signed long too large");
+            if (a > ea || (a == ea && 0 != n))
+              throw new Error("signed long too small");
+          } else if (a >= ea)
+            throw new Error("signed long too large");
           let i = new aa(n, a);
           return t ? i.negate() : i;
         case "number":
           if (0 == e) return this.ZERO;
-          if (!Number.isSafeInteger(e)) throw new Error("number is no integer");
-          return e > 0 ? new aa(e, e / Qn) : new aa(-e, -e / Qn).negate();
+          if (!Number.isSafeInteger(e))
+            throw new Error("number is no integer");
+          return e > 0
+            ? new aa(e, e / Qn)
+            : new aa(-e, -e / Qn).negate();
       }
     throw new Error("unknown value " + typeof e);
   }
@@ -4017,7 +5192,10 @@ class aa extends ta {
   }
 }
 aa.ZERO = new aa(0, 0);
-const ia = { readUnknownField: !0, readerFactory: (e) => new ra(e) };
+const ia = {
+  readUnknownField: !0,
+  readerFactory: (e) => new ra(e)
+};
 class ra {
   constructor(e, t) {
     ((this.varint64 = Cn),
@@ -4025,14 +5203,27 @@ class ra {
       (this.buf = e),
       (this.len = e.length),
       (this.pos = 0),
-      (this.view = new DataView(e.buffer, e.byteOffset, e.byteLength)),
-      (this.textDecoder = null != t ? t : new TextDecoder("utf-8", { fatal: !0, ignoreBOM: !0 })));
+      (this.view = new DataView(
+        e.buffer,
+        e.byteOffset,
+        e.byteLength
+      )),
+      (this.textDecoder =
+        null != t
+          ? t
+          : new TextDecoder("utf-8", {
+              fatal: !0,
+              ignoreBOM: !0
+            })));
   }
   tag() {
     let e = this.uint32(),
       t = e >>> 3,
       n = 7 & e;
-    if (t <= 0 || n < 0 || n > 5) throw new Error("illegal tag: field no " + t + " wire type " + n);
+    if (t <= 0 || n < 0 || n > 5)
+      throw new Error(
+        "illegal tag: field no " + t + " wire type " + n
+      );
     return [t, n];
   }
   skip(e) {
@@ -4052,15 +5243,20 @@ class ra {
         break;
       case zn.StartGroup:
         let n;
-        for (; (n = this.tag()[1]) !== zn.EndGroup;) this.skip(n);
+        for (; (n = this.tag()[1]) !== zn.EndGroup;)
+          this.skip(n);
         break;
       default:
         throw new Error("cant skip wire type " + e);
     }
-    return (this.assertBounds(), this.buf.subarray(t, this.pos));
+    return (
+      this.assertBounds(),
+      this.buf.subarray(t, this.pos)
+    );
   }
   assertBounds() {
-    if (this.pos > this.len) throw new RangeError("premature EOF");
+    if (this.pos > this.len)
+      throw new RangeError("premature EOF");
   }
   int32() {
     return 0 | this.uint32();
@@ -4078,7 +5274,11 @@ class ra {
   sint64() {
     let [e, t] = this.varint64(),
       n = -(1 & e);
-    return ((e = ((e >>> 1) | ((1 & t) << 31)) ^ n), (t = (t >>> 1) ^ n), new aa(e, t));
+    return (
+      (e = ((e >>> 1) | ((1 & t) << 31)) ^ n),
+      (t = (t >>> 1) ^ n),
+      new aa(e, t)
+    );
   }
   bool() {
     let [e, t] = this.varint64();
@@ -4105,7 +5305,11 @@ class ra {
   bytes() {
     let e = this.uint32(),
       t = this.pos;
-    return ((this.pos += e), this.assertBounds(), this.buf.subarray(t, t + e));
+    return (
+      (this.pos += e),
+      this.assertBounds(),
+      this.buf.subarray(t, t + e)
+    );
   }
   string() {
     return this.textDecoder.decode(this.bytes());
@@ -4115,40 +5319,60 @@ function sa(e, t) {
   if (!e) throw new Error(t);
 }
 function oa(e) {
-  if ("number" != typeof e) throw new Error("invalid int 32: " + typeof e);
-  if (!Number.isInteger(e) || e > 2147483647 || e < -2147483648)
+  if ("number" != typeof e)
+    throw new Error("invalid int 32: " + typeof e);
+  if (
+    !Number.isInteger(e) ||
+    e > 2147483647 ||
+    e < -2147483648
+  )
     throw new Error("invalid int 32: " + e);
 }
 function la(e) {
-  if ("number" != typeof e) throw new Error("invalid uint 32: " + typeof e);
-  if (!Number.isInteger(e) || e > 4294967295 || e < 0) throw new Error("invalid uint 32: " + e);
+  if ("number" != typeof e)
+    throw new Error("invalid uint 32: " + typeof e);
+  if (!Number.isInteger(e) || e > 4294967295 || e < 0)
+    throw new Error("invalid uint 32: " + e);
 }
 function ca(e) {
-  if ("number" != typeof e) throw new Error("invalid float 32: " + typeof e);
-  if (Number.isFinite(e) && (e > 34028234663852886e22 || e < -34028234663852886e22))
+  if ("number" != typeof e)
+    throw new Error("invalid float 32: " + typeof e);
+  if (
+    Number.isFinite(e) &&
+    (e > 34028234663852886e22 || e < -34028234663852886e22)
+  )
     throw new Error("invalid float 32: " + e);
 }
-const da = { writeUnknownFields: !0, writerFactory: () => new ua() };
+const da = {
+  writeUnknownFields: !0,
+  writerFactory: () => new ua()
+};
 class ua {
   constructor(e) {
     ((this.stack = []),
-      (this.textEncoder = null != e ? e : new TextEncoder()),
+      (this.textEncoder =
+        null != e ? e : new TextEncoder()),
       (this.chunks = []),
       (this.buf = []));
   }
   finish() {
     this.chunks.push(new Uint8Array(this.buf));
     let e = 0;
-    for (let t = 0; t < this.chunks.length; t++) e += this.chunks[t].length;
+    for (let t = 0; t < this.chunks.length; t++)
+      e += this.chunks[t].length;
     let t = new Uint8Array(e),
       n = 0;
     for (let e = 0; e < this.chunks.length; e++)
-      (t.set(this.chunks[e], n), (n += this.chunks[e].length));
+      (t.set(this.chunks[e], n),
+        (n += this.chunks[e].length));
     return ((this.chunks = []), t);
   }
   fork() {
     return (
-      this.stack.push({ chunks: this.chunks, buf: this.buf }),
+      this.stack.push({
+        chunks: this.chunks,
+        buf: this.buf
+      }),
       (this.chunks = []),
       (this.buf = []),
       this
@@ -4157,21 +5381,30 @@ class ua {
   join() {
     let e = this.finish(),
       t = this.stack.pop();
-    if (!t) throw new Error("invalid state, fork stack empty");
-    return ((this.chunks = t.chunks), (this.buf = t.buf), this.uint32(e.byteLength), this.raw(e));
+    if (!t)
+      throw new Error("invalid state, fork stack empty");
+    return (
+      (this.chunks = t.chunks),
+      (this.buf = t.buf),
+      this.uint32(e.byteLength),
+      this.raw(e)
+    );
   }
   tag(e, t) {
     return this.uint32(((e << 3) | t) >>> 0);
   }
   raw(e) {
     return (
-      this.buf.length && (this.chunks.push(new Uint8Array(this.buf)), (this.buf = [])),
+      this.buf.length &&
+        (this.chunks.push(new Uint8Array(this.buf)),
+        (this.buf = [])),
       this.chunks.push(e),
       this
     );
   }
   uint32(e) {
-    for (la(e); e > 127;) (this.buf.push((127 & e) | 128), (e >>>= 7));
+    for (la(e); e > 127;)
+      (this.buf.push((127 & e) | 128), (e >>>= 7));
     return (this.buf.push(e), this);
   }
   int32(e) {
@@ -4190,36 +5423,60 @@ class ua {
   float(e) {
     ca(e);
     let t = new Uint8Array(4);
-    return (new DataView(t.buffer).setFloat32(0, e, !0), this.raw(t));
+    return (
+      new DataView(t.buffer).setFloat32(0, e, !0),
+      this.raw(t)
+    );
   }
   double(e) {
     let t = new Uint8Array(8);
-    return (new DataView(t.buffer).setFloat64(0, e, !0), this.raw(t));
+    return (
+      new DataView(t.buffer).setFloat64(0, e, !0),
+      this.raw(t)
+    );
   }
   fixed32(e) {
     la(e);
     let t = new Uint8Array(4);
-    return (new DataView(t.buffer).setUint32(0, e, !0), this.raw(t));
+    return (
+      new DataView(t.buffer).setUint32(0, e, !0),
+      this.raw(t)
+    );
   }
   sfixed32(e) {
     oa(e);
     let t = new Uint8Array(4);
-    return (new DataView(t.buffer).setInt32(0, e, !0), this.raw(t));
+    return (
+      new DataView(t.buffer).setInt32(0, e, !0),
+      this.raw(t)
+    );
   }
   sint32(e) {
-    return (oa(e), Xn((e = ((e << 1) ^ (e >> 31)) >>> 0), this.buf), this);
+    return (
+      oa(e),
+      Xn((e = ((e << 1) ^ (e >> 31)) >>> 0), this.buf),
+      this
+    );
   }
   sfixed64(e) {
     let t = new Uint8Array(8),
       n = new DataView(t.buffer),
       a = aa.from(e);
-    return (n.setInt32(0, a.lo, !0), n.setInt32(4, a.hi, !0), this.raw(t));
+    return (
+      n.setInt32(0, a.lo, !0),
+      n.setInt32(4, a.hi, !0),
+      this.raw(t)
+    );
   }
   fixed64(e) {
     let t = new Uint8Array(8),
       n = new DataView(t.buffer),
       a = na.from(e);
-    return (n.setInt32(0, a.lo, !0), n.setInt32(4, a.hi, !0), this.raw(t));
+    return (
+      n.setInt32(0, a.lo, !0),
+      n.setInt32(4, a.hi, !0),
+      this.raw(t)
+    );
   }
   int64(e) {
     let t = aa.from(e);
@@ -4228,14 +5485,26 @@ class ua {
   sint64(e) {
     let t = aa.from(e),
       n = t.hi >> 31;
-    return (Mn((t.lo << 1) ^ n, ((t.hi << 1) | (t.lo >>> 31)) ^ n, this.buf), this);
+    return (
+      Mn(
+        (t.lo << 1) ^ n,
+        ((t.hi << 1) | (t.lo >>> 31)) ^ n,
+        this.buf
+      ),
+      this
+    );
   }
   uint64(e) {
     let t = na.from(e);
     return (Mn(t.lo, t.hi, this.buf), this);
   }
 }
-const ha = { emitDefaultValues: !1, enumAsInteger: !1, useProtoFieldName: !1, prettySpaces: 0 },
+const ha = {
+    emitDefaultValues: !1,
+    enumAsInteger: !1,
+    useProtoFieldName: !1,
+    prettySpaces: 0
+  },
   ma = { ignoreUnknownFields: !1 };
 const pa = Symbol.for("protobuf-ts/message-type");
 function ga(e) {
@@ -4259,19 +5528,36 @@ var fa, ka, ba;
 function ya(e) {
   var t, n, a, i;
   return (
-    (e.localName = null !== (t = e.localName) && void 0 !== t ? t : ga(e.name)),
-    (e.jsonName = null !== (n = e.jsonName) && void 0 !== n ? n : ga(e.name)),
-    (e.repeat = null !== (a = e.repeat) && void 0 !== a ? a : ba.NO),
+    (e.localName =
+      null !== (t = e.localName) && void 0 !== t
+        ? t
+        : ga(e.name)),
+    (e.jsonName =
+      null !== (n = e.jsonName) && void 0 !== n
+        ? n
+        : ga(e.name)),
+    (e.repeat =
+      null !== (a = e.repeat) && void 0 !== a ? a : ba.NO),
     (e.opt =
-      null !== (i = e.opt) && void 0 !== i ? i : !e.repeat && !e.oneof && "message" == e.kind),
+      null !== (i = e.opt) && void 0 !== i
+        ? i
+        : !e.repeat && !e.oneof && "message" == e.kind),
     e
   );
 }
 function wa(e) {
-  if ("object" != typeof e || null === e || !e.hasOwnProperty("oneofKind")) return !1;
+  if (
+    "object" != typeof e ||
+    null === e ||
+    !e.hasOwnProperty("oneofKind")
+  )
+    return !1;
   switch (typeof e.oneofKind) {
     case "string":
-      return void 0 !== e[e.oneofKind] && 2 == Object.keys(e).length;
+      return (
+        void 0 !== e[e.oneofKind] &&
+        2 == Object.keys(e).length
+      );
     case "undefined":
       return 1 == Object.keys(e).length;
     default:
@@ -4301,12 +5587,15 @@ function wa(e) {
       (e[(e.NUMBER = 2)] = "NUMBER"));
   })(ka || (ka = {})),
   (function (e) {
-    ((e[(e.NO = 0)] = "NO"), (e[(e.PACKED = 1)] = "PACKED"), (e[(e.UNPACKED = 2)] = "UNPACKED"));
+    ((e[(e.NO = 0)] = "NO"),
+      (e[(e.PACKED = 1)] = "PACKED"),
+      (e[(e.UNPACKED = 2)] = "UNPACKED"));
   })(ba || (ba = {})));
 class _a {
   constructor(e) {
     var t;
-    this.fields = null !== (t = e.fields) && void 0 !== t ? t : [];
+    this.fields =
+      null !== (t = e.fields) && void 0 !== t ? t : [];
   }
   prepare() {
     if (this.data) return;
@@ -4314,7 +5603,11 @@ class _a {
       t = [],
       n = [];
     for (let a of this.fields)
-      if (a.oneof) n.includes(a.oneof) || (n.push(a.oneof), e.push(a.oneof), t.push(a.oneof));
+      if (a.oneof)
+        n.includes(a.oneof) ||
+          (n.push(a.oneof),
+          e.push(a.oneof),
+          t.push(a.oneof));
       else
         switch ((t.push(a.localName), a.kind)) {
           case "scalar":
@@ -4327,7 +5620,11 @@ class _a {
           case "map":
             e.push(a.localName);
         }
-    this.data = { req: e, known: t, oneofs: Object.values(n) };
+    this.data = {
+      req: e,
+      known: t,
+      oneofs: Object.values(n)
+    };
   }
   is(e, t, n = !1) {
     if (t < 0) return !0;
@@ -4335,41 +5632,79 @@ class _a {
     this.prepare();
     let a = Object.keys(e),
       i = this.data;
-    if (a.length < i.req.length || i.req.some((e) => !a.includes(e))) return !1;
-    if (!n && a.some((e) => !i.known.includes(e))) return !1;
+    if (
+      a.length < i.req.length ||
+      i.req.some((e) => !a.includes(e))
+    )
+      return !1;
+    if (!n && a.some((e) => !i.known.includes(e)))
+      return !1;
     if (t < 1) return !0;
     for (const a of i.oneofs) {
       const i = e[a];
       if (!wa(i)) return !1;
       if (void 0 === i.oneofKind) continue;
-      const r = this.fields.find((e) => e.localName === i.oneofKind);
+      const r = this.fields.find(
+        (e) => e.localName === i.oneofKind
+      );
       if (!r) return !1;
       if (!this.field(i[i.oneofKind], r, n, t)) return !1;
     }
     for (const a of this.fields)
-      if (void 0 === a.oneof && !this.field(e[a.localName], a, n, t)) return !1;
+      if (
+        void 0 === a.oneof &&
+        !this.field(e[a.localName], a, n, t)
+      )
+        return !1;
     return !0;
   }
   field(e, t, n, a) {
     let i = t.repeat;
     switch (t.kind) {
       case "scalar":
-        return void 0 === e ? t.opt : i ? this.scalars(e, t.T, a, t.L) : this.scalar(e, t.T, t.L);
+        return void 0 === e
+          ? t.opt
+          : i
+            ? this.scalars(e, t.T, a, t.L)
+            : this.scalar(e, t.T, t.L);
       case "enum":
-        return void 0 === e ? t.opt : i ? this.scalars(e, fa.INT32, a) : this.scalar(e, fa.INT32);
+        return void 0 === e
+          ? t.opt
+          : i
+            ? this.scalars(e, fa.INT32, a)
+            : this.scalar(e, fa.INT32);
       case "message":
-        return void 0 === e || (i ? this.messages(e, t.T(), n, a) : this.message(e, t.T(), n, a));
+        return (
+          void 0 === e ||
+          (i
+            ? this.messages(e, t.T(), n, a)
+            : this.message(e, t.T(), n, a))
+        );
       case "map":
         if ("object" != typeof e || null === e) return !1;
         if (a < 2) return !0;
         if (!this.mapKeys(e, t.K, a)) return !1;
         switch (t.V.kind) {
           case "scalar":
-            return this.scalars(Object.values(e), t.V.T, a, t.V.L);
+            return this.scalars(
+              Object.values(e),
+              t.V.T,
+              a,
+              t.V.L
+            );
           case "enum":
-            return this.scalars(Object.values(e), fa.INT32, a);
+            return this.scalars(
+              Object.values(e),
+              fa.INT32,
+              a
+            );
           case "message":
-            return this.messages(Object.values(e), t.V.T(), n, a);
+            return this.messages(
+              Object.values(e),
+              t.V.T(),
+              n,
+              a
+            );
         }
     }
     return !0;
@@ -4381,8 +5716,11 @@ class _a {
     if (!Array.isArray(e)) return !1;
     if (a < 2) return !0;
     if (n) {
-      for (let n = 0; n < e.length && n < a; n++) if (!t.isAssignable(e[n], a - 1)) return !1;
-    } else for (let n = 0; n < e.length && n < a; n++) if (!t.is(e[n], a - 1)) return !1;
+      for (let n = 0; n < e.length && n < a; n++)
+        if (!t.isAssignable(e[n], a - 1)) return !1;
+    } else
+      for (let n = 0; n < e.length && n < a; n++)
+        if (!t.is(e[n], a - 1)) return !1;
     return !0;
   }
   scalar(e, t, n) {
@@ -4418,7 +5756,8 @@ class _a {
     if (!Array.isArray(e)) return !1;
     if (n < 2) return !0;
     if (Array.isArray(e))
-      for (let i = 0; i < e.length && i < n; i++) if (!this.scalar(e[i], t, a)) return !1;
+      for (let i = 0; i < e.length && i < n; i++)
+        if (!this.scalar(e[i], t, a)) return !1;
     return !0;
   }
   mapKeys(e, t, n) {
@@ -4436,7 +5775,9 @@ class _a {
         );
       case fa.BOOL:
         return this.scalars(
-          a.slice(0, n).map((e) => "true" == e || ("false" != e && e)),
+          a
+            .slice(0, n)
+            .map((e) => "true" == e || ("false" != e && e)),
           t,
           n
         );
@@ -4463,17 +5804,25 @@ class Ta {
     var e;
     if (void 0 === this.fMap) {
       this.fMap = {};
-      const t = null !== (e = this.info.fields) && void 0 !== e ? e : [];
+      const t =
+        null !== (e = this.info.fields) && void 0 !== e
+          ? e
+          : [];
       for (const e of t)
-        ((this.fMap[e.name] = e), (this.fMap[e.jsonName] = e), (this.fMap[e.localName] = e));
+        ((this.fMap[e.name] = e),
+          (this.fMap[e.jsonName] = e),
+          (this.fMap[e.localName] = e));
     }
   }
   assert(e, t, n) {
     if (!e) {
       let e = In(n);
       throw (
-        ("number" != e && "boolean" != e) || (e = n.toString()),
-        new Error(`Cannot parse JSON ${e} for ${this.info.typeName}#${t}`)
+        ("number" != e && "boolean" != e) ||
+          (e = n.toString()),
+        new Error(
+          `Cannot parse JSON ${e} for ${this.info.typeName}#${t}`
+        )
       );
     }
   }
@@ -4492,12 +5841,18 @@ class Ta {
       const s = e.localName;
       let o;
       if (e.oneof) {
-        if (null === r && ("enum" !== e.kind || "google.protobuf.NullValue" !== e.T()[0])) continue;
+        if (
+          null === r &&
+          ("enum" !== e.kind ||
+            "google.protobuf.NullValue" !== e.T()[0])
+        )
+          continue;
         if (a.includes(e.oneof))
           throw new Error(
             `Multiple members of the oneof group "${e.oneof}" of ${this.info.typeName} are present in JSON.`
           );
-        (a.push(e.oneof), (o = t[e.oneof] = { oneofKind: s }));
+        (a.push(e.oneof),
+          (o = t[e.oneof] = { oneofKind: s }));
       } else o = t;
       if ("map" == e.kind) {
         if (null === r) continue;
@@ -4505,20 +5860,46 @@ class Ta {
         const t = o[s];
         for (const [a, i] of Object.entries(r)) {
           let r;
-          switch ((this.assert(null !== i, e.name + " map value", null), e.V.kind)) {
+          switch (
+            (this.assert(
+              null !== i,
+              e.name + " map value",
+              null
+            ),
+            e.V.kind)
+          ) {
             case "message":
               r = e.V.T().internalJsonRead(i, n);
               break;
             case "enum":
-              if (((r = this.enum(e.V.T(), i, e.name, n.ignoreUnknownFields)), !1 === r)) continue;
+              if (
+                ((r = this.enum(
+                  e.V.T(),
+                  i,
+                  e.name,
+                  n.ignoreUnknownFields
+                )),
+                !1 === r)
+              )
+                continue;
               break;
             case "scalar":
               r = this.scalar(i, e.V.T, e.V.L, e.name);
           }
-          this.assert(void 0 !== r, e.name + " map value", i);
+          this.assert(
+            void 0 !== r,
+            e.name + " map value",
+            i
+          );
           let s = a;
-          (e.K == fa.BOOL && (s = "true" == s || ("false" != s && s)),
-            (s = this.scalar(s, e.K, ka.STRING, e.name).toString()),
+          (e.K == fa.BOOL &&
+            (s = "true" == s || ("false" != s && s)),
+            (s = this.scalar(
+              s,
+              e.K,
+              ka.STRING,
+              e.name
+            ).toString()),
             (t[s] = r));
         }
       } else if (e.repeat) {
@@ -4527,12 +5908,23 @@ class Ta {
         const t = o[s];
         for (const a of r) {
           let i;
-          switch ((this.assert(null !== a, e.name, null), e.kind)) {
+          switch (
+            (this.assert(null !== a, e.name, null), e.kind)
+          ) {
             case "message":
               i = e.T().internalJsonRead(a, n);
               break;
             case "enum":
-              if (((i = this.enum(e.T(), a, e.name, n.ignoreUnknownFields)), !1 === i)) continue;
+              if (
+                ((i = this.enum(
+                  e.T(),
+                  a,
+                  e.name,
+                  n.ignoreUnknownFields
+                )),
+                !1 === i)
+              )
+                continue;
               break;
             case "scalar":
               i = this.scalar(a, e.T, e.L, e.name);
@@ -4542,15 +5934,27 @@ class Ta {
       } else
         switch (e.kind) {
           case "message":
-            if (null === r && "google.protobuf.Value" != e.T().typeName) {
-              this.assert(void 0 === e.oneof, e.name + " (oneof member)", null);
+            if (
+              null === r &&
+              "google.protobuf.Value" != e.T().typeName
+            ) {
+              this.assert(
+                void 0 === e.oneof,
+                e.name + " (oneof member)",
+                null
+              );
               continue;
             }
             o[s] = e.T().internalJsonRead(r, n, o[s]);
             break;
           case "enum":
             if (null === r) continue;
-            let t = this.enum(e.T(), r, e.name, n.ignoreUnknownFields);
+            let t = this.enum(
+              e.T(),
+              r,
+              e.name,
+              n.ignoreUnknownFields
+            );
             if (!1 === t) continue;
             o[s] = t;
             break;
@@ -4581,7 +5985,9 @@ class Ta {
         );
       case "string":
         let i = t;
-        e[2] && t.substring(0, e[2].length) === e[2] && (i = t.substring(e[2].length));
+        e[2] &&
+          t.substring(0, e[2].length) === e[2] &&
+          (i = t.substring(e[2].length));
         let r = e[1][i];
         return (
           (void 0 !== r || !a) &&
@@ -4605,17 +6011,23 @@ class Ta {
         case fa.FLOAT:
           if (null === e) return 0;
           if ("NaN" === e) return Number.NaN;
-          if ("Infinity" === e) return Number.POSITIVE_INFINITY;
-          if ("-Infinity" === e) return Number.NEGATIVE_INFINITY;
+          if ("Infinity" === e)
+            return Number.POSITIVE_INFINITY;
+          if ("-Infinity" === e)
+            return Number.NEGATIVE_INFINITY;
           if ("" === e) {
             i = "empty string";
             break;
           }
-          if ("string" == typeof e && e.trim().length !== e.length) {
+          if (
+            "string" == typeof e &&
+            e.trim().length !== e.length
+          ) {
             i = "extra whitespace";
             break;
           }
-          if ("string" != typeof e && "number" != typeof e) break;
+          if ("string" != typeof e && "number" != typeof e)
+            break;
           let a = Number(e);
           if (Number.isNaN(a)) {
             i = "not a number";
@@ -4639,7 +6051,9 @@ class Ta {
               : "" === e
                 ? (i = "empty string")
                 : "string" == typeof e &&
-                  (e.trim().length !== e.length ? (i = "extra whitespace") : (r = Number(e))),
+                  (e.trim().length !== e.length
+                    ? (i = "extra whitespace")
+                    : (r = Number(e))),
             void 0 === r)
           )
             break;
@@ -4648,12 +6062,14 @@ class Ta {
         case fa.SFIXED64:
         case fa.SINT64:
           if (null === e) return va(aa.ZERO, n);
-          if ("number" != typeof e && "string" != typeof e) break;
+          if ("number" != typeof e && "string" != typeof e)
+            break;
           return va(aa.from(e), n);
         case fa.FIXED64:
         case fa.UINT64:
           if (null === e) return va(na.ZERO, n);
-          if ("number" != typeof e && "string" != typeof e) break;
+          if ("number" != typeof e && "string" != typeof e)
+            break;
           return va(na.from(e), n);
         case fa.BOOL:
           if (null === e) return !1;
@@ -4673,11 +6089,14 @@ class Ta {
           }
           return e;
         case fa.BYTES:
-          if (null === e || "" === e) return new Uint8Array(0);
+          if (null === e || "" === e)
+            return new Uint8Array(0);
           if ("string" != typeof e) break;
           return (function (e) {
             let t = (3 * e.length) / 4;
-            "=" == e[e.length - 2] ? (t -= 2) : "=" == e[e.length - 1] && (t -= 1);
+            "=" == e[e.length - 2]
+              ? (t -= 2)
+              : "=" == e[e.length - 1] && (t -= 1);
             let n,
               a = new Uint8Array(t),
               i = 0,
@@ -4701,16 +6120,22 @@ class Ta {
                   ((s = n), (r = 1));
                   break;
                 case 1:
-                  ((a[i++] = (s << 2) | ((48 & n) >> 4)), (s = n), (r = 2));
+                  ((a[i++] = (s << 2) | ((48 & n) >> 4)),
+                    (s = n),
+                    (r = 2));
                   break;
                 case 2:
-                  ((a[i++] = ((15 & s) << 4) | ((60 & n) >> 2)), (s = n), (r = 3));
+                  ((a[i++] =
+                    ((15 & s) << 4) | ((60 & n) >> 2)),
+                    (s = n),
+                    (r = 3));
                   break;
                 case 3:
                   ((a[i++] = ((3 & s) << 6) | n), (r = 0));
               }
             }
-            if (1 == r) throw Error("invalid base64 string.");
+            if (1 == r)
+              throw Error("invalid base64 string.");
             return a.subarray(0, i);
           })(e);
       }
@@ -4723,7 +6148,8 @@ class Ta {
 class Ba {
   constructor(e) {
     var t;
-    this.fields = null !== (t = e.fields) && void 0 !== t ? t : [];
+    this.fields =
+      null !== (t = e.fields) && void 0 !== t ? t : [];
   }
   write(e, t) {
     const n = {},
@@ -4731,17 +6157,22 @@ class Ba {
     for (const e of this.fields) {
       if (!e.oneof) {
         let i = this.field(e, a[e.localName], t);
-        void 0 !== i && (n[t.useProtoFieldName ? e.name : e.jsonName] = i);
+        void 0 !== i &&
+          (n[t.useProtoFieldName ? e.name : e.jsonName] =
+            i);
         continue;
       }
       const i = a[e.oneof];
       if (i.oneofKind !== e.localName) continue;
       const r =
         "scalar" == e.kind || "enum" == e.kind
-          ? Object.assign(Object.assign({}, t), { emitDefaultValues: !0 })
+          ? Object.assign(Object.assign({}, t), {
+              emitDefaultValues: !0
+            })
           : t;
       let s = this.field(e, i[e.localName], r);
-      (sa(void 0 !== s), (n[t.useProtoFieldName ? e.name : e.jsonName] = s));
+      (sa(void 0 !== s),
+        (n[t.useProtoFieldName ? e.name : e.jsonName] = s));
     }
     return n;
   }
@@ -4768,18 +6199,32 @@ class Ba {
           const r = e.V.T();
           for (const [a, s] of Object.entries(t)) {
             sa(void 0 === s || "number" == typeof s);
-            const t = this.enum(r, s, e.name, !1, !0, n.enumAsInteger);
+            const t = this.enum(
+              r,
+              s,
+              e.name,
+              !1,
+              !0,
+              n.enumAsInteger
+            );
             (sa(void 0 !== t), (i[a.toString()] = t));
           }
       }
-      (n.emitDefaultValues || Object.keys(i).length > 0) && (a = i);
+      (n.emitDefaultValues || Object.keys(i).length > 0) &&
+        (a = i);
     } else if (e.repeat) {
       sa(Array.isArray(t));
       const i = [];
       switch (e.kind) {
         case "scalar":
           for (let n = 0; n < t.length; n++) {
-            const a = this.scalar(e.T, t[n], e.name, e.opt, !0);
+            const a = this.scalar(
+              e.T,
+              t[n],
+              e.name,
+              e.opt,
+              !0
+            );
             (sa(void 0 !== a), i.push(a));
           }
           break;
@@ -4787,7 +6232,14 @@ class Ba {
           const a = e.T();
           for (let r = 0; r < t.length; r++) {
             sa(void 0 === t[r] || "number" == typeof t[r]);
-            const s = this.enum(a, t[r], e.name, e.opt, !0, n.enumAsInteger);
+            const s = this.enum(
+              a,
+              t[r],
+              e.name,
+              e.opt,
+              !0,
+              n.enumAsInteger
+            );
             (sa(void 0 !== s), i.push(s));
           }
           break;
@@ -4798,14 +6250,30 @@ class Ba {
             (sa(void 0 !== s), i.push(s));
           }
       }
-      (n.emitDefaultValues || i.length > 0 || n.emitDefaultValues) && (a = i);
+      (n.emitDefaultValues ||
+        i.length > 0 ||
+        n.emitDefaultValues) &&
+        (a = i);
     } else
       switch (e.kind) {
         case "scalar":
-          a = this.scalar(e.T, t, e.name, e.opt, n.emitDefaultValues);
+          a = this.scalar(
+            e.T,
+            t,
+            e.name,
+            e.opt,
+            n.emitDefaultValues
+          );
           break;
         case "enum":
-          a = this.enum(e.T(), t, e.name, e.opt, n.emitDefaultValues, n.enumAsInteger);
+          a = this.enum(
+            e.T(),
+            t,
+            e.name,
+            e.opt,
+            n.emitDefaultValues,
+            n.enumAsInteger
+          );
           break;
         case "message":
           a = this.message(e.T(), t, e.name, n);
@@ -4813,18 +6281,27 @@ class Ba {
     return a;
   }
   enum(e, t, n, a, i, r) {
-    if ("google.protobuf.NullValue" == e[0]) return i || a ? null : void 0;
+    if ("google.protobuf.NullValue" == e[0])
+      return i || a ? null : void 0;
     if (void 0 !== t) {
       if (0 !== t || i || a)
         return (
           sa("number" == typeof t),
           sa(Number.isInteger(t)),
-          r || !e[1].hasOwnProperty(t) ? t : e[2] ? e[2] + e[1][t] : e[1][t]
+          r || !e[1].hasOwnProperty(t)
+            ? t
+            : e[2]
+              ? e[2] + e[1][t]
+              : e[1][t]
         );
     } else sa(a);
   }
   message(e, t, n, a) {
-    return void 0 === t ? (a.emitDefaultValues ? null : void 0) : e.internalJsonWrite(t, a);
+    return void 0 === t
+      ? a.emitDefaultValues
+        ? null
+        : void 0
+      : e.internalJsonWrite(t, a);
   }
   scalar(e, t, n, a, i) {
     if (void 0 === t) return void sa(a);
@@ -4853,19 +6330,33 @@ class Ba {
                   ? "-Infinity"
                   : t);
       case fa.STRING:
-        return "" === t ? (r ? "" : void 0) : (sa("string" == typeof t), t);
+        return "" === t
+          ? r
+            ? ""
+            : void 0
+          : (sa("string" == typeof t), t);
       case fa.BOOL:
-        return !1 === t ? !r && void 0 : (sa("boolean" == typeof t), t);
+        return !1 === t
+          ? !r && void 0
+          : (sa("boolean" == typeof t), t);
       case fa.UINT64:
       case fa.FIXED64:
-        sa("number" == typeof t || "string" == typeof t || "bigint" == typeof t);
+        sa(
+          "number" == typeof t ||
+            "string" == typeof t ||
+            "bigint" == typeof t
+        );
         let e = na.from(t);
         if (e.isZero() && !r) return;
         return e.toString();
       case fa.INT64:
       case fa.SFIXED64:
       case fa.SINT64:
-        sa("number" == typeof t || "string" == typeof t || "bigint" == typeof t);
+        sa(
+          "number" == typeof t ||
+            "string" == typeof t ||
+            "bigint" == typeof t
+        );
         let n = aa.from(t);
         if (n.isZero() && !r) return;
         return n.toString();
@@ -4881,15 +6372,27 @@ class Ba {
                 for (let r = 0; r < e.length; r++)
                   switch (((t = e[r]), a)) {
                     case 0:
-                      ((n += An[t >> 2]), (i = (3 & t) << 4), (a = 1));
+                      ((n += An[t >> 2]),
+                        (i = (3 & t) << 4),
+                        (a = 1));
                       break;
                     case 1:
-                      ((n += An[i | (t >> 4)]), (i = (15 & t) << 2), (a = 2));
+                      ((n += An[i | (t >> 4)]),
+                        (i = (15 & t) << 2),
+                        (a = 2));
                       break;
                     case 2:
-                      ((n += An[i | (t >> 6)]), (n += An[63 & t]), (a = 0));
+                      ((n += An[i | (t >> 6)]),
+                        (n += An[63 & t]),
+                        (a = 0));
                   }
-                return (a && ((n += An[i]), (n += "="), 1 == a && (n += "=")), n);
+                return (
+                  a &&
+                    ((n += An[i]),
+                    (n += "="),
+                    1 == a && (n += "=")),
+                  n
+                );
               })(t)
             : r
               ? ""
@@ -4927,8 +6430,13 @@ class xa {
   prepare() {
     var e;
     if (!this.fieldNoToField) {
-      const t = null !== (e = this.info.fields) && void 0 !== e ? e : [];
-      this.fieldNoToField = new Map(t.map((e) => [e.no, e]));
+      const t =
+        null !== (e = this.info.fields) && void 0 !== e
+          ? e
+          : [];
+      this.fieldNoToField = new Map(
+        t.map((e) => [e.no, e])
+      );
     }
   }
   read(e, t, n, a) {
@@ -4940,16 +6448,28 @@ class xa {
       if (!r) {
         let r = n.readUnknownField;
         if ("throw" == r)
-          throw new Error(`Unknown field ${a} (wire type ${i}) for ${this.info.typeName}`);
+          throw new Error(
+            `Unknown field ${a} (wire type ${i}) for ${this.info.typeName}`
+          );
         let s = e.skip(i);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.info.typeName, t, a, i, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.info.typeName,
+            t,
+            a,
+            i,
+            s
+          );
         continue;
       }
       let s = t,
         o = r.repeat,
         l = r.localName;
       switch (
-        (r.oneof && ((s = s[r.oneof]), s.oneofKind !== l && (s = t[r.oneof] = { oneofKind: l })),
+        (r.oneof &&
+          ((s = s[r.oneof]),
+          s.oneofKind !== l &&
+            (s = t[r.oneof] = { oneofKind: l })),
         r.kind)
       ) {
         case "scalar":
@@ -4958,18 +6478,28 @@ class xa {
             a = "scalar" == r.kind ? r.L : void 0;
           if (o) {
             let n = s[l];
-            if (i == zn.LengthDelimited && t != fa.STRING && t != fa.BYTES) {
+            if (
+              i == zn.LengthDelimited &&
+              t != fa.STRING &&
+              t != fa.BYTES
+            ) {
               let i = e.uint32() + e.pos;
-              for (; e.pos < i;) n.push(this.scalar(e, t, a));
+              for (; e.pos < i;)
+                n.push(this.scalar(e, t, a));
             } else n.push(this.scalar(e, t, a));
           } else s[l] = this.scalar(e, t, a);
           break;
         case "message":
           if (o) {
             let t = s[l],
-              a = r.T().internalBinaryRead(e, e.uint32(), n);
+              a = r
+                .T()
+                .internalBinaryRead(e, e.uint32(), n);
             t.push(a);
-          } else s[l] = r.T().internalBinaryRead(e, e.uint32(), n, s[l]);
+          } else
+            s[l] = r
+              .T()
+              .internalBinaryRead(e, e.uint32(), n, s[l]);
           break;
         case "map":
           let [c, d] = this.mapEntry(r, e, n);
@@ -4986,7 +6516,10 @@ class xa {
       let [r, s] = t.tag();
       switch (r) {
         case 1:
-          a = e.K == fa.BOOL ? t.bool().toString() : this.scalar(t, e.K, ka.STRING);
+          a =
+            e.K == fa.BOOL
+              ? t.bool().toString()
+              : this.scalar(t, e.K, ka.STRING);
           break;
         case 2:
           switch (e.V.kind) {
@@ -4997,7 +6530,11 @@ class xa {
               i = t.int32();
               break;
             case "message":
-              i = e.V.T().internalBinaryRead(t, t.uint32(), n);
+              i = e.V.T().internalBinaryRead(
+                t,
+                t.uint32(),
+                n
+              );
           }
           break;
         default:
@@ -5064,7 +6601,9 @@ class Sa {
   }
   prepare() {
     if (!this.fields) {
-      const e = this.info.fields ? this.info.fields.concat() : [];
+      const e = this.info.fields
+        ? this.info.fields.concat()
+        : [];
       this.fields = e.sort((e, t) => e.no - t.no);
     }
   }
@@ -5085,23 +6624,32 @@ class Sa {
         case "enum":
           let e = "enum" == a.kind ? fa.INT32 : a.T;
           if (s)
-            if ((sa(Array.isArray(i)), s == ba.PACKED)) this.packed(t, e, a.no, i);
-            else for (const n of i) this.scalar(t, e, a.no, n, !0);
-          else void 0 === i ? sa(a.opt) : this.scalar(t, e, a.no, i, r || a.opt);
+            if ((sa(Array.isArray(i)), s == ba.PACKED))
+              this.packed(t, e, a.no, i);
+            else
+              for (const n of i)
+                this.scalar(t, e, a.no, n, !0);
+          else
+            void 0 === i
+              ? sa(a.opt)
+              : this.scalar(t, e, a.no, i, r || a.opt);
           break;
         case "message":
           if (s) {
             sa(Array.isArray(i));
-            for (const e of i) this.message(t, n, a.T(), a.no, e);
+            for (const e of i)
+              this.message(t, n, a.T(), a.no, e);
           } else this.message(t, n, a.T(), a.no, i);
           break;
         case "map":
           sa("object" == typeof i && null !== i);
-          for (const [e, r] of Object.entries(i)) this.mapEntry(t, n, a, e, r);
+          for (const [e, r] of Object.entries(i))
+            this.mapEntry(t, n, a, e, r);
       }
     }
     let a = n.writeUnknownFields;
-    !1 !== a && (!0 === a ? Wn.onWrite : a)(this.info.typeName, e, t);
+    !1 !== a &&
+      (!0 === a ? Wn.onWrite : a)(this.info.typeName, e, t);
   }
   mapEntry(e, t, n, a, i) {
     (e.tag(n.no, zn.LengthDelimited), e.fork());
@@ -5115,7 +6663,8 @@ class Sa {
         r = Number.parseInt(a);
         break;
       case fa.BOOL:
-        (sa("true" == a || "false" == a), (r = "true" == a));
+        (sa("true" == a || "false" == a),
+          (r = "true" == a));
     }
     switch ((this.scalar(e, n.K, 1, r, !0), n.V.kind)) {
       case "scalar":
@@ -5130,7 +6679,13 @@ class Sa {
     e.join();
   }
   message(e, t, n, a, i) {
-    void 0 !== i && (n.internalBinaryWrite(i, e.tag(a, zn.LengthDelimited).fork(), t), e.join());
+    void 0 !== i &&
+      (n.internalBinaryWrite(
+        i,
+        e.tag(a, zn.LengthDelimited).fork(),
+        t
+      ),
+      e.join());
   }
   scalar(e, t, n, a, i) {
     let [r, s, o] = this.scalarInfo(t, a);
@@ -5138,7 +6693,9 @@ class Sa {
   }
   packed(e, t, n, a) {
     if (!a.length) return;
-    (sa(t !== fa.BYTES && t !== fa.STRING), e.tag(n, zn.LengthDelimited), e.fork());
+    (sa(t !== fa.BYTES && t !== fa.STRING),
+      e.tag(n, zn.LengthDelimited),
+      e.fork());
     let [, i] = this.scalarInfo(t);
     for (let t = 0; t < a.length; t++) e[i](a[t]);
     e.join();
@@ -5153,7 +6710,9 @@ class Sa {
         n = "int32";
         break;
       case fa.STRING:
-        ((r = i || !t.length), (a = zn.LengthDelimited), (n = "string"));
+        ((r = i || !t.length),
+          (a = zn.LengthDelimited),
+          (n = "string"));
         break;
       case fa.BOOL:
         ((r = !1 === t), (n = "bool"));
@@ -5174,10 +6733,14 @@ class Sa {
         ((r = i || na.from(t).isZero()), (n = "uint64"));
         break;
       case fa.FIXED64:
-        ((r = i || na.from(t).isZero()), (a = zn.Bit64), (n = "fixed64"));
+        ((r = i || na.from(t).isZero()),
+          (a = zn.Bit64),
+          (n = "fixed64"));
         break;
       case fa.BYTES:
-        ((r = i || !t.byteLength), (a = zn.LengthDelimited), (n = "bytes"));
+        ((r = i || !t.byteLength),
+          (a = zn.LengthDelimited),
+          (n = "bytes"));
         break;
       case fa.FIXED32:
         ((a = zn.Bit32), (n = "fixed32"));
@@ -5186,7 +6749,9 @@ class Sa {
         ((a = zn.Bit32), (n = "sfixed32"));
         break;
       case fa.SFIXED64:
-        ((r = i || aa.from(t).isZero()), (a = zn.Bit64), (n = "sfixed64"));
+        ((r = i || aa.from(t).isZero()),
+          (a = zn.Bit64),
+          (n = "sfixed64"));
         break;
       case fa.SINT32:
         n = "sint32";
@@ -5205,22 +6770,36 @@ function Na(e, t, n) {
     let e = n.localName;
     if (n.oneof) {
       const s = r[n.oneof];
-      if (null == (null == s ? void 0 : s.oneofKind)) continue;
-      if (((a = s[e]), (i = t[n.oneof]), (i.oneofKind = s.oneofKind), null == a)) {
+      if (null == (null == s ? void 0 : s.oneofKind))
+        continue;
+      if (
+        ((a = s[e]),
+        (i = t[n.oneof]),
+        (i.oneofKind = s.oneofKind),
+        null == a)
+      ) {
         delete i[e];
         continue;
       }
     } else if (((a = r[e]), (i = t), null == a)) continue;
-    switch ((n.repeat && (i[e].length = a.length), n.kind)) {
+    switch (
+      (n.repeat && (i[e].length = a.length), n.kind)
+    ) {
       case "scalar":
       case "enum":
-        if (n.repeat) for (let t = 0; t < a.length; t++) i[e][t] = a[t];
+        if (n.repeat)
+          for (let t = 0; t < a.length; t++) i[e][t] = a[t];
         else i[e] = a;
         break;
       case "message":
         let t = n.T();
-        if (n.repeat) for (let n = 0; n < a.length; n++) i[e][n] = t.create(a[n]);
-        else void 0 === i[e] ? (i[e] = t.create(a)) : t.mergePartial(i[e], a);
+        if (n.repeat)
+          for (let n = 0; n < a.length; n++)
+            i[e][n] = t.create(a[n]);
+        else
+          void 0 === i[e]
+            ? (i[e] = t.create(a))
+            : t.mergePartial(i[e], a);
         break;
       case "map":
         switch (n.V.kind) {
@@ -5230,7 +6809,8 @@ function Na(e, t, n) {
             break;
           case "message":
             let t = n.V.T();
-            for (let n of Object.keys(a)) i[e][n] = t.create(a[n]);
+            for (let n of Object.keys(a))
+              i[e][n] = t.create(a[n]);
         }
     }
   }
@@ -5242,20 +6822,25 @@ function Ua(e, t, n) {
   let a = t,
     i = n;
   if (a.length !== i.length) return !1;
-  for (let e = 0; e < a.length; e++) if (a[e] != i[e]) return !1;
+  for (let e = 0; e < a.length; e++)
+    if (a[e] != i[e]) return !1;
   return !0;
 }
 function Ea(e, t, n) {
   if (t.length !== n.length) return !1;
-  for (let a = 0; a < t.length; a++) if (!Ua(e, t[a], n[a])) return !1;
+  for (let a = 0; a < t.length; a++)
+    if (!Ua(e, t[a], n[a])) return !1;
   return !0;
 }
 function La(e, t, n) {
   if (t.length !== n.length) return !1;
-  for (let a = 0; a < t.length; a++) if (!e.equals(t[a], n[a])) return !1;
+  for (let a = 0; a < t.length; a++)
+    if (!e.equals(t[a], n[a])) return !1;
   return !0;
 }
-const $a = Object.getOwnPropertyDescriptors(Object.getPrototypeOf({})),
+const $a = Object.getOwnPropertyDescriptors(
+    Object.getPrototypeOf({})
+  ),
   Fa = ($a[pa] = {});
 class Pa {
   constructor(e, t, n) {
@@ -5313,19 +6898,25 @@ class Pa {
           case "enum":
           case "scalar":
             let e = "enum" == a.kind ? fa.INT32 : a.T;
-            if (!(a.repeat ? Ea(e, i, r) : Ua(e, i, r))) return !1;
+            if (!(a.repeat ? Ea(e, i, r) : Ua(e, i, r)))
+              return !1;
             break;
           case "map":
             if (
               !("message" == a.V.kind
                 ? La(a.V.T(), Ra(i), Ra(r))
-                : Ea("enum" == a.V.kind ? fa.INT32 : a.V.T, Ra(i), Ra(r)))
+                : Ea(
+                    "enum" == a.V.kind ? fa.INT32 : a.V.T,
+                    Ra(i),
+                    Ra(r)
+                  ))
             )
               return !1;
             break;
           case "message":
             let t = a.T();
-            if (!(a.repeat ? La(t, i, r) : t.equals(i, r))) return !1;
+            if (!(a.repeat ? La(t, i, r) : t.equals(i, r)))
+              return !1;
         }
       }
       return !0;
@@ -5342,15 +6933,23 @@ class Pa {
   }
   fromBinary(e, t) {
     let n = (function (e) {
-      return e ? Object.assign(Object.assign({}, ia), e) : ia;
+      return e
+        ? Object.assign(Object.assign({}, ia), e)
+        : ia;
     })(t);
-    return this.internalBinaryRead(n.readerFactory(e), e.byteLength, n);
+    return this.internalBinaryRead(
+      n.readerFactory(e),
+      e.byteLength,
+      n
+    );
   }
   fromJson(e, t) {
     return this.internalJsonRead(
       e,
       (function (e) {
-        return e ? Object.assign(Object.assign({}, ma), e) : ma;
+        return e
+          ? Object.assign(Object.assign({}, ma), e)
+          : ma;
       })(t)
     );
   }
@@ -5362,7 +6961,9 @@ class Pa {
     return this.internalJsonWrite(
       e,
       (function (e) {
-        return e ? Object.assign(Object.assign({}, ha), e) : ha;
+        return e
+          ? Object.assign(Object.assign({}, ha), e)
+          : ha;
       })(t)
     );
   }
@@ -5372,21 +6973,36 @@ class Pa {
     return JSON.stringify(
       a,
       null,
-      null !== (n = null == t ? void 0 : t.prettySpaces) && void 0 !== n ? n : 0
+      null !== (n = null == t ? void 0 : t.prettySpaces) &&
+        void 0 !== n
+        ? n
+        : 0
     );
   }
   toBinary(e, t) {
     let n = (function (e) {
-      return e ? Object.assign(Object.assign({}, da), e) : da;
+      return e
+        ? Object.assign(Object.assign({}, da), e)
+        : da;
     })(t);
-    return this.internalBinaryWrite(e, n.writerFactory(), n).finish();
+    return this.internalBinaryWrite(
+      e,
+      n.writerFactory(),
+      n
+    ).finish();
   }
   internalJsonRead(e, t, n) {
-    if (null !== e && "object" == typeof e && !Array.isArray(e)) {
+    if (
+      null !== e &&
+      "object" == typeof e &&
+      !Array.isArray(e)
+    ) {
       let a = null != n ? n : this.create();
       return (this.refJsonReader.read(e, a, t), a);
     }
-    throw new Error(`Unable to parse message ${this.typeName} from JSON ${In(e)}.`);
+    throw new Error(
+      `Unable to parse message ${this.typeName} from JSON ${In(e)}.`
+    );
   }
   internalJsonWrite(e, t) {
     return this.refJsonWriter.write(e, t);
@@ -5401,17 +7017,22 @@ class Pa {
 }
 var Va, Ia, Oa, Aa, ja, Wa, za, Ca, Ma, Za, Ha, Ka, Xa;
 (!(function (e) {
-  ((e[(e.AvatarTypeNone = 0)] = "AvatarTypeNone"), (e[(e.AvatarTypeNFT = 1)] = "AvatarTypeNFT"));
+  ((e[(e.AvatarTypeNone = 0)] = "AvatarTypeNone"),
+    (e[(e.AvatarTypeNFT = 1)] = "AvatarTypeNFT"));
 })(Va || (Va = {})),
   (function (e) {
     ((e[(e.BubbleTypeNone = 0)] = "BubbleTypeNone"),
-      (e[(e.BubbleTypeClickButton = 1)] = "BubbleTypeClickButton"),
-      (e[(e.BubbleTypeDmSettingPanel = 2)] = "BubbleTypeDmSettingPanel"));
+      (e[(e.BubbleTypeClickButton = 1)] =
+        "BubbleTypeClickButton"),
+      (e[(e.BubbleTypeDmSettingPanel = 2)] =
+        "BubbleTypeDmSettingPanel"));
   })(Ia || (Ia = {})),
   (function (e) {
     ((e[(e.CheckboxTypeNone = 0)] = "CheckboxTypeNone"),
-      (e[(e.CheckboxTypeEncourage = 1)] = "CheckboxTypeEncourage"),
-      (e[(e.CheckboxTypeColorDM = 2)] = "CheckboxTypeColorDM"));
+      (e[(e.CheckboxTypeEncourage = 1)] =
+        "CheckboxTypeEncourage"),
+      (e[(e.CheckboxTypeColorDM = 2)] =
+        "CheckboxTypeColorDM"));
   })(Oa || (Oa = {})),
   (function (e) {
     ((e[(e.DMAttrBitProtect = 0)] = "DMAttrBitProtect"),
@@ -5419,19 +7040,27 @@ var Va, Ia, Oa, Aa, ja, Wa, za, Ca, Ma, Za, Ha, Ka, Xa;
       (e[(e.DMAttrHighLike = 2)] = "DMAttrHighLike"));
   })(Aa || (Aa = {})),
   (function (e) {
-    ((e[(e.NoneType = 0)] = "NoneType"), (e[(e.VipGradualColor = 60001)] = "VipGradualColor"));
+    ((e[(e.NoneType = 0)] = "NoneType"),
+      (e[(e.VipGradualColor = 60001)] = "VipGradualColor"));
   })(ja || (ja = {})),
   (function (e) {
     ((e[(e.ExposureTypeNone = 0)] = "ExposureTypeNone"),
-      (e[(e.ExposureTypeDMSend = 1)] = "ExposureTypeDMSend"));
+      (e[(e.ExposureTypeDMSend = 1)] =
+        "ExposureTypeDMSend"));
   })(Wa || (Wa = {})),
   (function (e) {
-    ((e[(e.PostPanelBizTypeNone = 0)] = "PostPanelBizTypeNone"),
-      (e[(e.PostPanelBizTypeEncourage = 1)] = "PostPanelBizTypeEncourage"),
-      (e[(e.PostPanelBizTypeColorDM = 2)] = "PostPanelBizTypeColorDM"),
-      (e[(e.PostPanelBizTypeNFTDM = 3)] = "PostPanelBizTypeNFTDM"),
-      (e[(e.PostPanelBizTypeFragClose = 4)] = "PostPanelBizTypeFragClose"),
-      (e[(e.PostPanelBizTypeRecommend = 5)] = "PostPanelBizTypeRecommend"));
+    ((e[(e.PostPanelBizTypeNone = 0)] =
+      "PostPanelBizTypeNone"),
+      (e[(e.PostPanelBizTypeEncourage = 1)] =
+        "PostPanelBizTypeEncourage"),
+      (e[(e.PostPanelBizTypeColorDM = 2)] =
+        "PostPanelBizTypeColorDM"),
+      (e[(e.PostPanelBizTypeNFTDM = 3)] =
+        "PostPanelBizTypeNFTDM"),
+      (e[(e.PostPanelBizTypeFragClose = 4)] =
+        "PostPanelBizTypeFragClose"),
+      (e[(e.PostPanelBizTypeRecommend = 5)] =
+        "PostPanelBizTypeRecommend"));
   })(za || (za = {})),
   (function (e) {
     ((e[(e.PostStatusNormal = 0)] = "PostStatusNormal"),
@@ -5440,7 +7069,8 @@ var Va, Ia, Oa, Aa, ja, Wa, za, Ca, Ma, Za, Ha, Ka, Xa;
   (function (e) {
     ((e[(e.RenderTypeNone = 0)] = "RenderTypeNone"),
       (e[(e.RenderTypeSingle = 1)] = "RenderTypeSingle"),
-      (e[(e.RenderTypeRotation = 2)] = "RenderTypeRotation"));
+      (e[(e.RenderTypeRotation = 2)] =
+        "RenderTypeRotation"));
   })(Ma || (Ma = {})),
   (function (e) {
     ((e[(e.None = 0)] = "None"),
@@ -5448,14 +7078,17 @@ var Va, Ia, Oa, Aa, ja, Wa, za, Ca, Ma, Za, Ha, Ka, Xa;
       (e[(e.Assist = 2)] = "Assist"));
   })(Za || (Za = {})),
   (function (e) {
-    ((e[(e.Normal = 0)] = "Normal"), (e[(e.Translate = 1)] = "Translate"));
+    ((e[(e.Normal = 0)] = "Normal"),
+      (e[(e.Translate = 1)] = "Translate"));
   })(Ha || (Ha = {})),
   (function (e) {
     ((e[(e.CC = 0)] = "CC"), (e[(e.AI = 1)] = "AI"));
   })(Ka || (Ka = {})),
   (function (e) {
-    ((e[(e.ToastFunctionTypeNone = 0)] = "ToastFunctionTypeNone"),
-      (e[(e.ToastFunctionTypePostPanel = 1)] = "ToastFunctionTypePostPanel"));
+    ((e[(e.ToastFunctionTypeNone = 0)] =
+      "ToastFunctionTypeNone"),
+      (e[(e.ToastFunctionTypePostPanel = 1)] =
+        "ToastFunctionTypePostPanel"));
   })(Xa || (Xa = {})));
 const Ja = new (class extends Pa {
   constructor() {
@@ -5466,13 +7099,24 @@ const Ja = new (class extends Pa {
         no: 3,
         name: "avatar_type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.AvatarType", Va]
+        T: () => [
+          "bilibili.community.service.dm.v1.AvatarType",
+          Va
+        ]
       }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.id = ""), (t.url = ""), (t.avatarType = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.id = ""),
+      (t.url = ""),
+      (t.avatarType = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -5492,19 +7136,35 @@ const Ja = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.id && t.tag(1, zn.LengthDelimited).string(e.id),
-      "" !== e.url && t.tag(2, zn.LengthDelimited).string(e.url),
-      0 !== e.avatarType && t.tag(3, zn.Varint).int32(e.avatarType));
+    ("" !== e.id &&
+      t.tag(1, zn.LengthDelimited).string(e.id),
+      "" !== e.url &&
+        t.tag(2, zn.LengthDelimited).string(e.url),
+      0 !== e.avatarType &&
+        t.tag(3, zn.Varint).int32(e.avatarType));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ga = new (class extends Pa {
@@ -5515,8 +7175,15 @@ const Ga = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.text = ""), (t.url = ""), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.text = ""),
+      (t.url = ""),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -5533,18 +7200,33 @@ const Ga = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.text && t.tag(1, zn.LengthDelimited).string(e.text),
-      "" !== e.url && t.tag(2, zn.LengthDelimited).string(e.url));
+    ("" !== e.text &&
+      t.tag(1, zn.LengthDelimited).string(e.text),
+      "" !== e.url &&
+        t.tag(2, zn.LengthDelimited).string(e.url));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const qa = new (class extends Pa {
@@ -5556,19 +7238,32 @@ const qa = new (class extends Pa {
         no: 3,
         name: "bubble_type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.BubbleType", Ia]
+        T: () => [
+          "bilibili.community.service.dm.v1.BubbleType",
+          Ia
+        ]
       },
-      { no: 4, name: "exposure_once", kind: "scalar", T: 8 },
+      {
+        no: 4,
+        name: "exposure_once",
+        kind: "scalar",
+        T: 8
+      },
       {
         no: 5,
         name: "exposure_type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.ExposureType", Wa]
+        T: () => [
+          "bilibili.community.service.dm.v1.ExposureType",
+          Wa
+        ]
       }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.text = ""),
       (t.url = ""),
@@ -5603,21 +7298,39 @@ const qa = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.text && t.tag(1, zn.LengthDelimited).string(e.text),
-      "" !== e.url && t.tag(2, zn.LengthDelimited).string(e.url),
-      0 !== e.bubbleType && t.tag(3, zn.Varint).int32(e.bubbleType),
-      !1 !== e.exposureOnce && t.tag(4, zn.Varint).bool(e.exposureOnce),
-      0 !== e.exposureType && t.tag(5, zn.Varint).int32(e.exposureType));
+    ("" !== e.text &&
+      t.tag(1, zn.LengthDelimited).string(e.text),
+      "" !== e.url &&
+        t.tag(2, zn.LengthDelimited).string(e.url),
+      0 !== e.bubbleType &&
+        t.tag(3, zn.Varint).int32(e.bubbleType),
+      !1 !== e.exposureOnce &&
+        t.tag(4, zn.Varint).bool(e.exposureOnce),
+      0 !== e.exposureType &&
+        t.tag(5, zn.Varint).int32(e.exposureType));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ya = new (class extends Pa {
@@ -5628,8 +7341,15 @@ const Ya = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.text = ""), (t.action = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.text = ""),
+      (t.action = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -5646,66 +7366,126 @@ const Ya = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.text && t.tag(1, zn.LengthDelimited).string(e.text),
-      0 !== e.action && t.tag(2, zn.Varint).int32(e.action));
+    ("" !== e.text &&
+      t.tag(1, zn.LengthDelimited).string(e.text),
+      0 !== e.action &&
+        t.tag(2, zn.Varint).int32(e.action));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Qa = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.BuzzwordConfig", [
-      { no: 1, name: "keywords", kind: "message", repeat: 2, T: () => ei }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.BuzzwordConfig",
+      [
+        {
+          no: 1,
+          name: "keywords",
+          kind: "message",
+          repeat: 2,
+          T: () => ei
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.keywords = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.keywords = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
       r = e.pos + t;
     for (; e.pos < r;) {
       let [t, a] = e.tag();
-      if (1 === t) i.keywords.push(ei.internalBinaryRead(e, e.uint32(), n));
+      if (1 === t)
+        i.keywords.push(
+          ei.internalBinaryRead(e, e.uint32(), n)
+        );
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     for (let a = 0; a < e.keywords.length; a++)
-      ei.internalBinaryWrite(e.keywords[a], t.tag(1, zn.LengthDelimited).fork(), n).join();
+      ei.internalBinaryWrite(
+        e.keywords[a],
+        t.tag(1, zn.LengthDelimited).fork(),
+        n
+      ).join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ei = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.BuzzwordShowConfig", [
-      { no: 1, name: "name", kind: "scalar", T: 9 },
-      { no: 2, name: "schema", kind: "scalar", T: 9 },
-      { no: 3, name: "source", kind: "scalar", T: 5 },
-      { no: 4, name: "id", kind: "scalar", T: 3 },
-      { no: 5, name: "buzzword_id", kind: "scalar", T: 3 },
-      { no: 6, name: "schema_type", kind: "scalar", T: 5 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.BuzzwordShowConfig",
+      [
+        { no: 1, name: "name", kind: "scalar", T: 9 },
+        { no: 2, name: "schema", kind: "scalar", T: 9 },
+        { no: 3, name: "source", kind: "scalar", T: 5 },
+        { no: 4, name: "id", kind: "scalar", T: 3 },
+        {
+          no: 5,
+          name: "buzzword_id",
+          kind: "scalar",
+          T: 3
+        },
+        { no: 6, name: "schema_type", kind: "scalar", T: 5 }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.name = ""),
       (t.schema = ""),
@@ -5744,22 +7524,39 @@ const ei = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.name && t.tag(1, zn.LengthDelimited).string(e.name),
-      "" !== e.schema && t.tag(2, zn.LengthDelimited).string(e.schema),
+    ("" !== e.name &&
+      t.tag(1, zn.LengthDelimited).string(e.name),
+      "" !== e.schema &&
+        t.tag(2, zn.LengthDelimited).string(e.schema),
       0 !== e.source && t.tag(3, zn.Varint).int32(e.source),
       "0" !== e.id && t.tag(4, zn.Varint).int64(e.id),
-      "0" !== e.buzzwordId && t.tag(5, zn.Varint).int64(e.buzzwordId),
-      0 !== e.schemaType && t.tag(6, zn.Varint).int32(e.schemaType));
+      "0" !== e.buzzwordId &&
+        t.tag(5, zn.Varint).int64(e.buzzwordId),
+      0 !== e.schemaType &&
+        t.tag(6, zn.Varint).int32(e.schemaType));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ti = new (class extends Pa {
@@ -5770,14 +7567,24 @@ const ti = new (class extends Pa {
         no: 2,
         name: "type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.CheckboxType", Oa]
+        T: () => [
+          "bilibili.community.service.dm.v1.CheckboxType",
+          Oa
+        ]
       },
-      { no: 3, name: "default_value", kind: "scalar", T: 8 },
+      {
+        no: 3,
+        name: "default_value",
+        kind: "scalar",
+        T: 8
+      },
       { no: 4, name: "show", kind: "scalar", T: 8 }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.text = ""),
       (t.type = 0),
@@ -5808,20 +7615,35 @@ const ti = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.text && t.tag(1, zn.LengthDelimited).string(e.text),
+    ("" !== e.text &&
+      t.tag(1, zn.LengthDelimited).string(e.text),
       0 !== e.type && t.tag(2, zn.Varint).int32(e.type),
-      !1 !== e.defaultValue && t.tag(3, zn.Varint).bool(e.defaultValue),
+      !1 !== e.defaultValue &&
+        t.tag(3, zn.Varint).bool(e.defaultValue),
       !1 !== e.show && t.tag(4, zn.Varint).bool(e.show));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ni = new (class extends Pa {
@@ -5833,8 +7655,16 @@ const ni = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.text = ""), (t.type = 0), (t.defaultValue = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.text = ""),
+      (t.type = 0),
+      (t.defaultValue = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -5854,40 +7684,89 @@ const ni = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.text && t.tag(1, zn.LengthDelimited).string(e.text),
+    ("" !== e.text &&
+      t.tag(1, zn.LengthDelimited).string(e.text),
       0 !== e.type && t.tag(2, zn.Varint).int32(e.type),
-      !1 !== e.defaultValue && t.tag(3, zn.Varint).bool(e.defaultValue));
+      !1 !== e.defaultValue &&
+        t.tag(3, zn.Varint).bool(e.defaultValue));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ai = new (class extends Pa {
   constructor() {
     super("bilibili.community.service.dm.v1.ClickButton", [
-      { no: 1, name: "portrait_text", kind: "scalar", repeat: 2, T: 9 },
-      { no: 2, name: "landscape_text", kind: "scalar", repeat: 2, T: 9 },
-      { no: 3, name: "portrait_text_focus", kind: "scalar", repeat: 2, T: 9 },
-      { no: 4, name: "landscape_text_focus", kind: "scalar", repeat: 2, T: 9 },
+      {
+        no: 1,
+        name: "portrait_text",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
+      {
+        no: 2,
+        name: "landscape_text",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
+      {
+        no: 3,
+        name: "portrait_text_focus",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
+      {
+        no: 4,
+        name: "landscape_text_focus",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
       {
         no: 5,
         name: "render_type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.RenderType", Ma]
+        T: () => [
+          "bilibili.community.service.dm.v1.RenderType",
+          Ma
+        ]
       },
       { no: 6, name: "show", kind: "scalar", T: 8 },
-      { no: 7, name: "bubble", kind: "message", T: () => Ga }
+      {
+        no: 7,
+        name: "bubble",
+        kind: "message",
+        T: () => Ga
+      }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.portraitText = []),
       (t.landscapeText = []),
@@ -5924,49 +7803,130 @@ const ai = new (class extends Pa {
           i.show = e.bool();
           break;
         case 7:
-          i.bubble = Ga.internalBinaryRead(e, e.uint32(), n, i.bubble);
+          i.bubble = Ga.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.bubble
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     for (let n = 0; n < e.portraitText.length; n++)
-      t.tag(1, zn.LengthDelimited).string(e.portraitText[n]);
+      t.tag(1, zn.LengthDelimited).string(
+        e.portraitText[n]
+      );
     for (let n = 0; n < e.landscapeText.length; n++)
-      t.tag(2, zn.LengthDelimited).string(e.landscapeText[n]);
+      t.tag(2, zn.LengthDelimited).string(
+        e.landscapeText[n]
+      );
     for (let n = 0; n < e.portraitTextFocus.length; n++)
-      t.tag(3, zn.LengthDelimited).string(e.portraitTextFocus[n]);
+      t.tag(3, zn.LengthDelimited).string(
+        e.portraitTextFocus[n]
+      );
     for (let n = 0; n < e.landscapeTextFocus.length; n++)
-      t.tag(4, zn.LengthDelimited).string(e.landscapeTextFocus[n]);
-    (0 !== e.renderType && t.tag(5, zn.Varint).int32(e.renderType),
+      t.tag(4, zn.LengthDelimited).string(
+        e.landscapeTextFocus[n]
+      );
+    (0 !== e.renderType &&
+      t.tag(5, zn.Varint).int32(e.renderType),
       !1 !== e.show && t.tag(6, zn.Varint).bool(e.show),
-      e.bubble && Ga.internalBinaryWrite(e.bubble, t.tag(7, zn.LengthDelimited).fork(), n).join());
+      e.bubble &&
+        Ga.internalBinaryWrite(
+          e.bubble,
+          t.tag(7, zn.LengthDelimited).fork(),
+          n
+        ).join());
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ii = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.ClickButtonV2", [
-      { no: 1, name: "portrait_text", kind: "scalar", repeat: 2, T: 9 },
-      { no: 2, name: "landscape_text", kind: "scalar", repeat: 2, T: 9 },
-      { no: 3, name: "portrait_text_focus", kind: "scalar", repeat: 2, T: 9 },
-      { no: 4, name: "landscape_text_focus", kind: "scalar", repeat: 2, T: 9 },
-      { no: 5, name: "render_type", kind: "scalar", T: 5 },
-      { no: 6, name: "text_input_post", kind: "scalar", T: 8 },
-      { no: 7, name: "exposure_once", kind: "scalar", T: 8 },
-      { no: 8, name: "exposure_type", kind: "scalar", T: 5 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.ClickButtonV2",
+      [
+        {
+          no: 1,
+          name: "portrait_text",
+          kind: "scalar",
+          repeat: 2,
+          T: 9
+        },
+        {
+          no: 2,
+          name: "landscape_text",
+          kind: "scalar",
+          repeat: 2,
+          T: 9
+        },
+        {
+          no: 3,
+          name: "portrait_text_focus",
+          kind: "scalar",
+          repeat: 2,
+          T: 9
+        },
+        {
+          no: 4,
+          name: "landscape_text_focus",
+          kind: "scalar",
+          repeat: 2,
+          T: 9
+        },
+        {
+          no: 5,
+          name: "render_type",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 6,
+          name: "text_input_post",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 7,
+          name: "exposure_once",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 8,
+          name: "exposure_type",
+          kind: "scalar",
+          T: 5
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.portraitText = []),
       (t.landscapeText = []),
@@ -6013,28 +7973,53 @@ const ii = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     for (let n = 0; n < e.portraitText.length; n++)
-      t.tag(1, zn.LengthDelimited).string(e.portraitText[n]);
+      t.tag(1, zn.LengthDelimited).string(
+        e.portraitText[n]
+      );
     for (let n = 0; n < e.landscapeText.length; n++)
-      t.tag(2, zn.LengthDelimited).string(e.landscapeText[n]);
+      t.tag(2, zn.LengthDelimited).string(
+        e.landscapeText[n]
+      );
     for (let n = 0; n < e.portraitTextFocus.length; n++)
-      t.tag(3, zn.LengthDelimited).string(e.portraitTextFocus[n]);
+      t.tag(3, zn.LengthDelimited).string(
+        e.portraitTextFocus[n]
+      );
     for (let n = 0; n < e.landscapeTextFocus.length; n++)
-      t.tag(4, zn.LengthDelimited).string(e.landscapeTextFocus[n]);
-    (0 !== e.renderType && t.tag(5, zn.Varint).int32(e.renderType),
-      !1 !== e.textInputPost && t.tag(6, zn.Varint).bool(e.textInputPost),
-      !1 !== e.exposureOnce && t.tag(7, zn.Varint).bool(e.exposureOnce),
-      0 !== e.exposureType && t.tag(8, zn.Varint).int32(e.exposureType));
+      t.tag(4, zn.LengthDelimited).string(
+        e.landscapeTextFocus[n]
+      );
+    (0 !== e.renderType &&
+      t.tag(5, zn.Varint).int32(e.renderType),
+      !1 !== e.textInputPost &&
+        t.tag(6, zn.Varint).bool(e.textInputPost),
+      !1 !== e.exposureOnce &&
+        t.tag(7, zn.Varint).bool(e.exposureOnce),
+      0 !== e.exposureType &&
+        t.tag(8, zn.Varint).int32(e.exposureType));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ri = new (class extends Pa {
@@ -6053,7 +8038,9 @@ const ri = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.id = "0"),
       (t.oid = "0"),
@@ -6108,9 +8095,18 @@ const ri = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -6119,48 +8115,94 @@ const ri = new (class extends Pa {
     ("0" !== e.id && t.tag(1, zn.Varint).int64(e.id),
       "0" !== e.oid && t.tag(2, zn.Varint).int64(e.oid),
       "0" !== e.mid && t.tag(3, zn.Varint).int64(e.mid),
-      "" !== e.command && t.tag(4, zn.LengthDelimited).string(e.command),
-      "" !== e.content && t.tag(5, zn.LengthDelimited).string(e.content),
-      0 !== e.progress && t.tag(6, zn.Varint).int32(e.progress),
-      "" !== e.ctime && t.tag(7, zn.LengthDelimited).string(e.ctime),
-      "" !== e.mtime && t.tag(8, zn.LengthDelimited).string(e.mtime),
-      "" !== e.extra && t.tag(9, zn.LengthDelimited).string(e.extra),
-      "" !== e.idStr && t.tag(10, zn.LengthDelimited).string(e.idStr));
+      "" !== e.command &&
+        t.tag(4, zn.LengthDelimited).string(e.command),
+      "" !== e.content &&
+        t.tag(5, zn.LengthDelimited).string(e.content),
+      0 !== e.progress &&
+        t.tag(6, zn.Varint).int32(e.progress),
+      "" !== e.ctime &&
+        t.tag(7, zn.LengthDelimited).string(e.ctime),
+      "" !== e.mtime &&
+        t.tag(8, zn.LengthDelimited).string(e.mtime),
+      "" !== e.extra &&
+        t.tag(9, zn.LengthDelimited).string(e.extra),
+      "" !== e.idStr &&
+        t.tag(10, zn.LengthDelimited).string(e.idStr));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const si = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DanmakuAIFlag", [
-      { no: 1, name: "dm_flags", kind: "message", repeat: 2, T: () => li }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DanmakuAIFlag",
+      [
+        {
+          no: 1,
+          name: "dm_flags",
+          kind: "message",
+          repeat: 2,
+          T: () => li
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.dmFlags = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.dmFlags = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
       r = e.pos + t;
     for (; e.pos < r;) {
       let [t, a] = e.tag();
-      if (1 === t) i.dmFlags.push(li.internalBinaryRead(e, e.uint32(), n));
+      if (1 === t)
+        i.dmFlags.push(
+          li.internalBinaryRead(e, e.uint32(), n)
+        );
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     for (let a = 0; a < e.dmFlags.length; a++)
-      li.internalBinaryWrite(e.dmFlags[a], t.tag(1, zn.LengthDelimited).fork(), n).join();
+      li.internalBinaryWrite(
+        e.dmFlags[a],
+        t.tag(1, zn.LengthDelimited).fork(),
+        n
+      ).join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const oi = new (class extends Pa {
@@ -6184,7 +8226,10 @@ const oi = new (class extends Pa {
         no: 24,
         name: "colorful",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.DmColorfulType", ja]
+        T: () => [
+          "bilibili.community.service.dm.v1.DmColorfulType",
+          ja
+        ]
       },
       { no: 25, name: "type", kind: "scalar", T: 5 },
       { no: 26, name: "oid", kind: "scalar", T: 3 },
@@ -6192,7 +8237,9 @@ const oi = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.id = "0"),
       (t.progress = 0),
@@ -6279,34 +8326,56 @@ const oi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     ("0" !== e.id && t.tag(1, zn.Varint).int64(e.id),
-      0 !== e.progress && t.tag(2, zn.Varint).int32(e.progress),
+      0 !== e.progress &&
+        t.tag(2, zn.Varint).int32(e.progress),
       0 !== e.mode && t.tag(3, zn.Varint).int32(e.mode),
-      0 !== e.fontsize && t.tag(4, zn.Varint).int32(e.fontsize),
+      0 !== e.fontsize &&
+        t.tag(4, zn.Varint).int32(e.fontsize),
       0 !== e.color && t.tag(5, zn.Varint).uint32(e.color),
-      "" !== e.midHash && t.tag(6, zn.LengthDelimited).string(e.midHash),
-      "" !== e.content && t.tag(7, zn.LengthDelimited).string(e.content),
+      "" !== e.midHash &&
+        t.tag(6, zn.LengthDelimited).string(e.midHash),
+      "" !== e.content &&
+        t.tag(7, zn.LengthDelimited).string(e.content),
       "0" !== e.ctime && t.tag(8, zn.Varint).int64(e.ctime),
       0 !== e.weight && t.tag(9, zn.Varint).int32(e.weight),
-      "" !== e.action && t.tag(10, zn.LengthDelimited).string(e.action),
+      "" !== e.action &&
+        t.tag(10, zn.LengthDelimited).string(e.action),
       0 !== e.pool && t.tag(11, zn.Varint).int32(e.pool),
-      "" !== e.idStr && t.tag(12, zn.LengthDelimited).string(e.idStr),
+      "" !== e.idStr &&
+        t.tag(12, zn.LengthDelimited).string(e.idStr),
       0 !== e.attr && t.tag(13, zn.Varint).int32(e.attr),
-      "" !== e.animation && t.tag(22, zn.LengthDelimited).string(e.animation),
-      0 !== e.colorful && t.tag(24, zn.Varint).int32(e.colorful),
+      "" !== e.animation &&
+        t.tag(22, zn.LengthDelimited).string(e.animation),
+      0 !== e.colorful &&
+        t.tag(24, zn.Varint).int32(e.colorful),
       0 !== e.type && t.tag(25, zn.Varint).int32(e.type),
       "0" !== e.oid && t.tag(26, zn.Varint).int64(e.oid),
-      0 !== e.dmFrom && t.tag(27, zn.Varint).int32(e.dmFrom));
+      0 !== e.dmFrom &&
+        t.tag(27, zn.Varint).int32(e.dmFrom));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const li = new (class extends Pa {
@@ -6317,8 +8386,15 @@ const li = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.dmid = "0"), (t.flag = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.dmid = "0"),
+      (t.flag = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -6335,9 +8411,18 @@ const li = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -6346,19 +8431,28 @@ const li = new (class extends Pa {
     ("0" !== e.dmid && t.tag(1, zn.Varint).int64(e.dmid),
       0 !== e.flag && t.tag(2, zn.Varint).uint32(e.flag));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ci = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DanmakuFlagConfig", [
-      { no: 1, name: "rec_flag", kind: "scalar", T: 5 },
-      { no: 2, name: "rec_text", kind: "scalar", T: 9 },
-      { no: 3, name: "rec_switch", kind: "scalar", T: 5 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DanmakuFlagConfig",
+      [
+        { no: 1, name: "rec_flag", kind: "scalar", T: 5 },
+        { no: 2, name: "rec_text", kind: "scalar", T: 9 },
+        { no: 3, name: "rec_switch", kind: "scalar", T: 5 }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.recFlag = 0),
       (t.recText = ""),
@@ -6385,51 +8479,152 @@ const ci = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    (0 !== e.recFlag && t.tag(1, zn.Varint).int32(e.recFlag),
-      "" !== e.recText && t.tag(2, zn.LengthDelimited).string(e.recText),
-      0 !== e.recSwitch && t.tag(3, zn.Varint).int32(e.recSwitch));
+    (0 !== e.recFlag &&
+      t.tag(1, zn.Varint).int32(e.recFlag),
+      "" !== e.recText &&
+        t.tag(2, zn.LengthDelimited).string(e.recText),
+      0 !== e.recSwitch &&
+        t.tag(3, zn.Varint).int32(e.recSwitch));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const di = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DanmuDefaultPlayerConfig", [
-      { no: 1, name: "player_danmaku_use_default_config", kind: "scalar", T: 8 },
-      { no: 4, name: "player_danmaku_ai_recommended_switch", kind: "scalar", T: 8 },
-      { no: 5, name: "player_danmaku_ai_recommended_level", kind: "scalar", T: 5 },
-      { no: 6, name: "player_danmaku_blocktop", kind: "scalar", T: 8 },
-      { no: 7, name: "player_danmaku_blockscroll", kind: "scalar", T: 8 },
-      { no: 8, name: "player_danmaku_blockbottom", kind: "scalar", T: 8 },
-      { no: 9, name: "player_danmaku_blockcolorful", kind: "scalar", T: 8 },
-      { no: 10, name: "player_danmaku_blockrepeat", kind: "scalar", T: 8 },
-      { no: 11, name: "player_danmaku_blockspecial", kind: "scalar", T: 8 },
-      { no: 12, name: "player_danmaku_opacity", kind: "scalar", T: 2 },
-      { no: 13, name: "player_danmaku_scalingfactor", kind: "scalar", T: 2 },
-      { no: 14, name: "player_danmaku_domain", kind: "scalar", T: 2 },
-      { no: 15, name: "player_danmaku_speed", kind: "scalar", T: 5 },
-      { no: 16, name: "inline_player_danmaku_switch", kind: "scalar", T: 8 },
-      { no: 17, name: "player_danmaku_senior_mode_switch", kind: "scalar", T: 5 },
-      { no: 18, name: "player_danmaku_ai_recommended_level_v2", kind: "scalar", T: 5 },
-      {
-        no: 19,
-        name: "player_danmaku_ai_recommended_level_v2_map",
-        kind: "map",
-        K: 5,
-        V: { kind: "scalar", T: 5 }
-      }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DanmuDefaultPlayerConfig",
+      [
+        {
+          no: 1,
+          name: "player_danmaku_use_default_config",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 4,
+          name: "player_danmaku_ai_recommended_switch",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 5,
+          name: "player_danmaku_ai_recommended_level",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 6,
+          name: "player_danmaku_blocktop",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 7,
+          name: "player_danmaku_blockscroll",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 8,
+          name: "player_danmaku_blockbottom",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 9,
+          name: "player_danmaku_blockcolorful",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 10,
+          name: "player_danmaku_blockrepeat",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 11,
+          name: "player_danmaku_blockspecial",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 12,
+          name: "player_danmaku_opacity",
+          kind: "scalar",
+          T: 2
+        },
+        {
+          no: 13,
+          name: "player_danmaku_scalingfactor",
+          kind: "scalar",
+          T: 2
+        },
+        {
+          no: 14,
+          name: "player_danmaku_domain",
+          kind: "scalar",
+          T: 2
+        },
+        {
+          no: 15,
+          name: "player_danmaku_speed",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 16,
+          name: "inline_player_danmaku_switch",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 17,
+          name: "player_danmaku_senior_mode_switch",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 18,
+          name: "player_danmaku_ai_recommended_level_v2",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 19,
+          name: "player_danmaku_ai_recommended_level_v2_map",
+          kind: "map",
+          K: 5,
+          V: { kind: "scalar", T: 5 }
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.playerDanmakuUseDefaultConfig = !1),
       (t.playerDanmakuAiRecommendedSwitch = !1),
@@ -6507,14 +8702,27 @@ const di = new (class extends Pa {
           i.playerDanmakuAiRecommendedLevelV2 = e.int32();
           break;
         case 19:
-          this.binaryReadMap19(i.playerDanmakuAiRecommendedLevelV2Map, e, n);
+          this.binaryReadMap19(
+            i.playerDanmakuAiRecommendedLevelV2Map,
+            e,
+            n
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -6543,27 +8751,64 @@ const di = new (class extends Pa {
   }
   internalBinaryWrite(e, t, n) {
     (!1 !== e.playerDanmakuUseDefaultConfig &&
-      t.tag(1, zn.Varint).bool(e.playerDanmakuUseDefaultConfig),
+      t
+        .tag(1, zn.Varint)
+        .bool(e.playerDanmakuUseDefaultConfig),
       !1 !== e.playerDanmakuAiRecommendedSwitch &&
-        t.tag(4, zn.Varint).bool(e.playerDanmakuAiRecommendedSwitch),
+        t
+          .tag(4, zn.Varint)
+          .bool(e.playerDanmakuAiRecommendedSwitch),
       0 !== e.playerDanmakuAiRecommendedLevel &&
-        t.tag(5, zn.Varint).int32(e.playerDanmakuAiRecommendedLevel),
-      !1 !== e.playerDanmakuBlocktop && t.tag(6, zn.Varint).bool(e.playerDanmakuBlocktop),
-      !1 !== e.playerDanmakuBlockscroll && t.tag(7, zn.Varint).bool(e.playerDanmakuBlockscroll),
-      !1 !== e.playerDanmakuBlockbottom && t.tag(8, zn.Varint).bool(e.playerDanmakuBlockbottom),
-      !1 !== e.playerDanmakuBlockcolorful && t.tag(9, zn.Varint).bool(e.playerDanmakuBlockcolorful),
-      !1 !== e.playerDanmakuBlockrepeat && t.tag(10, zn.Varint).bool(e.playerDanmakuBlockrepeat),
-      !1 !== e.playerDanmakuBlockspecial && t.tag(11, zn.Varint).bool(e.playerDanmakuBlockspecial),
-      0 !== e.playerDanmakuOpacity && t.tag(12, zn.Bit32).float(e.playerDanmakuOpacity),
-      0 !== e.playerDanmakuScalingfactor && t.tag(13, zn.Bit32).float(e.playerDanmakuScalingfactor),
-      0 !== e.playerDanmakuDomain && t.tag(14, zn.Bit32).float(e.playerDanmakuDomain),
-      0 !== e.playerDanmakuSpeed && t.tag(15, zn.Varint).int32(e.playerDanmakuSpeed),
-      !1 !== e.inlinePlayerDanmakuSwitch && t.tag(16, zn.Varint).bool(e.inlinePlayerDanmakuSwitch),
+        t
+          .tag(5, zn.Varint)
+          .int32(e.playerDanmakuAiRecommendedLevel),
+      !1 !== e.playerDanmakuBlocktop &&
+        t.tag(6, zn.Varint).bool(e.playerDanmakuBlocktop),
+      !1 !== e.playerDanmakuBlockscroll &&
+        t
+          .tag(7, zn.Varint)
+          .bool(e.playerDanmakuBlockscroll),
+      !1 !== e.playerDanmakuBlockbottom &&
+        t
+          .tag(8, zn.Varint)
+          .bool(e.playerDanmakuBlockbottom),
+      !1 !== e.playerDanmakuBlockcolorful &&
+        t
+          .tag(9, zn.Varint)
+          .bool(e.playerDanmakuBlockcolorful),
+      !1 !== e.playerDanmakuBlockrepeat &&
+        t
+          .tag(10, zn.Varint)
+          .bool(e.playerDanmakuBlockrepeat),
+      !1 !== e.playerDanmakuBlockspecial &&
+        t
+          .tag(11, zn.Varint)
+          .bool(e.playerDanmakuBlockspecial),
+      0 !== e.playerDanmakuOpacity &&
+        t.tag(12, zn.Bit32).float(e.playerDanmakuOpacity),
+      0 !== e.playerDanmakuScalingfactor &&
+        t
+          .tag(13, zn.Bit32)
+          .float(e.playerDanmakuScalingfactor),
+      0 !== e.playerDanmakuDomain &&
+        t.tag(14, zn.Bit32).float(e.playerDanmakuDomain),
+      0 !== e.playerDanmakuSpeed &&
+        t.tag(15, zn.Varint).int32(e.playerDanmakuSpeed),
+      !1 !== e.inlinePlayerDanmakuSwitch &&
+        t
+          .tag(16, zn.Varint)
+          .bool(e.inlinePlayerDanmakuSwitch),
       0 !== e.playerDanmakuSeniorModeSwitch &&
-        t.tag(17, zn.Varint).int32(e.playerDanmakuSeniorModeSwitch),
+        t
+          .tag(17, zn.Varint)
+          .int32(e.playerDanmakuSeniorModeSwitch),
       0 !== e.playerDanmakuAiRecommendedLevelV2 &&
-        t.tag(18, zn.Varint).int32(e.playerDanmakuAiRecommendedLevelV2));
-    for (let n of globalThis.Object.keys(e.playerDanmakuAiRecommendedLevelV2Map))
+        t
+          .tag(18, zn.Varint)
+          .int32(e.playerDanmakuAiRecommendedLevelV2));
+    for (let n of globalThis.Object.keys(
+      e.playerDanmakuAiRecommendedLevelV2Map
+    ))
       t.tag(19, zn.LengthDelimited)
         .fork()
         .tag(1, zn.Varint)
@@ -6572,44 +8817,158 @@ const di = new (class extends Pa {
         .int32(e.playerDanmakuAiRecommendedLevelV2Map[n])
         .join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ui = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DanmuPlayerConfig", [
-      { no: 1, name: "player_danmaku_switch", kind: "scalar", T: 8 },
-      { no: 2, name: "player_danmaku_switch_save", kind: "scalar", T: 8 },
-      { no: 3, name: "player_danmaku_use_default_config", kind: "scalar", T: 8 },
-      { no: 4, name: "player_danmaku_ai_recommended_switch", kind: "scalar", T: 8 },
-      { no: 5, name: "player_danmaku_ai_recommended_level", kind: "scalar", T: 5 },
-      { no: 6, name: "player_danmaku_blocktop", kind: "scalar", T: 8 },
-      { no: 7, name: "player_danmaku_blockscroll", kind: "scalar", T: 8 },
-      { no: 8, name: "player_danmaku_blockbottom", kind: "scalar", T: 8 },
-      { no: 9, name: "player_danmaku_blockcolorful", kind: "scalar", T: 8 },
-      { no: 10, name: "player_danmaku_blockrepeat", kind: "scalar", T: 8 },
-      { no: 11, name: "player_danmaku_blockspecial", kind: "scalar", T: 8 },
-      { no: 12, name: "player_danmaku_opacity", kind: "scalar", T: 2 },
-      { no: 13, name: "player_danmaku_scalingfactor", kind: "scalar", T: 2 },
-      { no: 14, name: "player_danmaku_domain", kind: "scalar", T: 2 },
-      { no: 15, name: "player_danmaku_speed", kind: "scalar", T: 5 },
-      { no: 16, name: "player_danmaku_enableblocklist", kind: "scalar", T: 8 },
-      { no: 17, name: "inline_player_danmaku_switch", kind: "scalar", T: 8 },
-      { no: 18, name: "inline_player_danmaku_config", kind: "scalar", T: 5 },
-      { no: 19, name: "player_danmaku_ios_switch_save", kind: "scalar", T: 5 },
-      { no: 20, name: "player_danmaku_senior_mode_switch", kind: "scalar", T: 5 },
-      { no: 21, name: "player_danmaku_ai_recommended_level_v2", kind: "scalar", T: 5 },
-      {
-        no: 22,
-        name: "player_danmaku_ai_recommended_level_v2_map",
-        kind: "map",
-        K: 5,
-        V: { kind: "scalar", T: 5 }
-      }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DanmuPlayerConfig",
+      [
+        {
+          no: 1,
+          name: "player_danmaku_switch",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 2,
+          name: "player_danmaku_switch_save",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 3,
+          name: "player_danmaku_use_default_config",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 4,
+          name: "player_danmaku_ai_recommended_switch",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 5,
+          name: "player_danmaku_ai_recommended_level",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 6,
+          name: "player_danmaku_blocktop",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 7,
+          name: "player_danmaku_blockscroll",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 8,
+          name: "player_danmaku_blockbottom",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 9,
+          name: "player_danmaku_blockcolorful",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 10,
+          name: "player_danmaku_blockrepeat",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 11,
+          name: "player_danmaku_blockspecial",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 12,
+          name: "player_danmaku_opacity",
+          kind: "scalar",
+          T: 2
+        },
+        {
+          no: 13,
+          name: "player_danmaku_scalingfactor",
+          kind: "scalar",
+          T: 2
+        },
+        {
+          no: 14,
+          name: "player_danmaku_domain",
+          kind: "scalar",
+          T: 2
+        },
+        {
+          no: 15,
+          name: "player_danmaku_speed",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 16,
+          name: "player_danmaku_enableblocklist",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 17,
+          name: "inline_player_danmaku_switch",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 18,
+          name: "inline_player_danmaku_config",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 19,
+          name: "player_danmaku_ios_switch_save",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 20,
+          name: "player_danmaku_senior_mode_switch",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 21,
+          name: "player_danmaku_ai_recommended_level_v2",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 22,
+          name: "player_danmaku_ai_recommended_level_v2_map",
+          kind: "map",
+          K: 5,
+          V: { kind: "scalar", T: 5 }
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.playerDanmakuSwitch = !1),
       (t.playerDanmakuSwitchSave = !1),
@@ -6707,14 +9066,27 @@ const ui = new (class extends Pa {
           i.playerDanmakuAiRecommendedLevelV2 = e.int32();
           break;
         case 22:
-          this.binaryReadMap22(i.playerDanmakuAiRecommendedLevelV2Map, e, n);
+          this.binaryReadMap22(
+            i.playerDanmakuAiRecommendedLevelV2Map,
+            e,
+            n
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -6742,35 +9114,81 @@ const ui = new (class extends Pa {
     e[a ?? 0] = i ?? 0;
   }
   internalBinaryWrite(e, t, n) {
-    (!1 !== e.playerDanmakuSwitch && t.tag(1, zn.Varint).bool(e.playerDanmakuSwitch),
-      !1 !== e.playerDanmakuSwitchSave && t.tag(2, zn.Varint).bool(e.playerDanmakuSwitchSave),
+    (!1 !== e.playerDanmakuSwitch &&
+      t.tag(1, zn.Varint).bool(e.playerDanmakuSwitch),
+      !1 !== e.playerDanmakuSwitchSave &&
+        t.tag(2, zn.Varint).bool(e.playerDanmakuSwitchSave),
       !1 !== e.playerDanmakuUseDefaultConfig &&
-        t.tag(3, zn.Varint).bool(e.playerDanmakuUseDefaultConfig),
+        t
+          .tag(3, zn.Varint)
+          .bool(e.playerDanmakuUseDefaultConfig),
       !1 !== e.playerDanmakuAiRecommendedSwitch &&
-        t.tag(4, zn.Varint).bool(e.playerDanmakuAiRecommendedSwitch),
+        t
+          .tag(4, zn.Varint)
+          .bool(e.playerDanmakuAiRecommendedSwitch),
       0 !== e.playerDanmakuAiRecommendedLevel &&
-        t.tag(5, zn.Varint).int32(e.playerDanmakuAiRecommendedLevel),
-      !1 !== e.playerDanmakuBlocktop && t.tag(6, zn.Varint).bool(e.playerDanmakuBlocktop),
-      !1 !== e.playerDanmakuBlockscroll && t.tag(7, zn.Varint).bool(e.playerDanmakuBlockscroll),
-      !1 !== e.playerDanmakuBlockbottom && t.tag(8, zn.Varint).bool(e.playerDanmakuBlockbottom),
-      !1 !== e.playerDanmakuBlockcolorful && t.tag(9, zn.Varint).bool(e.playerDanmakuBlockcolorful),
-      !1 !== e.playerDanmakuBlockrepeat && t.tag(10, zn.Varint).bool(e.playerDanmakuBlockrepeat),
-      !1 !== e.playerDanmakuBlockspecial && t.tag(11, zn.Varint).bool(e.playerDanmakuBlockspecial),
-      0 !== e.playerDanmakuOpacity && t.tag(12, zn.Bit32).float(e.playerDanmakuOpacity),
-      0 !== e.playerDanmakuScalingfactor && t.tag(13, zn.Bit32).float(e.playerDanmakuScalingfactor),
-      0 !== e.playerDanmakuDomain && t.tag(14, zn.Bit32).float(e.playerDanmakuDomain),
-      0 !== e.playerDanmakuSpeed && t.tag(15, zn.Varint).int32(e.playerDanmakuSpeed),
+        t
+          .tag(5, zn.Varint)
+          .int32(e.playerDanmakuAiRecommendedLevel),
+      !1 !== e.playerDanmakuBlocktop &&
+        t.tag(6, zn.Varint).bool(e.playerDanmakuBlocktop),
+      !1 !== e.playerDanmakuBlockscroll &&
+        t
+          .tag(7, zn.Varint)
+          .bool(e.playerDanmakuBlockscroll),
+      !1 !== e.playerDanmakuBlockbottom &&
+        t
+          .tag(8, zn.Varint)
+          .bool(e.playerDanmakuBlockbottom),
+      !1 !== e.playerDanmakuBlockcolorful &&
+        t
+          .tag(9, zn.Varint)
+          .bool(e.playerDanmakuBlockcolorful),
+      !1 !== e.playerDanmakuBlockrepeat &&
+        t
+          .tag(10, zn.Varint)
+          .bool(e.playerDanmakuBlockrepeat),
+      !1 !== e.playerDanmakuBlockspecial &&
+        t
+          .tag(11, zn.Varint)
+          .bool(e.playerDanmakuBlockspecial),
+      0 !== e.playerDanmakuOpacity &&
+        t.tag(12, zn.Bit32).float(e.playerDanmakuOpacity),
+      0 !== e.playerDanmakuScalingfactor &&
+        t
+          .tag(13, zn.Bit32)
+          .float(e.playerDanmakuScalingfactor),
+      0 !== e.playerDanmakuDomain &&
+        t.tag(14, zn.Bit32).float(e.playerDanmakuDomain),
+      0 !== e.playerDanmakuSpeed &&
+        t.tag(15, zn.Varint).int32(e.playerDanmakuSpeed),
       !1 !== e.playerDanmakuEnableblocklist &&
-        t.tag(16, zn.Varint).bool(e.playerDanmakuEnableblocklist),
-      !1 !== e.inlinePlayerDanmakuSwitch && t.tag(17, zn.Varint).bool(e.inlinePlayerDanmakuSwitch),
-      0 !== e.inlinePlayerDanmakuConfig && t.tag(18, zn.Varint).int32(e.inlinePlayerDanmakuConfig),
+        t
+          .tag(16, zn.Varint)
+          .bool(e.playerDanmakuEnableblocklist),
+      !1 !== e.inlinePlayerDanmakuSwitch &&
+        t
+          .tag(17, zn.Varint)
+          .bool(e.inlinePlayerDanmakuSwitch),
+      0 !== e.inlinePlayerDanmakuConfig &&
+        t
+          .tag(18, zn.Varint)
+          .int32(e.inlinePlayerDanmakuConfig),
       0 !== e.playerDanmakuIosSwitchSave &&
-        t.tag(19, zn.Varint).int32(e.playerDanmakuIosSwitchSave),
+        t
+          .tag(19, zn.Varint)
+          .int32(e.playerDanmakuIosSwitchSave),
       0 !== e.playerDanmakuSeniorModeSwitch &&
-        t.tag(20, zn.Varint).int32(e.playerDanmakuSeniorModeSwitch),
+        t
+          .tag(20, zn.Varint)
+          .int32(e.playerDanmakuSeniorModeSwitch),
       0 !== e.playerDanmakuAiRecommendedLevelV2 &&
-        t.tag(21, zn.Varint).int32(e.playerDanmakuAiRecommendedLevelV2));
-    for (let n of globalThis.Object.keys(e.playerDanmakuAiRecommendedLevelV2Map))
+        t
+          .tag(21, zn.Varint)
+          .int32(e.playerDanmakuAiRecommendedLevelV2));
+    for (let n of globalThis.Object.keys(
+      e.playerDanmakuAiRecommendedLevelV2Map
+    ))
       t.tag(22, zn.LengthDelimited)
         .fork()
         .tag(1, zn.Varint)
@@ -6779,18 +9197,36 @@ const ui = new (class extends Pa {
         .int32(e.playerDanmakuAiRecommendedLevelV2Map[n])
         .join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const hi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DanmuPlayerConfigPanel", [
-      { no: 1, name: "selection_text", kind: "scalar", T: 9 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DanmuPlayerConfigPanel",
+      [
+        {
+          no: 1,
+          name: "selection_text",
+          kind: "scalar",
+          T: 9
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.selectionText = ""), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.selectionText = ""),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -6801,29 +9237,58 @@ const hi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    "" !== e.selectionText && t.tag(1, zn.LengthDelimited).string(e.selectionText);
+    "" !== e.selectionText &&
+      t.tag(1, zn.LengthDelimited).string(e.selectionText);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const mi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DanmuPlayerDynamicConfig", [
-      { no: 1, name: "progress", kind: "scalar", T: 5 },
-      { no: 14, name: "player_danmaku_domain", kind: "scalar", T: 2 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DanmuPlayerDynamicConfig",
+      [
+        { no: 1, name: "progress", kind: "scalar", T: 5 },
+        {
+          no: 14,
+          name: "player_danmaku_domain",
+          kind: "scalar",
+          T: 2
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.progress = 0), (t.playerDanmakuDomain = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.progress = 0),
+      (t.playerDanmakuDomain = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -6840,32 +9305,77 @@ const mi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    (0 !== e.progress && t.tag(1, zn.Varint).int32(e.progress),
-      0 !== e.playerDanmakuDomain && t.tag(14, zn.Bit32).float(e.playerDanmakuDomain));
+    (0 !== e.progress &&
+      t.tag(1, zn.Varint).int32(e.progress),
+      0 !== e.playerDanmakuDomain &&
+        t.tag(14, zn.Bit32).float(e.playerDanmakuDomain));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const pi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DanmuPlayerViewConfig", [
-      { no: 1, name: "danmuku_default_player_config", kind: "message", T: () => di },
-      { no: 2, name: "danmuku_player_config", kind: "message", T: () => ui },
-      { no: 3, name: "danmuku_player_dynamic_config", kind: "message", repeat: 2, T: () => mi },
-      { no: 4, name: "danmuku_player_config_panel", kind: "message", T: () => hi }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DanmuPlayerViewConfig",
+      [
+        {
+          no: 1,
+          name: "danmuku_default_player_config",
+          kind: "message",
+          T: () => di
+        },
+        {
+          no: 2,
+          name: "danmuku_player_config",
+          kind: "message",
+          T: () => ui
+        },
+        {
+          no: 3,
+          name: "danmuku_player_dynamic_config",
+          kind: "message",
+          repeat: 2,
+          T: () => mi
+        },
+        {
+          no: 4,
+          name: "danmuku_player_config_panel",
+          kind: "message",
+          T: () => hi
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.danmukuPlayerDynamicConfig = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.danmukuPlayerDynamicConfig = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -6874,33 +9384,51 @@ const pi = new (class extends Pa {
       let [t, a] = e.tag();
       switch (t) {
         case 1:
-          i.danmukuDefaultPlayerConfig = di.internalBinaryRead(
-            e,
-            e.uint32(),
-            n,
-            i.danmukuDefaultPlayerConfig
-          );
+          i.danmukuDefaultPlayerConfig =
+            di.internalBinaryRead(
+              e,
+              e.uint32(),
+              n,
+              i.danmukuDefaultPlayerConfig
+            );
           break;
         case 2:
-          i.danmukuPlayerConfig = ui.internalBinaryRead(e, e.uint32(), n, i.danmukuPlayerConfig);
-          break;
-        case 3:
-          i.danmukuPlayerDynamicConfig.push(mi.internalBinaryRead(e, e.uint32(), n));
-          break;
-        case 4:
-          i.danmukuPlayerConfigPanel = hi.internalBinaryRead(
+          i.danmukuPlayerConfig = ui.internalBinaryRead(
             e,
             e.uint32(),
             n,
-            i.danmukuPlayerConfigPanel
+            i.danmukuPlayerConfig
           );
+          break;
+        case 3:
+          i.danmukuPlayerDynamicConfig.push(
+            mi.internalBinaryRead(e, e.uint32(), n)
+          );
+          break;
+        case 4:
+          i.danmukuPlayerConfigPanel =
+            hi.internalBinaryRead(
+              e,
+              e.uint32(),
+              n,
+              i.danmukuPlayerConfigPanel
+            );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -6908,13 +9436,25 @@ const pi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     (e.danmukuDefaultPlayerConfig &&
       di
-        .internalBinaryWrite(e.danmukuDefaultPlayerConfig, t.tag(1, zn.LengthDelimited).fork(), n)
+        .internalBinaryWrite(
+          e.danmukuDefaultPlayerConfig,
+          t.tag(1, zn.LengthDelimited).fork(),
+          n
+        )
         .join(),
       e.danmukuPlayerConfig &&
         ui
-          .internalBinaryWrite(e.danmukuPlayerConfig, t.tag(2, zn.LengthDelimited).fork(), n)
+          .internalBinaryWrite(
+            e.danmukuPlayerConfig,
+            t.tag(2, zn.LengthDelimited).fork(),
+            n
+          )
           .join());
-    for (let a = 0; a < e.danmukuPlayerDynamicConfig.length; a++)
+    for (
+      let a = 0;
+      a < e.danmukuPlayerDynamicConfig.length;
+      a++
+    )
       mi.internalBinaryWrite(
         e.danmukuPlayerDynamicConfig[a],
         t.tag(3, zn.LengthDelimited).fork(),
@@ -6922,42 +9462,106 @@ const pi = new (class extends Pa {
       ).join();
     e.danmukuPlayerConfigPanel &&
       hi
-        .internalBinaryWrite(e.danmukuPlayerConfigPanel, t.tag(4, zn.LengthDelimited).fork(), n)
+        .internalBinaryWrite(
+          e.danmukuPlayerConfigPanel,
+          t.tag(4, zn.LengthDelimited).fork(),
+          n
+        )
         .join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const gi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DanmuWebPlayerConfig", [
-      { no: 1, name: "dm_switch", kind: "scalar", T: 8 },
-      { no: 2, name: "ai_switch", kind: "scalar", T: 8 },
-      { no: 3, name: "ai_level", kind: "scalar", T: 5 },
-      { no: 4, name: "blocktop", kind: "scalar", T: 8 },
-      { no: 5, name: "blockscroll", kind: "scalar", T: 8 },
-      { no: 6, name: "blockbottom", kind: "scalar", T: 8 },
-      { no: 7, name: "blockcolor", kind: "scalar", T: 8 },
-      { no: 8, name: "blockspecial", kind: "scalar", T: 8 },
-      { no: 9, name: "preventshade", kind: "scalar", T: 8 },
-      { no: 10, name: "dmask", kind: "scalar", T: 8 },
-      { no: 11, name: "opacity", kind: "scalar", T: 2 },
-      { no: 12, name: "dmarea", kind: "scalar", T: 5 },
-      { no: 13, name: "speedplus", kind: "scalar", T: 2 },
-      { no: 14, name: "fontsize", kind: "scalar", T: 2 },
-      { no: 15, name: "screensync", kind: "scalar", T: 8 },
-      { no: 16, name: "speedsync", kind: "scalar", T: 8 },
-      { no: 17, name: "fontfamily", kind: "scalar", T: 9 },
-      { no: 18, name: "bold", kind: "scalar", T: 8 },
-      { no: 19, name: "fontborder", kind: "scalar", T: 5 },
-      { no: 20, name: "draw_type", kind: "scalar", T: 9 },
-      { no: 21, name: "senior_mode_switch", kind: "scalar", T: 5 },
-      { no: 22, name: "ai_level_v2", kind: "scalar", T: 5 },
-      { no: 23, name: "ai_level_v2_map", kind: "map", K: 5, V: { kind: "scalar", T: 5 } }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DanmuWebPlayerConfig",
+      [
+        { no: 1, name: "dm_switch", kind: "scalar", T: 8 },
+        { no: 2, name: "ai_switch", kind: "scalar", T: 8 },
+        { no: 3, name: "ai_level", kind: "scalar", T: 5 },
+        { no: 4, name: "blocktop", kind: "scalar", T: 8 },
+        {
+          no: 5,
+          name: "blockscroll",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 6,
+          name: "blockbottom",
+          kind: "scalar",
+          T: 8
+        },
+        { no: 7, name: "blockcolor", kind: "scalar", T: 8 },
+        {
+          no: 8,
+          name: "blockspecial",
+          kind: "scalar",
+          T: 8
+        },
+        {
+          no: 9,
+          name: "preventshade",
+          kind: "scalar",
+          T: 8
+        },
+        { no: 10, name: "dmask", kind: "scalar", T: 8 },
+        { no: 11, name: "opacity", kind: "scalar", T: 2 },
+        { no: 12, name: "dmarea", kind: "scalar", T: 5 },
+        { no: 13, name: "speedplus", kind: "scalar", T: 2 },
+        { no: 14, name: "fontsize", kind: "scalar", T: 2 },
+        {
+          no: 15,
+          name: "screensync",
+          kind: "scalar",
+          T: 8
+        },
+        { no: 16, name: "speedsync", kind: "scalar", T: 8 },
+        {
+          no: 17,
+          name: "fontfamily",
+          kind: "scalar",
+          T: 9
+        },
+        { no: 18, name: "bold", kind: "scalar", T: 8 },
+        {
+          no: 19,
+          name: "fontborder",
+          kind: "scalar",
+          T: 5
+        },
+        { no: 20, name: "draw_type", kind: "scalar", T: 9 },
+        {
+          no: 21,
+          name: "senior_mode_switch",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 22,
+          name: "ai_level_v2",
+          kind: "scalar",
+          T: 5
+        },
+        {
+          no: 23,
+          name: "ai_level_v2_map",
+          kind: "map",
+          K: 5,
+          V: { kind: "scalar", T: 5 }
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.dmSwitch = !1),
       (t.aiSwitch = !1),
@@ -7064,9 +9668,18 @@ const gi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -7094,28 +9707,48 @@ const gi = new (class extends Pa {
     e[a ?? 0] = i ?? 0;
   }
   internalBinaryWrite(e, t, n) {
-    (!1 !== e.dmSwitch && t.tag(1, zn.Varint).bool(e.dmSwitch),
-      !1 !== e.aiSwitch && t.tag(2, zn.Varint).bool(e.aiSwitch),
-      0 !== e.aiLevel && t.tag(3, zn.Varint).int32(e.aiLevel),
-      !1 !== e.blocktop && t.tag(4, zn.Varint).bool(e.blocktop),
-      !1 !== e.blockscroll && t.tag(5, zn.Varint).bool(e.blockscroll),
-      !1 !== e.blockbottom && t.tag(6, zn.Varint).bool(e.blockbottom),
-      !1 !== e.blockcolor && t.tag(7, zn.Varint).bool(e.blockcolor),
-      !1 !== e.blockspecial && t.tag(8, zn.Varint).bool(e.blockspecial),
-      !1 !== e.preventshade && t.tag(9, zn.Varint).bool(e.preventshade),
+    (!1 !== e.dmSwitch &&
+      t.tag(1, zn.Varint).bool(e.dmSwitch),
+      !1 !== e.aiSwitch &&
+        t.tag(2, zn.Varint).bool(e.aiSwitch),
+      0 !== e.aiLevel &&
+        t.tag(3, zn.Varint).int32(e.aiLevel),
+      !1 !== e.blocktop &&
+        t.tag(4, zn.Varint).bool(e.blocktop),
+      !1 !== e.blockscroll &&
+        t.tag(5, zn.Varint).bool(e.blockscroll),
+      !1 !== e.blockbottom &&
+        t.tag(6, zn.Varint).bool(e.blockbottom),
+      !1 !== e.blockcolor &&
+        t.tag(7, zn.Varint).bool(e.blockcolor),
+      !1 !== e.blockspecial &&
+        t.tag(8, zn.Varint).bool(e.blockspecial),
+      !1 !== e.preventshade &&
+        t.tag(9, zn.Varint).bool(e.preventshade),
       !1 !== e.dmask && t.tag(10, zn.Varint).bool(e.dmask),
-      0 !== e.opacity && t.tag(11, zn.Bit32).float(e.opacity),
-      0 !== e.dmarea && t.tag(12, zn.Varint).int32(e.dmarea),
-      0 !== e.speedplus && t.tag(13, zn.Bit32).float(e.speedplus),
-      0 !== e.fontsize && t.tag(14, zn.Bit32).float(e.fontsize),
-      !1 !== e.screensync && t.tag(15, zn.Varint).bool(e.screensync),
-      !1 !== e.speedsync && t.tag(16, zn.Varint).bool(e.speedsync),
-      "" !== e.fontfamily && t.tag(17, zn.LengthDelimited).string(e.fontfamily),
+      0 !== e.opacity &&
+        t.tag(11, zn.Bit32).float(e.opacity),
+      0 !== e.dmarea &&
+        t.tag(12, zn.Varint).int32(e.dmarea),
+      0 !== e.speedplus &&
+        t.tag(13, zn.Bit32).float(e.speedplus),
+      0 !== e.fontsize &&
+        t.tag(14, zn.Bit32).float(e.fontsize),
+      !1 !== e.screensync &&
+        t.tag(15, zn.Varint).bool(e.screensync),
+      !1 !== e.speedsync &&
+        t.tag(16, zn.Varint).bool(e.speedsync),
+      "" !== e.fontfamily &&
+        t.tag(17, zn.LengthDelimited).string(e.fontfamily),
       !1 !== e.bold && t.tag(18, zn.Varint).bool(e.bold),
-      0 !== e.fontborder && t.tag(19, zn.Varint).int32(e.fontborder),
-      "" !== e.drawType && t.tag(20, zn.LengthDelimited).string(e.drawType),
-      0 !== e.seniorModeSwitch && t.tag(21, zn.Varint).int32(e.seniorModeSwitch),
-      0 !== e.aiLevelV2 && t.tag(22, zn.Varint).int32(e.aiLevelV2));
+      0 !== e.fontborder &&
+        t.tag(19, zn.Varint).int32(e.fontborder),
+      "" !== e.drawType &&
+        t.tag(20, zn.LengthDelimited).string(e.drawType),
+      0 !== e.seniorModeSwitch &&
+        t.tag(21, zn.Varint).int32(e.seniorModeSwitch),
+      0 !== e.aiLevelV2 &&
+        t.tag(22, zn.Varint).int32(e.aiLevelV2));
     for (let n of globalThis.Object.keys(e.aiLevelV2Map))
       t.tag(23, zn.LengthDelimited)
         .fork()
@@ -7125,7 +9758,11 @@ const gi = new (class extends Pa {
         .int32(e.aiLevelV2Map[n])
         .join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const fi = new (class extends Pa {
@@ -7135,14 +9772,24 @@ const fi = new (class extends Pa {
         no: 1,
         name: "type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.DmColorfulType", ja]
+        T: () => [
+          "bilibili.community.service.dm.v1.DmColorfulType",
+          ja
+        ]
       },
       { no: 2, name: "src", kind: "scalar", T: 9 }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.type = 0), (t.src = ""), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.type = 0),
+      (t.src = ""),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -7159,31 +9806,56 @@ const fi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     (0 !== e.type && t.tag(1, zn.Varint).int32(e.type),
-      "" !== e.src && t.tag(2, zn.LengthDelimited).string(e.src));
+      "" !== e.src &&
+        t.tag(2, zn.LengthDelimited).string(e.src));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ki = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DmExpoReportReq", [
-      { no: 1, name: "session_id", kind: "scalar", T: 9 },
-      { no: 2, name: "oid", kind: "scalar", T: 3 },
-      { no: 4, name: "spmid", kind: "scalar", T: 9 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DmExpoReportReq",
+      [
+        { no: 1, name: "session_id", kind: "scalar", T: 9 },
+        { no: 2, name: "oid", kind: "scalar", T: 3 },
+        { no: 4, name: "spmid", kind: "scalar", T: 9 }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.sessionId = ""), (t.oid = "0"), (t.spmid = ""), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.sessionId = ""),
+      (t.oid = "0"),
+      (t.spmid = ""),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -7203,27 +9875,47 @@ const ki = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.sessionId && t.tag(1, zn.LengthDelimited).string(e.sessionId),
+    ("" !== e.sessionId &&
+      t.tag(1, zn.LengthDelimited).string(e.sessionId),
       "0" !== e.oid && t.tag(2, zn.Varint).int64(e.oid),
-      "" !== e.spmid && t.tag(4, zn.LengthDelimited).string(e.spmid));
+      "" !== e.spmid &&
+        t.tag(4, zn.LengthDelimited).string(e.spmid));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const bi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DmExpoReportRes", []);
+    super(
+      "bilibili.community.service.dm.v1.DmExpoReportRes",
+      []
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (void 0 !== e && Na(this, t, e), t);
   }
   internalBinaryRead(e, t, n, a) {
@@ -7234,46 +9926,163 @@ const bi = new (class extends Pa {
       {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const yi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DmPlayerConfigReq", [
-      { no: 1, name: "ts", kind: "scalar", T: 3 },
-      { no: 2, name: "switch", kind: "message", T: () => Yi },
-      { no: 3, name: "switch_save", kind: "message", T: () => Qi },
-      { no: 4, name: "use_default_config", kind: "message", T: () => er },
-      { no: 5, name: "ai_recommended_switch", kind: "message", T: () => Ai },
-      { no: 6, name: "ai_recommended_level", kind: "message", T: () => Ii },
-      { no: 7, name: "blocktop", kind: "message", T: () => Zi },
-      { no: 8, name: "blockscroll", kind: "message", T: () => Ci },
-      { no: 9, name: "blockbottom", kind: "message", T: () => ji },
-      { no: 10, name: "blockcolorful", kind: "message", T: () => Wi },
-      { no: 11, name: "blockrepeat", kind: "message", T: () => zi },
-      { no: 12, name: "blockspecial", kind: "message", T: () => Mi },
-      { no: 13, name: "opacity", kind: "message", T: () => Xi },
-      { no: 14, name: "scalingfactor", kind: "message", T: () => Ji },
-      { no: 15, name: "domain", kind: "message", T: () => Hi },
-      { no: 16, name: "speed", kind: "message", T: () => qi },
-      { no: 17, name: "enableblocklist", kind: "message", T: () => Ki },
-      { no: 18, name: "inlinePlayerDanmakuSwitch", kind: "message", T: () => $i },
-      { no: 19, name: "senior_mode_switch", kind: "message", T: () => Gi },
-      { no: 20, name: "ai_recommended_level_v2", kind: "message", T: () => Oi }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DmPlayerConfigReq",
+      [
+        { no: 1, name: "ts", kind: "scalar", T: 3 },
+        {
+          no: 2,
+          name: "switch",
+          kind: "message",
+          T: () => Yi
+        },
+        {
+          no: 3,
+          name: "switch_save",
+          kind: "message",
+          T: () => Qi
+        },
+        {
+          no: 4,
+          name: "use_default_config",
+          kind: "message",
+          T: () => er
+        },
+        {
+          no: 5,
+          name: "ai_recommended_switch",
+          kind: "message",
+          T: () => Ai
+        },
+        {
+          no: 6,
+          name: "ai_recommended_level",
+          kind: "message",
+          T: () => Ii
+        },
+        {
+          no: 7,
+          name: "blocktop",
+          kind: "message",
+          T: () => Zi
+        },
+        {
+          no: 8,
+          name: "blockscroll",
+          kind: "message",
+          T: () => Ci
+        },
+        {
+          no: 9,
+          name: "blockbottom",
+          kind: "message",
+          T: () => ji
+        },
+        {
+          no: 10,
+          name: "blockcolorful",
+          kind: "message",
+          T: () => Wi
+        },
+        {
+          no: 11,
+          name: "blockrepeat",
+          kind: "message",
+          T: () => zi
+        },
+        {
+          no: 12,
+          name: "blockspecial",
+          kind: "message",
+          T: () => Mi
+        },
+        {
+          no: 13,
+          name: "opacity",
+          kind: "message",
+          T: () => Xi
+        },
+        {
+          no: 14,
+          name: "scalingfactor",
+          kind: "message",
+          T: () => Ji
+        },
+        {
+          no: 15,
+          name: "domain",
+          kind: "message",
+          T: () => Hi
+        },
+        {
+          no: 16,
+          name: "speed",
+          kind: "message",
+          T: () => qi
+        },
+        {
+          no: 17,
+          name: "enableblocklist",
+          kind: "message",
+          T: () => Ki
+        },
+        {
+          no: 18,
+          name: "inlinePlayerDanmakuSwitch",
+          kind: "message",
+          T: () => $i
+        },
+        {
+          no: 19,
+          name: "senior_mode_switch",
+          kind: "message",
+          T: () => Gi
+        },
+        {
+          no: 20,
+          name: "ai_recommended_level_v2",
+          kind: "message",
+          T: () => Oi
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.ts = "0"), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.ts = "0"),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -7285,84 +10094,199 @@ const yi = new (class extends Pa {
           i.ts = e.int64().toString();
           break;
         case 2:
-          i.switch = Yi.internalBinaryRead(e, e.uint32(), n, i.switch);
-          break;
-        case 3:
-          i.switchSave = Qi.internalBinaryRead(e, e.uint32(), n, i.switchSave);
-          break;
-        case 4:
-          i.useDefaultConfig = er.internalBinaryRead(e, e.uint32(), n, i.useDefaultConfig);
-          break;
-        case 5:
-          i.aiRecommendedSwitch = Ai.internalBinaryRead(e, e.uint32(), n, i.aiRecommendedSwitch);
-          break;
-        case 6:
-          i.aiRecommendedLevel = Ii.internalBinaryRead(e, e.uint32(), n, i.aiRecommendedLevel);
-          break;
-        case 7:
-          i.blocktop = Zi.internalBinaryRead(e, e.uint32(), n, i.blocktop);
-          break;
-        case 8:
-          i.blockscroll = Ci.internalBinaryRead(e, e.uint32(), n, i.blockscroll);
-          break;
-        case 9:
-          i.blockbottom = ji.internalBinaryRead(e, e.uint32(), n, i.blockbottom);
-          break;
-        case 10:
-          i.blockcolorful = Wi.internalBinaryRead(e, e.uint32(), n, i.blockcolorful);
-          break;
-        case 11:
-          i.blockrepeat = zi.internalBinaryRead(e, e.uint32(), n, i.blockrepeat);
-          break;
-        case 12:
-          i.blockspecial = Mi.internalBinaryRead(e, e.uint32(), n, i.blockspecial);
-          break;
-        case 13:
-          i.opacity = Xi.internalBinaryRead(e, e.uint32(), n, i.opacity);
-          break;
-        case 14:
-          i.scalingfactor = Ji.internalBinaryRead(e, e.uint32(), n, i.scalingfactor);
-          break;
-        case 15:
-          i.domain = Hi.internalBinaryRead(e, e.uint32(), n, i.domain);
-          break;
-        case 16:
-          i.speed = qi.internalBinaryRead(e, e.uint32(), n, i.speed);
-          break;
-        case 17:
-          i.enableblocklist = Ki.internalBinaryRead(e, e.uint32(), n, i.enableblocklist);
-          break;
-        case 18:
-          i.inlinePlayerDanmakuSwitch = $i.internalBinaryRead(
+          i.switch = Yi.internalBinaryRead(
             e,
             e.uint32(),
             n,
-            i.inlinePlayerDanmakuSwitch
+            i.switch
           );
           break;
+        case 3:
+          i.switchSave = Qi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.switchSave
+          );
+          break;
+        case 4:
+          i.useDefaultConfig = er.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.useDefaultConfig
+          );
+          break;
+        case 5:
+          i.aiRecommendedSwitch = Ai.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.aiRecommendedSwitch
+          );
+          break;
+        case 6:
+          i.aiRecommendedLevel = Ii.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.aiRecommendedLevel
+          );
+          break;
+        case 7:
+          i.blocktop = Zi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.blocktop
+          );
+          break;
+        case 8:
+          i.blockscroll = Ci.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.blockscroll
+          );
+          break;
+        case 9:
+          i.blockbottom = ji.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.blockbottom
+          );
+          break;
+        case 10:
+          i.blockcolorful = Wi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.blockcolorful
+          );
+          break;
+        case 11:
+          i.blockrepeat = zi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.blockrepeat
+          );
+          break;
+        case 12:
+          i.blockspecial = Mi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.blockspecial
+          );
+          break;
+        case 13:
+          i.opacity = Xi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.opacity
+          );
+          break;
+        case 14:
+          i.scalingfactor = Ji.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.scalingfactor
+          );
+          break;
+        case 15:
+          i.domain = Hi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.domain
+          );
+          break;
+        case 16:
+          i.speed = qi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.speed
+          );
+          break;
+        case 17:
+          i.enableblocklist = Ki.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.enableblocklist
+          );
+          break;
+        case 18:
+          i.inlinePlayerDanmakuSwitch =
+            $i.internalBinaryRead(
+              e,
+              e.uint32(),
+              n,
+              i.inlinePlayerDanmakuSwitch
+            );
+          break;
         case 19:
-          i.seniorModeSwitch = Gi.internalBinaryRead(e, e.uint32(), n, i.seniorModeSwitch);
+          i.seniorModeSwitch = Gi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.seniorModeSwitch
+          );
           break;
         case 20:
-          i.aiRecommendedLevelV2 = Oi.internalBinaryRead(e, e.uint32(), n, i.aiRecommendedLevelV2);
+          i.aiRecommendedLevelV2 = Oi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.aiRecommendedLevelV2
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     ("0" !== e.ts && t.tag(1, zn.Varint).int64(e.ts),
-      e.switch && Yi.internalBinaryWrite(e.switch, t.tag(2, zn.LengthDelimited).fork(), n).join(),
+      e.switch &&
+        Yi.internalBinaryWrite(
+          e.switch,
+          t.tag(2, zn.LengthDelimited).fork(),
+          n
+        ).join(),
       e.switchSave &&
-        Qi.internalBinaryWrite(e.switchSave, t.tag(3, zn.LengthDelimited).fork(), n).join(),
+        Qi.internalBinaryWrite(
+          e.switchSave,
+          t.tag(3, zn.LengthDelimited).fork(),
+          n
+        ).join(),
       e.useDefaultConfig &&
-        er.internalBinaryWrite(e.useDefaultConfig, t.tag(4, zn.LengthDelimited).fork(), n).join(),
+        er
+          .internalBinaryWrite(
+            e.useDefaultConfig,
+            t.tag(4, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
       e.aiRecommendedSwitch &&
         Ai.internalBinaryWrite(
           e.aiRecommendedSwitch,
@@ -7370,33 +10294,97 @@ const yi = new (class extends Pa {
           n
         ).join(),
       e.aiRecommendedLevel &&
-        Ii.internalBinaryWrite(e.aiRecommendedLevel, t.tag(6, zn.LengthDelimited).fork(), n).join(),
+        Ii.internalBinaryWrite(
+          e.aiRecommendedLevel,
+          t.tag(6, zn.LengthDelimited).fork(),
+          n
+        ).join(),
       e.blocktop &&
-        Zi.internalBinaryWrite(e.blocktop, t.tag(7, zn.LengthDelimited).fork(), n).join(),
+        Zi.internalBinaryWrite(
+          e.blocktop,
+          t.tag(7, zn.LengthDelimited).fork(),
+          n
+        ).join(),
       e.blockscroll &&
-        Ci.internalBinaryWrite(e.blockscroll, t.tag(8, zn.LengthDelimited).fork(), n).join(),
+        Ci.internalBinaryWrite(
+          e.blockscroll,
+          t.tag(8, zn.LengthDelimited).fork(),
+          n
+        ).join(),
       e.blockbottom &&
-        ji.internalBinaryWrite(e.blockbottom, t.tag(9, zn.LengthDelimited).fork(), n).join(),
+        ji
+          .internalBinaryWrite(
+            e.blockbottom,
+            t.tag(9, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
       e.blockcolorful &&
-        Wi.internalBinaryWrite(e.blockcolorful, t.tag(10, zn.LengthDelimited).fork(), n).join(),
+        Wi.internalBinaryWrite(
+          e.blockcolorful,
+          t.tag(10, zn.LengthDelimited).fork(),
+          n
+        ).join(),
       e.blockrepeat &&
-        zi.internalBinaryWrite(e.blockrepeat, t.tag(11, zn.LengthDelimited).fork(), n).join(),
+        zi
+          .internalBinaryWrite(
+            e.blockrepeat,
+            t.tag(11, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
       e.blockspecial &&
-        Mi.internalBinaryWrite(e.blockspecial, t.tag(12, zn.LengthDelimited).fork(), n).join(),
+        Mi.internalBinaryWrite(
+          e.blockspecial,
+          t.tag(12, zn.LengthDelimited).fork(),
+          n
+        ).join(),
       e.opacity &&
-        Xi.internalBinaryWrite(e.opacity, t.tag(13, zn.LengthDelimited).fork(), n).join(),
+        Xi.internalBinaryWrite(
+          e.opacity,
+          t.tag(13, zn.LengthDelimited).fork(),
+          n
+        ).join(),
       e.scalingfactor &&
-        Ji.internalBinaryWrite(e.scalingfactor, t.tag(14, zn.LengthDelimited).fork(), n).join(),
-      e.domain && Hi.internalBinaryWrite(e.domain, t.tag(15, zn.LengthDelimited).fork(), n).join(),
-      e.speed && qi.internalBinaryWrite(e.speed, t.tag(16, zn.LengthDelimited).fork(), n).join(),
+        Ji.internalBinaryWrite(
+          e.scalingfactor,
+          t.tag(14, zn.LengthDelimited).fork(),
+          n
+        ).join(),
+      e.domain &&
+        Hi.internalBinaryWrite(
+          e.domain,
+          t.tag(15, zn.LengthDelimited).fork(),
+          n
+        ).join(),
+      e.speed &&
+        qi
+          .internalBinaryWrite(
+            e.speed,
+            t.tag(16, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
       e.enableblocklist &&
-        Ki.internalBinaryWrite(e.enableblocklist, t.tag(17, zn.LengthDelimited).fork(), n).join(),
+        Ki.internalBinaryWrite(
+          e.enableblocklist,
+          t.tag(17, zn.LengthDelimited).fork(),
+          n
+        ).join(),
       e.inlinePlayerDanmakuSwitch &&
         $i
-          .internalBinaryWrite(e.inlinePlayerDanmakuSwitch, t.tag(18, zn.LengthDelimited).fork(), n)
+          .internalBinaryWrite(
+            e.inlinePlayerDanmakuSwitch,
+            t.tag(18, zn.LengthDelimited).fork(),
+            n
+          )
           .join(),
       e.seniorModeSwitch &&
-        Gi.internalBinaryWrite(e.seniorModeSwitch, t.tag(19, zn.LengthDelimited).fork(), n).join(),
+        Gi.internalBinaryWrite(
+          e.seniorModeSwitch,
+          t.tag(19, zn.LengthDelimited).fork(),
+          n
+        ).join(),
       e.aiRecommendedLevelV2 &&
         Oi.internalBinaryWrite(
           e.aiRecommendedLevelV2,
@@ -7404,7 +10392,11 @@ const yi = new (class extends Pa {
           n
         ).join());
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const wi = new (class extends Pa {
@@ -7415,8 +10407,15 @@ const wi = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.pageSize = "0"), (t.total = "0"), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.pageSize = "0"),
+      (t.total = "0"),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -7433,32 +10432,75 @@ const wi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("0" !== e.pageSize && t.tag(1, zn.Varint).int64(e.pageSize),
-      "0" !== e.total && t.tag(2, zn.Varint).int64(e.total));
+    ("0" !== e.pageSize &&
+      t.tag(1, zn.Varint).int64(e.pageSize),
+      "0" !== e.total &&
+        t.tag(2, zn.Varint).int64(e.total));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const _i = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DmSegMobileReply", [
-      { no: 1, name: "elems", kind: "message", repeat: 2, T: () => oi },
-      { no: 2, name: "state", kind: "scalar", T: 5 },
-      { no: 3, name: "ai_flag", kind: "message", T: () => si },
-      { no: 5, name: "colorfulSrc", kind: "message", repeat: 2, T: () => fi }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DmSegMobileReply",
+      [
+        {
+          no: 1,
+          name: "elems",
+          kind: "message",
+          repeat: 2,
+          T: () => oi
+        },
+        { no: 2, name: "state", kind: "scalar", T: 5 },
+        {
+          no: 3,
+          name: "ai_flag",
+          kind: "message",
+          T: () => si
+        },
+        {
+          no: 5,
+          name: "colorfulSrc",
+          kind: "message",
+          repeat: 2,
+          T: () => fi
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.elems = []), (t.state = 0), (t.colorfulSrc = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.elems = []),
+      (t.state = 0),
+      (t.colorfulSrc = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -7467,54 +10509,106 @@ const _i = new (class extends Pa {
       let [t, a] = e.tag();
       switch (t) {
         case 1:
-          i.elems.push(oi.internalBinaryRead(e, e.uint32(), n));
+          i.elems.push(
+            oi.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         case 2:
           i.state = e.int32();
           break;
         case 3:
-          i.aiFlag = si.internalBinaryRead(e, e.uint32(), n, i.aiFlag);
+          i.aiFlag = si.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.aiFlag
+          );
           break;
         case 5:
-          i.colorfulSrc.push(fi.internalBinaryRead(e, e.uint32(), n));
+          i.colorfulSrc.push(
+            fi.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     for (let a = 0; a < e.elems.length; a++)
-      oi.internalBinaryWrite(e.elems[a], t.tag(1, zn.LengthDelimited).fork(), n).join();
+      oi.internalBinaryWrite(
+        e.elems[a],
+        t.tag(1, zn.LengthDelimited).fork(),
+        n
+      ).join();
     (0 !== e.state && t.tag(2, zn.Varint).int32(e.state),
-      e.aiFlag && si.internalBinaryWrite(e.aiFlag, t.tag(3, zn.LengthDelimited).fork(), n).join());
+      e.aiFlag &&
+        si
+          .internalBinaryWrite(
+            e.aiFlag,
+            t.tag(3, zn.LengthDelimited).fork(),
+            n
+          )
+          .join());
     for (let a = 0; a < e.colorfulSrc.length; a++)
-      fi.internalBinaryWrite(e.colorfulSrc[a], t.tag(5, zn.LengthDelimited).fork(), n).join();
+      fi.internalBinaryWrite(
+        e.colorfulSrc[a],
+        t.tag(5, zn.LengthDelimited).fork(),
+        n
+      ).join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const vi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DmSegMobileReq", [
-      { no: 1, name: "pid", kind: "scalar", T: 3 },
-      { no: 2, name: "oid", kind: "scalar", T: 3 },
-      { no: 3, name: "type", kind: "scalar", T: 5 },
-      { no: 4, name: "segment_index", kind: "scalar", T: 3 },
-      { no: 5, name: "teenagers_mode", kind: "scalar", T: 5 },
-      { no: 6, name: "ps", kind: "scalar", T: 3 },
-      { no: 7, name: "pe", kind: "scalar", T: 3 },
-      { no: 8, name: "pull_mode", kind: "scalar", T: 5 },
-      { no: 9, name: "from_scene", kind: "scalar", T: 5 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DmSegMobileReq",
+      [
+        { no: 1, name: "pid", kind: "scalar", T: 3 },
+        { no: 2, name: "oid", kind: "scalar", T: 3 },
+        { no: 3, name: "type", kind: "scalar", T: 5 },
+        {
+          no: 4,
+          name: "segment_index",
+          kind: "scalar",
+          T: 3
+        },
+        {
+          no: 5,
+          name: "teenagers_mode",
+          kind: "scalar",
+          T: 5
+        },
+        { no: 6, name: "ps", kind: "scalar", T: 3 },
+        { no: 7, name: "pe", kind: "scalar", T: 3 },
+        { no: 8, name: "pull_mode", kind: "scalar", T: 5 },
+        { no: 9, name: "from_scene", kind: "scalar", T: 5 }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.pid = "0"),
       (t.oid = "0"),
@@ -7565,9 +10659,18 @@ const vi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -7576,26 +10679,50 @@ const vi = new (class extends Pa {
     ("0" !== e.pid && t.tag(1, zn.Varint).int64(e.pid),
       "0" !== e.oid && t.tag(2, zn.Varint).int64(e.oid),
       0 !== e.type && t.tag(3, zn.Varint).int32(e.type),
-      "0" !== e.segmentIndex && t.tag(4, zn.Varint).int64(e.segmentIndex),
-      0 !== e.teenagersMode && t.tag(5, zn.Varint).int32(e.teenagersMode),
+      "0" !== e.segmentIndex &&
+        t.tag(4, zn.Varint).int64(e.segmentIndex),
+      0 !== e.teenagersMode &&
+        t.tag(5, zn.Varint).int32(e.teenagersMode),
       "0" !== e.ps && t.tag(6, zn.Varint).int64(e.ps),
       "0" !== e.pe && t.tag(7, zn.Varint).int64(e.pe),
-      0 !== e.pullMode && t.tag(8, zn.Varint).int32(e.pullMode),
-      0 !== e.fromScene && t.tag(9, zn.Varint).int32(e.fromScene));
+      0 !== e.pullMode &&
+        t.tag(8, zn.Varint).int32(e.pullMode),
+      0 !== e.fromScene &&
+        t.tag(9, zn.Varint).int32(e.fromScene));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ti = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DmSegOttReply", [
-      { no: 1, name: "closed", kind: "scalar", T: 8 },
-      { no: 2, name: "elems", kind: "message", repeat: 2, T: () => oi }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DmSegOttReply",
+      [
+        { no: 1, name: "closed", kind: "scalar", T: 8 },
+        {
+          no: 2,
+          name: "elems",
+          kind: "message",
+          repeat: 2,
+          T: () => oi
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.closed = !1), (t.elems = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.closed = !1),
+      (t.elems = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -7607,14 +10734,25 @@ const Ti = new (class extends Pa {
           i.closed = e.bool();
           break;
         case 2:
-          i.elems.push(oi.internalBinaryRead(e, e.uint32(), n));
+          i.elems.push(
+            oi.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -7622,9 +10760,17 @@ const Ti = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.closed && t.tag(1, zn.Varint).bool(e.closed);
     for (let a = 0; a < e.elems.length; a++)
-      oi.internalBinaryWrite(e.elems[a], t.tag(2, zn.LengthDelimited).fork(), n).join();
+      oi.internalBinaryWrite(
+        e.elems[a],
+        t.tag(2, zn.LengthDelimited).fork(),
+        n
+      ).join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Bi = new (class extends Pa {
@@ -7637,7 +10783,9 @@ const Bi = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.pid = "0"),
       (t.oid = "0"),
@@ -7668,9 +10816,18 @@ const Bi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -7679,21 +10836,42 @@ const Bi = new (class extends Pa {
     ("0" !== e.pid && t.tag(1, zn.Varint).int64(e.pid),
       "0" !== e.oid && t.tag(2, zn.Varint).int64(e.oid),
       0 !== e.type && t.tag(3, zn.Varint).int32(e.type),
-      "0" !== e.segmentIndex && t.tag(4, zn.Varint).int64(e.segmentIndex));
+      "0" !== e.segmentIndex &&
+        t.tag(4, zn.Varint).int64(e.segmentIndex));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Di = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DmSegSDKReply", [
-      { no: 1, name: "closed", kind: "scalar", T: 8 },
-      { no: 2, name: "elems", kind: "message", repeat: 2, T: () => oi }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DmSegSDKReply",
+      [
+        { no: 1, name: "closed", kind: "scalar", T: 8 },
+        {
+          no: 2,
+          name: "elems",
+          kind: "message",
+          repeat: 2,
+          T: () => oi
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.closed = !1), (t.elems = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.closed = !1),
+      (t.elems = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -7705,14 +10883,25 @@ const Di = new (class extends Pa {
           i.closed = e.bool();
           break;
         case 2:
-          i.elems.push(oi.internalBinaryRead(e, e.uint32(), n));
+          i.elems.push(
+            oi.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -7720,9 +10909,17 @@ const Di = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.closed && t.tag(1, zn.Varint).bool(e.closed);
     for (let a = 0; a < e.elems.length; a++)
-      oi.internalBinaryWrite(e.elems[a], t.tag(2, zn.LengthDelimited).fork(), n).join();
+      oi.internalBinaryWrite(
+        e.elems[a],
+        t.tag(2, zn.LengthDelimited).fork(),
+        n
+      ).join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const xi = new (class extends Pa {
@@ -7735,7 +10932,9 @@ const xi = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.pid = "0"),
       (t.oid = "0"),
@@ -7766,9 +10965,18 @@ const xi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -7777,42 +10985,79 @@ const xi = new (class extends Pa {
     ("0" !== e.pid && t.tag(1, zn.Varint).int64(e.pid),
       "0" !== e.oid && t.tag(2, zn.Varint).int64(e.oid),
       0 !== e.type && t.tag(3, zn.Varint).int32(e.type),
-      "0" !== e.segmentIndex && t.tag(4, zn.Varint).int64(e.segmentIndex));
+      "0" !== e.segmentIndex &&
+        t.tag(4, zn.Varint).int64(e.segmentIndex));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Si = new (class extends Pa {
   constructor() {
     super("bilibili.community.service.dm.v1.CommandDms", [
-      { no: 1, name: "data", kind: "message", repeat: 2, T: () => ri }
+      {
+        no: 1,
+        name: "data",
+        kind: "message",
+        repeat: 2,
+        T: () => ri
+      }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.data = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.data = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
       r = e.pos + t;
     for (; e.pos < r;) {
       let [t, a] = e.tag();
-      if (1 === t) i.data.push(ri.internalBinaryRead(e, e.uint32(), n));
+      if (1 === t)
+        i.data.push(
+          ri.internalBinaryRead(e, e.uint32(), n)
+        );
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     for (let a = 0; a < e.data.length; a++)
-      ri.internalBinaryWrite(e.data[a], t.tag(1, zn.LengthDelimited).fork(), n).join();
+      ri.internalBinaryWrite(
+        e.data[a],
+        t.tag(1, zn.LengthDelimited).fork(),
+        n
+      ).join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ni = new (class extends Pa {
@@ -7820,28 +11065,117 @@ const Ni = new (class extends Pa {
     super("bilibili.community.service.dm.v1.DmViewReply", [
       { no: 1, name: "closed", kind: "scalar", T: 8 },
       { no: 2, name: "mask", kind: "message", T: () => ur },
-      { no: 3, name: "subtitle", kind: "message", T: () => hr },
-      { no: 4, name: "special_dms", kind: "scalar", repeat: 2, T: 9 },
-      { no: 5, name: "ai_flag", kind: "message", T: () => ci },
-      { no: 6, name: "player_config", kind: "message", T: () => pi },
-      { no: 7, name: "send_box_style", kind: "scalar", T: 5 },
+      {
+        no: 3,
+        name: "subtitle",
+        kind: "message",
+        T: () => hr
+      },
+      {
+        no: 4,
+        name: "special_dms",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
+      {
+        no: 5,
+        name: "ai_flag",
+        kind: "message",
+        T: () => ci
+      },
+      {
+        no: 6,
+        name: "player_config",
+        kind: "message",
+        T: () => pi
+      },
+      {
+        no: 7,
+        name: "send_box_style",
+        kind: "scalar",
+        T: 5
+      },
       { no: 8, name: "allow", kind: "scalar", T: 8 },
       { no: 9, name: "check_box", kind: "scalar", T: 9 },
-      { no: 10, name: "check_box_show_msg", kind: "scalar", T: 9 },
-      { no: 11, name: "text_placeholder", kind: "scalar", T: 9 },
-      { no: 12, name: "input_placeholder", kind: "scalar", T: 9 },
-      { no: 13, name: "report_filter_content", kind: "scalar", repeat: 2, T: 9 },
-      { no: 14, name: "expo_report", kind: "message", T: () => Ui },
-      { no: 15, name: "buzzword_config", kind: "message", T: () => Qa },
-      { no: 16, name: "expressions", kind: "message", repeat: 2, T: () => Li },
-      { no: 17, name: "post_panel", kind: "message", repeat: 2, T: () => tr },
-      { no: 18, name: "activity_meta", kind: "scalar", repeat: 2, T: 9 },
-      { no: 19, name: "post_panel2", kind: "message", repeat: 2, T: () => nr },
-      { no: 22, name: "commandDms", kind: "message", repeat: 2, T: () => Si }
+      {
+        no: 10,
+        name: "check_box_show_msg",
+        kind: "scalar",
+        T: 9
+      },
+      {
+        no: 11,
+        name: "text_placeholder",
+        kind: "scalar",
+        T: 9
+      },
+      {
+        no: 12,
+        name: "input_placeholder",
+        kind: "scalar",
+        T: 9
+      },
+      {
+        no: 13,
+        name: "report_filter_content",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
+      {
+        no: 14,
+        name: "expo_report",
+        kind: "message",
+        T: () => Ui
+      },
+      {
+        no: 15,
+        name: "buzzword_config",
+        kind: "message",
+        T: () => Qa
+      },
+      {
+        no: 16,
+        name: "expressions",
+        kind: "message",
+        repeat: 2,
+        T: () => Li
+      },
+      {
+        no: 17,
+        name: "post_panel",
+        kind: "message",
+        repeat: 2,
+        T: () => tr
+      },
+      {
+        no: 18,
+        name: "activity_meta",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
+      {
+        no: 19,
+        name: "post_panel2",
+        kind: "message",
+        repeat: 2,
+        T: () => nr
+      },
+      {
+        no: 22,
+        name: "commandDms",
+        kind: "message",
+        repeat: 2,
+        T: () => Si
+      }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.closed = !1),
       (t.specialDms = []),
@@ -7871,19 +11205,39 @@ const Ni = new (class extends Pa {
           i.closed = e.bool();
           break;
         case 2:
-          i.mask = ur.internalBinaryRead(e, e.uint32(), n, i.mask);
+          i.mask = ur.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.mask
+          );
           break;
         case 3:
-          i.subtitle = hr.internalBinaryRead(e, e.uint32(), n, i.subtitle);
+          i.subtitle = hr.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.subtitle
+          );
           break;
         case 4:
           i.specialDms.push(e.string());
           break;
         case 5:
-          i.aiFlag = ci.internalBinaryRead(e, e.uint32(), n, i.aiFlag);
+          i.aiFlag = ci.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.aiFlag
+          );
           break;
         case 6:
-          i.playerConfig = pi.internalBinaryRead(e, e.uint32(), n, i.playerConfig);
+          i.playerConfig = pi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.playerConfig
+          );
           break;
         case 7:
           i.sendBoxStyle = e.int32();
@@ -7907,70 +11261,166 @@ const Ni = new (class extends Pa {
           i.reportFilterContent.push(e.string());
           break;
         case 14:
-          i.expoReport = Ui.internalBinaryRead(e, e.uint32(), n, i.expoReport);
+          i.expoReport = Ui.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.expoReport
+          );
           break;
         case 15:
-          i.buzzwordConfig = Qa.internalBinaryRead(e, e.uint32(), n, i.buzzwordConfig);
+          i.buzzwordConfig = Qa.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.buzzwordConfig
+          );
           break;
         case 16:
-          i.expressions.push(Li.internalBinaryRead(e, e.uint32(), n));
+          i.expressions.push(
+            Li.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         case 17:
-          i.postPanel.push(tr.internalBinaryRead(e, e.uint32(), n));
+          i.postPanel.push(
+            tr.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         case 18:
           i.activityMeta.push(e.string());
           break;
         case 19:
-          i.postPanel2.push(nr.internalBinaryRead(e, e.uint32(), n));
+          i.postPanel2.push(
+            nr.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         case 22:
-          i.commandDms.push(Si.internalBinaryRead(e, e.uint32(), n));
+          i.commandDms.push(
+            Si.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     (!1 !== e.closed && t.tag(1, zn.Varint).bool(e.closed),
-      e.mask && ur.internalBinaryWrite(e.mask, t.tag(2, zn.LengthDelimited).fork(), n).join(),
+      e.mask &&
+        ur
+          .internalBinaryWrite(
+            e.mask,
+            t.tag(2, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
       e.subtitle &&
-        hr.internalBinaryWrite(e.subtitle, t.tag(3, zn.LengthDelimited).fork(), n).join());
+        hr
+          .internalBinaryWrite(
+            e.subtitle,
+            t.tag(3, zn.LengthDelimited).fork(),
+            n
+          )
+          .join());
     for (let n = 0; n < e.specialDms.length; n++)
       t.tag(4, zn.LengthDelimited).string(e.specialDms[n]);
-    (e.aiFlag && ci.internalBinaryWrite(e.aiFlag, t.tag(5, zn.LengthDelimited).fork(), n).join(),
+    (e.aiFlag &&
+      ci
+        .internalBinaryWrite(
+          e.aiFlag,
+          t.tag(5, zn.LengthDelimited).fork(),
+          n
+        )
+        .join(),
       e.playerConfig &&
-        pi.internalBinaryWrite(e.playerConfig, t.tag(6, zn.LengthDelimited).fork(), n).join(),
-      0 !== e.sendBoxStyle && t.tag(7, zn.Varint).int32(e.sendBoxStyle),
+        pi
+          .internalBinaryWrite(
+            e.playerConfig,
+            t.tag(6, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
+      0 !== e.sendBoxStyle &&
+        t.tag(7, zn.Varint).int32(e.sendBoxStyle),
       !1 !== e.allow && t.tag(8, zn.Varint).bool(e.allow),
-      "" !== e.checkBox && t.tag(9, zn.LengthDelimited).string(e.checkBox),
-      "" !== e.checkBoxShowMsg && t.tag(10, zn.LengthDelimited).string(e.checkBoxShowMsg),
-      "" !== e.textPlaceholder && t.tag(11, zn.LengthDelimited).string(e.textPlaceholder),
-      "" !== e.inputPlaceholder && t.tag(12, zn.LengthDelimited).string(e.inputPlaceholder));
+      "" !== e.checkBox &&
+        t.tag(9, zn.LengthDelimited).string(e.checkBox),
+      "" !== e.checkBoxShowMsg &&
+        t
+          .tag(10, zn.LengthDelimited)
+          .string(e.checkBoxShowMsg),
+      "" !== e.textPlaceholder &&
+        t
+          .tag(11, zn.LengthDelimited)
+          .string(e.textPlaceholder),
+      "" !== e.inputPlaceholder &&
+        t
+          .tag(12, zn.LengthDelimited)
+          .string(e.inputPlaceholder));
     for (let n = 0; n < e.reportFilterContent.length; n++)
-      t.tag(13, zn.LengthDelimited).string(e.reportFilterContent[n]);
+      t.tag(13, zn.LengthDelimited).string(
+        e.reportFilterContent[n]
+      );
     (e.expoReport &&
-      Ui.internalBinaryWrite(e.expoReport, t.tag(14, zn.LengthDelimited).fork(), n).join(),
+      Ui.internalBinaryWrite(
+        e.expoReport,
+        t.tag(14, zn.LengthDelimited).fork(),
+        n
+      ).join(),
       e.buzzwordConfig &&
-        Qa.internalBinaryWrite(e.buzzwordConfig, t.tag(15, zn.LengthDelimited).fork(), n).join());
+        Qa.internalBinaryWrite(
+          e.buzzwordConfig,
+          t.tag(15, zn.LengthDelimited).fork(),
+          n
+        ).join());
     for (let a = 0; a < e.expressions.length; a++)
-      Li.internalBinaryWrite(e.expressions[a], t.tag(16, zn.LengthDelimited).fork(), n).join();
+      Li.internalBinaryWrite(
+        e.expressions[a],
+        t.tag(16, zn.LengthDelimited).fork(),
+        n
+      ).join();
     for (let a = 0; a < e.postPanel.length; a++)
-      tr.internalBinaryWrite(e.postPanel[a], t.tag(17, zn.LengthDelimited).fork(), n).join();
+      tr.internalBinaryWrite(
+        e.postPanel[a],
+        t.tag(17, zn.LengthDelimited).fork(),
+        n
+      ).join();
     for (let n = 0; n < e.activityMeta.length; n++)
-      t.tag(18, zn.LengthDelimited).string(e.activityMeta[n]);
+      t.tag(18, zn.LengthDelimited).string(
+        e.activityMeta[n]
+      );
     for (let a = 0; a < e.postPanel2.length; a++)
-      nr.internalBinaryWrite(e.postPanel2[a], t.tag(19, zn.LengthDelimited).fork(), n).join();
+      nr.internalBinaryWrite(
+        e.postPanel2[a],
+        t.tag(19, zn.LengthDelimited).fork(),
+        n
+      ).join();
     for (let a = 0; a < e.commandDms.length; a++)
-      Si.internalBinaryWrite(e.commandDms[a], t.tag(22, zn.LengthDelimited).fork(), n).join();
+      Si.internalBinaryWrite(
+        e.commandDms[a],
+        t.tag(22, zn.LengthDelimited).fork(),
+        n
+      ).join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ri = new (class extends Pa {
@@ -7984,7 +11434,9 @@ const Ri = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.pid = "0"),
       (t.oid = "0"),
@@ -8019,9 +11471,18 @@ const Ri = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -8030,33 +11491,95 @@ const Ri = new (class extends Pa {
     ("0" !== e.pid && t.tag(1, zn.Varint).int64(e.pid),
       "0" !== e.oid && t.tag(2, zn.Varint).int64(e.oid),
       0 !== e.type && t.tag(3, zn.Varint).int32(e.type),
-      "" !== e.spmid && t.tag(4, zn.LengthDelimited).string(e.spmid),
-      0 !== e.isHardBoot && t.tag(5, zn.Varint).int32(e.isHardBoot));
+      "" !== e.spmid &&
+        t.tag(4, zn.LengthDelimited).string(e.spmid),
+      0 !== e.isHardBoot &&
+        t.tag(5, zn.Varint).int32(e.isHardBoot));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.DmWebViewReply", [
-      { no: 1, name: "state", kind: "scalar", T: 5 },
-      { no: 2, name: "text", kind: "scalar", T: 9 },
-      { no: 3, name: "text_side", kind: "scalar", T: 9 },
-      { no: 4, name: "dm_sge", kind: "message", T: () => wi },
-      { no: 5, name: "flag", kind: "message", T: () => ci },
-      { no: 6, name: "special_dms", kind: "scalar", repeat: 2, T: 9 },
-      { no: 7, name: "check_box", kind: "scalar", T: 8 },
-      { no: 8, name: "count", kind: "scalar", T: 3 },
-      { no: 9, name: "commandDms", kind: "message", repeat: 2, T: () => ri },
-      { no: 10, name: "player_config", kind: "message", T: () => gi },
-      { no: 11, name: "report_filter_content", kind: "scalar", repeat: 2, T: 9 },
-      { no: 12, name: "expressions", kind: "message", repeat: 2, T: () => Li },
-      { no: 13, name: "post_panel", kind: "message", repeat: 2, T: () => tr },
-      { no: 14, name: "activity_meta", kind: "scalar", repeat: 2, T: 9 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.DmWebViewReply",
+      [
+        { no: 1, name: "state", kind: "scalar", T: 5 },
+        { no: 2, name: "text", kind: "scalar", T: 9 },
+        { no: 3, name: "text_side", kind: "scalar", T: 9 },
+        {
+          no: 4,
+          name: "dm_sge",
+          kind: "message",
+          T: () => wi
+        },
+        {
+          no: 5,
+          name: "flag",
+          kind: "message",
+          T: () => ci
+        },
+        {
+          no: 6,
+          name: "special_dms",
+          kind: "scalar",
+          repeat: 2,
+          T: 9
+        },
+        { no: 7, name: "check_box", kind: "scalar", T: 8 },
+        { no: 8, name: "count", kind: "scalar", T: 3 },
+        {
+          no: 9,
+          name: "commandDms",
+          kind: "message",
+          repeat: 2,
+          T: () => ri
+        },
+        {
+          no: 10,
+          name: "player_config",
+          kind: "message",
+          T: () => gi
+        },
+        {
+          no: 11,
+          name: "report_filter_content",
+          kind: "scalar",
+          repeat: 2,
+          T: 9
+        },
+        {
+          no: 12,
+          name: "expressions",
+          kind: "message",
+          repeat: 2,
+          T: () => Li
+        },
+        {
+          no: 13,
+          name: "post_panel",
+          kind: "message",
+          repeat: 2,
+          T: () => tr
+        },
+        {
+          no: 14,
+          name: "activity_meta",
+          kind: "scalar",
+          repeat: 2,
+          T: 9
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.state = 0),
       (t.text = ""),
@@ -8089,10 +11612,20 @@ new (class extends Pa {
           i.textSide = e.string();
           break;
         case 4:
-          i.dmSge = wi.internalBinaryRead(e, e.uint32(), n, i.dmSge);
+          i.dmSge = wi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.dmSge
+          );
           break;
         case 5:
-          i.flag = ci.internalBinaryRead(e, e.uint32(), n, i.flag);
+          i.flag = ci.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.flag
+          );
           break;
         case 6:
           i.specialDms.push(e.string());
@@ -8104,19 +11637,30 @@ new (class extends Pa {
           i.count = e.int64().toString();
           break;
         case 9:
-          i.commandDms.push(ri.internalBinaryRead(e, e.uint32(), n));
+          i.commandDms.push(
+            ri.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         case 10:
-          i.playerConfig = gi.internalBinaryRead(e, e.uint32(), n, i.playerConfig);
+          i.playerConfig = gi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.playerConfig
+          );
           break;
         case 11:
           i.reportFilterContent.push(e.string());
           break;
         case 12:
-          i.expressions.push(Li.internalBinaryRead(e, e.uint32(), n));
+          i.expressions.push(
+            Li.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         case 13:
-          i.postPanel.push(tr.internalBinaryRead(e, e.uint32(), n));
+          i.postPanel.push(
+            tr.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         case 14:
           i.activityMeta.push(e.string());
@@ -8124,48 +11668,112 @@ new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     (0 !== e.state && t.tag(1, zn.Varint).int32(e.state),
-      "" !== e.text && t.tag(2, zn.LengthDelimited).string(e.text),
-      "" !== e.textSide && t.tag(3, zn.LengthDelimited).string(e.textSide),
-      e.dmSge && wi.internalBinaryWrite(e.dmSge, t.tag(4, zn.LengthDelimited).fork(), n).join(),
-      e.flag && ci.internalBinaryWrite(e.flag, t.tag(5, zn.LengthDelimited).fork(), n).join());
+      "" !== e.text &&
+        t.tag(2, zn.LengthDelimited).string(e.text),
+      "" !== e.textSide &&
+        t.tag(3, zn.LengthDelimited).string(e.textSide),
+      e.dmSge &&
+        wi
+          .internalBinaryWrite(
+            e.dmSge,
+            t.tag(4, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
+      e.flag &&
+        ci
+          .internalBinaryWrite(
+            e.flag,
+            t.tag(5, zn.LengthDelimited).fork(),
+            n
+          )
+          .join());
     for (let n = 0; n < e.specialDms.length; n++)
       t.tag(6, zn.LengthDelimited).string(e.specialDms[n]);
-    (!1 !== e.checkBox && t.tag(7, zn.Varint).bool(e.checkBox),
-      "0" !== e.count && t.tag(8, zn.Varint).int64(e.count));
+    (!1 !== e.checkBox &&
+      t.tag(7, zn.Varint).bool(e.checkBox),
+      "0" !== e.count &&
+        t.tag(8, zn.Varint).int64(e.count));
     for (let a = 0; a < e.commandDms.length; a++)
-      ri.internalBinaryWrite(e.commandDms[a], t.tag(9, zn.LengthDelimited).fork(), n).join();
+      ri.internalBinaryWrite(
+        e.commandDms[a],
+        t.tag(9, zn.LengthDelimited).fork(),
+        n
+      ).join();
     e.playerConfig &&
-      gi.internalBinaryWrite(e.playerConfig, t.tag(10, zn.LengthDelimited).fork(), n).join();
+      gi
+        .internalBinaryWrite(
+          e.playerConfig,
+          t.tag(10, zn.LengthDelimited).fork(),
+          n
+        )
+        .join();
     for (let n = 0; n < e.reportFilterContent.length; n++)
-      t.tag(11, zn.LengthDelimited).string(e.reportFilterContent[n]);
+      t.tag(11, zn.LengthDelimited).string(
+        e.reportFilterContent[n]
+      );
     for (let a = 0; a < e.expressions.length; a++)
-      Li.internalBinaryWrite(e.expressions[a], t.tag(12, zn.LengthDelimited).fork(), n).join();
+      Li.internalBinaryWrite(
+        e.expressions[a],
+        t.tag(12, zn.LengthDelimited).fork(),
+        n
+      ).join();
     for (let a = 0; a < e.postPanel.length; a++)
-      tr.internalBinaryWrite(e.postPanel[a], t.tag(13, zn.LengthDelimited).fork(), n).join();
+      tr.internalBinaryWrite(
+        e.postPanel[a],
+        t.tag(13, zn.LengthDelimited).fork(),
+        n
+      ).join();
     for (let n = 0; n < e.activityMeta.length; n++)
-      t.tag(14, zn.LengthDelimited).string(e.activityMeta[n]);
+      t.tag(14, zn.LengthDelimited).string(
+        e.activityMeta[n]
+      );
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ui = new (class extends Pa {
   constructor() {
     super("bilibili.community.service.dm.v1.ExpoReport", [
-      { no: 1, name: "should_report_at_end", kind: "scalar", T: 8 }
+      {
+        no: 1,
+        name: "should_report_at_end",
+        kind: "scalar",
+        T: 8
+      }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.shouldReportAtEnd = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.shouldReportAtEnd = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8176,30 +11784,64 @@ const Ui = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    !1 !== e.shouldReportAtEnd && t.tag(1, zn.Varint).bool(e.shouldReportAtEnd);
+    !1 !== e.shouldReportAtEnd &&
+      t.tag(1, zn.Varint).bool(e.shouldReportAtEnd);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ei = new (class extends Pa {
   constructor() {
     super("bilibili.community.service.dm.v1.Expression", [
-      { no: 1, name: "keyword", kind: "scalar", repeat: 2, T: 9 },
+      {
+        no: 1,
+        name: "keyword",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
       { no: 2, name: "url", kind: "scalar", T: 9 },
-      { no: 3, name: "period", kind: "message", repeat: 2, T: () => Vi }
+      {
+        no: 3,
+        name: "period",
+        kind: "message",
+        repeat: 2,
+        T: () => Vi
+      }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.keyword = []), (t.url = ""), (t.period = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.keyword = []),
+      (t.url = ""),
+      (t.period = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8214,69 +11856,129 @@ const Ei = new (class extends Pa {
           i.url = e.string();
           break;
         case 3:
-          i.period.push(Vi.internalBinaryRead(e, e.uint32(), n));
+          i.period.push(
+            Vi.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    for (let n = 0; n < e.keyword.length; n++) t.tag(1, zn.LengthDelimited).string(e.keyword[n]);
-    "" !== e.url && t.tag(2, zn.LengthDelimited).string(e.url);
+    for (let n = 0; n < e.keyword.length; n++)
+      t.tag(1, zn.LengthDelimited).string(e.keyword[n]);
+    "" !== e.url &&
+      t.tag(2, zn.LengthDelimited).string(e.url);
     for (let a = 0; a < e.period.length; a++)
-      Vi.internalBinaryWrite(e.period[a], t.tag(3, zn.LengthDelimited).fork(), n).join();
+      Vi.internalBinaryWrite(
+        e.period[a],
+        t.tag(3, zn.LengthDelimited).fork(),
+        n
+      ).join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Li = new (class extends Pa {
   constructor() {
     super("bilibili.community.service.dm.v1.Expressions", [
-      { no: 1, name: "data", kind: "message", repeat: 2, T: () => Ei }
+      {
+        no: 1,
+        name: "data",
+        kind: "message",
+        repeat: 2,
+        T: () => Ei
+      }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.data = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.data = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
       r = e.pos + t;
     for (; e.pos < r;) {
       let [t, a] = e.tag();
-      if (1 === t) i.data.push(Ei.internalBinaryRead(e, e.uint32(), n));
+      if (1 === t)
+        i.data.push(
+          Ei.internalBinaryRead(e, e.uint32(), n)
+        );
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     for (let a = 0; a < e.data.length; a++)
-      Ei.internalBinaryWrite(e.data[a], t.tag(1, zn.LengthDelimited).fork(), n).join();
+      Ei.internalBinaryWrite(
+        e.data[a],
+        t.tag(1, zn.LengthDelimited).fork(),
+        n
+      ).join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const $i = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.InlinePlayerDanmakuSwitch", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.InlinePlayerDanmakuSwitch",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8287,9 +11989,18 @@ const $i = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8297,19 +12008,36 @@ const $i = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Fi = new (class extends Pa {
   constructor() {
     super("bilibili.community.service.dm.v1.Label", [
       { no: 1, name: "title", kind: "scalar", T: 9 },
-      { no: 2, name: "content", kind: "scalar", repeat: 2, T: 9 }
+      {
+        no: 2,
+        name: "content",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.title = ""), (t.content = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.title = ""),
+      (t.content = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8326,31 +12054,59 @@ const Fi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    "" !== e.title && t.tag(1, zn.LengthDelimited).string(e.title);
-    for (let n = 0; n < e.content.length; n++) t.tag(2, zn.LengthDelimited).string(e.content[n]);
+    "" !== e.title &&
+      t.tag(1, zn.LengthDelimited).string(e.title);
+    for (let n = 0; n < e.content.length; n++)
+      t.tag(2, zn.LengthDelimited).string(e.content[n]);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Pi = new (class extends Pa {
   constructor() {
     super("bilibili.community.service.dm.v1.LabelV2", [
       { no: 1, name: "title", kind: "scalar", T: 9 },
-      { no: 2, name: "content", kind: "scalar", repeat: 2, T: 9 },
-      { no: 3, name: "exposure_once", kind: "scalar", T: 8 },
+      {
+        no: 2,
+        name: "content",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
+      {
+        no: 3,
+        name: "exposure_once",
+        kind: "scalar",
+        T: 8
+      },
       { no: 4, name: "exposure_type", kind: "scalar", T: 5 }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.title = ""),
       (t.content = []),
@@ -8381,20 +12137,37 @@ const Pi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    "" !== e.title && t.tag(1, zn.LengthDelimited).string(e.title);
-    for (let n = 0; n < e.content.length; n++) t.tag(2, zn.LengthDelimited).string(e.content[n]);
-    (!1 !== e.exposureOnce && t.tag(3, zn.Varint).bool(e.exposureOnce),
-      0 !== e.exposureType && t.tag(4, zn.Varint).int32(e.exposureType));
+    "" !== e.title &&
+      t.tag(1, zn.LengthDelimited).string(e.title);
+    for (let n = 0; n < e.content.length; n++)
+      t.tag(2, zn.LengthDelimited).string(e.content[n]);
+    (!1 !== e.exposureOnce &&
+      t.tag(3, zn.Varint).bool(e.exposureOnce),
+      0 !== e.exposureType &&
+        t.tag(4, zn.Varint).int32(e.exposureType));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Vi = new (class extends Pa {
@@ -8405,8 +12178,15 @@ const Vi = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.start = "0"), (t.end = "0"), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.start = "0"),
+      (t.end = "0"),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8423,9 +12203,18 @@ const Vi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -8434,18 +12223,29 @@ const Vi = new (class extends Pa {
     ("0" !== e.start && t.tag(1, zn.Varint).int64(e.start),
       "0" !== e.end && t.tag(2, zn.Varint).int64(e.end));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ii = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuAiRecommendedLevel", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuAiRecommendedLevel",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8456,9 +12256,18 @@ const Ii = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8466,18 +12275,29 @@ const Ii = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Oi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuAiRecommendedLevelV2", [
-      { no: 1, name: "value", kind: "scalar", T: 5 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuAiRecommendedLevelV2",
+      [{ no: 1, name: "value", kind: "scalar", T: 5 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8488,9 +12308,18 @@ const Oi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8498,18 +12327,29 @@ const Oi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     0 !== e.value && t.tag(1, zn.Varint).int32(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ai = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuAiRecommendedSwitch", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuAiRecommendedSwitch",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8520,9 +12360,18 @@ const Ai = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8530,18 +12379,29 @@ const Ai = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ji = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuBlockbottom", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuBlockbottom",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8552,9 +12412,18 @@ const ji = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8562,18 +12431,29 @@ const ji = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Wi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuBlockcolorful", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuBlockcolorful",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8584,9 +12464,18 @@ const Wi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8594,18 +12483,29 @@ const Wi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const zi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuBlockrepeat", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuBlockrepeat",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8616,9 +12516,18 @@ const zi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8626,18 +12535,29 @@ const zi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ci = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuBlockscroll", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuBlockscroll",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8648,9 +12568,18 @@ const Ci = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8658,18 +12587,29 @@ const Ci = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Mi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuBlockspecial", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuBlockspecial",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8680,9 +12620,18 @@ const Mi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8690,18 +12639,29 @@ const Mi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Zi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuBlocktop", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuBlocktop",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8712,9 +12672,18 @@ const Zi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8722,18 +12691,29 @@ const Zi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Hi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuDomain", [
-      { no: 1, name: "value", kind: "scalar", T: 2 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuDomain",
+      [{ no: 1, name: "value", kind: "scalar", T: 2 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8744,9 +12724,18 @@ const Hi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8754,18 +12743,29 @@ const Hi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     0 !== e.value && t.tag(1, zn.Bit32).float(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ki = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuEnableblocklist", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuEnableblocklist",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8776,9 +12776,18 @@ const Ki = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8786,18 +12795,29 @@ const Ki = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Xi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuOpacity", [
-      { no: 1, name: "value", kind: "scalar", T: 2 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuOpacity",
+      [{ no: 1, name: "value", kind: "scalar", T: 2 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8808,9 +12828,18 @@ const Xi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8818,18 +12847,29 @@ const Xi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     0 !== e.value && t.tag(1, zn.Bit32).float(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ji = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuScalingfactor", [
-      { no: 1, name: "value", kind: "scalar", T: 2 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuScalingfactor",
+      [{ no: 1, name: "value", kind: "scalar", T: 2 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8840,9 +12880,18 @@ const Ji = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8850,18 +12899,29 @@ const Ji = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     0 !== e.value && t.tag(1, zn.Bit32).float(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Gi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuSeniorModeSwitch", [
-      { no: 1, name: "value", kind: "scalar", T: 5 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuSeniorModeSwitch",
+      [{ no: 1, name: "value", kind: "scalar", T: 5 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8872,9 +12932,18 @@ const Gi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8882,18 +12951,29 @@ const Gi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     0 !== e.value && t.tag(1, zn.Varint).int32(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const qi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuSpeed", [
-      { no: 1, name: "value", kind: "scalar", T: 5 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuSpeed",
+      [{ no: 1, name: "value", kind: "scalar", T: 5 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8904,9 +12984,18 @@ const qi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8914,19 +13003,33 @@ const qi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     0 !== e.value && t.tag(1, zn.Varint).int32(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Yi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuSwitch", [
-      { no: 1, name: "value", kind: "scalar", T: 8 },
-      { no: 2, name: "can_ignore", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuSwitch",
+      [
+        { no: 1, name: "value", kind: "scalar", T: 8 },
+        { no: 2, name: "can_ignore", kind: "scalar", T: 8 }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), (t.canIgnore = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      (t.canIgnore = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8943,29 +13046,50 @@ const Yi = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     (!1 !== e.value && t.tag(1, zn.Varint).bool(e.value),
-      !1 !== e.canIgnore && t.tag(2, zn.Varint).bool(e.canIgnore));
+      !1 !== e.canIgnore &&
+        t.tag(2, zn.Varint).bool(e.canIgnore));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Qi = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuSwitchSave", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuSwitchSave",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -8976,9 +13100,18 @@ const Qi = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -8986,18 +13119,29 @@ const Qi = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const er = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.PlayerDanmakuUseDefaultConfig", [
-      { no: 1, name: "value", kind: "scalar", T: 8 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.PlayerDanmakuUseDefaultConfig",
+      [{ no: 1, name: "value", kind: "scalar", T: 8 }]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.value = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.value = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -9008,9 +13152,18 @@ const er = new (class extends Pa {
       else {
         let r = n.readUnknownField;
         if ("throw" === r)
-          throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+          throw new globalThis.Error(
+            `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+          );
         let s = e.skip(a);
-        !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+        !1 !== r &&
+          (!0 === r ? Wn.onRead : r)(
+            this.typeName,
+            i,
+            t,
+            a,
+            s
+          );
       }
     }
     return i;
@@ -9018,7 +13171,11 @@ const er = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     !1 !== e.value && t.tag(1, zn.Varint).bool(e.value);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const tr = new (class extends Pa {
@@ -9032,16 +13189,36 @@ const tr = new (class extends Pa {
         no: 5,
         name: "biz_type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.PostPanelBizType", za]
+        T: () => [
+          "bilibili.community.service.dm.v1.PostPanelBizType",
+          za
+        ]
       },
-      { no: 6, name: "click_button", kind: "message", T: () => ai },
-      { no: 7, name: "text_input", kind: "message", T: () => rr },
-      { no: 8, name: "check_box", kind: "message", T: () => ti },
+      {
+        no: 6,
+        name: "click_button",
+        kind: "message",
+        T: () => ai
+      },
+      {
+        no: 7,
+        name: "text_input",
+        kind: "message",
+        T: () => rr
+      },
+      {
+        no: 8,
+        name: "check_box",
+        kind: "message",
+        T: () => ti
+      },
       { no: 9, name: "toast", kind: "message", T: () => or }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.start = "0"),
       (t.end = "0"),
@@ -9074,23 +13251,52 @@ const tr = new (class extends Pa {
           i.bizType = e.int32();
           break;
         case 6:
-          i.clickButton = ai.internalBinaryRead(e, e.uint32(), n, i.clickButton);
+          i.clickButton = ai.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.clickButton
+          );
           break;
         case 7:
-          i.textInput = rr.internalBinaryRead(e, e.uint32(), n, i.textInput);
+          i.textInput = rr.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.textInput
+          );
           break;
         case 8:
-          i.checkBox = ti.internalBinaryRead(e, e.uint32(), n, i.checkBox);
+          i.checkBox = ti.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.checkBox
+          );
           break;
         case 9:
-          i.toast = or.internalBinaryRead(e, e.uint32(), n, i.toast);
+          i.toast = or.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.toast
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -9098,18 +13304,49 @@ const tr = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     ("0" !== e.start && t.tag(1, zn.Varint).int64(e.start),
       "0" !== e.end && t.tag(2, zn.Varint).int64(e.end),
-      "0" !== e.priority && t.tag(3, zn.Varint).int64(e.priority),
+      "0" !== e.priority &&
+        t.tag(3, zn.Varint).int64(e.priority),
       "0" !== e.bizId && t.tag(4, zn.Varint).int64(e.bizId),
-      0 !== e.bizType && t.tag(5, zn.Varint).int32(e.bizType),
+      0 !== e.bizType &&
+        t.tag(5, zn.Varint).int32(e.bizType),
       e.clickButton &&
-        ai.internalBinaryWrite(e.clickButton, t.tag(6, zn.LengthDelimited).fork(), n).join(),
+        ai
+          .internalBinaryWrite(
+            e.clickButton,
+            t.tag(6, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
       e.textInput &&
-        rr.internalBinaryWrite(e.textInput, t.tag(7, zn.LengthDelimited).fork(), n).join(),
+        rr
+          .internalBinaryWrite(
+            e.textInput,
+            t.tag(7, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
       e.checkBox &&
-        ti.internalBinaryWrite(e.checkBox, t.tag(8, zn.LengthDelimited).fork(), n).join(),
-      e.toast && or.internalBinaryWrite(e.toast, t.tag(9, zn.LengthDelimited).fork(), n).join());
+        ti
+          .internalBinaryWrite(
+            e.checkBox,
+            t.tag(8, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
+      e.toast &&
+        or
+          .internalBinaryWrite(
+            e.toast,
+            t.tag(9, zn.LengthDelimited).fork(),
+            n
+          )
+          .join());
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const nr = new (class extends Pa {
@@ -9118,17 +13355,49 @@ const nr = new (class extends Pa {
       { no: 1, name: "start", kind: "scalar", T: 3 },
       { no: 2, name: "end", kind: "scalar", T: 3 },
       { no: 3, name: "biz_type", kind: "scalar", T: 5 },
-      { no: 4, name: "click_button", kind: "message", T: () => ii },
-      { no: 5, name: "text_input", kind: "message", T: () => sr },
-      { no: 6, name: "check_box", kind: "message", T: () => ni },
-      { no: 7, name: "toast", kind: "message", T: () => cr },
-      { no: 8, name: "bubble", kind: "message", T: () => qa },
-      { no: 9, name: "label", kind: "message", T: () => Pi },
+      {
+        no: 4,
+        name: "click_button",
+        kind: "message",
+        T: () => ii
+      },
+      {
+        no: 5,
+        name: "text_input",
+        kind: "message",
+        T: () => sr
+      },
+      {
+        no: 6,
+        name: "check_box",
+        kind: "message",
+        T: () => ni
+      },
+      {
+        no: 7,
+        name: "toast",
+        kind: "message",
+        T: () => cr
+      },
+      {
+        no: 8,
+        name: "bubble",
+        kind: "message",
+        T: () => qa
+      },
+      {
+        no: 9,
+        name: "label",
+        kind: "message",
+        T: () => Pi
+      },
       { no: 10, name: "post_status", kind: "scalar", T: 5 }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.start = "0"),
       (t.end = "0"),
@@ -9154,22 +13423,52 @@ const nr = new (class extends Pa {
           i.bizType = e.int32();
           break;
         case 4:
-          i.clickButton = ii.internalBinaryRead(e, e.uint32(), n, i.clickButton);
+          i.clickButton = ii.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.clickButton
+          );
           break;
         case 5:
-          i.textInput = sr.internalBinaryRead(e, e.uint32(), n, i.textInput);
+          i.textInput = sr.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.textInput
+          );
           break;
         case 6:
-          i.checkBox = ni.internalBinaryRead(e, e.uint32(), n, i.checkBox);
+          i.checkBox = ni.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.checkBox
+          );
           break;
         case 7:
-          i.toast = cr.internalBinaryRead(e, e.uint32(), n, i.toast);
+          i.toast = cr.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.toast
+          );
           break;
         case 8:
-          i.bubble = qa.internalBinaryRead(e, e.uint32(), n, i.bubble);
+          i.bubble = qa.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.bubble
+          );
           break;
         case 9:
-          i.label = Pi.internalBinaryRead(e, e.uint32(), n, i.label);
+          i.label = Pi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.label
+          );
           break;
         case 10:
           i.postStatus = e.int32();
@@ -9177,9 +13476,18 @@ const nr = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -9187,19 +13495,62 @@ const nr = new (class extends Pa {
   internalBinaryWrite(e, t, n) {
     ("0" !== e.start && t.tag(1, zn.Varint).int64(e.start),
       "0" !== e.end && t.tag(2, zn.Varint).int64(e.end),
-      0 !== e.bizType && t.tag(3, zn.Varint).int32(e.bizType),
+      0 !== e.bizType &&
+        t.tag(3, zn.Varint).int32(e.bizType),
       e.clickButton &&
-        ii.internalBinaryWrite(e.clickButton, t.tag(4, zn.LengthDelimited).fork(), n).join(),
+        ii
+          .internalBinaryWrite(
+            e.clickButton,
+            t.tag(4, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
       e.textInput &&
-        sr.internalBinaryWrite(e.textInput, t.tag(5, zn.LengthDelimited).fork(), n).join(),
+        sr
+          .internalBinaryWrite(
+            e.textInput,
+            t.tag(5, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
       e.checkBox &&
-        ni.internalBinaryWrite(e.checkBox, t.tag(6, zn.LengthDelimited).fork(), n).join(),
-      e.toast && cr.internalBinaryWrite(e.toast, t.tag(7, zn.LengthDelimited).fork(), n).join(),
-      e.bubble && qa.internalBinaryWrite(e.bubble, t.tag(8, zn.LengthDelimited).fork(), n).join(),
-      e.label && Pi.internalBinaryWrite(e.label, t.tag(9, zn.LengthDelimited).fork(), n).join(),
-      0 !== e.postStatus && t.tag(10, zn.Varint).int32(e.postStatus));
+        ni
+          .internalBinaryWrite(
+            e.checkBox,
+            t.tag(6, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
+      e.toast &&
+        cr
+          .internalBinaryWrite(
+            e.toast,
+            t.tag(7, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
+      e.bubble &&
+        qa
+          .internalBinaryWrite(
+            e.bubble,
+            t.tag(8, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
+      e.label &&
+        Pi.internalBinaryWrite(
+          e.label,
+          t.tag(9, zn.LengthDelimited).fork(),
+          n
+        ).join(),
+      0 !== e.postStatus &&
+        t.tag(10, zn.Varint).int32(e.postStatus));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ar = new (class extends Pa {
@@ -9210,8 +13561,15 @@ const ar = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.code = 0), (t.message = ""), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.code = 0),
+      (t.message = ""),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -9228,18 +13586,32 @@ const ar = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     (0 !== e.code && t.tag(1, zn.Varint).int32(e.code),
-      "" !== e.message && t.tag(2, zn.LengthDelimited).string(e.message));
+      "" !== e.message &&
+        t.tag(2, zn.LengthDelimited).string(e.message));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ir = new (class extends Pa {
@@ -9250,30 +13622,51 @@ const ir = new (class extends Pa {
       { no: 3, name: "lan", kind: "scalar", T: 9 },
       { no: 4, name: "lan_doc", kind: "scalar", T: 9 },
       { no: 5, name: "subtitle_url", kind: "scalar", T: 9 },
-      { no: 6, name: "author", kind: "message", T: () => dr },
+      {
+        no: 6,
+        name: "author",
+        kind: "message",
+        T: () => dr
+      },
       {
         no: 7,
         name: "type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.SubtitleType", Ka]
+        T: () => [
+          "bilibili.community.service.dm.v1.SubtitleType",
+          Ka
+        ]
       },
-      { no: 8, name: "lan_doc_brief", kind: "scalar", T: 9 },
+      {
+        no: 8,
+        name: "lan_doc_brief",
+        kind: "scalar",
+        T: 9
+      },
       {
         no: 9,
         name: "ai_type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.SubtitleAiType", Ha]
+        T: () => [
+          "bilibili.community.service.dm.v1.SubtitleAiType",
+          Ha
+        ]
       },
       {
         no: 10,
         name: "ai_status",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.SubtitleAiStatus", Za]
+        T: () => [
+          "bilibili.community.service.dm.v1.SubtitleAiStatus",
+          Za
+        ]
       }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.id = "0"),
       (t.idStr = ""),
@@ -9310,7 +13703,12 @@ const ir = new (class extends Pa {
           i.subtitleUrl = e.string();
           break;
         case 6:
-          i.author = dr.internalBinaryRead(e, e.uint32(), n, i.author);
+          i.author = dr.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.author
+          );
           break;
         case 7:
           i.type = e.int32();
@@ -9327,53 +13725,110 @@ const ir = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     ("0" !== e.id && t.tag(1, zn.Varint).int64(e.id),
-      "" !== e.idStr && t.tag(2, zn.LengthDelimited).string(e.idStr),
-      "" !== e.lan && t.tag(3, zn.LengthDelimited).string(e.lan),
-      "" !== e.lanDoc && t.tag(4, zn.LengthDelimited).string(e.lanDoc),
-      "" !== e.subtitleUrl && t.tag(5, zn.LengthDelimited).string(e.subtitleUrl),
-      e.author && dr.internalBinaryWrite(e.author, t.tag(6, zn.LengthDelimited).fork(), n).join(),
+      "" !== e.idStr &&
+        t.tag(2, zn.LengthDelimited).string(e.idStr),
+      "" !== e.lan &&
+        t.tag(3, zn.LengthDelimited).string(e.lan),
+      "" !== e.lanDoc &&
+        t.tag(4, zn.LengthDelimited).string(e.lanDoc),
+      "" !== e.subtitleUrl &&
+        t.tag(5, zn.LengthDelimited).string(e.subtitleUrl),
+      e.author &&
+        dr
+          .internalBinaryWrite(
+            e.author,
+            t.tag(6, zn.LengthDelimited).fork(),
+            n
+          )
+          .join(),
       0 !== e.type && t.tag(7, zn.Varint).int32(e.type),
-      "" !== e.lanDocBrief && t.tag(8, zn.LengthDelimited).string(e.lanDocBrief),
+      "" !== e.lanDocBrief &&
+        t.tag(8, zn.LengthDelimited).string(e.lanDocBrief),
       0 !== e.aiType && t.tag(9, zn.Varint).int32(e.aiType),
-      0 !== e.aiStatus && t.tag(10, zn.Varint).int32(e.aiStatus));
+      0 !== e.aiStatus &&
+        t.tag(10, zn.Varint).int32(e.aiStatus));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const rr = new (class extends Pa {
   constructor() {
     super("bilibili.community.service.dm.v1.TextInput", [
-      { no: 1, name: "portrait_placeholder", kind: "scalar", repeat: 2, T: 9 },
-      { no: 2, name: "landscape_placeholder", kind: "scalar", repeat: 2, T: 9 },
+      {
+        no: 1,
+        name: "portrait_placeholder",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
+      {
+        no: 2,
+        name: "landscape_placeholder",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
       {
         no: 3,
         name: "render_type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.RenderType", Ma]
+        T: () => [
+          "bilibili.community.service.dm.v1.RenderType",
+          Ma
+        ]
       },
-      { no: 4, name: "placeholder_post", kind: "scalar", T: 8 },
+      {
+        no: 4,
+        name: "placeholder_post",
+        kind: "scalar",
+        T: 8
+      },
       { no: 5, name: "show", kind: "scalar", T: 8 },
-      { no: 6, name: "avatar", kind: "message", repeat: 2, T: () => Ja },
+      {
+        no: 6,
+        name: "avatar",
+        kind: "message",
+        repeat: 2,
+        T: () => Ja
+      },
       {
         no: 7,
         name: "post_status",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.PostStatus", Ca]
+        T: () => [
+          "bilibili.community.service.dm.v1.PostStatus",
+          Ca
+        ]
       },
       { no: 8, name: "label", kind: "message", T: () => Fi }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.portraitPlaceholder = []),
       (t.landscapePlaceholder = []),
@@ -9408,58 +13863,127 @@ const rr = new (class extends Pa {
           i.show = e.bool();
           break;
         case 6:
-          i.avatar.push(Ja.internalBinaryRead(e, e.uint32(), n));
+          i.avatar.push(
+            Ja.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         case 7:
           i.postStatus = e.int32();
           break;
         case 8:
-          i.label = Fi.internalBinaryRead(e, e.uint32(), n, i.label);
+          i.label = Fi.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.label
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     for (let n = 0; n < e.portraitPlaceholder.length; n++)
-      t.tag(1, zn.LengthDelimited).string(e.portraitPlaceholder[n]);
+      t.tag(1, zn.LengthDelimited).string(
+        e.portraitPlaceholder[n]
+      );
     for (let n = 0; n < e.landscapePlaceholder.length; n++)
-      t.tag(2, zn.LengthDelimited).string(e.landscapePlaceholder[n]);
-    (0 !== e.renderType && t.tag(3, zn.Varint).int32(e.renderType),
-      !1 !== e.placeholderPost && t.tag(4, zn.Varint).bool(e.placeholderPost),
+      t.tag(2, zn.LengthDelimited).string(
+        e.landscapePlaceholder[n]
+      );
+    (0 !== e.renderType &&
+      t.tag(3, zn.Varint).int32(e.renderType),
+      !1 !== e.placeholderPost &&
+        t.tag(4, zn.Varint).bool(e.placeholderPost),
       !1 !== e.show && t.tag(5, zn.Varint).bool(e.show));
     for (let a = 0; a < e.avatar.length; a++)
-      Ja.internalBinaryWrite(e.avatar[a], t.tag(6, zn.LengthDelimited).fork(), n).join();
-    (0 !== e.postStatus && t.tag(7, zn.Varint).int32(e.postStatus),
-      e.label && Fi.internalBinaryWrite(e.label, t.tag(8, zn.LengthDelimited).fork(), n).join());
+      Ja.internalBinaryWrite(
+        e.avatar[a],
+        t.tag(6, zn.LengthDelimited).fork(),
+        n
+      ).join();
+    (0 !== e.postStatus &&
+      t.tag(7, zn.Varint).int32(e.postStatus),
+      e.label &&
+        Fi.internalBinaryWrite(
+          e.label,
+          t.tag(8, zn.LengthDelimited).fork(),
+          n
+        ).join());
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const sr = new (class extends Pa {
   constructor() {
     super("bilibili.community.service.dm.v1.TextInputV2", [
-      { no: 1, name: "portrait_placeholder", kind: "scalar", repeat: 2, T: 9 },
-      { no: 2, name: "landscape_placeholder", kind: "scalar", repeat: 2, T: 9 },
+      {
+        no: 1,
+        name: "portrait_placeholder",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
+      {
+        no: 2,
+        name: "landscape_placeholder",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      },
       {
         no: 3,
         name: "render_type",
         kind: "enum",
-        T: () => ["bilibili.community.service.dm.v1.RenderType", Ma]
+        T: () => [
+          "bilibili.community.service.dm.v1.RenderType",
+          Ma
+        ]
       },
-      { no: 4, name: "placeholder_post", kind: "scalar", T: 8 },
-      { no: 5, name: "avatar", kind: "message", repeat: 2, T: () => Ja },
-      { no: 6, name: "text_input_limit", kind: "scalar", T: 5 }
+      {
+        no: 4,
+        name: "placeholder_post",
+        kind: "scalar",
+        T: 8
+      },
+      {
+        no: 5,
+        name: "avatar",
+        kind: "message",
+        repeat: 2,
+        T: () => Ja
+      },
+      {
+        no: 6,
+        name: "text_input_limit",
+        kind: "scalar",
+        T: 5
+      }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.portraitPlaceholder = []),
       (t.landscapePlaceholder = []),
@@ -9490,7 +14014,9 @@ const sr = new (class extends Pa {
           i.placeholderPost = e.bool();
           break;
         case 5:
-          i.avatar.push(Ja.internalBinaryRead(e, e.uint32(), n));
+          i.avatar.push(
+            Ja.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         case 6:
           i.textInputLimit = e.int32();
@@ -9498,25 +14024,49 @@ const sr = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     for (let n = 0; n < e.portraitPlaceholder.length; n++)
-      t.tag(1, zn.LengthDelimited).string(e.portraitPlaceholder[n]);
+      t.tag(1, zn.LengthDelimited).string(
+        e.portraitPlaceholder[n]
+      );
     for (let n = 0; n < e.landscapePlaceholder.length; n++)
-      t.tag(2, zn.LengthDelimited).string(e.landscapePlaceholder[n]);
-    (0 !== e.renderType && t.tag(3, zn.Varint).int32(e.renderType),
-      !1 !== e.placeholderPost && t.tag(4, zn.Varint).bool(e.placeholderPost));
+      t.tag(2, zn.LengthDelimited).string(
+        e.landscapePlaceholder[n]
+      );
+    (0 !== e.renderType &&
+      t.tag(3, zn.Varint).int32(e.renderType),
+      !1 !== e.placeholderPost &&
+        t.tag(4, zn.Varint).bool(e.placeholderPost));
     for (let a = 0; a < e.avatar.length; a++)
-      Ja.internalBinaryWrite(e.avatar[a], t.tag(5, zn.LengthDelimited).fork(), n).join();
-    0 !== e.textInputLimit && t.tag(6, zn.Varint).int32(e.textInputLimit);
+      Ja.internalBinaryWrite(
+        e.avatar[a],
+        t.tag(5, zn.LengthDelimited).fork(),
+        n
+      ).join();
+    0 !== e.textInputLimit &&
+      t.tag(6, zn.Varint).int32(e.textInputLimit);
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const or = new (class extends Pa {
@@ -9525,12 +14075,25 @@ const or = new (class extends Pa {
       { no: 1, name: "text", kind: "scalar", T: 9 },
       { no: 2, name: "duration", kind: "scalar", T: 5 },
       { no: 3, name: "show", kind: "scalar", T: 8 },
-      { no: 4, name: "button", kind: "message", T: () => Ya }
+      {
+        no: 4,
+        name: "button",
+        kind: "message",
+        T: () => Ya
+      }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.text = ""), (t.duration = 0), (t.show = !1), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.text = ""),
+      (t.duration = 0),
+      (t.show = !1),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -9548,37 +14111,72 @@ const or = new (class extends Pa {
           i.show = e.bool();
           break;
         case 4:
-          i.button = Ya.internalBinaryRead(e, e.uint32(), n, i.button);
+          i.button = Ya.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.button
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.text && t.tag(1, zn.LengthDelimited).string(e.text),
-      0 !== e.duration && t.tag(2, zn.Varint).int32(e.duration),
+    ("" !== e.text &&
+      t.tag(1, zn.LengthDelimited).string(e.text),
+      0 !== e.duration &&
+        t.tag(2, zn.Varint).int32(e.duration),
       !1 !== e.show && t.tag(3, zn.Varint).bool(e.show),
-      e.button && Ya.internalBinaryWrite(e.button, t.tag(4, zn.LengthDelimited).fork(), n).join());
+      e.button &&
+        Ya.internalBinaryWrite(
+          e.button,
+          t.tag(4, zn.LengthDelimited).fork(),
+          n
+        ).join());
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const lr = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.ToastButtonV2", [
-      { no: 1, name: "text", kind: "scalar", T: 9 },
-      { no: 2, name: "action", kind: "scalar", T: 5 }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.ToastButtonV2",
+      [
+        { no: 1, name: "text", kind: "scalar", T: 9 },
+        { no: 2, name: "action", kind: "scalar", T: 5 }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.text = ""), (t.action = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.text = ""),
+      (t.action = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -9595,18 +14193,33 @@ const lr = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.text && t.tag(1, zn.LengthDelimited).string(e.text),
-      0 !== e.action && t.tag(2, zn.Varint).int32(e.action));
+    ("" !== e.text &&
+      t.tag(1, zn.LengthDelimited).string(e.text),
+      0 !== e.action &&
+        t.tag(2, zn.Varint).int32(e.action));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const cr = new (class extends Pa {
@@ -9614,12 +14227,24 @@ const cr = new (class extends Pa {
     super("bilibili.community.service.dm.v1.ToastV2", [
       { no: 1, name: "text", kind: "scalar", T: 9 },
       { no: 2, name: "duration", kind: "scalar", T: 5 },
-      { no: 3, name: "toast_button_v2", kind: "message", T: () => lr }
+      {
+        no: 3,
+        name: "toast_button_v2",
+        kind: "message",
+        T: () => lr
+      }
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.text = ""), (t.duration = 0), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.text = ""),
+      (t.duration = 0),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -9634,25 +14259,51 @@ const cr = new (class extends Pa {
           i.duration = e.int32();
           break;
         case 3:
-          i.toastButtonV2 = lr.internalBinaryRead(e, e.uint32(), n, i.toastButtonV2);
+          i.toastButtonV2 = lr.internalBinaryRead(
+            e,
+            e.uint32(),
+            n,
+            i.toastButtonV2
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.text && t.tag(1, zn.LengthDelimited).string(e.text),
-      0 !== e.duration && t.tag(2, zn.Varint).int32(e.duration),
+    ("" !== e.text &&
+      t.tag(1, zn.LengthDelimited).string(e.text),
+      0 !== e.duration &&
+        t.tag(2, zn.Varint).int32(e.duration),
       e.toastButtonV2 &&
-        lr.internalBinaryWrite(e.toastButtonV2, t.tag(3, zn.LengthDelimited).fork(), n).join());
+        lr
+          .internalBinaryWrite(
+            e.toastButtonV2,
+            t.tag(3, zn.LengthDelimited).fork(),
+            n
+          )
+          .join());
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const dr = new (class extends Pa {
@@ -9667,7 +14318,9 @@ const dr = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.mid = "0"),
       (t.name = ""),
@@ -9706,22 +14359,39 @@ const dr = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
     ("0" !== e.mid && t.tag(1, zn.Varint).int64(e.mid),
-      "" !== e.name && t.tag(2, zn.LengthDelimited).string(e.name),
-      "" !== e.sex && t.tag(3, zn.LengthDelimited).string(e.sex),
-      "" !== e.face && t.tag(4, zn.LengthDelimited).string(e.face),
-      "" !== e.sign && t.tag(5, zn.LengthDelimited).string(e.sign),
+      "" !== e.name &&
+        t.tag(2, zn.LengthDelimited).string(e.name),
+      "" !== e.sex &&
+        t.tag(3, zn.LengthDelimited).string(e.sex),
+      "" !== e.face &&
+        t.tag(4, zn.LengthDelimited).string(e.face),
+      "" !== e.sign &&
+        t.tag(5, zn.LengthDelimited).string(e.sign),
       0 !== e.rank && t.tag(6, zn.Varint).int32(e.rank));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const ur = new (class extends Pa {
@@ -9735,7 +14405,9 @@ const ur = new (class extends Pa {
     ]);
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.cid = "0"),
       (t.plat = 0),
@@ -9770,9 +14442,18 @@ const ur = new (class extends Pa {
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
@@ -9782,22 +14463,44 @@ const ur = new (class extends Pa {
       0 !== e.plat && t.tag(2, zn.Varint).int32(e.plat),
       0 !== e.fps && t.tag(3, zn.Varint).int32(e.fps),
       "0" !== e.time && t.tag(4, zn.Varint).int64(e.time),
-      "" !== e.maskUrl && t.tag(5, zn.LengthDelimited).string(e.maskUrl));
+      "" !== e.maskUrl &&
+        t.tag(5, zn.LengthDelimited).string(e.maskUrl));
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const hr = new (class extends Pa {
   constructor() {
-    super("bilibili.community.service.dm.v1.VideoSubtitle", [
-      { no: 1, name: "lan", kind: "scalar", T: 9 },
-      { no: 2, name: "lanDoc", kind: "scalar", T: 9 },
-      { no: 3, name: "subtitles", kind: "message", repeat: 2, T: () => ir }
-    ]);
+    super(
+      "bilibili.community.service.dm.v1.VideoSubtitle",
+      [
+        { no: 1, name: "lan", kind: "scalar", T: 9 },
+        { no: 2, name: "lanDoc", kind: "scalar", T: 9 },
+        {
+          no: 3,
+          name: "subtitles",
+          kind: "message",
+          repeat: 2,
+          T: () => ir
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.lan = ""), (t.lanDoc = ""), (t.subtitles = []), void 0 !== e && Na(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.lan = ""),
+      (t.lanDoc = ""),
+      (t.subtitles = []),
+      void 0 !== e && Na(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, n, a) {
     let i = a ?? this.create(),
@@ -9812,25 +14515,46 @@ const hr = new (class extends Pa {
           i.lanDoc = e.string();
           break;
         case 3:
-          i.subtitles.push(ir.internalBinaryRead(e, e.uint32(), n));
+          i.subtitles.push(
+            ir.internalBinaryRead(e, e.uint32(), n)
+          );
           break;
         default:
           let r = n.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${a}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${a}) for ${this.typeName}`
+            );
           let s = e.skip(a);
-          !1 !== r && (!0 === r ? Wn.onRead : r)(this.typeName, i, t, a, s);
+          !1 !== r &&
+            (!0 === r ? Wn.onRead : r)(
+              this.typeName,
+              i,
+              t,
+              a,
+              s
+            );
       }
     }
     return i;
   }
   internalBinaryWrite(e, t, n) {
-    ("" !== e.lan && t.tag(1, zn.LengthDelimited).string(e.lan),
-      "" !== e.lanDoc && t.tag(2, zn.LengthDelimited).string(e.lanDoc));
+    ("" !== e.lan &&
+      t.tag(1, zn.LengthDelimited).string(e.lan),
+      "" !== e.lanDoc &&
+        t.tag(2, zn.LengthDelimited).string(e.lanDoc));
     for (let a = 0; a < e.subtitles.length; a++)
-      ir.internalBinaryWrite(e.subtitles[a], t.tag(3, zn.LengthDelimited).fork(), n).join();
+      ir.internalBinaryWrite(
+        e.subtitles[a],
+        t.tag(3, zn.LengthDelimited).fork(),
+        n
+      ).join();
     let a = n.writeUnknownFields;
-    return (!1 !== a && (1 == a ? Wn.onWrite : a)(this.typeName, e, t), t);
+    return (
+      !1 !== a &&
+        (1 == a ? Wn.onWrite : a)(this.typeName, e, t),
+      t
+    );
   }
 })();
 new (class {
@@ -9842,11 +14566,20 @@ new (class {
           let r = e;
           return (
             (r.service = t),
-            (r.localName = null !== (n = r.localName) && void 0 !== n ? n : ga(r.name)),
+            (r.localName =
+              null !== (n = r.localName) && void 0 !== n
+                ? n
+                : ga(r.name)),
             (r.serverStreaming = !!r.serverStreaming),
             (r.clientStreaming = !!r.clientStreaming),
-            (r.options = null !== (a = r.options) && void 0 !== a ? a : {}),
-            (r.idempotency = null !== (i = r.idempotency) && void 0 !== i ? i : void 0),
+            (r.options =
+              null !== (a = r.options) && void 0 !== a
+                ? a
+                : {}),
+            (r.idempotency =
+              null !== (i = r.idempotency) && void 0 !== i
+                ? i
+                : void 0),
             r
           );
         })(e, this)
@@ -9863,7 +14596,8 @@ new (class {
 ]);
 function mr(e) {
   const n = (function (e) {
-      if ("string" == typeof e && e) return `BiliBili.ADBlock.Airborne.${encodeURIComponent(e)}`;
+      if ("string" == typeof e && e)
+        return `BiliBili.ADBlock.Airborne.${encodeURIComponent(e)}`;
     })(e?.id),
     a = (function (e) {
       const t = e?.bodyBytes ?? e?.body;
@@ -9872,17 +14606,27 @@ function mr(e) {
         : t instanceof ArrayBuffer
           ? new Uint8Array(t)
           : ArrayBuffer.isView(t)
-            ? new Uint8Array(t.buffer, t.byteOffset, t.byteLength)
+            ? new Uint8Array(
+                t.buffer,
+                t.byteOffset,
+                t.byteLength
+              )
             : new Uint8Array();
     })(e);
   if (n && a.length)
     try {
-      const { oid: e, pid: i, type: r } = vi.fromBinary(xn.decode(a));
+      const {
+        oid: e,
+        pid: i,
+        type: r
+      } = vi.fromBinary(xn.decode(a));
       s.setItem(n, { oid: e, pid: i, type: r })
         ? t.debug("空降助手: Segment 请求参数已缓存")
-        : (s.removeItem(n), t.warn("空降助手: Segment 请求参数缓存失败"));
+        : (s.removeItem(n),
+          t.warn("空降助手: Segment 请求参数缓存失败"));
     } catch (e) {
-      (s.removeItem(n), t.error("空降助手: Segment 请求参数解析失败", e));
+      (s.removeItem(n),
+        t.error("空降助手: Segment 请求参数解析失败", e));
     }
   else t.warn("空降助手: Segment 请求参数未缓存");
 }
@@ -9900,7 +14644,11 @@ var pr = {
       },
       Search: { AD: !0, Tracking: !1, HotSearch: !0 },
       PGC: { AD: !0 },
-      Xlive: { AD: !0, RemoveTrackingCallbacks: !1, RemovePreloadTracking: !1 },
+      Xlive: {
+        AD: !0,
+        RemoveTrackingCallbacks: !1,
+        RemovePreloadTracking: !1
+      },
       Dynamic: {
         HotTopics: !0,
         MostVisited: !1,
@@ -9910,14 +14658,24 @@ var pr = {
       },
       View: { AD: !0 },
       DM: { Command: !1, Colorful: !1, Airborne: !1 },
-      Reply: { AD: !0, CommercialLinks: !1, SubjectDescriptionCommercial: !1 },
-      Privacy: { Tracking: !0, BlockBiliCommercial: !1, BlockThirdParty: !1, Strict: !1 }
+      Reply: {
+        AD: !0,
+        CommercialLinks: !1,
+        SubjectDescriptionCommercial: !1
+      },
+      Privacy: {
+        Tracking: !0,
+        BlockBiliCommercial: !1,
+        BlockThirdParty: !1,
+        Strict: !1
+      }
     }
   },
   Default: { Settings: { LogLevel: "WARN" } }
 };
 function gr(e, a, i) {
-  (i?.Default?.Settings?.LogLevel && (t.logLevel = i.Default.Settings.LogLevel),
+  (i?.Default?.Settings?.LogLevel &&
+    (t.logLevel = i.Default.Settings.LogLevel),
     t.debug("☑️ getStorage"),
     (a = [a].flat(Number.POSITIVE_INFINITY)));
   const r = {
@@ -9939,8 +14697,14 @@ function gr(e, a, i) {
         `PersistentStore内容: ${JSON.stringify(o || {})}`
       ),
       a.forEach((e) => {
-        ("string" == typeof o?.[e]?.Settings && (o[e].Settings = JSON.parse(o[e].Settings || "{}")),
-          "string" == typeof o?.[e]?.Caches && (o[e].Caches = JSON.parse(o[e].Caches || "{}")));
+        ("string" == typeof o?.[e]?.Settings &&
+          (o[e].Settings = JSON.parse(
+            o[e].Settings || "{}"
+          )),
+          "string" == typeof o?.[e]?.Caches &&
+            (o[e].Caches = JSON.parse(
+              o[e].Caches || "{}"
+            )));
       }),
       o.LogLevel && (t.logLevel = o.LogLevel),
       t.debug(
@@ -9949,14 +14713,19 @@ function gr(e, a, i) {
         `Root.Settings: ${JSON.stringify(r.Settings)}`
       )),
     a.forEach((e) => {
-      (n.merge(r.Configs, i?.[e]?.Configs), n.merge(r.Caches, o?.[e]?.Caches));
+      (n.merge(r.Configs, i?.[e]?.Configs),
+        n.merge(r.Caches, o?.[e]?.Caches));
     }),
     $argument.Storage)
   ) {
     case "Argument":
     case "$argument":
       (a.forEach((e) => {
-        n.merge(r.Settings, i?.[e]?.Settings, o?.[e]?.Settings);
+        n.merge(
+          r.Settings,
+          i?.[e]?.Settings,
+          o?.[e]?.Settings
+        );
       }),
         n.merge(r.Settings, $argument));
       break;
@@ -9980,7 +14749,8 @@ function gr(e, a, i) {
       });
   }
   return (
-    r.Settings.LogLevel && (t.logLevel = r.Settings.LogLevel),
+    r.Settings.LogLevel &&
+      (t.logLevel = r.Settings.LogLevel),
     t.debug(
       "✅ Merge",
       "Root.Settings类型: " + typeof r.Settings,
@@ -9988,7 +14758,11 @@ function gr(e, a, i) {
     ),
     fr(r.Settings, (e, n) => {
       if (
-        (t.debug("☑️ traverseObject", `${e}: ${typeof n}`, `${e}: ${JSON.stringify(n)}`),
+        (t.debug(
+          "☑️ traverseObject",
+          `${e}: ${typeof n}`,
+          `${e}: ${JSON.stringify(n)}`
+        ),
         "string" == typeof n)
       )
         switch (n) {
@@ -10026,23 +14800,43 @@ function gr(e, a, i) {
 function fr(e, t) {
   for (const n in e) {
     const a = e[n];
-    e[n] = "object" == typeof a && null !== a ? fr(a, t) : t(n, a);
+    e[n] =
+      "object" == typeof a && null !== a
+        ? fr(a, t)
+        : t(n, a);
   }
   return e;
 }
 function kr(e) {
-  return (/^\d+$/.test(e) && (e = Number.parseInt(e, 10)), e);
+  return (
+    /^\d+$/.test(e) && (e = Number.parseInt(e, 10)),
+    e
+  );
 }
 async function br(e, n) {
   let a;
   const i = new URL(e.url),
     r = i.pathname.split("/").filter(Boolean),
-    s = (e.headers?.["Content-Type"] ?? e.headers?.["content-type"])?.split(";")?.[0],
-    { Settings: o, Caches: l } = await (async function (e, n, a) {
+    s = (
+      e.headers?.["Content-Type"] ??
+      e.headers?.["content-type"]
+    )?.split(";")?.[0],
+    { Settings: o, Caches: l } = await (async function (
+      e,
+      n,
+      a
+    ) {
       t.log("☑️ Set Environment Variables");
-      const { Settings: i, Caches: r, Configs: s } = gr(e, n, a);
+      const {
+        Settings: i,
+        Caches: r,
+        Configs: s
+      } = gr(e, n, a);
       return (
-        t.info("typeof Settings: " + typeof i, `Settings: ${JSON.stringify(i, null, 2)}`),
+        t.info(
+          "typeof Settings: " + typeof i,
+          `Settings: ${JSON.stringify(i, null, 2)}`
+        ),
         t.log("✅ Set Environment Variables"),
         { Settings: i, Caches: r, Configs: s }
       );
@@ -10084,7 +14878,9 @@ async function br(e, n) {
                 },
                 body: xn.encode(new Uint8Array())
               }),
-                t.info("✅ 搜索默认关键词已返回空 gRPC 响应"));
+                t.info(
+                  "✅ 搜索默认关键词已返回空 gRPC 响应"
+                ));
               break;
             case "/x/v2/splash/show":
             case "/x/v2/splash/list":
@@ -10097,13 +14893,17 @@ async function br(e, n) {
                 default:
                   if (
                     i.searchParams.has("banner_hash") &&
-                    "0" !== i.searchParams.get("login_event")
+                    "0" !==
+                      i.searchParams.get("login_event")
                   ) {
                     (i.searchParams.delete("sign"),
                       i.searchParams.set("open_event", ""),
                       i.searchParams.set("pull", 0),
                       l.banner_hash &&
-                        (i.searchParams.set("banner_hash", l.banner_hash),
+                        (i.searchParams.set(
+                          "banner_hash",
+                          l.banner_hash
+                        ),
                         t.log("✅ 读取hash缓存成功")));
                     const e = `${i.search.substring(1)}c2ed53a74eeefe3cf99fbd01d8c9c375`,
                       n = Vn(e).toString();
@@ -10128,8 +14928,14 @@ async function br(e, n) {
                 case o?.Privacy?.Strict:
                   ((a = {
                     status: 200,
-                    headers: { "Content-Type": "application/json; charset=utf-8" },
-                    body: JSON.stringify({ code: 0, message: "success" })
+                    headers: {
+                      "Content-Type":
+                        "application/json; charset=utf-8"
+                    },
+                    body: JSON.stringify({
+                      code: 0,
+                      message: "success"
+                    })
                   }),
                     t.info("✅ B站商业转化上报已本地响应"));
               }
@@ -10140,7 +14946,10 @@ async function br(e, n) {
                 case o?.Privacy?.Strict:
                   ((a = {
                     status: 200,
-                    headers: { "Content-Type": "application/json; charset=utf-8" },
+                    headers: {
+                      "Content-Type":
+                        "application/json; charset=utf-8"
+                    },
                     body: JSON.stringify({ code: 0 })
                   }),
                     t.info("✅ B站商业曝光上报已本地响应"));
@@ -10151,10 +14960,18 @@ async function br(e, n) {
           switch (!0) {
             case o?.Privacy?.BlockThirdParty:
             case o?.Privacy?.Strict:
-              if (!0 === /^\/v3\/ad\/(?:show\/)?bilibili$/.test(i.pathname))
+              if (
+                !0 ===
+                /^\/v3\/ad\/(?:show\/)?bilibili$/.test(
+                  i.pathname
+                )
+              )
                 ((a = {
                   status: 200,
-                  headers: { "Content-Type": "text/plain; charset=utf-8" },
+                  headers: {
+                    "Content-Type":
+                      "text/plain; charset=utf-8"
+                  },
                   body: ""
                 }),
                   t.info("✅ 千问广告归因请求已本地响应"));
@@ -10164,36 +14981,56 @@ async function br(e, n) {
           switch (!0) {
             case o?.Privacy?.BlockThirdParty:
             case o?.Privacy?.Strict:
-              if (!0 === i.pathname.startsWith("/receive/turl/"))
+              if (
+                !0 ===
+                i.pathname.startsWith("/receive/turl/")
+              )
                 ((a = {
                   status: 200,
-                  headers: { "Content-Type": "application/json; charset=utf-8" },
+                  headers: {
+                    "Content-Type":
+                      "application/json; charset=utf-8"
+                  },
                   body: JSON.stringify({ status: 0 })
                 }),
-                  t.info("✅ Solar Engine广告归因请求已本地响应"));
+                  t.info(
+                    "✅ Solar Engine广告归因请求已本地响应"
+                  ));
           }
       }
     case "CONNECT":
     case "TRACE":
   }
-  return ((e.url = i.toString()), t.debug(`$request.url: ${e.url}`), { $request: e, $response: a });
+  return (
+    (e.url = i.toString()),
+    t.debug(`$request.url: ${e.url}`),
+    { $request: e, $response: a }
+  );
 }
 let yr;
 (async () => {
-  ({ $request: $request, $response: yr } = await br($request));
+  ({ $request: $request, $response: yr } =
+    await br($request));
 })()
   .catch((e) => t.error(e))
   .finally(() => {
     switch (typeof yr) {
       case "object":
         if (
-          (yr.headers?.["Content-Encoding"] && (yr.headers["Content-Encoding"] = "identity"),
-          yr.headers?.["content-encoding"] && (yr.headers["content-encoding"] = "identity"),
+          (yr.headers?.["Content-Encoding"] &&
+            (yr.headers["Content-Encoding"] = "identity"),
+          yr.headers?.["content-encoding"] &&
+            (yr.headers["content-encoding"] = "identity"),
           "Quantumult X" === e)
         ) {
           yr.status || (yr.status = "HTTP/1.1 200 OK");
-          for (const e of ["Content-Length", "content-length", "Transfer-Encoding"])
-            yr.headers && Reflect.deleteProperty(yr.headers, e);
+          for (const e of [
+            "Content-Length",
+            "content-length",
+            "Transfer-Encoding"
+          ])
+            yr.headers &&
+              Reflect.deleteProperty(yr.headers, e);
           r(yr);
         } else r({ response: yr });
         break;

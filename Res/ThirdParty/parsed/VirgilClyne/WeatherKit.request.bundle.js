@@ -13,9 +13,13 @@ const e = (() => {
       return "Shadowrocket";
     case e("Egern"):
       return "Egern";
-    case Boolean(globalThis.$environment?.["surge-version"]):
+    case Boolean(
+      globalThis.$environment?.["surge-version"]
+    ):
       return "Surge";
-    case Boolean(globalThis.$environment?.["stash-version"]):
+    case Boolean(
+      globalThis.$environment?.["stash-version"]
+    ):
       return "Stash";
     case e("Cloudflare"):
       return "Worker";
@@ -50,7 +54,8 @@ class t {
     }
   };
   static debug = (...e) => {
-    t.#n < 4 || ((e = e.map((e) => `🅱️ ${e}`)), t.log(...e));
+    t.#n < 4 ||
+      ((e = e.map((e) => `🅱️ ${e}`)), t.log(...e));
   };
   static error(...a) {
     if (!(t.#n < 1)) {
@@ -75,7 +80,8 @@ class t {
   static group = (e) => t.#t.unshift(e);
   static groupEnd = () => t.#t.shift();
   static info(...e) {
-    t.#n < 3 || ((e = e.map((e) => `ℹ️ ${e}`)), t.log(...e));
+    t.#n < 3 ||
+      ((e = e.map((e) => `ℹ️ ${e}`)), t.log(...e));
   }
   static #n = 3;
   static get logLevel() {
@@ -159,15 +165,24 @@ class t {
   static timeEnd = (e = "default") => t.#a.delete(e);
   static timeLog = (e = "default") => {
     const a = t.#a.get(e);
-    a ? t.log(`${e}: ${Date.now() - a}ms`) : t.warn(`Timer "${e}" doesn’t exist`);
+    a
+      ? t.log(`${e}: ${Date.now() - a}ms`)
+      : t.warn(`Timer "${e}" doesn’t exist`);
   };
   static warn(...e) {
-    t.#n < 2 || ((e = e.map((e) => `⚠️ ${e}`)), t.log(...e));
+    t.#n < 2 ||
+      ((e = e.map((e) => `⚠️ ${e}`)), t.log(...e));
   }
 }
 class a {
   static escape(e) {
-    const t = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    const t = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
     return e.replace(/[&<>"']/g, (e) => t[e]);
   }
   static get(e = {}, t = "", n = void 0) {
@@ -187,14 +202,21 @@ class a {
               e[t] = a.merge(i, r);
               break;
             case r instanceof Map && i instanceof Map:
-              if (r.size > 0) for (const [e, t] of r) i.set(e, t);
+              if (r.size > 0)
+                for (const [e, t] of r) i.set(e, t);
               break;
             case r instanceof Set && i instanceof Set:
               if (r.size > 0) for (const e of r) i.add(e);
               break;
-            case Array.isArray(r) && 0 === r.length && void 0 !== i:
-            case r instanceof Map && 0 === r.size && void 0 !== i:
-            case r instanceof Set && 0 === r.size && void 0 !== i:
+            case Array.isArray(r) &&
+              0 === r.length &&
+              void 0 !== i:
+            case r instanceof Map &&
+              0 === r.size &&
+              void 0 !== i:
+            case r instanceof Set &&
+              0 === r.size &&
+              void 0 !== i:
               break;
             case void 0 !== r:
               e[t] = r;
@@ -208,11 +230,17 @@ class a {
     return null === t || t === Object.prototype;
   }
   static omit(e = {}, t = []) {
-    return (Array.isArray(t) || (t = [t.toString()]), t.forEach((t) => a.unset(e, t)), e);
+    return (
+      Array.isArray(t) || (t = [t.toString()]),
+      t.forEach((t) => a.unset(e, t)),
+      e
+    );
   }
   static pick(e = {}, t = []) {
     Array.isArray(t) || (t = [t.toString()]);
-    const a = Object.entries(e).filter(([e, a]) => t.includes(e));
+    const a = Object.entries(e).filter(([e, a]) =>
+      t.includes(e)
+    );
     return Object.fromEntries(a);
   }
   static set(e, t, n) {
@@ -221,7 +249,10 @@ class a {
       (t
         .slice(0, -1)
         .reduce(
-          (e, a, n) => (Object(e[a]) === e[a] ? e[a] : (e[a] = /^\d+$/.test(t[n + 1]) ? [] : {})),
+          (e, a, n) =>
+            Object(e[a]) === e[a]
+              ? e[a]
+              : (e[a] = /^\d+$/.test(t[n + 1]) ? [] : {}),
           e
         )[t[t.length - 1]] = n),
       e
@@ -234,12 +265,27 @@ class a {
       .filter(Boolean);
   }
   static unescape(e) {
-    const t = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
-    return e.replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, (e) => t[e]);
+    const t = {
+      "&amp;": "&",
+      "&lt;": "<",
+      "&gt;": ">",
+      "&quot;": '"',
+      "&#39;": "'"
+    };
+    return e.replace(
+      /&amp;|&lt;|&gt;|&quot;|&#39;/g,
+      (e) => t[e]
+    );
   }
   static unset(e = {}, t = "") {
     Array.isArray(t) || (t = a.toPath(t));
-    return t.reduce((e, a, n) => (n === t.length - 1 ? (delete e[a], !0) : Object(e)[a]), e);
+    return t.reduce(
+      (e, a, n) =>
+        n === t.length - 1
+          ? (delete e[a], !0)
+          : Object(e)[a],
+      e
+    );
   }
 }
 class n {
@@ -255,7 +301,10 @@ class n {
             .filter(Boolean)
             .map((e) => {
               const [t = "", a = ""] = e.split("=", 2);
-              return [n.#i(t).replace(/\[([^\[\]]+)\]/g, ".$1"), n.#i(a).replace(/\"/g, "")];
+              return [
+                n.#i(t).replace(/\[([^\[\]]+)\]/g, ".$1"),
+                n.#i(a).replace(/\"/g, "")
+              ];
             })
         );
         Object.keys(i).forEach((e) => a.set(t, e, i[e]));
@@ -267,7 +316,10 @@ class n {
             break;
           default: {
             const n = {};
-            (Object.keys(e).forEach((t) => a.set(n, t, e[t])), (t = n));
+            (Object.keys(e).forEach((t) =>
+              a.set(n, t, e[t])
+            ),
+              (t = n));
             break;
           }
         }
@@ -282,7 +334,11 @@ class n {
     const t = [];
     return (
       Object.keys(e).forEach((a) => n.#o(e, a, t)),
-      0 === t.length ? "" : t.map(([e, t]) => `${n.#s(n.#c(e))}=${n.#s(t)}`).join("&")
+      0 === t.length
+        ? ""
+        : t
+            .map(([e, t]) => `${n.#s(n.#c(e))}=${n.#s(t)}`)
+            .join("&")
     );
   }
   static #o(e, t, r) {
@@ -294,16 +350,27 @@ class n {
               void 0 !== a && n.#o(e, `${t}[${i}]`, r);
             })
           : n.#r(i)
-            ? Object.keys(i).forEach((a) => n.#o(e, `${t}.${a}`, r))
+            ? Object.keys(i).forEach((a) =>
+                n.#o(e, `${t}.${a}`, r)
+              )
             : r.push([t, String(i)])
         : r.push([t, ""]));
   }
   static #c(e) {
     const [t, ...n] = a.toPath(e);
-    return n.reduce((e, t) => (/^\d+$/.test(t) ? `${e}[${t}]` : `${e}.${t}`), t);
+    return n.reduce(
+      (e, t) =>
+        /^\d+$/.test(t) ? `${e}[${t}]` : `${e}.${t}`,
+      t
+    );
   }
   static #r(e) {
-    if (null === e || "object" != typeof e || Array.isArray(e)) return !1;
+    if (
+      null === e ||
+      "object" != typeof e ||
+      Array.isArray(e)
+    )
+      return !1;
     const t = Object.getPrototypeOf(e);
     return null === t || t === Object.prototype;
   }
@@ -316,8 +383,12 @@ class n {
 }
 (t.debug("☑️ $argument"),
   (globalThis.$argument = n.parse(globalThis.$argument)),
-  globalThis.$argument.LogLevel && (t.logLevel = globalThis.$argument.LogLevel),
-  t.debug("✅ $argument", `$argument: ${JSON.stringify(globalThis.$argument)}`));
+  globalThis.$argument.LogLevel &&
+    (t.logLevel = globalThis.$argument.LogLevel),
+  t.debug(
+    "✅ $argument",
+    `$argument: ${JSON.stringify(globalThis.$argument)}`
+  ));
 const r = {
   100: "Continue",
   101: "Switching Protocols",
@@ -383,18 +454,33 @@ const r = {
 function i(n = {}) {
   switch (e) {
     case "Surge":
-      (n.policy && a.set(n, "headers.X-Surge-Policy", n.policy),
-        t.log("🚩 执行结束!", `🕛 ${new Date().getTime() / 1e3 - $script.startTime} 秒`),
+      (n.policy &&
+        a.set(n, "headers.X-Surge-Policy", n.policy),
+        t.log(
+          "🚩 执行结束!",
+          `🕛 ${new Date().getTime() / 1e3 - $script.startTime} 秒`
+        ),
         $done(n));
       break;
     case "Loon":
       (n.policy && (n.node = n.policy),
-        t.log("🚩 执行结束!", `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`),
+        t.log(
+          "🚩 执行结束!",
+          `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`
+        ),
         $done(n));
       break;
     case "Stash":
-      (n.policy && a.set(n, "headers.X-Stash-Selected-Proxy", encodeURI(n.policy)),
-        t.log("🚩 执行结束!", `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`),
+      (n.policy &&
+        a.set(
+          n,
+          "headers.X-Stash-Selected-Proxy",
+          encodeURI(n.policy)
+        ),
+        t.log(
+          "🚩 执行结束!",
+          `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`
+        ),
         $done(n));
       break;
     case "Egern":
@@ -404,7 +490,13 @@ function i(n = {}) {
     case "Quantumult X":
       switch (
         (n.policy && a.set(n, "opts.policy", n.policy),
-        typeof (n = a.pick(n, ["status", "url", "headers", "body", "bodyBytes"])).status)
+        typeof (n = a.pick(n, [
+          "status",
+          "url",
+          "headers",
+          "body",
+          "bodyBytes"
+        ])).status)
       ) {
         case "number":
           n.status = `HTTP/1.1 ${n.status} ${r[n.status]}`;
@@ -413,7 +505,9 @@ function i(n = {}) {
         case "undefined":
           break;
         default:
-          throw new TypeError(`${Function.name}: 参数类型错误, status 必须为数字或字符串`);
+          throw new TypeError(
+            `${Function.name}: 参数类型错误, status 必须为数字或字符串`
+          );
       }
       (n.body instanceof ArrayBuffer
         ? ((n.bodyBytes = n.body), (n.body = void 0))
@@ -444,9 +538,13 @@ async function o(t, n = {}) {
       t = { ...n, url: t };
       break;
     default:
-      throw new TypeError(`${Function.name}: 参数类型错误, resource 必须为对象或字符串`);
+      throw new TypeError(
+        `${Function.name}: 参数类型错误, resource 必须为对象或字符串`
+      );
   }
-  (t.method || ((t.method = "GET"), (t.body ?? t.bodyBytes) && (t.method = "POST")),
+  (t.method ||
+    ((t.method = "GET"),
+    (t.body ?? t.bodyBytes) && (t.method = "POST")),
     delete t.headers?.Host,
     delete t.headers?.[":authority"],
     delete t.headers?.["Content-Length"],
@@ -456,7 +554,8 @@ async function o(t, n = {}) {
     (t.timeout || (t.timeout = 5),
     t.timeout &&
       ((t.timeout = Number.parseInt(t.timeout, 10)),
-      t.timeout > 500 && (t.timeout = Math.round(t.timeout / 1e3))),
+      t.timeout > 500 &&
+        (t.timeout = Math.round(t.timeout / 1e3))),
     t.timeout)
   )
     switch (e) {
@@ -478,15 +577,24 @@ async function o(t, n = {}) {
             t.node = t.policy;
             break;
           case "Stash":
-            a.set(t, "headers.X-Stash-Selected-Proxy", encodeURI(t.policy));
+            a.set(
+              t,
+              "headers.X-Stash-Selected-Proxy",
+              encodeURI(t.policy)
+            );
             break;
           case "Shadowrocket":
             a.set(t, "headers.X-Surge-Proxy", t.policy);
         }
       switch (
-        ("boolean" == typeof t.redirection && (t["auto-redirect"] = t.redirection),
-        t.bodyBytes && !t.body && ((t.body = t.bodyBytes), (t.bodyBytes = void 0)),
-        (t.headers?.Accept || t.headers?.accept)?.split(";")?.[0])
+        ("boolean" == typeof t.redirection &&
+          (t["auto-redirect"] = t.redirection),
+        t.bodyBytes &&
+          !t.body &&
+          ((t.body = t.bodyBytes), (t.bodyBytes = void 0)),
+        (t.headers?.Accept || t.headers?.accept)?.split(
+          ";"
+        )?.[0])
       ) {
         case "application/protobuf":
         case "application/x-protobuf":
@@ -505,14 +613,17 @@ async function o(t, n = {}) {
             : ((i.ok = /^2\d\d$/.test(i.status)),
               (i.statusCode = i.status),
               (i.statusText = r[i.status]),
-              o && ((i.body = o), 1 == t["binary-mode"] && (i.bodyBytes = o)),
+              o &&
+                ((i.body = o),
+                1 == t["binary-mode"] && (i.bodyBytes = o)),
               e(i));
         });
       });
     case "Quantumult X":
       return (
         t.policy && a.set(t, "opts.policy", t.policy),
-        "boolean" == typeof t["auto-redirect"] && a.set(t, "opts.redirection", t["auto-redirect"]),
+        "boolean" == typeof t["auto-redirect"] &&
+          a.set(t, "opts.redirection", t["auto-redirect"]),
         t.body instanceof ArrayBuffer
           ? ((t.bodyBytes = t.body), (t.body = void 0))
           : ArrayBuffer.isView(t.body)
@@ -529,7 +640,10 @@ async function o(t, n = {}) {
                 ((e.ok = /^2\d\d$/.test(e.statusCode)),
                 (e.status = e.statusCode),
                 (e.statusText = r[e.status]),
-                (e.headers?.["Content-Type"] ?? e.headers?.["content-type"])?.split(";")?.[0])
+                (
+                  e.headers?.["Content-Type"] ??
+                  e.headers?.["content-type"]
+                )?.split(";")?.[0])
               ) {
                 case "application/protobuf":
                 case "application/x-protobuf":
@@ -547,7 +661,11 @@ async function o(t, n = {}) {
           ),
           new Promise((e, a) => {
             setTimeout(() => {
-              a(new Error(`${Function.name}: 请求超时, 请检查网络后重试`));
+              a(
+                new Error(
+                  `${Function.name}: 请求超时, 请检查网络后重试`
+                )
+              );
             }, t.timeout);
           })
         ])
@@ -560,8 +678,15 @@ async function o(t, n = {}) {
         case "Worker":
         case "Node.js":
           if ("function" != typeof globalThis.fetch)
-            throw new Error(`${Function.name}: 当前运行环境不支持 Fetch API`);
-          ((t.redirect = t.redirection ? "follow" : "manual"), (a = t), (n = t.timeout), (r = !0));
+            throw new Error(
+              `${Function.name}: 当前运行环境不支持 Fetch API`
+            );
+          ((t.redirect = t.redirection
+            ? "follow"
+            : "manual"),
+            (a = t),
+            (n = t.timeout),
+            (r = !0));
           break;
         default: {
           if (
@@ -570,7 +695,9 @@ async function o(t, n = {}) {
             "function" != typeof globalThis.Request ||
             "function" != typeof globalThis.Response
           )
-            throw new Error(`${Function.name}: 当前运行环境不支持 Fetch API`);
+            throw new Error(
+              `${Function.name}: 当前运行环境不支持 Fetch API`
+            );
           const {
             url: e,
             bodyBytes: r,
@@ -582,7 +709,9 @@ async function o(t, n = {}) {
             opts: l,
             ...d
           } = t;
-          (void 0 !== r && void 0 === d.body && (d.body = r),
+          (void 0 !== r &&
+            void 0 === d.body &&
+            (d.body = r),
             (d.redirect = i ? "follow" : "manual"),
             (a = { url: e, ...d }),
             (n = 1e3 * t.timeout));
@@ -597,7 +726,10 @@ async function o(t, n = {}) {
             a = e.headers.raw();
           } catch {
             a = Array.from(e.headers.entries()).reduce(
-              (e, [t, a]) => ((e[t] = e[t] ? [...e[t], a] : [a]), e),
+              (e, [t, a]) => (
+                (e[t] = e[t] ? [...e[t], a] : [a]),
+                e
+              ),
               {}
             );
           }
@@ -611,7 +743,9 @@ async function o(t, n = {}) {
             headers: Object.fromEntries(
               Object.entries(a).map(([e, t]) => [
                 e,
-                "set-cookie" !== e.toLowerCase() ? t.toString() : t
+                "set-cookie" !== e.toLowerCase()
+                  ? t.toString()
+                  : t
               ])
             )
           };
@@ -620,7 +754,11 @@ async function o(t, n = {}) {
         r ? s.catch((e) => Promise.reject(e.message)) : s,
         new Promise((e, t) => {
           setTimeout(() => {
-            t(new Error(`${Function.name}: 请求超时, 请检查网络后重试`));
+            t(
+              new Error(
+                `${Function.name}: 请求超时, 请检查网络后重试`
+              )
+            );
           }, n);
         })
       ]);
@@ -639,7 +777,8 @@ class s {
         const { key: e, path: n } = t.match(s.#u)?.groups;
         t = e;
         let i = s.getItem(t, {});
-        ("object" != typeof i && (i = {}), (r = a.get(i, n)));
+        ("object" != typeof i && (i = {}),
+          (r = a.get(i, n)));
         try {
           r = JSON.parse(r);
         } catch {}
@@ -661,7 +800,8 @@ class s {
             ((s.data = s.data ?? {}), (r = s.data[t]));
             break;
           case "Node.js":
-            ((s.data = s.nodeBackend.load(s.dataFile)), (r = s.data?.[t]));
+            ((s.data = s.nodeBackend.load(s.dataFile)),
+              (r = s.data?.[t]));
             break;
           default:
             r = s.data?.[t] || null;
@@ -681,7 +821,9 @@ class s {
         const { key: e, path: i } = t.match(s.#u)?.groups;
         t = e;
         let o = s.getItem(t, {});
-        ("object" != typeof o && (o = {}), a.set(o, i, n), (r = s.setItem(t, o)));
+        ("object" != typeof o && (o = {}),
+          a.set(o, i, n),
+          (r = s.setItem(t, o)));
         break;
       }
       default:
@@ -697,7 +839,9 @@ class s {
             r = $prefs.setValueForKey(n, t);
             break;
           case "Worker":
-            ((s.data = s.data ?? {}), (s.data[t] = n), (r = !0));
+            ((s.data = s.data ?? {}),
+              (s.data[t] = n),
+              (r = !0));
             break;
           case "Node.js":
             ((s.data = s.nodeBackend.load(s.dataFile)),
@@ -718,7 +862,9 @@ class s {
         const { key: e, path: r } = t.match(s.#u)?.groups;
         t = e;
         let i = s.getItem(t);
-        ("object" != typeof i && (i = {}), a.unset(i, r), (n = s.setItem(t, i)));
+        ("object" != typeof i && (i = {}),
+          a.unset(i, r),
+          (n = s.setItem(t, i)));
         break;
       }
       default:
@@ -737,7 +883,9 @@ class s {
             n = $prefs.removeValueForKey(t);
             break;
           case "Worker":
-            ((s.data = s.data ?? {}), delete s.data[t], (n = !0));
+            ((s.data = s.data ?? {}),
+              delete s.data[t],
+              (n = !0));
             break;
           case "Node.js":
             ((s.data = s.nodeBackend.load(s.dataFile)),
@@ -781,7 +929,8 @@ class c {
   #l = {
     Headers: {
       "Content-Type": "application/json",
-      "Cache-Control": "max-age=31536000, public, s-maxage=31536000"
+      "Cache-Control":
+        "max-age=31536000, public, s-maxage=31536000"
     },
     Language: {
       en: "en-US",
@@ -856,7 +1005,8 @@ class c {
                 range: [4, 4],
                 color: "#FFE620",
                 categoryName: "中",
-                recommendation: "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
+                recommendation:
+                  "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
                 glyph: "aqi.medium"
               },
               {
@@ -864,7 +1014,8 @@ class c {
                 range: [5, 5],
                 color: "#FFBE10",
                 categoryName: "中",
-                recommendation: "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
+                recommendation:
+                  "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
                 glyph: "aqi.medium"
               },
               {
@@ -872,7 +1023,8 @@ class c {
                 range: [6, 6],
                 color: "#FF9500",
                 categoryName: "中",
-                recommendation: "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
+                recommendation:
+                  "一般可如常活动，但個別出现症状的人士应考虑减少户外体力消耗。",
                 glyph: "aqi.medium"
               },
               {
@@ -976,7 +1128,8 @@ class c {
                 range: [4, 4],
                 color: "#FFE620",
                 categoryName: "中",
-                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                recommendation:
+                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
                 glyph: "aqi.medium"
               },
               {
@@ -984,7 +1137,8 @@ class c {
                 range: [5, 5],
                 color: "#FFBE10",
                 categoryName: "中",
-                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                recommendation:
+                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
                 glyph: "aqi.medium"
               },
               {
@@ -992,7 +1146,8 @@ class c {
                 range: [6, 6],
                 color: "#FF9500",
                 categoryName: "中",
-                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                recommendation:
+                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
                 glyph: "aqi.medium"
               },
               {
@@ -1096,7 +1251,8 @@ class c {
                 range: [4, 4],
                 color: "#FFE620",
                 categoryName: "中",
-                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                recommendation:
+                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
                 glyph: "aqi.medium"
               },
               {
@@ -1104,7 +1260,8 @@ class c {
                 range: [5, 5],
                 color: "#FFBE10",
                 categoryName: "中",
-                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                recommendation:
+                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
                 glyph: "aqi.medium"
               },
               {
@@ -1112,7 +1269,8 @@ class c {
                 range: [6, 6],
                 color: "#FF9500",
                 categoryName: "中",
-                recommendation: "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
+                recommendation:
+                  "一般可如常活動，但個別出現症狀的人士應考慮減少戶外體力消耗。",
                 glyph: "aqi.medium"
               },
               {
@@ -1192,7 +1350,8 @@ class c {
                 range: [1, 1],
                 color: "#04DE71",
                 categoryName: "Low",
-                recommendation: "No response action is required.",
+                recommendation:
+                  "No response action is required.",
                 glyph: "aqi.low"
               },
               {
@@ -1200,7 +1359,8 @@ class c {
                 range: [2, 2],
                 color: "#04DE71",
                 categoryName: "Low",
-                recommendation: "No response action is required.",
+                recommendation:
+                  "No response action is required.",
                 glyph: "aqi.low"
               },
               {
@@ -1208,7 +1368,8 @@ class c {
                 range: [3, 3],
                 color: "#58E156",
                 categoryName: "Low",
-                recommendation: "No response action is required.",
+                recommendation:
+                  "No response action is required.",
                 glyph: "aqi.low"
               },
               {
@@ -1325,7 +1486,8 @@ class c {
                 range: [2, 2],
                 color: "#04DE71",
                 categoryName: "低",
-                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                recommendation:
+                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
                 glyph: "aqi.low"
               },
               {
@@ -1333,7 +1495,8 @@ class c {
                 range: [3, 3],
                 color: "#CCFF66",
                 categoryName: "低",
-                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                recommendation:
+                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
                 glyph: "aqi.low"
               },
               {
@@ -1448,7 +1611,8 @@ class c {
                 range: [2, 2],
                 color: "#04DE71",
                 categoryName: "低",
-                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                recommendation:
+                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
                 glyph: "aqi.low"
               },
               {
@@ -1456,7 +1620,8 @@ class c {
                 range: [3, 3],
                 color: "#CCFF66",
                 categoryName: "低",
-                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                recommendation:
+                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
                 glyph: "aqi.low"
               },
               {
@@ -1571,7 +1736,8 @@ class c {
                 range: [2, 2],
                 color: "#04DE71",
                 categoryName: "低",
-                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                recommendation:
+                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
                 glyph: "aqi.low"
               },
               {
@@ -1579,7 +1745,8 @@ class c {
                 range: [3, 3],
                 color: "#CCFF66",
                 categoryName: "低",
-                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                recommendation:
+                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
                 glyph: "aqi.low"
               },
               {
@@ -1694,7 +1861,8 @@ class c {
                 range: [2, 2],
                 color: "#04DE71",
                 categoryName: "低",
-                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                recommendation:
+                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
                 glyph: "aqi.low"
               },
               {
@@ -1702,7 +1870,8 @@ class c {
                 range: [3, 3],
                 color: "#CCFF66",
                 categoryName: "低",
-                recommendation: "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
+                recommendation:
+                  "正常进行户外活动。心肺疾病患者可遵照医嘱进行身体锻炼。",
                 glyph: "aqi.low"
               },
               {
@@ -1797,7 +1966,12 @@ class c {
   Build(e, t) {
     const a = this.#d(e),
       n = this.#l.AirQualityScale[t]?.[a];
-    if (n) return { status: 200, headers: { ...this.#l.Headers }, body: JSON.stringify(n) };
+    if (n)
+      return {
+        status: 200,
+        headers: { ...this.#l.Headers },
+        body: JSON.stringify(n)
+      };
   }
   #d(e) {
     return this.#l.Language[e?.toLowerCase()];
@@ -1817,14 +1991,26 @@ class u {
       n = 0;
     for (; a < e.length;) {
       const r = e[a].forecastStart,
-        i = n < t.length ? t[n].forecastStart : Number.POSITIVE_INFINITY;
+        i =
+          n < t.length
+            ? t[n].forecastStart
+            : Number.POSITIVE_INFINITY;
       r === i
         ? (Object.hasOwn(t[n], "daytimeForecast") &&
-            (t[n].daytimeForecast = { ...e[a].daytimeForecast, ...t[n].daytimeForecast }),
+            (t[n].daytimeForecast = {
+              ...e[a].daytimeForecast,
+              ...t[n].daytimeForecast
+            }),
           Object.hasOwn(t[n], "overnightForecast") &&
-            (t[n].overnightForecast = { ...e[a].overnightForecast, ...t[n].overnightForecast }),
+            (t[n].overnightForecast = {
+              ...e[a].overnightForecast,
+              ...t[n].overnightForecast
+            }),
           Object.hasOwn(t[n], "restOfDayForecast") &&
-            (t[n].restOfDayForecast = { ...e[a].restOfDayForecast, ...t[n].restOfDayForecast }),
+            (t[n].restOfDayForecast = {
+              ...e[a].restOfDayForecast,
+              ...t[n].restOfDayForecast
+            }),
           Object.assign(e[a], t[n]),
           a++,
           n++)
@@ -2005,12 +2191,17 @@ class d {
   static Version = "3.1.0";
   static Author = "Virgil Clyne & Wordless Echo";
   static #m(e, t) {
-    const a = 10 ** (t.toString().split(".")[1] || "").length;
+    const a =
+      10 ** (t.toString().split(".")[1] || "").length;
     return Math.ceil(e * a) / a;
   }
   static CategoryIndex(e, a) {
     t.info("☑️ CategoryIndex", `index: ${e}`);
-    if (!a?.ranges || !Array.isArray(a.ranges) || 0 === a.ranges.length)
+    if (
+      !a?.ranges ||
+      !Array.isArray(a.ranges) ||
+      0 === a.ranges.length
+    )
       return (
         t.debug(`categories: ${JSON.stringify(a)}`),
         t.error("GetPrimaryPollutant", "categories无效"),
@@ -2021,12 +2212,29 @@ class d {
       return d.#m(e, a) >= a && d.#m(e, n) <= n;
     });
     return n
-      ? (t.info("✅ CategoryIndex", `categoryIndex: ${n.categoryIndex}`), n.categoryIndex)
-      : (t.error("CategoryIndex", `找不到index: ${e}对应的category`), -1);
+      ? (t.info(
+          "✅ CategoryIndex",
+          `categoryIndex: ${n.categoryIndex}`
+        ),
+        n.categoryIndex)
+      : (t.error(
+          "CategoryIndex",
+          `找不到index: ${e}对应的category`
+        ),
+        -1);
   }
   static CompareCategoryIndexes(e, a) {
-    t.info("☑️ CompareCategoryIndexes", `todayCategoryIndex: ${e}`, `yesterdayCategoryIndex: ${a}`);
-    const { UNKNOWN: n, SAME: r, WORSE: i, BETTER: o } = d.Config.CompareCategoryIndexes,
+    t.info(
+      "☑️ CompareCategoryIndexes",
+      `todayCategoryIndex: ${e}`,
+      `yesterdayCategoryIndex: ${a}`
+    );
+    const {
+        UNKNOWN: n,
+        SAME: r,
+        WORSE: i,
+        BETTER: o
+      } = d.Config.CompareCategoryIndexes,
       s = Number(e),
       c = Number(a);
     if ([s, c].every((e) => Number.isFinite(e) && e > 0)) {
@@ -2037,15 +2245,31 @@ class d {
           ? (t.info("✅ CompareCategoryIndexes"), i)
           : (t.info("✅ CompareCategoryIndexes"), o);
     }
-    return (t.error("CompareCategoryIndexes", "categoryIndex无效"), n);
+    return (
+      t.error(
+        "CompareCategoryIndexes",
+        "categoryIndex无效"
+      ),
+      n
+    );
   }
   static ConvertUnits(e, a, n) {
     t.info("☑️ ConvertUnits");
     const r = d.Config.Units.Friendly,
       i = e.map((e) => {
         const i = n[e.pollutantType];
-        if (!i) return (t.info("ConvertUnits", `No scale for ${e.pollutantType}, skip`), e);
-        t.info("ConvertUnits", `Converting ${e.pollutantType}`);
+        if (!i)
+          return (
+            t.info(
+              "ConvertUnits",
+              `No scale for ${e.pollutantType}, skip`
+            ),
+            e
+          );
+        t.info(
+          "ConvertUnits",
+          `Converting ${e.pollutantType}`
+        );
         const o = d.ConvertUnit(
           e.amount,
           e.units,
@@ -2060,19 +2284,26 @@ class d {
               `${e.amount} ${r[e.units] ?? e.units} (STP conversion factor: ${a?.[e.pollutantType] || -1}) -> ${o} ${r[i.units] ?? i.units} (STP conversion factor: ${i?.stpConversionFactor || -1})`
             ),
             e)
-          : (t.info("ConvertUnits", `Converted ${e.pollutantType}: ${o} ${r[i.units] ?? i.units}`),
+          : (t.info(
+              "ConvertUnits",
+              `Converted ${e.pollutantType}: ${o} ${r[i.units] ?? i.units}`
+            ),
             { ...e, amount: o, units: i.units });
       });
     return (t.info("✅ ConvertUnits"), i);
   }
   static FixPollutantsUnits(e) {
-    switch ((t.info("☑️ FixPollutantsUnits"), e?.metadata?.providerName)) {
+    switch (
+      (t.info("☑️ FixPollutantsUnits"),
+      e?.metadata?.providerName)
+    ) {
       case "和风天气":
       case "QWeather":
         e.pollutants = e?.pollutants?.map((e) => {
           switch (e.pollutantType) {
             case "CO": {
-              const { mgm3: t, ugm3: a } = d.Config.Units.WeatherKit;
+              const { mgm3: t, ugm3: a } =
+                d.Config.Units.WeatherKit;
               e.amount = d.ConvertUnit(e.amount, t, a);
               break;
             }
@@ -2081,7 +2312,9 @@ class d {
         });
         break;
       default:
-        t.info(`Provider ${e?.metadata?.providerName} is no need to fix.`);
+        t.info(
+          `Provider ${e?.metadata?.providerName} is no need to fix.`
+        );
     }
     return (t.info("✅ FixPollutantsUnits"), e);
   }
@@ -2097,9 +2330,15 @@ class d {
   }
   static Pollutants2AQI(e, a, n = {}) {
     t.info("☑️ Pollutants2AQI");
-    const r = n?.algorithm ?? a?.AirQuality?.Calculate?.Algorithm,
-      i = n?.forcePrimaryPollutant ?? a?.AirQuality?.Current?.Index?.ForceCNPrimaryPollutants,
-      o = n?.allowOverRange ?? a?.AirQuality?.Calculate?.AllowOverRange,
+    const r =
+        n?.algorithm ?? a?.AirQuality?.Calculate?.Algorithm,
+      i =
+        n?.forcePrimaryPollutant ??
+        a?.AirQuality?.Current?.Index
+          ?.ForceCNPrimaryPollutants,
+      o =
+        n?.allowOverRange ??
+        a?.AirQuality?.Calculate?.AllowOverRange,
       s = d.#g(e),
       c = d.Config.Scales[r] ?? d.Config.Scales.UBA;
     switch (r) {
@@ -2107,12 +2346,21 @@ class d {
         return e;
       case "EU_EAQI":
         (t.info("☑️ PollutantsToEAQI"),
-          (e = d.#h(e.pollutants, c, { stpConversionFactors: s, allowOverRange: !1 })),
+          (e = d.#h(e.pollutants, c, {
+            stpConversionFactors: s,
+            allowOverRange: !1
+          })),
           t.info("✅ PollutantsToEAQI"));
         break;
       case "WAQI_InstantCast_US":
-        (t.info("☑️ PollutantsToInstantCastUS", `allowOverRange: ${o}`),
-          (e = d.#h(e.pollutants, c, { stpConversionFactors: s, allowOverRange: o })),
+        (t.info(
+          "☑️ PollutantsToInstantCastUS",
+          `allowOverRange: ${o}`
+        ),
+          (e = d.#h(e.pollutants, c, {
+            stpConversionFactors: s,
+            allowOverRange: o
+          })),
           t.info("✅ PollutantsToInstantCastUS"));
         break;
       case "WAQI_InstantCast_CN":
@@ -2122,14 +2370,22 @@ class d {
           `allowOverRange: ${o}`,
           `forcePrimaryPollutant: ${i}`
         ),
-          (e = d.#h(e.pollutants, c, { stpConversionFactors: s, allowOverRange: o })));
+          (e = d.#h(e.pollutants, c, {
+            stpConversionFactors: s,
+            allowOverRange: o
+          })));
         const a = !i && e.index <= 50;
         (a &&
           t.info(
             "PollutantsToInstantCastCN",
             `Max index of pollutants ${e.primaryPollutant} = ${e.index} is <= 50, primaryPollutant will be set to NOT_AVAILABLE.`
           ),
-          (e = { ...e, primaryPollutant: a ? "NOT_AVAILABLE" : e.primaryPollutant }),
+          (e = {
+            ...e,
+            primaryPollutant: a
+              ? "NOT_AVAILABLE"
+              : e.primaryPollutant
+          }),
           t.info("✅ PollutantsToInstantCastCN"));
         break;
       }
@@ -2138,36 +2394,64 @@ class d {
       case "HK_AQHI":
       case "CN_DEATH_HK_AQHI":
         (t.info("☑️ PollutantsToAQHI"),
-          (e = d.#N(e.pollutants, c, { stpConversionFactors: s })),
+          (e = d.#N(e.pollutants, c, {
+            stpConversionFactors: s
+          })),
           (e = { ...e, index: e.categoryIndex }),
           t.info("✅ PollutantsToAQHI"));
         break;
       case "AQHI_Multi_CN":
       case "AQHI_Multi_CN_HK":
         (t.info("☑️ PollutantsToAQHIMulti"),
-          (e = d.#p(e.pollutants, c, { stpConversionFactors: s })),
+          (e = d.#p(e.pollutants, c, {
+            stpConversionFactors: s
+          })),
           (e = { ...e, index: e.categoryIndex }),
           t.info("✅ PollutantsToAQHIMulti"));
         break;
       default:
         (t.info("☑️ PollutantsToUBA"),
-          (e = d.#h(e.pollutants, c, { stpConversionFactors: s, allowOverRange: !0 })),
+          (e = d.#h(e.pollutants, c, {
+            stpConversionFactors: s,
+            allowOverRange: !0
+          })),
           (e = { ...e, index: e.categoryIndex }),
           t.info("✅ PollutantsToUBA"));
     }
     return (t.info("✅ Pollutants2AQI"), e);
   }
   static ConvertPollutants(e, a, n, r, i) {
-    const o = i?.AirQuality?.Current?.Pollutants?.Units?.Mode || "Scale";
+    const o =
+      i?.AirQuality?.Current?.Pollutants?.Units?.Mode ||
+      "Scale";
     t.info("☑️ ConvertPollutants", `mode: ${o}`);
-    const s = i?.AirQuality?.Current?.Pollutants?.Units?.Replace ?? [],
-      c = n && r?.metadata && !r.metadata.temporarilyUnavailable,
+    const s =
+        i?.AirQuality?.Current?.Pollutants?.Units
+          ?.Replace ?? [],
+      c =
+        n &&
+        r?.metadata &&
+        !r.metadata.temporarilyUnavailable,
       u = c ? r?.scale : e?.scale,
       l = s.find((e) => d.ScaleMatches(u, e)),
-      m = a?.metadata && !a.metadata.temporarilyUnavailable ? a.pollutants : e?.pollutants;
+      m =
+        a?.metadata && !a.metadata.temporarilyUnavailable
+          ? a.pollutants
+          : e?.pollutants;
     if ((t.info("✅ ConvertPollutants"), s.includes(l))) {
-      if (c && "Calculate" === i?.AirQuality?.Current?.Index?.Provider && "Scale" === o)
-        return (t.info("ConvertPollutants", "Use pollutants from iRingo"), r.pollutants);
+      if (
+        c &&
+        "Calculate" ===
+          i?.AirQuality?.Current?.Index?.Provider &&
+        "Scale" === o
+      )
+        return (
+          t.info(
+            "ConvertPollutants",
+            "Use pollutants from iRingo"
+          ),
+          r.pollutants
+        );
       {
         const a = ((e) => {
           const t = d.Config.Scales;
@@ -2193,34 +2477,99 @@ class d {
               m,
               d.#g(e),
               ((e) => {
-                const { ugm3: t, ppb: a } = d.Config.Units.WeatherKit,
-                  { US: n, EU: r } = d.Config.STP_ConversionFactors,
+                const { ugm3: t, ppb: a } =
+                    d.Config.Units.WeatherKit,
+                  { US: n, EU: r } =
+                    d.Config.STP_ConversionFactors,
                   i = {
-                    OZONE: { units: t, stpConversionFactor: -1 },
-                    NO2: { units: t, stpConversionFactor: -1 },
-                    SO2: { units: t, stpConversionFactor: -1 },
-                    CO: { units: t, stpConversionFactor: -1 },
-                    C6H6: { units: t, stpConversionFactor: -1 },
-                    NH3: { units: t, stpConversionFactor: -1 },
-                    NO: { units: t, stpConversionFactor: -1 }
+                    OZONE: {
+                      units: t,
+                      stpConversionFactor: -1
+                    },
+                    NO2: {
+                      units: t,
+                      stpConversionFactor: -1
+                    },
+                    SO2: {
+                      units: t,
+                      stpConversionFactor: -1
+                    },
+                    CO: {
+                      units: t,
+                      stpConversionFactor: -1
+                    },
+                    C6H6: {
+                      units: t,
+                      stpConversionFactor: -1
+                    },
+                    NH3: {
+                      units: t,
+                      stpConversionFactor: -1
+                    },
+                    NO: {
+                      units: t,
+                      stpConversionFactor: -1
+                    }
                   },
                   s = {
-                    OZONE: { units: a, stpConversionFactor: n.OZONE },
-                    NO2: { units: a, stpConversionFactor: n.NO2 },
-                    SO2: { units: a, stpConversionFactor: n.SO2 },
-                    CO: { units: a, stpConversionFactor: n.CO },
-                    C6H6: { units: a, stpConversionFactor: n.C6H6 },
-                    NH3: { units: a, stpConversionFactor: n.NH3 },
-                    NO: { units: a, stpConversionFactor: n.NO }
+                    OZONE: {
+                      units: a,
+                      stpConversionFactor: n.OZONE
+                    },
+                    NO2: {
+                      units: a,
+                      stpConversionFactor: n.NO2
+                    },
+                    SO2: {
+                      units: a,
+                      stpConversionFactor: n.SO2
+                    },
+                    CO: {
+                      units: a,
+                      stpConversionFactor: n.CO
+                    },
+                    C6H6: {
+                      units: a,
+                      stpConversionFactor: n.C6H6
+                    },
+                    NH3: {
+                      units: a,
+                      stpConversionFactor: n.NH3
+                    },
+                    NO: {
+                      units: a,
+                      stpConversionFactor: n.NO
+                    }
                   },
                   c = {
-                    OZONE: { units: a, stpConversionFactor: r.OZONE },
-                    NO2: { units: a, stpConversionFactor: r.NO2 },
-                    SO2: { units: a, stpConversionFactor: r.SO2 },
-                    CO: { units: a, stpConversionFactor: r.CO },
-                    C6H6: { units: a, stpConversionFactor: r.C6H6 },
-                    NH3: { units: a, stpConversionFactor: r.NH3 },
-                    NO: { units: a, stpConversionFactor: r.NO }
+                    OZONE: {
+                      units: a,
+                      stpConversionFactor: r.OZONE
+                    },
+                    NO2: {
+                      units: a,
+                      stpConversionFactor: r.NO2
+                    },
+                    SO2: {
+                      units: a,
+                      stpConversionFactor: r.SO2
+                    },
+                    CO: {
+                      units: a,
+                      stpConversionFactor: r.CO
+                    },
+                    C6H6: {
+                      units: a,
+                      stpConversionFactor: r.C6H6
+                    },
+                    NH3: {
+                      units: a,
+                      stpConversionFactor: r.NH3
+                    },
+                    NO: {
+                      units: a,
+                      stpConversionFactor: r.NO
+                    }
                   };
                 switch (o) {
                   case "ugm3":
@@ -2240,14 +2589,21 @@ class d {
                 }
               })(a.pollutants)
             )
-          : (t.error("ConvertPollutants", `Unsupported scale name: ${l}`), m);
+          : (t.error(
+              "ConvertPollutants",
+              `Unsupported scale name: ${l}`
+            ),
+            m);
       }
     }
     return m;
   }
-  static ToWeatherKitScale = ({ name: e, version: t }) => (t ? `${e}.${t}` : e);
+  static ToWeatherKitScale = ({ name: e, version: t }) =>
+    t ? `${e}.${t}` : e;
   static ScaleMatches = (e, t) =>
-    e === t || (e?.startsWith(`${t}.`) && /^\d+$/.test(e.slice(t.length + 1)));
+    e === t ||
+    (e?.startsWith(`${t}.`) &&
+      /^\d+$/.test(e.slice(t.length + 1)));
   static chooseAlogrithm(e, a) {
     switch (
       (t.info(
@@ -2258,38 +2614,75 @@ class d {
     ) {
       case "Calculate":
         return (
-          t.info("✅ chooseAlogrithm", `algorithm: ${a?.AirQuality?.Calculate?.Algorithm}`),
+          t.info(
+            "✅ chooseAlogrithm",
+            `algorithm: ${a?.AirQuality?.Calculate?.Algorithm}`
+          ),
           a?.AirQuality?.Calculate?.Algorithm
         );
       case "QWeather":
       case "ColorfulCloudsCN":
         return (
-          t.info("✅ chooseAlogrithm", "algorithm: WAQI_InstantCast_CN"),
+          t.info(
+            "✅ chooseAlogrithm",
+            "algorithm: WAQI_InstantCast_CN"
+          ),
           "WAQI_InstantCast_CN"
         );
       case "WeatherKit": {
         const a = d.Config.Scales;
-        if (d.ScaleMatches(e?.scale, a.HJ6332012.weatherKitScale.name))
+        if (
+          d.ScaleMatches(
+            e?.scale,
+            a.HJ6332012.weatherKitScale.name
+          )
+        )
           return (
-            t.info("✅ chooseAlogrithm", "algorithm: WAQI_InstantCast_CN"),
+            t.info(
+              "✅ chooseAlogrithm",
+              "algorithm: WAQI_InstantCast_CN"
+            ),
             "WAQI_InstantCast_CN"
           );
-        if (d.ScaleMatches(e?.scale, a.EPA_NowCast.weatherKitScale.name))
+        if (
+          d.ScaleMatches(
+            e?.scale,
+            a.EPA_NowCast.weatherKitScale.name
+          )
+        )
           return (
-            t.info("✅ chooseAlogrithm", "algorithm: WAQI_InstantCast_US"),
+            t.info(
+              "✅ chooseAlogrithm",
+              "algorithm: WAQI_InstantCast_US"
+            ),
             "WAQI_InstantCast_US"
           );
         {
-          const n = [a.EU_EAQI.weatherKitScale.name, a.UBA.weatherKitScale.name].find((t) =>
-            d.ScaleMatches(e?.scale, t)
-          );
+          const n = [
+            a.EU_EAQI.weatherKitScale.name,
+            a.UBA.weatherKitScale.name
+          ].find((t) => d.ScaleMatches(e?.scale, t));
           return n
-            ? (t.info("✅ chooseAlogrithm", `algorithm: ${n}`), n)
-            : (t.error("chooseAlogrithm", "没有找到合适的内置算法"), "");
+            ? (t.info(
+                "✅ chooseAlogrithm",
+                `algorithm: ${n}`
+              ),
+              n)
+            : (t.error(
+                "chooseAlogrithm",
+                "没有找到合适的内置算法"
+              ),
+              "");
         }
       }
       default:
-        return (t.error("chooseAlogrithm", "未知的currentIndexProvider"), "");
+        return (
+          t.error(
+            "chooseAlogrithm",
+            "未知的currentIndexProvider"
+          ),
+          ""
+        );
     }
   }
   static appendScaleToProviderName(e, t) {
@@ -2329,39 +2722,74 @@ class d {
     }
   }
   static #y(e, a, n, r) {
-    if (!n) return (t.warn("PollutantsToIndexes", `标准未定义污染物${a}，index将标记为-1`), -1);
-    const { add: i, subtract: o, multiply: s, divide: c } = l;
+    if (!n)
+      return (
+        t.warn(
+          "PollutantsToIndexes",
+          `标准未定义污染物${a}，index将标记为-1`
+        ),
+        -1
+      );
+    const {
+      add: i,
+      subtract: o,
+      multiply: s,
+      divide: c
+    } = l;
     t.debug(`${a}: ${e.amount} ${r[e.units] ?? e.units}`);
     const u = n.ranges.min.amounts[0];
     if (e.amount < u)
       return (
-        t.error("PollutantsToIndexes", `${a}的含量无效：${e.amount} ${r[n.units]}需要 >= ${u}`),
+        t.error(
+          "PollutantsToIndexes",
+          `${a}的含量无效：${e.amount} ${r[n.units]}需要 >= ${u}`
+        ),
         n.ranges.min.indexes[0]
       );
     const m = e.amount > n.ranges.max.amounts[1];
     m &&
-      (t.warn("PollutantsToIndexes", `检测到爆表指数！${a}：${e.amount} ${r[n.units]}`),
+      (t.warn(
+        "PollutantsToIndexes",
+        `检测到爆表指数！${a}：${e.amount} ${r[n.units]}`
+      ),
       t.warn("PollutantsToIndexes", "注意身体！"));
     const { indexes: g, amounts: h } = m
       ? n.ranges.max
       : n.ranges.value.find(({ amounts: t }) => {
           const [a, n] = t;
-          return d.#m(e.amount, a) >= a && d.#m(e.amount, n) <= n;
+          return (
+            d.#m(e.amount, a) >= a && d.#m(e.amount, n) <= n
+          );
         });
-    t.debug(`indexes: ${JSON.stringify(g)}`, `amounts: ${JSON.stringify(h)}`);
+    t.debug(
+      `indexes: ${JSON.stringify(g)}`,
+      `amounts: ${JSON.stringify(h)}`
+    );
     const [N, p] = g,
       [y, I] = h;
-    return i(s(c(o(p, N), o(I, y)), o(e.amount, y)), e.amount > I ? p : N);
+    return i(
+      s(c(o(p, N), o(I, y)), o(e.amount, y)),
+      e.amount > I ? p : N
+    );
   }
   static #I(e = [], t) {
     return e.map((e) => {
-      const a = d.#y(e, e.pollutantType, t?.[e.pollutantType], d.Config.Units.Friendly);
+      const a = d.#y(
+        e,
+        e.pollutantType,
+        t?.[e.pollutantType],
+        d.Config.Units.Friendly
+      );
       return ((e.index = a), e);
     });
   }
   static PrimaryPollutant(e = [], a) {
     t.info("☑️ PrimaryPollutant");
-    const n = { pollutantType: "NOT_AVAILABLE", index: -1, categoryIndex: -1 };
+    const n = {
+      pollutantType: "NOT_AVAILABLE",
+      index: -1,
+      categoryIndex: -1
+    };
     if (!Array.isArray(e) || 0 === e.length)
       return (
         t.debug(`pollutants: ${JSON.stringify(e)}`),
@@ -2370,21 +2798,41 @@ class d {
       );
     const r = e
       .filter(({ index: e }) => Number.isFinite(e))
-      .map((e) => ({ ...e, categoryIndex: d.CategoryIndex(e.index, a) }))
+      .map((e) => ({
+        ...e,
+        categoryIndex: d.CategoryIndex(e.index, a)
+      }))
       .sort((e, t) => t.index - e.index);
     if (0 === r.length)
       return (
-        t.debug(`pollutants: ${JSON.stringify(e)}`, `indexesWithCategory: ${JSON.stringify(r)}`),
+        t.debug(
+          `pollutants: ${JSON.stringify(e)}`,
+          `indexesWithCategory: ${JSON.stringify(r)}`
+        ),
         t.error("PrimaryPollutant", "找不到有效的index"),
         n
       );
-    const i = r.reduce((e, { categoryIndex: t }) => (t > e ? t : e), Number.NEGATIVE_INFINITY),
+    const i = r.reduce(
+        (e, { categoryIndex: t }) => (t > e ? t : e),
+        Number.NEGATIVE_INFINITY
+      ),
       o = r.filter(({ categoryIndex: e }) => e === i);
     o.length > 1 &&
-      (t.warn("PrimaryPollutant", `检测到多个同级别的污染物，maxCategoryIndex：${i}`),
-      o.map(({ pollutantType: e, index: a }) => t.warn("GetPrimaryPollutants", `${e}：${a}`)));
+      (t.warn(
+        "PrimaryPollutant",
+        `检测到多个同级别的污染物，maxCategoryIndex：${i}`
+      ),
+      o.map(({ pollutantType: e, index: a }) =>
+        t.warn("GetPrimaryPollutants", `${e}：${a}`)
+      ));
     const s = o[0];
-    return (t.info("✅ PrimaryPollutant", `primaryPollutant: ${JSON.stringify(s)}`), s);
+    return (
+      t.info(
+        "✅ PrimaryPollutant",
+        `primaryPollutant: ${JSON.stringify(s)}`
+      ),
+      s
+    );
   }
   static #h(e, a, n = {}) {
     t.info("☑️ PollutantsToAirQuality");
@@ -2394,34 +2842,57 @@ class d {
       return (
         t.debug(`pollutants: ${JSON.stringify(e)}`),
         t.error("PollutantsToAirQuality", "pollutants无效"),
-        { metadata: { providerName: "iRingo", temporarilyUnavailable: !0 } }
+        {
+          metadata: {
+            providerName: "iRingo",
+            temporarilyUnavailable: !0
+          }
+        }
       );
     let o = [];
     (r && (o = d.ConvertUnits(e, r, a.pollutants)),
       (o = d.#I(o, a.pollutants)),
-      t.debug("PollutantsToAirQuality", `convertedPollutants: ${JSON.stringify(o)}`));
+      t.debug(
+        "PollutantsToAirQuality",
+        `convertedPollutants: ${JSON.stringify(o)}`
+      ));
     const s = d.PrimaryPollutant(o, a.categories),
       c = a?.weatherKitScale?.maxIndex,
-      u = i || !Number.isFinite(c) ? Math.round(s.index) : Math.min(Math.round(s.index), c);
+      u =
+        i || !Number.isFinite(c)
+          ? Math.round(s.index)
+          : Math.min(Math.round(s.index), c);
     return (
       t.info("✅ PollutantsToAirQuality"),
       {
         index: u,
-        isSignificant: s.categoryIndex >= a.categories.significantIndex,
+        isSignificant:
+          s.categoryIndex >= a.categories.significantIndex,
         categoryIndex: s.categoryIndex,
         pollutants: o,
-        metadata: { providerName: "iRingo", temporarilyUnavailable: !1 },
+        metadata: {
+          providerName: "iRingo",
+          temporarilyUnavailable: !1
+        },
         primaryPollutant: s.pollutantType,
         scale: d.ToWeatherKitScale(a.weatherKitScale)
       }
     );
   }
   static #N(e, a, n = {}) {
-    if ((t.info("☑️ PollutantsToAQHI"), !Array.isArray(e) || 0 === e.length))
+    if (
+      (t.info("☑️ PollutantsToAQHI"),
+      !Array.isArray(e) || 0 === e.length)
+    )
       return (
         t.debug(`pollutants: ${JSON.stringify(e)}`),
         t.error("PollutantsToAQHI", "pollutants无效"),
-        { metadata: { providerName: "iRingo", temporarilyUnavailable: !0 } }
+        {
+          metadata: {
+            providerName: "iRingo",
+            temporarilyUnavailable: !0
+          }
+        }
       );
     const r = n?.stpConversionFactors,
       { ugm3: i } = d.Config.Units.WeatherKit,
@@ -2430,12 +2901,19 @@ class d {
         const a = o.find(({ pollutantType: t }) => t === e);
         return a
           ? a.units !== i
-            ? (t.warn("PollutantsToAQHI", `${e} 单位不是 µg/m³（${a.units}），跳过`), null)
+            ? (t.warn(
+                "PollutantsToAQHI",
+                `${e} 单位不是 µg/m³（${a.units}），跳过`
+              ),
+              null)
             : a.amount
           : null;
       },
       { betas: c } = a,
-      u = (e, t) => (null === t || t < 0 ? 0 : 100 * (Math.exp(e * t) - 1)),
+      u = (e, t) =>
+        null === t || t < 0
+          ? 0
+          : 100 * (Math.exp(e * t) - 1),
       l = u(c.NO2 || 0, s("NO2")),
       m = u(c.SO2 || 0, s("SO2")),
       g = u(c.O3 || 0, s("OZONE")),
@@ -2474,24 +2952,38 @@ class d {
         index: -1
       });
     return (
-      t.info("✅ PollutantsToAQHI", `AQHI: ${I}, primaryPollutant: ${C.pollutantType}`),
+      t.info(
+        "✅ PollutantsToAQHI",
+        `AQHI: ${I}, primaryPollutant: ${C.pollutantType}`
+      ),
       {
         index: y,
         isSignificant: I >= a.categories.significantIndex,
         categoryIndex: I,
         pollutants: o,
-        metadata: { providerName: "iRingo", temporarilyUnavailable: !1 },
+        metadata: {
+          providerName: "iRingo",
+          temporarilyUnavailable: !1
+        },
         primaryPollutant: C.pollutantType,
         scale: d.ToWeatherKitScale(a.weatherKitScale)
       }
     );
   }
   static #p(e, a, n = {}) {
-    if ((t.info("☑️ PollutantsToAQHIMulti"), !Array.isArray(e) || 0 === e.length))
+    if (
+      (t.info("☑️ PollutantsToAQHIMulti"),
+      !Array.isArray(e) || 0 === e.length)
+    )
       return (
         t.debug(`pollutants: ${JSON.stringify(e)}`),
         t.error("PollutantsToAQHIMulti", "pollutants无效"),
-        { metadata: { providerName: "iRingo", temporarilyUnavailable: !0 } }
+        {
+          metadata: {
+            providerName: "iRingo",
+            temporarilyUnavailable: !0
+          }
+        }
       );
     const r = n?.stpConversionFactors,
       { ugm3: i } = d.Config.Units.WeatherKit,
@@ -2500,7 +2992,11 @@ class d {
         const a = o.find(({ pollutantType: t }) => t === e);
         return a
           ? a.units !== i
-            ? (t.warn("PollutantsToAQHIMulti", `${e} 单位不是 µg/m³（${a.units}），跳过`), null)
+            ? (t.warn(
+                "PollutantsToAQHIMulti",
+                `${e} 单位不是 µg/m³（${a.units}），跳过`
+              ),
+              null)
             : a.amount
           : null;
       },
@@ -2509,10 +3005,13 @@ class d {
         OZONE: (u.O3 || 0) * Math.max(s("OZONE") || 0, 0),
         NO2: (u.NO2 || 0) * Math.max(s("NO2") || 0, 0),
         PM10: (u.PM10 || 0) * Math.max(s("PM10") || 0, 0),
-        PM2_5: (u.PM2_5 || 0) * Math.max(s("PM2_5") || 0, 0),
+        PM2_5:
+          (u.PM2_5 || 0) * Math.max(s("PM2_5") || 0, 0),
         SO2: (u.SO2 || 0) * Math.max(s("SO2") || 0, 0)
       },
-      m = l.PM10 > 0 && (l.PM2_5 <= 0 || l.PM10 > 1.2 * l.PM2_5),
+      m =
+        l.PM10 > 0 &&
+        (l.PM2_5 <= 0 || l.PM10 > 1.2 * l.PM2_5),
       g = m ? l.PM10 : l.PM2_5,
       h = l.OZONE + l.NO2 + l.SO2 + g,
       N = (c || 0) * h;
@@ -2547,13 +3046,19 @@ class d {
         index: -1
       });
     return (
-      t.info("✅ PollutantsToAQHIMulti", `AQHI: ${p}, primaryPollutant: ${y.pollutantType}`),
+      t.info(
+        "✅ PollutantsToAQHIMulti",
+        `AQHI: ${p}, primaryPollutant: ${y.pollutantType}`
+      ),
       {
         index: N,
         isSignificant: p >= a.categories.significantIndex,
         categoryIndex: p,
         pollutants: o,
-        metadata: { providerName: "iRingo", temporarilyUnavailable: !1 },
+        metadata: {
+          providerName: "iRingo",
+          temporarilyUnavailable: !1
+        },
         primaryPollutant: y.pollutantType,
         scale: d.ToWeatherKitScale(a.weatherKitScale)
       }
@@ -2570,7 +3075,10 @@ class d {
             { categoryIndex: 2, indexes: [1, 1.99] },
             { categoryIndex: 3, indexes: [2, 2.99] },
             { categoryIndex: 4, indexes: [3, 3.99] },
-            { categoryIndex: 5, indexes: [4, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 5,
+              indexes: [4, Number.POSITIVE_INFINITY]
+            }
           ]
         },
         pollutants: {
@@ -2579,13 +3087,19 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 0.99], amounts: [0, 10] },
-              max: { indexes: [3, 3.99], amounts: [61, 100] },
+              max: {
+                indexes: [3, 3.99],
+                amounts: [61, 100]
+              },
               value: [
                 { indexes: [0, 0.99], amounts: [0, 10] },
                 { indexes: [1, 1.99], amounts: [11, 30] },
                 { indexes: [2, 2.99], amounts: [31, 60] },
                 { indexes: [3, 3.99], amounts: [61, 100] },
-                { indexes: [4, Number.POSITIVE_INFINITY], amounts: [101, Number.POSITIVE_INFINITY] }
+                {
+                  indexes: [4, Number.POSITIVE_INFINITY],
+                  amounts: [101, Number.POSITIVE_INFINITY]
+                }
               ]
             }
           },
@@ -2594,13 +3108,19 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 0.99], amounts: [0, 9] },
-              max: { indexes: [3, 3.99], amounts: [55, 90] },
+              max: {
+                indexes: [3, 3.99],
+                amounts: [55, 90]
+              },
               value: [
                 { indexes: [0, 0.99], amounts: [0, 9] },
                 { indexes: [1, 1.99], amounts: [10, 27] },
                 { indexes: [2, 2.99], amounts: [28, 54] },
                 { indexes: [3, 3.99], amounts: [55, 90] },
-                { indexes: [4, Number.POSITIVE_INFINITY], amounts: [91, Number.POSITIVE_INFINITY] }
+                {
+                  indexes: [4, Number.POSITIVE_INFINITY],
+                  amounts: [91, Number.POSITIVE_INFINITY]
+                }
               ]
             }
           },
@@ -2609,13 +3129,19 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 0.99], amounts: [0, 5] },
-              max: { indexes: [3, 3.99], amounts: [31, 50] },
+              max: {
+                indexes: [3, 3.99],
+                amounts: [31, 50]
+              },
               value: [
                 { indexes: [0, 0.99], amounts: [0, 5] },
                 { indexes: [1, 1.99], amounts: [6, 15] },
                 { indexes: [2, 2.99], amounts: [16, 30] },
                 { indexes: [3, 3.99], amounts: [31, 50] },
-                { indexes: [4, Number.POSITIVE_INFINITY], amounts: [51, Number.POSITIVE_INFINITY] }
+                {
+                  indexes: [4, Number.POSITIVE_INFINITY],
+                  amounts: [51, Number.POSITIVE_INFINITY]
+                }
               ]
             }
           },
@@ -2624,13 +3150,19 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 0.99], amounts: [0, 24] },
-              max: { indexes: [3, 3.99], amounts: [145, 240] },
+              max: {
+                indexes: [3, 3.99],
+                amounts: [145, 240]
+              },
               value: [
                 { indexes: [0, 0.99], amounts: [0, 24] },
                 { indexes: [1, 1.99], amounts: [25, 72] },
                 { indexes: [2, 2.99], amounts: [73, 144] },
                 { indexes: [3, 3.99], amounts: [145, 240] },
-                { indexes: [4, Number.POSITIVE_INFINITY], amounts: [241, Number.POSITIVE_INFINITY] }
+                {
+                  indexes: [4, Number.POSITIVE_INFINITY],
+                  amounts: [241, Number.POSITIVE_INFINITY]
+                }
               ]
             }
           },
@@ -2639,13 +3171,19 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 0.99], amounts: [0, 10] },
-              max: { indexes: [3, 3.99], amounts: [61, 100] },
+              max: {
+                indexes: [3, 3.99],
+                amounts: [61, 100]
+              },
               value: [
                 { indexes: [0, 0.99], amounts: [0, 10] },
                 { indexes: [1, 1.99], amounts: [11, 30] },
                 { indexes: [2, 2.99], amounts: [31, 60] },
                 { indexes: [3, 3.99], amounts: [61, 100] },
-                { indexes: [4, Number.POSITIVE_INFINITY], amounts: [101, Number.POSITIVE_INFINITY] }
+                {
+                  indexes: [4, Number.POSITIVE_INFINITY],
+                  amounts: [101, Number.POSITIVE_INFINITY]
+                }
               ]
             }
           }
@@ -2661,7 +3199,10 @@ class d {
             { categoryIndex: 3, indexes: [20, 29] },
             { categoryIndex: 4, indexes: [30, 39] },
             { categoryIndex: 5, indexes: [40, 49] },
-            { categoryIndex: 6, indexes: [50, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 6,
+              indexes: [50, Number.POSITIVE_INFINITY]
+            }
           ]
         },
         pollutants: {
@@ -2670,7 +3211,10 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 9], amounts: [0, 5] },
-              max: { indexes: [40, 49], amounts: [91, 140] },
+              max: {
+                indexes: [40, 49],
+                amounts: [91, 140]
+              },
               value: [
                 { indexes: [0, 9], amounts: [0, 5] },
                 { indexes: [10, 19], amounts: [6, 15] },
@@ -2689,7 +3233,10 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 9], amounts: [0, 15] },
-              max: { indexes: [40, 49], amounts: [196, 270] },
+              max: {
+                indexes: [40, 49],
+                amounts: [196, 270]
+              },
               value: [
                 { indexes: [0, 9], amounts: [0, 15] },
                 { indexes: [10, 19], amounts: [16, 45] },
@@ -2708,7 +3255,10 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 9], amounts: [0, 60] },
-              max: { indexes: [40, 49], amounts: [161, 180] },
+              max: {
+                indexes: [40, 49],
+                amounts: [161, 180]
+              },
               value: [
                 { indexes: [0, 9], amounts: [0, 60] },
                 { indexes: [10, 19], amounts: [61, 100] },
@@ -2727,7 +3277,10 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 9], amounts: [0, 10] },
-              max: { indexes: [40, 49], amounts: [101, 150] },
+              max: {
+                indexes: [40, 49],
+                amounts: [101, 150]
+              },
               value: [
                 { indexes: [0, 9], amounts: [0, 10] },
                 { indexes: [10, 19], amounts: [11, 25] },
@@ -2746,14 +3299,20 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 9], amounts: [0, 20] },
-              max: { indexes: [40, 49], amounts: [191, 275] },
+              max: {
+                indexes: [40, 49],
+                amounts: [191, 275]
+              },
               value: [
                 { indexes: [0, 9], amounts: [0, 20] },
                 { indexes: [10, 19], amounts: [21, 40] },
                 { indexes: [20, 29], amounts: [41, 125] },
                 { indexes: [30, 39], amounts: [126, 190] },
                 { indexes: [40, 49], amounts: [191, 275] },
-                { indexes: [50, Number.POSITIVE_INFINITY], amounts: [276, Number.MAX_VALUE] }
+                {
+                  indexes: [50, Number.POSITIVE_INFINITY],
+                  amounts: [276, Number.MAX_VALUE]
+                }
               ]
             }
           }
@@ -2778,15 +3337,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 50] },
-              max: { indexes: [401, 500], amounts: [2101, 2620] },
+              max: {
+                indexes: [401, 500],
+                amounts: [2101, 2620]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 50] },
                 { indexes: [51, 100], amounts: [51, 150] },
-                { indexes: [101, 150], amounts: [151, 475] },
-                { indexes: [151, 200], amounts: [476, 800] },
-                { indexes: [201, 300], amounts: [801, 1600] },
-                { indexes: [301, 400], amounts: [1601, 2100] },
-                { indexes: [401, 500], amounts: [2101, 2620] }
+                {
+                  indexes: [101, 150],
+                  amounts: [151, 475]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [476, 800]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [801, 1600]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [1601, 2100]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [2101, 2620]
+                }
               ]
             }
           },
@@ -2795,11 +3372,17 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 150] },
-              max: { indexes: [151, 200], amounts: [651, 800] },
+              max: {
+                indexes: [151, 200],
+                amounts: [651, 800]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 150] },
                 { indexes: [51, 100], amounts: [151, 500] },
-                { indexes: [101, 150], amounts: [501, 650] },
+                {
+                  indexes: [101, 150],
+                  amounts: [501, 650]
+                },
                 { indexes: [151, 200], amounts: [651, 800] }
               ]
             }
@@ -2809,14 +3392,26 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 40] },
-              max: { indexes: [401, 500], amounts: [751, 940] },
+              max: {
+                indexes: [401, 500],
+                amounts: [751, 940]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 40] },
                 { indexes: [51, 100], amounts: [41, 80] },
                 { indexes: [101, 150], amounts: [81, 180] },
-                { indexes: [151, 200], amounts: [181, 280] },
-                { indexes: [201, 300], amounts: [281, 565] },
-                { indexes: [301, 400], amounts: [566, 750] },
+                {
+                  indexes: [151, 200],
+                  amounts: [181, 280]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [281, 565]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [566, 750]
+                },
                 { indexes: [401, 500], amounts: [751, 940] }
               ]
             }
@@ -2826,15 +3421,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 100] },
-              max: { indexes: [401, 500], amounts: [3091, 3840] },
+              max: {
+                indexes: [401, 500],
+                amounts: [3091, 3840]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 100] },
                 { indexes: [51, 100], amounts: [101, 200] },
-                { indexes: [101, 150], amounts: [201, 700] },
-                { indexes: [151, 200], amounts: [701, 1200] },
-                { indexes: [201, 300], amounts: [1201, 2340] },
-                { indexes: [301, 400], amounts: [2341, 3090] },
-                { indexes: [401, 500], amounts: [3091, 3840] }
+                {
+                  indexes: [101, 150],
+                  amounts: [201, 700]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [701, 1200]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [1201, 2340]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [2341, 3090]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [3091, 3840]
+                }
               ]
             }
           },
@@ -2843,14 +3456,29 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 50] },
-              max: { indexes: [401, 500], amounts: [501, 600] },
+              max: {
+                indexes: [401, 500],
+                amounts: [501, 600]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 50] },
                 { indexes: [51, 100], amounts: [51, 150] },
-                { indexes: [101, 150], amounts: [151, 250] },
-                { indexes: [151, 200], amounts: [251, 350] },
-                { indexes: [201, 300], amounts: [351, 420] },
-                { indexes: [301, 400], amounts: [421, 500] },
+                {
+                  indexes: [101, 150],
+                  amounts: [151, 250]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [251, 350]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [351, 420]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [421, 500]
+                },
                 { indexes: [401, 500], amounts: [501, 600] }
               ]
             }
@@ -2860,7 +3488,10 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 2] },
-              max: { indexes: [401, 500], amounts: [49, 60] },
+              max: {
+                indexes: [401, 500],
+                amounts: [49, 60]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 2] },
                 { indexes: [51, 100], amounts: [3, 4] },
@@ -2877,7 +3508,10 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 5] },
-              max: { indexes: [401, 500], amounts: [121, 150] },
+              max: {
+                indexes: [401, 500],
+                amounts: [121, 150]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 5] },
                 { indexes: [51, 100], amounts: [6, 10] },
@@ -2894,15 +3528,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 160] },
-              max: { indexes: [401, 500], amounts: [1001, 1200] },
+              max: {
+                indexes: [401, 500],
+                amounts: [1001, 1200]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 160] },
                 { indexes: [51, 100], amounts: [161, 200] },
-                { indexes: [101, 150], amounts: [201, 300] },
-                { indexes: [151, 200], amounts: [301, 400] },
-                { indexes: [201, 300], amounts: [401, 800] },
-                { indexes: [301, 400], amounts: [801, 1e3] },
-                { indexes: [401, 500], amounts: [1001, 1200] }
+                {
+                  indexes: [101, 150],
+                  amounts: [201, 300]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [301, 400]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [401, 800]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [801, 1e3]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [1001, 1200]
+                }
               ]
             }
           },
@@ -2911,12 +3563,21 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 100] },
-              max: { indexes: [201, 300], amounts: [266, 800] },
+              max: {
+                indexes: [201, 300],
+                amounts: [266, 800]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 100] },
                 { indexes: [51, 100], amounts: [101, 160] },
-                { indexes: [101, 150], amounts: [161, 215] },
-                { indexes: [151, 200], amounts: [216, 265] },
+                {
+                  indexes: [101, 150],
+                  amounts: [161, 215]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [216, 265]
+                },
                 { indexes: [201, 300], amounts: [266, 800] }
               ]
             }
@@ -2926,14 +3587,26 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 35] },
-              max: { indexes: [401, 500], amounts: [351, 500] },
+              max: {
+                indexes: [401, 500],
+                amounts: [351, 500]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 35] },
                 { indexes: [51, 100], amounts: [36, 75] },
                 { indexes: [101, 150], amounts: [76, 115] },
-                { indexes: [151, 200], amounts: [116, 150] },
-                { indexes: [201, 300], amounts: [151, 250] },
-                { indexes: [301, 400], amounts: [251, 350] },
+                {
+                  indexes: [151, 200],
+                  amounts: [116, 150]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [151, 250]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [251, 350]
+                },
                 { indexes: [401, 500], amounts: [351, 500] }
               ]
             }
@@ -2959,15 +3632,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 50] },
-              max: { indexes: [401, 500], amounts: [2101, 2620] },
+              max: {
+                indexes: [401, 500],
+                amounts: [2101, 2620]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 50] },
                 { indexes: [51, 100], amounts: [51, 150] },
-                { indexes: [101, 150], amounts: [151, 475] },
-                { indexes: [151, 200], amounts: [476, 800] },
-                { indexes: [201, 300], amounts: [801, 1600] },
-                { indexes: [301, 400], amounts: [1601, 2100] },
-                { indexes: [401, 500], amounts: [2101, 2620] }
+                {
+                  indexes: [101, 150],
+                  amounts: [151, 475]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [476, 800]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [801, 1600]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [1601, 2100]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [2101, 2620]
+                }
               ]
             }
           },
@@ -2976,13 +3667,25 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 150] },
-              max: { indexes: [200, 200], amounts: [801, Number.POSITIVE_INFINITY] },
+              max: {
+                indexes: [200, 200],
+                amounts: [801, Number.POSITIVE_INFINITY]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 150] },
                 { indexes: [51, 100], amounts: [151, 500] },
-                { indexes: [101, 150], amounts: [501, 650] },
-                { indexes: [151, 200], amounts: [651, 800] },
-                { indexes: [200, 200], amounts: [801, Number.POSITIVE_INFINITY] }
+                {
+                  indexes: [101, 150],
+                  amounts: [501, 650]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [651, 800]
+                },
+                {
+                  indexes: [200, 200],
+                  amounts: [801, Number.POSITIVE_INFINITY]
+                }
               ]
             }
           },
@@ -2991,14 +3694,26 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 40] },
-              max: { indexes: [401, 500], amounts: [751, 940] },
+              max: {
+                indexes: [401, 500],
+                amounts: [751, 940]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 40] },
                 { indexes: [51, 100], amounts: [41, 80] },
                 { indexes: [101, 150], amounts: [81, 180] },
-                { indexes: [151, 200], amounts: [181, 280] },
-                { indexes: [201, 300], amounts: [281, 565] },
-                { indexes: [301, 400], amounts: [566, 750] },
+                {
+                  indexes: [151, 200],
+                  amounts: [181, 280]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [281, 565]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [566, 750]
+                },
                 { indexes: [401, 500], amounts: [751, 940] }
               ]
             }
@@ -3008,15 +3723,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 100] },
-              max: { indexes: [401, 500], amounts: [3091, 3840] },
+              max: {
+                indexes: [401, 500],
+                amounts: [3091, 3840]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 100] },
                 { indexes: [51, 100], amounts: [101, 200] },
-                { indexes: [101, 150], amounts: [201, 700] },
-                { indexes: [151, 200], amounts: [701, 1200] },
-                { indexes: [201, 300], amounts: [1201, 2340] },
-                { indexes: [301, 400], amounts: [2341, 3090] },
-                { indexes: [401, 500], amounts: [3091, 3840] }
+                {
+                  indexes: [101, 150],
+                  amounts: [201, 700]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [701, 1200]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [1201, 2340]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [2341, 3090]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [3091, 3840]
+                }
               ]
             }
           },
@@ -3025,7 +3758,10 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 2] },
-              max: { indexes: [401, 500], amounts: [49, 60] },
+              max: {
+                indexes: [401, 500],
+                amounts: [49, 60]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 2] },
                 { indexes: [51, 100], amounts: [3, 4] },
@@ -3042,7 +3778,10 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 5] },
-              max: { indexes: [401, 500], amounts: [121, 150] },
+              max: {
+                indexes: [401, 500],
+                amounts: [121, 150]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 5] },
                 { indexes: [51, 100], amounts: [6, 10] },
@@ -3059,14 +3798,29 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 100] },
-              max: { indexes: [300, 300], amounts: [801, Number.POSITIVE_INFINITY] },
+              max: {
+                indexes: [300, 300],
+                amounts: [801, Number.POSITIVE_INFINITY]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 100] },
                 { indexes: [51, 100], amounts: [101, 160] },
-                { indexes: [101, 150], amounts: [161, 215] },
-                { indexes: [151, 200], amounts: [216, 265] },
-                { indexes: [201, 300], amounts: [266, 800] },
-                { indexes: [300, 300], amounts: [801, Number.POSITIVE_INFINITY] }
+                {
+                  indexes: [101, 150],
+                  amounts: [161, 215]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [216, 265]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [266, 800]
+                },
+                {
+                  indexes: [300, 300],
+                  amounts: [801, Number.POSITIVE_INFINITY]
+                }
               ]
             }
           },
@@ -3075,15 +3829,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 160] },
-              max: { indexes: [401, 500], amounts: [1001, 1200] },
+              max: {
+                indexes: [401, 500],
+                amounts: [1001, 1200]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 160] },
                 { indexes: [51, 100], amounts: [161, 200] },
-                { indexes: [101, 150], amounts: [201, 300] },
-                { indexes: [151, 200], amounts: [301, 400] },
-                { indexes: [201, 300], amounts: [401, 800] },
-                { indexes: [301, 400], amounts: [801, 1e3] },
-                { indexes: [401, 500], amounts: [1001, 1200] }
+                {
+                  indexes: [101, 150],
+                  amounts: [201, 300]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [301, 400]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [401, 800]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [801, 1e3]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [1001, 1200]
+                }
               ]
             }
           },
@@ -3092,14 +3864,29 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 50] },
-              max: { indexes: [401, 500], amounts: [501, 600] },
+              max: {
+                indexes: [401, 500],
+                amounts: [501, 600]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 50] },
                 { indexes: [51, 100], amounts: [51, 120] },
-                { indexes: [101, 150], amounts: [121, 250] },
-                { indexes: [151, 200], amounts: [251, 350] },
-                { indexes: [201, 300], amounts: [351, 420] },
-                { indexes: [301, 400], amounts: [421, 500] },
+                {
+                  indexes: [101, 150],
+                  amounts: [121, 250]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [251, 350]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [351, 420]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [421, 500]
+                },
                 { indexes: [401, 500], amounts: [501, 600] }
               ]
             }
@@ -3109,14 +3896,26 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 35] },
-              max: { indexes: [401, 500], amounts: [351, 500] },
+              max: {
+                indexes: [401, 500],
+                amounts: [351, 500]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 30] },
                 { indexes: [51, 100], amounts: [31, 60] },
                 { indexes: [101, 150], amounts: [61, 115] },
-                { indexes: [151, 200], amounts: [116, 150] },
-                { indexes: [201, 300], amounts: [151, 250] },
-                { indexes: [301, 400], amounts: [251, 350] },
+                {
+                  indexes: [151, 200],
+                  amounts: [116, 150]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [151, 250]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [251, 350]
+                },
                 { indexes: [401, 500], amounts: [351, 500] }
               ]
             }
@@ -3133,7 +3932,10 @@ class d {
             { categoryIndex: 3, indexes: [101, 150] },
             { categoryIndex: 4, indexes: [151, 200] },
             { categoryIndex: 5, indexes: [201, 300] },
-            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 6,
+              indexes: [301, Number.POSITIVE_INFINITY]
+            }
           ]
         },
         pollutants: {
@@ -3141,14 +3943,32 @@ class d {
             units: "PARTS_PER_MILLION",
             stpConversionFactor: 1.96189649169881,
             ranges: {
-              min: { indexes: [0, 50], amounts: [0, 0.054] },
-              max: { indexes: [201, 300], amounts: [0.106, 0.2] },
+              min: {
+                indexes: [0, 50],
+                amounts: [0, 0.054]
+              },
+              max: {
+                indexes: [201, 300],
+                amounts: [0.106, 0.2]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 0.054] },
-                { indexes: [51, 100], amounts: [0.055, 0.07] },
-                { indexes: [101, 150], amounts: [0.071, 0.085] },
-                { indexes: [151, 200], amounts: [0.086, 0.105] },
-                { indexes: [201, 300], amounts: [0.106, 0.2] },
+                {
+                  indexes: [51, 100],
+                  amounts: [0.055, 0.07]
+                },
+                {
+                  indexes: [101, 150],
+                  amounts: [0.071, 0.085]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [0.086, 0.105]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [0.106, 0.2]
+                },
                 {
                   indexes: [301, Number.POSITIVE_INFINITY],
                   amounts: [0.201, Number.POSITIVE_INFINITY]
@@ -3160,13 +3980,31 @@ class d {
             units: "PARTS_PER_MILLION",
             stpConversionFactor: 1.96189649169881,
             ranges: {
-              min: { indexes: [101, 150], amounts: [0.125, 0.164] },
-              max: { indexes: [301, 500], amounts: [0.405, 0.604] },
+              min: {
+                indexes: [101, 150],
+                amounts: [0.125, 0.164]
+              },
+              max: {
+                indexes: [301, 500],
+                amounts: [0.405, 0.604]
+              },
               value: [
-                { indexes: [101, 150], amounts: [0.125, 0.164] },
-                { indexes: [151, 200], amounts: [0.165, 0.204] },
-                { indexes: [201, 300], amounts: [0.205, 0.404] },
-                { indexes: [301, 500], amounts: [0.405, 0.604] },
+                {
+                  indexes: [101, 150],
+                  amounts: [0.125, 0.164]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [0.165, 0.204]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [0.205, 0.404]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [0.405, 0.604]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [0.605, Number.POSITIVE_INFINITY]
@@ -3179,14 +4017,32 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 9] },
-              max: { indexes: [301, 500], amounts: [225.5, 325.4] },
+              max: {
+                indexes: [301, 500],
+                amounts: [225.5, 325.4]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 9] },
-                { indexes: [51, 100], amounts: [9.1, 35.4] },
-                { indexes: [101, 150], amounts: [35.5, 55.4] },
-                { indexes: [151, 200], amounts: [55.5, 125.4] },
-                { indexes: [201, 300], amounts: [125.5, 225.4] },
-                { indexes: [301, 500], amounts: [225.5, 325.4] },
+                {
+                  indexes: [51, 100],
+                  amounts: [9.1, 35.4]
+                },
+                {
+                  indexes: [101, 150],
+                  amounts: [35.5, 55.4]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [55.5, 125.4]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [125.5, 225.4]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [225.5, 325.4]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [325.5, Number.POSITIVE_INFINITY]
@@ -3199,14 +4055,29 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 54] },
-              max: { indexes: [301, 500], amounts: [425, 604] },
+              max: {
+                indexes: [301, 500],
+                amounts: [425, 604]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 54] },
                 { indexes: [51, 100], amounts: [55, 154] },
-                { indexes: [101, 150], amounts: [155, 254] },
-                { indexes: [151, 200], amounts: [255, 354] },
-                { indexes: [201, 300], amounts: [355, 424] },
-                { indexes: [301, 500], amounts: [425, 604] },
+                {
+                  indexes: [101, 150],
+                  amounts: [155, 254]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [255, 354]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [355, 424]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [425, 604]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [605, Number.POSITIVE_INFINITY]
@@ -3219,14 +4090,29 @@ class d {
             stpConversionFactor: 1.14491990608754,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 4.4] },
-              max: { indexes: [301, 500], amounts: [30.5, 50.4] },
+              max: {
+                indexes: [301, 500],
+                amounts: [30.5, 50.4]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 4.4] },
                 { indexes: [51, 100], amounts: [4.5, 9.4] },
-                { indexes: [101, 150], amounts: [9.5, 12.4] },
-                { indexes: [151, 200], amounts: [12.5, 15.4] },
-                { indexes: [201, 300], amounts: [15.5, 30.4] },
-                { indexes: [301, 500], amounts: [30.5, 50.4] },
+                {
+                  indexes: [101, 150],
+                  amounts: [9.5, 12.4]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [12.5, 15.4]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [15.5, 30.4]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [30.5, 50.4]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [50.5, Number.POSITIVE_INFINITY]
@@ -3239,14 +4125,26 @@ class d {
             stpConversionFactor: 2.618396263625692,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 35] },
-              max: { indexes: [301, 500], amounts: [605, 1004] },
+              max: {
+                indexes: [301, 500],
+                amounts: [605, 1004]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 35] },
                 { indexes: [51, 100], amounts: [36, 75] },
                 { indexes: [101, 150], amounts: [76, 185] },
-                { indexes: [151, 200], amounts: [186, 304] },
-                { indexes: [201, 300], amounts: [305, 604] },
-                { indexes: [301, 500], amounts: [605, 1004] },
+                {
+                  indexes: [151, 200],
+                  amounts: [186, 304]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [305, 604]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [605, 1004]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [1005, Number.POSITIVE_INFINITY]
@@ -3259,14 +4157,29 @@ class d {
             stpConversionFactor: 1.880472698306222,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 53] },
-              max: { indexes: [301, 500], amounts: [1250, 2049] },
+              max: {
+                indexes: [301, 500],
+                amounts: [1250, 2049]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 53] },
                 { indexes: [51, 100], amounts: [54, 100] },
-                { indexes: [101, 150], amounts: [101, 360] },
-                { indexes: [151, 200], amounts: [361, 649] },
-                { indexes: [201, 300], amounts: [650, 1249] },
-                { indexes: [301, 500], amounts: [1250, 2049] },
+                {
+                  indexes: [101, 150],
+                  amounts: [101, 360]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [361, 649]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [650, 1249]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [1250, 2049]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [2050, Number.POSITIVE_INFINITY]
@@ -3277,7 +4190,10 @@ class d {
         }
       },
       WAQI_InstantCast_US: {
-        weatherKitScale: { name: "EPA_NowCast", maxIndex: 500 },
+        weatherKitScale: {
+          name: "EPA_NowCast",
+          maxIndex: 500
+        },
         categories: {
           significantIndex: 3,
           ranges: [
@@ -3286,7 +4202,10 @@ class d {
             { categoryIndex: 3, indexes: [101, 150] },
             { categoryIndex: 4, indexes: [151, 200] },
             { categoryIndex: 5, indexes: [201, 300] },
-            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 6,
+              indexes: [301, Number.POSITIVE_INFINITY]
+            }
           ]
         },
         pollutants: {
@@ -3295,14 +4214,32 @@ class d {
             stpConversionFactor: 1.96189649169881,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 62.5] },
-              max: { indexes: [301, 500], amounts: [405.1, 605] },
+              max: {
+                indexes: [301, 500],
+                amounts: [405.1, 605]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 62.5] },
-                { indexes: [51, 100], amounts: [62.6, 101.5] },
-                { indexes: [101, 150], amounts: [101.6, 152.5] },
-                { indexes: [151, 200], amounts: [152.6, 205] },
-                { indexes: [201, 300], amounts: [205.1, 405] },
-                { indexes: [301, 500], amounts: [405.1, 605] },
+                {
+                  indexes: [51, 100],
+                  amounts: [62.6, 101.5]
+                },
+                {
+                  indexes: [101, 150],
+                  amounts: [101.6, 152.5]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [152.6, 205]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [205.1, 405]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [405.1, 605]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [605.1, Number.POSITIVE_INFINITY]
@@ -3315,14 +4252,32 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 9] },
-              max: { indexes: [301, 500], amounts: [225.5, 325.4] },
+              max: {
+                indexes: [301, 500],
+                amounts: [225.5, 325.4]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 9] },
-                { indexes: [51, 100], amounts: [9.1, 35.4] },
-                { indexes: [101, 150], amounts: [35.5, 55.4] },
-                { indexes: [151, 200], amounts: [55.5, 125.4] },
-                { indexes: [201, 300], amounts: [125.5, 225.4] },
-                { indexes: [301, 500], amounts: [225.5, 325.4] },
+                {
+                  indexes: [51, 100],
+                  amounts: [9.1, 35.4]
+                },
+                {
+                  indexes: [101, 150],
+                  amounts: [35.5, 55.4]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [55.5, 125.4]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [125.5, 225.4]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [225.5, 325.4]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [325.5, Number.POSITIVE_INFINITY]
@@ -3335,14 +4290,29 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 54] },
-              max: { indexes: [301, 500], amounts: [425, 604] },
+              max: {
+                indexes: [301, 500],
+                amounts: [425, 604]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 54] },
                 { indexes: [51, 100], amounts: [55, 154] },
-                { indexes: [101, 150], amounts: [155, 254] },
-                { indexes: [151, 200], amounts: [255, 354] },
-                { indexes: [201, 300], amounts: [355, 424] },
-                { indexes: [301, 500], amounts: [425, 604] },
+                {
+                  indexes: [101, 150],
+                  amounts: [155, 254]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [255, 354]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [355, 424]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [425, 604]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [605, Number.POSITIVE_INFINITY]
@@ -3355,14 +4325,32 @@ class d {
             stpConversionFactor: 1.144511152104645,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 4400] },
-              max: { indexes: [301, 500], amounts: [30401, 50400] },
+              max: {
+                indexes: [301, 500],
+                amounts: [30401, 50400]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 4400] },
-                { indexes: [51, 100], amounts: [4401, 9400] },
-                { indexes: [101, 150], amounts: [9401, 12400] },
-                { indexes: [151, 200], amounts: [12401, 15400] },
-                { indexes: [201, 300], amounts: [15401, 30400] },
-                { indexes: [301, 500], amounts: [30401, 50400] },
+                {
+                  indexes: [51, 100],
+                  amounts: [4401, 9400]
+                },
+                {
+                  indexes: [101, 150],
+                  amounts: [9401, 12400]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [12401, 15400]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [15401, 30400]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [30401, 50400]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [50401, Number.POSITIVE_INFINITY]
@@ -3375,14 +4363,26 @@ class d {
             stpConversionFactor: 2.618396263625692,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 35] },
-              max: { indexes: [301, 500], amounts: [605, 1004] },
+              max: {
+                indexes: [301, 500],
+                amounts: [605, 1004]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 35] },
                 { indexes: [51, 100], amounts: [36, 75] },
                 { indexes: [101, 150], amounts: [76, 185] },
-                { indexes: [151, 200], amounts: [186, 304] },
-                { indexes: [201, 300], amounts: [305, 604] },
-                { indexes: [301, 500], amounts: [605, 1004] },
+                {
+                  indexes: [151, 200],
+                  amounts: [186, 304]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [305, 604]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [605, 1004]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [1005, Number.POSITIVE_INFINITY]
@@ -3395,14 +4395,29 @@ class d {
             stpConversionFactor: 1.880472698306222,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 53] },
-              max: { indexes: [301, 500], amounts: [1250, 2049] },
+              max: {
+                indexes: [301, 500],
+                amounts: [1250, 2049]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 53] },
                 { indexes: [51, 100], amounts: [54, 100] },
-                { indexes: [101, 150], amounts: [101, 360] },
-                { indexes: [151, 200], amounts: [361, 649] },
-                { indexes: [201, 300], amounts: [650, 1249] },
-                { indexes: [301, 500], amounts: [1250, 2049] },
+                {
+                  indexes: [101, 150],
+                  amounts: [101, 360]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [361, 649]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [650, 1249]
+                },
+                {
+                  indexes: [301, 500],
+                  amounts: [1250, 2049]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [2050, Number.POSITIVE_INFINITY]
@@ -3413,7 +4428,10 @@ class d {
         }
       },
       WAQI_InstantCast_CN: {
-        weatherKitScale: { name: "HJ6332012", maxIndex: 500 },
+        weatherKitScale: {
+          name: "HJ6332012",
+          maxIndex: 500
+        },
         categories: {
           significantIndex: 3,
           ranges: [
@@ -3422,7 +4440,10 @@ class d {
             { categoryIndex: 3, indexes: [101, 150] },
             { categoryIndex: 4, indexes: [151, 200] },
             { categoryIndex: 5, indexes: [201, 300] },
-            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 6,
+              indexes: [301, Number.POSITIVE_INFINITY]
+            }
           ]
         },
         pollutants: {
@@ -3431,15 +4452,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 150] },
-              max: { indexes: [401, 500], amounts: [2101, 2620] },
+              max: {
+                indexes: [401, 500],
+                amounts: [2101, 2620]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 150] },
                 { indexes: [51, 100], amounts: [151, 500] },
-                { indexes: [101, 150], amounts: [501, 650] },
-                { indexes: [151, 200], amounts: [651, 800] },
-                { indexes: [201, 300], amounts: [801, 1600] },
-                { indexes: [301, 400], amounts: [1601, 2100] },
-                { indexes: [401, 500], amounts: [2101, 2620] },
+                {
+                  indexes: [101, 150],
+                  amounts: [501, 650]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [651, 800]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [801, 1600]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [1601, 2100]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [2101, 2620]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [2602, Number.POSITIVE_INFINITY]
@@ -3452,15 +4491,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 100] },
-              max: { indexes: [401, 500], amounts: [3091, 3840] },
+              max: {
+                indexes: [401, 500],
+                amounts: [3091, 3840]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 100] },
                 { indexes: [51, 100], amounts: [101, 200] },
-                { indexes: [101, 150], amounts: [201, 700] },
-                { indexes: [151, 200], amounts: [701, 1200] },
-                { indexes: [201, 300], amounts: [1201, 2340] },
-                { indexes: [301, 400], amounts: [2341, 3090] },
-                { indexes: [401, 500], amounts: [3091, 3840] },
+                {
+                  indexes: [101, 150],
+                  amounts: [201, 700]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [701, 1200]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [1201, 2340]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [2341, 3090]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [3091, 3840]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [3841, Number.POSITIVE_INFINITY]
@@ -3473,15 +4530,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 50] },
-              max: { indexes: [401, 500], amounts: [501, 600] },
+              max: {
+                indexes: [401, 500],
+                amounts: [501, 600]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 50] },
                 { indexes: [51, 100], amounts: [51, 150] },
-                { indexes: [101, 150], amounts: [151, 250] },
-                { indexes: [151, 200], amounts: [251, 350] },
-                { indexes: [201, 300], amounts: [351, 420] },
-                { indexes: [301, 400], amounts: [421, 500] },
-                { indexes: [401, 500], amounts: [501, 600] },
+                {
+                  indexes: [101, 150],
+                  amounts: [151, 250]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [251, 350]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [351, 420]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [421, 500]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [501, 600]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [601, Number.POSITIVE_INFINITY]
@@ -3494,18 +4569,42 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 5e3] },
-              max: { indexes: [401, 500], amounts: [120001, 15e4] },
+              max: {
+                indexes: [401, 500],
+                amounts: [120001, 15e4]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 5e3] },
-                { indexes: [51, 100], amounts: [5001, 1e4] },
-                { indexes: [101, 150], amounts: [10001, 35e3] },
-                { indexes: [151, 200], amounts: [35001, 6e4] },
-                { indexes: [201, 300], amounts: [60001, 9e4] },
-                { indexes: [301, 400], amounts: [90001, 12e4] },
-                { indexes: [401, 500], amounts: [120001, 15e4] },
+                {
+                  indexes: [51, 100],
+                  amounts: [5001, 1e4]
+                },
+                {
+                  indexes: [101, 150],
+                  amounts: [10001, 35e3]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [35001, 6e4]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [60001, 9e4]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [90001, 12e4]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [120001, 15e4]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [150001, Number.POSITIVE_INFINITY]
+                  amounts: [
+                    150001,
+                    Number.POSITIVE_INFINITY
+                  ]
                 }
               ]
             }
@@ -3515,15 +4614,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 160] },
-              max: { indexes: [401, 500], amounts: [1001, 1200] },
+              max: {
+                indexes: [401, 500],
+                amounts: [1001, 1200]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 160] },
                 { indexes: [51, 100], amounts: [161, 200] },
-                { indexes: [101, 150], amounts: [201, 300] },
-                { indexes: [151, 200], amounts: [301, 400] },
-                { indexes: [201, 300], amounts: [401, 800] },
-                { indexes: [301, 400], amounts: [801, 1e3] },
-                { indexes: [401, 500], amounts: [1001, 1200] },
+                {
+                  indexes: [101, 150],
+                  amounts: [201, 300]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [301, 400]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [401, 800]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [801, 1e3]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [1001, 1200]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [1201, Number.POSITIVE_INFINITY]
@@ -3536,15 +4653,30 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 35] },
-              max: { indexes: [401, 500], amounts: [351, 500] },
+              max: {
+                indexes: [401, 500],
+                amounts: [351, 500]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 35] },
                 { indexes: [51, 100], amounts: [36, 75] },
                 { indexes: [101, 150], amounts: [76, 115] },
-                { indexes: [151, 200], amounts: [116, 150] },
-                { indexes: [201, 300], amounts: [151, 250] },
-                { indexes: [301, 400], amounts: [251, 350] },
-                { indexes: [401, 500], amounts: [351, 500] },
+                {
+                  indexes: [151, 200],
+                  amounts: [116, 150]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [151, 250]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [251, 350]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [351, 500]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [501, Number.POSITIVE_INFINITY]
@@ -3555,7 +4687,10 @@ class d {
         }
       },
       WAQI_InstantCast_CN_25_DRAFT: {
-        weatherKitScale: { name: "HJ6332012", maxIndex: 500 },
+        weatherKitScale: {
+          name: "HJ6332012",
+          maxIndex: 500
+        },
         categories: {
           significantIndex: 3,
           ranges: [
@@ -3564,7 +4699,10 @@ class d {
             { categoryIndex: 3, indexes: [101, 150] },
             { categoryIndex: 4, indexes: [151, 200] },
             { categoryIndex: 5, indexes: [201, 300] },
-            { categoryIndex: 6, indexes: [301, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 6,
+              indexes: [301, Number.POSITIVE_INFINITY]
+            }
           ]
         },
         pollutants: {
@@ -3573,13 +4711,25 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 150] },
-              max: { indexes: [200, 200], amounts: [801, Number.POSITIVE_INFINITY] },
+              max: {
+                indexes: [200, 200],
+                amounts: [801, Number.POSITIVE_INFINITY]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 150] },
                 { indexes: [51, 100], amounts: [151, 500] },
-                { indexes: [101, 150], amounts: [501, 650] },
-                { indexes: [151, 200], amounts: [651, 800] },
-                { indexes: [200, 200], amounts: [801, Number.POSITIVE_INFINITY] }
+                {
+                  indexes: [101, 150],
+                  amounts: [501, 650]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [651, 800]
+                },
+                {
+                  indexes: [200, 200],
+                  amounts: [801, Number.POSITIVE_INFINITY]
+                }
               ]
             }
           },
@@ -3588,15 +4738,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 100] },
-              max: { indexes: [401, 500], amounts: [3091, 3840] },
+              max: {
+                indexes: [401, 500],
+                amounts: [3091, 3840]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 100] },
                 { indexes: [51, 100], amounts: [101, 200] },
-                { indexes: [101, 150], amounts: [201, 700] },
-                { indexes: [151, 200], amounts: [701, 1200] },
-                { indexes: [201, 300], amounts: [1201, 2340] },
-                { indexes: [301, 400], amounts: [2341, 3090] },
-                { indexes: [401, 500], amounts: [3091, 3840] },
+                {
+                  indexes: [101, 150],
+                  amounts: [201, 700]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [701, 1200]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [1201, 2340]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [2341, 3090]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [3091, 3840]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [3841, Number.POSITIVE_INFINITY]
@@ -3609,18 +4777,42 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 5e3] },
-              max: { indexes: [401, 500], amounts: [120001, 15e4] },
+              max: {
+                indexes: [401, 500],
+                amounts: [120001, 15e4]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 5e3] },
-                { indexes: [51, 100], amounts: [5001, 1e4] },
-                { indexes: [101, 150], amounts: [10001, 35e3] },
-                { indexes: [151, 200], amounts: [35001, 6e4] },
-                { indexes: [201, 300], amounts: [60001, 9e4] },
-                { indexes: [301, 400], amounts: [90001, 12e4] },
-                { indexes: [401, 500], amounts: [120001, 15e4] },
+                {
+                  indexes: [51, 100],
+                  amounts: [5001, 1e4]
+                },
+                {
+                  indexes: [101, 150],
+                  amounts: [10001, 35e3]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [35001, 6e4]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [60001, 9e4]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [90001, 12e4]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [120001, 15e4]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
-                  amounts: [150001, Number.POSITIVE_INFINITY]
+                  amounts: [
+                    150001,
+                    Number.POSITIVE_INFINITY
+                  ]
                 }
               ]
             }
@@ -3630,15 +4822,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 160] },
-              max: { indexes: [401, 500], amounts: [1001, 1200] },
+              max: {
+                indexes: [401, 500],
+                amounts: [1001, 1200]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 160] },
                 { indexes: [51, 100], amounts: [161, 200] },
-                { indexes: [101, 150], amounts: [201, 300] },
-                { indexes: [151, 200], amounts: [301, 400] },
-                { indexes: [201, 300], amounts: [401, 800] },
-                { indexes: [301, 400], amounts: [801, 1e3] },
-                { indexes: [401, 500], amounts: [1001, 1200] },
+                {
+                  indexes: [101, 150],
+                  amounts: [201, 300]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [301, 400]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [401, 800]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [801, 1e3]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [1001, 1200]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [1201, Number.POSITIVE_INFINITY]
@@ -3651,15 +4861,33 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 50] },
-              max: { indexes: [401, 500], amounts: [501, 600] },
+              max: {
+                indexes: [401, 500],
+                amounts: [501, 600]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 50] },
                 { indexes: [51, 100], amounts: [51, 120] },
-                { indexes: [101, 150], amounts: [121, 250] },
-                { indexes: [151, 200], amounts: [251, 350] },
-                { indexes: [201, 300], amounts: [351, 420] },
-                { indexes: [301, 400], amounts: [421, 500] },
-                { indexes: [401, 500], amounts: [501, 600] },
+                {
+                  indexes: [101, 150],
+                  amounts: [121, 250]
+                },
+                {
+                  indexes: [151, 200],
+                  amounts: [251, 350]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [351, 420]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [421, 500]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [501, 600]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [601, Number.POSITIVE_INFINITY]
@@ -3672,15 +4900,30 @@ class d {
             stpConversionFactor: -1,
             ranges: {
               min: { indexes: [0, 50], amounts: [0, 35] },
-              max: { indexes: [401, 500], amounts: [351, 500] },
+              max: {
+                indexes: [401, 500],
+                amounts: [351, 500]
+              },
               value: [
                 { indexes: [0, 50], amounts: [0, 30] },
                 { indexes: [51, 100], amounts: [31, 60] },
                 { indexes: [101, 150], amounts: [61, 115] },
-                { indexes: [151, 200], amounts: [116, 150] },
-                { indexes: [201, 300], amounts: [151, 250] },
-                { indexes: [301, 400], amounts: [251, 350] },
-                { indexes: [401, 500], amounts: [351, 500] },
+                {
+                  indexes: [151, 200],
+                  amounts: [116, 150]
+                },
+                {
+                  indexes: [201, 300],
+                  amounts: [151, 250]
+                },
+                {
+                  indexes: [301, 400],
+                  amounts: [251, 350]
+                },
+                {
+                  indexes: [401, 500],
+                  amounts: [351, 500]
+                },
                 {
                   indexes: [501, Number.POSITIVE_INFINITY],
                   amounts: [501, Number.POSITIVE_INFINITY]
@@ -3705,7 +4948,10 @@ class d {
             { categoryIndex: 8, indexes: [12.82, 14.94] },
             { categoryIndex: 9, indexes: [14.95, 17.08] },
             { categoryIndex: 10, indexes: [17.09, 19.21] },
-            { categoryIndex: 11, indexes: [19.22, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 11,
+              indexes: [19.22, Number.POSITIVE_INFINITY]
+            }
           ]
         },
         betas: {
@@ -3716,11 +4962,26 @@ class d {
           PM2_5: 0.0002180567
         },
         pollutants: {
-          NO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          SO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          OZONE: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          PM10: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+          NO2: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          SO2: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          OZONE: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          PM10: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          PM2_5: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          }
         }
       },
       CA_AQHI: {
@@ -3738,14 +4999,26 @@ class d {
             { categoryIndex: 8, indexes: [7.29, 8.32] },
             { categoryIndex: 9, indexes: [8.33, 9.36] },
             { categoryIndex: 10, indexes: [9.37, 10.4] },
-            { categoryIndex: 11, indexes: [10.41, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 11,
+              indexes: [10.41, Number.POSITIVE_INFINITY]
+            }
           ]
         },
         betas: { NO2: 871e-6, O3: 537e-6, PM2_5: 487e-6 },
         pollutants: {
-          NO2: { units: "PARTS_PER_BILLION", stpConversionFactor: -1 },
-          OZONE: { units: "PARTS_PER_BILLION", stpConversionFactor: -1 },
-          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+          NO2: {
+            units: "PARTS_PER_BILLION",
+            stpConversionFactor: -1
+          },
+          OZONE: {
+            units: "PARTS_PER_BILLION",
+            stpConversionFactor: -1
+          },
+          PM2_5: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          }
         }
       },
       CN_DEATH_AQHI: {
@@ -3763,15 +5036,35 @@ class d {
             { categoryIndex: 8, indexes: [14.029, 16.032] },
             { categoryIndex: 9, indexes: [16.033, 18.036] },
             { categoryIndex: 10, indexes: [18.037, 20.04] },
-            { categoryIndex: 11, indexes: [20.041, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 11,
+              indexes: [20.041, Number.POSITIVE_INFINITY]
+            }
           ]
         },
-        betas: { NO2: 9e-4, SO2: 59e-5, O3: 24e-5, PM2_5: 22e-5 },
+        betas: {
+          NO2: 9e-4,
+          SO2: 59e-5,
+          O3: 24e-5,
+          PM2_5: 22e-5
+        },
         pollutants: {
-          NO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          SO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          OZONE: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+          NO2: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          SO2: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          OZONE: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          PM2_5: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          }
         }
       },
       CN_DEATH_HK_AQHI: {
@@ -3789,16 +5082,40 @@ class d {
             { categoryIndex: 8, indexes: [14.029, 16.032] },
             { categoryIndex: 9, indexes: [16.033, 18.036] },
             { categoryIndex: 10, indexes: [18.037, 20.04] },
-            { categoryIndex: 11, indexes: [20.041, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 11,
+              indexes: [20.041, Number.POSITIVE_INFINITY]
+            }
           ]
         },
-        betas: { NO2: 9e-4, SO2: 59e-5, O3: 24e-5, PM10: 0.0002821751, PM2_5: 0.0002180567 },
+        betas: {
+          NO2: 9e-4,
+          SO2: 59e-5,
+          O3: 24e-5,
+          PM10: 0.0002821751,
+          PM2_5: 0.0002180567
+        },
         pollutants: {
-          NO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          SO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          OZONE: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          PM10: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+          NO2: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          SO2: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          OZONE: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          PM10: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          PM2_5: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          }
         }
       },
       AQHI_Multi_CN: {
@@ -3807,25 +5124,72 @@ class d {
           significantIndex: 7,
           ranges: [
             { categoryIndex: 1, indexes: [0, 5.8453] },
-            { categoryIndex: 2, indexes: [5.8454, 11.6906] },
-            { categoryIndex: 3, indexes: [11.6907, 17.536] },
-            { categoryIndex: 4, indexes: [17.5361, 23.3812] },
-            { categoryIndex: 5, indexes: [23.3813, 29.2265] },
-            { categoryIndex: 6, indexes: [29.2266, 35.0718] },
-            { categoryIndex: 7, indexes: [35.0719, 40.9171] },
-            { categoryIndex: 8, indexes: [40.9172, 46.7624] },
-            { categoryIndex: 9, indexes: [46.7625, 52.6077] },
-            { categoryIndex: 10, indexes: [52.6078, 58.453] },
-            { categoryIndex: 11, indexes: [58.4531, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 2,
+              indexes: [5.8454, 11.6906]
+            },
+            {
+              categoryIndex: 3,
+              indexes: [11.6907, 17.536]
+            },
+            {
+              categoryIndex: 4,
+              indexes: [17.5361, 23.3812]
+            },
+            {
+              categoryIndex: 5,
+              indexes: [23.3813, 29.2265]
+            },
+            {
+              categoryIndex: 6,
+              indexes: [29.2266, 35.0718]
+            },
+            {
+              categoryIndex: 7,
+              indexes: [35.0719, 40.9171]
+            },
+            {
+              categoryIndex: 8,
+              indexes: [40.9172, 46.7624]
+            },
+            {
+              categoryIndex: 9,
+              indexes: [46.7625, 52.6077]
+            },
+            {
+              categoryIndex: 10,
+              indexes: [52.6078, 58.453]
+            },
+            {
+              categoryIndex: 11,
+              indexes: [58.4531, Number.POSITIVE_INFINITY]
+            }
           ]
         },
         beta: 0.369991,
-        weights: { O3: 0.271273, NO2: 0.390781, PM2_5: 0.120648, SO2: 0.217224 },
+        weights: {
+          O3: 0.271273,
+          NO2: 0.390781,
+          PM2_5: 0.120648,
+          SO2: 0.217224
+        },
         pollutants: {
-          NO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          SO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          OZONE: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+          NO2: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          SO2: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          OZONE: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          PM2_5: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          }
         }
       },
       AQHI_Multi_CN_HK: {
@@ -3834,26 +5198,77 @@ class d {
           significantIndex: 7,
           ranges: [
             { categoryIndex: 1, indexes: [0, 5.8453] },
-            { categoryIndex: 2, indexes: [5.8454, 11.6906] },
-            { categoryIndex: 3, indexes: [11.6907, 17.536] },
-            { categoryIndex: 4, indexes: [17.5361, 23.3812] },
-            { categoryIndex: 5, indexes: [23.3813, 29.2265] },
-            { categoryIndex: 6, indexes: [29.2266, 35.0718] },
-            { categoryIndex: 7, indexes: [35.0719, 40.9171] },
-            { categoryIndex: 8, indexes: [40.9172, 46.7624] },
-            { categoryIndex: 9, indexes: [46.7625, 52.6077] },
-            { categoryIndex: 10, indexes: [52.6078, 58.453] },
-            { categoryIndex: 11, indexes: [58.4531, Number.POSITIVE_INFINITY] }
+            {
+              categoryIndex: 2,
+              indexes: [5.8454, 11.6906]
+            },
+            {
+              categoryIndex: 3,
+              indexes: [11.6907, 17.536]
+            },
+            {
+              categoryIndex: 4,
+              indexes: [17.5361, 23.3812]
+            },
+            {
+              categoryIndex: 5,
+              indexes: [23.3813, 29.2265]
+            },
+            {
+              categoryIndex: 6,
+              indexes: [29.2266, 35.0718]
+            },
+            {
+              categoryIndex: 7,
+              indexes: [35.0719, 40.9171]
+            },
+            {
+              categoryIndex: 8,
+              indexes: [40.9172, 46.7624]
+            },
+            {
+              categoryIndex: 9,
+              indexes: [46.7625, 52.6077]
+            },
+            {
+              categoryIndex: 10,
+              indexes: [52.6078, 58.453]
+            },
+            {
+              categoryIndex: 11,
+              indexes: [58.4531, Number.POSITIVE_INFINITY]
+            }
           ]
         },
         beta: 0.369991,
-        weights: { O3: 0.271273, NO2: 0.390781, PM10: 0.156123, PM2_5: 0.120648, SO2: 0.217224 },
+        weights: {
+          O3: 0.271273,
+          NO2: 0.390781,
+          PM10: 0.156123,
+          PM2_5: 0.120648,
+          SO2: 0.217224
+        },
         pollutants: {
-          NO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          SO2: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          OZONE: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          PM10: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 },
-          PM2_5: { units: "MICROGRAMS_PER_CUBIC_METER", stpConversionFactor: -1 }
+          NO2: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          SO2: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          OZONE: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          PM10: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          },
+          PM2_5: {
+            units: "MICROGRAMS_PER_CUBIC_METER",
+            stpConversionFactor: -1
+          }
         }
       }
     },
@@ -3868,7 +5283,12 @@ class d {
       pm10: "PM10",
       other: "NOT_AVAILABLE"
     },
-    CompareCategoryIndexes: { BETTER: "BETTER", SAME: "SAME", UNKNOWN: "UNKNOWN", WORSE: "WORSE" },
+    CompareCategoryIndexes: {
+      BETTER: "BETTER",
+      SAME: "SAME",
+      UNKNOWN: "UNKNOWN",
+      WORSE: "WORSE"
+    },
     Units: {
       WeatherKit: {
         ugm3: "MICROGRAMS_PER_CUBIC_METER",
@@ -3907,14 +5327,35 @@ class d {
   static ConvertUnit(e, a, n, r = -1, i = -1) {
     t.info("☑️ ConvertUnit");
     const o = d.Config.Units.Friendly;
-    if ((t.info(`Convert ${e} from ${o[a]} with ${r} to ${o[n]} with ${i}`), e < 0))
-      return (t.error("ConvertUnit", `Amount ${e} < 0`), -1);
+    if (
+      (t.info(
+        `Convert ${e} from ${o[a]} with ${r} to ${o[n]} with ${i}`
+      ),
+      e < 0)
+    )
+      return (
+        t.error("ConvertUnit", `Amount ${e} < 0`),
+        -1
+      );
     const s = Number(e.toFixed(15)),
-      { ugm3: c, mgm3: u, ppb: m, ppm: g } = d.Config.Units.WeatherKit,
+      {
+        ugm3: c,
+        mgm3: u,
+        ppb: m,
+        ppm: g
+      } = d.Config.Units.WeatherKit,
       h = [m, g],
       N = [...h, c, u];
     if (!N.includes(a) || !N.includes(n))
-      return (t.error("ConvertUnit", "不支持的单位", `from: ${a}`, `to: ${n}`), -1);
+      return (
+        t.error(
+          "ConvertUnit",
+          "不支持的单位",
+          `from: ${a}`,
+          `to: ${n}`
+        ),
+        -1
+      );
     const p = h.includes(a),
       y = h.includes(n),
       I = p && y;
@@ -3932,8 +5373,22 @@ class d {
       const e = d.ConvertUnit(s, a, c, r);
       return d.ConvertUnit(e, c, n, -1, i);
     }
-    if (!I && p && r <= 0) return (t.error("ConvertUnit", `fromStpConversionFactor ${r} <= 0`), -1);
-    if (!I && y && i <= 0) return (t.error("ConvertUnit", `toStpConversionFactor ${i} <= 0`), -1);
+    if (!I && p && r <= 0)
+      return (
+        t.error(
+          "ConvertUnit",
+          `fromStpConversionFactor ${r} <= 0`
+        ),
+        -1
+      );
+    if (!I && y && i <= 0)
+      return (
+        t.error(
+          "ConvertUnit",
+          `toStpConversionFactor ${i} <= 0`
+        ),
+        -1
+      );
     const { multiply: C, divide: x } = l;
     switch (a) {
       case g:
@@ -4002,12 +5457,35 @@ class d {
   }
 }
 const m = new Int32Array(2);
-var g, h, N, p, y, I, C, x, f, A, S, T, E, O, v, b, R, _, P, M, w, F, U;
+var g,
+  h,
+  N,
+  p,
+  y,
+  I,
+  C,
+  x,
+  f,
+  A,
+  S,
+  T,
+  E,
+  O,
+  v,
+  b,
+  R,
+  _,
+  P,
+  M,
+  w,
+  F,
+  U;
 (new Float32Array(m.buffer),
   new Float64Array(m.buffer),
   new Uint16Array(new Uint8Array([1, 0]).buffer)[0],
   (function (e) {
-    ((e[(e.UTF8_BYTES = 1)] = "UTF8_BYTES"), (e[(e.UTF16_STRING = 2)] = "UTF16_STRING"));
+    ((e[(e.UTF8_BYTES = 1)] = "UTF8_BYTES"),
+      (e[(e.UTF16_STRING = 2)] = "UTF16_STRING"));
   })(g || (g = {})),
   (function (e) {
     ((e[(e.UNKNOWN = 0)] = "UNKNOWN"),
@@ -4042,7 +5520,8 @@ var g, h, N, p, y, I, C, x, f, A, S, T, E, O, v, b, R, _, P, M, w, F, U;
   })(p || (p = {})),
   (function (e) {
     ((e[(e.PARTS_PER_BILLION = 0)] = "PARTS_PER_BILLION"),
-      (e[(e.MICROGRAMS_PER_CUBIC_METER = 1)] = "MICROGRAMS_PER_CUBIC_METER"),
+      (e[(e.MICROGRAMS_PER_CUBIC_METER = 1)] =
+        "MICROGRAMS_PER_CUBIC_METER"),
       (e[(e.UNKNOWN2 = 2)] = "UNKNOWN2"),
       (e[(e.UNKNOWN3 = 3)] = "UNKNOWN3"));
   })(y || (y = {})),
@@ -4153,7 +5632,8 @@ var g, h, N, p, y, I, C, x, f, A, S, T, E, O, v, b, R, _, P, M, w, F, U;
       (e[(e.HEAVY_SNOW = 15)] = "HEAVY_SNOW"),
       (e[(e.UNKNOWN16 = 16)] = "UNKNOWN16"),
       (e[(e.UNKNOWN17 = 17)] = "UNKNOWN17"),
-      (e[(e.ISOLATED_THUNDERSTORMS = 18)] = "ISOLATED_THUNDERSTORMS"),
+      (e[(e.ISOLATED_THUNDERSTORMS = 18)] =
+        "ISOLATED_THUNDERSTORMS"),
       (e[(e.MOSTLY_CLEAR = 19)] = "MOSTLY_CLEAR"),
       (e[(e.MOSTLY_CLOUDY = 20)] = "MOSTLY_CLOUDY"),
       (e[(e.PARTLY_CLOUDY = 21)] = "PARTLY_CLOUDY"),
@@ -4202,7 +5682,8 @@ var g, h, N, p, y, I, C, x, f, A, S, T, E, O, v, b, R, _, P, M, w, F, U;
   })(_ || (_ = {})),
   (function (e) {
     ((e[(e.UNKNOWN0 = 0)] = "UNKNOWN0"),
-      (e[(e.AIR_QUALITY_DETAILS = 1)] = "AIR_QUALITY_DETAILS"),
+      (e[(e.AIR_QUALITY_DETAILS = 1)] =
+        "AIR_QUALITY_DETAILS"),
       (e[(e.UNKNOWN2 = 2)] = "UNKNOWN2"),
       (e[(e.UNKNOWN3 = 3)] = "UNKNOWN3"),
       (e[(e.UNKNOWN4 = 4)] = "UNKNOWN4"),
@@ -4210,7 +5691,8 @@ var g, h, N, p, y, I, C, x, f, A, S, T, E, O, v, b, R, _, P, M, w, F, U;
       (e[(e.UNKNOWN6 = 6)] = "UNKNOWN6"),
       (e[(e.UNKNOWN7 = 7)] = "UNKNOWN7"),
       (e[(e.UNKNOWN8 = 8)] = "UNKNOWN8"),
-      (e[(e.TEMPERATURE_FEELS_LIKE_DETAILS = 9)] = "TEMPERATURE_FEELS_LIKE_DETAILS"),
+      (e[(e.TEMPERATURE_FEELS_LIKE_DETAILS = 9)] =
+        "TEMPERATURE_FEELS_LIKE_DETAILS"),
       (e[(e.UNKNOWN10 = 10)] = "UNKNOWN10"),
       (e[(e.TRENDS = 11)] = "TRENDS"),
       (e[(e.UV_DETAILS = 12)] = "UV_DETAILS"),
@@ -4306,7 +5788,14 @@ class W {
       冰雹: "HAIL"
     },
     Precipitation: {
-      Level: { INVALID: -1, NO: 0, LIGHT: 1, MODERATE: 2, HEAVY: 3, EXTREME: 4 },
+      Level: {
+        INVALID: -1,
+        NO: 0,
+        LIGHT: 1,
+        MODERATE: 2,
+        HEAVY: 3,
+        EXTREME: 4
+      },
       Range: {
         radar: {
           NO: [0, 0.031],
@@ -4334,12 +5823,18 @@ class W {
   };
   static WeatherCondition(e) {
     t.info("☑️ WeatherCondition", `sentence: ${e}`);
-    const a = Object.entries(W.#C.WeatherCondition).find(([t]) => e.includes(t))?.[1] ?? "CLEAR";
+    const a =
+      Object.entries(W.#C.WeatherCondition).find(([t]) =>
+        e.includes(t)
+      )?.[1] ?? "CLEAR";
     return (t.info(`✅ WeatherCondition: ${a}`), a);
   }
   static PrecipitationType(e) {
     t.info("☑️ PrecipitationType", `sentence: ${e}`);
-    const a = Object.entries(W.#C.PrecipitationType).find(([t]) => e.includes(t))?.[1] ?? "CLEAR";
+    const a =
+      Object.entries(W.#C.PrecipitationType).find(([t]) =>
+        e.includes(t)
+      )?.[1] ?? "CLEAR";
     return (t.info(`✅ PrecipitationType: ${a}`), a);
   }
   static Minute(e = [], a = "", n = "mmph") {
@@ -4348,8 +5843,13 @@ class W {
     return (
       (e = e.map((e, t) => {
         if (
-          ((e.precipitationIntensity = Math.trunc(1e6 * e.precipitationIntensity) / 1e6),
-          (e.perceivedPrecipitationIntensity = W.#x(e.precipitationIntensity, n)),
+          ((e.precipitationIntensity =
+            Math.trunc(1e6 * e.precipitationIntensity) /
+            1e6),
+          (e.perceivedPrecipitationIntensity = W.#x(
+            e.precipitationIntensity,
+            n
+          )),
           e.perceivedPrecipitationIntensity > 2)
         ) {
           switch (r) {
@@ -4375,7 +5875,9 @@ class W {
               e.condition = r;
           }
           ((e.summaryCondition = r), (e.clear = !1));
-        } else if (e.perceivedPrecipitationIntensity > 0.1) {
+        } else if (
+          e.perceivedPrecipitationIntensity > 0.1
+        ) {
           switch (r) {
             case "RAIN":
               e.condition = "DRIZZLE";
@@ -4399,7 +5901,10 @@ class W {
               e.condition = `POSSIBLE_${r}`;
           }
           ((e.summaryCondition = r), (e.clear = !1));
-        } else ((e.condition = "CLEAR"), (e.summaryCondition = "CLEAR"), (e.clear = !0));
+        } else
+          ((e.condition = "CLEAR"),
+            (e.summaryCondition = "CLEAR"),
+            (e.clear = !0));
         return e;
       })),
       t.info("✅ Minute"),
@@ -4426,43 +5931,66 @@ class W {
           ((n.startTime = o.startTime),
             (n.condition = o.summaryCondition),
             (n.precipitationChance = o.precipitationChance),
-            (n.precipitationIntensity = o.precipitationIntensity),
+            (n.precipitationIntensity =
+              o.precipitationIntensity),
             (n.maxCondition = o.condition),
             (n.clear = o.clear));
           break;
         case r - 1:
           ((n.endTime = 0),
             (n.clear = o.clear),
-            t.debug(`Summaries[${i}]`, JSON.stringify({ ...o, ...n }, null, 2)),
+            t.debug(
+              `Summaries[${i}]`,
+              JSON.stringify({ ...o, ...n }, null, 2)
+            ),
             a.push({ ...n }));
           break;
         default:
           o.summaryCondition !== s.summaryCondition
             ? ((n.endTime = o.startTime),
-              t.debug(`Summaries[${i}]`, JSON.stringify({ ...s, ...n }, null, 2)),
+              t.debug(
+                `Summaries[${i}]`,
+                JSON.stringify({ ...s, ...n }, null, 2)
+              ),
               a.push({ ...n }),
               (n.startTime = o.startTime),
               (n.condition = o.summaryCondition),
-              (n.precipitationChance = o.precipitationChance),
-              (n.precipitationIntensity = o.precipitationIntensity),
+              (n.precipitationChance =
+                o.precipitationChance),
+              (n.precipitationIntensity =
+                o.precipitationIntensity),
               (n.maxCondition = o.condition),
               (n.clear = o.clear))
-            : ((n.precipitationChance = Math.max(n.precipitationChance, o.precipitationChance)),
+            : ((n.precipitationChance = Math.max(
+                n.precipitationChance,
+                o.precipitationChance
+              )),
               (n.precipitationIntensity = Math.max(
                 n.precipitationIntensity,
                 o.precipitationIntensity
               )),
-              n.precipitationIntensity === o.precipitationIntensity &&
+              n.precipitationIntensity ===
+                o.precipitationIntensity &&
                 (n.maxCondition = o.condition));
       }
     }
-    return (t.debug(`Summaries: ${JSON.stringify(a, null, 2)}`), t.info("✅ Summary"), a);
+    return (
+      t.debug(`Summaries: ${JSON.stringify(a, null, 2)}`),
+      t.info("✅ Summary"),
+      a
+    );
   }
   static Condition(e = []) {
     t.info("☑️ Condition");
     const a = [];
     if (!e.length)
-      return (t.debug(`Conditions: ${JSON.stringify(a, null, 2)}`), t.info("✅ Condition"), a);
+      return (
+        t.debug(
+          `Conditions: ${JSON.stringify(a, null, 2)}`
+        ),
+        t.info("✅ Condition"),
+        a
+      );
     for (let n = 1; n < e.length; n++)
       if (e[n - 1].clear === e[n].clear)
         return (
@@ -4470,7 +5998,9 @@ class W {
             "Condition",
             `Adjacent summaries have the same clear state at indexes ${n - 1} and ${n}`
           ),
-          t.debug(`Conditions: ${JSON.stringify(a, null, 2)}`),
+          t.debug(
+            `Conditions: ${JSON.stringify(a, null, 2)}`
+          ),
           t.info("✅ Condition"),
           a
         );
@@ -4496,7 +6026,9 @@ class W {
                 beginCondition: r.maxCondition,
                 endCondition: r.maxCondition,
                 forecastToken: "START",
-                parameters: [{ date: r.startTime, type: "FIRST_AT" }],
+                parameters: [
+                  { date: r.startTime, type: "FIRST_AT" }
+                ],
                 startTime: n.startTime,
                 endTime: n.endTime
               })
@@ -4525,7 +6057,9 @@ class W {
                 beginCondition: n.maxCondition,
                 endCondition: n.maxCondition,
                 forecastToken: "STOP",
-                parameters: [{ date: n.endTime, type: "FIRST_AT" }],
+                parameters: [
+                  { date: n.endTime, type: "FIRST_AT" }
+                ],
                 startTime: n.startTime,
                 endTime: n.endTime
               })
@@ -4539,14 +6073,23 @@ class W {
             });
     }
     const n = a.filter((e) => {
-      const a = [e.beginCondition, e.endCondition].every((e) => "number" == typeof S[e]);
+      const a = [e.beginCondition, e.endCondition].every(
+        (e) => "number" == typeof S[e]
+      );
       return (
         a ||
-          t.warn("Condition", `Unsupported ConditionType: ${e.beginCondition}/${e.endCondition}`),
+          t.warn(
+            "Condition",
+            `Unsupported ConditionType: ${e.beginCondition}/${e.endCondition}`
+          ),
         a
       );
     });
-    return (t.debug(`Conditions: ${JSON.stringify(n, null, 2)}`), t.info("✅ Condition"), n);
+    return (
+      t.debug(`Conditions: ${JSON.stringify(n, null, 2)}`),
+      t.info("✅ Condition"),
+      n
+    );
   }
   static #x(e, t = "mmph") {
     const a = W.#C.Precipitation.Range[t];
@@ -4555,19 +6098,44 @@ class W {
       0 === e || (e > a.NO[0] && e <= a.NO[1])
         ? (n = 0)
         : e > a.LIGHT[0] && e <= a.LIGHT[1]
-          ? (n = Math.min(1, (e - a.LIGHT[0]) / (a.LIGHT[1] - a.LIGHT[0])))
+          ? (n = Math.min(
+              1,
+              (e - a.LIGHT[0]) / (a.LIGHT[1] - a.LIGHT[0])
+            ))
           : e > a.MODERATE[0] && e <= a.MODERATE[1]
-            ? (n = 1 + Math.min(1, (e - a.MODERATE[0]) / (a.MODERATE[1] - a.MODERATE[0])))
-            : e > a.HEAVY[0] && (n = 2 + Math.min(1, (e - a.HEAVY[0]) / (a.HEAVY[1] - a.HEAVY[0]))),
+            ? (n =
+                1 +
+                Math.min(
+                  1,
+                  (e - a.MODERATE[0]) /
+                    (a.MODERATE[1] - a.MODERATE[0])
+                ))
+            : e > a.HEAVY[0] &&
+              (n =
+                2 +
+                Math.min(
+                  1,
+                  (e - a.HEAVY[0]) /
+                    (a.HEAVY[1] - a.HEAVY[0])
+                )),
       (n = Math.trunc(1e3 * n) / 1e3),
       n
     );
   }
 }
 function L(e, a = "v2") {
-  t.info("☑️ providerNameToLogo", `providerName: ${e}`, `version: ${a}`);
+  t.info(
+    "☑️ providerNameToLogo",
+    `providerName: ${e}`,
+    `version: ${a}`
+  );
   const n = e?.split("\n")?.[0]?.trim();
-  if (!n || ["apple", "apple weather", "weatherkit"].includes(n.toLowerCase()))
+  if (
+    !n ||
+    ["apple", "apple weather", "weatherkit"].includes(
+      n.toLowerCase()
+    )
+  )
     return void t.info("✅ providerNameToLogo");
   let r;
   switch (n) {
@@ -4607,7 +6175,9 @@ class $ {
       (this.Version = "4.3.0"),
       t.log(`🟧 ${this.Name} v${this.Version}`),
       (this.endpoint = `https://api.caiyunapp.com/v2.6/${a}/${e.longitude},${e.latitude}`),
-      (this.headers = { Referer: "https://caiyunapp.com/" }),
+      (this.headers = {
+        Referer: "https://caiyunapp.com/"
+      }),
       (this.token = a),
       (this.version = e.version),
       (this.language =
@@ -4620,7 +6190,9 @@ class $ {
       (this.longitude = e.longitude),
       (this.country = e.country),
       (this.weatherKitLanguage =
-        String(e.weatherKitLanguage ?? e.language ?? "").trim() || "zh-CN"));
+        String(
+          e.weatherKitLanguage ?? e.language ?? ""
+        ).trim() || "zh-CN"));
   }
   #f = { alert: {}, realtime: {} };
   #l = {
@@ -4690,9 +6262,24 @@ class $ {
         4: "minor",
         5: "unknown"
       },
-      Sources: { 1: "US National Weather Service", 2: "Environment and Climate Change Canada" },
-      Certainties: { 1: "observed", 2: "likely", 3: "possible", 4: "unlikely", 5: "unknown" },
-      Urgencies: { 1: "immediate", 2: "expected", 3: "future", 4: "past", 5: "unknown" },
+      Sources: {
+        1: "US National Weather Service",
+        2: "Environment and Climate Change Canada"
+      },
+      Certainties: {
+        1: "observed",
+        2: "likely",
+        3: "possible",
+        4: "unlikely",
+        5: "unknown"
+      },
+      Urgencies: {
+        1: "immediate",
+        2: "expected",
+        3: "future",
+        4: "past",
+        5: "unknown"
+      },
       Categories: {
         1: "Geo",
         2: "Met",
@@ -4784,14 +6371,22 @@ class $ {
     }
   };
   async #A() {
-    if ((t.info("☑️ RealTime"), "ok" === this.#f.realtime?.result?.realtime?.status))
-      return (t.info("✅ RealTime", "Using cache"), this.#f.realtime);
+    if (
+      (t.info("☑️ RealTime"),
+      "ok" === this.#f.realtime?.result?.realtime?.status)
+    )
+      return (
+        t.info("✅ RealTime", "Using cache"),
+        this.#f.realtime
+      );
     const e = {
       url: `${this.endpoint}/realtime?lang=${this.language}&alert=true`,
       headers: this.headers
     };
     try {
-      const a = await o(e).then((e) => JSON.parse(e?.body ?? "{}"));
+      const a = await o(e).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       switch (a?.status) {
         case "ok":
           switch (a?.result?.realtime?.status) {
@@ -4801,10 +6396,14 @@ class $ {
             case "error":
             case void 0:
               throw Error(
-                JSON.stringify({ status: a?.result?.realtime?.status, reason: a?.result?.realtime })
+                JSON.stringify({
+                  status: a?.result?.realtime?.status,
+                  reason: a?.result?.realtime
+                })
               );
           }
-          if ("ok" === a?.result?.alert?.status) this.#f.alert = a.result.alert;
+          if ("ok" === a?.result?.alert?.status)
+            this.#f.alert = a.result.alert;
           return (t.info("✅ RealTime"), a);
         case "error":
         case "failed":
@@ -4819,22 +6418,31 @@ class $ {
     return {};
   }
   async Minutely() {
-    if ((t.info("☑️ Minutely"), !this.#l.Availability.Minutely.includes(this.country)))
-      return void t.warn("Minutely", `Unsupported country: ${this.country}`);
+    if (
+      (t.info("☑️ Minutely"),
+      !this.#l.Availability.Minutely.includes(this.country))
+    )
+      return void t.warn(
+        "Minutely",
+        `Unsupported country: ${this.country}`
+      );
     const e = {
       url: `${this.endpoint}/minutely?unit=metric:v2&lang=${this.language}`,
       headers: this.headers
     };
     let a;
     try {
-      const t = await o(e).then((e) => JSON.parse(e?.body ?? "{}"));
+      const t = await o(e).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       switch (t?.status) {
         case "ok":
           switch (t?.result?.minutely?.status) {
             case "ok": {
               const e = (Date.now() / 1e3) | 0,
                 n = {
-                  attributionUrl: "https://www.caiyunapp.com/h5",
+                  attributionUrl:
+                    "https://www.caiyunapp.com/h5",
                   expireTime: e + W.ExpirationInterval,
                   language: "zh-CN",
                   latitude: t?.location?.[0],
@@ -4846,40 +6454,57 @@ class $ {
                   temporarilyUnavailable: !1,
                   sourceType: "MODELED"
                 };
-              t.result.minutely.probability = t.result.minutely.probability.map((e) =>
-                Math.round(100 * e)
-              );
-              let r = new Date(1e3 * t?.server_time).setSeconds(0, 0);
+              t.result.minutely.probability =
+                t.result.minutely.probability.map((e) =>
+                  Math.round(100 * e)
+                );
+              let r = new Date(
+                1e3 * t?.server_time
+              ).setSeconds(0, 0);
               ((r = r.valueOf() / 1e3 - 60),
                 (a = {
                   metadata: n,
                   condition: [],
                   forecastEnd: 0,
                   forecastStart: r,
-                  minutes: t?.result?.minutely?.precipitation_2h?.map((e, a) => {
-                    const n = {
-                      perceivedPrecipitationIntensity: 0,
-                      precipitationChance: 0,
-                      precipitationIntensity: e,
-                      startTime: r + 60 * a
-                    };
-                    return (
-                      (n.precipitationChance =
-                        a < 30
-                          ? t?.result?.minutely?.probability?.[0]
-                          : a < 60
-                            ? t?.result?.minutely?.probability?.[1]
-                            : a < 90
-                              ? t?.result?.minutely?.probability?.[2]
-                              : t?.result?.minutely?.probability?.[3]),
-                      n
-                    );
-                  }),
+                  minutes:
+                    t?.result?.minutely?.precipitation_2h?.map(
+                      (e, a) => {
+                        const n = {
+                          perceivedPrecipitationIntensity: 0,
+                          precipitationChance: 0,
+                          precipitationIntensity: e,
+                          startTime: r + 60 * a
+                        };
+                        return (
+                          (n.precipitationChance =
+                            a < 30
+                              ? t?.result?.minutely
+                                  ?.probability?.[0]
+                              : a < 60
+                                ? t?.result?.minutely
+                                    ?.probability?.[1]
+                                : a < 90
+                                  ? t?.result?.minutely
+                                      ?.probability?.[2]
+                                  : t?.result?.minutely
+                                      ?.probability?.[3]),
+                          n
+                        );
+                      }
+                    ),
                   summary: []
                 }),
-                (a.minutes.length = Math.min(85, a.minutes.length)),
+                (a.minutes.length = Math.min(
+                  85,
+                  a.minutes.length
+                )),
                 (a.forecastEnd = r + 60 * a.minutes.length),
-                (a.minutes = W.Minute(a.minutes, t?.result?.minutely?.description, "mmph")),
+                (a.minutes = W.Minute(
+                  a.minutes,
+                  t?.result?.minutely?.description,
+                  "mmph"
+                )),
                 (a.summary = W.Summary(a.minutes)),
                 (a.condition = W.Condition(a.summary)));
               break;
@@ -4888,7 +6513,10 @@ class $ {
             case "failed":
             case void 0:
               throw Error(
-                JSON.stringify({ status: t?.result?.minutely?.status, reason: t?.result?.minutely })
+                JSON.stringify({
+                  status: t?.result?.minutely?.status,
+                  reason: t?.result?.minutely
+                })
               );
           }
           break;
@@ -4907,7 +6535,9 @@ class $ {
   async WeatherAlert() {
     t.info("☑️ WeatherAlert");
     const e = {
-      metadata: { attributionUrl: "https://www.caiyunapp.com/h5" },
+      metadata: {
+        attributionUrl: "https://www.caiyunapp.com/h5"
+      },
       detailsUrl: `https://weatherkit.apple.com/alertDetails/index.html?ids=${this.latitude},${this.longitude}&lang=${encodeURIComponent(this.weatherKitLanguage)}&party=ColorfulClouds`,
       alerts: [],
       areaName: "",
@@ -4915,7 +6545,10 @@ class $ {
     };
     let a = e;
     try {
-      if ((await this.#A(), !Array.isArray(this.#f.alert?.content)))
+      if (
+        (await this.#A(),
+        !Array.isArray(this.#f.alert?.content))
+      )
         throw Error(JSON.stringify(this.#f.alert));
       a = { ...e, ...this.#S(this.#f.alert) };
     } catch (e) {
@@ -4928,13 +6561,17 @@ class $ {
   async WeatherAlertV3CAP() {
     t.info("☑️ WeatherAlertV3CAP");
     const e = {
-        metadata: { attributionUrl: "https://www.caiyunapp.com/h5" },
+        metadata: {
+          attributionUrl: "https://www.caiyunapp.com/h5"
+        },
         detailsUrl: `https://weatherkit.apple.com/alertDetails/index.html?ids=${this.latitude},${this.longitude}&lang=${encodeURIComponent(this.weatherKitLanguage)}&party=ColorfulClouds`,
         alerts: [],
         areaName: "",
         source: "彩云天气"
       },
-      a = new URL("https://singer.caiyunhub.com/v3/cap_alert/location");
+      a = new URL(
+        "https://singer.caiyunhub.com/v3/cap_alert/location"
+      );
     (a.searchParams.set("token", this.token),
       a.searchParams.set("longitude", this.longitude),
       a.searchParams.set("latitude", this.latitude),
@@ -4945,9 +6582,19 @@ class $ {
       const a = await o(n),
         i = JSON.parse(a?.body ?? "{}");
       if (!1 === a?.ok)
-        return (t.warn("WeatherAlertV3CAP", `upstreamStatus: ${a.statusCode ?? a.status}`), e);
+        return (
+          t.warn(
+            "WeatherAlertV3CAP",
+            `upstreamStatus: ${a.statusCode ?? a.status}`
+          ),
+          e
+        );
       if (!Array.isArray(i?.alerts))
-        throw Error(JSON.stringify(i?.error ?? i?.reason ?? i?.code ?? i));
+        throw Error(
+          JSON.stringify(
+            i?.error ?? i?.reason ?? i?.code ?? i
+          )
+        );
       r = { ...e, ...this.#T(i) };
     } catch (e) {
       t.error(`WeatherAlertV3CAP: ${e}`);
@@ -4964,7 +6611,9 @@ class $ {
     };
     a && (n.url += `&begin=${a}`);
     try {
-      const e = await o(n).then((e) => JSON.parse(e?.body ?? "{}"));
+      const e = await o(n).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       switch (e?.status) {
         case "ok":
           switch (e?.result?.hourly?.status) {
@@ -4973,7 +6622,10 @@ class $ {
             case "error":
             case void 0:
               throw Error(
-                JSON.stringify({ status: e?.result?.hourly?.status, reason: e?.result?.hourly })
+                JSON.stringify({
+                  status: e?.result?.hourly?.status,
+                  reason: e?.result?.hourly
+                })
               );
           }
           break;
@@ -4998,7 +6650,9 @@ class $ {
     let r;
     a && (n.url += `&begin=${a}`);
     try {
-      const t = await o(n).then((e) => JSON.parse(e?.body ?? "{}"));
+      const t = await o(n).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       switch (t?.status) {
         case "ok":
           switch (t?.result?.daily?.status) {
@@ -5006,7 +6660,8 @@ class $ {
               const a = (Date.now() / 1e3) | 0;
               r = {
                 metadata: {
-                  attributionUrl: "https://www.caiyunapp.com/h5",
+                  attributionUrl:
+                    "https://www.caiyunapp.com/h5",
                   expireTime: a + 3600,
                   language: "zh-CN",
                   latitude: t?.location?.[0],
@@ -5021,43 +6676,100 @@ class $ {
                 days: []
               };
               for (let a = 0; a < e; a++) {
-                const e = (new Date(t?.result?.daily?.skycon?.[a]?.date).getTime() / 1e3) | 0;
+                const e =
+                  (new Date(
+                    t?.result?.daily?.skycon?.[a]?.date
+                  ).getTime() /
+                    1e3) |
+                  0;
                 r.days.push({
                   forecastStart: e,
                   forecastEnd: e + 86400,
-                  ...u.ConvertWeatherCodeField(t?.result?.daily?.skycon?.[a]?.value),
-                  humidityMax: Math.round(100 * t?.result?.daily?.humidity?.[a]?.max),
-                  humidityMin: Math.round(100 * t?.result?.daily?.humidity?.[a]?.min),
-                  precipitationChance: t?.result?.daily?.precipitation?.[a]?.probability,
-                  temperatureMax: t?.result?.daily?.temperature?.[a]?.max,
-                  temperatureMin: t?.result?.daily?.temperature?.[a]?.min,
-                  visibilityMax: 1e3 * t?.result?.daily?.visibility?.[a]?.max,
-                  visibilityMin: 1e3 * t?.result?.daily?.visibility?.[a]?.min,
-                  windSpeedAvg: t?.result?.daily?.wind?.[a]?.avg?.speed,
-                  windSpeedMax: t?.result?.daily?.wind?.[a]?.max?.speed,
+                  ...u.ConvertWeatherCodeField(
+                    t?.result?.daily?.skycon?.[a]?.value
+                  ),
+                  humidityMax: Math.round(
+                    100 *
+                      t?.result?.daily?.humidity?.[a]?.max
+                  ),
+                  humidityMin: Math.round(
+                    100 *
+                      t?.result?.daily?.humidity?.[a]?.min
+                  ),
+                  precipitationChance:
+                    t?.result?.daily?.precipitation?.[a]
+                      ?.probability,
+                  temperatureMax:
+                    t?.result?.daily?.temperature?.[a]?.max,
+                  temperatureMin:
+                    t?.result?.daily?.temperature?.[a]?.min,
+                  visibilityMax:
+                    1e3 *
+                    t?.result?.daily?.visibility?.[a]?.max,
+                  visibilityMin:
+                    1e3 *
+                    t?.result?.daily?.visibility?.[a]?.min,
+                  windSpeedAvg:
+                    t?.result?.daily?.wind?.[a]?.avg?.speed,
+                  windSpeedMax:
+                    t?.result?.daily?.wind?.[a]?.max?.speed,
                   daytimeForecast: {
                     forecastStart: e + 28800,
                     forecastEnd: e + 28800 + 43200,
-                    cloudCover: t?.result?.daily?.cloudrate?.[a]?.avg,
-                    ...u.ConvertWeatherCodeField(t?.result?.daily?.skycon_08h_20h?.[a]?.value),
-                    precipitationChance: t?.result?.daily?.precipitation_08h_20h?.[a]?.probability,
-                    temperatureMax: t?.result?.daily?.temperature_08h_20h?.[a]?.max,
-                    temperatureMin: t?.result?.daily?.temperature_08h_20h?.[a]?.min,
-                    windDirection: t?.result?.daily?.wind_08h_20h?.[a]?.avg?.direction,
-                    windSpeed: t?.result?.daily?.wind_08h_20h?.[a]?.avg?.speed,
-                    windSpeedMax: t?.result?.daily?.wind_08h_20h?.[a]?.max?.speed
+                    cloudCover:
+                      t?.result?.daily?.cloudrate?.[a]?.avg,
+                    ...u.ConvertWeatherCodeField(
+                      t?.result?.daily?.skycon_08h_20h?.[a]
+                        ?.value
+                    ),
+                    precipitationChance:
+                      t?.result?.daily
+                        ?.precipitation_08h_20h?.[a]
+                        ?.probability,
+                    temperatureMax:
+                      t?.result?.daily
+                        ?.temperature_08h_20h?.[a]?.max,
+                    temperatureMin:
+                      t?.result?.daily
+                        ?.temperature_08h_20h?.[a]?.min,
+                    windDirection:
+                      t?.result?.daily?.wind_08h_20h?.[a]
+                        ?.avg?.direction,
+                    windSpeed:
+                      t?.result?.daily?.wind_08h_20h?.[a]
+                        ?.avg?.speed,
+                    windSpeedMax:
+                      t?.result?.daily?.wind_08h_20h?.[a]
+                        ?.max?.speed
                   },
                   overnightForecast: {
                     forecastStart: e + 72e3,
                     forecastEnd: e + 72e3 + 43200,
-                    cloudCover: t?.result?.daily?.cloudrate?.[a]?.avg,
-                    ...u.ConvertWeatherCodeField(t?.result?.daily?.skycon_20h_32h?.[a]?.value),
-                    precipitationChance: t?.result?.daily?.precipitation_20h_32h?.[a]?.probability,
-                    temperatureMax: t?.result?.daily?.temperature_20h_32h?.[a]?.max,
-                    temperatureMin: t?.result?.daily?.temperature_20h_32h?.[a]?.min,
-                    windDirection: t?.result?.daily?.wind_20h_32h?.[a]?.avg?.direction,
-                    windSpeed: t?.result?.daily?.wind_20h_32h?.[a]?.avg?.speed,
-                    windSpeedMax: t?.result?.daily?.wind_20h_32h?.[a]?.max?.speed
+                    cloudCover:
+                      t?.result?.daily?.cloudrate?.[a]?.avg,
+                    ...u.ConvertWeatherCodeField(
+                      t?.result?.daily?.skycon_20h_32h?.[a]
+                        ?.value
+                    ),
+                    precipitationChance:
+                      t?.result?.daily
+                        ?.precipitation_20h_32h?.[a]
+                        ?.probability,
+                    temperatureMax:
+                      t?.result?.daily
+                        ?.temperature_20h_32h?.[a]?.max,
+                    temperatureMin:
+                      t?.result?.daily
+                        ?.temperature_20h_32h?.[a]?.min,
+                    windDirection:
+                      t?.result?.daily?.wind_20h_32h?.[a]
+                        ?.avg?.direction,
+                    windSpeed:
+                      t?.result?.daily?.wind_20h_32h?.[a]
+                        ?.avg?.speed,
+                    windSpeedMax:
+                      t?.result?.daily?.wind_20h_32h?.[a]
+                        ?.max?.speed
                   }
                 });
               }
@@ -5066,7 +6778,10 @@ class $ {
             case "error":
             case void 0:
               throw Error(
-                JSON.stringify({ status: t?.result?.daily?.status, reason: t?.result?.daily })
+                JSON.stringify({
+                  status: t?.result?.daily?.status,
+                  reason: t?.result?.daily
+                })
               );
           }
           break;
@@ -5109,7 +6824,8 @@ class $ {
                 amount: d.ConvertUnit(i ?? -1, n, r),
                 pollutantType: this.#l.Pollutants[t],
                 units: r,
-                index: "HJ6332012" === a ? e.co_iaqi_chn : void 0
+                index:
+                  "HJ6332012" === a ? e.co_iaqi_chn : void 0
               };
             case "no":
             case "no2":
@@ -5122,7 +6838,10 @@ class $ {
                 amount: i ?? -1,
                 pollutantType: this.#l.Pollutants[t],
                 units: r,
-                index: "HJ6332012" === a ? e[`${t}_iaqi_chn`] : void 0
+                index:
+                  "HJ6332012" === a
+                    ? e[`${t}_iaqi_chn`]
+                    : void 0
               };
             default:
               return null;
@@ -5136,18 +6855,48 @@ class $ {
     const n = {
       metadata: this.#O(void 0, void 0, !0),
       pollutants: [],
-      previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN
+      previousDayComparison:
+        d.Config.CompareCategoryIndexes.UNKNOWN
     };
-    if (!this.#l.Availability.AirQuality.includes(this.country))
-      return (t.warn("CurrentAirQuality", `Unsupported country: ${this.country}`), n);
+    if (
+      !this.#l.Availability.AirQuality.includes(
+        this.country
+      )
+    )
+      return (
+        t.warn(
+          "CurrentAirQuality",
+          `Unsupported country: ${this.country}`
+        ),
+        n
+      );
     const r = await this.#A();
-    if (!r.result) return (t.error("CurrentAirQuality", "无法获取realtime数据"), n);
-    if ("" === r.result.realtime.air_quality.description.usa)
-      return (t.error("CurrentAirQuality", "不支持的位置"), n);
+    if (!r.result)
+      return (
+        t.error(
+          "CurrentAirQuality",
+          "无法获取realtime数据"
+        ),
+        n
+      );
+    if (
+      "" === r.result.realtime.air_quality.description.usa
+    )
+      return (
+        t.error("CurrentAirQuality", "不支持的位置"),
+        n
+      );
     const i = {
-      metadata: this.#O(r.result.realtime.air_quality.obs_time, r.location),
-      pollutants: this.#v(r.result.realtime.air_quality, e ? void 0 : "HJ6332012"),
-      previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN
+      metadata: this.#O(
+        r.result.realtime.air_quality.obs_time,
+        r.location
+      ),
+      pollutants: this.#v(
+        r.result.realtime.air_quality,
+        e ? void 0 : "HJ6332012"
+      ),
+      previousDayComparison:
+        d.Config.CompareCategoryIndexes.UNKNOWN
     };
     if (e) {
       const e = d.Config.Scales.EPA_NowCast,
@@ -5179,7 +6928,9 @@ class $ {
         categoryIndex: o,
         index: n,
         isSignificant: o >= e.categories.significantIndex,
-        primaryPollutant: c ? "NOT_AVAILABLE" : s.pollutantType,
+        primaryPollutant: c
+          ? "NOT_AVAILABLE"
+          : s.pollutantType,
         scale: d.ToWeatherKitScale(e.weatherKitScale)
       };
       return (t.info("✅ CurrentAirQuality"), u);
@@ -5191,14 +6942,25 @@ class $ {
     return e.result
       ? (t.info("✅ CurrentWeather"),
         {
-          metadata: this.#O(e.result.server_time, e.location),
-          cloudCover: Math.round(100 * e.result.realtime.cloudrate),
-          ...u.ConvertWeatherCodeField(e.result.realtime.skycon),
-          humidity: Math.round(100 * e.result.realtime.humidity),
-          perceivedPrecipitationIntensity: e.result.realtime.precipitation.local.intensity,
+          metadata: this.#O(
+            e.result.server_time,
+            e.location
+          ),
+          cloudCover: Math.round(
+            100 * e.result.realtime.cloudrate
+          ),
+          ...u.ConvertWeatherCodeField(
+            e.result.realtime.skycon
+          ),
+          humidity: Math.round(
+            100 * e.result.realtime.humidity
+          ),
+          perceivedPrecipitationIntensity:
+            e.result.realtime.precipitation.local.intensity,
           pressure: e.result.realtime.pressure / 100,
           temperature: e.result.realtime.temperature,
-          temperatureApparent: e.result.realtime.apparent_temperature,
+          temperatureApparent:
+            e.result.realtime.apparent_temperature,
           visibility: 1e3 * e.result.realtime.visibility,
           windDirection: e.result.realtime.wind.direction,
           windSpeed: e.result.realtime.wind.speed
@@ -5208,27 +6970,49 @@ class $ {
   }
   async YesterdayAirQuality(e = !0) {
     t.info("☑️ YesterdayAirQuality");
-    const a = await this.#E(1, Math.trunc((Date.now() - 864e5) / 1e3)),
-      n = e ? d.Config.Scales.EPA_NowCast : d.Config.Scales.HJ6332012,
+    const a = await this.#E(
+        1,
+        Math.trunc((Date.now() - 864e5) / 1e3)
+      ),
+      n = e
+        ? d.Config.Scales.EPA_NowCast
+        : d.Config.Scales.HJ6332012,
       r = {
-        previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN,
+        previousDayComparison:
+          d.Config.CompareCategoryIndexes.UNKNOWN,
         pollutants: [],
         primaryPollutant: "NOT_AVAILABLE",
         scale: d.ToWeatherKitScale(n.weatherKitScale)
       };
     if (!a.result)
       return (
-        t.error("YesterdayAirQuality", "无法获取hourly数据"),
-        { ...r, categoryIndex: -1, metadata: this.#O(void 0, void 0, !0) }
+        t.error(
+          "YesterdayAirQuality",
+          "无法获取hourly数据"
+        ),
+        {
+          ...r,
+          categoryIndex: -1,
+          metadata: this.#O(void 0, void 0, !0)
+        }
       );
-    const { usa: i, chn: o } = a.result.hourly.air_quality.aqi[0].value;
-    0 === i && 0 === o && t.warn("YesterdayAirQuality", "usa和chn的AQI值都为0，不支持的位置？");
+    const { usa: i, chn: o } =
+      a.result.hourly.air_quality.aqi[0].value;
+    0 === i &&
+      0 === o &&
+      t.warn(
+        "YesterdayAirQuality",
+        "usa和chn的AQI值都为0，不支持的位置？"
+      );
     const s = e ? i : o,
       c = d.CategoryIndex(s, n.categories),
       u = c >= n.categories.significantIndex;
     return (
       t.debug(`index: ${s}`),
-      t.info("✅ YesterdayAirQuality", `categoryIndex: ${c}`),
+      t.info(
+        "✅ YesterdayAirQuality",
+        `categoryIndex: ${c}`
+      ),
       {
         ...r,
         index: s,
@@ -5244,23 +7028,51 @@ class $ {
     return n.result
       ? (t.info("✅ ForecastHourly"),
         {
-          metadata: this.#O(n.result.server_time, n.location),
-          hours: Array.from({ length: n.result.hourly.skycon.length }, (e, t) => ({
-            cloudCover: n.result.hourly.cloudrate[t].value,
-            ...u.ConvertWeatherCodeField(n.result.hourly.skycon[t].value),
-            forecastStart: (new Date(n.result.hourly.skycon[t].datetime).getTime() / 1e3) | 0,
-            humidity: Math.round(100 * n.result.hourly.humidity[t].value),
-            precipitationAmount: n.result.hourly.precipitation[t].value,
-            precipitationChance: n.result.hourly.precipitation[t].probability,
-            pressure: n.result.hourly.pressure[t].value / 100,
-            temperature: n.result.hourly.temperature[t].value,
-            temperatureApparent: n.result.hourly.apparent_temperature[t].value,
-            visibility: 1e3 * n.result.hourly.visibility[t].value,
-            windDirection: n.result.hourly.wind[t].direction,
-            windSpeed: n.result.hourly.wind[t].speed
-          }))
+          metadata: this.#O(
+            n.result.server_time,
+            n.location
+          ),
+          hours: Array.from(
+            { length: n.result.hourly.skycon.length },
+            (e, t) => ({
+              cloudCover:
+                n.result.hourly.cloudrate[t].value,
+              ...u.ConvertWeatherCodeField(
+                n.result.hourly.skycon[t].value
+              ),
+              forecastStart:
+                (new Date(
+                  n.result.hourly.skycon[t].datetime
+                ).getTime() /
+                  1e3) |
+                0,
+              humidity: Math.round(
+                100 * n.result.hourly.humidity[t].value
+              ),
+              precipitationAmount:
+                n.result.hourly.precipitation[t].value,
+              precipitationChance:
+                n.result.hourly.precipitation[t]
+                  .probability,
+              pressure:
+                n.result.hourly.pressure[t].value / 100,
+              temperature:
+                n.result.hourly.temperature[t].value,
+              temperatureApparent:
+                n.result.hourly.apparent_temperature[t]
+                  .value,
+              visibility:
+                1e3 * n.result.hourly.visibility[t].value,
+              windDirection:
+                n.result.hourly.wind[t].direction,
+              windSpeed: n.result.hourly.wind[t].speed
+            })
+          )
         })
-      : (t.error("ForecastHourly", "Failed to get hourly data"),
+      : (t.error(
+          "ForecastHourly",
+          "Failed to get hourly data"
+        ),
         { metadata: this.#O(void 0, void 0, !0) });
   }
   #S(e) {
@@ -5270,11 +7082,17 @@ class $ {
         const t = this.#b(e?.pubtimestamp);
         if (!t) return;
         const a = String(e?.code ?? "").trim(),
-          n = this.#l.WeatherAlert.Events[a.slice(0, 2)] ?? "",
+          n =
+            this.#l.WeatherAlert.Events[a.slice(0, 2)] ??
+            "",
           r = String(e?.source ?? "").trim();
         return {
-          ...(e?.adcode ? { areaId: String(e.adcode).trim() } : {}),
-          ...(e?.location ? { areaName: String(e.location).trim() } : {}),
+          ...(e?.adcode
+            ? { areaId: String(e.adcode).trim() }
+            : {}),
+          ...(e?.location
+            ? { areaName: String(e.location).trim() }
+            : {}),
           certainty: "unknown",
           description: String(e?.title ?? "").trim(),
           effectiveTime: t,
@@ -5283,10 +7101,15 @@ class $ {
           identifier: e?.alertId,
           issuedTime: t,
           ...(n ? { eventName: n } : {}),
-          message: String(e?.description ?? e?.title ?? "").trim(),
+          message: String(
+            e?.description ?? e?.title ?? ""
+          ).trim(),
           phenomenon: n || "Other",
           reportedAt: t,
-          severity: this.#l.WeatherAlert.Severities[a.slice(2, 4)] || "unknown",
+          severity:
+            this.#l.WeatherAlert.Severities[
+              a.slice(2, 4)
+            ] || "unknown",
           ...(r ? { source: r } : {}),
           standard: "",
           ...(a ? { token: a } : {}),
@@ -5298,8 +7121,10 @@ class $ {
       t.info("✅ CreateWeatherAlerts"),
       {
         alerts: a,
-        areaName: a.find((e) => e?.areaName)?.areaName ?? "",
-        source: a.find((e) => e?.source)?.source || "彩云天气"
+        areaName:
+          a.find((e) => e?.areaName)?.areaName ?? "",
+        source:
+          a.find((e) => e?.source)?.source || "彩云天气"
       }
     );
   }
@@ -5312,17 +7137,30 @@ class $ {
         const a = this.#b(e?.effective_time) || t,
           n = this.#b(e?.expires_time),
           r = this.#b(e?.onset_time) || a,
-          i = Array.isArray(e?.areas) ? e.areas.find((e) => e) : void 0,
-          o = Array.isArray(i?.geocodes) ? i.geocodes.find((e) => e?.value) : void 0,
+          i = Array.isArray(e?.areas)
+            ? e.areas.find((e) => e)
+            : void 0,
+          o = Array.isArray(i?.geocodes)
+            ? i.geocodes.find((e) => e?.value)
+            : void 0,
           s =
             String(e?.sender_name ?? "").trim() ||
-            this.#l.WeatherAlert.Sources[Number(e?.source)] ||
+            this.#l.WeatherAlert.Sources[
+              Number(e?.source)
+            ] ||
             "",
           c = String(e?.event_name ?? "").trim();
         return {
-          ...(o?.value ? { areaId: String(o.value).trim() } : {}),
-          ...(i?.area_desc ? { areaName: String(i.area_desc).trim() } : {}),
-          certainty: this.#l.WeatherAlert.Certainties[Number(e?.certainty)] || "unknown",
+          ...(o?.value
+            ? { areaId: String(o.value).trim() }
+            : {}),
+          ...(i?.area_desc
+            ? { areaName: String(i.area_desc).trim() }
+            : {}),
+          certainty:
+            this.#l.WeatherAlert.Certainties[
+              Number(e?.certainty)
+            ] || "unknown",
           description: String(e?.headline ?? "").trim(),
           effectiveTime: a,
           eventOnsetTime: r,
@@ -5331,18 +7169,32 @@ class $ {
           identifier: e?.id,
           issuedTime: t,
           ...(c ? { eventName: c } : {}),
-          message: String(e?.description ?? e?.headline ?? "").trim(),
+          message: String(
+            e?.description ?? e?.headline ?? ""
+          ).trim(),
           phenomenon:
-            (Array.isArray(e?.categories) ? e.categories : [])
-              .map((e) => this.#l.WeatherAlert.Categories[Number(e)])
+            (Array.isArray(e?.categories)
+              ? e.categories
+              : []
+            )
+              .map(
+                (e) =>
+                  this.#l.WeatherAlert.Categories[Number(e)]
+              )
               .find(Boolean) ||
             c ||
             "Other",
           reportedAt: t,
-          severity: this.#l.WeatherAlert.Severities[Number(e?.severity)] || "unknown",
+          severity:
+            this.#l.WeatherAlert.Severities[
+              Number(e?.severity)
+            ] || "unknown",
           ...(s ? { source: s } : {}),
           standard: "",
-          urgency: this.#l.WeatherAlert.Urgencies[Number(e?.urgency)] || "unknown"
+          urgency:
+            this.#l.WeatherAlert.Urgencies[
+              Number(e?.urgency)
+            ] || "unknown"
         };
       })
       .filter(Boolean);
@@ -5350,14 +7202,18 @@ class $ {
       t.info("✅ CreateWeatherAlertsV3CAP"),
       {
         alerts: a,
-        areaName: a.find((e) => e?.areaName)?.areaName ?? "",
-        source: a.find((e) => e?.source)?.source || "彩云天气"
+        areaName:
+          a.find((e) => e?.areaName)?.areaName ?? "",
+        source:
+          a.find((e) => e?.source)?.source || "彩云天气"
       }
     );
   }
   #b(e) {
     const t = Number(e);
-    return !Number.isFinite(t) || t <= 0 ? "" : new Date(1e3 * t).toISOString();
+    return !Number.isFinite(t) || t <= 0
+      ? ""
+      : new Date(1e3 * t).toISOString();
   }
   #R(e) {
     return String(e ?? "")
@@ -5380,12 +7236,17 @@ class H {
           String(e.language ?? "")
             .trim()
             .toLowerCase()
-        ] ?? (String(e.language ?? "").trim() ? e.language : this.#l.Language[""])),
+        ] ??
+        (String(e.language ?? "").trim()
+          ? e.language
+          : this.#l.Language[""])),
       (this.latitude = e.latitude),
       (this.longitude = e.longitude),
       (this.country = e.country),
       (this.weatherKitLanguage =
-        String(e.weatherKitLanguage ?? e.language ?? "").trim() || "zh-CN"));
+        String(
+          e.weatherKitLanguage ?? e.language ?? ""
+        ).trim() || "zh-CN"));
   }
   #f = { airQualityCurrent: {} };
   #l = {
@@ -5651,23 +7512,47 @@ class H {
   static async GetLocationsGrid(e, a) {
     t.info("☑️ GetLocationsGrid");
     const n = e?.locationsGrid;
-    if (n?.lastUpdated && n.lastUpdated + 2592e6 > Date.now())
-      return (t.info("✅ GetLocationsGrid", "Cache found!"), n.data);
+    if (
+      n?.lastUpdated &&
+      n.lastUpdated + 2592e6 > Date.now()
+    )
+      return (
+        t.info("✅ GetLocationsGrid", "Cache found!"),
+        n.data
+      );
     {
-      t.info("⚠️ GetLocationsGrid", "Cache not found or stale, fetching...");
+      t.info(
+        "⚠️ GetLocationsGrid",
+        "Cache not found or stale, fetching..."
+      );
       const r = await o({
-        headers: n?.etag ? { "If-None-Match": n?.etag } : void 0,
+        headers: n?.etag
+          ? { "If-None-Match": n?.etag }
+          : void 0,
         url: "https://raw.githubusercontent.com/NSRingo/QWeather-Location-Grid/refs/heads/main/data/qweather-china-city-list-grid.json"
       });
       if (304 === r.status)
         return (
-          t.info("✅ GetLocationsGrid", "Cache not modified"),
-          a({ ...e, locationsGrid: { ...n, lastUpdated: Date.now() } }),
+          t.info(
+            "✅ GetLocationsGrid",
+            "Cache not modified"
+          ),
+          a({
+            ...e,
+            locationsGrid: { ...n, lastUpdated: Date.now() }
+          }),
           n.data
         );
       const i = JSON.parse(r.body);
       return (
-        a({ ...e, locationsGrid: { etag: r.headers.ETag, lastUpdated: Date.now(), data: i } }),
+        a({
+          ...e,
+          locationsGrid: {
+            etag: r.headers.ETag,
+            lastUpdated: Date.now(),
+            data: i
+          }
+        }),
         t.info("✅ GetLocationsGrid"),
         i
       );
@@ -5681,15 +7566,21 @@ class H {
           i = ((n - t) * Math.PI) / 180,
           o =
             Math.sin(r / 2) ** 2 +
-            Math.cos((e * Math.PI) / 180) * Math.cos((a * Math.PI) / 180) * Math.sin(i / 2) ** 2;
-        return 12742 * Math.atan2(Math.sqrt(o), Math.sqrt(1 - o));
+            Math.cos((e * Math.PI) / 180) *
+              Math.cos((a * Math.PI) / 180) *
+              Math.sin(i / 2) ** 2;
+        return (
+          12742 * Math.atan2(Math.sqrt(o), Math.sqrt(1 - o))
+        );
       },
       s = ((e, t) => {
         const a = ((e, t, a = 2) => {
           const n = Math.floor(t / r),
             i = Math.floor(e / r),
             o = [];
-          for (let e = -a; e <= a; e++) for (let t = -a; t <= a; t++) o.push(`${n + e},${i + t}`);
+          for (let e = -a; e <= a; e++)
+            for (let t = -a; t <= a; t++)
+              o.push(`${n + e},${i + t}`);
           return o;
         })(e, t, 2);
         let n = null,
@@ -5709,8 +7600,16 @@ class H {
   static ParseWeatherAlertPageURL(e) {
     try {
       const t = new URL(e);
-      if ("https:" !== t.protocol || "www.qweather.com" !== t.hostname) return;
-      if ("?from=AppleWeatherService" !== t.search || t.hash) return;
+      if (
+        "https:" !== t.protocol ||
+        "www.qweather.com" !== t.hostname
+      )
+        return;
+      if (
+        "?from=AppleWeatherService" !== t.search ||
+        t.hash
+      )
+        return;
       return decodeURIComponent(t.pathname).match(
         /^\/{1,2}(?:en\/)?severe-weather\/([^/]+)\.html$/
       )?.[1];
@@ -5725,7 +7624,8 @@ class H {
       (n.pathname = t.toLowerCase().startsWith("en")
         ? `/en/severe-weather/${e}.html`
         : `/severe-weather/${e}.html`),
-      a && n.searchParams.set("from", "AppleWeatherService"),
+      a &&
+        n.searchParams.set("from", "AppleWeatherService"),
       n
     );
   }
@@ -5734,49 +7634,87 @@ class H {
   }
   static ExtractWeatherAlertPage(e) {
     const t = String(e ?? "");
-    let a = H.#P(t, /<h1[^>]*class=["'][^"']*c-submenu__location[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i);
+    let a = H.#P(
+      t,
+      /<h1[^>]*class=["'][^"']*c-submenu__location[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i
+    );
     if (!a) {
       a = H.#P(t, /<title>([\s\S]*?)<\/title>/i)
-        .replace(/\s*(?:severe weather warning|灾害预警|天气预警).*$/i, "")
+        .replace(
+          /\s*(?:severe weather warning|灾害预警|天气预警).*$/i,
+          ""
+        )
         .trim();
     }
     const n = H.#P(
         t,
         /<span[^>]*class=["'][^"']*c-submenu__location-adm[^"']*["'][^>]*>([\s\S]*?)<\/span>/i
       ),
-      r = H.#P(t, /<a[^>]*class=["'][^"']*data-source__txt[^"']*["'][^>]*>([\s\S]*?)<\/a>/i)
-        .replace(/^(?:预警数据来源|Warning data source)\s*[:：]\s*/i, "")
+      r = H.#P(
+        t,
+        /<a[^>]*class=["'][^"']*data-source__txt[^"']*["'][^>]*>([\s\S]*?)<\/a>/i
+      )
+        .replace(
+          /^(?:预警数据来源|Warning data source)\s*[:：]\s*/i,
+          ""
+        )
         .trim(),
       i = Array.from(
-        t.matchAll(/<div[^>]*class=["']([^"']*\bc-city-warning-events\b[^"']*)["'][^>]*>/gi),
-        (e) => ({ index: e.index, contentStart: e.index + e[0].length, className: e[1] })
+        t.matchAll(
+          /<div[^>]*class=["']([^"']*\bc-city-warning-events\b[^"']*)["'][^>]*>/gi
+        ),
+        (e) => ({
+          index: e.index,
+          contentStart: e.index + e[0].length,
+          className: e[1]
+        })
       ),
       o = [];
     for (const [e, a] of i.entries()) {
       let n = e + 1 < i.length ? i[e + 1].index : t.length;
-      const s = t.indexOf('<div class="c-city-warning-around">', a.contentStart);
+      const s = t.indexOf(
+        '<div class="c-city-warning-around">',
+        a.contentStart
+      );
       -1 !== s && s < n && (n = s);
       const c = t.slice(a.contentStart, n),
         u = H.#P(c, /<h3[^>]*>([\s\S]*?)<\/h3>/i),
-        l = H.#P(c, /<p[^>]*>\s*((?:Issue\s+date|发布\s*日期)\s*[:：][\s\S]*?)<\/p>/i)
-          .replace(/^(?:Issue\s+date|发布\s*日期)\s*[:：]\s*/i, "")
+        l = H.#P(
+          c,
+          /<p[^>]*>\s*((?:Issue\s+date|发布\s*日期)\s*[:：][\s\S]*?)<\/p>/i
+        )
+          .replace(
+            /^(?:Issue\s+date|发布\s*日期)\s*[:：]\s*/i,
+            ""
+          )
           .trim(),
-        d = H.#P(c, /<p[^>]*class=["'][^"']*warning-events__txt[^"']*["'][^>]*>([\s\S]*?)<\/p>/i),
+        d = H.#P(
+          c,
+          /<p[^>]*class=["'][^"']*warning-events__txt[^"']*["'][^>]*>([\s\S]*?)<\/p>/i
+        ),
         m =
           c.match(
             /<div[^>]*class=["'][^"']*warning-explain[^"']*["'][^>]*>([\s\S]*?)<\/div>/i
           )?.[1] ?? "",
-        g = H.#P(m, /<h4[^>]*>[\s\S]*?<\/h4>\s*<p[^>]*>([\s\S]*?)<\/p>/i),
+        g = H.#P(
+          m,
+          /<h4[^>]*>[\s\S]*?<\/h4>\s*<p[^>]*>([\s\S]*?)<\/p>/i
+        ),
         h =
           c.match(
             /<div[^>]*class=["'][^"']*warning-defense__txt[^"']*["'][^>]*>([\s\S]*?)<\/div>/i
           )?.[1] ?? "",
-        N = Array.from(h.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi), (e) =>
-          H.#M(e[1])
-            .replace(/^\s*\d+[.、]\s*/, "")
-            .trim()
+        N = Array.from(
+          h.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi),
+          (e) =>
+            H.#M(e[1])
+              .replace(/^\s*\d+[.、]\s*/, "")
+              .trim()
         ).filter(Boolean),
-        p = l && !/(?:Z|[+-]\d{2}:?\d{2})$/i.test(l) ? `${l.replace(" ", "T")}+08:00` : l,
+        p =
+          l && !/(?:Z|[+-]\d{2}:?\d{2})$/i.test(l)
+            ? `${l.replace(" ", "T")}+08:00`
+            : l,
         y = new Date(p);
       if ((!u && !d) || Number.isNaN(y.getTime())) continue;
       const I = u || d,
@@ -5812,21 +7750,42 @@ class H {
     return {
       alerts: o,
       areaName: a || n,
-      source: o.find((e) => e?.source)?.source || r || "QWeather"
+      source:
+        o.find((e) => e?.source)?.source || r || "QWeather"
     };
   }
-  static async FetchWeatherAlertPage(e, a = "zh-CN", n = {}) {
+  static async FetchWeatherAlertPage(
+    e,
+    a = "zh-CN",
+    n = {}
+  ) {
     const r = H.BuildWeatherAlertPageURL(e, a),
-      i = Object.fromEntries(Object.entries(n).map(([e, t]) => [e.toLowerCase(), t])),
+      i = Object.fromEntries(
+        Object.entries(n).map(([e, t]) => [
+          e.toLowerCase(),
+          t
+        ])
+      ),
       s = {
         Accept: "text/html,application/xhtml+xml",
         "Accept-Language": i["accept-language"] ?? a,
         Referer: "https://www.qweather.com/"
       };
     (i["user-agent"] && (s["User-Agent"] = i["user-agent"]),
-      t.info("☑️ QWeather.FetchWeatherAlertPage", `url: ${r}`, `language: ${a}`));
-    const c = await o({ url: r.toString(), headers: s, "auto-cookie": !1 }),
-      u = c.headers?.["Content-Type"] ?? c.headers?.["content-type"] ?? "";
+      t.info(
+        "☑️ QWeather.FetchWeatherAlertPage",
+        `url: ${r}`,
+        `language: ${a}`
+      ));
+    const c = await o({
+        url: r.toString(),
+        headers: s,
+        "auto-cookie": !1
+      }),
+      u =
+        c.headers?.["Content-Type"] ??
+        c.headers?.["content-type"] ??
+        "";
     if (
       (t.info(
         "QWeather.FetchWeatherAlertPage",
@@ -5836,18 +7795,32 @@ class H {
       !c.ok)
     )
       return (
-        t.warn("QWeather.FetchWeatherAlertPage", `upstreamStatus: ${c.statusCode ?? c.status}`),
+        t.warn(
+          "QWeather.FetchWeatherAlertPage",
+          `upstreamStatus: ${c.statusCode ?? c.status}`
+        ),
         { alerts: [], areaName: "", source: "QWeather" }
       );
     if (!u.toLowerCase().includes("text/html"))
       return (
-        t.warn("QWeather.FetchWeatherAlertPage", `unexpectedContentType: ${u || "undefined"}`),
+        t.warn(
+          "QWeather.FetchWeatherAlertPage",
+          `unexpectedContentType: ${u || "undefined"}`
+        ),
         { alerts: [], areaName: "", source: "QWeather" }
       );
     const l = String(c.body ?? ""),
       d = new TextEncoder().encode(l).byteLength;
-    if ((t.debug("QWeather.FetchWeatherAlertPage", `bodyBytes: ${d}`), d > H.#_))
-      throw new RangeError("QWeather alert page is too large");
+    if (
+      (t.debug(
+        "QWeather.FetchWeatherAlertPage",
+        `bodyBytes: ${d}`
+      ),
+      d > H.#_)
+    )
+      throw new RangeError(
+        "QWeather alert page is too large"
+      );
     const m = H.ExtractWeatherAlertPage(l);
     t.info(
       "✅ QWeather.FetchWeatherAlertPage",
@@ -5860,7 +7833,9 @@ class H {
       alerts: m.alerts.map((e) => ({
         ...e,
         ...(g && !e.areaId ? { areaId: g } : {}),
-        ...(m.areaName && !e.areaName ? { areaName: m.areaName } : {})
+        ...(m.areaName && !e.areaName
+          ? { areaName: m.areaName }
+          : {})
       }))
     };
   }
@@ -5872,7 +7847,9 @@ class H {
     };
     let n;
     try {
-      const e = await o(a).then((e) => JSON.parse(e?.body ?? "{}"));
+      const e = await o(a).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       if ("200" !== e?.code) throw Error(e?.code);
       n = {
         attributionUrl: e?.location?.[0]?.fxLink,
@@ -5884,14 +7861,18 @@ class H {
     } catch (e) {
       t.error(`GeoAPI: ${e}`);
     } finally {
-      (t.debug(`metadata: ${JSON.stringify(n, null, 2)}`), t.info("✅ GeoAPI"));
+      (t.debug(`metadata: ${JSON.stringify(n, null, 2)}`),
+        t.info("✅ GeoAPI"));
     }
     return n;
   }
   async WeatherAlert() {
     t.info("☑️ WeatherAlert");
     const e = {
-        metadata: { attributionUrl: "https://developer.qweather.com/attribution.html" },
+        metadata: {
+          attributionUrl:
+            "https://developer.qweather.com/attribution.html"
+        },
         detailsUrl: `https://weatherkit.apple.com/alertDetails/index.html?ids=${this.latitude},${this.longitude}&lang=${encodeURIComponent(this.weatherKitLanguage)}&party=QWeather`,
         alerts: [],
         areaName: "",
@@ -5899,16 +7880,27 @@ class H {
       },
       a = {
         url: `${this.endpoint}/weatheralert/v1/current/${this.latitude}/${this.longitude}?lang=${this.language}`,
-        headers: { ...this.headers, Accept: "application/json" }
+        headers: {
+          ...this.headers,
+          Accept: "application/json"
+        }
       };
     let n = e;
     try {
       const r = await o(a),
         i = JSON.parse(r?.body ?? "{}");
       if (!1 === r?.ok)
-        return (t.warn("WeatherAlert", `upstreamStatus: ${r.statusCode ?? r.status}`), e);
+        return (
+          t.warn(
+            "WeatherAlert",
+            `upstreamStatus: ${r.statusCode ?? r.status}`
+          ),
+          e
+        );
       if (!i?.metadata || !Array.isArray(i?.alerts))
-        throw Error(JSON.stringify(i?.error ?? i?.code ?? i));
+        throw Error(
+          JSON.stringify(i?.error ?? i?.code ?? i)
+        );
       n = { ...e, ...this.#S(i) };
     } catch (e) {
       t.error(`WeatherAlert: ${e}`);
@@ -5920,17 +7912,30 @@ class H {
   async WeatherAlertWeb(e) {
     t.info("☑️ WeatherAlertWeb");
     const a = H.ParseWeatherAlertPageURL(e);
-    if (!a) return void t.info("✅ WeatherAlertWeb", "Unsupported URL");
+    if (!a)
+      return void t.info(
+        "✅ WeatherAlertWeb",
+        "Unsupported URL"
+      );
     const n = {
       metadata: { attributionUrl: String(e) },
-      detailsUrl: H.BuildAppleAlertDetailsURL(a, this.weatherKitLanguage),
+      detailsUrl: H.BuildAppleAlertDetailsURL(
+        a,
+        this.weatherKitLanguage
+      ),
       alerts: [],
       areaName: "",
       source: "QWeather"
     };
     let r = n;
     try {
-      r = { ...n, ...(await H.FetchWeatherAlertPage(a, this.weatherKitLanguage)) };
+      r = {
+        ...n,
+        ...(await H.FetchWeatherAlertPage(
+          a,
+          this.weatherKitLanguage
+        ))
+      };
     } catch (e) {
       t.error(`WeatherAlertWeb: ${e}`);
     } finally {
@@ -5946,7 +7951,9 @@ class H {
     };
     let a;
     try {
-      const t = await o(e).then((e) => JSON.parse(e?.body ?? "{}"));
+      const t = await o(e).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       switch (t?.code) {
         case "200": {
           const e = (Date.now() / 1e3) | 0;
@@ -5960,20 +7967,32 @@ class H {
               providerLogo: L("和风天气", this.version),
               providerName: "和风天气",
               readTime: e,
-              reportedTime: (new Date(t?.now?.pubTime).getTime() / 1e3) | 0,
+              reportedTime:
+                (new Date(t?.now?.pubTime).getTime() /
+                  1e3) |
+                0,
               temporarilyUnavailable: !1,
               sourceType: "STATION"
             },
             cloudCover: Number.parseInt(t?.now?.cloud, 10),
             ...u.ConvertWeatherCodeField(t?.now?.text),
             humidity: Number.parseInt(t?.now?.humidity, 10),
-            perceivedPrecipitationIntensity: Number.parseFloat(t?.now?.precip),
+            perceivedPrecipitationIntensity:
+              Number.parseFloat(t?.now?.precip),
             pressure: Number.parseFloat(t?.now?.pressure),
             temperature: Number.parseFloat(t?.now?.temp),
-            temperatureApparent: Number.parseFloat(t?.now?.feelsLike),
-            temperatureDewPoint: Number.parseFloat(t?.now?.dew),
-            visibility: 1e3 * Number.parseFloat(t?.now?.vis),
-            windDirection: Number.parseInt(t?.now?.wind360, 10),
+            temperatureApparent: Number.parseFloat(
+              t?.now?.feelsLike
+            ),
+            temperatureDewPoint: Number.parseFloat(
+              t?.now?.dew
+            ),
+            visibility:
+              1e3 * Number.parseFloat(t?.now?.vis),
+            windDirection: Number.parseInt(
+              t?.now?.wind360,
+              10
+            ),
             windSpeed: Number.parseFloat(t?.now?.windSpeed)
           };
           break;
@@ -6004,7 +8023,9 @@ class H {
     };
     let a;
     try {
-      const t = await o(e).then((e) => JSON.parse(e?.body ?? "{}"));
+      const t = await o(e).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       switch (t?.code) {
         case "200": {
           const e = (Date.now() / 1e3) | 0;
@@ -6018,16 +8039,25 @@ class H {
               providerLogo: L("和风天气", this.version),
               providerName: "和风天气",
               readTime: e,
-              reportedTime: (new Date(t?.now?.pubTime).getTime() / 1e3) | 0,
+              reportedTime:
+                (new Date(t?.now?.pubTime).getTime() /
+                  1e3) |
+                0,
               temporarilyUnavailable: !1,
               sourceType: "STATION"
             },
-            categoryIndex: Number.parseInt(t?.now?.level, 10),
+            categoryIndex: Number.parseInt(
+              t?.now?.level,
+              10
+            ),
             index: Number.parseInt(t?.now?.aqi, 10),
             isSignificant: !1,
             pollutants: this.#F(t?.now),
-            previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN,
-            primaryPollutant: this.#l.Pollutants[t?.now?.primary] || "NOT_AVAILABLE",
+            previousDayComparison:
+              d.Config.CompareCategoryIndexes.UNKNOWN,
+            primaryPollutant:
+              this.#l.Pollutants[t?.now?.primary] ||
+              "NOT_AVAILABLE",
             scale: "HJ6332012"
           }),
             t?.refer?.sources?.[0] &&
@@ -6055,16 +8085,23 @@ class H {
   async #U() {
     if (
       (t.info("☑️ AirQualityCurrent"),
-      this.#f.airQualityCurrent?.metadata?.tag && !this.#f.airQualityCurrent?.error)
+      this.#f.airQualityCurrent?.metadata?.tag &&
+        !this.#f.airQualityCurrent?.error)
     )
-      return (t.info("✅ AirQualityCurrent", "Using cache"), this.#f.airQualityCurrent);
+      return (
+        t.info("✅ AirQualityCurrent", "Using cache"),
+        this.#f.airQualityCurrent
+      );
     const e = {
       url: `${this.endpoint}/airquality/v1/current/${this.latitude}/${this.longitude}`,
       headers: this.headers
     };
     try {
-      const t = await o(e).then((e) => JSON.parse(e?.body ?? "{}"));
-      if (void 0 === t?.error) return ((this.#f.airQualityCurrent = t), t);
+      const t = await o(e).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
+      if (void 0 === t?.error)
+        return ((this.#f.airQualityCurrent = t), t);
       throw Error(JSON.stringify(t?.error, null, 2));
     } catch (e) {
       t.error(`AirQualityCurrent: ${e}`);
@@ -6074,19 +8111,29 @@ class H {
     return {};
   }
   async Minutely() {
-    if ((t.info("☑️ Minutely"), !this.#l.Availability.Minutely.includes(this.country)))
-      return void t.warn("Minutely", `Unsupported country: ${this.country}`);
+    if (
+      (t.info("☑️ Minutely"),
+      !this.#l.Availability.Minutely.includes(this.country))
+    )
+      return void t.warn(
+        "Minutely",
+        `Unsupported country: ${this.country}`
+      );
     const e = {
       url: `${this.endpoint}/v7/minutely/5m?location=${this.longitude},${this.latitude}`,
       headers: this.headers
     };
     let a;
     try {
-      const t = await o(e).then((e) => JSON.parse(e?.body ?? "{}"));
+      const t = await o(e).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       switch (t?.code) {
         case "200": {
           const e = (Date.now() / 1e3) | 0,
-            n = Math.trunc(new Date(t?.updateTime).getTime() / 1e3);
+            n = Math.trunc(
+              new Date(t?.updateTime).getTime() / 1e3
+            );
           let r = new Date(t?.updateTime).setSeconds(0, 0);
           ((r = r.valueOf() / 1e3),
             (a = {
@@ -6111,18 +8158,41 @@ class H {
                   const a = {
                     perceivedPrecipitationIntensity: 0,
                     precipitationChance: 0,
-                    precipitationIntensity: 12 * Number.parseFloat(e.precip),
+                    precipitationIntensity:
+                      12 * Number.parseFloat(e.precip),
                     startTime: new Date(e.fxTime) / 1e3
                   };
-                  let n = [{ ...a }, { ...a }, { ...a }, { ...a }, { ...a }];
-                  return ((n = n.map((e, t) => ((e.startTime = e.startTime + 60 * t), e))), n);
+                  let n = [
+                    { ...a },
+                    { ...a },
+                    { ...a },
+                    { ...a },
+                    { ...a }
+                  ];
+                  return (
+                    (n = n.map(
+                      (e, t) => (
+                        (e.startTime =
+                          e.startTime + 60 * t),
+                        e
+                      )
+                    )),
+                    n
+                  );
                 })
                 .flat(Number.POSITIVE_INFINITY),
               summary: []
             }),
-            (a.minutes.length = Math.min(85, a.minutes.length)),
+            (a.minutes.length = Math.min(
+              85,
+              a.minutes.length
+            )),
             (a.forecastEnd = r + 60 * a.minutes.length),
-            (a.minutes = W.Minute(a.minutes, t?.summary, "mmph")),
+            (a.minutes = W.Minute(
+              a.minutes,
+              t?.summary,
+              "mmph"
+            )),
             (a.summary = W.Summary(a.minutes)),
             (a.condition = W.Condition(a.summary)));
           break;
@@ -6153,7 +8223,9 @@ class H {
     };
     let n;
     try {
-      const e = await o(a).then((e) => JSON.parse(e?.body ?? "{}"));
+      const e = await o(a).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       switch (e?.code) {
         case "200": {
           const t = (Date.now() / 1e3) | 0;
@@ -6167,22 +8239,38 @@ class H {
               providerLogo: L("和风天气", this.version),
               providerName: "和风天气",
               readTime: t,
-              reportedTime: Math.trunc(new Date(e?.updateTime).getTime() / 1e3),
+              reportedTime: Math.trunc(
+                new Date(e?.updateTime).getTime() / 1e3
+              ),
               temporarilyUnavailable: !1,
               sourceType: "STATION"
             },
             hours: e?.hourly?.map((e) => ({
               cloudCover: Number.parseInt(e?.cloud, 10),
               ...u.ConvertWeatherCodeField(e?.text),
-              forecastStart: (new Date(e?.fxTime).getTime() / 1e3) | 0,
+              forecastStart:
+                (new Date(e?.fxTime).getTime() / 1e3) | 0,
               humidity: Number.parseInt(e?.humidity, 10),
-              precipitationAmount: Number.parseFloat(e?.precip),
-              precipitationChance: Number.parseInt(e?.pop, 10),
-              precipitationIntensity: Number.parseInt(e?.precip, 10),
+              precipitationAmount: Number.parseFloat(
+                e?.precip
+              ),
+              precipitationChance: Number.parseInt(
+                e?.pop,
+                10
+              ),
+              precipitationIntensity: Number.parseInt(
+                e?.precip,
+                10
+              ),
               pressure: Number.parseFloat(e?.pressure),
               temperature: Number.parseFloat(e?.temp),
-              temperatureDewPoint: Number.parseFloat(e?.dew),
-              windDirection: Number.parseInt(e?.wind360, 10),
+              temperatureDewPoint: Number.parseFloat(
+                e?.dew
+              ),
+              windDirection: Number.parseInt(
+                e?.wind360,
+                10
+              ),
               windSpeed: Number.parseFloat(e?.windSpeed)
             }))
           };
@@ -6214,7 +8302,9 @@ class H {
     };
     let n;
     try {
-      const e = await o(a).then((e) => JSON.parse(e?.body ?? "{}"));
+      const e = await o(a).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       switch (e?.code) {
         case "200": {
           const t = (Date.now() / 1e3) | 0,
@@ -6236,7 +8326,9 @@ class H {
           n = {
             metadata: r,
             days: e?.daily?.map((e) => {
-              const t = ((Date.parse(e?.fxDate) / 1e3) | 0) + 60 * i;
+              const t =
+                ((Date.parse(e?.fxDate) / 1e3) | 0) +
+                60 * i;
               return {
                 forecastStart: t,
                 forecastEnd: t + 86400,
@@ -6246,25 +8338,44 @@ class H {
                 moonset: this.#W(e?.fxDate, e?.moonset),
                 sunrise: this.#W(e?.fxDate, e?.sunrise),
                 sunset: this.#W(e?.fxDate, e?.sunset),
-                temperatureMax: Number.parseFloat(e?.tempMax),
-                temperatureMin: Number.parseFloat(e?.tempMin),
+                temperatureMax: Number.parseFloat(
+                  e?.tempMax
+                ),
+                temperatureMin: Number.parseFloat(
+                  e?.tempMin
+                ),
                 windSpeedAvg:
                   (7 * Number.parseFloat(e?.windSpeedDay) +
-                    17 * Number.parseFloat(e?.windSpeedNight)) /
+                    17 *
+                      Number.parseFloat(
+                        e?.windSpeedNight
+                      )) /
                   24,
                 daytimeForecast: {
                   forecastStart: t + 25200,
                   forecastEnd: t + 25200 + 43200,
                   ...u.ConvertWeatherCodeField(e?.textDay),
-                  windDirection: Number.parseInt(e?.wind360Day, 10),
-                  windSpeed: Number.parseFloat(e?.windSpeedDay)
+                  windDirection: Number.parseInt(
+                    e?.wind360Day,
+                    10
+                  ),
+                  windSpeed: Number.parseFloat(
+                    e?.windSpeedDay
+                  )
                 },
                 overnightForecast: {
                   forecastStart: t + 68400,
                   forecastEnd: t + 68400 + 43200,
-                  ...u.ConvertWeatherCodeField(e?.textNight),
-                  windDirection: Number.parseInt(e?.wind360Night, 10),
-                  windSpeed: Number.parseFloat(e?.windSpeedNight)
+                  ...u.ConvertWeatherCodeField(
+                    e?.textNight
+                  ),
+                  windDirection: Number.parseInt(
+                    e?.wind360Night,
+                    10
+                  ),
+                  windSpeed: Number.parseFloat(
+                    e?.windSpeedNight
+                  )
                 }
               };
             })
@@ -6296,25 +8407,37 @@ class H {
         n = {
           YY: a.getFullYear().toString().substring(3),
           yyyy: a.getFullYear().toString(),
-          MM: (a.getMonth() + 1).toString().padStart(2, "0"),
+          MM: (a.getMonth() + 1)
+            .toString()
+            .padStart(2, "0"),
           dd: a.getDate().toString().padStart(2, "0"),
           HH: a.getHours().toString().padStart(2, "0"),
           mm: a.getMinutes().toString().padStart(2, "0"),
-          sss: a.getMilliseconds().toString().padStart(3, "0"),
+          sss: a
+            .getMilliseconds()
+            .toString()
+            .padStart(3, "0"),
           ss: a.getSeconds().toString().padStart(2, "0"),
           S: `${Math.floor(a.getMonth() / 3) + 1}`
         };
-      for (const [t, a] of Object.entries(n)) e = e.replace(t, a);
+      for (const [t, a] of Object.entries(n))
+        e = e.replace(t, a);
       return e;
     })("yyyyMMdd", Date.now() - 864e5)
   ) {
-    t.info("☑️ HistoricalAir", `locationID: ${e}`, `date: ${a}`);
+    t.info(
+      "☑️ HistoricalAir",
+      `locationID: ${e}`,
+      `date: ${a}`
+    );
     const n = {
       url: `${this.endpoint}/v7/historical/air?location=${e}&date=${a}`,
       headers: this.headers
     };
     try {
-      const e = await o(n).then((e) => JSON.parse(e?.body ?? "{}"));
+      const e = await o(n).then((e) =>
+        JSON.parse(e?.body ?? "{}")
+      );
       switch (e?.code) {
         case "200":
           return e;
@@ -6338,16 +8461,26 @@ class H {
   }
   #S(e) {
     t.info("☑️ CreateWeatherAlerts");
-    const a = (Array.isArray(e?.alerts) ? e.alerts : []).map((e) => this.#$(e)).filter(Boolean);
+    const a = (Array.isArray(e?.alerts) ? e.alerts : [])
+      .map((e) => this.#$(e))
+      .filter(Boolean);
     return (
       t.info("✅ CreateWeatherAlerts"),
       {
         alerts: a,
-        areaName: a.find((e) => e?.areaName)?.areaName ?? "",
+        areaName:
+          a.find((e) => e?.areaName)?.areaName ?? "",
         source:
           a.find((e) => e?.source)?.source ||
-          (Array.isArray(e?.metadata?.attributions) ? e.metadata.attributions : []).find(
-            (e) => e && !/延迟|过时|disclaimer|delayed|outdated/i.test(e)
+          (Array.isArray(e?.metadata?.attributions)
+            ? e.metadata.attributions
+            : []
+          ).find(
+            (e) =>
+              e &&
+              !/延迟|过时|disclaimer|delayed|outdated/i.test(
+                e
+              )
           ) ||
           "国家预警信息发布中心"
       }
@@ -6358,12 +8491,24 @@ class H {
     if (!t) return;
     const a = this.#b(e?.effectiveTime) || t,
       n = this.#b(e?.expiresTime || e?.expireTime),
-      r = this.#b(e?.eventOnsetTime || e?.onsetTime || e?.effectiveTime) || a,
-      i = this.#b(e?.eventEndTime || e?.endTime || e?.expiresTime || e?.expireTime),
+      r =
+        this.#b(
+          e?.eventOnsetTime ||
+            e?.onsetTime ||
+            e?.effectiveTime
+        ) || a,
+      i = this.#b(
+        e?.eventEndTime ||
+          e?.endTime ||
+          e?.expiresTime ||
+          e?.expireTime
+      ),
       o = String(e?.senderName ?? "").trim(),
       s = String(e?.areaId ?? e?.areaCode ?? "").trim(),
       c = String(e?.areaName ?? "").trim(),
-      u = String(e?.token ?? e?.eventType?.code ?? e?.icon ?? "").trim(),
+      u = String(
+        e?.token ?? e?.eventType?.code ?? e?.icon ?? ""
+      ).trim(),
       l = Number(e?.eventType?.code),
       d = String(e?.eventType?.name ?? "").trim();
     return {
@@ -6375,26 +8520,35 @@ class H {
       ...(i ? { eventEndTime: i } : {}),
       eventOnsetTime: r,
       ...(n ? { expireTime: n } : {}),
-      guidelines: this.#R(e?.instruction ?? e?.instructions),
+      guidelines: this.#R(
+        e?.instruction ?? e?.instructions
+      ),
       identifier: e?.id,
-      ...(e?.importance ? { importance: e.importance } : {}),
+      ...(e?.importance
+        ? { importance: e.importance }
+        : {}),
       issuedTime: t,
       ...(d ? { eventName: d } : {}),
-      message: (String(e?.description ?? "").trim() || String(e?.headline ?? "").trim()).replace(
-        /^\p{Ll}/u,
-        (e) => e.toUpperCase()
-      ),
+      message: (
+        String(e?.description ?? "").trim() ||
+        String(e?.headline ?? "").trim()
+      ).replace(/^\p{Ll}/u, (e) => e.toUpperCase()),
       phenomenon:
-        (this.#l.WeatherAlert.EventCategories.find(({ codes: e }) =>
-          e.some(([e, t]) => l >= e && l <= t)
+        (this.#l.WeatherAlert.EventCategories.find(
+          ({ codes: e }) =>
+            e.some(([e, t]) => l >= e && l <= t)
         )?.category ??
           d) ||
         "Other",
       responses: Array.isArray(e?.responseTypes)
-        ? e.responseTypes.map((e) => String(e ?? "").trim()).filter(Boolean)
+        ? e.responseTypes
+            .map((e) => String(e ?? "").trim())
+            .filter(Boolean)
         : [],
       reportedAt: t,
-      ...(e?.significance ? { significance: e.significance } : {}),
+      ...(e?.significance
+        ? { significance: e.significance }
+        : {}),
       ...(o ? { source: o } : {}),
       severity: e?.severity ?? "unknown",
       standard: "",
@@ -6402,7 +8556,11 @@ class H {
       urgency: e?.urgency ?? "unknown"
     };
   }
-  #O(e = "https://www.qweather.com/", t = "MODELED", a = !1) {
+  #O(
+    e = "https://www.qweather.com/",
+    t = "MODELED",
+    a = !1
+  ) {
     const n = Date.now() / 1e3;
     return {
       longitude: this.longitude,
@@ -6418,44 +8576,62 @@ class H {
     };
   }
   #v(e, a) {
-    (t.info("☑️ CreatePollutants"), t.debug(`pollutantsObj: ${JSON.stringify(e)}`));
+    (t.info("☑️ CreatePollutants"),
+      t.debug(`pollutantsObj: ${JSON.stringify(e)}`));
     const n = e
       .filter((e) => "ppmC" !== e.concentration.unit)
-      .map(({ code: e, concentration: n, subIndexes: r = [] }) => {
-        const { value: i, unit: o } = n,
-          s = this.#l.Pollutants[e],
-          c = r.find((e) => e.code === a);
-        a && !c && t.warn("CreatePollutants", `No index for ${s} was found for required scale`);
-        const u = d.Config.Units.Friendly,
-          { ugm3: l, mgm3: m, ppb: g, ppm: h } = d.Config.Units.WeatherKit;
-        switch (o) {
-          case u.MILLIGRAMS_PER_CUBIC_METER:
-            return {
-              pollutantType: s,
-              amount: d.ConvertUnit(i, m, l),
-              units: l,
-              index: a ? (c?.aqi ?? -1) : void 0
-            };
-          case u.PARTS_PER_MILLION:
-            return {
-              pollutantType: s,
-              amount: d.ConvertUnit(i, h, g),
-              units: g,
-              index: a ? (c?.aqi ?? -1) : void 0
-            };
-          default:
-            return {
-              pollutantType: s,
-              amount: i,
-              units: this.#l.Units[o],
-              index: a ? (c?.aqi ?? -1) : void 0
-            };
+      .map(
+        ({
+          code: e,
+          concentration: n,
+          subIndexes: r = []
+        }) => {
+          const { value: i, unit: o } = n,
+            s = this.#l.Pollutants[e],
+            c = r.find((e) => e.code === a);
+          a &&
+            !c &&
+            t.warn(
+              "CreatePollutants",
+              `No index for ${s} was found for required scale`
+            );
+          const u = d.Config.Units.Friendly,
+            {
+              ugm3: l,
+              mgm3: m,
+              ppb: g,
+              ppm: h
+            } = d.Config.Units.WeatherKit;
+          switch (o) {
+            case u.MILLIGRAMS_PER_CUBIC_METER:
+              return {
+                pollutantType: s,
+                amount: d.ConvertUnit(i, m, l),
+                units: l,
+                index: a ? (c?.aqi ?? -1) : void 0
+              };
+            case u.PARTS_PER_MILLION:
+              return {
+                pollutantType: s,
+                amount: d.ConvertUnit(i, h, g),
+                units: g,
+                index: a ? (c?.aqi ?? -1) : void 0
+              };
+            default:
+              return {
+                pollutantType: s,
+                amount: i,
+                units: this.#l.Units[o],
+                index: a ? (c?.aqi ?? -1) : void 0
+              };
+          }
         }
-      });
+      );
     return (t.info("✅ CreatePollutants"), n);
   }
   #F(e) {
-    (t.info("☑️ CreatePollutantsV7"), t.debug(`pollutantsObj: ${JSON.stringify(e)}`));
+    (t.info("☑️ CreatePollutantsV7"),
+      t.debug(`pollutantsObj: ${JSON.stringify(e)}`));
     const { mgm3: a, ugm3: n } = d.Config.Units.WeatherKit,
       r = Object.entries(e)
         .map(([e, t]) => {
@@ -6474,7 +8650,11 @@ class H {
             case "nox":
             case "pm25":
             case "pm10":
-              return { amount: r ?? -1, pollutantType: this.#l.Pollutants[e], units: n };
+              return {
+                amount: r ?? -1,
+                pollutantType: this.#l.Pollutants[e],
+                units: n
+              };
             default:
               return null;
           }
@@ -6483,9 +8663,16 @@ class H {
     return (t.info("✅ CreatePollutantsV7"), r);
   }
   async CurrentAirQuality(e = !0) {
-    if (!this.#l.Availability.AirQuality.includes(this.country))
+    if (
+      !this.#l.Availability.AirQuality.includes(
+        this.country
+      )
+    )
       return (
-        t.warn("CurrentAirQuality", `Unsupported country: ${this.country}`),
+        t.warn(
+          "CurrentAirQuality",
+          `Unsupported country: ${this.country}`
+        ),
         {
           metadata: this.#O(
             `https://www.qweather.com/air/a/${this.latitude},${this.longitude}?from=AppleWeatherService`,
@@ -6493,14 +8680,18 @@ class H {
             !0
           ),
           pollutants: [],
-          previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN
+          previousDayComparison:
+            d.Config.CompareCategoryIndexes.UNKNOWN
         }
       );
     t.info("☑️ CurrentAirQuality");
     const a = await this.#U();
     if (!Array.isArray(a.pollutants))
       return (
-        t.error("AirQuality", "Failed to get current air quality data."),
+        t.error(
+          "AirQuality",
+          "Failed to get current air quality data."
+        ),
         {
           metadata: this.#O(
             `https://www.qweather.com/air/a/${this.latitude},${this.longitude}?from=AppleWeatherService`,
@@ -6508,31 +8699,60 @@ class H {
             !0
           ),
           pollutants: [],
-          previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN
+          previousDayComparison:
+            d.Config.CompareCategoryIndexes.UNKNOWN
         }
       );
     const n = ((e) => {
         t.info("☑️ findSupportedIndex");
-        const a = ["cn-mee", "cn-mee-1h", "eu-eea", "us-epa", "us-epa-nc"];
+        const a = [
+          "cn-mee",
+          "cn-mee-1h",
+          "eu-eea",
+          "us-epa",
+          "us-epa-nc"
+        ];
         for (const n of e)
           if (a.includes(n.code))
-            return (t.info("✅ indexCodeToScale", `index.code: ${n.code}`), n);
+            return (
+              t.info(
+                "✅ indexCodeToScale",
+                `index.code: ${n.code}`
+              ),
+              n
+            );
         return {};
       })(a.indexes),
       r = ((e) => {
         t.info("☑️ indexCodeToScale", `code: ${e}`);
-        const { HJ6332012: a, EPA_NowCast: n, EU_EAQI: r } = d.Config.Scales;
+        const {
+          HJ6332012: a,
+          EPA_NowCast: n,
+          EU_EAQI: r
+        } = d.Config.Scales;
         switch (e) {
           case "cn-mee":
           case "cn-mee-1h":
-            return (t.info("✅ indexCodeToScale", "HJ6332012"), a);
+            return (
+              t.info("✅ indexCodeToScale", "HJ6332012"),
+              a
+            );
           case "us-epa":
           case "us-epa-nc":
-            return (t.info("✅ indexCodeToScale", "EPA_NowCast"), n);
+            return (
+              t.info("✅ indexCodeToScale", "EPA_NowCast"),
+              n
+            );
           case "eu-eea":
-            return (t.info("✅ indexCodeToScale", "EU_EAQI"), r);
+            return (
+              t.info("✅ indexCodeToScale", "EU_EAQI"),
+              r
+            );
           default:
-            return (t.error("indexCodeToScale", "不支持的code"), {});
+            return (
+              t.error("indexCodeToScale", "不支持的code"),
+              {}
+            );
         }
       })(n?.code),
       i = {
@@ -6540,7 +8760,8 @@ class H {
           `https://www.qweather.com/air/a/${this.latitude},${this.longitude}?from=AppleWeatherService`
         ),
         pollutants: this.#v(a.pollutants, n?.code),
-        previousDayComparison: d.Config.CompareCategoryIndexes.UNKNOWN
+        previousDayComparison:
+          d.Config.CompareCategoryIndexes.UNKNOWN
       };
     if (!n?.code || !r?.categories)
       return (
@@ -6555,13 +8776,20 @@ class H {
           isSignificant: !1,
           categoryIndex: -1,
           primaryPollutant: "NOT_AVAILABLE",
-          scale: d.ToWeatherKitScale(d.Config.Scales.HJ6332012.weatherKitScale)
+          scale: d.ToWeatherKitScale(
+            d.Config.Scales.HJ6332012.weatherKitScale
+          )
         }
       );
     const o = Number(n.aqi),
       s = Number.parseInt(n.level, 10),
-      c = Number.isFinite(s) && s > 0 ? s : d.CategoryIndex(o, r.categories),
-      u = this.#l.Pollutants[n.primaryPollutant?.code] || "NOT_AVAILABLE";
+      c =
+        Number.isFinite(s) && s > 0
+          ? s
+          : d.CategoryIndex(o, r.categories),
+      u =
+        this.#l.Pollutants[n.primaryPollutant?.code] ||
+        "NOT_AVAILABLE";
     (t.debug(`apiPrimaryPollutant: ${u}`),
       e ||
         "NOT_AVAILABLE" !== u ||
@@ -6581,7 +8809,10 @@ class H {
       scale: d.ToWeatherKitScale(r.weatherKitScale)
     };
     if ("NOT_AVAILABLE" === l.primaryPollutant) {
-      const a = d.PrimaryPollutant(i.pollutants, r.categories),
+      const a = d.PrimaryPollutant(
+          i.pollutants,
+          r.categories
+        ),
         n = !e && a.index <= 50;
       (n &&
         t.info(
@@ -6593,34 +8824,73 @@ class H {
     return (t.info("✅ CurrentAirQuality"), l);
   }
   async YesterdayAirQuality(e) {
-    t.info("☑️ YesterdayAirQuality", `locationInfo ${JSON.stringify(e)}`);
-    const a = { metadata: this.#O(void 0, void 0, !0), categoryIndex: -1, pollutants: [] };
-    if (!this.#l.Availability.AirQuality.includes(this.country))
-      return (t.warn("YesterdayAirQuality", `Unsupported country: ${this.country}`), a);
+    t.info(
+      "☑️ YesterdayAirQuality",
+      `locationInfo ${JSON.stringify(e)}`
+    );
+    const a = {
+      metadata: this.#O(void 0, void 0, !0),
+      categoryIndex: -1,
+      pollutants: []
+    };
+    if (
+      !this.#l.Availability.AirQuality.includes(
+        this.country
+      )
+    )
+      return (
+        t.warn(
+          "YesterdayAirQuality",
+          `Unsupported country: ${this.country}`
+        ),
+        a
+      );
     if (!e || "TW" === e.iso || 9 !== e.id.length)
-      return (t.error("YesterdayAirQuality", "Unsupported location"), a);
+      return (
+        t.error(
+          "YesterdayAirQuality",
+          "Unsupported location"
+        ),
+        a
+      );
     const n = await this.#L(e.id);
     if (!n.airHourly)
-      return (t.error("YesterdayAirQuality", `Failed to get HistoricalAir(${e.id})`), a);
+      return (
+        t.error(
+          "YesterdayAirQuality",
+          `Failed to get HistoricalAir(${e.id})`
+        ),
+        a
+      );
     const r = new Date().getHours(),
       i = Number.parseInt(n.airHourly[r].level, 10),
       o = Number.parseInt(n.airHourly[r].aqi, 10),
       s = this.#F(n.airHourly[r]);
     return (
       t.debug(`hour: ${r}`, `index: ${o}`),
-      t.info("✅ YesterdayAirQuality", `pollutants: ${JSON.stringify(s)}`, `categoryIndex: ${i}`),
+      t.info(
+        "✅ YesterdayAirQuality",
+        `pollutants: ${JSON.stringify(s)}`,
+        `categoryIndex: ${i}`
+      ),
       {
         metadata: this.#O(n.fxLink),
         categoryIndex: i,
         index: o,
         pollutants: s,
-        primaryPollutant: this.#l.Pollutants[n.airHourly[r].primary] || "NOT_AVAILABLE",
-        scale: d.ToWeatherKitScale(d.Config.Scales.HJ6332012.weatherKitScale)
+        primaryPollutant:
+          this.#l.Pollutants[n.airHourly[r].primary] ||
+          "NOT_AVAILABLE",
+        scale: d.ToWeatherKitScale(
+          d.Config.Scales.HJ6332012.weatherKitScale
+        )
       }
     );
   }
   #W(e, t) {
-    return (new Date(`${e}T${t}:00+08:00`).getTime() / 1e3) | 0;
+    return (
+      (new Date(`${e}T${t}:00+08:00`).getTime() / 1e3) | 0
+    );
   }
   #b(e) {
     if (!e) return "";
@@ -6639,8 +8909,12 @@ class H {
       .replace(/<[^>]*>/g, "")
       .replace(/&nbsp;|&#160;/gi, " ")
       .replace(/&apos;/gi, "&#39;")
-      .replace(/&#(\d+);/g, (e, t) => String.fromCodePoint(Number(t)))
-      .replace(/&#x([0-9a-f]+);/gi, (e, t) => String.fromCodePoint(Number.parseInt(t, 16)));
+      .replace(/&#(\d+);/g, (e, t) =>
+        String.fromCodePoint(Number(t))
+      )
+      .replace(/&#x([0-9a-f]+);/gi, (e, t) =>
+        String.fromCodePoint(Number.parseInt(t, 16))
+      );
     return a
       .unescape(t)
       .replace(/\r/g, "")
@@ -6657,17 +8931,33 @@ class H {
   static #w(e) {
     const t = String(e ?? "").trim(),
       a = t.match(/^(.+?)发布\s*[:：]?\s*(.+)$/);
-    if (a?.[1] && a?.[2]) return { eventName: a[2].trim(), source: a[1].trim() };
-    const n = t.match(/^(.+?)\s+issued\b[\s\S]*\s+by\s+(.+)$/i);
-    if (n?.[1] && n?.[2]) return { eventName: n[1].trim(), source: n[2].trim() };
-    const r = t.match(/^(.+?)\s+issued\b\s*[:：]?\s*(.+)$/i);
+    if (a?.[1] && a?.[2])
+      return {
+        eventName: a[2].trim(),
+        source: a[1].trim()
+      };
+    const n = t.match(
+      /^(.+?)\s+issued\b[\s\S]*\s+by\s+(.+)$/i
+    );
+    if (n?.[1] && n?.[2])
+      return {
+        eventName: n[1].trim(),
+        source: n[2].trim()
+      };
+    const r = t.match(
+      /^(.+?)\s+issued\b\s*[:：]?\s*(.+)$/i
+    );
     if (r?.[1] && r?.[2]) {
       const e = r[2].trim();
-      return /^(?:for\b|\d{1,2}[/:.-]|\p{L}+\s+(?:\d{1,2}\b|at\b|until\b))/iu.test(e)
+      return /^(?:for\b|\d{1,2}[/:.-]|\p{L}+\s+(?:\d{1,2}\b|at\b|until\b))/iu.test(
+        e
+      )
         ? { eventName: r[1].trim(), source: "" }
         : { eventName: e, source: r[1].trim() };
     }
-    const i = t.match(/^(.+?)\s+issues?\b\s*[:：]?\s*(.+)$/i);
+    const i = t.match(
+      /^(.+?)\s+issues?\b\s*[:：]?\s*(.+)$/i
+    );
     return i?.[1] && i?.[2]
       ? { eventName: i[2].trim(), source: i[1].trim() }
       : { eventName: t, source: "" };
@@ -6682,25 +8972,47 @@ class D {
     for (let n = 0; n < e.length; n++) {
       const r = e[n],
         i = D.#D(r, t, a, n);
-      (D.#K(r, t, a, n, i), !r || i < 0 || !t[i] ? D.#B(n) : (a.add(i), D.#k(r, t[i], n, i)));
+      (D.#K(r, t, a, n, i),
+        !r || i < 0 || !t[i]
+          ? D.#B(n)
+          : (a.add(i), D.#k(r, t[i], n, i)));
     }
     return e;
   }
   static #k(e, t, a, n) {
     let r;
     D.#Q() && (r = D.#G(e, a));
-    const i = "9999-12-31T23:59:59Z" === t.expireTime ? void 0 : t.expireTime;
+    const i =
+      "9999-12-31T23:59:59Z" === t.expireTime
+        ? void 0
+        : t.expireTime;
     (D.#V(e, "areaId", t.areaId),
       D.#V(e, "areaName", t.areaName),
-      D.#Y(e, "effectiveTime", t.effectiveTime ?? t.issuedTime),
+      D.#Y(
+        e,
+        "effectiveTime",
+        t.effectiveTime ?? t.issuedTime
+      ),
       D.#Y(
         e,
         "eventOnsetTime",
-        t.eventOnsetTime ?? t.effectiveTime ?? t.issuedTime ?? e.effectiveTime ?? e.issuedTime
+        t.eventOnsetTime ??
+          t.effectiveTime ??
+          t.issuedTime ??
+          e.effectiveTime ??
+          e.issuedTime
       ),
-      D.#Y(e, "eventEndTime", t.eventEndTime ?? i ?? e.expireTime),
+      D.#Y(
+        e,
+        "eventEndTime",
+        t.eventEndTime ?? i ?? e.expireTime
+      ),
       D.#Y(e, "expireTime", i ?? t.eventEndTime),
-      D.#Y(e, "issuedTime", t.issuedTime ?? t.effectiveTime),
+      D.#Y(
+        e,
+        "issuedTime",
+        t.issuedTime ?? t.effectiveTime
+      ),
       D.#q(e, t),
       D.#V(e, "source", t.source),
       D.#z(e, "phenomenon", t.phenomenon),
@@ -6708,7 +9020,11 @@ class D {
       D.#J(e, t),
       D.#Z(e, "severity", t.severity, ["UNKNOWN"]),
       D.#Z(e, "certainty", t.certainty),
-      D.#Z(e, "importance", t.importance || D.#j(t.severity)),
+      D.#Z(
+        e,
+        "importance",
+        t.importance || D.#j(t.severity)
+      ),
       D.#Z(e, "significance", t.significance),
       D.#Z(e, "urgency", t.urgency),
       r && D.#X(r, e, a, n));
@@ -6729,12 +9045,17 @@ class D {
       n = D.#te(t?.description, t?.eventName);
     if (!n) return;
     const r = String(e?.description ?? "").trim();
-    (!a && r && "other" !== r.toLowerCase() && "unknown" !== r.toLowerCase()) ||
+    (!a &&
+      r &&
+      "other" !== r.toLowerCase() &&
+      "unknown" !== r.toLowerCase()) ||
       (e.description = n);
   }
   static #z(e, t, a, n = ["unknown", "Other"]) {
     const r = String(e?.[t] ?? "").trim(),
-      i = n.some((e) => r.toLowerCase() === String(e).toLowerCase());
+      i = n.some(
+        (e) => r.toLowerCase() === String(e).toLowerCase()
+      );
     if (r && !i) return;
     const o = String(a ?? "").trim();
     o && (e[t] = o);
@@ -6749,7 +9070,8 @@ class D {
     void 0 !== n && (e[t] = n);
   }
   static #J(e, t) {
-    if (Array.isArray(e?.responses) && e.responses.length) return;
+    if (Array.isArray(e?.responses) && e.responses.length)
+      return;
     const a = D.#ne(t.guidelines, t.responses);
     a.length && (e.responses = a);
   }
@@ -6807,7 +9129,12 @@ class D {
     );
   }
   static #B(e) {
-    D.#Q() && t.debug("mergeAlerts", `appleAlertIndex: ${e}`, "skip: no matched source alert");
+    D.#Q() &&
+      t.debug(
+        "mergeAlerts",
+        `appleAlertIndex: ${e}`,
+        "skip: no matched source alert"
+      );
   }
   static #X(e, a, n, r) {
     if (!D.#Q()) return;
@@ -6823,7 +9150,12 @@ class D {
   static #oe(e, t, a) {
     const n = [];
     for (let r = 0; r < t.length; r++)
-      a.has(r) || n.push({ index: r, score: D.#ie(e, t[r]), sourceAlert: D.#G(t[r], r) });
+      a.has(r) ||
+        n.push({
+          index: r,
+          score: D.#ie(e, t[r]),
+          sourceAlert: D.#G(t[r], r)
+        });
     return n.sort((e, t) => t.score - e.score);
   }
   static #ie(e, t) {
@@ -6891,17 +9223,29 @@ class D {
   static #se(e, t) {
     const a = {};
     for (const n of Object.keys(t))
-      JSON.stringify(e[n]) !== JSON.stringify(t[n]) && (a[n] = { before: e[n], after: t[n] });
+      JSON.stringify(e[n]) !== JSON.stringify(t[n]) &&
+        (a[n] = { before: e[n], after: t[n] });
     return a;
   }
   static Build(e, t) {
     const a = t.identifier.match(/-(\d+)$/)?.[1];
     return e.alerts.map((n, r) => {
-      const i = D.#ue(`${t.identifier}:${n.identifier ?? r}`),
+      const i = D.#ue(
+          `${t.identifier}:${n.identifier ?? r}`
+        ),
         o = [];
-      for (const e of [n.message, n.standard, n.guidelines?.filter(Boolean).join("\n")])
+      for (const e of [
+        n.message,
+        n.standard,
+        n.guidelines?.filter(Boolean).join("\n")
+      ])
         e && o.push({ language: t.language, text: e });
-      !o.length && n.description && o.push({ language: t.language, text: n.description });
+      !o.length &&
+        n.description &&
+        o.push({
+          language: t.language,
+          text: n.description
+        });
       const s = D.#re(n.guidelines, n.responses),
         c = n.areaId || a,
         u = n.areaName || e.areaName,
@@ -6934,7 +9278,9 @@ class D {
         ...(p ? { phenomenon: p } : {}),
         precedence: r,
         responses: s,
-        ...(n.significance ? { significance: n.significance } : {}),
+        ...(n.significance
+          ? { significance: n.significance }
+          : {}),
         reportedAt: n.reportedAt,
         severity: n.severity,
         source: h,
@@ -6982,9 +9328,12 @@ class D {
       .toLowerCase();
     if (!t) return null;
     const a = t.replace(/\s+/g, "");
-    return /撤离|疏散|转移|离开/.test(t) || a.includes("evacuat")
+    return /撤离|疏散|转移|离开/.test(t) ||
+      a.includes("evacuat")
       ? "evacuate"
-      : /就地|躲避|避难|避险|避风|室内|躲到|进入室内|待在室内/.test(t) ||
+      : /就地|躲避|避难|避险|避风|室内|躲到|进入室内|待在室内/.test(
+            t
+          ) ||
           a.includes("takeshelter") ||
           a.includes("seekshelter")
         ? "shelter"
@@ -7004,16 +9353,22 @@ class D {
                 a.includes("donot") ||
                 a.includes("dont")
               ? "avoid"
-              : /密切关注|持续关注|关注|留意|监测|观察|跟踪/.test(t) ||
+              : /密切关注|持续关注|关注|留意|监测|观察|跟踪/.test(
+                    t
+                  ) ||
                   a.includes("monitor") ||
                   a.includes("watch") ||
                   a.includes("followup")
                 ? "monitor"
-                : /评估|检查/.test(t) || a.includes("assess") || a.includes("inspect")
+                : /评估|检查/.test(t) ||
+                    a.includes("assess") ||
+                    a.includes("inspect")
                   ? "assess"
-                  : /解除|恢复正常/.test(t) || a.includes("allclear")
+                  : /解除|恢复正常/.test(t) ||
+                      a.includes("allclear")
                     ? "allClear"
-                    : /无需|不需|无须/.test(t) || a.includes("none")
+                    : /无需|不需|无须/.test(t) ||
+                        a.includes("none")
                       ? "none"
                       : null;
   }
@@ -7149,12 +9504,18 @@ class D {
     const a = String(e ?? "").trim(),
       n = D.#Ce(t);
     if (!a) return n;
-    const r = a.match(/^.+?(?:发布|更新|变更)\s*[:：]?\s*(.+)$/);
+    const r = a.match(
+      /^.+?(?:发布|更新|变更)\s*[:：]?\s*(.+)$/
+    );
     if (r?.[1]) return D.#Ce(r[1]);
-    const i = a.match(/^(.+?)\s+issued\b\s*[:：]?\s*(.+)$/i);
+    const i = a.match(
+      /^(.+?)\s+issued\b\s*[:：]?\s*(.+)$/i
+    );
     if (i?.[1] && i?.[2]) {
       const e = D.#Ce(i[1]);
-      return Boolean(n) && D.#ce(n) === D.#ce(e) ? n : D.#xe(i[2]) || n;
+      return Boolean(n) && D.#ce(n) === D.#ce(e)
+        ? n
+        : D.#xe(i[2]) || n;
     }
     const o = a.match(/^.+?\s+issues?\b\s*[:：]?\s*(.+)$/i);
     return o?.[1] ? D.#xe(o[1]) || n : D.#Ce(a) || n;
@@ -7173,15 +9534,21 @@ class D {
       .replace(/預警信號$/u, "預警");
   }
   static #ue(e) {
-    const t = [2166136261, 2654435769, 2246822507, 3266489909];
+    const t = [
+      2166136261, 2654435769, 2246822507, 3266489909
+    ];
     for (let a = 0; a < t.length; a++)
       for (let n = 0; n < e.length; n++)
-        ((t[a] ^= e.charCodeAt(n) + a), (t[a] = Math.imul(t[a], 16777619)));
+        ((t[a] ^= e.charCodeAt(n) + a),
+          (t[a] = Math.imul(t[a], 16777619)));
     const a = new Uint8Array(16),
       n = new DataView(a.buffer);
-    for (let e = 0; e < t.length; e++) n.setUint32(4 * e, t[e]);
+    for (let e = 0; e < t.length; e++)
+      n.setUint32(4 * e, t[e]);
     ((a[6] = (15 & a[6]) | 80), (a[8] = (63 & a[8]) | 128));
-    const r = Array.from(a, (e) => e.toString(16).padStart(2, "0")).join("");
+    const r = Array.from(a, (e) =>
+      e.toString(16).padStart(2, "0")
+    ).join("");
     return `${r.slice(0, 8)}-${r.slice(8, 12)}-${r.slice(12, 16)}-${r.slice(16, 20)}-${r.slice(20)}`;
   }
 }
@@ -7196,23 +9563,42 @@ var K = {
         "forecastNextHour",
         "weatherAlerts"
       ],
-      Weather: { Replace: ["CN"], Provider: "ColorfulClouds" },
+      Weather: {
+        Replace: ["CN"],
+        Provider: "ColorfulClouds"
+      },
       WeatherAlerts: { Provider: "QWeatherWeb" },
       NextHour: { Provider: "ColorfulClouds" },
       AirQuality: {
         Current: {
-          Pollutants: { Provider: "ColorfulClouds", Units: { Replace: [], Mode: "Scale" } },
-          Index: { Replace: ["HJ6332012"], Provider: "Calculate", ForceCNPrimaryPollutants: !0 }
+          Pollutants: {
+            Provider: "ColorfulClouds",
+            Units: { Replace: [], Mode: "Scale" }
+          },
+          Index: {
+            Replace: ["HJ6332012"],
+            Provider: "Calculate",
+            ForceCNPrimaryPollutants: !0
+          }
         },
         Comparison: {
           ReplaceWhenCurrentChange: !1,
-          Yesterday: { PollutantsProvider: "QWeather", IndexProvider: "ColorfulCloudsUS" }
+          Yesterday: {
+            PollutantsProvider: "QWeather",
+            IndexProvider: "ColorfulCloudsUS"
+          }
         },
-        Calculate: { Algorithm: "EU_EAQI", AllowOverRange: !0 }
+        Calculate: {
+          Algorithm: "EU_EAQI",
+          AllowOverRange: !0
+        }
       },
       API: {
         WAQI: { Token: null },
-        QWeather: { Token: "bdd98ec1d87747f3a2e8b1741a5af796", Host: "devapi.qweather.com" },
+        QWeather: {
+          Token: "bdd98ec1d87747f3a2e8b1741a5af796",
+          Host: "devapi.qweather.com"
+        },
         ColorfulClouds: { Token: "Y2FpeXVuX25vdGlmeQ==" }
       }
     },
@@ -7460,8 +9846,11 @@ function B(e = new URL($request.url)) {
         )?.groups;
       if (
         ((a.version = "v1"),
-        (a.language = e.searchParams.get("lang")?.trim() || "zh-CN"),
-        (a.country = e.searchParams.get("country")?.toUpperCase() || "CN"),
+        (a.language =
+          e.searchParams.get("lang")?.trim() || "zh-CN"),
+        (a.country =
+          e.searchParams.get("country")?.toUpperCase() ||
+          "CN"),
         t)
       ) {
         const e = Number(t.latitude),
@@ -7472,7 +9861,8 @@ function B(e = new URL($request.url)) {
           e <= 90 &&
           n >= -180 &&
           n <= 180 &&
-          ((a.latitude = t.latitude), (a.longitude = t.longitude));
+          ((a.latitude = t.latitude),
+          (a.longitude = t.longitude));
       }
       break;
     }
@@ -7481,7 +9871,9 @@ function B(e = new URL($request.url)) {
         /^\/api\/(?<version>v1)\/airQualityScale\/(?<language>[A-Z0-9]+(?:-[A-Z0-9]+)*)\/(?<scale>[^/]+)$/i
       )?.groups;
       if (t) {
-        ((a.version = t.version), (a.language = t.language), (a.scale = t.scale));
+        ((a.version = t.version),
+          (a.language = t.language),
+          (a.scale = t.scale));
         break;
       }
       const n = e.pathname.match(
@@ -7489,13 +9881,19 @@ function B(e = new URL($request.url)) {
         )?.groups,
         r = n?.locale?.split("-") || [];
       let i;
-      (r.length > 1 && /^[A-Z]{2}$/i.test(r.at(-1)) && (i = r.pop().toUpperCase()),
+      (r.length > 1 &&
+        /^[A-Z]{2}$/i.test(r.at(-1)) &&
+        (i = r.pop().toUpperCase()),
         (a.version = n?.version),
         (a.language = r.join("-") || void 0),
         (a.latitude = n?.latitude),
         (a.longitude = n?.longitude),
-        (a.country = e.searchParams.get("country")?.toUpperCase() || i),
-        (a.dataSets = e.searchParams.get("dataSets")?.split(",") || []));
+        (a.country =
+          e.searchParams.get("country")?.toUpperCase() ||
+          i),
+        (a.dataSets =
+          e.searchParams.get("dataSets")?.split(",") ||
+          []));
       break;
     }
   }
@@ -7509,7 +9907,8 @@ function B(e = new URL($request.url)) {
   );
 }
 function k(e, n, r) {
-  (r?.Default?.Settings?.LogLevel && (t.logLevel = r.Default.Settings.LogLevel),
+  (r?.Default?.Settings?.LogLevel &&
+    (t.logLevel = r.Default.Settings.LogLevel),
     t.debug("☑️ getStorage"),
     (n = [n].flat(Number.POSITIVE_INFINITY)));
   const i = {
@@ -7531,8 +9930,14 @@ function k(e, n, r) {
         `PersistentStore内容: ${JSON.stringify(o || {})}`
       ),
       n.forEach((e) => {
-        ("string" == typeof o?.[e]?.Settings && (o[e].Settings = JSON.parse(o[e].Settings || "{}")),
-          "string" == typeof o?.[e]?.Caches && (o[e].Caches = JSON.parse(o[e].Caches || "{}")));
+        ("string" == typeof o?.[e]?.Settings &&
+          (o[e].Settings = JSON.parse(
+            o[e].Settings || "{}"
+          )),
+          "string" == typeof o?.[e]?.Caches &&
+            (o[e].Caches = JSON.parse(
+              o[e].Caches || "{}"
+            )));
       }),
       o.LogLevel && (t.logLevel = o.LogLevel),
       t.debug(
@@ -7541,14 +9946,19 @@ function k(e, n, r) {
         `Root.Settings: ${JSON.stringify(i.Settings)}`
       )),
     n.forEach((e) => {
-      (a.merge(i.Configs, r?.[e]?.Configs), a.merge(i.Caches, o?.[e]?.Caches));
+      (a.merge(i.Configs, r?.[e]?.Configs),
+        a.merge(i.Caches, o?.[e]?.Caches));
     }),
     $argument.Storage)
   ) {
     case "Argument":
     case "$argument":
       (n.forEach((e) => {
-        a.merge(i.Settings, r?.[e]?.Settings, o?.[e]?.Settings);
+        a.merge(
+          i.Settings,
+          r?.[e]?.Settings,
+          o?.[e]?.Settings
+        );
       }),
         a.merge(i.Settings, $argument));
       break;
@@ -7558,7 +9968,11 @@ function k(e, n, r) {
     case "PersistentStore":
     case "$persistentStore":
       n.forEach((e) => {
-        a.merge(i.Settings, r?.[e]?.Settings, o?.[e]?.Settings);
+        a.merge(
+          i.Settings,
+          r?.[e]?.Settings,
+          o?.[e]?.Settings
+        );
       });
       break;
     case "database":
@@ -7576,7 +9990,8 @@ function k(e, n, r) {
         }));
   }
   return (
-    i.Settings.LogLevel && (t.logLevel = i.Settings.LogLevel),
+    i.Settings.LogLevel &&
+      (t.logLevel = i.Settings.LogLevel),
     t.debug(
       "✅ Merge",
       "Root.Settings类型: " + typeof i.Settings,
@@ -7584,7 +9999,11 @@ function k(e, n, r) {
     ),
     Q(i.Settings, (e, a) => {
       if (
-        (t.debug("☑️ traverseObject", `${e}: ${typeof a}`, `${e}: ${JSON.stringify(a)}`),
+        (t.debug(
+          "☑️ traverseObject",
+          `${e}: ${typeof a}`,
+          `${e}: ${JSON.stringify(a)}`
+        ),
         "string" == typeof a)
       )
         switch (a) {
@@ -7622,25 +10041,41 @@ function k(e, n, r) {
 function Q(e, t) {
   for (const a in e) {
     const n = e[a];
-    e[a] = "object" == typeof n && null !== n ? Q(n, t) : t(a, n);
+    e[a] =
+      "object" == typeof n && null !== n
+        ? Q(n, t)
+        : t(a, n);
   }
   return e;
 }
 function G(e) {
-  return (/^\d+$/.test(e) && (e = Number.parseInt(e, 10)), e);
+  return (
+    /^\d+$/.test(e) && (e = Number.parseInt(e, 10)),
+    e
+  );
 }
 async function V(e) {
   let n;
   const r = new URL(e.url);
   t.info(`url: ${r.toJSON()}`);
   const i = B(r),
-    o = (e.headers?.["Content-Type"] ?? e.headers?.["content-type"])?.split(";")?.[0];
+    o = (
+      e.headers?.["Content-Type"] ??
+      e.headers?.["content-type"]
+    )?.split(";")?.[0];
   t.info(`FORMAT: ${o}`);
   const { Settings: u, Caches: l } = (function (e, n, r) {
     t.info("☑️ Set Environment Variables");
-    const { Settings: i, Caches: o, Configs: s } = k(e, n, r);
+    const {
+      Settings: i,
+      Caches: o,
+      Configs: s
+    } = k(e, n, r);
     if (
-      (t.info("typeof Settings: " + typeof i, `Settings: ${JSON.stringify(i, null, 2)}`),
+      (t.info(
+        "typeof Settings: " + typeof i,
+        `Settings: ${JSON.stringify(i, null, 2)}`
+      ),
       c("DataSets"),
       c("Weather.Replace"),
       c("AirQuality.Current.Index.Replace"),
@@ -7648,8 +10083,12 @@ async function V(e) {
       s.Locale && (s.Locale = new Map(s.Locale)),
       s.i18n)
     )
-      for (const e in s.i18n) s.i18n[e] = new Map(s.i18n[e]);
-    return (t.info("✅ Set Environment Variables"), { Settings: i, Caches: o, Configs: s });
+      for (const e in s.i18n)
+        s.i18n[e] = new Map(s.i18n[e]);
+    return (
+      t.info("✅ Set Environment Variables"),
+      { Settings: i, Caches: o, Configs: s }
+    );
     function c(e) {
       const t = a.get(i, e);
       Array.isArray(t) || a.set(i, e, t ? [t] : []);
@@ -7686,7 +10125,9 @@ async function V(e) {
         case "application/grpc":
         case "application/grpc+proto":
         case "application/octet-stream": {
-          let t = e.bodyBytes ? new Uint8Array(e.bodyBytes) : (e.body ?? new Uint8Array());
+          let t = e.bodyBytes
+            ? new Uint8Array(e.bodyBytes)
+            : (e.body ?? new Uint8Array());
           e.body = t;
           break;
         }
@@ -7706,25 +10147,51 @@ async function V(e) {
             try {
               switch (!0) {
                 case /^[^&#]*-[0-9]{9}$/.test(e): {
-                  t.info("☑️ QWeather.FetchWeatherAlertPage", `ids: ${e}`);
-                  const n = await H.FetchWeatherAlertPage(e, a.language, r);
+                  t.info(
+                    "☑️ QWeather.FetchWeatherAlertPage",
+                    `ids: ${e}`
+                  );
+                  const n = await H.FetchWeatherAlertPage(
+                    e,
+                    a.language,
+                    r
+                  );
                   i = D.Build(n, {
-                    attributionUrl: H.BuildWeatherAlertPageURL(e, a.language, !1),
+                    attributionUrl:
+                      H.BuildWeatherAlertPageURL(
+                        e,
+                        a.language,
+                        !1
+                      ),
                     identifier: e,
                     language: a.language,
-                    countryCode: e.match(/-([0-9]+)$/)?.[1]?.startsWith("101") ? "CN" : ""
+                    countryCode: e
+                      .match(/-([0-9]+)$/)?.[1]
+                      ?.startsWith("101")
+                      ? "CN"
+                      : ""
                   });
                   break;
                 }
-                case /^-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?$/.test(e):
+                case /^-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?$/.test(
+                  e
+                ):
                   switch (n?.WeatherAlerts?.Provider) {
                     case "ColorfulClouds": {
-                      t.info("☑️ ColorfulClouds.WeatherAlert", `ids: ${e}`);
-                      const r = new $(a, n?.API?.ColorfulClouds?.Token || "Y2FpeXVuX25vdGlmeQ=="),
+                      t.info(
+                        "☑️ ColorfulClouds.WeatherAlert",
+                        `ids: ${e}`
+                      );
+                      const r = new $(
+                          a,
+                          n?.API?.ColorfulClouds?.Token ||
+                            "Y2FpeXVuX25vdGlmeQ=="
+                        ),
                         o = await r.WeatherAlert();
                       i = D.Build(o, {
                         attributionUrl:
-                          o?.metadata?.attributionUrl ?? "https://www.caiyunapp.com/h5",
+                          o?.metadata?.attributionUrl ??
+                          "https://www.caiyunapp.com/h5",
                         identifier: `${a.latitude},${a.longitude}`,
                         language: a.language,
                         countryCode: a.country
@@ -7735,11 +10202,13 @@ async function V(e) {
                     case "QWeather": {
                       const e = new H(
                         a,
-                        n?.API?.QWeather?.Token || "bdd98ec1d87747f3a2e8b1741a5af796",
+                        n?.API?.QWeather?.Token ||
+                          "bdd98ec1d87747f3a2e8b1741a5af796",
                         n?.API?.QWeather?.Host
                       );
                       i = D.Build(await e.WeatherAlert(), {
-                        attributionUrl: "https://www.12379.cn/",
+                        attributionUrl:
+                          "https://www.12379.cn/",
                         identifier: `${a.latitude},${a.longitude}`,
                         language: a.language,
                         countryCode: a.country
@@ -7749,10 +10218,17 @@ async function V(e) {
                   }
               }
             } catch (e) {
-              t.error("WeatherAlerts", e?.stack ?? e?.message ?? String(e));
+              t.error(
+                "WeatherAlerts",
+                e?.stack ?? e?.message ?? String(e)
+              );
             }
             return (
-              t.info("✅ WeatherAlerts", `alerts: ${i.length}`, "status: 200"),
+              t.info(
+                "✅ WeatherAlerts",
+                `alerts: ${i.length}`,
+                "status: 200"
+              ),
               {
                 status: 200,
                 statusCode: 200,
@@ -7764,14 +10240,24 @@ async function V(e) {
                 body: JSON.stringify(i)
               }
             );
-          })(r.searchParams.get("ids")?.trim(), i, u, e.headers);
+          })(
+            r.searchParams.get("ids")?.trim(),
+            i,
+            u,
+            e.headers
+          );
         else
           switch (!0) {
-            case r.pathname.startsWith("/api/v1/airQualityScale/"): {
+            case r.pathname.startsWith(
+              "/api/v1/airQualityScale/"
+            ): {
               const { version: e, language: t } = i,
                 a = i.scale?.replace(/\.\d+$/, "");
               if (e && t && a)
-                switch (((r.pathname = `/api/${e}/airQualityScale/${t}/${a}`), r.pathname)) {
+                switch (
+                  ((r.pathname = `/api/${e}/airQualityScale/${t}/${a}`),
+                  r.pathname)
+                ) {
                   case `/api/v1/airQualityScale/${t}/HK.AQHI`:
                   case `/api/v1/airQualityScale/${t}/CN.AQHI`:
                     n = new c().Build(t, a);
@@ -7780,11 +10266,17 @@ async function V(e) {
             }
             case r.pathname.startsWith("/api/v2/weather/"):
               switch (!0) {
-                case e.headers["User-Agent"]?.startsWith("WeatherKit_Weather_macOS_Version"):
-                case e.headers["user-agent"]?.startsWith("WeatherKit_Weather_macOS_Version"):
+                case e.headers["User-Agent"]?.startsWith(
+                  "WeatherKit_Weather_macOS_Version"
+                ):
+                case e.headers["user-agent"]?.startsWith(
+                  "WeatherKit_Weather_macOS_Version"
+                ):
                   if (r.searchParams.has("country"));
                   else {
-                    const e = s.getItem("@iRingo.Location.Caches")?.pep?.gcc;
+                    const e = s.getItem(
+                      "@iRingo.Location.Caches"
+                    )?.pep?.gcc;
                     e && r.searchParams.set("country", e);
                   }
               }
@@ -7792,19 +10284,26 @@ async function V(e) {
     case "CONNECT":
     case "TRACE":
   }
-  return ((e.url = r.toString()), t.debug(`$request.url: ${e.url}`), { $request: e, $response: n });
+  return (
+    (e.url = r.toString()),
+    t.debug(`$request.url: ${e.url}`),
+    { $request: e, $response: n }
+  );
 }
 let Y;
 (async () => {
-  ({ $request: $request, $response: Y } = await V($request));
+  ({ $request: $request, $response: Y } =
+    await V($request));
 })()
   .catch((e) => t.error(e))
   .finally(() => {
     switch (typeof Y) {
       case "object":
         if (
-          (Y.headers?.["Content-Encoding"] && (Y.headers["Content-Encoding"] = "identity"),
-          Y.headers?.["content-encoding"] && (Y.headers["content-encoding"] = "identity"),
+          (Y.headers?.["Content-Encoding"] &&
+            (Y.headers["Content-Encoding"] = "identity"),
+          Y.headers?.["content-encoding"] &&
+            (Y.headers["content-encoding"] = "identity"),
           "Quantumult X" === e)
         )
           (Y.status || (Y.status = "HTTP/1.1 200 OK"),

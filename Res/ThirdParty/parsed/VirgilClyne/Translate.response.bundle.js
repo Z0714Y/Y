@@ -13,9 +13,13 @@ const e = (() => {
       return "Shadowrocket";
     case e("Egern"):
       return "Egern";
-    case Boolean(globalThis.$environment?.["surge-version"]):
+    case Boolean(
+      globalThis.$environment?.["surge-version"]
+    ):
       return "Surge";
-    case Boolean(globalThis.$environment?.["stash-version"]):
+    case Boolean(
+      globalThis.$environment?.["stash-version"]
+    ):
       return "Stash";
     case e("Cloudflare"):
       return "Worker";
@@ -50,7 +54,8 @@ class t {
     }
   };
   static debug = (...e) => {
-    t.#n < 4 || ((e = e.map((e) => `🅱️ ${e}`)), t.log(...e));
+    t.#n < 4 ||
+      ((e = e.map((e) => `🅱️ ${e}`)), t.log(...e));
   };
   static error(...a) {
     if (!(t.#n < 1)) {
@@ -75,7 +80,8 @@ class t {
   static group = (e) => t.#t.unshift(e);
   static groupEnd = () => t.#t.shift();
   static info(...e) {
-    t.#n < 3 || ((e = e.map((e) => `ℹ️ ${e}`)), t.log(...e));
+    t.#n < 3 ||
+      ((e = e.map((e) => `ℹ️ ${e}`)), t.log(...e));
   }
   static #n = 3;
   static get logLevel() {
@@ -159,15 +165,24 @@ class t {
   static timeEnd = (e = "default") => t.#a.delete(e);
   static timeLog = (e = "default") => {
     const a = t.#a.get(e);
-    a ? t.log(`${e}: ${Date.now() - a}ms`) : t.warn(`Timer "${e}" doesn’t exist`);
+    a
+      ? t.log(`${e}: ${Date.now() - a}ms`)
+      : t.warn(`Timer "${e}" doesn’t exist`);
   };
   static warn(...e) {
-    t.#n < 2 || ((e = e.map((e) => `⚠️ ${e}`)), t.log(...e));
+    t.#n < 2 ||
+      ((e = e.map((e) => `⚠️ ${e}`)), t.log(...e));
   }
 }
 class a {
   static escape(e) {
-    const t = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    const t = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
     return e.replace(/[&<>"']/g, (e) => t[e]);
   }
   static get(e = {}, t = "", n = void 0) {
@@ -187,13 +202,18 @@ class a {
               e[t] = a.merge(r, s);
               break;
             case s instanceof Map && r instanceof Map:
-              if (s.size > 0) for (const [e, t] of s) r.set(e, t);
+              if (s.size > 0)
+                for (const [e, t] of s) r.set(e, t);
               break;
             case s instanceof Set && r instanceof Set:
               if (s.size > 0) for (const e of s) r.add(e);
               break;
-            case s instanceof Map && 0 === s.size && void 0 !== r:
-            case s instanceof Set && 0 === s.size && void 0 !== r:
+            case s instanceof Map &&
+              0 === s.size &&
+              void 0 !== r:
+            case s instanceof Set &&
+              0 === s.size &&
+              void 0 !== r:
               break;
             case void 0 !== s:
               e[t] = s;
@@ -207,11 +227,17 @@ class a {
     return null === t || t === Object.prototype;
   }
   static omit(e = {}, t = []) {
-    return (Array.isArray(t) || (t = [t.toString()]), t.forEach((t) => a.unset(e, t)), e);
+    return (
+      Array.isArray(t) || (t = [t.toString()]),
+      t.forEach((t) => a.unset(e, t)),
+      e
+    );
   }
   static pick(e = {}, t = []) {
     Array.isArray(t) || (t = [t.toString()]);
-    const a = Object.entries(e).filter(([e, a]) => t.includes(e));
+    const a = Object.entries(e).filter(([e, a]) =>
+      t.includes(e)
+    );
     return Object.fromEntries(a);
   }
   static set(e, t, n) {
@@ -220,7 +246,10 @@ class a {
       (t
         .slice(0, -1)
         .reduce(
-          (e, a, n) => (Object(e[a]) === e[a] ? e[a] : (e[a] = /^\d+$/.test(t[n + 1]) ? [] : {})),
+          (e, a, n) =>
+            Object(e[a]) === e[a]
+              ? e[a]
+              : (e[a] = /^\d+$/.test(t[n + 1]) ? [] : {}),
           e
         )[t[t.length - 1]] = n),
       e
@@ -233,12 +262,27 @@ class a {
       .filter(Boolean);
   }
   static unescape(e) {
-    const t = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
-    return e.replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, (e) => t[e]);
+    const t = {
+      "&amp;": "&",
+      "&lt;": "<",
+      "&gt;": ">",
+      "&quot;": '"',
+      "&#39;": "'"
+    };
+    return e.replace(
+      /&amp;|&lt;|&gt;|&quot;|&#39;/g,
+      (e) => t[e]
+    );
   }
   static unset(e = {}, t = "") {
     Array.isArray(t) || (t = a.toPath(t));
-    return t.reduce((e, a, n) => (n === t.length - 1 ? (delete e[a], !0) : Object(e)[a]), e);
+    return t.reduce(
+      (e, a, n) =>
+        n === t.length - 1
+          ? (delete e[a], !0)
+          : Object(e)[a],
+      e
+    );
   }
 }
 class n {
@@ -254,7 +298,10 @@ class n {
             .filter(Boolean)
             .map((e) => {
               const [t = "", a = ""] = e.split("=", 2);
-              return [n.#r(t).replace(/\[([^\[\]]+)\]/g, ".$1"), n.#r(a).replace(/\"/g, "")];
+              return [
+                n.#r(t).replace(/\[([^\[\]]+)\]/g, ".$1"),
+                n.#r(a).replace(/\"/g, "")
+              ];
             })
         );
         Object.keys(r).forEach((e) => a.set(t, e, r[e]));
@@ -266,7 +313,10 @@ class n {
             break;
           default: {
             const n = {};
-            (Object.keys(e).forEach((t) => a.set(n, t, e[t])), (t = n));
+            (Object.keys(e).forEach((t) =>
+              a.set(n, t, e[t])
+            ),
+              (t = n));
             break;
           }
         }
@@ -281,7 +331,11 @@ class n {
     const t = [];
     return (
       Object.keys(e).forEach((a) => n.#i(e, a, t)),
-      0 === t.length ? "" : t.map(([e, t]) => `${n.#o(n.#l(e))}=${n.#o(t)}`).join("&")
+      0 === t.length
+        ? ""
+        : t
+            .map(([e, t]) => `${n.#o(n.#l(e))}=${n.#o(t)}`)
+            .join("&")
     );
   }
   static #i(e, t, s) {
@@ -293,16 +347,27 @@ class n {
               void 0 !== a && n.#i(e, `${t}[${r}]`, s);
             })
           : n.#s(r)
-            ? Object.keys(r).forEach((a) => n.#i(e, `${t}.${a}`, s))
+            ? Object.keys(r).forEach((a) =>
+                n.#i(e, `${t}.${a}`, s)
+              )
             : s.push([t, String(r)])
         : s.push([t, ""]));
   }
   static #l(e) {
     const [t, ...n] = a.toPath(e);
-    return n.reduce((e, t) => (/^\d+$/.test(t) ? `${e}[${t}]` : `${e}.${t}`), t);
+    return n.reduce(
+      (e, t) =>
+        /^\d+$/.test(t) ? `${e}[${t}]` : `${e}.${t}`,
+      t
+    );
   }
   static #s(e) {
-    if (null === e || "object" != typeof e || Array.isArray(e)) return !1;
+    if (
+      null === e ||
+      "object" != typeof e ||
+      Array.isArray(e)
+    )
+      return !1;
     const t = Object.getPrototypeOf(e);
     return null === t || t === Object.prototype;
   }
@@ -315,8 +380,12 @@ class n {
 }
 (t.debug("☑️ $argument"),
   (globalThis.$argument = n.parse(globalThis.$argument)),
-  globalThis.$argument.LogLevel && (t.logLevel = globalThis.$argument.LogLevel),
-  t.debug("✅ $argument", `$argument: ${JSON.stringify(globalThis.$argument)}`));
+  globalThis.$argument.LogLevel &&
+    (t.logLevel = globalThis.$argument.LogLevel),
+  t.debug(
+    "✅ $argument",
+    `$argument: ${JSON.stringify(globalThis.$argument)}`
+  ));
 const s = {
   100: "Continue",
   101: "Switching Protocols",
@@ -388,9 +457,13 @@ async function r(t, n = {}) {
       t = { ...n, url: t };
       break;
     default:
-      throw new TypeError(`${Function.name}: 参数类型错误, resource 必须为对象或字符串`);
+      throw new TypeError(
+        `${Function.name}: 参数类型错误, resource 必须为对象或字符串`
+      );
   }
-  (t.method || ((t.method = "GET"), (t.body ?? t.bodyBytes) && (t.method = "POST")),
+  (t.method ||
+    ((t.method = "GET"),
+    (t.body ?? t.bodyBytes) && (t.method = "POST")),
     delete t.headers?.Host,
     delete t.headers?.[":authority"],
     delete t.headers?.["Content-Length"],
@@ -400,7 +473,8 @@ async function r(t, n = {}) {
     (t.timeout || (t.timeout = 5),
     t.timeout &&
       ((t.timeout = Number.parseInt(t.timeout, 10)),
-      t.timeout > 500 && (t.timeout = Math.round(t.timeout / 1e3))),
+      t.timeout > 500 &&
+        (t.timeout = Math.round(t.timeout / 1e3))),
     t.timeout)
   )
     switch (e) {
@@ -422,15 +496,24 @@ async function r(t, n = {}) {
             t.node = t.policy;
             break;
           case "Stash":
-            a.set(t, "headers.X-Stash-Selected-Proxy", encodeURI(t.policy));
+            a.set(
+              t,
+              "headers.X-Stash-Selected-Proxy",
+              encodeURI(t.policy)
+            );
             break;
           case "Shadowrocket":
             a.set(t, "headers.X-Surge-Proxy", t.policy);
         }
       switch (
-        ("boolean" == typeof t.redirection && (t["auto-redirect"] = t.redirection),
-        t.bodyBytes && !t.body && ((t.body = t.bodyBytes), (t.bodyBytes = void 0)),
-        (t.headers?.Accept || t.headers?.accept)?.split(";")?.[0])
+        ("boolean" == typeof t.redirection &&
+          (t["auto-redirect"] = t.redirection),
+        t.bodyBytes &&
+          !t.body &&
+          ((t.body = t.bodyBytes), (t.bodyBytes = void 0)),
+        (t.headers?.Accept || t.headers?.accept)?.split(
+          ";"
+        )?.[0])
       ) {
         case "application/protobuf":
         case "application/x-protobuf":
@@ -449,14 +532,17 @@ async function r(t, n = {}) {
             : ((r.ok = /^2\d\d$/.test(r.status)),
               (r.statusCode = r.status),
               (r.statusText = s[r.status]),
-              i && ((r.body = i), 1 == t["binary-mode"] && (r.bodyBytes = i)),
+              i &&
+                ((r.body = i),
+                1 == t["binary-mode"] && (r.bodyBytes = i)),
               e(r));
         });
       });
     case "Quantumult X":
       return (
         t.policy && a.set(t, "opts.policy", t.policy),
-        "boolean" == typeof t["auto-redirect"] && a.set(t, "opts.redirection", t["auto-redirect"]),
+        "boolean" == typeof t["auto-redirect"] &&
+          a.set(t, "opts.redirection", t["auto-redirect"]),
         t.body instanceof ArrayBuffer
           ? ((t.bodyBytes = t.body), (t.body = void 0))
           : ArrayBuffer.isView(t.body)
@@ -473,7 +559,10 @@ async function r(t, n = {}) {
                 ((e.ok = /^2\d\d$/.test(e.statusCode)),
                 (e.status = e.statusCode),
                 (e.statusText = s[e.status]),
-                (e.headers?.["Content-Type"] ?? e.headers?.["content-type"])?.split(";")?.[0])
+                (
+                  e.headers?.["Content-Type"] ??
+                  e.headers?.["content-type"]
+                )?.split(";")?.[0])
               ) {
                 case "application/protobuf":
                 case "application/x-protobuf":
@@ -491,7 +580,11 @@ async function r(t, n = {}) {
           ),
           new Promise((e, a) => {
             setTimeout(() => {
-              a(new Error(`${Function.name}: 请求超时, 请检查网络后重试`));
+              a(
+                new Error(
+                  `${Function.name}: 请求超时, 请检查网络后重试`
+                )
+              );
             }, t.timeout);
           })
         ])
@@ -504,8 +597,15 @@ async function r(t, n = {}) {
         case "Worker":
         case "Node.js":
           if ("function" != typeof globalThis.fetch)
-            throw new Error(`${Function.name}: 当前运行环境不支持 Fetch API`);
-          ((t.redirect = t.redirection ? "follow" : "manual"), (a = t), (n = t.timeout), (s = !0));
+            throw new Error(
+              `${Function.name}: 当前运行环境不支持 Fetch API`
+            );
+          ((t.redirect = t.redirection
+            ? "follow"
+            : "manual"),
+            (a = t),
+            (n = t.timeout),
+            (s = !0));
           break;
         default: {
           if (
@@ -514,7 +614,9 @@ async function r(t, n = {}) {
             "function" != typeof globalThis.Request ||
             "function" != typeof globalThis.Response
           )
-            throw new Error(`${Function.name}: 当前运行环境不支持 Fetch API`);
+            throw new Error(
+              `${Function.name}: 当前运行环境不支持 Fetch API`
+            );
           const {
             url: e,
             bodyBytes: s,
@@ -526,7 +628,9 @@ async function r(t, n = {}) {
             opts: c,
             ...g
           } = t;
-          (void 0 !== s && void 0 === g.body && (g.body = s),
+          (void 0 !== s &&
+            void 0 === g.body &&
+            (g.body = s),
             (g.redirect = r ? "follow" : "manual"),
             (a = { url: e, ...g }),
             (n = 1e3 * t.timeout));
@@ -541,7 +645,10 @@ async function r(t, n = {}) {
             a = e.headers.raw();
           } catch {
             a = Array.from(e.headers.entries()).reduce(
-              (e, [t, a]) => ((e[t] = e[t] ? [...e[t], a] : [a]), e),
+              (e, [t, a]) => (
+                (e[t] = e[t] ? [...e[t], a] : [a]),
+                e
+              ),
               {}
             );
           }
@@ -555,7 +662,9 @@ async function r(t, n = {}) {
             headers: Object.fromEntries(
               Object.entries(a).map(([e, t]) => [
                 e,
-                "set-cookie" !== e.toLowerCase() ? t.toString() : t
+                "set-cookie" !== e.toLowerCase()
+                  ? t.toString()
+                  : t
               ])
             )
           };
@@ -564,7 +673,11 @@ async function r(t, n = {}) {
         s ? o.catch((e) => Promise.reject(e.message)) : o,
         new Promise((e, t) => {
           setTimeout(() => {
-            t(new Error(`${Function.name}: 请求超时, 请检查网络后重试`));
+            t(
+              new Error(
+                `${Function.name}: 请求超时, 请检查网络后重试`
+              )
+            );
           }, n);
         })
       ]);
@@ -583,7 +696,8 @@ class i {
         const { key: e, path: n } = t.match(i.#u)?.groups;
         t = e;
         let r = i.getItem(t, {});
-        ("object" != typeof r && (r = {}), (s = a.get(r, n)));
+        ("object" != typeof r && (r = {}),
+          (s = a.get(r, n)));
         try {
           s = JSON.parse(s);
         } catch {}
@@ -605,7 +719,8 @@ class i {
             ((i.data = i.data ?? {}), (s = i.data[t]));
             break;
           case "Node.js":
-            ((i.data = i.nodeBackend.load(i.dataFile)), (s = i.data?.[t]));
+            ((i.data = i.nodeBackend.load(i.dataFile)),
+              (s = i.data?.[t]));
             break;
           default:
             s = i.data?.[t] || null;
@@ -625,7 +740,9 @@ class i {
         const { key: e, path: r } = t.match(i.#u)?.groups;
         t = e;
         let o = i.getItem(t, {});
-        ("object" != typeof o && (o = {}), a.set(o, r, n), (s = i.setItem(t, o)));
+        ("object" != typeof o && (o = {}),
+          a.set(o, r, n),
+          (s = i.setItem(t, o)));
         break;
       }
       default:
@@ -641,7 +758,9 @@ class i {
             s = $prefs.setValueForKey(n, t);
             break;
           case "Worker":
-            ((i.data = i.data ?? {}), (i.data[t] = n), (s = !0));
+            ((i.data = i.data ?? {}),
+              (i.data[t] = n),
+              (s = !0));
             break;
           case "Node.js":
             ((i.data = i.nodeBackend.load(i.dataFile)),
@@ -662,7 +781,9 @@ class i {
         const { key: e, path: s } = t.match(i.#u)?.groups;
         t = e;
         let r = i.getItem(t);
-        ("object" != typeof r && (r = {}), a.unset(r, s), (n = i.setItem(t, r)));
+        ("object" != typeof r && (r = {}),
+          a.unset(r, s),
+          (n = i.setItem(t, r)));
         break;
       }
       default:
@@ -681,7 +802,9 @@ class i {
             n = $prefs.removeValueForKey(t);
             break;
           case "Worker":
-            ((i.data = i.data ?? {}), delete i.data[t], (n = !0));
+            ((i.data = i.data ?? {}),
+              delete i.data[t],
+              (n = !0));
             break;
           case "Node.js":
             ((i.data = i.nodeBackend.load(i.dataFile)),
@@ -727,10 +850,13 @@ class o {
         e.split("&")
           .map((e) => {
             const t = e.indexOf("=");
-            return t < 0 ? [e, ""] : [e.slice(0, t), e.slice(t + 1)];
+            return t < 0
+              ? [e, ""]
+              : [e.slice(0, t), e.slice(t + 1)];
           })
           .forEach(([e, t]) => {
-            (this.#c.push(e ? this.#g(e) : e), this.#d.push(this.#g(t)));
+            (this.#c.push(e ? this.#g(e) : e),
+              this.#d.push(this.#g(t)));
           });
         break;
       case "object":
@@ -739,7 +865,8 @@ class o {
             (this.#c.push(e), this.#d.push(t));
           });
         else if (Symbol.iterator in Object(e))
-          for (const [t, a] of e) (this.#c.push(t), this.#d.push(a));
+          for (const [t, a] of e)
+            (this.#c.push(t), this.#d.push(a));
     }
     (this.#h(this.#c, this.#d), (this.#p = t));
   }
@@ -753,7 +880,11 @@ class o {
   #f(e) {
     return encodeURIComponent(e)
       .replace(/%20/g, "+")
-      .replace(/[!'()~]/g, (e) => `%${e.charCodeAt(0).toString(16).toUpperCase()}`);
+      .replace(
+        /[!'()~]/g,
+        (e) =>
+          `%${e.charCodeAt(0).toString(16).toUpperCase()}`
+      );
   }
   #h(e, t) {
     (0 === e.length
@@ -775,11 +906,14 @@ class o {
       this.#p?.(this.#m));
   }
   append(e, t) {
-    (this.#c.push(e), this.#d.push(t), this.#h(this.#c, this.#d));
+    (this.#c.push(e),
+      this.#d.push(t),
+      this.#h(this.#c, this.#d));
   }
   delete(e, t) {
     for (; this.#c.indexOf(e) > -1;)
-      (this.#d.splice(this.#c.indexOf(e), 1), this.#c.splice(this.#c.indexOf(e), 1));
+      (this.#d.splice(this.#c.indexOf(e), 1),
+        this.#c.splice(this.#c.indexOf(e), 1));
     this.#h(this.#c, this.#d);
   }
   entries() {
@@ -803,7 +937,9 @@ class o {
       let a = !0;
       const n = [];
       ((this.#c = this.#c.filter((s, r) =>
-        s !== e ? (n.push(this.#d[r]), !0) : !!a && ((a = !1), n.push(t), !0)
+        s !== e
+          ? (n.push(this.#d[r]), !0)
+          : !!a && ((a = !1), n.push(t), !0)
       )),
         (this.#d = n),
         this.#h(this.#c, this.#d));
@@ -826,7 +962,9 @@ class l {
     switch (typeof e) {
       case "string": {
         const a = /^(blob:|file:)?[a-zA-z]+:\/\/.*/.test(e),
-          n = !!t && /^(blob:|file:)?[a-zA-z]+:\/\/.*/.test(t);
+          n =
+            !!t &&
+            /^(blob:|file:)?[a-zA-z]+:\/\/.*/.test(t);
         if (a) this.href = e;
         else {
           if (!n)
@@ -865,10 +1003,13 @@ class l {
   }
   set hash(e) {
     0 !== e.length &&
-      (e.startsWith("#") && (e = e.slice(1)), (this.#y.hash = `#${encodeURIComponent(e)}`));
+      (e.startsWith("#") && (e = e.slice(1)),
+      (this.#y.hash = `#${encodeURIComponent(e)}`));
   }
   get host() {
-    return this.port.length > 0 ? `${this.hostname}:${this.port}` : this.hostname;
+    return this.port.length > 0
+      ? `${this.hostname}:${this.port}`
+      : this.hostname;
   }
   set host(e) {
     [this.hostname, this.port] = e.split(":", 2);
@@ -883,12 +1024,16 @@ class l {
     let e = "";
     return (
       this.username.length > 0 &&
-        ((e += this.username), this.password.length > 0 && (e += `:${this.password}`), (e += "@")),
+        ((e += this.username),
+        this.password.length > 0 &&
+          (e += `:${this.password}`),
+        (e += "@")),
       `${this.protocol}//${e}${this.host}${this.pathname}${this.search}${this.hash}`
     );
   }
   set href(e) {
-    (e.startsWith("blob:") || e.startsWith("file:")) && (e = e.slice(5));
+    (e.startsWith("blob:") || e.startsWith("file:")) &&
+      (e = e.slice(5));
     const t = e.match(l.#b);
     if (!t) throw new TypeError("Invalid URL format.");
     this.protocol = t.groups.scheme ?? "";
@@ -908,13 +1053,15 @@ class l {
     return encodeURIComponent(this.#y.password);
   }
   set password(e) {
-    this.username.length > 0 && (this.#y.password = e ?? "");
+    this.username.length > 0 &&
+      (this.#y.password = e ?? "");
   }
   get pathname() {
     return `/${this.#y.pathname}`;
   }
   set pathname(e) {
-    ((e = `${e}`).startsWith("/") && (e = e.slice(1)), (this.#y.pathname = e));
+    ((e = `${e}`).startsWith("/") && (e = e.slice(1)),
+      (this.#y.pathname = e));
   }
   get port() {
     if (Number.isNaN(this.#y.port)) return "";
@@ -936,10 +1083,13 @@ class l {
     return `${this.#y.protocol}:`;
   }
   set protocol(e) {
-    (e.endsWith(":") && (e = e.slice(0, -1)), (this.#y.protocol = e));
+    (e.endsWith(":") && (e = e.slice(0, -1)),
+      (this.#y.protocol = e));
   }
   get search() {
-    return this.#y.search.length > 0 ? `?${this.#y.search}` : "";
+    return this.#y.search.length > 0
+      ? `?${this.#y.search}`
+      : "";
   }
   set search(e) {
     ((e = `${e}`).startsWith("?") && (e = e.slice(1)),
@@ -979,11 +1129,24 @@ const u = Symbol("XML_ORDER");
 class c {
   static name = "XML";
   static version = "0.4.5";
-  static about = () => console.log(`\n🟧 ${this.name} v${this.version}\n`);
+  static about = () =>
+    console.log(`\n🟧 ${this.name} v${this.version}\n`);
   static #N = "@";
   static #w = "#";
-  static #k = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&apos;": "'", "&quot;": '"' };
-  static #S = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&apos;", '"': "&quot;" };
+  static #k = {
+    "&amp;": "&",
+    "&lt;": "<",
+    "&gt;": ">",
+    "&apos;": "'",
+    "&quot;": '"'
+  };
+  static #S = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "'": "&apos;",
+    '"': "&quot;"
+  };
   static parse(e = new String(), t = "") {
     const a = this.#k,
       n = this.#N,
@@ -1018,14 +1181,24 @@ class c {
                           if (!s) continue;
                           r || (r = {});
                           const u = s.indexOf("=");
-                          if (u < 0) ((s = n + s), (i = null));
+                          if (u < 0)
+                            ((s = n + s), (i = null));
                           else {
-                            ((i = s.substr(u + 1).replace(/^\s+/, "")),
-                              (s = n + s.substr(0, u).replace(/\s+$/, "")));
+                            ((i = s
+                              .substr(u + 1)
+                              .replace(/^\s+/, "")),
+                              (s =
+                                n +
+                                s
+                                  .substr(0, u)
+                                  .replace(/\s+$/, "")));
                             const e = i[0];
                             (e !== i[i.length - 1] ||
                               ("'" !== e && '"' !== e) ||
-                              (i = i.substr(1, i.length - 2)),
+                              (i = i.substr(
+                                1,
+                                i.length - 2
+                              )),
                               (i = o(i)));
                           }
                           (t && (i = t(s, i)), c(r, s, i));
@@ -1040,19 +1213,26 @@ class c {
                       : { [d]: void 0 }),
               "plist" === d)
             ) {
-              const e = p.find((e) => "string" != typeof e || e.trim());
+              const e = p.find(
+                (e) => "string" != typeof e || e.trim()
+              );
               r = Object.assign(r, i(e, a));
             } else
               p?.forEach?.((t, n) => {
                 const i = e(t, a);
-                if ("string" == typeof t) c(r, s, i, void 0, l);
+                if ("string" == typeof t)
+                  c(r, s, i, void 0, l);
                 else {
-                  const e = void 0 !== t.raw || t.tag || t.children ? void 0 : p?.[n - 1]?.name;
+                  const e =
+                    void 0 !== t.raw || t.tag || t.children
+                      ? void 0
+                      : p?.[n - 1]?.name;
                   c(r, t.name, i, e, l);
                 }
               });
             (p && 0 === p.length && c(r, s, null, void 0),
-              l.length && Object.defineProperty(r, u, { value: l }),
+              l.length &&
+                Object.defineProperty(r, u, { value: l }),
               a && (r = a(d || "", r)));
             break;
           }
@@ -1060,10 +1240,16 @@ class c {
         return r;
         function c(e, t, a, n = t, s) {
           if (void 0 !== a) {
-            const i = void 0 !== n && Object.prototype.hasOwnProperty.call(e, n),
+            const i =
+                void 0 !== n &&
+                Object.prototype.hasOwnProperty.call(e, n),
               o = i ? e[n] : void 0,
               l = Array.isArray(o) ? o.length : i ? 1 : 0;
-            (Array.isArray(o) ? o.push(a) : i ? r(e, n, [o, a]) : r(e, t, a),
+            (Array.isArray(o)
+              ? o.push(a)
+              : i
+                ? r(e, n, [o, a])
+                : r(e, t, a),
               s?.push([i ? n : t, l]));
           }
           function r(e, t, a) {
@@ -1098,7 +1284,9 @@ class c {
             let i = {};
             switch (a[0]) {
               case "/": {
-                const t = e.replace(/^\/|[\s/].*$/g, "").toLowerCase();
+                const t = e
+                  .replace(/^\/|[\s/].*$/g, "")
+                  .toLowerCase();
                 for (; r.length;) {
                   const e = s?.name?.toLowerCase?.();
                   if (((s = r.pop()), e === t)) break;
@@ -1111,9 +1299,14 @@ class c {
               case "!":
                 (/!\[CDATA\[([\s\S]*?)\]\]/.test(e)
                   ? ((i.name = "!CDATA"),
-                    (i.raw = e.match(/!\[CDATA\[(?<raw>[\s\S]*?)\]\]/)?.groups?.raw))
+                    (i.raw = e.match(
+                      /!\[CDATA\[(?<raw>[\s\S]*?)\]\]/
+                    )?.groups?.raw))
                   : /!--([\s\S]*?)--/.test(e)
-                    ? ((i.name = "!--"), (i.raw = e.match(/!--(?<raw>[\s\S]*?)--/)?.groups?.raw))
+                    ? ((i.name = "!--"),
+                      (i.raw = e.match(
+                        /!--(?<raw>[\s\S]*?)--/
+                      )?.groups?.raw))
                     : ((i.name = a), (i.raw = t.join(" "))),
                   u(i));
                 break;
@@ -1123,7 +1316,10 @@ class c {
                     const t = { children: [] };
                     e = e.replace(/\s*\/?$/, "");
                     const a = e.search(/[\s='"/]/);
-                    a < 0 ? (t.name = e) : ((t.name = e.substr(0, a)), (t.tag = e.substr(a)));
+                    a < 0
+                      ? (t.name = e)
+                      : ((t.name = e.substr(0, a)),
+                        (t.tag = e.substr(a)));
                     return t;
                   })(e)),
                   u(i),
@@ -1153,7 +1349,9 @@ class c {
         case "object": {
           const n = e.name,
             s = ["plist", "dict", "array"].includes(n)
-              ? e.children.filter((e) => "string" != typeof e || e.trim())
+              ? e.children.filter(
+                  (e) => "string" != typeof e || e.trim()
+                )
               : e.children;
           switch (((a = {}), n)) {
             case "plist": {
@@ -1166,14 +1364,16 @@ class c {
               ((e = (function (e, t) {
                 var a = 0,
                   n = [];
-                for (; a < e.length;) n.push(e.slice(a, (a += t)));
+                for (; a < e.length;)
+                  n.push(e.slice(a, (a += t)));
                 return n;
               })(e, 2)),
                 (a = Object.fromEntries(e)));
               break;
             }
             case "array":
-              (Array.isArray(a) || (a = []), (a = s.map((e) => i(e, t))));
+              (Array.isArray(a) || (a = []),
+                (a = s.map((e) => i(e, t))));
               break;
             case "key":
               a = s[0];
@@ -1205,14 +1405,24 @@ class c {
       return a;
     }
     function o(e) {
-      return e.replace(/(&(?:lt|gt|amp|apos|quot|#(?:\d{1,7}|x[0-9a-fA-F]{1,6}));)/g, (e) => {
-        if ("#" === e[1]) {
-          const t =
-            "x" === e[2] ? Number.parseInt(e.substr(3), 16) : Number.parseInt(e.substr(2), 10);
-          if (t >= 0 && t <= 1114111 && !(t >= 55296 && t <= 57343)) return String.fromCodePoint(t);
+      return e.replace(
+        /(&(?:lt|gt|amp|apos|quot|#(?:\d{1,7}|x[0-9a-fA-F]{1,6}));)/g,
+        (e) => {
+          if ("#" === e[1]) {
+            const t =
+              "x" === e[2]
+                ? Number.parseInt(e.substr(3), 16)
+                : Number.parseInt(e.substr(2), 10);
+            if (
+              t >= 0 &&
+              t <= 1114111 &&
+              !(t >= 55296 && t <= 57343)
+            )
+              return String.fromCodePoint(t);
+          }
+          return a[e] || e;
         }
-        return a[e] || e;
-      });
+      );
     }
   }
   static stringify(e = new Object(), t = "") {
@@ -1225,15 +1435,19 @@ class c {
     function* i(e) {
       const t = new Map();
       for (const [a, n] of e[u] ?? []) {
-        if (!Object.prototype.hasOwnProperty.call(e, a)) continue;
+        if (!Object.prototype.hasOwnProperty.call(e, a))
+          continue;
         const s = e[a];
-        (Array.isArray(s) ? n < s.length && (yield [a, s[n]]) : 0 === n && (yield [a, s]),
+        (Array.isArray(s)
+          ? n < s.length && (yield [a, s[n]])
+          : 0 === n && (yield [a, s]),
           t.set(a, n + 1));
       }
       for (const a of Object.keys(e)) {
         if (a[0] === n) continue;
         const s = Array.isArray(e[a]) ? e[a] : [e[a]];
-        for (let e = t.get(a) ?? 0; e < s.length; e++) yield [a, s[e]];
+        for (let e = t.get(a) ?? 0; e < s.length; e++)
+          yield [a, s[e]];
       }
     }
     function o(e, a, r) {
@@ -1241,27 +1455,42 @@ class c {
       let u = "";
       switch (typeof e) {
         case "object":
-          if (Array.isArray(e)) u = e.map((e) => o(e, a, r)).join(t ? "\n" : "");
+          if (Array.isArray(e))
+            u = e
+              .map((e) => o(e, a, r))
+              .join(t ? "\n" : "");
           else {
             let g = "",
               d = !1;
             for (const t of Object.keys(e))
               t[0] === n
                 ? (g +=
-                    null === e[t] ? ` ${t.substring(1)}` : ` ${t.substring(1)}="${c(e[t] ?? "")}"`)
+                    null === e[t]
+                      ? ` ${t.substring(1)}`
+                      : ` ${t.substring(1)}="${c(e[t] ?? "")}"`)
                 : void 0 === e[t]
                   ? (a = t)
                   : (d = !0);
-            if (((u += `${r}<${a}${g}${d ? "" : "/"}>`), d)) {
+            if (
+              ((u += `${r}<${a}${g}${d ? "" : "/"}>`), d)
+            ) {
               const n =
                   t &&
-                  !Object.prototype.hasOwnProperty.call(e, s) &&
-                  !Object.prototype.hasOwnProperty.call(e, "!CDATA"),
+                  !Object.prototype.hasOwnProperty.call(
+                    e,
+                    s
+                  ) &&
+                  !Object.prototype.hasOwnProperty.call(
+                    e,
+                    "!CDATA"
+                  ),
                 c = n ? r + t : "",
                 g =
                   "plist" === a
                     ? l(e, a, c)
-                    : Array.from(i(e), ([e, t]) => o(t, e, c)).join(n ? "\n" : "");
+                    : Array.from(i(e), ([e, t]) =>
+                        o(t, e, c)
+                      ).join(n ? "\n" : "");
               u += `${n && g ? "\n" : ""}${g}${n && g ? `\n${r}` : ""}</${a}>`;
             }
           }
@@ -1310,9 +1539,13 @@ class c {
             i = t ? "\n" : "";
           let o, u;
           (Array.isArray(e)
-            ? ((o = e.map((e) => l(e, a, r)).join(i)), (u = "array"))
+            ? ((o = e.map((e) => l(e, a, r)).join(i)),
+              (u = "array"))
             : ((o = Object.entries(e)
-                .flatMap(([e, t]) => [`${r}<key>${c(e)}</key>`, l(t, e, r)])
+                .flatMap(([e, t]) => [
+                  `${r}<key>${c(e)}</key>`,
+                  l(t, e, r)
+                ])
                 .join(i)),
               (u = "dict")),
             (s = `${n}<${u}>${o ? `${i}${o}${i}${n}` : ""}</${u}>`));
@@ -1329,22 +1562,34 @@ class c {
 class g {
   static name = "WebVTT";
   static version = "2.2.0";
-  static about = () => console.log(`\n🟧 ${this.name} v${this.version}\n`);
+  static about = () =>
+    console.log(`\n🟧 ${this.name} v${this.version}\n`);
   static parse(
     e = new String(),
-    t = { milliseconds: !0, timeStamp: !0, line: "single", lineBreak: "\n" }
+    t = {
+      milliseconds: !0,
+      timeStamp: !0,
+      line: "single",
+      lineBreak: "\n"
+    }
   ) {
     const a = t.milliseconds
         ? /^((?<index>\d+)(\r\n|\r|\n))?(?<timing>(?<startTime>[0-9:.,]+) --> (?<endTime>[0-9:.,]+)) ?(?<settings>.+)?[^](?<text>[\s\S]*)?$/
         : /^((?<index>\d+)(\r\n|\r|\n))?(?<timing>(?<startTime>[0-9:]+)[0-9.,]+ --> (?<endTime>[0-9:]+)[0-9.,]+) ?(?<settings>.+)?[^](?<text>[\s\S]*)?$/,
       n = e.split(/\r\n\r\n|\r\r|\n\n/),
-      s = { headers: {}, comments: [], style: "", body: [] };
+      s = {
+        headers: {},
+        comments: [],
+        style: "",
+        body: []
+      };
     return (
       n.forEach((e) => {
         switch ((e = e.trim()).substring(0, 5).trim()) {
           case "WEBVT": {
             let t = e.split(/\r\n|\r|\n/);
-            ((s.headers.type = t.shift()), (s.headers.options = t));
+            ((s.headers.type = t.shift()),
+              (s.headers.options = t));
             break;
           }
           case "NOTE":
@@ -1360,17 +1605,36 @@ class g {
             if (n) {
               if (
                 ("WEBVTT" !== s.headers?.type &&
-                  ((n.timing = n?.timing?.replace?.(",", ".")),
-                  (n.startTime = n?.startTime?.replace?.(",", ".")),
-                  (n.endTime = n?.endTime?.replace?.(",", "."))),
+                  ((n.timing = n?.timing?.replace?.(
+                    ",",
+                    "."
+                  )),
+                  (n.startTime = n?.startTime?.replace?.(
+                    ",",
+                    "."
+                  )),
+                  (n.endTime = n?.endTime?.replace?.(
+                    ",",
+                    "."
+                  ))),
                 t.timeStamp)
               ) {
-                let e = n?.startTime?.replace?.(/(.*)/, "1970-01-01T$1Z");
-                n.timeStamp = t.milliseconds ? Date.parse(e) : Date.parse(e) / 1e3;
+                let e = n?.startTime?.replace?.(
+                  /(.*)/,
+                  "1970-01-01T$1Z"
+                );
+                n.timeStamp = t.milliseconds
+                  ? Date.parse(e)
+                  : Date.parse(e) / 1e3;
               }
-              switch (((n.text = n?.text?.trimEnd?.()), t.line)) {
+              switch (
+                ((n.text = n?.text?.trimEnd?.()), t.line)
+              ) {
                 case "single":
-                  n.text = n?.text?.replace?.(/\r\n|\r|\n/, " ");
+                  n.text = n?.text?.replace?.(
+                    /\r\n|\r|\n/,
+                    " "
+                  );
                   break;
                 case "multi":
                   n.text = n?.text?.split?.(/\r\n|\r|\n/);
@@ -1384,19 +1648,31 @@ class g {
   }
   static stringify(
     e = { headers: {}, comments: [], style: "", body: [] },
-    t = { milliseconds: !0, timeStamp: !0, line: "single", lineBreak: "\n" }
+    t = {
+      milliseconds: !0,
+      timeStamp: !0,
+      line: "single",
+      lineBreak: "\n"
+    }
   ) {
     return (
       [
-        (e.headers = [e.headers?.type || "", e.headers?.options || ""]
+        (e.headers = [
+          e.headers?.type || "",
+          e.headers?.options || ""
+        ]
           .flat(1 / 0)
           .join(t.lineBreak)),
         (e.comments = e?.comments?.join?.(t.lineBreak)),
-        (e.style = e?.style?.length > 0 ? ["STYLE", e.style].join(t.lineBreak) : ""),
+        (e.style =
+          e?.style?.length > 0
+            ? ["STYLE", e.style].join(t.lineBreak)
+            : ""),
         (e.body = e.body
           .map(
             (e) => (
-              Array.isArray(e.text) && (e.text = e.text.join(t.lineBreak)),
+              Array.isArray(e.text) &&
+                (e.text = e.text.join(t.lineBreak)),
               (e = `${e.index ? e.index + t.lineBreak : ""}${e.timing} ${e?.settings ?? ""}${t.lineBreak}${e.text}`)
             )
           )
@@ -1411,7 +1687,10 @@ class g {
 }
 var d = {
   Universal: {
-    Settings: { Types: ["Official", "Translate"], Languages: ["AUTO", "ZH"] },
+    Settings: {
+      Types: ["Official", "Translate"],
+      Languages: ["AUTO", "ZH"]
+    },
     Configs: {
       Languages: {
         AUTO: [
@@ -1439,7 +1718,15 @@ var d = {
         DA: ["da", "da-DK", "dan"],
         DE: ["de", "de-DE", "deu"],
         EL: ["el", "el-GR", "ell"],
-        EN: ["en", "en-US", "eng", "en-GB", "en-UK", "en-CA", "en-US SDH"],
+        EN: [
+          "en",
+          "en-US",
+          "eng",
+          "en-GB",
+          "en-UK",
+          "en-CA",
+          "en-US SDH"
+        ],
         "EN-CA": ["en-CA", "en", "eng"],
         "EN-GB": ["en-UK", "en", "eng"],
         "EN-US": ["en-US", "en", "eng"],
@@ -1488,11 +1775,35 @@ var d = {
           "yue-Hant",
           "yue"
         ],
-        "ZH-CN": ["zh-CN", "zh-Hans", "cmn-Hans", "zh-Hans-SG", "zho"],
-        "ZH-HANS": ["zh-Hans", "zh-Hans-SG", "cmn-Hans", "zh-CN", "zho"],
+        "ZH-CN": [
+          "zh-CN",
+          "zh-Hans",
+          "cmn-Hans",
+          "zh-Hans-SG",
+          "zho"
+        ],
+        "ZH-HANS": [
+          "zh-Hans",
+          "zh-Hans-SG",
+          "cmn-Hans",
+          "zh-CN",
+          "zho"
+        ],
         "ZH-HK": ["zh-HK", "yue-Hant", "yue", "zho"],
-        "ZH-TW": ["zh-TW", "zh-Hant-TW", "zh-Hant", "cmn-Hant", "zho"],
-        "ZH-HANT": ["zh-Hant", "zh-Hant-TW", "cmn-Hant", "zh-TW", "zho"],
+        "ZH-TW": [
+          "zh-TW",
+          "zh-Hant-TW",
+          "zh-Hant",
+          "cmn-Hant",
+          "zho"
+        ],
+        "ZH-HANT": [
+          "zh-Hant",
+          "zh-Hant-TW",
+          "cmn-Hant",
+          "zh-TW",
+          "zho"
+        ],
         YUE: ["yue", "yue-Hant", "zh-HK", "zho"],
         "YUE-HK": ["yue-Hant", "yue", "zh-HK", "zho"]
       }
@@ -1552,275 +1863,1443 @@ var d = {
       },
       translationLanguages: {
         DESKTOP: [
-          { languageCode: "sq", languageName: { simpleText: "Shqip - 阿尔巴尼亚语" } },
-          { languageCode: "ak", languageName: { simpleText: "Ákán - 阿肯语" } },
-          { languageCode: "ar", languageName: { simpleText: "العربية - 阿拉伯语" } },
-          { languageCode: "am", languageName: { simpleText: "አማርኛ - 阿姆哈拉语" } },
-          { languageCode: "as", languageName: { simpleText: "অসমীয়া - 阿萨姆语" } },
-          { languageCode: "az", languageName: { simpleText: "آذربايجان ديلی - 阿塞拜疆语" } },
-          { languageCode: "ee", languageName: { simpleText: "Èʋegbe - 埃维语" } },
-          { languageCode: "ay", languageName: { simpleText: "Aymar aru - 艾马拉语" } },
-          { languageCode: "ga", languageName: { simpleText: "Gaeilge - 爱尔兰语" } },
-          { languageCode: "et", languageName: { simpleText: "Eesti - 爱沙尼亚语" } },
-          { languageCode: "or", languageName: { simpleText: "ଓଡ଼ିଆ - 奥里亚语" } },
-          { languageCode: "om", languageName: { simpleText: "Afaan Oromoo - 奥罗莫语" } },
-          { languageCode: "eu", languageName: { simpleText: "Euskara - 巴斯克语" } },
-          { languageCode: "be", languageName: { simpleText: "Беларуская - 白俄罗斯语" } },
-          { languageCode: "bg", languageName: { simpleText: "Български - 保加利亚语" } },
-          { languageCode: "nso", languageName: { simpleText: "Sesotho sa Leboa - 北索托语" } },
-          { languageCode: "is", languageName: { simpleText: "Íslenska - 冰岛语" } },
-          { languageCode: "pl", languageName: { simpleText: "Polski - 波兰语" } },
-          { languageCode: "bs", languageName: { simpleText: "Bosanski - 波斯尼亚语" } },
-          { languageCode: "fa", languageName: { simpleText: "فارسی - 波斯语" } },
-          { languageCode: "bho", languageName: { simpleText: "भोजपुरी - 博杰普尔语" } },
-          { languageCode: "ts", languageName: { simpleText: "Xitsonga - 聪加语" } },
-          { languageCode: "tt", languageName: { simpleText: "Татарча - 鞑靼语" } },
-          { languageCode: "da", languageName: { simpleText: "Dansk - 丹麦语" } },
-          { languageCode: "de", languageName: { simpleText: "Deutsch - 德语" } },
-          { languageCode: "dv", languageName: { simpleText: "ދިވެހިބަސް - 迪维希语" } },
-          { languageCode: "ru", languageName: { simpleText: "Русский - 俄语" } },
-          { languageCode: "fr", languageName: { simpleText: "français - 法语" } },
-          { languageCode: "sa", languageName: { simpleText: "संस्कृतम् - 梵语" } },
-          { languageCode: "fil", languageName: { simpleText: "Filipino - 菲律宾语" } },
-          { languageCode: "fi", languageName: { simpleText: "suomi - 芬兰语" } },
-          { languageCode: "km", languageName: { simpleText: "ភាសាខ្មែរ - 高棉语" } },
-          { languageCode: "ka", languageName: { simpleText: "ქართული - 格鲁吉亚语" } },
-          { languageCode: "gu", languageName: { simpleText: "ગુજરાતી - 古吉拉特语" } },
-          { languageCode: "gn", languageName: { simpleText: "Avañe'ẽ - 瓜拉尼语" } },
-          { languageCode: "kk", languageName: { simpleText: "Қазақ тілі - 哈萨克语" } },
-          { languageCode: "ht", languageName: { simpleText: "Kreyòl ayisyen - 海地克里奥尔语" } },
-          { languageCode: "ko", languageName: { simpleText: "한국어 - 韩语" } },
-          { languageCode: "ha", languageName: { simpleText: "هَوُسَ - 豪萨语" } },
-          { languageCode: "nl", languageName: { simpleText: "Nederlands - 荷兰语" } },
-          { languageCode: "gl", languageName: { simpleText: "Galego - 加利西亚语" } },
-          { languageCode: "ca", languageName: { simpleText: "català - 加泰罗尼亚语" } },
-          { languageCode: "cs", languageName: { simpleText: "čeština - 捷克语" } },
-          { languageCode: "kn", languageName: { simpleText: "ಕನ್ನಡ - 卡纳达语" } },
-          { languageCode: "ky", languageName: { simpleText: "кыргыз тили - 吉尔吉斯语" } },
-          { languageCode: "xh", languageName: { simpleText: "isiXhosa - 科萨语" } },
-          { languageCode: "co", languageName: { simpleText: "corsu - 科西嘉语" } },
-          { languageCode: "hr", languageName: { simpleText: "hrvatski - 克罗地亚语" } },
-          { languageCode: "qu", languageName: { simpleText: "Runa Simi - 克丘亚语" } },
-          { languageCode: "ku", languageName: { simpleText: "Kurdî - 库尔德语" } },
-          { languageCode: "la", languageName: { simpleText: "lingua latīna - 拉丁语" } },
-          { languageCode: "lv", languageName: { simpleText: "latviešu valoda - 拉脱维亚语" } },
-          { languageCode: "lo", languageName: { simpleText: "ພາສາລາວ - 老挝语" } },
-          { languageCode: "lt", languageName: { simpleText: "lietuvių kalba - 立陶宛语" } },
-          { languageCode: "ln", languageName: { simpleText: "lingála - 林加拉语" } },
-          { languageCode: "lg", languageName: { simpleText: "Luganda - 卢干达语" } },
-          { languageCode: "lb", languageName: { simpleText: "Lëtzebuergesch - 卢森堡语" } },
-          { languageCode: "rw", languageName: { simpleText: "Kinyarwanda - 卢旺达语" } },
-          { languageCode: "ro", languageName: { simpleText: "Română - 罗马尼亚语" } },
-          { languageCode: "mt", languageName: { simpleText: "Malti - 马耳他语" } },
-          { languageCode: "mr", languageName: { simpleText: "मराठी - 马拉地语" } },
-          { languageCode: "mg", languageName: { simpleText: "Malagasy - 马拉加斯语" } },
-          { languageCode: "ml", languageName: { simpleText: "മലയാളം - 马拉雅拉姆语" } },
-          { languageCode: "ms", languageName: { simpleText: "bahasa Melayu - 马来语" } },
-          { languageCode: "mk", languageName: { simpleText: "македонски јазик - 马其顿语" } },
-          { languageCode: "mi", languageName: { simpleText: "te reo Māori - 毛利语" } },
-          { languageCode: "mn", languageName: { simpleText: "Монгол хэл - 蒙古语" } },
-          { languageCode: "bn", languageName: { simpleText: "বাংলা - 孟加拉语" } },
-          { languageCode: "my", languageName: { simpleText: "ဗမာစာ - 缅甸语" } },
-          { languageCode: "hmn", languageName: { simpleText: "Hmoob - 苗语" } },
-          { languageCode: "af", languageName: { simpleText: "Afrikaans - 南非荷兰语" } },
-          { languageCode: "st", languageName: { simpleText: "Sesotho - 南索托语" } },
-          { languageCode: "ne", languageName: { simpleText: "नेपाली - 尼泊尔语" } },
-          { languageCode: "no", languageName: { simpleText: "Norsk - 挪威语" } },
-          { languageCode: "pa", languageName: { simpleText: "ਪੰਜਾਬੀ - 旁遮普语" } },
-          { languageCode: "pt", languageName: { simpleText: "Português - 葡萄牙语" } },
-          { languageCode: "ps", languageName: { simpleText: "پښتو - 普什图语" } },
-          { languageCode: "ny", languageName: { simpleText: "chiCheŵa - 齐切瓦语" } },
-          { languageCode: "ja", languageName: { simpleText: "日本語 - 日语" } },
-          { languageCode: "sv", languageName: { simpleText: "Svenska - 瑞典语" } },
-          { languageCode: "sm", languageName: { simpleText: "Gagana fa'a Samoa - 萨摩亚语" } },
-          { languageCode: "sr", languageName: { simpleText: "Српски језик - 塞尔维亚语" } },
-          { languageCode: "si", languageName: { simpleText: "සිංහල - 僧伽罗语" } },
-          { languageCode: "sn", languageName: { simpleText: "ChiShona - 绍纳语" } },
-          { languageCode: "eo", languageName: { simpleText: "Esperanto - 世界语" } },
-          { languageCode: "sk", languageName: { simpleText: "slovenčina - 斯洛伐克语" } },
-          { languageCode: "sl", languageName: { simpleText: "slovenščina - 斯洛文尼亚语" } },
-          { languageCode: "sw", languageName: { simpleText: "Kiswahili - 斯瓦希里语" } },
-          { languageCode: "gd", languageName: { simpleText: "Gàidhlig - 苏格兰盖尔语" } },
-          { languageCode: "ceb", languageName: { simpleText: "Binisaya - 宿务语" } },
-          { languageCode: "so", languageName: { simpleText: "Soomaaliga - 索马里语" } },
-          { languageCode: "tg", languageName: { simpleText: "тоҷикӣ - 塔吉克语" } },
-          { languageCode: "te", languageName: { simpleText: "తెలుగు - 泰卢固语" } },
-          { languageCode: "ta", languageName: { simpleText: "தமிழ் - 泰米尔语" } },
-          { languageCode: "th", languageName: { simpleText: "ไทย - 泰语" } },
-          { languageCode: "ti", languageName: { simpleText: "ትግርኛ - 提格利尼亚语" } },
-          { languageCode: "tr", languageName: { simpleText: "Türkçe - 土耳其语" } },
-          { languageCode: "tk", languageName: { simpleText: "Türkmen - 土库曼语" } },
-          { languageCode: "cy", languageName: { simpleText: "Cymraeg - 威尔士语" } },
-          { languageCode: "ug", languageName: { simpleText: "ئۇيغۇرچە - 维吾尔语" } },
-          { languageCode: "und", languageName: { simpleText: "Unknown - 未知语言" } },
-          { languageCode: "ur", languageName: { simpleText: "اردو - 乌尔都语" } },
-          { languageCode: "uk", languageName: { simpleText: "українська - 乌克兰语" } },
-          { languageCode: "uz", languageName: { simpleText: "O'zbek - 乌兹别克语" } },
-          { languageCode: "es", languageName: { simpleText: "Español - 西班牙语" } },
-          { languageCode: "fy", languageName: { simpleText: "Frysk - 西弗里西亚语" } },
-          { languageCode: "iw", languageName: { simpleText: "עברית - 希伯来语" } },
-          { languageCode: "el", languageName: { simpleText: "Ελληνικά - 希腊语" } },
-          { languageCode: "haw", languageName: { simpleText: "ʻŌlelo Hawaiʻi - 夏威夷语" } },
-          { languageCode: "sd", languageName: { simpleText: "سنڌي - 信德语" } },
-          { languageCode: "hu", languageName: { simpleText: "magyar - 匈牙利语" } },
-          { languageCode: "su", languageName: { simpleText: "Basa Sunda - 巽他语" } },
-          { languageCode: "hy", languageName: { simpleText: "հայերեն - 亚美尼亚语" } },
-          { languageCode: "ig", languageName: { simpleText: "Igbo - 伊博语" } },
-          { languageCode: "it", languageName: { simpleText: "Italiano - 意大利语" } },
-          { languageCode: "yi", languageName: { simpleText: "ייִדיש - 意第绪语" } },
-          { languageCode: "hi", languageName: { simpleText: "हिन्दी - 印地语" } },
-          { languageCode: "id", languageName: { simpleText: "Bahasa Indonesia - 印度尼西亚语" } },
-          { languageCode: "en", languageName: { simpleText: "English - 英语" } },
-          { languageCode: "yo", languageName: { simpleText: "Yorùbá - 约鲁巴语" } },
-          { languageCode: "vi", languageName: { simpleText: "Tiếng Việt - 越南语" } },
-          { languageCode: "jv", languageName: { simpleText: "Basa Jawa - 爪哇语" } },
-          { languageCode: "zh-Hant", languageName: { simpleText: "中文（繁體）- 中文（繁体）" } },
-          { languageCode: "zh-Hans", languageName: { simpleText: "中文（简体）" } },
-          { languageCode: "zu", languageName: { simpleText: "isiZulu - 祖鲁语" } },
-          { languageCode: "kri", languageName: { simpleText: "Krìì - 克里语" } }
-        ],
-        MOBILE: [
-          { languageCode: "sq", languageName: { runs: [{ text: "Shqip - 阿尔巴尼亚语" }] } },
-          { languageCode: "ak", languageName: { runs: [{ text: "Ákán - 阿肯语" }] } },
-          { languageCode: "ar", languageName: { runs: [{ text: "العربية - 阿拉伯语" }] } },
-          { languageCode: "am", languageName: { runs: [{ text: "አማርኛ - 阿姆哈拉语" }] } },
-          { languageCode: "as", languageName: { runs: [{ text: "অসমীয়া - 阿萨姆语" }] } },
-          { languageCode: "az", languageName: { runs: [{ text: "Azərbaycanca - 阿塞拜疆语" }] } },
-          { languageCode: "ee", languageName: { runs: [{ text: "Eʋegbe - 埃维语" }] } },
-          { languageCode: "ay", languageName: { runs: [{ text: "Aymar - 艾马拉语" }] } },
-          { languageCode: "ga", languageName: { runs: [{ text: "Gaeilge - 爱尔兰语" }] } },
-          { languageCode: "et", languageName: { runs: [{ text: "Eesti - 爱沙尼亚语" }] } },
-          { languageCode: "or", languageName: { runs: [{ text: "ଓଡ଼ିଆ - 奥里亚语" }] } },
-          { languageCode: "om", languageName: { runs: [{ text: "Oromoo - 奥罗莫语" }] } },
-          { languageCode: "eu", languageName: { runs: [{ text: "Euskara - 巴斯克语" }] } },
-          { languageCode: "be", languageName: { runs: [{ text: "Беларуская - 白俄罗斯语" }] } },
-          { languageCode: "bg", languageName: { runs: [{ text: "Български - 保加利亚语" }] } },
+          {
+            languageCode: "sq",
+            languageName: {
+              simpleText: "Shqip - 阿尔巴尼亚语"
+            }
+          },
+          {
+            languageCode: "ak",
+            languageName: { simpleText: "Ákán - 阿肯语" }
+          },
+          {
+            languageCode: "ar",
+            languageName: {
+              simpleText: "العربية - 阿拉伯语"
+            }
+          },
+          {
+            languageCode: "am",
+            languageName: {
+              simpleText: "አማርኛ - 阿姆哈拉语"
+            }
+          },
+          {
+            languageCode: "as",
+            languageName: {
+              simpleText: "অসমীয়া - 阿萨姆语"
+            }
+          },
+          {
+            languageCode: "az",
+            languageName: {
+              simpleText: "آذربايجان ديلی - 阿塞拜疆语"
+            }
+          },
+          {
+            languageCode: "ee",
+            languageName: { simpleText: "Èʋegbe - 埃维语" }
+          },
+          {
+            languageCode: "ay",
+            languageName: {
+              simpleText: "Aymar aru - 艾马拉语"
+            }
+          },
+          {
+            languageCode: "ga",
+            languageName: {
+              simpleText: "Gaeilge - 爱尔兰语"
+            }
+          },
+          {
+            languageCode: "et",
+            languageName: {
+              simpleText: "Eesti - 爱沙尼亚语"
+            }
+          },
+          {
+            languageCode: "or",
+            languageName: { simpleText: "ଓଡ଼ିଆ - 奥里亚语" }
+          },
+          {
+            languageCode: "om",
+            languageName: {
+              simpleText: "Afaan Oromoo - 奥罗莫语"
+            }
+          },
+          {
+            languageCode: "eu",
+            languageName: {
+              simpleText: "Euskara - 巴斯克语"
+            }
+          },
+          {
+            languageCode: "be",
+            languageName: {
+              simpleText: "Беларуская - 白俄罗斯语"
+            }
+          },
+          {
+            languageCode: "bg",
+            languageName: {
+              simpleText: "Български - 保加利亚语"
+            }
+          },
           {
             languageCode: "nso",
-            languageName: { runs: [{ text: "Sesotho sa Leboa - 北索托语" }] }
+            languageName: {
+              simpleText: "Sesotho sa Leboa - 北索托语"
+            }
           },
-          { languageCode: "is", languageName: { runs: [{ text: "Íslenska - 冰岛语" }] } },
-          { languageCode: "pl", languageName: { runs: [{ text: "Polski - 波兰语" }] } },
-          { languageCode: "bs", languageName: { runs: [{ text: "Bosanski - 波斯尼亚语" }] } },
-          { languageCode: "fa", languageName: { runs: [{ text: "فارسی - 波斯语" }] } },
-          { languageCode: "bho", languageName: { runs: [{ text: "भोजपुरी - 博杰普尔语" }] } },
-          { languageCode: "ts", languageName: { runs: [{ text: "Xitsonga - 聪加语" }] } },
-          { languageCode: "tt", languageName: { runs: [{ text: "Татарча - 鞑靼语" }] } },
-          { languageCode: "da", languageName: { runs: [{ text: "Dansk - 丹麦语" }] } },
-          { languageCode: "de", languageName: { runs: [{ text: "Deutsch - 德语" }] } },
-          { languageCode: "dv", languageName: { runs: [{ text: "ދިވެހިބަސް - 迪维希语" }] } },
-          { languageCode: "ru", languageName: { runs: [{ text: "Русский - 俄语" }] } },
-          { languageCode: "fr", languageName: { runs: [{ text: "Français - 法语" }] } },
-          { languageCode: "sa", languageName: { runs: [{ text: "संस्कृतम् - 梵语" }] } },
-          { languageCode: "fil", languageName: { runs: [{ text: "Filipino - 菲律宾语" }] } },
-          { languageCode: "fi", languageName: { runs: [{ text: "Suomi - 芬兰语" }] } },
-          { languageCode: "km", languageName: { runs: [{ text: "ភាសាខ្មែរ - 高棉语" }] } },
-          { languageCode: "ka", languageName: { runs: [{ text: "ქართული - 格鲁吉亚语" }] } },
-          { languageCode: "gu", languageName: { runs: [{ text: "ગુજરાતી - 古吉拉特语" }] } },
-          { languageCode: "gn", languageName: { runs: [{ text: "Avañe'ẽ - 瓜拉尼语" }] } },
-          { languageCode: "kk", languageName: { runs: [{ text: "Қазақ тілі - 哈萨克语" }] } },
-          { languageCode: "ht", languageName: { runs: [{ text: "海地克里奥尔语" }] } },
-          { languageCode: "ko", languageName: { runs: [{ text: "한국말 - 韩语" }] } },
-          { languageCode: "ha", languageName: { runs: [{ text: "هَوُسَ - 豪萨语" }] } },
-          { languageCode: "nl", languageName: { runs: [{ text: "Nederlands - 荷兰语" }] } },
-          { languageCode: "gl", languageName: { runs: [{ text: "Galego - 加利西亚语" }] } },
-          { languageCode: "ca", languageName: { runs: [{ text: "Català - 加泰罗尼亚语" }] } },
-          { languageCode: "cs", languageName: { runs: [{ text: "Čeština - 捷克语" }] } },
-          { languageCode: "kn", languageName: { runs: [{ text: "ಕನ್ನಡ - 卡纳达语" }] } },
-          { languageCode: "ky", languageName: { runs: [{ text: "Кыргызча - 吉尔吉斯语" }] } },
-          { languageCode: "xh", languageName: { runs: [{ text: "isiXhosa - 科萨语" }] } },
-          { languageCode: "co", languageName: { runs: [{ text: "Corsu - 科西嘉语" }] } },
-          { languageCode: "hr", languageName: { runs: [{ text: "Hrvatski - 克罗地亚语" }] } },
-          { languageCode: "qu", languageName: { runs: [{ text: "Runa Simi - 克丘亚语" }] } },
-          { languageCode: "ku", languageName: { runs: [{ text: "Kurdî - 库尔德语" }] } },
-          { languageCode: "la", languageName: { runs: [{ text: "lingua latīna - 拉丁语" }] } },
-          { languageCode: "lv", languageName: { runs: [{ text: "Latviešu - 拉脱维亚语" }] } },
-          { languageCode: "lo", languageName: { runs: [{ text: "ລາວ - 老挝语" }] } },
-          { languageCode: "lt", languageName: { runs: [{ text: "Lietuvių - 立陶宛语" }] } },
-          { languageCode: "ln", languageName: { runs: [{ text: "Lingála - 林加拉语" }] } },
-          { languageCode: "lg", languageName: { runs: [{ text: "Luganda - 卢干达语" }] } },
-          { languageCode: "lb", languageName: { runs: [{ text: "Lëtzebuergesch - 卢森堡语" }] } },
-          { languageCode: "rw", languageName: { runs: [{ text: "Kinyarwanda - 卢旺达语" }] } },
-          { languageCode: "ro", languageName: { runs: [{ text: "Română - 罗马尼亚语" }] } },
-          { languageCode: "mt", languageName: { runs: [{ text: "Malti - 马耳他语" }] } },
-          { languageCode: "mr", languageName: { runs: [{ text: "मराठी - 马拉地语" }] } },
-          { languageCode: "mg", languageName: { runs: [{ text: "Malagasy - 马拉加斯语" }] } },
-          { languageCode: "ml", languageName: { runs: [{ text: "മലയാളം - 马拉雅拉姆语" }] } },
-          { languageCode: "ms", languageName: { runs: [{ text: "Bahasa Melayu - 马来语" }] } },
-          { languageCode: "mk", languageName: { runs: [{ text: "македонски - 马其顿语" }] } },
-          { languageCode: "mi", languageName: { runs: [{ text: "Māori - 毛利语" }] } },
-          { languageCode: "mn", languageName: { runs: [{ text: "Монгол - 蒙古语" }] } },
-          { languageCode: "bn", languageName: { runs: [{ text: "বাংলা - 孟加拉语" }] } },
-          { languageCode: "my", languageName: { runs: [{ text: "ဗမာစာ - 缅甸语" }] } },
-          { languageCode: "hmn", languageName: { runs: [{ text: "Hmoob - 苗语" }] } },
-          { languageCode: "af", languageName: { runs: [{ text: "Afrikaans - 南非荷兰语" }] } },
-          { languageCode: "st", languageName: { runs: [{ text: "Sesotho - 南索托语" }] } },
-          { languageCode: "ne", languageName: { runs: [{ text: "नेपाली - 尼泊尔语" }] } },
-          { languageCode: "no", languageName: { runs: [{ text: "Norsk - 挪威语" }] } },
-          { languageCode: "pa", languageName: { runs: [{ text: "ਪੰਜਾਬੀ - 旁遮普语" }] } },
-          { languageCode: "pt", languageName: { runs: [{ text: "Português - 葡萄牙语" }] } },
-          { languageCode: "ps", languageName: { runs: [{ text: "پښتو - 普什图语" }] } },
-          { languageCode: "ny", languageName: { runs: [{ text: "chiCheŵa - 齐切瓦语" }] } },
-          { languageCode: "ja", languageName: { runs: [{ text: "日本語 - 日语" }] } },
-          { languageCode: "sv", languageName: { runs: [{ text: "Svenska - 瑞典语" }] } },
-          { languageCode: "sm", languageName: { runs: [{ text: "Gagana Samoa - 萨摩亚语" }] } },
-          { languageCode: "sr", languageName: { runs: [{ text: "Српски језик - 塞尔维亚语" }] } },
-          { languageCode: "si", languageName: { runs: [{ text: "සිංහල - 僧伽罗语" }] } },
-          { languageCode: "sn", languageName: { runs: [{ text: "ChiShona - 绍纳语" }] } },
-          { languageCode: "eo", languageName: { runs: [{ text: "Esperanto - 世界语" }] } },
-          { languageCode: "sk", languageName: { runs: [{ text: "Slovenčina - 斯洛伐克语" }] } },
-          { languageCode: "sl", languageName: { runs: [{ text: "Slovenščina - 斯洛文尼亚语" }] } },
-          { languageCode: "sw", languageName: { runs: [{ text: "Kiswahili - 斯瓦希里语" }] } },
-          { languageCode: "gd", languageName: { runs: [{ text: "Gàidhlig - 苏格兰盖尔语" }] } },
-          { languageCode: "ceb", languageName: { runs: [{ text: "Cebuano - 宿务语" }] } },
-          { languageCode: "so", languageName: { runs: [{ text: "Soomaaliga - 索马里语" }] } },
-          { languageCode: "tg", languageName: { runs: [{ text: "тоҷикӣ - 塔吉克语" }] } },
-          { languageCode: "te", languageName: { runs: [{ text: "తెలుగు - 泰卢固语" }] } },
-          { languageCode: "ta", languageName: { runs: [{ text: "தமிழ் - 泰米尔语" }] } },
-          { languageCode: "th", languageName: { runs: [{ text: "ไทย - 泰语" }] } },
-          { languageCode: "ti", languageName: { runs: [{ text: "ትግርኛ - 提格利尼亚语" }] } },
-          { languageCode: "tr", languageName: { runs: [{ text: "Türkçe - 土耳其语" }] } },
-          { languageCode: "tk", languageName: { runs: [{ text: "Türkmen - 土库曼语" }] } },
-          { languageCode: "cy", languageName: { runs: [{ text: "Cymraeg - 威尔士语" }] } },
-          { languageCode: "ug", languageName: { runs: [{ text: "ئۇيغۇرچە - 维吾尔语" }] } },
-          { languageCode: "und", languageName: { runs: [{ text: "Unknown - 未知语言" }] } },
-          { languageCode: "ur", languageName: { runs: [{ text: "اردو - 乌尔都语" }] } },
-          { languageCode: "uk", languageName: { runs: [{ text: "Українська - 乌克兰语" }] } },
-          { languageCode: "uz", languageName: { runs: [{ text: "O‘zbek - 乌兹别克语" }] } },
-          { languageCode: "es", languageName: { runs: [{ text: "Español - 西班牙语" }] } },
-          { languageCode: "fy", languageName: { runs: [{ text: "Frysk - 西弗里西亚语" }] } },
-          { languageCode: "iw", languageName: { runs: [{ text: "עברית - 希伯来语" }] } },
-          { languageCode: "el", languageName: { runs: [{ text: "Ελληνικά - 希腊语" }] } },
-          { languageCode: "haw", languageName: { runs: [{ text: "ʻŌlelo Hawaiʻi - 夏威夷语" }] } },
-          { languageCode: "sd", languageName: { runs: [{ text: "سنڌي - 信德语" }] } },
-          { languageCode: "hu", languageName: { runs: [{ text: "Magyar - 匈牙利语" }] } },
-          { languageCode: "su", languageName: { runs: [{ text: "Basa Sunda - 巽他语" }] } },
-          { languageCode: "hy", languageName: { runs: [{ text: "Հայերեն - 亚美尼亚语" }] } },
-          { languageCode: "ig", languageName: { runs: [{ text: "Igbo - 伊博语" }] } },
-          { languageCode: "it", languageName: { runs: [{ text: "Italiano - 意大利语" }] } },
-          { languageCode: "yi", languageName: { runs: [{ text: "ייִדיש - 意第绪语" }] } },
-          { languageCode: "hi", languageName: { runs: [{ text: "हिन्दी - 印地语" }] } },
+          {
+            languageCode: "is",
+            languageName: {
+              simpleText: "Íslenska - 冰岛语"
+            }
+          },
+          {
+            languageCode: "pl",
+            languageName: { simpleText: "Polski - 波兰语" }
+          },
+          {
+            languageCode: "bs",
+            languageName: {
+              simpleText: "Bosanski - 波斯尼亚语"
+            }
+          },
+          {
+            languageCode: "fa",
+            languageName: { simpleText: "فارسی - 波斯语" }
+          },
+          {
+            languageCode: "bho",
+            languageName: {
+              simpleText: "भोजपुरी - 博杰普尔语"
+            }
+          },
+          {
+            languageCode: "ts",
+            languageName: {
+              simpleText: "Xitsonga - 聪加语"
+            }
+          },
+          {
+            languageCode: "tt",
+            languageName: { simpleText: "Татарча - 鞑靼语" }
+          },
+          {
+            languageCode: "da",
+            languageName: { simpleText: "Dansk - 丹麦语" }
+          },
+          {
+            languageCode: "de",
+            languageName: { simpleText: "Deutsch - 德语" }
+          },
+          {
+            languageCode: "dv",
+            languageName: { simpleText: "ދިވެހިބަސް - 迪维希语" }
+          },
+          {
+            languageCode: "ru",
+            languageName: { simpleText: "Русский - 俄语" }
+          },
+          {
+            languageCode: "fr",
+            languageName: { simpleText: "français - 法语" }
+          },
+          {
+            languageCode: "sa",
+            languageName: { simpleText: "संस्कृतम् - 梵语" }
+          },
+          {
+            languageCode: "fil",
+            languageName: {
+              simpleText: "Filipino - 菲律宾语"
+            }
+          },
+          {
+            languageCode: "fi",
+            languageName: { simpleText: "suomi - 芬兰语" }
+          },
+          {
+            languageCode: "km",
+            languageName: {
+              simpleText: "ភាសាខ្មែរ - 高棉语"
+            }
+          },
+          {
+            languageCode: "ka",
+            languageName: {
+              simpleText: "ქართული - 格鲁吉亚语"
+            }
+          },
+          {
+            languageCode: "gu",
+            languageName: {
+              simpleText: "ગુજરાતી - 古吉拉特语"
+            }
+          },
+          {
+            languageCode: "gn",
+            languageName: {
+              simpleText: "Avañe'ẽ - 瓜拉尼语"
+            }
+          },
+          {
+            languageCode: "kk",
+            languageName: {
+              simpleText: "Қазақ тілі - 哈萨克语"
+            }
+          },
+          {
+            languageCode: "ht",
+            languageName: {
+              simpleText: "Kreyòl ayisyen - 海地克里奥尔语"
+            }
+          },
+          {
+            languageCode: "ko",
+            languageName: { simpleText: "한국어 - 韩语" }
+          },
+          {
+            languageCode: "ha",
+            languageName: { simpleText: "هَوُسَ - 豪萨语" }
+          },
+          {
+            languageCode: "nl",
+            languageName: {
+              simpleText: "Nederlands - 荷兰语"
+            }
+          },
+          {
+            languageCode: "gl",
+            languageName: {
+              simpleText: "Galego - 加利西亚语"
+            }
+          },
+          {
+            languageCode: "ca",
+            languageName: {
+              simpleText: "català - 加泰罗尼亚语"
+            }
+          },
+          {
+            languageCode: "cs",
+            languageName: { simpleText: "čeština - 捷克语" }
+          },
+          {
+            languageCode: "kn",
+            languageName: { simpleText: "ಕನ್ನಡ - 卡纳达语" }
+          },
+          {
+            languageCode: "ky",
+            languageName: {
+              simpleText: "кыргыз тили - 吉尔吉斯语"
+            }
+          },
+          {
+            languageCode: "xh",
+            languageName: {
+              simpleText: "isiXhosa - 科萨语"
+            }
+          },
+          {
+            languageCode: "co",
+            languageName: { simpleText: "corsu - 科西嘉语" }
+          },
+          {
+            languageCode: "hr",
+            languageName: {
+              simpleText: "hrvatski - 克罗地亚语"
+            }
+          },
+          {
+            languageCode: "qu",
+            languageName: {
+              simpleText: "Runa Simi - 克丘亚语"
+            }
+          },
+          {
+            languageCode: "ku",
+            languageName: { simpleText: "Kurdî - 库尔德语" }
+          },
+          {
+            languageCode: "la",
+            languageName: {
+              simpleText: "lingua latīna - 拉丁语"
+            }
+          },
+          {
+            languageCode: "lv",
+            languageName: {
+              simpleText: "latviešu valoda - 拉脱维亚语"
+            }
+          },
+          {
+            languageCode: "lo",
+            languageName: { simpleText: "ພາສາລາວ - 老挝语" }
+          },
+          {
+            languageCode: "lt",
+            languageName: {
+              simpleText: "lietuvių kalba - 立陶宛语"
+            }
+          },
+          {
+            languageCode: "ln",
+            languageName: {
+              simpleText: "lingála - 林加拉语"
+            }
+          },
+          {
+            languageCode: "lg",
+            languageName: {
+              simpleText: "Luganda - 卢干达语"
+            }
+          },
+          {
+            languageCode: "lb",
+            languageName: {
+              simpleText: "Lëtzebuergesch - 卢森堡语"
+            }
+          },
+          {
+            languageCode: "rw",
+            languageName: {
+              simpleText: "Kinyarwanda - 卢旺达语"
+            }
+          },
+          {
+            languageCode: "ro",
+            languageName: {
+              simpleText: "Română - 罗马尼亚语"
+            }
+          },
+          {
+            languageCode: "mt",
+            languageName: { simpleText: "Malti - 马耳他语" }
+          },
+          {
+            languageCode: "mr",
+            languageName: { simpleText: "मराठी - 马拉地语" }
+          },
+          {
+            languageCode: "mg",
+            languageName: {
+              simpleText: "Malagasy - 马拉加斯语"
+            }
+          },
+          {
+            languageCode: "ml",
+            languageName: {
+              simpleText: "മലയാളം - 马拉雅拉姆语"
+            }
+          },
+          {
+            languageCode: "ms",
+            languageName: {
+              simpleText: "bahasa Melayu - 马来语"
+            }
+          },
+          {
+            languageCode: "mk",
+            languageName: {
+              simpleText: "македонски јазик - 马其顿语"
+            }
+          },
+          {
+            languageCode: "mi",
+            languageName: {
+              simpleText: "te reo Māori - 毛利语"
+            }
+          },
+          {
+            languageCode: "mn",
+            languageName: {
+              simpleText: "Монгол хэл - 蒙古语"
+            }
+          },
+          {
+            languageCode: "bn",
+            languageName: { simpleText: "বাংলা - 孟加拉语" }
+          },
+          {
+            languageCode: "my",
+            languageName: { simpleText: "ဗမာစာ - 缅甸语" }
+          },
+          {
+            languageCode: "hmn",
+            languageName: { simpleText: "Hmoob - 苗语" }
+          },
+          {
+            languageCode: "af",
+            languageName: {
+              simpleText: "Afrikaans - 南非荷兰语"
+            }
+          },
+          {
+            languageCode: "st",
+            languageName: {
+              simpleText: "Sesotho - 南索托语"
+            }
+          },
+          {
+            languageCode: "ne",
+            languageName: { simpleText: "नेपाली - 尼泊尔语" }
+          },
+          {
+            languageCode: "no",
+            languageName: { simpleText: "Norsk - 挪威语" }
+          },
+          {
+            languageCode: "pa",
+            languageName: { simpleText: "ਪੰਜਾਬੀ - 旁遮普语" }
+          },
+          {
+            languageCode: "pt",
+            languageName: {
+              simpleText: "Português - 葡萄牙语"
+            }
+          },
+          {
+            languageCode: "ps",
+            languageName: { simpleText: "پښتو - 普什图语" }
+          },
+          {
+            languageCode: "ny",
+            languageName: {
+              simpleText: "chiCheŵa - 齐切瓦语"
+            }
+          },
+          {
+            languageCode: "ja",
+            languageName: { simpleText: "日本語 - 日语" }
+          },
+          {
+            languageCode: "sv",
+            languageName: { simpleText: "Svenska - 瑞典语" }
+          },
+          {
+            languageCode: "sm",
+            languageName: {
+              simpleText: "Gagana fa'a Samoa - 萨摩亚语"
+            }
+          },
+          {
+            languageCode: "sr",
+            languageName: {
+              simpleText: "Српски језик - 塞尔维亚语"
+            }
+          },
+          {
+            languageCode: "si",
+            languageName: { simpleText: "සිංහල - 僧伽罗语" }
+          },
+          {
+            languageCode: "sn",
+            languageName: {
+              simpleText: "ChiShona - 绍纳语"
+            }
+          },
+          {
+            languageCode: "eo",
+            languageName: {
+              simpleText: "Esperanto - 世界语"
+            }
+          },
+          {
+            languageCode: "sk",
+            languageName: {
+              simpleText: "slovenčina - 斯洛伐克语"
+            }
+          },
+          {
+            languageCode: "sl",
+            languageName: {
+              simpleText: "slovenščina - 斯洛文尼亚语"
+            }
+          },
+          {
+            languageCode: "sw",
+            languageName: {
+              simpleText: "Kiswahili - 斯瓦希里语"
+            }
+          },
+          {
+            languageCode: "gd",
+            languageName: {
+              simpleText: "Gàidhlig - 苏格兰盖尔语"
+            }
+          },
+          {
+            languageCode: "ceb",
+            languageName: {
+              simpleText: "Binisaya - 宿务语"
+            }
+          },
+          {
+            languageCode: "so",
+            languageName: {
+              simpleText: "Soomaaliga - 索马里语"
+            }
+          },
+          {
+            languageCode: "tg",
+            languageName: {
+              simpleText: "тоҷикӣ - 塔吉克语"
+            }
+          },
+          {
+            languageCode: "te",
+            languageName: { simpleText: "తెలుగు - 泰卢固语" }
+          },
+          {
+            languageCode: "ta",
+            languageName: { simpleText: "தமிழ் - 泰米尔语" }
+          },
+          {
+            languageCode: "th",
+            languageName: { simpleText: "ไทย - 泰语" }
+          },
+          {
+            languageCode: "ti",
+            languageName: {
+              simpleText: "ትግርኛ - 提格利尼亚语"
+            }
+          },
+          {
+            languageCode: "tr",
+            languageName: {
+              simpleText: "Türkçe - 土耳其语"
+            }
+          },
+          {
+            languageCode: "tk",
+            languageName: {
+              simpleText: "Türkmen - 土库曼语"
+            }
+          },
+          {
+            languageCode: "cy",
+            languageName: {
+              simpleText: "Cymraeg - 威尔士语"
+            }
+          },
+          {
+            languageCode: "ug",
+            languageName: {
+              simpleText: "ئۇيغۇرچە - 维吾尔语"
+            }
+          },
+          {
+            languageCode: "und",
+            languageName: {
+              simpleText: "Unknown - 未知语言"
+            }
+          },
+          {
+            languageCode: "ur",
+            languageName: { simpleText: "اردو - 乌尔都语" }
+          },
+          {
+            languageCode: "uk",
+            languageName: {
+              simpleText: "українська - 乌克兰语"
+            }
+          },
+          {
+            languageCode: "uz",
+            languageName: {
+              simpleText: "O'zbek - 乌兹别克语"
+            }
+          },
+          {
+            languageCode: "es",
+            languageName: {
+              simpleText: "Español - 西班牙语"
+            }
+          },
+          {
+            languageCode: "fy",
+            languageName: {
+              simpleText: "Frysk - 西弗里西亚语"
+            }
+          },
+          {
+            languageCode: "iw",
+            languageName: { simpleText: "עברית - 希伯来语" }
+          },
+          {
+            languageCode: "el",
+            languageName: {
+              simpleText: "Ελληνικά - 希腊语"
+            }
+          },
+          {
+            languageCode: "haw",
+            languageName: {
+              simpleText: "ʻŌlelo Hawaiʻi - 夏威夷语"
+            }
+          },
+          {
+            languageCode: "sd",
+            languageName: { simpleText: "سنڌي - 信德语" }
+          },
+          {
+            languageCode: "hu",
+            languageName: {
+              simpleText: "magyar - 匈牙利语"
+            }
+          },
+          {
+            languageCode: "su",
+            languageName: {
+              simpleText: "Basa Sunda - 巽他语"
+            }
+          },
+          {
+            languageCode: "hy",
+            languageName: {
+              simpleText: "հայերեն - 亚美尼亚语"
+            }
+          },
+          {
+            languageCode: "ig",
+            languageName: { simpleText: "Igbo - 伊博语" }
+          },
+          {
+            languageCode: "it",
+            languageName: {
+              simpleText: "Italiano - 意大利语"
+            }
+          },
+          {
+            languageCode: "yi",
+            languageName: { simpleText: "ייִדיש - 意第绪语" }
+          },
+          {
+            languageCode: "hi",
+            languageName: { simpleText: "हिन्दी - 印地语" }
+          },
           {
             languageCode: "id",
-            languageName: { runs: [{ text: "Bahasa Indonesia - 印度尼西亚语" }] }
+            languageName: {
+              simpleText: "Bahasa Indonesia - 印度尼西亚语"
+            }
           },
-          { languageCode: "en", languageName: { runs: [{ text: "English - 英语" }] } },
-          { languageCode: "yo", languageName: { runs: [{ text: "Yorùbá - 约鲁巴语" }] } },
-          { languageCode: "vi", languageName: { runs: [{ text: "Tiếng Việt - 越南语" }] } },
-          { languageCode: "jv", languageName: { runs: [{ text: "Basa Jawa - 爪哇语" }] } },
+          {
+            languageCode: "en",
+            languageName: { simpleText: "English - 英语" }
+          },
+          {
+            languageCode: "yo",
+            languageName: {
+              simpleText: "Yorùbá - 约鲁巴语"
+            }
+          },
+          {
+            languageCode: "vi",
+            languageName: {
+              simpleText: "Tiếng Việt - 越南语"
+            }
+          },
+          {
+            languageCode: "jv",
+            languageName: {
+              simpleText: "Basa Jawa - 爪哇语"
+            }
+          },
           {
             languageCode: "zh-Hant",
-            languageName: { runs: [{ text: "中文（繁體） - 中文（繁体）" }] }
+            languageName: {
+              simpleText: "中文（繁體）- 中文（繁体）"
+            }
           },
-          { languageCode: "zh-Hans", languageName: { runs: [{ text: "中文（简体）" }] } },
-          { languageCode: "zu", languageName: { runs: [{ text: "isiZulu - 祖鲁语" }] } },
-          { languageCode: "kri", languageName: { runs: [{ text: "Krìì - 克里语" }] } }
+          {
+            languageCode: "zh-Hans",
+            languageName: { simpleText: "中文（简体）" }
+          },
+          {
+            languageCode: "zu",
+            languageName: { simpleText: "isiZulu - 祖鲁语" }
+          },
+          {
+            languageCode: "kri",
+            languageName: { simpleText: "Krìì - 克里语" }
+          }
+        ],
+        MOBILE: [
+          {
+            languageCode: "sq",
+            languageName: {
+              runs: [{ text: "Shqip - 阿尔巴尼亚语" }]
+            }
+          },
+          {
+            languageCode: "ak",
+            languageName: {
+              runs: [{ text: "Ákán - 阿肯语" }]
+            }
+          },
+          {
+            languageCode: "ar",
+            languageName: {
+              runs: [{ text: "العربية - 阿拉伯语" }]
+            }
+          },
+          {
+            languageCode: "am",
+            languageName: {
+              runs: [{ text: "አማርኛ - 阿姆哈拉语" }]
+            }
+          },
+          {
+            languageCode: "as",
+            languageName: {
+              runs: [{ text: "অসমীয়া - 阿萨姆语" }]
+            }
+          },
+          {
+            languageCode: "az",
+            languageName: {
+              runs: [{ text: "Azərbaycanca - 阿塞拜疆语" }]
+            }
+          },
+          {
+            languageCode: "ee",
+            languageName: {
+              runs: [{ text: "Eʋegbe - 埃维语" }]
+            }
+          },
+          {
+            languageCode: "ay",
+            languageName: {
+              runs: [{ text: "Aymar - 艾马拉语" }]
+            }
+          },
+          {
+            languageCode: "ga",
+            languageName: {
+              runs: [{ text: "Gaeilge - 爱尔兰语" }]
+            }
+          },
+          {
+            languageCode: "et",
+            languageName: {
+              runs: [{ text: "Eesti - 爱沙尼亚语" }]
+            }
+          },
+          {
+            languageCode: "or",
+            languageName: {
+              runs: [{ text: "ଓଡ଼ିଆ - 奥里亚语" }]
+            }
+          },
+          {
+            languageCode: "om",
+            languageName: {
+              runs: [{ text: "Oromoo - 奥罗莫语" }]
+            }
+          },
+          {
+            languageCode: "eu",
+            languageName: {
+              runs: [{ text: "Euskara - 巴斯克语" }]
+            }
+          },
+          {
+            languageCode: "be",
+            languageName: {
+              runs: [{ text: "Беларуская - 白俄罗斯语" }]
+            }
+          },
+          {
+            languageCode: "bg",
+            languageName: {
+              runs: [{ text: "Български - 保加利亚语" }]
+            }
+          },
+          {
+            languageCode: "nso",
+            languageName: {
+              runs: [
+                { text: "Sesotho sa Leboa - 北索托语" }
+              ]
+            }
+          },
+          {
+            languageCode: "is",
+            languageName: {
+              runs: [{ text: "Íslenska - 冰岛语" }]
+            }
+          },
+          {
+            languageCode: "pl",
+            languageName: {
+              runs: [{ text: "Polski - 波兰语" }]
+            }
+          },
+          {
+            languageCode: "bs",
+            languageName: {
+              runs: [{ text: "Bosanski - 波斯尼亚语" }]
+            }
+          },
+          {
+            languageCode: "fa",
+            languageName: {
+              runs: [{ text: "فارسی - 波斯语" }]
+            }
+          },
+          {
+            languageCode: "bho",
+            languageName: {
+              runs: [{ text: "भोजपुरी - 博杰普尔语" }]
+            }
+          },
+          {
+            languageCode: "ts",
+            languageName: {
+              runs: [{ text: "Xitsonga - 聪加语" }]
+            }
+          },
+          {
+            languageCode: "tt",
+            languageName: {
+              runs: [{ text: "Татарча - 鞑靼语" }]
+            }
+          },
+          {
+            languageCode: "da",
+            languageName: {
+              runs: [{ text: "Dansk - 丹麦语" }]
+            }
+          },
+          {
+            languageCode: "de",
+            languageName: {
+              runs: [{ text: "Deutsch - 德语" }]
+            }
+          },
+          {
+            languageCode: "dv",
+            languageName: {
+              runs: [{ text: "ދިވެހިބަސް - 迪维希语" }]
+            }
+          },
+          {
+            languageCode: "ru",
+            languageName: {
+              runs: [{ text: "Русский - 俄语" }]
+            }
+          },
+          {
+            languageCode: "fr",
+            languageName: {
+              runs: [{ text: "Français - 法语" }]
+            }
+          },
+          {
+            languageCode: "sa",
+            languageName: {
+              runs: [{ text: "संस्कृतम् - 梵语" }]
+            }
+          },
+          {
+            languageCode: "fil",
+            languageName: {
+              runs: [{ text: "Filipino - 菲律宾语" }]
+            }
+          },
+          {
+            languageCode: "fi",
+            languageName: {
+              runs: [{ text: "Suomi - 芬兰语" }]
+            }
+          },
+          {
+            languageCode: "km",
+            languageName: {
+              runs: [{ text: "ភាសាខ្មែរ - 高棉语" }]
+            }
+          },
+          {
+            languageCode: "ka",
+            languageName: {
+              runs: [{ text: "ქართული - 格鲁吉亚语" }]
+            }
+          },
+          {
+            languageCode: "gu",
+            languageName: {
+              runs: [{ text: "ગુજરાતી - 古吉拉特语" }]
+            }
+          },
+          {
+            languageCode: "gn",
+            languageName: {
+              runs: [{ text: "Avañe'ẽ - 瓜拉尼语" }]
+            }
+          },
+          {
+            languageCode: "kk",
+            languageName: {
+              runs: [{ text: "Қазақ тілі - 哈萨克语" }]
+            }
+          },
+          {
+            languageCode: "ht",
+            languageName: {
+              runs: [{ text: "海地克里奥尔语" }]
+            }
+          },
+          {
+            languageCode: "ko",
+            languageName: {
+              runs: [{ text: "한국말 - 韩语" }]
+            }
+          },
+          {
+            languageCode: "ha",
+            languageName: {
+              runs: [{ text: "هَوُسَ - 豪萨语" }]
+            }
+          },
+          {
+            languageCode: "nl",
+            languageName: {
+              runs: [{ text: "Nederlands - 荷兰语" }]
+            }
+          },
+          {
+            languageCode: "gl",
+            languageName: {
+              runs: [{ text: "Galego - 加利西亚语" }]
+            }
+          },
+          {
+            languageCode: "ca",
+            languageName: {
+              runs: [{ text: "Català - 加泰罗尼亚语" }]
+            }
+          },
+          {
+            languageCode: "cs",
+            languageName: {
+              runs: [{ text: "Čeština - 捷克语" }]
+            }
+          },
+          {
+            languageCode: "kn",
+            languageName: {
+              runs: [{ text: "ಕನ್ನಡ - 卡纳达语" }]
+            }
+          },
+          {
+            languageCode: "ky",
+            languageName: {
+              runs: [{ text: "Кыргызча - 吉尔吉斯语" }]
+            }
+          },
+          {
+            languageCode: "xh",
+            languageName: {
+              runs: [{ text: "isiXhosa - 科萨语" }]
+            }
+          },
+          {
+            languageCode: "co",
+            languageName: {
+              runs: [{ text: "Corsu - 科西嘉语" }]
+            }
+          },
+          {
+            languageCode: "hr",
+            languageName: {
+              runs: [{ text: "Hrvatski - 克罗地亚语" }]
+            }
+          },
+          {
+            languageCode: "qu",
+            languageName: {
+              runs: [{ text: "Runa Simi - 克丘亚语" }]
+            }
+          },
+          {
+            languageCode: "ku",
+            languageName: {
+              runs: [{ text: "Kurdî - 库尔德语" }]
+            }
+          },
+          {
+            languageCode: "la",
+            languageName: {
+              runs: [{ text: "lingua latīna - 拉丁语" }]
+            }
+          },
+          {
+            languageCode: "lv",
+            languageName: {
+              runs: [{ text: "Latviešu - 拉脱维亚语" }]
+            }
+          },
+          {
+            languageCode: "lo",
+            languageName: {
+              runs: [{ text: "ລາວ - 老挝语" }]
+            }
+          },
+          {
+            languageCode: "lt",
+            languageName: {
+              runs: [{ text: "Lietuvių - 立陶宛语" }]
+            }
+          },
+          {
+            languageCode: "ln",
+            languageName: {
+              runs: [{ text: "Lingála - 林加拉语" }]
+            }
+          },
+          {
+            languageCode: "lg",
+            languageName: {
+              runs: [{ text: "Luganda - 卢干达语" }]
+            }
+          },
+          {
+            languageCode: "lb",
+            languageName: {
+              runs: [{ text: "Lëtzebuergesch - 卢森堡语" }]
+            }
+          },
+          {
+            languageCode: "rw",
+            languageName: {
+              runs: [{ text: "Kinyarwanda - 卢旺达语" }]
+            }
+          },
+          {
+            languageCode: "ro",
+            languageName: {
+              runs: [{ text: "Română - 罗马尼亚语" }]
+            }
+          },
+          {
+            languageCode: "mt",
+            languageName: {
+              runs: [{ text: "Malti - 马耳他语" }]
+            }
+          },
+          {
+            languageCode: "mr",
+            languageName: {
+              runs: [{ text: "मराठी - 马拉地语" }]
+            }
+          },
+          {
+            languageCode: "mg",
+            languageName: {
+              runs: [{ text: "Malagasy - 马拉加斯语" }]
+            }
+          },
+          {
+            languageCode: "ml",
+            languageName: {
+              runs: [{ text: "മലയാളം - 马拉雅拉姆语" }]
+            }
+          },
+          {
+            languageCode: "ms",
+            languageName: {
+              runs: [{ text: "Bahasa Melayu - 马来语" }]
+            }
+          },
+          {
+            languageCode: "mk",
+            languageName: {
+              runs: [{ text: "македонски - 马其顿语" }]
+            }
+          },
+          {
+            languageCode: "mi",
+            languageName: {
+              runs: [{ text: "Māori - 毛利语" }]
+            }
+          },
+          {
+            languageCode: "mn",
+            languageName: {
+              runs: [{ text: "Монгол - 蒙古语" }]
+            }
+          },
+          {
+            languageCode: "bn",
+            languageName: {
+              runs: [{ text: "বাংলা - 孟加拉语" }]
+            }
+          },
+          {
+            languageCode: "my",
+            languageName: {
+              runs: [{ text: "ဗမာစာ - 缅甸语" }]
+            }
+          },
+          {
+            languageCode: "hmn",
+            languageName: {
+              runs: [{ text: "Hmoob - 苗语" }]
+            }
+          },
+          {
+            languageCode: "af",
+            languageName: {
+              runs: [{ text: "Afrikaans - 南非荷兰语" }]
+            }
+          },
+          {
+            languageCode: "st",
+            languageName: {
+              runs: [{ text: "Sesotho - 南索托语" }]
+            }
+          },
+          {
+            languageCode: "ne",
+            languageName: {
+              runs: [{ text: "नेपाली - 尼泊尔语" }]
+            }
+          },
+          {
+            languageCode: "no",
+            languageName: {
+              runs: [{ text: "Norsk - 挪威语" }]
+            }
+          },
+          {
+            languageCode: "pa",
+            languageName: {
+              runs: [{ text: "ਪੰਜਾਬੀ - 旁遮普语" }]
+            }
+          },
+          {
+            languageCode: "pt",
+            languageName: {
+              runs: [{ text: "Português - 葡萄牙语" }]
+            }
+          },
+          {
+            languageCode: "ps",
+            languageName: {
+              runs: [{ text: "پښتو - 普什图语" }]
+            }
+          },
+          {
+            languageCode: "ny",
+            languageName: {
+              runs: [{ text: "chiCheŵa - 齐切瓦语" }]
+            }
+          },
+          {
+            languageCode: "ja",
+            languageName: {
+              runs: [{ text: "日本語 - 日语" }]
+            }
+          },
+          {
+            languageCode: "sv",
+            languageName: {
+              runs: [{ text: "Svenska - 瑞典语" }]
+            }
+          },
+          {
+            languageCode: "sm",
+            languageName: {
+              runs: [{ text: "Gagana Samoa - 萨摩亚语" }]
+            }
+          },
+          {
+            languageCode: "sr",
+            languageName: {
+              runs: [{ text: "Српски језик - 塞尔维亚语" }]
+            }
+          },
+          {
+            languageCode: "si",
+            languageName: {
+              runs: [{ text: "සිංහල - 僧伽罗语" }]
+            }
+          },
+          {
+            languageCode: "sn",
+            languageName: {
+              runs: [{ text: "ChiShona - 绍纳语" }]
+            }
+          },
+          {
+            languageCode: "eo",
+            languageName: {
+              runs: [{ text: "Esperanto - 世界语" }]
+            }
+          },
+          {
+            languageCode: "sk",
+            languageName: {
+              runs: [{ text: "Slovenčina - 斯洛伐克语" }]
+            }
+          },
+          {
+            languageCode: "sl",
+            languageName: {
+              runs: [{ text: "Slovenščina - 斯洛文尼亚语" }]
+            }
+          },
+          {
+            languageCode: "sw",
+            languageName: {
+              runs: [{ text: "Kiswahili - 斯瓦希里语" }]
+            }
+          },
+          {
+            languageCode: "gd",
+            languageName: {
+              runs: [{ text: "Gàidhlig - 苏格兰盖尔语" }]
+            }
+          },
+          {
+            languageCode: "ceb",
+            languageName: {
+              runs: [{ text: "Cebuano - 宿务语" }]
+            }
+          },
+          {
+            languageCode: "so",
+            languageName: {
+              runs: [{ text: "Soomaaliga - 索马里语" }]
+            }
+          },
+          {
+            languageCode: "tg",
+            languageName: {
+              runs: [{ text: "тоҷикӣ - 塔吉克语" }]
+            }
+          },
+          {
+            languageCode: "te",
+            languageName: {
+              runs: [{ text: "తెలుగు - 泰卢固语" }]
+            }
+          },
+          {
+            languageCode: "ta",
+            languageName: {
+              runs: [{ text: "தமிழ் - 泰米尔语" }]
+            }
+          },
+          {
+            languageCode: "th",
+            languageName: { runs: [{ text: "ไทย - 泰语" }] }
+          },
+          {
+            languageCode: "ti",
+            languageName: {
+              runs: [{ text: "ትግርኛ - 提格利尼亚语" }]
+            }
+          },
+          {
+            languageCode: "tr",
+            languageName: {
+              runs: [{ text: "Türkçe - 土耳其语" }]
+            }
+          },
+          {
+            languageCode: "tk",
+            languageName: {
+              runs: [{ text: "Türkmen - 土库曼语" }]
+            }
+          },
+          {
+            languageCode: "cy",
+            languageName: {
+              runs: [{ text: "Cymraeg - 威尔士语" }]
+            }
+          },
+          {
+            languageCode: "ug",
+            languageName: {
+              runs: [{ text: "ئۇيغۇرچە - 维吾尔语" }]
+            }
+          },
+          {
+            languageCode: "und",
+            languageName: {
+              runs: [{ text: "Unknown - 未知语言" }]
+            }
+          },
+          {
+            languageCode: "ur",
+            languageName: {
+              runs: [{ text: "اردو - 乌尔都语" }]
+            }
+          },
+          {
+            languageCode: "uk",
+            languageName: {
+              runs: [{ text: "Українська - 乌克兰语" }]
+            }
+          },
+          {
+            languageCode: "uz",
+            languageName: {
+              runs: [{ text: "O‘zbek - 乌兹别克语" }]
+            }
+          },
+          {
+            languageCode: "es",
+            languageName: {
+              runs: [{ text: "Español - 西班牙语" }]
+            }
+          },
+          {
+            languageCode: "fy",
+            languageName: {
+              runs: [{ text: "Frysk - 西弗里西亚语" }]
+            }
+          },
+          {
+            languageCode: "iw",
+            languageName: {
+              runs: [{ text: "עברית - 希伯来语" }]
+            }
+          },
+          {
+            languageCode: "el",
+            languageName: {
+              runs: [{ text: "Ελληνικά - 希腊语" }]
+            }
+          },
+          {
+            languageCode: "haw",
+            languageName: {
+              runs: [{ text: "ʻŌlelo Hawaiʻi - 夏威夷语" }]
+            }
+          },
+          {
+            languageCode: "sd",
+            languageName: {
+              runs: [{ text: "سنڌي - 信德语" }]
+            }
+          },
+          {
+            languageCode: "hu",
+            languageName: {
+              runs: [{ text: "Magyar - 匈牙利语" }]
+            }
+          },
+          {
+            languageCode: "su",
+            languageName: {
+              runs: [{ text: "Basa Sunda - 巽他语" }]
+            }
+          },
+          {
+            languageCode: "hy",
+            languageName: {
+              runs: [{ text: "Հայերեն - 亚美尼亚语" }]
+            }
+          },
+          {
+            languageCode: "ig",
+            languageName: {
+              runs: [{ text: "Igbo - 伊博语" }]
+            }
+          },
+          {
+            languageCode: "it",
+            languageName: {
+              runs: [{ text: "Italiano - 意大利语" }]
+            }
+          },
+          {
+            languageCode: "yi",
+            languageName: {
+              runs: [{ text: "ייִדיש - 意第绪语" }]
+            }
+          },
+          {
+            languageCode: "hi",
+            languageName: {
+              runs: [{ text: "हिन्दी - 印地语" }]
+            }
+          },
+          {
+            languageCode: "id",
+            languageName: {
+              runs: [
+                { text: "Bahasa Indonesia - 印度尼西亚语" }
+              ]
+            }
+          },
+          {
+            languageCode: "en",
+            languageName: {
+              runs: [{ text: "English - 英语" }]
+            }
+          },
+          {
+            languageCode: "yo",
+            languageName: {
+              runs: [{ text: "Yorùbá - 约鲁巴语" }]
+            }
+          },
+          {
+            languageCode: "vi",
+            languageName: {
+              runs: [{ text: "Tiếng Việt - 越南语" }]
+            }
+          },
+          {
+            languageCode: "jv",
+            languageName: {
+              runs: [{ text: "Basa Jawa - 爪哇语" }]
+            }
+          },
+          {
+            languageCode: "zh-Hant",
+            languageName: {
+              runs: [
+                { text: "中文（繁體） - 中文（繁体）" }
+              ]
+            }
+          },
+          {
+            languageCode: "zh-Hans",
+            languageName: {
+              runs: [{ text: "中文（简体）" }]
+            }
+          },
+          {
+            languageCode: "zu",
+            languageName: {
+              runs: [{ text: "isiZulu - 祖鲁语" }]
+            }
+          },
+          {
+            languageCode: "kri",
+            languageName: {
+              runs: [{ text: "Krìì - 克里语" }]
+            }
+          }
         ]
       }
     }
   },
   Netflix: {
-    Settings: { Type: "Translate", Languages: ["AUTO", "ZH"] },
+    Settings: {
+      Type: "Translate",
+      Languages: ["AUTO", "ZH"]
+    },
     Configs: {
       Languages: {
         AR: "ar",
@@ -1865,9 +3344,20 @@ var d = {
       }
     }
   },
-  Spotify: { Settings: { Types: ["Translate", "External"], Languages: ["AUTO", "ZH"] } },
+  Spotify: {
+    Settings: {
+      Types: ["Translate", "External"],
+      Languages: ["AUTO", "ZH"]
+    }
+  },
   Composite: {
-    Settings: { CacheSize: 20, ShowOnly: !1, Position: "Reverse", Offset: 0, Tolerance: 1e3 }
+    Settings: {
+      CacheSize: 20,
+      ShowOnly: !1,
+      Position: "Reverse",
+      Offset: 0,
+      Tolerance: 1e3
+    }
   },
   Translate: {
     Settings: {
@@ -1881,11 +3371,22 @@ var d = {
       Exponential: !0
     }
   },
-  External: { Settings: { SubVendor: "URL", LrcVendor: "NeteaseMusic", CacheSize: 50 } },
+  External: {
+    Settings: {
+      SubVendor: "URL",
+      LrcVendor: "NeteaseMusic",
+      CacheSize: 50
+    }
+  },
   API: {
     Settings: {
       GoogleCloud: { Version: "v2", Mode: "Key", Auth: "" },
-      Microsoft: { Version: "Azure", Mode: "Token", Region: "", Auth: "" },
+      Microsoft: {
+        Version: "Azure",
+        Mode: "Token",
+        Region: "",
+        Auth: ""
+      },
       DeepL: { Version: "Free", Auth: "" },
       DeepLX: { Endpoint: "", Auth: "" },
       URL: "",
@@ -1913,7 +3414,8 @@ var d = {
   }
 };
 function h(e, n, s) {
-  (s?.Default?.Settings?.LogLevel && (t.logLevel = s.Default.Settings.LogLevel),
+  (s?.Default?.Settings?.LogLevel &&
+    (t.logLevel = s.Default.Settings.LogLevel),
     t.debug("☑️ getStorage"),
     (n = [n].flat(Number.POSITIVE_INFINITY)));
   const r = {
@@ -1935,8 +3437,14 @@ function h(e, n, s) {
         `PersistentStore内容: ${JSON.stringify(o || {})}`
       ),
       n.forEach((e) => {
-        ("string" == typeof o?.[e]?.Settings && (o[e].Settings = JSON.parse(o[e].Settings || "{}")),
-          "string" == typeof o?.[e]?.Caches && (o[e].Caches = JSON.parse(o[e].Caches || "{}")));
+        ("string" == typeof o?.[e]?.Settings &&
+          (o[e].Settings = JSON.parse(
+            o[e].Settings || "{}"
+          )),
+          "string" == typeof o?.[e]?.Caches &&
+            (o[e].Caches = JSON.parse(
+              o[e].Caches || "{}"
+            )));
       }),
       o.LogLevel && (t.logLevel = o.LogLevel),
       t.debug(
@@ -1945,14 +3453,19 @@ function h(e, n, s) {
         `Root.Settings: ${JSON.stringify(r.Settings)}`
       )),
     n.forEach((e) => {
-      (a.merge(r.Configs, s?.[e]?.Configs), a.merge(r.Caches, o?.[e]?.Caches));
+      (a.merge(r.Configs, s?.[e]?.Configs),
+        a.merge(r.Caches, o?.[e]?.Caches));
     }),
     $argument.Storage)
   ) {
     case "Argument":
     case "$argument":
       (n.forEach((e) => {
-        a.merge(r.Settings, s?.[e]?.Settings, o?.[e]?.Settings);
+        a.merge(
+          r.Settings,
+          s?.[e]?.Settings,
+          o?.[e]?.Settings
+        );
       }),
         a.merge(r.Settings, $argument));
       break;
@@ -1976,7 +3489,8 @@ function h(e, n, s) {
       });
   }
   return (
-    r.Settings.LogLevel && (t.logLevel = r.Settings.LogLevel),
+    r.Settings.LogLevel &&
+      (t.logLevel = r.Settings.LogLevel),
     t.debug(
       "✅ Merge",
       "Root.Settings类型: " + typeof r.Settings,
@@ -1984,7 +3498,11 @@ function h(e, n, s) {
     ),
     p(r.Settings, (e, a) => {
       if (
-        (t.debug("☑️ traverseObject", `${e}: ${typeof a}`, `${e}: ${JSON.stringify(a)}`),
+        (t.debug(
+          "☑️ traverseObject",
+          `${e}: ${typeof a}`,
+          `${e}: ${JSON.stringify(a)}`
+        ),
         "string" == typeof a)
       )
         switch (a) {
@@ -2022,12 +3540,18 @@ function h(e, n, s) {
 function p(e, t) {
   for (const a in e) {
     const n = e[a];
-    e[a] = "object" == typeof n && null !== n ? p(n, t) : t(a, n);
+    e[a] =
+      "object" == typeof n && null !== n
+        ? p(n, t)
+        : t(a, n);
   }
   return e;
 }
 function m(e) {
-  return (/^\d+$/.test(e) && (e = Number.parseInt(e, 10)), e);
+  return (
+    /^\d+$/.test(e) && (e = Number.parseInt(e, 10)),
+    e
+  );
 }
 var f =
   "undefined" != typeof globalThis
@@ -2040,7 +3564,11 @@ var f =
           ? self
           : {};
 function y(e) {
-  return e && e.__esModule && Object.prototype.hasOwnProperty.call(e, "default") ? e.default : e;
+  return e &&
+    e.__esModule &&
+    Object.prototype.hasOwnProperty.call(e, "default")
+    ? e.default
+    : e;
 }
 var b = { exports: {} };
 var T,
@@ -2055,11 +3583,23 @@ function w() {
           (function (e, t) {
             var a;
             if (
-              ("undefined" != typeof window && window.crypto && (a = window.crypto),
-              "undefined" != typeof self && self.crypto && (a = self.crypto),
-              "undefined" != typeof globalThis && globalThis.crypto && (a = globalThis.crypto),
-              !a && "undefined" != typeof window && window.msCrypto && (a = window.msCrypto),
-              !a && void 0 !== f && f.crypto && (a = f.crypto),
+              ("undefined" != typeof window &&
+                window.crypto &&
+                (a = window.crypto),
+              "undefined" != typeof self &&
+                self.crypto &&
+                (a = self.crypto),
+              "undefined" != typeof globalThis &&
+                globalThis.crypto &&
+                (a = globalThis.crypto),
+              !a &&
+                "undefined" != typeof window &&
+                window.msCrypto &&
+                (a = window.msCrypto),
+              !a &&
+                void 0 !== f &&
+                f.crypto &&
+                (a = f.crypto),
               !a)
             )
               try {
@@ -2067,9 +3607,13 @@ function w() {
               } catch (e) {}
             var n = function () {
                 if (a) {
-                  if ("function" == typeof a.getRandomValues)
+                  if (
+                    "function" == typeof a.getRandomValues
+                  )
                     try {
-                      return a.getRandomValues(new Uint32Array(1))[0];
+                      return a.getRandomValues(
+                        new Uint32Array(1)
+                      )[0];
                     } catch (e) {}
                   if ("function" == typeof a.randomBytes)
                     try {
@@ -2086,7 +3630,12 @@ function w() {
                   function e() {}
                   return function (t) {
                     var a;
-                    return ((e.prototype = t), (a = new e()), (e.prototype = null), a);
+                    return (
+                      (e.prototype = t),
+                      (a = new e()),
+                      (e.prototype = null),
+                      a
+                    );
                   };
                 })(),
               r = {},
@@ -2096,9 +3645,13 @@ function w() {
                   var t = s(this);
                   return (
                     e && t.mixIn(e),
-                    (t.hasOwnProperty("init") && this.init !== t.init) ||
+                    (t.hasOwnProperty("init") &&
+                      this.init !== t.init) ||
                       (t.init = function () {
-                        t.$super.init.apply(this, arguments);
+                        t.$super.init.apply(
+                          this,
+                          arguments
+                        );
                       }),
                     (t.init.prototype = t),
                     (t.$super = this),
@@ -2111,8 +3664,10 @@ function w() {
                 },
                 init: function () {},
                 mixIn: function (e) {
-                  for (var t in e) e.hasOwnProperty(t) && (this[t] = e[t]);
-                  e.hasOwnProperty("toString") && (this.toString = e.toString);
+                  for (var t in e)
+                    e.hasOwnProperty(t) && (this[t] = e[t]);
+                  e.hasOwnProperty("toString") &&
+                    (this.toString = e.toString);
                 },
                 clone: function () {
                   return this.init.prototype.extend(this);
@@ -2120,7 +3675,9 @@ function w() {
               }),
               l = (i.WordArray = o.extend({
                 init: function (e, a) {
-                  ((e = this.words = e || []), (this.sigBytes = a != t ? a : 4 * e.length));
+                  ((e = this.words = e || []),
+                    (this.sigBytes =
+                      a != t ? a : 4 * e.length));
                 },
                 toString: function (e) {
                   return (e || c).stringify(this);
@@ -2132,70 +3689,118 @@ function w() {
                     s = e.sigBytes;
                   if ((this.clamp(), n % 4))
                     for (var r = 0; r < s; r++) {
-                      var i = (a[r >>> 2] >>> (24 - (r % 4) * 8)) & 255;
-                      t[(n + r) >>> 2] |= i << (24 - ((n + r) % 4) * 8);
+                      var i =
+                        (a[r >>> 2] >>>
+                          (24 - (r % 4) * 8)) &
+                        255;
+                      t[(n + r) >>> 2] |=
+                        i << (24 - ((n + r) % 4) * 8);
                     }
-                  else for (var o = 0; o < s; o += 4) t[(n + o) >>> 2] = a[o >>> 2];
+                  else
+                    for (var o = 0; o < s; o += 4)
+                      t[(n + o) >>> 2] = a[o >>> 2];
                   return ((this.sigBytes += s), this);
                 },
                 clamp: function () {
                   var t = this.words,
                     a = this.sigBytes;
-                  ((t[a >>> 2] &= 4294967295 << (32 - (a % 4) * 8)), (t.length = e.ceil(a / 4)));
+                  ((t[a >>> 2] &=
+                    4294967295 << (32 - (a % 4) * 8)),
+                    (t.length = e.ceil(a / 4)));
                 },
                 clone: function () {
                   var e = o.clone.call(this);
-                  return ((e.words = this.words.slice(0)), e);
+                  return (
+                    (e.words = this.words.slice(0)),
+                    e
+                  );
                 },
                 random: function (e) {
-                  for (var t = [], a = 0; a < e; a += 4) t.push(n());
+                  for (var t = [], a = 0; a < e; a += 4)
+                    t.push(n());
                   return new l.init(t, e);
                 }
               })),
               u = (r.enc = {}),
               c = (u.Hex = {
                 stringify: function (e) {
-                  for (var t = e.words, a = e.sigBytes, n = [], s = 0; s < a; s++) {
-                    var r = (t[s >>> 2] >>> (24 - (s % 4) * 8)) & 255;
-                    (n.push((r >>> 4).toString(16)), n.push((15 & r).toString(16)));
+                  for (
+                    var t = e.words,
+                      a = e.sigBytes,
+                      n = [],
+                      s = 0;
+                    s < a;
+                    s++
+                  ) {
+                    var r =
+                      (t[s >>> 2] >>> (24 - (s % 4) * 8)) &
+                      255;
+                    (n.push((r >>> 4).toString(16)),
+                      n.push((15 & r).toString(16)));
                   }
                   return n.join("");
                 },
                 parse: function (e) {
-                  for (var t = e.length, a = [], n = 0; n < t; n += 2)
-                    a[n >>> 3] |= parseInt(e.substr(n, 2), 16) << (24 - (n % 8) * 4);
+                  for (
+                    var t = e.length, a = [], n = 0;
+                    n < t;
+                    n += 2
+                  )
+                    a[n >>> 3] |=
+                      parseInt(e.substr(n, 2), 16) <<
+                      (24 - (n % 8) * 4);
                   return new l.init(a, t / 2);
                 }
               }),
               g = (u.Latin1 = {
                 stringify: function (e) {
-                  for (var t = e.words, a = e.sigBytes, n = [], s = 0; s < a; s++) {
-                    var r = (t[s >>> 2] >>> (24 - (s % 4) * 8)) & 255;
+                  for (
+                    var t = e.words,
+                      a = e.sigBytes,
+                      n = [],
+                      s = 0;
+                    s < a;
+                    s++
+                  ) {
+                    var r =
+                      (t[s >>> 2] >>> (24 - (s % 4) * 8)) &
+                      255;
                     n.push(String.fromCharCode(r));
                   }
                   return n.join("");
                 },
                 parse: function (e) {
-                  for (var t = e.length, a = [], n = 0; n < t; n++)
-                    a[n >>> 2] |= (255 & e.charCodeAt(n)) << (24 - (n % 4) * 8);
+                  for (
+                    var t = e.length, a = [], n = 0;
+                    n < t;
+                    n++
+                  )
+                    a[n >>> 2] |=
+                      (255 & e.charCodeAt(n)) <<
+                      (24 - (n % 4) * 8);
                   return new l.init(a, t);
                 }
               }),
               d = (u.Utf8 = {
                 stringify: function (e) {
                   try {
-                    return decodeURIComponent(escape(g.stringify(e)));
+                    return decodeURIComponent(
+                      escape(g.stringify(e))
+                    );
                   } catch (e) {
                     throw new Error("Malformed UTF-8 data");
                   }
                 },
                 parse: function (e) {
-                  return g.parse(unescape(encodeURIComponent(e)));
+                  return g.parse(
+                    unescape(encodeURIComponent(e))
+                  );
                 }
               }),
               h = (i.BufferedBlockAlgorithm = o.extend({
                 reset: function () {
-                  ((this._data = new l.init()), (this._nDataBytes = 0));
+                  ((this._data = new l.init()),
+                    (this._nDataBytes = 0));
                 },
                 _append: function (e) {
                   ("string" == typeof e && (e = d.parse(e)),
@@ -2209,33 +3814,52 @@ function w() {
                     r = n.sigBytes,
                     i = this.blockSize,
                     o = r / (4 * i),
-                    u = (o = t ? e.ceil(o) : e.max((0 | o) - this._minBufferSize, 0)) * i,
+                    u =
+                      (o = t
+                        ? e.ceil(o)
+                        : e.max(
+                            (0 | o) - this._minBufferSize,
+                            0
+                          )) * i,
                     c = e.min(4 * u, r);
                   if (u) {
-                    for (var g = 0; g < u; g += i) this._doProcessBlock(s, g);
-                    ((a = s.splice(0, u)), (n.sigBytes -= c));
+                    for (var g = 0; g < u; g += i)
+                      this._doProcessBlock(s, g);
+                    ((a = s.splice(0, u)),
+                      (n.sigBytes -= c));
                   }
                   return new l.init(a, c);
                 },
                 clone: function () {
                   var e = o.clone.call(this);
-                  return ((e._data = this._data.clone()), e);
+                  return (
+                    (e._data = this._data.clone()),
+                    e
+                  );
                 },
                 _minBufferSize: 0
               }));
             i.Hasher = h.extend({
               cfg: o.extend(),
               init: function (e) {
-                ((this.cfg = this.cfg.extend(e)), this.reset());
+                ((this.cfg = this.cfg.extend(e)),
+                  this.reset());
               },
               reset: function () {
                 (h.reset.call(this), this._doReset());
               },
               update: function (e) {
-                return (this._append(e), this._process(), this);
+                return (
+                  this._append(e),
+                  this._process(),
+                  this
+                );
               },
               finalize: function (e) {
-                return (e && this._append(e), this._doFinalize());
+                return (
+                  e && this._append(e),
+                  this._doFinalize()
+                );
               },
               blockSize: 16,
               _createHelper: function (e) {
@@ -2272,18 +3896,23 @@ var S,
             r = t.algo,
             i = [];
           !(function () {
-            for (var t = 0; t < 64; t++) i[t] = (4294967296 * e.abs(e.sin(t + 1))) | 0;
+            for (var t = 0; t < 64; t++)
+              i[t] = (4294967296 * e.abs(e.sin(t + 1))) | 0;
           })();
           var o = (r.MD5 = s.extend({
             _doReset: function () {
-              this._hash = new n.init([1732584193, 4023233417, 2562383102, 271733878]);
+              this._hash = new n.init([
+                1732584193, 4023233417, 2562383102,
+                271733878
+              ]);
             },
             _doProcessBlock: function (e, t) {
               for (var a = 0; a < 16; a++) {
                 var n = t + a,
                   s = e[n];
                 e[n] =
-                  (16711935 & ((s << 8) | (s >>> 24))) | (4278255360 & ((s << 24) | (s >>> 8)));
+                  (16711935 & ((s << 8) | (s >>> 24))) |
+                  (4278255360 & ((s << 24) | (s >>> 8)));
               }
               var r = this._hash.words,
                 o = e[t + 0],
@@ -2321,7 +3950,15 @@ var S,
                 (E = l(E, A, I, L, S, 7, i[12])),
                 (L = l(L, E, A, I, x, 12, i[13])),
                 (I = l(I, L, E, A, C, 17, i[14])),
-                (E = u(E, (A = l(A, I, L, E, v, 22, i[15])), I, L, d, 5, i[16])),
+                (E = u(
+                  E,
+                  (A = l(A, I, L, E, v, 22, i[15])),
+                  I,
+                  L,
+                  d,
+                  5,
+                  i[16]
+                )),
                 (L = u(L, E, A, I, y, 9, i[17])),
                 (I = u(I, L, E, A, k, 14, i[18])),
                 (A = u(A, I, L, E, o, 20, i[19])),
@@ -2336,7 +3973,15 @@ var S,
                 (E = u(E, A, I, L, x, 5, i[28])),
                 (L = u(L, E, A, I, h, 9, i[29])),
                 (I = u(I, L, E, A, b, 14, i[30])),
-                (E = c(E, (A = u(A, I, L, E, S, 20, i[31])), I, L, f, 4, i[32])),
+                (E = c(
+                  E,
+                  (A = u(A, I, L, E, S, 20, i[31])),
+                  I,
+                  L,
+                  f,
+                  4,
+                  i[32]
+                )),
                 (L = c(L, E, A, I, T, 11, i[33])),
                 (I = c(I, L, E, A, k, 16, i[34])),
                 (A = c(A, I, L, E, C, 23, i[35])),
@@ -2351,7 +3996,15 @@ var S,
                 (E = c(E, A, I, L, N, 4, i[44])),
                 (L = c(L, E, A, I, S, 11, i[45])),
                 (I = c(I, L, E, A, v, 16, i[46])),
-                (E = g(E, (A = c(A, I, L, E, h, 23, i[47])), I, L, o, 6, i[48])),
+                (E = g(
+                  E,
+                  (A = c(A, I, L, E, h, 23, i[47])),
+                  I,
+                  L,
+                  o,
+                  6,
+                  i[48]
+                )),
                 (L = g(L, E, A, I, b, 10, i[49])),
                 (I = g(I, L, E, A, C, 15, i[50])),
                 (A = g(A, I, L, E, f, 21, i[51])),
@@ -2381,15 +4034,22 @@ var S,
               var r = e.floor(n / 4294967296),
                 i = n;
               ((a[15 + (((s + 64) >>> 9) << 4)] =
-                (16711935 & ((r << 8) | (r >>> 24))) | (4278255360 & ((r << 24) | (r >>> 8)))),
+                (16711935 & ((r << 8) | (r >>> 24))) |
+                (4278255360 & ((r << 24) | (r >>> 8)))),
                 (a[14 + (((s + 64) >>> 9) << 4)] =
-                  (16711935 & ((i << 8) | (i >>> 24))) | (4278255360 & ((i << 24) | (i >>> 8)))),
+                  (16711935 & ((i << 8) | (i >>> 24))) |
+                  (4278255360 & ((i << 24) | (i >>> 8)))),
                 (t.sigBytes = 4 * (a.length + 1)),
                 this._process());
-              for (var o = this._hash, l = o.words, u = 0; u < 4; u++) {
+              for (
+                var o = this._hash, l = o.words, u = 0;
+                u < 4;
+                u++
+              ) {
                 var c = l[u];
                 l[u] =
-                  (16711935 & ((c << 8) | (c >>> 24))) | (4278255360 & ((c << 24) | (c >>> 8)));
+                  (16711935 & ((c << 8) | (c >>> 24))) |
+                  (4278255360 & ((c << 24) | (c >>> 8)));
               }
               return o;
             },
@@ -2414,7 +4074,8 @@ var S,
             var o = e + (a ^ (t | ~n)) + s + i;
             return ((o << r) | (o >>> (32 - r))) + t;
           }
-          ((t.MD5 = s._createHelper(o)), (t.HmacMD5 = s._createHmacHelper(o)));
+          ((t.MD5 = s._createHelper(o)),
+            (t.HmacMD5 = s._createHmacHelper(o)));
         })(Math),
         S.MD5))),
     b.exports),
@@ -2629,17 +4290,32 @@ class v {
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
     "Mozilla/5.0 (Windows NT 6.1; WOW64; rv:52.0) Gecko/20100101 Firefox/52.0"
   ];
-  #v = { Google: 120, GoogleCloud: 120, Microsoft: 99, Azure: 99, DeepL: 49 };
+  #v = {
+    Google: 120,
+    GoogleCloud: 120,
+    Microsoft: 99,
+    Azure: 99,
+    DeepL: 49
+  };
   async Google(e = [], t = this.Source, a = this.Target) {
     ((e = Array.isArray(e) ? e : [e]),
-      (t = this.#x.Google[t] ?? this.#x.Google[t?.split?.(/[-_]/)?.[0]] ?? t.toLowerCase()),
-      (a = this.#x.Google[a] ?? this.#x.Google[a?.split?.(/[-_]/)?.[0]] ?? a.toLowerCase()));
+      (t =
+        this.#x.Google[t] ??
+        this.#x.Google[t?.split?.(/[-_]/)?.[0]] ??
+        t.toLowerCase()),
+      (a =
+        this.#x.Google[a] ??
+        this.#x.Google[a?.split?.(/[-_]/)?.[0]] ??
+        a.toLowerCase()));
     const n = [
         {
           url: "https://translate.googleapis.com/translate_a/single?client=gtx&dt=t",
           headers: {
             Accept: "*/*",
-            "User-Agent": this.#C[Math.floor(Math.random() * this.#C.length)],
+            "User-Agent":
+              this.#C[
+                Math.floor(Math.random() * this.#C.length)
+              ],
             Referer: "https://translate.google.com"
           }
         },
@@ -2647,21 +4323,26 @@ class v {
           url: "https://clients5.google.com/translate_a/t?client=dict-chrome-ex",
           headers: {
             Accept: "*/*",
-            "User-Agent": this.#C[Math.floor(Math.random() * this.#C.length)]
+            "User-Agent":
+              this.#C[
+                Math.floor(Math.random() * this.#C.length)
+              ]
           }
         },
         {
           url: "https://translate.google.com/translate_a/single?client=it&dt=qca&dt=t&dt=rmt&dt=bd&dt=rms&dt=sos&dt=md&dt=gt&dt=ld&dt=ss&dt=ex&otf=2&dj=1&hl=en&ie=UTF-8&oe=UTF-8",
           headers: {
             Accept: "*/*",
-            "User-Agent": "GoogleTranslate/6.29.59279 (iPhone; iOS 15.4; en; iPhone14,2)"
+            "User-Agent":
+              "GoogleTranslate/6.29.59279 (iPhone; iOS 15.4; en; iPhone14,2)"
           }
         },
         {
           url: "https://translate.googleapis.com/translate_a/single?client=gtx&dj=1&source=bubble&dt=t&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&dt=t&dt=at",
           headers: {
             Accept: "*/*",
-            "User-Agent": "GoogleTranslate/6.29.59279 (iPhone; iOS 15.4; en; iPhone14,2)"
+            "User-Agent":
+              "GoogleTranslate/6.29.59279 (iPhone; iOS 15.4; en; iPhone14,2)"
           }
         }
       ],
@@ -2675,21 +4356,40 @@ class v {
             Array.isArray(a)
               ? Array.isArray(a?.[0])
                 ? 1 === a.length
-                  ? (a[0].pop(), (e = a[0] ?? "翻译失败, vendor: google"))
-                  : (e = a?.[0]?.map((e) => e?.[0] ?? "翻译失败, vendor: google"))
+                  ? (a[0].pop(),
+                    (e =
+                      a[0] ?? "翻译失败, vendor: google"))
+                  : (e = a?.[0]?.map(
+                      (e) =>
+                        e?.[0] ?? "翻译失败, vendor: google"
+                    ))
                 : (e = a ?? "翻译失败, vendor: google")
               : a?.sentences &&
-                (e = a?.sentences?.map((e) => e?.trans ?? "翻译失败, vendor: google")),
+                (e = a?.sentences?.map(
+                  (e) =>
+                    e?.trans ?? "翻译失败, vendor: google"
+                )),
             e?.join("")?.split(/\r/)
           );
         })
         .catch((e) => Promise.reject(e))
     );
   }
-  async GoogleCloud(e = [], t = this.Source, a = this.Target, n = this.API) {
+  async GoogleCloud(
+    e = [],
+    t = this.Source,
+    a = this.Target,
+    n = this.API
+  ) {
     ((e = Array.isArray(e) ? e : [e]),
-      (t = this.#x.Google[t] ?? this.#x.Google[t?.split?.(/[-_]/)?.[0]] ?? t.toLowerCase()),
-      (a = this.#x.Google[a] ?? this.#x.Google[a?.split?.(/[-_]/)?.[0]] ?? a.toLowerCase()));
+      (t =
+        this.#x.Google[t] ??
+        this.#x.Google[t?.split?.(/[-_]/)?.[0]] ??
+        t.toLowerCase()),
+      (a =
+        this.#x.Google[a] ??
+        this.#x.Google[a?.split?.(/[-_]/)?.[0]] ??
+        a.toLowerCase()));
     const s = {},
       i = "https://translation.googleapis.com";
     switch (n?.Version) {
@@ -2699,9 +4399,15 @@ class v {
           ((s.url = `${i}/language/translate/v2`),
           (s.headers = {
             "User-Agent": "DualSubs",
-            "Content-Type": "application/json; charset=utf-8"
+            "Content-Type":
+              "application/json; charset=utf-8"
           }),
-          (s.body = JSON.stringify({ q: e, source: t, target: a, format: "html" })),
+          (s.body = JSON.stringify({
+            q: e,
+            source: t,
+            target: a,
+            format: "html"
+          })),
           "Token" === n?.Mode)
         )
           s.headers.Authorization = `Bearer ${n?.Token ?? n?.Auth}`;
@@ -2713,7 +4419,8 @@ class v {
             Authorization: `Bearer ${n?.Token ?? n?.Auth}`,
             "x-goog-user-project": n?.ID,
             "User-Agent": "DualSubs",
-            "Content-Type": "application/json; charset=utf-8"
+            "Content-Type":
+              "application/json; charset=utf-8"
           }),
           (s.body = JSON.stringify({
             sourceLanguageCode: t,
@@ -2726,15 +4433,28 @@ class v {
       .then((e) => {
         const t = JSON.parse(e.body);
         return t?.data?.translations?.map(
-          (e) => e?.translatedText ?? "翻译失败, vendor: GoogleCloud"
+          (e) =>
+            e?.translatedText ??
+            "翻译失败, vendor: GoogleCloud"
         );
       })
       .catch((e) => Promise.reject(e));
   }
-  async Microsoft(e = [], t = this.Source, a = this.Target, n = this.API) {
+  async Microsoft(
+    e = [],
+    t = this.Source,
+    a = this.Target,
+    n = this.API
+  ) {
     ((e = Array.isArray(e) ? e : [e]),
-      (t = this.#x.Microsoft[t] ?? this.#x.Microsoft[t?.split?.(/[-_]/)?.[0]] ?? t.toLowerCase()),
-      (a = this.#x.Microsoft[a] ?? this.#x.Microsoft[a?.split?.(/[-_]/)?.[0]] ?? a.toLowerCase()));
+      (t =
+        this.#x.Microsoft[t] ??
+        this.#x.Microsoft[t?.split?.(/[-_]/)?.[0]] ??
+        t.toLowerCase()),
+      (a =
+        this.#x.Microsoft[a] ??
+        this.#x.Microsoft[a?.split?.(/[-_]/)?.[0]] ??
+        a.toLowerCase()));
     const s = {};
     let i = "https://api.cognitive.microsofttranslator.com";
     switch (n?.Version) {
@@ -2752,7 +4472,8 @@ class v {
       ((s.url = `${i}/translate?api-version=3.0&textType=html&${t ? `from=${t}` : ""}&to=${a}`),
       (s.headers = {
         "Content-Type": "application/json; charset=UTF-8",
-        Accept: "application/json, text/javascript, */*; q=0.01",
+        Accept:
+          "application/json, text/javascript, */*; q=0.01",
         "Accept-Language": "zh-hans"
       }),
       n?.Mode)
@@ -2762,8 +4483,10 @@ class v {
         s.headers.Authorization = `Bearer ${n?.Token ?? n?.Auth}`;
         break;
       case "Key":
-        ((s.headers["Ocp-Apim-Subscription-Key"] = n?.Key ?? n?.Auth),
-          (s.headers["Ocp-Apim-Subscription-Region"] = n?.Region));
+        ((s.headers["Ocp-Apim-Subscription-Key"] =
+          n?.Key ?? n?.Auth),
+          (s.headers["Ocp-Apim-Subscription-Region"] =
+            n?.Region));
     }
     return (
       (e = e.map((e) => ({ text: e }))),
@@ -2771,15 +4494,30 @@ class v {
       await r(s)
         .then((e) => {
           const t = JSON.parse(e.body);
-          return t?.map((e) => e?.translations?.[0]?.text ?? "翻译失败, vendor: Microsoft");
+          return t?.map(
+            (e) =>
+              e?.translations?.[0]?.text ??
+              "翻译失败, vendor: Microsoft"
+          );
         })
         .catch((e) => Promise.reject(e))
     );
   }
-  async DeepL(e = [], t = this.Source, a = this.Target, n = this.API) {
+  async DeepL(
+    e = [],
+    t = this.Source,
+    a = this.Target,
+    n = this.API
+  ) {
     ((e = Array.isArray(e) ? e : [e]),
-      (t = this.#x.DeepL[t] ?? this.#x.DeepL[t?.split?.(/[-_]/)?.[0]] ?? t.toLowerCase()),
-      (a = this.#x.DeepL[a] ?? this.#x.DeepL[a?.split?.(/[-_]/)?.[0]] ?? a.toLowerCase()));
+      (t =
+        this.#x.DeepL[t] ??
+        this.#x.DeepL[t?.split?.(/[-_]/)?.[0]] ??
+        t.toLowerCase()),
+      (a =
+        this.#x.DeepL[a] ??
+        this.#x.DeepL[a?.split?.(/[-_]/)?.[0]] ??
+        a.toLowerCase()));
     const s = {};
     let i = "https://api-free.deepl.com";
     switch (n?.Version) {
@@ -2796,24 +4534,42 @@ class v {
         "Content-Type": "application/json",
         Authorization: `DeepL-Auth-Key ${n?.Token ?? n?.Auth}`
       }));
-    const o = { text: e, target_lang: a, tag_handling: "html" };
+    const o = {
+      text: e,
+      target_lang: a,
+      tag_handling: "html"
+    };
     return (
       t && (o.source_lang = t),
       (s.body = JSON.stringify(o)),
       await r(s)
         .then((e) => {
           const t = JSON.parse(e.body);
-          return t?.translations?.map((e) => e?.text ?? "翻译失败, vendor: DeepL");
+          return t?.translations?.map(
+            (e) => e?.text ?? "翻译失败, vendor: DeepL"
+          );
         })
         .catch((e) => Promise.reject(e))
     );
   }
-  async BaiduFanyi(e = [], a = this.Source, n = this.Target, s = this.API) {
+  async BaiduFanyi(
+    e = [],
+    a = this.Source,
+    n = this.Target,
+    s = this.API
+  ) {
     ((e = Array.isArray(e) ? e : [e]),
-      (a = this.#x.Baidu[a] ?? this.#x.Baidu[a?.split?.(/[-_]/)?.[0]] ?? a.toLowerCase()),
-      (n = this.#x.Baidu[n] ?? this.#x.Baidu[n?.split?.(/[-_]/)?.[0]] ?? n.toLowerCase()));
+      (a =
+        this.#x.Baidu[a] ??
+        this.#x.Baidu[a?.split?.(/[-_]/)?.[0]] ??
+        a.toLowerCase()),
+      (n =
+        this.#x.Baidu[n] ??
+        this.#x.Baidu[n?.split?.(/[-_]/)?.[0]] ??
+        n.toLowerCase()));
     const i = {};
-    ((i.url = "https://fanyi-api.baidu.com/api/trans/vip/language"),
+    ((i.url =
+      "https://fanyi-api.baidu.com/api/trans/vip/language"),
       (i.headers = {
         "User-Agent": "DualSubs",
         "Content-Type": "application/x-www-form-urlencoded"
@@ -2824,19 +4580,33 @@ class v {
       await r(i)
         .then((e) => {
           const t = JSON.parse(e.body);
-          return t?.trans_result?.map((e) => e?.dst ?? "翻译失败, vendor: BaiduFanyi");
+          return t?.trans_result?.map(
+            (e) => e?.dst ?? "翻译失败, vendor: BaiduFanyi"
+          );
         })
         .catch((e) => Promise.reject(t.error(e)))
     );
   }
-  async YoudaoAI(e = [], t = this.Source, a = this.Target, n = this.API) {
+  async YoudaoAI(
+    e = [],
+    t = this.Source,
+    a = this.Target,
+    n = this.API
+  ) {
     ((e = Array.isArray(e) ? e : [e]),
-      (t = this.#x.Youdao[t] ?? this.#x.Youdao[t?.split?.(/[-_]/)?.[0]]),
-      (a = this.#x.Youdao[a] ?? this.#x.Youdao[a?.split?.(/[-_]/)?.[0]]));
+      (t =
+        this.#x.Youdao[t] ??
+        this.#x.Youdao[t?.split?.(/[-_]/)?.[0]]),
+      (a =
+        this.#x.Youdao[a] ??
+        this.#x.Youdao[a?.split?.(/[-_]/)?.[0]]));
     const s = {};
     return (
       (s.url = "https://openapi.youdao.com/api"),
-      (s.headers = { "User-Agent": "DualSubs", "Content-Type": "application/json; charset=utf-8" }),
+      (s.headers = {
+        "User-Agent": "DualSubs",
+        "Content-Type": "application/json; charset=utf-8"
+      }),
       (s.body = {
         q: e,
         from: t,
@@ -2865,25 +4635,37 @@ function E(e) {
   return t;
 }
 function A(e) {
-  return null !== e && "object" == typeof e && !Array.isArray(e);
+  return (
+    null !== e && "object" == typeof e && !Array.isArray(e)
+  );
 }
-let I = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(""),
+let I =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(
+      ""
+    ),
   L = [];
-for (let e = 0; e < I.length; e++) L[I[e].charCodeAt(0)] = e;
+for (let e = 0; e < I.length; e++)
+  L[I[e].charCodeAt(0)] = e;
 var O, $;
 function B() {
   let e = 0,
     t = 0;
   for (let a = 0; a < 28; a += 7) {
     let n = this.buf[this.pos++];
-    if (((e |= (127 & n) << a), !(128 & n))) return (this.assertBounds(), [e, t]);
+    if (((e |= (127 & n) << a), !(128 & n)))
+      return (this.assertBounds(), [e, t]);
   }
   let a = this.buf[this.pos++];
-  if (((e |= (15 & a) << 28), (t = (112 & a) >> 4), !(128 & a)))
+  if (
+    ((e |= (15 & a) << 28),
+    (t = (112 & a) >> 4),
+    !(128 & a))
+  )
     return (this.assertBounds(), [e, t]);
   for (let a = 3; a <= 31; a += 7) {
     let n = this.buf[this.pos++];
-    if (((t |= (127 & n) << a), !(128 & n))) return (this.assertBounds(), [e, t]);
+    if (((t |= (127 & n) << a), !(128 & n)))
+      return (this.assertBounds(), [e, t]);
   }
   throw new Error("invalid varint");
 }
@@ -2911,10 +4693,17 @@ function R(e, t, a) {
   (function (e) {
     ((e.symbol = Symbol.for("protobuf-ts/unknown")),
       (e.onRead = (a, n, s, r, i) => {
-        (t(n) ? n[e.symbol] : (n[e.symbol] = [])).push({ no: s, wireType: r, data: i });
+        (t(n) ? n[e.symbol] : (n[e.symbol] = [])).push({
+          no: s,
+          wireType: r,
+          data: i
+        });
       }),
       (e.onWrite = (t, a, n) => {
-        for (let { no: t, wireType: s, data: r } of e.list(a)) n.tag(t, s).raw(r);
+        for (let { no: t, wireType: s, data: r } of e.list(
+          a
+        ))
+          n.tag(t, s).raw(r);
       }),
       (e.list = (a, n) => {
         if (t(a)) {
@@ -2943,9 +4732,17 @@ function D(e) {
     s = 0;
   function r(t, r) {
     const i = Number(e.slice(t, r));
-    ((s *= a), (n = n * a + i), n >= U && ((s += (n / U) | 0), (n %= U)));
+    ((s *= a),
+      (n = n * a + i),
+      n >= U && ((s += (n / U) | 0), (n %= U)));
   }
-  return (r(-24, -18), r(-18, -12), r(-12, -6), r(-6), [t, n, s]);
+  return (
+    r(-24, -18),
+    r(-18, -12),
+    r(-12, -6),
+    r(-6),
+    [t, n, s]
+  );
 }
 function P(e, t) {
   if (t >>> 0 <= 2097151) return "" + (U * t + (e >>> 0));
@@ -2970,7 +4767,8 @@ function F(e, t) {
     for (; e > 127;) (t.push((127 & e) | 128), (e >>>= 7));
     t.push(e);
   } else {
-    for (let a = 0; a < 9; a++) (t.push((127 & e) | 128), (e >>= 7));
+    for (let a = 0; a < 9; a++)
+      (t.push((127 & e) | 128), (e >>= 7));
     t.push(1);
   }
 }
@@ -2978,14 +4776,27 @@ function j() {
   let e = this.buf[this.pos++],
     t = 127 & e;
   if (!(128 & e)) return (this.assertBounds(), t);
-  if (((e = this.buf[this.pos++]), (t |= (127 & e) << 7), !(128 & e)))
+  if (
+    ((e = this.buf[this.pos++]),
+    (t |= (127 & e) << 7),
+    !(128 & e))
+  )
     return (this.assertBounds(), t);
-  if (((e = this.buf[this.pos++]), (t |= (127 & e) << 14), !(128 & e)))
+  if (
+    ((e = this.buf[this.pos++]),
+    (t |= (127 & e) << 14),
+    !(128 & e))
+  )
     return (this.assertBounds(), t);
-  if (((e = this.buf[this.pos++]), (t |= (127 & e) << 21), !(128 & e)))
+  if (
+    ((e = this.buf[this.pos++]),
+    (t |= (127 & e) << 21),
+    !(128 & e))
+  )
     return (this.assertBounds(), t);
   ((e = this.buf[this.pos++]), (t |= (15 & e) << 28));
-  for (let t = 5; 128 & e && t < 10; t++) e = this.buf[this.pos++];
+  for (let t = 5; 128 & e && t < 10; t++)
+    e = this.buf[this.pos++];
   if (128 & e) throw new Error("invalid varint");
   return (this.assertBounds(), t >>> 0);
 }
@@ -3027,7 +4838,8 @@ class _ {
   }
   toNumber() {
     let e = this.hi * K + (this.lo >>> 0);
-    if (!Number.isSafeInteger(e)) throw new Error("cannot convert to safe number");
+    if (!Number.isSafeInteger(e))
+      throw new Error("cannot convert to safe number");
     return e;
   }
 }
@@ -3037,35 +4849,46 @@ class W extends _ {
       switch (typeof e) {
         case "string":
           if ("0" == e) return this.ZERO;
-          if ("" == e) throw new Error("string is no integer");
+          if ("" == e)
+            throw new Error("string is no integer");
           e = H.C(e);
         case "number":
           if (0 === e) return this.ZERO;
           e = H.C(e);
         case "bigint":
           if (!e) return this.ZERO;
-          if (e < H.UMIN) throw new Error("signed value for ulong");
-          if (e > H.UMAX) throw new Error("ulong too large");
-          return (H.V.setBigUint64(0, e, !0), new W(H.V.getInt32(0, !0), H.V.getInt32(4, !0)));
+          if (e < H.UMIN)
+            throw new Error("signed value for ulong");
+          if (e > H.UMAX)
+            throw new Error("ulong too large");
+          return (
+            H.V.setBigUint64(0, e, !0),
+            new W(H.V.getInt32(0, !0), H.V.getInt32(4, !0))
+          );
       }
     else
       switch (typeof e) {
         case "string":
           if ("0" == e) return this.ZERO;
-          if (((e = e.trim()), !V.test(e))) throw new Error("string is no integer");
+          if (((e = e.trim()), !V.test(e)))
+            throw new Error("string is no integer");
           let [t, a, n] = D(e);
           if (t) throw new Error("signed value for ulong");
           return new W(a, n);
         case "number":
           if (0 == e) return this.ZERO;
-          if (!Number.isSafeInteger(e)) throw new Error("number is no integer");
-          if (e < 0) throw new Error("signed value for ulong");
+          if (!Number.isSafeInteger(e))
+            throw new Error("number is no integer");
+          if (e < 0)
+            throw new Error("signed value for ulong");
           return new W(e, e / K);
       }
     throw new Error("unknown value " + typeof e);
   }
   toString() {
-    return H ? this.toBigInt().toString() : P(this.lo, this.hi);
+    return H
+      ? this.toBigInt().toString()
+      : P(this.lo, this.hi);
   }
   toBigInt() {
     return (
@@ -3083,32 +4906,44 @@ class G extends _ {
       switch (typeof e) {
         case "string":
           if ("0" == e) return this.ZERO;
-          if ("" == e) throw new Error("string is no integer");
+          if ("" == e)
+            throw new Error("string is no integer");
           e = H.C(e);
         case "number":
           if (0 === e) return this.ZERO;
           e = H.C(e);
         case "bigint":
           if (!e) return this.ZERO;
-          if (e < H.MIN) throw new Error("signed long too small");
-          if (e > H.MAX) throw new Error("signed long too large");
-          return (H.V.setBigInt64(0, e, !0), new G(H.V.getInt32(0, !0), H.V.getInt32(4, !0)));
+          if (e < H.MIN)
+            throw new Error("signed long too small");
+          if (e > H.MAX)
+            throw new Error("signed long too large");
+          return (
+            H.V.setBigInt64(0, e, !0),
+            new G(H.V.getInt32(0, !0), H.V.getInt32(4, !0))
+          );
       }
     else
       switch (typeof e) {
         case "string":
           if ("0" == e) return this.ZERO;
-          if (((e = e.trim()), !V.test(e))) throw new Error("string is no integer");
+          if (((e = e.trim()), !V.test(e)))
+            throw new Error("string is no integer");
           let [t, a, n] = D(e);
           if (t) {
-            if (n > z || (n == z && 0 != a)) throw new Error("signed long too small");
-          } else if (n >= z) throw new Error("signed long too large");
+            if (n > z || (n == z && 0 != a))
+              throw new Error("signed long too small");
+          } else if (n >= z)
+            throw new Error("signed long too large");
           let s = new G(a, n);
           return t ? s.negate() : s;
         case "number":
           if (0 == e) return this.ZERO;
-          if (!Number.isSafeInteger(e)) throw new Error("number is no integer");
-          return e > 0 ? new G(e, e / K) : new G(-e, -e / K).negate();
+          if (!Number.isSafeInteger(e))
+            throw new Error("number is no integer");
+          return e > 0
+            ? new G(e, e / K)
+            : new G(-e, -e / K).negate();
       }
     throw new Error("unknown value " + typeof e);
   }
@@ -3138,7 +4973,10 @@ class G extends _ {
   }
 }
 G.ZERO = new G(0, 0);
-const J = { readUnknownField: !0, readerFactory: (e) => new Z(e) };
+const J = {
+  readUnknownField: !0,
+  readerFactory: (e) => new Z(e)
+};
 class Z {
   constructor(e, t) {
     ((this.varint64 = B),
@@ -3146,14 +4984,27 @@ class Z {
       (this.buf = e),
       (this.len = e.length),
       (this.pos = 0),
-      (this.view = new DataView(e.buffer, e.byteOffset, e.byteLength)),
-      (this.textDecoder = null != t ? t : new TextDecoder("utf-8", { fatal: !0, ignoreBOM: !0 })));
+      (this.view = new DataView(
+        e.buffer,
+        e.byteOffset,
+        e.byteLength
+      )),
+      (this.textDecoder =
+        null != t
+          ? t
+          : new TextDecoder("utf-8", {
+              fatal: !0,
+              ignoreBOM: !0
+            })));
   }
   tag() {
     let e = this.uint32(),
       t = e >>> 3,
       a = 7 & e;
-    if (t <= 0 || a < 0 || a > 5) throw new Error("illegal tag: field no " + t + " wire type " + a);
+    if (t <= 0 || a < 0 || a > 5)
+      throw new Error(
+        "illegal tag: field no " + t + " wire type " + a
+      );
     return [t, a];
   }
   skip(e) {
@@ -3173,15 +5024,20 @@ class Z {
         break;
       case $.StartGroup:
         let a;
-        for (; (a = this.tag()[1]) !== $.EndGroup;) this.skip(a);
+        for (; (a = this.tag()[1]) !== $.EndGroup;)
+          this.skip(a);
         break;
       default:
         throw new Error("cant skip wire type " + e);
     }
-    return (this.assertBounds(), this.buf.subarray(t, this.pos));
+    return (
+      this.assertBounds(),
+      this.buf.subarray(t, this.pos)
+    );
   }
   assertBounds() {
-    if (this.pos > this.len) throw new RangeError("premature EOF");
+    if (this.pos > this.len)
+      throw new RangeError("premature EOF");
   }
   int32() {
     return 0 | this.uint32();
@@ -3199,7 +5055,11 @@ class Z {
   sint64() {
     let [e, t] = this.varint64(),
       a = -(1 & e);
-    return ((e = ((e >>> 1) | ((1 & t) << 31)) ^ a), (t = (t >>> 1) ^ a), new G(e, t));
+    return (
+      (e = ((e >>> 1) | ((1 & t) << 31)) ^ a),
+      (t = (t >>> 1) ^ a),
+      new G(e, t)
+    );
   }
   bool() {
     let [e, t] = this.varint64();
@@ -3226,7 +5086,11 @@ class Z {
   bytes() {
     let e = this.uint32(),
       t = this.pos;
-    return ((this.pos += e), this.assertBounds(), this.buf.subarray(t, t + e));
+    return (
+      (this.pos += e),
+      this.assertBounds(),
+      this.buf.subarray(t, t + e)
+    );
   }
   string() {
     return this.textDecoder.decode(this.bytes());
@@ -3236,40 +5100,60 @@ function X(e, t) {
   if (!e) throw new Error(t);
 }
 function Y(e) {
-  if ("number" != typeof e) throw new Error("invalid int 32: " + typeof e);
-  if (!Number.isInteger(e) || e > 2147483647 || e < -2147483648)
+  if ("number" != typeof e)
+    throw new Error("invalid int 32: " + typeof e);
+  if (
+    !Number.isInteger(e) ||
+    e > 2147483647 ||
+    e < -2147483648
+  )
     throw new Error("invalid int 32: " + e);
 }
 function q(e) {
-  if ("number" != typeof e) throw new Error("invalid uint 32: " + typeof e);
-  if (!Number.isInteger(e) || e > 4294967295 || e < 0) throw new Error("invalid uint 32: " + e);
+  if ("number" != typeof e)
+    throw new Error("invalid uint 32: " + typeof e);
+  if (!Number.isInteger(e) || e > 4294967295 || e < 0)
+    throw new Error("invalid uint 32: " + e);
 }
 function Q(e) {
-  if ("number" != typeof e) throw new Error("invalid float 32: " + typeof e);
-  if (Number.isFinite(e) && (e > 34028234663852886e22 || e < -34028234663852886e22))
+  if ("number" != typeof e)
+    throw new Error("invalid float 32: " + typeof e);
+  if (
+    Number.isFinite(e) &&
+    (e > 34028234663852886e22 || e < -34028234663852886e22)
+  )
     throw new Error("invalid float 32: " + e);
 }
-const ee = { writeUnknownFields: !0, writerFactory: () => new te() };
+const ee = {
+  writeUnknownFields: !0,
+  writerFactory: () => new te()
+};
 class te {
   constructor(e) {
     ((this.stack = []),
-      (this.textEncoder = null != e ? e : new TextEncoder()),
+      (this.textEncoder =
+        null != e ? e : new TextEncoder()),
       (this.chunks = []),
       (this.buf = []));
   }
   finish() {
     this.chunks.push(new Uint8Array(this.buf));
     let e = 0;
-    for (let t = 0; t < this.chunks.length; t++) e += this.chunks[t].length;
+    for (let t = 0; t < this.chunks.length; t++)
+      e += this.chunks[t].length;
     let t = new Uint8Array(e),
       a = 0;
     for (let e = 0; e < this.chunks.length; e++)
-      (t.set(this.chunks[e], a), (a += this.chunks[e].length));
+      (t.set(this.chunks[e], a),
+        (a += this.chunks[e].length));
     return ((this.chunks = []), t);
   }
   fork() {
     return (
-      this.stack.push({ chunks: this.chunks, buf: this.buf }),
+      this.stack.push({
+        chunks: this.chunks,
+        buf: this.buf
+      }),
       (this.chunks = []),
       (this.buf = []),
       this
@@ -3278,21 +5162,30 @@ class te {
   join() {
     let e = this.finish(),
       t = this.stack.pop();
-    if (!t) throw new Error("invalid state, fork stack empty");
-    return ((this.chunks = t.chunks), (this.buf = t.buf), this.uint32(e.byteLength), this.raw(e));
+    if (!t)
+      throw new Error("invalid state, fork stack empty");
+    return (
+      (this.chunks = t.chunks),
+      (this.buf = t.buf),
+      this.uint32(e.byteLength),
+      this.raw(e)
+    );
   }
   tag(e, t) {
     return this.uint32(((e << 3) | t) >>> 0);
   }
   raw(e) {
     return (
-      this.buf.length && (this.chunks.push(new Uint8Array(this.buf)), (this.buf = [])),
+      this.buf.length &&
+        (this.chunks.push(new Uint8Array(this.buf)),
+        (this.buf = [])),
       this.chunks.push(e),
       this
     );
   }
   uint32(e) {
-    for (q(e); e > 127;) (this.buf.push((127 & e) | 128), (e >>>= 7));
+    for (q(e); e > 127;)
+      (this.buf.push((127 & e) | 128), (e >>>= 7));
     return (this.buf.push(e), this);
   }
   int32(e) {
@@ -3311,36 +5204,60 @@ class te {
   float(e) {
     Q(e);
     let t = new Uint8Array(4);
-    return (new DataView(t.buffer).setFloat32(0, e, !0), this.raw(t));
+    return (
+      new DataView(t.buffer).setFloat32(0, e, !0),
+      this.raw(t)
+    );
   }
   double(e) {
     let t = new Uint8Array(8);
-    return (new DataView(t.buffer).setFloat64(0, e, !0), this.raw(t));
+    return (
+      new DataView(t.buffer).setFloat64(0, e, !0),
+      this.raw(t)
+    );
   }
   fixed32(e) {
     q(e);
     let t = new Uint8Array(4);
-    return (new DataView(t.buffer).setUint32(0, e, !0), this.raw(t));
+    return (
+      new DataView(t.buffer).setUint32(0, e, !0),
+      this.raw(t)
+    );
   }
   sfixed32(e) {
     Y(e);
     let t = new Uint8Array(4);
-    return (new DataView(t.buffer).setInt32(0, e, !0), this.raw(t));
+    return (
+      new DataView(t.buffer).setInt32(0, e, !0),
+      this.raw(t)
+    );
   }
   sint32(e) {
-    return (Y(e), F((e = ((e << 1) ^ (e >> 31)) >>> 0), this.buf), this);
+    return (
+      Y(e),
+      F((e = ((e << 1) ^ (e >> 31)) >>> 0), this.buf),
+      this
+    );
   }
   sfixed64(e) {
     let t = new Uint8Array(8),
       a = new DataView(t.buffer),
       n = G.from(e);
-    return (a.setInt32(0, n.lo, !0), a.setInt32(4, n.hi, !0), this.raw(t));
+    return (
+      a.setInt32(0, n.lo, !0),
+      a.setInt32(4, n.hi, !0),
+      this.raw(t)
+    );
   }
   fixed64(e) {
     let t = new Uint8Array(8),
       a = new DataView(t.buffer),
       n = W.from(e);
-    return (a.setInt32(0, n.lo, !0), a.setInt32(4, n.hi, !0), this.raw(t));
+    return (
+      a.setInt32(0, n.lo, !0),
+      a.setInt32(4, n.hi, !0),
+      this.raw(t)
+    );
   }
   int64(e) {
     let t = G.from(e);
@@ -3349,14 +5266,26 @@ class te {
   sint64(e) {
     let t = G.from(e),
       a = t.hi >> 31;
-    return (R((t.lo << 1) ^ a, ((t.hi << 1) | (t.lo >>> 31)) ^ a, this.buf), this);
+    return (
+      R(
+        (t.lo << 1) ^ a,
+        ((t.hi << 1) | (t.lo >>> 31)) ^ a,
+        this.buf
+      ),
+      this
+    );
   }
   uint64(e) {
     let t = W.from(e);
     return (R(t.lo, t.hi, this.buf), this);
   }
 }
-const ae = { emitDefaultValues: !1, enumAsInteger: !1, useProtoFieldName: !1, prettySpaces: 0 },
+const ae = {
+    emitDefaultValues: !1,
+    enumAsInteger: !1,
+    useProtoFieldName: !1,
+    prettySpaces: 0
+  },
   ne = { ignoreUnknownFields: !1 };
 const se = Symbol.for("protobuf-ts/message-type");
 function re(e) {
@@ -3380,19 +5309,36 @@ var ie, oe, le;
 function ue(e) {
   var t, a, n, s;
   return (
-    (e.localName = null !== (t = e.localName) && void 0 !== t ? t : re(e.name)),
-    (e.jsonName = null !== (a = e.jsonName) && void 0 !== a ? a : re(e.name)),
-    (e.repeat = null !== (n = e.repeat) && void 0 !== n ? n : le.NO),
+    (e.localName =
+      null !== (t = e.localName) && void 0 !== t
+        ? t
+        : re(e.name)),
+    (e.jsonName =
+      null !== (a = e.jsonName) && void 0 !== a
+        ? a
+        : re(e.name)),
+    (e.repeat =
+      null !== (n = e.repeat) && void 0 !== n ? n : le.NO),
     (e.opt =
-      null !== (s = e.opt) && void 0 !== s ? s : !e.repeat && !e.oneof && "message" == e.kind),
+      null !== (s = e.opt) && void 0 !== s
+        ? s
+        : !e.repeat && !e.oneof && "message" == e.kind),
     e
   );
 }
 function ce(e) {
-  if ("object" != typeof e || null === e || !e.hasOwnProperty("oneofKind")) return !1;
+  if (
+    "object" != typeof e ||
+    null === e ||
+    !e.hasOwnProperty("oneofKind")
+  )
+    return !1;
   switch (typeof e.oneofKind) {
     case "string":
-      return void 0 !== e[e.oneofKind] && 2 == Object.keys(e).length;
+      return (
+        void 0 !== e[e.oneofKind] &&
+        2 == Object.keys(e).length
+      );
     case "undefined":
       return 1 == Object.keys(e).length;
     default:
@@ -3422,12 +5368,15 @@ function ce(e) {
       (e[(e.NUMBER = 2)] = "NUMBER"));
   })(oe || (oe = {})),
   (function (e) {
-    ((e[(e.NO = 0)] = "NO"), (e[(e.PACKED = 1)] = "PACKED"), (e[(e.UNPACKED = 2)] = "UNPACKED"));
+    ((e[(e.NO = 0)] = "NO"),
+      (e[(e.PACKED = 1)] = "PACKED"),
+      (e[(e.UNPACKED = 2)] = "UNPACKED"));
   })(le || (le = {})));
 class ge {
   constructor(e) {
     var t;
-    this.fields = null !== (t = e.fields) && void 0 !== t ? t : [];
+    this.fields =
+      null !== (t = e.fields) && void 0 !== t ? t : [];
   }
   prepare() {
     if (this.data) return;
@@ -3435,7 +5384,11 @@ class ge {
       t = [],
       a = [];
     for (let n of this.fields)
-      if (n.oneof) a.includes(n.oneof) || (a.push(n.oneof), e.push(n.oneof), t.push(n.oneof));
+      if (n.oneof)
+        a.includes(n.oneof) ||
+          (a.push(n.oneof),
+          e.push(n.oneof),
+          t.push(n.oneof));
       else
         switch ((t.push(n.localName), n.kind)) {
           case "scalar":
@@ -3448,7 +5401,11 @@ class ge {
           case "map":
             e.push(n.localName);
         }
-    this.data = { req: e, known: t, oneofs: Object.values(a) };
+    this.data = {
+      req: e,
+      known: t,
+      oneofs: Object.values(a)
+    };
   }
   is(e, t, a = !1) {
     if (t < 0) return !0;
@@ -3456,41 +5413,79 @@ class ge {
     this.prepare();
     let n = Object.keys(e),
       s = this.data;
-    if (n.length < s.req.length || s.req.some((e) => !n.includes(e))) return !1;
-    if (!a && n.some((e) => !s.known.includes(e))) return !1;
+    if (
+      n.length < s.req.length ||
+      s.req.some((e) => !n.includes(e))
+    )
+      return !1;
+    if (!a && n.some((e) => !s.known.includes(e)))
+      return !1;
     if (t < 1) return !0;
     for (const n of s.oneofs) {
       const s = e[n];
       if (!ce(s)) return !1;
       if (void 0 === s.oneofKind) continue;
-      const r = this.fields.find((e) => e.localName === s.oneofKind);
+      const r = this.fields.find(
+        (e) => e.localName === s.oneofKind
+      );
       if (!r) return !1;
       if (!this.field(s[s.oneofKind], r, a, t)) return !1;
     }
     for (const n of this.fields)
-      if (void 0 === n.oneof && !this.field(e[n.localName], n, a, t)) return !1;
+      if (
+        void 0 === n.oneof &&
+        !this.field(e[n.localName], n, a, t)
+      )
+        return !1;
     return !0;
   }
   field(e, t, a, n) {
     let s = t.repeat;
     switch (t.kind) {
       case "scalar":
-        return void 0 === e ? t.opt : s ? this.scalars(e, t.T, n, t.L) : this.scalar(e, t.T, t.L);
+        return void 0 === e
+          ? t.opt
+          : s
+            ? this.scalars(e, t.T, n, t.L)
+            : this.scalar(e, t.T, t.L);
       case "enum":
-        return void 0 === e ? t.opt : s ? this.scalars(e, ie.INT32, n) : this.scalar(e, ie.INT32);
+        return void 0 === e
+          ? t.opt
+          : s
+            ? this.scalars(e, ie.INT32, n)
+            : this.scalar(e, ie.INT32);
       case "message":
-        return void 0 === e || (s ? this.messages(e, t.T(), a, n) : this.message(e, t.T(), a, n));
+        return (
+          void 0 === e ||
+          (s
+            ? this.messages(e, t.T(), a, n)
+            : this.message(e, t.T(), a, n))
+        );
       case "map":
         if ("object" != typeof e || null === e) return !1;
         if (n < 2) return !0;
         if (!this.mapKeys(e, t.K, n)) return !1;
         switch (t.V.kind) {
           case "scalar":
-            return this.scalars(Object.values(e), t.V.T, n, t.V.L);
+            return this.scalars(
+              Object.values(e),
+              t.V.T,
+              n,
+              t.V.L
+            );
           case "enum":
-            return this.scalars(Object.values(e), ie.INT32, n);
+            return this.scalars(
+              Object.values(e),
+              ie.INT32,
+              n
+            );
           case "message":
-            return this.messages(Object.values(e), t.V.T(), a, n);
+            return this.messages(
+              Object.values(e),
+              t.V.T(),
+              a,
+              n
+            );
         }
     }
     return !0;
@@ -3502,8 +5497,11 @@ class ge {
     if (!Array.isArray(e)) return !1;
     if (n < 2) return !0;
     if (a) {
-      for (let a = 0; a < e.length && a < n; a++) if (!t.isAssignable(e[a], n - 1)) return !1;
-    } else for (let a = 0; a < e.length && a < n; a++) if (!t.is(e[a], n - 1)) return !1;
+      for (let a = 0; a < e.length && a < n; a++)
+        if (!t.isAssignable(e[a], n - 1)) return !1;
+    } else
+      for (let a = 0; a < e.length && a < n; a++)
+        if (!t.is(e[a], n - 1)) return !1;
     return !0;
   }
   scalar(e, t, a) {
@@ -3539,7 +5537,8 @@ class ge {
     if (!Array.isArray(e)) return !1;
     if (a < 2) return !0;
     if (Array.isArray(e))
-      for (let s = 0; s < e.length && s < a; s++) if (!this.scalar(e[s], t, n)) return !1;
+      for (let s = 0; s < e.length && s < a; s++)
+        if (!this.scalar(e[s], t, n)) return !1;
     return !0;
   }
   mapKeys(e, t, a) {
@@ -3557,7 +5556,9 @@ class ge {
         );
       case ie.BOOL:
         return this.scalars(
-          n.slice(0, a).map((e) => "true" == e || ("false" != e && e)),
+          n
+            .slice(0, a)
+            .map((e) => "true" == e || ("false" != e && e)),
           t,
           a
         );
@@ -3584,17 +5585,25 @@ class he {
     var e;
     if (void 0 === this.fMap) {
       this.fMap = {};
-      const t = null !== (e = this.info.fields) && void 0 !== e ? e : [];
+      const t =
+        null !== (e = this.info.fields) && void 0 !== e
+          ? e
+          : [];
       for (const e of t)
-        ((this.fMap[e.name] = e), (this.fMap[e.jsonName] = e), (this.fMap[e.localName] = e));
+        ((this.fMap[e.name] = e),
+          (this.fMap[e.jsonName] = e),
+          (this.fMap[e.localName] = e));
     }
   }
   assert(e, t, a) {
     if (!e) {
       let e = E(a);
       throw (
-        ("number" != e && "boolean" != e) || (e = a.toString()),
-        new Error(`Cannot parse JSON ${e} for ${this.info.typeName}#${t}`)
+        ("number" != e && "boolean" != e) ||
+          (e = a.toString()),
+        new Error(
+          `Cannot parse JSON ${e} for ${this.info.typeName}#${t}`
+        )
       );
     }
   }
@@ -3613,12 +5622,18 @@ class he {
       const i = e.localName;
       let o;
       if (e.oneof) {
-        if (null === r && ("enum" !== e.kind || "google.protobuf.NullValue" !== e.T()[0])) continue;
+        if (
+          null === r &&
+          ("enum" !== e.kind ||
+            "google.protobuf.NullValue" !== e.T()[0])
+        )
+          continue;
         if (n.includes(e.oneof))
           throw new Error(
             `Multiple members of the oneof group "${e.oneof}" of ${this.info.typeName} are present in JSON.`
           );
-        (n.push(e.oneof), (o = t[e.oneof] = { oneofKind: i }));
+        (n.push(e.oneof),
+          (o = t[e.oneof] = { oneofKind: i }));
       } else o = t;
       if ("map" == e.kind) {
         if (null === r) continue;
@@ -3626,20 +5641,46 @@ class he {
         const t = o[i];
         for (const [n, s] of Object.entries(r)) {
           let r;
-          switch ((this.assert(null !== s, e.name + " map value", null), e.V.kind)) {
+          switch (
+            (this.assert(
+              null !== s,
+              e.name + " map value",
+              null
+            ),
+            e.V.kind)
+          ) {
             case "message":
               r = e.V.T().internalJsonRead(s, a);
               break;
             case "enum":
-              if (((r = this.enum(e.V.T(), s, e.name, a.ignoreUnknownFields)), !1 === r)) continue;
+              if (
+                ((r = this.enum(
+                  e.V.T(),
+                  s,
+                  e.name,
+                  a.ignoreUnknownFields
+                )),
+                !1 === r)
+              )
+                continue;
               break;
             case "scalar":
               r = this.scalar(s, e.V.T, e.V.L, e.name);
           }
-          this.assert(void 0 !== r, e.name + " map value", s);
+          this.assert(
+            void 0 !== r,
+            e.name + " map value",
+            s
+          );
           let i = n;
-          (e.K == ie.BOOL && (i = "true" == i || ("false" != i && i)),
-            (i = this.scalar(i, e.K, oe.STRING, e.name).toString()),
+          (e.K == ie.BOOL &&
+            (i = "true" == i || ("false" != i && i)),
+            (i = this.scalar(
+              i,
+              e.K,
+              oe.STRING,
+              e.name
+            ).toString()),
             (t[i] = r));
         }
       } else if (e.repeat) {
@@ -3648,12 +5689,23 @@ class he {
         const t = o[i];
         for (const n of r) {
           let s;
-          switch ((this.assert(null !== n, e.name, null), e.kind)) {
+          switch (
+            (this.assert(null !== n, e.name, null), e.kind)
+          ) {
             case "message":
               s = e.T().internalJsonRead(n, a);
               break;
             case "enum":
-              if (((s = this.enum(e.T(), n, e.name, a.ignoreUnknownFields)), !1 === s)) continue;
+              if (
+                ((s = this.enum(
+                  e.T(),
+                  n,
+                  e.name,
+                  a.ignoreUnknownFields
+                )),
+                !1 === s)
+              )
+                continue;
               break;
             case "scalar":
               s = this.scalar(n, e.T, e.L, e.name);
@@ -3663,15 +5715,27 @@ class he {
       } else
         switch (e.kind) {
           case "message":
-            if (null === r && "google.protobuf.Value" != e.T().typeName) {
-              this.assert(void 0 === e.oneof, e.name + " (oneof member)", null);
+            if (
+              null === r &&
+              "google.protobuf.Value" != e.T().typeName
+            ) {
+              this.assert(
+                void 0 === e.oneof,
+                e.name + " (oneof member)",
+                null
+              );
               continue;
             }
             o[i] = e.T().internalJsonRead(r, a, o[i]);
             break;
           case "enum":
             if (null === r) continue;
-            let t = this.enum(e.T(), r, e.name, a.ignoreUnknownFields);
+            let t = this.enum(
+              e.T(),
+              r,
+              e.name,
+              a.ignoreUnknownFields
+            );
             if (!1 === t) continue;
             o[i] = t;
             break;
@@ -3702,7 +5766,9 @@ class he {
         );
       case "string":
         let s = t;
-        e[2] && t.substring(0, e[2].length) === e[2] && (s = t.substring(e[2].length));
+        e[2] &&
+          t.substring(0, e[2].length) === e[2] &&
+          (s = t.substring(e[2].length));
         let r = e[1][s];
         return (
           (void 0 !== r || !n) &&
@@ -3726,17 +5792,23 @@ class he {
         case ie.FLOAT:
           if (null === e) return 0;
           if ("NaN" === e) return Number.NaN;
-          if ("Infinity" === e) return Number.POSITIVE_INFINITY;
-          if ("-Infinity" === e) return Number.NEGATIVE_INFINITY;
+          if ("Infinity" === e)
+            return Number.POSITIVE_INFINITY;
+          if ("-Infinity" === e)
+            return Number.NEGATIVE_INFINITY;
           if ("" === e) {
             s = "empty string";
             break;
           }
-          if ("string" == typeof e && e.trim().length !== e.length) {
+          if (
+            "string" == typeof e &&
+            e.trim().length !== e.length
+          ) {
             s = "extra whitespace";
             break;
           }
-          if ("string" != typeof e && "number" != typeof e) break;
+          if ("string" != typeof e && "number" != typeof e)
+            break;
           let n = Number(e);
           if (Number.isNaN(n)) {
             s = "not a number";
@@ -3760,7 +5832,9 @@ class he {
               : "" === e
                 ? (s = "empty string")
                 : "string" == typeof e &&
-                  (e.trim().length !== e.length ? (s = "extra whitespace") : (r = Number(e))),
+                  (e.trim().length !== e.length
+                    ? (s = "extra whitespace")
+                    : (r = Number(e))),
             void 0 === r)
           )
             break;
@@ -3769,12 +5843,14 @@ class he {
         case ie.SFIXED64:
         case ie.SINT64:
           if (null === e) return de(G.ZERO, a);
-          if ("number" != typeof e && "string" != typeof e) break;
+          if ("number" != typeof e && "string" != typeof e)
+            break;
           return de(G.from(e), a);
         case ie.FIXED64:
         case ie.UINT64:
           if (null === e) return de(W.ZERO, a);
-          if ("number" != typeof e && "string" != typeof e) break;
+          if ("number" != typeof e && "string" != typeof e)
+            break;
           return de(W.from(e), a);
         case ie.BOOL:
           if (null === e) return !1;
@@ -3794,11 +5870,14 @@ class he {
           }
           return e;
         case ie.BYTES:
-          if (null === e || "" === e) return new Uint8Array(0);
+          if (null === e || "" === e)
+            return new Uint8Array(0);
           if ("string" != typeof e) break;
           return (function (e) {
             let t = (3 * e.length) / 4;
-            "=" == e[e.length - 2] ? (t -= 2) : "=" == e[e.length - 1] && (t -= 1);
+            "=" == e[e.length - 2]
+              ? (t -= 2)
+              : "=" == e[e.length - 1] && (t -= 1);
             let a,
               n = new Uint8Array(t),
               s = 0,
@@ -3822,16 +5901,22 @@ class he {
                   ((i = a), (r = 1));
                   break;
                 case 1:
-                  ((n[s++] = (i << 2) | ((48 & a) >> 4)), (i = a), (r = 2));
+                  ((n[s++] = (i << 2) | ((48 & a) >> 4)),
+                    (i = a),
+                    (r = 2));
                   break;
                 case 2:
-                  ((n[s++] = ((15 & i) << 4) | ((60 & a) >> 2)), (i = a), (r = 3));
+                  ((n[s++] =
+                    ((15 & i) << 4) | ((60 & a) >> 2)),
+                    (i = a),
+                    (r = 3));
                   break;
                 case 3:
                   ((n[s++] = ((3 & i) << 6) | a), (r = 0));
               }
             }
-            if (1 == r) throw Error("invalid base64 string.");
+            if (1 == r)
+              throw Error("invalid base64 string.");
             return n.subarray(0, s);
           })(e);
       }
@@ -3844,7 +5929,8 @@ class he {
 class pe {
   constructor(e) {
     var t;
-    this.fields = null !== (t = e.fields) && void 0 !== t ? t : [];
+    this.fields =
+      null !== (t = e.fields) && void 0 !== t ? t : [];
   }
   write(e, t) {
     const a = {},
@@ -3852,17 +5938,22 @@ class pe {
     for (const e of this.fields) {
       if (!e.oneof) {
         let s = this.field(e, n[e.localName], t);
-        void 0 !== s && (a[t.useProtoFieldName ? e.name : e.jsonName] = s);
+        void 0 !== s &&
+          (a[t.useProtoFieldName ? e.name : e.jsonName] =
+            s);
         continue;
       }
       const s = n[e.oneof];
       if (s.oneofKind !== e.localName) continue;
       const r =
         "scalar" == e.kind || "enum" == e.kind
-          ? Object.assign(Object.assign({}, t), { emitDefaultValues: !0 })
+          ? Object.assign(Object.assign({}, t), {
+              emitDefaultValues: !0
+            })
           : t;
       let i = this.field(e, s[e.localName], r);
-      (X(void 0 !== i), (a[t.useProtoFieldName ? e.name : e.jsonName] = i));
+      (X(void 0 !== i),
+        (a[t.useProtoFieldName ? e.name : e.jsonName] = i));
     }
     return a;
   }
@@ -3889,18 +5980,32 @@ class pe {
           const r = e.V.T();
           for (const [n, i] of Object.entries(t)) {
             X(void 0 === i || "number" == typeof i);
-            const t = this.enum(r, i, e.name, !1, !0, a.enumAsInteger);
+            const t = this.enum(
+              r,
+              i,
+              e.name,
+              !1,
+              !0,
+              a.enumAsInteger
+            );
             (X(void 0 !== t), (s[n.toString()] = t));
           }
       }
-      (a.emitDefaultValues || Object.keys(s).length > 0) && (n = s);
+      (a.emitDefaultValues || Object.keys(s).length > 0) &&
+        (n = s);
     } else if (e.repeat) {
       X(Array.isArray(t));
       const s = [];
       switch (e.kind) {
         case "scalar":
           for (let a = 0; a < t.length; a++) {
-            const n = this.scalar(e.T, t[a], e.name, e.opt, !0);
+            const n = this.scalar(
+              e.T,
+              t[a],
+              e.name,
+              e.opt,
+              !0
+            );
             (X(void 0 !== n), s.push(n));
           }
           break;
@@ -3908,7 +6013,14 @@ class pe {
           const n = e.T();
           for (let r = 0; r < t.length; r++) {
             X(void 0 === t[r] || "number" == typeof t[r]);
-            const i = this.enum(n, t[r], e.name, e.opt, !0, a.enumAsInteger);
+            const i = this.enum(
+              n,
+              t[r],
+              e.name,
+              e.opt,
+              !0,
+              a.enumAsInteger
+            );
             (X(void 0 !== i), s.push(i));
           }
           break;
@@ -3919,14 +6031,30 @@ class pe {
             (X(void 0 !== i), s.push(i));
           }
       }
-      (a.emitDefaultValues || s.length > 0 || a.emitDefaultValues) && (n = s);
+      (a.emitDefaultValues ||
+        s.length > 0 ||
+        a.emitDefaultValues) &&
+        (n = s);
     } else
       switch (e.kind) {
         case "scalar":
-          n = this.scalar(e.T, t, e.name, e.opt, a.emitDefaultValues);
+          n = this.scalar(
+            e.T,
+            t,
+            e.name,
+            e.opt,
+            a.emitDefaultValues
+          );
           break;
         case "enum":
-          n = this.enum(e.T(), t, e.name, e.opt, a.emitDefaultValues, a.enumAsInteger);
+          n = this.enum(
+            e.T(),
+            t,
+            e.name,
+            e.opt,
+            a.emitDefaultValues,
+            a.enumAsInteger
+          );
           break;
         case "message":
           n = this.message(e.T(), t, e.name, a);
@@ -3934,18 +6062,27 @@ class pe {
     return n;
   }
   enum(e, t, a, n, s, r) {
-    if ("google.protobuf.NullValue" == e[0]) return s || n ? null : void 0;
+    if ("google.protobuf.NullValue" == e[0])
+      return s || n ? null : void 0;
     if (void 0 !== t) {
       if (0 !== t || s || n)
         return (
           X("number" == typeof t),
           X(Number.isInteger(t)),
-          r || !e[1].hasOwnProperty(t) ? t : e[2] ? e[2] + e[1][t] : e[1][t]
+          r || !e[1].hasOwnProperty(t)
+            ? t
+            : e[2]
+              ? e[2] + e[1][t]
+              : e[1][t]
         );
     } else X(n);
   }
   message(e, t, a, n) {
-    return void 0 === t ? (n.emitDefaultValues ? null : void 0) : e.internalJsonWrite(t, n);
+    return void 0 === t
+      ? n.emitDefaultValues
+        ? null
+        : void 0
+      : e.internalJsonWrite(t, n);
   }
   scalar(e, t, a, n, s) {
     if (void 0 === t) return void X(n);
@@ -3974,19 +6111,33 @@ class pe {
                   ? "-Infinity"
                   : t);
       case ie.STRING:
-        return "" === t ? (r ? "" : void 0) : (X("string" == typeof t), t);
+        return "" === t
+          ? r
+            ? ""
+            : void 0
+          : (X("string" == typeof t), t);
       case ie.BOOL:
-        return !1 === t ? !r && void 0 : (X("boolean" == typeof t), t);
+        return !1 === t
+          ? !r && void 0
+          : (X("boolean" == typeof t), t);
       case ie.UINT64:
       case ie.FIXED64:
-        X("number" == typeof t || "string" == typeof t || "bigint" == typeof t);
+        X(
+          "number" == typeof t ||
+            "string" == typeof t ||
+            "bigint" == typeof t
+        );
         let e = W.from(t);
         if (e.isZero() && !r) return;
         return e.toString();
       case ie.INT64:
       case ie.SFIXED64:
       case ie.SINT64:
-        X("number" == typeof t || "string" == typeof t || "bigint" == typeof t);
+        X(
+          "number" == typeof t ||
+            "string" == typeof t ||
+            "bigint" == typeof t
+        );
         let a = G.from(t);
         if (a.isZero() && !r) return;
         return a.toString();
@@ -4002,15 +6153,27 @@ class pe {
                 for (let r = 0; r < e.length; r++)
                   switch (((t = e[r]), n)) {
                     case 0:
-                      ((a += I[t >> 2]), (s = (3 & t) << 4), (n = 1));
+                      ((a += I[t >> 2]),
+                        (s = (3 & t) << 4),
+                        (n = 1));
                       break;
                     case 1:
-                      ((a += I[s | (t >> 4)]), (s = (15 & t) << 2), (n = 2));
+                      ((a += I[s | (t >> 4)]),
+                        (s = (15 & t) << 2),
+                        (n = 2));
                       break;
                     case 2:
-                      ((a += I[s | (t >> 6)]), (a += I[63 & t]), (n = 0));
+                      ((a += I[s | (t >> 6)]),
+                        (a += I[63 & t]),
+                        (n = 0));
                   }
-                return (n && ((a += I[s]), (a += "="), 1 == n && (a += "=")), a);
+                return (
+                  n &&
+                    ((a += I[s]),
+                    (a += "="),
+                    1 == n && (a += "=")),
+                  a
+                );
               })(t)
             : r
               ? ""
@@ -4048,8 +6211,13 @@ class fe {
   prepare() {
     var e;
     if (!this.fieldNoToField) {
-      const t = null !== (e = this.info.fields) && void 0 !== e ? e : [];
-      this.fieldNoToField = new Map(t.map((e) => [e.no, e]));
+      const t =
+        null !== (e = this.info.fields) && void 0 !== e
+          ? e
+          : [];
+      this.fieldNoToField = new Map(
+        t.map((e) => [e.no, e])
+      );
     }
   }
   read(e, t, a, n) {
@@ -4061,16 +6229,28 @@ class fe {
       if (!r) {
         let r = a.readUnknownField;
         if ("throw" == r)
-          throw new Error(`Unknown field ${n} (wire type ${s}) for ${this.info.typeName}`);
+          throw new Error(
+            `Unknown field ${n} (wire type ${s}) for ${this.info.typeName}`
+          );
         let i = e.skip(s);
-        !1 !== r && (!0 === r ? O.onRead : r)(this.info.typeName, t, n, s, i);
+        !1 !== r &&
+          (!0 === r ? O.onRead : r)(
+            this.info.typeName,
+            t,
+            n,
+            s,
+            i
+          );
         continue;
       }
       let i = t,
         o = r.repeat,
         l = r.localName;
       switch (
-        (r.oneof && ((i = i[r.oneof]), i.oneofKind !== l && (i = t[r.oneof] = { oneofKind: l })),
+        (r.oneof &&
+          ((i = i[r.oneof]),
+          i.oneofKind !== l &&
+            (i = t[r.oneof] = { oneofKind: l })),
         r.kind)
       ) {
         case "scalar":
@@ -4079,18 +6259,28 @@ class fe {
             n = "scalar" == r.kind ? r.L : void 0;
           if (o) {
             let a = i[l];
-            if (s == $.LengthDelimited && t != ie.STRING && t != ie.BYTES) {
+            if (
+              s == $.LengthDelimited &&
+              t != ie.STRING &&
+              t != ie.BYTES
+            ) {
               let s = e.uint32() + e.pos;
-              for (; e.pos < s;) a.push(this.scalar(e, t, n));
+              for (; e.pos < s;)
+                a.push(this.scalar(e, t, n));
             } else a.push(this.scalar(e, t, n));
           } else i[l] = this.scalar(e, t, n);
           break;
         case "message":
           if (o) {
             let t = i[l],
-              n = r.T().internalBinaryRead(e, e.uint32(), a);
+              n = r
+                .T()
+                .internalBinaryRead(e, e.uint32(), a);
             t.push(n);
-          } else i[l] = r.T().internalBinaryRead(e, e.uint32(), a, i[l]);
+          } else
+            i[l] = r
+              .T()
+              .internalBinaryRead(e, e.uint32(), a, i[l]);
           break;
         case "map":
           let [u, c] = this.mapEntry(r, e, a);
@@ -4107,7 +6297,10 @@ class fe {
       let [r, i] = t.tag();
       switch (r) {
         case 1:
-          n = e.K == ie.BOOL ? t.bool().toString() : this.scalar(t, e.K, oe.STRING);
+          n =
+            e.K == ie.BOOL
+              ? t.bool().toString()
+              : this.scalar(t, e.K, oe.STRING);
           break;
         case 2:
           switch (e.V.kind) {
@@ -4118,7 +6311,11 @@ class fe {
               s = t.int32();
               break;
             case "message":
-              s = e.V.T().internalBinaryRead(t, t.uint32(), a);
+              s = e.V.T().internalBinaryRead(
+                t,
+                t.uint32(),
+                a
+              );
           }
           break;
         default:
@@ -4185,7 +6382,9 @@ class ye {
   }
   prepare() {
     if (!this.fields) {
-      const e = this.info.fields ? this.info.fields.concat() : [];
+      const e = this.info.fields
+        ? this.info.fields.concat()
+        : [];
       this.fields = e.sort((e, t) => e.no - t.no);
     }
   }
@@ -4206,23 +6405,32 @@ class ye {
         case "enum":
           let e = "enum" == n.kind ? ie.INT32 : n.T;
           if (i)
-            if ((X(Array.isArray(s)), i == le.PACKED)) this.packed(t, e, n.no, s);
-            else for (const a of s) this.scalar(t, e, n.no, a, !0);
-          else void 0 === s ? X(n.opt) : this.scalar(t, e, n.no, s, r || n.opt);
+            if ((X(Array.isArray(s)), i == le.PACKED))
+              this.packed(t, e, n.no, s);
+            else
+              for (const a of s)
+                this.scalar(t, e, n.no, a, !0);
+          else
+            void 0 === s
+              ? X(n.opt)
+              : this.scalar(t, e, n.no, s, r || n.opt);
           break;
         case "message":
           if (i) {
             X(Array.isArray(s));
-            for (const e of s) this.message(t, a, n.T(), n.no, e);
+            for (const e of s)
+              this.message(t, a, n.T(), n.no, e);
           } else this.message(t, a, n.T(), n.no, s);
           break;
         case "map":
           X("object" == typeof s && null !== s);
-          for (const [e, r] of Object.entries(s)) this.mapEntry(t, a, n, e, r);
+          for (const [e, r] of Object.entries(s))
+            this.mapEntry(t, a, n, e, r);
       }
     }
     let n = a.writeUnknownFields;
-    !1 !== n && (!0 === n ? O.onWrite : n)(this.info.typeName, e, t);
+    !1 !== n &&
+      (!0 === n ? O.onWrite : n)(this.info.typeName, e, t);
   }
   mapEntry(e, t, a, n, s) {
     (e.tag(a.no, $.LengthDelimited), e.fork());
@@ -4251,7 +6459,13 @@ class ye {
     e.join();
   }
   message(e, t, a, n, s) {
-    void 0 !== s && (a.internalBinaryWrite(s, e.tag(n, $.LengthDelimited).fork(), t), e.join());
+    void 0 !== s &&
+      (a.internalBinaryWrite(
+        s,
+        e.tag(n, $.LengthDelimited).fork(),
+        t
+      ),
+      e.join());
   }
   scalar(e, t, a, n, s) {
     let [r, i, o] = this.scalarInfo(t, n);
@@ -4259,7 +6473,9 @@ class ye {
   }
   packed(e, t, a, n) {
     if (!n.length) return;
-    (X(t !== ie.BYTES && t !== ie.STRING), e.tag(a, $.LengthDelimited), e.fork());
+    (X(t !== ie.BYTES && t !== ie.STRING),
+      e.tag(a, $.LengthDelimited),
+      e.fork());
     let [, s] = this.scalarInfo(t);
     for (let t = 0; t < n.length; t++) e[s](n[t]);
     e.join();
@@ -4274,7 +6490,9 @@ class ye {
         a = "int32";
         break;
       case ie.STRING:
-        ((r = s || !t.length), (n = $.LengthDelimited), (a = "string"));
+        ((r = s || !t.length),
+          (n = $.LengthDelimited),
+          (a = "string"));
         break;
       case ie.BOOL:
         ((r = !1 === t), (a = "bool"));
@@ -4295,10 +6513,14 @@ class ye {
         ((r = s || W.from(t).isZero()), (a = "uint64"));
         break;
       case ie.FIXED64:
-        ((r = s || W.from(t).isZero()), (n = $.Bit64), (a = "fixed64"));
+        ((r = s || W.from(t).isZero()),
+          (n = $.Bit64),
+          (a = "fixed64"));
         break;
       case ie.BYTES:
-        ((r = s || !t.byteLength), (n = $.LengthDelimited), (a = "bytes"));
+        ((r = s || !t.byteLength),
+          (n = $.LengthDelimited),
+          (a = "bytes"));
         break;
       case ie.FIXED32:
         ((n = $.Bit32), (a = "fixed32"));
@@ -4307,7 +6529,9 @@ class ye {
         ((n = $.Bit32), (a = "sfixed32"));
         break;
       case ie.SFIXED64:
-        ((r = s || G.from(t).isZero()), (n = $.Bit64), (a = "sfixed64"));
+        ((r = s || G.from(t).isZero()),
+          (n = $.Bit64),
+          (a = "sfixed64"));
         break;
       case ie.SINT32:
         a = "sint32";
@@ -4326,22 +6550,36 @@ function be(e, t, a) {
     let e = a.localName;
     if (a.oneof) {
       const i = r[a.oneof];
-      if (null == (null == i ? void 0 : i.oneofKind)) continue;
-      if (((n = i[e]), (s = t[a.oneof]), (s.oneofKind = i.oneofKind), null == n)) {
+      if (null == (null == i ? void 0 : i.oneofKind))
+        continue;
+      if (
+        ((n = i[e]),
+        (s = t[a.oneof]),
+        (s.oneofKind = i.oneofKind),
+        null == n)
+      ) {
         delete s[e];
         continue;
       }
     } else if (((n = r[e]), (s = t), null == n)) continue;
-    switch ((a.repeat && (s[e].length = n.length), a.kind)) {
+    switch (
+      (a.repeat && (s[e].length = n.length), a.kind)
+    ) {
       case "scalar":
       case "enum":
-        if (a.repeat) for (let t = 0; t < n.length; t++) s[e][t] = n[t];
+        if (a.repeat)
+          for (let t = 0; t < n.length; t++) s[e][t] = n[t];
         else s[e] = n;
         break;
       case "message":
         let t = a.T();
-        if (a.repeat) for (let a = 0; a < n.length; a++) s[e][a] = t.create(n[a]);
-        else void 0 === s[e] ? (s[e] = t.create(n)) : t.mergePartial(s[e], n);
+        if (a.repeat)
+          for (let a = 0; a < n.length; a++)
+            s[e][a] = t.create(n[a]);
+        else
+          void 0 === s[e]
+            ? (s[e] = t.create(n))
+            : t.mergePartial(s[e], n);
         break;
       case "map":
         switch (a.V.kind) {
@@ -4351,7 +6589,8 @@ function be(e, t, a) {
             break;
           case "message":
             let t = a.V.T();
-            for (let a of Object.keys(n)) s[e][a] = t.create(n[a]);
+            for (let a of Object.keys(n))
+              s[e][a] = t.create(n[a]);
         }
     }
   }
@@ -4363,20 +6602,25 @@ function Ne(e, t, a) {
   let n = t,
     s = a;
   if (n.length !== s.length) return !1;
-  for (let e = 0; e < n.length; e++) if (n[e] != s[e]) return !1;
+  for (let e = 0; e < n.length; e++)
+    if (n[e] != s[e]) return !1;
   return !0;
 }
 function we(e, t, a) {
   if (t.length !== a.length) return !1;
-  for (let n = 0; n < t.length; n++) if (!Ne(e, t[n], a[n])) return !1;
+  for (let n = 0; n < t.length; n++)
+    if (!Ne(e, t[n], a[n])) return !1;
   return !0;
 }
 function ke(e, t, a) {
   if (t.length !== a.length) return !1;
-  for (let n = 0; n < t.length; n++) if (!e.equals(t[n], a[n])) return !1;
+  for (let n = 0; n < t.length; n++)
+    if (!e.equals(t[n], a[n])) return !1;
   return !0;
 }
-const Se = Object.getOwnPropertyDescriptors(Object.getPrototypeOf({})),
+const Se = Object.getOwnPropertyDescriptors(
+    Object.getPrototypeOf({})
+  ),
   xe = (Se[se] = {});
 class Ce {
   constructor(e, t, a) {
@@ -4434,19 +6678,25 @@ class Ce {
           case "enum":
           case "scalar":
             let e = "enum" == n.kind ? ie.INT32 : n.T;
-            if (!(n.repeat ? we(e, s, r) : Ne(e, s, r))) return !1;
+            if (!(n.repeat ? we(e, s, r) : Ne(e, s, r)))
+              return !1;
             break;
           case "map":
             if (
               !("message" == n.V.kind
                 ? ke(n.V.T(), Te(s), Te(r))
-                : we("enum" == n.V.kind ? ie.INT32 : n.V.T, Te(s), Te(r)))
+                : we(
+                    "enum" == n.V.kind ? ie.INT32 : n.V.T,
+                    Te(s),
+                    Te(r)
+                  ))
             )
               return !1;
             break;
           case "message":
             let t = n.T();
-            if (!(n.repeat ? ke(t, s, r) : t.equals(s, r))) return !1;
+            if (!(n.repeat ? ke(t, s, r) : t.equals(s, r)))
+              return !1;
         }
       }
       return !0;
@@ -4465,13 +6715,19 @@ class Ce {
     let a = (function (e) {
       return e ? Object.assign(Object.assign({}, J), e) : J;
     })(t);
-    return this.internalBinaryRead(a.readerFactory(e), e.byteLength, a);
+    return this.internalBinaryRead(
+      a.readerFactory(e),
+      e.byteLength,
+      a
+    );
   }
   fromJson(e, t) {
     return this.internalJsonRead(
       e,
       (function (e) {
-        return e ? Object.assign(Object.assign({}, ne), e) : ne;
+        return e
+          ? Object.assign(Object.assign({}, ne), e)
+          : ne;
       })(t)
     );
   }
@@ -4483,7 +6739,9 @@ class Ce {
     return this.internalJsonWrite(
       e,
       (function (e) {
-        return e ? Object.assign(Object.assign({}, ae), e) : ae;
+        return e
+          ? Object.assign(Object.assign({}, ae), e)
+          : ae;
       })(t)
     );
   }
@@ -4493,21 +6751,36 @@ class Ce {
     return JSON.stringify(
       n,
       null,
-      null !== (a = null == t ? void 0 : t.prettySpaces) && void 0 !== a ? a : 0
+      null !== (a = null == t ? void 0 : t.prettySpaces) &&
+        void 0 !== a
+        ? a
+        : 0
     );
   }
   toBinary(e, t) {
     let a = (function (e) {
-      return e ? Object.assign(Object.assign({}, ee), e) : ee;
+      return e
+        ? Object.assign(Object.assign({}, ee), e)
+        : ee;
     })(t);
-    return this.internalBinaryWrite(e, a.writerFactory(), a).finish();
+    return this.internalBinaryWrite(
+      e,
+      a.writerFactory(),
+      a
+    ).finish();
   }
   internalJsonRead(e, t, a) {
-    if (null !== e && "object" == typeof e && !Array.isArray(e)) {
+    if (
+      null !== e &&
+      "object" == typeof e &&
+      !Array.isArray(e)
+    ) {
       let n = null != a ? a : this.create();
       return (this.refJsonReader.read(e, n, t), n);
     }
-    throw new Error(`Unable to parse message ${this.typeName} from JSON ${E(e)}.`);
+    throw new Error(
+      `Unable to parse message ${this.typeName} from JSON ${E(e)}.`
+    );
   }
   internalJsonWrite(e, t) {
     return this.refJsonWriter.write(e, t);
@@ -4523,8 +6796,18 @@ class Ce {
 const ve = new (class extends Ce {
   constructor() {
     super("BrowseResponse", [
-      { no: 9, name: "contents", kind: "message", T: () => Ee },
-      { no: 10, name: "continuationContents", kind: "message", T: () => Ae }
+      {
+        no: 9,
+        name: "contents",
+        kind: "message",
+        T: () => Ee
+      },
+      {
+        no: 10,
+        name: "continuationContents",
+        kind: "message",
+        T: () => Ae
+      }
     ]);
   }
 })();
@@ -4545,123 +6828,248 @@ const Ee = new (class extends Ce {
         oneof: "renderer",
         T: () => Ie
       },
-      { no: 153515154, name: "element_renderer", kind: "message", oneof: "renderer", T: () => De }
+      {
+        no: 153515154,
+        name: "element_renderer",
+        kind: "message",
+        oneof: "renderer",
+        T: () => De
+      }
     ]);
   }
 })();
 const Ae = new (class extends Ce {
   constructor() {
     super("ContinuationSupportedRenderers", [
-      { no: 221496734, name: "music_description_shelf_renderer", kind: "message", T: () => Re }
+      {
+        no: 221496734,
+        name: "music_description_shelf_renderer",
+        kind: "message",
+        T: () => Re
+      }
     ]);
   }
 })();
 const Ie = new (class extends Ce {
   constructor() {
     super("SingleColumnBrowseResultsRenderer", [
-      { no: 1, name: "tabs", kind: "message", repeat: 1, T: () => Le },
-      { no: 2, name: "hide_tab_bar", kind: "scalar", opt: !0, T: 8 },
-      { no: 3, name: "disable_tab_swiping", kind: "scalar", opt: !0, T: 8 },
-      { no: 4, name: "disable_tab_navbar_title_update", kind: "scalar", opt: !0, T: 8 }
+      {
+        no: 1,
+        name: "tabs",
+        kind: "message",
+        repeat: 1,
+        T: () => Le
+      },
+      {
+        no: 2,
+        name: "hide_tab_bar",
+        kind: "scalar",
+        opt: !0,
+        T: 8
+      },
+      {
+        no: 3,
+        name: "disable_tab_swiping",
+        kind: "scalar",
+        opt: !0,
+        T: 8
+      },
+      {
+        no: 4,
+        name: "disable_tab_navbar_title_update",
+        kind: "scalar",
+        opt: !0,
+        T: 8
+      }
     ]);
   }
 })();
 const Le = new (class extends Ce {
   constructor() {
     super("BrowseTabSupportedRenderers", [
-      { no: 58174010, name: "tab_renderer", kind: "message", oneof: "renderer", T: () => Oe }
+      {
+        no: 58174010,
+        name: "tab_renderer",
+        kind: "message",
+        oneof: "renderer",
+        T: () => Oe
+      }
     ]);
   }
 })();
 const Oe = new (class extends Ce {
   constructor() {
     super("TabRenderer", [
-      { no: 2, name: "title", kind: "scalar", opt: !0, T: 9 },
+      {
+        no: 2,
+        name: "title",
+        kind: "scalar",
+        opt: !0,
+        T: 9
+      },
       { no: 3, name: "selected", kind: "scalar", T: 8 },
-      { no: 11, name: "tabIdentifier", kind: "scalar", opt: !0, T: 9 }
+      {
+        no: 11,
+        name: "tabIdentifier",
+        kind: "scalar",
+        opt: !0,
+        T: 9
+      }
     ]);
   }
 })();
 const $e = new (class extends Ce {
   constructor() {
     super("SectionListRenderer", [
-      { no: 1, name: "contents", kind: "message", repeat: 1, T: () => Be }
+      {
+        no: 1,
+        name: "contents",
+        kind: "message",
+        repeat: 1,
+        T: () => Be
+      }
     ]);
   }
 })();
 const Be = new (class extends Ce {
   constructor() {
     super("SectionListSupportedRenderers", [
-      { no: 221496734, name: "music_description_shelf_renderer", kind: "message", T: () => Re }
+      {
+        no: 221496734,
+        name: "music_description_shelf_renderer",
+        kind: "message",
+        T: () => Re
+      }
     ]);
   }
 })();
 const Re = new (class extends Ce {
   constructor() {
     super("MusicDescriptionShelfRenderer", [
-      { no: 3, name: "description", kind: "message", T: () => Ue },
-      { no: 10, name: "footer", kind: "message", T: () => Fe }
+      {
+        no: 3,
+        name: "description",
+        kind: "message",
+        T: () => Ue
+      },
+      {
+        no: 10,
+        name: "footer",
+        kind: "message",
+        T: () => Fe
+      }
     ]);
   }
 })();
 const Ue = new (class extends Ce {
   constructor() {
-    super("Description", [{ no: 1, name: "runs", kind: "message", repeat: 1, T: () => _e }]);
+    super("Description", [
+      {
+        no: 1,
+        name: "runs",
+        kind: "message",
+        repeat: 1,
+        T: () => _e
+      }
+    ]);
   }
 })();
 const De = new (class extends Ce {
   constructor() {
     super("ElementRenderer", [
-      { no: 172660663, name: "n7F172660663", kind: "message", T: () => Pe }
+      {
+        no: 172660663,
+        name: "n7F172660663",
+        kind: "message",
+        T: () => Pe
+      }
     ]);
   }
 })();
 const Pe = new (class extends Ce {
   constructor() {
-    super("n7F172660663", [{ no: 1, name: "n8F1", kind: "message", T: () => je }]);
+    super("n7F172660663", [
+      { no: 1, name: "n8F1", kind: "message", T: () => je }
+    ]);
   }
 })();
 const Fe = new (class extends Ce {
   constructor() {
-    super("Footer", [{ no: 1, name: "runs", kind: "message", repeat: 1, T: () => _e }]);
+    super("Footer", [
+      {
+        no: 1,
+        name: "runs",
+        kind: "message",
+        repeat: 1,
+        T: () => _e
+      }
+    ]);
   }
 })();
 const je = new (class extends Ce {
   constructor() {
-    super("n8F1", [{ no: 168777401, name: "n9F168777401", kind: "message", T: () => He }]);
+    super("n8F1", [
+      {
+        no: 168777401,
+        name: "n9F168777401",
+        kind: "message",
+        T: () => He
+      }
+    ]);
   }
 })();
 const He = new (class extends Ce {
   constructor() {
-    super("n9F168777401", [{ no: 5, name: "n10F5", kind: "message", T: () => Me }]);
+    super("n9F168777401", [
+      { no: 5, name: "n10F5", kind: "message", T: () => Me }
+    ]);
   }
 })();
 const Me = new (class extends Ce {
   constructor() {
-    super("n10F5", [{ no: 465160965, name: "n11F465160965", kind: "message", T: () => Ve }]);
+    super("n10F5", [
+      {
+        no: 465160965,
+        name: "n11F465160965",
+        kind: "message",
+        T: () => Ve
+      }
+    ]);
   }
 })();
 const Ve = new (class extends Ce {
   constructor() {
-    super("n11F465160965", [{ no: 4, name: "n12F4", kind: "message", T: () => Ke }]);
+    super("n11F465160965", [
+      { no: 4, name: "n12F4", kind: "message", T: () => Ke }
+    ]);
   }
 })();
 const Ke = new (class extends Ce {
   constructor() {
     super("n12F4", [
-      { no: 1, name: "n13F1", kind: "message", repeat: 1, T: () => ze },
+      {
+        no: 1,
+        name: "n13F1",
+        kind: "message",
+        repeat: 1,
+        T: () => ze
+      },
       { no: 2, name: "originText", kind: "scalar", T: 9 }
     ]);
   }
 })();
 const ze = new (class extends Ce {
   constructor() {
-    super("n13F1", [{ no: 1, name: "f1", kind: "scalar", T: 9 }]);
+    super("n13F1", [
+      { no: 1, name: "f1", kind: "scalar", T: 9 }
+    ]);
   }
 })();
 const _e = new (class extends Ce {
   constructor() {
-    super("Runs", [{ no: 1, name: "text", kind: "scalar", T: 9 }]);
+    super("Runs", [
+      { no: 1, name: "text", kind: "scalar", T: 9 }
+    ]);
   }
 })();
 var We;
@@ -4672,14 +7080,24 @@ var We;
 })(We || (We = {}));
 const Ge = new (class extends Ce {
   constructor() {
-    super("com.spotify.lyrics.endpointretrofit.proto.ColorData", [
-      { no: 1, name: "background", kind: "scalar", T: 5 },
-      { no: 2, name: "text", kind: "scalar", T: 5 },
-      { no: 3, name: "highlightText", kind: "scalar", T: 5 }
-    ]);
+    super(
+      "com.spotify.lyrics.endpointretrofit.proto.ColorData",
+      [
+        { no: 1, name: "background", kind: "scalar", T: 5 },
+        { no: 2, name: "text", kind: "scalar", T: 5 },
+        {
+          no: 3,
+          name: "highlightText",
+          kind: "scalar",
+          T: 5
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.background = 0),
       (t.text = 0),
@@ -4706,33 +7124,58 @@ const Ge = new (class extends Ce {
         default:
           let r = a.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${n}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${n}) for ${this.typeName}`
+            );
           let i = e.skip(n);
-          !1 !== r && (!0 === r ? O.onRead : r)(this.typeName, s, t, n, i);
+          !1 !== r &&
+            (!0 === r ? O.onRead : r)(
+              this.typeName,
+              s,
+              t,
+              n,
+              i
+            );
       }
     }
     return s;
   }
   internalBinaryWrite(e, t, a) {
-    (0 !== e.background && t.tag(1, $.Varint).int32(e.background),
+    (0 !== e.background &&
+      t.tag(1, $.Varint).int32(e.background),
       0 !== e.text && t.tag(2, $.Varint).int32(e.text),
-      0 !== e.highlightText && t.tag(3, $.Varint).int32(e.highlightText));
+      0 !== e.highlightText &&
+        t.tag(3, $.Varint).int32(e.highlightText));
     let n = a.writeUnknownFields;
-    return (!1 !== n && (1 == n ? O.onWrite : n)(this.typeName, e, t), t);
+    return (
+      !1 !== n &&
+        (1 == n ? O.onWrite : n)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Je = new (class extends Ce {
   constructor() {
-    super("com.spotify.lyrics.endpointretrofit.proto.AndroidIntent", [
-      { no: 1, name: "provider", kind: "scalar", T: 9 },
-      { no: 2, name: "providerAndroidAppId", kind: "scalar", T: 9 },
-      { no: 3, name: "action", kind: "scalar", T: 9 },
-      { no: 4, name: "data", kind: "scalar", T: 9 },
-      { no: 5, name: "contentType", kind: "scalar", T: 9 }
-    ]);
+    super(
+      "com.spotify.lyrics.endpointretrofit.proto.AndroidIntent",
+      [
+        { no: 1, name: "provider", kind: "scalar", T: 9 },
+        {
+          no: 2,
+          name: "providerAndroidAppId",
+          kind: "scalar",
+          T: 9
+        },
+        { no: 3, name: "action", kind: "scalar", T: 9 },
+        { no: 4, name: "data", kind: "scalar", T: 9 },
+        { no: 5, name: "contentType", kind: "scalar", T: 9 }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (
       (t.provider = ""),
       (t.providerAndroidAppId = ""),
@@ -4767,34 +7210,76 @@ const Je = new (class extends Ce {
         default:
           let r = a.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${n}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${n}) for ${this.typeName}`
+            );
           let i = e.skip(n);
-          !1 !== r && (!0 === r ? O.onRead : r)(this.typeName, s, t, n, i);
+          !1 !== r &&
+            (!0 === r ? O.onRead : r)(
+              this.typeName,
+              s,
+              t,
+              n,
+              i
+            );
       }
     }
     return s;
   }
   internalBinaryWrite(e, t, a) {
-    ("" !== e.provider && t.tag(1, $.LengthDelimited).string(e.provider),
-      "" !== e.providerAndroidAppId && t.tag(2, $.LengthDelimited).string(e.providerAndroidAppId),
-      "" !== e.action && t.tag(3, $.LengthDelimited).string(e.action),
-      "" !== e.data && t.tag(4, $.LengthDelimited).string(e.data),
-      "" !== e.contentType && t.tag(5, $.LengthDelimited).string(e.contentType));
+    ("" !== e.provider &&
+      t.tag(1, $.LengthDelimited).string(e.provider),
+      "" !== e.providerAndroidAppId &&
+        t
+          .tag(2, $.LengthDelimited)
+          .string(e.providerAndroidAppId),
+      "" !== e.action &&
+        t.tag(3, $.LengthDelimited).string(e.action),
+      "" !== e.data &&
+        t.tag(4, $.LengthDelimited).string(e.data),
+      "" !== e.contentType &&
+        t.tag(5, $.LengthDelimited).string(e.contentType));
     let n = a.writeUnknownFields;
-    return (!1 !== n && (1 == n ? O.onWrite : n)(this.typeName, e, t), t);
+    return (
+      !1 !== n &&
+        (1 == n ? O.onWrite : n)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ze = new (class extends Ce {
   constructor() {
-    super("com.spotify.lyrics.endpointretrofit.proto.Alternative", [
-      { no: 1, name: "language", kind: "scalar", T: 9 },
-      { no: 2, name: "lines", kind: "scalar", repeat: 2, T: 9 },
-      { no: 3, name: "rtlLang", kind: "scalar", opt: !0, T: 8 }
-    ]);
+    super(
+      "com.spotify.lyrics.endpointretrofit.proto.Alternative",
+      [
+        { no: 1, name: "language", kind: "scalar", T: 9 },
+        {
+          no: 2,
+          name: "lines",
+          kind: "scalar",
+          repeat: 2,
+          T: 9
+        },
+        {
+          no: 3,
+          name: "rtlLang",
+          kind: "scalar",
+          opt: !0,
+          T: 8
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.language = ""), (t.lines = []), void 0 !== e && be(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.language = ""),
+      (t.lines = []),
+      void 0 !== e && be(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
@@ -4814,32 +7299,76 @@ const Ze = new (class extends Ce {
         default:
           let r = a.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${n}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${n}) for ${this.typeName}`
+            );
           let i = e.skip(n);
-          !1 !== r && (!0 === r ? O.onRead : r)(this.typeName, s, t, n, i);
+          !1 !== r &&
+            (!0 === r ? O.onRead : r)(
+              this.typeName,
+              s,
+              t,
+              n,
+              i
+            );
       }
     }
     return s;
   }
   internalBinaryWrite(e, t, a) {
-    "" !== e.language && t.tag(1, $.LengthDelimited).string(e.language);
-    for (let a = 0; a < e.lines.length; a++) t.tag(2, $.LengthDelimited).string(e.lines[a]);
-    void 0 !== e.rtlLang && t.tag(3, $.Varint).bool(e.rtlLang);
+    "" !== e.language &&
+      t.tag(1, $.LengthDelimited).string(e.language);
+    for (let a = 0; a < e.lines.length; a++)
+      t.tag(2, $.LengthDelimited).string(e.lines[a]);
+    void 0 !== e.rtlLang &&
+      t.tag(3, $.Varint).bool(e.rtlLang);
     let n = a.writeUnknownFields;
-    return (!1 !== n && (1 == n ? O.onWrite : n)(this.typeName, e, t), t);
+    return (
+      !1 !== n &&
+        (1 == n ? O.onWrite : n)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Xe = new (class extends Ce {
   constructor() {
-    super("com.spotify.lyrics.endpointretrofit.proto.LyricsLine", [
-      { no: 1, name: "startTimeMs", kind: "scalar", T: 3, L: 2 },
-      { no: 2, name: "words", kind: "scalar", opt: !0, T: 9 },
-      { no: 3, name: "syllables", kind: "message", repeat: 1, T: () => Ye }
-    ]);
+    super(
+      "com.spotify.lyrics.endpointretrofit.proto.LyricsLine",
+      [
+        {
+          no: 1,
+          name: "startTimeMs",
+          kind: "scalar",
+          T: 3,
+          L: 2
+        },
+        {
+          no: 2,
+          name: "words",
+          kind: "scalar",
+          opt: !0,
+          T: 9
+        },
+        {
+          no: 3,
+          name: "syllables",
+          kind: "message",
+          repeat: 1,
+          T: () => Ye
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.startTimeMs = 0), (t.syllables = []), void 0 !== e && be(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.startTimeMs = 0),
+      (t.syllables = []),
+      void 0 !== e && be(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
@@ -4854,37 +7383,80 @@ const Xe = new (class extends Ce {
           s.words = e.string();
           break;
         case 3:
-          s.syllables.push(Ye.internalBinaryRead(e, e.uint32(), a));
+          s.syllables.push(
+            Ye.internalBinaryRead(e, e.uint32(), a)
+          );
           break;
         default:
           let r = a.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${n}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${n}) for ${this.typeName}`
+            );
           let i = e.skip(n);
-          !1 !== r && (!0 === r ? O.onRead : r)(this.typeName, s, t, n, i);
+          !1 !== r &&
+            (!0 === r ? O.onRead : r)(
+              this.typeName,
+              s,
+              t,
+              n,
+              i
+            );
       }
     }
     return s;
   }
   internalBinaryWrite(e, t, a) {
-    (0 !== e.startTimeMs && t.tag(1, $.Varint).int64(e.startTimeMs),
-      void 0 !== e.words && t.tag(2, $.LengthDelimited).string(e.words));
+    (0 !== e.startTimeMs &&
+      t.tag(1, $.Varint).int64(e.startTimeMs),
+      void 0 !== e.words &&
+        t.tag(2, $.LengthDelimited).string(e.words));
     for (let n = 0; n < e.syllables.length; n++)
-      Ye.internalBinaryWrite(e.syllables[n], t.tag(3, $.LengthDelimited).fork(), a).join();
+      Ye.internalBinaryWrite(
+        e.syllables[n],
+        t.tag(3, $.LengthDelimited).fork(),
+        a
+      ).join();
     let n = a.writeUnknownFields;
-    return (!1 !== n && (1 == n ? O.onWrite : n)(this.typeName, e, t), t);
+    return (
+      !1 !== n &&
+        (1 == n ? O.onWrite : n)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Ye = new (class extends Ce {
   constructor() {
-    super("com.spotify.lyrics.endpointretrofit.proto.Syllable", [
-      { no: 1, name: "startTimeMs", kind: "scalar", T: 3, L: 2 },
-      { no: 2, name: "numChars", kind: "scalar", T: 3, L: 2 }
-    ]);
+    super(
+      "com.spotify.lyrics.endpointretrofit.proto.Syllable",
+      [
+        {
+          no: 1,
+          name: "startTimeMs",
+          kind: "scalar",
+          T: 3,
+          L: 2
+        },
+        {
+          no: 2,
+          name: "numChars",
+          kind: "scalar",
+          T: 3,
+          L: 2
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
-    return ((t.startTimeMs = 0), (t.numChars = 0), void 0 !== e && be(this, t, e), t);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
+    return (
+      (t.startTimeMs = 0),
+      (t.numChars = 0),
+      void 0 !== e && be(this, t, e),
+      t
+    );
   }
   internalBinaryRead(e, t, a, n) {
     let s = n ?? this.create(),
@@ -4901,31 +7473,72 @@ const Ye = new (class extends Ce {
         default:
           let r = a.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${n}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${n}) for ${this.typeName}`
+            );
           let i = e.skip(n);
-          !1 !== r && (!0 === r ? O.onRead : r)(this.typeName, s, t, n, i);
+          !1 !== r &&
+            (!0 === r ? O.onRead : r)(
+              this.typeName,
+              s,
+              t,
+              n,
+              i
+            );
       }
     }
     return s;
   }
   internalBinaryWrite(e, t, a) {
-    (0 !== e.startTimeMs && t.tag(1, $.Varint).int64(e.startTimeMs),
-      0 !== e.numChars && t.tag(2, $.Varint).int64(e.numChars));
+    (0 !== e.startTimeMs &&
+      t.tag(1, $.Varint).int64(e.startTimeMs),
+      0 !== e.numChars &&
+        t.tag(2, $.Varint).int64(e.numChars));
     let n = a.writeUnknownFields;
-    return (!1 !== n && (1 == n ? O.onWrite : n)(this.typeName, e, t), t);
+    return (
+      !1 !== n &&
+        (1 == n ? O.onWrite : n)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const qe = new (class extends Ce {
   constructor() {
-    super("com.spotify.lyrics.endpointretrofit.proto.ColorLyricsResponse", [
-      { no: 1, name: "lyrics", kind: "message", T: () => Qe },
-      { no: 2, name: "colors", kind: "message", T: () => Ge },
-      { no: 3, name: "hasVocalRemoval", kind: "scalar", opt: !0, T: 8 },
-      { no: 4, name: "vocalRemovalColors", kind: "message", T: () => Ge }
-    ]);
+    super(
+      "com.spotify.lyrics.endpointretrofit.proto.ColorLyricsResponse",
+      [
+        {
+          no: 1,
+          name: "lyrics",
+          kind: "message",
+          T: () => Qe
+        },
+        {
+          no: 2,
+          name: "colors",
+          kind: "message",
+          T: () => Ge
+        },
+        {
+          no: 3,
+          name: "hasVocalRemoval",
+          kind: "scalar",
+          opt: !0,
+          T: 8
+        },
+        {
+          no: 4,
+          name: "vocalRemovalColors",
+          kind: "message",
+          T: () => Ge
+        }
+      ]
+    );
   }
   create(e) {
-    const t = globalThis.Object.create(this.messagePrototype);
+    const t = globalThis.Object.create(
+      this.messagePrototype
+    );
     return (void 0 !== e && be(this, t, e), t);
   }
   internalBinaryRead(e, t, a, n) {
@@ -4935,62 +7548,174 @@ const qe = new (class extends Ce {
       let [t, n] = e.tag();
       switch (t) {
         case 1:
-          s.lyrics = Qe.internalBinaryRead(e, e.uint32(), a, s.lyrics);
+          s.lyrics = Qe.internalBinaryRead(
+            e,
+            e.uint32(),
+            a,
+            s.lyrics
+          );
           break;
         case 2:
-          s.colors = Ge.internalBinaryRead(e, e.uint32(), a, s.colors);
+          s.colors = Ge.internalBinaryRead(
+            e,
+            e.uint32(),
+            a,
+            s.colors
+          );
           break;
         case 3:
           s.hasVocalRemoval = e.bool();
           break;
         case 4:
-          s.vocalRemovalColors = Ge.internalBinaryRead(e, e.uint32(), a, s.vocalRemovalColors);
+          s.vocalRemovalColors = Ge.internalBinaryRead(
+            e,
+            e.uint32(),
+            a,
+            s.vocalRemovalColors
+          );
           break;
         default:
           let r = a.readUnknownField;
           if ("throw" === r)
-            throw new globalThis.Error(`Unknown field ${t} (wire type ${n}) for ${this.typeName}`);
+            throw new globalThis.Error(
+              `Unknown field ${t} (wire type ${n}) for ${this.typeName}`
+            );
           let i = e.skip(n);
-          !1 !== r && (!0 === r ? O.onRead : r)(this.typeName, s, t, n, i);
+          !1 !== r &&
+            (!0 === r ? O.onRead : r)(
+              this.typeName,
+              s,
+              t,
+              n,
+              i
+            );
       }
     }
     return s;
   }
   internalBinaryWrite(e, t, a) {
-    (e.lyrics && Qe.internalBinaryWrite(e.lyrics, t.tag(1, $.LengthDelimited).fork(), a).join(),
-      e.colors && Ge.internalBinaryWrite(e.colors, t.tag(2, $.LengthDelimited).fork(), a).join(),
-      void 0 !== e.hasVocalRemoval && t.tag(3, $.Varint).bool(e.hasVocalRemoval),
+    (e.lyrics &&
+      Qe.internalBinaryWrite(
+        e.lyrics,
+        t.tag(1, $.LengthDelimited).fork(),
+        a
+      ).join(),
+      e.colors &&
+        Ge.internalBinaryWrite(
+          e.colors,
+          t.tag(2, $.LengthDelimited).fork(),
+          a
+        ).join(),
+      void 0 !== e.hasVocalRemoval &&
+        t.tag(3, $.Varint).bool(e.hasVocalRemoval),
       e.vocalRemovalColors &&
-        Ge.internalBinaryWrite(e.vocalRemovalColors, t.tag(4, $.LengthDelimited).fork(), a).join());
+        Ge.internalBinaryWrite(
+          e.vocalRemovalColors,
+          t.tag(4, $.LengthDelimited).fork(),
+          a
+        ).join());
     let n = a.writeUnknownFields;
-    return (!1 !== n && (1 == n ? O.onWrite : n)(this.typeName, e, t), t);
+    return (
+      !1 !== n &&
+        (1 == n ? O.onWrite : n)(this.typeName, e, t),
+      t
+    );
   }
 })();
 const Qe = new (class extends Ce {
     constructor() {
-      super("com.spotify.lyrics.endpointretrofit.proto.LyricsResponse", [
-        {
-          no: 1,
-          name: "syncType",
-          kind: "enum",
-          T: () => ["com.spotify.lyrics.endpointretrofit.proto.SyncType", We]
-        },
-        { no: 2, name: "lines", kind: "message", repeat: 1, T: () => Xe },
-        { no: 3, name: "provider", kind: "scalar", T: 9 },
-        { no: 4, name: "providerLyricsId", kind: "scalar", T: 9 },
-        { no: 5, name: "providerDisplayName", kind: "scalar", T: 9 },
-        { no: 6, name: "syncLyricsAndroidIntent", kind: "message", T: () => Je },
-        { no: 7, name: "syncLyricsUri", kind: "scalar", T: 9 },
-        { no: 8, name: "isDenseTypeface", kind: "scalar", opt: !0, T: 8 },
-        { no: 9, name: "alternatives", kind: "message", repeat: 1, T: () => Ze },
-        { no: 10, name: "language", kind: "scalar", T: 9 },
-        { no: 11, name: "isRtlLanguage", kind: "scalar", opt: !0, T: 8 },
-        { no: 12, name: "fullscreenAction", kind: "scalar", opt: !0, T: 5 },
-        { no: 13, name: "showUpsell", kind: "scalar", opt: !0, T: 8 }
-      ]);
+      super(
+        "com.spotify.lyrics.endpointretrofit.proto.LyricsResponse",
+        [
+          {
+            no: 1,
+            name: "syncType",
+            kind: "enum",
+            T: () => [
+              "com.spotify.lyrics.endpointretrofit.proto.SyncType",
+              We
+            ]
+          },
+          {
+            no: 2,
+            name: "lines",
+            kind: "message",
+            repeat: 1,
+            T: () => Xe
+          },
+          { no: 3, name: "provider", kind: "scalar", T: 9 },
+          {
+            no: 4,
+            name: "providerLyricsId",
+            kind: "scalar",
+            T: 9
+          },
+          {
+            no: 5,
+            name: "providerDisplayName",
+            kind: "scalar",
+            T: 9
+          },
+          {
+            no: 6,
+            name: "syncLyricsAndroidIntent",
+            kind: "message",
+            T: () => Je
+          },
+          {
+            no: 7,
+            name: "syncLyricsUri",
+            kind: "scalar",
+            T: 9
+          },
+          {
+            no: 8,
+            name: "isDenseTypeface",
+            kind: "scalar",
+            opt: !0,
+            T: 8
+          },
+          {
+            no: 9,
+            name: "alternatives",
+            kind: "message",
+            repeat: 1,
+            T: () => Ze
+          },
+          {
+            no: 10,
+            name: "language",
+            kind: "scalar",
+            T: 9
+          },
+          {
+            no: 11,
+            name: "isRtlLanguage",
+            kind: "scalar",
+            opt: !0,
+            T: 8
+          },
+          {
+            no: 12,
+            name: "fullscreenAction",
+            kind: "scalar",
+            opt: !0,
+            T: 5
+          },
+          {
+            no: 13,
+            name: "showUpsell",
+            kind: "scalar",
+            opt: !0,
+            T: 8
+          }
+        ]
+      );
     }
     create(e) {
-      const t = globalThis.Object.create(this.messagePrototype);
+      const t = globalThis.Object.create(
+        this.messagePrototype
+      );
       return (
         (t.syncType = 0),
         (t.lines = []),
@@ -5014,7 +7739,9 @@ const Qe = new (class extends Ce {
             s.syncType = e.int32();
             break;
           case 2:
-            s.lines.push(Xe.internalBinaryRead(e, e.uint32(), a));
+            s.lines.push(
+              Xe.internalBinaryRead(e, e.uint32(), a)
+            );
             break;
           case 3:
             s.provider = e.string();
@@ -5026,12 +7753,13 @@ const Qe = new (class extends Ce {
             s.providerDisplayName = e.string();
             break;
           case 6:
-            s.syncLyricsAndroidIntent = Je.internalBinaryRead(
-              e,
-              e.uint32(),
-              a,
-              s.syncLyricsAndroidIntent
-            );
+            s.syncLyricsAndroidIntent =
+              Je.internalBinaryRead(
+                e,
+                e.uint32(),
+                a,
+                s.syncLyricsAndroidIntent
+              );
             break;
           case 7:
             s.syncLyricsUri = e.string();
@@ -5040,7 +7768,9 @@ const Qe = new (class extends Ce {
             s.isDenseTypeface = e.bool();
             break;
           case 9:
-            s.alternatives.push(Ze.internalBinaryRead(e, e.uint32(), a));
+            s.alternatives.push(
+              Ze.internalBinaryRead(e, e.uint32(), a)
+            );
             break;
           case 10:
             s.language = e.string();
@@ -5061,43 +7791,79 @@ const Qe = new (class extends Ce {
                 `Unknown field ${t} (wire type ${n}) for ${this.typeName}`
               );
             let i = e.skip(n);
-            !1 !== r && (!0 === r ? O.onRead : r)(this.typeName, s, t, n, i);
+            !1 !== r &&
+              (!0 === r ? O.onRead : r)(
+                this.typeName,
+                s,
+                t,
+                n,
+                i
+              );
         }
       }
       return s;
     }
     internalBinaryWrite(e, t, a) {
-      0 !== e.syncType && t.tag(1, $.Varint).int32(e.syncType);
+      0 !== e.syncType &&
+        t.tag(1, $.Varint).int32(e.syncType);
       for (let n = 0; n < e.lines.length; n++)
-        Xe.internalBinaryWrite(e.lines[n], t.tag(2, $.LengthDelimited).fork(), a).join();
-      ("" !== e.provider && t.tag(3, $.LengthDelimited).string(e.provider),
-        "" !== e.providerLyricsId && t.tag(4, $.LengthDelimited).string(e.providerLyricsId),
-        "" !== e.providerDisplayName && t.tag(5, $.LengthDelimited).string(e.providerDisplayName),
+        Xe.internalBinaryWrite(
+          e.lines[n],
+          t.tag(2, $.LengthDelimited).fork(),
+          a
+        ).join();
+      ("" !== e.provider &&
+        t.tag(3, $.LengthDelimited).string(e.provider),
+        "" !== e.providerLyricsId &&
+          t
+            .tag(4, $.LengthDelimited)
+            .string(e.providerLyricsId),
+        "" !== e.providerDisplayName &&
+          t
+            .tag(5, $.LengthDelimited)
+            .string(e.providerDisplayName),
         e.syncLyricsAndroidIntent &&
           Je.internalBinaryWrite(
             e.syncLyricsAndroidIntent,
             t.tag(6, $.LengthDelimited).fork(),
             a
           ).join(),
-        "" !== e.syncLyricsUri && t.tag(7, $.LengthDelimited).string(e.syncLyricsUri),
-        void 0 !== e.isDenseTypeface && t.tag(8, $.Varint).bool(e.isDenseTypeface));
+        "" !== e.syncLyricsUri &&
+          t
+            .tag(7, $.LengthDelimited)
+            .string(e.syncLyricsUri),
+        void 0 !== e.isDenseTypeface &&
+          t.tag(8, $.Varint).bool(e.isDenseTypeface));
       for (let n = 0; n < e.alternatives.length; n++)
-        Ze.internalBinaryWrite(e.alternatives[n], t.tag(9, $.LengthDelimited).fork(), a).join();
-      ("" !== e.language && t.tag(10, $.LengthDelimited).string(e.language),
-        void 0 !== e.isRtlLanguage && t.tag(11, $.Varint).bool(e.isRtlLanguage),
-        void 0 !== e.fullscreenAction && t.tag(12, $.Varint).int32(e.fullscreenAction),
-        void 0 !== e.showUpsell && t.tag(13, $.Varint).bool(e.showUpsell));
+        Ze.internalBinaryWrite(
+          e.alternatives[n],
+          t.tag(9, $.LengthDelimited).fork(),
+          a
+        ).join();
+      ("" !== e.language &&
+        t.tag(10, $.LengthDelimited).string(e.language),
+        void 0 !== e.isRtlLanguage &&
+          t.tag(11, $.Varint).bool(e.isRtlLanguage),
+        void 0 !== e.fullscreenAction &&
+          t.tag(12, $.Varint).int32(e.fullscreenAction),
+        void 0 !== e.showUpsell &&
+          t.tag(13, $.Varint).bool(e.showUpsell));
       let n = a.writeUnknownFields;
-      return (!1 !== n && (1 == n ? O.onWrite : n)(this.typeName, e, t), t);
+      return (
+        !1 !== n &&
+          (1 == n ? O.onWrite : n)(this.typeName, e, t),
+        t
+      );
     }
   })(),
   et = new l($request.url);
 t.info(`url: ${et.toJSON()}`);
 const tt = et.pathname.split("/").filter(Boolean);
 t.info(`PATHs: ${tt}`);
-let at = ($response.headers?.["Content-Type"] ?? $response.headers?.["content-type"])?.split(
-  ";"
-)?.[0];
+let at = (
+  $response.headers?.["Content-Type"] ??
+  $response.headers?.["content-type"]
+)?.split(";")?.[0];
 async function nt(
   e = "Google",
   a = "Part",
@@ -5108,7 +7874,12 @@ async function nt(
   l = 100,
   u = !0
 ) {
-  t.log("☑️ Translator", `vendor: ${e}`, `method: ${a}`, `[source, target]: ${[s, r]}`);
+  t.log(
+    "☑️ Translator",
+    `vendor: ${e}`,
+    `method: ${a}`,
+    `[source, target]: ${[s, r]}`
+  );
   let c = 127;
   switch (e) {
     case "Google":
@@ -5138,13 +7909,35 @@ async function nt(
         return s;
       })(n, c);
       g = await Promise.all(
-        a.map(async (t) => await rt(() => new v({ Source: s, Target: r, API: i })[e](t), o, l, u))
+        a.map(
+          async (t) =>
+            await rt(
+              () =>
+                new v({ Source: s, Target: r, API: i })[e](
+                  t
+                ),
+              o,
+              l,
+              u
+            )
+        )
       ).then((e) => e.flat(Number.POSITIVE_INFINITY));
       break;
     }
     case "Row":
       g = await Promise.all(
-        n.map(async (t) => await rt(() => new v({ Source: s, Target: r, API: i })[e](t), o, l, u))
+        n.map(
+          async (t) =>
+            await rt(
+              () =>
+                new v({ Source: s, Target: r, API: i })[e](
+                  t
+                ),
+              o,
+              l,
+              u
+            )
+        )
       );
   }
   return (t.log("✅ Translator"), g);
@@ -5168,18 +7961,25 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
   try {
     return await e();
   } catch (t) {
-    if (a) return (await new Promise((e) => setTimeout(e, n)), rt(e, a - 1, s ? 2 * n : n, s));
+    if (a)
+      return (
+        await new Promise((e) => setTimeout(e, n)),
+        rt(e, a - 1, s ? 2 * n : n, s)
+      );
     throw new Error("❌ retry, 最大重试次数");
   }
 }
-(("application/octet-stream" !== at && "text/plain" !== at) ||
+(("application/octet-stream" !== at &&
+  "text/plain" !== at) ||
   (at = (function (e, a, n = void 0) {
     switch (
       (t.log(
         "☑️ detectFormat",
         `format: ${e.format || e.searchParams.get("fmt") || e.searchParams.get("format")}`
       ),
-      e.format || e.searchParams.get("fmt") || e.searchParams.get("format"))
+      e.format ||
+        e.searchParams.get("fmt") ||
+        e.searchParams.get("format"))
     ) {
       case "txt":
         n = "text/plain";
@@ -5248,7 +8048,9 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
         case /\.(netflix\.com|nflxvideo\.net)/i.test(e):
           a = "Netflix";
           break;
-        case /(\.youtube|youtubei\.googleapis)\.com/i.test(e):
+        case /(\.youtube|youtubei\.googleapis)\.com/i.test(
+          e
+        ):
           a = "YouTube";
           break;
         case /\.spotify(cdn)?\.com/i.test(e):
@@ -5263,7 +8065,9 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
         case /primevideo\.com/i.test(e):
         case /\.(pv-cdn|aiv-cdn)\.net/i.test(e):
         case /-a\.akamaihd\.net/i.test(e):
-        case /s3\.amazonaws\.com\/aiv-prod-timedtext\//i.test(e):
+        case /s3\.amazonaws\.com\/aiv-prod-timedtext\//i.test(
+          e
+        ):
         case /cf-timedtext\.aux\.pv-cdn\.net/i.test(e):
         case /(d1v5ir2lpwr8os|d22qjgkvxw22r6|d25xi40x97liuc|d27xxe7juh1us6|dmqdd6hw24ucf)\.cloudfront\.net/i.test(
           e
@@ -5301,7 +8105,9 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
         case /\.viki\.io/i.test(e):
           a = "Viki";
           break;
-        case /epix(hls\.akamaized\.net|\.services\.io)/i.test(e):
+        case /epix(hls\.akamaized\.net|\.services\.io)/i.test(
+          e
+        ):
           a = "MGM+";
           break;
         case /\.nebula\.app/i.test(e):
@@ -5313,30 +8119,60 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
         case /\.mubicdn\.net/i.test(e):
           a = "MUBI";
       }
-      return (t.log("✅ Detect Platform", `Platform: ${a}`), a);
+      return (
+        t.log("✅ Detect Platform", `Platform: ${a}`),
+        a
+      );
     })($request.url);
     t.info(`PLATFORM: ${a}`);
     const { Settings: n, Caches: s } = (function (e, a, n) {
       t.log("☑️ Set Environment Variables");
-      const { Settings: s, Caches: r, Configs: i } = h(e, a, n);
+      const {
+        Settings: s,
+        Caches: r,
+        Configs: i
+      } = h(e, a, n);
       return (
-        Array.isArray(s?.Types) || (s.Types = s.Types ? [s.Types] : []),
-        t.info("typeof Settings: " + typeof s, `Settings: ${JSON.stringify(s, null, 2)}`),
-        ("object" != typeof r?.Playlists || Array.isArray(r?.Playlists)) && (r.Playlists = {}),
-        (r.Playlists.Master = new Map(JSON.parse(r?.Playlists?.Master || "[]"))),
-        (r.Playlists.Subtitle = new Map(JSON.parse(r?.Playlists?.Subtitle || "[]"))),
+        Array.isArray(s?.Types) ||
+          (s.Types = s.Types ? [s.Types] : []),
+        t.info(
+          "typeof Settings: " + typeof s,
+          `Settings: ${JSON.stringify(s, null, 2)}`
+        ),
+        ("object" != typeof r?.Playlists ||
+          Array.isArray(r?.Playlists)) &&
+          (r.Playlists = {}),
+        (r.Playlists.Master = new Map(
+          JSON.parse(r?.Playlists?.Master || "[]")
+        )),
+        (r.Playlists.Subtitle = new Map(
+          JSON.parse(r?.Playlists?.Subtitle || "[]")
+        )),
         "object" != typeof r?.Subtitles &&
-          (r.Subtitles = new Map(JSON.parse(r?.Subtitles || "[]"))),
-        ("object" != typeof r?.Metadatas || Array.isArray(r?.Metadatas)) && (r.Metadatas = {}),
+          (r.Subtitles = new Map(
+            JSON.parse(r?.Subtitles || "[]")
+          )),
+        ("object" != typeof r?.Metadatas ||
+          Array.isArray(r?.Metadatas)) &&
+          (r.Metadatas = {}),
         "object" != typeof r?.Metadatas?.Tracks &&
-          (r.Metadatas.Tracks = new Map(JSON.parse(r?.Metadatas?.Tracks || "[]"))),
+          (r.Metadatas.Tracks = new Map(
+            JSON.parse(r?.Metadatas?.Tracks || "[]")
+          )),
         t.log("✅ Set Environment Variables"),
         { Settings: s, Caches: r, Configs: i }
       );
     })(
       "DualSubs",
       [
-        ["YouTube", "Netflix", "BiliBili", "Spotify"].includes(a) ? a : "Universal",
+        [
+          "YouTube",
+          "Netflix",
+          "BiliBili",
+          "Spotify"
+        ].includes(a)
+          ? a
+          : "Universal",
         "Translate",
         "API"
       ],
@@ -5345,8 +8181,11 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
     t.logLevel = n.LogLevel;
     const r = et.searchParams?.get("subtype") ?? n.Type,
       i = [
-        et.searchParams?.get("lang")?.toUpperCase?.() ?? n.Languages[0],
-        (et.searchParams?.get("tlang") ?? s?.tlang)?.toUpperCase?.() ?? n.Languages[1]
+        et.searchParams?.get("lang")?.toUpperCase?.() ??
+          n.Languages[0],
+        (
+          et.searchParams?.get("tlang") ?? s?.tlang
+        )?.toUpperCase?.() ?? n.Languages[1]
       ];
     t.info(`Type: ${r}`, `Languages: ${i}`);
     let o = {};
@@ -5368,8 +8207,10 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
       case "application/x-plist": {
         o = c.parse($response.body);
         const e = o?.tt ? "<br />" : "\n";
-        o?.timedtext?.head?.wp?.[1]?.["@rc"] && (o.timedtext.head.wp[1]["@rc"] = "1");
-        let t = o?.tt?.body?.div?.p ?? o?.timedtext?.body?.p;
+        o?.timedtext?.head?.wp?.[1]?.["@rc"] &&
+          (o.timedtext.head.wp[1]["@rc"] = "1");
+        let t =
+          o?.tt?.body?.div?.p ?? o?.timedtext?.body?.p;
         const a = [];
         t = t.map((t) => {
           t?.s &&
@@ -5378,7 +8219,9 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
               : (t["#"] = t.s?.["#"] ?? ""),
             delete t.s);
           const n = t?.span ?? t,
-            s = Array.isArray(n) ? n?.map((e) => e?.["#"] ?? "​").join(e) : n?.["#"];
+            s = Array.isArray(n)
+              ? n?.map((e) => e?.["#"] ?? "​").join(e)
+              : n?.["#"];
           return (a.push(s ?? "​"), t);
         });
         const s = await nt(
@@ -5396,9 +8239,23 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
           return (
             Array.isArray(r)
               ? s?.[a]?.split(e).forEach((e, t) => {
-                  r[t]?.["#"] && (r[t]["#"] = st(r[t]["#"], e, n?.ShowOnly, n?.Position, " "));
+                  r[t]?.["#"] &&
+                    (r[t]["#"] = st(
+                      r[t]["#"],
+                      e,
+                      n?.ShowOnly,
+                      n?.Position,
+                      " "
+                    ));
                 })
-              : r?.["#"] && (r["#"] = st(r["#"], s?.[a], n?.ShowOnly, n?.Position, e)),
+              : r?.["#"] &&
+                (r["#"] = st(
+                  r["#"],
+                  s?.[a],
+                  n?.ShowOnly,
+                  n?.Position,
+                  e
+                )),
             t
           );
         })),
@@ -5408,7 +8265,9 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
       case "text/vtt":
       case "application/vtt": {
         o = g.parse($response.body);
-        const e = o?.body.map((e) => (e?.text ?? "​")?.replace(/<\/?[^<>]+>/g, "")),
+        const e = o?.body.map((e) =>
+            (e?.text ?? "​")?.replace(/<\/?[^<>]+>/g, "")
+          ),
           t = await nt(
             n.Vendor,
             n.Method,
@@ -5420,20 +8279,37 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
             n?.Exponential
           );
         ((o.body = o.body.map(
-          (e, a) => ((e.text = st(e?.text ?? "​", t?.[a], n?.ShowOnly, n?.Position)), e)
+          (e, a) => (
+            (e.text = st(
+              e?.text ?? "​",
+              t?.[a],
+              n?.ShowOnly,
+              n?.Position
+            )),
+            e
+          )
         )),
           ($response.body = g.stringify(o)));
         break;
       }
       case "text/json":
       case "application/json":
-        switch (((o = JSON.parse($response.body ?? "{}")), a)) {
+        switch (
+          ((o = JSON.parse($response.body ?? "{}")), a)
+        ) {
           case "YouTube":
             if (o?.events) {
               const e = [];
               o.events = o.events.map(
                 (t) => (
-                  t?.segs?.[0]?.utf8 && (t.segs = [{ utf8: t.segs.map((e) => e.utf8).join("") }]),
+                  t?.segs?.[0]?.utf8 &&
+                    (t.segs = [
+                      {
+                        utf8: t.segs
+                          .map((e) => e.utf8)
+                          .join("")
+                      }
+                    ]),
                   e.push(t?.segs?.[0]?.utf8 ?? "​"),
                   (t.wWinId = void 0),
                   t
@@ -5452,19 +8328,34 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
               o.events = o.events.map(
                 (e, a) => (
                   e?.segs?.[0]?.utf8 &&
-                    (e.segs[0].utf8 = st(e.segs[0].utf8, t?.[a], n?.ShowOnly, n?.Position)),
+                    (e.segs[0].utf8 = st(
+                      e.segs[0].utf8,
+                      t?.[a],
+                      n?.ShowOnly,
+                      n?.Position
+                    )),
                   e
                 )
               );
-            } else if (o?.contents?.sectionListRenderer?.contents) {
-              let e = o.contents.sectionListRenderer.contents;
+            } else if (
+              o?.contents?.sectionListRenderer?.contents
+            ) {
+              let e =
+                o.contents.sectionListRenderer.contents;
               e = await Promise.all(
                 e.map(async (e) => {
-                  if (e?.musicDescriptionShelfRenderer?.description?.runs) {
-                    let t = e.musicDescriptionShelfRenderer.description.runs;
+                  if (
+                    e?.musicDescriptionShelfRenderer
+                      ?.description?.runs
+                  ) {
+                    let t =
+                      e.musicDescriptionShelfRenderer
+                        .description.runs;
                     t = await Promise.all(
                       t.map(async (e) => {
-                        let t = e?.text?.split?.("\n")?.map((e) => e?.trim() ?? "​");
+                        let t = e?.text
+                          ?.split?.("\n")
+                          ?.map((e) => e?.trim() ?? "​");
                         const a = await nt(
                           n.Vendor,
                           n.Method,
@@ -5477,7 +8368,14 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
                         );
                         return (
                           (t = t.map((e, t) => {
-                            if (e) return st(e, a?.[t], n?.ShowOnly, n?.Position, "\n  └ ");
+                            if (e)
+                              return st(
+                                e,
+                                a?.[t],
+                                n?.ShowOnly,
+                                n?.Position,
+                                "\n  └ "
+                              );
                           })),
                           (e.text = t.join("\n")),
                           e
@@ -5497,7 +8395,9 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
                 : o?.lyrics?.language
                   ? o?.lyrics?.language.toUpperCase()
                   : "AUTO";
-            const e = o.lyrics.lines.map((e) => e?.words ?? "​"),
+            const e = o.lyrics.lines.map(
+                (e) => e?.words ?? "​"
+              ),
               t = await nt(
                 n.Vendor,
                 n.Method,
@@ -5508,7 +8408,10 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
                 n?.Interval,
                 n?.Exponential
               );
-            switch ($request?.headers?.["app-platform"] ?? $request?.headers?.["App-Platform"]) {
+            switch (
+              $request?.headers?.["app-platform"] ??
+              $request?.headers?.["App-Platform"]
+            ) {
               case "OSX":
               case "Win32_x86_64":
               case "WebPlayer":
@@ -5531,8 +8434,12 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
                   ])
                   .flat(Number.POSITIVE_INFINITY);
               case "iOS":
-                (o?.lyrics?.alternatives || (o.lyrics.alternatives = []),
-                  o.lyrics.alternatives.unshift({ language: i[1].toLowerCase(), lines: t }));
+                (o?.lyrics?.alternatives ||
+                  (o.lyrics.alternatives = []),
+                  o.lyrics.alternatives.unshift({
+                    language: i[1].toLowerCase(),
+                    lines: t
+                  }));
             }
             break;
           }
@@ -5558,8 +8465,9 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
                 if (
                   ((o = ve.fromBinary(t)),
                   (i[0] = "AUTO"),
-                  o?.contents?.renderer?.elementRenderer?.n7F172660663?.n8F1?.n9F168777401?.n10F5
-                    ?.n11F465160965?.n12F4?.n13F1)
+                  o?.contents?.renderer?.elementRenderer
+                    ?.n7F172660663?.n8F1?.n9F168777401
+                    ?.n10F5?.n11F465160965?.n12F4?.n13F1)
                 ) {
                   const e =
                       o.contents.renderer.elementRenderer.n7F172660663.n8F1.n9F168777401.n10F5.n11F465160965.n12F4.n13F1.map(
@@ -5577,17 +8485,40 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
                     );
                   o.contents.renderer.elementRenderer.n7F172660663.n8F1.n9F168777401.n10F5.n11F465160965.n12F4.n13F1 =
                     o.contents.renderer.elementRenderer.n7F172660663.n8F1.n9F168777401.n10F5.n11F465160965.n12F4.n13F1.map(
-                      (e, a) => (e?.f1 && (e.f1 = st(e.f1, t?.[a], n?.ShowOnly, n?.Position)), e)
+                      (e, a) => (
+                        e?.f1 &&
+                          (e.f1 = st(
+                            e.f1,
+                            t?.[a],
+                            n?.ShowOnly,
+                            n?.Position
+                          )),
+                        e
+                      )
                     );
-                } else if (o?.contents?.renderer?.sectionListRenderer?.contents) {
-                  let e = o.contents.renderer.sectionListRenderer.contents;
+                } else if (
+                  o?.contents?.renderer?.sectionListRenderer
+                    ?.contents
+                ) {
+                  let e =
+                    o.contents.renderer.sectionListRenderer
+                      .contents;
                   e = await Promise.all(
                     e.map(async (e) => {
-                      if (e?.musicDescriptionShelfRenderer?.description?.runs) {
-                        let t = e.musicDescriptionShelfRenderer.description.runs;
+                      if (
+                        e?.musicDescriptionShelfRenderer
+                          ?.description?.runs
+                      ) {
+                        let t =
+                          e.musicDescriptionShelfRenderer
+                            .description.runs;
                         t = await Promise.all(
                           t.map(async (e) => {
-                            let t = e?.text?.split?.("\n")?.map((e) => e?.trim() ?? "​");
+                            let t = e?.text
+                              ?.split?.("\n")
+                              ?.map(
+                                (e) => e?.trim() ?? "​"
+                              );
                             const a = await nt(
                               n.Vendor,
                               n.Method,
@@ -5600,7 +8531,14 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
                             );
                             return (
                               (t = t.map((e, t) => {
-                                if (e) return st(e, a?.[t], n?.ShowOnly, n?.Position, "\n  └ ");
+                                if (e)
+                                  return st(
+                                    e,
+                                    a?.[t],
+                                    n?.ShowOnly,
+                                    n?.Position,
+                                    "\n  └ "
+                                  );
                               })),
                               (e.text = t.join("\n")),
                               e
@@ -5622,7 +8560,9 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
                       : o?.lyrics?.language
                         ? o?.lyrics?.language.toUpperCase()
                         : "AUTO"));
-                const e = o.lyrics.lines.map((e) => e?.words ?? "​"),
+                const e = o.lyrics.lines.map(
+                    (e) => e?.words ?? "​"
+                  ),
                   a = await nt(
                     n.Vendor,
                     n.Method,
@@ -5633,8 +8573,12 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
                     n?.Interval,
                     n?.Exponential
                   );
-                (o?.lyrics?.alternatives || (o.lyrics.alternatives = []),
-                  o.lyrics.alternatives.unshift({ language: i[1].toLowerCase(), lines: a }),
+                (o?.lyrics?.alternatives ||
+                  (o.lyrics.alternatives = []),
+                  o.lyrics.alternatives.unshift({
+                    language: i[1].toLowerCase(),
+                    lines: a
+                  }),
                   (t = qe.toBinary(o)));
                 break;
               }
@@ -5650,18 +8594,33 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
       (function (n = {}) {
         switch (e) {
           case "Surge":
-            (n.policy && a.set(n, "headers.X-Surge-Policy", n.policy),
-              t.log("🚩 执行结束!", `🕛 ${new Date().getTime() / 1e3 - $script.startTime} 秒`),
+            (n.policy &&
+              a.set(n, "headers.X-Surge-Policy", n.policy),
+              t.log(
+                "🚩 执行结束!",
+                `🕛 ${new Date().getTime() / 1e3 - $script.startTime} 秒`
+              ),
               $done(n));
             break;
           case "Loon":
             (n.policy && (n.node = n.policy),
-              t.log("🚩 执行结束!", `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`),
+              t.log(
+                "🚩 执行结束!",
+                `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`
+              ),
               $done(n));
             break;
           case "Stash":
-            (n.policy && a.set(n, "headers.X-Stash-Selected-Proxy", encodeURI(n.policy)),
-              t.log("🚩 执行结束!", `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`),
+            (n.policy &&
+              a.set(
+                n,
+                "headers.X-Stash-Selected-Proxy",
+                encodeURI(n.policy)
+              ),
+              t.log(
+                "🚩 执行结束!",
+                `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`
+              ),
               $done(n));
             break;
           case "Egern":
@@ -5670,8 +8629,15 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
             break;
           case "Quantumult X":
             switch (
-              (n.policy && a.set(n, "opts.policy", n.policy),
-              typeof (n = a.pick(n, ["status", "url", "headers", "body", "bodyBytes"])).status)
+              (n.policy &&
+                a.set(n, "opts.policy", n.policy),
+              typeof (n = a.pick(n, [
+                "status",
+                "url",
+                "headers",
+                "body",
+                "bodyBytes"
+              ])).status)
             ) {
               case "number":
                 n.status = `HTTP/1.1 ${n.status} ${s[n.status]}`;
@@ -5680,7 +8646,9 @@ async function rt(e, a = 5, n = 1e3, s = !1) {
               case "undefined":
                 break;
               default:
-                throw new TypeError(`${Function.name}: 参数类型错误, status 必须为数字或字符串`);
+                throw new TypeError(
+                  `${Function.name}: 参数类型错误, status 必须为数字或字符串`
+                );
             }
             (n.body instanceof ArrayBuffer
               ? ((n.bodyBytes = n.body), (n.body = void 0))
