@@ -354,12 +354,14 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		if accept != "" {
 			req.Header.Set("Accept", accept)
 		}
+		if u.Host == "api.github.com" && s.token != "" {
+			req.Header.Set("Authorization", "Bearer "+s.token)
+		}
 		if strings.HasPrefix(rawURL, "https://api.github.com/repos/Z0714Y/Y/contents/") {
 			if s.token == "" {
 				cancel()
 				return nil, 0, "", errors.New("未配置 TOKEN，无法读取私有仓库文件")
 			}
-			req.Header.Set("Authorization", "Bearer "+s.token)
 			req.Header.Set("Accept", "application/vnd.github.raw")
 		}
 		resp, doErr := s.client.Do(req)
@@ -852,6 +854,8 @@ func writeChangelog(file string, changes []change) error {
 // writeReport 汇总同步结果并生成 Markdown 报告。
 func writeReport(results []result) error {
 	var b strings.Builder
+	beijing := time.FixedZone("UTC+8", 8*60*60)
+	fmt.Fprintf(&b, "生成时间：%s（北京时间 UTC+8）\\n\\n", time.Now().In(beijing).Format("2006-01-02 15:04:05"))
 	total, plugins, scripts, other := 0, 0, 0, 0
 	added, updated, deleted, unchanged, failed, writeFailed, formatFailed := 0, 0, 0, 0, 0, 0, 0
 	dirs := make([]string, 0)
