@@ -30,16 +30,12 @@ const maxSize = 50 << 20
 
 // 下载任务的最大并发数。
 const downloadWorkers = 30
-
 // JavaScript 格式化任务的最大并发数。
 const formatWorkers = 8
-
 // HTTP 客户端允许保留的最大空闲连接总数。
 const maxIdleConns = 50
-
 // HTTP 客户端对单个主机保留的最大空闲连接数。
 const maxIdleConnsPerHost = 30
-
 // HTTP 客户端对单个主机允许的最大连接数。
 const maxConnsPerHost = 30
 
