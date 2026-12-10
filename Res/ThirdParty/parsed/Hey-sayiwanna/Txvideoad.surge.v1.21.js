@@ -12,7 +12,7 @@
       const eq = part.indexOf("=");
       if (eq > 0)
         out[decodeURIComponent(part.slice(0, eq).trim())] = decodeURIComponent(
-          part.slice(eq + 1).trim(),
+          part.slice(eq + 1).trim()
         );
     }
     return out;
@@ -21,9 +21,7 @@
   const ENABLE_CUT_TABS = ARGS.cut_tabs === "1" || ARGS.cut_tabs === "true";
   const ENABLE_DROP_MORE = ARGS.drop_more !== "0" && ARGS.drop_more !== "false";
 
-  const TAB_DROP_KEYS = ENABLE_CUT_TABS
-    ? ["smallvideo_entrance", "goods_entrance"]
-    : [];
+  const TAB_DROP_KEYS = ENABLE_CUT_TABS ? ["smallvideo_entrance", "goods_entrance"] : [];
   const TAB_DROP_TITLES = ENABLE_CUT_TABS ? ["短剧", "好物"] : [];
   const TAB_CUT_WHITELIST = "0;2;4";
   const AD_ANY = [
@@ -32,7 +30,7 @@
     "InnerAdCommonPromotionEventActivityList",
     "LoadingConfig",
     "PreloadResourceInfo",
-    "AdFeedInfo",
+    "AdFeedInfo"
   ];
   const DROP_MODULES = ENABLE_DROP_MORE ? ["user_center_more_function"] : [];
   const AD_MODULE_IDS = ["outerPaster"];
@@ -45,7 +43,7 @@
     "PreloadResourceInfo",
     "GetTabListRsp",
     "_ad",
-    "teenager_popup_ctrl",
+    "teenager_popup_ctrl"
   ].concat(DROP_MODULES);
   const BLOCK_FUNCS = [
     "/trpc.business_splash.ad_ssp_splash.splashService/GetSplashPreload",
@@ -63,7 +61,7 @@
     "/trpc.video_pay_ffgn.vipcenter.VCUpgradeDialogService/getUpgradeDialogData",
     "/trpc.activity.memberExperience.ActivityTcp/getHomeGrowPopupUrl",
     "/trpc.reward_ad_ssp.reward_judgment.pendant/GetRewardPendant",
-    "/trpc.business_feeds.video_ad_ssp_feeds.ServerAdFeedsVideo/GetPersonalCenterAdData",
+    "/trpc.business_feeds.video_ad_ssp_feeds.ServerAdFeedsVideo/GetPersonalCenterAdData"
   ];
   const JCE_TEEN_CONFIG = 89738;
   const JCE_PLAY_TIPS = 126577;
@@ -87,8 +85,7 @@
   }
   function text(b, s, e) {
     let r = "";
-    for (let i = s; i < e; i++)
-      r += "%" + (b[i] < 16 ? "0" : "") + b[i].toString(16);
+    for (let i = s; i < e; i++) r += "%" + (b[i] < 16 ? "0" : "") + b[i].toString(16);
     try {
       return decodeURIComponent(r);
     } catch (x) {
@@ -138,8 +135,7 @@
     const tag = Object.prototype.toString.call(x);
     if (tag === "[object Uint8Array]") return x;
     if (tag === "[object ArrayBuffer]") return new Uint8Array(x);
-    if (ArrayBuffer.isView(x))
-      return new Uint8Array(x.buffer, x.byteOffset, x.byteLength);
+    if (ArrayBuffer.isView(x)) return new Uint8Array(x.buffer, x.byteOffset, x.byteLength);
     return null;
   }
   function toBuf(u) {
@@ -147,24 +143,20 @@
   }
 
   const LB = [
-    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67,
-    83, 99, 115, 131, 163, 195, 227, 258,
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131,
+    163, 195, 227, 258
   ];
   const LE = [
-    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5,
-    5, 5, 5, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0
   ];
   const DB = [
-    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513,
-    769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577,
+    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049,
+    3073, 4097, 6145, 8193, 12289, 16385, 24577
   ];
   const DE = [
-    0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10,
-    11, 11, 12, 12, 13, 13,
+    0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13
   ];
-  const CLO = [
-    16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15,
-  ];
+  const CLO = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
   function huff(len, n) {
     const count = new Uint16Array(16),
       offs = new Uint16Array(16),
@@ -235,8 +227,7 @@
         if (type === 1) {
           if (!fl) {
             const l = new Uint8Array(288);
-            for (let i = 0; i < 288; i++)
-              l[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
+            for (let i = 0; i < 288; i++) l[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
             fl = huff(l, 288);
             const d = new Uint8Array(30).fill(5);
             fd = huff(d, 30);
@@ -294,8 +285,7 @@
     return { data: out.subarray(0, op), end: ip };
   }
   function gunzip(b) {
-    if (b[0] !== 0x1f || b[1] !== 0x8b || b[2] !== 8)
-      throw new Error("not gzip");
+    if (b[0] !== 0x1f || b[1] !== 0x8b || b[2] !== 8) throw new Error("not gzip");
     const f = b[3];
     let p = 10;
     if (f & 4) p += 2 + (b[p] | (b[p + 1] << 8));
@@ -311,11 +301,7 @@
     const r = inflate(b, p);
     if (r.end + 8 > b.length) throw new Error("gzip trailer");
     const isize =
-      (b[r.end + 4] |
-        (b[r.end + 5] << 8) |
-        (b[r.end + 6] << 16) |
-        (b[r.end + 7] << 24)) >>>
-      0;
+      (b[r.end + 4] | (b[r.end + 5] << 8) | (b[r.end + 6] << 16) | (b[r.end + 7] << 24)) >>> 0;
     if (isize !== r.data.length >>> 0) throw new Error("gzip size");
     return r.data;
   }
@@ -325,8 +311,7 @@
       CRC = new Uint32Array(256);
       for (let n = 0; n < 256; n++) {
         let c = n;
-        for (let k = 0; k < 8; k++)
-          c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
         CRC[n] = c >>> 0;
       }
     }
@@ -500,10 +485,7 @@
   }
   function adBlock(b, k) {
     return k.some(
-      (x) =>
-        (x.f === 3 || x.f === 4) &&
-        x.w === 2 &&
-        AD_ANY.indexOf(anyName(b, x.vs, x.e)) >= 0,
+      (x) => (x.f === 3 || x.f === 4) && x.w === 2 && AD_ANY.indexOf(anyName(b, x.vs, x.e)) >= 0
     );
   }
   function adAtPath(b, kids) {
@@ -516,15 +498,12 @@
   function wrapsAny(b, k) {
     if (anyName(b, k.vs, k.e)) return true;
     const w = parse(b, k.vs, k.e);
-    return (
-      !!w && w.some((z) => z.f === 2 && z.w === 2 && anyName(b, z.vs, z.e))
-    );
+    return !!w && w.some((z) => z.f === 2 && z.w === 2 && anyName(b, z.vs, z.e));
   }
   function isAdElement(b, x, kids) {
     for (const k of kids) {
       if (k.w !== 2 || (k.f !== 1 && k.f !== 2 && k.f !== 10)) continue;
-      if (k.f === 10 && has("AdFeedInfo", k.vs, k.e) && wrapsAny(b, k))
-        return true;
+      if (k.f === 10 && has("AdFeedInfo", k.vs, k.e) && wrapsAny(b, k)) return true;
       const t = anyName(b, k.vs, k.e);
       if (t && AD_ANY.indexOf(t) >= 0) return true;
     }
@@ -533,29 +512,20 @@
     if (f1 && f2 && f2.e - f2.vs > 3 && f2.e - f2.vs < 64) {
       const t = ascii(b, f2.vs, f2.e),
         id = ascii(b, f1.vs, f1.e);
-      if (t && id && DROP_MODULES.indexOf(t) >= 0 && /\.\d+\.\d+$/.test(id))
-        return true;
+      if (t && id && DROP_MODULES.indexOf(t) >= 0 && /\.\d+\.\d+$/.test(id)) return true;
       if (
         t &&
         id !== null &&
         /^[a-z0-9_]+$/.test(t) &&
         /(^ad_|_ad_|_ad$|^mod_ad|adfeed$)/.test(t) &&
-        (id === "" ||
-          /\.\d+\.\d+$/.test(id) ||
-          /^(?:ad_block_|mod_ad)/.test(id))
+        (id === "" || /\.\d+\.\d+$/.test(id) || /^(?:ad_block_|mod_ad)/.test(id))
       )
         return true;
-      if (
-        id &&
-        /^(?:ad_block_\d+|mod_adfeed)$/.test(id) &&
-        has("AdFeedInfo", x.vs, x.e)
-      )
+      if (id && /^(?:ad_block_\d+|mod_adfeed)$/.test(id) && has("AdFeedInfo", x.vs, x.e))
         return true;
     }
     if (
-      (!f1 ||
-        f1.e === f1.vs ||
-        AD_MODULE_IDS.indexOf(ascii(b, f1.vs, f1.e)) >= 0) &&
+      (!f1 || f1.e === f1.vs || AD_MODULE_IDS.indexOf(ascii(b, f1.vs, f1.e)) >= 0) &&
       has("AdFeedInfo", x.vs, x.e) &&
       adAtPath(b, kids)
     )
@@ -586,11 +556,7 @@
           if (k1) key = ascii(b, k1.vs, k1.e) || "";
         }
       }
-      if (
-        TAB_DROP_KEYS.indexOf(key) >= 0 ||
-        TAB_DROP_TITLES.indexOf(title) >= 0
-      )
-        drop.add(it);
+      if (TAB_DROP_KEYS.indexOf(key) >= 0 || TAB_DROP_TITLES.indexOf(title) >= 0) drop.add(it);
     }
     if (!drop.size) return null;
     const edits = new Map();
@@ -603,16 +569,12 @@
       const ik = parse(b, it.vs, it.e),
         parts = [];
       if (idx > 0) parts.push(ev(16), ev(idx));
-      for (const r of ik)
-        if (!(r.f === 2 && r.w === 0)) parts.push(b.subarray(r.s, r.e));
+      for (const r of ik) if (!(r.f === 2 && r.w === 0)) parts.push(b.subarray(r.s, r.e));
       edits.set(it, lenField(1, concat(parts)));
       idx++;
     }
     const nv = rebuild(b, v.vs, v.e, vf, edits);
-    return lenField(
-      x.f,
-      concat([b.subarray(x.vs, v.s), lenField(2, nv), b.subarray(v.e, x.e)]),
-    );
+    return lenField(x.f, concat([b.subarray(x.vs, v.s), lenField(2, nv), b.subarray(v.e, x.e)]));
   }
   function clean(b, s, e, depth) {
     if (depth > 48 || !has(null, s, e)) return null;
@@ -658,14 +620,11 @@
       }
     }
     if (find(b, PC_PAGE, s, e) >= 0) {
-      const f5 = top.find(
-        (x) => x.f === 5 && x.w === 2 && find(b, PC_PAGE, x.vs, x.e) >= 0,
-      );
+      const f5 = top.find((x) => x.f === 5 && x.w === 2 && find(b, PC_PAGE, x.vs, x.e) >= 0);
       if (f5) {
         const edits = new Map();
         for (const x of top)
-          if (x.w === 2 && x !== f5 && find(b, AD_FEED, x.vs, x.e) >= 0)
-            edits.set(x, DROP);
+          if (x.w === 2 && x !== f5 && find(b, AD_FEED, x.vs, x.e) >= 0) edits.set(x, DROP);
         const cf5 = clean(b, f5.vs, f5.e, 1);
         if (cf5) edits.set(f5, lenField(5, cf5));
         if (edits.size) return rebuild(b, s, e, top, edits);
@@ -677,10 +636,7 @@
      判定（必须同时满足）：频道条目（带 navi_addchan_btn_）+ 字段5=1（默认放进标签栏）+ 字段7=2（网页频道）+ 字段13 的网址是 /s/topic/ 或 /magic-act/ 专题页。
      只在 GetChannelList 响应（含 EditChannelListActivity）里生效；任何解析不确定都原样放行。 */
   function txChanClean(b, s0, e0) {
-    const KEY = [
-      110, 97, 118, 105, 95, 97, 100, 100, 99, 104, 97, 110, 95, 98, 116, 110,
-      95,
-    ];
+    const KEY = [110, 97, 118, 105, 95, 97, 100, 100, 99, 104, 97, 110, 95, 98, 116, 110, 95];
     function hasKey(s, e) {
       const lim = e - KEY.length;
       for (let i = s; (i = b.indexOf(110, i)) >= 0 && i <= lim; i++) {
@@ -783,10 +739,7 @@
         } else if (z.f === 17 && z.w === 2 && hasKey(z.vs, z.e)) btn = true;
       }
       return (
-        btn &&
-        f5 === 1 &&
-        f7 === 2 &&
-        /^https?:\/\/[^\/]+\/(?:s\/topic\/|magic-act\/)/.test(url)
+        btn && f5 === 1 && f7 === 2 && /^https?:\/\/[^\/]+\/(?:s\/topic\/|magic-act\/)/.test(url)
       );
     }
     function walk(s, e, d) {
@@ -835,8 +788,8 @@
   }
   function isChanList(u8, s) {
     const m = [
-      69, 100, 105, 116, 67, 104, 97, 110, 110, 101, 108, 76, 105, 115, 116, 65,
-      99, 116, 105, 118, 105, 116, 121,
+      69, 100, 105, 116, 67, 104, 97, 110, 110, 101, 108, 76, 105, 115, 116, 65, 99, 116, 105, 118,
+      105, 116, 121
     ];
     const lim = u8.length - m.length;
     for (let i = s; (i = u8.indexOf(69, i)) >= 0 && i <= lim; i++) {
@@ -1030,25 +983,15 @@
   }
   function jIntEnc(tag, v) {
     if (v === 0) return new Uint8Array(jHeadEnc(tag, 12));
-    if (v >= -128 && v <= 127)
-      return new Uint8Array(jHeadEnc(tag, 0).concat([v & 255]));
+    if (v >= -128 && v <= 127) return new Uint8Array(jHeadEnc(tag, 0).concat([v & 255]));
     if (v >= -32768 && v <= 32767)
       return new Uint8Array(jHeadEnc(tag, 1).concat([(v >> 8) & 255, v & 255]));
     return new Uint8Array(
-      jHeadEnc(tag, 2).concat([
-        (v >>> 24) & 255,
-        (v >>> 16) & 255,
-        (v >>> 8) & 255,
-        v & 255,
-      ]),
+      jHeadEnc(tag, 2).concat([(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255])
     );
   }
   function jSimpleList(tag, d) {
-    return concat([
-      new Uint8Array(jHeadEnc(tag, 13).concat([0])),
-      jIntEnc(0, d.length),
-      d,
-    ]);
+    return concat([new Uint8Array(jHeadEnc(tag, 13).concat([0])), jIntEnc(0, d.length), d]);
   }
   function jStr(b, x) {
     if (x.t === 6) return ascii(b, x.vs + 1, x.e);
@@ -1104,9 +1047,7 @@
       q = ve;
     }
     if (q !== m.e || !dropped) return null;
-    const enc = concat(
-      [new Uint8Array(jHeadEnc(1, 8)), jIntEnc(0, keep.length)].concat(keep),
-    );
+    const enc = concat([new Uint8Array(jHeadEnc(1, 8)), jIntEnc(0, keep.length)].concat(keep));
     const edits = new Map();
     edits.set(m, enc);
     return jRebuild(b, s, e, fs, edits);
@@ -1114,8 +1055,7 @@
   function fixRollAds(b, s, e) {
     const fs = jFields(b, s, e),
       l = fs.find((x) => x.tag === 2 && x.t === 9);
-    if (!l || jInt(b, l.vs) <= 0 || find(b, utf8("livemsg"), l.vs, l.e) < 0)
-      return null;
+    if (!l || jInt(b, l.vs) <= 0 || find(b, utf8("livemsg"), l.vs, l.e) < 0) return null;
     const edits = new Map();
     edits.set(l, concat([new Uint8Array(jHeadEnc(2, 9)), jIntEnc(0, 0)]));
     return jRebuild(b, s, e, fs, edits);
@@ -1133,52 +1073,34 @@
     if (ds + n !== l.e) return null;
     const inner = jFields(b, ds, l.e),
       list = inner.find((x) => x.tag === 0 && x.t === 9);
-    if (
-      !list ||
-      jInt(b, list.vs) <= 0 ||
-      find(b, utf8("livemsg"), list.vs, list.e) < 0
-    )
+    if (!list || jInt(b, list.vs) <= 0 || find(b, utf8("livemsg"), list.vs, list.e) < 0)
       return null;
     const le = new Map();
-    le.set(
-      l,
-      jSimpleList(1, concat([new Uint8Array(jHeadEnc(0, 9)), jIntEnc(0, 0)])),
-    );
+    le.set(l, jSimpleList(1, concat([new Uint8Array(jHeadEnc(0, 9)), jIntEnc(0, 0)])));
     const nw = concat([
       b.subarray(w.s, w.vs),
       jRebuild(b, w.vs, w.e - 1, ws, le),
-      new Uint8Array([0x0b]),
+      new Uint8Array([0x0b])
     ]);
     const edits = new Map();
     edits.set(w, nw);
     return jRebuild(b, s, e, fs, edits);
   }
   function fixSplash(b, s, e) {
-    if (
-      find(b, utf8("ad_splash"), s, e) < 0 &&
-      find(b, utf8("SpaServerData"), s, e) < 0
-    )
+    if (find(b, utf8("ad_splash"), s, e) < 0 && find(b, utf8("SpaServerData"), s, e) < 0)
       return null;
     const fs = jFields(b, s, e),
       edits = new Map();
     for (const x of fs) {
-      if (
-        (x.tag === 2 || x.tag === 3 || x.tag === 4) &&
-        x.t === 9 &&
-        jInt(b, x.vs) > 0
-      )
-        edits.set(
-          x,
-          concat([new Uint8Array(jHeadEnc(x.tag, 9)), jIntEnc(0, 0)]),
-        );
+      if ((x.tag === 2 || x.tag === 3 || x.tag === 4) && x.t === 9 && jInt(b, x.vs) > 0)
+        edits.set(x, concat([new Uint8Array(jHeadEnc(x.tag, 9)), jIntEnc(0, 0)]));
     }
     return edits.size ? jRebuild(b, s, e, fs, edits) : null;
   }
   function onJce(raw) {
     const b = raw,
       n = b.length;
-    if (n < 100 || b[0] !== 0x13 || u32(b, 1) !== n || b[n - 1] !== 0x03)
-      return null;
+    if (n < 100 || b[0] !== 0x13 || u32(b, 1) !== n || b[n - 1] !== 0x03) return null;
     const cmd = (b[8] << 16) | (b[9] << 8) | b[10];
     const fix =
       cmd === JCE_TEEN_CONFIG
@@ -1193,12 +1115,7 @@
                 ? fixSplash
                 : null;
     if (!fix) return null;
-    const gz = find(
-      b,
-      new Uint8Array([0x1f, 0x8b, 0x08]),
-      60,
-      Math.min(n, 140),
-    );
+    const gz = find(b, new Uint8Array([0x1f, 0x8b, 0x08]), 60, Math.min(n, 140));
     if (gz < 4) return null;
     const inner = gunzip(b.subarray(gz, n - 1));
     const m = inner.length;
@@ -1219,11 +1136,7 @@
     if (bs + bl !== body.e) return null;
     const nb = fix(inner, bs, bs + bl);
     if (!nb) return null;
-    const ni = concat([
-      inner.subarray(0, body.s),
-      jSimpleList(1, nb),
-      inner.subarray(body.e, m),
-    ]);
+    const ni = concat([inner.subarray(0, body.s), jSimpleList(1, nb), inner.subarray(body.e, m)]);
     put32(ni, 1, ni.length);
     const head = b.slice(0, gz);
     put32(head, gz - 4, ni.length);
@@ -1241,10 +1154,7 @@
       return null;
     }
     if (!o || typeof o !== "object" || Array.isArray(o)) return null;
-    const fc =
-      o.feature_config && typeof o.feature_config === "object"
-        ? o.feature_config
-        : {};
+    const fc = o.feature_config && typeof o.feature_config === "object" ? o.feature_config : {};
     if (
       o.enable === 1 &&
       fc.enable === 1 &&
@@ -1263,16 +1173,8 @@
   function simpleModeJson() {
     return JSON.stringify({
       enable: 1,
-      launch_config: {
-        enable: 1,
-        delay_create_tab_enable: 1,
-        delay_create_tab_whitelist: "",
-      },
-      feature_config: {
-        enable: 1,
-        tab_bar_cut_enable: 1,
-        tab_bar_cut_whitelist: TAB_CUT_WHITELIST,
-      },
+      launch_config: { enable: 1, delay_create_tab_enable: 1, delay_create_tab_whitelist: "" },
+      feature_config: { enable: 1, tab_bar_cut_enable: 1, tab_bar_cut_whitelist: TAB_CUT_WHITELIST }
     });
   }
   function simpleModeEntry() {
@@ -1280,7 +1182,7 @@
       lenField(1, utf8(simpleModeJson())),
       ev(16),
       ev(11276),
-      lenField(4, utf8(SIMPLE_KEY)),
+      lenField(4, utf8(SIMPLE_KEY))
     ]);
     return concat([lenField(1, utf8(SIMPLE_KEY)), lenField(2, v)]);
   }
@@ -1295,9 +1197,7 @@
     if (
       !q ||
       typeof q !== "object" ||
-      (q.enabled === false &&
-        q.allPbReqEnabled === false &&
-        q.allJceReqEnabled === false)
+      (q.enabled === false && q.allPbReqEnabled === false && q.allJceReqEnabled === false)
     )
       return null;
     q.enabled = false;
@@ -1316,9 +1216,7 @@
       !o ||
       typeof o !== "object" ||
       Array.isArray(o) ||
-      (o.enablePreResolve === false &&
-        o.enableNac === false &&
-        o.enableHdns === false)
+      (o.enablePreResolve === false && o.enableNac === false && o.enableHdns === false)
     )
       return null;
     o.enablePreResolve = false;
@@ -1331,17 +1229,17 @@
         simple_mode_config: patchSimpleMode,
         ios_nx_netframework_compatible: patchNoQuic,
         ios_nx_netframework_compatible_bbtf: patchNoQuic,
-        network_resolve_config: patchNoPreResolve,
+        network_resolve_config: patchNoPreResolve
       }
     : {
         ios_nx_netframework_compatible: patchNoQuic,
         ios_nx_netframework_compatible_bbtf: patchNoQuic,
-        network_resolve_config: patchNoPreResolve,
+        network_resolve_config: patchNoPreResolve
       };
   const AB_NEEDLES = [
     utf8(SIMPLE_KEY),
     utf8("ios_nx_netframework_compatible"),
-    utf8("network_resolve_config"),
+    utf8("network_resolve_config")
   ];
   function onAbConfig(raw) {
     let u8 = raw,
@@ -1355,18 +1253,13 @@
     const edits = new Map();
     let found = false;
     for (const x of top) {
-      if (
-        x.f !== 3 ||
-        x.w !== 2 ||
-        !AB_NEEDLES.some((kb) => find(u8, kb, x.vs, x.e) >= 0)
-      )
+      if (x.f !== 3 || x.w !== 2 || !AB_NEEDLES.some((kb) => find(u8, kb, x.vs, x.e) >= 0))
         continue;
       const ef = parse(u8, x.vs, x.e);
       const k = ef && ef.find((z) => z.f === 1 && z.w === 2),
         v = ef && ef.find((z) => z.f === 2 && z.w === 2);
       const key = k && v ? ascii(u8, k.vs, k.e) : null;
-      if (!key || !Object.prototype.hasOwnProperty.call(AB_PATCH, key))
-        continue;
+      if (!key || !Object.prototype.hasOwnProperty.call(AB_PATCH, key)) continue;
       const vf = parse(u8, v.vs, v.e),
         j = vf && vf.find((z) => z.f === 1 && z.w === 2);
       if (!j) continue;
@@ -1434,11 +1327,7 @@
         let s = "";
         if (typeof $response.body === "string") s = $response.body;
         else {
-          const ub = toU8(
-            $response.bodyBytes !== undefined
-              ? $response.bodyBytes
-              : $response.body,
-          );
+          const ub = toU8($response.bodyBytes !== undefined ? $response.bodyBytes : $response.body);
           if (ub) s = text(ub, 0, ub.length) || "";
         }
         const o = /"tab_gray"\s*:\s*true/.test(s)
@@ -1447,10 +1336,7 @@
         $done(o ? { body: o } : {});
         return;
       }
-      const rawResp =
-        $response.bodyBytes !== undefined
-          ? $response.bodyBytes
-          : $response.body;
+      const rawResp = $response.bodyBytes !== undefined ? $response.bodyBytes : $response.body;
       const b = toU8(rawResp);
       let r = null;
       if (b && b.length) {
@@ -1460,10 +1346,7 @@
           host === "config.ab.qq.com" &&
           url.split("?")[0].endsWith("/tab/GetTabRemoteConfig")
         ) {
-          const ua = getHeaderCaseInsensitive(
-            $request && $request.headers,
-            "user-agent",
-          );
+          const ua = getHeaderCaseInsensitive($request && $request.headers, "user-agent");
           if (!ua || /live4iphone|qqlive/i.test(ua)) r = onAbConfig(b);
         }
       }

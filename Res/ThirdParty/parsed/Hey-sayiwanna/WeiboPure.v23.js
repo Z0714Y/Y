@@ -4,86 +4,67 @@
 // v21：消息页「动态」里删掉「微博任务」发的「你完成了一项任务，快去领取奖励」这类领红包通知；任务中心（m.weibo.cn 签到页）去掉活动大弹窗、回归红包等弹窗，任务、积分和提现照常。
 // v20（含 Loon 兼容）：同一份脚本同时兼容 Surge、Loon（WeiboPure.plugin）与 Quantumult X（WeiboPure.qx.conf）：支持 Loon 对象型 $argument 图形参数、$persistentStore 标准持久化与请求阶段本地秒回。Surge 与 QX 行为不变
 (() => {
-  const url =
-    (typeof $request !== "undefined" && $request && $request.url) || "";
+  const url = (typeof $request !== "undefined" && $request && $request.url) || "";
   const IS_LOON = typeof $loon !== "undefined";
   const IS_QX =
     !IS_LOON &&
     (typeof $task !== "undefined" ||
-      (typeof $prefs !== "undefined" &&
-        typeof $persistentStore === "undefined"));
+      (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
   const echoLocal = (b) =>
     IS_QX
       ? $done({
           status: "HTTP/1.1 200 OK",
           headers: { "Content-Type": "application/json" },
-          body: b,
+          body: b
         })
       : $done({
-          response: {
-            status: 200,
-            headers: { "Content-Type": "application/json" },
-            body: b,
-          },
+          response: { status: 200, headers: { "Content-Type": "application/json" }, body: b }
         });
 
   // 0-QX. 请求阶段：Quantumult X 没有 Map Local，几个需要特定内容的本地应答改由脚本给出（内容与 Surge 版 Map Local 完全一致；Surge 下脚本均为 http-response，不会进入本分支）
   if (typeof $response === "undefined") {
     const LOCAL = [
-      [
-        /^https?:\/\/ai\.s\.weibo\.com\/api\/chat\/pm\/preload\.json/,
-        '{"code":0,"data":{}}',
-      ],
+      [/^https?:\/\/ai\.s\.weibo\.com\/api\/chat\/pm\/preload\.json/, '{"code":0,"data":{}}'],
       [
         /^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/direct_messages\/ai_may_be_ask_(?:show|generate)(?:\?|$)/,
-        '{"code":0,"data":{}}',
+        '{"code":0,"data":{}}'
       ],
       [
         /^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/statuses\/container_timeline_topic\?(?:.*&)?(?:fid|flowId|fromlog)=232590_-_left_discovery/,
-        '{"items":[],"moreInfo":{"noMore":true}}',
+        '{"items":[],"moreInfo":{"noMore":true}}'
       ],
       [
         /^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:!\/)?live\/media_homelist(?:\?|$)/,
-        '{"code":100000,"data":[],"msg":"succ"}',
+        '{"code":100000,"data":[],"msg":"succ"}'
       ],
       [
         /^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:!\/task\/[\w\/]*|checkin\/(?:add|show|list|stream|popup|task|reward|info)|ug\/(?:checkin|task|gold|coin|incentive|welfare)\/[\w\/]*)(?:\?|$)/,
-        '{"status":40000,"show":0,"show_time":0,"msg":"","data":{}}',
+        '{"status":40000,"show":0,"show_time":0,"msg":"","data":{}}'
       ],
       [
         /^https?:\/\/weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=get_coopen_ads(?:&|$)/,
-        '{"retcode":0,"info":"","data":{"ad_list":[],"pic_ad":[],"gdt_video_ad_ios":[],"gdt_video_ad_android":{},"display_ad":0,"close_cyt":1,"ad_ios_id":null,"app_ad_ios_id":null,"reserve_ad_ios_id":"","reserve_app_ad_ios_id":"","ad_duration":604800,"ad_cd_interval":604800}}',
+        '{"retcode":0,"info":"","data":{"ad_list":[],"pic_ad":[],"gdt_video_ad_ios":[],"gdt_video_ad_android":{},"display_ad":0,"close_cyt":1,"ad_ios_id":null,"app_ad_ios_id":null,"reserve_ad_ios_id":"","reserve_app_ad_ios_id":"","ad_duration":604800,"ad_cd_interval":604800}}'
       ],
       [
         /^https?:\/\/weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=get_searching_info(?:&|$)/,
-        '{"retcode":0,"info":"","data":{"expiration_time":"86400","cards":[{"tip":"\u641c\u7d22\u5fae\u535a","word":""}]}}',
+        '{"retcode":0,"info":"","data":{"expiration_time":"86400","cards":[{"tip":"\u641c\u7d22\u5fae\u535a","word":""}]}}'
       ],
       [
         /^https?:\/\/weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=(?:hot_search_users|treehole)(?:&|$)/,
-        '{"retcode":0,"info":"","data":[],"ext":{}}',
+        '{"retcode":0,"info":"","data":[],"ext":{}}'
       ],
-      [
-        /^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d+\/ad\/realtime/,
-        '{"code":4016}',
-      ],
+      [/^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d+\/ad\/realtime/, '{"code":4016}']
     ];
     for (const [re, b] of LOCAL) if (re.test(url)) return echoLocal(b);
     return $done({});
   }
-  if (
-    !$response ||
-    typeof $response.body !== "string" ||
-    $response.body.length < 2
-  ) {
+  if (!$response || typeof $response.body !== "string" || $response.body.length < 2) {
     return $done({});
   }
   const rawBody = $response.body;
 
   // 0. 前置短路：首页左上角「超话」侧拉抽屉流直接返回空列表（与 Map Local 双保险，不影响正常进入具体超话）
-  if (
-    url.includes("/2/statuses/container_timeline_topic") &&
-    url.includes("left_discovery")
-  ) {
+  if (url.includes("/2/statuses/container_timeline_topic") && url.includes("left_discovery")) {
     return $done({ body: '{"items":[],"moreInfo":{"noMore":true}}' });
   }
 
@@ -91,8 +72,7 @@
     typeof $persistentStore !== "undefined"
       ? {
           read: (k) => $persistentStore.read(k),
-          write: (v, k) =>
-            $persistentStore.write(v === "" || v == null ? null : String(v), k),
+          write: (v, k) => $persistentStore.write(v === "" || v == null ? null : String(v), k)
         }
       : typeof $prefs !== "undefined"
         ? {
@@ -100,7 +80,7 @@
             write: (v, k) =>
               v === "" || v == null
                 ? $prefs.removeValueForKey(k)
-                : $prefs.setValueForKey(String(v), k),
+                : $prefs.setValueForKey(String(v), k)
           }
         : null;
 
@@ -115,7 +95,7 @@
     clean_profile: 1,
     clean_message: 1,
     clean_ai: 1,
-    intl_msg_trends: 1,
+    intl_msg_trends: 1
   };
   const ARG_MAP = {
     隐藏顶栏推荐: "hide_home_hot",
@@ -140,11 +120,11 @@
     去除AI智搜: "clean_ai",
     clean_ai: "clean_ai",
     轻享消息动态: "intl_msg_trends",
-    intl_msg_trends: "intl_msg_trends",
+    intl_msg_trends: "intl_msg_trends"
   };
   const GRID_LABELS = {
     保留两排8个图标: 8,
-    仅留首排4个图标: 4,
+    仅留首排4个图标: 4
   };
   const applyWbArg = (rawK, rawV) => {
     const mapped = ARG_MAP[rawK];
@@ -172,10 +152,7 @@
       args[mapped] = 0;
       return;
     }
-    if (
-      mapped === "profile_grid" &&
-      Object.prototype.hasOwnProperty.call(GRID_LABELS, v)
-    ) {
+    if (mapped === "profile_grid" && Object.prototype.hasOwnProperty.call(GRID_LABELS, v)) {
       args.profile_grid = GRID_LABELS[v];
       return;
     }
@@ -221,24 +198,18 @@
   }
 
   // 2. 灰度开关零 JSON.parse 热补丁（阻断首页左上角超话、card217 错过了热搜、视频半屏评论左下角 AI 智搜 p_mm_half_ai_search_ios 与动态底栏）
-  if (
-    url.includes("/2/client/abserver_list") ||
-    url.includes("/2/client/get_grayfeature")
-  ) {
+  if (url.includes("/2/client/abserver_list") || url.includes("/2/client/get_grayfeature")) {
     const baseRe =
       /("(?:p_checkin_\w+|p_video_(?:checkin|box|reward|redpacket|task)_\w+|p_ug_box_\w+|p_sg_(?:new_home_\w+|newhome_\w+|page_new_home_\w+|home_\w+|top_super_group_\w+|v_supergroup_\w+|left_discover\w*|topleft_guide_\w+|side_pub_module_\w+|ugc_dot_view_\w+|ugc_animate_dot_\w+|entrance_lottie_\w+|pop_guide_\w+|checkin_\w+|one_checkin_\w+|lucky_bag_\w+|fans_packet_\w+|fans_envelope_\w+|comment_luck_bag_\w+)|p_supergroup_newbar_\w+|p_ug_navlottery_\w+|p_ad_\w+|wb_ad_\w+|p_search_card217_\w*|p_card_217_\w*|p_search_hot_widget_alert_\w*|p_hot_search_title_audio_bubble|p_video_hot_search_card_\w+|p_video_comment_hot_search_\w+|p_wbl_half_comment_float_\w+|p_wbl_sg_comment_redpacket_\w+|p_feed_(?:content_supertopic_enable|super_topic_forward_title_enable|vip_like_anim_enable)|p_msg_(?:noticeflow_supertopic_enable|super_topic_tags_enable)|p_hot_channel_bubble_enable_d94|p_hot_channel_\w+|p_feed_hot_channel_\w+|p_discover_tab_lottie_a_enable|p_task_(?:rp|time_box)_\w+|p_ug_(?:rp|signin)_\w+|p_search_gold_broadcast\w*|p_sg_(?:page_like_guide_\w+|pagestreamlikeguide_\w+)|p_feed_(?:push_taskrewards_like_enable|attitude_bar_show_reward_enable|content_show_reward_guide_enable)|[^"]*(?:[rR]ed[pP]ack(?:et)?|red_packet)(?![^"]*(?:disable|fix))[^"]*)"\s*:\s*)(true|"true"|"True")/g;
     let patched = rawBody
-      .replace(
-        baseRe,
-        (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"),
-      )
+      .replace(baseRe, (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"))
       .replace(/("p_sg_pagev2_c82_enable"\s*:\s*)"1"/g, '$1"0"')
       // v23：推送奖励弹层（点赞 / 评论后弹「完成点赞任务 获得 x 元」）。值是实验分组名（如 "g1"），清空即关
       .replace(/("p_push_layer_reward_enable"\s*:\s*)"[^"]+"/g, '$1""');
     if (args.block_vote && !args.clean_ai) {
       patched = patched.replace(
         /("p_feed_ruibin_enable_ai_vote"\s*:\s*)(true|"true"|"True")/g,
-        (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"),
+        (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false")
       );
     }
     if (args.clean_ai) {
@@ -246,13 +217,13 @@
         /("(?:p_mm_half_ai_search_\w*|p_mm_chat_(?:log_)?ai_\w*|p_detail_dyna_\w*|p_ai_(?:anchor|bottom|comment|composer|image|preload|prload|search|share)\w*|p_aigc_\w*|p_sg_page_ai_\w*|p_feed_(?:detail_floating_ai_\w+|ai_\w+|detail_ai_\w+|detail_dyna_bottom_bar_\w+|footer_smart_search\w*|half_cmt_cp_ai_\w+|ruibin_enable_ai_vote)|p_enable_(?:ai_search_\w+|detail_dyna_btn_bar\w*|detail_page_dyna_btn_bar\w*)|p_msg_ai_\w*|p_search_(?:ai_\w+|footer_flota_\w+|result_ai_\w+)|p_searchall_half_zhisou|p_searchvc_add_ai_\w*|p_userinfo_ai\w*|p_video_ai_\w*|p_wbl_ai_\w*|wb_hot_ai_\w*)"\s*:\s*)(true|"true"|"True")/g;
       patched = patched.replace(
         aiRe,
-        (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false"),
+        (_, pfx, val) => pfx + (val.charAt(0) === '"' ? '"false"' : "false")
       );
     }
     if (url.includes("/2/client/get_grayfeature")) {
       patched = patched.replace(
         /("ab_version"\s*:\s*)(\d+)/,
-        (_, pfx, num) => pfx + String(Number(num) + 8),
+        (_, pfx, num) => pfx + String(Number(num) + 8)
       );
     }
     return $done(patched === rawBody ? {} : { body: patched });
@@ -272,13 +243,11 @@
         background_delay_display_time: 31536000,
         lastAdShow_delay_display_time: 31536000,
         realtime_ad_video_stall_time: 0,
-        realtime_ad_timeout_duration: 0,
+        realtime_ad_timeout_duration: 0
       });
       if (Array.isArray(o.ads)) o.ads = [];
       if (o.cached_ad && Array.isArray(o.cached_ad.ads)) o.cached_ad.ads = [];
-      return $done({
-        body: JSON.stringify(o) + (/OK\s*$/.test(rawBody) ? "OK" : ""),
-      });
+      return $done({ body: JSON.stringify(o) + (/OK\s*$/.test(rawBody) ? "OK" : "") });
     } catch (_) {
       return $done({});
     }
@@ -302,13 +271,10 @@
     url.includes("c=weicoabroad") ||
     url.includes("Weibo_intl") ||
     url.includes("weibointl.") ||
-    /WeiboOverseas|Weibo_intl|Weibo(?:%20|\s)intl|com\.weibo\.international/i.test(
-      String(reqUA),
-    );
+    /WeiboOverseas|Weibo_intl|Weibo(?:%20|\s)intl|com\.weibo\.international/i.test(String(reqUA));
   if (
     isIntl &&
-    ((url.includes("/2/statuses/container_detail") &&
-      !url.includes("container_detail_")) ||
+    ((url.includes("/2/statuses/container_detail") && !url.includes("container_detail_")) ||
       url.includes("/2/statuses/extend") ||
       url.includes("/2/statuses/show") ||
       url.includes("/2/statuses/longtext_show_batch") ||
@@ -321,7 +287,7 @@
   if (url.includes("/2/like/set_like")) {
     if (
       !/(?:"(?:task|task_info|external_task|t_token|ug_info|ug_task|redpacket|red_packet|hongbao|float_info|incentive_info)"|"金币"|"领现金")/i.test(
-        rawBody,
+        rawBody
       )
     ) {
       return $done({});
@@ -344,14 +310,14 @@
     "热推",
     "推薦",
     "荐读",
-    "相关评论",
+    "相关评论"
   ]);
   const DISCOVER_DROP_CARDS = new Set([22, 118, 206, 217, 247, 249, 261, 291]);
   const TOP4_GRID_IDS = new Set([
     "100505_-_album",
     "100505_-_like",
     "100505_-_watchhistory",
-    "100505_-_draft",
+    "100505_-_draft"
   ]);
   // 仅包含「更多功能」(mecard/revision) 内无法手动关闭的固定推广卡（凡 canEdit==="1" 的用户可自选模块一律保留）
   const PROFILE_NON_REMOVABLE_DROP = new Set([
@@ -363,7 +329,7 @@
     "100505_-_hongrenjie2022",
     "100505_-_weibonight2023",
     "mine_attent_title",
-    "100505_-_meattent_pic",
+    "100505_-_meattent_pic"
   ]);
   const REMIND_JUNK_KEYS = [
     "home_super_group",
@@ -403,7 +369,7 @@
     "thedot_test02",
     "featured_channel",
     "hot_channel",
-    "hot_Rankinglist_icon",
+    "hot_Rankinglist_icon"
   ];
   const MENU_DENY = new Set([
     "creatortypeask",
@@ -418,7 +384,7 @@
     "mblog_menus_promote",
     "mblog_menus_video_feedback",
     "mblog_menus_video_later",
-    "vip_like_animation",
+    "vip_like_animation"
   ]);
   const DM_JUNK_NAMES = new Set([
     "活动通知",
@@ -436,7 +402,7 @@
     "绿洲",
     "微博任务",
     "微博钱包",
-    "超话小秘书",
+    "超话小秘书"
   ]);
   const DM_JUNK_UIDS = new Set([
     "1642909335",
@@ -449,7 +415,7 @@
     "5743923782",
     "2715025067",
     "5136362277",
-    "6571964646",
+    "6571964646"
   ]);
 
   const del = (o, keys) => {
@@ -491,13 +457,11 @@
     "newback_redpacket_layer",
     "channel_redpacket_layer",
     "windfall_layer",
-    "guest_withdraw_layer",
+    "guest_withdraw_layer"
   ];
 
   try {
-    if (
-      /^https?:\/\/m\.weibo\.cn\/c\/checkin\/ug\/v2\/signin\/signin/.test(url)
-    ) {
+    if (/^https?:\/\/m\.weibo\.cn\/c\/checkin\/ug\/v2\/signin\/signin/.test(url)) {
       if (obj.data && typeof obj.data === "object" && !Array.isArray(obj.data))
         del(obj.data, TASK_CENTER_LAYERS);
       return finish();
@@ -511,8 +475,7 @@
     ) {
       if (Array.isArray(obj.ads)) obj.ads = [];
       if (obj.ads && Array.isArray(obj.ads.creatives)) obj.ads.creatives = [];
-      if (obj.cached_ad && Array.isArray(obj.cached_ad.ads))
-        obj.cached_ad.ads = [];
+      if (obj.cached_ad && Array.isArray(obj.cached_ad.ads)) obj.cached_ad.ads = [];
       obj.last_ad_show_interval = 31536000;
       if ("background_interval" in obj) obj.background_interval = 31536000;
       if ("realtime_api_timeout" in obj) obj.realtime_api_timeout = 0;
@@ -525,11 +488,7 @@
     if (url.includes("dp.im.weibo.cn/entrance")) {
       if (args.clean_message) {
         obj.enable_lucky_bag = 0;
-        del(obj.ext, [
-          "discovery_group_scheme",
-          "goldfans_scheme",
-          "goldfans_icon_url",
-        ]);
+        del(obj.ext, ["discovery_group_scheme", "goldfans_scheme", "goldfans_icon_url"]);
         if (obj.multilingualism) obj.multilingualism.discovery_group_label = "";
       }
       if (args.clean_ai) {
@@ -548,8 +507,7 @@
     // 7. 桌面图标/个性挂件/底栏浅色皮肤解锁与客户端来源推广条清理
     if (url.includes("/aj/appicon/")) {
       if (obj.data && Array.isArray(obj.data.list)) {
-        for (const item of obj.data.list)
-          if (item && item.cardType) item.cardType = 2;
+        for (const item of obj.data.list) if (item && item.cardType) item.cardType = 2;
       }
       return finish();
     }
@@ -577,13 +535,7 @@
     // 8. 登录、启动中断配置、全局激活与红点
     if (url.includes("/2/account/login")) {
       if (isIntl && obj.user && typeof obj.user === "object") {
-        Object.assign(obj.user, {
-          mbtype: 12,
-          mbrank: 7,
-          member_type: 1,
-          svip: 1,
-          vvip: 1,
-        });
+        Object.assign(obj.user, { mbtype: 12, mbrank: 7, member_type: 1, svip: 1, vvip: 1 });
         del(obj.user, ["icons", "avatargj_id", "avatar_extend_info", "cardid"]);
       }
       obj.interceptad_type = "";
@@ -611,7 +563,7 @@
         "vchannel_benefits",
         "free_traffic_config",
         "evaluation_composer_data",
-        "recom_interest_content",
+        "recom_interest_content"
       ]);
       Object.assign(obj, {
         home_function: 0,
@@ -641,8 +593,8 @@
           ext: "",
           interval: "31536000",
           starttime: "2208960000",
-          endtime: "2209046399",
-        },
+          endtime: "2209046399"
+        }
       });
       if (obj.refresh_config) delete obj.refresh_config.groups_interval;
       obj.hot_group_update_time_interval = "525600";
@@ -652,15 +604,13 @@
       }
       del(obj, ["checkin_popup", "video_redpacket", "task_popup"]);
       del(obj, ["hot_channel", "operate_channel", "force_channel"]);
-      if (typeof obj.abtest_version_number === "number")
-        obj.abtest_version_number += 8;
+      if (typeof obj.abtest_version_number === "number") obj.abtest_version_number += 8;
       if (
         typeof obj.abserver_version === "string" &&
         obj.abserver_version &&
         !obj.abserver_version.endsWith("_wp8")
       ) {
-        obj.abserver_version =
-          obj.abserver_version.replace(/_wp\d+$/, "") + "_wp8";
+        obj.abserver_version = obj.abserver_version.replace(/_wp\d+$/, "") + "_wp8";
       }
       if (args.clean_ai) obj.ai_preload_config = {};
       if (args.clean_message) delete obj.groupscheme;
@@ -668,13 +618,8 @@
         obj.remind_list.cards = obj.remind_list.cards.filter((c) => {
           if (!c || c.id === "supertopic_unread") return false;
           if (args.clean_message && c.id === "message") c.childnode = [];
-          if (
-            c.id === "public_function_entrance" &&
-            Array.isArray(c.childnode)
-          ) {
-            c.childnode = c.childnode.filter(
-              (sub) => sub && sub.id !== "home_super_group",
-            );
+          if (c.id === "public_function_entrance" && Array.isArray(c.childnode)) {
+            c.childnode = c.childnode.filter((sub) => sub && sub.id !== "home_super_group");
           }
           return true;
         });
@@ -688,12 +633,10 @@
       obj.is_show_hot_dot = 0;
       obj.status_hot = 0;
       obj.status_hot_home = 0;
-      if (obj.ext)
-        for (const k of REMIND_JUNK_KEYS) if (k in obj.ext) obj.ext[k] = 0;
+      if (obj.ext) for (const k of REMIND_JUNK_KEYS) if (k in obj.ext) obj.ext[k] = 0;
       if (obj.ext_new) {
         for (const k of REMIND_JUNK_KEYS) {
-          if (obj.ext_new[k] && typeof obj.ext_new[k] === "object")
-            obj.ext_new[k] = { count: 0 };
+          if (obj.ext_new[k] && typeof obj.ext_new[k] === "object") obj.ext_new[k] = { count: 0 };
         }
       }
       return finish();
@@ -716,7 +659,7 @@
         "popup",
         "dialog",
         "alert",
-        "incentive_info",
+        "incentive_info"
       ]);
       if (obj.status && typeof obj.status === "object") cleanMblog(obj.status);
       return finish();
@@ -728,14 +671,7 @@
       obj.show_time = 0;
       obj.msg = "";
       obj.data = {};
-      del(obj, [
-        "popup",
-        "popup_new",
-        "popup_202512",
-        "button",
-        "reward",
-        "task",
-      ]);
+      del(obj, ["popup", "popup_new", "popup_202512", "button", "reward", "task"]);
       return finish();
     }
 
@@ -749,16 +685,12 @@
         "图片/视频",
         "长文",
         "文章",
-        "头条文章",
+        "头条文章"
       ]);
       const allowedIds = new Set();
       if (Array.isArray(obj.elements)) {
         obj.elements = obj.elements.filter((el) => {
-          if (
-            !el ||
-            !keepNames.has(el.app_name) ||
-            String(el.scheme || "").includes("content=#")
-          )
+          if (!el || !keepNames.has(el.app_name) || String(el.scheme || "").includes("content=#"))
             return false;
           if (el.id) allowedIds.add(String(el.id));
           return true;
@@ -767,9 +699,7 @@
       if (obj.config && allowedIds.size > 0) {
         for (const cfg of Object.values(obj.config)) {
           if (cfg && Array.isArray(cfg.element_ids)) {
-            cfg.element_ids = cfg.element_ids.filter((id) =>
-              allowedIds.has(String(id)),
-            );
+            cfg.element_ids = cfg.element_ids.filter((id) => allowedIds.has(String(id)));
           }
         }
       }
@@ -783,7 +713,7 @@
         exist_remind: false,
         image_dismiss_time: 0,
         image: "",
-        tips: "",
+        tips: ""
       });
       return finish();
     }
@@ -796,8 +726,7 @@
         if (Array.isArray(obj.pageDatas)) {
           obj.pageDatas = obj.pageDatas.filter((item) => {
             if (!item || item.pageDataType === "homeExtend") return false;
-            const isHomeHot =
-              item.pageDataType === "homeHot" || item.pageId === "homeHot";
+            const isHomeHot = item.pageDataType === "homeHot" || item.pageId === "homeHot";
             if (!isIntl && args.hide_home_hot && isHomeHot) {
               return false;
             }
@@ -808,12 +737,11 @@
                 "recommendCategory",
                 "guide",
                 "bubble",
-                "tips",
+                "tips"
               ]);
               if (item.myCategory && Array.isArray(item.myCategory.pageDatas)) {
                 const optDatas =
-                  item.optionCategory &&
-                  Array.isArray(item.optionCategory.pageDatas)
+                  item.optionCategory && Array.isArray(item.optionCategory.pageDatas)
                     ? item.optionCategory.pageDatas
                     : [];
                 item.myCategory.pageDatas = lockHotChannelArray(
@@ -821,7 +749,7 @@
                   optDatas,
                   lockedHotTitles,
                   isIntl,
-                  true,
+                  true
                 );
               }
             }
@@ -851,7 +779,7 @@
               optHotGrp ? optHotGrp.group : [],
               lockedHotTitles,
               isIntl,
-              false,
+              false
             );
             if (lockedHotTitles.length > 0 || nextHot.length !== origHotLen) {
               myHotGrp.group = nextHot;
@@ -873,20 +801,15 @@
     }
 
     if (
-      (url.includes("/2/statuses/container_detail") &&
-        !url.includes("container_detail_")) ||
+      (url.includes("/2/statuses/container_detail") && !url.includes("container_detail_")) ||
       url.includes("/2/video/comment_half_screen")
     ) {
-      if (
-        obj.pageHeader &&
-        obj.pageHeader.data &&
-        Array.isArray(obj.pageHeader.data.items)
-      ) {
+      if (obj.pageHeader && obj.pageHeader.data && Array.isArray(obj.pageHeader.data.items)) {
         obj.pageHeader.data.items = obj.pageHeader.data.items.filter(
           (i) =>
             i &&
             ((i.category === "detail" && i.type === "status") ||
-              (i.category === "cell" && i.type === "span")),
+              (i.category === "cell" && i.type === "span"))
         );
       }
       if (args.clean_ai) {
@@ -907,15 +830,11 @@
         if (obj.detailInfo.status) cleanMblog(obj.detailInfo.status);
         if (obj.detailInfo.extend) cleanDetailExtend(obj.detailInfo.extend);
       }
-      if (
-        obj.loadedInfo &&
-        obj.loadedInfo.serviceMap &&
-        obj.loadedInfo.serviceMap.shareData
-      ) {
+      if (obj.loadedInfo && obj.loadedInfo.serviceMap && obj.loadedInfo.serviceMap.shareData) {
         Object.assign(obj.loadedInfo.serviceMap.shareData, {
           rp_share_tip: "",
           rp_alert_scheme: "",
-          rp_passcode: "",
+          rp_passcode: ""
         });
       }
       del(obj, [
@@ -927,7 +846,7 @@
         "hongbao",
         "reward_info",
         "task",
-        "task_info",
+        "task_info"
       ]);
       return finish();
     }
@@ -949,13 +868,9 @@
       url.includes("/2/statuses/container_detail_mix")
     ) {
       delete obj.tip_msg;
-      if (
-        obj.pageHeader &&
-        obj.pageHeader.data &&
-        Array.isArray(obj.pageHeader.data.items)
-      ) {
+      if (obj.pageHeader && obj.pageHeader.data && Array.isArray(obj.pageHeader.data.items)) {
         obj.pageHeader.data.items = obj.pageHeader.data.items.filter(
-          (i) => i && i.category === "detail",
+          (i) => i && i.category === "detail"
         );
       }
       if (Array.isArray(obj.items)) {
@@ -967,11 +882,7 @@
             item.type === "comment_header_tip"
           )
             return false;
-          if (
-            item.category === "card" ||
-            item.category === "wboxcard" ||
-            item.category === "group"
-          )
+          if (item.category === "card" || item.category === "wboxcard" || item.category === "group")
             return false;
           const d = item.data;
           if (d) {
@@ -992,19 +903,13 @@
 
     if (url.includes("/2/statuses/container_detail_forward")) {
       if (Array.isArray(obj.items)) {
-        obj.items = obj.items.filter(
-          (item) => item && item.type === "forward" && !isAd(item.data),
-        );
-        if (!isIntl)
-          for (const item of obj.items) if (item.data) cleanMblog(item.data);
+        obj.items = obj.items.filter((item) => item && item.type === "forward" && !isAd(item.data));
+        if (!isIntl) for (const item of obj.items) if (item.data) cleanMblog(item.data);
       }
       return finish();
     }
 
-    if (
-      url.includes("/2/comments/build_comments") ||
-      url.includes("/2/comments/mix_comments")
-    ) {
+    if (url.includes("/2/comments/build_comments") || url.includes("/2/comments/mix_comments")) {
       let changed = !isIntl;
       if (Array.isArray(obj.datas)) {
         const origLen = obj.datas.length;
@@ -1035,8 +940,7 @@
         if (obj.root_comments.length !== origLen) changed = true;
       }
       if (!isIntl) {
-        if (Array.isArray(obj.comments))
-          for (const item of obj.comments) cleanCommentItem(item);
+        if (Array.isArray(obj.comments)) for (const item of obj.comments) cleanCommentItem(item);
         if (obj.rootComment) cleanCommentItem(obj.rootComment);
         if (obj.status) cleanMblog(obj.status);
       }
@@ -1073,14 +977,12 @@
           )
             return false;
           if (Array.isArray(c.card_group) && c.card_group.length > 0) {
-            const firstId = String(
-              (c.card_group[0] && c.card_group[0].itemid) || "",
-            );
+            const firstId = String((c.card_group[0] && c.card_group[0].itemid) || "");
             if (
               [
                 "guess_like_title",
                 "cats_top_title",
-                "chaohua_home_readpost_samecity_title",
+                "chaohua_home_readpost_samecity_title"
               ].includes(firstId)
             )
               return false;
@@ -1088,8 +990,8 @@
               (n) =>
                 n &&
                 !["chaohua_discovery_banner_1", "bottom_mix_activity"].includes(
-                  String(n.itemid || ""),
-                ),
+                  String(n.itemid || "")
+                )
             );
           }
           return true;
@@ -1100,20 +1002,16 @@
 
     if (url.includes("/2/statuses/container_timeline_topic")) {
       if (obj.loadedInfo) delete obj.loadedInfo.headers;
-      if (obj.header && obj.header.data)
-        delete obj.header.data.follow_guide_info;
+      if (obj.header && obj.header.data) delete obj.header.data.follow_guide_info;
       if (Array.isArray(obj.items)) {
         obj.items = obj.items.filter((item) => {
           if (!item || shouldDropMblog(item.data)) return false;
-          if (item.category === "feed" && item.data && !isIntl)
-            cleanMblog(item.data);
+          if (item.category === "feed" && item.data && !isIntl) cleanMblog(item.data);
           if (item.category === "group" && Array.isArray(item.items)) {
             item.items = item.items.filter((sub) => {
               const sd = (sub && sub.data) || {};
               const sid = String(sd.itemid || "");
-              const aid = String(
-                (sub && sub.itemExt && sub.itemExt.anchorId) || "",
-              );
+              const aid = String((sub && sub.itemExt && sub.itemExt.anchorId) || "");
               if (
                 shouldDropMblog(sd) ||
                 sid.includes("banner") ||
@@ -1149,10 +1047,7 @@
           const src = item.data || item.status;
           if (!src || shouldDropMblog(src)) return false;
           const tText = src.title && src.title.text;
-          if (
-            typeof tText === "string" &&
-            /(?:的人也关注|你可能感兴趣|热推)/.test(tText)
-          )
+          if (typeof tText === "string" && /(?:的人也关注|你可能感兴趣|热推)/.test(tText))
             return false;
           if (!isIntl) cleanMblog(src);
           return true;
@@ -1186,12 +1081,7 @@
               /(?:为你推荐|热推)/.test(src.title.text)
             )
               continue;
-            if (
-              !isIntl &&
-              src.user &&
-              src.user.following === false &&
-              !src.retweeted_status
-            )
+            if (!isIntl && src.user && src.user.following === false && !src.retweeted_status)
               continue;
             if (!isIntl) cleanMblog(src);
             out.push(item);
@@ -1230,8 +1120,7 @@
       }
       if (obj.channelInfo && Array.isArray(obj.channelInfo.channels)) {
         obj.channelInfo.channels = obj.channelInfo.channels.filter(
-          (ch) =>
-            ch && ch.key !== "star_product_channel" && ch.title !== "星品",
+          (ch) => ch && ch.key !== "star_product_channel" && ch.title !== "星品"
         );
         for (const ch of obj.channelInfo.channels) {
           if (ch.params && typeof ch.params === "object") {
@@ -1241,11 +1130,10 @@
               channel_bigday: 0,
               is_bigday_info: 0,
               square_bigday_enable: 0,
-              square_new_bigday_enable: 0,
+              square_new_bigday_enable: 0
             });
           }
-          if (ch.titleInfo && ch.titleInfo.style)
-            delete ch.titleInfo.style.iconUrl;
+          if (ch.titleInfo && ch.titleInfo.style) delete ch.titleInfo.style.iconUrl;
           if (ch.payload) {
             cleanDiscoverHeaderInfo(ch.payload.loadedInfo);
             if (ch.payload.moreInfo && ch.payload.moreInfo.params)
@@ -1263,13 +1151,8 @@
       url.includes("/2/search/container_timeline")
     ) {
       cleanDiscoverHeaderInfo(obj.loadedInfo);
-      if (obj.moreInfo && obj.moreInfo.params)
-        obj.moreInfo.params.hot_feed_push = 0;
-      if (
-        obj.header &&
-        obj.header.data &&
-        Array.isArray(obj.header.data.items)
-      ) {
+      if (obj.moreInfo && obj.moreInfo.params) obj.moreInfo.params.hot_feed_push = 0;
+      if (obj.header && obj.header.data && Array.isArray(obj.header.data.items)) {
         obj.header.data.items = filterDiscoverItems(obj.header.data.items);
       }
       if (Array.isArray(obj.items)) obj.items = filterDiscoverItems(obj.items);
@@ -1279,20 +1162,12 @@
     if (url.includes("/2/searchall")) {
       if (obj.header && obj.header.data)
         del(obj.header.data, ["bg_img", "background_scheme", "background_url"]);
-      if (obj.loadedInfo && obj.loadedInfo.serviceMap)
-        delete obj.loadedInfo.serviceMap.layer;
+      if (obj.loadedInfo && obj.loadedInfo.serviceMap) delete obj.loadedInfo.serviceMap.layer;
       if (obj.footer && obj.footer.data) {
-        del(obj.footer.data, [
-          "bg_lottie",
-          "bg_lottie_dark",
-          "discuss_avatars",
-        ]);
+        del(obj.footer.data, ["bg_lottie", "bg_lottie_dark", "discuss_avatars"]);
         if (Array.isArray(obj.footer.data.menus) && args.clean_ai) {
           obj.footer.data.menus = obj.footer.data.menus.filter(
-            (m) =>
-              m &&
-              !/\d+_ai\./.test(m.pic || "") &&
-              m.button_style !== "search_expand",
+            (m) => m && !/\d+_ai\./.test(m.pic || "") && m.button_style !== "search_expand"
           );
         }
       }
@@ -1321,10 +1196,7 @@
       return finish();
     }
 
-    if (
-      url.includes("/2/container/asyn") ||
-      url.includes("/2/container/get_item")
-    ) {
+    if (url.includes("/2/container/asyn") || url.includes("/2/container/get_item")) {
       if (
         obj.card_type_name === "超话里的好友" ||
         /infeed_may_interest_in|infeed_friends_recommend/.test(obj.itemid || "")
@@ -1354,20 +1226,14 @@
         for (const entry of Object.values(obj.pageTitle.data.infos)) {
           if (entry && Array.isArray(entry.button_configs_right)) {
             entry.button_configs_right = entry.button_configs_right.filter(
-              (btn) =>
-                btn &&
-                btn.mold !== 10 &&
-                !String(btn.scheme || "").includes("videoHome"),
+              (btn) => btn && btn.mold !== 10 && !String(btn.scheme || "").includes("videoHome")
             );
           }
         }
       }
       if (obj.channelInfo && Array.isArray(obj.channelInfo.channels)) {
         obj.channelInfo.channels = obj.channelInfo.channels.filter(
-          (c) =>
-            c &&
-            !String(c.apiPath || "").includes("podcast") &&
-            c.title !== "短剧",
+          (c) => c && !String(c.apiPath || "").includes("podcast") && c.title !== "短剧"
         );
       }
       return finish();
@@ -1375,12 +1241,7 @@
 
     if (url.includes("/2/video/detail_frame")) {
       if (obj.loadedInfo)
-        del(obj.loadedInfo, [
-          "redPacketInfo",
-          "task_info",
-          "reward_info",
-          "popup",
-        ]);
+        del(obj.loadedInfo, ["redPacketInfo", "task_info", "reward_info", "popup"]);
       del(obj, [
         "redPacketInfo",
         "redpacket",
@@ -1393,20 +1254,12 @@
         "popup_new",
         "popup_202512",
         "float_info",
-        "incentive_info",
+        "incentive_info"
       ]);
-      if (
-        obj.pageTitle &&
-        obj.pageTitle.data &&
-        Array.isArray(obj.pageTitle.data.rightButtons)
-      ) {
-        obj.pageTitle.data.rightButtons =
-          obj.pageTitle.data.rightButtons.filter(
-            (btn) =>
-              btn &&
-              btn.mold !== 10 &&
-              !String(btn.scheme || "").includes("videoHome"),
-          );
+      if (obj.pageTitle && obj.pageTitle.data && Array.isArray(obj.pageTitle.data.rightButtons)) {
+        obj.pageTitle.data.rightButtons = obj.pageTitle.data.rightButtons.filter(
+          (btn) => btn && btn.mold !== 10 && !String(btn.scheme || "").includes("videoHome")
+        );
       }
       return finish();
     }
@@ -1421,13 +1274,7 @@
       url.includes("/2/statuses/video_mixtimeline")
     ) {
       if (obj.loadedInfo)
-        del(obj.loadedInfo, [
-          "headers",
-          "redPacketInfo",
-          "task_info",
-          "reward_info",
-          "popup",
-        ]);
+        del(obj.loadedInfo, ["headers", "redPacketInfo", "task_info", "reward_info", "popup"]);
       del(obj, [
         "redPacketInfo",
         "redpacket",
@@ -1440,11 +1287,10 @@
         "popup_new",
         "popup_202512",
         "float_info",
-        "incentive_info",
+        "incentive_info"
       ]);
       if (Array.isArray(obj.items)) obj.items = filterFeedArray(obj.items);
-      if (Array.isArray(obj.statuses))
-        obj.statuses = filterFeedArray(obj.statuses);
+      if (Array.isArray(obj.statuses)) obj.statuses = filterFeedArray(obj.statuses);
       if (Array.isArray(obj.cards)) cleanCardlistAdOnly(obj);
       return finish();
     }
@@ -1459,8 +1305,7 @@
       if (obj.header && obj.header.data && obj.header.data.userInfo)
         delete obj.header.data.userInfo.avatar_extend_info;
       if (obj.profileSkin) delete obj.profileSkin.data;
-      if (obj.footer && obj.footer.data)
-        cleanToolbarMenus(obj.footer.data.toolbar_menus_new);
+      if (obj.footer && obj.footer.data) cleanToolbarMenus(obj.footer.data.toolbar_menus_new);
       return finish();
     }
 
@@ -1527,8 +1372,7 @@
           if (!usr) return true;
           const name = String(usr.name || usr.screen_name || "");
           const uid = String(usr.idstr || usr.id || "");
-          if (args.clean_message)
-            return !DM_JUNK_NAMES.has(name) && !DM_JUNK_UIDS.has(uid);
+          if (args.clean_message) return !DM_JUNK_NAMES.has(name) && !DM_JUNK_UIDS.has(uid);
           return name !== "活动通知" && name !== "闪聊";
         });
       }
@@ -1538,8 +1382,7 @@
     if (url.includes("/2/messageflow/notice")) {
       if (Array.isArray(obj.messages)) {
         obj.messages = obj.messages.filter(
-          (msg) =>
-            msg && !(msg.msg_card && msg.msg_card.ad_tag) && !isTaskMsg(msg),
+          (msg) => msg && !(msg.msg_card && msg.msg_card.ad_tag) && !isTaskMsg(msg)
         );
       }
       return finish();
@@ -1569,7 +1412,7 @@
           item.header,
           cleanProfile
             ? ["vipView", "vipCenter", "vipIcon", "social_status"]
-            : ["vipView", "vipCenter", "vipIcon"],
+            : ["vipView", "vipCenter", "vipIcon"]
         );
         if (Array.isArray(item.items)) {
           for (const d of item.items) {
@@ -1580,10 +1423,7 @@
               Array.isArray(d.click.modules) &&
               d.click.modules[0];
             if (m0 && typeof m0.scheme === "string") {
-              m0.scheme = m0.scheme.replace(
-                "231093_-_selfrecomm",
-                "231093_-_selffollowed",
-              );
+              m0.scheme = m0.scheme.replace("231093_-_selfrecomm", "231093_-_selffollowed");
             }
           }
         }
@@ -1594,11 +1434,8 @@
       if (iid === "100505_-_top8") {
         if (Array.isArray(item.items)) {
           if (gridLimit === 4)
-            item.items = item.items.filter(
-              (sub) => sub && TOP4_GRID_IDS.has(sub.itemId),
-            );
-          if (cleanProfile)
-            for (const sub of item.items) if (sub && sub.dot) delete sub.dot;
+            item.items = item.items.filter((sub) => sub && TOP4_GRID_IDS.has(sub.itemId));
+          if (cleanProfile) for (const sub of item.items) if (sub && sub.dot) delete sub.dot;
         }
         out.push(item);
         continue;
@@ -1660,7 +1497,7 @@
       9: 1,
       36: 1,
       35: args.intl_msg_trends ? 1 : 0,
-      25: 0,
+      25: 0
     };
     try {
       if (store && typeof store.read === "function") {
@@ -1715,18 +1552,10 @@
     const d = root && root.data;
     const sw = readIntlSimpleSwitches();
 
-    if (
-      reqUrl.includes("a=open_app") &&
-      d &&
-      typeof d === "object" &&
-      !Array.isArray(d)
-    ) {
+    if (reqUrl.includes("a=open_app") && d && typeof d === "object" && !Array.isArray(d)) {
       delete d.close_ad_setting;
       const msgTrendsOn = sw["35"] ? 1 : 0;
-      const anyTrendCard =
-        sw["29"] || sw["8"] || sw["2"] || sw["28"] || sw["6"] || sw["7"]
-          ? 1
-          : 0;
+      const anyTrendCard = sw["29"] || sw["8"] || sw["2"] || sw["28"] || sw["6"] || sw["7"] ? 1 : 0;
       Object.assign(d, {
         detail_banner_ad: [],
         uve_feed_ad: 0,
@@ -1767,7 +1596,7 @@
         comment_liked_open: 1,
         like_comment_need_vip_open: 0,
         at_trends_mode: msgTrendsOn,
-        gray_trends_mode: msgTrendsOn,
+        gray_trends_mode: msgTrendsOn
       });
       if (sw["25"] === 0) {
         d.assistant_name = [];
@@ -1792,8 +1621,8 @@
             vip_code: 1,
             level: 7,
             svip_code: 1,
-            svip_level: 7,
-          },
+            svip_level: 7
+          }
         });
       }
       if (args.clean_ai) {
@@ -1801,7 +1630,7 @@
           search_ai_tab_enable: 0,
           search_ai_tab_scheme: "",
           detail_top_card_to_ai_disable: 1,
-          detail_top_card_ai_menu_disable: 1,
+          detail_top_card_ai_menu_disable: 1
         });
         delete d.ai_search_tips;
       }
@@ -1852,12 +1681,7 @@
       return true;
     }
 
-    if (
-      reqUrl.includes("a=simple") &&
-      d &&
-      typeof d === "object" &&
-      Array.isArray(d.cards)
-    ) {
+    if (reqUrl.includes("a=simple") && d && typeof d === "object" && Array.isArray(d.cards)) {
       d.title_text = "极简模式（已解锁，拨动即本地生效）";
       d.btn_title = "";
       delete d.footer;
@@ -1888,12 +1712,7 @@
       return true;
     }
 
-    if (
-      reqUrl.includes("a=trends") &&
-      d &&
-      typeof d === "object" &&
-      !Array.isArray(d)
-    ) {
+    if (reqUrl.includes("a=trends") && d && typeof d === "object" && !Array.isArray(d)) {
       const dropTrendKeys = new Set();
       if (sw["29"] === 0) dropTrendKeys.add("user_footprint");
       if (sw["8"] === 0) dropTrendKeys.add("banner");
@@ -1906,8 +1725,7 @@
       }
       if (dropTrendKeys.size > 0) {
         del(d, Array.from(dropTrendKeys));
-        if (Array.isArray(d.order))
-          d.order = d.order.filter((k) => !dropTrendKeys.has(k));
+        if (Array.isArray(d.order)) d.order = d.order.filter((k) => !dropTrendKeys.has(k));
       }
       if (Array.isArray(d.discover)) {
         d.discover = d.discover.filter((x) => x && x.schema !== "尊享会员");
@@ -1953,18 +1771,10 @@
       return true;
     }
 
-    if (
-      reqUrl.includes("a=get_user_preference") &&
-      d &&
-      typeof d === "object"
-    ) {
+    if (reqUrl.includes("a=get_user_preference") && d && typeof d === "object") {
       if (d.block) d.block.block_keyword_limit = 999;
       if (d.block_limit)
-        Object.assign(d.block_limit, {
-          keyword_limit: 999,
-          user_limit: 999,
-          topic_limit: 999,
-        });
+        Object.assign(d.block_limit, { keyword_limit: 999, user_limit: 999, topic_limit: 999 });
       d.block_msg = "";
       return true;
     }
@@ -1982,7 +1792,7 @@
         reserve_ad_ios_id: "",
         reserve_app_ad_ios_id: "",
         ad_duration: 604800,
-        ad_cd_interval: 604800,
+        ad_cd_interval: 604800
       };
       return true;
     }
@@ -1993,18 +1803,14 @@
       return true;
     }
 
-    if (
-      /[?&]a=[^&]*(?:hot_search|search_cate|hot_cate)/i.test(reqUrl) &&
-      Array.isArray(d)
-    ) {
+    if (/[?&]a=[^&]*(?:hot_search|search_cate|hot_cate)/i.test(reqUrl) && Array.isArray(d)) {
       root.data = d.filter((tab) => {
         if (!tab) return false;
         const t = String(tab.title || tab.name || tab.category_name || "");
         if (sw["33"] === 0 && t === "我的") return false;
         if (sw["3"] === 0 && t.includes("文娱")) return false;
         if (sw["9"] === 0 && t.includes("同城")) return false;
-        if (sw["36"] === 0 && /^(?:生活|社会|体育|ACG|科技)$/i.test(t))
-          return false;
+        if (sw["36"] === 0 && /^(?:生活|社会|体育|ACG|科技)$/i.test(t)) return false;
         return true;
       });
       return true;
@@ -2040,16 +1846,13 @@
 
   function isForcedEventChannel(ch) {
     if (!ch || typeof ch !== "object") return true;
-    if (
-      ch.open_scheme === true ||
-      (typeof ch.scheme === "string" && ch.scheme.length > 0)
-    )
+    if (ch.open_scheme === true || (typeof ch.scheme === "string" && ch.scheme.length > 0))
       return true;
     if (ch.pageDataType && ch.pageDataType !== "feedStream") return true;
     const title = String(ch.title || "").trim();
     if (!title) return true;
     return /(?:大赏|之夜|盛典|红人节|精选|双11|双12|618|跨年|春晚|新春|红包|福利|活动|买买|种草)/.test(
-      title,
+      title
     );
   }
 
@@ -2069,7 +1872,7 @@
         sysgroup: 2,
         can_edit: 0,
         ad_scene: 3,
-        settings: { remind: 0 },
+        settings: { remind: 0 }
       };
       if (isV2) {
         base.pageDataType = "feedStream";
@@ -2091,7 +1894,7 @@
         sysgroup: 2,
         can_edit: 1,
         ad_scene: 5,
-        settings: { remind: 0 },
+        settings: { remind: 0 }
       };
       if (isV2) {
         base.pageDataType = "feedStream";
@@ -2113,7 +1916,7 @@
         sysgroup: 2,
         can_edit: 1,
         ad_scene: 5,
-        settings: { remind: 0 },
+        settings: { remind: 0 }
       };
       if (isV2) {
         base.pageDataType = "feedStream";
@@ -2135,10 +1938,7 @@
       for (const ch of src) {
         if (!ch || typeof ch !== "object") continue;
         if (!sampleUid && ch.uid) sampleUid = String(ch.uid);
-        if (
-          ch.open_scheme === true ||
-          (typeof ch.scheme === "string" && ch.scheme.length > 0)
-        )
+        if (ch.open_scheme === true || (typeof ch.scheme === "string" && ch.scheme.length > 0))
           continue;
         if (ch.pageDataType && ch.pageDataType !== "feedStream") continue;
         const t = String(ch.title || "").trim();
@@ -2160,15 +1960,13 @@
         if (isV2) {
           clone.pageDataType = clone.pageDataType || "feedStream";
           clone.params = Object.assign({}, clone.params || {}, {
-            rec_channel_position: out.length + 1,
+            rec_channel_position: out.length + 1
           });
         }
         out.push(clone);
       }
     }
-    return out.length > 0
-      ? out
-      : myList.filter((ch) => !isForcedEventChannel(ch));
+    return out.length > 0 ? out : myList.filter((ch) => !isForcedEventChannel(ch));
   }
 
   function cleanToolbarMenus(tb) {
@@ -2181,17 +1979,13 @@
           i &&
           i.identifier !== "recommend" &&
           i.identifier !== "urge" &&
-          !/^reward_/.test(i.identifier || ""),
+          !/^reward_/.test(i.identifier || "")
       );
     }
   }
 
   function canFilterVote() {
-    return (
-      Boolean(args.block_vote) &&
-      !url.includes("v_f=2") &&
-      !url.includes("history")
-    );
+    return Boolean(args.block_vote) && !url.includes("v_f=2") && !url.includes("history");
   }
 
   // 精准识别「微博投票」帖子（匹配 page_info.hudongvote / 231716 投票容器 / vote.weibo.com 链接卡 / 转发投票帖；绝不误匹配普通热帖顶层自动挂载的评论罗伯特 ai_vote 与 232706 网页活动卡）
@@ -2244,17 +2038,10 @@
     }
     if (Array.isArray(mblog.struct)) {
       for (const st of mblog.struct) {
-        if (
-          st &&
-          (st.type === "vote" || /^231716/.test(String(st.page_id || "")))
-        )
-          return true;
+        if (st && (st.type === "vote" || /^231716/.test(String(st.page_id || "")))) return true;
       }
     }
-    if (
-      mblog.retweeted_status &&
-      isVotePost(mblog.retweeted_status, (depth || 0) + 1)
-    ) {
+    if (mblog.retweeted_status && isVotePost(mblog.retweeted_status, (depth || 0) + 1)) {
       return true;
     }
     return false;
@@ -2268,13 +2055,7 @@
   }
 
   function stripTimelineEnvelope(target, dropGroupStatus) {
-    let changed = delDirty(target, [
-      "ad",
-      "advertises",
-      "trends",
-      "headers",
-      "ad_version_2_weibo",
-    ]);
+    let changed = delDirty(target, ["ad", "advertises", "trends", "headers", "ad_version_2_weibo"]);
     if (target.loadedInfo && "headers" in target.loadedInfo) {
       delete target.loadedInfo.headers;
       changed = true;
@@ -2282,12 +2063,7 @@
     if (Array.isArray(target.statuses)) {
       const origLen = target.statuses.length;
       target.statuses = target.statuses.filter((s) => {
-        if (
-          !s ||
-          shouldDropMblog(s) ||
-          (dropGroupStatus && s.category === "group")
-        )
-          return false;
+        if (!s || shouldDropMblog(s) || (dropGroupStatus && s.category === "group")) return false;
         if (!isIntl) cleanMblog(s);
         return true;
       });
@@ -2308,8 +2084,7 @@
 
   function isAd(data) {
     if (!data || typeof data !== "object") return false;
-    if (data.is_ad === 1 || data.ad_marked === true || data.is_ad_card === 1)
-      return true;
+    if (data.is_ad === 1 || data.ad_marked === true || data.is_ad_card === 1) return true;
     if (
       data.ad_state === 1 &&
       !String(data.mark || "").includes("WeiboADNatural") &&
@@ -2324,16 +2099,11 @@
       return true;
     if (
       data.promotion &&
-      ((typeof data.promotion.type === "string" &&
-        data.promotion.type.includes("ad")) ||
+      ((typeof data.promotion.type === "string" && data.promotion.type.includes("ad")) ||
         data.promotion.adtype)
     )
       return true;
-    if (
-      data.page_info &&
-      data.page_info.actionlog &&
-      data.page_info.actionlog.source === "ad"
-    )
+    if (data.page_info && data.page_info.actionlog && data.page_info.actionlog.source === "ad")
       return true;
     if (
       data.content_auth_info &&
@@ -2342,9 +2112,7 @@
     ) {
       return true;
     }
-    return Boolean(
-      data.ads_material_info && data.ads_material_info.is_ads === true,
-    );
+    return Boolean(data.ads_material_info && data.ads_material_info.is_ads === true);
   }
 
   function isJunkFollowGroup(item) {
@@ -2354,18 +2122,12 @@
       item.trend_name === "recommend_video_card"
     )
       return true;
-    const first =
-      Array.isArray(item.items) && item.items[0] && item.items[0].data;
+    const first = Array.isArray(item.items) && item.items[0] && item.items[0].data;
     return Boolean(first && first.desc === "可能感兴趣的人");
   }
 
   function shouldKeepComment(d) {
-    return Boolean(
-      d &&
-      typeof d === "object" &&
-      !isAd(d) &&
-      !isCommentBotOrOfficialJunk(d.user),
-    );
+    return Boolean(d && typeof d === "object" && !isAd(d) && !isCommentBotOrOfficialJunk(d.user));
   }
 
   function isCommentBotOrOfficialJunk(user) {
@@ -2374,8 +2136,7 @@
     if (/^(?:超话社区|微博视频|微博开新年|微博热搜)$/.test(nm)) return true;
     return Boolean(
       args.clean_ai &&
-      (/(?:微博智搜|罗伯特)/.test(nm) ||
-        (user.extend && user.extend.ai_type === 1)),
+      (/(?:微博智搜|罗伯特)/.test(nm) || (user.extend && user.extend.ai_type === 1))
     );
   }
 
@@ -2391,7 +2152,7 @@
       "pic_bg_type",
       "pic_bg_scheme",
       "pic_bg_biz",
-      "action_button_icon_dic",
+      "action_button_icon_dic"
     ]);
     const u = data.user;
     if (u && typeof u === "object") {
@@ -2404,7 +2165,7 @@
           svip: 0,
           vvip: 0,
           hardfan_ability: 0,
-          vclub_member: 0,
+          vclub_member: 0
         });
         del(u, ["badge", "mb_like_privilege", "svip_verified_detail"]);
       }
@@ -2424,20 +2185,15 @@
       "semantic_brand_params",
       "reward_exhibition_type",
       "reward_scheme",
-      "reward_info",
+      "reward_info"
     ]);
     if (mblog.alchemy_params) mblog.alchemy_params.ug_red_envelope = false;
     if (mblog.extend_info) {
       del(
         mblog.extend_info,
         args.clean_ai
-          ? [
-              "shopwindow_cards",
-              "ad_semantic_brand",
-              "video_summary",
-              "ai_vote_info",
-            ]
-          : ["shopwindow_cards", "ad_semantic_brand"],
+          ? ["shopwindow_cards", "ad_semantic_brand", "video_summary", "ai_vote_info"]
+          : ["shopwindow_cards", "ad_semantic_brand"]
       );
     }
     if (args.clean_ai || args.block_vote) delete mblog.ai_vote;
@@ -2447,19 +2203,8 @@
       del(
         mblog.video_info,
         args.clean_ai
-          ? [
-              "forward_redpacket_info",
-              "shopping",
-              "float_info",
-              "video_reward",
-              "hot_search_words",
-            ]
-          : [
-              "forward_redpacket_info",
-              "shopping",
-              "float_info",
-              "video_reward",
-            ],
+          ? ["forward_redpacket_info", "shopping", "float_info", "video_reward", "hot_search_words"]
+          : ["forward_redpacket_info", "shopping", "float_info", "video_reward"]
       );
     }
   }
@@ -2486,19 +2231,16 @@
       "hot_page_head_card",
       "comment_guide_placeholder",
       "semantic_brand_params",
-      "ad_tag_nature",
+      "ad_tag_nature"
     ]);
-    if (args.clean_ai)
-      del(ext, ["voice", "ai_search_config", "bottom_bar_dyna", "ask_zhisou"]);
+    if (args.clean_ai) del(ext, ["voice", "ai_search_config", "bottom_bar_dyna", "ask_zhisou"]);
     if (Array.isArray(ext.dynamic_share_items)) {
-      ext.dynamic_share_items = ext.dynamic_share_items.filter(
-        (x) => x && x.text !== "超话",
-      );
+      ext.dynamic_share_items = ext.dynamic_share_items.filter((x) => x && x.text !== "超话");
     }
     Object.assign(ext, {
       has_common_struct: false,
       enable_comment_guide: false,
-      forbid_bullet_screens: 1,
+      forbid_bullet_screens: 1
     });
     if (ext.alchemy_params) ext.alchemy_params.ug_red_envelope = false;
     if (Array.isArray(ext.custom_action_list)) {
@@ -2526,32 +2268,21 @@
             "title_tag",
             "comment_tag",
             "suffix_icons",
-            "mark_type",
+            "mark_type"
           ]
-        : [
-            "comment_bubble",
-            "comment_bullet_screens_message",
-            "vip_button",
-            "comment_badge",
-          ],
+        : ["comment_bubble", "comment_bullet_screens_message", "vip_button", "comment_badge"]
     );
     removeAvatarAndDecor(c);
     if (c.reply_comment) cleanCommentItem(c.reply_comment);
     if (Array.isArray(c.comments)) {
-      c.comments = c.comments.filter(
-        (sub) => sub && !isCommentBotOrOfficialJunk(sub.user),
-      );
+      c.comments = c.comments.filter((sub) => sub && !isCommentBotOrOfficialJunk(sub.user));
       for (const sub of c.comments) cleanCommentItem(sub);
     }
   }
 
   function cleanDiscoverHeaderInfo(loadedInfo) {
     if (!loadedInfo || typeof loadedInfo !== "object") return;
-    Object.assign(loadedInfo, {
-      searchBarContent: [],
-      bigDayMax: 0,
-      is_bigDay: 0,
-    });
+    Object.assign(loadedInfo, { searchBarContent: [], bigDayMax: 0, is_bigDay: 0 });
     del(loadedInfo, ["searchBarStyleInfo", "headerBack"]);
   }
 
@@ -2580,17 +2311,13 @@
     if (!Array.isArray(items)) return [];
     const out = [];
     for (const item of items) {
-      if (!item || item.type === "picCard" || shouldDropMblog(item.data))
-        continue;
-      if (item.data && item.data.mblog && shouldDropMblog(item.data.mblog))
-        continue;
+      if (!item || item.type === "picCard" || shouldDropMblog(item.data)) continue;
+      if (item.data && item.data.mblog && shouldDropMblog(item.data.mblog)) continue;
       if (
         canFilterVote() &&
         item.data &&
         (/^231716/.test(String(item.data.itemid || item.itemId || "")) ||
-          /(?:vote\.weibo\.com|sinaweibo:\/\/vote)/i.test(
-            String(item.data.scheme || ""),
-          ))
+          /(?:vote\.weibo\.com|sinaweibo:\/\/vote)/i.test(String(item.data.scheme || "")))
       )
         continue;
       const cat = item.category;
@@ -2610,10 +2337,7 @@
         continue;
       }
       if (cate === "4009" || cate === "582") continue;
-      if (
-        args.clean_ai &&
-        (cate === "647" || iid.includes("ai_summary") || ctype === 236)
-      )
+      if (args.clean_ai && (cate === "647" || iid.includes("ai_summary") || ctype === 236))
         continue;
 
       if (cat === "feed") {
@@ -2623,13 +2347,8 @@
         out.push(item);
       } else if (cat === "card" || !cat) {
         if (DISCOVER_DROP_CARDS.has(ctype)) continue;
-        if (ctype === 42 && (dt.is_ads || dt.title_extra_text === "广告"))
-          continue;
-        if (
-          (ctype === 86 && iid === "ads_slide") ||
-          (ctype === 101 && cate === "1114")
-        )
-          continue;
+        if (ctype === 42 && (dt.is_ads || dt.title_extra_text === "广告")) continue;
+        if ((ctype === 86 && iid === "ads_slide") || (ctype === 101 && cate === "1114")) continue;
         if (
           iid === "finder_window" ||
           iid === "ads_slide" ||
@@ -2637,26 +2356,19 @@
           dt.title_extra_text === "广告"
         )
           continue;
-        if (
-          dt.promotion ||
-          iid.includes("c_type:51") ||
-          iid.includes("is_ad_pos")
-        )
-          continue;
+        if (dt.promotion || iid.includes("c_type:51") || iid.includes("is_ad_pos")) continue;
         if (ctype === 17) {
           cleanHotSearchGroups(dt.group);
           if (args.single_col_hot) dt.col = 1;
         } else if (ctype === 235 && Array.isArray(dt.channel_list)) {
-          for (const ch of dt.channel_list)
-            if (ch) cleanHotSearchGroups(ch.group);
+          for (const ch of dt.channel_list) if (ch) cleanHotSearchGroups(ch.group);
         }
         out.push(item);
       } else if (cat === "group" && Array.isArray(item.items)) {
         item.items = filterDiscoverItems(item.items);
         if (item.items.length > 0) out.push(item);
       } else {
-        if (Array.isArray(item.items))
-          item.items = filterDiscoverItems(item.items);
+        if (Array.isArray(item.items)) item.items = filterDiscoverItems(item.items);
         out.push(item);
       }
     }
@@ -2681,9 +2393,7 @@
       if (
         canFilterVote() &&
         (/^231716/.test(iid) ||
-          /(?:vote\.weibo\.com|sinaweibo:\/\/vote)/i.test(
-            String(card.scheme || ""),
-          ))
+          /(?:vote\.weibo\.com|sinaweibo:\/\/vote)/i.test(String(card.scheme || "")))
       ) {
         return false;
       }
@@ -2695,11 +2405,7 @@
         card.card_group = card.card_group.filter((g) => {
           if (!g || g.card_type === 217) return false;
           const giid = String(g.itemid || "");
-          const ext =
-            (g.actionlog &&
-              typeof g.actionlog.ext === "string" &&
-              g.actionlog.ext) ||
-            "";
+          const ext = (g.actionlog && typeof g.actionlog.ext === "string" && g.actionlog.ext) || "";
           if (g.card_type === 42 && g.title_extra_text === "广告") return false;
           if (
             g.promotion ||
@@ -2713,9 +2419,7 @@
           if (
             canFilterVote() &&
             (/^231716/.test(giid) ||
-              /(?:vote\.weibo\.com|sinaweibo:\/\/vote)/i.test(
-                String(g.scheme || ""),
-              ))
+              /(?:vote\.weibo\.com|sinaweibo:\/\/vote)/i.test(String(g.scheme || "")))
           ) {
             return false;
           }

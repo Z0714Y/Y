@@ -11,8 +11,7 @@
 // v3：去掉个人中心底部「优惠券即将过期」红包横幅（personal_banner）；商品页右下角「问一问」AI 按钮可选隐藏（默认保留）；
 //     商品页没有要删的内容时不解析、不重写（大响应更快）；同一份脚本兼容 Quantumult X（PDDPure.qx.conf），Surge 下其余行为不变
 (() => {
-  const url =
-    (typeof $request !== "undefined" && $request && $request.url) || "";
+  const url = (typeof $request !== "undefined" && $request && $request.url) || "";
   const IS_QX =
     typeof $task !== "undefined" ||
     (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined");
@@ -45,12 +44,7 @@
     }
   };
   // 所有开关的默认值（show_* 为 true = 显示）
-  const DEFAULTS = {
-    show_icons: false,
-    show_subsidy: false,
-    top_opts: 2,
-    show_ai: true,
-  };
+  const DEFAULTS = { show_icons: false, show_subsidy: false, top_opts: 2, show_ai: true };
   const normCfg = (o) => {
     o = o && typeof o === "object" ? o : {};
     const t = Number(o.top_opts);
@@ -58,7 +52,7 @@
       show_icons: o.show_icons === true,
       show_subsidy: o.show_subsidy === true,
       top_opts: t === 0 || t === 1 || t === 2 ? t : DEFAULTS.top_opts,
-      show_ai: o.show_ai !== false,
+      show_ai: o.show_ai !== false
     };
   };
   const cfg = normCfg(getCfg());
@@ -67,27 +61,27 @@
   if (typeof $response === "undefined") {
     if (
       /^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com|mobile\.pinduoduo\.com)\/pddpure\//.test(
-        url,
+        url
       )
     )
       return settingsPage();
     const LOCAL = [
       [
         /\/api\/growth\/nagato\/app\/index\/gather(?:\?|$)/,
-        '{"newer_index_banner":{"valid_data":false},"push_banner":{"valid_data":false}}',
+        '{"newer_index_banner":{"valid_data":false},"push_banner":{"valid_data":false}}'
       ],
       [
         /\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$)/,
-        '{"success":true,"error_code":1000000,"result":{"red_dot_result_list":[]}}',
+        '{"success":true,"error_code":1000000,"result":{"red_dot_result_list":[]}}'
       ],
       [
         /\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\//,
-        '{"result":{"list":[]},"list":[]}',
+        '{"result":{"list":[]},"list":[]}'
       ],
       [
         /\/api\/(?:oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup)(?:\?|$)/,
-        "{}",
-      ],
+        "{}"
+      ]
     ];
     for (const [re, b] of LOCAL) {
       if (re.test(url)) {
@@ -99,11 +93,7 @@
     }
     return $done({});
   }
-  if (
-    !$response ||
-    typeof $response.body !== "string" ||
-    $response.body.length < 2
-  ) {
+  if (!$response || typeof $response.body !== "string" || $response.body.length < 2) {
     return $done({});
   }
   const rawBody = $response.body;
@@ -118,7 +108,7 @@
     keep_subsidy: cfg.show_subsidy ? 1 : 0,
     clean_personal: 1,
     clean_feed_ad: 1,
-    hide_ai: cfg.show_ai ? 0 : 1,
+    hide_ai: cfg.show_ai ? 0 : 1
   };
 
   // 2. 词法级 64 位长整数无损 JSON 解析与序列化（先跳过双引号字符串字面量，防止误改内嵌字符串中的长数字导致 JSON.parse 失败）
@@ -126,7 +116,7 @@
   const BIGINT_UNQUOTE_RE = /"__PDD_BI_(-?\d{16,})__"/g;
   function parseSafe(str) {
     const safeStr = str.replace(JSON_TOKEN_BIGINT_RE, (match, num) =>
-      num ? `"__PDD_BI_${num}__"` : match,
+      num ? `"__PDD_BI_${num}__"` : match
     );
     return JSON.parse(safeStr);
   }
@@ -146,12 +136,7 @@
     if (url.includes("/api/brand-hermes-special-api/widget/getall")) {
       const w = parseSafe(rawBody);
       let hit = false;
-      if (
-        w &&
-        w.result &&
-        typeof w.result === "object" &&
-        !Array.isArray(w.result)
-      ) {
+      if (w && w.result && typeof w.result === "object" && !Array.isArray(w.result)) {
         for (const k of Object.keys(w.result)) {
           // float_widgets 等挂件、弹窗、底部条；其它（如 external-data 的数据）不动
           if (/widget|pop|float|bar|notify|atmosphere|group/i.test(k)) {
@@ -164,9 +149,7 @@
     }
     // 快递包裹红包推广秒空
     if (url.includes("/waybill/red_packet/goods_list")) {
-      return $done({
-        body: rawBody.replace(/"list"\s*:\s*\[[\s\S]*\]/, '"list":[]'),
-      });
+      return $done({ body: rawBody.replace(/"list"\s*:\s*\[[\s\S]*\]/, '"list":[]') });
     }
 
     // 首页与分类瀑布流 (/api/alexa/cells/hub/v3) 极速直通预检：
@@ -175,27 +158,17 @@
     // 这里仅在存在显式广告角标 (need_ad_logo:true) 或非商品横幅卡片时才介入过滤，其余正常商品流 0ms 原样直通！
     if (url.includes("/api/alexa/cells/hub/")) {
       if (!args.clean_feed_ad) return $done({});
-      if (
-        !rawBody.includes('"need_ad_logo":true') &&
-        !rawBody.includes('"card_type"')
-      ) {
+      if (!rawBody.includes('"need_ad_logo":true') && !rawBody.includes('"card_type"')) {
         const quickObj = parseSafe(rawBody);
         const gl = quickObj && quickObj.data && quickObj.data.goods_list;
         if (!Array.isArray(gl)) return $done({});
         const hasNonGoodsBanner = gl.some(
-          (it) =>
-            !it ||
-            (it.type !== undefined &&
-              it.type !== 0 &&
-              !(it.data && it.data.goods_id)),
+          (it) => !it || (it.type !== undefined && it.type !== 0 && !(it.data && it.data.goods_id))
         );
         if (!hasNonGoodsBanner) return $done({});
         quickObj.data.goods_list = gl.filter(
           (it) =>
-            it &&
-            (it.type === undefined ||
-              it.type === 0 ||
-              Boolean(it.data && it.data.goods_id)),
+            it && (it.type === undefined || it.type === 0 || Boolean(it.data && it.data.goods_id))
         );
         return $done({ body: stringifySafe(quickObj) });
       }
@@ -204,10 +177,7 @@
     // 商品详情页响应动辄几百 KB：没有要删的字段时直接放行，不解析、不重写
     if (url.includes("/api/oak/integration/render")) {
       const needAi = args.hide_ai && rawBody.includes('"ai_entrance"');
-      if (
-        !needAi &&
-        !/"(?:bottom_section_list|bottom_section|float_info)"/.test(rawBody)
-      )
+      if (!needAi && !/"(?:bottom_section_list|bottom_section|float_info)"/.test(rawBody))
         return $done({});
     }
 
@@ -250,7 +220,7 @@
           "selected_bottom_skin",
           "top_skin",
           "icon_set_skin",
-          "home_screen_skin",
+          "home_screen_skin"
         ]) {
           if (skinKey in res) {
             delete res[skinKey];
@@ -268,7 +238,7 @@
                 (o.tab_id === 1 ||
                   o.id === 0 ||
                   o.opt_name === "推荐" ||
-                  cleanLinkPage(o.url) === "index.html"),
+                  cleanLinkPage(o.url) === "index.html")
             );
             if (onlyRec.length > 0) {
               for (const item of onlyRec) {
@@ -334,7 +304,7 @@
             "old_user_zone_dy",
             "old_user_zone_v2",
             "ad_module",
-            "timeline",
+            "timeline"
           ]) {
             if (directKey in res) {
               delete res[directKey];
@@ -345,7 +315,7 @@
             for (const subKey of [
               "billion_subsidy_entrance",
               "billion_subsidy_entrance_dy",
-              "billion_subsidy_entrance_lite",
+              "billion_subsidy_entrance_lite"
             ]) {
               if (subKey in res) {
                 delete res[subKey];
@@ -377,7 +347,7 @@
               "recommend_fresh_info",
               "recommend_fresh_info_lite",
               "fresh_info",
-              "maicai_entrance",
+              "maicai_entrance"
             ]);
             if (args.hide_icon_set) {
               dropModules.add("icon_set");
@@ -394,18 +364,13 @@
               if (!m || !m.module_name) return false;
               const mn = String(m.module_name);
               if (dropModules.has(mn)) return false;
-              if (mn.includes("fresh_info") || mn.includes("maicai"))
-                return false;
-              if (!args.keep_subsidy && mn.includes("billion_subsidy"))
-                return false;
+              if (mn.includes("fresh_info") || mn.includes("maicai")) return false;
+              if (!args.keep_subsidy && mn.includes("billion_subsidy")) return false;
               return true;
             });
             if (res.module_order.length !== beforeLen) modified = true;
           }
-          if (
-            res.search_bar_hot_query &&
-            typeof res.search_bar_hot_query === "object"
-          ) {
+          if (res.search_bar_hot_query && typeof res.search_bar_hot_query === "object") {
             res.search_bar_hot_query.hotqs = [];
             res.search_bar_hot_query.items = [];
             delete res.search_bar_hot_query.shade;
@@ -418,19 +383,13 @@
 
     // 4. 首页信息流瀑布流精准去显式广告卡（保留所有正常商品，确保下拉刷新与翻页 100% 顺畅）
     else if (url.includes("/api/alexa/cells/hub/")) {
-      if (
-        args.clean_feed_ad &&
-        obj.data &&
-        Array.isArray(obj.data.goods_list)
-      ) {
+      if (args.clean_feed_ad && obj.data && Array.isArray(obj.data.goods_list)) {
         const before = obj.data.goods_list.length;
         obj.data.goods_list = obj.data.goods_list.filter((item) => {
           if (!item) return false;
           const d = item.data || {};
-          if (item.need_ad_logo === true || d.need_ad_logo === true)
-            return false;
-          if (item.type !== undefined && item.type !== 0 && !d.goods_id)
-            return false;
+          if (item.need_ad_logo === true || d.need_ad_logo === true) return false;
+          if (item.type !== undefined && item.type !== 0 && !d.goods_id) return false;
           if (
             item.card_type &&
             item.card_type !== "goods" &&
@@ -457,7 +416,7 @@
           "irregular_banner",
           "new_user_zone",
           "recommend_header",
-          "personal_banner",
+          "personal_banner"
         ]) {
           if (k in obj) {
             delete obj[k];
@@ -484,20 +443,16 @@
           ) {
             const junkNames =
               /(果园|牧场|视频|消消乐|短剧|火车票|买菜|抽奖|领现金|省钱月卡|大转盘|免单)/;
-            target.icon_set.top_personal_icons =
-              target.icon_set.top_personal_icons
-                .filter(
-                  (ic) =>
-                    ic && !junkNames.test(String(ic.title || ic.name || "")),
-                )
-                .map((ic) => {
-                  const copy = Object.assign({}, ic);
-                  delete copy.red_spot;
-                  delete copy.corner_flag;
-                  delete copy.sub_title;
-                  delete copy.badge;
-                  return copy;
-                });
+            target.icon_set.top_personal_icons = target.icon_set.top_personal_icons
+              .filter((ic) => ic && !junkNames.test(String(ic.title || ic.name || "")))
+              .map((ic) => {
+                const copy = Object.assign({}, ic);
+                delete copy.red_spot;
+                delete copy.corner_flag;
+                delete copy.sub_title;
+                delete copy.badge;
+                return copy;
+              });
             modified = true;
           }
         }
@@ -507,7 +462,7 @@
             "order_banner",
             "promotion_banner",
             "marketing_tip",
-            "foot_banner",
+            "foot_banner"
           ]) {
             if (ok in target.order_section) {
               delete target.order_section[ok];
@@ -521,16 +476,14 @@
       if (
         pt.icon_set &&
         Array.isArray(pt.icon_set.third_personal_icons) &&
-        !pt.icon_set.third_personal_icons.some(
-          (ic) => ic && ic.app_name === "pddpure_settings",
-        )
+        !pt.icon_set.third_personal_icons.some((ic) => ic && ic.app_name === "pddpure_settings")
       ) {
         pt.icon_set.third_personal_icons.push({
           title: "去广告设置",
           image: SET_ICON,
           link: SET_URL,
           log_sn: 99981,
-          app_name: "pddpure_settings",
+          app_name: "pddpure_settings"
         });
         modified = true;
       }
@@ -648,21 +601,17 @@
       sw(
         "show_icons",
         "顶部横栏",
-        "搜索框下面「限时秒杀 · 9块9特卖 …」那一排图标。打开：显示；关闭（默认）：不显示",
+        "搜索框下面「限时秒杀 · 9块9特卖 …」那一排图标。打开：显示；关闭（默认）：不显示"
       ) +
       sw(
         "show_subsidy",
         "「百亿补贴」专区",
-        "横栏下面「百亿补贴 · 官方补贴 100%正品」那一块商品。打开：显示；关闭（默认）：不显示",
+        "横栏下面「百亿补贴 · 官方补贴 100%正品」那一块商品。打开：显示；关闭（默认）：不显示"
       ) +
       '<div class="blk"><span>顶部分类栏</span><small>「推荐 · 食品 · 水果 · 女装」那一排</small><div class="seg" id="topSeg"><button type="button" data-v="2">去掉图标（默认）</button><button type="button" data-v="1">只留推荐</button><button type="button" data-v="0">原样</button></div></div>' +
       "</div>" +
       '<div class="sec">商品页</div><div class="card">' +
-      sw(
-        "show_ai",
-        "右下角「问一问」按钮",
-        "打开（默认）：显示 AI 助手按钮；关闭：不显示",
-      ) +
+      sw("show_ai", "右下角「问一问」按钮", "打开（默认）：显示 AI 助手按钮；关闭：不显示") +
       "</div>" +
       '<div class="sec">广告又出现了？</div><div class="card"><div class="tip">拼多多的广告有一部分走自己的加密长连接，本模块目前是<b>按 IP 拦截</b>的。如果又出现广告，请配合 AI 查一下没被拦住的加密连接（IP 或域名），写明用的是 Wi-Fi 还是流量、哪家运营商，上报到仓库的 Issues 栏：<br><a href="' +
       issues +

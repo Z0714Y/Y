@@ -24,8 +24,7 @@ function jdpure() {
   const url = ($request && $request.url) || "";
   const ua = (() => {
     const h = ($request && $request.headers) || {};
-    for (const k of Object.keys(h))
-      if (k.toLowerCase() === "user-agent") return String(h[k]);
+    for (const k of Object.keys(h)) if (k.toLowerCase() === "user-agent") return String(h[k]);
     return "";
   })();
 
@@ -37,20 +36,18 @@ function jdpure() {
     top_keep_tejia: "top_keep_tejia",
     top_keep_new: "top_keep_new",
     我的保留钱包: "keep_wallet",
-    keep_wallet: "keep_wallet",
+    keep_wallet: "keep_wallet"
   };
   const IS_LOON = typeof $loon !== "undefined";
   const IS_QX =
     !IS_LOON &&
     (typeof $task !== "undefined" ||
-      (typeof $prefs !== "undefined" &&
-        typeof $persistentStore === "undefined"));
+      (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
   const store =
     typeof $persistentStore !== "undefined"
       ? {
           read: (k) => $persistentStore.read(k),
-          write: (v, k) =>
-            $persistentStore.write(v === "" || v == null ? null : String(v), k),
+          write: (v, k) => $persistentStore.write(v === "" || v == null ? null : String(v), k)
         }
       : typeof $prefs !== "undefined"
         ? {
@@ -67,7 +64,7 @@ function jdpure() {
                 }
               }
               return $prefs.setValueForKey(String(v), k);
-            },
+            }
           }
         : null;
   // 本地应答：Surge / Loon 用 {response:{status:200}}，QX 的 script-echo-response 用 {status:"HTTP/1.1 200 OK"}
@@ -77,7 +74,7 @@ function jdpure() {
       ? $done({
           status: "HTTP/1.1 " + status + " " + (STATUS_TEXT[status] || "OK"),
           headers,
-          body: b,
+          body: b
         })
       : $done({ response: { status, headers, body: b } });
   const readStore = (k) => {
@@ -145,44 +142,36 @@ function jdpure() {
     saved = null;
   }
   if (saved && typeof saved === "object")
-    for (const k of Object.keys(args))
-      if (k in saved) args[k] = Number(saved[k]) ? 1 : 0;
+    for (const k of Object.keys(args)) if (k in saved) args[k] = Number(saved[k]) ? 1 : 0;
 
   // 2. 请求阶段：本地设置页；以及（QX 用）Surge 里由 Map Local 本地应答的几个接口
   if (typeof $response === "undefined") {
-    if (/^https?:\/\/pro\.m\.jd\.com\/jdpure\//.test(url))
-      return settingsPage();
+    if (/^https?:\/\/pro\.m\.jd\.com\/jdpure\//.test(url)) return settingsPage();
     const lm = url.match(/[?&]functionId=([^&#]+)/);
     const lfid = lm ? lm[1] : "";
     const LOCAL = [
       [
         /^(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)$/,
-        '{"code":"0","subCode":"0","isShow":"0","msg":"success","result":{},"success":true}',
+        '{"code":"0","subCode":"0","isShow":"0","msg":"success","result":{},"success":true}'
       ],
       [
         /^cornerCarousel$/,
-        '{"code":"0","bizCode":"0","message":"success","data":{"cornerInfoList":[]}}',
+        '{"code":"0","bizCode":"0","message":"success","data":{"cornerInfoList":[]}}'
       ],
       [/^getBubbleInfo$/, '{"code":"0","result":[]}'],
       [/^searchBoxWord$/, '{"code":"0","data":[],"list":[]}'],
       [/^search_recommendRanking$/, '{"code":"0","result":[]}'],
-      [/^cfc_traces$/, '{"result":"请求成功","resultCode":"1"}'],
+      [/^cfc_traces$/, '{"result":"请求成功","resultCode":"1"}']
     ];
     for (const [re, b] of LOCAL)
-      if (re.test(lfid))
-        return echo(200, { "Content-Type": "application/json" }, b);
+      if (re.test(lfid)) return echo(200, { "Content-Type": "application/json" }, b);
     return $done({});
   }
-  const body =
-    $response && typeof $response.body === "string" ? $response.body : "";
+  const body = $response && typeof $response.body === "string" ? $response.body : "";
   if (body.length < 10) return $done({});
 
   // 3. H5 活动页（秒送「购物」页 / 新品页）
-  if (
-    /\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\//.test(
-      url,
-    )
-  )
+  if (/\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\//.test(url))
     return h5Page();
 
   const m = url.match(/[?&]functionId=([^&#]+)/);
@@ -214,7 +203,7 @@ function jdpure() {
   const NEED = {
     queryWechatDomainActivity_jsf: /bubbleTextContent/,
     hotSearchTerms: /"rankName"/,
-    hours_feeds_page: /CMS_Banner|Retail_Hot_Products/,
+    hours_feeds_page: /CMS_Banner|Retail_Hot_Products/
   };
   const need =
     NEED[fid] ||
@@ -265,22 +254,19 @@ function jdpure() {
       const ad = d && d.activityData;
       if (ad && Array.isArray(ad.floorList)) {
         if (!shop) {
-          const isFeed = (f) =>
-            f && f.providerData && Array.isArray(f.providerData.tabList);
+          const isFeed = (f) => f && f.providerData && Array.isArray(f.providerData.tabList);
           const feed = ad.floorList.find(isFeed);
           if (feed) {
             // 页面里已有的楼层 + 分页名单里往下滑才加载的楼层，除了商品流全藏
             const ids = new Set();
             for (const f of ad.floorList)
-              if (f && f !== feed && f.moduleId != null)
-                ids.add(String(f.moduleId));
+              if (f && f !== feed && f.moduleId != null) ids.add(String(f.moduleId));
             try {
               for (const g of JSON.parse(ad.paginationFlrs || "[]"))
                 if (Array.isArray(g)) for (const id of g) ids.add(String(id));
             } catch (_) {}
             ids.delete(String(feed.moduleId));
-            for (const id of ids)
-              if (/^\d+$/.test(id)) hide.push(".module_" + id);
+            for (const id of ids) if (/^\d+$/.test(id)) hide.push(".module_" + id);
           }
         }
         const isFloat = (f) => f && f.template === "floatLayer";
@@ -290,9 +276,7 @@ function jdpure() {
         ) {
           ad.floorList = ad.floorList.filter((f) => !isFloat(f));
           if (Array.isArray(ad.orderedFloorList))
-            ad.orderedFloorList = ad.orderedFloorList.filter(
-              (f) => !isFloat(f),
-            );
+            ad.orderedFloorList = ad.orderedFloorList.filter((f) => !isFloat(f));
           ad.floatLayerList = [];
           if ("haveFloatLayer" in ad) ad.haveFloatLayer = false;
           // 写回同一行；</ 和 U+2028/2029 要转义，不然会截断页面里的 <script>
@@ -330,20 +314,11 @@ function jdpure() {
     if (it.ad_info || it.advertInfo || it.adInfo || it.adSource) return true;
     if (
       typeof it.clickUrl === "string" &&
-      /(?:jzt|img-x|c-nfa|cm|bdsp(?:-x)?|dsp-x)\.jd\.com|ad\.3\.cn/i.test(
-        it.clickUrl,
-      )
+      /(?:jzt|img-x|c-nfa|cm|bdsp(?:-x)?|dsp-x)\.jd\.com|ad\.3\.cn/i.test(it.clickUrl)
     )
       return true;
     return /^(?:recommend_surveyPositive|recommend_surveyProfile|recommend_JDUR_interactive|recommend_ad_\w+)$/i.test(
-      String(
-        it.templateId ||
-          it.mId ||
-          it.refId ||
-          it.floorType ||
-          it.moduleId ||
-          "",
-      ),
+      String(it.templateId || it.mId || it.refId || it.floorType || it.moduleId || "")
     );
   }
   // 删掉对象里存在的键，返回是否删过
@@ -407,7 +382,7 @@ function jdpure() {
       hours_feeds_page: hoursFeedsPage,
       wmHome,
       getTabHomeInfo: tabHomeInfo,
-      queryFloorDataForColor: floorDataForColor,
+      queryFloorDataForColor: floorDataForColor
     };
   }
 
@@ -418,8 +393,7 @@ function jdpure() {
       d.JDHttpToolKit.httpdns.httpdns = "0";
       d.JDHttpToolKit.httpdns.dnsvip = "";
     }
-    if (d.JDHttpToolKit && d.JDHttpToolKit.dnsvipV6)
-      d.JDHttpToolKit.dnsvipV6.dnsvip_v6 = "";
+    if (d.JDHttpToolKit && d.JDHttpToolKit.dnsvipV6) d.JDHttpToolKit.dnsvipV6.dnsvip_v6 = "";
     const fc = d.JDFoundationConfig;
     if (fc && fc.NetworkConfig) {
       fc.NetworkConfig.encryptTransmission = "0";
@@ -430,8 +404,7 @@ function jdpure() {
     if (d.JDCart && d.JDCart.requestEncryption)
       d.JDCart.requestEncryption.isRequestBodyEncrypt = "0";
     const s = d.JDSearch;
-    if (s && s.couponEncryptBodySwitcher)
-      s.couponEncryptBodySwitcher.shouldOpenEncrypt = "0";
+    if (s && s.couponEncryptBodySwitcher) s.couponEncryptBodySwitcher.shouldOpenEncrypt = "0";
     if (s && s.searchRequest) s.searchRequest.isEncryptBody = "0"; // 搜索请求不加密，走普通 HTTPS
     // 消息页底部推荐抽屉（source 101）本地缓存张数改 0，不然接口回空了还显示上次的
     const cc = d.JDUniformRecommend && d.JDUniformRecommend.cacheCardCount;
@@ -467,8 +440,7 @@ function jdpure() {
     }
     if (d.JDXView && d.JDXView.TejiaTabTip && d.JDXView.TejiaTabTip.config)
       d.JDXView.TejiaTabTip.config.disable = true;
-    if (d.JDXView && d.JDXView.xviewLaunchReqOptA2)
-      d.JDXView.xviewLaunchReqOptA2.close = 1;
+    if (d.JDXView && d.JDXView.xviewLaunchReqOptA2) d.JDXView.xviewLaunchReqOptA2.close = 1;
     // v12：私有加密通道（抓包里首字节 16 5f 58 的连接，模块一直在拦）的开关和走它的接口名单都在 JDCronet 里（加密的），删掉让请求直接走 HTTPS，
     //      省掉每次启动一百多次被拒的连接，也让秒送翻页不用先失败再等十来秒
     if (d.JDCronet) del(d.JDCronet, ["enc_switch", "enc_businessTask"]);
@@ -503,15 +475,14 @@ function jdpure() {
         wareInfoList: [],
         floors: [],
         data: [],
-        list: [],
+        list: []
       });
       return true;
     }
     if (fid === "uniformRecommend") {
       // 消息页抽屉：第 1 页带 recommend_message_tab，往下滑的每一页都带 userFlagInfo + isRetry + title（商品卡片流三个都没有）
       const isMsg =
-        (obj.tabTnInfo &&
-          JSON.stringify(obj.tabTnInfo).includes("recommend_message_tab")) ||
+        (obj.tabTnInfo && JSON.stringify(obj.tabTnInfo).includes("recommend_message_tab")) ||
         ("userFlagInfo" in obj && "isRetry" in obj && "title" in obj);
       if (!isMsg) return false;
       obj.wareInfoList = [];
@@ -543,11 +514,7 @@ function jdpure() {
     if (Array.isArray(list) && list.length) {
       const kept = list.filter((it) => {
         if (!it || isAd(it)) return false;
-        if (
-          it.isMonetized === true ||
-          it.isMonetized === "true" ||
-          it.isMonetized === "True"
-        )
+        if (it.isMonetized === true || it.isMonetized === "true" || it.isMonetized === "True")
           return false;
         if (String(it.itemType) === "66") return false; // 直播间卡片
         if (home && String(it.isStoreGoods) === "1") return false; // 首页里的秒送外卖门店商品
@@ -582,16 +549,14 @@ function jdpure() {
         x.tabId === "1_12");
     if (Array.isArray(obj.topTabList)) {
       for (const p of obj.topTabList.filter(isPromo)) {
-        if (p.bubblesCount || p.redPoint || p.oldBubblesCount || p.oldRedPoint)
-          ch = true;
+        if (p.bubblesCount || p.redPoint || p.oldBubblesCount || p.oldRedPoint) ch = true;
         p.bubblesCount = 0;
         p.oldBubblesCount = 0;
         p.redPoint = false;
         p.oldRedPoint = false;
         if ("msgTitle" in p) p.msgTitle = "";
       }
-      const cur =
-        typeof obj.index === "number" ? obj.topTabList[obj.index] : null;
+      const cur = typeof obj.index === "number" ? obj.topTabList[obj.index] : null;
       if (cur && isPromo(cur)) {
         if (Array.isArray(obj.msgEntityList) && obj.msgEntityList.length) {
           obj.msgEntityList = [];
@@ -620,9 +585,7 @@ function jdpure() {
       !Array.isArray(obj.button) ||
       !obj.button.some(
         (b) =>
-          b &&
-          (/rights\.m\.jd\.com/.test(String(b.landPageUrl || "")) ||
-            b.name === "权益中心"),
+          b && (/rights\.m\.jd\.com/.test(String(b.landPageUrl || "")) || b.name === "权益中心")
       )
     )
       return false;
@@ -708,21 +671,14 @@ function jdpure() {
       if (args.top_keep_tejia) keep.add("特价");
       if (args.top_keep_new) keep.add("新品");
       for (const tb of mt.data) {
-        if (
-          tb &&
-          String(tb.tabName || "").trim() === "特价" &&
-          typeof tb.url === "string"
-        ) {
+        if (tb && String(tb.tabName || "").trim() === "特价" && typeof tb.url === "string") {
           const bc = tb.url.match(/[?&]babelChannel=([A-Za-z0-9_]+)/);
           if (bc && bc[1] !== readStore("JDPure_tejia_channel"))
             writeStore(bc[1], "JDPure_tejia_channel");
         }
       }
       const kept = mt.data.filter(
-        (tb) =>
-          tb &&
-          (keep.has(String(tb.tabName || "").trim()) ||
-            String(tb.tabType) === "0"),
+        (tb) => tb && (keep.has(String(tb.tabName || "").trim()) || String(tb.tabType) === "0")
       );
       if (kept.length && kept.length !== mt.data.length) {
         mt.data = kept;
@@ -736,9 +692,7 @@ function jdpure() {
           typeof tb.url === "string" &&
           /[?&]mTabId=/.test(tb.url)
         ) {
-          tb.url = tb.url
-            .replace(/([?&])mTabId=[^&#]*&?/, "$1")
-            .replace(/[?&]$/, "");
+          tb.url = tb.url.replace(/([?&])mTabId=[^&#]*&?/, "$1").replace(/[?&]$/, "");
           ch = true;
         }
       }
@@ -752,7 +706,7 @@ function jdpure() {
         "topBgImgBig",
         "pullDownFloor",
         "skinConfig",
-        "searchIcon",
+        "searchIcon"
       ])
     )
       ch = true;
@@ -781,15 +735,9 @@ function jdpure() {
       "navTab",
       "topTab",
       "headTab",
-      "multiTab",
+      "multiTab"
     ]);
-    if (
-      filt(
-        obj,
-        "floorList",
-        (fl) => fl && !DROP.has(String(fl.type || "")) && !isAd(fl),
-      )
-    )
+    if (filt(obj, "floorList", (fl) => fl && !DROP.has(String(fl.type || "")) && !isAd(fl)))
       ch = true;
     return ch;
   }
@@ -807,12 +755,10 @@ function jdpure() {
       "pay_finish_share_growth_floor",
       "recommendfloor",
       "recommendFloor",
-      "bannerFloor",
+      "bannerFloor"
     ]);
     const keep = (f) =>
-      f &&
-      !AD.has(String(f.mId || f.refId || f.moduleId || f.floorId || "")) &&
-      !isAd(f);
+      f && !AD.has(String(f.mId || f.refId || f.moduleId || f.floorId || "")) && !isAd(f);
     let ch = filt(obj, "floors", keep);
     if (obj.data && filt(obj.data, "floors", keep)) ch = true;
     if (obj.result && filt(obj.result, "floors", keep)) ch = true;
@@ -827,13 +773,9 @@ function jdpure() {
       "recommendFloor",
       "order_detail_plant_grass",
       "plantGrassFloor",
-      "waimaiRecFloor",
+      "waimaiRecFloor"
     ]);
-    return filt(
-      obj,
-      "floors",
-      (f) => f && !AD.has(String(f.mId || f.refId || "")),
-    );
+    return filt(obj, "floors", (f) => f && !AD.has(String(f.mId || f.refId || "")));
   }
   function deliverLayer(obj) {
     const AD = new Set([
@@ -842,16 +784,10 @@ function jdpure() {
       "recommendfloor",
       "recommendFloor",
       "order_detail_plant_grass",
-      "plantGrassFloor",
+      "plantGrassFloor"
     ]);
     const a = del(obj, ["bannerInfo"]);
-    return (
-      filt(
-        obj,
-        "floors",
-        (f) => f && !AD.has(String(f.mId || f.refId || "")),
-      ) || a
-    );
+    return filt(obj, "floors", (f) => f && !AD.has(String(f.mId || f.refId || ""))) || a;
   }
 
   // 我的页
@@ -882,7 +818,7 @@ function jdpure() {
       "gameFloor",
       "loanFloor",
       "financeFloor",
-      "actionTNFloor",
+      "actionTNFloor"
     ]);
     const WALLET_FLOORS = new Set([
       "simpleCardFloorTN",
@@ -892,7 +828,7 @@ function jdpure() {
       "jdmine_threeInOneFloor_v26",
       "newWalletIdFloor",
       "walletFloor",
-      "walletFloor_v26",
+      "walletFloor_v26"
     ]);
     const WALLET_TPL_RE = /(?:threeInOneFloor|simpleCardFloor|walletFloor)/i;
     const hideWallet = !args.keep_wallet;
@@ -917,7 +853,7 @@ function jdpure() {
       "studentCard",
       "titleBarIconBubble",
       "titleBarIconBubbleHeadGp",
-      "serviceStripInfo",
+      "serviceStripInfo"
     ];
     const TN = [
       "cardList",
@@ -929,7 +865,7 @@ function jdpure() {
       "bannerList",
       "tipsInfo",
       "newsInfo",
-      "concisePlusInfo",
+      "concisePlusInfo"
     ];
     if (hideWallet) TN.push("walletList");
     let ch = false;
@@ -982,20 +918,10 @@ function jdpure() {
           const td = d.tnData;
           if (td && typeof td === "object") {
             if (del(td, TN)) ch = true;
-            if (
-              hideWallet &&
-              filt(td, "nodes", (n) => !(n && Array.isArray(n.walletList)))
-            )
+            if (hideWallet && filt(td, "nodes", (n) => !(n && Array.isArray(n.walletList))))
               ch = true;
             // v11：资产栏里的「秒送」券入口
-            if (
-              filt(
-                td,
-                "equityList",
-                (q) => !(q && q.functionId === "couponMiaoSong"),
-              )
-            )
-              ch = true;
+            if (filt(td, "equityList", (q) => !(q && q.functionId === "couponMiaoSong"))) ch = true;
           }
           // v11：右上角「设置」上冒出来的「工具」气泡
           const nav = d.topNavigationBar;
@@ -1019,7 +945,7 @@ function jdpure() {
         "titleBarIconBubbleHeadGp",
         "equityTips",
         "equityWindows",
-        "equityFloatLayer",
+        "equityFloatLayer"
       ])
     )
       ch = true;
@@ -1036,7 +962,7 @@ function jdpure() {
           f &&
           f.data &&
           Array.isArray(f.data.nodes) &&
-          f.data.nodes.some((n) => n && n.functionId === "tongyong"),
+          f.data.nodes.some((n) => n && n.functionId === "tongyong")
       ) ||
       obj.floors.find(
         (f) =>
@@ -1044,43 +970,30 @@ function jdpure() {
           f.tnConfig &&
           /setting_menu/.test(String(f.tnConfig.templateId || "")) &&
           f.data &&
-          Array.isArray(f.data.nodes),
+          Array.isArray(f.data.nodes)
       );
-    if (
-      menu &&
-      !menu.data.nodes.some((n) => n && n.functionId === "jdpureSetting")
-    ) {
+    if (menu && !menu.data.nodes.some((n) => n && n.functionId === "jdpureSetting")) {
       const ref =
-        menu.data.nodes.find((n) => n && n.functionId === "tongyong") ||
-        menu.data.nodes[0] ||
-        {};
+        menu.data.nodes.find((n) => n && n.functionId === "tongyong") || menu.data.nodes[0] || {};
       menu.data.nodes.unshift({
         functionId: "jdpureSetting",
         icon: ref.icon || "",
         iconDark: ref.iconDark || ref.icon || "",
-        title: {
-          color: (ref.title && ref.title.color) || "#2e2e2e",
-          value: "去广告设置",
-        },
+        title: { color: (ref.title && ref.title.color) || "#2e2e2e", value: "去广告设置" },
         subtitle: {
           color: (ref.subtitle && ref.subtitle.color) || "#848484",
-          value: "JDPure 模块开关",
+          value: "JDPure 模块开关"
         },
         showRedDot: 0,
         redDotType: 0,
         updateRedDotTime: 0,
         jumpStyle: 1,
-        jumpInfo: {
-          jumpType: 1,
-          needLogin: 0,
-          jumpUrl: "https://pro.m.jd.com/jdpure/settings",
-        },
+        jumpInfo: { jumpType: 1, needLogin: 0, jumpUrl: "https://pro.m.jd.com/jdpure/settings" }
       });
       ch = true;
     }
     for (const f of obj.floors) {
-      const nodes =
-        f && f.data && Array.isArray(f.data.nodes) ? f.data.nodes : [];
+      const nodes = f && f.data && Array.isArray(f.data.nodes) ? f.data.nodes : [];
       for (const n of nodes)
         if (n && typeof n === "object" && "lifeInfo" in n) {
           delete n.lifeInfo;
@@ -1093,9 +1006,7 @@ function jdpure() {
   // 「逛」页只留「关注」分栏（底栏「逛」本身是主程序写死的，去不掉）
   function discovery(obj) {
     if (!Array.isArray(obj.indexBanner)) return false;
-    const kept = obj.indexBanner.filter(
-      (b) => b && String(b.title || "").trim() === "关注",
-    );
+    const kept = obj.indexBanner.filter((b) => b && String(b.title || "").trim() === "关注");
     if (!kept.length || kept.length === obj.indexBanner.length) return false;
     kept[0].redPointStatus = 0;
     obj.indexBanner = kept;
@@ -1115,7 +1026,7 @@ function jdpure() {
       "newCustomerSignPopInfo",
       "popTipInfo",
       "guideDto",
-      "interactiveInfoParam",
+      "interactiveInfoParam"
     ]);
     d.isShow = 0;
     d.popHb = "0";
@@ -1193,11 +1104,8 @@ function jdpure() {
         (x) =>
           x &&
           String(x.floorStyle) !== "37" &&
-          !(
-            x.tnConfigVO &&
-            x.tnConfigVO.businessCode === "nearby_HourlyGo_Operation_Tags"
-          ) &&
-          !isAd(x),
+          !(x.tnConfigVO && x.tnConfigVO.businessCode === "nearby_HourlyGo_Operation_Tags") &&
+          !isAd(x)
       )
     )
       ch = true;
@@ -1205,7 +1113,7 @@ function jdpure() {
     const tt = r.config && r.config.topTabFloor;
     if (tt && Array.isArray(tt.data) && tt.data.length > 1) {
       const kept = tt.data.filter(
-        (t) => !(t && String(t.tabName || t.name || "").trim() === "常点"),
+        (t) => !(t && String(t.tabName || t.name || "").trim() === "常点")
       );
       if (kept.length && kept.length !== tt.data.length) {
         if (!kept.some((t) => t && t.selectFlag)) {
@@ -1249,9 +1157,7 @@ function jdpure() {
           tab.feedsDataVOList = kept;
           if ("feedsTabDataSize" in tab)
             tab.feedsTabDataSize =
-              typeof tab.feedsTabDataSize === "number"
-                ? kept.length
-                : String(kept.length); // 条数和列表对上（原来是字符串）
+              typeof tab.feedsTabDataSize === "number" ? kept.length : String(kept.length); // 条数和列表对上（原来是字符串）
           ch = true;
         }
       }
@@ -1263,7 +1169,7 @@ function jdpure() {
     return (
       !!x &&
       !/^HourlyGo_(?:CMS_Banner|Retail_Hot_Products\w*)$/.test(
-        String((x.tnConfigVO && x.tnConfigVO.businessCode) || ""),
+        String((x.tnConfigVO && x.tnConfigVO.businessCode) || "")
       )
     );
   }
@@ -1277,8 +1183,7 @@ function jdpure() {
     r.data = kept;
     if (r.feedsTabDataSize != null && !isNaN(Number(r.feedsTabDataSize))) {
       const v = Math.max(0, Number(r.feedsTabDataSize) - n);
-      r.feedsTabDataSize =
-        typeof r.feedsTabDataSize === "number" ? v : String(v);
+      r.feedsTabDataSize = typeof r.feedsTabDataSize === "number" ? v : String(v);
     }
     return true;
   }
@@ -1290,20 +1195,19 @@ function jdpure() {
       f.mId === "newWalletIdFloor" ||
       f.refId === "newWalletIdFloor" ||
       /walletFloor|threeInOneFloor|simpleCardFloor/i.test(
-        String((f.data && f.data.tnConfig && f.data.tnConfig.templateId) || ""),
+        String((f.data && f.data.tnConfig && f.data.tnConfig.templateId) || "")
       );
     obj.floors = obj.floors.filter(
       (f) =>
         f &&
         (keepWallet || !isWmWallet(f)) &&
         f.mId !== "recommendfloor" &&
-        f.refId !== "newIconfloorTN",
+        f.refId !== "newIconfloorTN"
     );
     const TNW = keepWallet
       ? ["newsInfo", "cardList", "cardListStatic"]
       : ["newsInfo", "cardList", "cardListStatic", "walletList"];
-    for (const f of obj.floors)
-      if (f.data && f.data.tnData) del(f.data.tnData, TNW);
+    for (const f of obj.floors) if (f.data && f.data.tnData) del(f.data.tnData, TNW);
     return true;
   }
   function dianping(obj) {
@@ -1314,18 +1218,10 @@ function jdpure() {
     if (d.wishlistDTO && del(d.wishlistDTO, ["bubbleTip"])) ch = true;
     if (Array.isArray(d.tabList)) {
       d.tabList = d.tabList
-        .filter(
-          (t) => t && (t.code === "recommendation" || t.code === "find_food"),
-        )
+        .filter((t) => t && (t.code === "recommendation" || t.code === "find_food"))
         .map((t) => {
-          if (
-            t.code === "recommendation" &&
-            Array.isArray(t.dpHomeFeedTabResultDTOList)
-          )
-            t.dpHomeFeedTabResultDTOList = t.dpHomeFeedTabResultDTOList.slice(
-              0,
-              2,
-            );
+          if (t.code === "recommendation" && Array.isArray(t.dpHomeFeedTabResultDTOList))
+            t.dpHomeFeedTabResultDTOList = t.dpHomeFeedTabResultDTOList.slice(0, 2);
           t.dpHomeBannerResultDTOList = [];
           return t;
         });
@@ -1337,8 +1233,7 @@ function jdpure() {
     return obj.result ? del(obj.result, ["iconInfo", "roofTop"]) : false;
   }
   function floorDataForColor(obj) {
-    if (!obj.CHANNEL_FLOOR_RES || !obj.CHANNEL_FLOOR_RES.itemDataMap)
-      return false;
+    if (!obj.CHANNEL_FLOOR_RES || !obj.CHANNEL_FLOOR_RES.itemDataMap) return false;
     obj.CHANNEL_FLOOR_RES.itemDataMap = {};
     return true;
   }
@@ -1353,17 +1248,14 @@ function jdpure() {
       {
         k: "keep_wallet",
         n: "「我的」页保留钱包",
-        d: "白条、金条、银行卡、钱包那一栏，京东和京东外卖都算",
-      },
+        d: "白条、金条、银行卡、钱包那一栏，京东和京东外卖都算"
+      }
     ];
     const reply = (status, type, b) =>
       echo(
         status,
-        {
-          "Content-Type": type,
-          "Cache-Control": "no-store, no-cache, must-revalidate",
-        },
-        b,
+        { "Content-Type": type, "Cache-Control": "no-store, no-cache, must-revalidate" },
+        b
       );
     const readReqJson = () => {
       if (!$request) return null;
@@ -1374,8 +1266,7 @@ function jdpure() {
             $request.bodyBytes instanceof Uint8Array
               ? $request.bodyBytes
               : new Uint8Array($request.bodyBytes);
-          if (typeof TextDecoder !== "undefined")
-            raw = new TextDecoder("utf-8").decode(u8);
+          if (typeof TextDecoder !== "undefined") raw = new TextDecoder("utf-8").decode(u8);
           else {
             let s = "";
             for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
@@ -1410,10 +1301,8 @@ function jdpure() {
         }
       }
       const clean = {};
-      for (const it of ITEMS)
-        if (it.k in inc) clean[it.k] = Number(inc[it.k]) ? 1 : 0;
-      if (!Object.keys(clean).length)
-        return reply(400, "application/json", '{"ok":false}');
+      for (const it of ITEMS) if (it.k in inc) clean[it.k] = Number(inc[it.k]) ? 1 : 0;
+      if (!Object.keys(clean).length) return reply(400, "application/json", '{"ok":false}');
       const payload = JSON.stringify(clean);
       writeStore(payload, SETTINGS_KEY);
       let ok = true;
@@ -1421,19 +1310,12 @@ function jdpure() {
         try {
           const check = JSON.parse(readStore(SETTINGS_KEY) || "null");
           ok =
-            !!check &&
-            ITEMS.every(
-              (it) => !(it.k in clean) || Number(check[it.k]) === clean[it.k],
-            );
+            !!check && ITEMS.every((it) => !(it.k in clean) || Number(check[it.k]) === clean[it.k]);
         } catch (_) {
           ok = false;
         }
       }
-      return reply(
-        ok ? 200 : 400,
-        "application/json",
-        JSON.stringify({ ok, cur: clean }),
-      );
+      return reply(ok ? 200 : 400, "application/json", JSON.stringify({ ok, cur: clean }));
     }
     if (/\/jdpure\/reset(?:\?|$)/.test(url)) {
       writeStore(null, SETTINGS_KEY);
@@ -1444,7 +1326,7 @@ function jdpure() {
       cur: args,
       saved: !!saved,
       qx: IS_QX,
-      loon: IS_LOON,
+      loon: IS_LOON
     }).replace(/</g, "\\u003c");
     const html =
       '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>去广告设置</title><style>' +
