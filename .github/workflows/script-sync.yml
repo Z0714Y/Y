@@ -198,7 +198,7 @@ jobs:
 
           mapfile -t CHANGELOG_KEYS < <(cut -f1 "$CHANGELOG_FILE" | sort -u)
           for KEY in "${CHANGELOG_KEYS[@]}"; do
-            case "$KEY" in ko|ru|ke|dd|te) ;; *) continue ;; esac
+            [[ "$KEY" == "zm" ]] && continue
             FILE="$KEY.md"
             mapfile -t ENTRIES < <(awk -F '\t' -v key="$KEY" '
               $1 == key {
