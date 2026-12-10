@@ -32,7 +32,16 @@ var requestParams = {
 };
 
 var message = "";
-const paras = ["query", "as", "org", "isp", "countryCode", "city", "lon", "lat"];
+const paras = [
+  "query",
+  "as",
+  "org",
+  "isp",
+  "countryCode",
+  "city",
+  "lon",
+  "lat"
+];
 const paran = [
   "远端IP地址",
   "远端IP ASN",
@@ -51,11 +60,17 @@ $httpClient.get(requestParams, (error, response, data) => {
       `<p style="text-align: center; font-family: -apple-system; font-size: large; font-weight: bold;">` +
       message +
       `</p>`;
-    $done({ title: "  地理位置查询", htmlMessage: message });
+    $done({
+      title: "  地理位置查询",
+      htmlMessage: message
+    });
   } else {
     console.log(data);
     message = data ? json2info(data, paras) : "";
-    $done({ title: "  地理位置查询", htmlMessage: message });
+    $done({
+      title: "  地理位置查询",
+      htmlMessage: message
+    });
   }
 });
 
@@ -66,7 +81,10 @@ function json2info(cnt, paras) {
   for (i = 0; i < paras.length; i++) {
     cnt[paras[i]] =
       paras[i] == "countryCode"
-        ? cnt[paras[i]] + " ⟦" + flags.get(cnt[paras[i]].toUpperCase()) + "⟧"
+        ? cnt[paras[i]] +
+          " ⟦" +
+          flags.get(cnt[paras[i]].toUpperCase()) +
+          "⟧"
         : cnt[paras[i]];
     res = cnt[paras[i]]
       ? res +

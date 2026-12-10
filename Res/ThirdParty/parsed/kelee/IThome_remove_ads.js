@@ -15,9 +15,13 @@
 
   // 获取参数值
   const removeAllBanners =
-    $argument?.removeAllBanners !== undefined ? $argument.removeAllBanners : true;
+    $argument?.removeAllBanners !== undefined
+      ? $argument.removeAllBanners
+      : true;
   const removePinnedArticles =
-    $argument?.removePinnedArticles !== undefined ? $argument.removePinnedArticles : true;
+    $argument?.removePinnedArticles !== undefined
+      ? $argument.removePinnedArticles
+      : true;
 
   // 移除全部横幅
   const removeAllBannersFunc = () => {
@@ -25,7 +29,9 @@
 
     if (Array.isArray(body?.data?.list)) {
       const originalLength = body.data.list.length;
-      body.data.list = body.data.list.filter((item) => item.feedType !== 10002);
+      body.data.list = body.data.list.filter(
+        (item) => item.feedType !== 10002
+      );
       modified ||= originalLength !== body.data.list.length;
     }
   };
@@ -36,7 +42,9 @@
 
     if (Array.isArray(body?.data?.list)) {
       const originalLength = body.data.list.length;
-      body.data.list = body.data.list.filter((item) => item.feedType !== 10003);
+      body.data.list = body.data.list.filter(
+        (item) => item.feedType !== 10003
+      );
       modified ||= originalLength !== body.data.list.length;
     }
   };
@@ -46,10 +54,19 @@
     if (!Array.isArray(body?.data?.list)) return;
 
     body.data.list.forEach((item) => {
-      if (item.feedContent?.focusNewsData && Array.isArray(item.feedContent.focusNewsData)) {
-        const originalLength = item.feedContent.focusNewsData.length;
-        item.feedContent.focusNewsData = item.feedContent.focusNewsData.filter((ad) => !ad.isAd);
-        modified ||= originalLength !== item.feedContent.focusNewsData.length;
+      if (
+        item.feedContent?.focusNewsData &&
+        Array.isArray(item.feedContent.focusNewsData)
+      ) {
+        const originalLength =
+          item.feedContent.focusNewsData.length;
+        item.feedContent.focusNewsData =
+          item.feedContent.focusNewsData.filter(
+            (ad) => !ad.isAd
+          );
+        modified ||=
+          originalLength !==
+          item.feedContent.focusNewsData.length;
       }
     });
   };
@@ -60,13 +77,21 @@
 
     const originalLength = body.data.list.length;
     body.data.list = body.data.list.filter((item) => {
-      if (item.feedContent?.flag === 2 || item.feedType === 10004) {
+      if (
+        item.feedContent?.flag === 2 ||
+        item.feedType === 10004
+      ) {
         return false;
       }
 
-      if (item.feedContent?.smallTags && Array.isArray(item.feedContent.smallTags)) {
+      if (
+        item.feedContent?.smallTags &&
+        Array.isArray(item.feedContent.smallTags)
+      ) {
         const hasAdTag = item.feedContent.smallTags.some(
-          (tag) => typeof tag.text === "string" && tag.text === "广告"
+          (tag) =>
+            typeof tag.text === "string" &&
+            tag.text === "广告"
         );
         if (hasAdTag) {
           return false;

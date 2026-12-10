@@ -9,7 +9,9 @@ let body = $response.body;
 
 switch (isResp) {
   // 淘宝-开屏视频广告
-  case /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.cloudvideo\.video\.query/.test(url):
+  case /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.cloudvideo\.video\.query/.test(
+    url
+  ):
     try {
       let obj = JSON.parse(body);
       if (obj?.data?.duration) {
@@ -40,8 +42,13 @@ switch (isResp) {
         if (splash?.base?.sections?.length > 0) {
           for (let items of splash.base.sections) {
             if ("taobao-splash" in items.bizData) {
-              if (items?.bizData?.["taobao-splash"]?.data?.length > 0) {
-                for (let item of items.bizData["taobao-splash"].data) {
+              if (
+                items?.bizData?.["taobao-splash"]?.data
+                  ?.length > 0
+              ) {
+                for (let item of items.bizData[
+                  "taobao-splash"
+                ].data) {
                   item.waitTime = "0";
                   item.times = "0";
                   item.hotStart = "false";
@@ -74,7 +81,9 @@ switch (isResp) {
     }
     break;
   // 淘宝-开屏活动
-  case /^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json/.test(url):
+  case /^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json/.test(
+    url
+  ):
     try {
       let obj = JSON.parse(body);
       if (obj?.res?.images?.length > 0) {
