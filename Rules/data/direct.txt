@@ -47,11 +47,11 @@ DOMAIN-KEYWORD,xiageba
 DOMAIN-KEYWORD,zztfly
 
 # Apple
-DOMAIN,apple-relay.fastly-edge.com
 DOMAIN-SUFFIX,apple.co
 DOMAIN-SUFFIX,apple.com
 DOMAIN-SUFFIX,apple.news
 DOMAIN-SUFFIX,akadns.net
+DOMAIN-SUFFIX,akamai.net
 DOMAIN-SUFFIX,aaplimg.com
 DOMAIN-SUFFIX,appstore.com
 DOMAIN-SUFFIX,apple-dns.net
@@ -64,6 +64,7 @@ DOMAIN-SUFFIX,icloud-content.com
 DOMAIN-SUFFIX,itunes.com
 DOMAIN-SUFFIX,me.com
 DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-KEYWORD,apple-relay
 IP-CIDR,17.0.0.0/8
 IP-CIDR,63.92.224.0/19
 IP-CIDR,65.199.22.0/23
