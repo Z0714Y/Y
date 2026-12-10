@@ -64,11 +64,7 @@ const mainConfig = {
     mblog_menus_apeal: !0,
     mblog_menus_home: !0
   },
-  modifyCardsUrls = [
-    "/cardlist",
-    "video/community_tab",
-    "searchall"
-  ],
+  modifyCardsUrls = ["/cardlist", "video/community_tab", "searchall"],
   modifyStatusesUrls = [
     "statuses/friends/timeline",
     "statuses_unread_hot_timeline",
@@ -111,12 +107,10 @@ const mainConfig = {
     "php?a=open_app": "removeAdBanner"
   };
 function getModifyMethod(e) {
-  for (const o of modifyCardsUrls)
-    if (-1 < e.indexOf(o)) return "removeCards";
+  for (const o of modifyCardsUrls) if (-1 < e.indexOf(o)) return "removeCards";
   for (const i of modifyStatusesUrls)
     if (-1 < e.indexOf(i)) return "removeTimeLine";
-  for (var [t, a] of Object.entries(otherUrls))
-    if (-1 < e.indexOf(t)) return a;
+  for (var [t, a] of Object.entries(otherUrls)) if (-1 < e.indexOf(t)) return a;
   return null;
 }
 function removeRealtimeAd(e) {
@@ -124,10 +118,8 @@ function removeRealtimeAd(e) {
 }
 function removeAdBanner(e) {
   return (
-    e.data.close_ad_setting &&
-      delete e.data.close_ad_setting,
-    e.data.detail_banner_ad &&
-      (e.data.detail_banner_ad = []),
+    e.data.close_ad_setting && delete e.data.close_ad_setting,
+    e.data.detail_banner_ad && (e.data.detail_banner_ad = []),
     e
   );
 }
@@ -187,25 +179,18 @@ function squareHandler(e) {
 }
 function removeMainTab(e) {
   if (
-    (e.loadedInfo &&
-      e.loadedInfo.headers &&
-      delete e.loadedInfo.headers,
+    (e.loadedInfo && e.loadedInfo.headers && delete e.loadedInfo.headers,
     e.items)
   ) {
     var t,
       a = [];
     for (t of e.items)
       isAd(t.data) ||
-        (t.data?.page_info?.video_limit &&
-          delete t.data.page_info.video_limit,
-        t.data?.common_struct &&
-          delete t.data.common_struct,
+        (t.data?.page_info?.video_limit && delete t.data.page_info.video_limit,
+        t.data?.common_struct && delete t.data.common_struct,
         t.category &&
           "group" == t.category &&
-          -1 ==
-            JSON.stringify(t.items).indexOf(
-              "profile_top"
-            )) ||
+          -1 == JSON.stringify(t.items).indexOf("profile_top")) ||
         a.push(t);
     ((e.items = a), log("removeMainTab success"));
   }
@@ -213,9 +198,7 @@ function removeMainTab(e) {
 }
 function removeMain(e) {
   if (
-    (e.loadedInfo &&
-      e.loadedInfo.headers &&
-      delete e.loadedInfo.headers,
+    (e.loadedInfo && e.loadedInfo.headers && delete e.loadedInfo.headers,
     e.items)
   ) {
     var t,
@@ -225,36 +208,23 @@ function removeMain(e) {
         ? isAd(t.data) || a.push(t)
         : "group" == t.category
           ? 0 < t.items.length &&
-            t.items[0].data?.itemid?.includes(
-              "search_input"
-            )
+            t.items[0].data?.itemid?.includes("search_input")
             ? ((t.items = t.items.filter(
                 (e) =>
-                  e?.data?.itemid?.includes(
-                    "mine_topics"
-                  ) ||
-                  e?.data?.itemid?.includes(
-                    "search_input"
-                  ) ||
+                  e?.data?.itemid?.includes("mine_topics") ||
+                  e?.data?.itemid?.includes("search_input") ||
                   202 == e?.data?.card_type
               )),
-              (t.items[0].data.hotwords = [
-                { word: "搜索超话", tip: "" }
-              ]),
+              (t.items[0].data.hotwords = [{ word: "搜索超话", tip: "" }]),
               a.push(t))
             : (0 < t.items.length &&
-                t.items[0].data?.itemid?.includes(
-                  "top_title"
-                )) ||
+                t.items[0].data?.itemid?.includes("top_title")) ||
               (0 < t.items.length &&
                 (t.items = Object.values(t.items).filter(
-                  (e) =>
-                    "feed" === e.category ||
-                    "card" === e.category
+                  (e) => "feed" === e.category || "card" === e.category
                 )),
               a.push(t))
-          : (t.data?.card_type &&
-              -1 < [202, 200].indexOf(t.data.card_type)) ||
+          : (t.data?.card_type && -1 < [202, 200].indexOf(t.data.card_type)) ||
             a.push(t);
     ((e.items = a), log("removeMain success"));
   }
@@ -262,11 +232,7 @@ function removeMain(e) {
 }
 function topicHandler(e) {
   var t = e.cards;
-  if (
-    t &&
-    (mainConfig.removeUnfollowTopic ||
-      mainConfig.removeUnusedPart)
-  ) {
+  if (t && (mainConfig.removeUnfollowTopic || mainConfig.removeUnusedPart)) {
     var a,
       o = [];
     for (a of t) {
@@ -300,10 +266,9 @@ function topicHandler(e) {
               d = [];
             for (n of i)
               -1 ==
-                [
-                  "chaohua_discovery_banner_1",
-                  "bottom_mix_activity"
-                ].indexOf(n.itemid) && d.push(n);
+                ["chaohua_discovery_banner_1", "bottom_mix_activity"].indexOf(
+                  n.itemid
+                ) && d.push(n);
             a.card_group = d;
           }
         }
@@ -325,8 +290,7 @@ function removeSearchMain(e) {
         a.payload?.loadedInfo?.searchBarContent &&
           (a.payload.loadedInfo.searchBarContent = [{}]),
         a.payload?.loadedInfo?.headerBack &&
-          (a.payload.loadedInfo.headerBack.channelStyleMap =
-            {}),
+          (a.payload.loadedInfo.headerBack.channelStyleMap = {}),
         delete a.titleInfoAbsorb,
         delete a.titleInfo,
         delete a.title,
@@ -334,8 +298,7 @@ function removeSearchMain(e) {
     ((e.channelInfo.channels = o),
       e.header?.data && removeHeader(e.header.data),
       e.channelInfo?.moreChannels &&
-        (delete e.channelInfo.moreChannels,
-        delete e.channelInfo.channelConfig),
+        (delete e.channelInfo.moreChannels, delete e.channelInfo.channelConfig),
       log("remove_search main success"));
   }
   return e;
@@ -353,12 +316,7 @@ function removeHeader(e) {
               101 === e.data?.card_type ||
               17 === e.data?.card_type
           )
-          .map(
-            (e) => (
-              17 === e.data?.card_type && (e.data.col = 1),
-              e
-            )
-          )),
+          .map((e) => (17 === e.data?.card_type && (e.data.col = 1), e))),
         0 < t.items.length) &&
         a.push(t);
     (log("remove Header success"), (e.items = a));
@@ -378,9 +336,7 @@ function checkSearchWindow(e) {
       217 == e.data?.card_type ||
       101 == e.data?.card_type ||
       19 == e.data?.card_type ||
-      e.data?.mblog?.page_info?.actionlog?.source?.includes(
-        "ad"
-      ) ||
+      e.data?.mblog?.page_info?.actionlog?.source?.includes("ad") ||
       e.data?.pic?.includes("ads"))
   );
 }
@@ -395,31 +351,21 @@ function removeSearch(e) {
             delete t.data.page_info.video_limit,
           a.push(t))
         : "group" == t.category
-          ? ("guess" === t.header?.type &&
-              "search" != t.itemExt?.filterType) ||
+          ? ("guess" === t.header?.type && "search" != t.itemExt?.filterType) ||
             ((t.items = t.items
               .filter(
                 (e) =>
                   (void 0 === e.data?.card_type ||
                     17 === e.data?.card_type ||
                     10 === e.data?.card_type) &&
-                  "广告" !==
-                    e.data?.content_auth_info
-                      ?.content_auth_title
+                  "广告" !== e.data?.content_auth_info?.content_auth_title
               )
-              .map(
-                (e) => (
-                  17 === e.data?.card_type &&
-                    (e.data.col = 1),
-                  e
-                )
-              )),
+              .map((e) => (17 === e.data?.card_type && (e.data.col = 1), e))),
             0 < t.items.length && a.push(t))
           : checkSearchWindow(t) || a.push(t);
     ((e.items = a),
       e.loadedInfo &&
-        ((e.loadedInfo.searchBarContent = []),
-        e.loadedInfo.headerBack) &&
+        ((e.loadedInfo.searchBarContent = []), e.loadedInfo.headerBack) &&
         (e.loadedInfo.headerBack.channelStyleMap = {}),
       log("remove_search success"));
   }
@@ -468,9 +414,7 @@ function removeCards(e) {
       a = [];
     for (t of e.cards) {
       "232082type=1" != e.cardlistInfo?.containerid ||
-        (17 != t.card_type &&
-          58 != t.card_type &&
-          11 != t.card_type) ||
+        (17 != t.card_type && 58 != t.card_type && 11 != t.card_type) ||
         ((o = t.card_type + 1), (t = { card_type: o }));
       var o = t.card_group;
       if (o && 0 < o.length) {
@@ -478,9 +422,7 @@ function removeCards(e) {
         for (const n of o)
           118 == n.card_type ||
             isAd(n.mblog) ||
-            (-1 ==
-              JSON.stringify(n).indexOf("res_from:ads") &&
-              i.push(n));
+            (-1 == JSON.stringify(n).indexOf("res_from:ads") && i.push(n));
         ((t.card_group = i), a.push(t));
       } else {
         var r = t.card_type;
@@ -526,12 +468,7 @@ function removeTimeLine(e) {
   }
 }
 function removeHomeVip(e) {
-  return (
-    e.header &&
-      e.header.vipView &&
-      (e.header.vipView = null),
-    e
-  );
+  return (e.header && e.header.vipView && (e.header.vipView = null), e);
 }
 function removeVideoRemind(e) {
   ((e.bubble_dismiss_time = 0),
@@ -552,12 +489,8 @@ function itemExtendHandler(e) {
     (mainConfig.removeRelate && "相关推荐" === t) ||
       (mainConfig.removeGood && "博主好物种草" === t)) &&
     delete e.trend,
-    mainConfig.removeFollow &&
-      e.follow_data &&
-      (e.follow_data = null),
-    mainConfig.removeRewardItem &&
-      e.reward_info &&
-      (e.reward_info = null),
+    mainConfig.removeFollow && e.follow_data && (e.follow_data = null),
+    mainConfig.removeRewardItem && e.reward_info && (e.reward_info = null),
     e.head_cards && delete e.head_cards,
     e.page_alerts && (e.page_alerts = null));
   try {
@@ -624,20 +557,16 @@ function removeHome(e) {
     for (t of e.items) {
       var o = t.itemId;
       "profileme_mine" == o
-        ? ((t = mainConfig.removeHomeVip
-            ? removeHomeVip(t)
-            : t).header?.vipIcon && delete t.header.vipIcon,
+        ? ((t = mainConfig.removeHomeVip ? removeHomeVip(t) : t).header
+            ?.vipIcon && delete t.header.vipIcon,
           updateFollowOrder(t),
           a.push(t))
         : "100505_-_top8" == o
-          ? (updateProfileSkin(t, "profileSkin1"),
-            a.push(t))
+          ? (updateProfileSkin(t, "profileSkin1"), a.push(t))
           : "100505_-_newcreator" == o
             ? "grid" == t.type
-              ? (updateProfileSkin(t, "profileSkin2"),
-                a.push(t))
-              : mainConfig.removeHomeCreatorTask ||
-                a.push(t)
+              ? (updateProfileSkin(t, "profileSkin2"), a.push(t))
+              : mainConfig.removeHomeCreatorTask || a.push(t)
             : ("100505_-_chaohua" != o &&
                 "100505_-_manage" != o &&
                 "100505_-_recentlyuser" != o) ||
@@ -657,25 +586,15 @@ function removeCheckin(e) {
   (log("remove tab1签到"), (e.show = 0));
 }
 function removeMediaHomelist(e) {
-  mainConfig.removeLiveMedia &&
-    (log("remove 首页直播"), (e.data = {}));
+  mainConfig.removeLiveMedia && (log("remove 首页直播"), (e.data = {}));
 }
 function removeComments(e) {
-  var t = [
-      "广告",
-      "廣告",
-      "相关内容",
-      "推荐",
-      "热推",
-      "推薦",
-      "荐读"
-    ],
+  var t = ["广告", "廣告", "相关内容", "推荐", "热推", "推薦", "荐读"],
     a =
       (e.pageHeader &&
-        (e.pageHeader.data.items =
-          e.pageHeader.data.items.filter(
-            (e) => "detail" == e.category
-          )),
+        (e.pageHeader.data.items = e.pageHeader.data.items.filter(
+          (e) => "detail" == e.category
+        )),
       e.items || []);
   if (0 !== a.length) {
     var o = [];
@@ -699,29 +618,20 @@ function containerHandler(e) {
       e.itemid &&
       (-1 < e.itemid.indexOf("infeed_may_interest_in")
         ? (log("remove 感兴趣的超话"), (e.card_group = []))
-        : -1 <
-            e.itemid.indexOf("infeed_friends_recommend") &&
-          (log("remove 超话好友关注"),
-          (e.card_group = []))));
+        : -1 < e.itemid.indexOf("infeed_friends_recommend") &&
+          (log("remove 超话好友关注"), (e.card_group = []))));
 }
 function userHandler(e) {
-  if (
-    ((e = removeMainTab(e)),
-    mainConfig.removeInterestUser && e.items)
-  ) {
+  if (((e = removeMainTab(e)), mainConfig.removeInterestUser && e.items)) {
     var t,
       a = [];
     for (t of e.items) {
       let e = !0;
       if ("group" == t.category)
         try {
-          "可能感兴趣的人" == t.items[0].data.desc &&
-            (e = !1);
+          "可能感兴趣的人" == t.items[0].data.desc && (e = !1);
         } catch (e) {}
-      e &&
-        (t.data?.common_struct &&
-          delete t.data.common_struct,
-        a.push(t));
+      e && (t.data?.common_struct && delete t.data.common_struct, a.push(t));
     }
     ((e.items = a), log("removeMain sub success"));
   }
@@ -750,13 +660,9 @@ function tabSkinHandler(e) {
   try {
     var t,
       a = mainConfig.tabIconVersion;
-    if (
-      ((e.data.canUse = 1),
-      a && mainConfig.tabIconPath && !(a < 100))
-    ) {
+    if (((e.data.canUse = 1), a && mainConfig.tabIconPath && !(a < 100))) {
       for (t of e.data.list)
-        ((t.version = a),
-          (t.downloadlink = mainConfig.tabIconPath));
+        ((t.version = a), (t.downloadlink = mainConfig.tabIconPath));
       log("tabSkinHandler success");
     }
   } catch (e) {
@@ -805,7 +711,6 @@ if (method) {
   let data = JSON.parse(body.match(/\{.*\}/)[0]);
   (new func(data),
     (body = JSON.stringify(data)),
-    "removePhpScreenAds" == method &&
-      (body = JSON.stringify(data) + "OK"));
+    "removePhpScreenAds" == method && (body = JSON.stringify(data) + "OK"));
 }
 $done({ body: body });

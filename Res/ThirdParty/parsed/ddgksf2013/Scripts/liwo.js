@@ -46,10 +46,7 @@ async function main() {
     $.log("Cookie不存在，中止运行.");
     return $.done();
   }
-  const body = CookieVal.replace(
-    /&t=\d+/,
-    "&t=" + Date.now().toString()
-  );
+  const body = CookieVal.replace(/&t=\d+/, "&t=" + Date.now().toString());
   const headers = {
     "Content-Type": "application/x-www-form-urlencoded",
     Cookie: cookie,
@@ -70,47 +67,37 @@ async function main() {
   };
   const toSign = () => {
     return new Promise((resolve) => {
-      $.request(
-        "post",
-        options,
-        (error, response, data) => {
-          const type = options.url.split("/").pop();
-          if (error) {
-            $.log(`${type} request error: \n${error}`);
-            return resolve(0);
-          }
-          $.log(`${type} response: \n${response}`);
-          response = JSON.parse(response);
-          if (response.status) {
-            const ret = response.data;
-            $.alert(
-              ret.message,
-              `${ret.title},余额：${ret.currentAmount}`,
-              inlink
-            );
-            return resolve(1);
-          }
-          if (response.error.code == 39004) {
-            // 开启新一轮签到
-            return setTimeout(() => {
-              resolve(2);
-            }, 1234);
-          }
-          $.alert(response.error.message, "", inlink);
-          return resolve(3);
+      $.request("post", options, (error, response, data) => {
+        const type = options.url.split("/").pop();
+        if (error) {
+          $.log(`${type} request error: \n${error}`);
+          return resolve(0);
         }
-      );
+        $.log(`${type} response: \n${response}`);
+        response = JSON.parse(response);
+        if (response.status) {
+          const ret = response.data;
+          $.alert(
+            ret.message,
+            `${ret.title},余额：${ret.currentAmount}`,
+            inlink
+          );
+          return resolve(1);
+        }
+        if (response.error.code == 39004) {
+          // 开启新一轮签到
+          return setTimeout(() => {
+            resolve(2);
+          }, 1234);
+        }
+        $.alert(response.error.message, "", inlink);
+        return resolve(3);
+      });
     });
   };
   if ((await toSign(options)) == 2) {
-    options.url = options.url.replace(
-      "doSign",
-      "resetSign"
-    );
-    options.body = options.body.replace(
-      "v1_sign_doSign",
-      "v1_sign_resetSign"
-    );
+    options.url = options.url.replace("doSign", "resetSign");
+    options.body = options.body.replace("v1_sign_doSign", "v1_sign_resetSign");
     await toSign(options);
   }
   $.done();
@@ -124,8 +111,7 @@ function hammer(t = "untitled", l = 3) {
       ((this.name = t),
         (this.logLevel = l),
         (this.isRequest =
-          "object" == typeof $request &&
-          $request.method != "OPTIONS"),
+          "object" == typeof $request && $request.method != "OPTIONS"),
         (this.isSurge = "undefined" != typeof $httpClient),
         (this.isQuanX = "undefined" != typeof $task),
         (this.isNode = "function" == typeof require),
@@ -143,9 +129,7 @@ function hammer(t = "untitled", l = 3) {
               if (err) throw err;
             });
           } catch (e) {
-            console.log(
-              "install unrequired module by: yarn add module_name"
-            );
+            console.log("install unrequired module by: yarn add module_name");
             console.log(e.message);
             return {};
           }
@@ -170,20 +154,11 @@ function hammer(t = "untitled", l = 3) {
       if (Object.keys(options).length) {
         link = this.isQuanX
           ? options
-          : {
-              openUrl: options["open-url"],
-              mediaUrl: options["media-url"]
-            };
+          : { openUrl: options["open-url"], mediaUrl: options["media-url"] };
       }
       if (this.isSurge)
-        return $notification.post(
-          this.name,
-          subtitle,
-          body,
-          link
-        );
-      if (this.isQuanX)
-        return $notify(this.name, subtitle, body, link);
+        return $notification.post(this.name, subtitle, body, link);
+      if (this.isQuanX) return $notify(this.name, subtitle, body, link);
       console.log(
         `系统通知📣\ntitle:${this.name}\nsubtitle:${subtitle}\nbody:${body}\nlink:${link}`
       );
@@ -195,24 +170,17 @@ function hammer(t = "untitled", l = 3) {
       } else {
         options.url = params.url;
         if (typeof params == "object") {
-          params.headers &&
-            (options.headers = params.headers);
+          params.headers && (options.headers = params.headers);
           params.body && (options.body = params.body);
         }
       }
       method = method.toUpperCase();
       const writeRequestErrorLog = (function (m, u) {
         return (err) =>
-          console.log(
-            `${this.name}request error:\n${m}${u}`,
-            err
-          );
+          console.log(`${this.name}request error:\n${m}${u}`, err);
       })(method, options.url);
       if (this.isSurge) {
-        const _runner =
-          method == "GET"
-            ? $httpClient.get
-            : $httpClient.post;
+        const _runner = method == "GET" ? $httpClient.get : $httpClient.post;
         return _runner(options, (error, response, body) => {
           if (error == null || error == "") {
             response.body = body;
@@ -248,19 +216,16 @@ function hammer(t = "untitled", l = 3) {
             console.log(e.message);
           }
         }
-        this.node.request(
-          options,
-          (error, response, body) => {
-            if (typeof body == "object") {
-              body = JSON.stringify(body);
-            }
-            if (typeof response == "object" && response) {
-              response.status = response.statusCode;
-              delete response.statusCode;
-            }
-            callback(error, body, response);
+        this.node.request(options, (error, response, body) => {
+          if (typeof body == "object") {
+            body = JSON.stringify(body);
           }
-        );
+          if (typeof response == "object" && response) {
+            response.status = response.statusCode;
+            delete response.statusCode;
+          }
+          callback(error, body, response);
+        });
       }
     }
     read(key) {
@@ -273,12 +238,8 @@ function hammer(t = "untitled", l = 3) {
             this.node.file,
             "utf8"
           );
-          const data =
-            this.node.yaml.safeLoad(fileContents);
-          val =
-            typeof data == "object" && data[key]
-              ? data[key]
-              : "";
+          const data = this.node.yaml.safeLoad(fileContents);
+          val = typeof data == "object" && data[key] ? data[key] : "";
         } catch (e) {
           console.log(`读取文件时错误:\n${e.message}`);
           return "";
@@ -287,10 +248,8 @@ function hammer(t = "untitled", l = 3) {
       }
     }
     write(val, key) {
-      if (this.isSurge)
-        return $persistentStore.write(val, key);
-      if (this.isQuanX)
-        return $prefs.setValueForKey(val, key);
+      if (this.isSurge) return $persistentStore.write(val, key);
+      if (this.isQuanX) return $prefs.setValueForKey(val, key);
       if (this.isNode) {
         try {
           const fileContents = this.node.fs.readFileSync(
@@ -301,11 +260,7 @@ function hammer(t = "untitled", l = 3) {
           data = typeof data == "object" ? data : {};
           data[key] = val;
           val = this.node.yaml.safeDump(data);
-          this.node.fs.writeFileSync(
-            this.node.file,
-            val,
-            "utf8"
-          );
+          this.node.fs.writeFileSync(this.node.file, val, "utf8");
         } catch (e) {
           console.log(e.message);
           return false;
@@ -327,11 +282,7 @@ function hammer(t = "untitled", l = 3) {
           }
           delete data[key];
           const val = this.node.yaml.safeDump(data);
-          this.node.fs.writeFileSync(
-            this.node.file,
-            val,
-            "utf8"
-          );
+          this.node.fs.writeFileSync(this.node.file, val, "utf8");
         } catch (e) {
           console.log(e.message);
           return false;
@@ -340,15 +291,11 @@ function hammer(t = "untitled", l = 3) {
       }
     }
     done(value = {}) {
-      if (this.isQuanX)
-        return this.isRequest ? $done(value) : null;
-      if (this.isSurge)
-        return this.isRequest ? $done(value) : $done();
+      if (this.isQuanX) return this.isRequest ? $done(value) : null;
+      if (this.isSurge) return this.isRequest ? $done(value) : $done();
     }
     pad(s = false, c = "*", l = 15) {
-      return s
-        ? this.log(c.padEnd(l, c))
-        : `\n${c.padEnd(l, c)}\n`;
+      return s ? this.log(c.padEnd(l, c)) : `\n${c.padEnd(l, c)}\n`;
     }
   })(t, l);
 }

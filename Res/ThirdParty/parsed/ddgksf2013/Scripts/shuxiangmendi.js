@@ -52,16 +52,12 @@ function doTask() {
         if (err) {
           data = JSON.parse(resp.body);
         } else {
-          var origin = unescape(data).match(
-            /messagetext">\r\n<p>.+<\/p>/g
-          );
+          var origin = unescape(data).match(/messagetext">\r\n<p>.+<\/p>/g);
           var coin = data.match(/class="one">.+<\/p>/g);
           if (!coin) {
             $.ret = 1;
             $.subt = "";
-            var mm = origin[0].match(
-              /[\u4e00-\u9fa50-9]+/g
-            );
+            var mm = origin[0].match(/[\u4e00-\u9fa50-9]+/g);
             for (var i = 0; i < mm.length; i++) {
               $.subt = $.subt + mm[i];
             }
@@ -94,11 +90,7 @@ function doTask2() {
           data = JSON.parse(resp.body);
         } else {
           var coin = data.match(/<b>\d+<\/b><\/font>/g);
-          $.subt =
-            $.subt +
-            "总金币：" +
-            coin[0].match(/\d+/g) +
-            "枚";
+          $.subt = $.subt + "总金币：" + coin[0].match(/\d+/g) + "枚";
           var pictureURL1 =
             "https://github.com/ddgksf2013/Icon/raw/master/sxmd.png";
           var pictureURL3 = "https://t.me/ddgksf2021";
@@ -119,9 +111,7 @@ function taskUrl2() {
   return {
     url: "http://www.txtnovel.top/plugin.php?id=dsu_paulsign:sign&mobile=yes",
     headers: {
-      Cookie: JSON.parse($.getdata($.signKeySXMD)).headers[
-        "Cookie"
-      ],
+      Cookie: JSON.parse($.getdata($.signKeySXMD)).headers["Cookie"],
       "User-Agent":
         "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.18(0x1800123c) NetType/WIFI Language/zh_TW"
     }
@@ -132,9 +122,7 @@ function taskUrl() {
     url: "http://www.txtnovel.top/plugin.php?id=dsu_paulsign:sign&operation=qiandao&infloat=0&inajax=0&mobile=yes",
     body: JSON.parse($.getdata($.signKeySXMD)).body,
     headers: {
-      Cookie: JSON.parse($.getdata($.signKeySXMD)).headers[
-        "Cookie"
-      ],
+      Cookie: JSON.parse($.getdata($.signKeySXMD)).headers["Cookie"],
       "User-Agent":
         "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.18(0x1800123c) NetType/WIFI Language/zh_TW"
     }
@@ -180,18 +168,13 @@ function Env(t, e) {
         this.log("", `🔔${this.name}, 开始!`));
     }
     isNode() {
-      return (
-        "undefined" != typeof module && !!module.exports
-      );
+      return "undefined" != typeof module && !!module.exports;
     }
     isQuanX() {
       return "undefined" != typeof $task;
     }
     isSurge() {
-      return (
-        "undefined" != typeof $httpClient &&
-        "undefined" == typeof $loon
-      );
+      return "undefined" != typeof $httpClient && "undefined" == typeof $loon;
     }
     isLoon() {
       return "undefined" != typeof $loon;
@@ -233,23 +216,14 @@ function Env(t, e) {
     }
     runScript(t, e) {
       return new Promise((s) => {
-        let i = this.getdata(
-          "@chavy_boxjs_userCfgs.httpapi"
-        );
+        let i = this.getdata("@chavy_boxjs_userCfgs.httpapi");
         i = i ? i.replace(/\n/g, "").trim() : i;
-        let r = this.getdata(
-          "@chavy_boxjs_userCfgs.httpapi_timeout"
-        );
-        ((r = r ? 1 * r : 20),
-          (r = e && e.timeout ? e.timeout : r));
+        let r = this.getdata("@chavy_boxjs_userCfgs.httpapi_timeout");
+        ((r = r ? 1 * r : 20), (r = e && e.timeout ? e.timeout : r));
         const [o, h] = i.split("@"),
           n = {
             url: `http://${h}/v1/scripting/evaluate`,
-            body: {
-              script_text: t,
-              mock_type: "cron",
-              timeout: r
-            },
+            body: { script_text: t, mock_type: "cron", timeout: r },
             headers: { "X-Key": o, Accept: "*/*" }
           };
         this.post(n, (t, e, i) => s(i));
@@ -259,14 +233,9 @@ function Env(t, e) {
       if (!this.isNode()) return {};
       {
         ((this.fs = this.fs ? this.fs : require("fs")),
-          (this.path = this.path
-            ? this.path
-            : require("path")));
+          (this.path = this.path ? this.path : require("path")));
         const t = this.path.resolve(this.dataFile),
-          e = this.path.resolve(
-            process.cwd(),
-            this.dataFile
-          ),
+          e = this.path.resolve(process.cwd(), this.dataFile),
           s = this.fs.existsSync(t),
           i = !s && this.fs.existsSync(e);
         if (!s && !i) return {};
@@ -283,14 +252,9 @@ function Env(t, e) {
     writedata() {
       if (this.isNode()) {
         ((this.fs = this.fs ? this.fs : require("fs")),
-          (this.path = this.path
-            ? this.path
-            : require("path")));
+          (this.path = this.path ? this.path : require("path")));
         const t = this.path.resolve(this.dataFile),
-          e = this.path.resolve(
-            process.cwd(),
-            this.dataFile
-          ),
+          e = this.path.resolve(process.cwd(), this.dataFile),
           s = this.fs.existsSync(t),
           i = !s && this.fs.existsSync(e),
           r = JSON.stringify(this.data);
@@ -304,25 +268,20 @@ function Env(t, e) {
     lodash_get(t, e, s) {
       const i = e.replace(/\[(\d+)\]/g, ".$1").split(".");
       let r = t;
-      for (const t of i)
-        if (((r = Object(r)[t]), void 0 === r)) return s;
+      for (const t of i) if (((r = Object(r)[t]), void 0 === r)) return s;
       return r;
     }
     lodash_set(t, e, s) {
       return Object(t) !== t
         ? t
-        : (Array.isArray(e) ||
-            (e = e.toString().match(/[^.[\]]+/g) || []),
+        : (Array.isArray(e) || (e = e.toString().match(/[^.[\]]+/g) || []),
           (e
             .slice(0, -1)
             .reduce(
               (t, s, i) =>
                 Object(t[s]) === t[s]
                   ? t[s]
-                  : (t[s] =
-                      Math.abs(e[i + 1]) >> 0 == +e[i + 1]
-                        ? []
-                        : {}),
+                  : (t[s] = Math.abs(e[i + 1]) >> 0 == +e[i + 1] ? [] : {}),
               t
             )[e[e.length - 1]] = s),
           t);
@@ -350,12 +309,10 @@ function Env(t, e) {
           h = i ? ("null" === o ? null : o || "{}") : "{}";
         try {
           const e = JSON.parse(h);
-          (this.lodash_set(e, r, t),
-            (s = this.setval(JSON.stringify(e), i)));
+          (this.lodash_set(e, r, t), (s = this.setval(JSON.stringify(e), i)));
         } catch (e) {
           const o = {};
-          (this.lodash_set(o, r, t),
-            (s = this.setval(JSON.stringify(o), i)));
+          (this.lodash_set(o, r, t), (s = this.setval(JSON.stringify(o), i)));
         }
       } else s = this.setval(t, e);
       return s;
@@ -383,12 +340,8 @@ function Env(t, e) {
     }
     initGotEnv(t) {
       ((this.got = this.got ? this.got : require("got")),
-        (this.cktough = this.cktough
-          ? this.cktough
-          : require("tough-cookie")),
-        (this.ckjar = this.ckjar
-          ? this.ckjar
-          : new this.cktough.CookieJar()),
+        (this.cktough = this.cktough ? this.cktough : require("tough-cookie")),
+        (this.ckjar = this.ckjar ? this.ckjar : new this.cktough.CookieJar()),
         t &&
           ((t.headers = t.headers ? t.headers : {}),
           void 0 === t.headers.Cookie &&
@@ -397,25 +350,19 @@ function Env(t, e) {
     }
     get(t, e = () => {}) {
       (t.headers &&
-        (delete t.headers["Content-Type"],
-        delete t.headers["Content-Length"]),
+        (delete t.headers["Content-Type"], delete t.headers["Content-Length"]),
         this.isSurge() || this.isLoon()
           ? (this.isSurge() &&
               this.isNeedRewrite &&
               ((t.headers = t.headers || {}),
-              Object.assign(t.headers, {
-                "X-Surge-Skip-Scripting": !1
-              })),
+              Object.assign(t.headers, { "X-Surge-Skip-Scripting": !1 })),
             $httpClient.get(t, (t, s, i) => {
-              (!t &&
-                s &&
-                ((s.body = i), (s.statusCode = s.status)),
+              (!t && s && ((s.body = i), (s.statusCode = s.status)),
                 e(t, s, i));
             }))
           : this.isQuanX()
             ? (this.isNeedRewrite &&
-                ((t.opts = t.opts || {}),
-                Object.assign(t.opts, { hints: !1 })),
+                ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
               $task.fetch(t).then(
                 (t) => {
                   const {
@@ -424,16 +371,7 @@ function Env(t, e) {
                     headers: r,
                     body: o
                   } = t;
-                  e(
-                    null,
-                    {
-                      status: s,
-                      statusCode: i,
-                      headers: r,
-                      body: o
-                    },
-                    o
-                  );
+                  e(null, { status: s, statusCode: i, headers: r, body: o }, o);
                 },
                 (t) => e(t)
               ))
@@ -446,8 +384,7 @@ function Env(t, e) {
                       const s = t.headers["set-cookie"]
                         .map(this.cktough.Cookie.parse)
                         .toString();
-                      (s &&
-                        this.ckjar.setCookieSync(s, null),
+                      (s && this.ckjar.setCookieSync(s, null),
                         (e.cookieJar = this.ckjar));
                     }
                   } catch (t) {
@@ -464,12 +401,7 @@ function Env(t, e) {
                     } = t;
                     e(
                       null,
-                      {
-                        status: s,
-                        statusCode: i,
-                        headers: r,
-                        body: o
-                      },
+                      { status: s, statusCode: i, headers: r, body: o },
                       o
                     );
                   },
@@ -484,46 +416,25 @@ function Env(t, e) {
         (t.body &&
           t.headers &&
           !t.headers["Content-Type"] &&
-          (t.headers["Content-Type"] =
-            "application/x-www-form-urlencoded"),
+          (t.headers["Content-Type"] = "application/x-www-form-urlencoded"),
         t.headers && delete t.headers["Content-Length"],
         this.isSurge() || this.isLoon())
       )
         (this.isSurge() &&
           this.isNeedRewrite &&
           ((t.headers = t.headers || {}),
-          Object.assign(t.headers, {
-            "X-Surge-Skip-Scripting": !1
-          })),
+          Object.assign(t.headers, { "X-Surge-Skip-Scripting": !1 })),
           $httpClient.post(t, (t, s, i) => {
-            (!t &&
-              s &&
-              ((s.body = i), (s.statusCode = s.status)),
-              e(t, s, i));
+            (!t && s && ((s.body = i), (s.statusCode = s.status)), e(t, s, i));
           }));
       else if (this.isQuanX())
         ((t.method = "POST"),
           this.isNeedRewrite &&
-            ((t.opts = t.opts || {}),
-            Object.assign(t.opts, { hints: !1 })),
+            ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
           $task.fetch(t).then(
             (t) => {
-              const {
-                statusCode: s,
-                statusCode: i,
-                headers: r,
-                body: o
-              } = t;
-              e(
-                null,
-                {
-                  status: s,
-                  statusCode: i,
-                  headers: r,
-                  body: o
-                },
-                o
-              );
+              const { statusCode: s, statusCode: i, headers: r, body: o } = t;
+              e(null, { status: s, statusCode: i, headers: r, body: o }, o);
             },
             (t) => e(t)
           ));
@@ -532,22 +443,8 @@ function Env(t, e) {
         const { url: s, ...i } = t;
         this.got.post(s, i).then(
           (t) => {
-            const {
-              statusCode: s,
-              statusCode: i,
-              headers: r,
-              body: o
-            } = t;
-            e(
-              null,
-              {
-                status: s,
-                statusCode: i,
-                headers: r,
-                body: o
-              },
-              o
-            );
+            const { statusCode: s, statusCode: i, headers: r, body: o } = t;
+            e(null, { status: s, statusCode: i, headers: r, body: o }, o);
           },
           (t) => {
             const { message: s, response: i } = t;
@@ -570,9 +467,7 @@ function Env(t, e) {
       /(y+)/.test(t) &&
         (t = t.replace(
           RegExp.$1,
-          (s.getFullYear() + "").substr(
-            4 - RegExp.$1.length
-          )
+          (s.getFullYear() + "").substr(4 - RegExp.$1.length)
         ));
       for (let e in i)
         new RegExp("(" + e + ")").test(t) &&
@@ -619,10 +514,7 @@ function Env(t, e) {
             : this.isQuanX() && $notify(e, s, i, o(r))),
         !this.isMuteLog)
       ) {
-        let t = [
-          "",
-          "==============📣系统通知📣=============="
-        ];
+        let t = ["", "==============📣系统通知📣=============="];
         (t.push(e),
           s && t.push(s),
           i && t.push(i),
@@ -635,10 +527,7 @@ function Env(t, e) {
         console.log(t.join(this.logSeparator)));
     }
     logErr(t, e) {
-      const s =
-        !this.isSurge() &&
-        !this.isQuanX() &&
-        !this.isLoon();
+      const s = !this.isSurge() && !this.isQuanX() && !this.isLoon();
       s
         ? this.log("", `❗️${this.name}, 错误!`, t.stack)
         : this.log("", `❗️${this.name}, 错误!`, t);
@@ -651,10 +540,7 @@ function Env(t, e) {
         s = (e - this.startTime) / 1e3;
       (this.log("", `🔔${this.name}, 结束! 🕛 ${s} 秒`),
         this.log(),
-        (this.isSurge() ||
-          this.isQuanX() ||
-          this.isLoon()) &&
-          $done(t));
+        (this.isSurge() || this.isQuanX() || this.isLoon()) && $done(t));
     }
   })(t, e);
 }

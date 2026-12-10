@@ -85,8 +85,7 @@ async function showmsg() {
   (($.subt = "\n"),
     $.msg($.name, $.subt, $.msr, {
       "open-url": "https://t.me/ddgksf2021",
-      "media-url":
-        "https://s2.loli.net/2024/07/27/vaK6ExBzHgsW98e.png"
+      "media-url": "https://s2.loli.net/2024/07/27/vaK6ExBzHgsW98e.png"
     }));
 }
 (async () => {

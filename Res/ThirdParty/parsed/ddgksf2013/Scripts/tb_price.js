@@ -26,8 +26,7 @@ if (url.indexOf(path1) != -1) {
         let host = "trade-acs.m.taobao.com";
         if (element.host == host) {
           element.ips = [];
-          if (consoleLog)
-            console.log(JSON.stringify(element));
+          if (consoleLog) console.log(JSON.stringify(element));
         }
       }
     }
@@ -37,9 +36,8 @@ if (url.indexOf(path1) != -1) {
     let headers = $request.headers;
     let body = $request.body;
     if (
-      headers["User-Agent"].indexOf(
-        "%E6%89%8B%E6%9C%BA%E6%B7%98%E5%AE%9D"
-      ) != -1
+      headers["User-Agent"].indexOf("%E6%89%8B%E6%9C%BA%E6%B7%98%E5%AE%9D") !=
+      -1
     ) {
       let json = Qs2Json(body);
       let domain = json.domain.split(" ");
@@ -73,15 +71,12 @@ if (url.indexOf(path2) != -1) {
         let trade = null;
         let vertical = null;
         if (value.global) {
-          tradeConsumerProtection =
-            value.global.data.tradeConsumerProtection;
-          consumerProtection =
-            value.global.data.consumerProtection;
+          tradeConsumerProtection = value.global.data.tradeConsumerProtection;
+          consumerProtection = value.global.data.consumerProtection;
           trade = value.global.data.trade;
           vertical = value.global.data.vertical;
         } else {
-          tradeConsumerProtection =
-            value.tradeConsumerProtection;
+          tradeConsumerProtection = value.tradeConsumerProtection;
           consumerProtection = value.consumerProtection;
           trade = value.trade;
           vertical = value.vertical;
@@ -90,10 +85,7 @@ if (url.indexOf(path2) != -1) {
           $done({ body });
           sendNotify(data, shareUrl);
         } else {
-          if (
-            vertical &&
-            vertical.hasOwnProperty("tmallhkDirectSale")
-          ) {
+          if (vertical && vertical.hasOwnProperty("tmallhkDirectSale")) {
             // if (value.global) {
             //     value.global.data["tradeConsumerProtection"] = customTradeConsumerProtection()
             //     value.global.data.tradeConsumerProtection = setTradeConsumerProtection(data, value.global.data.tradeConsumerProtection)
@@ -104,11 +96,10 @@ if (url.indexOf(path2) != -1) {
             $done({ body });
             sendNotify(data, shareUrl);
           } else if (tradeConsumerProtection) {
-            tradeConsumerProtection =
-              setTradeConsumerProtection(
-                data,
-                tradeConsumerProtection
-              );
+            tradeConsumerProtection = setTradeConsumerProtection(
+              data,
+              tradeConsumerProtection
+            );
           } else {
             consumerProtection = setConsumerProtection(
               data,
@@ -145,8 +136,7 @@ function sendNotify(data, shareUrl) {
 }
 
 function setConsumerProtection(data, consumerProtection) {
-  let basicService =
-    consumerProtection.serviceProtection.basicService;
+  let basicService = consumerProtection.serviceProtection.basicService;
   let items = consumerProtection.items;
   if (data.ok == 1 && data.single) {
     const lower = lowerMsgs(data.single);
@@ -166,32 +156,21 @@ function setConsumerProtection(data, consumerProtection) {
   return consumerProtection;
 }
 
-function setTradeConsumerProtection(
-  data,
-  tradeConsumerProtection
-) {
-  let service =
-    tradeConsumerProtection.tradeConsumerService.service;
+function setTradeConsumerProtection(data, tradeConsumerProtection) {
+  let service = tradeConsumerProtection.tradeConsumerService.service;
   if (data.ok == 1 && data.single) {
     const lower = lowerMsgs(data.single);
     const tip = data.PriceRemark.Tip;
     const tbitems = priceSummary(data)[0];
-    const item = customItem(
-      lower[1],
-      `${lower[0]} ${tip}（仅供参考）`
-    );
-    let nonService =
-      tradeConsumerProtection.tradeConsumerService
-        .nonService;
+    const item = customItem(lower[1], `${lower[0]} ${tip}（仅供参考）`);
+    let nonService = tradeConsumerProtection.tradeConsumerService.nonService;
     service.items = service.items.concat(nonService.items);
     nonService.title = "价格详情";
     nonService.items = tbitems;
     service.items.unshift(item);
   }
   if (data.ok == 0 && data.msg.length > 0) {
-    service.items.unshift(
-      customItem("暂无历史价格", data.msg)
-    );
+    service.items.unshift(customItem("暂无历史价格", data.msg));
   }
   return tradeConsumerProtection;
 }
@@ -199,8 +178,7 @@ function setTradeConsumerProtection(
 function lowerMsgs(data) {
   const lower = data.lowerPriceyh;
   const lowerDate = dateFormat(data.lowerDateyh);
-  const lowerMsg =
-    "最低到手价：¥" + String(lower) + `（${lowerDate}）`;
+  const lowerMsg = "最低到手价：¥" + String(lower) + `（${lowerDate}）`;
   const lowerMsg1 = "历史最低¥" + String(lower);
   return [lowerMsg, lowerMsg1];
 }
@@ -210,9 +188,7 @@ function priceSummary(data) {
   let summary = "";
   let listPriceDetail = data.PriceRemark.ListPriceDetail;
   listPriceDetail.pop();
-  let list = listPriceDetail.concat(
-    historySummary(data.single)
-  );
+  let list = listPriceDetail.concat(historySummary(data.single));
   list.forEach((item, index) => {
     if (item.Name == "双11价格") {
       item.Name = "双十一价格";
@@ -268,28 +244,19 @@ function historySummary(single) {
         lowest60.price = price;
         lowest60.Price = `¥${String(price)}`;
         lowest60.Date = date;
-        lowest60.Difference = difference(
-          currentPrice,
-          price
-        );
+        lowest60.Difference = difference(currentPrice, price);
       }
       if (index < 180 && price <= lowest180.price) {
         lowest180.price = price;
         lowest180.Price = `¥${String(price)}`;
         lowest180.Date = date;
-        lowest180.Difference = difference(
-          currentPrice,
-          price
-        );
+        lowest180.Difference = difference(currentPrice, price);
       }
       if (index < 360 && price <= lowest360.price) {
         lowest360.price = price;
         lowest360.Price = `¥${String(price)}`;
         lowest360.Date = date;
-        lowest360.Difference = difference(
-          currentPrice,
-          price
-        );
+        lowest360.Difference = difference(currentPrice, price);
       }
     }
   });
@@ -317,27 +284,20 @@ function add(arg1, arg2) {
     d2 = arg2Arr.length == 2 ? arg2Arr[1] : "";
   var maxLen = Math.max(d1.length, d2.length);
   var m = Math.pow(10, maxLen);
-  var result = Number(
-    ((arg1 * m + arg2 * m) / m).toFixed(maxLen)
-  );
+  var result = Number(((arg1 * m + arg2 * m) / m).toFixed(maxLen));
   var d = arguments[2];
-  return typeof d === "number"
-    ? Number(result.toFixed(d))
-    : result;
+  return typeof d === "number" ? Number(result.toFixed(d)) : result;
 }
 
 function requestPrice(share_url, callback) {
   const options = {
     url: "https://apapia-history.manmanbuy.com/ChromeWidgetServices/WidgetServices.ashx",
     headers: {
-      "Content-Type":
-        "application/x-www-form-urlencoded;charset=utf-8",
+      "Content-Type": "application/x-www-form-urlencoded;charset=utf-8",
       "User-Agent":
         "Mozilla/5.0 (iPhone; CPU iPhone OS 13_1_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 - mmbWebBrowse - ios"
     },
-    body:
-      "methodName=getHistoryTrend&p_url=" +
-      encodeURIComponent(share_url)
+    body: "methodName=getHistoryTrend&p_url=" + encodeURIComponent(share_url)
   };
   $tool.post(options, function (error, response, data) {
     if (!error) {
@@ -352,22 +312,15 @@ function requestPrice(share_url, callback) {
 
 function dateFormat(cellval) {
   const date = new Date(
-    parseInt(
-      cellval.replace("/Date(", "").replace(")/", ""),
-      10
-    )
+    parseInt(cellval.replace("/Date(", "").replace(")/", ""), 10)
   );
   const month =
     date.getMonth() + 1 < 10
       ? "0" + (date.getMonth() + 1)
       : date.getMonth() + 1;
   const currentDate =
-    date.getDate() < 10
-      ? "0" + date.getDate()
-      : date.getDate();
-  return (
-    date.getFullYear() + "-" + month + "-" + currentDate
-  );
+    date.getDate() < 10 ? "0" + date.getDate() : date.getDate();
+  return date.getFullYear() + "-" + month + "-" + currentDate;
 }
 
 function getSpace(length) {
@@ -446,10 +399,7 @@ Date.prototype.format = function (fmt) {
   for (var k in o) {
     if (new RegExp("(" + k + ")").test(fmt)) {
       if (k == "y+") {
-        fmt = fmt.replace(
-          RegExp.$1,
-          ("" + o[k]).substr(4 - RegExp.$1.length)
-        );
+        fmt = fmt.replace(RegExp.$1, ("" + o[k]).substr(4 - RegExp.$1.length));
       } else if (k == "S+") {
         var lens = RegExp.$1.length;
         lens = lens == 1 ? 3 : lens;
@@ -486,12 +436,8 @@ function Tool() {
   this.isResponse = typeof $response != "undefined";
   this.notify = (title, subtitle, message) => {
     if (_isQuanX) $notify(title, subtitle, message);
-    if (_isSurge)
-      $notification.post(title, subtitle, message);
-    if (_node)
-      console.log(
-        JSON.stringify({ title, subtitle, message })
-      );
+    if (_isSurge) $notification.post(title, subtitle, message);
+    if (_node) console.log(JSON.stringify({ title, subtitle, message }));
   };
   this.write = (value, key) => {
     if (_isQuanX) return $prefs.setValueForKey(value, key);
@@ -503,8 +449,7 @@ function Tool() {
   };
   this.get = (options, callback) => {
     if (_isQuanX) {
-      if (typeof options == "string")
-        options = { url: options };
+      if (typeof options == "string") options = { url: options };
       options["method"] = "GET";
       $task.fetch(options).then(
         (response) => {
@@ -524,8 +469,7 @@ function Tool() {
   };
   this.post = (options, callback) => {
     if (_isQuanX) {
-      if (typeof options == "string")
-        options = { url: options };
+      if (typeof options == "string") options = { url: options };
       options["method"] = "POST";
       $task.fetch(options).then(
         (response) => {
@@ -539,12 +483,9 @@ function Tool() {
         callback(error, _status(response), body);
       });
     if (_node)
-      _node.request.post(
-        options,
-        (error, response, body) => {
-          callback(error, _status(response), body);
-        }
-      );
+      _node.request.post(options, (error, response, body) => {
+        callback(error, _status(response), body);
+      });
   };
   _status = (response) => {
     if (response) {
@@ -560,8 +501,7 @@ function Tool() {
 
 function Base64() {
   // private property
-  _keyStr =
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+  _keyStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
   // public method for encoding
   this.encode = function (input) {
     var output = "";
@@ -629,9 +569,7 @@ function Base64() {
         utftext += String.fromCharCode((c & 63) | 128);
       } else {
         utftext += String.fromCharCode((c >> 12) | 224);
-        utftext += String.fromCharCode(
-          ((c >> 6) & 63) | 128
-        );
+        utftext += String.fromCharCode(((c >> 6) & 63) | 128);
         utftext += String.fromCharCode((c & 63) | 128);
       }
     }
@@ -649,9 +587,7 @@ function Base64() {
         i++;
       } else if (c > 191 && c < 224) {
         c2 = utftext.charCodeAt(i + 1);
-        string += String.fromCharCode(
-          ((c & 31) << 6) | (c2 & 63)
-        );
+        string += String.fromCharCode(((c & 31) << 6) | (c2 & 63));
         i += 2;
       } else {
         c2 = utftext.charCodeAt(i + 1);

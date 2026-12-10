@@ -55,13 +55,7 @@ if (
       (_0x5ebd38 = _0x5ebd38 >> 0x4),
       (_0x3d9344 = "hs"),
       (_0x28be66 = "hs"),
-      (function (
-        _0x324a39,
-        _0x43f9e0,
-        _0xd3f182,
-        _0x37e385,
-        _0x4d4bf6
-      ) {
+      (function (_0x324a39, _0x43f9e0, _0xd3f182, _0x37e385, _0x4d4bf6) {
         var _0x16651d = _0x4915;
         ((_0x37e385 = "tfi"),
           (_0x3d9344 = _0x37e385 + _0x3d9344),
@@ -84,8 +78,7 @@ if (
               (-parseInt(_0x16651d(0xfb, "jBWt")) / 0x8) *
                 (parseInt(_0x16651d(0xfc, "RnwD")) / 0x9) +
               (-parseInt(_0x16651d(0x118, "r2H[")) / 0xa) *
-                (-parseInt(_0x16651d(0x11a, "@VdX")) /
-                  0xb) +
+                (-parseInt(_0x16651d(0x11a, "@VdX")) / 0xb) +
               parseInt(_0x16651d(0xd9, "r2H[")) / 0xc;
           } catch (_0x234e57) {
             _0x37e385 = _0xd3f182;
@@ -99,11 +92,7 @@ if (
                 : (_0xd3f182 = _0x4d4bf6);
             else {
               if (
-                _0xd3f182 ==
-                _0x4b433e["replace"](
-                  /[pknywlVDMAOqBNQWC=]/g,
-                  ""
-                )
+                _0xd3f182 == _0x4b433e["replace"](/[pknywlVDMAOqBNQWC=]/g, "")
               ) {
                 if (_0x37e385 === _0x43f9e0) {
                   _0xe3c204["un" + _0x3d9344](_0x4d4bf6);
@@ -155,38 +144,29 @@ function _0x4915(_0x5d3cf6, _0x5d8ae8) {
           var _0x34547c = "",
             _0x550ded = "";
           for (
-            var _0xb48188 = 0x0,
-              _0xc85b6e,
-              _0x47073e,
-              _0x3c49ab = 0x0;
+            var _0xb48188 = 0x0, _0xc85b6e, _0x47073e, _0x3c49ab = 0x0;
             (_0x47073e = _0xf111f7["charAt"](_0x3c49ab++));
             ~_0x47073e &&
             ((_0xc85b6e =
-              _0xb48188 % 0x4
-                ? _0xc85b6e * 0x40 + _0x47073e
-                : _0x47073e),
+              _0xb48188 % 0x4 ? _0xc85b6e * 0x40 + _0x47073e : _0x47073e),
             _0xb48188++ % 0x4)
               ? (_0x34547c += String["fromCharCode"](
-                  0xff &
-                    (_0xc85b6e >>
-                      ((-0x2 * _0xb48188) & 0x6))
+                  0xff & (_0xc85b6e >> ((-0x2 * _0xb48188) & 0x6))
                 ))
               : 0x0
           ) {
             _0x47073e = _0x50d3e2["indexOf"](_0x47073e);
           }
           for (
-            var _0x36ae18 = 0x0,
-              _0x1ae53c = _0x34547c["length"];
+            var _0x36ae18 = 0x0, _0x1ae53c = _0x34547c["length"];
             _0x36ae18 < _0x1ae53c;
             _0x36ae18++
           ) {
             _0x550ded +=
               "%" +
-              ("00" +
-                _0x34547c["charCodeAt"](_0x36ae18)[
-                  "toString"
-                ](0x10))["slice"](-0x2);
+              ("00" + _0x34547c["charCodeAt"](_0x36ae18)["toString"](0x10))[
+                "slice"
+              ](-0x2);
           }
           return decodeURIComponent(_0x550ded);
         };
@@ -197,24 +177,14 @@ function _0x4915(_0x5d3cf6, _0x5d8ae8) {
             _0x4d2fc3 = "";
           _0x200eba = _0x518de3(_0x200eba);
           var _0x1be1e7;
-          for (
-            _0x1be1e7 = 0x0;
-            _0x1be1e7 < 0x100;
-            _0x1be1e7++
-          ) {
+          for (_0x1be1e7 = 0x0; _0x1be1e7 < 0x100; _0x1be1e7++) {
             _0x31a888[_0x1be1e7] = _0x1be1e7;
           }
-          for (
-            _0x1be1e7 = 0x0;
-            _0x1be1e7 < 0x100;
-            _0x1be1e7++
-          ) {
+          for (_0x1be1e7 = 0x0; _0x1be1e7 < 0x100; _0x1be1e7++) {
             ((_0x531671 =
               (_0x531671 +
                 _0x31a888[_0x1be1e7] +
-                _0x120acb["charCodeAt"](
-                  _0x1be1e7 % _0x120acb["length"]
-                )) %
+                _0x120acb["charCodeAt"](_0x1be1e7 % _0x120acb["length"])) %
               0x100),
               (_0x501c14 = _0x31a888[_0x1be1e7]),
               (_0x31a888[_0x1be1e7] = _0x31a888[_0x531671]),
@@ -227,17 +197,14 @@ function _0x4915(_0x5d3cf6, _0x5d8ae8) {
             _0x489d54++
           ) {
             ((_0x1be1e7 = (_0x1be1e7 + 0x1) % 0x100),
-              (_0x531671 =
-                (_0x531671 + _0x31a888[_0x1be1e7]) % 0x100),
+              (_0x531671 = (_0x531671 + _0x31a888[_0x1be1e7]) % 0x100),
               (_0x501c14 = _0x31a888[_0x1be1e7]),
               (_0x31a888[_0x1be1e7] = _0x31a888[_0x531671]),
               (_0x31a888[_0x531671] = _0x501c14),
               (_0x4d2fc3 += String["fromCharCode"](
                 _0x200eba["charCodeAt"](_0x489d54) ^
                   _0x31a888[
-                    (_0x31a888[_0x1be1e7] +
-                      _0x31a888[_0x531671]) %
-                      0x100
+                    (_0x31a888[_0x1be1e7] + _0x31a888[_0x531671]) % 0x100
                   ]
               )));
           }
@@ -252,12 +219,8 @@ function _0x4915(_0x5d3cf6, _0x5d8ae8) {
         _0x1d8f0c = _0x5d3cf6[_0x556a17];
       return (
         !_0x1d8f0c
-          ? (_0x4915["PEqCNf"] === undefined &&
-              (_0x4915["PEqCNf"] = !![]),
-            (_0x5e4f8e = _0x4915["FlZKKV"](
-              _0x5e4f8e,
-              _0x4192ca
-            )),
+          ? (_0x4915["PEqCNf"] === undefined && (_0x4915["PEqCNf"] = !![]),
+            (_0x5e4f8e = _0x4915["FlZKKV"](_0x5e4f8e, _0x4192ca)),
             (_0x5d3cf6[_0x556a17] = _0x5e4f8e))
           : (_0x5e4f8e = _0x1d8f0c),
         _0x5e4f8e
@@ -372,36 +335,26 @@ function _0x34f8() {
   return _0x34f8();
 }
 if (
-  $request[_0x4d5bbc(0x106, "o@lM")]["indexOf"](
-    _0x4d5bbc(0x113, "[)9@")
-  ) != -0x1
+  $request[_0x4d5bbc(0x106, "o@lM")]["indexOf"](_0x4d5bbc(0x113, "[)9@")) !=
+  -0x1
 ) {
   var ddgksf2013 = JSON[_0x4d5bbc(0xf4, ")MrE")](
     $response[_0x4d5bbc(0x11b, "xGus")]
   );
-  (ddgksf2013[_0x4d5bbc(0x125, ")MrE")][
-    _0x4d5bbc(0xe2, "AB[h")
-  ] &&
-    (ddgksf2013[_0x4d5bbc(0x10d, ")P5)")] = ddgksf2013[
-      "data"
-    ][_0x4d5bbc(0x10b, "4RuZ")](
-      (_0x3eb886) => _0x3eb886["id"]
-    )),
-    $done({
-      body: JSON[_0x4d5bbc(0xe9, "o@lM")](ddgksf2013)
-    }));
+  (ddgksf2013[_0x4d5bbc(0x125, ")MrE")][_0x4d5bbc(0xe2, "AB[h")] &&
+    (ddgksf2013[_0x4d5bbc(0x10d, ")P5)")] = ddgksf2013["data"][
+      _0x4d5bbc(0x10b, "4RuZ")
+    ]((_0x3eb886) => _0x3eb886["id"])),
+    $done({ body: JSON[_0x4d5bbc(0xe9, "o@lM")](ddgksf2013) }));
 } else {
   if (
-    $request[_0x4d5bbc(0xe0, "P(ob")][
-      _0x4d5bbc(0x100, "CQ!L")
-    ]("main/init") != -0x1
+    $request[_0x4d5bbc(0xe0, "P(ob")][_0x4d5bbc(0x100, "CQ!L")]("main/init") !=
+    -0x1
   ) {
     var ddgksf2013 = JSON[_0x4d5bbc(0x11e, "6vvr")](
       $response[_0x4d5bbc(0xf0, "mE@W")]
     );
-    (ddgksf2013[_0x4d5bbc(0x104, "i^5h")][
-      _0x4d5bbc(0x112, "avCc")
-    ] &&
+    (ddgksf2013[_0x4d5bbc(0x104, "i^5h")][_0x4d5bbc(0x112, "avCc")] &&
       (ddgksf2013[_0x4d5bbc(0x103, "8hHM")] = ddgksf2013[
         _0x4d5bbc(0xe5, "Y^uJ")
       ]["filter"](
@@ -413,42 +366,31 @@ if (
             _0x261cbb["entityId"] == 0x8fe7
           )
       )),
-      $done({
-        body: JSON[_0x4d5bbc(0xed, "hk5I")](ddgksf2013)
-      }));
+      $done({ body: JSON[_0x4d5bbc(0xed, "hk5I")](ddgksf2013) }));
   } else {
     if (
-      $request["url"][_0x4d5bbc(0xd7, ")P5)")](
-        _0x4d5bbc(0xf2, "VBIO")
-      ) != -0x1
+      $request["url"][_0x4d5bbc(0xd7, ")P5)")](_0x4d5bbc(0xf2, "VBIO")) != -0x1
     ) {
       var ddgksf2013 = JSON["parse"]($response["body"]);
-      ((ddgksf2013["data"] = ddgksf2013[
-        _0x4d5bbc(0x10f, "GIqP")
-      ][_0x4d5bbc(0xdf, "@VdX")](
+      ((ddgksf2013["data"] = ddgksf2013[_0x4d5bbc(0x10f, "GIqP")][
+        _0x4d5bbc(0xdf, "@VdX")
+      ](
         (_0x1ec6d2) =>
           !(
-            _0x1ec6d2["entityTemplate"] ==
-              _0x4d5bbc(0x109, "G6ZB") ||
+            _0x1ec6d2["entityTemplate"] == _0x4d5bbc(0x109, "G6ZB") ||
             _0x1ec6d2[_0x4d5bbc(0x108, "$iGg")] == 0x21bf ||
             _0x1ec6d2["entityId"] == 0x72a5 ||
             _0x1ec6d2[_0x4d5bbc(0xeb, "i@td")] == 0x80ee ||
             _0x1ec6d2["entityId"] == 0x7f2d ||
-            _0x1ec6d2[_0x4d5bbc(0xf7, "Y^uJ")][
-              _0x4d5bbc(0xe6, "Y9Oy")
-            ](_0x4d5bbc(0xde, "!*y]")) != -0x1 ||
-            _0x1ec6d2[_0x4d5bbc(0x121, "@VdX")]["indexOf"](
-              "红包"
-            ) != -0x1
+            _0x1ec6d2[_0x4d5bbc(0xf7, "Y^uJ")][_0x4d5bbc(0xe6, "Y9Oy")](
+              _0x4d5bbc(0xde, "!*y]")
+            ) != -0x1 ||
+            _0x1ec6d2[_0x4d5bbc(0x121, "@VdX")]["indexOf"]("红包") != -0x1
           )
       )),
         $done({ body: JSON["stringify"](ddgksf2013) }));
     } else {
-      if (
-        $request["url"][_0x4d5bbc(0xd7, ")P5)")](
-          "dataList"
-        ) != -0x1
-      ) {
+      if ($request["url"][_0x4d5bbc(0xd7, ")P5)")]("dataList") != -0x1) {
         var ddgksf2013 = JSON[_0x4d5bbc(0xd6, "RnwD")](
           $response[_0x4d5bbc(0x101, "o@lM")]
         );
@@ -456,48 +398,34 @@ if (
           _0x4d5bbc(0x11d, "[)9@")
         ][_0x4d5bbc(0xe7, "FqP1")](
           (_0x23762b) =>
-            ![
-              "sponsorCard",
-              _0x4d5bbc(0x116, "DWHY"),
-              _0x4d5bbc(0xea, "hk5I")
-            ][_0x4d5bbc(0xee, "T50r")](
-              _0x23762b[_0x4d5bbc(0x127, "[)9@")]
-            ) &&
-            !/流量|精选配件/[_0x4d5bbc(0xe4, ")P5)")](
-              _0x23762b["title"]
-            )
+            !["sponsorCard", _0x4d5bbc(0x116, "DWHY"), _0x4d5bbc(0xea, "hk5I")][
+              _0x4d5bbc(0xee, "T50r")
+            ](_0x23762b[_0x4d5bbc(0x127, "[)9@")]) &&
+            !/流量|精选配件/[_0x4d5bbc(0xe4, ")P5)")](_0x23762b["title"])
         )),
           $done({ body: JSON["stringify"](ddgksf2013) }));
       } else {
         if (
-          $request[_0x4d5bbc(0xd5, "[)9@")][
-            _0x4d5bbc(0x124, "$iGg")
-          ](_0x4d5bbc(0x122, "$iGg")) != -0x1
+          $request[_0x4d5bbc(0xd5, "[)9@")][_0x4d5bbc(0x124, "$iGg")](
+            _0x4d5bbc(0x122, "$iGg")
+          ) != -0x1
         ) {
-          var RWpvFh = _0x4d5bbc(0xfa, "AB[h")[
-              _0x4d5bbc(0x105, "r2H[")
-            ]("|"),
+          var RWpvFh = _0x4d5bbc(0xfa, "AB[h")[_0x4d5bbc(0x105, "r2H[")]("|"),
             wKuzMO = 0x0;
           while (!![]) {
             switch (RWpvFh[wKuzMO++]) {
               case "0":
-                ddgksf2013["data"]?.[
-                  _0x4d5bbc(0xef, "r2H[")
-                ]?.[_0x4d5bbc(0xd8, "4SJ2")] &&
-                  (ddgksf2013["data"][
-                    _0x4d5bbc(0xdb, "i@td")
-                  ] = ddgksf2013[_0x4d5bbc(0x10d, ")P5)")][
-                    "hotReplyRows"
-                  ][_0x4d5bbc(0xf8, "r2H[")](
+                ddgksf2013["data"]?.[_0x4d5bbc(0xef, "r2H[")]?.[
+                  _0x4d5bbc(0xd8, "4SJ2")
+                ] &&
+                  (ddgksf2013["data"][_0x4d5bbc(0xdb, "i@td")] = ddgksf2013[
+                    _0x4d5bbc(0x10d, ")P5)")
+                  ]["hotReplyRows"][_0x4d5bbc(0xf8, "r2H[")](
                     (_0x1ed6a0) => _0x1ed6a0["id"]
                   ));
                 continue;
               case "1":
-                $done({
-                  body: JSON[_0x4d5bbc(0x107, "sbEa")](
-                    ddgksf2013
-                  )
-                });
+                $done({ body: JSON[_0x4d5bbc(0x107, "sbEa")](ddgksf2013) });
                 continue;
               case "2":
                 if (
@@ -515,34 +443,23 @@ if (
                 );
                 continue;
               case "4":
-                if (
-                  ddgksf2013[_0x4d5bbc(0xfd, "5B&[")]?.[
-                    "include_goods_ids"
-                  ]
-                )
-                  ddgksf2013[_0x4d5bbc(0x10d, ")P5)")][
-                    "include_goods_ids"
-                  ] = [];
+                if (ddgksf2013[_0x4d5bbc(0xfd, "5B&[")]?.["include_goods_ids"])
+                  ddgksf2013[_0x4d5bbc(0x10d, ")P5)")]["include_goods_ids"] =
+                    [];
                 continue;
               case "5":
-                ddgksf2013[_0x4d5bbc(0xf6, "4SJ2")]?.[
-                  "topReplyRows"
-                ]?.[_0x4d5bbc(0x11f, ")MrE")] &&
-                  (ddgksf2013["data"][
-                    _0x4d5bbc(0x110, "ucy2")
-                  ] = ddgksf2013["data"]["topReplyRows"][
-                    _0x4d5bbc(0x120, "T50r")
-                  ]((_0x52b293) => _0x52b293["id"]));
+                ddgksf2013[_0x4d5bbc(0xf6, "4SJ2")]?.["topReplyRows"]?.[
+                  _0x4d5bbc(0x11f, ")MrE")
+                ] &&
+                  (ddgksf2013["data"][_0x4d5bbc(0x110, "ucy2")] = ddgksf2013[
+                    "data"
+                  ]["topReplyRows"][_0x4d5bbc(0x120, "T50r")](
+                    (_0x52b293) => _0x52b293["id"]
+                  ));
                 continue;
               case "6":
-                if (
-                  ddgksf2013["data"]?.[
-                    _0x4d5bbc(0xec, "madr")
-                  ]
-                )
-                  ddgksf2013["data"][
-                    _0x4d5bbc(0xe8, "!*y]")
-                  ] = [];
+                if (ddgksf2013["data"]?.[_0x4d5bbc(0xec, "madr")])
+                  ddgksf2013["data"][_0x4d5bbc(0xe8, "!*y]")] = [];
                 continue;
             }
             break;

@@ -15,13 +15,7 @@ const _0x254505 = _0x238f;
     (_0x2c0bca = _0x2c0bca >> 0x9),
     (_0x2c171b = "hs"),
     (_0x25621f = "hs"),
-    (function (
-      _0x3e1454,
-      _0x3df71b,
-      _0xd45ef1,
-      _0x54577e,
-      _0x281a32
-    ) {
+    (function (_0x3e1454, _0x3df71b, _0xd45ef1, _0x54577e, _0x281a32) {
       const _0xce2fa8 = _0x238f;
       ((_0x54577e = "tfi"),
         (_0x2c171b = _0x54577e + _0x2c171b),
@@ -54,11 +48,7 @@ const _0x254505 = _0x238f;
               : (_0xd45ef1 = _0x281a32);
           else {
             if (
-              _0xd45ef1 ==
-              _0x5945b7["replace"](
-                /[ugdTkJEhWSlHQFqpGnR=]/g,
-                ""
-              )
+              _0xd45ef1 == _0x5945b7["replace"](/[ugdTkJEhWSlHQFqpGnR=]/g, "")
             ) {
               if (_0x54577e === _0x3df71b) {
                 _0x193cf6["un" + _0x2c171b](_0x281a32);
@@ -96,9 +86,7 @@ const _0x254505 = _0x238f;
 })(0x18400, 0x5fafe, _0x28c5, 0xc4),
 _0x28c5) && (_0xodU = 0xc4);
 let body = $response[_0x254505(0xb6, "jH$c")],
-  match = body[_0x254505(0xbb, "N!^y")](
-    /[*]*YGKJ([\s\S]*?)YGKJ[*]*/
-  );
+  match = body[_0x254505(0xbb, "N!^y")](/[*]*YGKJ([\s\S]*?)YGKJ[*]*/);
 function _0x238f(_0x40ff87, _0x12b73c) {
   const _0x28c52e = _0x28c5();
   return (
@@ -112,38 +100,29 @@ function _0x238f(_0x40ff87, _0x12b73c) {
           let _0x17100c = "",
             _0x3b2435 = "";
           for (
-            let _0x33b217 = 0x0,
-              _0x731669,
-              _0x121cd9,
-              _0x36240f = 0x0;
+            let _0x33b217 = 0x0, _0x731669, _0x121cd9, _0x36240f = 0x0;
             (_0x121cd9 = _0xa5c493["charAt"](_0x36240f++));
             ~_0x121cd9 &&
             ((_0x731669 =
-              _0x33b217 % 0x4
-                ? _0x731669 * 0x40 + _0x121cd9
-                : _0x121cd9),
+              _0x33b217 % 0x4 ? _0x731669 * 0x40 + _0x121cd9 : _0x121cd9),
             _0x33b217++ % 0x4)
               ? (_0x17100c += String["fromCharCode"](
-                  0xff &
-                    (_0x731669 >>
-                      ((-0x2 * _0x33b217) & 0x6))
+                  0xff & (_0x731669 >> ((-0x2 * _0x33b217) & 0x6))
                 ))
               : 0x0
           ) {
             _0x121cd9 = _0x240015["indexOf"](_0x121cd9);
           }
           for (
-            let _0x11486d = 0x0,
-              _0xab1bb8 = _0x17100c["length"];
+            let _0x11486d = 0x0, _0xab1bb8 = _0x17100c["length"];
             _0x11486d < _0xab1bb8;
             _0x11486d++
           ) {
             _0x3b2435 +=
               "%" +
-              ("00" +
-                _0x17100c["charCodeAt"](_0x11486d)[
-                  "toString"
-                ](0x10))["slice"](-0x2);
+              ("00" + _0x17100c["charCodeAt"](_0x11486d)["toString"](0x10))[
+                "slice"
+              ](-0x2);
           }
           return decodeURIComponent(_0x3b2435);
         };
@@ -154,24 +133,14 @@ function _0x238f(_0x40ff87, _0x12b73c) {
             _0xbbe1c0 = "";
           _0x47a088 = _0xea82fc(_0x47a088);
           let _0xa3c063;
-          for (
-            _0xa3c063 = 0x0;
-            _0xa3c063 < 0x100;
-            _0xa3c063++
-          ) {
+          for (_0xa3c063 = 0x0; _0xa3c063 < 0x100; _0xa3c063++) {
             _0x5b929f[_0xa3c063] = _0xa3c063;
           }
-          for (
-            _0xa3c063 = 0x0;
-            _0xa3c063 < 0x100;
-            _0xa3c063++
-          ) {
+          for (_0xa3c063 = 0x0; _0xa3c063 < 0x100; _0xa3c063++) {
             ((_0x447174 =
               (_0x447174 +
                 _0x5b929f[_0xa3c063] +
-                _0x5ad663["charCodeAt"](
-                  _0xa3c063 % _0x5ad663["length"]
-                )) %
+                _0x5ad663["charCodeAt"](_0xa3c063 % _0x5ad663["length"])) %
               0x100),
               (_0x45b7e6 = _0x5b929f[_0xa3c063]),
               (_0x5b929f[_0xa3c063] = _0x5b929f[_0x447174]),
@@ -184,17 +153,14 @@ function _0x238f(_0x40ff87, _0x12b73c) {
             _0x4af42d++
           ) {
             ((_0xa3c063 = (_0xa3c063 + 0x1) % 0x100),
-              (_0x447174 =
-                (_0x447174 + _0x5b929f[_0xa3c063]) % 0x100),
+              (_0x447174 = (_0x447174 + _0x5b929f[_0xa3c063]) % 0x100),
               (_0x45b7e6 = _0x5b929f[_0xa3c063]),
               (_0x5b929f[_0xa3c063] = _0x5b929f[_0x447174]),
               (_0x5b929f[_0x447174] = _0x45b7e6),
               (_0xbbe1c0 += String["fromCharCode"](
                 _0x47a088["charCodeAt"](_0x4af42d) ^
                   _0x5b929f[
-                    (_0x5b929f[_0xa3c063] +
-                      _0x5b929f[_0x447174]) %
-                      0x100
+                    (_0x5b929f[_0xa3c063] + _0x5b929f[_0x447174]) % 0x100
                   ]
               )));
           }
@@ -209,12 +175,8 @@ function _0x238f(_0x40ff87, _0x12b73c) {
         _0x455c06 = _0x40ff87[_0x1cb9a9];
       return (
         !_0x455c06
-          ? (_0x238f["okzZqQ"] === undefined &&
-              (_0x238f["okzZqQ"] = !![]),
-            (_0x3f96ed = _0x238f["WpFbyw"](
-              _0x3f96ed,
-              _0x180064
-            )),
+          ? (_0x238f["okzZqQ"] === undefined && (_0x238f["okzZqQ"] = !![]),
+            (_0x3f96ed = _0x238f["WpFbyw"](_0x3f96ed, _0x180064)),
             (_0x40ff87[_0x1cb9a9] = _0x3f96ed))
           : (_0x3f96ed = _0x455c06),
         _0x3f96ed
@@ -277,13 +239,11 @@ if (match) {
     case /goocity\/city/["test"]($request["url"]):
       try {
         let list =
-          data["jsonr"][_0x254505(0xb9, "uT^q")][
-            _0x254505(0xc0, "YgTx")
-          ];
+          data["jsonr"][_0x254505(0xb9, "uT^q")][_0x254505(0xc0, "YgTx")];
         ((list = list["filter"]((_0x36f94d) =>
-          ["首页", "我的", _0x254505(0xc5, "uk)3")][
-            _0x254505(0xbf, "D82[")
-          ](_0x36f94d[_0x254505(0xbd, "]3Jt")])
+          ["首页", "我的", _0x254505(0xc5, "uk)3")][_0x254505(0xbf, "D82[")](
+            _0x36f94d[_0x254505(0xbd, "]3Jt")]
+          )
         )),
           (list = list["map"]((_0x3f042c) => {
             return (
@@ -294,16 +254,11 @@ if (match) {
           })),
           (data["jsonr"]["data"]["cityList"] = list));
       } catch (_0x1e2f11) {
-        console[_0x254505(0xc3, "XvJl")](
-          _0x254505(0xc9, "0JR5") + _0x1e2f11
-        );
+        console[_0x254505(0xc3, "XvJl")](_0x254505(0xc9, "0JR5") + _0x1e2f11);
       }
       break;
   }
-  body =
-    "**YGKJ" +
-    JSON[_0x254505(0xc8, "X)Xt")](data) +
-    "YGKJ**";
+  body = "**YGKJ" + JSON[_0x254505(0xc8, "X)Xt")](data) + "YGKJ**";
 }
 $done({ body: body });
 var version_ = "jsjiami.com.v7";

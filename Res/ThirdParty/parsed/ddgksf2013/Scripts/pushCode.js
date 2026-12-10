@@ -46,8 +46,7 @@ function execDdfactory() {
   return new Promise((resolve) => {
     const url = {
       url:
-        "http://api.turinglabs.net/api/v1/jd/ddfactory/create/" +
-        $.ddfactory,
+        "http://api.turinglabs.net/api/v1/jd/ddfactory/create/" + $.ddfactory,
       headers: {
         "User-Agent":
           "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
@@ -69,8 +68,7 @@ function execJxfactory() {
   return new Promise((resolve) => {
     const url = {
       url:
-        "http://api.turinglabs.net/api/v1/jd/jxfactory/create/" +
-        $.jxfactory,
+        "http://api.turinglabs.net/api/v1/jd/jxfactory/create/" + $.jxfactory,
       headers: {
         "User-Agent":
           "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
@@ -91,9 +89,7 @@ function execJxfactory() {
 function execBean() {
   return new Promise((resolve) => {
     const url = {
-      url:
-        "http://api.turinglabs.net/api/v1/jd/bean/create/" +
-        $.bean,
+      url: "http://api.turinglabs.net/api/v1/jd/bean/create/" + $.bean,
       headers: {
         "User-Agent":
           "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
@@ -114,9 +110,7 @@ function execBean() {
 function execFarm() {
   return new Promise((resolve) => {
     const url = {
-      url:
-        "http://api.turinglabs.net/api/v1/jd/farm/create/" +
-        $.farm,
+      url: "http://api.turinglabs.net/api/v1/jd/farm/create/" + $.farm,
       headers: {
         "User-Agent":
           "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
@@ -137,9 +131,7 @@ function execFarm() {
 function execPet() {
   return new Promise((resolve) => {
     const url = {
-      url:
-        "http://api.turinglabs.net/api/v1/jd/pet/create/" +
-        $.pet,
+      url: "http://api.turinglabs.net/api/v1/jd/pet/create/" + $.pet,
       headers: {
         "User-Agent":
           "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
@@ -160,9 +152,7 @@ function execPet() {
 function execZZ() {
   return new Promise((resolve) => {
     const url = {
-      url:
-        "https://code.chiang.fun/api/v1/jd/jdzz/create/" +
-        $.zz,
+      url: "https://code.chiang.fun/api/v1/jd/jdzz/create/" + $.zz,
       headers: {
         "User-Agent":
           "Mozilla/5.0 (iPhone; CPU iPhone OS 12_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"

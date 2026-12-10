@@ -22,15 +22,12 @@ hostname = m.ctrip.com
 
 *********************************/
 const $ = new Env("CTRIP_DAILY_BONUS");
-const barkKey =
-  ($.isNode() && process.env["CTRIP_BARK_KEY"]) || ""; // bark key
+const barkKey = ($.isNode() && process.env["CTRIP_BARK_KEY"]) || ""; // bark key
 const notifyMsg = [];
 const auth = ""; // '{"account":{"user1":{"auth":"xxx"},"user2":{"auth":"xxx"}}}'
 
 !(async () => {
-  $.logLevel =
-    ($.getdata(`@${$.name}.Debug`) == "true" && "debug") ||
-    "info";
+  $.logLevel = ($.getdata(`@${$.name}.Debug`) == "true" && "debug") || "info";
   const user = JSON.parse(
     auth ||
       $.getdata($.name) ||
@@ -46,8 +43,7 @@ const auth = ""; // '{"account":{"user1":{"auth":"xxx"},"user2":{"auth":"xxx"}}}
     const invalidUser = [];
     for (const i in user.account) {
       const text = [
-        userNum > 1 &&
-          `[账号${notifyMsg.length + 1}(${i.slice(-4)})]`,
+        userNum > 1 && `[账号${notifyMsg.length + 1}(${i.slice(-4)})]`,
         await Checkin(user.account[i].auth),
         await CheckAppletin(user.account[i].auth),
         await Points(user.account[i].auth)
@@ -61,29 +57,19 @@ const auth = ""; // '{"account":{"user1":{"auth":"xxx"},"user2":{"auth":"xxx"}}}
       notifyMsg.push(text);
     }
     invalidUser.forEach(
-      (i) =>
-        delete user.account[i] &&
-        !$.isNode() &&
-        $.setjson(user, $.name)
+      (i) => delete user.account[i] && !$.isNode() && $.setjson(user, $.name)
     );
   } else {
     notifyMsg.push(`未获取授权!`);
   }
 })()
-  .catch(
-    (err) => notifyMsg.push(`错误: ${err}`) && $.error(err)
-  )
+  .catch((err) => notifyMsg.push(`错误: ${err}`) && $.error(err))
   .finally(async () => {
     if (notifyMsg.length) {
       $.msg(`携程旅行`, ``, notifyMsg.join("\n"));
     }
     if (barkKey) {
-      await BarkNotify(
-        $,
-        barkKey,
-        `携程旅行`,
-        notifyMsg.join("\n")
-      );
+      await BarkNotify($, barkKey, `携程旅行`, notifyMsg.join("\n"));
     }
     $.done({});
   });
@@ -98,20 +84,12 @@ function Checkin(key) {
     },
     body: JSON.stringify({ head: { auth: key } })
   };
-  $.debug(
-    `Send checkin request:`,
-    $.toStr(opts, "error", null, 1)
-  );
+  $.debug(`Send checkin request:`, $.toStr(opts, "error", null, 1));
   return $.http
     .post(opts)
     .then((resp) => {
-      $.debug(
-        `Receive checkin request response:`,
-        $.toStr(resp)
-      );
-      resp.body = JSON.parse(
-        (resp.body?.startsWith("{") && resp.body) || "{}"
-      );
+      $.debug(`Receive checkin request response:`, $.toStr(resp));
+      resp.body = JSON.parse((resp.body?.startsWith("{") && resp.body) || "{}");
       if (resp.body.code == 0) {
         return "签到成功";
       } else if (resp.body.code == 400001) {
@@ -138,20 +116,12 @@ function CheckAppletin(key) {
     },
     body: JSON.stringify({ head: { auth: key } })
   };
-  $.debug(
-    `Send checkin request:`,
-    $.toStr(opts, "error", null, 1)
-  );
+  $.debug(`Send checkin request:`, $.toStr(opts, "error", null, 1));
   return $.http
     .post(opts)
     .then((resp) => {
-      $.debug(
-        `Receive checkin request response:`,
-        $.toStr(resp)
-      );
-      resp.body = JSON.parse(
-        (resp.body?.startsWith("{") && resp.body) || "{}"
-      );
+      $.debug(`Receive checkin request response:`, $.toStr(resp));
+      resp.body = JSON.parse((resp.body?.startsWith("{") && resp.body) || "{}");
       if (resp.body.resultCode == 200) {
         return "小程序签到成功";
       } else if (resp.body.resultCode == 500) {
@@ -175,25 +145,14 @@ function Points(key) {
       "User-Agent":
         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21E219 MicroMessenger/8.0.49"
     },
-    body: JSON.stringify({
-      needUserInfo: true,
-      head: { auth: key }
-    })
+    body: JSON.stringify({ needUserInfo: true, head: { auth: key } })
   };
-  $.debug(
-    `Send points request:`,
-    $.toStr(opts, "error", null, 1)
-  );
+  $.debug(`Send points request:`, $.toStr(opts, "error", null, 1));
   return $.http
     .post(opts)
     .then((resp) => {
-      $.debug(
-        `Receive points request response:`,
-        $.toStr(resp)
-      );
-      resp.body = JSON.parse(
-        (resp.body?.startsWith("{") && resp.body) || "{}"
-      );
+      $.debug(`Receive points request response:`, $.toStr(resp));
+      resp.body = JSON.parse((resp.body?.startsWith("{") && resp.body) || "{}");
       if (resp.body.isLogin) {
         return `总积分: ${resp.body.availableCredits || 0}`;
       }
@@ -237,8 +196,7 @@ async function BarkNotify(c, k, t, b) {
             ext_params: { group: t }
           })
         },
-        (e, r, d) =>
-          r && r.status == 200 ? n(1) : n(d || e)
+        (e, r, d) => (r && r.status == 200 ? n(1) : n(d || e))
       );
     });
     if (s === 1) {
@@ -277,12 +235,7 @@ function Env(t, e) {
   }
   return new (class {
     constructor(t, e) {
-      ((this.logLevels = {
-        debug: 0,
-        info: 1,
-        warn: 2,
-        error: 3
-      }),
+      ((this.logLevels = { debug: 0, info: 1, warn: 2, error: 3 }),
         (this.logLevelPrefixs = {
           debug: "[DEBUG] ",
           info: "[INFO] ",
@@ -304,11 +257,9 @@ function Env(t, e) {
         this.log("", `🔔${this.name}, 开始!`));
     }
     getEnv() {
-      return "undefined" != typeof $environment &&
-        $environment["surge-version"]
+      return "undefined" != typeof $environment && $environment["surge-version"]
         ? "Surge"
-        : "undefined" != typeof $environment &&
-            $environment["stash-version"]
+        : "undefined" != typeof $environment && $environment["stash-version"]
           ? "Stash"
           : "undefined" != typeof module && module.exports
             ? "Node.js"
@@ -374,23 +325,14 @@ function Env(t, e) {
     }
     runScript(t, e) {
       return new Promise((s) => {
-        let i = this.getdata(
-          "@chavy_boxjs_userCfgs.httpapi"
-        );
+        let i = this.getdata("@chavy_boxjs_userCfgs.httpapi");
         i = i ? i.replace(/\n/g, "").trim() : i;
-        let o = this.getdata(
-          "@chavy_boxjs_userCfgs.httpapi_timeout"
-        );
-        ((o = o ? 1 * o : 20),
-          (o = e && e.timeout ? e.timeout : o));
+        let o = this.getdata("@chavy_boxjs_userCfgs.httpapi_timeout");
+        ((o = o ? 1 * o : 20), (o = e && e.timeout ? e.timeout : o));
         const [r, a] = i.split("@"),
           n = {
             url: `http://${a}/v1/scripting/evaluate`,
-            body: {
-              script_text: t,
-              mock_type: "cron",
-              timeout: o
-            },
+            body: { script_text: t, mock_type: "cron", timeout: o },
             headers: { "X-Key": r, Accept: "*/*" },
             timeout: o
           };
@@ -401,14 +343,9 @@ function Env(t, e) {
       if (!this.isNode()) return {};
       {
         ((this.fs = this.fs ? this.fs : require("fs")),
-          (this.path = this.path
-            ? this.path
-            : require("path")));
+          (this.path = this.path ? this.path : require("path")));
         const t = this.path.resolve(this.dataFile),
-          e = this.path.resolve(
-            process.cwd(),
-            this.dataFile
-          ),
+          e = this.path.resolve(process.cwd(), this.dataFile),
           s = this.fs.existsSync(t),
           i = !s && this.fs.existsSync(e);
         if (!s && !i) return {};
@@ -425,14 +362,9 @@ function Env(t, e) {
     writedata() {
       if (this.isNode()) {
         ((this.fs = this.fs ? this.fs : require("fs")),
-          (this.path = this.path
-            ? this.path
-            : require("path")));
+          (this.path = this.path ? this.path : require("path")));
         const t = this.path.resolve(this.dataFile),
-          e = this.path.resolve(
-            process.cwd(),
-            this.dataFile
-          ),
+          e = this.path.resolve(process.cwd(), this.dataFile),
           s = this.fs.existsSync(t),
           i = !s && this.fs.existsSync(e),
           o = JSON.stringify(this.data);
@@ -446,25 +378,20 @@ function Env(t, e) {
     lodash_get(t, e, s) {
       const i = e.replace(/\[(\d+)\]/g, ".$1").split(".");
       let o = t;
-      for (const t of i)
-        if (((o = Object(o)[t]), void 0 === o)) return s;
+      for (const t of i) if (((o = Object(o)[t]), void 0 === o)) return s;
       return o;
     }
     lodash_set(t, e, s) {
       return (
         Object(t) !== t ||
-          (Array.isArray(e) ||
-            (e = e.toString().match(/[^.[\]]+/g) || []),
+          (Array.isArray(e) || (e = e.toString().match(/[^.[\]]+/g) || []),
           (e
             .slice(0, -1)
             .reduce(
               (t, s, i) =>
                 Object(t[s]) === t[s]
                   ? t[s]
-                  : (t[s] =
-                      Math.abs(e[i + 1]) >> 0 == +e[i + 1]
-                        ? []
-                        : {}),
+                  : (t[s] = Math.abs(e[i + 1]) >> 0 == +e[i + 1] ? [] : {}),
               t
             )[e[e.length - 1]] = s)),
         t
@@ -493,12 +420,10 @@ function Env(t, e) {
           a = i ? ("null" === r ? null : r || "{}") : "{}";
         try {
           const e = JSON.parse(a);
-          (this.lodash_set(e, o, t),
-            (s = this.setval(JSON.stringify(e), i)));
+          (this.lodash_set(e, o, t), (s = this.setval(JSON.stringify(e), i)));
         } catch (e) {
           const r = {};
-          (this.lodash_set(r, o, t),
-            (s = this.setval(JSON.stringify(r), i)));
+          (this.lodash_set(r, o, t), (s = this.setval(JSON.stringify(r), i)));
         }
       } else s = this.setval(t, e);
       return s;
@@ -513,10 +438,7 @@ function Env(t, e) {
         case "Quantumult X":
           return $prefs.valueForKey(t);
         case "Node.js":
-          return (
-            (this.data = this.loaddata()),
-            this.data[t]
-          );
+          return ((this.data = this.loaddata()), this.data[t]);
         default:
           return (this.data && this.data[t]) || null;
       }
@@ -543,12 +465,8 @@ function Env(t, e) {
     }
     initGotEnv(t) {
       ((this.got = this.got ? this.got : require("got")),
-        (this.cktough = this.cktough
-          ? this.cktough
-          : require("tough-cookie")),
-        (this.ckjar = this.ckjar
-          ? this.ckjar
-          : new this.cktough.CookieJar()),
+        (this.cktough = this.cktough ? this.cktough : require("tough-cookie")),
+        (this.ckjar = this.ckjar ? this.ckjar : new this.cktough.CookieJar()),
         t &&
           ((t.headers = t.headers ? t.headers : {}),
           t &&
@@ -565,12 +483,10 @@ function Env(t, e) {
           delete t.headers["Content-Length"],
           delete t.headers["content-type"],
           delete t.headers["content-length"]),
-        t.params &&
-          (t.url += "?" + this.queryStr(t.params)),
+        t.params && (t.url += "?" + this.queryStr(t.params)),
         void 0 === t.followRedirect ||
           t.followRedirect ||
-          ((this.isSurge() || this.isLoon()) &&
-            (t["auto-redirect"] = !1),
+          ((this.isSurge() || this.isLoon()) && (t["auto-redirect"] = !1),
           this.isQuanX() &&
             (t.opts
               ? (t.opts.redirection = !1)
@@ -585,24 +501,19 @@ function Env(t, e) {
           (this.isSurge() &&
             this.isNeedRewrite &&
             ((t.headers = t.headers || {}),
-            Object.assign(t.headers, {
-              "X-Surge-Skip-Scripting": !1
-            })),
+            Object.assign(t.headers, { "X-Surge-Skip-Scripting": !1 })),
             $httpClient.get(t, (t, s, i) => {
               (!t &&
                 s &&
                 ((s.body = i),
-                (s.statusCode = s.status
-                  ? s.status
-                  : s.statusCode),
+                (s.statusCode = s.status ? s.status : s.statusCode),
                 (s.status = s.statusCode)),
                 e(t, s, i));
             }));
           break;
         case "Quantumult X":
           (this.isNeedRewrite &&
-            ((t.opts = t.opts || {}),
-            Object.assign(t.opts, { hints: !1 })),
+            ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
             $task.fetch(t).then(
               (t) => {
                 const {
@@ -668,34 +579,26 @@ function Env(t, e) {
                 },
                 (t) => {
                   const { message: i, response: o } = t;
-                  e(
-                    i,
-                    o,
-                    o && s.decode(o.rawBody, this.encoding)
-                  );
+                  e(i, o, o && s.decode(o.rawBody, this.encoding));
                 }
               ));
           break;
       }
     }
     post(t, e = () => {}) {
-      const s = t.method
-        ? t.method.toLocaleLowerCase()
-        : "post";
+      const s = t.method ? t.method.toLocaleLowerCase() : "post";
       switch (
         (t.body &&
           t.headers &&
           !t.headers["Content-Type"] &&
           !t.headers["content-type"] &&
-          (t.headers["content-type"] =
-            "application/x-www-form-urlencoded"),
+          (t.headers["content-type"] = "application/x-www-form-urlencoded"),
         t.headers &&
           (delete t.headers["Content-Length"],
           delete t.headers["content-length"]),
         void 0 === t.followRedirect ||
           t.followRedirect ||
-          ((this.isSurge() || this.isLoon()) &&
-            (t["auto-redirect"] = !1),
+          ((this.isSurge() || this.isLoon()) && (t["auto-redirect"] = !1),
           this.isQuanX() &&
             (t.opts
               ? (t.opts.redirection = !1)
@@ -710,16 +613,12 @@ function Env(t, e) {
           (this.isSurge() &&
             this.isNeedRewrite &&
             ((t.headers = t.headers || {}),
-            Object.assign(t.headers, {
-              "X-Surge-Skip-Scripting": !1
-            })),
+            Object.assign(t.headers, { "X-Surge-Skip-Scripting": !1 })),
             $httpClient[s](t, (t, s, i) => {
               (!t &&
                 s &&
                 ((s.body = i),
-                (s.statusCode = s.status
-                  ? s.status
-                  : s.statusCode),
+                (s.statusCode = s.status ? s.status : s.statusCode),
                 (s.status = s.statusCode)),
                 e(t, s, i));
             }));
@@ -727,8 +626,7 @@ function Env(t, e) {
         case "Quantumult X":
           ((t.method = s),
             this.isNeedRewrite &&
-              ((t.opts = t.opts || {}),
-              Object.assign(t.opts, { hints: !1 })),
+              ((t.opts = t.opts || {}), Object.assign(t.opts, { hints: !1 })),
             $task.fetch(t).then(
               (t) => {
                 const {
@@ -769,23 +667,13 @@ function Env(t, e) {
                 n = i.decode(a, this.encoding);
               e(
                 null,
-                {
-                  status: s,
-                  statusCode: o,
-                  headers: r,
-                  rawBody: a,
-                  body: n
-                },
+                { status: s, statusCode: o, headers: r, rawBody: a, body: n },
                 n
               );
             },
             (t) => {
               const { message: s, response: o } = t;
-              e(
-                s,
-                o,
-                o && i.decode(o.rawBody, this.encoding)
-              );
+              e(s, o, o && i.decode(o.rawBody, this.encoding));
             }
           );
           break;
@@ -805,9 +693,7 @@ function Env(t, e) {
       /(y+)/.test(t) &&
         (t = t.replace(
           RegExp.$1,
-          (s.getFullYear() + "").substr(
-            4 - RegExp.$1.length
-          )
+          (s.getFullYear() + "").substr(4 - RegExp.$1.length)
         ));
       for (let e in i)
         new RegExp("(" + e + ")").test(t) &&
@@ -832,12 +718,7 @@ function Env(t, e) {
     }
     msg(e = t, s = "", i = "", o = {}) {
       const r = (t) => {
-        const {
-          $open: e,
-          $copy: s,
-          $media: i,
-          $mediaMime: o
-        } = t;
+        const { $open: e, $copy: s, $media: i, $mediaMime: o } = t;
         switch (typeof t) {
           case void 0:
             return t;
@@ -862,24 +743,11 @@ function Env(t, e) {
               case "Shadowrocket":
               default: {
                 const r = {};
-                let a =
-                  t.openUrl || t.url || t["open-url"] || e;
-                a &&
-                  Object.assign(r, {
-                    action: "open-url",
-                    url: a
-                  });
-                let n =
-                  t["update-pasteboard"] ||
-                  t.updatePasteboard ||
-                  s;
+                let a = t.openUrl || t.url || t["open-url"] || e;
+                a && Object.assign(r, { action: "open-url", url: a });
+                let n = t["update-pasteboard"] || t.updatePasteboard || s;
                 if (
-                  (n &&
-                    Object.assign(r, {
-                      action: "clipboard",
-                      text: n
-                    }),
-                  i)
+                  (n && Object.assign(r, { action: "clipboard", text: n }), i)
                 ) {
                   let t, e, s;
                   if (i.startsWith("http")) t = i;
@@ -897,9 +765,7 @@ function Env(t, e) {
                           iVBORw0KGgo: "image/png",
                           "/9j/": "image/jpg"
                         };
-                        for (var s in e)
-                          if (0 === t.indexOf(s))
-                            return e[s];
+                        for (var s in e) if (0 === t.indexOf(s)) return e[s];
                         return null;
                       })(i)));
                   }
@@ -919,8 +785,7 @@ function Env(t, e) {
               }
               case "Loon": {
                 const s = {};
-                let o =
-                  t.openUrl || t.url || t["open-url"] || e;
+                let o = t.openUrl || t.url || t["open-url"] || e;
                 o && Object.assign(s, { openUrl: o });
                 let r = t.mediaUrl || t["media-url"];
                 return (
@@ -932,22 +797,14 @@ function Env(t, e) {
               }
               case "Quantumult X": {
                 const o = {};
-                let r =
-                  t["open-url"] || t.url || t.openUrl || e;
+                let r = t["open-url"] || t.url || t.openUrl || e;
                 r && Object.assign(o, { "open-url": r });
                 let a = t["media-url"] || t.mediaUrl;
                 (i?.startsWith("http") && (a = i),
-                  a &&
-                    Object.assign(o, { "media-url": a }));
-                let n =
-                  t["update-pasteboard"] ||
-                  t.updatePasteboard ||
-                  s;
+                  a && Object.assign(o, { "media-url": a }));
+                let n = t["update-pasteboard"] || t.updatePasteboard || s;
                 return (
-                  n &&
-                    Object.assign(o, {
-                      "update-pasteboard": n
-                    }),
+                  n && Object.assign(o, { "update-pasteboard": n }),
                   console.log(JSON.stringify(o)),
                   o
                 );
@@ -975,10 +832,7 @@ function Env(t, e) {
             break;
         }
       if (!this.isMuteLog) {
-        let t = [
-          "",
-          "==============📣系统通知📣=============="
-        ];
+        let t = ["", "==============📣系统通知📣=============="];
         (t.push(e),
           s && t.push(s),
           i && t.push(i),
@@ -987,32 +841,28 @@ function Env(t, e) {
       }
     }
     debug(...t) {
-      this.logLevels[this.logLevel] <=
-        this.logLevels.debug &&
+      this.logLevels[this.logLevel] <= this.logLevels.debug &&
         (t.length > 0 && (this.logs = [...this.logs, ...t]),
         console.log(
           `${this.logLevelPrefixs.debug}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`
         ));
     }
     info(...t) {
-      this.logLevels[this.logLevel] <=
-        this.logLevels.info &&
+      this.logLevels[this.logLevel] <= this.logLevels.info &&
         (t.length > 0 && (this.logs = [...this.logs, ...t]),
         console.log(
           `${this.logLevelPrefixs.info}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`
         ));
     }
     warn(...t) {
-      this.logLevels[this.logLevel] <=
-        this.logLevels.warn &&
+      this.logLevels[this.logLevel] <= this.logLevels.warn &&
         (t.length > 0 && (this.logs = [...this.logs, ...t]),
         console.log(
           `${this.logLevelPrefixs.warn}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`
         ));
     }
     error(...t) {
-      this.logLevels[this.logLevel] <=
-        this.logLevels.error &&
+      this.logLevels[this.logLevel] <= this.logLevels.error &&
         (t.length > 0 && (this.logs = [...this.logs, ...t]),
         console.log(
           `${this.logLevelPrefixs.error}${t.map((t) => t ?? String(t)).join(this.logSeparator)}`
@@ -1020,11 +870,7 @@ function Env(t, e) {
     }
     log(...t) {
       (t.length > 0 && (this.logs = [...this.logs, ...t]),
-        console.log(
-          t
-            .map((t) => t ?? String(t))
-            .join(this.logSeparator)
-        ));
+        console.log(t.map((t) => t ?? String(t)).join(this.logSeparator)));
     }
     logErr(t, e) {
       switch (this.getEnv()) {
@@ -1051,8 +897,7 @@ function Env(t, e) {
       return new Promise((e) => setTimeout(e, t));
     }
     done(t = {}) {
-      const e =
-        (new Date().getTime() - this.startTime) / 1e3;
+      const e = (new Date().getTime() - this.startTime) / 1e3;
       switch (
         (this.log("", `🔔${this.name}, 结束! 🕛 ${e} 秒`),
         this.log(),

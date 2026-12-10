@@ -20,9 +20,7 @@ var cuttlefish = {
 var ddgksf2013 = JSON.parse($response.body);
 
 for (var i = 0; i < ddgksf2013.body.length; i++)
-  ddgksf2013.body[i].content = Simplized(
-    ddgksf2013.body[i].content
-  );
+  ddgksf2013.body[i].content = Simplized(ddgksf2013.body[i].content);
 
 $done({ body: JSON.stringify(ddgksf2013) });
 
@@ -39,9 +37,7 @@ function Traditionalized(cc) {
   var str = "";
   for (var i = 0; i < cc.length; i++) {
     if (charjt().indexOf(cc.charAt(i)) != -1)
-      str += charft().charAt(
-        charjt().indexOf(cc.charAt(i))
-      );
+      str += charft().charAt(charjt().indexOf(cc.charAt(i)));
     else str += cc.charAt(i);
   }
   return str;
@@ -51,9 +47,7 @@ function Simplized(cc) {
   var str = "";
   for (var i = 0; i < cc.length; i++) {
     if (charft().indexOf(cc.charAt(i)) != -1)
-      str += charjt().charAt(
-        charft().indexOf(cc.charAt(i))
-      );
+      str += charjt().charAt(charft().indexOf(cc.charAt(i)));
     else str += cc.charAt(i);
   }
   return str;

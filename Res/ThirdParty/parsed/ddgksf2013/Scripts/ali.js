@@ -81,40 +81,20 @@ async function AliyunAuth() {
       url: "https://auth.aliyundrive.com/v2/account/token",
       method: method,
       headers: headers,
-      body: JSON.stringify({
-        refresh_token: a,
-        grant_type: "refresh_token"
-      })
+      body: JSON.stringify({ refresh_token: a, grant_type: "refresh_token" })
     };
     $task.fetch(s).then(
       (t) => {
         try {
           let a = JSON.parse(t.body);
-          a.refresh_token &&
-          a.access_token &&
-          a.default_drive_id
-            ? ($prefs.setValueForKey(
-                a.refresh_token,
-                "aliyun_refresh_token"
-              ),
-              $prefs.setValueForKey(
-                a.access_token,
-                "aliyun_access_token"
-              ),
-              $prefs.setValueForKey(
-                a.default_drive_id,
-                "aliyun_drive_id"
-              ),
+          a.refresh_token && a.access_token && a.default_drive_id
+            ? ($prefs.setValueForKey(a.refresh_token, "aliyun_refresh_token"),
+              $prefs.setValueForKey(a.access_token, "aliyun_access_token"),
+              $prefs.setValueForKey(a.default_drive_id, "aliyun_drive_id"),
               log("body.refresh_token:" + a.refresh_token),
               log("body.access_token:" + a.access_token),
-              log(
-                "body.default_drive_id:" +
-                  a.default_drive_id
-              ),
-              (obj = {
-                success: !0,
-                data: { sid: a.access_token }
-              }),
+              log("body.default_drive_id:" + a.default_drive_id),
+              (obj = { success: !0, data: { sid: a.access_token } }),
               (myResponse.body = JSON.stringify(obj)),
               $done(myResponse))
             : $done();
@@ -132,10 +112,7 @@ async function AliyunEntry() {
   return new Promise((e) => {
     let t = $request.body;
     if ("string" == typeof t) {
-      if (
-        -1 != t.indexOf("list_share") ||
-        -1 != t.indexOf("method=list")
-      ) {
+      if (-1 != t.indexOf("list_share") || -1 != t.indexOf("method=list")) {
         headers.authorization = "Bearer " + accessToken;
         var a =
           null === t.match(/folder_path=([^&]*)/)
@@ -196,27 +173,19 @@ async function AliyunDownLoad() {
   return new Promise((e) => {
     let t = url.match(/dlink=%22(.*)%22/)[1],
       a = hexToUtf8(t);
-    (log("fileId : " + a),
-      (headers.authorization = "Bearer " + accessToken));
+    (log("fileId : " + a), (headers.authorization = "Bearer " + accessToken));
     let s = {
       url: "https://api.aliyundrive.com/v2/file/get_download_url",
       method: method,
       headers: headers,
-      body: JSON.stringify({
-        drive_id: driveId,
-        expire_sec: 14400,
-        file_id: a
-      })
+      body: JSON.stringify({ drive_id: driveId, expire_sec: 14400, file_id: a })
     };
     $task.fetch(s).then(
       (t) => {
         try {
           let a = JSON.parse(t.body).url;
           (log(a),
-            $done({
-              status: "HTTP/1.1 302 Found",
-              headers: { Location: a }
-            }));
+            $done({ status: "HTTP/1.1 302 Found", headers: { Location: a } }));
         } finally {
           e();
         }
@@ -242,10 +211,7 @@ async function AlistEntry() {
   return new Promise((e) => {
     let t = $request.body;
     if ("string" == typeof t) {
-      if (
-        -1 != t.indexOf("list_share") ||
-        -1 != t.indexOf("method=list")
-      ) {
+      if (-1 != t.indexOf("list_share") || -1 != t.indexOf("method=list")) {
         var a =
           null === t.match(/folder_path=([^&]*)/)
             ? "/"
@@ -273,8 +239,7 @@ async function AlistEntry() {
                 i = "/" === a ? "" : a;
               var r = [],
                 n = [];
-              ("string" ==
-                typeof $prefs.valueForKey("alist_url") &&
+              ("string" == typeof $prefs.valueForKey("alist_url") &&
                 ((n = $prefs.valueForKey("alist_url")),
                 log("get persistentstore data: " + n)),
                 o.forEach(function (e) {
@@ -284,17 +249,12 @@ async function AlistEntry() {
                     name: e.name,
                     additional: { size: e.size }
                   };
-                  if (
-                    (r.push(t),
-                    30 == e.type || 40 == e.type)
-                  ) {
+                  if ((r.push(t), 30 == e.type || 40 == e.type)) {
                     let a = { url: e.url, name: e.name };
-                    (n.push(a),
-                      n.length > 100 && n.shift());
+                    (n.push(a), n.length > 100 && n.shift());
                   }
                 }),
-                n.length > 0 &&
-                  $prefs.setValueForKey(n, "alist_url"),
+                n.length > 0 && $prefs.setValueForKey(n, "alist_url"),
                 (obj = {
                   success: !0,
                   data: s
@@ -352,9 +312,7 @@ function log(e) {
   isDebug && console.log(e);
 }
 function hexToUtf8(e) {
-  return decodeURIComponent(
-    "%" + e.match(/.{1,2}/g).join("%")
-  );
+  return decodeURIComponent("%" + e.match(/.{1,2}/g).join("%"));
 }
 (async () => {
   /aliyun.*?\/webapi\/auth\.cgi/.test($request.url)
