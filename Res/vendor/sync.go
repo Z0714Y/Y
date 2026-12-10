@@ -813,7 +813,7 @@ func isNonJavaScript(body []byte) bool {
 
 	for _, line := range strings.Split(text, "\n") {
 		line = strings.TrimSpace(line)
-		if line == "" || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") || regexp.MustCompile(`^\\[[A-Za-z][A-Za-z ]*\\]// 同步第三方资源，管理原始文件与格式化文件，并生成更新记录和报告。
+		if line == "" || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") || regexp.MustCompile(`^\[[A-Za-z][A-Za-z ]*\]$`).MatchString(line) {
 
 package main
 
