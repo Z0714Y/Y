@@ -591,6 +591,13 @@ func fileType(name string) string {
 	return "其他"
 }
 
+func formatParser(body []byte) string {
+	if json.Valid(body) {
+		return "json"
+	}
+	return "babel"
+}
+
 func formatJS(body []byte) ([]byte, bool) {
 	prettier, err := exec.LookPath("prettier")
 	if err != nil {
@@ -612,7 +619,7 @@ func formatJS(body []byte) ([]byte, bool) {
 	if err = in.Close(); err != nil {
 		return body, false
 	}
-	cmd := exec.Command("sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", prettier, "--parser", "babel", "--tab-width", "2", "--end-of-line", "lf", in.Name())
+	cmd := exec.Command("sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", prettier, "--no-config", "--no-editorconfig", "--ignore-path", "/dev/null", "--parser", formatParser(body), "--tab-width", "2", "--end-of-line", "lf", in.Name())
 	cmd.Dir = os.TempDir()
 	var out, stderr bytes.Buffer
 	cmd.Stdout = &out

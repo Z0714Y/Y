@@ -43,3 +43,23 @@ func TestCompareVersion(t *testing.T) {
 		t.Fatal("numeric version comparison failed")
 	}
 }
+
+func TestFormatParser(t *testing.T) {
+	tests := []struct {
+		name string
+		body string
+		want string
+	}{
+		{name: "JSON document with js extension", body: `{"sdk":[],"addata":[]}`, want: "json"},
+		{name: "JavaScript object", body: `const config = {"sdk":[]};`, want: "babel"},
+		{name: "JSON string in JavaScript", body: `const data = '{"sdk":[]}';`, want: "babel"},
+		{name: "Invalid JavaScript", body: `const 2 = {};`, want: "babel"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := formatParser([]byte(tt.body)); got != tt.want {
+				t.Fatalf("formatParser() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
