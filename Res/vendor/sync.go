@@ -129,273 +129,13 @@ type syncTask struct {
 }
 
 var (
-	versionRE = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js// 同步第三方资源，管理原始文件与格式化文件，并生成更新记录和报告。
-
-package main
-
-import (
-	"bytes"
-	"context"
-	"crypto/sha256"
-	"encoding/hex"
-	"encoding/json"
-	"errors"
-	"fmt"
-	"io"
-	"net"
-	"net/http"
-	"net/url"
-	"os"
-	"os/exec"
-	"path"
-	"path/filepath"
-	"regexp"
-	"sort"
-	"strconv"
-	"strings"
-	"sync"
-	"time"
-)
-
-// 下载任务的最大并发数。
-const downloadWorkers = 10
-// JavaScript 格式化任务的最大并发数。
-const formatWorkers = 5
-// HTTP 客户端允许保留的最大空闲连接总数。
-const maxIdleConns = 20
-// HTTP 客户端对单个主机保留的最大空闲连接数。
-const maxIdleConnsPerHost = 20
-// HTTP 客户端对单个主机允许的最大连接数。
-const maxConnsPerHost = 20
-
-type source struct {
-	Name   string                     `json:"name"`
-	Key    string                     `json:"key"`
-	Target string                     `json:"target"`
-	UA     string                     `json:"ua"`
-	Files  map[string]json.RawMessage `json:"files"`
-}
-
-type config struct {
-	Sources []source `json:"sources"`
-}
-
-type result struct {
-	Source    string `json:"source"`
-	Key       string `json:"key"`
-	Target    string `json:"target"`
-	Name      string `json:"name"`
-	Type      string `json:"type"`
-	Status    string `json:"status"`
-	HTTP      string `json:"http"`
-	URL       string `json:"url"`
-	Error     string `json:"error"`
-	Format    string `json:"format"`
-	RawStatus string `json:"raw_status"`
-	RawDiff   string `json:"raw_diff"`
-	Diff      string `json:"diff"`
-}
-
-type change struct {
-	Source string `json:"source"`
-	Key    string `json:"key"`
-	Group  int    `json:"group"`
-	Name   string `json:"name"`
-	Path   string `json:"path"`
-	Status string `json:"status"`
-	Diff   string `json:"diff"`
-	Parsed bool   `json:"parsed"`
-}
-
-type group struct {
-	Name    string   `json:"name"`
-	Target  string   `json:"target"`
-	Key     string   `json:"key"`
-	Changed []string `json:"changed"`
-}
-
-type manifest struct {
-	Groups  []group  `json:"groups"`
-	Changes []change `json:"changes"`
-}
-
-type treeEntry struct {
-	Path string `json:"path"`
-	Type string `json:"type"`
-}
-
-type treeResponse struct {
-	Truncated bool        `json:"truncated"`
-	Tree      []treeEntry `json:"tree"`
-}
-
-type dynamic struct {
-	Prefix string `json:"prefix"`
-	Path   string `json:"path"`
-}
-
-type dynamicPrefix struct {
-	Prefix string `json:"prefix"`
-	Path   string `json:"path"`
-}
-
-type syncer struct {
-	client        *http.Client
-	token         string
-	results       []result
-	changes       []change
-	trees         map[string][]string
-	releaseAssets map[string]map[string]string
-	releaseMu     sync.Mutex
-	mu            sync.Mutex
-	formatSem     chan struct{}
-}
-
-type syncTask struct {
-	src       source
-	groupID   int
-	remoteURL string
-	name      string
-	prefix    string
-}
-
-)
+	versionRE = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
 	ruleRE = regexp.MustCompile(`^(DOMAIN(?:-SUFFIX|-KEYWORD|-WILDCARD)?|IP-CIDR6?|IP-ASN|GEOIP|PROCESS-NAME|USER-AGENT|URL-REGEX|RULE-SET|DOMAIN-SET|AND|OR|NOT|DEST-PORT|SRC-IP|IN-PORT|IN-TYPE|IN-USER|IN-PROTOCOL|DEVICE-NAME|WIFI-SSID|FINAL|MATCH),`)
-	rewriteRE = regexp.MustCompile(`^\\^?https?://.*\\s+url\\s+(reject(?:-[a-z-]+)?|script-[a-z-]+)(?:\\s|$)`)
-	taskRE = regexp.MustCompile(`^(cron|interval|event|script-path|timeout|tag|wake-system|enabled)\\s*=`)
-	taskLineRE = regexp.MustCompile(`^\\S+\\s+\\S+\\s+\\S+\\s+\\S+\\s+\\S+\\s+https?://`)
-	settingRE = regexp.MustCompile(`^(hostname|skip-proxy|allow-wifi-access|ipv6|private-ip-answer)\\s*=`)
-	sectionRE = regexp.MustCompile(`^\\[[A-Za-z_][A-Za-z0-9_ -]*\\]// 同步第三方资源，管理原始文件与格式化文件，并生成更新记录和报告。
-
-package main
-
-import (
-	"bytes"
-	"context"
-	"crypto/sha256"
-	"encoding/hex"
-	"encoding/json"
-	"errors"
-	"fmt"
-	"io"
-	"net"
-	"net/http"
-	"net/url"
-	"os"
-	"os/exec"
-	"path"
-	"path/filepath"
-	"regexp"
-	"sort"
-	"strconv"
-	"strings"
-	"sync"
-	"time"
-)
-
-// 下载任务的最大并发数。
-const downloadWorkers = 10
-// JavaScript 格式化任务的最大并发数。
-const formatWorkers = 5
-// HTTP 客户端允许保留的最大空闲连接总数。
-const maxIdleConns = 20
-// HTTP 客户端对单个主机保留的最大空闲连接数。
-const maxIdleConnsPerHost = 20
-// HTTP 客户端对单个主机允许的最大连接数。
-const maxConnsPerHost = 20
-
-type source struct {
-	Name   string                     `json:"name"`
-	Key    string                     `json:"key"`
-	Target string                     `json:"target"`
-	UA     string                     `json:"ua"`
-	Files  map[string]json.RawMessage `json:"files"`
-}
-
-type config struct {
-	Sources []source `json:"sources"`
-}
-
-type result struct {
-	Source    string `json:"source"`
-	Key       string `json:"key"`
-	Target    string `json:"target"`
-	Name      string `json:"name"`
-	Type      string `json:"type"`
-	Status    string `json:"status"`
-	HTTP      string `json:"http"`
-	URL       string `json:"url"`
-	Error     string `json:"error"`
-	Format    string `json:"format"`
-	RawStatus string `json:"raw_status"`
-	RawDiff   string `json:"raw_diff"`
-	Diff      string `json:"diff"`
-}
-
-type change struct {
-	Source string `json:"source"`
-	Key    string `json:"key"`
-	Group  int    `json:"group"`
-	Name   string `json:"name"`
-	Path   string `json:"path"`
-	Status string `json:"status"`
-	Diff   string `json:"diff"`
-	Parsed bool   `json:"parsed"`
-}
-
-type group struct {
-	Name    string   `json:"name"`
-	Target  string   `json:"target"`
-	Key     string   `json:"key"`
-	Changed []string `json:"changed"`
-}
-
-type manifest struct {
-	Groups  []group  `json:"groups"`
-	Changes []change `json:"changes"`
-}
-
-type treeEntry struct {
-	Path string `json:"path"`
-	Type string `json:"type"`
-}
-
-type treeResponse struct {
-	Truncated bool        `json:"truncated"`
-	Tree      []treeEntry `json:"tree"`
-}
-
-type dynamic struct {
-	Prefix string `json:"prefix"`
-	Path   string `json:"path"`
-}
-
-type dynamicPrefix struct {
-	Prefix string `json:"prefix"`
-	Path   string `json:"path"`
-}
-
-type syncer struct {
-	client        *http.Client
-	token         string
-	results       []result
-	changes       []change
-	trees         map[string][]string
-	releaseAssets map[string]map[string]string
-	releaseMu     sync.Mutex
-	mu            sync.Mutex
-	formatSem     chan struct{}
-}
-
-type syncTask struct {
-	src       source
-	groupID   int
-	remoteURL string
-	name      string
-	prefix    string
-}
-
-)
+	rewriteRE = regexp.MustCompile(`^\^?https?://.*\s+url\s+(reject(?:-[a-z-]+)?|script-[a-z-]+)(?:\s|$)`)
+	taskRE = regexp.MustCompile(`^(cron|interval|event|script-path|timeout|tag|wake-system|enabled)\s*=`)
+	taskLineRE = regexp.MustCompile(`^\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+https?://`)
+	settingRE = regexp.MustCompile(`^(hostname|skip-proxy|allow-wifi-access|ipv6|private-ip-answer)\s*=`)
+	sectionRE = regexp.MustCompile(`^\[[A-Za-z_][A-Za-z0-9_ -]*\]$`)
 )
 
 // main 启动第三方资源同步流程。
@@ -1076,9 +816,10 @@ func isNonJavaScript(body []byte) bool {
 
 	found := false
 	inBlock := false
+
 	for _, line := range strings.Split(text, "\n") {
 		line = strings.TrimSpace(line)
-		if line == "" || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") {
+		if line == "" || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") || sectionRE.MatchString(line) {
 			continue
 		}
 		if inBlock {
@@ -1102,9 +843,6 @@ func isNonJavaScript(body []byte) bool {
 				inBlock = true
 				continue
 			}
-		}
-		if sectionRE.MatchString(line) {
-			continue
 		}
 		if ruleRE.MatchString(line) || rewriteRE.MatchString(line) || taskRE.MatchString(line) || taskLineRE.MatchString(line) || settingRE.MatchString(line) {
 			found = true
