@@ -622,7 +622,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 				formatStatus = "成功"
 			} else {
 				formatStatus = "失败"
-				fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\\n", name)
+				fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\n", name)
 			}
 		}
 	}
