@@ -811,13 +811,26 @@ func writeDiff(b *strings.Builder, file string) {
 }
 
 func printSummary(results []result) {
-	counts := map[string]int{}
+	added, updated, deleted, unchanged, failed, writeFailed := 0, 0, 0, 0, 0, 0
 	for _, r := range results {
-		counts[r.Status]++
+		switch {
+		case r.Status == "下载失败":
+			failed++
+		case r.Status == "写入失败":
+			writeFailed++
+		case r.RawStatus == "删除成功" || r.Status == "删除成功":
+			deleted++
+		case r.RawStatus == "新增成功" || r.Status == "新增成功":
+			added++
+		case r.RawStatus == "更新成功" || r.Status == "更新成功":
+			updated++
+		default:
+			unchanged++
+		}
 	}
 	fmt.Println("========== ThirdParty Sync ==========")
 	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 下载失败：%d | 写入失败：%d\n",
-		len(results), counts["新增成功"], counts["更新成功"], counts["删除成功"], counts["无变化"], counts["下载失败"], counts["写入失败"])
+		len(results), added, updated, deleted, unchanged, failed, writeFailed)
 	fmt.Printf("报告：%s\n", reportPath)
 	fmt.Println("=====================================")
 }
