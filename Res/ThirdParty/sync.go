@@ -25,8 +25,8 @@ import (
 )
 
 const (
-	configPath      = "Res/ThirdParty/config.json"
-	reportPath      = "Res/ThirdParty/report.md"
+	configPath      = "Res/thirdparty/config.json"
+	reportPath      = "Res/thirdparty/report.md"
 	maxSize         = 50 << 20
 	downloadWorkers = 30
 	formatWorkers   = 8
@@ -292,8 +292,8 @@ func validateSource(src source) error {
 		return errors.New("来源名称或两位 key 无效")
 	}
 	target := filepath.Clean(src.Target)
-	if target != src.Target || !strings.HasPrefix(target, "Res/ThirdParty/source/") {
-		return errors.New("target 必须位于 Res/ThirdParty/source/ 下")
+	if target != src.Target || !strings.HasPrefix(target, "Res/thirdparty/source/") {
+		return errors.New("target 必须位于 Res/thirdparty/source/ 下")
 	}
 	if len(src.Files) == 0 {
 		return errors.New("files 为空")
@@ -544,7 +544,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		s.mu.Unlock()
 	}
 
-	parsedDir := strings.Replace(src.Target, "Res/ThirdParty/source/", "Res/ThirdParty/parsed/", 1)
+	parsedDir := strings.Replace(src.Target, "Res/thirdparty/source/", "Res/thirdparty/parsed/", 1)
 	parsedTarget := filepath.Join(parsedDir, name)
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
 	if err != nil {
@@ -590,7 +590,7 @@ func syncOne(file string, body []byte) (string, string, error) {
 
 // removeOldVersions 删除同一前缀下不再使用的旧版本文件。
 func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, rawURL string) {
-	parsedDir := strings.Replace(src.Target, "Res/ThirdParty/source/", "Res/ThirdParty/parsed/", 1)
+	parsedDir := strings.Replace(src.Target, "Res/thirdparty/source/", "Res/thirdparty/parsed/", 1)
 	names := map[string]bool{}
 	for _, dir := range []string{src.Target, parsedDir} {
 		entries, err := os.ReadDir(dir)
@@ -882,7 +882,7 @@ func writeReport(results []result) error {
 	b.WriteString("## 更新\n\n")
 	hasUpdate := false
 	for _, dir := range dirs {
-		parsedDir := strings.Replace(dir, "Res/ThirdParty/source/", "Res/ThirdParty/parsed/", 1)
+		parsedDir := strings.Replace(dir, "Res/thirdparty/source/", "Res/thirdparty/parsed/", 1)
 		for _, r := range results {
 			if r.Target != dir {
 				continue
