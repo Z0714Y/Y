@@ -45,15 +45,15 @@ type config struct {
 }
 
 type result struct {
-	Source string `json:"source"`
-	Key    string `json:"key"`
-	Target string `json:"target"`
-	Name   string `json:"name"`
-	Type   string `json:"type"`
-	Status string `json:"status"`
-	HTTP   string `json:"http"`
-	URL    string `json:"url"`
-	Error  string `json:"error"`
+	Source    string `json:"source"`
+	Key       string `json:"key"`
+	Target    string `json:"target"`
+	Name      string `json:"name"`
+	Type      string `json:"type"`
+	Status    string `json:"status"`
+	HTTP      string `json:"http"`
+	URL       string `json:"url"`
+	Error     string `json:"error"`
 	Format    string `json:"format"`
 	RawStatus string `json:"raw_status"`
 	RawDiff   string `json:"raw_diff"`
