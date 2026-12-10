@@ -2,9 +2,7 @@
 (() => {
   var $r = Object.defineProperty;
   var jr = (l, e, t) =>
-    e in l
-      ? $r(l, e, { enumerable: !0, configurable: !0, writable: !0, value: t })
-      : (l[e] = t);
+    e in l ? $r(l, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : (l[e] = t);
   var ce = (l, e, t) => (jr(l, typeof e != "symbol" ? e + "" : e, t), t);
   (function (l) {
     function e() {}
@@ -30,7 +28,7 @@
         var D = i.call(B);
         if (D !== g && D !== r && D !== c)
           throw TypeError(
-            "Failed to execute 'decode' on 'TextDecoder': The provided value is not of type '(ArrayBuffer or ArrayBufferView)'",
+            "Failed to execute 'decode' on 'TextDecoder': The provided value is not of type '(ArrayBuffer or ArrayBufferView)'"
           );
         B = a ? new o(B) : B || [];
       }
@@ -48,11 +46,7 @@
           j = -1;
         k < T;
       ) {
-        for (
-          C = k <= le ? 32 : (T - k) | 0;
-          A < C;
-          k = (k + 1) | 0, A = (A + 1) | 0
-        ) {
+        for (C = k <= le ? 32 : (T - k) | 0; A < C; k = (k + 1) | 0, A = (A + 1) | 0) {
           switch (((x = B[k] & 255), x >> 4)) {
             case 15:
               if ((($ = B[(k = (k + 1) | 0)] & 255), $ >> 6 !== 2 || 247 < x)) {
@@ -127,13 +121,12 @@
             m[28],
             m[29],
             m[30],
-            m[31],
+            m[31]
           )),
           32 > A && (W = W.slice(0, (A - 32) | 0)),
           k < T)
         ) {
-          if (((m[0] = j), (A = ~j >>> 31), (j = -1), W.length < D.length))
-            continue;
+          if (((m[0] = j), (A = ~j >>> 31), (j = -1), W.length < D.length)) continue;
         } else j !== -1 && (W += n(j));
         ((D += W), (W = ""));
       }
@@ -173,8 +166,7 @@
                   k << 1 < ((T - 7) | 0) &&
                   ((le = !0), (x = new o(3 * D)), x.set(W), (W = x));
               }
-              ((W[T] = 224 | (C >> 12)),
-                (W[(T = (T + 1) | 0)] = 128 | ((C >> 6) & 63)));
+              ((W[T] = 224 | (C >> 12)), (W[(T = (T + 1) | 0)] = 128 | ((C >> 6) & 63)));
             }
             W[(T = (T + 1) | 0)] = 128 | (C & 63);
           }
@@ -194,10 +186,7 @@
   function lr(l) {
     return l !== null && typeof l == "object" && !Array.isArray(l);
   }
-  var V =
-      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(
-        "",
-      ),
+  var V = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(""),
     we = [];
   for (let l = 0; l < V.length; l++) we[V[l].charCodeAt(0)] = l;
   we["-".charCodeAt(0)] = V.indexOf("+");
@@ -265,15 +254,10 @@
   (function (l) {
     ((l.symbol = Symbol.for("protobuf-ts/unknown")),
       (l.onRead = (t, n, i, r, c) => {
-        (e(n) ? n[l.symbol] : (n[l.symbol] = [])).push({
-          no: i,
-          wireType: r,
-          data: c,
-        });
+        (e(n) ? n[l.symbol] : (n[l.symbol] = [])).push({ no: i, wireType: r, data: c });
       }),
       (l.onWrite = (t, n, i) => {
-        for (let { no: r, wireType: c, data: a } of l.list(n))
-          i.tag(r, c).raw(a);
+        for (let { no: r, wireType: c, data: a } of l.list(n)) i.tag(r, c).raw(a);
       }),
       (l.list = (t, n) => {
         if (e(t)) {
@@ -299,16 +283,14 @@
       e = 0;
     for (let n = 0; n < 28; n += 7) {
       let i = this.buf[this.pos++];
-      if (((l |= (i & 127) << n), !(i & 128)))
-        return (this.assertBounds(), [l, e]);
+      if (((l |= (i & 127) << n), !(i & 128))) return (this.assertBounds(), [l, e]);
     }
     let t = this.buf[this.pos++];
     if (((l |= (t & 15) << 28), (e = (t & 112) >> 4), !(t & 128)))
       return (this.assertBounds(), [l, e]);
     for (let n = 3; n <= 31; n += 7) {
       let i = this.buf[this.pos++];
-      if (((e |= (i & 127) << n), !(i & 128)))
-        return (this.assertBounds(), [l, e]);
+      if (((e |= (i & 127) << n), !(i & 128))) return (this.assertBounds(), [l, e]);
     }
     throw new Error("invalid varint");
   }
@@ -340,9 +322,7 @@
       i = 0;
     function r(c, a) {
       let o = Number(l.slice(c, a));
-      ((i *= t),
-        (n = n * t + o),
-        n >= Be && ((i = i + ((n / Be) | 0)), (n = n % Be)));
+      ((i *= t), (n = n * t + o), n >= Be && ((i = i + ((n / Be) | 0)), (n = n % Be)));
     }
     return (r(-24, -18), r(-18, -12), r(-12, -6), r(-6), [e, n, i]);
   }
@@ -402,7 +382,7 @@
             UMIN: BigInt("0"),
             UMAX: BigInt("18446744073709551615"),
             C: BigInt,
-            V: l,
+            V: l
           }
         : void 0;
   }
@@ -410,7 +390,7 @@
   function pr(l) {
     if (!l)
       throw new Error(
-        "BigInt unavailable, see https://github.com/timostamm/protobuf-ts/blob/v1.0.8/MANUAL.md#bigint-support",
+        "BigInt unavailable, see https://github.com/timostamm/protobuf-ts/blob/v1.0.8/MANUAL.md#bigint-support"
       );
   }
   var hr = /^-?[0-9]+$/,
@@ -425,8 +405,7 @@
       }
       toNumber() {
         let e = this.hi * Se + (this.lo >>> 0);
-        if (!Number.isSafeInteger(e))
-          throw new Error("cannot convert to safe number");
+        if (!Number.isSafeInteger(e)) throw new Error("cannot convert to safe number");
         return e;
       }
     },
@@ -445,24 +424,19 @@
               if (!e) return this.ZERO;
               if (e < N.UMIN) throw new Error("signed value for ulong");
               if (e > N.UMAX) throw new Error("ulong too large");
-              return (
-                N.V.setBigUint64(0, e, !0),
-                new O(N.V.getInt32(0, !0), N.V.getInt32(4, !0))
-              );
+              return (N.V.setBigUint64(0, e, !0), new O(N.V.getInt32(0, !0), N.V.getInt32(4, !0)));
           }
         else
           switch (typeof e) {
             case "string":
               if (e == "0") return this.ZERO;
-              if (((e = e.trim()), !hr.test(e)))
-                throw new Error("string is no integer");
+              if (((e = e.trim()), !hr.test(e))) throw new Error("string is no integer");
               let [t, n, i] = Ge(e);
               if (t) throw new Error("signed value for ulong");
               return new O(n, i);
             case "number":
               if (e == 0) return this.ZERO;
-              if (!Number.isSafeInteger(e))
-                throw new Error("number is no integer");
+              if (!Number.isSafeInteger(e)) throw new Error("number is no integer");
               if (e < 0) throw new Error("signed value for ulong");
               return new O(e, e / Se);
           }
@@ -496,28 +470,22 @@
             if (!e) return this.ZERO;
             if (e < N.MIN) throw new Error("signed long too small");
             if (e > N.MAX) throw new Error("signed long too large");
-            return (
-              N.V.setBigInt64(0, e, !0),
-              new I(N.V.getInt32(0, !0), N.V.getInt32(4, !0))
-            );
+            return (N.V.setBigInt64(0, e, !0), new I(N.V.getInt32(0, !0), N.V.getInt32(4, !0)));
         }
       else
         switch (typeof e) {
           case "string":
             if (e == "0") return this.ZERO;
-            if (((e = e.trim()), !hr.test(e)))
-              throw new Error("string is no integer");
+            if (((e = e.trim()), !hr.test(e))) throw new Error("string is no integer");
             let [t, n, i] = Ge(e);
             if (t) {
-              if (i > Ne || (i == Ne && n != 0))
-                throw new Error("signed long too small");
+              if (i > Ne || (i == Ne && n != 0)) throw new Error("signed long too small");
             } else if (i >= Ne) throw new Error("signed long too large");
             let r = new I(n, i);
             return t ? r.negate() : r;
           case "number":
             if (e == 0) return this.ZERO;
-            if (!Number.isSafeInteger(e))
-              throw new Error("number is no integer");
+            if (!Number.isSafeInteger(e)) throw new Error("number is no integer");
             return e > 0 ? new I(e, e / Se) : new I(-e, -e / Se).negate();
         }
       throw new Error("unknown value " + typeof e);
@@ -560,8 +528,7 @@
         (this.len = e.length),
         (this.pos = 0),
         (this.view = new DataView(e.buffer, e.byteOffset, e.byteLength)),
-        (this.textDecoder =
-          t ?? new TextDecoder("utf-8", { fatal: !0, ignoreBOM: !0 })));
+        (this.textDecoder = t ?? new TextDecoder("utf-8", { fatal: !0, ignoreBOM: !0 })));
     }
     tag() {
       let e = this.uint32(),
@@ -614,11 +581,7 @@
     sint64() {
       let [e, t] = this.varint64(),
         n = -(e & 1);
-      return (
-        (e = ((e >>> 1) | ((t & 1) << 31)) ^ n),
-        (t = (t >>> 1) ^ n),
-        new I(e, t)
-      );
+      return ((e = ((e >>> 1) | ((t & 1) << 31)) ^ n), (t = (t >>> 1) ^ n), new I(e, t));
     }
     bool() {
       let [e, t] = this.varint64();
@@ -645,11 +608,7 @@
     bytes() {
       let e = this.uint32(),
         t = this.pos;
-      return (
-        (this.pos += e),
-        this.assertBounds(),
-        this.buf.subarray(t, t + e)
-      );
+      return ((this.pos += e), this.assertBounds(), this.buf.subarray(t, t + e));
     }
     string() {
       return this.textDecoder.decode(this.bytes());
@@ -665,18 +624,15 @@
     Jr = -2147483648;
   function K(l) {
     if (typeof l != "number") throw new Error("invalid int 32: " + typeof l);
-    if (!Number.isInteger(l) || l > Kr || l < Jr)
-      throw new Error("invalid int 32: " + l);
+    if (!Number.isInteger(l) || l > Kr || l < Jr) throw new Error("invalid int 32: " + l);
   }
   function X(l) {
     if (typeof l != "number") throw new Error("invalid uint 32: " + typeof l);
-    if (!Number.isInteger(l) || l > Gr || l < 0)
-      throw new Error("invalid uint 32: " + l);
+    if (!Number.isInteger(l) || l > Gr || l < 0) throw new Error("invalid uint 32: " + l);
   }
   function z(l) {
     if (typeof l != "number") throw new Error("invalid float 32: " + typeof l);
-    if (Number.isFinite(l) && (l > Mr || l < vr))
-      throw new Error("invalid float 32: " + l);
+    if (Number.isFinite(l) && (l > Mr || l < vr)) throw new Error("invalid float 32: " + l);
   }
   var gr = { writeUnknownFields: !0, writerFactory: () => new _e() };
   function br(l) {
@@ -711,20 +667,14 @@
       let e = this.finish(),
         t = this.stack.pop();
       if (!t) throw new Error("invalid state, fork stack empty");
-      return (
-        (this.chunks = t.chunks),
-        (this.buf = t.buf),
-        this.uint32(e.byteLength),
-        this.raw(e)
-      );
+      return ((this.chunks = t.chunks), (this.buf = t.buf), this.uint32(e.byteLength), this.raw(e));
     }
     tag(e, t) {
       return this.uint32(((e << 3) | t) >>> 0);
     }
     raw(e) {
       return (
-        this.buf.length &&
-          (this.chunks.push(new Uint8Array(this.buf)), (this.buf = [])),
+        this.buf.length && (this.chunks.push(new Uint8Array(this.buf)), (this.buf = [])),
         this.chunks.push(e),
         this
       );
@@ -796,12 +746,7 @@
       return (Ie(t.lo, t.hi, this.buf), this);
     }
   };
-  var kr = {
-      emitDefaultValues: !1,
-      enumAsInteger: !1,
-      useProtoFieldName: !1,
-      prettySpaces: 0,
-    },
+  var kr = { emitDefaultValues: !1, enumAsInteger: !1, useProtoFieldName: !1, prettySpaces: 0 },
     Rr = { ignoreUnknownFields: !1 };
   function wr(l) {
     return l ? Object.assign(Object.assign({}, Rr), l) : Rr;
@@ -853,29 +798,21 @@
   })(E || (E = {}));
   var ue;
   (function (l) {
-    ((l[(l.NO = 0)] = "NO"),
-      (l[(l.PACKED = 1)] = "PACKED"),
-      (l[(l.UNPACKED = 2)] = "UNPACKED"));
+    ((l[(l.NO = 0)] = "NO"), (l[(l.PACKED = 1)] = "PACKED"), (l[(l.UNPACKED = 2)] = "UNPACKED"));
   })(ue || (ue = {}));
   function Ir(l) {
     var e, t, n, i;
     return (
-      (l.localName =
-        (e = l.localName) !== null && e !== void 0 ? e : Xe(l.name)),
+      (l.localName = (e = l.localName) !== null && e !== void 0 ? e : Xe(l.name)),
       (l.jsonName = (t = l.jsonName) !== null && t !== void 0 ? t : Xe(l.name)),
       (l.repeat = (n = l.repeat) !== null && n !== void 0 ? n : ue.NO),
       (l.opt =
-        (i = l.opt) !== null && i !== void 0
-          ? i
-          : l.repeat || l.oneof
-            ? !1
-            : l.kind == "message"),
+        (i = l.opt) !== null && i !== void 0 ? i : l.repeat || l.oneof ? !1 : l.kind == "message"),
       l
     );
   }
   function Tr(l) {
-    if (typeof l != "object" || l === null || !l.hasOwnProperty("oneofKind"))
-      return !1;
+    if (typeof l != "object" || l === null || !l.hasOwnProperty("oneofKind")) return !1;
     switch (typeof l.oneofKind) {
       case "string":
         return l[l.oneofKind] === void 0 ? !1 : Object.keys(l).length == 2;
@@ -896,9 +833,7 @@
         t = [],
         n = [];
       for (let i of this.fields)
-        if (i.oneof)
-          n.includes(i.oneof) ||
-            (n.push(i.oneof), e.push(i.oneof), t.push(i.oneof));
+        if (i.oneof) n.includes(i.oneof) || (n.push(i.oneof), e.push(i.oneof), t.push(i.oneof));
         else
           switch ((t.push(i.localName), i.kind)) {
             case "scalar":
@@ -935,25 +870,16 @@
         if (!o || !this.field(a[a.oneofKind], o, n, t)) return !1;
       }
       for (let c of this.fields)
-        if (c.oneof === void 0 && !this.field(e[c.localName], c, n, t))
-          return !1;
+        if (c.oneof === void 0 && !this.field(e[c.localName], c, n, t)) return !1;
       return !0;
     }
     field(e, t, n, i) {
       let r = t.repeat;
       switch (t.kind) {
         case "scalar":
-          return e === void 0
-            ? t.opt
-            : r
-              ? this.scalars(e, t.T, i, t.L)
-              : this.scalar(e, t.T, t.L);
+          return e === void 0 ? t.opt : r ? this.scalars(e, t.T, i, t.L) : this.scalar(e, t.T, t.L);
         case "enum":
-          return e === void 0
-            ? t.opt
-            : r
-              ? this.scalars(e, p.INT32, i)
-              : this.scalar(e, p.INT32);
+          return e === void 0 ? t.opt : r ? this.scalars(e, p.INT32, i) : this.scalar(e, p.INT32);
         case "message":
           return e === void 0
             ? !0
@@ -983,11 +909,8 @@
       if (!Array.isArray(e)) return !1;
       if (i < 2) return !0;
       if (n) {
-        for (let r = 0; r < e.length && r < i; r++)
-          if (!t.isAssignable(e[r], i - 1)) return !1;
-      } else
-        for (let r = 0; r < e.length && r < i; r++)
-          if (!t.is(e[r], i - 1)) return !1;
+        for (let r = 0; r < e.length && r < i; r++) if (!t.isAssignable(e[r], i - 1)) return !1;
+      } else for (let r = 0; r < e.length && r < i; r++) if (!t.is(e[r], i - 1)) return !1;
       return !0;
     }
     scalar(e, t, n) {
@@ -1023,8 +946,7 @@
       if (!Array.isArray(e)) return !1;
       if (n < 2) return !0;
       if (Array.isArray(e)) {
-        for (let r = 0; r < e.length && r < n; r++)
-          if (!this.scalar(e[r], t, i)) return !1;
+        for (let r = 0; r < e.length && r < n; r++) if (!this.scalar(e[r], t, i)) return !1;
       }
       return !0;
     }
@@ -1039,15 +961,13 @@
           return this.scalars(
             i.slice(0, n).map((r) => parseInt(r)),
             t,
-            n,
+            n
           );
         case p.BOOL:
           return this.scalars(
-            i
-              .slice(0, n)
-              .map((r) => (r == "true" ? !0 : r == "false" ? !1 : r)),
+            i.slice(0, n).map((r) => (r == "true" ? !0 : r == "false" ? !1 : r)),
             t,
-            n,
+            n
           );
         default:
           return this.scalars(i, t, n, E.STRING);
@@ -1074,9 +994,7 @@
         this.fMap = {};
         let t = (e = this.info.fields) !== null && e !== void 0 ? e : [];
         for (let n of t)
-          ((this.fMap[n.name] = n),
-            (this.fMap[n.jsonName] = n),
-            (this.fMap[n.localName] = n));
+          ((this.fMap[n.name] = n), (this.fMap[n.jsonName] = n), (this.fMap[n.localName] = n));
       }
     }
     assert(e, t, n) {
@@ -1096,21 +1014,18 @@
         if (!a) {
           if (!n.ignoreUnknownFields)
             throw new Error(
-              `Found unknown field while reading ${this.info.typeName} from JSON format. JSON key: ${r}`,
+              `Found unknown field while reading ${this.info.typeName} from JSON format. JSON key: ${r}`
             );
           continue;
         }
         let o = a.localName,
           s;
         if (a.oneof) {
-          if (
-            c === null &&
-            (a.kind !== "enum" || a.T()[0] !== "google.protobuf.NullValue")
-          )
+          if (c === null && (a.kind !== "enum" || a.T()[0] !== "google.protobuf.NullValue"))
             continue;
           if (i.includes(a.oneof))
             throw new Error(
-              `Multiple members of the oneof group "${a.oneof}" of ${this.info.typeName} are present in JSON.`,
+              `Multiple members of the oneof group "${a.oneof}" of ${this.info.typeName} are present in JSON.`
             );
           (i.push(a.oneof), (s = t[a.oneof] = { oneofKind: o }));
         } else s = t;
@@ -1126,10 +1041,7 @@
                 m = a.V.T().internalJsonRead(b, n);
                 break;
               case "enum":
-                if (
-                  ((m = this.enum(a.V.T(), b, a.name, n.ignoreUnknownFields)),
-                  m === !1)
-                )
+                if (((m = this.enum(a.V.T(), b, a.name, n.ignoreUnknownFields)), m === !1))
                   continue;
                 break;
               case "scalar":
@@ -1154,11 +1066,7 @@
                 b = a.T().internalJsonRead(g, n);
                 break;
               case "enum":
-                if (
-                  ((b = this.enum(a.T(), g, a.name, n.ignoreUnknownFields)),
-                  b === !1)
-                )
-                  continue;
+                if (((b = this.enum(a.T(), g, a.name, n.ignoreUnknownFields)), b === !1)) continue;
                 break;
               case "scalar":
                 b = this.scalar(g, a.T, a.L, a.name);
@@ -1170,11 +1078,7 @@
           switch (a.kind) {
             case "message":
               if (c === null && a.T().typeName != "google.protobuf.Value") {
-                this.assert(
-                  a.oneof === void 0,
-                  a.name + " (oneof member)",
-                  null,
-                );
+                this.assert(a.oneof === void 0, a.name + " (oneof member)", null);
                 continue;
               }
               s[o] = a.T().internalJsonRead(c, n, s[o]);
@@ -1195,7 +1099,7 @@
         (e[0] == "google.protobuf.NullValue" &&
           R(
             t === null || t === "NULL_VALUE",
-            `Unable to parse field ${this.info.typeName}#${n}, enum ${e[0]} only accepts null.`,
+            `Unable to parse field ${this.info.typeName}#${n}, enum ${e[0]} only accepts null.`
           ),
         t === null)
       )
@@ -1205,27 +1109,25 @@
           return (
             R(
               Number.isInteger(t),
-              `Unable to parse field ${this.info.typeName}#${n}, enum can only be integral number, got ${t}.`,
+              `Unable to parse field ${this.info.typeName}#${n}, enum can only be integral number, got ${t}.`
             ),
             t
           );
         case "string":
           let r = t;
-          e[2] &&
-            t.substring(0, e[2].length) === e[2] &&
-            (r = t.substring(e[2].length));
+          e[2] && t.substring(0, e[2].length) === e[2] && (r = t.substring(e[2].length));
           let c = e[1][r];
           return typeof c > "u" && i
             ? !1
             : (R(
                 typeof c == "number",
-                `Unable to parse field ${this.info.typeName}#${n}, enum ${e[0]} has no value for "${t}".`,
+                `Unable to parse field ${this.info.typeName}#${n}, enum ${e[0]} has no value for "${t}".`
               ),
               c);
       }
       R(
         !1,
-        `Unable to parse field ${this.info.typeName}#${n}, cannot parse enum value from ${typeof t}".`,
+        `Unable to parse field ${this.info.typeName}#${n}, cannot parse enum value from ${typeof t}".`
       );
     }
     scalar(e, t, n, i) {
@@ -1270,9 +1172,7 @@
                 : e === ""
                   ? (r = "empty string")
                   : typeof e == "string" &&
-                    (e.trim().length !== e.length
-                      ? (r = "extra whitespace")
-                      : (a = Number(e))),
+                    (e.trim().length !== e.length ? (r = "extra whitespace") : (a = Number(e))),
               a === void 0)
             )
               break;
@@ -1403,14 +1303,7 @@
             i = this.scalar(e.T, t, e.name, e.opt, n.emitDefaultValues);
             break;
           case "enum":
-            i = this.enum(
-              e.T(),
-              t,
-              e.name,
-              e.opt,
-              n.emitDefaultValues,
-              n.enumAsInteger,
-            );
+            i = this.enum(e.T(), t, e.name, e.opt, n.emitDefaultValues, n.enumAsInteger);
             break;
           case "message":
             i = this.message(e.T(), t, e.name, n);
@@ -1432,11 +1325,7 @@
         );
     }
     message(e, t, n, i) {
-      return t === void 0
-        ? i.emitDefaultValues
-          ? null
-          : void 0
-        : e.internalJsonWrite(t, i);
+      return t === void 0 ? (i.emitDefaultValues ? null : void 0) : e.internalJsonWrite(t, i);
     }
     scalar(e, t, n, i, r) {
       if (t === void 0) {
@@ -1473,28 +1362,17 @@
           return t === !1 ? (c ? !1 : void 0) : (R(typeof t == "boolean"), t);
         case p.UINT64:
         case p.FIXED64:
-          R(
-            typeof t == "number" ||
-              typeof t == "string" ||
-              typeof t == "bigint",
-          );
+          R(typeof t == "number" || typeof t == "string" || typeof t == "bigint");
           let a = O.from(t);
           return a.isZero() && !c ? void 0 : a.toString();
         case p.INT64:
         case p.SFIXED64:
         case p.SINT64:
-          R(
-            typeof t == "number" ||
-              typeof t == "string" ||
-              typeof t == "bigint",
-          );
+          R(typeof t == "number" || typeof t == "string" || typeof t == "bigint");
           let o = I.from(t);
           return o.isZero() && !c ? void 0 : o.toString();
         case p.BYTES:
-          return (
-            R(t instanceof Uint8Array),
-            t.byteLength ? ur(t) : c ? "" : void 0
-          );
+          return (R(t instanceof Uint8Array), t.byteLength ? ur(t) : c ? "" : void 0);
       }
     }
   };
@@ -1540,9 +1418,7 @@
         if (!o) {
           let b = n.readUnknownField;
           if (b == "throw")
-            throw new Error(
-              `Unknown field ${c} (wire type ${a}) for ${this.info.typeName}`,
-            );
+            throw new Error(`Unknown field ${c} (wire type ${a}) for ${this.info.typeName}`);
           let m = e.skip(a);
           b !== !1 && (b === !0 ? f.onRead : b)(this.info.typeName, t, c, a, m);
           continue;
@@ -1551,9 +1427,7 @@
           u = o.repeat,
           g = o.localName;
         switch (
-          (o.oneof &&
-            ((s = s[o.oneof]),
-            s.oneofKind !== g && (s = t[o.oneof] = { oneofKind: g })),
+          (o.oneof && ((s = s[o.oneof]), s.oneofKind !== g && (s = t[o.oneof] = { oneofKind: g })),
           o.kind)
         ) {
           case "scalar":
@@ -1591,9 +1465,7 @@
         let [o, s] = t.tag();
         switch (o) {
           case 1:
-            e.K == p.BOOL
-              ? (c = t.bool().toString())
-              : (c = this.scalar(t, e.K, E.STRING));
+            e.K == p.BOOL ? (c = t.bool().toString()) : (c = this.scalar(t, e.K, E.STRING));
             break;
           case 2:
             switch (e.V.kind) {
@@ -1610,7 +1482,7 @@
             break;
           default:
             throw new Error(
-              `Unknown field ${o} (wire type ${s}) in map entry for ${this.info.typeName}#${e.name}`,
+              `Unknown field ${o} (wire type ${s}) in map entry for ${this.info.typeName}#${e.name}`
             );
         }
       }
@@ -1694,11 +1566,9 @@
           case "enum":
             let u = r.kind == "enum" ? p.INT32 : r.T;
             if (o)
-              if ((R(Array.isArray(c)), o == ue.PACKED))
-                this.packed(t, u, r.no, c);
+              if ((R(Array.isArray(c)), o == ue.PACKED)) this.packed(t, u, r.no, c);
               else for (let g of c) this.scalar(t, u, r.no, g, !0);
-            else
-              c === void 0 ? R(r.opt) : this.scalar(t, u, r.no, c, a || r.opt);
+            else c === void 0 ? R(r.opt) : this.scalar(t, u, r.no, c, a || r.opt);
             break;
           case "message":
             if (o) {
@@ -1744,9 +1614,7 @@
       e.join();
     }
     message(e, t, n, i, r) {
-      r !== void 0 &&
-        (n.internalBinaryWrite(r, e.tag(i, d.LengthDelimited).fork(), t),
-        e.join());
+      r !== void 0 && (n.internalBinaryWrite(r, e.tag(i, d.LengthDelimited).fork(), t), e.join());
     }
     scalar(e, t, n, i, r) {
       let [c, a, o] = this.scalarInfo(t, i);
@@ -1754,9 +1622,7 @@
     }
     packed(e, t, n, i) {
       if (!i.length) return;
-      (R(t !== p.BYTES && t !== p.STRING),
-        e.tag(n, d.LengthDelimited),
-        e.fork());
+      (R(t !== p.BYTES && t !== p.STRING), e.tag(n, d.LengthDelimited), e.fork());
       let [, r] = this.scalarInfo(t);
       for (let c = 0; c < i.length; c++) e[r](i[c]);
       e.join();
@@ -1849,9 +1715,7 @@
       if (c.oneof) {
         let o = i[c.oneof];
         if (o?.oneofKind == null) continue;
-        if (
-          ((n = o[a]), (r = e[c.oneof]), (r.oneofKind = o.oneofKind), n == null)
-        ) {
+        if (((n = o[a]), (r = e[c.oneof]), (r.oneofKind = o.oneofKind), n == null)) {
           delete r[a];
           continue;
         }
@@ -1864,8 +1728,7 @@
           break;
         case "message":
           let o = c.T();
-          if (c.repeat)
-            for (let s = 0; s < n.length; s++) r[a][s] = o.create(n[s]);
+          if (c.repeat) for (let s = 0; s < n.length; s++) r[a][s] = o.create(n[s]);
           else r[a] === void 0 ? (r[a] = o.create(n)) : o.mergePartial(r[a], n);
           break;
         case "map":
@@ -1941,7 +1804,7 @@
           (this.options = n ?? {}),
           (this.messagePrototype = Object.create(
             null,
-            Object.assign(Object.assign({}, _r), { [xe]: { value: this } }),
+            Object.assign(Object.assign({}, _r), { [xe]: { value: this } })
           )),
           (this.refTypeCheck = new Oe(this)),
           (this.refJsonReader = new Pe(this)),
@@ -1986,11 +1849,7 @@
       toJsonString(e, t) {
         var n;
         let i = this.toJson(e, t);
-        return JSON.stringify(
-          i,
-          null,
-          (n = t?.prettySpaces) !== null && n !== void 0 ? n : 0,
-        );
+        return JSON.stringify(i, null, (n = t?.prettySpaces) !== null && n !== void 0 ? n : 0);
       }
       toBinary(e, t) {
         let n = br(t);
@@ -2001,9 +1860,7 @@
           let i = n ?? this.create();
           return (this.refJsonReader.read(e, i, t), i);
         }
-        throw new Error(
-          `Unable to parse message ${this.typeName} from JSON ${Re(e)}.`,
-        );
+        throw new Error(`Unable to parse message ${this.typeName} from JSON ${Re(e)}.`);
       }
       internalJsonWrite(e, t) {
         return this.refJsonWriter.write(e, t);
@@ -2019,7 +1876,7 @@
   var Ye = class extends y {
       constructor() {
         super("youtube.component.Label", [
-          { no: 1, name: "runs", kind: "message", repeat: 1, T: () => Y },
+          { no: 1, name: "runs", kind: "message", repeat: 1, T: () => Y }
         ]);
       }
       create(e) {
@@ -2039,7 +1896,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2049,11 +1906,7 @@
       }
       internalBinaryWrite(e, t, n) {
         for (let r = 0; r < e.runs.length; r++)
-          Y.internalBinaryWrite(
-            e.runs[r],
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          Y.internalBinaryWrite(e.runs[r], t.tag(1, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -2061,9 +1914,7 @@
     S = new Ye(),
     qe = class extends y {
       constructor() {
-        super("youtube.component.Run", [
-          { no: 1, name: "text", kind: "scalar", T: 9 },
-        ]);
+        super("youtube.component.Run", [{ no: 1, name: "text", kind: "scalar", T: 9 }]);
       }
       create(e) {
         let t = globalThis.Object.create(this.messagePrototype);
@@ -2082,7 +1933,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2100,22 +1951,12 @@
   var He = class extends y {
       constructor() {
         super("youtube.component.ResponseContext", [
-          {
-            no: 6,
-            name: "serviceTrackingParams",
-            kind: "message",
-            repeat: 1,
-            T: () => Ze,
-          },
+          { no: 6, name: "serviceTrackingParams", kind: "message", repeat: 1, T: () => Ze }
         ]);
       }
       create(e) {
         let t = globalThis.Object.create(this.messagePrototype);
-        return (
-          (t.serviceTrackingParams = []),
-          e !== void 0 && h(this, t, e),
-          t
-        );
+        return ((t.serviceTrackingParams = []), e !== void 0 && h(this, t, e), t);
       }
       internalBinaryRead(e, t, n, i) {
         let r = i ?? this.create(),
@@ -2124,15 +1965,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 6:
-              r.serviceTrackingParams.push(
-                Ze.internalBinaryRead(e, e.uint32(), n),
-              );
+              r.serviceTrackingParams.push(Ze.internalBinaryRead(e, e.uint32(), n));
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2145,7 +1984,7 @@
           Ze.internalBinaryWrite(
             e.serviceTrackingParams[r],
             t.tag(6, d.LengthDelimited).fork(),
-            n,
+            n
           ).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -2156,17 +1995,12 @@
       constructor() {
         super("youtube.component.ServiceTrackingParam", [
           { no: 1, name: "service", kind: "scalar", T: 5 },
-          { no: 2, name: "params", kind: "message", repeat: 1, T: () => ze },
+          { no: 2, name: "params", kind: "message", repeat: 1, T: () => ze }
         ]);
       }
       create(e) {
         let t = globalThis.Object.create(this.messagePrototype);
-        return (
-          (t.service = 0),
-          (t.params = []),
-          e !== void 0 && h(this, t, e),
-          t
-        );
+        return ((t.service = 0), (t.params = []), e !== void 0 && h(this, t, e), t);
       }
       internalBinaryRead(e, t, n, i) {
         let r = i ?? this.create(),
@@ -2184,7 +2018,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2195,11 +2029,7 @@
       internalBinaryWrite(e, t, n) {
         e.service !== 0 && t.tag(1, d.Varint).int32(e.service);
         for (let r = 0; r < e.params.length; r++)
-          ze.internalBinaryWrite(
-            e.params[r],
-            t.tag(2, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          ze.internalBinaryWrite(e.params[r], t.tag(2, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -2209,7 +2039,7 @@
       constructor() {
         super("youtube.component.Param", [
           { no: 1, name: "key", kind: "scalar", T: 9 },
-          { no: 2, name: "value", kind: "scalar", T: 9 },
+          { no: 2, name: "value", kind: "scalar", T: 9 }
         ]);
       }
       create(e) {
@@ -2232,7 +2062,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2253,12 +2083,7 @@
         super("youtube.response.browse.Browse", [
           { no: 1, name: "responseContext", kind: "message", T: () => Fe },
           { no: 9, name: "content", kind: "message", T: () => U },
-          {
-            no: 10,
-            name: "onResponseReceivedAction",
-            kind: "message",
-            T: () => U,
-          },
+          { no: 10, name: "onResponseReceivedAction", kind: "message", T: () => U }
         ]);
       }
       create(e) {
@@ -2272,12 +2097,7 @@
           let [a, o] = e.tag();
           switch (a) {
             case 1:
-              r.responseContext = Fe.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.responseContext,
-              );
+              r.responseContext = Fe.internalBinaryRead(e, e.uint32(), n, r.responseContext);
               break;
             case 9:
               r.content = U.internalBinaryRead(e, e.uint32(), n, r.content);
@@ -2287,14 +2107,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.onResponseReceivedAction,
+                r.onResponseReceivedAction
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2304,22 +2124,14 @@
       }
       internalBinaryWrite(e, t, n) {
         (e.responseContext &&
-          Fe.internalBinaryWrite(
-            e.responseContext,
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join(),
+          Fe.internalBinaryWrite(e.responseContext, t.tag(1, d.LengthDelimited).fork(), n).join(),
           e.content &&
-            U.internalBinaryWrite(
-              e.content,
-              t.tag(9, d.LengthDelimited).fork(),
-              n,
-            ).join(),
+            U.internalBinaryWrite(e.content, t.tag(9, d.LengthDelimited).fork(), n).join(),
           e.onResponseReceivedAction &&
             U.internalBinaryWrite(
               e.onResponseReceivedAction,
               t.tag(10, d.LengthDelimited).fork(),
-              n,
+              n
             ).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -2329,24 +2141,9 @@
     bt = class extends y {
       constructor() {
         super("youtube.response.browse.Content", [
-          {
-            no: 58173949,
-            name: "singleColumnResultsRenderer",
-            kind: "message",
-            T: () => tt,
-          },
-          {
-            no: 153515154,
-            name: "elementRenderer",
-            kind: "message",
-            T: () => Q,
-          },
-          {
-            no: 49399797,
-            name: "sectionListRenderer",
-            kind: "message",
-            T: () => q,
-          },
+          { no: 58173949, name: "singleColumnResultsRenderer", kind: "message", T: () => tt },
+          { no: 153515154, name: "elementRenderer", kind: "message", T: () => Q },
+          { no: 49399797, name: "sectionListRenderer", kind: "message", T: () => q }
         ]);
       }
       create(e) {
@@ -2364,30 +2161,20 @@
                 e,
                 e.uint32(),
                 n,
-                r.singleColumnResultsRenderer,
+                r.singleColumnResultsRenderer
               );
               break;
             case 153515154:
-              r.elementRenderer = Q.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.elementRenderer,
-              );
+              r.elementRenderer = Q.internalBinaryRead(e, e.uint32(), n, r.elementRenderer);
               break;
             case 49399797:
-              r.sectionListRenderer = q.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.sectionListRenderer,
-              );
+              r.sectionListRenderer = q.internalBinaryRead(e, e.uint32(), n, r.sectionListRenderer);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2401,21 +2188,21 @@
             .internalBinaryWrite(
               e.singleColumnResultsRenderer,
               t.tag(58173949, d.LengthDelimited).fork(),
-              n,
+              n
             )
             .join(),
           e.elementRenderer &&
             Q.internalBinaryWrite(
               e.elementRenderer,
               t.tag(153515154, d.LengthDelimited).fork(),
-              n,
+              n
             ).join(),
           e.sectionListRenderer &&
             q
               .internalBinaryWrite(
                 e.sectionListRenderer,
                 t.tag(49399797, d.LengthDelimited).fork(),
-                n,
+                n
               )
               .join());
         let i = n.writeUnknownFields;
@@ -2426,7 +2213,7 @@
     kt = class extends y {
       constructor() {
         super("youtube.response.browse.SingleColumnResultsRenderer", [
-          { no: 1, name: "tabs", kind: "message", repeat: 1, T: () => nt },
+          { no: 1, name: "tabs", kind: "message", repeat: 1, T: () => nt }
         ]);
       }
       create(e) {
@@ -2446,7 +2233,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2456,11 +2243,7 @@
       }
       internalBinaryWrite(e, t, n) {
         for (let r = 0; r < e.tabs.length; r++)
-          nt.internalBinaryWrite(
-            e.tabs[r],
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          nt.internalBinaryWrite(e.tabs[r], t.tag(1, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -2469,7 +2252,7 @@
     Rt = class extends y {
       constructor() {
         super("youtube.response.browse.BrowseTabSupportedRenderer", [
-          { no: 58174010, name: "tabRenderer", kind: "message", T: () => rt },
+          { no: 58174010, name: "tabRenderer", kind: "message", T: () => rt }
         ]);
       }
       create(e) {
@@ -2483,18 +2266,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 58174010:
-              r.tabRenderer = rt.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.tabRenderer,
-              );
+              r.tabRenderer = rt.internalBinaryRead(e, e.uint32(), n, r.tabRenderer);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2505,11 +2283,7 @@
       internalBinaryWrite(e, t, n) {
         e.tabRenderer &&
           rt
-            .internalBinaryWrite(
-              e.tabRenderer,
-              t.tag(58174010, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.tabRenderer, t.tag(58174010, d.LengthDelimited).fork(), n)
             .join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -2519,7 +2293,7 @@
     wt = class extends y {
       constructor() {
         super("youtube.response.browse.TabRenderer", [
-          { no: 4, name: "content", kind: "message", T: () => U },
+          { no: 4, name: "content", kind: "message", T: () => U }
         ]);
       }
       create(e) {
@@ -2539,7 +2313,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2548,12 +2322,7 @@
         return r;
       }
       internalBinaryWrite(e, t, n) {
-        e.content &&
-          U.internalBinaryWrite(
-            e.content,
-            t.tag(4, d.LengthDelimited).fork(),
-            n,
-          ).join();
+        e.content && U.internalBinaryWrite(e.content, t.tag(4, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -2562,22 +2331,12 @@
     Bt = class extends y {
       constructor() {
         super("youtube.response.browse.SectionListRenderer", [
-          {
-            no: 1,
-            name: "sectionListSupportedRenderers",
-            kind: "message",
-            repeat: 1,
-            T: () => it,
-          },
+          { no: 1, name: "sectionListSupportedRenderers", kind: "message", repeat: 1, T: () => it }
         ]);
       }
       create(e) {
         let t = globalThis.Object.create(this.messagePrototype);
-        return (
-          (t.sectionListSupportedRenderers = []),
-          e !== void 0 && h(this, t, e),
-          t
-        );
+        return ((t.sectionListSupportedRenderers = []), e !== void 0 && h(this, t, e), t);
       }
       internalBinaryRead(e, t, n, i) {
         let r = i ?? this.create(),
@@ -2586,15 +2345,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 1:
-              r.sectionListSupportedRenderers.push(
-                it.internalBinaryRead(e, e.uint32(), n),
-              );
+              r.sectionListSupportedRenderers.push(it.internalBinaryRead(e, e.uint32(), n));
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2607,7 +2364,7 @@
           it.internalBinaryWrite(
             e.sectionListSupportedRenderers[r],
             t.tag(1, d.LengthDelimited).fork(),
-            n,
+            n
           ).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -2617,19 +2374,9 @@
     It = class extends y {
       constructor() {
         super("youtube.response.browse.SectionListSupportedRenderer", [
-          {
-            no: 50195462,
-            name: "itemSectionRenderer",
-            kind: "message",
-            T: () => Z,
-          },
+          { no: 50195462, name: "itemSectionRenderer", kind: "message", T: () => Z },
           { no: 51845067, name: "shelfRenderer", kind: "message", T: () => pt },
-          {
-            no: 221496734,
-            name: "musicDescriptionShelfRenderer",
-            kind: "message",
-            T: () => mt,
-          },
+          { no: 221496734, name: "musicDescriptionShelfRenderer", kind: "message", T: () => mt }
         ]);
       }
       create(e) {
@@ -2643,34 +2390,24 @@
           let [a, o] = e.tag();
           switch (a) {
             case 50195462:
-              r.itemSectionRenderer = Z.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.itemSectionRenderer,
-              );
+              r.itemSectionRenderer = Z.internalBinaryRead(e, e.uint32(), n, r.itemSectionRenderer);
               break;
             case 51845067:
-              r.shelfRenderer = pt.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.shelfRenderer,
-              );
+              r.shelfRenderer = pt.internalBinaryRead(e, e.uint32(), n, r.shelfRenderer);
               break;
             case 221496734:
               r.musicDescriptionShelfRenderer = mt.internalBinaryRead(
                 e,
                 e.uint32(),
                 n,
-                r.musicDescriptionShelfRenderer,
+                r.musicDescriptionShelfRenderer
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2683,22 +2420,18 @@
           Z.internalBinaryWrite(
             e.itemSectionRenderer,
             t.tag(50195462, d.LengthDelimited).fork(),
-            n,
+            n
           ).join(),
           e.shelfRenderer &&
             pt
-              .internalBinaryWrite(
-                e.shelfRenderer,
-                t.tag(51845067, d.LengthDelimited).fork(),
-                n,
-              )
+              .internalBinaryWrite(e.shelfRenderer, t.tag(51845067, d.LengthDelimited).fork(), n)
               .join(),
           e.musicDescriptionShelfRenderer &&
             mt
               .internalBinaryWrite(
                 e.musicDescriptionShelfRenderer,
                 t.tag(221496734, d.LengthDelimited).fork(),
-                n,
+                n
               )
               .join());
         let i = n.writeUnknownFields;
@@ -2709,13 +2442,7 @@
     Tt = class extends y {
       constructor() {
         super("youtube.response.browse.ItemSectionRenderer", [
-          {
-            no: 1,
-            name: "richItemContents",
-            kind: "message",
-            repeat: 1,
-            T: () => H,
-          },
+          { no: 1, name: "richItemContents", kind: "message", repeat: 1, T: () => H }
         ]);
       }
       create(e) {
@@ -2735,7 +2462,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2748,7 +2475,7 @@
           H.internalBinaryWrite(
             e.richItemContents[r],
             t.tag(1, d.LengthDelimited).fork(),
-            n,
+            n
           ).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -2758,12 +2485,7 @@
     Nt = class extends y {
       constructor() {
         super("youtube.response.browse.RichItemContent", [
-          {
-            no: 153515154,
-            name: "videoWithContextRenderer",
-            kind: "message",
-            T: () => Q,
-          },
+          { no: 153515154, name: "videoWithContextRenderer", kind: "message", T: () => Q }
         ]);
       }
       create(e) {
@@ -2781,14 +2503,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.videoWithContextRenderer,
+                r.videoWithContextRenderer
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2801,7 +2523,7 @@
           Q.internalBinaryWrite(
             e.videoWithContextRenderer,
             t.tag(153515154, d.LengthDelimited).fork(),
-            n,
+            n
           ).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -2811,12 +2533,7 @@
     St = class extends y {
       constructor() {
         super("youtube.response.browse.ElementRenderer", [
-          {
-            no: 172660663,
-            name: "videoRendererContent",
-            kind: "message",
-            T: () => at,
-          },
+          { no: 172660663, name: "videoRendererContent", kind: "message", T: () => at }
         ]);
       }
       create(e) {
@@ -2834,14 +2551,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.videoRendererContent,
+                r.videoRendererContent
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2855,7 +2572,7 @@
             .internalBinaryWrite(
               e.videoRendererContent,
               t.tag(172660663, d.LengthDelimited).fork(),
-              n,
+              n
             )
             .join();
         let i = n.writeUnknownFields;
@@ -2867,7 +2584,7 @@
       constructor() {
         super("youtube.response.browse.VideoRendererContent", [
           { no: 1, name: "videoInfo", kind: "message", T: () => st },
-          { no: 2, name: "renderInfo", kind: "message", T: () => dt },
+          { no: 2, name: "renderInfo", kind: "message", T: () => dt }
         ]);
       }
       create(e) {
@@ -2881,26 +2598,16 @@
           let [a, o] = e.tag();
           switch (a) {
             case 1:
-              r.videoInfo = st.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.videoInfo,
-              );
+              r.videoInfo = st.internalBinaryRead(e, e.uint32(), n, r.videoInfo);
               break;
             case 2:
-              r.renderInfo = dt.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.renderInfo,
-              );
+              r.renderInfo = dt.internalBinaryRead(e, e.uint32(), n, r.renderInfo);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2910,21 +2617,9 @@
       }
       internalBinaryWrite(e, t, n) {
         (e.videoInfo &&
-          st
-            .internalBinaryWrite(
-              e.videoInfo,
-              t.tag(1, d.LengthDelimited).fork(),
-              n,
-            )
-            .join(),
+          st.internalBinaryWrite(e.videoInfo, t.tag(1, d.LengthDelimited).fork(), n).join(),
           e.renderInfo &&
-            dt
-              .internalBinaryWrite(
-                e.renderInfo,
-                t.tag(2, d.LengthDelimited).fork(),
-                n,
-              )
-              .join());
+            dt.internalBinaryWrite(e.renderInfo, t.tag(2, d.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -2933,7 +2628,7 @@
     xt = class extends y {
       constructor() {
         super("youtube.response.browse.VideoInfo", [
-          { no: 168777401, name: "videoContext", kind: "message", T: () => ot },
+          { no: 168777401, name: "videoContext", kind: "message", T: () => ot }
         ]);
       }
       create(e) {
@@ -2947,18 +2642,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 168777401:
-              r.videoContext = ot.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.videoContext,
-              );
+              r.videoContext = ot.internalBinaryRead(e, e.uint32(), n, r.videoContext);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -2969,11 +2659,7 @@
       internalBinaryWrite(e, t, n) {
         e.videoContext &&
           ot
-            .internalBinaryWrite(
-              e.videoContext,
-              t.tag(168777401, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.videoContext, t.tag(168777401, d.LengthDelimited).fork(), n)
             .join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -2983,7 +2669,7 @@
     Ot = class extends y {
       constructor() {
         super("youtube.response.browse.VideoContext", [
-          { no: 5, name: "videoContent", kind: "message", T: () => lt },
+          { no: 5, name: "videoContent", kind: "message", T: () => lt }
         ]);
       }
       create(e) {
@@ -2997,18 +2683,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 5:
-              r.videoContent = lt.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.videoContent,
-              );
+              r.videoContent = lt.internalBinaryRead(e, e.uint32(), n, r.videoContent);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3018,13 +2699,7 @@
       }
       internalBinaryWrite(e, t, n) {
         e.videoContent &&
-          lt
-            .internalBinaryWrite(
-              e.videoContent,
-              t.tag(5, d.LengthDelimited).fork(),
-              n,
-            )
-            .join();
+          lt.internalBinaryWrite(e.videoContent, t.tag(5, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -3033,12 +2708,7 @@
     Pt = class extends y {
       constructor() {
         super("youtube.response.browse.VideoContent", [
-          {
-            no: 465160965,
-            name: "timedLyricsRender",
-            kind: "message",
-            T: () => ct,
-          },
+          { no: 465160965, name: "timedLyricsRender", kind: "message", T: () => ct }
         ]);
       }
       create(e) {
@@ -3052,18 +2722,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 465160965:
-              r.timedLyricsRender = ct.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.timedLyricsRender,
-              );
+              r.timedLyricsRender = ct.internalBinaryRead(e, e.uint32(), n, r.timedLyricsRender);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3074,11 +2739,7 @@
       internalBinaryWrite(e, t, n) {
         e.timedLyricsRender &&
           ct
-            .internalBinaryWrite(
-              e.timedLyricsRender,
-              t.tag(465160965, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.timedLyricsRender, t.tag(465160965, d.LengthDelimited).fork(), n)
             .join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -3088,7 +2749,7 @@
     Ct = class extends y {
       constructor() {
         super("youtube.response.browse.TimedLyricsRender", [
-          { no: 4, name: "timedLyricsContent", kind: "message", T: () => ut },
+          { no: 4, name: "timedLyricsContent", kind: "message", T: () => ut }
         ]);
       }
       create(e) {
@@ -3102,18 +2763,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 4:
-              r.timedLyricsContent = ut.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.timedLyricsContent,
-              );
+              r.timedLyricsContent = ut.internalBinaryRead(e, e.uint32(), n, r.timedLyricsContent);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3124,11 +2780,7 @@
       internalBinaryWrite(e, t, n) {
         e.timedLyricsContent &&
           ut
-            .internalBinaryWrite(
-              e.timedLyricsContent,
-              t.tag(4, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.timedLyricsContent, t.tag(4, d.LengthDelimited).fork(), n)
             .join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -3139,17 +2791,12 @@
       constructor() {
         super("youtube.response.browse.TimedLyricsContent", [
           { no: 1, name: "runs", kind: "message", repeat: 1, T: () => Y },
-          { no: 2, name: "footerLabel", kind: "scalar", T: 9 },
+          { no: 2, name: "footerLabel", kind: "scalar", T: 9 }
         ]);
       }
       create(e) {
         let t = globalThis.Object.create(this.messagePrototype);
-        return (
-          (t.runs = []),
-          (t.footerLabel = ""),
-          e !== void 0 && h(this, t, e),
-          t
-        );
+        return ((t.runs = []), (t.footerLabel = ""), e !== void 0 && h(this, t, e), t);
       }
       internalBinaryRead(e, t, n, i) {
         let r = i ?? this.create(),
@@ -3167,7 +2814,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3177,13 +2824,8 @@
       }
       internalBinaryWrite(e, t, n) {
         for (let r = 0; r < e.runs.length; r++)
-          Y.internalBinaryWrite(
-            e.runs[r],
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join();
-        e.footerLabel !== "" &&
-          t.tag(2, d.LengthDelimited).string(e.footerLabel);
+          Y.internalBinaryWrite(e.runs[r], t.tag(1, d.LengthDelimited).fork(), n).join();
+        e.footerLabel !== "" && t.tag(2, d.LengthDelimited).string(e.footerLabel);
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -3192,7 +2834,7 @@
     Et = class extends y {
       constructor() {
         super("youtube.response.browse.RenderInfo", [
-          { no: 183314536, name: "layoutRender", kind: "message", T: () => ft },
+          { no: 183314536, name: "layoutRender", kind: "message", T: () => ft }
         ]);
       }
       create(e) {
@@ -3206,18 +2848,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 183314536:
-              r.layoutRender = ft.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.layoutRender,
-              );
+              r.layoutRender = ft.internalBinaryRead(e, e.uint32(), n, r.layoutRender);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3228,11 +2865,7 @@
       internalBinaryWrite(e, t, n) {
         e.layoutRender &&
           ft
-            .internalBinaryWrite(
-              e.layoutRender,
-              t.tag(183314536, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.layoutRender, t.tag(183314536, d.LengthDelimited).fork(), n)
             .join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -3242,7 +2875,7 @@
     Lt = class extends y {
       constructor() {
         super("youtube.response.browse.LayoutRender", [
-          { no: 1, name: "eml", kind: "scalar", T: 9 },
+          { no: 1, name: "eml", kind: "scalar", T: 9 }
         ]);
       }
       create(e) {
@@ -3262,7 +2895,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3280,7 +2913,7 @@
     Ft = class extends y {
       constructor() {
         super("youtube.response.browse.ShelfRenderer", [
-          { no: 5, name: "richSectionContent", kind: "message", T: () => ht },
+          { no: 5, name: "richSectionContent", kind: "message", T: () => ht }
         ]);
       }
       create(e) {
@@ -3294,18 +2927,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 5:
-              r.richSectionContent = ht.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.richSectionContent,
-              );
+              r.richSectionContent = ht.internalBinaryRead(e, e.uint32(), n, r.richSectionContent);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3316,11 +2944,7 @@
       internalBinaryWrite(e, t, n) {
         e.richSectionContent &&
           ht
-            .internalBinaryWrite(
-              e.richSectionContent,
-              t.tag(5, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.richSectionContent, t.tag(5, d.LengthDelimited).fork(), n)
             .join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -3330,12 +2954,7 @@
     Dt = class extends y {
       constructor() {
         super("youtube.response.browse.RichSectionContent", [
-          {
-            no: 51431404,
-            name: "reelShelfRenderer",
-            kind: "message",
-            T: () => yt,
-          },
+          { no: 51431404, name: "reelShelfRenderer", kind: "message", T: () => yt }
         ]);
       }
       create(e) {
@@ -3349,18 +2968,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 51431404:
-              r.reelShelfRenderer = yt.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.reelShelfRenderer,
-              );
+              r.reelShelfRenderer = yt.internalBinaryRead(e, e.uint32(), n, r.reelShelfRenderer);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3371,11 +2985,7 @@
       internalBinaryWrite(e, t, n) {
         e.reelShelfRenderer &&
           yt
-            .internalBinaryWrite(
-              e.reelShelfRenderer,
-              t.tag(51431404, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.reelShelfRenderer, t.tag(51431404, d.LengthDelimited).fork(), n)
             .join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -3385,13 +2995,7 @@
     At = class extends y {
       constructor() {
         super("youtube.response.browse.ReelShelfRenderer", [
-          {
-            no: 1,
-            name: "richItemContents",
-            kind: "message",
-            repeat: 1,
-            T: () => H,
-          },
+          { no: 1, name: "richItemContents", kind: "message", repeat: 1, T: () => H }
         ]);
       }
       create(e) {
@@ -3411,7 +3015,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3424,7 +3028,7 @@
           H.internalBinaryWrite(
             e.richItemContents[r],
             t.tag(1, d.LengthDelimited).fork(),
-            n,
+            n
           ).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -3435,7 +3039,7 @@
       constructor() {
         super("youtube.response.browse.MusicDescriptionShelfRenderer", [
           { no: 3, name: "description", kind: "message", T: () => S },
-          { no: 10, name: "footer", kind: "message", T: () => S },
+          { no: 10, name: "footer", kind: "message", T: () => S }
         ]);
       }
       create(e) {
@@ -3449,12 +3053,7 @@
           let [a, o] = e.tag();
           switch (a) {
             case 3:
-              r.description = S.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.description,
-              );
+              r.description = S.internalBinaryRead(e, e.uint32(), n, r.description);
               break;
             case 10:
               r.footer = S.internalBinaryRead(e, e.uint32(), n, r.footer);
@@ -3463,7 +3062,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3473,17 +3072,9 @@
       }
       internalBinaryWrite(e, t, n) {
         (e.description &&
-          S.internalBinaryWrite(
-            e.description,
-            t.tag(3, d.LengthDelimited).fork(),
-            n,
-          ).join(),
+          S.internalBinaryWrite(e.description, t.tag(3, d.LengthDelimited).fork(), n).join(),
           e.footer &&
-            S.internalBinaryWrite(
-              e.footer,
-              t.tag(10, d.LengthDelimited).fork(),
-              n,
-            ).join());
+            S.internalBinaryWrite(e.footer, t.tag(10, d.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -3493,12 +3084,7 @@
       constructor() {
         super("youtube.response.next.Next", [
           { no: 7, name: "content", kind: "message", T: () => jt },
-          {
-            no: 8,
-            name: "onResponseReceivedAction",
-            kind: "message",
-            T: () => U,
-          },
+          { no: 8, name: "onResponseReceivedAction", kind: "message", T: () => U }
         ]);
       }
       create(e) {
@@ -3519,14 +3105,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.onResponseReceivedAction,
+                r.onResponseReceivedAction
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3536,18 +3122,12 @@
       }
       internalBinaryWrite(e, t, n) {
         (e.content &&
-          jt
-            .internalBinaryWrite(
-              e.content,
-              t.tag(7, d.LengthDelimited).fork(),
-              n,
-            )
-            .join(),
+          jt.internalBinaryWrite(e.content, t.tag(7, d.LengthDelimited).fork(), n).join(),
           e.onResponseReceivedAction &&
             U.internalBinaryWrite(
               e.onResponseReceivedAction,
               t.tag(8, d.LengthDelimited).fork(),
-              n,
+              n
             ).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -3557,7 +3137,7 @@
     vt = class extends y {
       constructor() {
         super("youtube.response.next.Content", [
-          { no: 51779735, name: "nextResult", kind: "message", T: () => Vt },
+          { no: 51779735, name: "nextResult", kind: "message", T: () => Vt }
         ]);
       }
       create(e) {
@@ -3571,18 +3151,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 51779735:
-              r.nextResult = Vt.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.nextResult,
-              );
+              r.nextResult = Vt.internalBinaryRead(e, e.uint32(), n, r.nextResult);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3592,11 +3167,7 @@
       }
       internalBinaryWrite(e, t, n) {
         e.nextResult &&
-          Vt.internalBinaryWrite(
-            e.nextResult,
-            t.tag(51779735, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          Vt.internalBinaryWrite(e.nextResult, t.tag(51779735, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -3605,7 +3176,7 @@
     Gt = class extends y {
       constructor() {
         super("youtube.response.next.NextResult", [
-          { no: 1, name: "content", kind: "message", T: () => U },
+          { no: 1, name: "content", kind: "message", T: () => U }
         ]);
       }
       create(e) {
@@ -3625,7 +3196,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3634,12 +3205,7 @@
         return r;
       }
       internalBinaryWrite(e, t, n) {
-        e.content &&
-          U.internalBinaryWrite(
-            e.content,
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join();
+        e.content && U.internalBinaryWrite(e.content, t.tag(1, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -3649,12 +3215,7 @@
       constructor() {
         super("youtube.response.search.Search", [
           { no: 4, name: "content", kind: "message", T: () => U },
-          {
-            no: 7,
-            name: "onResponseReceivedCommand",
-            kind: "message",
-            T: () => Kt,
-          },
+          { no: 7, name: "onResponseReceivedCommand", kind: "message", T: () => Kt }
         ]);
       }
       create(e) {
@@ -3675,14 +3236,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.onResponseReceivedCommand,
+                r.onResponseReceivedCommand
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3692,16 +3253,12 @@
       }
       internalBinaryWrite(e, t, n) {
         (e.content &&
-          U.internalBinaryWrite(
-            e.content,
-            t.tag(4, d.LengthDelimited).fork(),
-            n,
-          ).join(),
+          U.internalBinaryWrite(e.content, t.tag(4, d.LengthDelimited).fork(), n).join(),
           e.onResponseReceivedCommand &&
             Kt.internalBinaryWrite(
               e.onResponseReceivedCommand,
               t.tag(7, d.LengthDelimited).fork(),
-              n,
+              n
             ).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -3711,18 +3268,8 @@
     _t = class extends y {
       constructor() {
         super("youtube.response.search.OnResponseReceivedCommand", [
-          {
-            no: 50195462,
-            name: "itemSectionRenderer",
-            kind: "message",
-            T: () => Z,
-          },
-          {
-            no: 49399797,
-            name: "appendContinuationItemsAction",
-            kind: "message",
-            T: () => q,
-          },
+          { no: 50195462, name: "itemSectionRenderer", kind: "message", T: () => Z },
+          { no: 49399797, name: "appendContinuationItemsAction", kind: "message", T: () => q }
         ]);
       }
       create(e) {
@@ -3736,26 +3283,21 @@
           let [a, o] = e.tag();
           switch (a) {
             case 50195462:
-              r.itemSectionRenderer = Z.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.itemSectionRenderer,
-              );
+              r.itemSectionRenderer = Z.internalBinaryRead(e, e.uint32(), n, r.itemSectionRenderer);
               break;
             case 49399797:
               r.appendContinuationItemsAction = q.internalBinaryRead(
                 e,
                 e.uint32(),
                 n,
-                r.appendContinuationItemsAction,
+                r.appendContinuationItemsAction
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3768,14 +3310,14 @@
           Z.internalBinaryWrite(
             e.itemSectionRenderer,
             t.tag(50195462, d.LengthDelimited).fork(),
-            n,
+            n
           ).join(),
           e.appendContinuationItemsAction &&
             q
               .internalBinaryWrite(
                 e.appendContinuationItemsAction,
                 t.tag(49399797, d.LengthDelimited).fork(),
-                n,
+                n
               )
               .join());
         let i = n.writeUnknownFields;
@@ -3786,7 +3328,7 @@
   var Ht = class extends y {
       constructor() {
         super("youtube.response.shorts.Shorts", [
-          { no: 2, name: "entries", kind: "message", repeat: 1, T: () => Xt },
+          { no: 2, name: "entries", kind: "message", repeat: 1, T: () => Xt }
         ]);
       }
       create(e) {
@@ -3806,7 +3348,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3816,11 +3358,7 @@
       }
       internalBinaryWrite(e, t, n) {
         for (let r = 0; r < e.entries.length; r++)
-          Xt.internalBinaryWrite(
-            e.entries[r],
-            t.tag(2, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          Xt.internalBinaryWrite(e.entries[r], t.tag(2, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -3829,7 +3367,7 @@
     Qt = class extends y {
       constructor() {
         super("youtube.response.shorts.Entry", [
-          { no: 1, name: "command", kind: "message", T: () => Yt },
+          { no: 1, name: "command", kind: "message", T: () => Yt }
         ]);
       }
       create(e) {
@@ -3849,7 +3387,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3859,11 +3397,7 @@
       }
       internalBinaryWrite(e, t, n) {
         e.command &&
-          Yt.internalBinaryWrite(
-            e.command,
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          Yt.internalBinaryWrite(e.command, t.tag(1, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -3872,12 +3406,7 @@
     en = class extends y {
       constructor() {
         super("youtube.response.shorts.Command", [
-          {
-            no: 139608561,
-            name: "reelWatchEndpoint",
-            kind: "message",
-            T: () => qt,
-          },
+          { no: 139608561, name: "reelWatchEndpoint", kind: "message", T: () => qt }
         ]);
       }
       create(e) {
@@ -3891,18 +3420,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 139608561:
-              r.reelWatchEndpoint = qt.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.reelWatchEndpoint,
-              );
+              r.reelWatchEndpoint = qt.internalBinaryRead(e, e.uint32(), n, r.reelWatchEndpoint);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3913,11 +3437,7 @@
       internalBinaryWrite(e, t, n) {
         e.reelWatchEndpoint &&
           qt
-            .internalBinaryWrite(
-              e.reelWatchEndpoint,
-              t.tag(139608561, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.reelWatchEndpoint, t.tag(139608561, d.LengthDelimited).fork(), n)
             .join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -3927,7 +3447,7 @@
     tn = class extends y {
       constructor() {
         super("youtube.response.shorts.ReelWatchEndpoint", [
-          { no: 8, name: "overlay", kind: "message", T: () => Zt },
+          { no: 8, name: "overlay", kind: "message", T: () => Zt }
         ]);
       }
       create(e) {
@@ -3947,7 +3467,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -3957,11 +3477,7 @@
       }
       internalBinaryWrite(e, t, n) {
         e.overlay &&
-          Zt.internalBinaryWrite(
-            e.overlay,
-            t.tag(8, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          Zt.internalBinaryWrite(e.overlay, t.tag(8, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -3970,12 +3486,7 @@
     nn = class extends y {
       constructor() {
         super("youtube.response.shorts.Overlay", [
-          {
-            no: 139970731,
-            name: "reelPlayerOverlayRenderer",
-            kind: "message",
-            T: () => zt,
-          },
+          { no: 139970731, name: "reelPlayerOverlayRenderer", kind: "message", T: () => zt }
         ]);
       }
       create(e) {
@@ -3993,14 +3504,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.reelPlayerOverlayRenderer,
+                r.reelPlayerOverlayRenderer
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4014,7 +3525,7 @@
             .internalBinaryWrite(
               e.reelPlayerOverlayRenderer,
               t.tag(139970731, d.LengthDelimited).fork(),
-              n,
+              n
             )
             .join();
         let i = n.writeUnknownFields;
@@ -4025,7 +3536,7 @@
     rn = class extends y {
       constructor() {
         super("youtube.response.shorts.ReelPlayerOverlayRenderer", [
-          { no: 12, name: "style", kind: "scalar", T: 5 },
+          { no: 12, name: "style", kind: "scalar", T: 5 }
         ]);
       }
       create(e) {
@@ -4045,7 +3556,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4063,24 +3574,13 @@
   var on = class extends y {
       constructor() {
         super("youtube.response.guide.Guide", [
-          {
-            no: 4,
-            name: "labelItems",
-            kind: "message",
-            repeat: 1,
-            T: () => te,
-          },
-          { no: 6, name: "iconItems", kind: "message", repeat: 1, T: () => te },
+          { no: 4, name: "labelItems", kind: "message", repeat: 1, T: () => te },
+          { no: 6, name: "iconItems", kind: "message", repeat: 1, T: () => te }
         ]);
       }
       create(e) {
         let t = globalThis.Object.create(this.messagePrototype);
-        return (
-          (t.labelItems = []),
-          (t.iconItems = []),
-          e !== void 0 && h(this, t, e),
-          t
-        );
+        return ((t.labelItems = []), (t.iconItems = []), e !== void 0 && h(this, t, e), t);
       }
       internalBinaryRead(e, t, n, i) {
         let r = i ?? this.create(),
@@ -4098,7 +3598,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4108,17 +3608,9 @@
       }
       internalBinaryWrite(e, t, n) {
         for (let r = 0; r < e.labelItems.length; r++)
-          te.internalBinaryWrite(
-            e.labelItems[r],
-            t.tag(4, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          te.internalBinaryWrite(e.labelItems[r], t.tag(4, d.LengthDelimited).fork(), n).join();
         for (let r = 0; r < e.iconItems.length; r++)
-          te.internalBinaryWrite(
-            e.iconItems[r],
-            t.tag(6, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          te.internalBinaryWrite(e.iconItems[r], t.tag(6, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -4127,12 +3619,7 @@
     ln = class extends y {
       constructor() {
         super("youtube.response.guide.Item", [
-          {
-            no: 117866661,
-            name: "guideSectionRenderer",
-            kind: "message",
-            T: () => an,
-          },
+          { no: 117866661, name: "guideSectionRenderer", kind: "message", T: () => an }
         ]);
       }
       create(e) {
@@ -4150,14 +3637,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.guideSectionRenderer,
+                r.guideSectionRenderer
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4171,7 +3658,7 @@
             .internalBinaryWrite(
               e.guideSectionRenderer,
               t.tag(117866661, d.LengthDelimited).fork(),
-              n,
+              n
             )
             .join();
         let i = n.writeUnknownFields;
@@ -4182,13 +3669,7 @@
     cn = class extends y {
       constructor() {
         super("youtube.response.guide.GuideSectionRenderer", [
-          {
-            no: 1,
-            name: "rendererItems",
-            kind: "message",
-            repeat: 1,
-            T: () => sn,
-          },
+          { no: 1, name: "rendererItems", kind: "message", repeat: 1, T: () => sn }
         ]);
       }
       create(e) {
@@ -4208,7 +3689,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4218,11 +3699,7 @@
       }
       internalBinaryWrite(e, t, n) {
         for (let r = 0; r < e.rendererItems.length; r++)
-          sn.internalBinaryWrite(
-            e.rendererItems[r],
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          sn.internalBinaryWrite(e.rendererItems[r], t.tag(1, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -4232,7 +3709,7 @@
       constructor() {
         super("youtube.response.guide.RendererItem", [
           { no: 318370163, name: "iconRender", kind: "message", T: () => ne },
-          { no: 117501096, name: "labelRender", kind: "message", T: () => ne },
+          { no: 117501096, name: "labelRender", kind: "message", T: () => ne }
         ]);
       }
       create(e) {
@@ -4246,26 +3723,16 @@
           let [a, o] = e.tag();
           switch (a) {
             case 318370163:
-              r.iconRender = ne.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.iconRender,
-              );
+              r.iconRender = ne.internalBinaryRead(e, e.uint32(), n, r.iconRender);
               break;
             case 117501096:
-              r.labelRender = ne.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.labelRender,
-              );
+              r.labelRender = ne.internalBinaryRead(e, e.uint32(), n, r.labelRender);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4276,19 +3743,11 @@
       internalBinaryWrite(e, t, n) {
         (e.iconRender &&
           ne
-            .internalBinaryWrite(
-              e.iconRender,
-              t.tag(318370163, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.iconRender, t.tag(318370163, d.LengthDelimited).fork(), n)
             .join(),
           e.labelRender &&
             ne
-              .internalBinaryWrite(
-                e.labelRender,
-                t.tag(117501096, d.LengthDelimited).fork(),
-                n,
-              )
+              .internalBinaryWrite(e.labelRender, t.tag(117501096, d.LengthDelimited).fork(), n)
               .join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -4298,7 +3757,7 @@
     dn = class extends y {
       constructor() {
         super("youtube.response.guide.guideEntryRenderer", [
-          { no: 1, name: "browseId", kind: "scalar", T: 9 },
+          { no: 1, name: "browseId", kind: "scalar", T: 9 }
         ]);
       }
       create(e) {
@@ -4318,7 +3777,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4336,27 +3795,16 @@
   var In = class extends y {
       constructor() {
         super("youtube.response.player.Player", [
-          {
-            no: 7,
-            name: "adPlacements",
-            kind: "message",
-            repeat: 1,
-            T: () => fn,
-          },
+          { no: 7, name: "adPlacements", kind: "message", repeat: 1, T: () => fn },
           { no: 2, name: "playabilityStatus", kind: "message", T: () => hn },
           { no: 9, name: "playbackTracking", kind: "message", T: () => gn },
           { no: 10, name: "captions", kind: "message", T: () => bn },
-          { no: 68, name: "adSlots", kind: "message", repeat: 1, T: () => wn },
+          { no: 68, name: "adSlots", kind: "message", repeat: 1, T: () => wn }
         ]);
       }
       create(e) {
         let t = globalThis.Object.create(this.messagePrototype);
-        return (
-          (t.adPlacements = []),
-          (t.adSlots = []),
-          e !== void 0 && h(this, t, e),
-          t
-        );
+        return ((t.adPlacements = []), (t.adSlots = []), e !== void 0 && h(this, t, e), t);
       }
       internalBinaryRead(e, t, n, i) {
         let r = i ?? this.create(),
@@ -4368,20 +3816,10 @@
               r.adPlacements.push(fn.internalBinaryRead(e, e.uint32(), n));
               break;
             case 2:
-              r.playabilityStatus = hn.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.playabilityStatus,
-              );
+              r.playabilityStatus = hn.internalBinaryRead(e, e.uint32(), n, r.playabilityStatus);
               break;
             case 9:
-              r.playbackTracking = gn.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.playbackTracking,
-              );
+              r.playbackTracking = gn.internalBinaryRead(e, e.uint32(), n, r.playbackTracking);
               break;
             case 10:
               r.captions = bn.internalBinaryRead(e, e.uint32(), n, r.captions);
@@ -4393,7 +3831,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4403,41 +3841,17 @@
       }
       internalBinaryWrite(e, t, n) {
         for (let r = 0; r < e.adPlacements.length; r++)
-          fn.internalBinaryWrite(
-            e.adPlacements[r],
-            t.tag(7, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          fn.internalBinaryWrite(e.adPlacements[r], t.tag(7, d.LengthDelimited).fork(), n).join();
         (e.playabilityStatus &&
-          hn
-            .internalBinaryWrite(
-              e.playabilityStatus,
-              t.tag(2, d.LengthDelimited).fork(),
-              n,
-            )
-            .join(),
+          hn.internalBinaryWrite(e.playabilityStatus, t.tag(2, d.LengthDelimited).fork(), n).join(),
           e.playbackTracking &&
             gn
-              .internalBinaryWrite(
-                e.playbackTracking,
-                t.tag(9, d.LengthDelimited).fork(),
-                n,
-              )
+              .internalBinaryWrite(e.playbackTracking, t.tag(9, d.LengthDelimited).fork(), n)
               .join(),
           e.captions &&
-            bn
-              .internalBinaryWrite(
-                e.captions,
-                t.tag(10, d.LengthDelimited).fork(),
-                n,
-              )
-              .join());
+            bn.internalBinaryWrite(e.captions, t.tag(10, d.LengthDelimited).fork(), n).join());
         for (let r = 0; r < e.adSlots.length; r++)
-          wn.internalBinaryWrite(
-            e.adSlots[r],
-            t.tag(68, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          wn.internalBinaryWrite(e.adSlots[r], t.tag(68, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -4446,12 +3860,7 @@
     Tn = class extends y {
       constructor() {
         super("youtube.response.player.AdPlacement", [
-          {
-            no: 84813246,
-            name: "adPlacementRenderer",
-            kind: "message",
-            T: () => pn,
-          },
+          { no: 84813246, name: "adPlacementRenderer", kind: "message", T: () => pn }
         ]);
       }
       create(e) {
@@ -4469,14 +3878,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.adPlacementRenderer,
+                r.adPlacementRenderer
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4490,7 +3899,7 @@
             .internalBinaryWrite(
               e.adPlacementRenderer,
               t.tag(84813246, d.LengthDelimited).fork(),
-              n,
+              n
             )
             .join();
         let i = n.writeUnknownFields;
@@ -4501,7 +3910,7 @@
     Nn = class extends y {
       constructor() {
         super("youtube.response.player.AdPlacementRenderer", [
-          { no: 4, name: "params", kind: "scalar", T: 9 },
+          { no: 4, name: "params", kind: "scalar", T: 9 }
         ]);
       }
       create(e) {
@@ -4521,7 +3930,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4539,18 +3948,8 @@
     Sn = class extends y {
       constructor() {
         super("youtube.response.player.PlayabilityStatus", [
-          {
-            no: 21,
-            name: "pictureInPictureRender",
-            kind: "message",
-            T: () => fe,
-          },
-          {
-            no: 11,
-            name: "backgroundPlayerRender",
-            kind: "message",
-            T: () => pe,
-          },
+          { no: 21, name: "pictureInPictureRender", kind: "message", T: () => fe },
+          { no: 11, name: "backgroundPlayerRender", kind: "message", T: () => pe }
         ]);
       }
       create(e) {
@@ -4568,7 +3967,7 @@
                 e,
                 e.uint32(),
                 n,
-                r.pictureInPictureRender,
+                r.pictureInPictureRender
               );
               break;
             case 11:
@@ -4576,14 +3975,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.backgroundPlayerRender,
+                r.backgroundPlayerRender
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4594,19 +3993,11 @@
       internalBinaryWrite(e, t, n) {
         (e.pictureInPictureRender &&
           fe
-            .internalBinaryWrite(
-              e.pictureInPictureRender,
-              t.tag(21, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.pictureInPictureRender, t.tag(21, d.LengthDelimited).fork(), n)
             .join(),
           e.backgroundPlayerRender &&
             pe
-              .internalBinaryWrite(
-                e.backgroundPlayerRender,
-                t.tag(11, d.LengthDelimited).fork(),
-                n,
-              )
+              .internalBinaryWrite(e.backgroundPlayerRender, t.tag(11, d.LengthDelimited).fork(), n)
               .join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -4616,12 +4007,7 @@
     Wn = class extends y {
       constructor() {
         super("youtube.response.player.PictureInPictureSupportedRenderer", [
-          {
-            no: 151635310,
-            name: "pictureInPictureAbility",
-            kind: "message",
-            T: () => yn,
-          },
+          { no: 151635310, name: "pictureInPictureAbility", kind: "message", T: () => yn }
         ]);
       }
       create(e) {
@@ -4639,14 +4025,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.pictureInPictureAbility,
+                r.pictureInPictureAbility
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4660,7 +4046,7 @@
             .internalBinaryWrite(
               e.pictureInPictureAbility,
               t.tag(151635310, d.LengthDelimited).fork(),
-              n,
+              n
             )
             .join();
         let i = n.writeUnknownFields;
@@ -4671,12 +4057,7 @@
     xn = class extends y {
       constructor() {
         super("youtube.response.player.BackgroundSupportedRenderer", [
-          {
-            no: 64657230,
-            name: "backgroundAbility",
-            kind: "message",
-            T: () => mn,
-          },
+          { no: 64657230, name: "backgroundAbility", kind: "message", T: () => mn }
         ]);
       }
       create(e) {
@@ -4690,18 +4071,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 64657230:
-              r.backgroundAbility = mn.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.backgroundAbility,
-              );
+              r.backgroundAbility = mn.internalBinaryRead(e, e.uint32(), n, r.backgroundAbility);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4712,11 +4088,7 @@
       internalBinaryWrite(e, t, n) {
         e.backgroundAbility &&
           mn
-            .internalBinaryWrite(
-              e.backgroundAbility,
-              t.tag(64657230, d.LengthDelimited).fork(),
-              n,
-            )
+            .internalBinaryWrite(e.backgroundAbility, t.tag(64657230, d.LengthDelimited).fork(), n)
             .join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -4729,7 +4101,7 @@
           { no: 1, name: "active", kind: "scalar", T: 8 },
           { no: 4, name: "f4", kind: "scalar", T: 5 },
           { no: 6, name: "f6", kind: "scalar", T: 5 },
-          { no: 8, name: "f8", kind: "scalar", T: 5 },
+          { no: 8, name: "f8", kind: "scalar", T: 5 }
         ]);
       }
       create(e) {
@@ -4765,7 +4137,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4786,7 +4158,7 @@
     Pn = class extends y {
       constructor() {
         super("youtube.response.player.BackgroundAbility", [
-          { no: 1, name: "active", kind: "scalar", T: 8 },
+          { no: 1, name: "active", kind: "scalar", T: 8 }
         ]);
       }
       create(e) {
@@ -4806,7 +4178,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4825,28 +4197,13 @@
       constructor() {
         super("youtube.response.player.PlaybackTracking", [
           { no: 1, name: "videostatsPlaybackUrl", kind: "message", T: () => P },
-          {
-            no: 2,
-            name: "videostatsDelayplayUrl",
-            kind: "message",
-            T: () => P,
-          },
-          {
-            no: 3,
-            name: "videostatsWatchtimeUrl",
-            kind: "message",
-            T: () => P,
-          },
+          { no: 2, name: "videostatsDelayplayUrl", kind: "message", T: () => P },
+          { no: 3, name: "videostatsWatchtimeUrl", kind: "message", T: () => P },
           { no: 4, name: "ptrackingUrl", kind: "message", T: () => P },
           { no: 5, name: "qoeUrl", kind: "message", T: () => P },
           { no: 13, name: "atrUrl", kind: "message", T: () => P },
           { no: 15, name: "videostatsEngageUrl", kind: "message", T: () => P },
-          {
-            no: 18,
-            name: "pageadViewthroughconversion",
-            kind: "message",
-            T: () => P,
-          },
+          { no: 18, name: "pageadViewthroughconversion", kind: "message", T: () => P }
         ]);
       }
       create(e) {
@@ -4864,7 +4221,7 @@
                 e,
                 e.uint32(),
                 n,
-                r.videostatsPlaybackUrl,
+                r.videostatsPlaybackUrl
               );
               break;
             case 2:
@@ -4872,7 +4229,7 @@
                 e,
                 e.uint32(),
                 n,
-                r.videostatsDelayplayUrl,
+                r.videostatsDelayplayUrl
               );
               break;
             case 3:
@@ -4880,16 +4237,11 @@
                 e,
                 e.uint32(),
                 n,
-                r.videostatsWatchtimeUrl,
+                r.videostatsWatchtimeUrl
               );
               break;
             case 4:
-              r.ptrackingUrl = P.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.ptrackingUrl,
-              );
+              r.ptrackingUrl = P.internalBinaryRead(e, e.uint32(), n, r.ptrackingUrl);
               break;
             case 5:
               r.qoeUrl = P.internalBinaryRead(e, e.uint32(), n, r.qoeUrl);
@@ -4898,26 +4250,21 @@
               r.atrUrl = P.internalBinaryRead(e, e.uint32(), n, r.atrUrl);
               break;
             case 15:
-              r.videostatsEngageUrl = P.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.videostatsEngageUrl,
-              );
+              r.videostatsEngageUrl = P.internalBinaryRead(e, e.uint32(), n, r.videostatsEngageUrl);
               break;
             case 18:
               r.pageadViewthroughconversion = P.internalBinaryRead(
                 e,
                 e.uint32(),
                 n,
-                r.pageadViewthroughconversion,
+                r.pageadViewthroughconversion
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -4930,49 +4277,36 @@
           P.internalBinaryWrite(
             e.videostatsPlaybackUrl,
             t.tag(1, d.LengthDelimited).fork(),
-            n,
+            n
           ).join(),
           e.videostatsDelayplayUrl &&
             P.internalBinaryWrite(
               e.videostatsDelayplayUrl,
               t.tag(2, d.LengthDelimited).fork(),
-              n,
+              n
             ).join(),
           e.videostatsWatchtimeUrl &&
             P.internalBinaryWrite(
               e.videostatsWatchtimeUrl,
               t.tag(3, d.LengthDelimited).fork(),
-              n,
+              n
             ).join(),
           e.ptrackingUrl &&
-            P.internalBinaryWrite(
-              e.ptrackingUrl,
-              t.tag(4, d.LengthDelimited).fork(),
-              n,
-            ).join(),
-          e.qoeUrl &&
-            P.internalBinaryWrite(
-              e.qoeUrl,
-              t.tag(5, d.LengthDelimited).fork(),
-              n,
-            ).join(),
+            P.internalBinaryWrite(e.ptrackingUrl, t.tag(4, d.LengthDelimited).fork(), n).join(),
+          e.qoeUrl && P.internalBinaryWrite(e.qoeUrl, t.tag(5, d.LengthDelimited).fork(), n).join(),
           e.atrUrl &&
-            P.internalBinaryWrite(
-              e.atrUrl,
-              t.tag(13, d.LengthDelimited).fork(),
-              n,
-            ).join(),
+            P.internalBinaryWrite(e.atrUrl, t.tag(13, d.LengthDelimited).fork(), n).join(),
           e.videostatsEngageUrl &&
             P.internalBinaryWrite(
               e.videostatsEngageUrl,
               t.tag(15, d.LengthDelimited).fork(),
-              n,
+              n
             ).join(),
           e.pageadViewthroughconversion &&
             P.internalBinaryWrite(
               e.pageadViewthroughconversion,
               t.tag(18, d.LengthDelimited).fork(),
-              n,
+              n
             ).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -4982,7 +4316,7 @@
     Un = class extends y {
       constructor() {
         super("youtube.response.player.Tracking", [
-          { no: 1, name: "baseUrl", kind: "scalar", T: 9 },
+          { no: 1, name: "baseUrl", kind: "scalar", T: 9 }
         ]);
       }
       create(e) {
@@ -5002,7 +4336,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5025,8 +4359,8 @@
             name: "playerCaptionsTrackListRenderer",
             kind: "message",
             jsonName: "playerCaptionsTracklistRenderer",
-            T: () => kn,
-          },
+            T: () => kn
+          }
         ]);
       }
       create(e) {
@@ -5044,14 +4378,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.playerCaptionsTrackListRenderer,
+                r.playerCaptionsTrackListRenderer
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5065,7 +4399,7 @@
             .internalBinaryWrite(
               e.playerCaptionsTrackListRenderer,
               t.tag(51621377, d.LengthDelimited).fork(),
-              n,
+              n
             )
             .join();
         let i = n.writeUnknownFields;
@@ -5076,41 +4410,11 @@
     Ln = class extends y {
       constructor() {
         super("youtube.response.player.PlayerCaptionsTrackListRenderer", [
-          {
-            no: 1,
-            name: "captionTracks",
-            kind: "message",
-            repeat: 1,
-            T: () => he,
-          },
-          {
-            no: 2,
-            name: "audioTracks",
-            kind: "message",
-            repeat: 1,
-            T: () => Rn,
-          },
-          {
-            no: 3,
-            name: "translationLanguages",
-            kind: "message",
-            repeat: 1,
-            T: () => ye,
-          },
-          {
-            no: 4,
-            name: "defaultAudioTrackIndex",
-            kind: "scalar",
-            opt: !0,
-            T: 5,
-          },
-          {
-            no: 6,
-            name: "defaultCaptionTrackIndex",
-            kind: "scalar",
-            opt: !0,
-            T: 5,
-          },
+          { no: 1, name: "captionTracks", kind: "message", repeat: 1, T: () => he },
+          { no: 2, name: "audioTracks", kind: "message", repeat: 1, T: () => Rn },
+          { no: 3, name: "translationLanguages", kind: "message", repeat: 1, T: () => ye },
+          { no: 4, name: "defaultAudioTrackIndex", kind: "scalar", opt: !0, T: 5 },
+          { no: 6, name: "defaultCaptionTrackIndex", kind: "scalar", opt: !0, T: 5 }
         ]);
       }
       create(e) {
@@ -5136,9 +4440,7 @@
               r.audioTracks.push(Rn.internalBinaryRead(e, e.uint32(), n));
               break;
             case 3:
-              r.translationLanguages.push(
-                ye.internalBinaryRead(e, e.uint32(), n),
-              );
+              r.translationLanguages.push(ye.internalBinaryRead(e, e.uint32(), n));
               break;
             case 4:
               r.defaultAudioTrackIndex = e.int32();
@@ -5150,7 +4452,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5160,25 +4462,16 @@
       }
       internalBinaryWrite(e, t, n) {
         for (let r = 0; r < e.captionTracks.length; r++)
-          he.internalBinaryWrite(
-            e.captionTracks[r],
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          he.internalBinaryWrite(e.captionTracks[r], t.tag(1, d.LengthDelimited).fork(), n).join();
         for (let r = 0; r < e.audioTracks.length; r++)
-          Rn.internalBinaryWrite(
-            e.audioTracks[r],
-            t.tag(2, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          Rn.internalBinaryWrite(e.audioTracks[r], t.tag(2, d.LengthDelimited).fork(), n).join();
         for (let r = 0; r < e.translationLanguages.length; r++)
           ye.internalBinaryWrite(
             e.translationLanguages[r],
             t.tag(3, d.LengthDelimited).fork(),
-            n,
+            n
           ).join();
-        (e.defaultAudioTrackIndex !== void 0 &&
-          t.tag(4, d.Varint).int32(e.defaultAudioTrackIndex),
+        (e.defaultAudioTrackIndex !== void 0 && t.tag(4, d.Varint).int32(e.defaultAudioTrackIndex),
           e.defaultCaptionTrackIndex !== void 0 &&
             t.tag(6, d.Varint).int32(e.defaultCaptionTrackIndex));
         let i = n.writeUnknownFields;
@@ -5195,7 +4488,7 @@
           { no: 4, name: "languageCode", kind: "scalar", T: 9 },
           { no: 5, name: "kind", kind: "scalar", opt: !0, T: 9 },
           { no: 6, name: "rtl", kind: "scalar", opt: !0, T: 8 },
-          { no: 7, name: "isTranslatable", kind: "scalar", T: 8 },
+          { no: 7, name: "isTranslatable", kind: "scalar", T: 8 }
         ]);
       }
       create(e) {
@@ -5240,7 +4533,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5250,15 +4543,9 @@
       }
       internalBinaryWrite(e, t, n) {
         (e.baseUrl !== "" && t.tag(1, d.LengthDelimited).string(e.baseUrl),
-          e.name &&
-            S.internalBinaryWrite(
-              e.name,
-              t.tag(2, d.LengthDelimited).fork(),
-              n,
-            ).join(),
+          e.name && S.internalBinaryWrite(e.name, t.tag(2, d.LengthDelimited).fork(), n).join(),
           e.vssId !== "" && t.tag(3, d.LengthDelimited).string(e.vssId),
-          e.languageCode !== "" &&
-            t.tag(4, d.LengthDelimited).string(e.languageCode),
+          e.languageCode !== "" && t.tag(4, d.LengthDelimited).string(e.languageCode),
           e.kind !== void 0 && t.tag(5, d.LengthDelimited).string(e.kind),
           e.rtl !== void 0 && t.tag(6, d.Varint).bool(e.rtl),
           e.isTranslatable !== !1 && t.tag(7, d.Varint).bool(e.isTranslatable));
@@ -5270,38 +4557,14 @@
     Dn = class extends y {
       constructor() {
         super("youtube.response.player.AudioTrack", [
-          {
-            no: 2,
-            name: "captionTrackIndices",
-            kind: "scalar",
-            repeat: 2,
-            T: 5,
-          },
-          {
-            no: 3,
-            name: "defaultCaptionTrackIndex",
-            kind: "scalar",
-            opt: !0,
-            T: 5,
-          },
-          {
-            no: 4,
-            name: "forcedCaptionTrackIndex",
-            kind: "scalar",
-            opt: !0,
-            T: 5,
-          },
+          { no: 2, name: "captionTrackIndices", kind: "scalar", repeat: 2, T: 5 },
+          { no: 3, name: "defaultCaptionTrackIndex", kind: "scalar", opt: !0, T: 5 },
+          { no: 4, name: "forcedCaptionTrackIndex", kind: "scalar", opt: !0, T: 5 },
           { no: 5, name: "visibility", kind: "scalar", opt: !0, T: 5 },
           { no: 6, name: "hasDefaultTrack", kind: "scalar", opt: !0, T: 8 },
           { no: 7, name: "hasForcedTrack", kind: "scalar", opt: !0, T: 8 },
           { no: 8, name: "audioTrackId", kind: "scalar", opt: !0, T: 9 },
-          {
-            no: 11,
-            name: "captionsInitialState",
-            kind: "scalar",
-            opt: !0,
-            T: 5,
-          },
+          { no: 11, name: "captionsInitialState", kind: "scalar", opt: !0, T: 5 }
         ]);
       }
       create(e) {
@@ -5316,8 +4579,7 @@
           switch (a) {
             case 2:
               if (o === d.LengthDelimited)
-                for (let g = e.int32() + e.pos; e.pos < g;)
-                  r.captionTrackIndices.push(e.int32());
+                for (let g = e.int32() + e.pos; e.pos < g;) r.captionTrackIndices.push(e.int32());
               else r.captionTrackIndices.push(e.int32());
               break;
             case 3:
@@ -5345,7 +4607,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5361,14 +4623,10 @@
           e.forcedCaptionTrackIndex !== void 0 &&
             t.tag(4, d.Varint).int32(e.forcedCaptionTrackIndex),
           e.visibility !== void 0 && t.tag(5, d.Varint).int32(e.visibility),
-          e.hasDefaultTrack !== void 0 &&
-            t.tag(6, d.Varint).bool(e.hasDefaultTrack),
-          e.hasForcedTrack !== void 0 &&
-            t.tag(7, d.Varint).bool(e.hasForcedTrack),
-          e.audioTrackId !== void 0 &&
-            t.tag(8, d.LengthDelimited).string(e.audioTrackId),
-          e.captionsInitialState !== void 0 &&
-            t.tag(11, d.Varint).int32(e.captionsInitialState));
+          e.hasDefaultTrack !== void 0 && t.tag(6, d.Varint).bool(e.hasDefaultTrack),
+          e.hasForcedTrack !== void 0 && t.tag(7, d.Varint).bool(e.hasForcedTrack),
+          e.audioTrackId !== void 0 && t.tag(8, d.LengthDelimited).string(e.audioTrackId),
+          e.captionsInitialState !== void 0 && t.tag(11, d.Varint).int32(e.captionsInitialState));
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -5378,7 +4636,7 @@
       constructor() {
         super("youtube.response.player.TranslationLanguage", [
           { no: 1, name: "languageCode", kind: "scalar", T: 9 },
-          { no: 2, name: "languageName", kind: "message", T: () => S },
+          { no: 2, name: "languageName", kind: "message", T: () => S }
         ]);
       }
       create(e) {
@@ -5395,18 +4653,13 @@
               r.languageCode = e.string();
               break;
             case 2:
-              r.languageName = S.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.languageName,
-              );
+              r.languageName = S.internalBinaryRead(e, e.uint32(), n, r.languageName);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5415,14 +4668,9 @@
         return r;
       }
       internalBinaryWrite(e, t, n) {
-        (e.languageCode !== "" &&
-          t.tag(1, d.LengthDelimited).string(e.languageCode),
+        (e.languageCode !== "" && t.tag(1, d.LengthDelimited).string(e.languageCode),
           e.languageName &&
-            S.internalBinaryWrite(
-              e.languageName,
-              t.tag(2, d.LengthDelimited).fork(),
-              n,
-            ).join());
+            S.internalBinaryWrite(e.languageName, t.tag(2, d.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -5431,7 +4679,7 @@
     $n = class extends y {
       constructor() {
         super("youtube.response.player.AdSlot", [
-          { no: 424701016, name: "render", kind: "message", T: () => Bn },
+          { no: 424701016, name: "render", kind: "message", T: () => Bn }
         ]);
       }
       create(e) {
@@ -5451,7 +4699,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5461,11 +4709,7 @@
       }
       internalBinaryWrite(e, t, n) {
         e.render &&
-          Bn.internalBinaryWrite(
-            e.render,
-            t.tag(424701016, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          Bn.internalBinaryWrite(e.render, t.tag(424701016, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -5491,31 +4735,20 @@
   var _n = class extends y {
       constructor() {
         super("youtube.response.setting.Setting", [
-          {
-            no: 6,
-            name: "settingItems",
-            kind: "message",
-            repeat: 1,
-            T: () => J,
-          },
+          { no: 6, name: "settingItems", kind: "message", repeat: 1, T: () => J },
           {
             no: 7,
             name: "CollectionItems",
             kind: "message",
             jsonName: "CollectionItems",
             repeat: 1,
-            T: () => J,
-          },
+            T: () => J
+          }
         ]);
       }
       create(e) {
         let t = globalThis.Object.create(this.messagePrototype);
-        return (
-          (t.settingItems = []),
-          (t.collectionItems = []),
-          e !== void 0 && h(this, t, e),
-          t
-        );
+        return ((t.settingItems = []), (t.collectionItems = []), e !== void 0 && h(this, t, e), t);
       }
       internalBinaryRead(e, t, n, i) {
         let r = i ?? this.create(),
@@ -5533,7 +4766,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5543,17 +4776,9 @@
       }
       internalBinaryWrite(e, t, n) {
         for (let r = 0; r < e.settingItems.length; r++)
-          J.internalBinaryWrite(
-            e.settingItems[r],
-            t.tag(6, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          J.internalBinaryWrite(e.settingItems[r], t.tag(6, d.LengthDelimited).fork(), n).join();
         for (let r = 0; r < e.collectionItems.length; r++)
-          J.internalBinaryWrite(
-            e.collectionItems[r],
-            t.tag(7, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          J.internalBinaryWrite(e.collectionItems[r], t.tag(7, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -5562,18 +4787,8 @@
     Xn = class extends y {
       constructor() {
         super("youtube.response.setting.SettingItem", [
-          {
-            no: 88478200,
-            name: "backgroundPlayBackSettingRenderer",
-            kind: "message",
-            T: () => Vn,
-          },
-          {
-            no: 66930374,
-            name: "settingCategoryCollectionRenderer",
-            kind: "message",
-            T: () => Mn,
-          },
+          { no: 88478200, name: "backgroundPlayBackSettingRenderer", kind: "message", T: () => Vn },
+          { no: 66930374, name: "settingCategoryCollectionRenderer", kind: "message", T: () => Mn }
         ]);
       }
       create(e) {
@@ -5591,7 +4806,7 @@
                 e,
                 e.uint32(),
                 n,
-                r.backgroundPlayBackSettingRenderer,
+                r.backgroundPlayBackSettingRenderer
               );
               break;
             case 66930374:
@@ -5599,14 +4814,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.settingCategoryCollectionRenderer,
+                r.settingCategoryCollectionRenderer
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5619,13 +4834,13 @@
           Vn.internalBinaryWrite(
             e.backgroundPlayBackSettingRenderer,
             t.tag(88478200, d.LengthDelimited).fork(),
-            n,
+            n
           ).join(),
           e.settingCategoryCollectionRenderer &&
             Mn.internalBinaryWrite(
               e.settingCategoryCollectionRenderer,
               t.tag(66930374, d.LengthDelimited).fork(),
-              n,
+              n
             ).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -5641,7 +4856,7 @@
           { no: 5, name: "trackingParams", kind: "scalar", T: 12 },
           { no: 9, name: "downloadQualitySelection", kind: "scalar", T: 8 },
           { no: 10, name: "smartDownload", kind: "scalar", T: 8 },
-          { no: 14, name: "icon", kind: "message", T: () => ae },
+          { no: 14, name: "icon", kind: "message", T: () => ae }
         ]);
       }
       create(e) {
@@ -5687,7 +4902,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5696,28 +4911,13 @@
         return r;
       }
       internalBinaryWrite(e, t, n) {
-        (e.name &&
-          S.internalBinaryWrite(
-            e.name,
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join(),
-          e.backgroundPlayback !== !1 &&
-            t.tag(2, d.Varint).bool(e.backgroundPlayback),
+        (e.name && S.internalBinaryWrite(e.name, t.tag(1, d.LengthDelimited).fork(), n).join(),
+          e.backgroundPlayback !== !1 && t.tag(2, d.Varint).bool(e.backgroundPlayback),
           e.download !== !1 && t.tag(3, d.Varint).bool(e.download),
-          e.trackingParams.length &&
-            t.tag(5, d.LengthDelimited).bytes(e.trackingParams),
-          e.downloadQualitySelection !== !1 &&
-            t.tag(9, d.Varint).bool(e.downloadQualitySelection),
+          e.trackingParams.length && t.tag(5, d.LengthDelimited).bytes(e.trackingParams),
+          e.downloadQualitySelection !== !1 && t.tag(9, d.Varint).bool(e.downloadQualitySelection),
           e.smartDownload !== !1 && t.tag(10, d.Varint).bool(e.smartDownload),
-          e.icon &&
-            ae
-              .internalBinaryWrite(
-                e.icon,
-                t.tag(14, d.LengthDelimited).fork(),
-                n,
-              )
-              .join());
+          e.icon && ae.internalBinaryWrite(e.icon, t.tag(14, d.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -5727,25 +4927,14 @@
       constructor() {
         super("youtube.response.setting.SettingCategoryCollectionRenderer", [
           { no: 2, name: "name", kind: "message", T: () => S },
-          {
-            no: 3,
-            name: "subSettings",
-            kind: "message",
-            repeat: 1,
-            T: () => me,
-          },
+          { no: 3, name: "subSettings", kind: "message", repeat: 1, T: () => me },
           { no: 4, name: "categoryId", kind: "scalar", T: 5 },
-          { no: 5, name: "icon", kind: "message", T: () => ae },
+          { no: 5, name: "icon", kind: "message", T: () => ae }
         ]);
       }
       create(e) {
         let t = globalThis.Object.create(this.messagePrototype);
-        return (
-          (t.subSettings = []),
-          (t.categoryId = 0),
-          e !== void 0 && h(this, t, e),
-          t
-        );
+        return ((t.subSettings = []), (t.categoryId = 0), e !== void 0 && h(this, t, e), t);
       }
       internalBinaryRead(e, t, n, i) {
         let r = i ?? this.create(),
@@ -5769,7 +4958,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5778,27 +4967,11 @@
         return r;
       }
       internalBinaryWrite(e, t, n) {
-        e.name &&
-          S.internalBinaryWrite(
-            e.name,
-            t.tag(2, d.LengthDelimited).fork(),
-            n,
-          ).join();
+        e.name && S.internalBinaryWrite(e.name, t.tag(2, d.LengthDelimited).fork(), n).join();
         for (let r = 0; r < e.subSettings.length; r++)
-          me.internalBinaryWrite(
-            e.subSettings[r],
-            t.tag(3, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          me.internalBinaryWrite(e.subSettings[r], t.tag(3, d.LengthDelimited).fork(), n).join();
         (e.categoryId !== 0 && t.tag(4, d.Varint).int32(e.categoryId),
-          e.icon &&
-            ae
-              .internalBinaryWrite(
-                e.icon,
-                t.tag(5, d.LengthDelimited).fork(),
-                n,
-              )
-              .join());
+          e.icon && ae.internalBinaryWrite(e.icon, t.tag(5, d.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -5806,9 +4979,7 @@
     Mn = new qn(),
     Zn = class extends y {
       constructor() {
-        super("youtube.response.setting.Icon", [
-          { no: 1, name: "iconType", kind: "scalar", T: 5 },
-        ]);
+        super("youtube.response.setting.Icon", [{ no: 1, name: "iconType", kind: "scalar", T: 5 }]);
       }
       create(e) {
         let t = globalThis.Object.create(this.messagePrototype);
@@ -5827,7 +4998,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5845,12 +5016,7 @@
     zn = class extends y {
       constructor() {
         super("youtube.response.setting.SubSetting", [
-          {
-            no: 61331416,
-            name: "settingBooleanRenderer",
-            kind: "message",
-            T: () => vn,
-          },
+          { no: 61331416, name: "settingBooleanRenderer", kind: "message", T: () => vn }
         ]);
       }
       create(e) {
@@ -5868,14 +5034,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.settingBooleanRenderer,
+                r.settingBooleanRenderer
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5889,7 +5055,7 @@
             .internalBinaryWrite(
               e.settingBooleanRenderer,
               t.tag(61331416, d.LengthDelimited).fork(),
-              n,
+              n
             )
             .join();
         let i = n.writeUnknownFields;
@@ -5902,19 +5068,9 @@
         super("youtube.response.setting.SettingBooleanRenderer", [
           { no: 2, name: "title", kind: "message", T: () => S },
           { no: 3, name: "description", kind: "message", T: () => S },
-          {
-            no: 5,
-            name: "enableServiceEndpoint",
-            kind: "message",
-            T: () => ie,
-          },
-          {
-            no: 6,
-            name: "disableServiceEndpoint",
-            kind: "message",
-            T: () => ie,
-          },
-          { no: 15, name: "itemId", kind: "scalar", T: 5 },
+          { no: 5, name: "enableServiceEndpoint", kind: "message", T: () => ie },
+          { no: 6, name: "disableServiceEndpoint", kind: "message", T: () => ie },
+          { no: 15, name: "itemId", kind: "scalar", T: 5 }
         ]);
       }
       create(e) {
@@ -5931,19 +5087,14 @@
               r.title = S.internalBinaryRead(e, e.uint32(), n, r.title);
               break;
             case 3:
-              r.description = S.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.description,
-              );
+              r.description = S.internalBinaryRead(e, e.uint32(), n, r.description);
               break;
             case 5:
               r.enableServiceEndpoint = ie.internalBinaryRead(
                 e,
                 e.uint32(),
                 n,
-                r.enableServiceEndpoint,
+                r.enableServiceEndpoint
               );
               break;
             case 6:
@@ -5951,7 +5102,7 @@
                 e,
                 e.uint32(),
                 n,
-                r.disableServiceEndpoint,
+                r.disableServiceEndpoint
               );
               break;
             case 15:
@@ -5961,7 +5112,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -5970,33 +5121,16 @@
         return r;
       }
       internalBinaryWrite(e, t, n) {
-        (e.title &&
-          S.internalBinaryWrite(
-            e.title,
-            t.tag(2, d.LengthDelimited).fork(),
-            n,
-          ).join(),
+        (e.title && S.internalBinaryWrite(e.title, t.tag(2, d.LengthDelimited).fork(), n).join(),
           e.description &&
-            S.internalBinaryWrite(
-              e.description,
-              t.tag(3, d.LengthDelimited).fork(),
-              n,
-            ).join(),
+            S.internalBinaryWrite(e.description, t.tag(3, d.LengthDelimited).fork(), n).join(),
           e.enableServiceEndpoint &&
             ie
-              .internalBinaryWrite(
-                e.enableServiceEndpoint,
-                t.tag(5, d.LengthDelimited).fork(),
-                n,
-              )
+              .internalBinaryWrite(e.enableServiceEndpoint, t.tag(5, d.LengthDelimited).fork(), n)
               .join(),
           e.disableServiceEndpoint &&
             ie
-              .internalBinaryWrite(
-                e.disableServiceEndpoint,
-                t.tag(6, d.LengthDelimited).fork(),
-                n,
-              )
+              .internalBinaryWrite(e.disableServiceEndpoint, t.tag(6, d.LengthDelimited).fork(), n)
               .join(),
           e.itemId !== 0 && t.tag(15, d.Varint).int32(e.itemId));
         let i = n.writeUnknownFields;
@@ -6007,12 +5141,7 @@
     Qn = class extends y {
       constructor() {
         super("youtube.response.setting.ServiceEndpoint", [
-          {
-            no: 81212182,
-            name: "setClientSettingEndpoint",
-            kind: "message",
-            T: () => Gn,
-          },
+          { no: 81212182, name: "setClientSettingEndpoint", kind: "message", T: () => Gn }
         ]);
       }
       create(e) {
@@ -6030,14 +5159,14 @@
                 e,
                 e.uint32(),
                 n,
-                r.setClientSettingEndpoint,
+                r.setClientSettingEndpoint
               );
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -6050,7 +5179,7 @@
           Gn.internalBinaryWrite(
             e.setClientSettingEndpoint,
             t.tag(81212182, d.LengthDelimited).fork(),
-            n,
+            n
           ).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -6060,7 +5189,7 @@
     er = class extends y {
       constructor() {
         super("youtube.response.setting.SetClientSettingEndpoint", [
-          { no: 1, name: "settingData", kind: "message", T: () => Kn },
+          { no: 1, name: "settingData", kind: "message", T: () => Kn }
         ]);
       }
       create(e) {
@@ -6074,18 +5203,13 @@
           let [a, o] = e.tag();
           switch (a) {
             case 1:
-              r.settingData = Kn.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.settingData,
-              );
+              r.settingData = Kn.internalBinaryRead(e, e.uint32(), n, r.settingData);
               break;
             default:
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -6095,11 +5219,7 @@
       }
       internalBinaryWrite(e, t, n) {
         e.settingData &&
-          Kn.internalBinaryWrite(
-            e.settingData,
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          Kn.internalBinaryWrite(e.settingData, t.tag(1, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -6109,7 +5229,7 @@
       constructor() {
         super("youtube.response.setting.SettingData", [
           { no: 1, name: "clientSettingEnum", kind: "message", T: () => Jn },
-          { no: 3, name: "boolValue", kind: "scalar", T: 8 },
+          { no: 3, name: "boolValue", kind: "scalar", T: 8 }
         ]);
       }
       create(e) {
@@ -6123,12 +5243,7 @@
           let [a, o] = e.tag();
           switch (a) {
             case 1:
-              r.clientSettingEnum = Jn.internalBinaryRead(
-                e,
-                e.uint32(),
-                n,
-                r.clientSettingEnum,
-              );
+              r.clientSettingEnum = Jn.internalBinaryRead(e, e.uint32(), n, r.clientSettingEnum);
               break;
             case 3:
               r.boolValue = e.bool();
@@ -6137,7 +5252,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -6147,11 +5262,7 @@
       }
       internalBinaryWrite(e, t, n) {
         (e.clientSettingEnum &&
-          Jn.internalBinaryWrite(
-            e.clientSettingEnum,
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join(),
+          Jn.internalBinaryWrite(e.clientSettingEnum, t.tag(1, d.LengthDelimited).fork(), n).join(),
           e.boolValue !== !1 && t.tag(3, d.Varint).bool(e.boolValue));
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
@@ -6161,7 +5272,7 @@
     nr = class extends y {
       constructor() {
         super("youtube.response.setting.ClientSettingEnum", [
-          { no: 1, name: "item", kind: "scalar", T: 5 },
+          { no: 1, name: "item", kind: "scalar", T: 5 }
         ]);
       }
       create(e) {
@@ -6181,7 +5292,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -6199,7 +5310,7 @@
   var ir = class extends y {
       constructor() {
         super("youtube.response.watch.Watch", [
-          { no: 1, name: "contents", kind: "message", repeat: 1, T: () => rr },
+          { no: 1, name: "contents", kind: "message", repeat: 1, T: () => rr }
         ]);
       }
       create(e) {
@@ -6219,7 +5330,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -6229,11 +5340,7 @@
       }
       internalBinaryWrite(e, t, n) {
         for (let r = 0; r < e.contents.length; r++)
-          rr.internalBinaryWrite(
-            e.contents[r],
-            t.tag(1, d.LengthDelimited).fork(),
-            n,
-          ).join();
+          rr.internalBinaryWrite(e.contents[r], t.tag(1, d.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -6243,7 +5350,7 @@
       constructor() {
         super("youtube.response.watch.Content", [
           { no: 2, name: "player", kind: "message", T: () => re },
-          { no: 3, name: "next", kind: "message", T: () => ee },
+          { no: 3, name: "next", kind: "message", T: () => ee }
         ]);
       }
       create(e) {
@@ -6266,7 +5373,7 @@
               let s = n.readUnknownField;
               if (s === "throw")
                 throw new globalThis.Error(
-                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`,
+                  `Unknown field ${a} (wire type ${o}) for ${this.typeName}`
                 );
               let u = e.skip(o);
               s !== !1 && (s === !0 ? f.onRead : s)(this.typeName, r, a, o, u);
@@ -6275,22 +5382,8 @@
         return r;
       }
       internalBinaryWrite(e, t, n) {
-        (e.player &&
-          re
-            .internalBinaryWrite(
-              e.player,
-              t.tag(2, d.LengthDelimited).fork(),
-              n,
-            )
-            .join(),
-          e.next &&
-            ee
-              .internalBinaryWrite(
-                e.next,
-                t.tag(3, d.LengthDelimited).fork(),
-                n,
-              )
-              .join());
+        (e.player && re.internalBinaryWrite(e.player, t.tag(2, d.LengthDelimited).fork(), n).join(),
+          e.next && ee.internalBinaryWrite(e.next, t.tag(3, d.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (i !== !1 && (i == !0 ? f.onWrite : i)(this.typeName, e, t), t);
       }
@@ -6313,9 +5406,7 @@
       static getInstance(e, t) {
         let n = "Surge";
         return (
-          typeof $loon < "u"
-            ? (n = "Loon")
-            : typeof $task < "u" && (n = "QuanX"),
+          typeof $loon < "u" ? (n = "Loon") : typeof $task < "u" && (n = "QuanX"),
           se.instances[n] || (se.instances[n] = se.classNames[n](e, n, t)),
           se.instances[n]
         );
@@ -6338,8 +5429,7 @@
       }
       msg(e = this.name, t = "", n = "", i) {}
       debug(e) {
-        this.isDebug &&
-          (typeof e == "object" && (e = JSON.stringify(e)), console.log(e));
+        this.isDebug && (typeof e == "object" && (e = JSON.stringify(e)), console.log(e));
       }
       log(e) {
         (typeof e == "object" && (e = JSON.stringify(e)), console.log(e));
@@ -6369,7 +5459,7 @@
     ce(v, "classNames", {
       QuanX: (e, t, n) => new De(e, t, n),
       Surge: (e, t, n) => new ge(e, t, n),
-      Loon: (e, t, n) => new sr(e, t, n),
+      Loon: (e, t, n) => new sr(e, t, n)
     }));
   var Ae = class extends v {
       getFn(e, t, n) {
@@ -6396,26 +5486,18 @@
       }
       msg(e = this.name, t = "", n = "", i) {
         let r = {};
-        (i && (r = { action: { "open-url": i } }),
-          $notification.post(e, t, n, r));
+        (i && (r = { action: { "open-url": i } }), $notification.post(e, t, n, r));
       }
       async fetch(e) {
         return await new Promise((t, n) => {
           let { method: i, body: r, bodyBytes: c, ...a } = e,
             o = c ?? r,
             s = o instanceof Uint8Array;
-          $httpClient[i.toLowerCase()](
-            { ...a, body: o, "binary-mode": s },
-            (u, g, b) => {
-              u && n(u);
-              let m = s ? "bodyBytes" : "body";
-              t({
-                status: g.status ?? g.statusCode,
-                headers: g.headers,
-                [m]: b,
-              });
-            },
-          );
+          $httpClient[i.toLowerCase()]({ ...a, body: o, "binary-mode": s }, (u, g, b) => {
+            u && n(u);
+            let m = s ? "bodyBytes" : "body";
+            t({ status: g.status ?? g.statusCode, headers: g.headers, [m]: b });
+          });
         });
       }
       done(e) {
@@ -6454,10 +5536,7 @@
       getFn(e, t, n) {
         let i = M.clientAdapter[t] || t,
           r = super.getFn(e, i, n);
-        return (
-          t === "bodyBytes" && (r = M.transferBodyBytes(r, "Uint8Array")),
-          r
-        );
+        return (t === "bodyBytes" && (r = M.transferBodyBytes(r, "Uint8Array")), r);
       }
       setFn(e, t, n, i) {
         let r = M.clientAdapter[t] || t,
@@ -6535,7 +5614,7 @@
   function azHasSponsoredText(l) {
     try {
       return /(sponsored|promotion|promoted|advertiser|advertisement|广告|廣告|広告|赞助|贊助|賛助)/.test(
-        JSON.stringify(l).toLowerCase(),
+        JSON.stringify(l).toLowerCase()
       );
     } catch (e) {
       return !1;
@@ -6544,7 +5623,7 @@
   function azHasShoppingText(l) {
     try {
       return /(shopping_(timely|description|carousel|content|item|stacked|expand|binary|event)|styled_product_carousel|single_product_item|paid_product_placement|alternating_shopping_content|product_image_shelf|merchandise_shelf|googleshopping|link\.coupang\.com|gstatic\.com\/shopping|utm_medium=product_shelf)/.test(
-        JSON.stringify(l).toLowerCase(),
+        JSON.stringify(l).toLowerCase()
       );
     } catch (e) {
       return !1;
@@ -6567,8 +5646,8 @@
   function azIsChipsShelf(l) {
     try {
       let e = [
-          99, 104, 105, 112, 115, 95, 115, 104, 101, 108, 102, 95, 99, 111, 110,
-          116, 101, 110, 116, 95,
+          99, 104, 105, 112, 115, 95, 115, 104, 101, 108, 102, 95, 99, 111, 110, 116, 101, 110, 116,
+          95
         ],
         t = new _e();
       it.internalBinaryWrite(l, t, br());
@@ -6612,7 +5691,7 @@
     let e = [
         [83, 80, 117, 110, 108, 105, 109, 105, 116, 101, 100],
         [70, 69, 109, 121, 95, 118, 105, 100, 101, 111, 115],
-        [70, 69, 115, 116, 111, 114, 101, 102, 114, 111, 110, 116],
+        [70, 69, 115, 116, 111, 114, 101, 102, 114, 111, 110, 116]
       ],
       t = [48602820, 79129962];
     try {
@@ -6643,12 +5722,7 @@
         r = !1;
       for (let c = 0; c < n.length; c++) {
         let a = n[c];
-        if (
-          a.wireType === 2 &&
-          a.data &&
-          a.data.length > 20 &&
-          azBytesContainPagead(a.data)
-        ) {
+        if (a.wireType === 2 && a.data && a.data.length > 20 && azBytesContainPagead(a.data)) {
           r = !0;
           continue;
         }
@@ -6685,7 +5759,7 @@
       "paid_product_placement",
       "gstatic.com/shopping",
       "link.coupang.com",
-      "utm_medium=product_shelf",
+      "utm_medium=product_shelf"
     ];
     function bufIndexOfStr(b, str) {
       const m = str.length,
@@ -6707,12 +5781,7 @@
     }
     function containsAny(b) {
       function isIdChar(c) {
-        return (
-          (c >= 48 && c <= 57) ||
-          (c >= 65 && c <= 90) ||
-          (c >= 97 && c <= 122) ||
-          c === 95
-        );
+        return (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95;
       }
       for (let i = 0; i < NEEDLES.length; i++) {
         let p = 0;
@@ -6722,12 +5791,7 @@
           if (idx < 0) break;
           let end = p + idx + NEEDLES[i].length;
           while (end < b.length && isIdChar(b[end])) end++;
-          if (!(
-            b[end] === 46 &&
-            b[end + 1] === 101 &&
-            b[end + 2] === 109 &&
-            b[end + 3] === 108
-          ))
+          if (!(b[end] === 46 && b[end + 1] === 101 && b[end + 2] === 109 && b[end + 3] === 108))
             return true;
           p = p + idx + 1;
         }
@@ -6758,8 +5822,7 @@
 
     function strip(buf, depth) {
       if (depth > 20) return { bytes: buf, modified: false, parseFail: false };
-      if (!containsAny(buf))
-        return { bytes: buf, modified: false, parseFail: false };
+      if (!containsAny(buf)) return { bytes: buf, modified: false, parseFail: false };
       const out = [];
       let modified = false;
       let p = 0;
@@ -6814,9 +5877,7 @@
           }
           const valStart = p2,
             valEnd = p2 + len;
-          const value = buf.subarray
-            ? buf.subarray(valStart, valEnd)
-            : buf.slice(valStart, valEnd);
+          const value = buf.subarray ? buf.subarray(valStart, valEnd) : buf.slice(valStart, valEnd);
           if (containsAny(value)) {
             const sub = strip(value, depth + 1);
             if (!sub.parseFail && sub.modified && !containsAny(sub.bytes)) {
@@ -6889,9 +5950,7 @@
           }
           continue;
         }
-        const inner = it.data.subarray
-          ? it.data.subarray(lenInfo[1])
-          : it.data.slice(lenInfo[1]);
+        const inner = it.data.subarray ? it.data.subarray(lenInfo[1]) : it.data.slice(lenInfo[1]);
         let r;
         try {
           r = azStripShoppingFromBytes(inner);
@@ -6978,8 +6037,8 @@
   }
   function azBytesContainChips(l) {
     let e = [
-        99, 104, 105, 112, 115, 95, 115, 104, 101, 108, 102, 95, 99, 111, 110,
-        116, 101, 110, 116, 95,
+        99, 104, 105, 112, 115, 95, 115, 104, 101, 108, 102, 95, 99, 111, 110, 116, 101, 110, 116,
+        95
       ],
       t = l.length,
       n = e.length;
@@ -7176,11 +6235,7 @@
   }
   function az_pruneRelated(e) {
     try {
-      if (
-        !(e instanceof Uint8Array) ||
-        az_find(e, AZ_REND) < 0 ||
-        az_find(e, AZ_TITLE) < 0
-      )
+      if (!(e instanceof Uint8Array) || az_find(e, AZ_REND) < 0 || az_find(e, AZ_TITLE) < 0)
         return e;
       let [nb] = az_walk(e);
       return nb;
@@ -7218,7 +6273,7 @@
         blockUpload: !0,
         blockImmersive: !1,
         blockShorts: !0,
-        debug: !1,
+        debug: !1
       };
       return w.decodeParams(e);
     }
@@ -7243,7 +6298,7 @@
           whiteNo: this.whiteNo,
           blackNo: this.blackNo,
           whiteEml: this.whiteEml,
-          blackEml: this.blackEml,
+          blackEml: this.blackEml
         };
         (w.debug(e), w.setJSON(e, "YouTubeAdvertiseInfo"));
       }
@@ -7282,11 +6337,8 @@
         ? (c[a++] = s)
         : (2048 > s
             ? (c[a++] = (s >> 6) | 192)
-            : ((s & 64512) == 55296 &&
-              o + 1 < l.length &&
-              (l.charCodeAt(o + 1) & 64512) == 56320
-                ? ((s =
-                    65536 + ((s & 1023) << 10) + (l.charCodeAt(++o) & 1023)),
+            : ((s & 64512) == 55296 && o + 1 < l.length && (l.charCodeAt(o + 1) & 64512) == 56320
+                ? ((s = 65536 + ((s & 1023) << 10) + (l.charCodeAt(++o) & 1023)),
                   (c[a++] = (s >> 18) | 240),
                   (c[a++] = ((s >> 12) & 63) | 128))
                 : (c[a++] = (s >> 12) | 224),
@@ -7338,11 +6390,8 @@
             if (!Array.isArray(t)) return !1;
             for (let n = t.length - 1; n >= 0; n--) {
               let _isAd =
-                azIsChipsShelf(t[n]) ||
-                azHasSponsoredText(t[n]) ||
-                azHasShoppingText(t[n]);
-              let _isShorts =
-                this.argument.blockShorts && azShouldDropSection(t[n]);
+                azIsChipsShelf(t[n]) || azHasSponsoredText(t[n]) || azHasShoppingText(t[n]);
+              let _isShorts = this.argument.blockShorts && azShouldDropSection(t[n]);
               if (_isAd || _isShorts) {
                 if (_isShorts && !_isAd) {
                   try {
@@ -7387,11 +6436,7 @@
         if (this.whiteNo.includes(t)) return !1;
         if (this.blackNo.includes(t)) return !0;
         let n = this.checkBufferIsAd(e);
-        return (
-          n ? this.blackNo.push(t) : this.whiteNo.push(t),
-          (this.needSave = !0),
-          n
-        );
+        return (n ? this.blackNo.push(t) : this.whiteNo.push(t), (this.needSave = !0), n);
       }
       handleFieldEml(e) {
         let t = !1,
@@ -7407,7 +6452,7 @@
               this.blackEml.includes(n) ||
               /shorts(?!_pivot_item)/.test(n) ||
               /(shopping_(timely|description|carousel|content|item|stacked|expand|binary|event)|styled_product_carousel|single_product_item|paid_product_placement|product_image_shelf|merchandise_shelf|alternating_shopping_content)/.test(
-                n,
+                n
               )
             )
               t = !0;
@@ -7447,10 +6492,7 @@
         return !1;
       }
       checkUnknownFiled(e) {
-        return e
-          ? (this.listUnknownFields(e)?.some((n) => this.checkBufferIsAd(n)) ??
-              !1)
-          : !1;
+        return e ? (this.listUnknownFields(e)?.some((n) => this.checkBufferIsAd(n)) ?? !1) : !1;
       }
       getBrowseId() {
         let e = "";
@@ -7463,10 +6505,7 @@
       }
       async translate() {
         let e = this.argument.lyricLang?.trim();
-        if (
-          !(this.name === "Browse" && this.getBrowseId().startsWith("MPLYt")) ||
-          e === "off"
-        )
+        if (!(this.name === "Browse" && this.getBrowseId().startsWith("MPLYt")) || e === "off")
           return;
         let t = "",
           n,
@@ -7481,18 +6520,13 @@
 `)),
               (i = !0),
               !0
-            ),
+            )
           ),
           i ||
             this.iterate(
               this.message,
               "description",
-              (o) => (
-                (n = o.description.runs[0]),
-                (t = o.description.runs[0].text),
-                (i = !0),
-                !0
-              ),
+              (o) => ((n = o.description.runs[0]), (t = o.description.runs[0].text), (i = !0), !0)
             ),
           !i)
         )
@@ -7505,14 +6539,9 @@
             s = " & Translated by Google",
             u = o[2].includes(r);
           (n.text
-            ? ((n.text = o[0].map((g) => (u ? g[0] : g[1] + g[0] || ""))
-                .join(`\r
+            ? ((n.text = o[0].map((g) => (u ? g[0] : g[1] + g[0] || "")).join(`\r
 `)),
-              this.iterate(
-                this.message,
-                "footer",
-                (g) => ((g.footer.runs[0].text += s), !0),
-              ))
+              this.iterate(this.message, "footer", (g) => ((g.footer.runs[0].text += s), !0)))
             : n.runs.length <= o[0].length &&
               (n.runs.forEach((g, b) => {
                 g.text = u
@@ -7536,16 +6565,10 @@ ${o[0][b][0]}`;
         super(e, t);
       }
       async pure() {
-        return (
-          this.removeAd(),
-          this.addPremiumAbility(),
-          (this.needProcess = !0),
-          this
-        );
+        return (this.removeAd(), this.addPremiumAbility(), (this.needProcess = !0), this);
       }
       removeAd() {
-        (this.message.adPlacements?.length &&
-          (this.message.adPlacements.length = 0),
+        (this.message.adPlacements?.length && (this.message.adPlacements.length = 0),
           this.message.adSlots?.length && (this.message.adSlots.length = 0),
           delete this.message?.playbackTracking?.pageadViewthroughconversion);
       }
@@ -7558,16 +6581,14 @@ ${o[0][b][0]}`;
           ps.pictureInPictureRender.pictureInPictureAbility.active !== !0
         )
           ps.pictureInPictureRender = fe.create({
-            pictureInPictureAbility: { active: !0, f4: 0, f6: 0, f8: 1 },
+            pictureInPictureAbility: { active: !0, f4: 0, f6: 0, f8: 1 }
           });
         if (
           !ps.backgroundPlayerRender ||
           !ps.backgroundPlayerRender.backgroundAbility ||
           ps.backgroundPlayerRender.backgroundAbility.active !== !0
         )
-          ps.backgroundPlayerRender = pe.create({
-            backgroundAbility: { active: !0 },
-          });
+          ps.backgroundPlayerRender = pe.create({ backgroundAbility: { active: !0 } });
       }
       addTranslateCaption() {
         let e = this.argument.captionLang;
@@ -7589,15 +6610,14 @@ ${o[0][b][0]}`;
                   baseUrl: n[o].baseUrl + `&tlang=${e}`,
                   name: { runs: [{ text: `@Enhance (${e})` }] },
                   vssId: `.${e}`,
-                  languageCode: e,
+                  languageCode: e
                 });
                 n.push(s);
               }
               if (Array.isArray(i)) {
                 let s = a === 2 ? o : n.length - 1;
                 for (let u of i)
-                  (u.captionTrackIndices?.includes(s) ||
-                    u.captionTrackIndices.push(s),
+                  (u.captionTrackIndices?.includes(s) || u.captionTrackIndices.push(s),
                     (u.defaultCaptionTrackIndex = s),
                     (u.captionsInitialState = 3));
               }
@@ -7613,14 +6633,11 @@ ${o[0][b][0]}`;
               vi: "Ti\u1EBFng Vi\u1EC7t",
               "zh-Hant": "\u4E2D\u6587\uFF08\u7E41\u9AD4\uFF09",
               "zh-Hans": "\u4E2D\u6587\uFF08\u7B80\u4F53\uFF09",
-              und: "@VirgilClyne",
+              und: "@VirgilClyne"
             };
             return (
               (t.translationLanguages = Object.entries(r).map(([c, a]) =>
-                ye.create({
-                  languageCode: c,
-                  languageName: { runs: [{ text: a }] },
-                }),
+                ye.create({ languageCode: c, languageName: { runs: [{ text: a }] } })
               )),
               !0
             );
@@ -7660,9 +6677,7 @@ ${o[0][b][0]}`;
               let i =
                 t.rendererItems[n]?.iconRender?.browseId ??
                 t.rendererItems[n]?.labelRender?.browseId;
-              i &&
-                e.includes(i) &&
-                (t.rendererItems.splice(n, 1), (this.needProcess = !0));
+              i && e.includes(i) && (t.rendererItems.splice(n, 1), (this.needProcess = !0));
             }
           }),
           this
@@ -7681,21 +6696,15 @@ ${o[0][b][0]}`;
                 itemId: 0,
                 enableServiceEndpoint: {
                   setClientSettingEndpoint: {
-                    settingData: {
-                      clientSettingEnum: { item: 151 },
-                      boolValue: !0,
-                    },
-                  },
+                    settingData: { clientSettingEnum: { item: 151 }, boolValue: !0 }
+                  }
                 },
                 disableServiceEndpoint: {
                   setClientSettingEndpoint: {
-                    settingData: {
-                      clientSettingEnum: { item: 151 },
-                      boolValue: !1,
-                    },
-                  },
-                },
-              },
+                    settingData: { clientSettingEnum: { item: 151 }, boolValue: !1 }
+                  }
+                }
+              }
             });
             t.subSettings.push(n);
           }
@@ -7706,14 +6715,10 @@ ${o[0][b][0]}`;
             download: !0,
             downloadQualitySelection: !0,
             smartDownload: !0,
-            icon: { iconType: 1093 },
-          },
+            icon: { iconType: 1093 }
+          }
         });
-        return (
-          this.message.settingItems.push(e),
-          (this.needProcess = !0),
-          this
-        );
+        return (this.message.settingItems.push(e), (this.needProcess = !0), this);
       }
     },
     ve = class extends G {
@@ -7724,8 +6729,7 @@ ${o[0][b][0]}`;
       }
       async pure() {
         for (let e of this.message.contents)
-          (e.player &&
-            ((this.player.message = e.player), await this.player.pure()),
+          (e.player && ((this.player.message = e.player), await this.player.pure()),
             e.next && ((this.next.message = e.next), await this.next.pure()),
             (this.needProcess = !0));
         return this;
@@ -7739,7 +6743,7 @@ ${o[0][b][0]}`;
     ["reel_watch_sequence", je],
     ["guide", Ve],
     ["get_setting", Me],
-    ["get_watch", ve],
+    ["get_watch", ve]
   ]);
   function or(l) {
     for (let [e, t] of Yr.entries()) if (l.includes(e)) return new t();
@@ -7760,7 +6764,7 @@ ${o[0][b][0]}`;
       (w.msg(
         "YouTube Enhance",
         "\u811A\u672C\u9700\u8981\u66F4\u65B0",
-        "\u5916\u90E8\u8D44\u6E90 -> \u5168\u90E8\u66F4\u65B0",
+        "\u5916\u90E8\u8D44\u6E90 -> \u5168\u90E8\u66F4\u65B0"
       ),
         w.exit());
   }
