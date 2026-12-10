@@ -135,6 +135,7 @@ var (
 	taskRE = regexp.MustCompile(`^(cron|interval|event|script-path|timeout|tag|wake-system|enabled)\s*=`)
 	taskLineRE = regexp.MustCompile(`^\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+https?://`)
 	settingRE = regexp.MustCompile(`^(hostname|skip-proxy|allow-wifi-access|ipv6|private-ip-answer)\s*=`)
+	sourceRE = regexp.MustCompile(`^(来源|source)\s*[:：]?\s*https?://`)
 	sectionRE = regexp.MustCompile(`^\[[A-Za-z_][A-Za-z0-9_ -]*\]$`)
 )
 
@@ -844,7 +845,7 @@ func isNonJavaScript(body []byte) bool {
 				continue
 			}
 		}
-		if ruleRE.MatchString(line) || rewriteRE.MatchString(line) || taskRE.MatchString(line) || taskLineRE.MatchString(line) || settingRE.MatchString(line) {
+		if ruleRE.MatchString(line) || rewriteRE.MatchString(line) || taskRE.MatchString(line) || taskLineRE.MatchString(line) || settingRE.MatchString(line) || sourceRE.MatchString(line) {
 			found = true
 			continue
 		}
