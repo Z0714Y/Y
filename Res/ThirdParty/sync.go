@@ -497,31 +497,39 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		}
 	}
 
-	s.mu.Lock()
-	defer s.mu.Unlock()
 	rawTarget := filepath.Join(src.Target, name)
 	rawStatus, rawDiff, err := syncOne(rawTarget, body)
 	if err != nil {
+		s.mu.Lock()
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
+		s.mu.Unlock()
 		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\n", src.Name, name, err)
 		return false
 	}
 	if rawStatus != "无变化" {
+		s.mu.Lock()
 		s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(rawTarget), Status: rawStatus})
+		s.mu.Unlock()
 	}
 
 	parsedDir := strings.Replace(src.Target, "Res/ThirdParty/source/", "Res/ThirdParty/parsed/", 1)
 	parsedTarget := filepath.Join(parsedDir, name)
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
 	if err != nil {
+		s.mu.Lock()
 		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: rawStatus, RawDiff: rawDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存处理文件失败: " + err.Error(), Format: formatStatus})
+		s.mu.Unlock()
 		fmt.Printf("::error title=写入失败::%s/%s 处理文件 | %v\n", src.Name, name, err)
 		return false
 	}
 	if parsedStatus != "无变化" {
+		s.mu.Lock()
 		s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(parsedTarget), Status: parsedStatus, Diff: parsedDiff, Parsed: true})
+		s.mu.Unlock()
 	}
+	s.mu.Lock()
 	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "-", Format: formatStatus})
+	s.mu.Unlock()
 	if rawStatus != "无变化" || parsedStatus != "无变化" {
 		fmt.Printf("%s %s/%s\n", parsedStatus, src.Name, name)
 	}
