@@ -270,7 +270,18 @@
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Loon/plugin/weibo.plugin": "weibo.plugin",
-        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js": "weibo_ads.js"
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js": "weibo_ads.js",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAds.plugin": "blockAds.plugin",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/cookies.plugin": "cookies.plugin",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/XWebAds.plugin": "XWebAds.plugin",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/rejectAd.list": "rejectAd.list",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list": "AI.list",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/apple_update.list": "apple_update.list",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/rewrite.snippet": "rewrite.snippet",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/cookies.snippet": "cookies.snippet",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/cleanup.snippet": "cleanup.snippet",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/XWebAds.snippet": "XWebAds.snippet",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/weibo.snippet": "weibo.snippet"
       }
     },
     {
