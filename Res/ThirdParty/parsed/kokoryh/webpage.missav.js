@@ -16,7 +16,8 @@ function R(r) {
       ? `${r.toString()} ${JSON.stringify({ stack: r.stack })}`
       : Array.isArray(r)
         ? JSON.stringify(r)
-        : typeof r.toString == "function" && r.toString !== Object.prototype.toString
+        : typeof r.toString == "function" &&
+            r.toString !== Object.prototype.toString
           ? r.toString()
           : JSON.stringify(r);
 }
@@ -66,7 +67,8 @@ var f = class extends Error {
 var l = class {
     static createInstance() {
       if (typeof $loon < "u") return new b();
-      if (typeof $task < "u") throw new Error("QuantumultX is not supported");
+      if (typeof $task < "u")
+        throw new Error("QuantumultX is not supported");
       return new y();
     }
     request;
@@ -75,7 +77,10 @@ var l = class {
     argument = {};
     #e;
     get url() {
-      return (this.#e || (this.#e = new URL(this.request.url)), this.#e);
+      return (
+        this.#e || (this.#e = new URL(this.request.url)),
+        this.#e
+      );
     }
     get path() {
       return this.url.pathname;
@@ -84,8 +89,12 @@ var l = class {
       return this.request.method;
     }
     constructor() {
-      ((this.request = this.createRequest(typeof $request < "u" ? $request : null)),
-        (this.response = this.createResponse(typeof $response < "u" ? $response : null)));
+      ((this.request = this.createRequest(
+        typeof $request < "u" ? $request : null
+      )),
+        (this.response = this.createResponse(
+          typeof $response < "u" ? $response : null
+        )));
     }
     getJSON(e) {
       let t = this.getVal(e);
@@ -123,7 +132,12 @@ var l = class {
     toString() {
       let { method: e, url: t } = this.request,
         { status: s, body: o } = this.response;
-      return JSON.stringify({ method: e, url: t, status: s, body: o });
+      return JSON.stringify({
+        method: e,
+        url: t,
+        status: s,
+        body: o
+      });
     }
   },
   y = class extends l {
@@ -152,9 +166,15 @@ var l = class {
       });
     }
     setupArgument(e) {
-      if ((Object.assign(this.argument, e), typeof $argument == "string"))
+      if (
+        (Object.assign(this.argument, e),
+        typeof $argument == "string")
+      )
         try {
-          Object.assign(this.argument, JSON.parse($argument));
+          Object.assign(
+            this.argument,
+            JSON.parse($argument)
+          );
         } catch (t) {
           p.log(t);
         }
@@ -169,7 +189,12 @@ var l = class {
       let { method: t, body: s, timeout: o = 5, ...n } = e;
       return new Promise((i, a) => {
         $httpClient[t.toLowerCase()](
-          { ...n, body: s, "binary-mode": h(s), timeout: o },
+          {
+            ...n,
+            body: s,
+            "binary-mode": h(s),
+            timeout: o
+          },
           (u, c, d) => {
             if (u) return a(u);
             i(this.createResponse({ ...c, body: d }));
@@ -178,9 +203,24 @@ var l = class {
       });
     }
     notify(e = "", t = "", s = "", o = {}) {
-      let { openUrl: n, clipboard: i, mediaUrl: a, dismiss: u, sound: c = !0 } = o,
-        d = { url: n, text: i, "media-url": a, "auto-dismiss": u, sound: c };
-      (n ? (d.action = "open-url") : i && (d.action = "clipboard"), $notification.post(e, t, s, d));
+      let {
+          openUrl: n,
+          clipboard: i,
+          mediaUrl: a,
+          dismiss: u,
+          sound: c = !0
+        } = o,
+        d = {
+          url: n,
+          text: i,
+          "media-url": a,
+          "auto-dismiss": u,
+          sound: c
+        };
+      (n
+        ? (d.action = "open-url")
+        : i && (d.action = "clipboard"),
+        $notification.post(e, t, s, d));
     }
     done(e) {
       $done({ ...e });
@@ -212,13 +252,23 @@ var l = class {
     }
     setupArgument(e) {
       (super.setupArgument(e),
-        typeof $argument == "object" && Object.assign(this.argument, $argument));
+        typeof $argument == "object" &&
+          Object.assign(this.argument, $argument));
     }
     fetch(e) {
-      return ((e.timeout = (e.timeout ?? 5) * 1e3), (e.alpn = "h2"), super.fetch(e));
+      return (
+        (e.timeout = (e.timeout ?? 5) * 1e3),
+        (e.alpn = "h2"),
+        super.fetch(e)
+      );
     }
     notify(e = "", t = "", s = "", o = {}) {
-      let { openUrl: n, mediaUrl: i, clipboard: a, delay: u } = o,
+      let {
+          openUrl: n,
+          mediaUrl: i,
+          clipboard: a,
+          delay: u
+        } = o,
         c = { openUrl: n, mediaUrl: i, clipboard: a };
       $notification.post(e, t, s, c, u);
     }
@@ -243,21 +293,31 @@ var S = (r, e) =>
     r.state.type = "response";
   });
 var O = async (r, e) => {
-  ((r.state.message = new DOMParser().parseFromString(r.response.body, "text/html")),
+  ((r.state.message = new DOMParser().parseFromString(
+    r.response.body,
+    "text/html"
+  )),
     await e(),
     (r.response.body = `<!DOCTYPE HTML>${r.state.message.documentElement.outerHTML}`));
 };
 var A = (r, e) => {
     if (
-      !(r.response.headers["content-type"] || r.response.headers["Content-Type"] || "").includes(
-        "text/html"
-      )
+      !(
+        r.response.headers["content-type"] ||
+        r.response.headers["Content-Type"] ||
+        ""
+      ).includes("text/html")
     )
       throw new Error("Content-Type must be text/html");
     return e();
   },
   H = (r, e) => {
-    let { message: t, nodeFilters: s, injectScript: o, injectStyle: n } = r.state;
+    let {
+      message: t,
+      nodeFilters: s,
+      injectScript: o,
+      injectStyle: n
+    } = r.state;
     if (
       (s &&
         s.forEach(({ selector: i, predicate: a }) => {

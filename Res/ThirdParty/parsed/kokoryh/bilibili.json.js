@@ -128,22 +128,29 @@ var Oe,
       home: "\u30DB\u30FC\u30E0",
       following: "\u30D5\u30A9\u30ED\u30FC",
       me: "\u30DE\u30A4\u30DA\u30FC\u30B8",
-      downloads: "\u30AA\u30D5\u30E9\u30A4\u30F3\u4FDD\u5B58",
+      downloads:
+        "\u30AA\u30D5\u30E9\u30A4\u30F3\u4FDD\u5B58",
       history: "\u5C65\u6B74",
       my_favorites: "\u304A\u6C17\u306B\u5165\u308A",
       watch_later: "\u5F8C\u3067\u898B\u308B",
-      creator_hub: "\u30AF\u30EA\u30A8\u30A4\u30BF\u30FC\u30BB\u30F3\u30BF\u30FC",
-      data_center: "\u30C7\u30FC\u30BF\u30BB\u30F3\u30BF\u30FC",
-      host_center: "\u914D\u4FE1\u8005\u30BB\u30F3\u30BF\u30FC",
+      creator_hub:
+        "\u30AF\u30EA\u30A8\u30A4\u30BF\u30FC\u30BB\u30F3\u30BF\u30FC",
+      data_center:
+        "\u30C7\u30FC\u30BF\u30BB\u30F3\u30BF\u30FC",
+      host_center:
+        "\u914D\u4FE1\u8005\u30BB\u30F3\u30BF\u30FC",
       live_data: "\u30E9\u30A4\u30D6\u30C7\u30FC\u30BF",
       upload: "\u6295\u7A3F",
-      recommended_services: "\u30DE\u30A4\u30B5\u30FC\u30D3\u30B9",
+      recommended_services:
+        "\u30DE\u30A4\u30B5\u30FC\u30D3\u30B9",
       customization: "\u30AB\u30B9\u30BF\u30DE\u30A4\u30BA",
       mall: "\u30E2\u30FC\u30EB",
       my_wallet: "\u30A6\u30A9\u30EC\u30C3\u30C8",
       live_studio: "\u914D\u4FE1\u30B9\u30BF\u30B8\u30AA",
-      more_services: "\u305D\u306E\u4ED6\u306E\u30B5\u30FC\u30D3\u30B9",
-      help_center: "\u30D8\u30EB\u30D7\u30BB\u30F3\u30BF\u30FC",
+      more_services:
+        "\u305D\u306E\u4ED6\u306E\u30B5\u30FC\u30D3\u30B9",
+      help_center:
+        "\u30D8\u30EB\u30D7\u30BB\u30F3\u30BF\u30FC",
       settings: "\u8A2D\u5B9A"
     };
   });
@@ -164,7 +171,8 @@ function z(t) {
       ? `${t.toString()} ${JSON.stringify({ stack: t.stack })}`
       : Array.isArray(t)
         ? JSON.stringify(t)
-        : typeof t.toString == "function" && t.toString !== Object.prototype.toString
+        : typeof t.toString == "function" &&
+            t.toString !== Object.prototype.toString
           ? t.toString()
           : JSON.stringify(t);
 }
@@ -217,7 +225,8 @@ function q(t = 0) {
 var A = class {
     static createInstance() {
       if (typeof $loon < "u") return new E();
-      if (typeof $task < "u") throw new Error("QuantumultX is not supported");
+      if (typeof $task < "u")
+        throw new Error("QuantumultX is not supported");
       return new I();
     }
     request;
@@ -226,7 +235,10 @@ var A = class {
     argument = {};
     #e;
     get url() {
-      return (this.#e || (this.#e = new URL(this.request.url)), this.#e);
+      return (
+        this.#e || (this.#e = new URL(this.request.url)),
+        this.#e
+      );
     }
     get path() {
       return this.url.pathname;
@@ -235,8 +247,12 @@ var A = class {
       return this.request.method;
     }
     constructor() {
-      ((this.request = this.createRequest(typeof $request < "u" ? $request : null)),
-        (this.response = this.createResponse(typeof $response < "u" ? $response : null)));
+      ((this.request = this.createRequest(
+        typeof $request < "u" ? $request : null
+      )),
+        (this.response = this.createResponse(
+          typeof $response < "u" ? $response : null
+        )));
     }
     getJSON(e) {
       let r = this.getVal(e);
@@ -274,7 +290,12 @@ var A = class {
     toString() {
       let { method: e, url: r } = this.request,
         { status: i, body: o } = this.response;
-      return JSON.stringify({ method: e, url: r, status: i, body: o });
+      return JSON.stringify({
+        method: e,
+        url: r,
+        status: i,
+        body: o
+      });
     }
   },
   I = class extends A {
@@ -303,9 +324,15 @@ var A = class {
       });
     }
     setupArgument(e) {
-      if ((Object.assign(this.argument, e), typeof $argument == "string"))
+      if (
+        (Object.assign(this.argument, e),
+        typeof $argument == "string")
+      )
         try {
-          Object.assign(this.argument, JSON.parse($argument));
+          Object.assign(
+            this.argument,
+            JSON.parse($argument)
+          );
         } catch (r) {
           d.log(r);
         }
@@ -320,7 +347,12 @@ var A = class {
       let { method: r, body: i, timeout: o = 5, ...s } = e;
       return new Promise((a, g) => {
         $httpClient[r.toLowerCase()](
-          { ...s, body: i, "binary-mode": k(i), timeout: o },
+          {
+            ...s,
+            body: i,
+            "binary-mode": k(i),
+            timeout: o
+          },
           (m, y, _) => {
             if (m) return g(m);
             a(this.createResponse({ ...y, body: _ }));
@@ -329,9 +361,24 @@ var A = class {
       });
     }
     notify(e = "", r = "", i = "", o = {}) {
-      let { openUrl: s, clipboard: a, mediaUrl: g, dismiss: m, sound: y = !0 } = o,
-        _ = { url: s, text: a, "media-url": g, "auto-dismiss": m, sound: y };
-      (s ? (_.action = "open-url") : a && (_.action = "clipboard"), $notification.post(e, r, i, _));
+      let {
+          openUrl: s,
+          clipboard: a,
+          mediaUrl: g,
+          dismiss: m,
+          sound: y = !0
+        } = o,
+        _ = {
+          url: s,
+          text: a,
+          "media-url": g,
+          "auto-dismiss": m,
+          sound: y
+        };
+      (s
+        ? (_.action = "open-url")
+        : a && (_.action = "clipboard"),
+        $notification.post(e, r, i, _));
     }
     done(e) {
       $done({ ...e });
@@ -363,7 +410,8 @@ var A = class {
     }
     setupArgument(e) {
       (super.setupArgument(e),
-        typeof $argument == "object" && Object.assign(this.argument, $argument));
+        typeof $argument == "object" &&
+          Object.assign(this.argument, $argument));
     }
     fetch(e) {
       return (
@@ -374,7 +422,12 @@ var A = class {
       );
     }
     notify(e = "", r = "", i = "", o = {}) {
-      let { openUrl: s, mediaUrl: a, clipboard: g, delay: m } = o,
+      let {
+          openUrl: s,
+          mediaUrl: a,
+          clipboard: g,
+          delay: m
+        } = o,
         y = { openUrl: s, mediaUrl: a, clipboard: g };
       $notification.post(e, r, i, y, m);
     }
@@ -407,7 +460,9 @@ var W = (t, e) => (r, i) => (
   r.setupArgument(t),
   e?.switchKeys &&
     e.switchKeys.forEach((o) => {
-      r.argument[o] = !!(r.argument[o] && r.argument[o] !== "#");
+      r.argument[o] = !!(
+        r.argument[o] && r.argument[o] !== "#"
+      );
     }),
   d.setLevel(String(r.argument.logLevel)),
   d.debug("[Argument]", r.argument),
@@ -415,19 +470,27 @@ var W = (t, e) => (r, i) => (
 );
 function re(t) {
   let e = {
-    "zh-Hans_CN": () => Promise.resolve().then(() => (K(), X)),
-    "zh-Hant_HK": () => Promise.resolve().then(() => (Q(), G)),
+    "zh-Hans_CN": () =>
+      Promise.resolve().then(() => (K(), X)),
+    "zh-Hant_HK": () =>
+      Promise.resolve().then(() => (Q(), G)),
     en: () => Promise.resolve().then(() => (Z(), Y)),
     ja: () => Promise.resolve().then(() => (te(), ee))
   };
   return (e[t] || e["zh-Hans_CN"])().then((r) => r.default);
 }
-var N = W({ showCreatorHub: !1, optimizeCdn: !1, cdnHost: "" }, { switchKeys: ["optimizeCdn"] }),
+var N = W(
+    { showCreatorHub: !1, optimizeCdn: !1, cdnHost: "" },
+    { switchKeys: ["optimizeCdn"] }
+  ),
   F = async (t, e) => {
     let r = t.url.searchParams.get("s_locale") || "";
     return ((t.state.i18n = await re(r)), e());
   },
-  ie = (t, e) => (t.response.headers["bili-status-code"] !== "0" && q(), e());
+  ie = (t, e) => (
+    t.response.headers["bili-status-code"] !== "0" && q(),
+    e()
+  );
 var M = class {
   path;
   methods;
@@ -465,7 +528,8 @@ var oe = (t, e) => e.path.endsWith(t.path),
     notFound() {
       return (e, r) =>
         r().then(() => {
-          if (!e.state.route) throw new Error("Unexpected request");
+          if (!e.state.route)
+            throw new Error("Unexpected request");
         });
     }
     match(e) {
@@ -473,19 +537,28 @@ var oe = (t, e) => e.path.endsWith(t.path),
       for (let i of this.stack)
         (i.path === "" || this.matchPath(i, e)) &&
           (r.path.push(i),
-          (i.methods.length === 0 || i.methods.includes(e.method)) &&
-            (r.pathAndMethod.push(i), i.methods.length > 0 && (r.route = !0)));
+          (i.methods.length === 0 ||
+            i.methods.includes(e.method)) &&
+            (r.pathAndMethod.push(i),
+            i.methods.length > 0 && (r.route = !0)));
       return r;
     }
     register(e, r, i) {
-      if (Array.isArray(e)) for (let o of e) this.stack.push(new M(o, r, i));
+      if (Array.isArray(e))
+        for (let o of e) this.stack.push(new M(o, r, i));
       else this.stack.push(new M(e, r, i));
       return this;
     }
   };
 var ne;
 function H(t, e) {
-  return ((ne ??= Pe()), ne.optimizeMediaUri(t, e || "upos-sz-mirrorcos.bilivideo.com"));
+  return (
+    (ne ??= Pe()),
+    ne.optimizeMediaUri(
+      t,
+      e || "upos-sz-mirrorcos.bilivideo.com"
+    )
+  );
 }
 function Pe() {
   let t = ["upos-sz-mirror14b.bilivideo.com"],
@@ -513,19 +586,32 @@ function Pe() {
     }
     return o.test(h)
       ? "MCDN"
-      : e.some((f) => c.endsWith(f)) && u.startsWith("/v1/resource/")
-        ? (d.info(`[Bilibili] Forcing proxy for CDN url: ${n}`), "MCDN")
-        : (d.info(`[Bilibili] Unknown CDN type, url: ${n}`), "UNKNOWN");
+      : e.some((f) => c.endsWith(f)) &&
+          u.startsWith("/v1/resource/")
+        ? (d.info(
+            `[Bilibili] Forcing proxy for CDN url: ${n}`
+          ),
+          "MCDN")
+        : (d.info(`[Bilibili] Unknown CDN type, url: ${n}`),
+          "UNKNOWN");
   }
   function m(n, c) {
-    return ((n.protocol = "http:"), (n.port = ""), (n.host = c), n.href);
+    return (
+      (n.protocol = "http:"),
+      (n.port = ""),
+      (n.host = c),
+      n.href
+    );
   }
   function y(n) {
-    let c = new URL("http://proxy-tf-all-ws.bilivideo.com/");
+    let c = new URL(
+      "http://proxy-tf-all-ws.bilivideo.com/"
+    );
     return (c.searchParams.set("url", n.href), c.href);
   }
   function _(n, c, u) {
-    return c === "PCDN" || (c === "MIRROR" && s.test(n.hostname))
+    return c === "PCDN" ||
+      (c === "MIRROR" && s.test(n.hostname))
       ? m(n, u)
       : c === "MCDN"
         ? y(n)
@@ -533,7 +619,9 @@ function Pe() {
   }
   function x(n, c) {
     let u = "base_url" in n,
-      h = u ? [n.base_url, ...n.backup_url] : [n.baseUrl, ...n.backupUrl],
+      h = u
+        ? [n.base_url, ...n.backup_url]
+        : [n.baseUrl, ...n.backupUrl],
       [f, ...R] = h
         .map((b) => {
           let v = new URL(b),
@@ -542,7 +630,9 @@ function Pe() {
         })
         .sort((b, v) => b.priority - v.priority)
         .map(({ url: b }) => b);
-    u ? ((n.base_url = f), (n.backup_url = R)) : ((n.baseUrl = f), (n.backupUrl = R));
+    u
+      ? ((n.base_url = f), (n.backup_url = R))
+      : ((n.baseUrl = f), (n.backupUrl = R));
   }
   function ye(n) {
     let c = n.searchParams.get("player_preload");
@@ -558,16 +648,26 @@ function Pe() {
     let u = new URL(n),
       h = ye(u);
     if (!h?.dash) return n;
-    let { video: f, audio: R, dolby: b, solution: v } = h.dash;
+    let {
+      video: f,
+      audio: R,
+      dolby: b,
+      solution: v
+    } = h.dash;
     return (
       Array.isArray(f) && f.forEach((p) => x(p, c)),
       Array.isArray(R) && R.forEach((p) => x(p, c)),
-      Array.isArray(b?.audio) && b.audio.forEach((p) => x(p, c)),
+      Array.isArray(b?.audio) &&
+        b.audio.forEach((p) => x(p, c)),
       v &&
         Object.values(v).forEach((p) => {
-          Array.isArray(p?.video) && p.video.forEach((ve) => x(ve, c));
+          Array.isArray(p?.video) &&
+            p.video.forEach((ve) => x(ve, c));
         }),
-      u.searchParams.set("player_preload", JSON.stringify(h)),
+      u.searchParams.set(
+        "player_preload",
+        JSON.stringify(h)
+      ),
       u.href
     );
   }
@@ -575,7 +675,13 @@ function Pe() {
 }
 var se = (t) => ({
     tab: [
-      { pos: 1, id: 731, name: t.live, tab_id: "\u76F4\u64ADtab", uri: "bilibili://live/home" },
+      {
+        pos: 1,
+        id: 731,
+        name: t.live,
+        tab_id: "\u76F4\u64ADtab",
+        uri: "bilibili://live/home"
+      },
       {
         pos: 2,
         id: 477,
@@ -591,8 +697,20 @@ var se = (t) => ({
         tab_id: "\u70ED\u95E8tab",
         uri: "bilibili://pegasus/hottopic"
       },
-      { pos: 4, id: 3502, name: t.anime, tab_id: "bangumi", uri: "bilibili://pgc/bangumi_v2" },
-      { pos: 5, id: 3503, name: t.film, tab_id: "film", uri: "bilibili://pgc/cinema_v2" }
+      {
+        pos: 4,
+        id: 3502,
+        name: t.anime,
+        tab_id: "bangumi",
+        uri: "bilibili://pgc/bangumi_v2"
+      },
+      {
+        pos: 5,
+        id: 3503,
+        name: t.film,
+        tab_id: "film",
+        uri: "bilibili://pgc/cinema_v2"
+      }
     ],
     top: [
       {
@@ -922,9 +1040,16 @@ var de = (t, e) => {
     let { optimizeCdn: r, cdnHost: i } = t.argument,
       { data: o } = t.state.message;
     if (Array.isArray(o.items)) {
-      let s = ["small_cover_v2", "large_cover_single_v9", "large_cover_v1"];
+      let s = [
+        "small_cover_v2",
+        "large_cover_single_v9",
+        "large_cover_v1"
+      ];
       o.items = o.items.filter((a) =>
-        a.banner_item || a.ad_info || a.card_goto !== "av" || !s.includes(a.card_type)
+        a.banner_item ||
+        a.ad_info ||
+        a.card_goto !== "av" ||
+        !s.includes(a.card_type)
           ? !1
           : (r && (a.uri = H(a.uri, i)), !0)
       );
@@ -935,10 +1060,16 @@ var de = (t, e) => {
     let { optimizeCdn: r, cdnHost: i } = t.argument,
       { data: o } = t.state.message;
     if (Array.isArray(o.items)) {
-      let s = ["vertical_ad_av", "vertical_ad_live", "vertical_ad_picture"];
+      let s = [
+        "vertical_ad_av",
+        "vertical_ad_live",
+        "vertical_ad_picture"
+      ];
       o.items = o.items.filter(
         (a) =>
-          a.ad_info || !a.card_goto || s.includes(a.card_goto)
+          a.ad_info ||
+          !a.card_goto ||
+          s.includes(a.card_goto)
             ? !1
             : (r && (a.uri = H(a.uri, i)),
               (a.story_cart_icon = void 0),
@@ -958,7 +1089,9 @@ var de = (t, e) => {
       { i18n: o } = t.state;
     return (
       D(i, ae(o)),
-      r && i.sections_v2 && i.sections_v2.splice(1, 0, ce(o)),
+      r &&
+        i.sections_v2 &&
+        i.sections_v2.splice(1, 0, ce(o)),
       (i.vip = L()),
       (i.vip_type = 2),
       (i.answer = void 0),
@@ -977,7 +1110,9 @@ var de = (t, e) => {
     let { data: r } = t.state.message;
     if (Array.isArray(r.card_list)) {
       let i = ["banner_v2", "activity_card_v1"];
-      r.card_list = r.card_list.filter((o) => !i.includes(o.card_type));
+      r.card_list = r.card_list.filter(
+        (o) => !i.includes(o.card_type)
+      );
     }
     return e();
   },
@@ -986,7 +1121,8 @@ var de = (t, e) => {
     if (
       ((r.big_card_info = null),
       (r.show_reserve_status = !1),
-      r.reserve_info && (r.reserve_info.show_reserve_status = !1),
+      r.reserve_info &&
+        (r.reserve_info.show_reserve_status = !1),
       r.shopping_info && (r.shopping_info.is_show = 0),
       r.activity_banner_info && $(r.activity_banner_info),
       r.function_card && $(r.function_card),
@@ -995,13 +1131,20 @@ var de = (t, e) => {
       let i = r.new_tab_info;
       if (
         (Array.isArray(i.outer_list) &&
-          (i.outer_list = i.outer_list.filter((o) => o.biz_id !== 33)),
-        Array.isArray(i.candidate_list) && Array.isArray(i.v2_outer_list))
+          (i.outer_list = i.outer_list.filter(
+            (o) => o.biz_id !== 33
+          )),
+        Array.isArray(i.candidate_list) &&
+          Array.isArray(i.v2_outer_list))
       ) {
         let o = [33, 36, 162, 186];
-        ((i.candidate_list = i.candidate_list.filter((s) => !o.includes(s.biz_id))),
+        ((i.candidate_list = i.candidate_list.filter(
+          (s) => !o.includes(s.biz_id)
+        )),
           i.v2_outer_list.forEach((s) => {
-            s.indices = s.indices.filter((a) => !o.includes(a));
+            s.indices = s.indices.filter(
+              (a) => !o.includes(a)
+            );
           }));
       }
     }
@@ -1024,14 +1167,18 @@ var de = (t, e) => {
   };
 function D(t, e) {
   let r = Object.keys(e);
-  for (let i of Array.isArray(t) ? t : [t]) for (let o of r) Object.hasOwn(i, o) && (i[o] = e[o]);
+  for (let i of Array.isArray(t) ? t : [t])
+    for (let o of r) Object.hasOwn(i, o) && (i[o] = e[o]);
 }
 function $(t) {
   Object.keys(t).forEach((e) => (t[e] = null));
 }
 var l = new T({ matchPath: oe });
 l.get("/show/tab/v2", F, de);
-l.get(["/splash/list", "/splash/show", "/splash/event/list2"], le);
+l.get(
+  ["/splash/list", "/splash/show", "/splash/event/list2"],
+  le
+);
 l.get("/feed/index", N, ue);
 l.get("/feed/index/story", N, pe);
 l.get(["/account/mine", "/account/mine/ipad"], N, F, fe);
