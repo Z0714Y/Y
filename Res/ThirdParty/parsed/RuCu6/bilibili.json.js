@@ -5,7 +5,8 @@ let optimizeCdn = false;
 let cdnHost = "";
 if (typeof $argument !== "undefined") {
   try {
-    const arg = typeof $argument === "string" ? JSON.parse($argument) : $argument;
+    const arg =
+      typeof $argument === "string" ? JSON.parse($argument) : $argument;
     optimizeCdn = arg?.optimizeCdn === true || arg?.optimizeCdn === "true";
     if (typeof arg?.cdnHost === "string") {
       cdnHost = arg.cdnHost;
@@ -39,18 +40,30 @@ if (url.includes("/x/resource/show/tab/v2")) {
   }
 } else if (url.includes("/x/v2/account/mine")) {
   // 我的页面
-  const del = ["answer", "ipad_upper_sections", "live_tip", "modular_vip_section", "rework_v1", "vip_section", "vip_section_v2"];
+  const del = [
+    "answer",
+    "ipad_upper_sections",
+    "live_tip",
+    "modular_vip_section",
+    "rework_v1",
+    "vip_section",
+    "vip_section_v2",
+  ];
   for (let i of del) {
     delete obj.data[i]; // 不必要项目
   }
   // iPad 我的页面
   if (obj?.data?.ipad_recommend_sections?.length > 0) {
     const itemList = [789, 790]; // 789我的关注 790我的消息 791我的钱包 792直播中心 793大会员 794我的课程 2542我的游戏
-    obj.data.ipad_recommend_sections = obj.data.ipad_recommend_sections.filter((i) => itemList?.includes(i.id));
+    obj.data.ipad_recommend_sections = obj.data.ipad_recommend_sections.filter(
+      (i) => itemList?.includes(i.id),
+    );
   }
   if (obj?.data?.ipad_more_sections?.length > 0) {
     const itemList = [797, 798]; // 797我的客服 798设置 1070青少年守护
-    obj.data.ipad_more_sections = obj.data.ipad_more_sections.filter((i) => itemList?.includes(i.id));
+    obj.data.ipad_more_sections = obj.data.ipad_more_sections.filter((i) =>
+      itemList?.includes(i.id),
+    );
   }
   // iPhone 我的页面
   if (obj?.data?.sections_v2?.length > 0) {
@@ -106,7 +119,8 @@ if (url.includes("/x/resource/show/tab/v2")) {
         bg_style: 1,
         bg_color: "#FB7299",
         border_color: "",
-        image: "https://i0.hdslb.com/bfs/vip/8d4f8bfc713826a5412a0a27eaaac4d6b9ede1d9.png"
+        image:
+          "https://i0.hdslb.com/bfs/vip/8d4f8bfc713826a5412a0a27eaaac4d6b9ede1d9.png",
       };
       obj.data.vip.nickname_color = "#FB7299";
       obj.data.vip.role = 3;
@@ -130,7 +144,11 @@ if (url.includes("/x/resource/show/tab/v2")) {
   if (obj?.data?.items?.length > 0) {
     // 白名单
     const isStory = url.includes("/feed/index/story");
-    const cardTypes = ["small_cover_v2", "large_cover_single_v9", "large_cover_v1"];
+    const cardTypes = [
+      "small_cover_v2",
+      "large_cover_single_v9",
+      "large_cover_v1",
+    ];
     let newItems = [];
     for (let item of obj.data.items) {
       if (item?.ad_info) {
@@ -139,7 +157,10 @@ if (url.includes("/x/resource/show/tab/v2")) {
       if (item?.goto === "av") {
         // 常规模式
         if (item?.card_goto === "av") {
-          if (!isStory && (item?.banner_item || !cardTypes.includes(item?.card_type))) {
+          if (
+            !isStory &&
+            (item?.banner_item || !cardTypes.includes(item?.card_type))
+          ) {
             continue;
           }
           if (optimizeCdn && item?.uri) {
@@ -214,7 +235,10 @@ if (url.includes("/x/resource/show/tab/v2")) {
       }
     }
   }
-} else if (url.includes("/pgc/page/bangumi") || url.includes("/pgc/page/cinema/tab")) {
+} else if (
+  url.includes("/pgc/page/bangumi") ||
+  url.includes("/pgc/page/cinema/tab")
+) {
   // 观影页
   if (obj.result?.modules?.length > 0) {
     obj.result.modules.forEach((i) => {
@@ -263,23 +287,33 @@ function optimizeMediaUri(uri, host) {
   const P2P_HOSTS = ["upos-sz-mirror14b.bilivideo.com"];
   const P2P_HOST_SUFFIXES = [".mountaintoys.cn"];
   const PCDN_OS = ["mcdn", "302ppio", "bcache"];
-  const MIRROR_REGEX = /^https?:\/\/(?:upos-\w+-(?!302)[^/]+|(?:upos|proxy)-tf-[^/]+)\.(?:bilivideo|akamaized)\.(?:com|net)\/upgcxcode/;
-  const MCDN_REGEX = /^https?:\/\/(?:(?:\d{1,3}\.){3}\d{1,3}|[^/]+\.mcdn\.bilivideo\.(?:cn|com|net))(?::\d{1,5})?\/v\d\/resource/;
+  const MIRROR_REGEX =
+    /^https?:\/\/(?:upos-\w+-(?!302)[^/]+|(?:upos|proxy)-tf-[^/]+)\.(?:bilivideo|akamaized)\.(?:com|net)\/upgcxcode/;
+  const MCDN_REGEX =
+    /^https?:\/\/(?:(?:\d{1,3}\.){3}\d{1,3}|[^/]+\.mcdn\.bilivideo\.(?:cn|com|net))(?::\d{1,5})?\/v\d\/resource/;
   const MIRROR_HOST_TO_REWRITE_REGEX = /^upos-\w+-mirror(?!cos|ali)/;
   const PRIORITY = { MIRROR: 1, PCDN: 2, OS: 3, MCDN: 4, UNKNOWN: 5 };
   function classify(u) {
     if (u.pathname.startsWith("/upgcxcode/")) {
       const os = u.searchParams.get("os") || "";
       if (P2P_HOSTS.includes(u.hostname) || PCDN_OS.includes(os)) return "PCDN";
-      if (MIRROR_REGEX.test(u.href)) return u.hostname.includes("mirror") ? "MIRROR" : "OS";
+      if (MIRROR_REGEX.test(u.href))
+        return u.hostname.includes("mirror") ? "MIRROR" : "OS";
       return "PCDN";
     }
     if (MCDN_REGEX.test(u.href)) return "MCDN";
-    if (P2P_HOST_SUFFIXES.some((suffix) => u.hostname.endsWith(suffix)) && u.pathname.startsWith("/v1/resource/")) return "MCDN";
+    if (
+      P2P_HOST_SUFFIXES.some((suffix) => u.hostname.endsWith(suffix)) &&
+      u.pathname.startsWith("/v1/resource/")
+    )
+      return "MCDN";
     return "UNKNOWN";
   }
   function rewrite(u, type) {
-    if (type === "PCDN" || (type === "MIRROR" && MIRROR_HOST_TO_REWRITE_REGEX.test(u.hostname))) {
+    if (
+      type === "PCDN" ||
+      (type === "MIRROR" && MIRROR_HOST_TO_REWRITE_REGEX.test(u.hostname))
+    ) {
       u.protocol = "http:";
       u.port = "";
       u.host = target;
@@ -294,7 +328,9 @@ function optimizeMediaUri(uri, host) {
   }
   function optimizeResource(resource) {
     const isSnake = "base_url" in resource;
-    const urls = isSnake ? [resource.base_url, ...(resource.backup_url || [])] : [resource.baseUrl, ...(resource.backupUrl || [])];
+    const urls = isSnake
+      ? [resource.base_url, ...(resource.backup_url || [])]
+      : [resource.baseUrl, ...(resource.backupUrl || [])];
     const sorted = urls
       .map((original) => {
         const u = new URL(original);
