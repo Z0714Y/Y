@@ -25,11 +25,11 @@ import (
 )
 
 const (
-	configPath = "Res/ThirdParty/config.json"
-	reportPath = "Res/ThirdParty/report.md"
-	maxSize = 50 << 20
+	configPath      = "Res/ThirdParty/config.json"
+	reportPath      = "Res/ThirdParty/report.md"
+	maxSize         = 50 << 20
 	downloadWorkers = 10
-	formatWorkers = 3
+	formatWorkers   = 3
 )
 
 type source struct {
@@ -111,8 +111,8 @@ type syncTask struct {
 	src       source
 	groupID   int
 	remoteURL string
-	name     string
-	prefix   string
+	name      string
+	prefix    string
 }
 
 var versionRE = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
