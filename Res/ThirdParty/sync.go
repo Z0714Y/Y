@@ -495,6 +495,81 @@ func syncOne(file string, body []byte) (string, string, error) {
 	return status, diff, nil
 }
 
+func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, rawURL string) {
+	parsedDir := strings.Replace(src.Target, "Res/ThirdParty/source/", "Res/ThirdParty/parsed/", 1)
+	names := map[string]bool{}
+	for _, dir := range []string{src.Target, parsedDir} {
+		entries, err := os.ReadDir(dir)
+		if err != nil && !os.IsNotExist(err) {
+			s.addWriteFailure(src, prefix, "脚本", rawURL, "读取版本目录失败: "+err.Error())
+			continue
+		}
+		for _, entry := range entries {
+			if !entry.IsDir() {
+				names[entry.Name()] = true
+			}
+		}
+	}
+
+	ordered := make([]string, 0, len(names))
+	for name := range names {
+		ordered = append(ordered, name)
+	}
+	sort.Strings(ordered)
+
+	for _, name := range ordered {
+		if name == current {
+			continue
+		}
+		m := versionRE.FindStringSubmatch(name)
+		if m == nil || m[1] != prefix {
+			continue
+		}
+
+		rawTarget := filepath.Join(src.Target, name)
+		parsedTarget := filepath.Join(parsedDir, name)
+		rawRemoved, rawDiff, rawErr := removeOne(rawTarget)
+		parsedRemoved, parsedDiff, parsedErr := removeOne(parsedTarget)
+		if rawErr != nil {
+			s.addWriteFailure(src, name, "脚本", rawURL, "删除原始旧版本失败: "+rawErr.Error())
+		}
+		if parsedErr != nil {
+			s.addWriteFailure(src, name, "脚本", rawURL, "删除处理旧版本失败: "+parsedErr.Error())
+		}
+		if rawRemoved {
+			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(rawTarget), Status: "删除成功"})
+		}
+		if parsedRemoved {
+			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: name, Path: filepath.ToSlash(parsedTarget), Status: "删除成功", Diff: parsedDiff, Parsed: true})
+		}
+		if rawRemoved || parsedRemoved {
+			rawStatus, parsedStatus := "无变化", "无变化"
+			if rawRemoved {
+				rawStatus = "删除成功"
+			}
+			if parsedRemoved {
+				parsedStatus = "删除成功"
+			}
+			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: "脚本", Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: "-", URL: rawURL, Error: "-", Format: "不适用"})
+		}
+	}
+}
+
+func removeOne(file string) (bool, string, error) {
+	old, err := os.ReadFile(file)
+	if os.IsNotExist(err) {
+		return false, "", nil
+	}
+	if err != nil {
+		return false, "", err
+	}
+	diff := makeDiff(old, nil, false)
+	if err := os.Remove(file); err != nil {
+		return false, "", err
+	}
+	return true, diff, nil
+}
+
 func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string) {
 	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: kind, Status: "写入失败", HTTP: "-", URL: rawURL, Error: message, Format: "不适用"})
 	fmt.Printf("::error title=写入失败::%s/%s | %s\\n", src.Name, name, message)
