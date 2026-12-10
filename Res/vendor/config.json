@@ -1655,6 +1655,26 @@
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/youtube/response.js": "scripts/youtube/response.js",
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/youtube/ump.js": "scripts/youtube/ump.js"
       }
+    },
+    {
+      "name": "Script-Hub",
+      "key": "sh",
+      "target": "Res/vendor/source/Script-Hub",
+      "ua": "",
+      "files": {
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.egern.yaml": "modules/script-hub.egern.yaml",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.loon.plugin": "modules/script-hub.loon.plugin",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.qx.conf": "modules/script-hub.qx.conf",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.rocket.module": "modules/script-hub.rocket.module",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.stash.stoverride": "modules/script-hub.stash.stoverride",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.surge.sgmodule": "modules/script-hub.surge.sgmodule",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.egern.yaml": "modules/script-hub.beta.egern.yaml",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.loon.plugin": "modules/script-hub.beta.loon.plugin",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.qx.conf": "modules/script-hub.beta.qx.conf",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.rocket.module": "modules/script-hub.beta.rocket.module",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.stash.stoverride": "modules/script-hub.beta.stash.stoverride",
+        "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.surge.sgmodule": "modules/script-hub.beta.surge.sgmodule"
+      }
     }
   ]
 }
