@@ -42,7 +42,7 @@ var Ae,
       live_studio: "\u6211\u7684\u76F4\u64AD",
       more_services: "\u66F4\u591A\u670D\u52A1",
       help_center: "\u8054\u7CFB\u5BA2\u670D",
-      settings: "\u8BBE\u7F6E",
+      settings: "\u8BBE\u7F6E"
     };
   });
 var G = {};
@@ -76,7 +76,7 @@ var Me,
       live_studio: "\u6211\u7684\u76F4\u64AD",
       more_services: "\u66F4\u591A\u670D\u52D9",
       help_center: "\u806F\u7D61\u5BA2\u670D",
-      settings: "\u8A2D\u5B9A",
+      settings: "\u8A2D\u5B9A"
     };
   });
 var Y = {};
@@ -110,7 +110,7 @@ var Se,
       live_studio: "Live Studio",
       more_services: "More Services",
       help_center: "Help Center",
-      settings: "Settings",
+      settings: "Settings"
     };
   });
 var ee = {};
@@ -132,8 +132,7 @@ var Oe,
       history: "\u5C65\u6B74",
       my_favorites: "\u304A\u6C17\u306B\u5165\u308A",
       watch_later: "\u5F8C\u3067\u898B\u308B",
-      creator_hub:
-        "\u30AF\u30EA\u30A8\u30A4\u30BF\u30FC\u30BB\u30F3\u30BF\u30FC",
+      creator_hub: "\u30AF\u30EA\u30A8\u30A4\u30BF\u30FC\u30BB\u30F3\u30BF\u30FC",
       data_center: "\u30C7\u30FC\u30BF\u30BB\u30F3\u30BF\u30FC",
       host_center: "\u914D\u4FE1\u8005\u30BB\u30F3\u30BF\u30FC",
       live_data: "\u30E9\u30A4\u30D6\u30C7\u30FC\u30BF",
@@ -145,7 +144,7 @@ var Oe,
       live_studio: "\u914D\u4FE1\u30B9\u30BF\u30B8\u30AA",
       more_services: "\u305D\u306E\u4ED6\u306E\u30B5\u30FC\u30D3\u30B9",
       help_center: "\u30D8\u30EB\u30D7\u30BB\u30F3\u30BF\u30FC",
-      settings: "\u8A2D\u5B9A",
+      settings: "\u8A2D\u5B9A"
     };
   });
 var C = (t) => async (e, r) => {
@@ -165,8 +164,7 @@ function z(t) {
       ? `${t.toString()} ${JSON.stringify({ stack: t.stack })}`
       : Array.isArray(t)
         ? JSON.stringify(t)
-        : typeof t.toString == "function" &&
-            t.toString !== Object.prototype.toString
+        : typeof t.toString == "function" && t.toString !== Object.prototype.toString
           ? t.toString()
           : JSON.stringify(t);
 }
@@ -237,12 +235,8 @@ var A = class {
       return this.request.method;
     }
     constructor() {
-      ((this.request = this.createRequest(
-        typeof $request < "u" ? $request : null,
-      )),
-        (this.response = this.createResponse(
-          typeof $response < "u" ? $response : null,
-        )));
+      ((this.request = this.createRequest(typeof $request < "u" ? $request : null)),
+        (this.response = this.createResponse(typeof $response < "u" ? $response : null)));
     }
     getJSON(e) {
       let r = this.getVal(e);
@@ -292,8 +286,8 @@ var A = class {
           },
           set(r) {
             this.body = r;
-          },
-        },
+          }
+        }
       });
     }
     createResponse(e) {
@@ -304,8 +298,8 @@ var A = class {
           },
           set(r) {
             this.body = r;
-          },
-        },
+          }
+        }
       });
     }
     setupArgument(e) {
@@ -330,21 +324,14 @@ var A = class {
           (m, y, _) => {
             if (m) return g(m);
             a(this.createResponse({ ...y, body: _ }));
-          },
+          }
         );
       });
     }
     notify(e = "", r = "", i = "", o = {}) {
-      let {
-          openUrl: s,
-          clipboard: a,
-          mediaUrl: g,
-          dismiss: m,
-          sound: y = !0,
-        } = o,
+      let { openUrl: s, clipboard: a, mediaUrl: g, dismiss: m, sound: y = !0 } = o,
         _ = { url: s, text: a, "media-url": g, "auto-dismiss": m, sound: y };
-      (s ? (_.action = "open-url") : a && (_.action = "clipboard"),
-        $notification.post(e, r, i, _));
+      (s ? (_.action = "open-url") : a && (_.action = "clipboard"), $notification.post(e, r, i, _));
     }
     done(e) {
       $done({ ...e });
@@ -362,7 +349,7 @@ var A = class {
           },
           set(r) {
             this.body = r;
-          },
+          }
         },
         trailers: {
           get() {
@@ -370,14 +357,13 @@ var A = class {
           },
           set(r) {
             this.h2_trailers = r;
-          },
-        },
+          }
+        }
       });
     }
     setupArgument(e) {
       (super.setupArgument(e),
-        typeof $argument == "object" &&
-          Object.assign(this.argument, $argument));
+        typeof $argument == "object" && Object.assign(this.argument, $argument));
     }
     fetch(e) {
       return (
@@ -432,14 +418,11 @@ function re(t) {
     "zh-Hans_CN": () => Promise.resolve().then(() => (K(), X)),
     "zh-Hant_HK": () => Promise.resolve().then(() => (Q(), G)),
     en: () => Promise.resolve().then(() => (Z(), Y)),
-    ja: () => Promise.resolve().then(() => (te(), ee)),
+    ja: () => Promise.resolve().then(() => (te(), ee))
   };
   return (e[t] || e["zh-Hans_CN"])().then((r) => r.default);
 }
-var N = W(
-    { showCreatorHub: !1, optimizeCdn: !1, cdnHost: "" },
-    { switchKeys: ["optimizeCdn"] },
-  ),
+var N = W({ showCreatorHub: !1, optimizeCdn: !1, cdnHost: "" }, { switchKeys: ["optimizeCdn"] }),
   F = async (t, e) => {
     let r = t.url.searchParams.get("s_locale") || "";
     return ((t.state.i18n = await re(r)), e());
@@ -502,10 +485,7 @@ var oe = (t, e) => e.path.endsWith(t.path),
   };
 var ne;
 function H(t, e) {
-  return (
-    (ne ??= Pe()),
-    ne.optimizeMediaUri(t, e || "upos-sz-mirrorcos.bilivideo.com")
-  );
+  return ((ne ??= Pe()), ne.optimizeMediaUri(t, e || "upos-sz-mirrorcos.bilivideo.com"));
 }
 function Pe() {
   let t = ["upos-sz-mirror14b.bilivideo.com"],
@@ -562,9 +542,7 @@ function Pe() {
         })
         .sort((b, v) => b.priority - v.priority)
         .map(({ url: b }) => b);
-    u
-      ? ((n.base_url = f), (n.backup_url = R))
-      : ((n.baseUrl = f), (n.backupUrl = R));
+    u ? ((n.base_url = f), (n.backup_url = R)) : ((n.baseUrl = f), (n.backupUrl = R));
   }
   function ye(n) {
     let c = n.searchParams.get("player_preload");
@@ -597,42 +575,24 @@ function Pe() {
 }
 var se = (t) => ({
     tab: [
-      {
-        pos: 1,
-        id: 731,
-        name: t.live,
-        tab_id: "\u76F4\u64ADtab",
-        uri: "bilibili://live/home",
-      },
+      { pos: 1, id: 731, name: t.live, tab_id: "\u76F4\u64ADtab", uri: "bilibili://live/home" },
       {
         pos: 2,
         id: 477,
         name: t.for_you,
         tab_id: "\u63A8\u8350tab",
         uri: "bilibili://pegasus/promo",
-        default_selected: 1,
+        default_selected: 1
       },
       {
         pos: 3,
         id: 478,
         name: t.trending,
         tab_id: "\u70ED\u95E8tab",
-        uri: "bilibili://pegasus/hottopic",
+        uri: "bilibili://pegasus/hottopic"
       },
-      {
-        pos: 4,
-        id: 3502,
-        name: t.anime,
-        tab_id: "bangumi",
-        uri: "bilibili://pgc/bangumi_v2",
-      },
-      {
-        pos: 5,
-        id: 3503,
-        name: t.film,
-        tab_id: "film",
-        uri: "bilibili://pgc/cinema_v2",
-      },
+      { pos: 4, id: 3502, name: t.anime, tab_id: "bangumi", uri: "bilibili://pgc/bangumi_v2" },
+      { pos: 5, id: 3503, name: t.film, tab_id: "film", uri: "bilibili://pgc/cinema_v2" }
     ],
     top: [
       {
@@ -641,8 +601,8 @@ var se = (t) => ({
         name: t.messages,
         tab_id: "\u6D88\u606FTop",
         uri: "bilibili://link/im_home",
-        icon: "http://i0.hdslb.com/bfs/archive/d43047538e72c9ed8fd8e4e34415fbe3a4f632cb.png",
-      },
+        icon: "http://i0.hdslb.com/bfs/archive/d43047538e72c9ed8fd8e4e34415fbe3a4f632cb.png"
+      }
     ],
     bottom: [
       {
@@ -653,7 +613,7 @@ var se = (t) => ({
         uri: "bilibili://main/home/",
         icon: "http://i0.hdslb.com/bfs/archive/63d7ee88d471786c1af45af86e8cb7f607edf91b.png",
         icon_selected:
-          "http://i0.hdslb.com/bfs/archive/e5106aa688dc729e7f0eafcbb80317feb54a43bd.png",
+          "http://i0.hdslb.com/bfs/archive/e5106aa688dc729e7f0eafcbb80317feb54a43bd.png"
       },
       {
         pos: 2,
@@ -663,7 +623,7 @@ var se = (t) => ({
         uri: "bilibili://following/home/",
         icon: "http://i0.hdslb.com/bfs/archive/86dfbe5fa32f11a8588b9ae0fccb77d3c27cedf6.png",
         icon_selected:
-          "http://i0.hdslb.com/bfs/archive/25b658e1f6b6da57eecba328556101dbdcb4b53f.png",
+          "http://i0.hdslb.com/bfs/archive/25b658e1f6b6da57eecba328556101dbdcb4b53f.png"
       },
       {
         pos: 5,
@@ -673,9 +633,9 @@ var se = (t) => ({
         uri: "bilibili://user_center/",
         icon: "http://i0.hdslb.com/bfs/archive/4b0b2c49ffeb4f0c2e6a4cceebeef0aab1c53fe1.png",
         icon_selected:
-          "http://i0.hdslb.com/bfs/archive/a54a8009116cb896e64ef14dcf50e5cade401e00.png",
-      },
-    ],
+          "http://i0.hdslb.com/bfs/archive/a54a8009116cb896e64ef14dcf50e5cade401e00.png"
+      }
+    ]
   }),
   ae = (t) => ({
     sections_v2: [
@@ -686,21 +646,21 @@ var se = (t) => ({
             title: t.downloads,
             uri: "bilibili://user_center/download",
             icon: "http://i0.hdslb.com/bfs/archive/5fc84565ab73e716d20cd2f65e0e1de9495d56f8.png",
-            common_op_item: {},
+            common_op_item: {}
           },
           {
             id: 397,
             title: t.history,
             uri: "bilibili://user_center/history",
             icon: "http://i0.hdslb.com/bfs/archive/8385323c6acde52e9cd52514ae13c8b9481c1a16.png",
-            common_op_item: {},
+            common_op_item: {}
           },
           {
             id: 3072,
             title: t.my_favorites,
             uri: "bilibili://user_center/favourite?version=2",
             icon: "http://i0.hdslb.com/bfs/archive/d79b19d983067a1b91614e830a7100c05204a821.png",
-            common_op_item: {},
+            common_op_item: {}
           },
           {
             id: 2830,
@@ -708,11 +668,11 @@ var se = (t) => ({
             uri: "bilibili://user_center/watch_later_v2",
             icon: "http://i0.hdslb.com/bfs/archive/63bb768caa02a68cb566a838f6f2415f0d1d02d6.png",
             need_login: 1,
-            common_op_item: {},
-          },
+            common_op_item: {}
+          }
         ],
         style: 1,
-        button: {},
+        button: {}
       },
       {
         title: t.recommended_services,
@@ -722,32 +682,32 @@ var se = (t) => ({
             title: t.customization,
             uri: "https://www.bilibili.com/h5/mall/home?navhide=1&f_source=shop&from=myservice",
             icon: "http://i0.hdslb.com/bfs/archive/0bcad10661b50f583969b5a188c12e5f0731628c.png",
-            common_op_item: {},
+            common_op_item: {}
           },
           {
             id: 622,
             title: t.mall,
             uri: "bilibili://mall/home",
             icon: "http://i0.hdslb.com/bfs/archive/19c794f01def1a267b894be84427d6a8f67081a9.png",
-            common_op_item: {},
+            common_op_item: {}
           },
           {
             id: 404,
             title: t.my_wallet,
             uri: "bilibili://bilipay/mine_wallet",
             icon: "http://i0.hdslb.com/bfs/archive/f416634e361824e74a855332b6ff14e2e7c2e082.png",
-            common_op_item: {},
+            common_op_item: {}
           },
           {
             id: 406,
             title: t.live_studio,
             uri: "bilibili://user_center/live_center",
             icon: "http://i0.hdslb.com/bfs/archive/1db5791746a0112890b77a0236baf263d71ecb27.png",
-            common_op_item: {},
-          },
+            common_op_item: {}
+          }
         ],
         style: 1,
-        button: {},
+        button: {}
       },
       {
         title: t.more_services,
@@ -757,19 +717,19 @@ var se = (t) => ({
             title: t.help_center,
             uri: "bilibili://user_center/feedback",
             icon: "http://i0.hdslb.com/bfs/archive/7ca840cf1d887a45ee1ef441ab57845bf26ef5fa.png",
-            common_op_item: {},
+            common_op_item: {}
           },
           {
             id: 410,
             title: t.settings,
             uri: "bilibili://user_center/setting",
             icon: "http://i0.hdslb.com/bfs/archive/e932404f2ee62e075a772920019e9fbdb4b5656a.png",
-            common_op_item: {},
-          },
+            common_op_item: {}
+          }
         ],
         style: 2,
-        button: {},
-      },
+        button: {}
+      }
     ],
     ipad_sections: [
       {
@@ -777,29 +737,29 @@ var se = (t) => ({
         title: "\u79BB\u7EBF\u7F13\u5B58",
         uri: "bilibili://user_center/download",
         icon: "http://i0.hdslb.com/bfs/feed-admin/9bd72251f7366c491cfe78818d453455473a9678.png",
-        mng_resource: { icon_id: 0, icon: "" },
+        mng_resource: { icon_id: 0, icon: "" }
       },
       {
         id: 748,
         title: "\u5386\u53F2\u8BB0\u5F55",
         uri: "bilibili://user_center/history",
         icon: "http://i0.hdslb.com/bfs/feed-admin/83862e10685f34e16a10cfe1f89dbd7b2884d272.png",
-        mng_resource: { icon_id: 0, icon: "" },
+        mng_resource: { icon_id: 0, icon: "" }
       },
       {
         id: 749,
         title: "\u6211\u7684\u6536\u85CF",
         uri: "bilibili://user_center/favourite",
         icon: "http://i0.hdslb.com/bfs/feed-admin/6ae7eff6af627590fc4ed80c905e9e0a6f0e8188.png",
-        mng_resource: { icon_id: 0, icon: "" },
+        mng_resource: { icon_id: 0, icon: "" }
       },
       {
         id: 750,
         title: "\u7A0D\u540E\u518D\u770B",
         uri: "bilibili://user_center/watch_later",
         icon: "http://i0.hdslb.com/bfs/feed-admin/928ba9f559b02129e51993efc8afe95014edec94.png",
-        mng_resource: { icon_id: 0, icon: "" },
-      },
+        mng_resource: { icon_id: 0, icon: "" }
+      }
     ],
     ipad_upper_sections: [
       {
@@ -807,8 +767,8 @@ var se = (t) => ({
         title: "\u521B\u4F5C\u9996\u9875",
         uri: "/uper/homevc",
         icon: "http://i0.hdslb.com/bfs/feed-admin/d20dfed3b403c895506b1c92ecd5874abb700c01.png",
-        mng_resource: { icon_id: 0, icon: "" },
-      },
+        mng_resource: { icon_id: 0, icon: "" }
+      }
     ],
     ipad_recommend_sections: [
       {
@@ -816,15 +776,15 @@ var se = (t) => ({
         title: "\u6211\u7684\u5173\u6CE8",
         uri: "bilibili://user_center/myfollows",
         icon: "http://i0.hdslb.com/bfs/feed-admin/fdd7f676030c6996d36763a078442a210fc5a8c0.png",
-        mng_resource: { icon_id: 0, icon: "" },
+        mng_resource: { icon_id: 0, icon: "" }
       },
       {
         id: 756,
         title: "\u6211\u7684\u6D88\u606F",
         uri: "bilibili://link/im_home",
         icon: "http://i0.hdslb.com/bfs/feed-admin/e1471740130a08a48b02a4ab29ed9d5f2281e3bf.png",
-        mng_resource: { icon_id: 0, icon: "" },
-      },
+        mng_resource: { icon_id: 0, icon: "" }
+      }
     ],
     ipad_more_sections: [
       {
@@ -832,16 +792,16 @@ var se = (t) => ({
         title: "\u6211\u7684\u5BA2\u670D",
         uri: "bilibili://user_center/feedback",
         icon: "http://i0.hdslb.com/bfs/feed-admin/7801a6180fb67cf5f8ee05a66a4668e49fb38788.png",
-        mng_resource: { icon_id: 0, icon: "" },
+        mng_resource: { icon_id: 0, icon: "" }
       },
       {
         id: 764,
         title: "\u8BBE\u7F6E",
         uri: "bilibili://user_center/setting",
         icon: "http://i0.hdslb.com/bfs/feed-admin/34e8faea00b3dd78977266b58d77398b0ac9410b.png",
-        mng_resource: { icon_id: 0, icon: "" },
-      },
-    ],
+        mng_resource: { icon_id: 0, icon: "" }
+      }
+    ]
   }),
   ce = (t) => ({
     title: t.creator_hub,
@@ -854,7 +814,7 @@ var se = (t) => ({
         need_login: 1,
         global_red_dot: 0,
         display: 1,
-        is_up_anchor: !0,
+        is_up_anchor: !0
       },
       {
         id: 533,
@@ -863,7 +823,7 @@ var se = (t) => ({
         icon: "http://i0.hdslb.com/bfs/feed-admin/367204ba56004b1a78211ba27eefbf5b4cc53a35.png",
         need_login: 1,
         global_red_dot: 0,
-        display: 1,
+        display: 1
       },
       {
         id: 707,
@@ -871,25 +831,25 @@ var se = (t) => ({
         uri: "https://live.bilibili.com/p/html/live-app-anchor-center/index.html?is_live_webview=1#/",
         icon: "http://i0.hdslb.com/bfs/feed-admin/48e17ccd0ce0cfc9c7826422d5e47ce98f064c2a.png",
         need_login: 1,
-        display: 1,
+        display: 1
       },
       {
         id: 2647,
         title: t.live_data,
         uri: "https://live.bilibili.com/p/html/live-app-data/index.html?source_tag=0&foreground=pink&is_live_webview=1&hybrid_set_header=2#/",
         icon: "https://i0.hdslb.com/bfs/legacy/0566b128c51d85b7ec545f318e1fd437d172dfea.png",
-        display: 1,
-      },
+        display: 1
+      }
     ],
     style: 1,
     button: {
       text: t.upload,
       url: "bilibili://uper/user_center/archive_selection",
       icon: "http://i0.hdslb.com/bfs/archive/205f47675eaaca7912111e0e9b1ac94cb985901f.png",
-      style: 1,
+      style: 1
     },
     type: 1,
-    up_title: t.creator_hub,
+    up_title: t.creator_hub
   });
 function L() {
   let t = Ie();
@@ -920,8 +880,8 @@ function L() {
       img_label_uri_hans: "",
       img_label_uri_hant: "",
       img_label_uri_hans_static: t,
-      img_label_uri_hant_static: t,
-    },
+      img_label_uri_hant_static: t
+    }
   };
 }
 function Ie() {
@@ -946,14 +906,14 @@ var de = (t, e) => {
         show: void 0,
         max_time: 0,
         min_interval: 31536e3,
-        pull_interval: 31536e3,
+        pull_interval: 31536e3
       }),
       Array.isArray(r.list) &&
         D(r.list, {
           duration: 0,
           begin_time: 2524579200,
           end_time: 2524665599,
-          enable_pre_download: !1,
+          enable_pre_download: !1
         }),
       e()
     );
@@ -964,12 +924,9 @@ var de = (t, e) => {
     if (Array.isArray(o.items)) {
       let s = ["small_cover_v2", "large_cover_single_v9", "large_cover_v1"];
       o.items = o.items.filter((a) =>
-        a.banner_item ||
-        a.ad_info ||
-        a.card_goto !== "av" ||
-        !s.includes(a.card_type)
+        a.banner_item || a.ad_info || a.card_goto !== "av" || !s.includes(a.card_type)
           ? !1
-          : (r && (a.uri = H(a.uri, i)), !0),
+          : (r && (a.uri = H(a.uri, i)), !0)
       );
     }
     return e();
@@ -990,7 +947,7 @@ var de = (t, e) => {
               (a.course_info = void 0),
               (a.game_info = void 0),
               !0),
-        [],
+        []
       );
     }
     return e();
@@ -1042,9 +999,7 @@ var de = (t, e) => {
         Array.isArray(i.candidate_list) && Array.isArray(i.v2_outer_list))
       ) {
         let o = [33, 36, 162, 186];
-        ((i.candidate_list = i.candidate_list.filter(
-          (s) => !o.includes(s.biz_id),
-        )),
+        ((i.candidate_list = i.candidate_list.filter((s) => !o.includes(s.biz_id))),
           i.v2_outer_list.forEach((s) => {
             s.indices = s.indices.filter((a) => !o.includes(a));
           }));
@@ -1069,8 +1024,7 @@ var de = (t, e) => {
   };
 function D(t, e) {
   let r = Object.keys(e);
-  for (let i of Array.isArray(t) ? t : [t])
-    for (let o of r) Object.hasOwn(i, o) && (i[o] = e[o]);
+  for (let i of Array.isArray(t) ? t : [t]) for (let o of r) Object.hasOwn(i, o) && (i[o] = e[o]);
 }
 function $(t) {
   Object.keys(t).forEach((e) => (t[e] = null));
