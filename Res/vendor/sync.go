@@ -606,18 +606,24 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		return false
 	}
 
-	if strings.HasSuffix(strings.ToLower(name), ".js") {
-		s.formatSem <- struct{}{}
-		defer func() { <-s.formatSem }()
-	}
 	parsedBody := body
-	formatStatus := "成功"
+	formatStatus := "不适用"
 	if strings.HasSuffix(strings.ToLower(name), ".js") {
-		if formatted, ok := formatJS(body); ok {
-			parsedBody = formatted
-		} else {
-			formatStatus = "失败"
-			fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\n", name)
+		switch {
+		case len(bytes.TrimSpace(body)) == 0:
+			formatStatus = "上游空文件"
+		case isNonJavaScript(body):
+			formatStatus = "非 JavaScript，已跳过"
+		default:
+			s.formatSem <- struct{}{}
+			defer func() { <-s.formatSem }()
+			if formatted, ok := formatJS(body); ok {
+				parsedBody = formatted
+				formatStatus = "成功"
+			} else {
+				formatStatus = "失败"
+				fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\\n", name)
+			}
 		}
 	}
 
@@ -796,6 +802,54 @@ func fileType(name string) string {
 	return "其他"
 }
 
+// isNonJavaScript 识别规则和任务配置，避免将其交给 JavaScript 格式化器。
+func isNonJavaScript(body []byte) bool {
+	text := strings.TrimSpace(strings.TrimPrefix(string(body), "\uFEFF"))
+	if text == "" || json.Valid([]byte(text)) {
+		return false
+	}
+
+	ruleRE := regexp.MustCompile(`^(DOMAIN(?:-SUFFIX|-KEYWORD|-WILDCARD)?|IP-CIDR6?|IP-ASN|GEOIP|PROCESS-NAME|USER-AGENT|URL-REGEX|RULE-SET|DOMAIN-SET|AND|OR|NOT|DEST-PORT|SRC-IP|IN-PORT|IN-TYPE|IN-USER|IN-PROTOCOL|DEVICE-NAME|WIFI-SSID|FINAL|MATCH),`)
+	taskRE := regexp.MustCompile(`^(cron|interval|event|script-path|timeout|tag|wake-system|enabled)\s*=`)
+	found := false
+	inBlock := false
+
+	for _, line := range strings.Split(text, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") {
+			continue
+		}
+		if inBlock {
+			if end := strings.Index(line, "*/"); end >= 0 {
+				inBlock = false
+				line = strings.TrimSpace(line[end+2:])
+				if line == "" {
+					continue
+				}
+			} else {
+				continue
+			}
+		}
+		if strings.HasPrefix(line, "/*") {
+			if end := strings.Index(line, "*/"); end >= 0 {
+				line = strings.TrimSpace(line[end+2:])
+				if line == "" {
+					continue
+				}
+			} else {
+				inBlock = true
+				continue
+			}
+		}
+		if ruleRE.MatchString(line) || taskRE.MatchString(line) {
+			found = true
+			continue
+		}
+		return false
+	}
+	return found
+}
+
 // formatParser 根据文件内容选择 Prettier 解析器。
 func formatParser(body []byte) string {
 	if json.Valid(body) {
@@ -947,7 +1001,7 @@ func writeReport(results []result) error {
 	beijing := time.FixedZone("UTC+8", 8*60*60)
 	fmt.Fprintf(&b, "生成时间：%s（北京时间 UTC+8）\n\n", time.Now().In(beijing).Format("2006-01-02 15:04:05"))
 	total, plugins, scripts, other := 0, 0, 0, 0
-	added, updated, deleted, unchanged, failed, writeFailed, formatFailed := 0, 0, 0, 0, 0, 0, 0
+	added, updated, deleted, unchanged, failed, writeFailed, formatFailed, skipped, empty := 0, 0, 0, 0, 0, 0, 0, 0, 0
 	dirs := make([]string, 0)
 	seen := map[string]bool{}
 	for _, r := range results {
@@ -978,8 +1032,13 @@ func writeReport(results []result) error {
 		default:
 			unchanged++
 		}
-		if r.Format == "失败" {
+		switch r.Format {
+		case "失败":
 			formatFailed++
+		case "非 JavaScript，已跳过":
+			skipped++
+		case "上游空文件":
+			empty++
 		}
 	}
 	sort.Strings(dirs)
@@ -1023,9 +1082,20 @@ func writeReport(results []result) error {
 			}
 		}
 	}
+	b.WriteString("\n## 跳过\n\n")
+	if skipped+empty == 0 {
+		b.WriteString("无\n")
+	} else {
+		for _, r := range results {
+			if r.Format == "非 JavaScript，已跳过" || r.Format == "上游空文件" {
+				fmt.Fprintf(&b, "- %s/%s · %s\n", r.Target, r.Name, r.Format)
+			}
+		}
+	}
+
 	fmt.Fprintf(&b, "\n## 统计\n\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\n", len(dirs), total, plugins, scripts, other)
 	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
-	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d\n", failed, writeFailed, formatFailed)
+	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d · 非 JavaScript 跳过 %d · 上游空文件 %d\n", failed, writeFailed, formatFailed, skipped, empty)
 	return atomicWrite("Res/vendor/report.md", []byte(b.String()))
 }
 
