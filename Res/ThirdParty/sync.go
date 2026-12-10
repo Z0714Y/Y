@@ -592,7 +592,8 @@ func fileType(name string) string {
 }
 
 func formatJS(body []byte) ([]byte, bool) {
-	if _, err := exec.LookPath("prettier"); err != nil {
+	prettier, err := exec.LookPath("prettier")
+	if err != nil {
 		return body, false
 	}
 	in, err := os.CreateTemp("", "prettier-input-*.js")
@@ -604,13 +605,23 @@ func formatJS(body []byte) ([]byte, bool) {
 		in.Close()
 		return body, false
 	}
-	in.Close()
-	os.Chmod(in.Name(), 0644)
-	cmd := exec.Command("sudo", "-u", "nobody", "--", "prettier", "--parser", "babel", "--tab-width", "2", "--end-of-line", "lf", in.Name())
-	var out bytes.Buffer
+	if err = in.Chmod(0644); err != nil {
+		in.Close()
+		return body, false
+	}
+	if err = in.Close(); err != nil {
+		return body, false
+	}
+	cmd := exec.Command("sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", prettier, "--parser", "babel", "--tab-width", "2", "--end-of-line", "lf", in.Name())
+	var out, stderr bytes.Buffer
 	cmd.Stdout = &out
-	cmd.Stderr = io.Discard
+	cmd.Stderr = &stderr
 	if err := cmd.Run(); err != nil || out.Len() == 0 {
+		message := strings.TrimSpace(stderr.String())
+		if len(message) > 300 {
+			message = message[:300]
+		}
+		fmt.Printf("::warning title=Prettier 执行失败::%v %s\\n", err, message)
 		return body, false
 	}
 	return out.Bytes(), true
