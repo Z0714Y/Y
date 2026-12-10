@@ -4,9 +4,7 @@ const url = $request.url;
 if (!$response.body) $done({});
 let obj = JSON.parse($response.body);
 
-if (
-  url.includes("/mtop.cainiao.app.e2e.engine.page.fetch")
-) {
+if (url.includes("/mtop.cainiao.app.e2e.engine.page.fetch")) {
   // 新版我的页面
   if (obj?.data?.data) {
     const items = [
@@ -44,9 +42,7 @@ if (
       }
     }
   }
-} else if (
-  url.includes("/mtop.cainiao.guoguo.nbnetflow.ads.show")
-) {
+} else if (url.includes("/mtop.cainiao.guoguo.nbnetflow.ads.show")) {
   // 我的页面
   if (obj?.data?.result?.length > 0) {
     // 29338 寄件会员
@@ -58,21 +54,14 @@ if (
         !(
           i?.materialContentMapper?.adItemDetail ||
           (i?.materialContentMapper?.bgImg &&
-            i?.materialContentMapper
-              ?.advRecGmtModifiedTime) ||
+            i?.materialContentMapper?.advRecGmtModifiedTime) ||
           [
             "common_header_banner",
             "entertainment",
             "interests",
             "kuaishou_banner"
           ].includes(i?.materialContentMapper?.group_id) ||
-          [
-            "29338",
-            "29339",
-            "32103",
-            "33927",
-            "36649"
-          ].includes(i?.id)
+          ["29338", "29339", "32103", "33927", "36649"].includes(i?.id)
         )
     );
     for (let i of obj.data.result) {
@@ -82,9 +71,7 @@ if (
       }
     }
   }
-} else if (
-  url.includes("/mtop.cainiao.guoguo.nbnetflow.ads.mshow")
-) {
+} else if (url.includes("/mtop.cainiao.guoguo.nbnetflow.ads.mshow")) {
   // 首页
   if (obj?.data) {
     const items = [
@@ -118,11 +105,7 @@ if (
       }
     }
   }
-} else if (
-  url.includes(
-    "/mtop.cainiao.nbpresentation.pickup.empty.page.get"
-  )
-) {
+} else if (url.includes("/mtop.cainiao.nbpresentation.pickup.empty.page.get")) {
   // 取件页面
   if (obj?.data?.result) {
     let ggContent = obj.data.result.content;
@@ -137,11 +120,7 @@ if (
       );
     }
   }
-} else if (
-  url.includes(
-    "/mtop.cainiao.nbpresentation.protocol.homepage.get"
-  )
-) {
+} else if (url.includes("/mtop.cainiao.nbpresentation.protocol.homepage.get")) {
   // 首页
   if (obj?.data?.result?.dataList?.length > 0) {
     let newLists = [];
@@ -189,9 +168,7 @@ if (
     }
     obj.data.result.dataList = newLists;
   }
-} else if (
-  url.includes("/mtop.nbfriend.message.conversation.list")
-) {
+} else if (url.includes("/mtop.nbfriend.message.conversation.list")) {
   // 消息中心
   if (obj?.data?.data?.length > 0) {
     obj.data.data = obj.data.data.filter((i) =>

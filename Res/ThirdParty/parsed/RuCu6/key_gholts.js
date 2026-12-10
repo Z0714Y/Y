@@ -5,13 +5,10 @@
   function readConfig(key = CONFIG_KEY, limit = Infinity) {
     // Propagate read errors; do not treat them as empty config.
     const stored = $persistentStore.read(key);
-    if (typeof stored === "string" && stored.length > limit)
-      return {};
+    if (typeof stored === "string" && stored.length > limit) return {};
     try {
       const value = JSON.parse(stored || "{}");
-      return value &&
-        typeof value === "object" &&
-        !Array.isArray(value)
+      return value && typeof value === "object" && !Array.isArray(value)
         ? value
         : {};
     } catch {
@@ -19,19 +16,14 @@
     }
   }
   function writeConfig(config) {
-    return $persistentStore.write(
-      JSON.stringify(config),
-      CONFIG_KEY
-    );
+    return $persistentStore.write(JSON.stringify(config), CONFIG_KEY);
   }
 
   function keyCandidates(stored) {
     if (!stored) return [];
     return [
       stored,
-      ...(Array.isArray(stored.previous)
-        ? stored.previous.slice(0, 3)
-        : [])
+      ...(Array.isArray(stored.previous) ? stored.previous.slice(0, 3) : [])
     ].filter(
       (pair) =>
         pair &&
@@ -44,14 +36,10 @@
     );
   }
   function clearKeys(platform, expected, purge = false) {
-    if (platform === undefined || expected === undefined)
-      return;
+    if (platform === undefined || expected === undefined) return;
     const config = readConfig();
     if (!Object.hasOwn(config, platform)) return;
-    if (
-      JSON.stringify(config[platform]) ===
-      JSON.stringify(expected)
-    ) {
+    if (JSON.stringify(config[platform]) === JSON.stringify(expected)) {
       const current = expected;
       const previous = purge
         ? []
@@ -62,10 +50,7 @@
               encryptKey
             }));
       if (previous.length) {
-        if (
-          current.clientKey === undefined &&
-          current.encryptKey === undefined
-        )
+        if (current.clientKey === undefined && current.encryptKey === undefined)
           return;
         config[platform] = { previous };
       } else delete config[platform];
@@ -116,14 +101,9 @@
           if (count === 10 && byte > 1)
             throw new Error("Protobuf integer overflow");
         } while (byte & 128);
-      } else
-        throw new Error(
-          "Unsupported protobuf wire type " + wire
-        );
-      if (offset > bytes.length)
-        throw new Error("Truncated protobuf field");
-      if (fieldNumber !== undefined && no !== fieldNumber)
-        continue;
+      } else throw new Error("Unsupported protobuf wire type " + wire);
+      if (offset > bytes.length) throw new Error("Truncated protobuf field");
+      if (fieldNumber !== undefined && no !== fieldNumber) continue;
       fields.push({
         no,
         wire,
@@ -157,8 +137,7 @@
   function platformKey(request) {
     return Object.entries(request.headers ?? {}).some(
       ([name, value]) =>
-        name.toLowerCase() === "user-agent" &&
-        /music/i.test(value)
+        name.toLowerCase() === "user-agent" && /music/i.test(value)
     )
       ? "youtubeMusic"
       : "youtube";
@@ -166,19 +145,13 @@
 
   function keyMain() {
     try {
-      const endpoint = $request.url
-        .split("?")[0]
-        .split("/youtubei/v1/")[1];
+      const endpoint = $request.url.split("?")[0].split("/youtubei/v1/")[1];
       if (
-        (endpoint !== "config" &&
-          endpoint !== "log_event") ||
+        (endpoint !== "config" && endpoint !== "log_event") ||
         !$response.body?.length
       )
         return $done();
-      const group = binaryAt(
-        $response.body,
-        [1, 16, 7, 138536474, 146311580]
-      );
+      const group = binaryAt($response.body, [1, 16, 7, 138536474, 146311580]);
       if (!group) return $done();
       const clientKey = bytesField(group, 1, true),
         encryptKey = bytesField(group, 2, true);
@@ -212,8 +185,7 @@
             }));
           if (previous.length) value.previous = previous;
           config[platform] = value;
-          if (!writeConfig(config))
-            console.log("YouTube key write failed");
+          if (!writeConfig(config)) console.log("YouTube key write failed");
         }
       }
       $done();

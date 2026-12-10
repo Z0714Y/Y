@@ -12,8 +12,7 @@ const interMatch = url.match(
   /^https:\/\/cn\.pornhub\.com\/interstitial\?[^#]*\bviewkey=([A-Za-z0-9]+)/i
 );
 const interTarget = interMatch
-  ? "https://cn.pornhub.com/view_video.php?viewkey=" +
-    interMatch[1]
+  ? "https://cn.pornhub.com/view_video.php?viewkey=" + interMatch[1]
   : "";
 
 if (interTarget) {
@@ -28,10 +27,7 @@ if (interTarget) {
       ")</script>" +
       "</head><body></body></html>"
   });
-} else if (
-  isHtml &&
-  /^https:\/\/cn\.pornhub\.com\//i.test(url)
-) {
+} else if (isHtml && /^https:\/\/cn\.pornhub\.com\//i.test(url)) {
   let body = $response.body;
 
   // ============ 0. 异步 CSS 转渲染阻塞（2026-11-02 修「出画约 1 秒样式错乱」） ============
@@ -43,30 +39,20 @@ if (interTarget) {
   // 让它们变回普通渲染阻塞样式表——浏览器等齐了才首绘，错乱在源头消失。它们在 head 解析期已被预加载扫描并行拉取，
   // 代价只是首绘等最慢的一条到齐（与原先「先出画再错乱 1 秒」总时长相当，白屏可能略显长，但出画即成品）。
   // 守卫：三个签名缺一不动；<noscript> 里的普通备份 link 无 media/onload、不受影响；JS 后加载的 pornhubX.css 不是 link 标签、不在这步范围。
-  body = body.replace(
-    /<link\b[^>]*\brel="stylesheet"[^>]*>/g,
-    (tag) => {
-      if (!/\bmedia="(?:print|none)"/.test(tag)) return tag;
-      if (
-        !/\bonload="this\.(?:onload=null;this\.)?media='all'"/.test(
-          tag
-        )
-      )
-        return tag;
-      return tag
-        .replace(/\s*\bmedia="(?:print|none)"/, "")
-        .replace(/\s*\bonload="[^"]*"/, "");
-    }
-  );
+  body = body.replace(/<link\b[^>]*\brel="stylesheet"[^>]*>/g, (tag) => {
+    if (!/\bmedia="(?:print|none)"/.test(tag)) return tag;
+    if (!/\bonload="this\.(?:onload=null;this\.)?media='all'"/.test(tag))
+      return tag;
+    return tag
+      .replace(/\s*\bmedia="(?:print|none)"/, "")
+      .replace(/\s*\bonload="[^"]*"/, "");
+  });
 
   // ============ 1. 年龄门 + 全页模糊 ============
   body = body
     // 1a. 删 <head> 里两段模糊样式：body.blurredAVModal{filter:blur(25px);opacity:.6}
     //     以及 #ageDisclaimerOverlay 的 backdrop-filter + .is-blurred 下图片/视频的 blur
-    .replace(
-      /<style>body\.blurredAVModal\{[^<]*?<\/style>/g,
-      ""
-    )
+    .replace(/<style>body\.blurredAVModal\{[^<]*?<\/style>/g, "")
     .replace(
       /<style>\s*#ageDisclaimerOverlay,#ageVerificationOverlay\{[\s\S]*?<\/style>/g,
       ""
@@ -79,47 +65,32 @@ if (interTarget) {
     )
     // 1c. 删年龄弹窗的遮罩层（空 div）与弹窗本体
     //     弹窗本体以其后紧跟的 avModalContent 数据脚本为锚：非贪婪到第一处「</div></div> + 该脚本」才是弹窗收尾，内部同类闭合不会误伤
-    .replace(
-      /<div id="ageDisclaimerOverlay"[^>]*><\/div>/g,
-      ""
-    )
+    .replace(/<div id="ageDisclaimerOverlay"[^>]*><\/div>/g, "")
     .replace(
       /<div id="js-ageDisclaimerModal"[\s\S]*?<\/div>\s*<\/div>\s*(?=<script>\s*var avModalContent)/g,
       ""
     )
     // 1d. 掐掉弹窗的唯一调用点 initModal();（全页仅一处，函数定义是 initModal() { 不带分号、不会误伤）
     //     万一 1c 因上游改版没删干净，MG_Modal 也不会被打开；其余函数（addClogCookieBanner 等）被别处 onclick 引用，故整段脚本保留不动
-    .replace(
-      /\binitModal\(\);/,
-      "/* initModal disabled */"
-    );
+    .replace(/\binitModal\(\);/, "/* initModal disabled */");
 
   // ============ 2. 推广 / 广告（首页 + 播放页） ============
   let navRemoved = false; // 2d 真删掉顶部付费标签行时置真，第 3 节据此给 #mobileContainer 补顶栏留位（见彼处注释）
   // 广告样式块里登记过的轮换类名集合（供 2h 判空壳、是 2p 的识别逻辑前置）：认含 .ad-link 的 <style> 块，
   // 抽其中以 aa/ab/ad 结尾的选择器类名。轮换类名不保证含数字（见 2h 注释的纯字母漏网案例），数字判据之外以此名单为准。
   const adBlockClasses = new Set();
-  body.replace(
-    /<style[^>]*>([\s\S]*?)<\/style>/g,
-    (m, css) => {
-      if (/\.ad-link\b/.test(css)) {
-        css.replace(
-          /\.([a-z0-9]+a[abd])(?=[\s.{,:])/g,
-          (mm, cls) => {
-            adBlockClasses.add(cls);
-            return mm;
-          }
-        );
-      }
-      return m;
+  body.replace(/<style[^>]*>([\s\S]*?)<\/style>/g, (m, css) => {
+    if (/\.ad-link\b/.test(css)) {
+      css.replace(/\.([a-z0-9]+a[abd])(?=[\s.{,:])/g, (mm, cls) => {
+        adBlockClasses.add(cls);
+        return mm;
+      });
     }
-  );
+    return m;
+  });
   body = body
     // 2a. 掐 TrafficJunky 预加载脚本（var tjPreloadAds = JSON.parse(...) + TJ_ADS_TAKEOVER，负责批量拉 /_xa/ads_batch）
-    .replace(
-      /<script\b[^>]*>\s*var tjPreloadAds =[\s\S]*?<\/script>/g,
-      ""
-    )
+    .replace(/<script\b[^>]*>\s*var tjPreloadAds =[\s\S]*?<\/script>/g, "")
     // 2b. 掐 TrafficJunky 加载器脚本（同一段里同时拉 embeddedads 与 popunder 两个外部脚本）
     //     这是「点视频、播放页打开前先弹一个广告页」的源头：popunder.min.js 靠它注入，删它则全站（含播放页自身）不再武装弹窗
     .replace(
@@ -135,16 +106,13 @@ if (interTarget) {
     //     （LIVE CAMS / AI JERK OFF / 查看附近炮友 / 今晚想约炮吗，首页与播放页共用同一头部）——用回调确认含 paidtabs 才整行删，避免误伤同名导航
     //     注意：这行 div 自带 padding-top:60px，是给悬浮顶栏 #mobileHeader（position:absolute）留的位；整行删掉后正文会滑进顶栏底下，
     //     故删除时置 navRemoved 标记，第 3 节给 #mobileContainer 补回这 60px（2026-10-30 实测两处症状的共同根因）
-    .replace(
-      /<div class="bottomNav clearfix">[\s\S]*?<\/div>/g,
-      (m) => {
-        if (m.includes("gtm-event-header-paidtabs")) {
-          navRemoved = true;
-          return "";
-        }
-        return m;
+    .replace(/<div class="bottomNav clearfix">[\s\S]*?<\/div>/g, (m) => {
+      if (m.includes("gtm-event-header-paidtabs")) {
+        navRemoved = true;
+        return "";
       }
-    )
+      return m;
+    })
     // 2e. 广告整卡 <li>：li 的第一个子 div 的首个元素就是 ins.adsbytrafficjunky 的，整 li 删、不留空位
     //     覆盖两种形态：原生广告卡（首页 li.rdisc5 tjListItem、播放页相关列表 li.yv3wlaf.js-nativeTjMob，li>div>ins 后直接 </li>）
     //     与横幅卡（首页 data-block-position=19 的 li>div.rdisc5aa，ins 后还有 tjLinksWrapper/去广告按钮，收尾 </div></li>）
@@ -174,41 +142,26 @@ if (interTarget) {
     .replace(
       /<div\b[^>]*\bclass="([a-z0-9]+a[bd])"[^>]*>(?:\s|<!--[\s\S]*?-->)*<\/div>/g,
       (m, cls) =>
-        cls.length >= 6 &&
-        (/\d/.test(cls) || adBlockClasses.has(cls))
-          ? ""
-          : m
+        cls.length >= 6 && (/\d/.test(cls) || adBlockClasses.has(cls)) ? "" : m
     )
     // 2p. 样式层兜底（2026-10-30 追加）：站点每页有一整块内联 <style> 专给轮换广告类名定尺寸（顶部位 height/min-height 154px 出自这里），
     //     整块的选择器全挂在广告类名下、不服务任何正文元素。DOM 删除与类名轮换赛跑偶尔漏网时，漏网的壳/容器就是靠这块样式撑出空白；
     //     故识别出这块（两个广告专属标记：含 .ad-link、且有以 aa/ab/ad 结尾的轮换类名选择器）后，把块内全部
     //     height/min-height/padding/margin 清零——不管哪种结构变体漏网，高度都塌成 0，刷新与否表现一致
     //     第二标记原先要求类名含数字，与 2h 同因在纯字母轮换（iixiucmo*）上漏检，已去掉数字要求；.ad-link 是 TJ 广告专属类、仍是主签名
-    .replace(
-      /(<style[^>]*>)([\s\S]*?)(<\/style>)/g,
-      (m, open, css, close) => {
-        if (
-          !/\.ad-link\b/.test(css) ||
-          !/\.[a-z0-9]+a[abd][\s.{,:]/.test(css)
-        )
-          return m;
-        const zeroed = css
-          .replace(
-            /([;{]\s*(?:min-)?height\s*:\s*)\d+(?:\.\d+)?px/g,
-            "$10px"
-          )
-          .replace(
-            /([;{]\s*(?:padding|margin)(?:-[a-z]+)?\s*:\s*)[^;}]+/g,
-            "$10"
-          );
-        return open + zeroed + close;
-      }
-    )
+    .replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (m, open, css, close) => {
+      if (!/\.ad-link\b/.test(css) || !/\.[a-z0-9]+a[abd][\s.{,:]/.test(css))
+        return m;
+      const zeroed = css
+        .replace(/([;{]\s*(?:min-)?height\s*:\s*)\d+(?:\.\d+)?px/g, "$10px")
+        .replace(
+          /([;{]\s*(?:padding|margin)(?:-[a-z]+)?\s*:\s*)[^;}]+/g,
+          "$10"
+        );
+      return open + zeroed + close;
+    })
     // 2i. 兜底：任何漏网的裸 <ins class='adsbytrafficjunky'> 占位本身删掉（class 有单/双引号两种写法）
-    .replace(
-      /<ins\b[^>]*\badsbytrafficjunky\b[^>]*>[\s\S]*?<\/ins>/g,
-      ""
-    )
+    .replace(/<ins\b[^>]*\badsbytrafficjunky\b[^>]*>[\s\S]*?<\/ins>/g, "")
     // 2j. 去掉全部视频缩略图链接上的 popunder 触发类 js-popUnder / js-pop（首页 58 处、播放页相关列表 45 处）
     //     popunder 脚本就是靠这两个类给链接挂点击弹窗的；与 2b 双断：脚本不来、来了也没挂载点
     //     先删长的：js-pop 的 \b 在连字符后也成立，但 js-popUnder 中 pop 后是 U（单词字符）不会误匹配，顺序只是双保险
@@ -227,9 +180,7 @@ if (interTarget) {
     .replace(
       /"adRollGlobalConfig":\[(?:[^\[\]{}]|\[[^\]]*\]|\{[^{}]*\})*\]/g,
       (m) =>
-        m.length < 8000 && m.includes("_xa")
-          ? '"adRollGlobalConfig":[]'
-          : m
+        m.length < 8000 && m.includes("_xa") ? '"adRollGlobalConfig":[]' : m
     )
     //     adOutstreamGlobalConfig（outstream 视频广告）：只抽掉它的 json 拉取地址，对象其余字段原样保留
     //     同样改结构限定（对象内只允许普通字符与一层 []）+ 长度守卫，避免 "json" 不在本对象时跨对象误伤
@@ -261,10 +212,7 @@ if (interTarget) {
     )
     .replace(
       /<div class="[^"]*relatedSearchTermsWrapper[^"]*">(?:\s|<div class="blurredBackground[^"]*"><\/div>)*<ul class="trendingNowWrapper[^"]*">(?:\s|<!--[\s\S]*?-->|<li class="trendingNow"[^>]*>[\s\S]*?<\/li>)*\s*<\/ul>(?:\s|<div class="blurredBackground[^"]*"><\/div>)*\s*<\/div>/g,
-      (m) =>
-        m.length < 40000 && !m.includes("recommended")
-          ? ""
-          : m
+      (m) => (m.length < 40000 && !m.includes("recommended") ? "" : m)
     );
 
   // 2q. 删播放页的 interstitial 计数跳转脚本（2026-10-30 实测）：播放页内联脚本用 cookie 'views' 数观看次数，
@@ -276,9 +224,7 @@ if (interTarget) {
     /<script>\s*var interstitial = JSON\.parse\('[^']*'\)[\s\S]*?<\/script>/g,
     (m) =>
       m.length < 6000 &&
-      m.includes(
-        "window.location.href = '/interstitial?viewkey="
-      )
+      m.includes("window.location.href = '/interstitial?viewkey=")
         ? ""
         : m
   );
@@ -295,9 +241,7 @@ if (interTarget) {
   //    整段自包含（定义与调用都在块内、别处不引用），整段删；守卫认 requestHb 定义 + ads_batch + 长度，三缺一不动。
   body = body
     .replace(/var TEXTLINKS\s*=\s*\[[\s\S]*?\];/g, (m) =>
-      m.length < 4000 &&
-      m.includes("campaignId") &&
-      m.includes("clickUrl")
+      m.length < 4000 && m.includes("campaignId") && m.includes("clickUrl")
         ? "var TEXTLINKS = [];"
         : m
     )
@@ -306,18 +250,14 @@ if (interTarget) {
     )
     .replace(
       /<script\b[^>]*>\s*function requestHb\([\s\S]*?<\/script>/g,
-      (m) =>
-        m.length < 6000 && m.includes("ads_batch") ? "" : m
+      (m) => (m.length < 6000 && m.includes("ads_batch") ? "" : m)
     );
 
   // 2s. 关掉站方 popunder 弹窗源头（用户改走脚本路线、插件 www 跳转规则不动）：页面配置里 "noPopUnder":0 = 弹窗允许，
   //     其外部 JS 周期性拿 www 根域名开后台页/框（请求记录里的 www.pornhub.com/ 与 /?utm=about:blank 成对刷屏即它，
   //     无痕下无频控 cookie 压制、约 11 秒一轮）。配置键全站唯一、首页与播放页各一份，0 改 1 让弹窗逻辑自己不启动；
   //     是否被外部 JS 严格遵守以实测请求记录为准（www 根请求应消失）。
-  body = body.replace(
-    /"noPopUnder":\s*0/g,
-    '"noPopUnder":1'
-  );
+  body = body.replace(/"noPopUnder":\s*0/g, '"noPopUnder":1');
 
   // 2t. 去掉整个「短片」（Shorties）栏目（列表页，用户点名）：栏目是两个兄弟块——标题头 #shortiesListSection（519 字节级）
   //     与卡片轮播 #modelShortiesVideos（内含 shortiesBox 卡片、约 15KB），都用固定 id 锚定、各带长度与内容守卫整段删。
@@ -326,18 +266,11 @@ if (interTarget) {
   body = body
     .replace(
       /<div\b[^>]*\bid="shortiesListSection"[^>]*>[\s\S]*?<\/div>\s*<\/div>/g,
-      (m) =>
-        m.length < 2000 &&
-        m.includes("modelShorties__title")
-          ? ""
-          : m
+      (m) => (m.length < 2000 && m.includes("modelShorties__title") ? "" : m)
     )
     .replace(
       /<div\b[^>]*\bid="modelShortiesVideos"[^>]*>[\s\S]*?<\/ul>\s*<\/div>/g,
-      (m) =>
-        m.length < 60000 && m.includes("shortiesBox")
-          ? ""
-          : m
+      (m) => (m.length < 60000 && m.includes("shortiesBox") ? "" : m)
     );
 
   // 2u. 相关推荐列表里混着的信息流广告位（实测 play-4 钉死）：<li class="relatedOutstream js-outstreamTJ">，内含空的
@@ -347,11 +280,7 @@ if (interTarget) {
   //     第 3 节 CSS 再给 .relatedOutstream 加 display:none 兜底，防类名变体漏网。
   body = body.replace(
     /<li\b[^>]*\bclass="[^"]*relatedOutstream[^"]*"[^>]*>[\s\S]*?<\/li>/g,
-    (m) =>
-      m.length < 2000 &&
-      m.includes("relatedOutstreamPlayer")
-        ? ""
-        : m
+    (m) => (m.length < 2000 && m.includes("relatedOutstreamPlayer") ? "" : m)
   );
 
   // ============ 3. 兜底 CSS（上游改版导致上面某个锚点失效时的第二道） ============
