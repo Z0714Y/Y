@@ -137,6 +137,9 @@ func run() error {
 
 	transport := &http.Transport{
 		DialContext: (&net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
+		MaxIdleConns: 50,
+		MaxIdleConnsPerHost: 10,
+		MaxConnsPerHost: 10,
 		TLSHandshakeTimeout: 10 * time.Second,
 		ResponseHeaderTimeout: 20 * time.Second,
 	}
