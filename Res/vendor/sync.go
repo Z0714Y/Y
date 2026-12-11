@@ -406,7 +406,6 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		if strings.HasPrefix(rawURL, "https://api.github.com/repos/Z0714Y/Y/contents/") {
 			if s.token == "" {
-				cancel()
 				return nil, 0, "", errors.New("未配置 TOKEN，无法读取私有仓库文件")
 			}
 			req.Header.Set("Accept", "application/vnd.github.raw")
