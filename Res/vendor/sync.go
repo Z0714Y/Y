@@ -412,6 +412,8 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		resp, doErr := s.client.Do(req)
 		if doErr != nil {
+			lastStatus = 0
+			lastURL = rawURL
 			lastErr = doErr
 			if attempt < 2 {
 				time.Sleep(2 * time.Second)
@@ -421,6 +423,8 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		body, readErr := io.ReadAll(resp.Body)
 		resp.Body.Close()
+		lastStatus = resp.StatusCode
+		lastURL = resp.Request.URL.String()
 		if readErr != nil {
 			lastErr = readErr
 			if attempt < 2 {
