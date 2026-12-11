@@ -220,7 +220,7 @@ jobs:
           fi
 
           # R 仓库仅公开 dd、ke、ru 三个来源的更新记录。
-          mapfile -t CHANGELOG_KEYS < <(awk -F '\\t' '$1 == "dd" || $1 == "ke" || $1 == "ru" { print $1 }' "$CHANGELOG_FILE" | sort -u)
+          mapfile -t CHANGELOG_KEYS < <(awk -F '\t' '$1 == "dd" || $1 == "ke" || $1 == "ru" { print $1 }' "$CHANGELOG_FILE" | sort -u)
           for KEY in "${CHANGELOG_KEYS[@]}"; do
             FILE="$KEY.md"
             mapfile -t ENTRIES < <(awk -F '\\t' -v key="$KEY" '
