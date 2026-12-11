@@ -335,9 +335,9 @@
       "target": "Res/vendor/source/kokoryh",
       "ua": "",
       "files": {
-        "https://github.com/kokoryh/Sparkle/raw/master/release/loon/plugin/bilibili.lpx": "Sparkle/Loon/plugin/bilibili.lpx",
-        "https://github.com/kokoryh/Sparkle/raw/master/release/surge/module/bilibili.sgmodule": "Sparkle/Surge/module/bilibili.sgmodule",
-        "https://github.com/kokoryh/Sparkle/raw/master/release/surge/module/missav.sgmodule": "Sparkle/Surge/module/missav.sgmodule",
+        "https://github.com/kokoryh/Sparkle/raw/master/release/loon/plugin/bilibili.lpx": "Sparkle/bilibili.lpx",
+        "https://github.com/kokoryh/Sparkle/raw/master/release/surge/module/bilibili.sgmodule": "Sparkle/bilibili.sgmodule",
+        "https://github.com/kokoryh/Sparkle/raw/master/release/surge/module/missav.sgmodule": "Sparkle/missav.sgmodule",
         "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.json.js": "Sparkle/js/bilibili.json.js",
         "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.protobuf.request.js": "Sparkle/js/bilibili.protobuf.request.js",
         "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.protobuf.response.js": "Sparkle/js/bilibili.protobuf.response.js",
