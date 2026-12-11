@@ -7,6 +7,8 @@ on:
   push:
     paths:
       - .github/workflows/script-sync.yml
+      - Res/vendor/sync.go
+      - Res/vendor/sync_test.go
   schedule:
     - cron: "0 21 * * *"
   workflow_dispatch:
