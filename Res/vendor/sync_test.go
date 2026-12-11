@@ -43,23 +43,24 @@ func TestCompareVersion(t *testing.T) {
 	}
 }
 
-
-
 func TestSyncOne(t *testing.T) {
 	file := filepath.Join(t.TempDir(), "test.js")
 	body := []byte("const value = 1;\n")
 
 	status, diff, err := syncOne(file, body)
-	if err != nil || status != "新增成功" || diff == "" {
+	if err != nil || status != "新增成功" || diff != "" {
 		t.Fatalf("新增: status=%q diff=%q err=%v", status, diff, err)
 	}
-	defer os.Remove(diff)
-	data, err := os.ReadFile(diff)
-	if err != nil || !strings.Contains(string(data), "+const value = 1;") {
-		t.Fatalf("新增差异无效: %v", err)
+	logFile := filepath.Join(t.TempDir(), "log.tsv")
+	if err := writeChangelog(logFile, []change{{Key: "te", Source: "test", Name: "test.js", Status: status, Parsed: true}}); err != nil {
+		t.Fatal(err)
+	}
+	log, err := os.ReadFile(logFile)
+	if err != nil || !strings.Contains(string(log), "te\\ttest\\t新增成功\\ttest.js\\t\\t") {
+		t.Fatalf("新增文件未写入更新记录: %v", err)
 	}
 
-	status, diff, err = syncOne(file, []byte("const value = 2;\n"))
+	status, diff, err = syncOne(file, []byte("const value = 2;\\n"))
 	if err != nil || status != "更新成功" || diff == "" {
 		t.Fatalf("更新: status=%q diff=%q err=%v", status, diff, err)
 	}
