@@ -22,8 +22,8 @@ func TestReadPrefixes(t *testing.T) {
 		raw  string
 		want []dynamicPrefix
 	}{
-		{raw: `{"prefix":"JDPure","path":"Surge/script"}`, want: []dynamicPrefix{{Prefix: "JDPure", Path: "Surge/script"}}},
-		{raw: `[{"prefix":"Txvideoad.ipad","path":"QuantumultX/script"},{"prefix":"Txvideoad.surge","path":"Surge/script"}]`, want: []dynamicPrefix{{Prefix: "Txvideoad.ipad", Path: "QuantumultX/script"}, {Prefix: "Txvideoad.surge", Path: "Surge/script"}}},
+		{raw: `{"prefix":"JDPure"}`, want: []dynamicPrefix{{Prefix: "JDPure"}}},
+		{raw: `[{"prefix":"Txvideoad.ipad"},{"prefix":"Txvideoad.surge"}]`, want: []dynamicPrefix{{Prefix: "Txvideoad.ipad"}, {Prefix: "Txvideoad.surge"}}},
 	}
 	for _, tt := range tests {
 		got, err := readPrefixes(json.RawMessage(tt.raw))
