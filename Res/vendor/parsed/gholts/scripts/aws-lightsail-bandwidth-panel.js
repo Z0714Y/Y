@@ -15,7 +15,7 @@ const SHA256_K = [
   0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
   0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
   0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
-  0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
 ];
 const args = parseArguments(typeof $argument === "undefined" ? "" : $argument);
 
@@ -24,7 +24,7 @@ main().catch((error) => {
     title: TITLE,
     content: `Error: ${messageOf(error)}`,
     icon: "externaldrive.fill.badge.xmark",
-    "icon-color": "#ff453a"
+    "icon-color": "#ff453a",
   });
 });
 
@@ -32,7 +32,7 @@ async function main() {
   const instanceNames = [arg("instance_1_name"), arg("instance_2_name")];
   const credentials = {
     accessKeyId: arg("ACCESS_KEY_ID"),
-    secretAccessKey: arg("SECRET_ACCESS_KEY")
+    secretAccessKey: arg("SECRET_ACCESS_KEY"),
   };
 
   if (
@@ -48,7 +48,7 @@ async function main() {
 
   const instances = await findInstances(instanceNames, credentials);
   const usage = await Promise.all(
-    instances.map((instance) => loadUsage(instance, credentials))
+    instances.map((instance) => loadUsage(instance, credentials)),
   );
   const highestPercent = Math.max(...usage.map((item) => item.percent));
   const state = stateForUsage(highestPercent);
@@ -57,12 +57,16 @@ async function main() {
     title: TITLE,
     content: usage.map(formatInstance).join("\n\n"),
     icon: state.icon,
-    "icon-color": state.color
+    "icon-color": state.color,
   });
 }
 
 async function findInstances(instanceNames, credentials) {
-  const result = await awsCall("GetRegions", DISCOVERY_REGION, {}, credentials);
+  const result = await awsCall(
+    "GetRegions",
+    DISCOVERY_REGION, {},
+    credentials,
+  );
   const regions = (result.regions || []).map((region) => region.name);
   if (!regions.length) throw new Error("AWS returned no Lightsail regions");
 
@@ -75,13 +79,15 @@ async function findInstances(instanceNames, credentials) {
             instances: await findInstancesInRegion(
               instanceNames,
               region,
-              credentials
-            )
+              credentials,
+            ),
           };
         } catch (error) {
-          return { error };
+          return {
+            error
+          };
         }
-      })
+      }),
     );
     scans.push(...batch);
   }
@@ -89,10 +95,12 @@ async function findInstances(instanceNames, credentials) {
   const failures = scans.filter((scan) => scan.error).length;
   const suffix = failures ? `; ${failures} region scans failed` : "";
   const resolved = instanceNames.map((name) => {
-    const namedMatches = matches.filter((instance) => instance.name === name);
+    const namedMatches = matches.filter(
+      (instance) => instance.name === name,
+    );
     if (namedMatches.length !== 1) {
       throw new Error(
-        `found ${namedMatches.length} instances named ${name}${suffix}`
+        `found ${namedMatches.length} instances named ${name}${suffix}`,
       );
     }
     return namedMatches[0];
@@ -107,11 +115,21 @@ async function findInstancesInRegion(instanceNames, region, credentials) {
   const matches = [];
   let pageToken;
   do {
-    const payload = pageToken ? { pageToken } : {};
-    const result = await awsCall("GetInstances", region, payload, credentials);
+    const payload = pageToken ? {
+      pageToken
+    } : {};
+    const result = await awsCall(
+      "GetInstances",
+      region,
+      payload,
+      credentials,
+    );
     for (const instance of result.instances || []) {
       if (instanceNames.includes(instance.name)) {
-        matches.push({ ...instance, region });
+        matches.push({
+          ...instance,
+          region
+        });
       }
     }
     if (matches.length === instanceNames.length) return matches;
@@ -122,7 +140,8 @@ async function findInstancesInRegion(instanceNames, region, credentials) {
 
 async function loadUsage(instance, credentials) {
   const now = new Date();
-  const startTime = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1) / 1000;
+  const startTime =
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1) / 1000;
   const endTime = now.getTime() / 1000;
   const metricPayload = {
     instanceName: instance.name,
@@ -130,25 +149,29 @@ async function loadUsage(instance, credentials) {
     startTime,
     endTime,
     statistics: ["Sum"],
-    unit: "Bytes"
+    unit: "Bytes",
   };
   const [networkIn, networkOut] = await Promise.all(
     ["NetworkIn", "NetworkOut"].map((metricName) =>
       awsCall(
         "GetInstanceMetricData",
-        instance.region,
-        { ...metricPayload, metricName },
-        credentials
-      )
-    )
+        instance.region, {
+          ...metricPayload,
+          metricName
+        },
+        credentials,
+      ),
+    ),
   );
   const quotaGb = Number(
     instance.networking &&
-      instance.networking.monthlyTransfer &&
-      instance.networking.monthlyTransfer.gbPerMonthAllocated
+    instance.networking.monthlyTransfer &&
+    instance.networking.monthlyTransfer.gbPerMonthAllocated,
   );
   if (!Number.isFinite(quotaGb) || quotaGb <= 0) {
-    throw new Error(`missing quota for ${instance.name} in ${instance.region}`);
+    throw new Error(
+      `missing quota for ${instance.name} in ${instance.region}`,
+    );
   }
 
   const incoming = sumMetric(networkIn);
@@ -160,7 +183,7 @@ async function loadUsage(instance, credentials) {
     quota,
     incoming,
     outgoing,
-    percent: ((incoming + outgoing) / quota) * 100
+    percent: ((incoming + outgoing) / quota) * 100,
   };
 }
 
@@ -183,18 +206,18 @@ async function awsCall(operation, region, payload, credentials) {
     "",
     canonicalHeaders,
     signedHeaders,
-    await sha256(body)
+    await sha256(body),
   ].join("\n");
   const scope = `${dateStamp}/${region}/lightsail/aws4_request`;
   const stringToSign = [
     "AWS4-HMAC-SHA256",
     amzDate,
     scope,
-    await sha256(canonicalRequest)
+    await sha256(canonicalRequest),
   ].join("\n");
   const dateKey = await hmac(
     encode(`AWS4${credentials.secretAccessKey}`),
-    dateStamp
+    dateStamp,
   );
   const regionKey = await hmac(dateKey, region);
   const serviceKey = await hmac(regionKey, "lightsail");
@@ -208,20 +231,26 @@ async function awsCall(operation, region, payload, credentials) {
     "Content-Type": CONTENT_TYPE,
     "X-Amz-Date": amzDate,
     "X-Amz-Target": target,
-    Authorization: authorization
+    Authorization: authorization,
   });
 }
 
 function httpPost(url, body, headers) {
   return new Promise((resolve, reject) => {
-    $httpClient.post(
-      { url, body, headers, timeout: HTTP_TIMEOUT },
+    $httpClient.post({
+        url,
+        body,
+        headers,
+        timeout: HTTP_TIMEOUT
+      },
       (error, response = {}, data = "") => {
         if (error) {
           reject(new Error(messageOf(error)));
           return;
         }
-        const status = Number(response.status || response.statusCode || 0);
+        const status = Number(
+          response.status || response.statusCode || 0,
+        );
         if (status < 200 || status >= 300) {
           reject(new Error(awsError(data, status)));
           return;
@@ -231,7 +260,7 @@ function httpPost(url, body, headers) {
         } catch {
           reject(new Error("invalid AWS response"));
         }
-      }
+      },
     );
   });
 }
@@ -271,7 +300,7 @@ function sha256Bytes(bytes) {
 
   const hash = new Uint32Array([
     0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c,
-    0x1f83d9ab, 0x5be0cd19
+    0x1f83d9ab, 0x5be0cd19,
   ]);
   const words = new Uint32Array(64);
   for (let offset = 0; offset < length; offset += 64) {
@@ -297,8 +326,10 @@ function sha256Bytes(bytes) {
     for (let index = 0; index < 64; index += 1) {
       const choice = (e & f) ^ (~e & g);
       const majority = (a & b) ^ (a & c) ^ (b & c);
-      const sum0 = rotateRight(a, 2) ^ rotateRight(a, 13) ^ rotateRight(a, 22);
-      const sum1 = rotateRight(e, 6) ^ rotateRight(e, 11) ^ rotateRight(e, 25);
+      const sum0 =
+        rotateRight(a, 2) ^ rotateRight(a, 13) ^ rotateRight(a, 22);
+      const sum1 =
+        rotateRight(e, 6) ^ rotateRight(e, 11) ^ rotateRight(e, 25);
       const temporary1 =
         (h + sum1 + choice + SHA256_K[index] + words[index]) >>> 0;
       const temporary2 = (sum0 + majority) >>> 0;
@@ -333,14 +364,14 @@ function rotateRight(value, bits) {
 
 function toHex(bytes) {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join(
-    ""
+    "",
   );
 }
 
 function sumMetric(result) {
   return (result.metricData || []).reduce(
     (total, point) => total + Number(point.sum || 0),
-    0
+    0,
   );
 }
 
@@ -353,7 +384,7 @@ function formatInstance(instance) {
     `Used: ${formatGigabytes(used)} / ${formatGigabytes(instance.quota)} GB (${instance.percent.toFixed(2)}%)`,
     `Left: ${formatGigabytes(left)} GB (${leftPercent.toFixed(2)}%)`,
     progressBar(instance.percent),
-    `Bill date: ${billDate()}`
+    `Bill date: ${billDate()}`,
   ].join("\n");
 }
 
@@ -364,7 +395,7 @@ function formatGigabytes(bytes) {
 function billDate() {
   const now = new Date();
   const date = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1),
   );
   const days = Math.ceil((date.getTime() - now.getTime()) / 86400000);
   return `${date.toISOString().slice(0, 10)} (${days}d)`;
@@ -380,32 +411,34 @@ function stateForUsage(percent) {
   if (percent >= 90) {
     return {
       icon: "externaldrive.fill.badge.xmark",
-      color: "#ff453a"
+      color: "#ff453a",
     };
   }
   if (percent >= 70) {
     return {
       icon: "externaldrive.fill.badge.exclamationmark",
-      color: "#ff9f0a"
+      color: "#ff9f0a",
     };
   }
   return {
     icon: "externaldrive.fill.badge.checkmark",
-    color: "#32d74b"
+    color: "#32d74b",
   };
 }
 
 function parseArguments(value) {
   const result = {};
   for (const item of String(value || "")
-    .replace(/^\?/, "")
-    .split("&")) {
+      .replace(/^\?/, "")
+      .split("&")) {
     if (!item) continue;
     const separator = item.indexOf("=");
-    const key = decodeArgument(separator < 0 ? item : item.slice(0, separator));
+    const key = decodeArgument(
+      separator < 0 ? item : item.slice(0, separator),
+    );
     if (!key) continue;
     result[key] = decodeArgument(
-      separator < 0 ? "" : item.slice(separator + 1)
+      separator < 0 ? "" : item.slice(separator + 1),
     );
   }
   return result;
@@ -426,14 +459,16 @@ function arg(name) {
 
 function isPlaceholder(value) {
   return ["", "-", "none", "null", "undefined"].includes(
-    String(value).trim().toLowerCase()
+    String(value).trim().toLowerCase(),
   );
 }
 
 function awsError(body, status) {
   try {
     const data = JSON.parse(body);
-    return data.message || data.Message || data.__type || `AWS HTTP ${status}`;
+    return (
+      data.message || data.Message || data.__type || `AWS HTTP ${status}`
+    );
   } catch {
     return `AWS HTTP ${status}`;
   }

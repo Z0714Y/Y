@@ -15,7 +15,7 @@ main().catch((error) => {
     content: `Error: ${messageOf(error)}`,
     style: "error",
     icon: "exclamationmark.triangle.fill",
-    color: "#ff453a"
+    color: "#ff453a",
   });
 });
 
@@ -53,12 +53,13 @@ async function main() {
 
   const lines = [
     `Used: ${formatBytes(used)} / ${formatBytes(total)} GB ` +
-      `(${usedPercent.toFixed(2)}%)`,
+    `(${usedPercent.toFixed(2)}%)`,
     `Left: ${formatBytes(left)} GB (${leftPercent.toFixed(2)}%)`,
-    bar(usedPercent)
+    bar(usedPercent),
   ];
 
-  if (expireAt) lines.push(`Expire: ${formatDate(expireAt)} (${expireDays}d)`);
+  if (expireAt)
+    lines.push(`Expire: ${formatDate(expireAt)} (${expireDays}d)`);
   lines.push(`Updated: ${timestamp()}`);
 
   finish({
@@ -66,7 +67,7 @@ async function main() {
     content: lines.join("\n"),
     style: state.style,
     icon: state.icon,
-    color: state.color
+    color: state.color,
   });
 }
 
@@ -75,18 +76,24 @@ function fetchSubscription(url) {
     headers: {
       Accept: "*/*",
       "Cache-Control": "no-cache",
-      "User-Agent": "Quantumult%20X"
-    }
+      "User-Agent": "Quantumult%20X",
+    },
   });
 }
 
-function finish({ title, content, style, icon, color }) {
+function finish({
+  title,
+  content,
+  style,
+  icon,
+  color
+}) {
   finishNative({
     title,
     content,
     style,
     icon,
-    "icon-color": color
+    "icon-color": color,
   });
 }
 
@@ -94,13 +101,15 @@ function finishNative(payload) {
   if (typeof $done === "function") return $done(payload);
 }
 
-function httpGet(url, { headers } = {}) {
+function httpGet(url, {
+  headers
+} = {}) {
   const request = {
     url,
     headers,
     timeout: HTTP_TIMEOUT,
     policy: "DIRECT",
-    "auto-redirect": true
+    "auto-redirect": true,
   };
 
   return new Promise((resolve, reject) => {
@@ -166,7 +175,7 @@ function statusOf(response) {
 function parseUserInfo(value) {
   const result = {};
   const matches = String(value).matchAll(
-    /(?:^|[\s;])([A-Za-z_]+)=([\d.eE+-]+)/g
+    /(?:^|[\s;])([A-Za-z_]+)=([\d.eE+-]+)/g,
   );
   for (const match of matches) {
     result[match[1].toLowerCase()] = Number(match[2]);
@@ -187,7 +196,7 @@ function parseTime(value) {
     return new Date(
       Number(date[1]),
       Number(date[2]) - 1,
-      Number(date[3])
+      Number(date[3]),
     ).getTime();
   }
 
@@ -213,7 +222,7 @@ function stateFor(leftPercent, expireDays) {
     return {
       style: "error",
       icon: "exclamationmark.triangle.fill",
-      color: "#ff453a"
+      color: "#ff453a",
     };
   }
   if (
@@ -223,13 +232,13 @@ function stateFor(leftPercent, expireDays) {
     return {
       style: "alert",
       icon: "gauge.with.dots.needle.bottom.100percent",
-      color: "#ff9f0a"
+      color: "#ff9f0a",
     };
   }
   return {
     style: "good",
     icon: "gauge.with.dots.needle.bottom.50percent",
-    color: "#32d74b"
+    color: "#32d74b",
   };
 }
 
@@ -266,7 +275,7 @@ function decodeBase64IfUrl(value) {
 
 function isPlaceholder(value) {
   return ["", "-", "none", "null", "undefined"].includes(
-    String(value).trim().toLowerCase()
+    String(value).trim().toLowerCase(),
   );
 }
 
@@ -275,14 +284,16 @@ function parseArguments(value) {
 
   const result = {};
   for (const item of String(value || "")
-    .replace(/^\?/, "")
-    .split("&")) {
+      .replace(/^\?/, "")
+      .split("&")) {
     if (!item) continue;
     const separator = item.indexOf("=");
-    const key = decodeArgument(separator < 0 ? item : item.slice(0, separator));
+    const key = decodeArgument(
+      separator < 0 ? item : item.slice(0, separator),
+    );
     if (!key) continue;
     result[key] = decodeArgument(
-      separator < 0 ? "" : item.slice(separator + 1)
+      separator < 0 ? "" : item.slice(separator + 1),
     );
   }
   return result;
@@ -312,7 +323,10 @@ function numberFrom(object, names) {
 function getPath(object, path) {
   return String(path)
     .split(".")
-    .reduce((value, key) => (value == null ? undefined : value[key]), object);
+    .reduce(
+      (value, key) => (value == null ? undefined : value[key]),
+      object,
+    );
 }
 
 function formatBytes(bytes) {

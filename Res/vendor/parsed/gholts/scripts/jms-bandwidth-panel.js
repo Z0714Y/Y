@@ -18,7 +18,7 @@ main().catch((error) => {
     content: `Error: ${messageOf(error)}`,
     style: "error",
     icon: "exclamationmark.triangle.fill",
-    color: "#ff453a"
+    color: "#ff453a",
   });
 });
 
@@ -41,13 +41,13 @@ async function main() {
     "monthly_bw_limit_b",
     "monthly_bw_limit",
     "limit_b",
-    "limit"
+    "limit",
   ]);
   const usedBytes = numberFrom(data, [
     "bw_counter_b",
     "bw_used_b",
     "used_b",
-    "used"
+    "used",
   ]);
 
   if (!Number.isFinite(limitBytes) || limitBytes <= 0) {
@@ -66,9 +66,9 @@ async function main() {
 
   const lines = [
     `Used: ${formatBytes(usedBytes)} / ${formatBytes(limitBytes)} GB ` +
-      `(${usedPercent.toFixed(2)}%)`,
+    `(${usedPercent.toFixed(2)}%)`,
     `Left: ${formatBytes(leftBytes)} GB (${leftPercent.toFixed(2)}%)`,
-    `${bar(usedPercent)}`
+    `${bar(usedPercent)}`,
   ];
 
   if (resetDay) lines.push(`Reset day: ${resetDay}`);
@@ -79,17 +79,23 @@ async function main() {
     content: lines.join("\n"),
     style: state.style,
     icon: state.icon,
-    color: state.color
+    color: state.color,
   });
 }
 
-function finish({ title, content, style, icon, color }) {
+function finish({
+  title,
+  content,
+  style,
+  icon,
+  color
+}) {
   finishNative({
     title,
     content,
     style,
     icon,
-    "icon-color": color
+    "icon-color": color,
   });
 }
 
@@ -100,9 +106,11 @@ function finishNative(payload) {
 function httpGet(url) {
   const request = {
     url,
-    headers: { Accept: "application/json" },
+    headers: {
+      Accept: "application/json"
+    },
     timeout: HTTP_TIMEOUT,
-    "auto-redirect": true
+    "auto-redirect": true,
   };
 
   return new Promise((resolve, reject) => {
@@ -124,7 +132,7 @@ function httpGet(url) {
 
 function isPlaceholder(value) {
   return ["", "-", "none", "null", "undefined"].includes(
-    String(value).trim().toLowerCase()
+    String(value).trim().toLowerCase(),
   );
 }
 
@@ -133,14 +141,16 @@ function parseArguments(value) {
 
   const result = {};
   for (const item of String(value || "")
-    .replace(/^\?/, "")
-    .split("&")) {
+      .replace(/^\?/, "")
+      .split("&")) {
     if (!item) continue;
     const separator = item.indexOf("=");
-    const key = decodeArgument(separator < 0 ? item : item.slice(0, separator));
+    const key = decodeArgument(
+      separator < 0 ? item : item.slice(0, separator),
+    );
     if (!key) continue;
     result[key] = decodeArgument(
-      separator < 0 ? "" : item.slice(separator + 1)
+      separator < 0 ? "" : item.slice(separator + 1),
     );
   }
   return result;
@@ -170,7 +180,10 @@ function numberFrom(object, names) {
 function getPath(object, path) {
   return String(path)
     .split(".")
-    .reduce((value, key) => (value == null ? undefined : value[key]), object);
+    .reduce(
+      (value, key) => (value == null ? undefined : value[key]),
+      object,
+    );
 }
 
 function parseJson(body) {
@@ -187,20 +200,20 @@ function stateForLeft(leftPercent) {
     return {
       style: "error",
       icon: "exclamationmark.triangle.fill",
-      color: "#ff453a"
+      color: "#ff453a",
     };
   }
   if (leftPercent <= 20) {
     return {
       style: "alert",
       icon: "gauge.with.dots.needle.bottom.100percent",
-      color: "#ff9f0a"
+      color: "#ff9f0a",
     };
   }
   return {
     style: "good",
     icon: "gauge.with.dots.needle.bottom.50percent",
-    color: "#32d74b"
+    color: "#32d74b",
   };
 }
 
