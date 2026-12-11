@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           BEAUTIFIER_BIN="$(command -v js-beautify)"
-          OUTPUT="$(printf 'const value=1\n' | sudo -u nobody -- bash -c 'cd /tmp && env PATH="$1" HOME=/tmp "$2" --file - --indent-size 2 --end-with-newline' _ "$PATH" "$BEAUTIFIER_BIN")"
+          OUTPUT="$(printf 'const value=1;\n' | sudo -u nobody -- bash -c 'cd /tmp && env PATH="$1" HOME=/tmp "$2" --file - --indent-size 2 --end-with-newline' _ "$PATH" "$BEAUTIFIER_BIN")"
           [ "$OUTPUT" = 'const value = 1;' ]
 
       - name: Sync files
