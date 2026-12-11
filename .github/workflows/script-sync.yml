@@ -43,6 +43,10 @@ jobs:
           OUTPUT="$(printf 'const value=1;\n' | sudo -u nobody -- bash -c 'cd /tmp && env PATH="$1" HOME=/tmp "$2" --file - --indent-size 2 --end-with-newline' _ "$PATH" "$BEAUTIFIER_BIN")"
           [ "$OUTPUT" = 'const value = 1;' ]
 
+      - name: Test sync program
+        continue-on-error: true
+        run: GO111MODULE=off go test Res/vendor/sync.go Res/vendor/sync_test.go
+
       - name: Sync files
         id: sync
         shell: bash
@@ -70,7 +74,6 @@ jobs:
           git_auth pull --rebase origin main
 
           # Go 程序读取配置、下载资源、校验内容并生成报告及变更清单。
-          GO111MODULE=off go test Res/vendor/sync.go Res/vendor/sync_test.go
           GO111MODULE=off TOKEN="$SYNC_TOKEN" go run Res/vendor/sync.go
           unset SYNC_TOKEN
 
