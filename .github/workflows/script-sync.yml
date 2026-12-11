@@ -81,13 +81,13 @@ jobs:
           PENDING_DIR="Res/vendor/pending-logs"
           mkdir -p "$PENDING_DIR"
           if [ -s "$CHANGELOG_FILE" ]; then
-            while IFS="$(printf '\\t')" read -r KEY SOURCE STATUS NAME DIFF_PATH RELATIVE_PATH; do
+            while IFS="$(printf '\t')" read -r KEY SOURCE STATUS NAME DIFF_PATH RELATIVE_PATH; do
               if [[ -n "$DIFF_PATH" && "$DIFF_PATH" != "-" && -f "$DIFF_PATH" ]]; then
                 DIFF_FILE="$(mktemp "$PENDING_DIR/diff-XXXXXX.patch")"
                 cp -- "$DIFF_PATH" "$DIFF_FILE"
                 DIFF_PATH="$DIFF_FILE"
               fi
-              printf '%s\\t%s\\t%s\\t%s\\t%s\\t%s\\n' "$KEY" "$SOURCE" "$STATUS" "$NAME" "$DIFF_PATH" "$RELATIVE_PATH" >> "$PENDING_DIR/changelog.tsv"
+              printf '%s\t%s\t%s\t%s\t%s\t%s\\n' "$KEY" "$SOURCE" "$STATUS" "$NAME" "$DIFF_PATH" "$RELATIVE_PATH" >> "$PENDING_DIR/changelog.tsv"
             done < "$CHANGELOG_FILE"
           fi
           CHANGELOG_FILE="$GITHUB_WORKSPACE/$PENDING_DIR/changelog.tsv"
