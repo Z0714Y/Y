@@ -1,0 +1,6 @@
+[Rewrite]
+response if ${url} ~= /^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos/i then response.json.jq("if (.body? | type) == \"array\" then .body |= map(select(.adPosId != 66283)) else . end")
+
+response if ${url} ~= /^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/floor\/banner/i then response.json.jq("if (.list? | type) == \"array\" then .list = [] else . end")
+
+response if ${url} ~= /^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/cornerContentQuery/i then response.json.jq("if (.list? | type) == \"array\" then .list |= map(select(((.angularContent? | type) == \"string\" and .angularContent != \"\") | not)) else . end")
