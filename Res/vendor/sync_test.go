@@ -190,7 +190,6 @@ func TestRemoveOldDynamicVersionsFromJSDirectory(t *testing.T) {
 	}
 }
 
-
 func TestSyncFileContinuesAfterFormatFailure(t *testing.T) {
 	root := t.TempDir()
 	binDir := filepath.Join(root, "bin")
