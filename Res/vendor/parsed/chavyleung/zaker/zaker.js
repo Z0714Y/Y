@@ -1,14 +1,14 @@
-var appName = "ZAKER新闻";
-var zaker = init();
-var URL = zaker.getdata("UrlZK");
-var KEY = zaker.getdata("CookieZK");
+var appName = 'ZAKER新闻'
+var zaker = init()
+var URL = zaker.getdata("UrlZK")
+var KEY = zaker.getdata("CookieZK")
 
-let isGetCookie = typeof $request !== "undefined";
+let isGetCookie = typeof $request !== 'undefined'
 
 if (isGetCookie) {
-  getcookie();
+  getcookie()
 } else {
-  sign();
+  sign()
 }
 
 function getcookie() {
@@ -61,84 +61,95 @@ function getcookie() {
       }
     }
   } else {
-    zaker.msg(
-      "写入" + appName + "Cookie失败‼️",
-      "",
-      "配置错误, 无法读取请求头, "
-    );
+    zaker.msg("写入" + appName + "Cookie失败‼️", "", "配置错误, 无法读取请求头, ");
   }
-  zaker.done();
+  zaker.done()
 }
 
 function sign() {
-  const url = { url: URL, headers: JSON.parse(KEY) };
+  const url = {
+    url: URL,
+    headers: JSON.parse(KEY)
+  }
   zaker.get(url, (error, response, data) => {
-    zaker.log(`${appName}, data: ${data}`);
-    const title = `${appName}`;
-    let subTitle = "";
-    let detail = "";
-    const result = JSON.parse(data);
+    zaker.log(`${appName}, data: ${data}`)
+    const title = `${appName}`
+    let subTitle = ''
+    let detail = ''
+    const result = JSON.parse(data)
     if (result.stat == 1) {
-      subTitle = `签到结果: 成功`;
-      detail = `签到奖励: ${result.data.tips}, 总签到天数: ${result.data.total_day_count}天`;
+      subTitle = `签到结果: 成功`
+      detail =
+        `签到奖励: ${result.data.tips}, 总签到天数: ${result.data.total_day_count}天`
     } else {
-      subTitle = `签到结果: 未知`;
-      detail = `说明: ${result.msg}`;
+      subTitle = `签到结果: 未知`
+      detail = `说明: ${result.msg}`
     }
-    zaker.msg(title, subTitle, detail);
-    zaker.done();
-  });
+    zaker.msg(title, subTitle, detail)
+    zaker.done()
+  })
 }
 
 function init() {
   isSurge = () => {
-    return undefined === this.$httpClient ? false : true;
-  };
+    return undefined === this.$httpClient ? false : true
+  }
   isQuanX = () => {
-    return undefined === this.$task ? false : true;
-  };
+    return undefined === this.$task ? false : true
+  }
   getdata = (key) => {
-    if (isSurge()) return $persistentStore.read(key);
-    if (isQuanX()) return $prefs.valueForKey(key);
-  };
+    if (isSurge()) return $persistentStore.read(key)
+    if (isQuanX()) return $prefs.valueForKey(key)
+  }
   setdata = (key, val) => {
-    if (isSurge()) return $persistentStore.write(key, val);
-    if (isQuanX()) return $prefs.setValueForKey(key, val);
-  };
+    if (isSurge()) return $persistentStore.write(key, val)
+    if (isQuanX()) return $prefs.setValueForKey(key, val)
+  }
   msg = (title, subtitle, body) => {
-    if (isSurge()) $notification.post(title, subtitle, body);
-    if (isQuanX()) $notify(title, subtitle, body);
-  };
-  log = (message) => console.log(message);
+    if (isSurge()) $notification.post(title, subtitle, body)
+    if (isQuanX()) $notify(title, subtitle, body)
+  }
+  log = (message) => console.log(message)
   get = (url, cb) => {
     if (isSurge()) {
-      $httpClient.get(url, cb);
+      $httpClient.get(url, cb)
     }
     if (isQuanX()) {
-      url.method = "GET";
-      $task.fetch(url).then((resp) => cb(null, {}, resp.body));
+      url.method = 'GET'
+      $task.fetch(url).then((resp) => cb(null, {}, resp.body))
     }
-  };
+  }
   post = (url, cb) => {
     if (isSurge()) {
-      $httpClient.post(url, cb);
+      $httpClient.post(url, cb)
     }
     if (isQuanX()) {
-      url.method = "POST";
-      $task.fetch(url).then((resp) => cb(null, {}, resp.body));
+      url.method = 'POST'
+      $task.fetch(url).then((resp) => cb(null, {}, resp.body))
     }
-  };
+  }
   put = (url, cb) => {
     if (isSurge()) {
-      $httpClient.put(url, cb);
+      $httpClient.put(url, cb)
     }
     if (isQuanX()) {
-      url.method = "PUT";
-      $task.fetch(url).then((resp) => cb(null, {}, resp.body));
+      url.method = 'PUT'
+      $task.fetch(url).then((resp) => cb(null, {}, resp.body))
     }
-  };
+  }
   done = (value = {}) => {
-    $done(value);
-  };
-  return { isSurge, isQuanX, msg, log, getdata, setdata, get, post, put, done };
+    $done(value)
+  }
+  return {
+    isSurge,
+    isQuanX,
+    msg,
+    log,
+    getdata,
+    setdata,
+    get,
+    post,
+    put,
+    done
+  }
 }

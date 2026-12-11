@@ -31,12 +31,12 @@
 /**
  * 创建一个名为 $ 的环境变量实例，用于处理掌飞寻宝相关操作
  */
-const $ = new Env(`🏎️ 掌飞寻宝`);
+const $ = new Env(`🏎️ 掌飞寻宝`)
 
 /**
  * 检查是否为请求阶段
  */
-const isreq = typeof $request !== "undefined";
+const isreq = typeof $request !== 'undefined';
 
 /**
  * 主函数，用于执行寻宝操作或设置请求数据
@@ -47,50 +47,42 @@ const isreq = typeof $request !== "undefined";
 
     // 提取请求的URL和其他数据
     const url = $request.url;
-    const cookie = $request.headers.cookie || $request.headers.Cookie; // QX、Loon都是用的Cookie
+    const cookie = $request.headers.cookie || $request.headers
+    .Cookie; // QX、Loon都是用的Cookie
 
     // 对比 token 是否发生变化
     // if ($.read(`zsfc_token`) === matchStr(url, "token")) return;
 
     // 初始化 dataToWrite 词典，填充待写入内存的键值对
     const dataToWrite = {
-      zsfc_iActivityId: $.read(`zsfc_iActivityId`), // 掌飞寻宝无法抓取，只能读取签到页面的脚本获取情况
-      zsfc_accessToken: matchStr(url, "accessToken"),
-      zsfc_openid: matchStr(cookie, "openid"),
-      zsfc_token: matchStr(url, "token"),
-      zsfc_roleId: matchStr(url, "roleId"),
-      zsfc_userId: matchStr(url, "userId"),
-      zsfc_areaId: matchStr(url, "areaId"),
-      zsfc_uin: matchStr(url, "uin")
+      'zsfc_iActivityId': $.read(
+      `zsfc_iActivityId`), // 掌飞寻宝无法抓取，只能读取签到页面的脚本获取情况
+      "zsfc_accessToken": matchStr(url, "accessToken"),
+      "zsfc_openid": matchStr(cookie, "openid"),
+      "zsfc_token": matchStr(url, "token"),
+      "zsfc_roleId": matchStr(url, "roleId"),
+      "zsfc_userId": matchStr(url, "userId"),
+      "zsfc_areaId": matchStr(url, "areaId"),
+      'zsfc_uin': matchStr(url, "uin"),
       // 'zsfc_day': (new Date().getDate()).toString()
     };
 
     // 将请求数据写入内存
-    Object.entries(dataToWrite).forEach(([key, value]) => $.write(value, key));
+    Object.entries(dataToWrite).forEach(([key, value]) => $.write(value,
+      key));
 
     // 写入日志并发送通知
     if ($.toObj($.read(`zsfc_treasure_log`) || `true`)) {
       $.log(dataToWrite);
-      $.notice(
-        $.name,
-        `✅ 获取寻宝数据成功！`,
-        `此脚本需每天打开掌上飞车APP并进入一次寻宝页面`,
-        ``
-      );
+      $.notice($.name, `✅ 获取寻宝数据成功！`, `此脚本需每天打开掌上飞车APP并进入一次寻宝页面`, ``);
     }
 
     // 检查并设置青龙相关变量
-    if (
-      $.read(`ql_url`) &&
-      $.read(`ql_client_id`) &&
-      $.read(`ql_client_secret`) &&
-      $.toObj($.read(`zsfc_upload_config`))
-    ) {
+    if ($.read(`ql_url`) && $.read(`ql_client_id`) && $.read(
+        `ql_client_secret`) && $.toObj($.read(`zsfc_upload_config`))) {
       const qlUrlCache = $.read(`ql_url`);
-      $.qlUrl =
-        qlUrlCache.charAt(qlUrlCache.length - 1) === "/"
-          ? qlUrlCache.slice(0, -1)
-          : qlUrlCache;
+      $.qlUrl = qlUrlCache.charAt(qlUrlCache.length - 1) === '/' ?
+        qlUrlCache.slice(0, -1) : qlUrlCache;
       $.qlId = $.read(`ql_client_id`);
       $.qlSecret = $.read(`ql_client_secret`);
       $.qlToken = await qlToken();
@@ -101,11 +93,8 @@ const isreq = typeof $request !== "undefined";
 
       // 获取青龙面板令牌，若成功则执行后续操作
       if ($.qlToken) {
-        const qlEnvsNewBody = await qlEnvsSearch(
-          qlEnvsName,
-          qlEnvsValue,
-          qlEnvsRemarks
-        );
+        const qlEnvsNewBody = await qlEnvsSearch(qlEnvsName, qlEnvsValue,
+          qlEnvsRemarks);
         if (!qlEnvsNewBody) return; // 环境变量的值没有发生变化，不需要进行操作
 
         // 检查并处理环境变量的返回值类型
@@ -119,6 +108,7 @@ const isreq = typeof $request !== "undefined";
         $.log("❌ 无法获取 token，请检查青龙相关配置");
       }
     }
+
   } else {
     // 处理非请求时的逻辑
 
@@ -138,7 +128,7 @@ const isreq = typeof $request !== "undefined";
     if ($.mapData.isVip) $.log(`💎 尊贵的紫钻用户`);
 
     // 输出最高解锁星级信息和今日大吉地图
-    $.log(`✅ 最高解锁星级：${"⭐️".repeat($.mapData.starId * 1)}`);
+    $.log(`✅ 最高解锁星级：${'⭐️'.repeat($.mapData.starId * 1)}`);
     $.log(`✅ 今日大吉地图：${$.mapData.mapName}`);
 
     // 等待当前分钟数除以5的秒数时间
@@ -175,7 +165,7 @@ const isreq = typeof $request !== "undefined";
     // $.notice($.name, ``, ``, ``);
   }
 })()
-  .catch((e) => $.notice($.name, "❌ 未知错误无法寻宝", e, ""))
+.catch((e) => $.notice($.name, '❌ 未知错误无法寻宝', e, ''))
   .finally(() => $.done());
 
 /**
@@ -189,7 +179,7 @@ function matchStr(input, key) {
   const separator = input.includes("&") ? "&" : ";";
   const pattern = new RegExp(`${key}=([^${separator}]+)`);
   const match = input.match(pattern);
-  return match ? match[1] : "";
+  return match ? match[1] : '';
 }
 
 /**
@@ -210,48 +200,49 @@ async function wait(s) {
  */
 async function fetchMapData() {
   const params = {
-    roleId: $.read(`zsfc_roleId`),
-    uin: $.read(`zsfc_uin`),
-    areaId: $.read(`zsfc_areaId`)
+    'roleId': $.read(`zsfc_roleId`),
+    'uin': $.read(`zsfc_uin`),
+    'areaId': $.read(`zsfc_areaId`),
   };
-  const url = `https://bang.qq.com/app/speed/treasure/index?${$.queryStr(params)}`;
+  const url =
+    `https://bang.qq.com/app/speed/treasure/index?${$.queryStr(params)}`;
   $.log(`🧑‍💻 正在获取地图数据`);
   let mapData = {};
 
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     $.get(url, (error, response, data) => {
       if (data) {
         // 提取userInfo和mapInfo的数据
-        const [userInfoData, mapInfoData, todaycanTimes, todayTimes] = [
-          data.match(/window\.userInfo\s*=\s*eval\('([^']+)'\);/)?.[1],
+        const [userInfoData, mapInfoData, todaycanTimes,
+        todayTimes] = [
+          data.match(/window\.userInfo\s*=\s*eval\('([^']+)'\);/)?.[
+          1],
           data.match(/window\.mapInfo\s*=\s*eval\('([^']+)'\);/)?.[1],
           data.match(/"todaycanTimes":(\d+)/)?.[1],
           data.match(/"todayTimes":(\d+)/)?.[1]
-        ].map((match) => match && eval(`(${match})`));
+        ].map(match => match && eval(`(${match})`));
 
         // 判断今日可寻宝次数是否用完
-        if (todaycanTimes - todayTimes) {
-          // 次数没有用完
+        if ((todaycanTimes - todayTimes)) { // 次数没有用完
           // 固定 iFlowId 列表
           const iFlowIdArray = {
-            1: ["856152", "856155"], // 1星
-            2: ["856156", "856157"], // 2星，100次
-            3: ["856158", "856159"], // 3星，300次
-            4: ["856160", "856161"], // 4星，500次
-            5: ["856162", "856163"], // 5星，紫钻地图
-            6: ["856164", "856165"] // 6星，皇族地图
+            "1": ["856152", "856155"], // 1星
+            "2": ["856156", "856157"], // 2星，100次
+            "3": ["856158", "856159"], // 3星，300次
+            "4": ["856160", "856161"], // 4星，500次
+            "5": ["856162", "856163"], // 5星，紫钻地图
+            "6": ["856164", "856165"] // 6星，皇族地图
           };
 
           // 获取地图最高解锁星级
           const highestUnlockedStarId = Math.max(
             ...Object.keys(userInfoData.starInfo) // 转化为数组
-              .filter((starId) => userInfoData.starInfo[starId] === 1)
+            .filter(starId => userInfoData.starInfo[starId] === 1)
           );
 
           // 获取大吉地图信息
-          const luckyMap = mapInfoData[highestUnlockedStarId].find(
-            (map) => map.isdaji === 1
-          );
+          const luckyMap = mapInfoData[highestUnlockedStarId]
+            .find(map => map.isdaji === 1);
 
           mapData = {
             remainingTimes: true,
@@ -261,8 +252,7 @@ async function fetchMapData() {
             mapName: luckyMap.name,
             iFlowId: iFlowIdArray[highestUnlockedStarId]
           };
-        } else {
-          // 次数已经用完
+        } else { // 次数已经用完
           mapData = {
             remainingTimes: false
           };
@@ -291,24 +281,24 @@ async function performTreasureAction(action) {
   const options = {
     url: `https://bang.qq.com/app/speed/treasure/ajax/${action}DigTreasure`,
     headers: {
-      Referer: "https://bang.qq.com/app/speed/treasure/index",
-      Cookie: `access_token=${$.read(`zsfc_accessToken`)}; acctype=qc; appid=1105330667; openid=${$.read(`zsfc_openid`)}`
+      "Referer": "https://bang.qq.com/app/speed/treasure/index",
+      "Cookie": `access_token=${$.read(`zsfc_accessToken`)}; acctype=qc; appid=1105330667; openid=${$.read(`zsfc_openid`)}`
     },
     body: $.queryStr({
-      mapId: $.mapData.mapId,
-      starId: $.mapData.starId,
+      "mapId": $.mapData.mapId,
+      "starId": $.mapData.starId,
       // 普通寻宝1 600s -- 快捷寻宝2 10s
-      type: $.mapData.isVip ? 2 : 1,
-      areaId: $.read(`zsfc_areaId`),
-      roleId: $.read(`zsfc_roleId`),
-      userId: $.read(`zsfc_userId`),
-      uin: $.read(`zsfc_roleId`),
-      token: $.read(`zsfc_token`)
+      "type": $.mapData.isVip ? 2 : 1,
+      "areaId": $.read(`zsfc_areaId`),
+      "roleId": $.read(`zsfc_roleId`),
+      "userId": $.read(`zsfc_userId`),
+      "uin": $.read(`zsfc_roleId`),
+      "token": $.read(`zsfc_token`)
     })
   };
 
   // 发送 POST 异步请求并返回一个 Promise 对象
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     $.post(options, (error, response, data) => {
       if (data) {
         const body = $.toObj(data);
@@ -316,18 +306,20 @@ async function performTreasureAction(action) {
           if (body.msg.includes(`用完`)) {
             remainingTimes = 0;
           } else {
-            const targetTimestamp = new Date(body.data.time).getTime();
-            const tenMinutesLaterTimestamp = targetTimestamp + 10 * 60 * 1000;
+            const targetTimestamp = new Date(body.data.time)
+          .getTime();
+            const tenMinutesLaterTimestamp = targetTimestamp + 10 *
+              60 * 1000;
             if (Date.now() > tenMinutesLaterTimestamp) {
               isEnding = 1;
             } else {
-              timeRemaining = parseInt(
-                (tenMinutesLaterTimestamp - Date.now()) / 1000
-              );
+              timeRemaining = parseInt((tenMinutesLaterTimestamp -
+                Date.now()) / 1000);
             }
           }
         } else {
-          remainingTimes = body.data.todaycanTimes - body.data.todayTimes;
+          remainingTimes = body.data.todaycanTimes - body.data
+            .todayTimes
         }
 
         digTreasureData = {
@@ -356,21 +348,21 @@ async function claimTreasureReward(flowId) {
   const options = {
     url: `https://act.game.qq.com/ams/ame/amesvr?ameVersion=0.3&iActivityId=468228`,
     headers: {
-      Cookie: `access_token=${$.read(`zsfc_accessToken`)}; acctype=qc; appid=1105330667; openid=${$.read(`zsfc_openid`)}`
+      "Cookie": `access_token=${$.read(`zsfc_accessToken`)}; acctype=qc; appid=1105330667; openid=${$.read(`zsfc_openid`)}`
     },
     body: $.queryStr({
-      appid: "1105330667",
-      sArea: $.read(`zsfc_areaId`),
-      sRoleId: $.read(`zsfc_roleId`),
-      accessToken: $.read(`zsfc_accessToken`),
-      iActivityId: "468228",
-      iFlowId: flowId,
-      g_tk: "1842395457",
-      sServiceType: "bb"
+      'appid': '1105330667',
+      'sArea': $.read(`zsfc_areaId`),
+      'sRoleId': $.read(`zsfc_roleId`),
+      'accessToken': $.read(`zsfc_accessToken`),
+      'iActivityId': "468228",
+      'iFlowId': flowId,
+      'g_tk': '1842395457',
+      'sServiceType': 'bb'
     })
-  };
+  }
 
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     $.post(options, (error, response, data) => {
       if (data) {
         sPackageName = $.toObj(data).modRet.sPackageName;
@@ -392,7 +384,7 @@ async function qlToken() {
   const options = {
     url: `${$.qlUrl}/open/auth/token?client_id=${$.qlId}&client_secret=${$.qlSecret}`
   };
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     $.get(options, (err, resp, data) => {
       if (data) {
         const responseBody = $.toObj(data);
@@ -418,9 +410,11 @@ async function qlEnvsSearch(envsName, envsValue, envsRemarks) {
   let requestPayload; // 代表请求体的变量名更具体
   const options = {
     url: `${$.qlUrl}/open/envs?searchValue=${envsName}`,
-    headers: { Authorization: `Bearer ${$.qlToken}` }
+    headers: {
+      "Authorization": `Bearer ${$.qlToken}`
+    }
   };
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     $.get(options, (err, resp, data) => {
       if (data) {
         const responseBody = $.toObj(data).data;
@@ -431,21 +425,19 @@ async function qlEnvsSearch(envsName, envsValue, envsRemarks) {
             requestPayload = false;
           } else {
             requestPayload = {
-              id: matchingEnv.id,
-              name: envsName,
-              value: envsValue,
-              remarks: envsRemarks
+              'id': matchingEnv.id,
+              'name': envsName,
+              'value': envsValue,
+              'remarks': envsRemarks
             };
           }
         } else {
           // 未找到匹配的环境变量，生成包含一个对象的数组
-          requestPayload = [
-            {
-              name: envsName,
-              value: envsValue,
-              remarks: envsRemarks
-            }
-          ];
+          requestPayload = [{
+            'name': envsName,
+            'value': envsValue,
+            'remarks': envsRemarks
+          }];
         }
       }
       resolve(requestPayload);
@@ -460,11 +452,13 @@ async function qlEnvsSearch(envsName, envsValue, envsRemarks) {
 async function qlEnvsEdit(data) {
   const options = {
     url: `${$.qlUrl}/open/envs`,
-    headers: { Authorization: `Bearer ${$.qlToken}` },
+    headers: {
+      "Authorization": `Bearer ${$.qlToken}`
+    },
     body: data
   };
-  $.log(options.body);
-  return new Promise((resolve) => {
+  $.log(options.body)
+  return new Promise(resolve => {
     // 判断请求方法（post还是put）
     const requestMethod = Array.isArray(data) ? $.post : $.put;
     requestMethod(options, (err, resp, responseData) => {
@@ -473,7 +467,7 @@ async function qlEnvsEdit(data) {
         // 根据返回的状态码处理结果
         if (body.code !== 200) {
           $.log(`❌ 上传青龙面板失败`);
-          $.log(body);
+          $.log(body)
         }
       }
       resolve(); // 完成Promise
@@ -508,8 +502,12 @@ function Env(name) {
   // 定义 notice 方法，用于发送通知
   const notice = (title, subtitle, message, url) => {
     if (isLoon) $notification.post(title, subtitle, message, url);
-    if (isSurge) $notification.post(title, subtitle, message, { url });
-    if (isQX) $notify(title, subtitle, message, { "open-url": url });
+    if (isSurge) $notification.post(title, subtitle, message, {
+      url
+    });
+    if (isQX) $notify(title, subtitle, message, {
+      "open-url": url
+    });
   };
 
   // 定义 get 方法，用于发送 GET 请求
@@ -517,8 +515,8 @@ function Env(name) {
     if (isLoon || isSurge) $httpClient.get(url, callback);
     if (isQX) {
       url.method = `GET`;
-      $task.fetch(url).then((resp) => callback(null, {}, resp.body));
-    }
+      $task.fetch(url).then((resp) => callback(null, {}, resp.body))
+    };
   };
 
   // 定义 post 方法，用于发送 POST 请求
@@ -526,17 +524,17 @@ function Env(name) {
     if (isLoon || isSurge) $httpClient.post(url, callback);
     if (isQX) {
       url.method = `POST`;
-      $task.fetch(url).then((resp) => callback(null, {}, resp.body));
-    }
+      $task.fetch(url).then((resp) => callback(null, {}, resp.body))
+    };
   };
 
   // 定义 put 方法，用于发送 PUT 请求
   const put = (url, callback) => {
-    if (isLoon || isSurge) $httpClient.put(url, callback);
+    if (isLoon || isSurge) $httpClient.put(url, callback)
     if (isQX) {
-      url.method = "PUT";
-      $task.fetch(url).then((resp) => callback(null, {}, resp.body));
-    }
+      url.method = 'PUT';
+      $task.fetch(url).then((resp) => callback(null, {}, resp.body))
+    };
   };
 
   // 定义 toObj 方法，用于将字符串转为对象
@@ -548,8 +546,8 @@ function Env(name) {
   // 定义 queryStr 方法，用于将对象转为可以请求的字符串
   const queryStr = (obj) => {
     return Object.keys(obj)
-      .map((key) => `${key}=${obj[key]}`)
-      .join("&");
+      .map(key => `${key}=${obj[key]}`)
+      .join('&');
   };
 
   // 定义 log 方法，用于输出日志
