@@ -4,11 +4,6 @@
 name: script-sync.yml
 
 on:
-  push:
-    paths:
-      - Res/vendor/sync.go
-      - Res/vendor/sync_test.go
-      - .github/workflows/script-sync.yml
   schedule:
     - cron: "0 21 * * *"
   workflow_dispatch:
