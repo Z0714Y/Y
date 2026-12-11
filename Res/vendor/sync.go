@@ -52,13 +52,11 @@ type config struct {
 
 type result struct {
 	Source    string `json:"source"`
-	Key       string `json:"key"`
 	Target    string `json:"target"`
 	Name      string `json:"name"`
 	Type      string `json:"type"`
 	Status    string `json:"status"`
 	HTTP      string `json:"http"`
-	URL       string `json:"url"`
 	Error     string `json:"error"`
 	Format    string `json:"format"`
 	RawStatus string `json:"raw_status"`
@@ -79,14 +77,11 @@ type change struct {
 
 type group struct {
 	Name    string   `json:"name"`
-	Target  string   `json:"target"`
-	Key     string   `json:"key"`
 	Changed []string `json:"changed"`
 }
 
 type manifest struct {
 	Groups  []group  `json:"groups"`
-	Changes []change `json:"changes"`
 }
 
 type treeEntry struct {
@@ -183,15 +178,15 @@ func run() error {
 	for _, src := range cfg.Sources {
 		if err := validateSource(src); err != nil {
 			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
-			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
-			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
+			s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", Error: err.Error(), Format: "不适用"})
+			m.Groups = append(m.Groups, group{Name: src.Name})
 			continue
 		}
 		if seenNames[src.Name] || seenKeys[src.Key] {
 			err := errors.New("来源名称或 key 重复")
 			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
-			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
-			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
+			s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", Error: err.Error(), Format: "不适用"})
+			m.Groups = append(m.Groups, group{Name: src.Name})
 			continue
 		}
 		conflict := ""
@@ -204,15 +199,15 @@ func run() error {
 		if conflict != "" {
 			err := fmt.Errorf("target 与来源 %s 冲突", conflict)
 			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
-			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
-			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
+			s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", Error: err.Error(), Format: "不适用"})
+			m.Groups = append(m.Groups, group{Name: src.Name})
 			continue
 		}
 		seenNames[src.Name] = true
 		seenKeys[src.Key] = true
 		seenTargets[src.Target] = src.Name
 		groupID := len(m.Groups)
-		g := group{Name: src.Name, Target: src.Target, Key: src.Key}
+		g := group{Name: src.Name}
 		keys := make([]string, 0, len(src.Files))
 		for rawURL := range src.Files {
 			keys = append(keys, rawURL)
@@ -322,7 +317,6 @@ func run() error {
 		return !a.Parsed && b.Parsed
 	})
 
-	m.Changes = s.changes
 	for i := range m.Groups {
 		for _, c := range s.changes {
 			if c.Group == i {
@@ -406,10 +400,10 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		if reqErr != nil {
 			return nil, 0, "", reqErr
 		}
-		req.Header.Set("User-Agent", ua)
-		if req.Header.Get("User-Agent") == "" {
-			req.Header.Set("User-Agent", "ThirdParty-Sync/1.0")
+		if ua == "" {
+			ua = "ThirdParty-Sync/1.0"
 		}
+		req.Header.Set("User-Agent", ua)
 		if accept != "" {
 			req.Header.Set("Accept", accept)
 		}
@@ -435,8 +429,6 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		body, readErr := io.ReadAll(resp.Body)
 		resp.Body.Close()
-		lastStatus = resp.StatusCode
-		lastURL = resp.Request.URL.String()
 		if readErr != nil {
 			lastErr = readErr
 			if attempt < 2 {
@@ -635,7 +627,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 			httpCode = "-"
 		}
 		s.mu.Lock()
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, URL: requestURL, Error: err.Error(), Format: "不适用"})
+		s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, Error: err.Error(), Format: "不适用"})
 		s.mu.Unlock()
 		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\n", src.Name, name, httpCode, err)
 		return false
@@ -644,7 +636,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	formatStatus := "不适用"
 	if strings.HasSuffix(strings.ToLower(name), ".js") && len(bytes.TrimSpace(body)) == 0 {
 		s.mu.Lock()
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "上游空文件", HTTP: strconv.Itoa(status), URL: requestURL, Error: "上游返回空内容，保留本地文件", Format: "上游空文件"})
+		s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: name, Type: fileType(name), Status: "上游空文件", HTTP: strconv.Itoa(status), Error: "上游返回空内容，保留本地文件", Format: "上游空文件"})
 		s.mu.Unlock()
 		fmt.Printf("::warning title=上游空文件::%s | 保留本地文件\n", name)
 		return false
@@ -670,7 +662,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	rawStatus, rawDiff, err := syncOne(rawTarget, body)
 	if err != nil {
 		s.mu.Lock()
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: requestURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
+		s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
 		s.mu.Unlock()
 		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\n", src.Name, name, err)
 		return false
@@ -686,7 +678,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
 	if err != nil {
 		s.mu.Lock()
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: rawStatus, RawDiff: rawDiff, HTTP: strconv.Itoa(status), URL: requestURL, Error: "保存处理文件失败: " + err.Error(), Format: formatStatus})
+		s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: rawStatus, RawDiff: rawDiff, HTTP: strconv.Itoa(status), Error: "保存处理文件失败: " + err.Error(), Format: formatStatus})
 		s.mu.Unlock()
 		fmt.Printf("::error title=写入失败::%s/%s 处理文件 | %v\n", src.Name, name, err)
 		return false
@@ -697,7 +689,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		s.mu.Unlock()
 	}
 	s.mu.Lock()
-	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: strconv.Itoa(status), URL: requestURL, Error: formatError, Format: formatStatus})
+	s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: name, Type: fileType(name), Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: strconv.Itoa(status), Error: formatError, Format: formatStatus})
 	s.mu.Unlock()
 	if rawStatus != "无变化" || parsedStatus != "无变化" {
 		fmt.Printf("%s %s/%s\n", parsedStatus, src.Name, name)
@@ -792,7 +784,7 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 			if parsedRemoved {
 				parsedStatus = "删除成功"
 			}
-			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: relativeName, Type: "脚本", Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: "-", URL: rawURL, Error: "-", Format: "不适用"})
+			s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: relativeName, Type: "脚本", Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: "-", Error: "-", Format: "不适用"})
 		}
 	}
 }
@@ -817,7 +809,7 @@ func removeOne(file string) (bool, string, error) {
 func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: kind, Status: "写入失败", HTTP: "-", URL: rawURL, Error: message, Format: "不适用"})
+	s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: name, Type: kind, Status: "写入失败", HTTP: "-", Error: message, Format: "不适用"})
 	fmt.Printf("::error title=写入失败::%s/%s | %s\n", src.Name, name, message)
 }
 
@@ -825,7 +817,7 @@ func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string)
 func (s *syncer) addFailure(src source, name, kind, rawURL, message string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: kind, Status: "下载失败", HTTP: "-", URL: rawURL, Error: message, Format: "不适用"})
+	s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: name, Type: kind, Status: "下载失败", HTTP: "-", Error: message, Format: "不适用"})
 	fmt.Printf("::warning title=同步失败::%s/%s | %s\n", src.Name, name, message)
 }
 
