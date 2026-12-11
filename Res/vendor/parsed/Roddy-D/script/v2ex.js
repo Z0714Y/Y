@@ -9,25 +9,23 @@ const COOKIE_CACHE_KEY = "V2EX_LOON_COOKIE";
 // 精准解析 Loon 传入的 $argument 变量
 if (typeof $argument !== "undefined" && $argument) {
   try {
-    const arg =
-      typeof $argument === "string" ? JSON.parse($argument) : $argument;
+    const arg = typeof $argument === "string" ? JSON.parse($argument) :
+      $argument;
 
     v2exCookie = arg.V2EX_COOKIE || arg.cookie || "";
     tgToken = arg.TG_BOT_TOKEN || arg.tgToken || "";
     tgUserId = arg.TG_USER_ID || arg.tgUserId || "";
 
-    const notifyVal =
-      arg.TG_NOTIFY_ONLY_FAIL !== undefined
-        ? arg.TG_NOTIFY_ONLY_FAIL
-        : arg.notifyOnlyFail;
-    notifyOnlyFail =
-      notifyVal === true || String(notifyVal).toLowerCase() === "true";
+    const notifyVal = arg.TG_NOTIFY_ONLY_FAIL !== undefined ? arg
+      .TG_NOTIFY_ONLY_FAIL : arg.notifyOnlyFail;
+    notifyOnlyFail = (notifyVal === true || String(notifyVal).toLowerCase() ===
+      "true");
 
-    const captureVal =
-      arg.ENABLE_CAPTURE !== undefined ? arg.ENABLE_CAPTURE : arg.capture;
+    const captureVal = arg.ENABLE_CAPTURE !== undefined ? arg.ENABLE_CAPTURE :
+      arg.capture;
     if (captureVal !== undefined) {
-      enableCapture =
-        captureVal === true || String(captureVal).toLowerCase() === "true";
+      enableCapture = (captureVal === true || String(captureVal)
+      .toLowerCase() === "true");
     }
   } catch (e) {}
 }
@@ -36,13 +34,12 @@ if (typeof $argument !== "undefined" && $argument) {
 const isGetHeader = typeof $request !== "undefined";
 
 const COMMON_HEADERS = {
-  Accept: "*/*",
+  "Accept": "*/*",
   "Accept-Language": "en,zh-CN;q=0.9,zh;q=0.8",
   "cache-control": "max-age=0",
-  pragma: "no-cache",
-  "User-Agent":
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
-  Referer: "https://www.v2ex.com/"
+  "pragma": "no-cache",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
+  "Referer": "https://www.v2ex.com/"
 };
 
 // 核心执行入口 (异步闭包)
@@ -70,43 +67,26 @@ function handleCaptureCookie() {
 
   const allHeaders = $request.headers || {};
   // 忽略大小写取 Header
-  const getHeader = (name) =>
-    allHeaders[name] ??
-    allHeaders[name.toLowerCase()] ??
-    allHeaders[name.toUpperCase()];
+  const getHeader = (name) => allHeaders[name] ?? allHeaders[name
+  .toLowerCase()] ?? allHeaders[name.toUpperCase()];
 
   const cookie = getHeader("Cookie") || getHeader("cookie");
 
   if (!cookie) {
-    console.log(
-      "[V2EX签到] ⚠️ 提取 Cookie 为空，原始全量Header为: " +
-        JSON.stringify(allHeaders)
-    );
-    $notification.post(
-      "V2EX Cookie 获取失败",
-      "",
-      "未能从请求中找到 Cookie，请重新访问 V2EX 个人主页尝试。"
-    );
+    console.log("[V2EX签到] ⚠️ 提取 Cookie 为空，原始全量Header为: " + JSON.stringify(
+      allHeaders));
+    $notification.post("V2EX Cookie 获取失败", "",
+      "未能从请求中找到 Cookie，请重新访问 V2EX 个人主页尝试。");
   } else {
     // 利用 Loon 的 persistentStore 持久化保存
     const success = $persistentStore.write(cookie, COOKIE_CACHE_KEY);
 
     if (success) {
-      console.log(
-        "[V2EX签到] ✨ 成功保存 Cookie: " + cookie.substring(0, 30) + "..."
-      );
-      $notification.post(
-        "V2EX Cookie 获取成功",
-        "",
-        "Cookie 已保存。\n请前往插件关闭【抓取开关】。"
-      );
+      console.log("[V2EX签到] ✨ 成功保存 Cookie: " + cookie.substring(0, 30) + "...");
+      $notification.post("V2EX Cookie 获取成功", "", "Cookie 已保存。\n请前往插件关闭【抓取开关】。");
     } else {
       console.log("[V2EX签到] ❌ 保存 Cookie 失败");
-      $notification.post(
-        "V2EX Cookie 保存失败",
-        "",
-        "写入存储失败，请检查 Loon 的存储权限。"
-      );
+      $notification.post("V2EX Cookie 保存失败", "", "写入存储失败，请检查 Loon 的存储权限。");
     }
   }
 }
@@ -126,8 +106,7 @@ async function handleCheckin() {
     console.log("[V2EX签到] " + msg);
     $notification.post("V2EX签到结果", "❌ 无法签到", msg);
     await sendTgNotify(
-      "<b>❌ V2EX 签到失败</b>\n\n原因: <code>未检测到传入的 V2EX Cookie，请检查配置！</code>"
-    );
+      "<b>❌ V2EX 签到失败</b>\n\n原因: <code>未检测到传入的 V2EX Cookie，请检查配置！</code>");
     return;
   }
 
@@ -141,7 +120,7 @@ async function handleCheckin() {
     $notification.post("V2EX签到结果", "⚠️ 网络请求异常", errStr);
     await sendTgNotify(
       `<b>⚠️ V2EX 签到系统/网络异常</b>\n\n详细信息: \n<code>${escapeHtml(errStr)}</code>`
-    );
+      );
   }
 }
 
@@ -156,14 +135,10 @@ async function doCheckin(attempt, maxRetry, headers) {
     // ---- Cookie 失效 ----
     if (!info.logged_in) {
       console.log("[V2EX签到] Cookie 已失效");
-      $notification.post(
-        "V2EX签到结果",
-        "❌ Cookie 已失效",
-        "请重新访问 V2EX 个人主页更新 Cookie"
-      );
+      $notification.post("V2EX签到结果", "❌ Cookie 已失效",
+        "请重新访问 V2EX 个人主页更新 Cookie");
       await sendTgNotify(
-        "<b>❌ V2EX 签到失败</b>\n\n原因: <code>Cookie 已失效，请重新登录抓取。</code>"
-      );
+        "<b>❌ V2EX 签到失败</b>\n\n原因: <code>Cookie 已失效，请重新登录抓取。</code>");
       return;
     }
 
@@ -180,8 +155,7 @@ async function doCheckin(attempt, maxRetry, headers) {
 
       if (!notifyOnlyFail) {
         let tg = `<b>📅 V2EX 今日已签到</b>\n\n连续签到: <code>${info.days} 天</code>`;
-        if (q.balance)
-          tg += `\n当前余额: <code>${escapeHtml(q.balance)}</code>`;
+        if (q.balance) tg += `\n当前余额: <code>${escapeHtml(q.balance)}</code>`;
         await sendTgNotify(tg);
       }
       return;
@@ -197,8 +171,7 @@ async function doCheckin(attempt, maxRetry, headers) {
       }
       $notification.post("V2EX 签到失败", "未找到 once 码", "已达最大重试次数");
       await sendTgNotify(
-        "<b>❌ V2EX 签到失败</b>\n\n原因: <code>未找到 once 码，已达最大重试次数。</code>"
-      );
+        "<b>❌ V2EX 签到失败</b>\n\n原因: <code>未找到 once 码，已达最大重试次数。</code>");
       return;
     }
 
@@ -241,34 +214,47 @@ async function doCheckin(attempt, maxRetry, headers) {
  */
 // 访问 mission/daily 页面，解析登录状态、是否已签、连续天数与 once 码
 function getOnce(headers) {
-  return fetchUrl("https://www.v2ex.com/mission/daily", headers).then(
-    (html) => {
-      if (!html)
-        return { once: "", logged_in: false, already: false, days: "?" };
-      if (
-        html.includes("你要查看的页面需要先登录") ||
-        html.includes("需要先登录")
-      ) {
-        return { once: "", logged_in: false, already: false, days: "?" };
-      }
-      const daysMatch = html.match(/已连续登录\s*(\d+)\s*天/);
-      const days = daysMatch ? daysMatch[1] : "?";
-      if (html.includes("每日登录奖励已领取")) {
-        return { once: "", logged_in: true, already: true, days };
-      }
-      const onceMatch = html.match(/once=(\d+)/);
-      const once = onceMatch ? onceMatch[1] : "";
-      return { once, logged_in: true, already: false, days };
+  return fetchUrl("https://www.v2ex.com/mission/daily", headers).then((
+  html) => {
+    if (!html) return {
+      once: "",
+      logged_in: false,
+      already: false,
+      days: "?"
+    };
+    if (html.includes("你要查看的页面需要先登录") || html.includes("需要先登录")) {
+      return {
+        once: "",
+        logged_in: false,
+        already: false,
+        days: "?"
+      };
     }
-  );
+    const daysMatch = html.match(/已连续登录\s*(\d+)\s*天/);
+    const days = daysMatch ? daysMatch[1] : "?";
+    if (html.includes("每日登录奖励已领取")) {
+      return {
+        once: "",
+        logged_in: true,
+        already: true,
+        days
+      };
+    }
+    const onceMatch = html.match(/once=(\d+)/);
+    const once = onceMatch ? onceMatch[1] : "";
+    return {
+      once,
+      logged_in: true,
+      already: false,
+      days
+    };
+  });
 }
 
 // 领取每日奖励
 function checkIn(once, headers) {
-  return fetchUrl(
-    "https://www.v2ex.com/mission/daily/redeem?once=" + once,
-    headers
-  );
+  return fetchUrl("https://www.v2ex.com/mission/daily/redeem?once=" + once,
+    headers);
 }
 
 // 查询余额与本次奖励
@@ -279,7 +265,11 @@ function queryBalance(headers) {
     const bonusMatch = html.match(/每日登录奖励\s*([+-]?\d+)\s*铜币/);
     const bonus = bonusMatch ? bonusMatch[1] : "";
     const balance = formatBalance(html);
-    return { reward, bonus, balance };
+    return {
+      reward,
+      bonus,
+      balance
+    };
   });
 }
 
@@ -290,10 +280,10 @@ function formatBalance(html) {
     const block = html.match(/balance_area bigger[\s\S]*?<\/div>/);
     if (!block) return "";
     const gold = (block[0].match(/(\d+)\s*<img[^>]*?alt="G"/) || [])[1] || "0";
-    const silver =
-      (block[0].match(/(\d+)\s*<img[^>]*?alt="S"/) || [])[1] || "0";
-    const bronze =
-      (block[0].match(/(\d+)\s*<img[^>]*?alt="B"/) || [])[1] || "0";
+    const silver = (block[0].match(/(\d+)\s*<img[^>]*?alt="S"/) || [])[1] ||
+    "0";
+    const bronze = (block[0].match(/(\d+)\s*<img[^>]*?alt="B"/) || [])[1] ||
+    "0";
     return `${gold} 金币, ${silver} 银币, ${bronze} 铜币`;
   } catch (e) {
     console.log("[V2EX签到] 解析余额出错: " + e);
@@ -314,7 +304,11 @@ function buildHeaders(cookie) {
 }
 
 function fetchUrl(url, headers) {
-  return fetchPromise({ url, headers, method: "GET" }).then((resp) => {
+  return fetchPromise({
+    url,
+    headers,
+    method: "GET"
+  }).then((resp) => {
     const status = resp.status || "?";
     const body = resp.body || "";
     console.log(`[V2EX签到] ${url} -> ${status} (${body.length} bytes)`);
@@ -360,9 +354,8 @@ function sleep(ms) {
 }
 
 function escapeHtml(unsafe) {
-  if (typeof unsafe !== "string") return unsafe;
-  return unsafe
-    .replace(/&/g, "&amp;")
+  if (typeof unsafe !== 'string') return unsafe;
+  return unsafe.replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
@@ -398,8 +391,7 @@ async function sendTgNotify(text) {
     const resp = await fetchPromise(requestOpts);
     if (resp.status !== 200) {
       console.log(
-        `[TG_Notify] ❌ TG 推送失败, HTTP 状态码: ${resp.status}, 响应: ${resp.body}`
-      );
+        `[TG_Notify] ❌ TG 推送失败, HTTP 状态码: ${resp.status}, 响应: ${resp.body}`);
     }
   } catch (error) {
     const errStr = error?.error || error?.message || String(error);

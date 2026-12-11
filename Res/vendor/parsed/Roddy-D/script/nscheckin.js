@@ -11,32 +11,30 @@ const COOKIE_EXPIRY_KEY = "NS_LOON_COOKIE_EXPIRY";
 // 精准解析 Loon 传入的 $argument 变量
 if (typeof $argument !== "undefined" && $argument) {
   try {
-    const arg =
-      typeof $argument === "string" ? JSON.parse($argument) : $argument;
+    const arg = typeof $argument === "string" ? JSON.parse($argument) :
+      $argument;
 
     checkinCookie = arg.NS_COOKIE || arg.cookie || "";
     tgToken = arg.TG_BOT_TOKEN || arg.tgToken || "";
     tgUserId = arg.TG_USER_ID || arg.tgUserId || "";
 
-    const notifyVal =
-      arg.TG_NOTIFY_ONLY_FAIL !== undefined
-        ? arg.TG_NOTIFY_ONLY_FAIL
-        : arg.notifyOnlyFail;
-    notifyOnlyFail =
-      notifyVal === true || String(notifyVal).toLowerCase() === "true";
+    const notifyVal = arg.TG_NOTIFY_ONLY_FAIL !== undefined ? arg
+      .TG_NOTIFY_ONLY_FAIL : arg.notifyOnlyFail;
+    notifyOnlyFail = (notifyVal === true || String(notifyVal).toLowerCase() ===
+      "true");
 
-    const captureVal =
-      arg.ENABLE_CAPTURE !== undefined ? arg.ENABLE_CAPTURE : arg.capture;
+    const captureVal = arg.ENABLE_CAPTURE !== undefined ? arg.ENABLE_CAPTURE :
+      arg.capture;
     if (captureVal !== undefined) {
-      enableCapture =
-        captureVal === true || String(captureVal).toLowerCase() === "true";
+      enableCapture = (captureVal === true || String(captureVal)
+      .toLowerCase() === "true");
     }
 
-    const randomVal =
-      arg.RANDOM_REWARD !== undefined ? arg.RANDOM_REWARD : arg.random;
+    const randomVal = arg.RANDOM_REWARD !== undefined ? arg.RANDOM_REWARD : arg
+      .random;
     if (randomVal !== undefined) {
-      useRandomReward =
-        randomVal === true || String(randomVal).toLowerCase() === "true";
+      useRandomReward = (randomVal === true || String(randomVal)
+      .toLowerCase() === "true");
     }
   } catch (e) {}
 }
@@ -69,23 +67,16 @@ function handleCaptureCookie() {
 
   const allHeaders = $request.headers || {};
   // 忽略大小写取 Header
-  const getHeader = (name) =>
-    allHeaders[name] ??
-    allHeaders[name.toLowerCase()] ??
-    allHeaders[name.toUpperCase()];
+  const getHeader = (name) => allHeaders[name] ?? allHeaders[name
+  .toLowerCase()] ?? allHeaders[name.toUpperCase()];
 
   const cookie = getHeader("Cookie") || getHeader("cookie");
 
   if (!cookie) {
-    console.log(
-      "[NS签到] ⚠️ 提取 Cookie 为空，原始全量Header为: " +
-        JSON.stringify(allHeaders)
-    );
-    $notification.post(
-      "NS Cookie 获取失败",
-      "",
-      "未能从请求中找到 Cookie，请检查抓包逻辑重新访问个人页面尝试。"
-    );
+    console.log("[NS签到] ⚠️ 提取 Cookie 为空，原始全量Header为: " + JSON.stringify(
+      allHeaders));
+    $notification.post("NS Cookie 获取失败", "",
+      "未能从请求中找到 Cookie，请检查抓包逻辑重新访问个人页面尝试。");
   } else {
     // 利用 Loon 的 persistentStore 持久化保存
     const success = $persistentStore.write(cookie, COOKIE_CACHE_KEY);
@@ -99,37 +90,26 @@ function handleCaptureCookie() {
         const expiryTimestamp = loginTimestamp + 2592000000;
         $persistentStore.write(String(expiryTimestamp), COOKIE_EXPIRY_KEY);
         expiryDateStr = formatDate(new Date(expiryTimestamp));
-        console.log(
-          `[NS签到] ✨ 自动计算并缓存 Session 过期时间: ${expiryDateStr}`
-        );
+        console.log(`[NS签到] ✨ 自动计算并缓存 Session 过期时间: ${expiryDateStr}`);
       } else {
         console.log(
-          "[NS签到] ⚠️ 未能在抓取的 Cookie 中找到形如 smac=177xxxx-xxx 的字段，无法预估过期时间。"
-        );
+          "[NS签到] ⚠️ 未能在抓取的 Cookie 中找到形如 smac=177xxxx-xxx 的字段，无法预估过期时间。");
       }
     } catch (e) {
       console.log(`[NS签到] ⚠️ 计算过期时间出错: ${e.message}`);
     }
 
     if (success) {
-      console.log(
-        "[NS签到] ✨ 成功保存 Cookie: " + cookie.substring(0, 30) + "..."
-      );
-      $notification.post(
-        "NS Cookie 获取成功",
-        "",
-        `Cookie 已保存。\nSession 预计过期时间：${expiryDateStr}\n请前往插件关闭【抓取开关】。`
-      );
+      console.log("[NS签到] ✨ 成功保存 Cookie: " + cookie.substring(0, 30) + "...");
+      $notification.post("NS Cookie 获取成功", "",
+        `Cookie 已保存。\nSession 预计过期时间：${expiryDateStr}\n请前往插件关闭【抓取开关】。`);
     } else {
       console.log("[NS签到] ❌ 保存 Cookie 失败");
-      $notification.post(
-        "NS Cookie 保存失败",
-        "",
-        "写入存储失败，请检查 Loon 的存储权限。"
-      );
+      $notification.post("NS Cookie 保存失败", "", "写入存储失败，请检查 Loon 的存储权限。");
     }
   }
 }
+
 
 /**
  * ============================================
@@ -150,22 +130,22 @@ async function handleCheckin() {
     $notification.post("NS签到结果", "❌ 无法签到", msg);
     await sendTgNotify(
       "<b>❌ NodeSeek 签到失败</b>\n\n原因: <code>未检测到参数中传入的 NodeSeek Cookie，请检查配置！</code>"
-    );
+      );
     return;
   }
 
-  const url = `https://www.nodeseek.com/api/attendance?random=${useRandomReward}`;
+  const url =
+    `https://www.nodeseek.com/api/attendance?random=${useRandomReward}`;
 
   const headers = {
-    "User-Agent":
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
-    Origin: "https://www.nodeseek.com",
-    Referer: "https://www.nodeseek.com/board",
-    Accept: "application/json, text/plain, */*",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
+    "Origin": "https://www.nodeseek.com",
+    "Referer": "https://www.nodeseek.com/board",
+    "Accept": "application/json, text/plain, */*",
     "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
     "Content-Length": "0",
     "Content-Type": "application/json",
-    Cookie: finalCookie
+    "Cookie": finalCookie
   };
 
   const requestOpts = {
@@ -184,7 +164,7 @@ async function handleCheckin() {
     $notification.post("NS签到结果", "⚠️ 网络请求异常", errStr);
     await sendTgNotify(
       `<b>⚠️ NodeSeek 签到系统/网络异常</b>\n\n详细信息: \n<code>${escapeHtml(errStr)}</code>`
-    );
+      );
   }
 }
 
@@ -203,9 +183,7 @@ async function processResponse(resp) {
     msg = obj?.message ? String(obj.message) : "";
     console.log(`[NS签到] JSON返回报文解析 message: ${msg || "无"}`);
   } catch (e) {
-    console.log(
-      `[NS签到] 响应体非JSON格式或无法解析: ${body.substring(0, 150)}...`
-    );
+    console.log(`[NS签到] 响应体非JSON格式或无法解析: ${body.substring(0, 150)}...`);
   }
 
   const content = msg || body.substring(0, 150) || "服务端未返回任何有效内容";
@@ -218,7 +196,7 @@ async function processResponse(resp) {
     if (!notifyOnlyFail) {
       await sendTgNotify(
         `<b>🎉 NodeSeek 自动签到成功</b>\n\n状态码: ${status}\n返回信息：\n<code>${escapeHtml(notifyStr)}</code>`
-      );
+        );
     }
   } else if (status === 403) {
     const notifyStr = `遭受 Cloudflare 或 系统风控，请稍后重试\n拦截详情：${content}`;
@@ -226,21 +204,23 @@ async function processResponse(resp) {
     $notification.post("NS活动签到", "⚠️ 403 风控拦截", notifyStr);
     await sendTgNotify(
       `<b>⚠️ NodeSeek 签到被风控拦截(403)</b>\n\n拦截信息详情：\n<code>${escapeHtml(content)}</code>`
-    );
+      );
+
   } else if (status === 500) {
     const notifyStr = `服务器发生内部报错(500)\n内容：${content}`;
     console.log(`[NS签到] ❌ 500错误: ${notifyStr}`);
     $notification.post("NS活动签到", "❌ 服务器内部错误", notifyStr);
     await sendTgNotify(
       `<b>❌ NodeSeek 签到服务器错误(500)</b>\n\n错误信息详情：\n<code>${escapeHtml(content)}</code>`
-    );
+      );
+
   } else {
     const notifyStr = `请求返回了异常状态码: ${status}\n内容：${content}`;
     console.log(`[NS签到] ❓ 未知异常: ${notifyStr}`);
     $notification.post("NS活动签到", `❓ 未知请求异常 (${status})`, notifyStr);
     await sendTgNotify(
       `<b>❓ NodeSeek 签到未知异常状态 (${status})</b>\n\n异常信息详情：\n<code>${escapeHtml(content)}</code>`
-    );
+      );
   }
 }
 
@@ -284,9 +264,8 @@ function fetchPromise(request) {
 }
 
 function escapeHtml(unsafe) {
-  if (typeof unsafe !== "string") return unsafe;
-  return unsafe
-    .replace(/&/g, "&amp;")
+  if (typeof unsafe !== 'string') return unsafe;
+  return unsafe.replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
@@ -298,10 +277,10 @@ function escapeHtml(unsafe) {
  */
 function formatDate(date) {
   const y = date.getFullYear();
-  const M = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  const h = String(date.getHours()).padStart(2, "0");
-  const m = String(date.getMinutes()).padStart(2, "0");
+  const M = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  const h = String(date.getHours()).padStart(2, '0');
+  const m = String(date.getMinutes()).padStart(2, '0');
   return `${y}-${M}-${d} ${h}:${m}`;
 }
 
@@ -324,25 +303,25 @@ async function checkCookieExpiry() {
   const expiryDateStr = formatDate(new Date(expiryMs));
 
   if (remainMs <= 0) {
-    const warnMsg = `Session Cookie 已于 ${expiryDateStr} 过期，签到可能失败！请重新登录 NodeSeek 并抓取 Cookie。`;
+    const warnMsg =
+      `Session Cookie 已于 ${expiryDateStr} 过期，签到可能失败！请重新登录 NodeSeek 并抓取 Cookie。`;
     console.log(`[NS签到] 🔴 ${warnMsg}`);
     $notification.post("NS签到警告", "🔴 Cookie 已过期", warnMsg);
     await sendTgNotify(
       `<b>🔴 NodeSeek Cookie 已过期</b>\n\n过期时间: <code>${expiryDateStr}</code>\n请立即重新登录 NodeSeek 并重新抓取 Cookie。`
-    );
+      );
   } else if (remainHours < 48) {
     const hours = Math.floor(remainHours);
-    const warnMsg = `Session Cookie 将在约 ${hours} 小时后过期（${expiryDateStr}），请尽快重新登录 NodeSeek 刷新 Cookie！`;
+    const warnMsg =
+      `Session Cookie 将在约 ${hours} 小时后过期（${expiryDateStr}），请尽快重新登录 NodeSeek 刷新 Cookie！`;
     console.log(`[NS签到] 🟡 ${warnMsg}`);
     $notification.post("NS签到警告", "🟡 Cookie 即将过期", warnMsg);
     await sendTgNotify(
       `<b>🟡 NodeSeek Cookie 即将过期</b>\n\n剩余时间: <code>约 ${hours} 小时</code>\n过期时间: <code>${expiryDateStr}</code>\n建议重新登录 NodeSeek 并重新抓取 Cookie。`
-    );
+      );
   } else {
     const days = Math.floor(remainHours / 24);
-    console.log(
-      `[NS签到] ✅ Cookie 过期检测正常，剩余约 ${days} 天 (${expiryDateStr} 过期)`
-    );
+    console.log(`[NS签到] ✅ Cookie 过期检测正常，剩余约 ${days} 天 (${expiryDateStr} 过期)`);
   }
 }
 
@@ -375,8 +354,7 @@ async function sendTgNotify(text) {
     const resp = await fetchPromise(requestOpts);
     if (resp.status !== 200) {
       console.log(
-        `[TG_Notify] ❌ TG 推送失败, HTTP 状态码: ${resp.status}, 响应: ${resp.body}`
-      );
+        `[TG_Notify] ❌ TG 推送失败, HTTP 状态码: ${resp.status}, 响应: ${resp.body}`);
     }
   } catch (error) {
     const errStr = error?.error || error?.message || String(error);

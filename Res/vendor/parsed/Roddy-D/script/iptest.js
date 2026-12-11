@@ -26,10 +26,17 @@ function maskIpAddress(ip) {
 
 function httpGet(url, headers = {}) {
   return new Promise((resolve, reject) => {
-    $httpClient.get({ url, node: nodeName, headers }, (err, resp, data) => {
+    $httpClient.get({
+      url,
+      node: nodeName,
+      headers
+    }, (err, resp, data) => {
       if (err) return reject(err);
       if (!data) return reject(new Error("empty response"));
-      resolve({ resp, data });
+      resolve({
+        resp,
+        data
+      });
     });
   });
 }
@@ -47,29 +54,63 @@ function toInt(v) {
   return Number.isFinite(n) ? Math.round(n) : null;
 }
 
+
 function severityMeta(sev) {
-  if (sev >= 4) return { icon: "xmark.octagon.fill", color: "#8E0000" };
-  if (sev >= 3)
-    return { icon: "exclamationmark.triangle.fill", color: "#FF3B30" };
-  if (sev >= 2)
-    return { icon: "exclamationmark.circle.fill", color: "#FF9500" };
-  if (sev >= 1) return { icon: "exclamationmark.circle", color: "#FFCC00" };
-  return { icon: "checkmark.seal.fill", color: "#34C759" };
+  if (sev >= 4) return {
+    icon: "xmark.octagon.fill",
+    color: "#8E0000"
+  };
+  if (sev >= 3) return {
+    icon: "exclamationmark.triangle.fill",
+    color: "#FF3B30"
+  };
+  if (sev >= 2) return {
+    icon: "exclamationmark.circle.fill",
+    color: "#FF9500"
+  };
+  if (sev >= 1) return {
+    icon: "exclamationmark.circle",
+    color: "#FFCC00"
+  };
+  return {
+    icon: "checkmark.seal.fill",
+    color: "#34C759"
+  };
 }
+
+
 
 function gradeIppure(score) {
   const s = toInt(score);
-  if (s === null) return { sev: 2, text: "IPPure：获取失败" };
-  if (s >= 80) return { sev: 4, text: `IPPure：🛑 极高风险 (${s})` };
-  if (s >= 70) return { sev: 3, text: `IPPure：⚠️ 高风险 (${s})` };
-  if (s >= 40) return { sev: 1, text: `IPPure：🔶 中等风险 (${s})` };
-  return { sev: 0, text: `IPPure：✅ 低风险 (${s})` };
+  if (s === null) return {
+    sev: 2,
+    text: "IPPure：获取失败"
+  };
+  if (s >= 80) return {
+    sev: 4,
+    text: `IPPure：🛑 极高风险 (${s})`
+  };
+  if (s >= 70) return {
+    sev: 3,
+    text: `IPPure：⚠️ 高风险 (${s})`
+  };
+  if (s >= 40) return {
+    sev: 1,
+    text: `IPPure：🔶 中等风险 (${s})`
+  };
+  return {
+    sev: 0,
+    text: `IPPure：✅ 低风险 (${s})`
+  };
 }
 
 // ipapi.is
 function gradeIpapi(j) {
   if (!j || typeof j !== "object" || !("ip" in j)) {
-    return { sev: 2, text: "ipapi：获取失败" };
+    return {
+      sev: 2,
+      text: "ipapi：获取失败"
+    };
   }
 
   const items = [];
@@ -80,29 +121,34 @@ function gradeIpapi(j) {
   if (j.is_datacenter === true) items.push("Datacenter");
 
   if (items.length === 0) {
-    return { sev: 0, text: "ipapi：✅ 低风险（无标记）" };
+    return {
+      sev: 0,
+      text: "ipapi：✅ 低风险（无标记）"
+    };
   }
 
   const sev = j.is_abuser || j.is_tor ? 3 : items.length >= 2 ? 2 : 1;
   const label = sev >= 3 ? "⚠️ 高风险" : sev >= 2 ? "🔶 较高风险" : "🔶 有标记";
-  return { sev, text: `ipapi：${label} (${items.join("/")})` };
+  return {
+    sev,
+    text: `ipapi：${label} (${items.join("/")})`
+  };
 }
 
 // IP2Location.io
 function parseIp2locationIo(data) {
-  if (!data)
-    return {
-      usageType: null,
-      fraudScore: null,
-      isProxy: false,
-      proxyType: "-",
-      threat: "-",
-      country: null,
-      countryCode: null,
-      city: null,
-      asn: null,
-      asOrg: null
-    };
+  if (!data) return {
+    usageType: null,
+    fraudScore: null,
+    isProxy: false,
+    proxyType: "-",
+    threat: "-",
+    country: null,
+    countryCode: null,
+    city: null,
+    asn: null,
+    asOrg: null
+  };
   const usageType = data.as_usage_type || null;
   const fraudScore = data.fraud_score ?? null;
   const isProxy = data.is_proxy || false;
@@ -129,10 +175,22 @@ function parseIp2locationIo(data) {
 
 function gradeIp2locationIo(fraudScore) {
   const s = toInt(fraudScore);
-  if (s === null) return { sev: -1, text: null };
-  if (s >= 66) return { sev: 3, text: `IP2Location.io：⚠️ 高风险 (${s})` };
-  if (s >= 33) return { sev: 1, text: `IP2Location.io：🔶 中风险 (${s})` };
-  return { sev: 0, text: `IP2Location.io：✅ 低风险 (${s})` };
+  if (s === null) return {
+    sev: -1,
+    text: null
+  };
+  if (s >= 66) return {
+    sev: 3,
+    text: `IP2Location.io：⚠️ 高风险 (${s})`
+  };
+  if (s >= 33) return {
+    sev: 1,
+    text: `IP2Location.io：🔶 中风险 (${s})`
+  };
+  return {
+    sev: 0,
+    text: `IP2Location.io：✅ 低风险 (${s})`
+  };
 }
 
 function ip2locationHostingText(usageType) {
@@ -141,18 +199,18 @@ function ip2locationHostingText(usageType) {
 
   // 类型映射表
   const typeMap = {
-    DCH: "🏢 数据中心/服务器",
-    WEB: "🏢 数据中心/服务器",
-    SES: "🏢 数据中心/服务器",
-    CDN: "🌐 CDN",
-    MOB: "📱 蜂窝移动网络",
-    ISP: "🏠 家庭宽带",
-    COM: "🏬 商业宽带",
-    EDU: "🎓 教育网络",
-    GOV: "🏛️ 政府网络",
-    MIL: "🎖️ 军用网络",
-    ORG: "🏢 组织机构",
-    RES: "🏠 住宅网络"
+    "DCH": "🏢 数据中心/服务器",
+    "WEB": "🏢 数据中心/服务器",
+    "SES": "🏢 数据中心/服务器",
+    "CDN": "🌐 CDN",
+    "MOB": "📱 蜂窝移动网络",
+    "ISP": "🏠 家庭宽带",
+    "COM": "🏬 商业宽带",
+    "EDU": "🎓 教育网络",
+    "GOV": "🏛️ 政府网络",
+    "MIL": "🎖️ 军用网络",
+    "ORG": "🏢 组织机构",
+    "RES": "🏠 住宅网络",
   };
 
   // 按 / 分割，支持 ISP/MOB 等复合类型
@@ -178,45 +236,85 @@ function isRiskyUsageType(usageType) {
   if (!usageType) return false;
   const riskyTypes = ["DCH", "WEB", "SES", "COM", "CDN"];
   const parts = String(usageType).toUpperCase().split("/");
-  return parts.some((part) => riskyTypes.includes(part));
+  return parts.some(part => riskyTypes.includes(part));
 }
 
 // DB-IP
 function gradeDbip(html) {
-  if (!html) return { sev: 2, text: "DB-IP：获取失败" };
+  if (!html) return {
+    sev: 2,
+    text: "DB-IP：获取失败"
+  };
   const riskTextMatch = html.match(
     /Estimated threat level for this IP address is\s*<span[^>]*>\s*([^<\s]+)\s*</i
-  );
+    );
   const riskText = (riskTextMatch ? riskTextMatch[1] : "").toLowerCase();
-  if (!riskText) return { sev: 2, text: "DB-IP：获取失败" };
+  if (!riskText) return {
+    sev: 2,
+    text: "DB-IP：获取失败"
+  };
 
-  if (riskText === "high") return { sev: 3, text: "DB-IP：⚠️ 高风险 (high)" };
-  if (riskText === "medium")
-    return { sev: 1, text: "DB-IP：🔶 中风险 (medium)" };
-  if (riskText === "low") return { sev: 0, text: "DB-IP：✅ 低风险 (low)" };
-  return { sev: 2, text: `DB-IP：${riskText}` };
+  if (riskText === "high") return {
+    sev: 3,
+    text: "DB-IP：⚠️ 高风险 (high)"
+  };
+  if (riskText === "medium") return {
+    sev: 1,
+    text: "DB-IP：🔶 中风险 (medium)"
+  };
+  if (riskText === "low") return {
+    sev: 0,
+    text: "DB-IP：✅ 低风险 (low)"
+  };
+  return {
+    sev: 2,
+    text: `DB-IP：${riskText}`
+  };
 }
 
 // Scamalytics
 function gradeScamalytics(html) {
-  if (!html) return { sev: 2, text: "Scamalytics：获取失败" };
-  const scoreMatch =
-    html.match(/Fraud\s*Score[:\s]*(\d+)/i) ||
+  if (!html) return {
+    sev: 2,
+    text: "Scamalytics：获取失败"
+  };
+  const scoreMatch = html.match(/Fraud\s*Score[:\s]*(\d+)/i) ||
     html.match(/class="score"[^>]*>(\d+)/i) ||
     html.match(/"score"\s*:\s*(\d+)/i);
-  if (!scoreMatch) return { sev: 2, text: "Scamalytics：获取失败" };
+  if (!scoreMatch) return {
+    sev: 2,
+    text: "Scamalytics：获取失败"
+  };
 
   const s = toInt(scoreMatch[1]);
-  if (s === null) return { sev: 2, text: "Scamalytics：获取失败" };
-  if (s >= 90) return { sev: 4, text: `Scamalytics：🛑 极高风险 (${s})` };
-  if (s >= 60) return { sev: 3, text: `Scamalytics：⚠️ 高风险 (${s})` };
-  if (s >= 20) return { sev: 1, text: `Scamalytics：🔶 中风险 (${s})` };
-  return { sev: 0, text: `Scamalytics：✅ 低风险 (${s})` };
+  if (s === null) return {
+    sev: 2,
+    text: "Scamalytics：获取失败"
+  };
+  if (s >= 90) return {
+    sev: 4,
+    text: `Scamalytics：🛑 极高风险 (${s})`
+  };
+  if (s >= 60) return {
+    sev: 3,
+    text: `Scamalytics：⚠️ 高风险 (${s})`
+  };
+  if (s >= 20) return {
+    sev: 1,
+    text: `Scamalytics：🔶 中风险 (${s})`
+  };
+  return {
+    sev: 0,
+    text: `Scamalytics：✅ 低风险 (${s})`
+  };
 }
 
 // ipregistry
 function gradeIpregistry(sec) {
-  if (!sec) return { sev: 2, text: "ipregistry：获取失败" };
+  if (!sec) return {
+    sev: 2,
+    text: "ipregistry：获取失败"
+  };
 
   const items = [];
   if (sec.is_proxy === true) items.push("Proxy");
@@ -226,17 +324,18 @@ function gradeIpregistry(sec) {
   if (sec.is_abuser === true) items.push("Abuser");
 
   if (items.length === 0) {
-    return { sev: 0, text: "ipregistry：✅ 低风险（无标记）" };
+    return {
+      sev: 0,
+      text: "ipregistry：✅ 低风险（无标记）"
+    };
   }
-  const sev = items.includes("Tor")
-    ? 3
-    : items.includes("Abuser")
-      ? 3
-      : items.length >= 2
-        ? 2
-        : 1;
+  const sev = items.includes("Tor") ? 3 : items.includes("Abuser") ? 3 : items
+    .length >= 2 ? 2 : 1;
   const label = sev >= 3 ? "⚠️ 高风险" : sev >= 2 ? "🔶 较高风险" : "🔶 有标记";
-  return { sev, text: `ipregistry：${label} (${items.join("/")})` };
+  return {
+    sev,
+    text: `ipregistry：${label} (${items.join("/")})`
+  };
 }
 
 function flagEmoji(code) {
@@ -244,29 +343,30 @@ function flagEmoji(code) {
   let c = String(code).toUpperCase();
   if (c === "TW") c = "CN";
   if (c.length !== 2) return "";
-  return String.fromCodePoint(
-    ...c.split("").map((x) => 127397 + x.charCodeAt(0))
-  );
+  return String.fromCodePoint(...c.split("").map((x) => 127397 + x.charCodeAt(
+    0)));
 }
 
 // 各家 API 请求
 
 async function fetchIpapi(ip) {
-  const { data } = await httpGet(
-    `https://api.ipapi.is/?q=${encodeURIComponent(ip)}`
-  );
+  const {
+    data
+  } = await httpGet(`https://api.ipapi.is/?q=${encodeURIComponent(ip)}`);
   return safeJsonParse(data);
 }
 
 async function fetchDbipHtml(ip) {
-  const { data } = await httpGet(`https://db-ip.com/${encodeURIComponent(ip)}`);
+  const {
+    data
+  } = await httpGet(`https://db-ip.com/${encodeURIComponent(ip)}`);
   return String(data);
 }
 
 async function fetchScamalyticsHtml(ip) {
-  const { data } = await httpGet(
-    `https://scamalytics.com/ip/${encodeURIComponent(ip)}`
-  );
+  const {
+    data
+  } = await httpGet(`https://scamalytics.com/ip/${encodeURIComponent(ip)}`);
   return String(data);
 }
 
@@ -283,19 +383,18 @@ function extractIpregistrySecurityFlag(html, fieldName) {
 
 // 直接抓取 ipregistry.co/{IP} 详情页解析 Security 板块
 async function fetchIpregistry(ip) {
-  const { data } = await httpGet(
-    `https://ipregistry.co/${encodeURIComponent(ip)}`,
-    {
-      "User-Agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-    }
-  );
+  const {
+    data
+  } = await httpGet(`https://ipregistry.co/${encodeURIComponent(ip)}`, {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  });
   const html = String(data);
 
   const isAbuser = extractIpregistrySecurityFlag(html, "Abuser");
   const isAttacker = extractIpregistrySecurityFlag(html, "Attacker");
   const isBogon = extractIpregistrySecurityFlag(html, "Bogon");
-  const isCloudProvider = extractIpregistrySecurityFlag(html, "Cloud Provider");
+  const isCloudProvider = extractIpregistrySecurityFlag(html,
+    "Cloud Provider");
   const isProxy = extractIpregistrySecurityFlag(html, "Proxy");
   const isRelay = extractIpregistrySecurityFlag(html, "Relay");
   const isTor = extractIpregistrySecurityFlag(html, "Tor");
@@ -304,18 +403,10 @@ async function fetchIpregistry(ip) {
   const isThreat = extractIpregistrySecurityFlag(html, "Threat");
 
   // 如果一个字段都没解析到，说明页面结构变了或者请求失败，视为获取失败
-  const allNull = [
-    isAbuser,
-    isAttacker,
-    isBogon,
-    isCloudProvider,
-    isProxy,
-    isRelay,
-    isTor,
-    isVpn,
-    isAnonymous,
-    isThreat
-  ].every((v) => v === null);
+  const allNull = [isAbuser, isAttacker, isBogon, isCloudProvider, isProxy,
+      isRelay, isTor, isVpn, isAnonymous, isThreat
+    ]
+    .every(v => v === null);
   if (allNull) return null;
 
   return {
@@ -328,24 +419,22 @@ async function fetchIpregistry(ip) {
     is_tor: isTor,
     is_vpn: isVpn,
     is_anonymous: isAnonymous,
-    is_threat: isThreat
+    is_threat: isThreat,
   };
 }
 
 async function fetchIp2locationIo(ip) {
-  const { data } = await httpGet(
-    `https://www.ip2location.io/${encodeURIComponent(ip)}`
-  );
+  const {
+    data
+  } = await httpGet(`https://www.ip2location.io/${encodeURIComponent(ip)}`);
   const html = String(data);
 
   // Usage Type
   let usageMatch = html.match(
-    /Usage\s*Type<\/label>\s*<p[^>]*>\s*\(([A-Z]+)\)/i
-  );
+    /Usage\s*Type<\/label>\s*<p[^>]*>\s*\(([A-Z]+)\)/i);
   if (!usageMatch) {
     usageMatch = html.match(
-      /Usage\s*Type<\/label>\s*<p[^>]*>\s*([A-Z]+(?:\/[A-Z]+)?)\s*</i
-    );
+      /Usage\s*Type<\/label>\s*<p[^>]*>\s*([A-Z]+(?:\/[A-Z]+)?)\s*</i);
   }
   const usageType = usageMatch ? usageMatch[1] : null;
 
@@ -353,13 +442,11 @@ async function fetchIp2locationIo(ip) {
   const fraudScore = fraudMatch ? toInt(fraudMatch[1]) : null;
 
   const proxyMatch = html.match(
-    />Proxy<\/label>\s*<p[^>]*>[^<]*<i[^>]*><\/i>\s*(Yes|No)/i
-  );
+    />Proxy<\/label>\s*<p[^>]*>[^<]*<i[^>]*><\/i>\s*(Yes|No)/i);
   const isProxy = proxyMatch ? proxyMatch[1].toLowerCase() === "yes" : false;
 
   const proxyTypeMatch = html.match(
-    /Proxy\s*Type<\/label>\s*<p[^>]*>\s*([^<]+)/i
-  );
+    /Proxy\s*Type<\/label>\s*<p[^>]*>\s*([^<]+)/i);
   const proxyType = proxyTypeMatch ? proxyTypeMatch[1].trim() : "-";
 
   const threatMatch = html.match(/>Threat<\/label>\s*<p[^>]*>\s*([^<]+)/i);
@@ -367,8 +454,7 @@ async function fetchIp2locationIo(ip) {
 
   // Country: >Country</label> ... <a ...>United States of America (US)</a>
   const countryMatch = html.match(
-    />Country<\/label>[\s\S]{0,300}?<a[^>]*>([^(<]+)\(([A-Z]{2})\)<\/a>/i
-  );
+    />Country<\/label>[\s\S]{0,300}?<a[^>]*>([^(<]+)\(([A-Z]{2})\)<\/a>/i);
   const country = countryMatch ? countryMatch[1].trim() : null;
   const countryCode = countryMatch ? countryMatch[2].trim() : null;
 
@@ -377,13 +463,13 @@ async function fetchIp2locationIo(ip) {
   const city = cityMatch ? cityMatch[1].trim() : null;
 
   // ASN: >ASN</label> ... <a ...>25820</a>
-  const asnMatch = html.match(/>ASN<\/label>[\s\S]{0,300}?<a[^>]*>(\d+)<\/a>/i);
+  const asnMatch = html.match(
+    />ASN<\/label>[\s\S]{0,300}?<a[^>]*>(\d+)<\/a>/i);
   const asn = asnMatch ? asnMatch[1].trim() : null;
 
   // AS (组织名): >AS</label> ... <a ...>IT7 Networks Inc</a>
   const asOrgMatch = html.match(
-    />AS<\/label>[\s\S]{0,300}?<a[^>]*>([^<]+)<\/a>/i
-  );
+    />AS<\/label>[\s\S]{0,300}?<a[^>]*>([^<]+)<\/a>/i);
   const asOrg = asOrgMatch ? asOrgMatch[1].trim() : null;
 
   return {
@@ -400,24 +486,19 @@ async function fetchIp2locationIo(ip) {
   };
 }
 
+
 async function fetchIpinfoIo(ip) {
-  const { data } = await httpGet(
-    `https://ipinfo.io/${encodeURIComponent(ip)}`,
-    {
-      "User-Agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-      Accept: "text/html"
-    }
-  );
+  const {
+    data
+  } = await httpGet(`https://ipinfo.io/${encodeURIComponent(ip)}`, {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "Accept": "text/html"
+  });
   const html = String(data);
 
+
   const detected = [];
-  const privacyTypes = [
-    "VPN",
-    "Proxy",
-    "Tor",
-    "Relay",
-    "Hosting",
+  const privacyTypes = ["VPN", "Proxy", "Tor", "Relay", "Hosting",
     "Residential Proxy"
   ];
   for (const type of privacyTypes) {
@@ -427,10 +508,14 @@ async function fetchIpinfoIo(ip) {
     }
   }
 
-  const asnTypeMatch = html.match(/>ASN type<\/span>\s*<\/td>\s*<td>([^<]+)</i);
+  const asnTypeMatch = html.match(
+    />ASN type<\/span>\s*<\/td>\s*<td>([^<]+)</i);
   const asnType = asnTypeMatch ? asnTypeMatch[1].trim() : null;
 
-  return { detected, asnType };
+  return {
+    detected,
+    asnType
+  };
 }
 
 // ========== 主逻辑 ==========
@@ -440,14 +525,18 @@ async function fetchIpinfoIo(ip) {
   let cachedIpapiResponse = null;
 
   try {
-    const { data: ipv4Data } = await httpGet(IPV4_API);
+    const {
+      data: ipv4Data
+    } = await httpGet(IPV4_API);
     const ipv4Json = safeJsonParse(ipv4Data);
     ip = ipv4Json?.query || ipv4Json?.ip || String(ipv4Data || "").trim();
   } catch (_) {}
 
   if (!ip) {
     try {
-      const { data } = await httpGet(IPAPI_IS_URL);
+      const {
+        data
+      } = await httpGet(IPAPI_IS_URL);
       cachedIpapiResponse = safeJsonParse(data);
       if (cachedIpapiResponse && cachedIpapiResponse.ip) {
         ip = cachedIpapiResponse.ip;
@@ -466,20 +555,21 @@ async function fetchIpinfoIo(ip) {
 
   let ippureFraudScore = null;
   try {
-    const { data } = await httpGet(IPPURE_URL);
+    const {
+      data
+    } = await httpGet(IPPURE_URL);
     const base = safeJsonParse(data);
     if (base) ippureFraudScore = base.fraudScore;
   } catch (_) {}
 
   const tasks = {
-    ipapi: cachedIpapiResponse
-      ? Promise.resolve(cachedIpapiResponse)
-      : fetchIpapi(ip),
+    ipapi: cachedIpapiResponse ? Promise.resolve(cachedIpapiResponse) :
+      fetchIpapi(ip),
     ip2locIo: fetchIp2locationIo(ip),
     ipinfoIo: fetchIpinfoIo(ip),
     dbipHtml: fetchDbipHtml(ip),
     scamHtml: fetchScamalyticsHtml(ip),
-    ipregistry: fetchIpregistry(ip)
+    ipregistry: fetchIpregistry(ip),
   };
 
   const results = await Promise.allSettled(
@@ -499,9 +589,8 @@ async function fetchIpinfoIo(ip) {
   const hostingLine = ip2locationHostingText(ip2loc.usageType);
 
   // ipapi 是否有效返回了地理信息/ASN，没有则回落到 IP2Location
-  const ipapiHasLocation = !!(
-    ipapiData.location?.country_code || ipapiData.location?.country
-  );
+  const ipapiHasLocation = !!(ipapiData.location?.country_code || ipapiData
+    .location?.country);
   const ipapiHasAsn = !!ipapiData.asn?.asn;
 
   let countryCode, country, city;
@@ -547,15 +636,15 @@ async function fetchIpinfoIo(ip) {
   if (ip2loc.isProxy) ip2locProxyItems.push("Proxy");
   if (ip2loc.proxyType && ip2loc.proxyType !== "-") {
     const typeMap = {
-      VPN: "VPN",
-      TOR: "Tor",
-      DCH: "数据中心代理",
-      PUB: "公共代理",
-      WEB: "Web代理",
-      RES: "住宅代理"
+      "VPN": "VPN",
+      "TOR": "Tor",
+      "DCH": "数据中心代理",
+      "PUB": "公共代理",
+      "WEB": "Web代理",
+      "RES": "住宅代理"
     };
-    const typeDesc =
-      typeMap[ip2loc.proxyType.toUpperCase()] || ip2loc.proxyType;
+    const typeDesc = typeMap[ip2loc.proxyType.toUpperCase()] || ip2loc
+      .proxyType;
     ip2locProxyItems.push(typeDesc);
   }
   if (ip2loc.threat && ip2loc.threat !== "-") {
@@ -594,20 +683,17 @@ async function fetchIpinfoIo(ip) {
     if (sec.is_attacker === true) items.push("Attacker");
     if (sec.is_bogon === true) items.push("Bogon");
     if (sec.is_threat === true) items.push("Threat");
-    if (items.length)
-      factorParts.push(`ipregistry 检测类型：${items.join("/")}`);
+    if (items.length) factorParts.push(
+    `ipregistry 检测类型：${items.join("/")}`);
   }
-  if (
-    ip2locProxyItems.length === 0 &&
-    ip2loc.usageType &&
-    isRiskyUsageType(ip2loc.usageType)
-  ) {
+  if (ip2locProxyItems.length === 0 && ip2loc.usageType && isRiskyUsageType(
+      ip2loc.usageType)) {
     const usageDesc = {
-      DCH: "数据中心",
-      WEB: "Web托管",
-      SES: "搜索引擎",
-      COM: "商业宽带",
-      CDN: "CDN"
+      "DCH": "数据中心",
+      "WEB": "Web托管",
+      "SES": "搜索引擎",
+      "COM": "商业宽带",
+      "CDN": "CDN"
     };
     const usage = String(ip2loc.usageType).toUpperCase();
     const desc = usageDesc[usage] || usage;
@@ -616,11 +702,16 @@ async function fetchIpinfoIo(ip) {
   const riskLines = grades.map((g) => g.text).filter(Boolean);
 
   // 构建 HTML 输出
-  let html = `<p style="text-align: center; font-family: -apple-system; font-size: large; font-weight: thin">`;
-  html += `<b><font color=#6959CD>IP</font> : </b><font color=>${maskIpAddress(ip)}</font></br>`;
-  html += `<b><font color=#6959CD>ASN</font> : </b><font color=>${asnText}</font></br>`;
-  html += `<b><font color=#6959CD>位置</font> : </b><font color=>${flag} ${country} ${city}</font></br>`;
-  html += `<b><font color=#6959CD>类型</font> : </b><font color=>${hostingLine.replace("IP类型：", "")}</font></br>`;
+  let html =
+    `<p style="text-align: center; font-family: -apple-system; font-size: large; font-weight: thin">`;
+  html +=
+    `<b><font color=#6959CD>IP</font> : </b><font color=>${maskIpAddress(ip)}</font></br>`;
+  html +=
+    `<b><font color=#6959CD>ASN</font> : </b><font color=>${asnText}</font></br>`;
+  html +=
+    `<b><font color=#6959CD>位置</font> : </b><font color=>${flag} ${country} ${city}</font></br>`;
+  html +=
+    `<b><font color=#6959CD>类型</font> : </b><font color=>${hostingLine.replace("IP类型：", "")}</font></br>`;
 
   // 多源评分
   html += `</br><b><font color=#FF6347>—— 多源评分 ——</font></b></br>`;
@@ -647,7 +738,7 @@ async function fetchIpinfoIo(ip) {
     title: "节点 IP 风险汇总",
     htmlMessage: html,
     icon: meta.icon,
-    "title-color": meta.color
+    "title-color": meta.color,
   });
 })().catch((e) => {
   const errHtml =
@@ -656,6 +747,6 @@ async function fetchIpinfoIo(ip) {
   $done({
     title: "IP 纯净度",
     htmlMessage: errHtml,
-    icon: "network.slash"
+    icon: "network.slash",
   });
 });

@@ -2,21 +2,52 @@ const IP_API = "http://ip-api.com/json?lang=zh-CN";
 const IP_API_BACKUP = "https://ipinfo.io/json"; // 备用数据源
 const GLOBALPING_API = "https://api.globalping.io/v1/measurements";
 // 大陆探测点
-const CN_LOCATIONS = [
-  { magic: "shanghai", limit: 1 },
-  { magic: "beijing", limit: 1 },
-  { magic: "guangzhou", limit: 1 }
+const CN_LOCATIONS = [{
+    magic: "shanghai",
+    limit: 1
+  },
+  {
+    magic: "beijing",
+    limit: 1
+  },
+  {
+    magic: "guangzhou",
+    limit: 1
+  }
 ];
 // 海外视角探测点
-const OVERSEAS_LOCATIONS = [
-  { magic: "hong kong", limit: 1 },
-  { magic: "taipei", limit: 1 },
-  { magic: "tokyo", limit: 1 },
-  { magic: "seoul", limit: 1 },
-  { magic: "los angeles", limit: 1 },
-  { magic: "boston", limit: 1 },
-  { magic: "frankfurt", limit: 1 },
-  { magic: "amsterdam", limit: 1 }
+const OVERSEAS_LOCATIONS = [{
+    magic: "hong kong",
+    limit: 1
+  },
+  {
+    magic: "taipei",
+    limit: 1
+  },
+  {
+    magic: "tokyo",
+    limit: 1
+  },
+  {
+    magic: "seoul",
+    limit: 1
+  },
+  {
+    magic: "los angeles",
+    limit: 1
+  },
+  {
+    magic: "boston",
+    limit: 1
+  },
+  {
+    magic: "frankfurt",
+    limit: 1
+  },
+  {
+    magic: "amsterdam",
+    limit: 1
+  }
 ];
 const GLOBALPING_LOCATIONS = [...CN_LOCATIONS, ...OVERSEAS_LOCATIONS];
 // 海外点位中至少需要多少个可达，才算正常
@@ -43,15 +74,12 @@ const CITY_LABEL_MAP = {
 };
 
 // 获取 Loon 环境参数
-const params =
-  typeof $environment !== "undefined" && $environment.params
-    ? $environment.params
-    : {};
+const params = typeof $environment !== "undefined" && $environment.params ?
+  $environment.params : {};
 const nodeName = params.node || "";
 const nodeInfo = params.nodeInfo || {};
-const maskIP =
-  typeof $persistentStore !== "undefined" &&
-  $persistentStore.read("MaskIP") === "true";
+const maskIP = typeof $persistentStore !== "undefined" && $persistentStore.read(
+  "MaskIP") === "true";
 
 // IP 掩码函数：开启后仅显示前两段(v4)或前四组(v6)，其余用 * 遮盖
 function maskIpAddress(ip) {
@@ -78,8 +106,8 @@ function maskTarget(target) {
     return `[${maskIpAddress(v6WithPort[1])}]${v6WithPort[2] || ""}`;
   }
   const lastColon = str.lastIndexOf(":");
-  const looksLikeV4WithPort =
-    lastColon > -1 && str.slice(0, lastColon).split(".").length === 4;
+  const looksLikeV4WithPort = lastColon > -1 && str.slice(0, lastColon).split(
+    ".").length === 4;
   if (looksLikeV4WithPort) {
     return `${maskIpAddress(str.slice(0, lastColon))}${str.slice(lastColon)}`;
   }
@@ -95,11 +123,8 @@ if (!nodeName) {
 async function run() {
   try {
     // 并行执行：节点连通性测试、本机直连测试、远端服务器可用性测试
-    const [nodeRes, directRes, remoteRes] = await Promise.all([
-      checkGeo(nodeName),
-      checkDirectConnectivity(),
-      checkRemote(nodeInfo)
-    ]);
+    const [nodeRes, directRes, remoteRes] = await Promise.all([checkGeo(
+      nodeName), checkDirectConnectivity(), checkRemote(nodeInfo)]);
 
     render(nodeRes, directRes, remoteRes);
   } catch (error) {
@@ -113,11 +138,20 @@ async function checkGeo(node) {
   try {
     const data = await requestJson(IP_API, node, "GET");
     if (data && data.status === "fail") {
-      return { ok: false, error: data.message || "IP 查询失败" };
+      return {
+        ok: false,
+        error: data.message || "IP 查询失败"
+      };
     }
-    return { ok: true, data };
+    return {
+      ok: true,
+      data
+    };
   } catch (error) {
-    return { ok: false, error: error.message };
+    return {
+      ok: false,
+      error: error.message
+    };
   }
 }
 
@@ -141,8 +175,8 @@ function raceForFirstSuccess(promises) {
 async function checkDirectConnectivity() {
   const attempts = [
     requestJson(IP_API, "DIRECT", "GET").then((data) => {
-      if (data && data.status === "fail")
-        throw new Error(data.message || "IP 查询失败");
+      if (data && data.status === "fail") throw new Error(data.message ||
+        "IP 查询失败");
       return data;
     }),
     requestJson(IP_API_BACKUP, "DIRECT", "GET")
@@ -150,9 +184,15 @@ async function checkDirectConnectivity() {
 
   try {
     const data = await raceForFirstSuccess(attempts);
-    return { ok: true, data };
+    return {
+      ok: true,
+      data
+    };
   } catch (error) {
-    return { ok: false, error: error.message || "本机网络请求全部失败" };
+    return {
+      ok: false,
+      error: error.message || "本机网络请求全部失败"
+    };
   }
 }
 
@@ -235,11 +275,8 @@ async function checkRemote(info) {
 }
 
 async function getRemoteResult(measurementId) {
-  const result = await requestJson(
-    `${GLOBALPING_API}/${measurementId}`,
-    null,
-    "GET"
-  );
+  const result = await requestJson(`${GLOBALPING_API}/${measurementId}`, null,
+    "GET");
   let reachable = false;
   let cnReachableCount = 0;
   let cnTotalCount = 0;
@@ -254,7 +291,8 @@ async function getRemoteResult(measurementId) {
     const avgMs = Number(stats.avg);
     const loss = Number(stats.loss);
 
-    const isReachable = Number.isFinite(avgMs) && avgMs >= 0 && loss !== 100;
+    const isReachable = Number.isFinite(avgMs) && avgMs >= 0 && loss !==
+      100;
     if (isReachable) reachable = true;
 
     const isCn = CN_CITIES.has(String(probe.city || "").toLowerCase());
@@ -292,8 +330,7 @@ function requestJson(url, node, method, jsonBody) {
       url,
       headers: {
         Accept: "application/json",
-        "User-Agent":
-          "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 Loon Node Check"
+        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 Loon Node Check"
       }
     };
     if (node) options.node = node;
@@ -319,8 +356,8 @@ function requestJson(url, node, method, jsonBody) {
       if (error) return reject(new Error(error));
 
       const status = Number(response?.status);
-      if (status < 200 || status >= 300)
-        return reject(new Error(`HTTP ${status}`));
+      if (status < 200 || status >= 300) return reject(new Error(
+        `HTTP ${status}`));
 
       try {
         resolve(JSON.parse(body));
@@ -373,9 +410,8 @@ function escapeHtml(str) {
 
 // 判断某条错误信息是否为 Loon/iOS 层输出的原始报错日志。
 function isRawLogError(msg) {
-  return /HTTPClient request failed|Error Domain=|NSLocalized|Socket closed|Code=\s*\d/i.test(
-    String(msg || "")
-  );
+  return /HTTPClient request failed|Error Domain=|NSLocalized|Socket closed|Code=\s*\d/i
+    .test(String(msg || ""));
 }
 
 // 判断错误是否与超时相关
@@ -395,18 +431,19 @@ function render(node, direct, remote) {
   let nodeHtml = `<b>节点代理</b>: ${node.ok ? "✅ 正常" : "❌ 不可达"}`;
   if (node.ok && node.data) {
     const d = node.data;
-    const loc = [d.country, d.regionName || d.region, d.city]
-      .filter(Boolean)
+    const loc = [d.country, d.regionName || d.region, d.city].filter(Boolean)
       .join(" - ");
     const maskedIp = maskIpAddress(d.ip || d.query);
-    nodeText += `\n ├ IP: ${maskedIp}\n ├ 位置: ${loc}\n └ ISP: ${d.isp || d.organization}`;
+    nodeText +=
+      `\n ├ IP: ${maskedIp}\n ├ 位置: ${loc}\n └ ISP: ${d.isp || d.organization}`;
     nodeHtml += `<br/><b>IP</b>: ${escapeHtml(maskedIp)}`;
     if (loc) nodeHtml += `<br/><b>位置</b>: ${escapeHtml(loc)}`;
     nodeHtml += `<br/><b>ISP</b>: ${escapeHtml(d.isp || d.organization)}`;
   } else if (node.error && !isRawLogError(node.error)) {
     // 仅保留非日志类的友好提示，原始报错日志不显示
     nodeText += `\n └ ${node.error}`;
-    nodeHtml += `<br/><small style="color: gray;">${escapeHtml(node.error)}</small>`;
+    nodeHtml +=
+      `<br/><small style="color: gray;">${escapeHtml(node.error)}</small>`;
   }
   textParts.push(nodeText);
   htmlParts.push(nodeHtml);
@@ -417,7 +454,8 @@ function render(node, direct, remote) {
   if (!direct.ok && direct.error && !isRawLogError(direct.error)) {
     // 原始报错日志不显示，只保留状态标识
     directText += `\n └ ${direct.error}`;
-    directHtml += `<br/><small style="color: gray;">${escapeHtml(direct.error)}</small>`;
+    directHtml +=
+      `<br/><small style="color: gray;">${escapeHtml(direct.error)}</small>`;
   }
   textParts.push(directText);
   htmlParts.push(directHtml);
@@ -428,9 +466,7 @@ function render(node, direct, remote) {
   if (!remote.available) {
     let remoteDetail;
     if (isRawLogError(remote.error)) {
-      remoteDetail = isTimeoutError(remote.error)
-        ? "请查看插件内PROXY分配的节点是否连通"
-        : "";
+      remoteDetail = isTimeoutError(remote.error) ? "请查看插件内PROXY分配的节点是否连通" : "";
     } else {
       remoteDetail = remote.error || "";
     }
@@ -439,7 +475,8 @@ function render(node, direct, remote) {
     remoteHtml = `<b>入口远端探测</b>: ⚠️ 未完成`;
     if (remoteDetail) {
       remoteText += `\n └ ${remoteDetail}`;
-      remoteHtml += `<br/><small style="color: gray;">${escapeHtml(remoteDetail)}</small>`;
+      remoteHtml +=
+        `<br/><small style="color: gray;">${escapeHtml(remoteDetail)}</small>`;
     }
   } else {
     remoteText = `【入口远端探测】: ${remote.reachable ? "✅ 可达" : "❌ 不可达"}`;
@@ -449,9 +486,8 @@ function render(node, direct, remote) {
       remoteText += "\n";
       for (const item of remote.data) {
         // 没有中文映射的地区只显示国旗，不显示地名文字
-        const label = item.cityLabel
-          ? `${item.flag}${item.cityLabel}`
-          : item.flag;
+        const label = item.cityLabel ? `${item.flag}${item.cityLabel}` : item
+          .flag;
         remoteHtml += `<br/>${label} ${item.msStr}`;
         remoteText += ` ${label} ${item.msStr}\n`;
       }
@@ -464,40 +500,40 @@ function render(node, direct, remote) {
   // 4. 诊断结论
   // Hysteria2/WireGuard 走 UDP 传输；本脚本的远端探测用的是 TCP 握手，对这类节点天然不适用，TCP 不通不代表节点真的不可用
   const nodeTypeStr = String(nodeInfo.type || "").toLowerCase();
-  const isUdpProtocol =
-    nodeTypeStr.includes("hysteria") || nodeTypeStr.includes("wireguard");
+  const isUdpProtocol = nodeTypeStr.includes("hysteria") || nodeTypeStr
+    .includes("wireguard");
 
   let conclusion = "";
   if (!remote.available) {
     conclusion = "❓ 数据不足，无法完成远端探测判断";
   } else {
     const cnBlocked = remote.cnTotalCount > 0 && remote.cnReachableCount === 0;
-    const overseasOk =
-      remote.overseasReachableCount >= OVERSEAS_REACHABLE_THRESHOLD;
+    const overseasOk = remote.overseasReachableCount >=
+      OVERSEAS_REACHABLE_THRESHOLD;
     const localBlocked = !direct.ok || !node.ok;
 
     if (localBlocked && cnBlocked && overseasOk) {
-      conclusion = `🚫 该 IP 疑似被 GFW 定向阻断\n(本机与大陆探针均无法连通，但海外 ${remote.overseasReachableCount}/${remote.overseasTotalCount} 个探针可达)`;
+      conclusion =
+        `🚫 该 IP 疑似被 GFW 定向阻断\n(本机与大陆探针均无法连通，但海外 ${remote.overseasReachableCount}/${remote.overseasTotalCount} 个探针可达)`;
     } else if (direct.ok && node.ok) {
       conclusion = "✅ 当前节点一切正常，可顺利连通";
     } else if (!direct.ok) {
       conclusion = "⚠️ 本机网络异常，可能为网络波动导致";
     } else if (!overseasOk && remote.overseasTotalCount > 0) {
-      conclusion = `💤 节点疑似已离线\n(海外探针仅 ${remote.overseasReachableCount}/${remote.overseasTotalCount} 个可达，非定向阻断特征)`;
+      conclusion =
+        `💤 节点疑似已离线\n(海外探针仅 ${remote.overseasReachableCount}/${remote.overseasTotalCount} 个可达，非定向阻断特征)`;
     } else {
       conclusion = "❓ 数据不足，无法精确判断";
     }
   }
 
   if (isUdpProtocol) {
-    conclusion +=
-      "\nℹ️ 该节点为 UDP 协议，远端检测使用 TCP 探测，无结果属于正常现象";
+    conclusion += "\nℹ️ 该节点为 UDP 协议，远端检测使用 TCP 探测，无结果属于正常现象";
   }
 
   textParts.push(`【诊断结论】\n${conclusion}`);
   htmlParts.push(
-    `<b>📋 诊断结论</b><br/>${escapeHtml(conclusion).replace(/\n/g, "<br/>")}`
-  );
+    `<b>📋 诊断结论</b><br/>${escapeHtml(conclusion).replace(/\n/g, "<br/>")}`);
 
   // 5. 目标节点信息
   const typeStr = nodeInfo.type ? ` · ${nodeInfo.type}` : "";
