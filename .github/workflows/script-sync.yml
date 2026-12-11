@@ -121,7 +121,10 @@ jobs:
           done
 
           # 总报告和待发布记录只有内容变化时才提交。
-          git add -- Res/vendor/report.md Res/vendor/pending-logs
+          git add -- Res/vendor/report.md
+          if [ -s "$PENDING_DIR/changelog.tsv" ]; then
+            git add -- "$PENDING_DIR"
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "Update ThirdParty sync report and pending logs"
             CHANGED=1
