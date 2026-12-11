@@ -744,7 +744,7 @@ func main() {
 
 // ------ 报告生成模块 ------
 // 来源报告和冲突报告统一在主流程中生成并写入。
-var sourceCountPattern = regexp.MustCompile(`(?m)(?:^最终保留规则：\s*|^\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*)([0-9]+)`)
+var sourceCountPattern = regexp.MustCompile(`(?m)(?:^最终保留规则：\s*|^\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*(?:<small>)?)([0-9]+)`)
 
 func reportFilePath(root string) (string, error) {
   return safePath(root, filepath.Join("Rules", "data", "report.md"))
@@ -918,8 +918,9 @@ func writeSourceReports(root string, ds []*dataSet) error {
 			break
 		}
 		if previousSource == "" {
+			sourceCell := "<small>" + strings.ReplaceAll(strings.ToUpper(name), "_", "<br>") + "</small>"
 			for _, line := range previousLines {
-				if strings.HasPrefix(line, "| "+markdownCode(strings.ToUpper(name))+" |") {
+				if strings.HasPrefix(line, "| "+sourceCell+" |") || strings.HasPrefix(line, "| "+markdownCode(strings.ToUpper(name))+" |") {
 					previousSource = line
 					break
 				}
