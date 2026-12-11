@@ -28,18 +28,26 @@ const METHOD = $request.method,
   PATHs = url.pathname.split("/").filter(Boolean);
 log(`⚠ METHOD: ${METHOD}, HOST: ${HOST}, PATH: ${PATH}`, "");
 // 解析格式
-const FORMAT = (
-  $request.headers?.["Content-Type"] ?? $request.headers?.["content-type"]
-)?.split(";")?.[0];
+const FORMAT = ($request.headers?.["Content-Type"] ?? $request.headers?.[
+  "content-type"
+])?.split(";")?.[0];
 log(`⚠ FORMAT: ${FORMAT}`, "");
 !(async () => {
   // 读取设置
-  const { Settings, Caches, Configs } = setENV("BiliIntl", "Global", Database);
+  const {
+    Settings,
+    Caches,
+    Configs
+  } = setENV("BiliIntl", "Global", Database);
   switch (Settings.Switch) {
     case true:
     default:
       // 创建空数据
-      let body = { code: 0, message: "0", data: {} };
+      let body = {
+        "code": 0,
+        "message": "0",
+        "data": {}
+      };
       // 方法判断
       switch (METHOD) {
         case "POST":
@@ -91,7 +99,7 @@ log(`⚠ FORMAT: ${FORMAT}`, "");
             case "application/grpc+proto":
             case "application/octet-stream":
               break;
-          }
+          };
           break;
         case "GET":
         case "HEAD":
@@ -100,133 +108,99 @@ log(`⚠ FORMAT: ${FORMAT}`, "");
           // 解析链接
           switch (HOST) {
             case "www.bilibili.tv":
-              if (PATH.includes("/anime")) {
-                // 番剧-web
+              if (PATH.includes("/anime")) { // 番剧-web
                 $request.policy = Settings.Proxies["SEA"]; // 默认用SEA
-              } else if (PATH.includes("/play/")) {
-                // 番剧-播放页-web
+              } else if (PATH.includes("/play/")) { // 番剧-播放页-web
                 let epid = url.searchParams.get("ep_id");
                 log(`🚧 epid: ${epid}`, "");
                 if (Caches?.ep?.[epid]) {
-                  let availableLocales = Caches.ep[epid].filter((locale) =>
-                    Settings?.Locales.includes(locale)
-                  );
+                  let availableLocales = Caches.ep[epid].filter(locale =>
+                    Settings?.Locales.includes(locale));
                   log(`🚧 availableLocales: ${availableLocales}`, "");
-                  $request.policy =
-                    Settings.Proxies[
-                      availableLocales[
-                        Math.floor(Math.random() * availableLocales.length)
-                      ]
-                    ]; // 随机用一个
+                  $request.policy = Settings.Proxies[availableLocales[Math
+                    .floor(Math.random() * availableLocales.length)
+                    ]]; // 随机用一个
                 } else {
                   $request.policy = Settings.Proxies["SEA"]; // 默认用SEA
-                }
-              }
+                };
+              };
               break;
             case "api.bilibili.tv":
               switch (PATH) {
-                case "/intl/gateway/web/playurl": {
-                  // 番剧-播放地址-web
+                case "/intl/gateway/web/playurl": { // 番剧-播放地址-web
                   let epid = url.searchParams.get("ep_id");
                   log(`🚧 epid: ${epid}`, "");
                   if (Caches?.ep?.[epid]) {
-                    let availableLocales = Caches.ep[epid].filter((locale) =>
-                      Settings?.Locales.includes(locale)
-                    );
+                    let availableLocales = Caches.ep[epid].filter(locale =>
+                      Settings?.Locales.includes(locale));
                     log(`🚧 availableLocales: ${availableLocales}`, "");
-                    $request.policy =
-                      Settings.Proxies[
-                        availableLocales[
-                          Math.floor(Math.random() * availableLocales.length)
-                        ]
-                      ]; // 随机用一个
+                    $request.policy = Settings.Proxies[availableLocales[Math
+                      .floor(Math.random() * availableLocales.length)
+                      ]]; // 随机用一个
                   } else {
                     $request.policy = Settings.Proxies["SEA"]; // 默认用SEA
-                  }
+                  };
                   break;
-                }
-              }
+                };
+              };
               break;
             case "app.biliintl.com": // app
             case "passport.biliintl.com": // 登录
-              if (url.searchParams.get("s_locale")) {
-                // 处理系统语言_地区代码
+              if (url.searchParams.get("s_locale")) { // 处理系统语言_地区代码
                 let s_locale = url.searchParams.get("s_locale").split("_");
                 if (s_locale.length === 2) {
-                  url.searchParams.set("s_locale", `${s_locale[0]}_${"SG"}`);
-                }
-              }
-              if (url.searchParams.get("sim_code")) {
-                // 处理MNC
+                  url.searchParams.set("s_locale",
+                  `${s_locale[0]}_${"SG"}`);
+                };
+              };
+              if (url.searchParams.get("sim_code")) { // 处理MNC
                 url.searchParams.set("sim_code", "");
-              }
+              };
               $request.url = url.toString();
-              log(
-                `🚧 cookie: ${JSON.stringify($request.headers?.["cookie"] ?? $request.headers?.["Cookie"])}`,
-                ""
-              );
+              log(`🚧 cookie: ${JSON.stringify($request.headers?.["cookie"] ?? $request.headers?.["Cookie"])}`,
+                "");
               delete $request.headers["cookie"];
               delete $request.headers["Cookie"];
               switch (HOST) {
                 case "app.biliintl.com":
                   switch (PATH) {
-                    case "/intl/gateway/v2/ogv/playurl": {
-                      // 番剧-播放地址-ogv
+                    case "/intl/gateway/v2/ogv/playurl": { // 番剧-播放地址-ogv
                       let epid = url.searchParams.get("ep_id");
                       log(`🚧 epid: ${epid}`, "");
                       if (Caches?.ep?.[epid]) {
                         let availableLocales = Caches.ep[epid].filter(
-                          (locale) => Settings?.Locales.includes(locale)
-                        );
+                          locale => Settings?.Locales.includes(locale));
                         log(`🚧 availableLocales: ${availableLocales}`, "");
-                        $request.policy =
-                          Settings.Proxies[
-                            availableLocales[
-                              Math.floor(
-                                Math.random() * availableLocales.length
-                              )
-                            ]
-                          ]; // 随机用一个
+                        $request.policy = Settings.Proxies[availableLocales[
+                          Math.floor(Math.random() * availableLocales
+                            .length)]]; // 随机用一个
                       } else {
-                        let responses = await mutiFetch(
-                          $request,
-                          Settings.Proxies,
-                          Settings.Locales.filter((locale) => locale !== "CHN")
-                        ); // 国际版不含中国大陆
+                        let responses = await mutiFetch($request, Settings
+                          .Proxies, Settings.Locales.filter(locale =>
+                            locale !== "CHN")); // 国际版不含中国大陆
                         let availableLocales = checkLocales(responses);
-                        $response =
-                          responses[
-                            availableLocales[
-                              Math.floor(
-                                Math.random() * availableLocales.length
-                              )
-                            ]
-                          ]; // 随机用一个
-                      }
+                        $response = responses[availableLocales[Math.floor(
+                          Math.random() * availableLocales.length
+                          )]]; // 随机用一个
+                      };
                       break;
-                    }
+                    };
                     case "/intl/gateway/v2/app/search/v2": // 搜索-全部结果-app
                     case "/intl/gateway/v2/app/search/type": // 搜索-分类结果-app
-                      let { keyword, locale } = checkKeyword(
-                        url.searchParams.get("keyword")
-                      );
+                      let {
+                        keyword, locale
+                      } = checkKeyword(url.searchParams.get("keyword"));
                       url.searchParams.set("keyword", keyword);
                       $request.url = url.toString();
                       $request.policy = Settings.Proxies[locale];
                       break;
                     case "/intl/gateway/v2/ogv/view/app/season2": // 番剧-详情页-app
-                      let responses = await mutiFetch(
-                        $request,
-                        Settings.Proxies,
-                        Settings.Locales.filter((locale) => locale !== "CHN")
-                      ); // 国际版不含中国大陆
+                      let responses = await mutiFetch($request, Settings
+                        .Proxies, Settings.Locales.filter(locale =>
+                          locale !== "CHN")); // 国际版不含中国大陆
                       let availableLocales = checkLocales(responses);
-                      $response =
-                        responses[
-                          availableLocales[
-                            Math.floor(Math.random() * availableLocales.length)
-                          ]
-                        ]; // 随机用一个
+                      $response = responses[availableLocales[Math.floor(Math
+                        .random() * availableLocales.length)]]; // 随机用一个
                       let epid = url.searchParams.get("ep_id");
                       if (epid) {
                         log(`🚧 epid: ${epid}`, "");
@@ -235,24 +209,22 @@ log(`⚠ FORMAT: ${FORMAT}`, "");
                         newCaches.ep[epid] = availableLocales;
                         log(`newCaches = ${JSON.stringify(newCaches)}`);
                         let isSave = $Storage.setItem(
-                          "@BiliBili.Global.Caches",
-                          newCaches
-                        );
+                          "@BiliBili.Global.Caches", newCaches);
                         log(`$Storage.setItem ? ${isSave}`);
                       }
                       break;
-                  }
+                  };
                   break;
                 case "passport.biliintl.com": // 登录
                   break;
-              }
+              };
               break;
-          }
+          };
           break;
         case "CONNECT":
         case "TRACE":
           break;
-      }
+      };
       url.searchParams.set("type", infoGroup.type);
       $request.url = url.toString();
       log(`🚧 调试信息`, `$request.url: ${$request.url}`, "");
@@ -260,20 +232,22 @@ log(`⚠ FORMAT: ${FORMAT}`, "");
     case false:
       log(`⚠ 功能关闭`, "");
       break;
-  }
+  };
 })()
-  .catch((e) => logError(e))
+.catch((e) => logError(e))
   .finally(() => {
     switch ($response) {
       default: // 有构造回复数据，返回构造的回复数据
         //log(`🚧 finally`, `echo $response: ${JSON.stringify($response, null, 2)}`, "");
-        if ($response.headers?.["Content-Encoding"])
-          $response.headers["Content-Encoding"] = "identity";
-        if ($response.headers?.["content-encoding"])
-          $response.headers["content-encoding"] = "identity";
+        if ($response.headers?.["Content-Encoding"]) $response.headers[
+          "Content-Encoding"] = "identity";
+        if ($response.headers?.["content-encoding"]) $response.headers[
+          "content-encoding"] = "identity";
         switch ($platform) {
           default:
-            done({ response: $response });
+            done({
+              response: $response
+            });
             break;
           case "Quantumult X":
             if (!$response.status) $response.status = "HTTP/1.1 200 OK";
@@ -282,14 +256,14 @@ log(`⚠ FORMAT: ${FORMAT}`, "");
             delete $response.headers?.["Transfer-Encoding"];
             done($response);
             break;
-        }
+        };
         break;
       case undefined: // 无构造回复数据，发送修改的请求数据
         //log(`🚧 finally`, `$request: ${JSON.stringify($request, null, 2)}`, "");
         done($request);
         break;
-    }
-  });
+    };
+  })
 
 /***************** Function *****************/
 /**
@@ -300,14 +274,11 @@ log(`⚠ FORMAT: ${FORMAT}`, "");
  */
 function isResponseAvailability(response = {}) {
   log(`☑️ Determine Response Availability`, "");
-  log(
-    `statusCode: ${response.statusCode}`,
-    `headers: ${JSON.stringify(response.headers)}`,
-    ""
-  );
-  const FORMAT = (
-    response?.headers?.["Content-Type"] ?? response?.headers?.["content-type"]
-  )?.split(";")?.[0];
+  log(`statusCode: ${response.statusCode}`,
+    `headers: ${JSON.stringify(response.headers)}`, "");
+  const FORMAT = (response?.headers?.["Content-Type"] ?? response?.headers?.[
+    "content-type"
+  ])?.split(";")?.[0];
   log(`🚧 Determine Response Availability`, `FORMAT: ${FORMAT}`, "");
   let isAvailable = true;
   switch (response?.statusCode) {
@@ -315,28 +286,22 @@ function isResponseAvailability(response = {}) {
       switch (FORMAT) {
         case "application/grpc":
         case "application/grpc+proto":
-          switch (
-            response?.headers?.["Grpc-Message"] ??
-            response?.headers?.["grpc-message"]
-          ) {
+          switch (response?.headers?.["Grpc-Message"] ?? response?.headers?.[
+              "grpc-message"
+            ]) {
             case "0":
               isAvailable = true;
               break;
             case undefined:
-              if (
-                parseInt(
-                  response?.headers?.["content-length"] ??
-                    response?.headers?.["Content-Length"]
-                ) < 1200
-              )
-                isAvailable = false;
+              if (parseInt(response?.headers?.["content-length"] ?? response
+                  ?.headers?.["Content-Length"]) < 1200) isAvailable = false;
               else isAvailable = true;
               break;
             case "-404":
             default:
               isAvailable = false;
               break;
-          }
+          };
           break;
         case "text/json":
         case "application/json":
@@ -355,7 +320,7 @@ function isResponseAvailability(response = {}) {
                     default:
                       isAvailable = false;
                       break;
-                  }
+                  };
                   break;
                 case "shjd":
                 case undefined:
@@ -368,7 +333,7 @@ function isResponseAvailability(response = {}) {
                     case undefined:
                       isAvailable = false;
                       break;
-                  }
+                  };
                   switch (data?.dialog?.code) {
                     case undefined:
                       isAvailable = true;
@@ -377,9 +342,9 @@ function isResponseAvailability(response = {}) {
                     default:
                       isAvailable = false;
                       break;
-                  }
+                  };
                   break;
-              }
+              };
               break;
             case "-404": // 啥都木有
             case "-10403":
@@ -387,12 +352,12 @@ function isResponseAvailability(response = {}) {
             default:
               isAvailable = false;
               break;
-          }
+          };
           break;
         case "text/html":
           isAvailable = true;
           break;
-      }
+      };
       break;
     case 403:
     case 404:
@@ -400,10 +365,10 @@ function isResponseAvailability(response = {}) {
     default:
       isAvailable = false;
       break;
-  }
+  };
   log(`✅ Determine Response Availability`, `isAvailable:${isAvailable}`, "");
   return isAvailable;
-}
+};
 
 /**
  * mutiFetch
@@ -416,22 +381,25 @@ function isResponseAvailability(response = {}) {
 async function mutiFetch(request = {}, proxies = {}, locales = []) {
   log(`☑️ mutiFetch`, `locales: $: {locales}`, "");
   let responses = {};
-  await Promise.allSettled(
-    locales.map(async (locale) => {
-      responses[locale] = await fetch(request, { policy: proxies[locale] });
+  await Promise.allSettled(locales.map(async locale => {
+    responses[locale] = await fetch(request, {
+      "policy": proxies[locale]
     })
-  );
+  }));
   for (let locale in responses) {
     if (!isResponseAvailability(responses[locale])) delete responses[locale];
-  }
+  };
   let availableLocales = Object.keys(responses);
   log(`☑️ mutiFetch`, `availableLocales: ${availableLocales}`, "");
-  let locale =
-    availableLocales[Math.floor(Math.random() * availableLocales.length)];
+  let locale = availableLocales[Math.floor(Math.random() * availableLocales
+    .length)];
   request.policy = proxies[locale];
   let response = responses[locale];
   log(`✅ mutiFetch`, `locale: ${locale}`, "");
-  return { request, response };
+  return {
+    request,
+    response
+  };
 }
 
 /**
@@ -469,10 +437,10 @@ function checkKeyword(keyword = "", delimiter = " ") {
       keywords.pop();
       keyword = keywords.join(delimiter);
       break;
-    //case "MO":
-    //case "mo":
-    //case "MAC":
-    //case "mac":
+      //case "MO":
+      //case "mo":
+      //case "MAC":
+      //case "mac":
     case "澳":
     case "澳门":
     case "🇲🇴":
@@ -490,10 +458,10 @@ function checkKeyword(keyword = "", delimiter = " ") {
       keywords.pop();
       keyword = keywords.join(delimiter);
       break;
-    //case "US":
-    //case "us":
+      //case "US":
+      //case "us":
     case "USA":
-    //case "美":
+      //case "美":
     case "美国":
     case "🇺🇸":
       locale = "USA";
@@ -503,7 +471,7 @@ function checkKeyword(keyword = "", delimiter = " ") {
     case "SG":
     case "sg":
     case "SGP":
-    //case "新":
+      //case "新":
     case "新加坡":
     case "🇸🇬":
       locale = "SGP";
@@ -520,17 +488,20 @@ function checkKeyword(keyword = "", delimiter = " ") {
       keywords.pop();
       keyword = keywords.join(delimiter);
       break;
-    //case "MY":
-    //case "my":
+      //case "MY":
+      //case "my":
     case "MYS":
-    //case "马":
+      //case "马":
     case "马来西亚":
     case "🇲🇾":
       locale = "MYS";
       keywords.pop();
       keyword = keywords.join(delimiter);
       break;
-  }
+  };
   log(`🎉 Check Search Keyword`, `Keyword: ${keyword}, Locale: ${locale}`, "");
-  return { keyword, locale };
-}
+  return {
+    keyword,
+    locale
+  };
+};
