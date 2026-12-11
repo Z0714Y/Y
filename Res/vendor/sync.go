@@ -4,7 +4,6 @@ package main
 
 import (
 	"bytes"
-	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -374,7 +373,7 @@ func readPrefixes(raw json.RawMessage) ([]dynamicPrefix, error) {
 	return nil, errors.New("无法识别动态文件配置")
 }
 
-// request 通过 HTTPS 请求资源，并处理重试、响应大小和访问限制。
+// request 通过 HTTPS 请求资源，并处理重试与访问限制。
 func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error) {
 	if strings.Contains(rawURL, "/releases/latest-prerelease/download/") {
 		resolved, err := s.latestPrereleaseURL(rawURL)
@@ -391,10 +390,8 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 	lastStatus := 0
 	lastURL := rawURL
 	for attempt := 0; attempt < 3; attempt++ {
-		ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
-		req, reqErr := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+		req, reqErr := http.NewRequest(http.MethodGet, rawURL, nil)
 		if reqErr != nil {
-			cancel()
 			return nil, 0, "", reqErr
 		}
 		req.Header.Set("User-Agent", ua)
@@ -416,7 +413,6 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		resp, doErr := s.client.Do(req)
 		if doErr != nil {
-			cancel()
 			lastErr = doErr
 			if attempt < 2 {
 				time.Sleep(2 * time.Second)
@@ -426,7 +422,6 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		body, readErr := io.ReadAll(resp.Body)
 		resp.Body.Close()
-		cancel()
 		if readErr != nil {
 			lastErr = readErr
 			if attempt < 2 {
@@ -853,7 +848,7 @@ func formatJS(body []byte) ([]byte, error) {
 	return out.Bytes(), nil
 }
 
-// atomicWrite 通过临时文件和校验安全写入目标文件。
+// atomicWrite 通过临时文件安全写入目标文件。
 func atomicWrite(file string, data []byte) error {
 	if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
 		return err
