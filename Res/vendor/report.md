@@ -1,14 +1,18 @@
-生成时间：2026-12-11 15:07:10（北京时间 UTC+8）
+生成时间：2026-12-11 17:43:28（北京时间 UTC+8）
 
 ## 统计
 
-目录 25 · 资源 1353 · 插件 268 · 脚本 850 · 其他 235
-新增 1353 · 更新 0 · 删除 0 · 无变化 0
-下载失败 0 · 写入失败 0 · 格式化失败 0 · 上游空文件 0
+目录 25 · 资源 1333 · 插件 268 · 脚本 830 · 其他 235
+新增 1331 · 更新 0 · 删除 0 · 无变化 0
+下载失败 2 · 写入失败 0 · 格式化失败 0 · 上游空文件 0
 
 ## 异常
 
-无
+### 下载失败
+
+- Res/vendor/source/chavyleung/wanda/wanda.cookie.js · HTTP 404 · HTTP 404
+- Res/vendor/source/chavyleung/wanda/wanda.js · HTTP 404 · HTTP 404
+
 
 ## 更新
 
@@ -478,8 +482,6 @@
 - 处理 Res/vendor/parsed/RuCu6/js/bilibili.json.js · 新增成功
 - 原始 Res/vendor/source/RuCu6/js/cainiao.js · 新增成功
 - 处理 Res/vendor/parsed/RuCu6/js/cainiao.js · 新增成功
-- 原始 Res/vendor/source/RuCu6/js/caiyun.js · 新增成功
-- 处理 Res/vendor/parsed/RuCu6/js/caiyun.js · 新增成功
 - 原始 Res/vendor/source/RuCu6/js/music163.js · 新增成功
 - 处理 Res/vendor/parsed/RuCu6/js/music163.js · 新增成功
 - 原始 Res/vendor/source/RuCu6/js/pornhub.js · 新增成功
@@ -2126,10 +2128,6 @@
 - 处理 Res/vendor/parsed/chavyleung/videoqq/videoqq.cookie.js · 新增成功
 - 原始 Res/vendor/source/chavyleung/videoqq/videoqq.js · 新增成功
 - 处理 Res/vendor/parsed/chavyleung/videoqq/videoqq.js · 新增成功
-- 原始 Res/vendor/source/chavyleung/wanda/wanda.cookie.js · 新增成功
-- 处理 Res/vendor/parsed/chavyleung/wanda/wanda.cookie.js · 新增成功
-- 原始 Res/vendor/source/chavyleung/wanda/wanda.js · 新增成功
-- 处理 Res/vendor/parsed/chavyleung/wanda/wanda.js · 新增成功
 - 原始 Res/vendor/source/chavyleung/wmmeituan/wmmeituan.cookie.js · 新增成功
 - 处理 Res/vendor/parsed/chavyleung/wmmeituan/wmmeituan.cookie.js · 新增成功
 - 原始 Res/vendor/source/chavyleung/wmmeituan/wmmeituan.js · 新增成功
@@ -2286,8 +2284,6 @@
 - 处理 Res/vendor/parsed/ddgksf2013/Rewrite/Html/General.conf · 新增成功
 - 原始 Res/vendor/source/ddgksf2013/Rewrite/Html/Q-Search.conf · 新增成功
 - 处理 Res/vendor/parsed/ddgksf2013/Rewrite/Html/Q-Search.conf · 新增成功
-- 原始 Res/vendor/source/ddgksf2013/Scripts/12306.js · 新增成功
-- 处理 Res/vendor/parsed/ddgksf2013/Scripts/12306.js · 新增成功
 - 原始 Res/vendor/source/ddgksf2013/Scripts/123pan.js · 新增成功
 - 处理 Res/vendor/parsed/ddgksf2013/Scripts/123pan.js · 新增成功
 - 原始 Res/vendor/source/ddgksf2013/Scripts/18comic.js · 新增成功
@@ -2602,18 +2598,12 @@
 - 处理 Res/vendor/parsed/gholts/scripts/youtube.ump.js · 新增成功
 - 原始 Res/vendor/source/kelee/Loon/plugin/amap.lpx · 新增成功
 - 处理 Res/vendor/parsed/kelee/Loon/plugin/amap.lpx · 新增成功
-- 原始 Res/vendor/source/kelee/js/12306.js · 新增成功
-- 处理 Res/vendor/parsed/kelee/js/12306.js · 新增成功
 - 原始 Res/vendor/source/kelee/js/baidusearch.js · 新增成功
 - 处理 Res/vendor/parsed/kelee/js/baidusearch.js · 新增成功
 - 原始 Res/vendor/source/kelee/js/bilibili.protobuf.request.js · 新增成功
 - 处理 Res/vendor/parsed/kelee/js/bilibili.protobuf.request.js · 新增成功
 - 原始 Res/vendor/source/kelee/js/bilibili.protobuf.response.js · 新增成功
 - 处理 Res/vendor/parsed/kelee/js/bilibili.protobuf.response.js · 新增成功
-- 原始 Res/vendor/source/kelee/js/ipatool.appstore.js · 新增成功
-- 处理 Res/vendor/parsed/kelee/js/ipatool.appstore.js · 新增成功
-- 原始 Res/vendor/source/kelee/js/ipatool.installer.js · 新增成功
-- 处理 Res/vendor/parsed/kelee/js/ipatool.installer.js · 新增成功
 - 原始 Res/vendor/source/kelee/js/ithome.js · 新增成功
 - 处理 Res/vendor/parsed/kelee/js/ithome.js · 新增成功
 - 原始 Res/vendor/source/kelee/js/neteasecloudmusic.js · 新增成功
@@ -2638,12 +2628,10 @@
 - 处理 Res/vendor/parsed/kelee/js/youtube.response.js · 新增成功
 - 原始 Res/vendor/source/kelee/js/zhihu.js · 新增成功
 - 处理 Res/vendor/parsed/kelee/js/zhihu.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/Sparkle/Loon/plugin/bilibili.lpx · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/Sparkle/Loon/plugin/bilibili.lpx · 新增成功
-- 原始 Res/vendor/source/kokoryh/Sparkle/Surge/module/bilibili.sgmodule · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/Sparkle/Surge/module/bilibili.sgmodule · 新增成功
-- 原始 Res/vendor/source/kokoryh/Sparkle/Surge/module/missav.sgmodule · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/Sparkle/Surge/module/missav.sgmodule · 新增成功
+- 原始 Res/vendor/source/kokoryh/Sparkle/bilibili.lpx · 新增成功
+- 处理 Res/vendor/parsed/kokoryh/Sparkle/bilibili.lpx · 新增成功
+- 原始 Res/vendor/source/kokoryh/Sparkle/bilibili.sgmodule · 新增成功
+- 处理 Res/vendor/parsed/kokoryh/Sparkle/bilibili.sgmodule · 新增成功
 - 原始 Res/vendor/source/kokoryh/Sparkle/js/bilibili.json.js · 新增成功
 - 处理 Res/vendor/parsed/kokoryh/Sparkle/js/bilibili.json.js · 新增成功
 - 原始 Res/vendor/source/kokoryh/Sparkle/js/bilibili.protobuf.request.js · 新增成功
@@ -2652,14 +2640,10 @@
 - 处理 Res/vendor/parsed/kokoryh/Sparkle/js/bilibili.protobuf.response.js · 新增成功
 - 原始 Res/vendor/source/kokoryh/Sparkle/js/webpage.missav.js · 新增成功
 - 处理 Res/vendor/parsed/kokoryh/Sparkle/js/webpage.missav.js · 新增成功
+- 原始 Res/vendor/source/kokoryh/Sparkle/missav.sgmodule · 新增成功
+- 处理 Res/vendor/parsed/kokoryh/Sparkle/missav.sgmodule · 新增成功
 - 原始 Res/vendor/source/kokoryh/Surge/module/bilibili.dev.sgmodule · 新增成功
 - 处理 Res/vendor/parsed/kokoryh/Surge/module/bilibili.dev.sgmodule · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/12306.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/12306.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/abc.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/abc.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/amap.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/amap.js · 新增成功
 - 原始 Res/vendor/source/kokoryh/js/dev/bili-auto-region.js · 新增成功
 - 处理 Res/vendor/parsed/kokoryh/js/dev/bili-auto-region.js · 新增成功
 - 原始 Res/vendor/source/kokoryh/js/dev/bili-suit-diy.js · 新增成功
@@ -2672,30 +2656,6 @@
 - 处理 Res/vendor/parsed/kokoryh/js/dev/bilibili.json.js · 新增成功
 - 原始 Res/vendor/source/kokoryh/js/dev/bilibili.protobuf.alt.js · 新增成功
 - 处理 Res/vendor/parsed/kokoryh/js/dev/bilibili.protobuf.alt.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/clock.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/clock.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/ip.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/ip.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/ip2.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/ip2.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/ip3.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/ip3.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/kuwo.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/kuwo.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/moyu-amap.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/moyu-amap.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/moyu-bilibili.json.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/moyu-bilibili.json.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/network-change.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/network-change.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/qq-news.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/qq-news.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/self-use.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/self-use.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/spotify.protobuf.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/spotify.protobuf.js · 新增成功
-- 原始 Res/vendor/source/kokoryh/js/dev/weibo.json.js · 新增成功
-- 处理 Res/vendor/parsed/kokoryh/js/dev/weibo.json.js · 新增成功
 - 原始 Res/vendor/source/test/testa.js · 新增成功
 - 处理 Res/vendor/parsed/test/testa.js · 新增成功
 - 原始 Res/vendor/source/test/testb.js · 新增成功
