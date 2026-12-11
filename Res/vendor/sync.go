@@ -845,6 +845,7 @@ func isNonJavaScript(body []byte) bool {
 				continue
 			}
 		}
+		line = strings.ReplaceAll(line, "\\\\/", "/")
 		line = strings.ReplaceAll(line, "\\/", "/")
 		if ruleRE.MatchString(line) || rewriteRE.MatchString(line) || taskRE.MatchString(line) || taskLineRE.MatchString(line) || settingRE.MatchString(line) || sourceRE.MatchString(line) {
 			found = true
