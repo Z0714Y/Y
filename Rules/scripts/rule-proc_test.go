@@ -213,6 +213,19 @@ func TestSortRules(t *testing.T) {
 
 
 
+func TestSourceCountPattern(t *testing.T) {
+	for _, line := range []string{
+		"| <small>V2FLY</small> | <small>远程</small> | <small>成功</small> | <small>1234</small> |",
+		"| `V2FLY` | 远程 | 成功 | 1234 |",
+		"最终保留规则：1234",
+	} {
+		match := sourceCountPattern.FindStringSubmatch(line)
+		if len(match) != 2 || match[1] != "1234" {
+			t.Errorf("sourceCountPattern did not match %q: %v", line, match)
+		}
+	}
+}
+
 func TestReportTextEscaping(t *testing.T) {
 	if got, want := escapeWorkflowCommand("a:b,c%\r\n", true), "a%3Ab%2Cc%25%0D%0A"; got != want {
 		t.Fatalf("escapeWorkflowCommand() = %q, want %q", got, want)
