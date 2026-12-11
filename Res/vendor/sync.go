@@ -883,34 +883,57 @@ func makeDiff(old, current []byte) string {
 	if err != nil {
 		return ""
 	}
-	defer os.Remove(oldFile.Name())
-	newFile, err := os.CreateTemp("", "sync-new-*.tmp")
-	if err != nil {
+	defer func() {
 		oldFile.Close()
+		os.Remove(oldFile.Name())
+	}()
+	if _, err := oldFile.Write(old); err != nil {
 		return ""
 	}
-	defer os.Remove(newFile.Name())
-	oldFile.Write(old)
-	newFile.Write(current)
-	oldFile.Close()
-	newFile.Close()
+	if err := oldFile.Close(); err != nil {
+		return ""
+	}
+
+	newFile, err := os.CreateTemp("", "sync-new-*.tmp")
+	if err != nil {
+		return ""
+	}
+	defer func() {
+		newFile.Close()
+		os.Remove(newFile.Name())
+	}()
+	if _, err := newFile.Write(current); err != nil {
+		return ""
+	}
+	if err := newFile.Close(); err != nil {
+		return ""
+	}
+
+	cmd := exec.Command("diff", "-U3", "--label", "旧版", "--label", "新版", oldFile.Name(), newFile.Name())
+	out, err := cmd.Output()
+	if err != nil {
+		var exitErr *exec.ExitError
+		if !errors.As(err, &exitErr) || exitErr.ExitCode() != 1 {
+			return ""
+		}
+	}
+	if len(out) == 0 {
+		return ""
+	}
+
 	diffFile, err := os.CreateTemp("", "sync-diff-*.patch")
 	if err != nil {
 		return ""
 	}
-	diffPath := diffFile.Name()
-	diffFile.Close()
-	cmd := exec.Command("diff", "-U3", "--label", "旧版", "--label", "新版", oldFile.Name(), newFile.Name())
-	out, _ := cmd.Output()
-	if len(out) == 0 {
-		os.Remove(diffPath)
+	defer os.Remove(diffFile.Name())
+	if _, err := diffFile.Write(out); err != nil {
+		diffFile.Close()
 		return ""
 	}
-	if err := os.WriteFile(diffPath, out, 0600); err != nil {
-		os.Remove(diffPath)
+	if err := diffFile.Close(); err != nil {
 		return ""
 	}
-	return diffPath
+	return diffFile.Name()
 }
 
 // writeJSON 将数据序列化为 JSON 并写入文件。
