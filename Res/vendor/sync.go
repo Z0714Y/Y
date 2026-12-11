@@ -207,7 +207,6 @@ func run() error {
 		seenKeys[src.Key] = true
 		seenTargets[src.Target] = src.Name
 		groupID := len(m.Groups)
-		g := group{Name: src.Name}
 		keys := make([]string, 0, len(src.Files))
 		for rawURL := range src.Files {
 			keys = append(keys, rawURL)
@@ -247,7 +246,7 @@ func run() error {
 				tasks = append(tasks, syncTask{src: src, groupID: groupID, remoteURL: remoteURL, name: name, prefix: item.Prefix})
 			}
 		}
-		m.Groups = append(m.Groups, g)
+		m.Groups = append(m.Groups, group{Name: src.Name})
 	}
 
 	seenFiles := make(map[string]string, len(tasks))
@@ -649,6 +648,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		formatted, err := formatJS(body)
 		<-s.formatSem
 		if err != nil {
+			// 仅跳过当前文件的格式化，仍同步原始内容，不影响后续任务。
 			formatStatus = "失败"
 			formatError = err.Error()
 			fmt.Printf("::warning title=格式化失败::%s | %v | 保留原始下载内容\n", name, err)
