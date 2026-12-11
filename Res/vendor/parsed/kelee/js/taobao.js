@@ -9,9 +9,8 @@ let body = $response.body;
 
 switch (isResp) {
   // 淘宝-开屏视频广告
-  case /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.cloudvideo\.video\.query/.test(
-    url
-  ):
+  case /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.cloudvideo\.video\.query/
+  .test(url):
     try {
       let obj = JSON.parse(body);
       if (obj?.data?.duration) {
@@ -31,10 +30,9 @@ switch (isResp) {
       console.log(`淘宝-开屏视频广告, 出现异常: ` + err);
     }
     break;
-  // 淘宝-开屏图片广告
-  case /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get/.test(
-    url
-  ):
+    // 淘宝-开屏图片广告
+  case /^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get/
+  .test(url):
     try {
       let obj = JSON.parse(body);
       if (obj?.data?.containers?.splash_home_base) {
@@ -75,7 +73,7 @@ switch (isResp) {
       console.log(`淘宝-开屏图片广告, 出现异常: ` + err);
     }
     break;
-  // 淘宝-开屏活动
+    // 淘宝-开屏活动
   case /^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json/.test(url):
     try {
       let obj = JSON.parse(body);
@@ -100,4 +98,6 @@ switch (isResp) {
     $done({});
 }
 
-$done({ body });
+$done({
+  body
+});

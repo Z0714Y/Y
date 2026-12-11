@@ -4,8 +4,8 @@ by 可莉
 */
 
 (() => {
-  if (typeof $response === "undefined" || !$response?.body) {
-    console.log("无响应体或$response未定义");
+  if (typeof $response === 'undefined' || !$response?.body) {
+    console.log('无响应体或$response未定义');
     return $done({});
   }
 
@@ -21,9 +21,9 @@ by 可莉
 
   if (Array.isArray(body?.media)) {
     const originalLength = body.media.length;
-    body.media = body.media.filter((item) => {
-      if (item && typeof item === "object" && "type" in item) {
-        return item.type !== "video";
+    body.media = body.media.filter(item => {
+      if (item && typeof item === 'object' && 'type' in item) {
+        return item.type !== 'video';
       }
       return true;
     });
@@ -34,11 +34,7 @@ by 可莉
     }
   }
 
-  $done(
-    modified
-      ? {
-          body: JSON.stringify(body)
-        }
-      : {}
-  );
+  $done(modified ? {
+    body: JSON.stringify(body),
+  } : {});
 })();

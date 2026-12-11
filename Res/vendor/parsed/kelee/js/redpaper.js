@@ -9,9 +9,8 @@ let obj = JSON.parse($response.body);
 
 if (url.includes("/v1/interaction/comment/video/download")) {
   // 评论区实况照片保存请求
-  let commitsCache = JSON.parse(
-    $persistentStore.read("redBookCommentLivePhoto")
-  ); // 读取持久化存储
+  let commitsCache = JSON.parse($persistentStore.read(
+    "redBookCommentLivePhoto")); // 读取持久化存储
   if (commitsCache) {
     let commitsRsp = commitsCache;
     if (commitsRsp?.livePhotos?.length > 0 && obj?.data?.video) {
@@ -23,10 +22,8 @@ if (url.includes("/v1/interaction/comment/video/download")) {
       }
     }
   }
-} else if (
-  url.includes("/v1/note/imagefeed") ||
-  url.includes("/v2/note/feed")
-) {
+} else if (url.includes("/v1/note/imagefeed") || url.includes(
+  "/v2/note/feed")) {
   // 信息流 图片
   let newDatas = [];
   if (obj?.data?.[0]?.note_list?.length > 0) {
@@ -48,17 +45,16 @@ if (url.includes("/v1/interaction/comment/video/download")) {
       }
       if (item?.share_info?.function_entries?.length > 0) {
         // 视频下载限制
-        const additem = { type: "video_download" };
+        const additem = {
+          type: "video_download"
+        };
         // 检查是否存在 video_download 并获取其索引
-        let videoDownloadIndex = item.share_info.function_entries.findIndex(
-          (i) => i?.type === "video_download"
-        );
+        let videoDownloadIndex = item.share_info.function_entries.findIndex((
+          i) => i?.type === "video_download");
         if (videoDownloadIndex !== -1) {
           // 如果存在，将其移动到数组的第一个位置
           let videoDownloadEntry = item.share_info.function_entries.splice(
-            videoDownloadIndex,
-            1
-          )[0];
+            videoDownloadIndex, 1)[0];
           item.share_info.function_entries.splice(0, 0, videoDownloadEntry);
         } else {
           // 如果不存在，在数组开头添加一个新的 video_download 对象
@@ -67,10 +63,8 @@ if (url.includes("/v1/interaction/comment/video/download")) {
       }
       if (item?.images_list?.length > 0) {
         for (let i of item.images_list) {
-          if (
-            i.hasOwnProperty("live_photo_file_id") &&
-            i.hasOwnProperty("live_photo")
-          ) {
+          if (i.hasOwnProperty("live_photo_file_id") && i.hasOwnProperty(
+              "live_photo")) {
             if (
               i?.live_photo_file_id &&
               i?.live_photo?.media?.video_id &&
@@ -84,10 +78,8 @@ if (url.includes("/v1/interaction/comment/video/download")) {
               newDatas.push(myData);
             }
             // 写入持久化存储
-            $persistentStore.write(
-              JSON.stringify(newDatas),
-              "redBookLivePhoto"
-            );
+            $persistentStore.write(JSON.stringify(newDatas),
+            "redBookLivePhoto");
           }
         }
       }
@@ -95,32 +87,40 @@ if (url.includes("/v1/interaction/comment/video/download")) {
   }
 } else if (url.includes("/v1/note/live_photo/save")) {
   // 实况照片保存请求
-  let livePhoto = JSON.parse($persistentStore.read("redBookLivePhoto")); // 读取持久化存储
+  let livePhoto = JSON.parse($persistentStore.read(
+  "redBookLivePhoto")); // 读取持久化存储
   if (obj?.data?.datas?.length > 0) {
     // 原始数据没问题 交换url数据
     if (livePhoto?.length > 0) {
       obj.data.datas.forEach((itemA) => {
         livePhoto.forEach((itemB) => {
           if (itemB?.file_id === itemA?.file_id && itemA?.url) {
-            itemA.url = itemA.url.replace(/^https?:\/\/.*\.mp4/g, itemB.url);
+            itemA.url = itemA.url.replace(/^https?:\/\/.*\.mp4/g, itemB
+              .url);
           }
         });
       });
     }
   } else {
     // 原始数据有问题 强制返回成功响应
-    obj = { code: 0, success: true, msg: "成功", data: { datas: livePhoto } };
+    obj = {
+      code: 0,
+      success: true,
+      msg: "成功",
+      data: {
+        datas: livePhoto
+      }
+    };
   }
 } else if (url.includes("/v1/system/service/ui/config")) {
   // 整体 ui 配置
   if (obj?.data?.sideConfigHomepage?.componentConfig?.sidebar_config_cny_2025) {
     obj.data.sideConfigHomepage.componentConfig.sidebar_config_cny_2025 = {};
   }
-  if (
-    obj?.data?.sideConfigPersonalPage?.componentConfig?.sidebar_config_cny_2025
-  ) {
-    obj.data.sideConfigPersonalPage.componentConfig.sidebar_config_cny_2025 =
-      {};
+  if (obj?.data?.sideConfigPersonalPage?.componentConfig
+    ?.sidebar_config_cny_2025) {
+    obj.data.sideConfigPersonalPage.componentConfig
+    .sidebar_config_cny_2025 = {};
   }
 } else if (url.includes("/v1/system_service/config")) {
   // 整体配置
@@ -132,14 +132,8 @@ if (url.includes("/v1/interaction/comment/video/download")) {
   }
 } else if (url.includes("/v2/note/widgets")) {
   // 详情页小部件
-  const item = [
-    "cooperate_binds",
-    "generic",
-    "note_next_step",
-    "widget_list",
-    "widgets_nbb",
-    "widgets_ncb",
-    "widgets_ndb"
+  const item = ["cooperate_binds", "generic", "note_next_step", "widget_list",
+    "widgets_nbb", "widgets_ncb", "widgets_ndb"
   ];
   // cooperate_binds合作品牌 note_next_step活动 widget_list猜你想搜 widgets_nbb相关搜索
   if (obj?.data) {
@@ -165,9 +159,8 @@ if (url.includes("/v1/interaction/comment/video/download")) {
   // 关注页信息流 可能感兴趣的人
   if (obj?.data?.items?.length > 0) {
     // 白名单
-    obj.data.items = obj.data.items.filter(
-      (i) => i?.recommend_reason === "friend_post"
-    );
+    obj.data.items = obj.data.items.filter((i) => i?.recommend_reason ===
+      "friend_post");
   }
 } else if (url.includes("/v3/note/videofeed")) {
   // 信息流 视频
@@ -181,17 +174,16 @@ if (url.includes("/v1/interaction/comment/video/download")) {
       }
       if (item?.share_info?.function_entries?.length > 0) {
         // 视频下载限制
-        const additem = { type: "video_download" };
+        const additem = {
+          type: "video_download"
+        };
         // 检查是否存在 video_download 并获取其索引
-        let videoDownloadIndex = item.share_info.function_entries.findIndex(
-          (i) => i?.type === "video_download"
-        );
+        let videoDownloadIndex = item.share_info.function_entries.findIndex((
+          i) => i?.type === "video_download");
         if (videoDownloadIndex !== -1) {
           // 如果存在，将其移动到数组的第一个位置
           let videoDownloadEntry = item.share_info.function_entries.splice(
-            videoDownloadIndex,
-            1
-          )[0];
+            videoDownloadIndex, 1)[0];
           item.share_info.function_entries.splice(0, 0, videoDownloadEntry);
         } else {
           // 如果不存在，在数组开头添加一个新的 video_download 对象
@@ -204,9 +196,8 @@ if (url.includes("/v1/interaction/comment/video/download")) {
   // 关注列表
   if (obj?.data?.items?.length > 0) {
     // recommend_user可能感兴趣的人
-    obj.data.items = obj.data.items.filter(
-      (i) => !["recommend_user"].includes(i?.recommend_reason)
-    );
+    obj.data.items = obj.data.items.filter((i) => !["recommend_user"].includes(i
+      ?.recommend_reason));
   }
 } else if (url.includes("/v4/note/videofeed")) {
   // 信息流 视频
@@ -225,10 +216,8 @@ if (url.includes("/v1/interaction/comment/video/download")) {
         }
       }
       if (item?.model_type === "note") {
-        if (
-          item?.id &&
-          item?.video_info_v2?.media?.stream?.h265?.[0]?.master_url
-        ) {
+        if (item?.id && item?.video_info_v2?.media?.stream?.h265?.[0]
+          ?.master_url) {
           let myData = {
             id: item.id,
             url: item.video_info_v2.media.stream.h265[0].master_url
@@ -237,17 +226,16 @@ if (url.includes("/v1/interaction/comment/video/download")) {
         }
         if (item?.share_info?.function_entries?.length > 0) {
           // 视频下载限制
-          const additem = { type: "video_download" };
+          const additem = {
+            type: "video_download"
+          };
           // 检查是否存在 video_download 并获取其索引
-          let videoDownloadIndex = item.share_info.function_entries.findIndex(
-            (i) => i?.type === "video_download"
-          );
+          let videoDownloadIndex = item.share_info.function_entries.findIndex((
+            i) => i?.type === "video_download");
           if (videoDownloadIndex !== -1) {
             // 如果存在，将其移动到数组的第一个位置
             let videoDownloadEntry = item.share_info.function_entries.splice(
-              videoDownloadIndex,
-              1
-            )[0];
+              videoDownloadIndex, 1)[0];
             item.share_info.function_entries.splice(0, 0, videoDownloadEntry);
           } else {
             // 如果不存在，在数组开头添加一个新的 video_download 对象
@@ -264,18 +252,16 @@ if (url.includes("/v1/interaction/comment/video/download")) {
       }
       obj.data = modDatas;
     }
-    $persistentStore.write(JSON.stringify(newDatas), "redBookVideoFeed"); // 普通视频 写入持久化存储
+    $persistentStore.write(JSON.stringify(newDatas),
+    "redBookVideoFeed"); // 普通视频 写入持久化存储
   }
-  let videoFeedUnlock = JSON.parse(
-    $persistentStore.read("redBookVideoFeedUnlock")
-  ); // 禁止保存的视频 读取持久化存储
+  let videoFeedUnlock = JSON.parse($persistentStore.read(
+    "redBookVideoFeedUnlock")); // 禁止保存的视频 读取持久化存储
   if (videoFeedUnlock?.gayhub === "rucu6") {
     if (obj?.data?.length > 0) {
       for (let item of obj.data) {
-        if (
-          item?.id &&
-          item?.video_info_v2?.media?.stream?.h265?.[0]?.master_url
-        ) {
+        if (item?.id && item?.video_info_v2?.media?.stream?.h265?.[0]
+          ?.master_url) {
           let myData = {
             id: item.id,
             url: item.video_info_v2.media.stream.h265[0].master_url
@@ -284,10 +270,8 @@ if (url.includes("/v1/interaction/comment/video/download")) {
         }
       }
     }
-    $persistentStore.write(
-      JSON.stringify(unlockDatas),
-      "redBookVideoFeedUnlock"
-    ); // 禁止保存的视频 写入持久化存储
+    $persistentStore.write(JSON.stringify(unlockDatas),
+      "redBookVideoFeedUnlock"); // 禁止保存的视频 写入持久化存储
   }
 } else if (url.includes("/v5/note/comment/list")) {
   // 处理评论区实况照片
@@ -346,32 +330,31 @@ if (url.includes("/v1/interaction/comment/video/download")) {
   }
   if (livePhotos?.length > 0) {
     let commitsRsp;
-    let commitsCache = JSON.parse(
-      $persistentStore.read("redBookCommentLivePhoto")
-    ); // 读取持久化存储
+    let commitsCache = JSON.parse($persistentStore.read(
+      "redBookCommentLivePhoto")); // 读取持久化存储
     if (!commitsCache) {
-      commitsRsp = { noteId: note_id, livePhotos: livePhotos };
+      commitsRsp = {
+        noteId: note_id,
+        livePhotos: livePhotos
+      };
     } else {
       commitsRsp = commitsCache;
       if (commitsRsp?.noteId === note_id) {
-        commitsRsp.livePhotos = deduplicateLivePhotos(
-          commitsRsp.livePhotos.concat(livePhotos)
-        );
+        commitsRsp.livePhotos = deduplicateLivePhotos(commitsRsp.livePhotos
+          .concat(livePhotos));
       } else {
-        commitsRsp = { noteId: note_id, livePhotos: livePhotos };
+        commitsRsp = {
+          noteId: note_id,
+          livePhotos: livePhotos
+        };
       }
     }
-    $persistentStore.write(
-      JSON.stringify(commitsRsp),
-      "redBookCommentLivePhoto"
-    ); // 评论区实况照片 写入持久化存储
+    $persistentStore.write(JSON.stringify(commitsRsp),
+      "redBookCommentLivePhoto"); // 评论区实况照片 写入持久化存储
   }
 } else if (url.includes("/v5/recommend/user/follow_recommend")) {
   // 用户详情页 你可能感兴趣的人
-  if (
-    obj?.data?.title === "你可能感兴趣的人" &&
-    obj?.data?.rec_users?.length > 0
-  ) {
+  if (obj?.data?.title === "你可能感兴趣的人" && obj?.data?.rec_users?.length > 0) {
     obj.data = {};
   }
 } else if (url.includes("/v6/homefeed")) {
@@ -408,10 +391,10 @@ if (url.includes("/v1/interaction/comment/video/download")) {
   }
 } else if (url.includes("/v10/note/video/save")) {
   // 视频保存请求
-  let videoFeed = JSON.parse($persistentStore.read("redBookVideoFeed")); // 普通视频 读取持久化存储
-  let videoFeedUnlock = JSON.parse(
-    $persistentStore.read("redBookVideoFeedUnlock")
-  ); // 禁止保存的视频 读取持久化存储
+  let videoFeed = JSON.parse($persistentStore.read(
+  "redBookVideoFeed")); // 普通视频 读取持久化存储
+  let videoFeedUnlock = JSON.parse($persistentStore.read(
+    "redBookVideoFeedUnlock")); // 禁止保存的视频 读取持久化存储
   if (obj?.data?.note_id && videoFeed?.length > 0) {
     for (let item of videoFeed) {
       if (item.id === obj.data.note_id) {
@@ -432,11 +415,11 @@ if (url.includes("/v1/interaction/comment/video/download")) {
       }
     }
   }
-  videoFeedUnlock = { gayhub: "rucu6" };
-  $persistentStore.write(
-    JSON.stringify(videoFeedUnlock),
-    "redBookVideoFeedUnlock"
-  );
+  videoFeedUnlock = {
+    gayhub: "rucu6"
+  };
+  $persistentStore.write(JSON.stringify(videoFeedUnlock),
+    "redBookVideoFeedUnlock");
 } else if (url.includes("/v10/search/notes")) {
   // 搜索结果
   if (obj?.data?.items?.length > 0) {
@@ -446,7 +429,9 @@ if (url.includes("/v1/interaction/comment/video/download")) {
   $done({});
 }
 
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});
 
 function deduplicateLivePhotos(livePhotos) {
   const seen = new Map();

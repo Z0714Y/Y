@@ -48,7 +48,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
     obj.show_push_splash_ad = false;
   }
   if (obj?.background_delay_display_time) {
-    obj.background_delay_display_time = 31536000; // 60 * 60 * 24 * 365 = 31536000
+    obj.background_delay_display_time =
+    31536000; // 60 * 60 * 24 * 365 = 31536000
   }
   if (obj?.lastAdShow_delay_display_time) {
     obj.lastAdShow_delay_display_time = 31536000;
@@ -68,7 +69,9 @@ if (url.includes("/interface/sdk/sdkad.php")) {
       item.endtime = "2040-01-01 23:59:59";
     }
   }
-  $done({ body: JSON.stringify(obj) + "OK" });
+  $done({
+    body: JSON.stringify(obj) + "OK"
+  });
 } else {
   let obj = JSON.parse(body);
   if (url.includes("/2/cardlist")) {
@@ -122,9 +125,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
   } else if (url.includes("/2/client/publisher_list")) {
     // 首页右上角按钮
     if (obj?.elements?.length > 0) {
-      obj.elements = obj.elements.filter((i) =>
-        ["写微博", "图片", "视频"].includes(i?.app_name)
-      );
+      obj.elements = obj.elements.filter((i) => ["写微博", "图片", "视频"].includes(i
+        ?.app_name));
     }
   } else if (url.includes("/2/comments/build_comments")) {
     // 评论区
@@ -240,9 +242,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
     }
   } else if (url.includes("/2/direct_messages/user_list")) {
     if (obj?.user_list?.length > 0) {
-      obj.user_list = obj.user_list.filter(
-        (i) => !["活动通知", "闪聊"].includes(i?.user?.name)
-      );
+      obj.user_list = obj.user_list.filter((i) => !["活动通知", "闪聊"].includes(i
+        ?.user?.name));
     }
   } else if (url.includes("/2/flowlist")) {
     // 关注列表
@@ -316,11 +317,7 @@ if (url.includes("/interface/sdk/sdkad.php")) {
                 if (i?.pageDatas?.length > 0) {
                   let newII = [];
                   for (let ii of i.pageDatas) {
-                    if (
-                      ["最新微博", "特别关注", "好友圈", "视频"].includes(
-                        ii?.title
-                      )
-                    ) {
+                    if (["最新微博", "特别关注", "好友圈", "视频"].includes(ii?.title)) {
                       // 白名单列表
                       newII.push(ii);
                     } else {
@@ -360,29 +357,24 @@ if (url.includes("/interface/sdk/sdkad.php")) {
     if (obj?.cards?.length > 0) {
       if (obj?.cards?.[0]?.card_group?.length > 0) {
         obj.cards[0].card_group = obj.cards[0].card_group.filter(
-          (c) =>
-            !(
-              c?.actionlog?.ext?.includes("ads_word") ||
-              c?.itemid?.includes("t:51") ||
-              c?.itemid?.includes("ads_word")
-            )
+          (c) => !(c?.actionlog?.ext?.includes("ads_word") || c?.itemid
+            ?.includes("t:51") || c?.itemid?.includes("ads_word"))
         );
       }
       obj.cards = obj.cards.filter(
         (i) =>
-          !(
-            i?.itemid?.includes("feed_-_invite") || // 超话里的好友
-            i?.itemid?.includes("infeed_friends_recommend") || // 好友关注
-            i?.itemid?.includes("infeed_may_interest_in") || // 你可能感兴趣的超话
-            i?.itemid?.includes("infeed_pagemanual3") || // 手动区域3
-            i?.itemid?.includes("infeed_weibo_mall") || // 微博小店
-            i?.mblog?.mblogtypename?.includes("广告")
-          )
+        !(
+          i?.itemid?.includes("feed_-_invite") || // 超话里的好友
+          i?.itemid?.includes("infeed_friends_recommend") || // 好友关注
+          i?.itemid?.includes("infeed_may_interest_in") || // 你可能感兴趣的超话
+          i?.itemid?.includes("infeed_pagemanual3") || // 手动区域3
+          i?.itemid?.includes("infeed_weibo_mall") || // 微博小店
+          i?.mblog?.mblogtypename?.includes("广告")
+        )
       );
     } else if (obj?.card_group?.length > 0) {
-      obj.card_group = obj.card_group.filter((i) =>
-        i?.desc?.includes("你可能感兴趣的超话")
-      );
+      obj.card_group = obj.card_group.filter((i) => i?.desc?.includes(
+        "你可能感兴趣的超话"));
     }
   } else if (url.includes("/2/profile/container_timeline")) {
     if (obj?.loadedInfo?.follow_guide_info) {
@@ -392,16 +384,12 @@ if (url.includes("/interface/sdk/sdkad.php")) {
     if (obj?.items?.length > 0) {
       let newItems = [];
       for (let item of obj.items) {
-        if (
-          item?.data?.left_hint?.[0]?.content === "全部微博(0)" &&
-          item?.data?.card_type === 216
-        ) {
+        if (item?.data?.left_hint?.[0]?.content === "全部微博(0)" && item?.data
+          ?.card_type === 216) {
           // 全部微博为0的博主
           break;
-        } else if (
-          /内容/.test(item?.data?.name) &&
-          item?.data?.card_type === 58
-        ) {
+        } else if (/内容/.test(item?.data?.name) && item?.data?.card_type ===
+          58) {
           // 个人微博页刷完后的推荐微博
           break;
         } else {
@@ -464,10 +452,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
                 // 移除生日祝福微博
                 continue;
               }
-              if (
-                item?.data?.title?.text !== "热门" &&
-                item?.data?.title?.structs?.length > 0
-              ) {
+              if (item?.data?.title?.text !== "热门" && item?.data?.title?.structs
+                ?.length > 0) {
                 // 移除赞过的微博 保留热门内容
                 continue;
               }
@@ -478,10 +464,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
       }
       obj.items = newItems;
     }
-  } else if (
-    url.includes("/2/profile/dealatt") ||
-    url.includes("/2/friendships/")
-  ) {
+  } else if (url.includes("/2/profile/dealatt") || url.includes(
+      "/2/friendships/")) {
     // 个人主页点击关注后展示菜单
     if (obj?.cards?.length > 0) {
       obj.cards = []; // 相关推荐卡片
@@ -528,10 +512,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
             for (let d of item.items) {
               if (d.itemId === "mainnums_friends") {
                 let s = d.click.modules[0].scheme;
-                d.click.modules[0].scheme = s.replace(
-                  "231093_-_selfrecomm",
-                  "231093_-_selffollowed"
-                );
+                d.click.modules[0].scheme = s.replace("231093_-_selfrecomm",
+                  "231093_-_selffollowed");
               }
             }
           }
@@ -540,10 +522,10 @@ if (url.includes("/interface/sdk/sdkad.php")) {
           if (item?.items?.length > 0) {
             item.items = item.items.filter(
               (i) =>
-                i?.itemId === "100505_-_album" || // 我的相册
-                i?.itemId === "100505_-_like" || // 赞/收藏
-                i?.itemId === "100505_-_watchhistory" || // 浏览记录
-                i?.itemId === "100505_-_draft" // 草稿箱
+              i?.itemId === "100505_-_album" || // 我的相册
+              i?.itemId === "100505_-_like" || // 赞/收藏
+              i?.itemId === "100505_-_watchhistory" || // 浏览记录
+              i?.itemId === "100505_-_draft" // 草稿箱
               // i?.itemId === "100505_-_pay" || // 我的钱包
               // i?.itemId === "100505_-_ordercenter" || // 我的订单
               // i?.itemId === "100505_-_productcenter" || // 创作中心
@@ -567,10 +549,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
             delete item.body; // 移除框内推广
           }
           newItems.push(item);
-        } else if (
-          itemId === "100505_-_chaohua" ||
-          itemId === "100505_-_recentlyuser"
-        ) {
+        } else if (itemId === "100505_-_chaohua" || itemId ===
+          "100505_-_recentlyuser") {
           newItems.push(item);
         } else {
           // 移除其他推广
@@ -703,9 +683,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
       obj.floating_window_show_interval = 31536000;
     }
     if (obj?.floating_windows?.length > 0) {
-      obj.floating_windows = obj.floating_windows.filter(
-        (i) => !/(?:^ad_?|red_pocket|ug_high_priority)/.test(i?.subtype)
-      );
+      obj.floating_windows = obj.floating_windows.filter((i) => !
+        /(?:^ad_?|red_pocket|ug_high_priority)/.test(i?.subtype));
     }
   } else if (url.includes("/2/search/")) {
     // 搜索页信息流
@@ -723,11 +702,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
             }
           } else if (item?.category === "card") {
             // 19热议等tab 22商业推广 118横版广告图片 206,249横版视频广告 208实况热聊 217错过了热词 236微博趋势 261奥运滚动横幅
-            if (
-              [19, 22, 118, 206, 208, 217, 236, 249, 261].includes(
-                item?.data?.card_type
-              )
-            ) {
+            if ([19, 22, 118, 206, 208, 217, 236, 249, 261].includes(item?.data
+                ?.card_type)) {
               continue;
             } else if (item?.data?.itemid === "ads_slide") {
               // 商业推广 主图 附图
@@ -753,9 +729,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
                 let newII = [];
                 for (let ii of item.items) {
                   // 118横版广告图片 182热议话题 217错过了热词 247横版视频广告 264微博趋势
-                  if (
-                    [118, 182, 192, 217, 247, 264].includes(ii?.data?.card_type)
-                  ) {
+                  if ([118, 182, 192, 217, 247, 264].includes(ii?.data
+                      ?.card_type)) {
                     continue;
                   } else if (ii?.data?.cate_id === "1114") {
                     // 微博趋势
@@ -778,11 +753,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
         let newChannels = [];
         for (let channel of obj.channelInfo.channels) {
           // 顶部标签栏 白名单
-          if (
-            ["band_channel", "discover_channel", "trends_channel"].includes(
-              channel?.key
-            )
-          ) {
+          if (["band_channel", "discover_channel", "trends_channel"].includes(
+              channel?.key)) {
             let payload = channel.payload;
             if (payload) {
               if (payload?.loadedInfo) {
@@ -791,7 +763,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
                   payload.loadedInfo.searchBarContent = [];
                 }
                 if (payload?.loadedInfo?.headerBack?.channelStyleMap) {
-                  delete payload.loadedInfo.headerBack.channelStyleMap; // 去除搜索背景图片
+                  delete payload.loadedInfo.headerBack
+                  .channelStyleMap; // 去除搜索背景图片
                 }
                 if (payload?.loadedInfo?.searchBarStyleInfo) {
                   delete payload.loadedInfo.searchBarStyleInfo; // 搜索框样式
@@ -808,11 +781,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
                     }
                   } else if (item?.category === "card") {
                     // 19热议等tab 22商业推广 118横版广告图片 206,249横版视频广告 208实况热聊 217错过了热词 236微博趋势 261奥运滚动横幅
-                    if (
-                      [19, 22, 118, 206, 208, 217, 236, 249, 261].includes(
-                        item?.data?.card_type
-                      )
-                    ) {
+                    if ([19, 22, 118, 206, 208, 217, 236, 249, 261].includes(
+                        item?.data?.card_type)) {
                       continue;
                     } else if (item?.data?.itemid === "ads_slide") {
                       // 商业推广 主图 附图
@@ -838,11 +808,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
                         let newII = [];
                         for (let ii of item.items) {
                           // 118横版广告图片 182热议话题 192横版好看视频 217错过了热词 247横版视频广告 264微博趋势
-                          if (
-                            [118, 182, 192, 217, 247, 264].includes(
-                              ii?.data?.card_type
-                            )
-                          ) {
+                          if ([118, 182, 192, 217, 247, 264].includes(ii?.data
+                              ?.card_type)) {
                             continue;
                           } else if (ii?.data?.cate_id === "1114") {
                             // 微博趋势
@@ -880,11 +847,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
         let newItems = [];
         for (let item of obj.header.data.items) {
           if (item?.category === "card") {
-            if (
-              [19, 22, 118, 206, 208, 217, 236, 249, 261].includes(
-                item?.data?.card_type
-              )
-            ) {
+            if ([19, 22, 118, 206, 208, 217, 236, 249, 261].includes(item?.data
+                ?.card_type)) {
               continue;
             }
             if (item?.data.hasOwnProperty("rank")) {
@@ -895,9 +859,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
             if (item?.items?.length > 0) {
               let newII = [];
               for (let i of item.items) {
-                if (
-                  [118, 182, 192, 217, 247, 264].includes(i?.data?.card_type)
-                ) {
+                if ([118, 182, 192, 217, 247, 264].includes(i?.data
+                  ?.card_type)) {
                   continue;
                 } else {
                   newII.push(i);
@@ -935,9 +898,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
       }
       if (obj?.footer?.data?.menus?.length > 0) {
         // 底部菜单
-        obj.footer.data.menus = obj.footer.data.menus.filter(
-          (i) => !/\d+_ai\./.test(i?.pic)
-        );
+        obj.footer.data.menus = obj.footer.data.menus.filter((i) => !/\d+_ai\./
+          .test(i?.pic));
       }
     }
     if (obj?.cards?.length > 0) {
@@ -950,10 +912,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
               // 先筛选card_group里面的card_type
               // 横版广告图
               continue;
-            } else if (
-              group?.card_type === 42 &&
-              group?.title_extra_text === "广告"
-            ) {
+            } else if (group?.card_type === 42 && group?.title_extra_text ===
+              "广告") {
               // 推荐品牌广告
               continue;
             } else if (group?.card_type === 3 && group?.pics?.length > 0) {
@@ -1044,22 +1004,15 @@ if (url.includes("/interface/sdk/sdkad.php")) {
                     // removeAvatar(ii?.data);
                     removeFeedAd(ii?.data); // 商品橱窗
                     // 3推广卡片 17相关搜索 22广告图 25智搜总结 30推荐博主 42,236智搜问答 89商品推广视频 101大家都在问 206推广视频
-                    if (
-                      [3, 17, 22, 30, 42, 89, 101, 206].includes(
-                        ii?.data?.card_type
-                      )
-                    ) {
+                    if ([3, 17, 22, 30, 42, 89, 101, 206].includes(ii?.data
+                        ?.card_type)) {
                       continue;
-                    } else if (
-                      ii?.data?.card_type === 4 &&
-                      ii?.data?.cate_id === "640"
-                    ) {
+                    } else if (ii?.data?.card_type === 4 && ii?.data
+                      ?.cate_id === "640") {
                       // 大家都在问
                       continue;
-                    } else if (
-                      ii?.data?.card_type === 42 &&
-                      ii?.data?.is_ads === true
-                    ) {
+                    } else if (ii?.data?.card_type === 42 && ii?.data
+                      ?.is_ads === true) {
                       // 商品推广desc
                       continue;
                     }
@@ -1097,16 +1050,12 @@ if (url.includes("/interface/sdk/sdkad.php")) {
         } else if (item?.category === "group" && item?.items?.length > 0) {
           // 博主好物种草 关注推荐
           continue;
-        } else if (
-          item?.category === "wboxcard" &&
-          item?.data?.card_type === 236
-        ) {
+        } else if (item?.category === "wboxcard" && item?.data?.card_type ===
+          236) {
           // 底部横版广告
           continue;
-        } else if (
-          item?.data?.itemid === "top_searching" &&
-          item?.data?.card_type === 248
-        ) {
+        } else if (item?.data?.itemid === "top_searching" && item?.data
+          ?.card_type === 248) {
           // 底部大家都在搜
           continue;
         } else {
@@ -1151,10 +1100,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
           // 广告 铁粉标记
           if (item?.data) {
             removeAvatar(item?.data); // 头像挂件,关注按钮
-            if (
-              item?.data?.card_type === 236 ||
-              item?.data?.itemid === "ai_summary_entrance_real_show"
-            ) {
+            if (item?.data?.card_type === 236 || item?.data?.itemid ===
+              "ai_summary_entrance_real_show") {
               // 罗伯特总结
               continue;
             }
@@ -1201,10 +1148,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
       }
       obj.items = newItems;
     }
-  } else if (
-    url.includes("/2/statuses/container_timeline_hot") ||
-    url.includes("/2/statuses/unread_hot_timeline")
-  ) {
+  } else if (url.includes("/2/statuses/container_timeline_hot") || url.includes(
+      "/2/statuses/unread_hot_timeline")) {
     // 首页推荐tab信息流
     for (let s of ["ad", "advertises", "trends", "headers"]) {
       if (obj?.[s]) {
@@ -1237,10 +1182,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
       }
       obj.statuses = newStatuses;
     }
-  } else if (
-    url.includes("/2/statuses/container_timeline?") ||
-    url.includes("/2/statuses/container_timeline_unread")
-  ) {
+  } else if (url.includes("/2/statuses/container_timeline?") || url.includes(
+      "/2/statuses/container_timeline_unread")) {
     if (obj?.loadedInfo?.headers) {
       delete obj.loadedInfo.headers; // 首页关注tab信息流
     }
@@ -1263,9 +1206,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
             }
             // 快转内容
             if (item?.status?.screen_name_suffix_new?.length > 0) {
-              if (
-                item?.status?.screen_name_suffix_new?.[3]?.content === "快转了"
-              ) {
+              if (item?.status?.screen_name_suffix_new?.[3]?.content ===
+                "快转了") {
                 continue;
               }
             }
@@ -1298,9 +1240,7 @@ if (url.includes("/interface/sdk/sdkad.php")) {
             }
             // 快转内容
             if (item?.data?.screen_name_suffix_new?.length > 0) {
-              if (
-                item?.data?.screen_name_suffix_new?.[3]?.content === "快转了"
-              ) {
+              if (item?.data?.screen_name_suffix_new?.[3]?.content === "快转了") {
                 continue;
               }
             }
@@ -1353,17 +1293,13 @@ if (url.includes("/interface/sdk/sdkad.php")) {
             // 4你可能感兴趣的超话 197你可能感兴趣的超话 236壁纸故事 1012热门超话
             continue;
           } else {
-            if (
-              item?.data?.card_type === 31 &&
-              item?.data?.hotwords?.length > 0
-            ) {
+            if (item?.data?.card_type === 31 && item?.data?.hotwords?.length >
+              0) {
               // 31 搜索框滚动热词
               item.data.hotwords = [];
             }
-            if (
-              item?.data?.card_type === 22 &&
-              item?.data.hasOwnProperty("card_ad_style")
-            ) {
+            if (item?.data?.card_type === 22 && item?.data.hasOwnProperty(
+                "card_ad_style")) {
               continue;
             }
             newItems.push(item);
@@ -1384,7 +1320,9 @@ if (url.includes("/interface/sdk/sdkad.php")) {
                   } else if (ii?.data?.itemid?.includes("tab_search_input")) {
                     // 保留搜索框
                     if (ii?.data?.hotwords) {
-                      ii.data.hotwords = [{ word: "搜索超话" }]; // 删除热搜词
+                      ii.data.hotwords = [{
+                        word: "搜索超话"
+                      }]; // 删除热搜词
                     }
                     newII.push(ii);
                   } else if (ii?.data?.itemid?.includes("poiRankList")) {
@@ -1553,9 +1491,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
     }
     // 广场页
     if (obj?.channelInfo?.channel_list?.length > 0) {
-      obj.channelInfo.channel_list = obj.channelInfo.channel_list.filter(
-        (t) => t?.title !== "广场"
-      );
+      obj.channelInfo.channel_list = obj.channelInfo.channel_list.filter((t) =>
+        t?.title !== "广场");
     }
   } else if (url.includes("/aj/appicon/list")) {
     if (obj?.data?.list?.length > 0) {
@@ -1583,10 +1520,8 @@ if (url.includes("/interface/sdk/sdkad.php")) {
         }
       }
     }
-  } else if (
-    url.includes("/wbapplua/wbpullad.lua") ||
-    url.includes("/preload/get_ad")
-  ) {
+  } else if (url.includes("/wbapplua/wbpullad.lua") || url.includes(
+      "/preload/get_ad")) {
     // 开屏广告
     if (obj?.cached_ad?.ads?.length > 0) {
       for (let item of obj.cached_ad.ads) {
@@ -1597,7 +1532,9 @@ if (url.includes("/interface/sdk/sdkad.php")) {
       }
     }
   }
-  $done({ body: JSON.stringify(obj) });
+  $done({
+    body: JSON.stringify(obj)
+  });
 }
 
 // 判断信息流
