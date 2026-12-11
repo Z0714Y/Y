@@ -248,7 +248,10 @@ jobs:
                 [[ "$STATUS" == "新增成功" ]] && CHANGE_SUMMARY="新增文件（未附全文）"
                 [[ "$STATUS" == "删除成功" ]] && CHANGE_SUMMARY="删除文件"
               fi
-              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · $CHANGE_SUMMARY"              if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
+              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · $CHANGE_SUMMARY"
+              COMMIT_BODY+=$'\n'
+              printf '**%s**（%s） · %s\n\n' "$PUBLIC_NAME" "$LABEL" "$CHANGE_SUMMARY" >> "$CHANGELOG_TMP"
+              if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
                 printf '<details>\n<summary>展开差异（+%s / -%s）</summary>\n\n' "$ADDED" "$REMOVED" >> "$CHANGELOG_TMP"
                 echo ' ```diff' | sed 's/^ //' >> "$CHANGELOG_TMP"
                 print_diff "$DIFF_PATH" >> "$CHANGELOG_TMP"
