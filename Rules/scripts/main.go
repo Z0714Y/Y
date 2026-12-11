@@ -549,9 +549,9 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
   return stats
 }
 
-func buildOutputHeader(name string, stats outputStatistics) []string {
+func buildOutputHeader(name string, stats outputStatistics, updated string) []string {
   typeCounts := stats.TypeCounts
-  header := []string{"# NAME: " + name, "# UPDATED: " + time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05"), "# REPO: https://github.com/Z0714Y/Y"}
+  header := []string{"# NAME: " + name, "# UPDATED: " + updated, "# REPO: https://github.com/Z0714Y/Y"}
   order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"}
   extra := []string{}
   for kind := range typeCounts {
@@ -587,22 +587,21 @@ func buildOutputHeader(name string, stats outputStatistics) []string {
 }
 
 // ------ 文件输出模块 ------
-// writeOutput 生成规则文件及统计信息，并避免无变化时重复写入。
-func writeOutput(d *dataSet) error {
-  // 为系统规则 GEOIP,CN 添加必要的前置空行。
-  formatOutputBody := func(body []string) []string {
-    formatted := make([]string, 0, len(body))
-    for _, line := range body {
-      if line == "GEOIP,CN" && len(formatted) > 0 && formatted[len(formatted)-1] != "" {
-        formatted = append(formatted, "")
-      }
-      formatted = append(formatted, line)
+// writeOutputFile 统一生成规则文件，并避免内容无变化时重复写入。
+func writeOutputFile(path string, body, old []string, stats outputStatistics, updated string) error {
+  formatted := make([]string, 0, len(body))
+  for _, line := range body {
+    if line == "GEOIP,CN" && len(formatted) > 0 && formatted[len(formatted)-1] != "" {
+      formatted = append(formatted, "")
     }
-    return formatted
+    formatted = append(formatted, line)
   }
-  // 比较规则文件内容时忽略更新时间，避免无变化时重复写入。
-  normalizeOutputTimestamp := func(content string) string {
-    lines := strings.Split(content, "\n")
+  header := buildOutputHeader(filepath.Base(path), stats, updated)
+  content := strings.TrimRight(strings.Join(append(header, formatted...), "\n"), "\n") + "\n"
+  oldContent := strings.Join(old, "\n")
+  newContent := strings.TrimSuffix(content, "\n")
+  normalizeTimestamp := func(value string) string {
+    lines := strings.Split(value, "\n")
     for i, line := range lines {
       if strings.HasPrefix(line, "# UPDATED: ") {
         lines[i] = "# UPDATED: <timestamp>"
@@ -611,24 +610,40 @@ func writeOutput(d *dataSet) error {
     }
     return strings.Join(lines, "\n")
   }
-  name := filepath.Base(d.Path)
-  stats := calculateOutputStatistics(d)
-  body := formatOutputBody(d.Body)
-  header := buildOutputHeader(name, stats)
-  content := strings.TrimRight(strings.Join(append(header, body...), "\n"), "\n") + "\n"
-  oldContent := strings.Join(d.Old, "\n")
-  newContent := strings.TrimSuffix(content, "\n")
-  if len(d.Old) > 0 && os.Getenv("RULE_FORCE_UPDATE") != "true" && normalizeOutputTimestamp(oldContent) == normalizeOutputTimestamp(newContent) {
-    writeLog(name + " unchanged; skip writing.")
+  if len(old) > 0 && os.Getenv("RULE_FORCE_UPDATE") != "true" && normalizeTimestamp(oldContent) == normalizeTimestamp(newContent) {
+    writeLog(filepath.Base(path) + " unchanged; skip writing.")
     return nil
   }
-  if err := writeAtomicFile(d.Path, []byte(content)); err != nil {
+  if err := writeAtomicFile(path, []byte(content)); err != nil {
     return err
   }
-  writeLog(fmt.Sprintf("Output: %s; added rules: %d; removed rules: %d; total unique rules: %d", d.Path, stats.Added, stats.Removed, len(stats.NewRules)))
+  writeLog(fmt.Sprintf("Output: %s; added rules: %d; removed rules: %d; total unique rules: %d", path, stats.Added, stats.Removed, len(stats.NewRules)))
   return nil
 }
 
+// writeOutput 生成通用规则文件。
+func writeOutput(d *dataSet, updated string) error {
+  return writeOutputFile(d.Path, d.Body, d.Old, calculateOutputStatistics(d), updated)
+}
+
+// writeLoonOutput 生成 Loon 简写规则文件，统计沿用通用规则数据。
+func writeLoonOutput(root string, d *dataSet, updated string) error {
+  relative, err := filepath.Rel(root, d.Path)
+  if err != nil {
+    return err
+  }
+  ext := filepath.Ext(relative)
+  relative = strings.TrimSuffix(relative, ext) + "-loon" + ext
+  path, err := safePath(root, relative)
+  if err != nil {
+    return err
+  }
+  old, err := linesFromFile(path)
+  if err != nil && !os.IsNotExist(err) {
+    return err
+  }
+  return writeOutputFile(path, convertLoonRules(d.Body), old, calculateOutputStatistics(d), updated)
+}
 
 
 // ------ 主流程模块 ------
@@ -708,8 +723,12 @@ func main() {
     writeLog("At least one input source failed; affected outputs and the conflict report are preserved.")
   }
   if len(successful) > 0 {
+    updated := time.Now().In(time.FixedZone("CST", 8*3600)).Format("2006-01-02 15:04:05")
     for _, d := range successful {
-      if e := writeOutput(d); e != nil {
+      if e := writeOutput(d, updated); e != nil {
+        fatal(e)
+      }
+      if e := writeLoonOutput(root, d, updated); e != nil {
         fatal(e)
       }
     }
