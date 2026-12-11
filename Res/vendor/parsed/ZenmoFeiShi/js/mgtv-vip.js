@@ -7,4 +7,6 @@ if (/[?&]ticket=/.test(url)) {
 } else {
   url += (url.indexOf("?") >= 0 ? "&" : "?") + "ticket=" + TICKET;
 }
-$done({ url });
+$done({
+  url
+});

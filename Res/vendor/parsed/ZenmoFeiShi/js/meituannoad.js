@@ -5,7 +5,7 @@ try {
 
   if (obj?.data) {
     if (Array.isArray(obj.data)) {
-      obj.data = obj.data.filter((item) => {
+      obj.data = obj.data.filter(item => {
         if (item && item.name) {
           return ["首页", "神券", "我的"].includes(item.name);
         }
@@ -23,4 +23,6 @@ try {
   console.log("处理响应出错: " + e);
 }
 
-$done({ body });
+$done({
+  body
+});

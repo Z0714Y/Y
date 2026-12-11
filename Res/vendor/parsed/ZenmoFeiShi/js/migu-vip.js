@@ -69,7 +69,8 @@ const H = {
   l_t: AUTH.l_t,
   csessionId: AUTH.clientId + AUTH.csid_suffix
 };
-const COOKIE = `MIGU_UID=${MIGU_UID}; REMEMBER_CODE=${MIGU_UID}; login_deviceId=${LOGIN_DEVICE_ID}`;
+const COOKIE =
+  `MIGU_UID=${MIGU_UID}; REMEMBER_CODE=${MIGU_UID}; login_deviceId=${LOGIN_DEVICE_ID}`;
 
 const headers = $request.headers;
 for (const k in H) {
@@ -80,4 +81,7 @@ for (const k in H) {
 headers["Cookie"] = COOKIE;
 if (headers["cookie"] !== undefined) headers["cookie"] = COOKIE;
 
-$done({ url, headers });
+$done({
+  url,
+  headers
+});

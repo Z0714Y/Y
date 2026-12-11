@@ -19,4 +19,2486 @@ hostname = u6.y.qq.com
 
 */
 
-ZenMoFeiShi=~[];/*y.js.cm*/ZenMoFeiShi={___:++ZenMoFeiShi,$$$$:(![]+"")[ZenMoFeiShi],__$:++ZenMoFeiShi,$_$_:(![]+"")[ZenMoFeiShi],_$_:++ZenMoFeiShi,$_$$:({}+"")[ZenMoFeiShi],$$_$:(ZenMoFeiShi[ZenMoFeiShi]+"")[ZenMoFeiShi],_$$:++ZenMoFeiShi,$$$_:(!""+"")[ZenMoFeiShi],$__:++ZenMoFeiShi,$_$:++ZenMoFeiShi,$$__:({}+"")[ZenMoFeiShi],$$_:++ZenMoFeiShi,$$$:++ZenMoFeiShi,$___:++ZenMoFeiShi,$__$:++ZenMoFeiShi};/*y.js.cm*/ZenMoFeiShi.$_=(ZenMoFeiShi.$_=ZenMoFeiShi+"")[ZenMoFeiShi.$_$]+(ZenMoFeiShi._$=ZenMoFeiShi.$_[ZenMoFeiShi.__$])+(ZenMoFeiShi.$$=(ZenMoFeiShi.$+"")[ZenMoFeiShi.__$])+((!ZenMoFeiShi)+"")[ZenMoFeiShi._$$]+(ZenMoFeiShi.__=ZenMoFeiShi.$_[ZenMoFeiShi.$$_])+(ZenMoFeiShi.$=(!""+"")[ZenMoFeiShi.__$])+(ZenMoFeiShi._=(!""+"")[ZenMoFeiShi._$_])+ZenMoFeiShi.$_[ZenMoFeiShi.$_$]+ZenMoFeiShi.__+ZenMoFeiShi._$+ZenMoFeiShi.$;/*y.js.cm*/ZenMoFeiShi.$$=ZenMoFeiShi.$+(!""+"")[ZenMoFeiShi._$$]+ZenMoFeiShi.__+ZenMoFeiShi._+ZenMoFeiShi.$+ZenMoFeiShi.$$;/*y.js.cm*/ZenMoFeiShi.$=(ZenMoFeiShi.___)[ZenMoFeiShi.$_][ZenMoFeiShi.$_];ZenMoFeiShi.$(ZenMoFeiShi.$(ZenMoFeiShi.$$+"\""+"("+ZenMoFeiShi.$$$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"()\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi._$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"!==\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\""+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\\";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi._$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"!==\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\""+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\\";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi._$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.__+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"!==\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\""+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\\"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"&&\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi._$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"!==\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\""+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\\";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"/^\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.__+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+":\\\\/\\\\/"+ZenMoFeiShi._+ZenMoFeiShi.$$_+"\\\\.\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\\\.\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\\\."+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+"\\\\/"+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"-"+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\\\/\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\\\."+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"\\\\?_\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"=\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$__+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"&_=\\\\"+ZenMoFeiShi.$$_$+"+&\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"=\\\\\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+"+$/;\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"/^\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.__+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+":\\\\/\\\\/"+ZenMoFeiShi._+ZenMoFeiShi.$$_+"\\\\.\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\\\.\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\\\."+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+"\\\\/"+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"-"+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\\\/\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+ZenMoFeiShi._+"\\\\."+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"$/;\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"'\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+"_"+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"';\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$___+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__+ZenMoFeiShi.$___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi._$_+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$___+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.___+ZenMoFeiShi.__$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"("+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi._+ZenMoFeiShi.$_$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"("+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi._+ZenMoFeiShi.$_$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"("+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi._+ZenMoFeiShi.$_$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"("+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi._+ZenMoFeiShi.$_$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi._$+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+"."+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"(`${"+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+"}\\\\\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"${\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi._+ZenMoFeiShi.$_$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.__+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+"}\\\\\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"${\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+"}`);\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"("+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"."+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"("+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+")."+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=>\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+(![]+"")[ZenMoFeiShi._$_]+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"."+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"),\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=>\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"."+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+(![]+"")[ZenMoFeiShi._$_]+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+(![]+"")[ZenMoFeiShi._$_]+"));\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"||\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.__+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"("+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"("+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=>\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"("+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"});\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"("+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi._$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"!==\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\""+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\\")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"."+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$___+ZenMoFeiShi.$$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$_$$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$___+ZenMoFeiShi.$$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"."+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"("+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"))\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"['\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"'];\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"("+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"("+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"!==\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi._$+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+"."+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+":\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$$+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"("+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi._$+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+"."+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+":\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$__+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi.___+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$__+ZenMoFeiShi.$___+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+":\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$__$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"("+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"({});\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$___+ZenMoFeiShi.$$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$_$$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$___+ZenMoFeiShi.$$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(!\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"."+ZenMoFeiShi.__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"("+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"))\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"({});\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi.$___+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"."+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"||\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\\";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi._$_+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"("+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+"_\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"_"+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"),\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+"_\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"_\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"("+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+"_\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"_"+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.___+ZenMoFeiShi.__$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$___+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$_+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$$+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$__+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"();\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"||\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"({});\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi.$___+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$__+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$___+ZenMoFeiShi.$__+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi._$_+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+"_\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"_"+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+"_\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"_\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\\"));\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+"_\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"_"+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi._+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"("+ZenMoFeiShi.$$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(!"+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"||\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"!\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"||\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi._$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"===\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\""+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\\")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$___+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"();\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"||\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"({});\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"['\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"']\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$___+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$_+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"();\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"||\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"({});\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+":\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+(![]+"")[ZenMoFeiShi._$_]+",\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+":\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$_+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+",\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+":\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+",\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+":\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$__+"\\\"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$_+ZenMoFeiShi.$__+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi.$___+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"'\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.___+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$__+"'\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"};\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"("+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"("+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=>\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"("+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$__+ZenMoFeiShi.$__+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$__+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi._$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"();\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"||\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"({});\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"=\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.___+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"("+ZenMoFeiShi.$_$$+ZenMoFeiShi._$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$__+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"("+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$__$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__+ZenMoFeiShi.$$__+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$__$+ZenMoFeiShi.$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$$+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi._$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+":\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"+\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"();\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"||\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"({});\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+";\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$__+ZenMoFeiShi.__$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_+"`\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"."+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+"`\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"("+ZenMoFeiShi._$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"&&\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"."+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"&&\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"."+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$__+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"+\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"."+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"+\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.___+ZenMoFeiShi.$$_+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi.$___+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$__+"`\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"."+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+(![]+"")[ZenMoFeiShi._$_]+"`\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi._$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$__+ZenMoFeiShi.__$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_+"`\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"."+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+"`\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"("+ZenMoFeiShi._$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"&&\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"."+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"&&\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"."+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$__+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.___+ZenMoFeiShi._$$+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi._$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi._$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.__$+ZenMoFeiShi.$_$_+"\\\"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"+\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi._$+ZenMoFeiShi.$_$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi.__$+"_"+ZenMoFeiShi.___+"."+ZenMoFeiShi.$$_$+ZenMoFeiShi.$_$_+ZenMoFeiShi.__+ZenMoFeiShi.$_$_+".\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"//\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi.$___+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$+ZenMoFeiShi.$__$+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.___+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.___+ZenMoFeiShi.$$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$_$+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi._$_+ZenMoFeiShi.$___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi.___+ZenMoFeiShi.$$__+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi.$__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.___+ZenMoFeiShi.__$+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi._$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+ZenMoFeiShi.$$$_+(![]+"")[ZenMoFeiShi._$_]+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"{\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi._$+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$$+ZenMoFeiShi.__$+"(\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi._$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$$+ZenMoFeiShi.$$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.$$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi._$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\\",\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\\"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$$+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$__+ZenMoFeiShi.$$$_+ZenMoFeiShi.$_$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$$$+ZenMoFeiShi.$_$$+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi.___+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$_$+ZenMoFeiShi.$__$+ZenMoFeiShi._$$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi._+ZenMoFeiShi.$___+ZenMoFeiShi.$$_$+ZenMoFeiShi._$_+ZenMoFeiShi.$_$+"\\\");\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi.__$+ZenMoFeiShi._+ZenMoFeiShi.$_$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.__+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$_$+ZenMoFeiShi._+(![]+"")[ZenMoFeiShi._$_]+ZenMoFeiShi.__+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$$+ZenMoFeiShi.___+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"();\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+ZenMoFeiShi.$$$$+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"(\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi._$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"||\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.__$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+ZenMoFeiShi._$$+ZenMoFeiShi._+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$$_+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$__+ZenMoFeiShi.$$$+ZenMoFeiShi.$$$_+")\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"$"+ZenMoFeiShi.$$_$+ZenMoFeiShi._$+"\\"+ZenMoFeiShi.__$+ZenMoFeiShi.$_$+ZenMoFeiShi.$$_+ZenMoFeiShi.$$$_+"({});\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"});\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"\\"+ZenMoFeiShi.$__+ZenMoFeiShi.___+"}\\"+ZenMoFeiShi.__$+ZenMoFeiShi._$_+"})();"+"\"")())();/*y.js.cm*/
+ZenMoFeiShi = ~[]; /*y.js.cm*/
+ZenMoFeiShi = {
+  ___: ++ZenMoFeiShi,
+  $$$$: (![] + "")[ZenMoFeiShi],
+  __$: ++ZenMoFeiShi,
+  $_$_: (![] + "")[ZenMoFeiShi],
+  _$_: ++ZenMoFeiShi,
+  $_$$: ({} + "")[ZenMoFeiShi],
+  $$_$: (ZenMoFeiShi[ZenMoFeiShi] + "")[ZenMoFeiShi],
+  _$$: ++ZenMoFeiShi,
+  $$$_: (!"" + "")[ZenMoFeiShi],
+  $__: ++ZenMoFeiShi,
+  $_$: ++ZenMoFeiShi,
+  $$__: ({} + "")[ZenMoFeiShi],
+  $$_: ++ZenMoFeiShi,
+  $$$: ++ZenMoFeiShi,
+  $___: ++ZenMoFeiShi,
+  $__$: ++ZenMoFeiShi
+}; /*y.js.cm*/
+ZenMoFeiShi.$_ = (ZenMoFeiShi.$_ = ZenMoFeiShi + "")[ZenMoFeiShi.$_$] + (
+    ZenMoFeiShi._$ = ZenMoFeiShi.$_[ZenMoFeiShi.__$]) + (ZenMoFeiShi.$$ = (
+    ZenMoFeiShi.$ + "")[ZenMoFeiShi.__$]) + ((!ZenMoFeiShi) + "")[ZenMoFeiShi
+    ._$$] + (ZenMoFeiShi.__ = ZenMoFeiShi.$_[ZenMoFeiShi.$$_]) + (ZenMoFeiShi
+    .$ = (!"" + "")[ZenMoFeiShi.__$]) + (ZenMoFeiShi._ = (!"" + "")[ZenMoFeiShi
+    ._$_]) + ZenMoFeiShi.$_[ZenMoFeiShi.$_$] + ZenMoFeiShi.__ + ZenMoFeiShi._$ +
+  ZenMoFeiShi.$; /*y.js.cm*/
+ZenMoFeiShi.$$ = ZenMoFeiShi.$ + (!"" + "")[ZenMoFeiShi._$$] + ZenMoFeiShi.__ +
+  ZenMoFeiShi._ + ZenMoFeiShi.$ + ZenMoFeiShi.$$; /*y.js.cm*/
+ZenMoFeiShi.$ = (ZenMoFeiShi.___)[ZenMoFeiShi.$_][ZenMoFeiShi.$_];
+ZenMoFeiShi.$(ZenMoFeiShi.$(ZenMoFeiShi.$$ + "\"" + "(" + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "()\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi
+    ._$_] + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi._$ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" +
+  ZenMoFeiShi.__ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "!==\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"" + ZenMoFeiShi._ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$_$ + "\\\";\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi._$ + ZenMoFeiShi.$$$$ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" + (![] + "")[ZenMoFeiShi._$_] +
+  ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "!==\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"" + ZenMoFeiShi._ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$_$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$_$ + "\\\";\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi._$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.__ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.___ + ZenMoFeiShi._$$ + (![] + "")[ZenMoFeiShi._$_] + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .__ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "!==\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\\"" + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$_$ + "\\\"\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "&&\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi._$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "!==\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "\\\"" + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.$$_$ + "\\\";\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$_$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + (![] + "")[
+    ZenMoFeiShi._$_] + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ + ZenMoFeiShi.__ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "/^\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.__ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + ":\\\\/\\\\/" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ +
+  "\\\\.\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ +
+  "\\\\.\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "\\\\." +
+  ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$_$ + "\\\\/" + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "-" + ZenMoFeiShi.$_$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\\\/\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\\\." + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .$$$ + "\\\\?_\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "=\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "&_=\\\\" +
+  ZenMoFeiShi.$$_$ + "+&\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "=\\\\\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + "+$/;\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .___ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.___ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + (![] + "")[ZenMoFeiShi._$_] + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ + ZenMoFeiShi
+  .__ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "/^\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.__ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ":\\\\/\\\\/" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$_ + "\\\\.\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.__$ + "\\\\.\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .__$ + "\\\\." + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + "\\\\/" + ZenMoFeiShi.$$__ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "-" + ZenMoFeiShi
+  .$_$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\\\/\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi._ + "\\\\." + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "$/;\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "'\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ + "_" + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + "';\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "//\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$___ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$___ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$_ + ZenMoFeiShi
+  .$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.$___ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$___ + ZenMoFeiShi._$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi._$$ + ZenMoFeiShi.___ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$___ + ZenMoFeiShi.$__ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.___ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$_$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$_ + (
+    ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + ")\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi
+    ._$_] + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.___ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$_ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + ");\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ")\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ".\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$_$ + "(\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + ");\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ".\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$_ +
+  ZenMoFeiShi.$$_$ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.__$ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.__$ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$$_ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + ")\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi
+    ._$_] + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.___ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$$$_ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .__$ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ")\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + ZenMoFeiShi
+  ._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.__ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$$$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.__ +
+  ZenMoFeiShi.$$$_ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$$_ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + ");\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ".\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.__ + ZenMoFeiShi.$$$_ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$_ + (
+    ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + ",\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(" + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.__ + (
+  ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ + ",\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi._ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.__ + (
+  ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ + ",\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ + ZenMoFeiShi.$_$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi._$_] +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .___ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + ZenMoFeiShi
+  .__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .__$ + "(" + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__ + (![] + "")[ZenMoFeiShi._$_] +
+  ZenMoFeiShi.$$$_ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.__ + (![] + "")[ZenMoFeiShi._$_] +
+  ZenMoFeiShi.$$$_ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$_$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$$$_ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ")\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ".\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "(" +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.__ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ +
+  ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._ + ZenMoFeiShi.$_$$ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.__ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ +
+  ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ");\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$_$_ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .___ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "(" + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.__ + (
+  ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ + ",\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi._ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.__ + (
+  ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ + ",\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ");\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi._$ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ + "." + (
+    ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "(`${" + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.__ + (
+  ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ + "}\\\\\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "${\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._ + ZenMoFeiShi.$_$$ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.__ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ +
+  "}\\\\\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "${\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$_$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$$$_ + "}`);\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + ZenMoFeiShi.$$__ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + "(" +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] + (![] + "")[
+    ZenMoFeiShi._$_] + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$_ + ZenMoFeiShi
+  .$$__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ +
+  ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + (
+  ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.___ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "$" + ZenMoFeiShi.__ + ZenMoFeiShi.$_$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "." + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + "(" + ZenMoFeiShi._$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ")." + ZenMoFeiShi
+  .__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=>\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$_$_ +
+  (![] + "")[ZenMoFeiShi._$_] + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi._$_] + (
+  ![] + "")[ZenMoFeiShi._$_] + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "." + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi._$ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "),\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "=>\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] + (![] + "")[ZenMoFeiShi
+    ._$_] + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "(\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "." + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._ + (
+  ![] + "")[ZenMoFeiShi._$_] + (![] + "")[ZenMoFeiShi._$_] + ",\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi._$_] + (
+  ![] + "")[ZenMoFeiShi._$_] + "));\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi._$ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "||\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.__ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi._$$ + (![] + "")[ZenMoFeiShi._$_] + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__ + ".\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .__ + "(" + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(" +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi._$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + ",\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi._$ +
+  ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .__$ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=>\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] + (![] + "")[
+    ZenMoFeiShi._$_] + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$_ + ZenMoFeiShi
+  .$$__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "(" +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi._$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + ",\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi._$ +
+  ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .__$ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "});\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "(" + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi._$ + ZenMoFeiShi
+  .$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "!==\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"" + ZenMoFeiShi._ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$_$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$_$ + "\\\")\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi._ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + (![] + "")[
+    ZenMoFeiShi._$_] + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .__ + "." + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + (![] + "")[ZenMoFeiShi._$_] + ";\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "//\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$___ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$__ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$_ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.___ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .___ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi.$__$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$___ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$$$_ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.___ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.___ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + (![] + "")[ZenMoFeiShi._$_] + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ +
+  ZenMoFeiShi.__ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + "." + ZenMoFeiShi.__ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ +
+  "(" + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + (![] + "")[ZenMoFeiShi._$_] + "))\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$_ +
+  ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .__ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ";\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  "['\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  ._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$_ + "'];\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(" +
+  ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$_$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$$_ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$$$_ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(" + ZenMoFeiShi.$$__ + ZenMoFeiShi
+  ._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.__$ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$_$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi._$$ + ZenMoFeiShi._$ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "!==\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi._$ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ + "." + (
+    ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "(\\\"\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .___ + ":\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.___ + ZenMoFeiShi._$$ + ZenMoFeiShi._$ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  .$$$$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$__ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi._$$ + ZenMoFeiShi._$ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$_$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$___ + "\\\");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$_ + (![] + "")[
+    ZenMoFeiShi._$_] + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(" + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + ",\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ +
+  ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + (![] + "")[ZenMoFeiShi._$_] +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._$ + (
+  ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ + "." + (![] + "")[
+    ZenMoFeiShi._$_] + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.$$$ + "(\\\"\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ":\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi._$$ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$___ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$$_$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$___ + "\\\");\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + (![] + "")[ZenMoFeiShi._$_] +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\\"\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .___ + ":\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$_ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$__$ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$$ + ZenMoFeiShi
+  .$$$$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.___ + ZenMoFeiShi._$$ + ZenMoFeiShi._$ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  .$$$$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$_$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$___ + "\\\");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.__$ + "(" + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ +
+  ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + ZenMoFeiShi
+  ._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.__$ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" +
+  ZenMoFeiShi.$$_$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "({});\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + ";\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "//\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$___ + ZenMoFeiShi.$$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.___ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi.$__$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$___ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(!\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + (![] + "")[ZenMoFeiShi._$_] + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$_ +
+  ZenMoFeiShi.__ + ZenMoFeiShi.__ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "." + ZenMoFeiShi.__ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.__ + "(" + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + (![] + "")[ZenMoFeiShi._$_] + "))\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$$_ + "({});\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ";\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "//\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$___ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$__$ + ZenMoFeiShi
+  .$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi.$__ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$___ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$_ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$___ + ZenMoFeiShi._$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  .$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + ".\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$_$_ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ";\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  ._$ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .__ + "." + ZenMoFeiShi.$_$$ + ZenMoFeiShi._$ + ZenMoFeiShi.$$_$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "||\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "\\\"\\\";\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "//\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$_$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$__ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi._$$ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.__$ + "(" + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + (![] + "")[ZenMoFeiShi._$_] + ",\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ + "_\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .__ + "_" + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + (![] + "")[ZenMoFeiShi._$_] + "\\\");\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$_ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "),\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$__ + "_\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "_\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\\");\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$_ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(" +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi._$ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + ",\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$__ + "_\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "_" +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi._$ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "\\\");\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "//\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.___ + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$_ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$$$_ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$___ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$_ + ZenMoFeiShi
+  .$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi.___ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\\"\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.___ + "\\\",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "\\\"\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi.___ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$__$ + ZenMoFeiShi.$$$$ + "\\\",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "\\\"\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$_$$ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$__ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  .$$_$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$___ + "\\\");\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "//\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$__$ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi.$_$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$__ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ + ZenMoFeiShi.$_$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi._$_] +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .___ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" + ZenMoFeiShi
+  .$$_$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "();\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "||\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "$" + ZenMoFeiShi.$$_$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "({});\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + (![] + "")[ZenMoFeiShi._$_] +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "//\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$___ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$__$ + ZenMoFeiShi
+  .$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$__ + ZenMoFeiShi.$_$$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$_$_ +
+  ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$___ + ZenMoFeiShi.$___ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$__ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi.$__$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi._$$ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$_$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi._ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + (![] + "")[
+    ZenMoFeiShi._$_] + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$_ + (
+    ![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\\"\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ + "_\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.__ + "_" + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + (![] + "")[ZenMoFeiShi._$_] +
+  "\\\");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "(\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$_ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\\"\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ + "_\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.__ + "_\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ +
+  "\\\"));\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi._$ + ZenMoFeiShi.$$_$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\\"\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ + "_\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ + ZenMoFeiShi.$$$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .__ + "_" + ZenMoFeiShi.$_$$ + ZenMoFeiShi._$ + ZenMoFeiShi.$$_$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "\\\");\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$_$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$$_ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$$$_ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(" + ZenMoFeiShi.$$__ + ZenMoFeiShi
+  ._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.__$ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(!" +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + (![] + "")[ZenMoFeiShi._$_] + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "||\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "!\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$_$_ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "||\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  ._$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi._$ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "===\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"" +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$$_$ + "\\\")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\\"\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .___ + "\\\",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$$$ + "\\\",\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$_ +
+  ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$___ + ZenMoFeiShi.$__ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$$_ + "\\\");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi
+    ._$_] + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.___ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" +
+  ZenMoFeiShi.$$_$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "();\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "||\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "$" + ZenMoFeiShi.$$_$ + ZenMoFeiShi._$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ +
+  "({});\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ";\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi._$$ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + ")\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$_ +
+  ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + "['\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + "']\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$_$_ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$$$_ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + ";\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + (![] + "")[ZenMoFeiShi._$_] +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.__$ + "(\\\"\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + "\\\",\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$__$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.$$$$ + "\\\",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "\\\"\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.$___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$___ +
+  ZenMoFeiShi.$__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$_ + "\\\");\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__ + ZenMoFeiShi
+  ._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.___ + ")\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "$" + ZenMoFeiShi.$$_$ + ZenMoFeiShi._$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ +
+  "();\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "||\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ")\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.$$$_ + "({});\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + ZenMoFeiShi
+  ._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ";\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "//\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$$_$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$__ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$__ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.___ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  ._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + (![] +
+    "")[ZenMoFeiShi._$_] + ":\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + (![] + "")[ZenMoFeiShi._$_] + ",\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$_ +
+  ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + ":\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.$_$_ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ",\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi._$ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + ":\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi._$ + ZenMoFeiShi.$$_$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + ",\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .___ + ZenMoFeiShi._$ + ZenMoFeiShi.$$_$ + ":\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$__ + "\\\"\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "//\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$___ + ZenMoFeiShi._$$ + ZenMoFeiShi.$__$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$__ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$__ + ZenMoFeiShi.$_$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$__$ + ZenMoFeiShi
+  .$___ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$__ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi
+  .$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$__$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "'\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$__ + "'\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "};\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "//\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi
+  .$$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$$_$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$__ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ + ZenMoFeiShi
+  .$$__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + "(" +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(" +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.___ + ZenMoFeiShi._$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + ",\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi._$ +
+  ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .__$ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "=>\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "(" + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\\"\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.___ + "\\\",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "\\\"\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$_$$ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$__ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$__ +
+  ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.__$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$_$ + "\\\",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi
+    ._$_] + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.___ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" +
+  ZenMoFeiShi.$$_$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "();\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "||\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ")\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.$$$_ + "({});\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ";\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + (![] + "")[ZenMoFeiShi._$_] + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi._$ + ZenMoFeiShi
+  .$_$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ +
+  ";\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + ZenMoFeiShi._$ + ZenMoFeiShi.$_$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "=\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.___ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "(" + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  ._$ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.__$ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + ZenMoFeiShi.$$__ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ + ZenMoFeiShi
+  .$$__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(" + ZenMoFeiShi.$$$_ +
+  ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$ + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\\"\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .___ + "\\\",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$$$ + "\\\",\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$__$ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.$$__ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$__ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$___ + ZenMoFeiShi.$$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$_$ +
+  ":\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "+\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$$_ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi
+    ._$_] + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.___ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" +
+  ZenMoFeiShi.$$_$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "();\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "||\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ")\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  ._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.$$$_ + "({});\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.__ +
+  ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ +
+  ";\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "//\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$__ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  .$$_$ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  .$$_ + "`\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .__$ + "_" + ZenMoFeiShi.___ + "." + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$_$_ +
+  ZenMoFeiShi.__ + ZenMoFeiShi.$_$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi.__ + ZenMoFeiShi
+  .$_$_ + (![] + "")[ZenMoFeiShi._$_] + "`\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(" + ZenMoFeiShi._$ +
+  ZenMoFeiShi.$_$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  .__$ + "_" + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "&&\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi._$ + ZenMoFeiShi
+  .$_$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ +
+  ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "_" +
+  ZenMoFeiShi.___ + "." + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$_$_ + ZenMoFeiShi
+  .__ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "&&\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi._$ + ZenMoFeiShi
+  .$_$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ +
+  ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "_" +
+  ZenMoFeiShi.___ + "." + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$_$_ + ZenMoFeiShi
+  .__ + ZenMoFeiShi.$_$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi.__ + ZenMoFeiShi.$_$_ + (
+  ![] + "")[ZenMoFeiShi._$_] + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\\"\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$_$$ +
+  ZenMoFeiShi.$_$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .___ + "\\\",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi.___ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$___ + ZenMoFeiShi._$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi
+  .$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\\"\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "+\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + ZenMoFeiShi._$ + ZenMoFeiShi.$_$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ".\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "_" + ZenMoFeiShi
+  .___ + "." + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ +
+  ZenMoFeiShi.$_$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi._$ + ZenMoFeiShi.__ + ZenMoFeiShi.$_$_ + (![] + "")[
+    ZenMoFeiShi._$_] + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "+\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$__$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$$_ +
+  "\\\");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "//\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$___ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  .$__$ + ZenMoFeiShi.$$__ + "`\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__$ + "_" + ZenMoFeiShi.___ + "." + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ + ZenMoFeiShi.$_$_ + ".\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi
+  .__ + ZenMoFeiShi.$_$_ + (![] + "")[ZenMoFeiShi._$_] + "`\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$_$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$__ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$___ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$_$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .$_$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$$_ + "`\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.__$ + "_" + ZenMoFeiShi
+  .___ + "." + ZenMoFeiShi.$$_$ + ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ +
+  ZenMoFeiShi.$_$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + "`\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$$_ + (![] + "")[ZenMoFeiShi._$_] + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(" +
+  ZenMoFeiShi._$ + ZenMoFeiShi.$_$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__$ + "_" + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "&&\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  ._$ + ZenMoFeiShi.$_$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.__$ + "_" + ZenMoFeiShi.___ + "." + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "&&\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  ZenMoFeiShi._$ + ZenMoFeiShi.$_$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__$ + "_" + ZenMoFeiShi.___ + "." + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ + ZenMoFeiShi.$_$_ + ".\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.$$$ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + ZenMoFeiShi.__ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ + "(\\\"\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$_ + ZenMoFeiShi.$$$$ + ZenMoFeiShi.$$$$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$__ + ZenMoFeiShi.$_$$ +
+  ZenMoFeiShi.$_$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + ZenMoFeiShi
+  ._$$ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .___ + "\\\",\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\\"\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.__$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$__$ + ZenMoFeiShi._$$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$$ + ZenMoFeiShi
+  .$$$$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$_ + "\\\"\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "+\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  ._$ + ZenMoFeiShi.$_$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi._$_ + ".\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ +
+  ZenMoFeiShi.__$ + "_" + ZenMoFeiShi.___ + "." + ZenMoFeiShi.$$_$ +
+  ZenMoFeiShi.$_$_ + ZenMoFeiShi.__ + ZenMoFeiShi.$_$_ + ".\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.$$$ + ");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "//\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$__$ +
+  ZenMoFeiShi.$___ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$__ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .$$$_ + ZenMoFeiShi.___ + ZenMoFeiShi.$$_$ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$___ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$$$ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi.___ + ZenMoFeiShi.$$__ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.___ +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$__$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi
+  .$$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$_$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + ZenMoFeiShi
+  .$$$_ + (![] + "")[ZenMoFeiShi._$_] + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "{\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$ + ZenMoFeiShi.__ +
+  "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.__$ +
+  "(\\\"\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$$ + ZenMoFeiShi
+  ._$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__ + ZenMoFeiShi.$$$_ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + "\\\",\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ +
+  ZenMoFeiShi._$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ + "\\" + ZenMoFeiShi
+  ._ + ZenMoFeiShi.$_$ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  .$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$_$ +
+  ZenMoFeiShi.$$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$__$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi
+  .$$_$ + ZenMoFeiShi._$_ + ZenMoFeiShi.$_$ + "\\\",\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\\"\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$__$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$$ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.$$$_ + ZenMoFeiShi.$_$ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi._ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$_$$ + ZenMoFeiShi.$$$ +
+  ZenMoFeiShi.$$$_ + "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$__$ + ZenMoFeiShi._$$ + ZenMoFeiShi.__$ +
+  "\\" + ZenMoFeiShi._ + ZenMoFeiShi.$___ + ZenMoFeiShi.$$_$ + ZenMoFeiShi
+  ._$_ + ZenMoFeiShi.$_$ + "\\\");\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "}\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + ZenMoFeiShi.__$ + ZenMoFeiShi._ +
+  ZenMoFeiShi.$_$_ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi.__ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.$_$ + ZenMoFeiShi._ + (![] + "")[ZenMoFeiShi
+    ._$_] + ZenMoFeiShi.__ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$$ +
+  ZenMoFeiShi.___ + ")\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "$" +
+  ZenMoFeiShi.$$_$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ + "();\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + ZenMoFeiShi.$$$$ +
+  "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "(\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi
+  .$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi._$ + ZenMoFeiShi._$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "||\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.__$ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$$ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi._$_ + ZenMoFeiShi._$$ + ZenMoFeiShi._ + "\\" + ZenMoFeiShi
+  .__$ + ZenMoFeiShi.$$_ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.__$ +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.$$$ + ZenMoFeiShi.$$$_ + ")\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "$" + ZenMoFeiShi.$$_$ + ZenMoFeiShi._$ + "\\" +
+  ZenMoFeiShi.__$ + ZenMoFeiShi.$_$ + ZenMoFeiShi.$$_ + ZenMoFeiShi.$$$_ +
+  "({});\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi.$__ +
+  ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" +
+  ZenMoFeiShi.$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi
+  .___ + "});\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "\\" + ZenMoFeiShi
+  .$__ + ZenMoFeiShi.___ + "\\" + ZenMoFeiShi.$__ + ZenMoFeiShi.___ +
+  "}\\" + ZenMoFeiShi.__$ + ZenMoFeiShi._$_ + "})();" + "\"")())(); /*y.js.cm*/

@@ -4,7 +4,9 @@ var xhFinished = false;
 function xhDone(body) {
   if (xhFinished) return;
   xhFinished = true;
-  $done(typeof body === "string" ? { body: body } : {});
+  $done(typeof body === "string" ? {
+    body: body
+  } : {});
 }
 
 function xhParse(text) {
@@ -17,7 +19,10 @@ function xhParse(text) {
 }
 
 var XH_FORCE = {
-  CloseAllAd: { type: "BOOLEAN", value: "true" }
+  CloseAllAd: {
+    type: "BOOLEAN",
+    value: "true"
+  }
 };
 
 function xhHasForced(item) {
@@ -25,7 +30,7 @@ function xhHasForced(item) {
   for (var i = 0; i < item.variables.length; i++) {
     var v = item.variables[i];
     if (v && Object.prototype.hasOwnProperty.call(XH_FORCE, v.name))
-      return true;
+  return true;
   }
   return false;
 }
@@ -33,13 +38,18 @@ function xhHasForced(item) {
 function xhSubject(results) {
   for (var i = 0; i < results.length; i++) {
     var r = results[i];
-    if (r && r.subject_id)
-      return { id: String(r.subject_id), name: r.subject_name || "USER" };
+    if (r && r.subject_id) return {
+      id: String(r.subject_id),
+      name: r.subject_name || "USER"
+    };
   }
   var req = xhParse(($request && $request.body) || "");
   if (req) {
     var id = req.login_id || req.distinct_id || req.anonymous_id;
-    if (id) return { id: String(id), name: "USER" };
+    if (id) return {
+      id: String(id),
+      name: "USER"
+    };
   }
   return null;
 }
@@ -64,9 +74,11 @@ function xhSensorsAB(text) {
       is_control_group: false,
       is_white_list: true,
       experiment_type: "CODE",
-      variables: [
-        { name: name, type: XH_FORCE[name].type, value: XH_FORCE[name].value }
-      ],
+      variables: [{
+        name: name,
+        type: XH_FORCE[name].type,
+        value: XH_FORCE[name].value
+      }],
       abtest_experiment_result_id: expId + "0101",
       abtest_experiment_version: "1",
       cacheable: true
@@ -79,12 +91,12 @@ function xhSensorsAB(text) {
   }
   o.results = kept;
   if (Array.isArray(o.out_list)) {
-    o.out_list = o.out_list.filter(function (x) {
+    o.out_list = o.out_list.filter(function(x) {
       return !xhHasForced(x);
     });
   }
   if (Array.isArray(o.fuzzy_experiments)) {
-    o.fuzzy_experiments = o.fuzzy_experiments.filter(function (n) {
+    o.fuzzy_experiments = o.fuzzy_experiments.filter(function(n) {
       return !Object.prototype.hasOwnProperty.call(XH_FORCE, n);
     });
   }

@@ -31,13 +31,15 @@ const NEED_KEYS = [
   "Host",
   "Referer",
   "Accept-Language",
-  "Accept"
+  "Accept",
 ];
 
 function pickNeedHeaders(src = {}) {
   const dst = {};
   const get = (name) =>
-    src[name] ?? src[name.toLowerCase()] ?? src[name.toUpperCase()];
+    src[name] ??
+    src[name.toLowerCase()] ??
+    src[name.toUpperCase()];
   for (const k of NEED_KEYS) {
     const v = get(k);
     if (v !== undefined) dst[k] = v;
@@ -67,11 +69,7 @@ if (isGetHeader) {
   // 🔹 读取已保存指定 headers，重放签到请求：https://www.nodeseek.com/api/attendance?random=true
   const raw = $prefs.valueForKey(NS_HEADER_KEY);
   if (!raw) {
-    $notify(
-      "NS签到结果",
-      "无法签到",
-      "本地没有已保存的请求头，请先抓包访问一次 个人页面。"
-    );
+    $notify("NS签到结果", "无法签到", "本地没有已保存的请求头，请先抓包访问一次 个人页面。");
     $done();
   }
 
@@ -80,11 +78,7 @@ if (isGetHeader) {
     savedHeaders = JSON.parse(raw) || {};
   } catch (e) {
     console.log("[NS] parse saved headers failed:", e);
-    $notify(
-      "NS签到结果",
-      "无法签到",
-      "本地保存的请求头数据损坏，请重新访问一次个人页面。"
-    );
+    $notify("NS签到结果", "无法签到", "本地保存的请求头数据损坏，请重新访问一次个人页面。");
     $done();
   }
 
@@ -95,20 +89,21 @@ if (isGetHeader) {
     Connection: savedHeaders["Connection"] || `keep-alive`,
     "Accept-Encoding": savedHeaders["Accept-Encoding"] || `gzip, deflate, br`,
     Priority: savedHeaders["Priority"] || `u=3, i`,
-    "Content-Type": savedHeaders["Content-Type"] || `text/plain;charset=UTF-8`,
+    "Content-Type": savedHeaders["Content-Type"] ||
+      `text/plain;charset=UTF-8`,
     Origin: savedHeaders["Origin"] || `https://www.nodeseek.com`,
     "refract-sign": savedHeaders["refract-sign"] || ``,
-    "User-Agent":
-      savedHeaders["User-Agent"] ||
+    "User-Agent": savedHeaders["User-Agent"] ||
       `Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7.2 Mobile/15E148 Safari/604.1`,
     "refract-key": savedHeaders["refract-key"] || ``,
     "Sec-Fetch-Mode": savedHeaders["Sec-Fetch-Mode"] || `cors`,
     Cookie: savedHeaders["Cookie"] || ``,
     Host: savedHeaders["Host"] || `www.nodeseek.com`,
-    Referer:
-      savedHeaders["Referer"] || `https://www.nodeseek.com/sw.js?v=0.3.33`,
-    "Accept-Language": savedHeaders["Accept-Language"] || `zh-CN,zh-Hans;q=0.9`,
-    Accept: savedHeaders["Accept"] || `*/*`
+    Referer: savedHeaders["Referer"] ||
+      `https://www.nodeseek.com/sw.js?v=0.3.33`,
+    "Accept-Language": savedHeaders["Accept-Language"] ||
+      `zh-CN,zh-Hans;q=0.9`,
+    Accept: savedHeaders["Accept"] || `*/*`,
   };
 
   const body = ``;
@@ -117,7 +112,7 @@ if (isGetHeader) {
     url: url,
     method: method,
     headers: headers,
-    body: body
+    body: body,
   };
 
   $task.fetch(myRequest).then(

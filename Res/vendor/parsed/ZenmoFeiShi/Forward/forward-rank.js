@@ -6,8 +6,7 @@ WidgetMetadata = {
   site: "https://t.me/Nzmgs",
   version: "1.4.4",
   requiredVersion: "0.0.1",
-  modules: [
-    {
+  modules: [{
       title: "Netflix新片榜",
       description: "实时获取 Netflix 新片榜真实内容",
       requiresWebView: false,
@@ -157,20 +156,23 @@ const APP_CONFIG = {
     "https://sdapi.q5sn3gk.com",
     "https://apinew.qwepe.com"
   ],
-  thirdPartyDomainURL:
-    "https://raw.githubusercontent.com/tdopops/jiafeimao/main/0103/jfm-ios-prod.json",
-  thirdPartyAes: { key: "m4nQCskrndxTCULX", iv: "92ilxgNlcweTTfvG" },
+  thirdPartyDomainURL: "https://raw.githubusercontent.com/tdopops/jiafeimao/main/0103/jfm-ios-prod.json",
+  thirdPartyAes: {
+    key: "m4nQCskrndxTCULX",
+    iv: "92ilxgNlcweTTfvG"
+  },
   versionCode: "2026033001",
   apiVersion: "3.0.6.3",
   productnumber: "1",
   platform: "2",
   packageName: "com.jfm202203",
   code: "GZ0520",
-  requestAes: { key: "aaaabbbbccccdddd", iv: "1111222233334444" },
-  requestPublicKey:
-    "-----BEGIN PUBLIC KEY-----MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCWJafJAdhTPWMrNpbmlk672o06smRwxe1LoHjy2XbLRaKIXfQJWgJTBhLH4qUIPMmpnIKQYqjMLTrJhwG5Bwsd3/15YHdL7eWad7lpomF5doOQmmexK2+gSBHmCOhXeumhrOD63vx8ERepxR6UCxTi5b5fZmqMdbLk45IW39mn6wIDAQAB-----END PUBLIC KEY-----",
-  responsePrivateKey:
-    "-----BEGIN RSA PRIVATE KEY-----MIICXQIBAAKBgQCM+iJdCeYFydG3DiFG0Ajr6IS0NENW1Bb2MSwrUdvLiI7nXHG+zZZuyqewVUPUPQRdEvhSMCyTKjjX9QajRJ1Uv+xVnsOmxEQQIhAIUa1dsXsN30nLGA+VuNHF7J1SE+Vh/46duR/0Q+Iq+3esSYlb3/PdN4wgK5ab+jKeR0JA2wIDAQABAoGAbst/CkPnRZFRgl5WhMKm4FDDSqTwb2MMELygjAMvjIxsUyRyOJR2r+gRViIMxtaVgViRVHaL8bTzK7ZkWxhn1LEM7RpWB1zjKFvXxE+dzxPrYY/Qw7dobzAAMyQhZ2+7PTO/plUYOxNgZPUzsvcoI44M3HRy1yFxGbF9z9LiMDECQQDTs5eXJnjEN1JmqbBotFw0III0/se/r0oDv4AvJdbxl64t64dZI2tS3BO7NL3OAOzf+WL14Pf2uADFDZz9kzHPAkEAqnn7TBlZXc6L70TnCaggMAN9C+2Iuik2Q2dePfTBI9IyJiC54k4G66iT+kQ5F6T4MGWf6jb7xUuUTk6AHck/NQJBALk+5oAh7v0rt5QUGkSUxjXq2GUNKLbn6Ok8sisPfnVrF8Qg3A+4+ZnI8A8ZSJkxoBUgwWKMWA5w1mOX1O7i1WsCQHV0qgHajUomnx9x18U9gz/Rh3yKYmPxNSPnunTxh4kIr+i5L5mOrRH9CkeqbbOuxBmES1PyIjHjSwFQ8NCU8ekCQQCwb4PirUbcqeHbjN0Nv6vm5pqsgJ29GhA9qiy2l+1Wb637STe9L2mEt7ImUd9FGy7k3Nnsn5eou/t2SV3OkGaU-----END RSA PRIVATE KEY-----",
+  requestAes: {
+    key: "aaaabbbbccccdddd",
+    iv: "1111222233334444"
+  },
+  requestPublicKey: "-----BEGIN PUBLIC KEY-----MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCWJafJAdhTPWMrNpbmlk672o06smRwxe1LoHjy2XbLRaKIXfQJWgJTBhLH4qUIPMmpnIKQYqjMLTrJhwG5Bwsd3/15YHdL7eWad7lpomF5doOQmmexK2+gSBHmCOhXeumhrOD63vx8ERepxR6UCxTi5b5fZmqMdbLk45IW39mn6wIDAQAB-----END PUBLIC KEY-----",
+  responsePrivateKey: "-----BEGIN RSA PRIVATE KEY-----MIICXQIBAAKBgQCM+iJdCeYFydG3DiFG0Ajr6IS0NENW1Bb2MSwrUdvLiI7nXHG+zZZuyqewVUPUPQRdEvhSMCyTKjjX9QajRJ1Uv+xVnsOmxEQQIhAIUa1dsXsN30nLGA+VuNHF7J1SE+Vh/46duR/0Q+Iq+3esSYlb3/PdN4wgK5ab+jKeR0JA2wIDAQABAoGAbst/CkPnRZFRgl5WhMKm4FDDSqTwb2MMELygjAMvjIxsUyRyOJR2r+gRViIMxtaVgViRVHaL8bTzK7ZkWxhn1LEM7RpWB1zjKFvXxE+dzxPrYY/Qw7dobzAAMyQhZ2+7PTO/plUYOxNgZPUzsvcoI44M3HRy1yFxGbF9z9LiMDECQQDTs5eXJnjEN1JmqbBotFw0III0/se/r0oDv4AvJdbxl64t64dZI2tS3BO7NL3OAOzf+WL14Pf2uADFDZz9kzHPAkEAqnn7TBlZXc6L70TnCaggMAN9C+2Iuik2Q2dePfTBI9IyJiC54k4G66iT+kQ5F6T4MGWf6jb7xUuUTk6AHck/NQJBALk+5oAh7v0rt5QUGkSUxjXq2GUNKLbn6Ok8sisPfnVrF8Qg3A+4+ZnI8A8ZSJkxoBUgwWKMWA5w1mOX1O7i1WsCQHV0qgHajUomnx9x18U9gz/Rh3yKYmPxNSPnunTxh4kIr+i5L5mOrRH9CkeqbbOuxBmES1PyIjHjSwFQ8NCU8ekCQQCwb4PirUbcqeHbjN0Nv6vm5pqsgJ29GhA9qiy2l+1Wb637STe9L2mEt7ImUd9FGy7k3Nnsn5eou/t2SV3OkGaU-----END RSA PRIVATE KEY-----",
   iosRequestSalt: "&ffddffujhjhgvdvdvdz4Y!s!2br",
   token: "",
   tokenId: "",
@@ -188,7 +190,7 @@ const DOMAIN_STORAGE_KEY = "gxf.domains.v2";
 const MEDIA_BINDING_PREFIX = "gxf.media.v3.";
 const __tmdbMovieDetailCache = {};
 
-const GxCrypto = (function () {
+const GxCrypto = (function() {
   const B64 =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
@@ -206,15 +208,10 @@ const GxCrypto = (function () {
       }
       if (c < 0x80) out.push(c);
       else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
-      else if (c < 0x10000)
-        out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-      else
-        out.push(
-          0xf0 | (c >> 18),
-          0x80 | ((c >> 12) & 63),
-          0x80 | ((c >> 6) & 63),
-          0x80 | (c & 63)
-        );
+      else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) &
+        63), 0x80 | (c & 63));
+      else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >>
+        6) & 63), 0x80 | (c & 63));
     }
     return out;
   }
@@ -226,14 +223,10 @@ const GxCrypto = (function () {
       const a = bytes[i++];
       let c;
       if (a < 0x80) c = a;
-      else if (a >= 0xf0)
-        c =
-          ((a & 7) << 18) |
-          ((bytes[i++] & 63) << 12) |
-          ((bytes[i++] & 63) << 6) |
-          (bytes[i++] & 63);
-      else if (a >= 0xe0)
-        c = ((a & 15) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63);
+      else if (a >= 0xf0) c = ((a & 7) << 18) | ((bytes[i++] & 63) << 12) |
+        ((bytes[i++] & 63) << 6) | (bytes[i++] & 63);
+      else if (a >= 0xe0) c = ((a & 15) << 12) | ((bytes[i++] & 63) << 6) |
+        (bytes[i++] & 63);
       else if (a >= 0xc0) c = ((a & 31) << 6) | (bytes[i++] & 63);
       else c = 0xfffd;
       if (c > 0xffff) {
@@ -249,15 +242,15 @@ const GxCrypto = (function () {
   function hexToBytes(hex) {
     const h = String(hex || "").replace(/[^0-9a-f]/gi, "");
     const out = new Array(h.length >> 1);
-    for (let i = 0; i < out.length; i++)
-      out[i] = parseInt(h.substr(i * 2, 2), 16);
+    for (let i = 0; i < out.length; i++) out[i] = parseInt(h.substr(i * 2,
+      2), 16);
     return out;
   }
 
   function bytesToHex(bytes) {
     let out = "";
-    for (let i = 0; i < bytes.length; i++)
-      out += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+    for (let i = 0; i < bytes.length; i++) out += (bytes[i] < 16 ? "0" :
+      "") + bytes[i].toString(16);
     return out;
   }
 
@@ -293,7 +286,7 @@ const GxCrypto = (function () {
 
   const SBOX = new Array(256);
   const INV_SBOX = new Array(256);
-  (function () {
+  (function() {
     let p = 1;
     let q = 1;
     do {
@@ -303,12 +296,8 @@ const GxCrypto = (function () {
       q ^= q << 4;
       q &= 255;
       if (q & 128) q ^= 0x09;
-      const x =
-        q ^
-        (((q << 1) | (q >> 7)) & 255) ^
-        (((q << 2) | (q >> 6)) & 255) ^
-        (((q << 3) | (q >> 5)) & 255) ^
-        (((q << 4) | (q >> 4)) & 255) ^
+      const x = q ^ ((q << 1 | q >> 7) & 255) ^ ((q << 2 | q >> 6) &
+        255) ^ ((q << 3 | q >> 5) & 255) ^ ((q << 4 | q >> 4) & 255) ^
         0x63;
       SBOX[p] = x;
       INV_SBOX[x] = p;
@@ -320,6 +309,7 @@ const GxCrypto = (function () {
   function xtime(a) {
     return ((a << 1) ^ (a & 128 ? 0x1b : 0)) & 255;
   }
+
   function gmul(a, b) {
     let r = 0;
     while (b) {
@@ -341,15 +331,21 @@ const GxCrypto = (function () {
         t = [SBOX[t[1]] ^ rcon, SBOX[t[2]], SBOX[t[3]], SBOX[t[0]]];
         rcon = xtime(rcon);
       } else if (nk > 6 && i % nk === 4) {
-        t = t.map((v) => SBOX[v]);
+        t = t.map(v => SBOX[v]);
       }
       for (let j = 0; j < 4; j++) w.push(w[(i - nk) * 4 + j] ^ t[j]);
     }
-    return { w, nr };
+    return {
+      w,
+      nr
+    };
   }
 
   function encryptBlock(s, ks) {
-    const { w, nr } = ks;
+    const {
+      w,
+      nr
+    } = ks;
     for (let i = 0; i < 16; i++) s[i] ^= w[i];
     for (let r = 1; r <= nr; r++) {
       for (let i = 0; i < 16; i++) s[i] = SBOX[s[i]];
@@ -388,7 +384,10 @@ const GxCrypto = (function () {
   }
 
   function decryptBlock(s, ks) {
-    const { w, nr } = ks;
+    const {
+      w,
+      nr
+    } = ks;
     for (let i = 0; i < 16; i++) s[i] ^= w[nr * 16 + i];
     for (let r = nr - 1; r >= 0; r--) {
       let t = s[13];
@@ -416,9 +415,12 @@ const GxCrypto = (function () {
             a2 = s[c + 2],
             a3 = s[c + 3];
           s[c] = gmul(a0, 14) ^ gmul(a1, 11) ^ gmul(a2, 13) ^ gmul(a3, 9);
-          s[c + 1] = gmul(a0, 9) ^ gmul(a1, 14) ^ gmul(a2, 11) ^ gmul(a3, 13);
-          s[c + 2] = gmul(a0, 13) ^ gmul(a1, 9) ^ gmul(a2, 14) ^ gmul(a3, 11);
-          s[c + 3] = gmul(a0, 11) ^ gmul(a1, 13) ^ gmul(a2, 9) ^ gmul(a3, 14);
+          s[c + 1] = gmul(a0, 9) ^ gmul(a1, 14) ^ gmul(a2, 11) ^ gmul(a3,
+            13);
+          s[c + 2] = gmul(a0, 13) ^ gmul(a1, 9) ^ gmul(a2, 14) ^ gmul(a3,
+            11);
+          s[c + 3] = gmul(a0, 11) ^ gmul(a1, 13) ^ gmul(a2, 9) ^ gmul(a3,
+            14);
         }
       }
     }
@@ -457,31 +459,24 @@ const GxCrypto = (function () {
 
   function md5(bytes) {
     const K = [];
-    for (let i = 0; i < 64; i++)
-      K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+    for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i +
+      1)) * 4294967296) | 0;
     const S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
     const msg = bytes.slice();
     const bitLen = bytes.length * 8;
     msg.push(0x80);
     while (msg.length % 64 !== 56) msg.push(0);
-    for (let i = 0; i < 8; i++)
-      msg.push(
-        i < 4
-          ? (bitLen >>> (8 * i)) & 255
-          : (Math.floor(bitLen / 4294967296) >>> (8 * (i - 4))) & 255
-      );
+    for (let i = 0; i < 8; i++) msg.push(i < 4 ? (bitLen >>> (8 * i)) &
+      255 : Math.floor(bitLen / 4294967296) >>> (8 * (i - 4)) & 255);
     let a0 = 0x67452301,
       b0 = 0xefcdab89 | 0,
       c0 = 0x98badcfe | 0,
       d0 = 0x10325476;
     for (let off = 0; off < msg.length; off += 64) {
       const M = [];
-      for (let i = 0; i < 16; i++)
-        M[i] =
-          msg[off + i * 4] |
-          (msg[off + i * 4 + 1] << 8) |
-          (msg[off + i * 4 + 2] << 16) |
-          (msg[off + i * 4 + 3] << 24);
+      for (let i = 0; i < 16; i++) M[i] = msg[off + i * 4] | (msg[off + i *
+        4 + 1] << 8) | (msg[off + i * 4 + 2] << 16) | (msg[off + i * 4 +
+        3] << 24);
       let A = a0,
         B = b0,
         C = c0,
@@ -514,17 +509,17 @@ const GxCrypto = (function () {
       d0 = (d0 + D) | 0;
     }
     const out = [];
-    [a0, b0, c0, d0].forEach((v) => {
+    [a0, b0, c0, d0].forEach(v => {
       for (let i = 0; i < 4; i++) out.push((v >>> (8 * i)) & 255);
     });
     return bytesToHex(out);
   }
 
   let ZERO, ONE;
+
   function initBig() {
     if (ONE) return;
-    if (typeof BigInt !== "function")
-      throw new Error("当前运行环境不支持 BigInt");
+    if (typeof BigInt !== "function") throw new Error("当前运行环境不支持 BigInt");
     ZERO = BigInt(0);
     ONE = BigInt(1);
   }
@@ -582,6 +577,7 @@ const GxCrypto = (function () {
   }
 
   const keyCache = {};
+
   function parseKey(pem) {
     if (keyCache[pem]) return keyCache[pem];
     const der = base64ToBytes(String(pem).replace(/-----[^-]+-----/g, ""));
@@ -611,8 +607,8 @@ const GxCrypto = (function () {
     const msg = utf8Encode(text);
     if (msg.length > k - 11) throw new Error("RSA 明文过长");
     const em = [0, 2];
-    for (let i = 0; i < k - 3 - msg.length; i++)
-      em.push(1 + Math.floor(Math.random() * 255));
+    for (let i = 0; i < k - 3 - msg.length; i++) em.push(1 + Math.floor(Math
+      .random() * 255));
     em.push(0);
     const c = modPow(bytesToBig(em.concat(msg)), key.e, key.n);
     return bytesToBase64(bigToBytes(c, k));
@@ -636,10 +632,8 @@ const GxCrypto = (function () {
       const raw = base64ToBytes(b64);
       let out = [];
       for (let off = 0; off < raw.length; off += k) {
-        const em = bigToBytes(
-          rsaPrivate(bytesToBig(raw.slice(off, off + k)), key),
-          k
-        );
+        const em = bigToBytes(rsaPrivate(bytesToBig(raw.slice(off, off +
+          k)), key), k);
         if (em[0] !== 0 || em[1] !== 2) return null;
         const sep = em.indexOf(0, 2);
         if (sep < 10) return null;
@@ -652,40 +646,33 @@ const GxCrypto = (function () {
   }
 
   return {
-    aesEncryptHex: (text, key, iv) =>
-      bytesToHex(
-        aesCbcEncrypt(utf8Encode(text), utf8Encode(key), utf8Encode(iv))
-      ),
-    aesDecryptHex: (hex, key, iv) =>
-      utf8Decode(
-        aesCbcDecrypt(hexToBytes(hex), utf8Encode(key), utf8Encode(iv))
-      ),
-    md5: (text) => md5(utf8Encode(text)),
+    aesEncryptHex: (text, key, iv) => bytesToHex(aesCbcEncrypt(utf8Encode(
+      text), utf8Encode(key), utf8Encode(iv))),
+    aesDecryptHex: (hex, key, iv) => utf8Decode(aesCbcDecrypt(hexToBytes(
+      hex), utf8Encode(key), utf8Encode(iv))),
+    md5: text => md5(utf8Encode(text)),
     rsaEncrypt,
     rsaDecrypt,
-    base64Decode: (text) => utf8Decode(base64ToBytes(text))
+    base64Decode: text => utf8Decode(base64ToBytes(text))
   };
 })();
 
 function buildHeaders(extra = {}) {
-  return Object.assign(
-    {
-      "Content-Type": "application/json",
-      Accept: "application/json, text/plain, */*",
-      Version: APP_CONFIG.versionCode,
-      "api-ver": APP_CONFIG.apiVersion,
-      packagename: APP_CONFIG.packageName,
-      code: APP_CONFIG.code,
-      ver: APP_CONFIG.apiVersion,
-      deviceid: APP_CONFIG.deviceId,
-      ip: APP_CONFIG.ip,
-      lang: APP_CONFIG.lang,
-      "x-customer-client-ip": "",
-      "User-Agent": USER_AGENT,
-      "parent-code": ""
-    },
-    extra
-  );
+  return Object.assign({
+    "Content-Type": "application/json",
+    "Accept": "application/json, text/plain, */*",
+    "Version": APP_CONFIG.versionCode,
+    "api-ver": APP_CONFIG.apiVersion,
+    "packagename": APP_CONFIG.packageName,
+    "code": APP_CONFIG.code,
+    "ver": APP_CONFIG.apiVersion,
+    "deviceid": APP_CONFIG.deviceId,
+    "ip": APP_CONFIG.ip,
+    "lang": APP_CONFIG.lang,
+    "x-customer-client-ip": "",
+    "User-Agent": USER_AGENT,
+    "parent-code": ""
+  }, extra);
 }
 
 function aesEncryptHex(text, keyStr, ivStr) {
@@ -706,33 +693,16 @@ function rsaDecryptBase64(text, privateKey) {
 
 function buildRequestBody(params = {}) {
   const ts = Math.floor(Date.now() / 1000);
-  const requestKey = aesEncryptHex(
-    JSON.stringify(params),
-    APP_CONFIG.requestAes.key,
-    APP_CONFIG.requestAes.iv
-  );
-  const keys = rsaEncryptBase64(
-    JSON.stringify(APP_CONFIG.requestAes),
-    APP_CONFIG.requestPublicKey
-  );
-  const signBase =
-    "token_id=" +
-    APP_CONFIG.tokenId +
-    ",token=" +
-    APP_CONFIG.token +
-    ",phone_type=" +
-    APP_CONFIG.platform +
-    ",request_key=" +
-    requestKey +
-    ",app_id=" +
-    APP_CONFIG.productnumber +
-    ",time=" +
-    String(ts) +
-    ",keys=" +
-    keys;
-  const signature = GxCrypto.md5(
-    signBase + "*" + APP_CONFIG.iosRequestSalt
-  ).toUpperCase();
+  const requestKey = aesEncryptHex(JSON.stringify(params), APP_CONFIG.requestAes
+    .key, APP_CONFIG.requestAes.iv);
+  const keys = rsaEncryptBase64(JSON.stringify(APP_CONFIG.requestAes),
+    APP_CONFIG.requestPublicKey);
+  const signBase = "token_id=" + APP_CONFIG.tokenId + ",token=" + APP_CONFIG
+    .token + ",phone_type=" + APP_CONFIG.platform + ",request_key=" +
+    requestKey + ",app_id=" + APP_CONFIG.productnumber + ",time=" + String(ts) +
+    ",keys=" + keys;
+  const signature = GxCrypto.md5(signBase + "*" + APP_CONFIG.iosRequestSalt)
+    .toUpperCase();
   return {
     token: APP_CONFIG.token,
     token_id: APP_CONFIG.tokenId,
@@ -747,22 +717,18 @@ function buildRequestBody(params = {}) {
 }
 
 function decryptResponse(responseData) {
-  const keyText = rsaDecryptBase64(
-    responseData.keys,
-    APP_CONFIG.responsePrivateKey
-  );
+  const keyText = rsaDecryptBase64(responseData.keys, APP_CONFIG
+    .responsePrivateKey);
   if (!keyText) throw new Error("瓜子响应密钥解密失败");
   const aesInfo = JSON.parse(keyText);
-  return JSON.parse(
-    aesDecryptHex(responseData.response_key, aesInfo.key, aesInfo.iv)
-  );
+  return JSON.parse(aesDecryptHex(responseData.response_key, aesInfo.key,
+    aesInfo.iv));
 }
 
 function storageGet(key) {
   try {
-    return Widget.storage && Widget.storage.get
-      ? Widget.storage.get(key)
-      : null;
+    return Widget.storage && Widget.storage.get ? Widget.storage.get(key) :
+    null;
   } catch (e) {
     return null;
   }
@@ -783,17 +749,14 @@ function mediaBindingKey(mediaType, tmdbId) {
 function saveMediaBinding(mediaType, tmdbId, item) {
   const key = mediaBindingKey(mediaType, tmdbId);
   if (!key || !item || !item.vod_id) return;
-  storageSet(
-    key,
-    JSON.stringify({
-      vodId: String(item.vod_id),
-      title: String(item.title || item.vod_name || ""),
-      year: String(item.vod_year || "").slice(0, 4),
-      area: String(item.vod_area || item.area || ""),
-      category: mediaType === "movie" ? "movie" : "tv",
-      updatedAt: Date.now()
-    })
-  );
+  storageSet(key, JSON.stringify({
+    vodId: String(item.vod_id),
+    title: String(item.title || item.vod_name || ""),
+    year: String(item.vod_year || "").slice(0, 4),
+    area: String(item.vod_area || item.area || ""),
+    category: mediaType === "movie" ? "movie" : "tv",
+    updatedAt: Date.now()
+  }));
 }
 
 function loadMediaBinding(mediaType, tmdbId) {
@@ -802,16 +765,15 @@ function loadMediaBinding(mediaType, tmdbId) {
 }
 
 async function getTmdbMovieContext(tmdbId) {
-  const id = String(tmdbId || "")
-    .replace(/^movie\./i, "")
-    .trim();
+  const id = String(tmdbId || "").replace(/^movie\./i, "").trim();
   if (!/^\d+$/.test(id)) return null;
   if (!__tmdbMovieDetailCache[id]) {
-    __tmdbMovieDetailCache[id] = Widget.tmdb
-      .get("movie/" + id, {
-        params: { language: "zh-CN", append_to_response: "credits" }
-      })
-      .catch(() => null);
+    __tmdbMovieDetailCache[id] = Widget.tmdb.get("movie/" + id, {
+      params: {
+        language: "zh-CN",
+        append_to_response: "credits"
+      }
+    }).catch(() => null);
   }
   const data = await __tmdbMovieDetailCache[id];
   if (!data || !data.id) return null;
@@ -821,11 +783,8 @@ async function getTmdbMovieContext(tmdbId) {
     originalTitle: cleanText(data.original_title || ""),
     releaseDate: String(data.release_date || ""),
     year: String(data.release_date || "").slice(0, 4),
-    actors: safeArray(data.credits && data.credits.cast)
-      .slice(0, 8)
-      .map((x) => x && x.name)
-      .filter(Boolean)
-      .join("/")
+    actors: safeArray(data.credits && data.credits.cast).slice(0, 8).map(x =>
+      x && x.name).filter(Boolean).join("/")
   };
 }
 
@@ -842,8 +801,8 @@ function parseJSON(value, fallback = null) {
 function randomHex(size) {
   const chars = "0123456789ABCDEF";
   let out = "";
-  for (let i = 0; i < size; i++)
-    out += chars.charAt(Math.floor(Math.random() * 16));
+  for (let i = 0; i < size; i++) out += chars.charAt(Math.floor(Math.random() *
+    16));
   return out;
 }
 
@@ -852,9 +811,7 @@ function createDeviceId() {
 }
 
 function normalizeBaseURL(value) {
-  const url = String(value || "")
-    .trim()
-    .replace(/\/+$/, "");
+  const url = String(value || "").trim().replace(/\/+$/, "");
   return /^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(url) ? url : "";
 }
 
@@ -870,11 +827,13 @@ function uniqueBaseURLs(values) {
 async function getPublicIP() {
   try {
     const response = await Widget.http.get(
-      "https://api.ipify.org/?format=json",
-      { headers: { "User-Agent": USER_AGENT } }
-    );
+      "https://api.ipify.org/?format=json", {
+        headers: {
+          "User-Agent": USER_AGENT
+        }
+      });
     const data = parseJSON(response && response.data, {});
-    return String((data && data.ip) || "");
+    return String(data && data.ip || "");
   } catch (e) {
     return "";
   }
@@ -883,17 +842,16 @@ async function getPublicIP() {
 async function loadRemoteDomains() {
   try {
     const response = await Widget.http.get(APP_CONFIG.thirdPartyDomainURL, {
-      headers: { "User-Agent": USER_AGENT }
+      headers: {
+        "User-Agent": USER_AGENT
+      }
     });
     const root = parseJSON(response && response.data, null);
-    const encrypted =
-      root && root.code === 200 && root.data && root.data.response_key;
+    const encrypted = root && root.code === 200 && root.data && root.data
+      .response_key;
     if (!encrypted) return [];
-    const text = aesDecryptHex(
-      encrypted,
-      APP_CONFIG.thirdPartyAes.key,
-      APP_CONFIG.thirdPartyAes.iv
-    );
+    const text = aesDecryptHex(encrypted, APP_CONFIG.thirdPartyAes.key,
+      APP_CONFIG.thirdPartyAes.iv);
     return uniqueBaseURLs(parseJSON(text, {}).list || []);
   } catch (e) {
     return [];
@@ -901,45 +859,46 @@ async function loadRemoteDomains() {
 }
 
 async function initializeDomains(force = false) {
-  if (__domainsReady && !force && APP_CONFIG.baseURL) return APP_CONFIG.baseURL;
+  if (__domainsReady && !force && APP_CONFIG.baseURL) return APP_CONFIG
+    .baseURL;
   if (__domainPromise) return __domainPromise;
   __domainPromise = (async () => {
     const cached = parseJSON(storageGet(DOMAIN_STORAGE_KEY), {});
-    const cachedList = uniqueBaseURLs((cached && cached.list) || []);
+    const cachedList = uniqueBaseURLs(cached && cached.list || []);
     const remote = await loadRemoteDomains();
-    APP_CONFIG.baseURLs = uniqueBaseURLs(
-      [].concat(remote, cachedList, APP_CONFIG.baseURLs)
-    );
-    if (remote.length)
-      storageSet(
-        DOMAIN_STORAGE_KEY,
-        JSON.stringify({ list: remote, updatedAt: Date.now() })
-      );
-    const checks = APP_CONFIG.baseURLs.slice(0, 3).map(async (url, index) => {
+    APP_CONFIG.baseURLs = uniqueBaseURLs([].concat(remote, cachedList,
+      APP_CONFIG.baseURLs));
+    if (remote.length) storageSet(DOMAIN_STORAGE_KEY, JSON.stringify({
+      list: remote,
+      updatedAt: Date.now()
+    }));
+    const checks = APP_CONFIG.baseURLs.slice(0, 3).map(async (url,
+      index) => {
       try {
-        const response = await Widget.http.get(url + "/domain/check", {
-          headers: { "User-Agent": USER_AGENT }
-        });
-        const text = String((response && response.data) || "")
-          .trim()
-          .toLowerCase();
-        if (
-          (response && response.status && Number(response.status) >= 400) ||
-          (text && text !== "success")
-        )
+        const response = await Widget.http.get(url +
+          "/domain/check", {
+            headers: {
+              "User-Agent": USER_AGENT
+            }
+          });
+        const text = String(response && response.data || "")
+        .trim().toLowerCase();
+        if ((response && response.status && Number(response
+            .status) >= 400) || (text && text !== "success"))
           throw new Error("domain check failed");
-        return { url, index };
+        return {
+          url,
+          index
+        };
       } catch (e) {
         return null;
       }
     });
     const results = await Promise.all(checks);
     const hit = results.filter(Boolean)[0];
-    APP_CONFIG.baseURL = hit ? hit.url : APP_CONFIG.baseURLs[0] || "";
-    __activeDomainIndex = Math.max(
-      0,
-      APP_CONFIG.baseURLs.indexOf(APP_CONFIG.baseURL)
-    );
+    APP_CONFIG.baseURL = hit ? hit.url : (APP_CONFIG.baseURLs[0] || "");
+    __activeDomainIndex = Math.max(0, APP_CONFIG.baseURLs.indexOf(
+      APP_CONFIG.baseURL));
     if (!APP_CONFIG.baseURL) throw new Error("瓜子 API 域名不可用");
     __domainsReady = true;
     return APP_CONFIG.baseURL;
@@ -962,31 +921,30 @@ function loadStoredAuth() {
 }
 
 function saveAuth() {
-  storageSet(
-    AUTH_STORAGE_KEY,
-    JSON.stringify({
-      deviceId: APP_CONFIG.deviceId,
-      token: APP_CONFIG.token,
-      tokenId: APP_CONFIG.tokenId,
-      ip: APP_CONFIG.ip,
-      updatedAt: Date.now()
-    })
-  );
+  storageSet(AUTH_STORAGE_KEY, JSON.stringify({
+    deviceId: APP_CONFIG.deviceId,
+    token: APP_CONFIG.token,
+    tokenId: APP_CONFIG.tokenId,
+    ip: APP_CONFIG.ip,
+    updatedAt: Date.now()
+  }));
 }
 
 async function rawPrivatePost(path, params = {}, baseURL = "") {
   const url = normalizeBaseURL(baseURL || APP_CONFIG.baseURL);
   if (!url) throw new Error("瓜子 API 域名为空");
-  const response = await Widget.http.post(
-    url + path,
-    buildRequestBody(params),
-    { headers: buildHeaders() }
-  );
+  const response = await Widget.http.post(url + path, buildRequestBody(
+    params), {
+      headers: buildHeaders()
+    });
   const root = parseJSON(response && response.data, null);
   if (!root) throw new Error("瓜子 API 响应格式异常");
   let data = root.data;
   if (data && data.response_key && data.keys) data = decryptResponse(data);
-  return { root, data };
+  return {
+    root,
+    data
+  };
 }
 
 async function authenticate(force = false) {
@@ -1010,31 +968,16 @@ async function authenticate(force = false) {
       APP_CONFIG.baseURL = baseURL;
       try {
         let result = await rawPrivatePost(
-          "/App/Authentication/Device/signIn",
-          payload,
-          baseURL
-        );
-        if (
-          !result.root ||
-          result.root.code !== 200 ||
-          !result.data ||
-          !result.data.token
-        ) {
+          "/App/Authentication/Device/signIn", payload, baseURL);
+        if (!result.root || result.root.code !== 200 || !result.data ||
+          !result.data.token) {
           result = await rawPrivatePost(
-            "/App/Authentication/Device/signUp",
-            payload,
-            baseURL
-          );
+            "/App/Authentication/Device/signUp", payload, baseURL);
         }
-        if (
-          !result.root ||
-          result.root.code !== 200 ||
-          !result.data ||
-          !result.data.token
-        ) {
-          throw new Error(
-            (result.root && result.root.msg) || "瓜子设备鉴权失败"
-          );
+        if (!result.root || result.root.code !== 200 || !result.data ||
+          !result.data.token) {
+          throw new Error((result.root && result.root.msg) ||
+            "瓜子设备鉴权失败");
         }
         APP_CONFIG.token = String(result.data.token);
         APP_CONFIG.tokenId = String(result.data.token_id || "");
@@ -1055,19 +998,15 @@ async function authenticate(force = false) {
 }
 
 function shouldReauthenticate(root) {
-  const code = Number((root && root.code) || 0);
-  const msg = String((root && root.msg) || "");
-  return (
-    code === 401 ||
-    code === 403 ||
-    code === 451 ||
-    /token|登录|鉴权|认证|设备.*不存在|过期/i.test(msg)
-  );
+  const code = Number(root && root.code || 0);
+  const msg = String(root && root.msg || "");
+  return code === 401 || code === 403 || code === 451 ||
+    /token|登录|鉴权|认证|设备.*不存在|过期/i.test(msg);
 }
 
 function shouldRotateDomain(error, root) {
   if (error) return true;
-  const code = Number((root && root.code) || 0);
+  const code = Number(root && root.code || 0);
   return code === 502 || code === 503 || code === 504 || code === 404;
 }
 
@@ -1090,16 +1029,12 @@ async function privatePost(path, params = {}) {
         result = await rawPrivatePost(path, params, APP_CONFIG.baseURL);
       }
       if (result.root && result.root.code === 200) {
-        __activeDomainIndex = Math.max(
-          0,
-          APP_CONFIG.baseURLs.indexOf(APP_CONFIG.baseURL)
-        );
+        __activeDomainIndex = Math.max(0, APP_CONFIG.baseURLs.indexOf(
+          APP_CONFIG.baseURL));
         return result.data != null ? result.data : result.root;
       }
-      if (
-        shouldReauthenticate(result.root) ||
-        !shouldRotateDomain(null, result.root)
-      ) {
+      if (shouldReauthenticate(result.root) || !shouldRotateDomain(null,
+          result.root)) {
         const error = new Error((result.root && result.root.msg) || "请求失败");
         error.noRotate = true;
         throw error;
@@ -1118,35 +1053,14 @@ function safeArray(v) {
 }
 
 function normalizeTitle(text) {
-  return String(text || "")
-    .toLowerCase()
-    .replace(/[\s·•・:：\-–—_!！?？.,，。、"'`~()（）\[\]【】]/g, "");
+  return String(text || "").toLowerCase().replace(
+    /[\s·•・:：\-–—_!！?？.,，。、"'`~()（）\[\]【】]/g, "");
 }
 
 function extractCardSeason(text) {
   const t = String(text || "");
-  const cnNums = [
-    "零",
-    "一",
-    "二",
-    "三",
-    "四",
-    "五",
-    "六",
-    "七",
-    "八",
-    "九",
-    "十",
-    "十一",
-    "十二",
-    "十三",
-    "十四",
-    "十五",
-    "十六",
-    "十七",
-    "十八",
-    "十九",
-    "二十"
+  const cnNums = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一",
+    "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十"
   ];
   let m = t.match(/第\s*([一二三四五六七八九十]+|\d+)\s*[季部]/);
   if (m) {
@@ -1159,9 +1073,7 @@ function extractCardSeason(text) {
 }
 
 function stripCardSeason(text) {
-  return String(text || "")
-    .replace(/第\s*[一二三四五六七八九十0-9]+\s*[季部]/g, "")
-    .trim();
+  return String(text || "").replace(/第\s*[一二三四五六七八九十0-9]+\s*[季部]/g, "").trim();
 }
 
 const __tmdbSearchCache = {};
@@ -1173,11 +1085,15 @@ async function searchForwardEntity(item) {
   const keyword = stripCardSeason(rawTitle) || rawTitle;
   const cacheKey = mediaType + "::" + keyword;
   if (!__tmdbSearchCache[cacheKey]) {
-    __tmdbSearchCache[cacheKey] = Widget.tmdb
-      .get("search/" + mediaType, {
-        params: { query: keyword, language: "zh-CN", page: 1 }
-      })
-      .catch(() => ({ results: [] }));
+    __tmdbSearchCache[cacheKey] = Widget.tmdb.get("search/" + mediaType, {
+      params: {
+        query: keyword,
+        language: "zh-CN",
+        page: 1
+      }
+    }).catch(() => ({
+      results: []
+    }));
   }
   const data = await __tmdbSearchCache[cacheKey];
   const results = safeArray(data && data.results);
@@ -1198,7 +1114,8 @@ async function searchForwardEntity(item) {
     let score = 0;
     if (nameNorm === rawNorm) score += 100;
     if (nameNorm === baseNorm) score += 90;
-    if (nameNorm.includes(baseNorm) || baseNorm.includes(nameNorm)) score += 35;
+    if (nameNorm.includes(baseNorm) || baseNorm.includes(nameNorm)) score +=
+      35;
     if (year && releaseYear === year) score += 80;
     if (r.media_type === mediaType || !r.media_type) score += 8;
     if (score > bestScore) {
@@ -1227,10 +1144,8 @@ async function searchForwardEntity(item) {
 
 function stripQualityTag(text) {
   const s = String(text || "").trim();
-  const out = s
-    .replace(/(^|[\s._\-]|[\u4e00-\u9fff\d])TC$/, "$1")
-    .replace(/[\s._\-]+$/, "")
-    .trim();
+  const out = s.replace(/(^|[\s._\-]|[\u4e00-\u9fff\d])TC$/, "$1").replace(
+    /[\s._\-]+$/, "").trim();
   return out || s;
 }
 
@@ -1241,9 +1156,9 @@ async function mapRankItems(data) {
     const entity = await searchForwardEntity(item);
     const seasonNum = extractCardSeason(item.title || "");
     const tagsArr = safeArray(item.tags);
-    const isAnime = tagsArr.some((t) => /动漫|动画|漫画/.test(String(t)));
-    const isVariety = tagsArr.some((t) => /综艺|脱口秀|真人秀/.test(String(t)));
-    const isDoc = tagsArr.some((t) => /纪录/.test(String(t)));
+    const isAnime = tagsArr.some(t => /动漫|动画|漫画/.test(String(t)));
+    const isVariety = tagsArr.some(t => /综艺|脱口秀|真人秀/.test(String(t)));
+    const isDoc = tagsArr.some(t => /纪录/.test(String(t)));
     const isMovieTag = tagsArr.includes("电影");
     let cat = "tv";
     if (isMovieTag) cat = "movie";
@@ -1251,9 +1166,10 @@ async function mapRankItems(data) {
     else if (isVariety) cat = "variety";
     else if (isDoc) cat = "documentary";
     // genreTitle 中追加 [GXF cat=…|area=…] 标记，loadResource 端可解析回锁
-    const gxfMarker = `[GXF cat=${cat}|area=${item.vod_area || item.area || ""}|t=${item.t_id || ""}|vid=${item.vod_id || ""}]`;
-    const genreOut =
-      (tagsArr.length ? tagsArr.join(" / ") + " " : "") + gxfMarker;
+    const gxfMarker =
+      `[GXF cat=${cat}|area=${item.vod_area || item.area || ""}|t=${item.t_id || ""}|vid=${item.vod_id || ""}]`;
+    const genreOut = (tagsArr.length ? tagsArr.join(" / ") + " " : "") +
+      gxfMarker;
     if (entity && entity.id) {
       saveMediaBinding(entity.mediaType, entity.id, item);
       out.push({
@@ -1261,23 +1177,18 @@ async function mapRankItems(data) {
         type: "tmdb",
         title: item.title,
         originalTitle: entity.info.originalTitle || "",
-        posterPath:
-          item.pic || entity.info.posterPath || item.pre_video_pic || "",
-        backdropPath:
-          item.pre_video_pic || entity.info.backdropPath || item.pic || "",
+        posterPath: item.pic || entity.info.posterPath || item
+          .pre_video_pic || "",
+        backdropPath: item.pre_video_pic || entity.info.backdropPath ||
+          item.pic || "",
         description: [
           entity.info.description || item.sub_title || "",
           item.vod_director ? `导演：${item.vod_director}` : "",
           item.vod_actor ? `演员：${item.vod_actor}` : "",
           tagsArr.length ? `标签：${tagsArr.join(" / ")}` : "",
-          item.new_continue
-            ? `更新：${item.new_continue}`
-            : item.vod_remarks
-              ? `更新：${item.vod_remarks}`
-              : ""
-        ]
-          .filter(Boolean)
-          .join("\n"),
+          item.new_continue ? `更新：${item.new_continue}` : (item
+            .vod_remarks ? `更新：${item.vod_remarks}` : "")
+        ].filter(Boolean).join("\n"),
         releaseDate: entity.info.releaseDate || item.vod_year || "",
         rating: item.score || entity.info.rating || "",
         mediaType: entity.mediaType,
@@ -1297,15 +1208,11 @@ async function mapRankItems(data) {
           item.sub_title || "",
           item.vod_director ? `导演：${item.vod_director}` : "",
           item.vod_actor ? `演员：${item.vod_actor}` : "",
-          safeArray(item.tags).length ? `标签：${item.tags.join(" / ")}` : "",
-          item.new_continue
-            ? `更新：${item.new_continue}`
-            : item.vod_remarks
-              ? `更新：${item.vod_remarks}`
-              : ""
-        ]
-          .filter(Boolean)
-          .join("\n"),
+          safeArray(item.tags).length ? `标签：${item.tags.join(" / ")}` :
+          "",
+          item.new_continue ? `更新：${item.new_continue}` : (item
+            .vod_remarks ? `更新：${item.vod_remarks}` : "")
+        ].filter(Boolean).join("\n"),
         releaseDate: item.vod_year || "",
         rating: item.score || "",
         mediaType: safeArray(item.tags).includes("电影") ? "movie" : "tv",
@@ -1325,10 +1232,8 @@ async function getRankByCateId(cateId, expectedTitle) {
     page: 1,
     pageSize: 10
   });
-  if (data.name !== expectedTitle)
-    throw new Error(
-      `标题与接口内容不一致：期望 ${expectedTitle}，实际 ${data.name}`
-    );
+  if (data.name !== expectedTitle) throw new Error(
+    `标题与接口内容不一致：期望 ${expectedTitle}，实际 ${data.name}`);
   return await mapRankItems(data);
 }
 
@@ -1394,18 +1299,18 @@ function chineseNumberToInt(value) {
   if (!t) return null;
   if (/^\d+$/.test(t)) return parseInt(t, 10);
   const digitMap = {
-    零: 0,
-    〇: 0,
-    一: 1,
-    二: 2,
-    两: 2,
-    三: 3,
-    四: 4,
-    五: 5,
-    六: 6,
-    七: 7,
-    八: 8,
-    九: 9
+    "零": 0,
+    "〇": 0,
+    "一": 1,
+    "二": 2,
+    "两": 2,
+    "三": 3,
+    "四": 4,
+    "五": 5,
+    "六": 6,
+    "七": 7,
+    "八": 8,
+    "九": 9
   };
   if (Object.prototype.hasOwnProperty.call(digitMap, t)) return digitMap[t];
   if (t === "十") return 10;
@@ -1438,10 +1343,10 @@ function extractYear(text) {
 
 function stripSeasonHints(text) {
   return cleanText(text)
-    .replace(/第\s*[零〇一二两三四五六七八九十百0-9]+\s*[季部]/gi, "")
-    .replace(/(?:season|series)\s*[-_.:]?\s*\d{1,3}/gi, "")
-    .replace(/\bS(?:eason)?\s*[-_.:]?\s*\d{1,3}(?:\s*E\d{1,3})?\b/gi, "")
-    .replace(/[零〇一二两三四五六七八九十]+\s*[季部](?=\s|$|[（(【[])/gi, "")
+    .replace(/第\s*[零〇一二两三四五六七八九十百0-9]+\s*[季部]/ig, "")
+    .replace(/(?:season|series)\s*[-_.:]?\s*\d{1,3}/ig, "")
+    .replace(/\bS(?:eason)?\s*[-_.:]?\s*\d{1,3}(?:\s*E\d{1,3})?\b/ig, "")
+    .replace(/[零〇一二两三四五六七八九十]+\s*[季部](?=\s|$|[（(【[])/ig, "")
     .trim();
 }
 
@@ -1455,7 +1360,7 @@ function normalizeMediaType(value) {
   const t = cleanText(value).toLowerCase();
   if (t === "movie" || t === "film") return "movie";
   if (t === "tv" || t === "series" || t === "show" || t === "episode")
-    return "tv";
+  return "tv";
   return "";
 }
 
@@ -1468,8 +1373,8 @@ function firstPositiveInt(values) {
 }
 
 function buildPlaybackContext(params = {}) {
-  const mediaType =
-    normalizeMediaType(params.type) || normalizeMediaType(params.mediaType);
+  const mediaType = normalizeMediaType(params.type) || normalizeMediaType(params
+    .mediaType);
   const title = cleanText(params.title || "");
   const seriesName = cleanText(params.seriesName || "");
   const episodeName = cleanText(params.episodeName || "");
@@ -1481,21 +1386,15 @@ function buildPlaybackContext(params = {}) {
     extractSeasonNumber(episodeName),
     extractSeasonNumber(params.seasonInfo || "")
   ]);
-  const episode = firstPositiveInt([
-    params.episode,
-    params.episodeNumber,
+  const episode = firstPositiveInt([params.episode, params.episodeNumber,
     extractEpisodeNumber(episodeName)
   ]);
   let showTitle = seriesName;
   if (!showTitle && mediaType === "movie") showTitle = title;
   if (!showTitle && title && !/^\s*(?:第\s*)?\d+\s*[集话期]?\s*$/i.test(title))
     showTitle = title;
-  if (!showTitle)
-    showTitle = cleanText(
-      params.originalTitle ||
-        (params.tmdbInfo && params.tmdbInfo.originalTitle) ||
-        ""
-    );
+  if (!showTitle) showTitle = cleanText(params.originalTitle || (params
+    .tmdbInfo && params.tmdbInfo.originalTitle) || "");
   return Object.assign({}, params, {
     type: mediaType || (season > 0 || episode > 0 ? "tv" : params.type),
     seriesName: showTitle,
@@ -1508,9 +1407,8 @@ function buildPlaybackContext(params = {}) {
 
 function typeScoreByParams(item, params) {
   const tid = String(item.t_id || item.type_id || "");
-  const cat = String(
-    params.__gxfCategory || params.gxfCategory || ""
-  ).toLowerCase();
+  const cat = String(params.__gxfCategory || params.gxfCategory || "")
+    .toLowerCase();
   if (!tid) return 0;
   // 强类别约束（动漫/综艺/纪录片/电影/电视剧），错类别一票否决式扣分
   if (cat === "anime") {
@@ -1578,25 +1476,17 @@ function scoreCandidate(item, want, params) {
   const typeScore = typeScoreByParams(item, params);
   if (!sameFranchise || typeScore < 0) return -1e9;
   if (params.type === "movie" && want.year && year && year !== want.year)
-    return -1e9;
+  return -1e9;
   if (params.type === "movie" && seasonNum != null) return -1e9;
   if (params.type !== "movie" && want.season > 1 && seasonNum !== want.season)
     return -1e9;
-  if (
-    params.type !== "movie" &&
-    want.season === 1 &&
-    seasonNum != null &&
-    seasonNum !== 1
-  )
-    return -1e9;
+  if (params.type !== "movie" && want.season === 1 && seasonNum != null &&
+    seasonNum !== 1) return -1e9;
   let score = 0;
   if (want.fullNorm && normName === want.fullNorm) score += 320;
   if (want.baseNorm && baseName === want.baseNorm) score += 220;
-  if (
-    want.baseNorm &&
-    (normName.includes(want.baseNorm) || want.baseNorm.includes(normName))
-  )
-    score += 45;
+  if (want.baseNorm && (normName.includes(want.baseNorm) || want.baseNorm
+      .includes(normName))) score += 45;
   score += typeScore;
   score += areaScore(item, params);
   score += actorScore(item, params);
@@ -1623,18 +1513,13 @@ function scoreCandidate(item, want, params) {
   // 集数容量兜底：候选总集数若装不下 want.episode，强扣分（防止挑到只有 10 集的同名剧集）
   const wantEp = toInt(params.episode, 0);
   if (wantEp > 0) {
-    const cap =
-      toInt(item.vod_continu, 0) ||
-      toInt(item.d_total, 0) ||
-      toInt(item.vod_total, 0);
+    const cap = toInt(item.vod_continu, 0) || toInt(item.d_total, 0) || toInt(
+      item.vod_total, 0);
     if (cap > 0 && cap < wantEp) score -= 250;
   }
   // 名称过度扩展惩罚：用“去季名”后的基名比较，避免误伤合法分季条目（如“梦魇绝镇第四季”）
-  if (
-    want.baseNorm &&
-    baseName !== want.baseNorm &&
-    (!want.fullNorm || normName !== want.fullNorm)
-  ) {
+  if (want.baseNorm && baseName !== want.baseNorm && (!want.fullNorm ||
+      normName !== want.fullNorm)) {
     if (baseName.length > want.baseNorm.length + 2) score -= 30;
     if (!baseName.startsWith(want.baseNorm) && want.baseNorm.length >= 4)
       score -= 25;
@@ -1646,20 +1531,13 @@ function pickBestVod(list, params) {
   const rawSeries = cleanText(params.seriesName || params.title || "");
   const rawEpisodeName = cleanText(params.episodeName || "");
   const fullText = [rawSeries, rawEpisodeName].filter(Boolean).join(" ");
-  const inferredSeason =
-    toInt(params.season, 0) ||
-    extractSeasonNumber(fullText) ||
-    extractSeasonNumber(rawSeries) ||
-    extractSeasonNumber(rawEpisodeName) ||
-    0;
-  const inferredYear =
-    params.type === "movie"
-      ? String(params.premiereDate || params.releaseDate || "").slice(0, 4) ||
-        extractYear(fullText) ||
-        ""
-      : "";
-  const matchSeries =
-    params.type === "movie" ? stripQualityTag(rawSeries) : rawSeries;
+  const inferredSeason = toInt(params.season, 0) || extractSeasonNumber(
+    fullText) || extractSeasonNumber(rawSeries) || extractSeasonNumber(
+    rawEpisodeName) || 0;
+  const inferredYear = params.type === "movie" ? (String(params.premiereDate ||
+    params.releaseDate || "").slice(0, 4) || extractYear(fullText) || "") : "";
+  const matchSeries = params.type === "movie" ? stripQualityTag(rawSeries) :
+    rawSeries;
   const baseTitle = stripSeasonHints(matchSeries || rawEpisodeName || fullText);
   const want = {
     season: inferredSeason,
@@ -1670,38 +1548,30 @@ function pickBestVod(list, params) {
   // 0) 若 params 中带 GXF 锁定 vod_id，且候选里存在，直接命中
   const lockVid = String(params.__gxfVid || "").trim();
   if (lockVid && !(params.type !== "movie" && want.season > 1)) {
-    const hit = safeArray(list).find(
-      (it) => String(it.vod_id || "") === lockVid
-    );
+    const hit = safeArray(list).find(it => String(it.vod_id || "") === lockVid);
     if (hit) {
       const hitName = stripQualityTag(String(hit.vod_name || hit.title || ""));
       const hitBase = normalizeName(stripSeasonHints(hitName));
       const hitSeason = extractSeasonNumber(hitName);
       const hitYear = String(hit.vod_year || "").slice(0, 4);
-      const yearMatches =
-        params.type !== "movie" ||
-        !want.year ||
-        !hitYear ||
+      const yearMatches = params.type !== "movie" || !want.year || !hitYear ||
         hitYear === want.year;
-      if (
-        yearMatches &&
-        hitBase === want.baseNorm &&
-        (!want.season ||
-          hitSeason === want.season ||
-          (want.season === 1 && hitSeason == null))
-      )
-        return hit;
+      if (yearMatches && hitBase === want.baseNorm && (!want.season ||
+          hitSeason === want.season || (want.season === 1 && hitSeason == null)
+          )) return hit;
     }
   }
   const ranked = safeArray(list)
-    .map((item) => ({ item, score: scoreCandidate(item, want, params) }))
-    .filter((entry) => entry.score > -1e8)
+    .map(item => ({
+      item,
+      score: scoreCandidate(item, want, params)
+    }))
+    .filter(entry => entry.score > -1e8)
     .sort((a, b) => b.score - a.score);
   if (!ranked.length) return null;
   const top = ranked[0];
-  const topName = stripQualityTag(
-    String(top.item.vod_name || top.item.title || "")
-  );
+  const topName = stripQualityTag(String(top.item.vod_name || top.item.title ||
+    ""));
   const topBase = normalizeName(stripSeasonHints(topName));
   const topSeason = extractSeasonNumber(topName);
   const topYear = String(top.item.vod_year || "").slice(0, 4);
@@ -1714,29 +1584,11 @@ function pickBestVod(list, params) {
   // 调试日志（仅在 console 可用时）
   try {
     if (typeof console !== "undefined" && console.log) {
-      console.log(
-        "[forward_rank] candidates for",
-        rawSeries,
-        "want=",
-        JSON.stringify(want),
-        "cat=",
-        params.__gxfCategory || "",
-        "area=",
-        params.__gxfArea || ""
-      );
-      ranked
-        .slice(0, 6)
-        .forEach((r) =>
-          console.log(
-            "  ",
-            r.score,
-            r.item.vod_id,
-            r.item.t_id,
-            r.item.vod_area,
-            r.item.vod_year,
-            r.item.vod_name
-          )
-        );
+      console.log("[forward_rank] candidates for", rawSeries, "want=", JSON
+        .stringify(want), "cat=", params.__gxfCategory || "", "area=", params
+        .__gxfArea || "");
+      ranked.slice(0, 6).forEach(r => console.log("  ", r.score, r.item.vod_id,
+        r.item.t_id, r.item.vod_area, r.item.vod_year, r.item.vod_name));
     }
   } catch (e) {}
   return top.item;
@@ -1762,9 +1614,7 @@ function pickEpisode(list, params) {
   const eps = safeArray(list);
   if (!eps.length) return null;
   if (params.type === "movie") return eps[0];
-  const wantEp = firstPositiveInt([
-    params.episode,
-    params.episodeNumber,
+  const wantEp = firstPositiveInt([params.episode, params.episodeNumber,
     extractEpisodeNumber(params.episodeName || "")
   ]);
   if (wantEp <= 0) return null;
@@ -1799,13 +1649,13 @@ function decodePlaylistBody(value) {
 async function probePlayUrl(url) {
   try {
     const probe = await Widget.http.get(url, {
-      headers: { "User-Agent": PLAY_USER_AGENT },
+      headers: {
+        "User-Agent": PLAY_USER_AGENT
+      },
       allow_redirects: true
     });
-    const loc =
-      probe &&
-      probe.headers &&
-      (probe.headers.location || probe.headers.Location);
+    const loc = probe && probe.headers && (probe.headers.location || probe
+      .headers.Location);
     const finalUrl = loc || url;
     if (isFakePlayUrl(finalUrl)) return null;
     const body = decodePlaylistBody(probe && probe.data);
@@ -1821,7 +1671,8 @@ async function probePlayUrl(url) {
         total += parseFloat(m[1]) || 0;
         count++;
       }
-      if (/#EXT-X-ENDLIST/i.test(body) && count > 0 && total < 200) return null;
+      if (/#EXT-X-ENDLIST/i.test(body) && count > 0 && total < 200)
+      return null;
     }
     return finalUrl;
   } catch (e) {
@@ -1836,25 +1687,28 @@ function compareResolution(a, b) {
 async function resolvePlayUrls(ep, params = {}) {
   const s = toInt(params.season, 0);
   const e = toInt(params.episode, 0);
-  const label =
-    params.type !== "movie" && s > 0 && e > 0 ? ` S${s}E${e}` : " 正片";
-  const details = safeArray(
-    await privatePost("/App/Resource/Vod/vurlDetail", { vurl_id: ep.id })
-  );
+  const label = params.type !== "movie" && s > 0 && e > 0 ? ` S${s}E${e}` :
+    " 正片";
+  const details = safeArray(await privatePost(
+  "/App/Resource/Vod/vurlDetail", {
+    vurl_id: ep.id
+  }));
   const ordered = details.slice().sort(compareResolution);
   for (const item of ordered) {
     if (!item || !item.url || isFakePlayUrl(item.url)) continue;
     const real = await probePlayUrl(item.url);
     if (!real) continue;
-    return [
-      {
-        name: `瓜子影视${label}`,
-        description: "瓜子影视",
-        url: real,
-        customHeaders: { "User-Agent": PLAY_USER_AGENT },
-        headers: { "User-Agent": PLAY_USER_AGENT }
+    return [{
+      name: `瓜子影视${label}`,
+      description: "瓜子影视",
+      url: real,
+      customHeaders: {
+        "User-Agent": PLAY_USER_AGENT
+      },
+      headers: {
+        "User-Agent": PLAY_USER_AGENT
       }
-    ];
+    }];
   }
   return [];
 }
@@ -1864,7 +1718,7 @@ function parseGxfMarker(text) {
   const m = String(text || "").match(/\[GXF\s+([^\]]+)\]/);
   if (!m) return {};
   const out = {};
-  m[1].split("|").forEach((seg) => {
+  m[1].split("|").forEach(seg => {
     const idx = seg.indexOf("=");
     if (idx > 0) out[seg.slice(0, idx).trim()] = seg.slice(idx + 1).trim();
   });
@@ -1874,38 +1728,41 @@ function parseGxfMarker(text) {
 function inferCategoryFromParams(params) {
   // 优先使用 GXF marker
   const m = parseGxfMarker(params.genreTitle || "");
-  if (m.cat)
-    return { cat: m.cat, area: m.area || "", vid: m.vid || "", t: m.t || "" };
+  if (m.cat) return {
+    cat: m.cat,
+    area: m.area || "",
+    vid: m.vid || "",
+    t: m.t || ""
+  };
   const text = [
     params.genreTitle || "",
     params.tagsText || "",
     params.title || "",
     params.seriesName || "",
     params.originalTitle || "",
-    (params.tmdbInfo && params.tmdbInfo.originalTitle) || ""
+    params.tmdbInfo && params.tmdbInfo.originalTitle || ""
   ].join(" ");
   let cat = "";
   if (params.type === "movie") cat = "movie";
   else if (/动漫|动画|漫画|Animation|Anime/i.test(text)) cat = "anime";
-  else if (/综艺|脱口秀|真人秀|Reality|Talk[- ]?Show/i.test(text))
-    cat = "variety";
+  else if (/综艺|脱口秀|真人秀|Reality|Talk[- ]?Show/i.test(text)) cat = "variety";
   else if (/纪录|Documentary/i.test(text)) cat = "documentary";
   else cat = "tv";
-  return { cat, area: "", vid: "", t: "" };
+  return {
+    cat,
+    area: "",
+    vid: "",
+    t: ""
+  };
 }
 
 async function loadResource(rawParams = {}) {
   const seed = Object.assign({}, rawParams);
-  const initialType =
-    normalizeMediaType(seed.type) || normalizeMediaType(seed.mediaType);
-  const rawTmdbId =
-    seed.tmdbId ||
-    (initialType === "movie" && /^\d+$/.test(String(seed.id || ""))
-      ? seed.id
-      : "");
-  const tmdbId = String(rawTmdbId || "")
-    .replace(/^movie\./i, "")
-    .trim();
+  const initialType = normalizeMediaType(seed.type) || normalizeMediaType(seed
+    .mediaType);
+  const rawTmdbId = seed.tmdbId || (initialType === "movie" && /^\d+$/.test(
+    String(seed.id || "")) ? seed.id : "");
+  const tmdbId = String(rawTmdbId || "").replace(/^movie\./i, "").trim();
   let movieContext = null;
   let binding = null;
   if (initialType === "movie") {
@@ -1917,13 +1774,8 @@ async function loadResource(rawParams = {}) {
       seed.originalTitle = movieContext.originalTitle || seed.originalTitle;
       seed.releaseDate = movieContext.releaseDate || seed.releaseDate;
       seed.premiereDate = movieContext.releaseDate || seed.premiereDate;
-      if (
-        binding &&
-        binding.year &&
-        movieContext.year &&
-        binding.year !== movieContext.year
-      )
-        binding = null;
+      if (binding && binding.year && movieContext.year && binding.year !==
+        movieContext.year) binding = null;
     } else if (binding) {
       seed.seriesName = binding.title || seed.seriesName || seed.title;
       seed.releaseDate = binding.year || seed.releaseDate;
@@ -1934,35 +1786,27 @@ async function loadResource(rawParams = {}) {
   const rawSeries = String(params.seriesName || "").trim();
   const searchKeyword = stripSeasonHints(rawSeries) || rawSeries;
   if (!searchKeyword) return [];
-  if (
-    params.type !== "movie" &&
-    (toInt(params.season, 0) <= 0 || toInt(params.episode, 0) <= 0)
-  )
-    return [];
+  if (params.type !== "movie" && (toInt(params.season, 0) <= 0 || toInt(params
+      .episode, 0) <= 0)) return [];
   const meta = inferCategoryFromParams(params);
   const enrichedParams = Object.assign({}, params, {
-    __gxfCategory: (binding && binding.category) || meta.cat,
-    __gxfArea: (binding && binding.area) || meta.area,
-    __gxfVid: (binding && binding.vodId) || meta.vid,
-    __gxfActor: (movieContext && movieContext.actors) || ""
+    __gxfCategory: binding && binding.category || meta.cat,
+    __gxfArea: binding && binding.area || meta.area,
+    __gxfVid: binding && binding.vodId || meta.vid,
+    __gxfActor: movieContext && movieContext.actors || ""
   });
   const searchData = await privatePost("/App/Index/findMoreVod", {
     keywords: searchKeyword,
     order_val: ""
   });
   const candidates = safeArray(searchData && searchData.list);
-  if (
-    params.type === "movie" &&
-    !String(params.premiereDate || params.releaseDate || "").slice(0, 4)
-  ) {
+  if (params.type === "movie" && !String(params.premiereDate || params
+      .releaseDate || "").slice(0, 4)) {
     const wantedName = normalizeName(stripQualityTag(searchKeyword));
     const years = [];
     for (const item of candidates) {
-      if (
-        normalizeName(stripQualityTag(item.vod_name || item.title || "")) !==
-        wantedName
-      )
-        continue;
+      if (normalizeName(stripQualityTag(item.vod_name || item.title ||
+        "")) !== wantedName) continue;
       const y = String(item.vod_year || "").slice(0, 4);
       if (y && years.indexOf(y) < 0) years.push(y);
     }
@@ -1975,33 +1819,22 @@ async function loadResource(rawParams = {}) {
       keywords: seasonKeyword,
       order_val: ""
     });
-    const merged = candidates.concat(
-      safeArray(seasonData && seasonData.list).filter(
-        (item) =>
-          !candidates.some(
-            (old) => String(old.vod_id || "") === String(item.vod_id || "")
-          )
-      )
-    );
+    const merged = candidates.concat(safeArray(seasonData && seasonData.list)
+      .filter(item => !candidates.some(old => String(old.vod_id || "") ===
+        String(item.vod_id || ""))));
     best = pickBestVod(merged, enrichedParams);
   }
   if (!best || !best.vod_id) return [];
-  if (params.type === "movie" && tmdbId)
-    saveMediaBinding("movie", tmdbId, best);
+  if (params.type === "movie" && tmdbId) saveMediaBinding("movie", tmdbId,
+    best);
   const wantEp = toInt(params.episode, 0);
   if (params.type !== "movie" && wantEp > 0) {
     const updated = toInt(best.vod_continu, 0);
     if (updated > 0 && wantEp > updated) {
       try {
-        console.log(
-          "[forward_rank] episode " +
-            wantEp +
-            " not yet released for vod_id=" +
-            best.vod_id +
-            " (updated to " +
-            updated +
-            ")"
-        );
+        console.log("[forward_rank] episode " + wantEp +
+          " not yet released for vod_id=" + best.vod_id + " (updated to " +
+          updated + ")");
       } catch (e) {}
       return [];
     }

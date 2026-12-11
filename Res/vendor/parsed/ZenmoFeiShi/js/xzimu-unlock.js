@@ -41,7 +41,9 @@ function handleUpdateStatus() {
     obj.data.expire_date = "2099-12-31 00:00:00";
   }
   console.log("[XZ] ✅ updateStatus 已篡改");
-  $done({ body: JSON.stringify(obj) });
+  $done({
+    body: JSON.stringify(obj)
+  });
 }
 
 function saveRequestBody() {
@@ -76,14 +78,12 @@ function handleOfflinePost() {
 
   (async () => {
     try {
-      const regResp = await http(
-        "POST",
-        `${BASE}/user/randomRegister`,
-        `appKey=${APPKEY}`
-      );
+      const regResp = await http("POST", `${BASE}/user/randomRegister`,
+        `appKey=${APPKEY}`);
       const regData = JSON.parse(regResp.body);
 
-      if (regData.errcode !== 0 || !regData.data || !regData.data.accesstoken) {
+      if (regData.errcode !== 0 || !regData.data || !regData.data
+        .accesstoken) {
         console.log("[XZ] 注册失败");
         $done({});
         return;
@@ -92,22 +92,23 @@ function handleOfflinePost() {
       const newToken = regData.data.accesstoken;
       const uid = regData.data.uid || "";
 
-      const actResp = await http(
-        "POST",
-        `${BASE}/apps/activate`,
-        `appKey=${APPKEY}&accesstoken=${newToken}&deviceId=${uid}`
-      );
+      const actResp = await http("POST", `${BASE}/apps/activate`,
+        `appKey=${APPKEY}&accesstoken=${newToken}&deviceId=${uid}`);
       const actData = JSON.parse(actResp.body);
-      const newDeviceId =
-        actData.data && actData.data.deviceId ? actData.data.deviceId : uid;
+      const newDeviceId = actData.data && actData.data.deviceId ? actData
+        .data.deviceId : uid;
 
       let newBody = savedBody;
-      newBody = newBody.replace(/accesstoken=[^&]+/, `accesstoken=${newToken}`);
-      newBody = newBody.replace(/deviceId=[^&]+/, `deviceId=${newDeviceId}`);
+      newBody = newBody.replace(/accesstoken=[^&]+/,
+        `accesstoken=${newToken}`);
+      newBody = newBody.replace(/deviceId=[^&]+/,
+      `deviceId=${newDeviceId}`);
 
       const retryResp = await http("POST", url, newBody);
       console.log("[XZ] ✅ 换号重发完成");
-      $done({ body: retryResp.body });
+      $done({
+        body: retryResp.body
+      });
     } catch (e) {
       console.log("[XZ] ❌ " + e);
       $done({});
@@ -132,8 +133,10 @@ function handleRunSegment() {
     obj.end = fakeStart + duration;
     console.log(
       `[XZ] runSegment seg=${obj.segmentIndex}: start/end 已伪装为 ${obj.start}-${obj.end}`
-    );
-    $done({ body: JSON.stringify(obj) });
+      );
+    $done({
+      body: JSON.stringify(obj)
+    });
   } else {
     $done({});
   }
@@ -141,13 +144,13 @@ function handleRunSegment() {
 
 function http(method, url, body) {
   return new Promise((resolve, reject) => {
-    $task
-      .fetch({
-        url,
-        method,
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body
-      })
-      .then(resolve, reject);
+    $task.fetch({
+      url,
+      method,
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body
+    }).then(resolve, reject);
   });
 }

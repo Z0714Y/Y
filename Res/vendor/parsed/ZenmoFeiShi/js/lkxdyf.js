@@ -44,33 +44,26 @@ if ($request) {
     body: info.body
   };
 
-  $task.fetch(request).then(
-    (response) => {
-      try {
-        const obj = JSON.parse(response.body);
-        if (obj.code === 0) {
-          const days = obj.data?.consecutiveDay ?? "未知";
-          const bonus = obj.data?.bonus ?? "未知";
-          $notify(
-            "老百姓大药房签到成功",
-            "",
-            `已签到${days}天，获得积分：${bonus}`
-          );
-        } else if (obj.message) {
-          $notify("老百姓大药房签到失败", "", obj.message);
-        } else {
-          $notify("老百姓大药房签到返回异常", "", response.body);
-        }
-      } catch (e) {
-        console.log("解析失败: " + e);
-        $notify("老百姓大药房签到异常", "", response.body);
+  $task.fetch(request).then(response => {
+    try {
+      const obj = JSON.parse(response.body);
+      if (obj.code === 0) {
+        const days = obj.data?.consecutiveDay ?? "未知";
+        const bonus = obj.data?.bonus ?? "未知";
+        $notify("老百姓大药房签到成功", "", `已签到${days}天，获得积分：${bonus}`);
+      } else if (obj.message) {
+        $notify("老百姓大药房签到失败", "", obj.message);
+      } else {
+        $notify("老百姓大药房签到返回异常", "", response.body);
       }
-      $done();
-    },
-    (err) => {
-      console.log("请求异常: " + JSON.stringify(err));
-      $notify("老百姓大药房签到失败", "网络异常", JSON.stringify(err));
-      $done();
+    } catch (e) {
+      console.log("解析失败: " + e);
+      $notify("老百姓大药房签到异常", "", response.body);
     }
-  );
+    $done();
+  }, err => {
+    console.log("请求异常: " + JSON.stringify(err));
+    $notify("老百姓大药房签到失败", "网络异常", JSON.stringify(err));
+    $done();
+  });
 }

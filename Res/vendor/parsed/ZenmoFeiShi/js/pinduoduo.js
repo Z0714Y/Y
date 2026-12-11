@@ -23,7 +23,9 @@ function scanFields(s, depthWant, keys) {
         keyDepth = depth;
         k++;
         while (k < n && /\s/.test(s[k])) k++;
-        found[str] = { start: k };
+        found[str] = {
+          start: k
+        };
         i = k;
         continue;
       }
@@ -47,10 +49,10 @@ function scanFields(s, depthWant, keys) {
 }
 
 function splice(s, found, fn) {
-  const items = Object.keys(found)
-    .map((k) => ({ k, ...found[k] }))
-    .filter((x) => x.end > x.start)
-    .sort((a, b) => b.start - a.start);
+  const items = Object.keys(found).map(k => ({
+    k,
+    ...found[k]
+  })).filter(x => x.end > x.start).sort((a, b) => b.start - a.start);
   let changed = false;
   for (const it of items) {
     const raw = s.slice(it.start, it.end);
@@ -64,9 +66,7 @@ function splice(s, found, fn) {
 }
 
 function pageOf(link) {
-  return String(link || "")
-    .split("?")[0]
-    .split("#")[0];
+  return String(link || "").split("?")[0].split("#")[0];
 }
 
 try {
@@ -76,7 +76,7 @@ try {
     out = splice(body, f, (k, raw) => {
       const arr = JSON.parse(raw);
       if (!Array.isArray(arr)) return null;
-      const kept = arr.filter((t) => t && keepTabs.includes(pageOf(t.link)));
+      const kept = arr.filter(t => t && keepTabs.includes(pageOf(t.link)));
       if (!kept.length || kept.length === arr.length) return null;
       return JSON.stringify(kept);
     });
@@ -90,12 +90,13 @@ try {
     const f = scanFields(body, 1, ["newer_index_banner", "push_banner"]);
     out = splice(body, f, (k, raw) => {
       const o = JSON.parse(raw);
-      return o && typeof o === "object" && o.valid_data !== false
-        ? '{"valid_data":false}'
-        : null;
+      return o && typeof o === "object" && o.valid_data !== false ?
+        '{"valid_data":false}' : null;
     });
   }
   if (out !== null) body = out;
 } catch (e) {}
 
-$done({ body });
+$done({
+  body
+});

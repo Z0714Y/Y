@@ -20,7 +20,7 @@ if ($request) {
 
   const ckObj = {
     "User-Agent": headers["User-Agent"] || "",
-    Cookie: headers["Cookie"] || "",
+    "Cookie": headers["Cookie"] || "",
     "Yoo-Uuid": headers["Yoo-Uuid"] || "",
     "x-csrf-token": headers["x-csrf-token"] || ""
   };
@@ -49,39 +49,32 @@ if ($request) {
     method: "POST",
     headers: {
       "User-Agent": ckObj["User-Agent"],
-      Cookie: ckObj["Cookie"],
+      "Cookie": ckObj["Cookie"],
       "Yoo-Uuid": ckObj["Yoo-Uuid"],
       "x-csrf-token": ckObj["x-csrf-token"]
     }
   };
 
-  $task.fetch(request).then(
-    (res) => {
-      console.log(
-        `【随乐游】签到响应：\n状态码：${res.statusCode}\n返回内容：\n${res.body}`
-      );
+  $task.fetch(request).then(res => {
+    console.log(`【随乐游】签到响应：\n状态码：${res.statusCode}\n返回内容：\n${res.body}`);
 
-      try {
-        const data = JSON.parse(res.body);
+    try {
+      const data = JSON.parse(res.body);
 
-        if (data.code === 0) {
-          const rewardTime = data.data?.reward_play_time || "未知";
-          $notify("随乐游 签到成功", "", `赠送游戏时间：${rewardTime}分钟`);
-        } else if (data.code === 10001) {
-          $notify("随乐游 签到提示", "", data.message || "无返回信息");
-        } else {
-          console.log(`【随乐游】签到失败，返回内容：${res.body}`);
-        }
-      } catch (e) {
-        console.log(
-          `【随乐游】解析失败，异常信息：${e}\n原始响应：${res.body}`
-        );
+      if (data.code === 0) {
+        const rewardTime = data.data?.reward_play_time || "未知";
+        $notify("随乐游 签到成功", "", `赠送游戏时间：${rewardTime}分钟`);
+      } else if (data.code === 10001) {
+        $notify("随乐游 签到提示", "", data.message || "无返回信息");
+      } else {
+        console.log(`【随乐游】签到失败，返回内容：${res.body}`);
       }
-      $done();
-    },
-    (err) => {
-      console.log(`【随乐游】请求失败，错误信息：${err.error}`);
-      $done();
+    } catch (e) {
+      console.log(`【随乐游】解析失败，异常信息：${e}\n原始响应：${res.body}`);
     }
-  );
+    $done();
+  }, err => {
+    console.log(`【随乐游】请求失败，错误信息：${err.error}`);
+    $done();
+  });
 }

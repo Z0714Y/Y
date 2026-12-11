@@ -16,4 +16,6 @@ obj.is_paid = 1;
 obj.is_individual_vip = 1;
 obj.had_been_paid = 1;
 
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});
