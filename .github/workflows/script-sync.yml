@@ -200,14 +200,14 @@ jobs:
           TAB="$(printf '\t')"
 
           print_diff() {
-            sed '1,2d; s/\\x60/\\\\\\x60/g' "$1" | awk '
+            sed '1,2d; s/\x60/\\\x60/g' "$1" | awk '
               function flush_changes() {
                 for (i = 1; i <= added_count; i++) print added[i]
                 for (i = 1; i <= removed_count; i++) print removed[i]
                 added_count = 0
                 removed_count = 0
               }
-              /^\\+/ { added[++added_count] = $0; next }
+              /^\+/ { added[++added_count] = $0; next }
               /^-/ { removed[++removed_count] = $0; next }
               { flush_changes(); print }
               END { flush_changes() }
@@ -223,17 +223,17 @@ jobs:
           mapfile -t CHANGELOG_KEYS < <(awk -F '\t' '$1 == "dd" || $1 == "ke" || $1 == "ru" { print $1 }' "$CHANGELOG_FILE" | sort -u)
           for KEY in "${CHANGELOG_KEYS[@]}"; do
             FILE="$KEY.md"
-            mapfile -t ENTRIES < <(awk -F '\\t' -v key="$KEY" '
+            mapfile -t ENTRIES < <(awk -F '\t' -v key="$KEY" '
               $1 == key {
                 rank = ($3 == "无变化" ? 1 : 0)
-                print rank "\\t" NR "\\t" $2 "\\t" $3 "\\t" $4 "\\t" $5 "\\t" $6
+                print rank "\t" NR "\t" $2 "\t" $3 "\t" $4 "\t" $5 "\t" $6
               }
             ' "$CHANGELOG_FILE" | sort -t "$TAB" -k1,1n -k2,2n | cut -f3-)
             [ "${#ENTRIES[@]}" -gt 0 ] || continue
 
             CHANGELOG_TMP="$(mktemp)"
             UPDATE_TIME="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
-            printf '**%s · %s**\\n\\n' "$UPDATE_TIME" "$KEY" > "$CHANGELOG_TMP"
+            printf '**%s · %s**\n\n' "$UPDATE_TIME" "$KEY" > "$CHANGELOG_TMP"
             IFS="$TAB" read -r _ _ COMMIT_TITLE _ _ <<< "${ENTRIES[0]}"
             [ -n "$COMMIT_TITLE" ] || COMMIT_TITLE="Update ${#ENTRIES[@]} files"
             COMMIT_TITLE="$KEY $COMMIT_TITLE"
@@ -254,7 +254,7 @@ jobs:
                 *) continue ;;
               esac
 
-              NAME_COUNT="$(printf '%s\\n' "${ENTRIES[@]}" | awk -F '\\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')"
+              NAME_COUNT="$(printf '%s\n' "${ENTRIES[@]}" | awk -F '\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')"
               if [ "$NAME_COUNT" -gt 1 ]; then
                 SOURCE_PATH="${RELATIVE_PATH#Res/vendor/parsed/}"
                 if [[ "$SOURCE_PATH" == "$SOURCE_NAME/"* ]]; then
@@ -268,7 +268,7 @@ jobs:
               fi
 
               if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
-                ADDED="$(awk 'NR > 2 && /^\\+/ {n++} END {print n+0}' "$DIFF_PATH")"
+                ADDED="$(awk 'NR > 2 && /^\+/ {n++} END {print n+0}' "$DIFF_PATH")"
                 REMOVED="$(awk 'NR > 2 && /^-/ {n++} END {print n+0}' "$DIFF_PATH")"
                 CHANGE_SUMMARY="+$ADDED / -$REMOVED"
               else
@@ -277,29 +277,29 @@ jobs:
                 [[ "$STATUS" == "删除成功" ]] && CHANGE_SUMMARY="删除文件"
               fi
 
-              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · $CHANGE_SUMMARY"$'\\n'
-              TABLE_NAME="$(printf '%s' "$PUBLIC_NAME" | sed 's/|/\\\\|/g')"
-              TABLE_SUMMARY="$(printf '%s' "$CHANGE_SUMMARY" | sed 's/|/\\\\|/g')"
-              TABLE_ROWS+="| $TABLE_NAME | $LABEL | $TABLE_SUMMARY |"$'\\n'
+              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · $CHANGE_SUMMARY"$'\n'
+              TABLE_NAME="$(printf '%s' "$PUBLIC_NAME" | sed 's/|/\\|/g')"
+              TABLE_SUMMARY="$(printf '%s' "$CHANGE_SUMMARY" | sed 's/|/\\|/g')"
+              TABLE_ROWS+="| $TABLE_NAME | $LABEL | $TABLE_SUMMARY |"$'\n'
 
               if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
-                DETAILS+="<details>"$'\\n'
-                DETAILS+="<summary>$TABLE_NAME · 展开差异（+$ADDED / -$REMOVED）</summary>"$'\\n\\n'
-                DETAILS+='~~~diff'$'\\n'
-                DETAILS+="$(print_diff "$DIFF_PATH")"$'\\n'
-                DETAILS+='~~~'$'\\n'
-                DETAILS+="</details>"$'\\n\\n'
+                DETAILS+="<details>"$'\n'
+                DETAILS+="<summary>$TABLE_NAME · 展开差异（+$ADDED / -$REMOVED）</summary>"$'\n\n'
+                DETAILS+='~~~diff'$'\n'
+                DETAILS+="$(print_diff "$DIFF_PATH")"$'\n'
+                DETAILS+='~~~'$'\n'
+                DETAILS+="</details>"$'\n\n'
               fi
             done
 
             {
-              printf '| 文件名 | 状态 | 差异 |\\n'
-              printf '| --- | --- | --- |\\n'
+              printf '| 文件名 | 状态 | 差异 |\n'
+              printf '| --- | --- | --- |\n'
               printf '%s' "$TABLE_ROWS"
-              printf '\\n%s' "$DETAILS"
+              printf '\n%s' "$DETAILS"
             } >> "$CHANGELOG_TMP"
 
-            printf '更新数量：%s\\n' "${#ENTRIES[@]}" >> "$CHANGELOG_TMP"
+            printf '更新数量：%s\n' "${#ENTRIES[@]}" >> "$CHANGELOG_TMP"
             if [ -f "$FILE" ]; then
               sed '/./,$!d' "$FILE" >> "$CHANGELOG_TMP"
             fi
@@ -352,7 +352,7 @@ jobs:
             exit 0
           fi
 
-          printf '\\n%s\\n' "$MESSAGE" >> "$REPORT"
+          printf '\n%s\n' "$MESSAGE" >> "$REPORT"
           git add -- "$REPORT"
           if git diff --cached --quiet; then
             exit 0
