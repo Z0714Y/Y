@@ -300,9 +300,7 @@ jobs:
             } >> "$CHANGELOG_TMP"
 
             printf '更新数量：%s\n' "${#ENTRIES[@]}" >> "$CHANGELOG_TMP"
-            if [ -f "$FILE" ]; then
-              sed '/./,$!d' "$FILE" >> "$CHANGELOG_TMP"
-            fi
+            # 每次生成全新的报告，不保留上一次的历史内容。
             mv "$CHANGELOG_TMP" "$FILE"
             git add -- "$FILE"
             if git diff --cached --quiet; then
