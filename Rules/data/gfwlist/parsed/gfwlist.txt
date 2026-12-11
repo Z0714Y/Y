@@ -384,6 +384,7 @@ DOMAIN-SUFFIX,bitmex.com
 DOMAIN-SUFFIX,blinkx.com
 DOMAIN-SUFFIX,blogtd.org
 DOMAIN-SUFFIX,bullog.org
+DOMAIN-SUFFIX,buygpt.pro
 DOMAIN-SUFFIX,bwgyhw.com
 DOMAIN-SUFFIX,baixing.me
 DOMAIN-SUFFIX,bangumi.tv
@@ -627,6 +628,7 @@ DOMAIN-SUFFIX,chrome.com
 DOMAIN-SUFFIX,ciciai.com
 DOMAIN-SUFFIX,claude.app
 DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,cohere.com
 DOMAIN-SUFFIX,coinex.com
 DOMAIN-SUFFIX,coingi.com
 DOMAIN-SUFFIX,coinut.com
