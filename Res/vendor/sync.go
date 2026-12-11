@@ -359,7 +359,8 @@ func validateSource(src source) error {
 	return nil
 }
 
-// dynamicOutputPath 将动态资源统一归类到 js/ 或 config/ 目录。\nfunc dynamicOutputPath(remote string) string {
+// dynamicOutputPath 将动态资源统一归类到 js/ 或 config/ 目录。
+func dynamicOutputPath(remote string) string {
 	dir := "config"
 	if strings.EqualFold(path.Ext(remote), ".js") {
 		dir = "js"
