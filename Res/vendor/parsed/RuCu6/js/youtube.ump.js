@@ -10,25 +10,29 @@
     BrowseContent: [
       [58173949, "singleColumnResultsRenderer", "SingleColumnResultsRenderer"],
       [153515154, "elementRenderer", "ElementRenderer"],
-      [49399797, "sectionListRenderer", "SectionListRenderer"],
+      [49399797, "sectionListRenderer", "SectionListRenderer"]
     ],
-    SingleColumnResultsRenderer: [[1, "tabs", "BrowseTabSupportedRenderer", true]],
+    SingleColumnResultsRenderer: [
+      [1, "tabs", "BrowseTabSupportedRenderer", true]
+    ],
     BrowseTabSupportedRenderer: [[58174010, "tabRenderer", "TabRenderer"]],
     TabRenderer: [
       [1, "endpoint", "TabEndpoint"],
-      [4, "content", "BrowseContent"],
+      [4, "content", "BrowseContent"]
     ],
     TabEndpoint: [[48687626, "browse", "TabBrowseEndpoint"]],
     TabBrowseEndpoint: [[3, "params", "string"]],
-    ElementRenderer: [[172660663, "videoRendererContent", "VideoRendererContent"]],
+    ElementRenderer: [
+      [172660663, "videoRendererContent", "VideoRendererContent"]
+    ],
     VideoRendererContent: [
       [1, "richItemContents", "VideoInfo", true],
-      [2, "renderInfo", "RenderInfo"],
+      [2, "renderInfo", "RenderInfo"]
     ],
     VideoInfo: [[168777401, "videoContext", "VideoContext"]],
     VideoContext: [
       [3, "layout", "ElementLayout"],
-      [5, "videoContent", "VideoContent"],
+      [5, "videoContent", "VideoContent"]
     ],
     ElementLayout: [[172035250, "layoutRender", "LayoutRender"]],
     VideoContent: [
@@ -36,35 +40,42 @@
       [512694658, "smartSkipButton", "SmartSkipButton"],
       [232954548, "videoLockup", "VideoLockup"],
       [454362329, "sponsoredVideo", "bytes"],
-      [491441836, "sponsoredDisplay", "bytes"],
+      [491441836, "sponsoredDisplay", "bytes"]
     ],
     ElementModel: [[1, "data", "ElementData"]],
     ElementData: [[1829, "shoppingShelf", "bytes"]],
     SmartSkipButton: [
       [1, "actions", "SmartSkipActions"],
       [13, "controller", "SmartSkipController"],
-      [17, "displayLimit", "uint"],
+      [17, "displayLimit", "uint"]
     ],
     SmartSkipActions: [[3, "items", "SmartSkipAction", true]],
     SmartSkipAction: [[9, "displayLimit", "uint"]],
     SmartSkipController: [[7, "promotionMode", "bool"]],
     VideoLockup: [
       [33, "attachments", "Attachment", true],
-      [34, "attachmentStateKey", "bytes"],
+      [34, "attachmentStateKey", "bytes"]
     ],
     Attachment: [[9, "products", "bytes", true]],
     RenderInfo: [[183314536, "layoutRender", "LayoutRender"]],
     LayoutRender: [[1, "eml", "string"]],
     SectionListRenderer: [
-      [1, "sectionListSupportedRenderers", "SectionListSupportedRenderer", true],
-      [32, "promotedContents", "bytes", true],
+      [
+        1,
+        "sectionListSupportedRenderers",
+        "SectionListSupportedRenderer",
+        true
+      ],
+      [32, "promotedContents", "bytes", true]
     ],
     SectionListSupportedRenderer: [
       [50195462, "itemSectionRenderer", "ItemSectionRenderer"],
-      [51845067, "shelfRenderer", "ShelfRenderer"],
+      [51845067, "shelfRenderer", "ShelfRenderer"]
     ],
     ItemSectionRenderer: [[1, "richItemContents", "RichItemContent", true]],
-    RichItemContent: [[153515154, "videoWithContextRenderer", "ElementRenderer"]],
+    RichItemContent: [
+      [153515154, "videoWithContextRenderer", "ElementRenderer"]
+    ],
     ShelfRenderer: [[5, "richSectionContent", "RichSectionContent"]],
     RichSectionContent: [[51431404, "reelShelfRenderer", "ReelShelfRenderer"]],
     ReelShelfRenderer: [[1, "richItemContents", "RichItemContent", true]],
@@ -73,7 +84,7 @@
       [8, "onResponseReceivedAction", "BrowseContent"],
       [14, "playerOverlays", "PlayerOverlays"],
       [25, "engagementPanels", "EngagementPanel", true],
-      [777, "frameworkUpdates", "bytes"],
+      [777, "frameworkUpdates", "bytes"]
     ],
     EngagementPanel: [[138681066, "renderer", "EngagementPanelRenderer"]],
     EngagementPanelRenderer: [[3, "content", "BrowseContent"]],
@@ -83,7 +94,7 @@
     PlayerOverlayRenderer: [
       [2, "overflowMenu", "bytes"],
       [3, "related", "RelatedOverlay"],
-      [42, "overlayCollections", "OverlayCollection", true],
+      [42, "overlayCollections", "OverlayCollection", true]
     ],
     OverlayCollection: [[401855120, "renderer", "OverlayCollectionRenderer"]],
     OverlayCollectionRenderer: [[2, "overlays", "OverlayItem", true]],
@@ -98,39 +109,43 @@
       [7, "adPlacements", "bytes", true],
       [2, "playabilityStatus", "PlayabilityStatus"],
       [9, "playbackTracking", "PlaybackTracking"],
-      [68, "adSlots", "bytes", true],
+      [68, "adSlots", "bytes", true]
     ],
     PlayerConfig: [[1, "granularVariableSpeedConfig", "PlaybackSpeedConfig"]],
     PlaybackSpeedConfig: [
       [1, "minimumPlaybackRate", "uint"],
-      [2, "maximumPlaybackRate", "uint"],
+      [2, "maximumPlaybackRate", "uint"]
     ],
     PlayabilityStatus: [
       [1, "status", "uint"],
       [21, "pictureInPictureRender", "PictureInPictureSupportedRenderer"],
-      [11, "backgroundPlayerRender", "BackgroundSupportedRenderer"],
+      [11, "backgroundPlayerRender", "BackgroundSupportedRenderer"]
     ],
-    PictureInPictureSupportedRenderer: [[151635310, "pictureInPictureAbility", "PictureInPictureAbility"]],
+    PictureInPictureSupportedRenderer: [
+      [151635310, "pictureInPictureAbility", "PictureInPictureAbility"]
+    ],
     PictureInPictureAbility: [
       [1, "active", "bool"],
       [4, "f4", "uint"],
       [6, "f6", "uint"],
-      [8, "f8", "uint"],
+      [8, "f8", "uint"]
     ],
-    BackgroundSupportedRenderer: [[64657230, "backgroundAbility", "BackgroundAbility"]],
+    BackgroundSupportedRenderer: [
+      [64657230, "backgroundAbility", "BackgroundAbility"]
+    ],
     BackgroundAbility: [[1, "active", "bool"]],
     PlaybackTracking: [[18, "pageadViewthroughconversion", "bytes"]],
     WatchContent: [
       [2, "player", "Player"],
-      [3, "next", "Next"],
+      [3, "next", "Next"]
     ],
     EncryptedResponsePart: [
       [1, "encryptedContent", "bytes"],
       [2, "hmac", "bytes"],
       [3, "iv", "bytes"],
-      [4, "compressionAlgorithm", "uint"],
+      [4, "compressionAlgorithm", "uint"]
     ],
-    OnesieInnertubeResponse: [[4, "contents", "WatchContent", true]],
+    OnesieInnertubeResponse: [[4, "contents", "WatchContent", true]]
   };
   const contentTypes = new Set([
     "BrowseContent",
@@ -165,7 +180,7 @@
     "VideoInfo",
     "VideoLockup",
     "VideoRendererContent",
-    "WatchContent",
+    "WatchContent"
   ]);
 
   const CONFIG_KEY = "YouTubeConfig";
@@ -176,7 +191,9 @@
     if (typeof stored === "string" && stored.length > limit) return {};
     try {
       const value = JSON.parse(stored || "{}");
-      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+      return value && typeof value === "object" && !Array.isArray(value)
+        ? value
+        : {};
     } catch {
       return {};
     }
@@ -195,7 +212,10 @@
     return result;
   }
   function sameBytes(a, b) {
-    return a === b || (a.length === b.length && a.every((value, i) => value === b[i]));
+    return (
+      a === b ||
+      (a.length === b.length && a.every((value, i) => value === b[i]))
+    );
   }
   function varint(value) {
     const bytes = [];
@@ -213,11 +233,13 @@
       let value = 0,
         scale = 1;
       for (let i = 0; i < 5; i++) {
-        if (offset >= bytes.length) throw new Error("Truncated protobuf varint");
+        if (offset >= bytes.length)
+          throw new Error("Truncated protobuf varint");
         const byte = bytes[offset++];
         value += (byte & 127) * scale;
         if (!(byte & 128)) {
-          if (value > 0xffffffff) throw new Error("Protobuf length/tag overflow");
+          if (value > 0xffffffff)
+            throw new Error("Protobuf length/tag overflow");
           return value;
         }
         scale *= 128;
@@ -241,9 +263,11 @@
         let count = 0,
           byte;
         do {
-          if (offset >= bytes.length || count++ === 10) throw new Error("Invalid protobuf integer");
+          if (offset >= bytes.length || count++ === 10)
+            throw new Error("Invalid protobuf integer");
           byte = bytes[offset++];
-          if (count === 10 && byte > 1) throw new Error("Protobuf integer overflow");
+          if (count === 10 && byte > 1)
+            throw new Error("Protobuf integer overflow");
         } while (byte & 128);
       } else throw new Error("Unsupported protobuf wire type " + wire);
       if (offset > bytes.length) throw new Error("Truncated protobuf field");
@@ -252,7 +276,7 @@
         no,
         wire,
         data: bytes.subarray(payloadStart, offset),
-        raw: bytes.subarray(start, offset),
+        raw: bytes.subarray(start, offset)
       });
     }
     return fields;
@@ -296,7 +320,8 @@
       }
       return parsed;
     }
-    if ($argument && typeof $argument === "object") return coerceValues({ ...$argument });
+    if ($argument && typeof $argument === "object")
+      return coerceValues({ ...$argument });
     return {};
   }
   // Loon passes every value as a string; "false" must not stay truthy.
@@ -310,7 +335,8 @@
       const text = value.trim().toLowerCase();
       if (text === "true") result[key] = true;
       else if (text === "false") result[key] = false;
-      else if (text !== "" && !Number.isNaN(Number(text))) result[key] = Number(text);
+      else if (text !== "" && !Number.isNaN(Number(text)))
+        result[key] = Number(text);
       else result[key] = value;
     }
     return result;
@@ -318,7 +344,8 @@
 
   function platformKey(request) {
     return Object.entries(request.headers ?? {}).some(
-      ([name, value]) => name.toLowerCase() === "user-agent" && /music/i.test(value),
+      ([name, value]) =>
+        name.toLowerCase() === "user-agent" && /music/i.test(value)
     )
       ? "youtubeMusic"
       : "youtube";
@@ -326,7 +353,10 @@
 
   function keyCandidates(stored) {
     if (!stored) return [];
-    return [stored, ...(Array.isArray(stored.previous) ? stored.previous.slice(0, 3) : [])].filter(
+    return [
+      stored,
+      ...(Array.isArray(stored.previous) ? stored.previous.slice(0, 3) : [])
+    ].filter(
       (pair) =>
         pair &&
         typeof pair.clientKey === "string" &&
@@ -334,7 +364,7 @@
         pair.clientKey.length > 0 &&
         pair.clientKey.length <= 5500 &&
         pair.encryptKey.length > 0 &&
-        pair.encryptKey.length <= 5500,
+        pair.encryptKey.length <= 5500
     );
   }
   function clearKeys(platform, expected, purge = false) {
@@ -349,10 +379,11 @@
             .slice(0, 3)
             .map(({ clientKey, encryptKey }) => ({
               clientKey,
-              encryptKey,
+              encryptKey
             }));
       if (previous.length) {
-        if (current.clientKey === undefined && current.encryptKey === undefined) return;
+        if (current.clientKey === undefined && current.encryptKey === undefined)
+          return;
         config[platform] = { previous };
       } else delete config[platform];
       return writeConfig(config);
@@ -366,10 +397,14 @@
   }
 
   function decodeBase64(value) {
-    const normalized = value.replace(/[-_\s=]/g, (character) => (character === "-" ? "+" : character === "_" ? "/" : ""));
+    const normalized = value.replace(/[-_\s=]/g, (character) =>
+      character === "-" ? "+" : character === "_" ? "/" : ""
+    );
     // Validate the final character even when its six bits are ignored.
     const partial = normalized.length % 4 === 1;
-    const bytes = Uint8Array.fromBase64(partial ? normalized + "A" : normalized);
+    const bytes = Uint8Array.fromBase64(
+      partial ? normalized + "A" : normalized
+    );
     return partial ? bytes.subarray(0, -1) : bytes;
   }
 
@@ -386,7 +421,9 @@
       Array.isArray(record.itags) &&
       record.itags.length > 0 &&
       record.itags.length <= 256 &&
-      record.itags.every((itag) => Number.isInteger(itag) && itag > 0 && itag <= 0xffffffff) &&
+      record.itags.every(
+        (itag) => Number.isInteger(itag) && itag > 0 && itag <= 0xffffffff
+      ) &&
       new Set(record.itags).size === record.itags.length &&
       (record.premiumItags === undefined ||
         (Array.isArray(record.premiumItags) &&
@@ -409,7 +446,12 @@
   function cacheQuality(players) {
     if (!players.length) return;
     const streams = players
-      .map((player) => unknownFields(player).find((field) => field.no === 4 && field.wire === 2)?.data)
+      .map(
+        (player) =>
+          unknownFields(player).find(
+            (field) => field.no === 4 && field.wire === 2
+          )?.data
+      )
       .filter(Boolean);
     if (!streams.length) return;
     let stored;
@@ -430,8 +472,10 @@
         continue;
       }
       cache[id] = { height: record.height, itags: record.itags };
-      if (record.premiumItags?.length) cache[id].premiumItags = record.premiumItags;
-      if (Object.keys(record).length !== Object.keys(cache[id]).length) changed = true;
+      if (record.premiumItags?.length)
+        cache[id].premiumItags = record.premiumItags;
+      if (Object.keys(record).length !== Object.keys(cache[id]).length)
+        changed = true;
     }
     for (const stream of streams) {
       try {
@@ -447,15 +491,25 @@
         for (const field of fields) {
           if (field.no !== 3 || field.wire !== 2) continue;
           const format = wireFields(field.data);
-          const mime = format.find((field) => field.no === 5 && field.wire === 2);
+          const mime = format.find(
+            (field) => field.no === 5 && field.wire === 2
+          );
           if (!mime || !utf8.decode(mime.data).startsWith("video/")) continue;
           const value = (no) => {
-            const field = format.find((field) => field.no === no && field.wire === 0);
+            const field = format.find(
+              (field) => field.no === no && field.wire === 0
+            );
             return field ? numberValue(field.data) : 0;
           };
           const height = Math.min(value(7), value(8)),
             itag = value(1);
-          if (!itag || !height || height > 0x7fffffff || height < quality.height) continue;
+          if (
+            !itag ||
+            !height ||
+            height > 0x7fffffff ||
+            height < quality.height
+          )
+            continue;
           if (height > quality.height) {
             quality.height = height;
             quality.itags = [];
@@ -470,12 +524,22 @@
           }
           itags.add(itag);
           quality.itags.push(itag);
-          const label = format.find((field) => field.no === 26 && field.wire === 2);
+          const label = format.find(
+            (field) => field.no === 26 && field.wire === 2
+          );
           // Field 56: qualityOrdinal (1100 = 1080p Enhanced bitrate / Premium).
-          if (value(56) === 1100 || (label && /\bPremium\b/i.test(utf8.decode(label.data))))
+          if (
+            value(56) === 1100 ||
+            (label && /\bPremium\b/i.test(utf8.decode(label.data)))
+          )
             (quality.premiumItags ??= []).push(itag);
         }
-        if (overflow || !validQuality(quality) || sameQuality(cache[id], quality)) continue;
+        if (
+          overflow ||
+          !validQuality(quality) ||
+          sameQuality(cache[id], quality)
+        )
+          continue;
         delete cache[id];
         cache[id] = quality;
         changed = true;
@@ -485,14 +549,16 @@
     }
     if (changed) {
       const keys = Object.keys(cache);
-      for (const key of keys.slice(0, Math.max(0, keys.length - 16))) delete cache[key];
+      for (const key of keys.slice(0, Math.max(0, keys.length - 16)))
+        delete cache[key];
       try {
         let serialized = JSON.stringify(cache);
         while (textEncoder.encode(serialized).length > QUALITY_LIMIT) {
           delete cache[Object.keys(cache)[0]];
           serialized = JSON.stringify(cache);
         }
-        if (!$persistentStore.write(serialized, QUALITY_KEY)) console.log("YouTube quality write failed");
+        if (!$persistentStore.write(serialized, QUALITY_KEY))
+          console.log("YouTube quality write failed");
       } catch (error) {
         console.log("YouTube quality cache: " + error);
       }
@@ -502,52 +568,72 @@
   const AI_PANEL = textEncoder.encode("PAyouchat");
   const AI_SUMMARY = textEncoder.encode("ai_summary_");
   function aiPathMatches(bytes, path, target = AI_PANEL, prefix = false) {
-    if (!path.length) return prefix ? sameBytes(bytes.subarray(0, target.length), target) : sameBytes(bytes, target);
+    if (!path.length)
+      return prefix
+        ? sameBytes(bytes.subarray(0, target.length), target)
+        : sameBytes(bytes, target);
     return wireFields(bytes, path[0]).some(
-      (field) => field.wire === 2 && aiPathMatches(field.data, path.slice(1), target, prefix),
+      (field) =>
+        field.wire === 2 &&
+        aiPathMatches(field.data, path.slice(1), target, prefix)
     );
   }
   const AI_CARD = [8, 2, 169495254, 138681778, 1];
   const AI_BUTTON = [461054335, 4, 169495254, 138681778, 1];
   const AI_MENU_ITEM = [489973921, 997, 3, 3, 169495254, 138681778, 1];
   const AI_ATTRIBUTE_ITEM = [
-    2, 36905, 1, 1, 168777401, 5, 413471385, 1, 482513220, 997, 3, 3, 169495254, 174116574, 1, 204158123, 170382688, 1,
-    169495254, 138681778, 1,
+    2, 36905, 1, 1, 168777401, 5, 413471385, 1, 482513220, 997, 3, 3, 169495254,
+    174116574, 1, 204158123, 170382688, 1, 169495254, 138681778, 1
   ];
   function dropAiFields(bytes, no, path, target = AI_PANEL, prefix = false) {
     return rewriteFields(bytes, no, (data) =>
-      containsMarker(data, target) && aiPathMatches(data, path, target, prefix) ? undefined : data,
+      containsMarker(data, target) && aiPathMatches(data, path, target, prefix)
+        ? undefined
+        : data
     );
   }
   function dropAiMenuItems(bytes, no) {
     return rewriteFields(bytes, no, (data) =>
-      containsMarker(data, AI_PANEL) && (aiPathMatches(data, AI_BUTTON) || aiPathMatches(data, AI_MENU_ITEM))
+      containsMarker(data, AI_PANEL) &&
+      (aiPathMatches(data, AI_BUTTON) || aiPathMatches(data, AI_MENU_ITEM))
         ? undefined
-        : data,
+        : data
     );
   }
   function removeAiActionBar(bytes) {
     if (!containsMarker(bytes, AI_PANEL)) return bytes;
     return rewriteFields(bytes, 1, (button) =>
       containsMarker(button, AI_PANEL)
-        ? aiPathMatches(button, [10, ...AI_BUTTON]) || aiPathMatches(button, [10, ...AI_MENU_ITEM])
+        ? aiPathMatches(button, [10, ...AI_BUTTON]) ||
+          aiPathMatches(button, [10, ...AI_MENU_ITEM])
           ? undefined
-          : rewriteBinaryPath(button, [10, 37098], (menu) => dropAiMenuItems(dropAiMenuItems(menu, 2), 3))
-        : button,
+          : rewriteBinaryPath(button, [10, 37098], (menu) =>
+              dropAiMenuItems(dropAiMenuItems(menu, 2), 3)
+            )
+        : button
     );
   }
   function removeAiQuickActions(bytes) {
     if (!containsMarker(bytes, AI_PANEL)) return bytes;
     return rewriteFields(bytes, 10, (button) => {
       if (!containsMarker(button, AI_PANEL)) return button;
-      if (aiPathMatches(button, [15, ...AI_BUTTON]) || aiPathMatches(button, [15, ...AI_MENU_ITEM])) return;
-      const primary = rewriteBinaryPath(button, [15, 37098], (menu) => dropAiMenuItems(dropAiMenuItems(menu, 2), 3));
-      return rewriteBinaryPath(primary, [6], (menu) => dropAiFields(menu, 3, [4, 16, 461054335, 4, 169495254, 138681778, 1]));
+      if (
+        aiPathMatches(button, [15, ...AI_BUTTON]) ||
+        aiPathMatches(button, [15, ...AI_MENU_ITEM])
+      )
+        return;
+      const primary = rewriteBinaryPath(button, [15, 37098], (menu) =>
+        dropAiMenuItems(dropAiMenuItems(menu, 2), 3)
+      );
+      return rewriteBinaryPath(primary, [6], (menu) =>
+        dropAiFields(menu, 3, [4, 16, 461054335, 4, 169495254, 138681778, 1])
+      );
     });
   }
   function carouselParts(bytes) {
     const fields = wireFields(bytes);
-    const part = (no) => fields.filter((field) => field.no === no && field.wire === 2);
+    const part = (no) =>
+      fields.filter((field) => field.no === no && field.wire === 2);
     return { fields, headers: part(1), cards: part(2) };
   }
   function removeAiCarousel(bytes) {
@@ -563,17 +649,34 @@
           removed.add(headers[index]);
         }
       });
-      return removed.size ? concatBytes(fields.filter((field) => !removed.has(field)).map((field) => field.raw)) : carousel;
+      return removed.size
+        ? concatBytes(
+            fields
+              .filter((field) => !removed.has(field))
+              .map((field) => field.raw)
+          )
+        : carousel;
     });
   }
   function isAiOnlyCarousel(object) {
     try {
       return unknownFields(object).some((field) => {
-        if (field.no !== 408379376 || field.wire !== 2 || !containsMarker(field.data, AI_PANEL)) return false;
-        const bodies = wireFields(field.data, 1).filter((item) => item.wire === 2);
+        if (
+          field.no !== 408379376 ||
+          field.wire !== 2 ||
+          !containsMarker(field.data, AI_PANEL)
+        )
+          return false;
+        const bodies = wireFields(field.data, 1).filter(
+          (item) => item.wire === 2
+        );
         if (bodies.length !== 1) return false;
         const { headers, cards } = carouselParts(bodies[0].data);
-        return cards.length > 0 && cards.length === headers.length && cards.every((card) => aiPathMatches(card.data, AI_CARD));
+        return (
+          cards.length > 0 &&
+          cards.length === headers.length &&
+          cards.every((card) => aiPathMatches(card.data, AI_CARD))
+        );
       });
     } catch {
       return false;
@@ -582,11 +685,19 @@
   function isAiOnlyAttributeShelf(object) {
     try {
       return unknownFields(object).some((field) => {
-        if (field.no !== 312131490 || field.wire !== 2 || !containsMarker(field.data, AI_PANEL)) return false;
+        if (
+          field.no !== 312131490 ||
+          field.wire !== 2 ||
+          !containsMarker(field.data, AI_PANEL)
+        )
+          return false;
         const shelf = bytesField(field.data, 20, true);
         if (!shelf) return false;
         const items = wireFields(shelf, 17).filter((item) => item.wire === 2);
-        return items.length > 0 && items.every((item) => aiPathMatches(item.data, AI_ATTRIBUTE_ITEM));
+        return (
+          items.length > 0 &&
+          items.every((item) => aiPathMatches(item.data, AI_ATTRIBUTE_ITEM))
+        );
       });
     } catch {
       return false;
@@ -594,19 +705,34 @@
   }
   function removeAiElement(bytes) {
     if (!containsMarker(bytes, AI_PANEL)) return bytes;
-    return rewriteBinaryPath(bytes, [153515154, 172660663, 1, 168777401, 5], (content) => {
-      let result = rewriteFields(content, 386137609, removeAiQuickActions);
-      result = rewriteBinaryPath(result, [413471385, 1], (data) => rewriteFields(data, 2185, removeAiActionBar));
-      result = rewriteBinaryPath(result, [389155117, 17], removeAiActionBar);
-      return rewriteFields(result, 408379376, removeAiCarousel);
-    });
+    return rewriteBinaryPath(
+      bytes,
+      [153515154, 172660663, 1, 168777401, 5],
+      (content) => {
+        let result = rewriteFields(content, 386137609, removeAiQuickActions);
+        result = rewriteBinaryPath(result, [413471385, 1], (data) =>
+          rewriteFields(data, 2185, removeAiActionBar)
+        );
+        result = rewriteBinaryPath(result, [389155117, 17], removeAiActionBar);
+        return rewriteFields(result, 408379376, removeAiCarousel);
+      }
+    );
   }
   function removeAiSummary(bytes) {
     if (!containsMarker(bytes, AI_SUMMARY)) return bytes;
     const result = dropAiFields(bytes, 45, [], AI_SUMMARY, true);
     // Remove summary updates; keep inline playback commands.
-    return rewriteBinaryPath(result, [1, 19, 1, 1, 4, 424915055, 1], (playback) =>
-      dropAiFields(playback, 31, [1, 204158123, 194114827, 1], AI_SUMMARY, true),
+    return rewriteBinaryPath(
+      result,
+      [1, 19, 1, 1, 4, 424915055, 1],
+      (playback) =>
+        dropAiFields(
+          playback,
+          31,
+          [1, 204158123, 194114827, 1],
+          AI_SUMMARY,
+          true
+        )
     );
   }
   function removeAi(object) {
@@ -618,7 +744,12 @@
           const renderer = panel.renderer;
           return (
             !renderer ||
-            !unknownFields(renderer).some((field) => field.no === 1 && field.wire === 2 && sameBytes(field.data, AI_PANEL))
+            !unknownFields(renderer).some(
+              (field) =>
+                field.no === 1 &&
+                field.wire === 2 &&
+                sameBytes(field.data, AI_PANEL)
+            )
           );
         });
         changed = setField(next, "engagementPanels", keep) || changed;
@@ -630,38 +761,58 @@
               aiPathMatches(
                 footer,
                 [
-                  260791572, 1, 153515154, 172660663, 1, 168777401, 5, 413471385, 1, 2553, 997, 3, 3, 170382688, 1, 169495254,
-                  138681778, 1,
-                ],
+                  260791572, 1, 153515154, 172660663, 1, 168777401, 5,
+                  413471385, 1, 2553, 997, 3, 3, 170382688, 1, 169495254,
+                  138681778, 1
+                ]
               )
                 ? undefined
-                : footer,
+                : footer
             ) || changed;
         }
       }
       if (next.playerOverlays?.renderer)
-        changed = rewriteUnknownField(next.playerOverlays.renderer, 37, removeAiElement) || changed;
+        changed =
+          rewriteUnknownField(
+            next.playerOverlays.renderer,
+            37,
+            removeAiElement
+          ) || changed;
       changed =
         rewriteUnknownField(object, 216561405, (metadata) =>
-          containsMarker(metadata, AI_PANEL) ? rewriteBinaryPath(metadata, [1], removeAiElement) : metadata,
+          containsMarker(metadata, AI_PANEL)
+            ? rewriteBinaryPath(metadata, [1], removeAiElement)
+            : metadata
         ) || changed;
-      changed = rewriteUnknownField(object, 386137609, removeAiQuickActions) || changed;
-      changed = rewriteUnknownField(object, 408379376, removeAiCarousel) || changed;
+      changed =
+        rewriteUnknownField(object, 386137609, removeAiQuickActions) || changed;
+      changed =
+        rewriteUnknownField(object, 408379376, removeAiCarousel) || changed;
       changed =
         rewriteUnknownField(object, 312131490, (shelf) =>
           containsMarker(shelf, AI_PANEL)
-            ? rewriteBinaryPath(shelf, [20], (content) => dropAiFields(content, 17, AI_ATTRIBUTE_ITEM))
-            : shelf,
+            ? rewriteBinaryPath(shelf, [20], (content) =>
+                dropAiFields(content, 17, AI_ATTRIBUTE_ITEM)
+              )
+            : shelf
         ) || changed;
       const content = object;
-      if (content.element?.data) changed = rewriteUnknownField(content.element.data, 2185, removeAiActionBar) || changed;
-      if (content.videoLockup) changed = rewriteUnknownField(content.videoLockup, 18, removeAiSummary) || changed;
+      if (content.element?.data)
+        changed =
+          rewriteUnknownField(content.element.data, 2185, removeAiActionBar) ||
+          changed;
+      if (content.videoLockup)
+        changed =
+          rewriteUnknownField(content.videoLockup, 18, removeAiSummary) ||
+          changed;
       if (object.videoContent?.videoLockup)
         changed =
           rewriteUnknownField(object, 6, (bindings) =>
             containsMarker(bindings, AI_SUMMARY)
-              ? rewriteBinaryPath(bindings, [188490103], (collection) => dropAiFields(collection, 1, [1], AI_SUMMARY, true))
-              : bindings,
+              ? rewriteBinaryPath(bindings, [188490103], (collection) =>
+                  dropAiFields(collection, 1, [1], AI_SUMMARY, true)
+                )
+              : bindings
           ) || changed;
     } catch (error) {
       console.log("YouTube AI controls: " + error);
@@ -691,21 +842,36 @@
 
   // Action schema: YouTube iOS 21.41.5 captures.
   function nativeField(no, value) {
-    return encodeField([no, "", typeof value === "number" ? "uint" : typeof value === "string" ? "string" : "bytes"], value);
+    return encodeField(
+      [
+        no,
+        "",
+        typeof value === "number"
+          ? "uint"
+          : typeof value === "string"
+            ? "string"
+            : "bytes"
+      ],
+      value
+    );
   }
   function nativePath(path, value) {
-    for (let i = path.length - 1; i >= 0; i--) value = nativeField(path[i], value);
+    for (let i = path.length - 1; i >= 0; i--)
+      value = nativeField(path[i], value);
     return value;
   }
   const ON_THE_GO_ID = "on-the-go";
-  const ON_THE_GO_MENU_ID = "/youtube/app/player_overflow_menu/menu_item_on_the_go";
+  const ON_THE_GO_MENU_ID =
+    "/youtube/app/player_overflow_menu/menu_item_on_the_go";
   const MENU_MODEL_PATH = [153515154, 172660663, 1, 168777401, 5, 407694004];
   const MENU_CONTEXT_PATH = [153515154, 172660663, 1, 168777401];
   function panelIdentifier(panel) {
     if (!panel.renderer) return;
     const fields = unknownFields(panel.renderer);
     const structured = fields.find((f) => f.no === 18 && f.wire === 2);
-    const id = (structured && binaryAt(structured.data, [3])) ?? fields.find((f) => f.no === 1 && f.wire === 2)?.data;
+    const id =
+      (structured && binaryAt(structured.data, [3])) ??
+      fields.find((f) => f.no === 1 && f.wire === 2)?.data;
     return id && utf8.decode(id);
   }
   function onTheGoAction() {
@@ -721,12 +887,21 @@
           concatBytes([
             nativePath(
               [1, 170382720],
-              concatBytes([nativeField(1, state), nativeField(2, concatBytes([nativeField(1, state), nativeField(2, 1)]))]),
+              concatBytes([
+                nativeField(1, state),
+                nativeField(
+                  2,
+                  concatBytes([nativeField(1, state), nativeField(2, 1)])
+                )
+              ])
             ),
-            nativePath([1, 169495254, 138681778, 10], concatBytes([nativeField(1, 1), nativeField(3, ON_THE_GO_ID)])),
-          ]),
-        ),
-      ]),
+            nativePath(
+              [1, 169495254, 138681778, 10],
+              concatBytes([nativeField(1, 1), nativeField(3, ON_THE_GO_ID)])
+            )
+          ])
+        )
+      ])
     );
   }
   function onTheGoButton(icon, label, command, id) {
@@ -736,16 +911,22 @@
         nativeField(2, icon),
         nativeField(4, command),
         nativeField(5, label),
-        ...(id ? [nativeField(17, "id.player_controls." + id + ".button")] : [nativeField(28, 1), nativeField(29, 1)]),
-      ]),
+        ...(id
+          ? [nativeField(17, "id.player_controls." + id + ".button")]
+          : [nativeField(28, 1), nativeField(29, 1)])
+      ])
     );
   }
   function makeOnTheGoPanel(message, sourceItem, template, speedCommand) {
     const nextResult = message.content?.nextResult;
     if (!nextResult) return;
-    const raw = unknownFields(nextResult).find((f) => f.no === 4 && f.wire === 2);
+    const raw = unknownFields(nextResult).find(
+      (f) => f.no === 4 && f.wire === 2
+    );
     const metadata = raw && binaryAt(raw.data, [61479009]);
-    const endpoint = unknownFields(message).find((f) => f.no === 9 && f.wire === 2);
+    const endpoint = unknownFields(message).find(
+      (f) => f.no === 9 && f.wire === 2
+    );
     const video = endpoint && binaryAt(endpoint.data, [48687757, 1]);
     const metadataVideo = metadata && binaryAt(metadata, [17]);
     const title = metadata && binaryAt(metadata, [1, 1, 1]);
@@ -765,12 +946,43 @@
     const capabilities = context && binaryAt(context, [6, 386334486, 1, 1]);
     if (!theme || !capabilities) return;
     const transport = [
-      [1, 6, 176991, "youtube_fill_experimental/skip_previous_24pt", "Previous video", "previous"],
-      [2, 4, 176993, "youtube_outline_experimental/skip10_back_24pt", "Rewind", "seek.backward"],
-      [3, 3, 176994, "youtube_outline_experimental/skip10_forward_24pt", "Fast forward", "seek.forward"],
-      [4, 5, 176988, "youtube_fill_experimental/skip_next_24pt", "Next video", "next"],
+      [
+        1,
+        6,
+        176991,
+        "youtube_fill_experimental/skip_previous_24pt",
+        "Previous video",
+        "previous"
+      ],
+      [
+        2,
+        4,
+        176993,
+        "youtube_outline_experimental/skip10_back_24pt",
+        "Rewind",
+        "seek.backward"
+      ],
+      [
+        3,
+        3,
+        176994,
+        "youtube_outline_experimental/skip10_forward_24pt",
+        "Fast forward",
+        "seek.forward"
+      ],
+      [
+        4,
+        5,
+        176988,
+        "youtube_fill_experimental/skip_next_24pt",
+        "Next video",
+        "next"
+      ]
     ];
-    const panelTarget = concatBytes([nativeField(1, 1), nativeField(3, ON_THE_GO_ID)]);
+    const panelTarget = concatBytes([
+      nativeField(1, 1),
+      nativeField(3, ON_THE_GO_ID)
+    ]);
     const thumbnailModel = concatBytes(
       wireFields(thumbnails).map((field) => {
         if (field.no !== 1 || field.wire !== 2) return field.raw;
@@ -778,11 +990,13 @@
           1,
           concatBytes(
             wireFields(field.data).map((part) =>
-              part.wire === 0 && (part.no === 2 || part.no === 3) ? nativeField(part.no + 2, numberValue(part.data)) : part.raw,
-            ),
-          ),
+              part.wire === 0 && (part.no === 2 || part.no === 3)
+                ? nativeField(part.no + 2, numberValue(part.data))
+                : part.raw
+            )
+          )
         );
-      }),
+      })
     );
     const models = [
       nativePath([1, 1], title),
@@ -796,15 +1010,18 @@
               onTheGoButton(
                 icon,
                 label,
-                nativePath([169495254, 327511066], concatBytes([nativeField(1, action), nativeField(2, ve)])),
-                id,
-              ),
-            ),
+                nativePath(
+                  [169495254, 327511066],
+                  concatBytes([nativeField(1, action), nativeField(2, ve)])
+                ),
+                id
+              )
+            )
           ),
           nativeField(5, "Play"),
           nativeField(6, "Pause"),
-          nativeField(7, "Replay"),
-        ]),
+          nativeField(7, "Replay")
+        ])
       ),
       nativeField(5, thumbnailModel),
       nativeField(
@@ -812,27 +1029,35 @@
         onTheGoButton(
           "youtube_outline_experimental/headset_24pt",
           "Switch to audio mode",
-          nativePath([169495254, 300135747, 2], panelTarget),
-        ),
+          nativePath([169495254, 300135747, 2], panelTarget)
+        )
       ),
       nativeField(
         12,
         onTheGoButton(
           "youtube_outline_experimental/video_24pt",
           "Switch to video mode",
-          nativePath([169495254, 300413109, 2], panelTarget),
-        ),
-      ),
+          nativePath([169495254, 300413109, 2], panelTarget)
+        )
+      )
     ];
     if (speedCommand)
       models.push(
-        nativeField(9, onTheGoButton("youtube_outline_experimental/speedometer_24pt", "Playback speed", speedCommand)),
+        nativeField(
+          9,
+          onTheGoButton(
+            "youtube_outline_experimental/speedometer_24pt",
+            "Playback speed",
+            speedCommand
+          )
+        )
       );
     const chapters = message.engagementPanels
       .map(panelIdentifier)
       .find(
         (id) =>
-          id === "engagement-panel-macro-markers-auto-chapters" || id === "engagement-panel-macro-markers-description-chapters",
+          id === "engagement-panel-macro-markers-auto-chapters" ||
+          id === "engagement-panel-macro-markers-description-chapters"
       );
     if (chapters)
       models.push(
@@ -845,24 +1070,35 @@
               [169495254, 138681778],
               concatBytes([
                 nativeField(3, ON_THE_GO_ID),
-                nativeField(10, concatBytes([nativeField(1, 1), nativeField(3, chapters)])),
-              ]),
-            ),
-          ),
-        ),
+                nativeField(
+                  10,
+                  concatBytes([nativeField(1, 1), nativeField(3, chapters)])
+                )
+              ])
+            )
+          )
+        )
       );
     const subscriptions = [
       nativeField(
         1,
-        concatBytes([nativeField(1, "/youtube/app/engagement_panel"), nativeField(2, 470855422), nativeField(3, 470855422)]),
+        concatBytes([
+          nativeField(1, "/youtube/app/engagement_panel"),
+          nativeField(2, 470855422),
+          nativeField(3, 470855422)
+        ])
       ),
       nativeField(
         1,
-        concatBytes([nativeField(1, "/youtube/app/player_overlay"), nativeField(2, 470855423), nativeField(3, 470855423)]),
+        concatBytes([
+          nativeField(1, "/youtube/app/player_overlay"),
+          nativeField(2, 470855423),
+          nativeField(3, 470855423)
+        ])
       ),
       ...[
         ["menu_trigger", 14],
-        ["audio_only", 18],
+        ["audio_only", 18]
       ].map(([name, no]) =>
         nativeField(
           1,
@@ -870,26 +1106,38 @@
             nativeField(1, "/youtube/app/on_the_go_" + name + "_state"),
             nativeField(3, 1),
             nativeField(3, 2325),
-            nativeField(3, Number(no)),
-          ]),
-        ),
+            nativeField(3, Number(no))
+          ])
+        )
       ),
-      nativeField(2, 413471385),
+      nativeField(2, 413471385)
     ];
     const bindings = concatBytes([
       nativeField(188490103, concatBytes(subscriptions)),
-      nativeField(212323971, concatBytes([nativeField(1, 413471385), nativeField(2, 5)])),
+      nativeField(
+        212323971,
+        concatBytes([nativeField(1, 413471385), nativeField(2, 5)])
+      ),
       nativeField(
         386334485,
-        concatBytes([nativeField(1, concatBytes([nativePath([1, 1], theme), nativeField(2, 4)])), nativeField(2, 413471385)]),
+        concatBytes([
+          nativeField(
+            1,
+            concatBytes([nativePath([1, 1], theme), nativeField(2, 4)])
+          ),
+          nativeField(2, 413471385)
+        ])
       ),
       nativeField(
         386334486,
         concatBytes([
-          nativeField(1, concatBytes([nativeField(1, capabilities), nativeField(2, 6)])),
-          nativeField(2, 413471385),
-        ]),
-      ),
+          nativeField(
+            1,
+            concatBytes([nativeField(1, capabilities), nativeField(2, 6)])
+          ),
+          nativeField(2, 413471385)
+        ])
+      )
     ]);
     return codec("EngagementPanel").fromBinary(
       nativeField(
@@ -904,11 +1152,11 @@
                 concatBytes([
                   nativePath([3, 172035250, 1], template),
                   nativePath([5, 413471385, 1, 2325], concatBytes(models)),
-                  nativeField(6, bindings),
-                ]),
+                  nativeField(6, bindings)
+                ])
               ),
-              nativePath([2, 183314536, 1], template),
-            ]),
+              nativePath([2, 183314536, 1], template)
+            ])
           ),
           nativeField(5, 282218),
           nativeField(6, 1),
@@ -918,15 +1166,18 @@
           nativeField(20, 1),
           nativeField(21, 2),
           nativeField(21, 1),
-          nativeField(36, 2),
-        ]),
-      ),
+          nativeField(36, 2)
+        ])
+      )
     );
   }
   function enableOnTheGo(message) {
     const overlay = message.playerOverlays?.renderer;
-    if (!overlay?.overflowMenu || !Array.isArray(message.engagementPanels)) return false;
-    let panel = message.engagementPanels.find((p) => panelIdentifier(p) === ON_THE_GO_ID);
+    if (!overlay?.overflowMenu || !Array.isArray(message.engagementPanels))
+      return false;
+    let panel = message.engagementPanels.find(
+      (p) => panelIdentifier(p) === ON_THE_GO_ID
+    );
     const menu = binaryAt(overlay.overflowMenu, [66439850]);
     if (!menu) return false;
     const fields = wireFields(menu);
@@ -941,7 +1192,11 @@
       const id = utf8.decode(state);
       if (id === ON_THE_GO_MENU_ID) {
         // Native entries can advertise the feature but open a Premium offer.
-        if (!containsMarker(model, PREMIUM_UPSELL) && !containsMarker(model, PREMIUM_BROWSE_ID)) return false;
+        if (
+          !containsMarker(model, PREMIUM_UPSELL) &&
+          !containsMarker(model, PREMIUM_BROWSE_ID)
+        )
+          return false;
         replacement = index;
         source = item.data;
       }
@@ -951,7 +1206,11 @@
         const commands = binaryAt(model, [4, 4, 170382688]);
         if (commands)
           for (const command of wireFields(commands))
-            if (command.no === 1 && binaryAt(command.data, [169495254, 443434441])) speed = command.data;
+            if (
+              command.no === 1 &&
+              binaryAt(command.data, [169495254, 443434441])
+            )
+              speed = command.data;
       }
     }
     if (!source || (panel && replacement === undefined)) return false;
@@ -971,33 +1230,50 @@
           concatBytes([
             nativeField(2, "youtube_outline_experimental/headset_24pt"),
             nativeField(3, "On-the-go"),
-            nativeField(4, onTheGoAction()),
-          ]),
+            nativeField(4, onTheGoAction())
+          ])
         ),
         nativeField(10, ON_THE_GO_MENU_ID),
-        nativeField(12, 1),
-      ]),
+        nativeField(12, 1)
+      ])
     );
-    entry = rewriteBinaryPath(entry, [...MENU_CONTEXT_PATH, 6, 188490103, 1, 1], () => textEncoder.encode(ON_THE_GO_MENU_ID));
-    entry = rewriteBinaryPath(entry, [153515154, 3, 396644439, 1], () => textEncoder.encode("menu_item_on_the_go"));
+    entry = rewriteBinaryPath(
+      entry,
+      [...MENU_CONTEXT_PATH, 6, 188490103, 1, 1],
+      () => textEncoder.encode(ON_THE_GO_MENU_ID)
+    );
+    entry = rewriteBinaryPath(entry, [153515154, 3, 396644439, 1], () =>
+      textEncoder.encode("menu_item_on_the_go")
+    );
     const chunks = fields.map((field) => field.raw);
-    chunks.splice(replacement ?? insertion, replacement === undefined ? 0 : 1, nativeField(1, entry));
-    const output = rewriteBinaryPath(overlay.overflowMenu, [66439850], () => concatBytes(chunks));
+    chunks.splice(
+      replacement ?? insertion,
+      replacement === undefined ? 0 : 1,
+      nativeField(1, entry)
+    );
+    const output = rewriteBinaryPath(overlay.overflowMenu, [66439850], () =>
+      concatBytes(chunks)
+    );
     if (resources) {
       setField(message, "frameworkUpdates", resources.framework);
-      setField(message, "engagementPanels", [...message.engagementPanels, panel]);
+      setField(message, "engagementPanels", [
+        ...message.engagementPanels,
+        panel
+      ]);
     }
     return setField(overlay, "overflowMenu", output);
   }
 
   // Bundle two missing layouts; resolve shared components from the response.
   function onTheGoResourceId(update) {
-    const resource = binaryAt(update, [196886555]) ?? binaryAt(update, [426171394]);
+    const resource =
+      binaryAt(update, [196886555]) ?? binaryAt(update, [426171394]);
     const id = resource && bytesField(resource, 1, true);
     return id && utf8.decode(id);
   }
   function bindTemplateReferences(bytes, replacements, depth = 0) {
-    for (const [before, after] of replacements) if (sameBytes(bytes, before)) return after;
+    for (const [before, after] of replacements)
+      if (sameBytes(bytes, before)) return after;
     if (depth === 96) return bytes;
     let fields;
     try {
@@ -1036,13 +1312,20 @@
         const name = binaryAt(item.data, [1]);
         const status = wireFields(item.data, 2).find((f) => f.wire === 0);
         // 1 = client has it; 2 = attached to response.
-        if (name && status && [1, 2].includes(numberValue(status.data))) available.add(utf8.decode(name));
+        if (name && status && [1, 2].includes(numberValue(status.data)))
+          available.add(utf8.decode(name));
       }
     }
     // Reuse a compatible native template when the client already has it.
-    const rootPrefix = ON_THE_GO_BUNDLE_TEMPLATE.slice(0, ON_THE_GO_BUNDLE_TEMPLATE.indexOf("|") + 1);
-    const existing = rootPrefix ? [...available].filter((value) => value.startsWith(rootPrefix)) : [];
-    if (existing.length === 1) return { template: existing[0], framework: framework };
+    const rootPrefix = ON_THE_GO_BUNDLE_TEMPLATE.slice(
+      0,
+      ON_THE_GO_BUNDLE_TEMPLATE.indexOf("|") + 1
+    );
+    const existing = rootPrefix
+      ? [...available].filter((value) => value.startsWith(rootPrefix))
+      : [];
+    if (existing.length === 1)
+      return { template: existing[0], framework: framework };
     const bundled = wireFields(decodeBase64(ON_THE_GO_RESOURCES_BASE64));
     const templates = [];
     const fragments = new Map();
@@ -1072,13 +1355,16 @@
         if (bundledIds.has(name)) continue;
         // Match public component names; fragment IDs are version-specific.
         const prefix = name.slice(0, name.indexOf("|") + 1);
-        const matches = prefix ? [...available].filter((value) => value.startsWith(prefix)) : [];
+        const matches = prefix
+          ? [...available].filter((value) => value.startsWith(prefix))
+          : [];
         if (matches.length !== 1) return;
         replacements.push([dep.data, textEncoder.encode(matches[0])]);
       }
       if (replacements.length) {
         resource = bindTemplateReferences(resource, replacements);
-        if (replacements.some(([before]) => containsMarker(resource, before))) return;
+        if (replacements.some(([before]) => containsMarker(resource, before)))
+          return;
         const bound = binaryAt(resource, [2]);
         // Hash each rebound layout for its cache ID.
         let hash = 2166136261;
@@ -1089,7 +1375,7 @@
             if (field.no === 4) return [];
             if (field.no === 1 && field.wire === 2) return [nativeField(1, id)];
             return [field.raw];
-          }),
+          })
         );
         if (onTheGoResourceId(entry) === template) template = id;
       }
@@ -1104,39 +1390,54 @@
       attached.add(id);
       for (const dep of wireFields(fragment, 3).filter((f) => f.wire === 2)) {
         const name = utf8.decode(dep.data);
-        if (!available.has(name) && !attached.has(name)) neededFragments.push(name);
+        if (!available.has(name) && !attached.has(name))
+          neededFragments.push(name);
       }
       if (!defined.has(id)) missing.push(nativePath([1, 426171394], fragment));
     }
     return {
       template,
-      framework: missing.length ? rewriteBinaryPath(framework, [2], () => concatBytes([updates, ...missing])) : framework,
+      framework: missing.length
+        ? rewriteBinaryPath(framework, [2], () =>
+            concatBytes([updates, ...missing])
+          )
+        : framework
     };
   }
 
   const AD_LAYOUT =
     /^(?:inline_injection_entrypoint_layout|video_display_button_group_layout|full_width_portrait_image_layout|full_width_square_image_layout|video_display_full_buttoned_layout)\.eml(?:-js)?(?:-fe)?$/;
   // Match shopping components, not titles or URLs.
-  const SHOPPING_LAYOUT = /^(?:shopping_|products?_in_video_)[a-z0-9_]+\.eml(?:-js)?(?:-fe)?$/;
+  const SHOPPING_LAYOUT =
+    /^(?:shopping_|products?_in_video_)[a-z0-9_]+\.eml(?:-js)?(?:-fe)?$/;
   const AD_TRACKING = textEncoder.encode("/pagead/");
   const GAME_CARD = textEncoder.encode("mini_game_card.eml");
   const STORE_CARD = textEncoder.encode("shopping_item_card_list.eml");
   const STORE_TAB = textEncoder.encode("store");
-  const LIVE_BADGE = textEncoder.encode("youtube_outline_experimental/live_24pt");
+  const LIVE_BADGE = textEncoder.encode(
+    "youtube_outline_experimental/live_24pt"
+  );
   const IMMERSIVE_LIVE = textEncoder.encode("immersive_live");
   const PREMIUM_UPSELL = textEncoder.encode("PApremium_upsell");
   const PREMIUM_BROWSE_ID = textEncoder.encode("SPunlimited");
   const PLAYABLES_BROWSE_ID = textEncoder.encode("FEmini_app_destination");
   function isAdLayout(eml, blockStore) {
     const layout = eml?.split("|")[0];
-    return !!layout && (AD_LAYOUT.test(layout) || (blockStore && SHOPPING_LAYOUT.test(layout)));
+    return (
+      !!layout &&
+      (AD_LAYOUT.test(layout) || (blockStore && SHOPPING_LAYOUT.test(layout)))
+    );
   }
   function containsMarker(bytes, marker = AD_TRACKING) {
     if (!marker.length) return true;
     // Probe inside the marker: slashes are common throughout embedded URLs.
     const pivot = marker.length >>> 1;
     const last = bytes.length - marker.length + pivot;
-    for (let at = bytes.indexOf(marker[pivot], pivot); at >= 0 && at <= last; at = bytes.indexOf(marker[pivot], at + 1)) {
+    for (
+      let at = bytes.indexOf(marker[pivot], pivot);
+      at >= 0 && at <= last;
+      at = bytes.indexOf(marker[pivot], at + 1)
+    ) {
       let i = 0;
       while (i < marker.length && bytes[at - pivot + i] === marker[i]) i++;
       if (i === marker.length) return true;
@@ -1144,7 +1445,9 @@
     return false;
   }
   function hasVerticalLiveTarget(lockup) {
-    let bytes = unknownFields(lockup).find((field) => field.no === 18 && field.wire === 2)?.data;
+    let bytes = unknownFields(lockup).find(
+      (field) => field.no === 18 && field.wire === 2
+    )?.data;
     if (!bytes || !containsMarker(bytes, IMMERSIVE_LIVE)) return false;
     // Use primary tap target; avatars may link to another live stream.
     try {
@@ -1161,7 +1464,10 @@
     const params = item.tabRenderer?.endpoint?.browse?.params;
     if (!params) return false;
     try {
-      const target = wireFields(decodeBase64(decodeURIComponent(params)), 2).find((field) => field.wire === 2);
+      const target = wireFields(
+        decodeBase64(decodeURIComponent(params)),
+        2
+      ).find((field) => field.wire === 2);
       return !!target && sameBytes(target.data, STORE_TAB);
     } catch {
       return false;
@@ -1173,9 +1479,14 @@
     const path = [2, 11, 1, 4, 170382656, 1, 169495254, 48687626, 2];
     function matches(bytes, depth) {
       if (depth === path.length) return sameBytes(bytes, PREMIUM_BROWSE_ID);
-      const fields = wireFields(bytes, path[depth]).filter((field) => field.wire === 2);
+      const fields = wireFields(bytes, path[depth]).filter(
+        (field) => field.wire === 2
+      );
       // Executor has multiple commands; other hops are singletons.
-      return (depth === 5 || fields.length === 1) && fields.some((field) => matches(field.data, depth + 1));
+      return (
+        (depth === 5 || fields.length === 1) &&
+        fields.some((field) => matches(field.data, depth + 1))
+      );
     }
     try {
       return matches(bytes, 0);
@@ -1184,10 +1495,18 @@
     }
   }
   function isBlockedListItem(bytes, blockGames) {
-    if (!containsMarker(bytes, PREMIUM_BROWSE_ID) && !(blockGames && containsMarker(bytes, PLAYABLES_BROWSE_ID))) return false;
+    if (
+      !containsMarker(bytes, PREMIUM_BROWSE_ID) &&
+      !(blockGames && containsMarker(bytes, PLAYABLES_BROWSE_ID))
+    )
+      return false;
     try {
       const id = binaryAt(bytes, [997, 3, 3, 169495254, 48687626, 2]);
-      return !!id && (sameBytes(id, PREMIUM_BROWSE_ID) || (blockGames && sameBytes(id, PLAYABLES_BROWSE_ID)));
+      return (
+        !!id &&
+        (sameBytes(id, PREMIUM_BROWSE_ID) ||
+          (blockGames && sameBytes(id, PLAYABLES_BROWSE_ID)))
+      );
     } catch {
       return false;
     }
@@ -1198,13 +1517,21 @@
         if (!containsMarker(header, PREMIUM_BROWSE_ID)) return header;
         return rewriteBinaryPath(
           header,
-          [509923604, 2, 153515154, 172660663, 1, 168777401, 5, 413471385, 1, 508686415, 5, 520990934, 1],
+          [
+            509923604, 2, 153515154, 172660663, 1, 168777401, 5, 413471385, 1,
+            508686415, 5, 520990934, 1
+          ],
           (group) =>
             rewriteFields(group, 1, (button) => {
               if (!containsMarker(button, PREMIUM_BROWSE_ID)) return button;
-              const id = binaryAt(button, [461054335, 4, 169495254, 48687626, 2]);
-              return id && sameBytes(id, PREMIUM_BROWSE_ID) ? undefined : button;
-            }),
+              const id = binaryAt(
+                button,
+                [461054335, 4, 169495254, 48687626, 2]
+              );
+              return id && sameBytes(id, PREMIUM_BROWSE_ID)
+                ? undefined
+                : button;
+            })
         );
       });
     } catch {
@@ -1217,7 +1544,9 @@
       (blockStore && object.shoppingShelf) ||
       object.sponsoredVideo ||
       object.sponsoredDisplay ||
-      (blockVerticalLive && object.videoLockup && hasVerticalLiveTarget(object.videoLockup))
+      (blockVerticalLive &&
+        object.videoLockup &&
+        hasVerticalLiveTarget(object.videoLockup))
     )
       return true;
     return unknownFields(object).some(
@@ -1225,17 +1554,28 @@
         field.wire === 2 &&
         (containsMarker(field.data) ||
           (field.no === 325515470 && isPremiumBanner(field.data)) ||
-          (field.no === 489973921 && isBlockedListItem(field.data, blockGames)) ||
+          (field.no === 489973921 &&
+            isBlockedListItem(field.data, blockGames)) ||
           (blockStore && field.no === 400157044) ||
           field.no === 455507059 ||
-          (blockVerticalLive && field.no === 519005951 && containsMarker(field.data, LIVE_BADGE)) ||
+          (blockVerticalLive &&
+            field.no === 519005951 &&
+            containsMarker(field.data, LIVE_BADGE)) ||
           (field.no === 312131490 &&
-            ((blockGames && containsMarker(field.data, GAME_CARD)) || (blockStore && containsMarker(field.data, STORE_CARD))))),
+            ((blockGames && containsMarker(field.data, GAME_CARD)) ||
+              (blockStore && containsMarker(field.data, STORE_CARD)))))
     );
   }
   function transformContent(
     message,
-    { blockGames = true, blockVerticalLive = false, jumpAhead = true, blockStore = true, blockAi = true, onTheGo = true } = {},
+    {
+      blockGames = true,
+      blockVerticalLive = false,
+      jumpAhead = true,
+      blockStore = true,
+      blockAi = true,
+      onTheGo = true
+    } = {}
   ) {
     let changed = transformMenus(message);
     changed = removeHeaderPremiumButton(message) || changed;
@@ -1248,7 +1588,12 @@
     const BLOCKED = 1,
       EMPTY = 2;
     const filtered = new Set(["richItemContents", "overlays"]);
-    const pruned = new Set(["richItemContents", "contents", "sectionListSupportedRenderers", "overlayCollections"]);
+    const pruned = new Set([
+      "richItemContents",
+      "contents",
+      "sectionListSupportedRenderers",
+      "overlayCollections"
+    ]);
     const wrappers = new Set([
       "videoWithContextRenderer",
       "videoRendererContent",
@@ -1258,10 +1603,11 @@
       "reelShelfRenderer",
       "renderer",
       "content",
-      "item",
+      "item"
     ]);
     function visit(object, classify = false) {
-      if (!object || typeof object !== "object" || ArrayBuffer.isView(object)) return 0;
+      if (!object || typeof object !== "object" || ArrayBuffer.isView(object))
+        return 0;
       if (Array.isArray(object)) {
         let flags = 0;
         for (const child of object) flags |= visit(child, classify) & BLOCKED;
@@ -1271,7 +1617,8 @@
       let blocked =
         classify &&
         (isBlockedObject(object, blockGames, blockVerticalLive, blockStore) ||
-          (blockAi && (isAiOnlyCarousel(object) || isAiOnlyAttributeShelf(object))));
+          (blockAi &&
+            (isAiOnlyCarousel(object) || isAiOnlyAttributeShelf(object))));
       let empty = isAdLayout(object.renderInfo?.layoutRender?.eml, blockStore);
       if (classify && (blocked || empty)) return BLOCKED;
       if (blockAi) changed = removeAi(object) || changed;
@@ -1290,7 +1637,8 @@
             continue;
         }
         const child = object[name];
-        if (!child || typeof child !== "object" || ArrayBuffer.isView(child)) continue;
+        if (!child || typeof child !== "object" || ArrayBuffer.isView(child))
+          continue;
         if (!Array.isArray(child)) {
           const flags = visit(child, classify);
           if (classify && flags & BLOCKED) return BLOCKED;
@@ -1310,11 +1658,15 @@
             (filterTabs && isStoreTab(item)) ||
             (filterAttachments && item.products?.length) ||
             (filterPromoted && containsMarker(item));
-          const flags = direct && !classify ? 0 : visit(item, classify || filterItems);
+          const flags =
+            direct && !classify ? 0 : visit(item, classify || filterItems);
           if (classify && flags & BLOCKED) return BLOCKED;
           // Propagate blocked state before deleting children.
           blocked = !!(flags & BLOCKED) || blocked;
-          const remove = direct || (filterItems && flags & BLOCKED) || (pruneItems && flags & EMPTY);
+          const remove =
+            direct ||
+            (filterItems && flags & BLOCKED) ||
+            (pruneItems && flags & EMPTY);
           if (remove) keep ??= child.slice(0, index);
           else if (keep) keep.push(item);
         }
@@ -1323,10 +1675,16 @@
           changed = true;
           if (!keep.length && (filterItems || pruneItems)) empty = true;
         }
-        if (blockStore && name === "attachments" && !(keep ?? child).length && object.attachmentStateKey !== undefined)
+        if (
+          blockStore &&
+          name === "attachments" &&
+          !(keep ?? child).length &&
+          object.attachmentStateKey !== undefined
+        )
           changed = removeField(object, "attachmentStateKey") || changed;
       }
-      if (jumpAhead && object.smartSkipButton) changed = unlockJumpAhead(object.smartSkipButton) || changed;
+      if (jumpAhead && object.smartSkipButton)
+        changed = unlockJumpAhead(object.smartSkipButton) || changed;
       return (blocked ? BLOCKED : 0) | (empty ? EMPTY : 0);
     }
     visit(message);
@@ -1367,30 +1725,46 @@
     return rewriteBinaryPath(
       bytes,
       [
-        66439850, 1, 153515154, 172660663, 1, 168777401, 5, 407694004, 4, 4, 170382688, 1, 169495254, 443434441, 1, 1,
-        441573002, 4, 153515154, 172660663, 1, 168777401, 5, 413471385, 1, 1602,
+        66439850, 1, 153515154, 172660663, 1, 168777401, 5, 407694004, 4, 4,
+        170382688, 1, 169495254, 443434441, 1, 1, 441573002, 4, 153515154,
+        172660663, 1, 168777401, 5, 413471385, 1, 1602
       ],
       (selector) => {
         const fields = wireFields(selector);
-        const maximum = fields.find((field) => field.no === 5 && field.wire === 5);
+        const maximum = fields.find(
+          (field) => field.no === 5 && field.wire === 5
+        );
         if (!maximum) return selector;
-        const rate = new DataView(maximum.data.buffer, maximum.data.byteOffset, 4).getFloat32(0, true);
+        const rate = new DataView(
+          maximum.data.buffer,
+          maximum.data.byteOffset,
+          4
+        ).getFloat32(0, true);
         if (!(rate > 0)) return selector; // Keep disabled/live controls disabled.
         let expanded = selector;
         if (rate < 4) {
           const limit = new Uint8Array(4);
           new DataView(limit.buffer).setFloat32(0, 4, true);
-          expanded = concatBytes(fields.map((field) => (field === maximum ? concatBytes([varint(45), limit]) : field.raw)));
+          expanded = concatBytes(
+            fields.map((field) =>
+              field === maximum ? concatBytes([varint(45), limit]) : field.raw
+            )
+          );
         }
         // Field 3 overrides the rate action with the Premium panel.
         return rewriteBinaryPath(expanded, [10, 1674], (preset) => {
           const fields = wireFields(preset);
           const keep = fields.filter(
-            (field) => field.no !== 3 || field.wire !== 2 || !containsMarker(field.data, PREMIUM_UPSELL),
+            (field) =>
+              field.no !== 3 ||
+              field.wire !== 2 ||
+              !containsMarker(field.data, PREMIUM_UPSELL)
           );
-          return keep.length === fields.length ? preset : concatBytes(keep.map((field) => field.raw));
+          return keep.length === fields.length
+            ? preset
+            : concatBytes(keep.map((field) => field.raw));
         });
-      },
+      }
     );
   }
   function transformPlayer(player, parameters) {
@@ -1402,11 +1776,18 @@
         changed = true;
       }
     const speed = player.playerConfig?.granularVariableSpeedConfig;
-    if (speed?.maximumPlaybackRate !== undefined && speed.maximumPlaybackRate > 0 && speed.maximumPlaybackRate < 400) {
+    if (
+      speed?.maximumPlaybackRate !== undefined &&
+      speed.maximumPlaybackRate > 0 &&
+      speed.maximumPlaybackRate < 400
+    ) {
       setField(speed, "maximumPlaybackRate", 400);
       changed = true;
     }
-    if (player.playbackTracking) changed = removeField(player.playbackTracking, "pageadViewthroughconversion") || changed;
+    if (player.playbackTracking)
+      changed =
+        removeField(player.playbackTracking, "pageadViewthroughconversion") ||
+        changed;
     const status = player.playabilityStatus;
     if (status && !status.status) {
       const pip = status.pictureInPictureRender ?? {};
@@ -1435,8 +1816,10 @@
   function transformWatch(message, parameters) {
     let changed = false;
     for (const content of message.contents) {
-      if (content.player) changed = transformPlayer(content.player, parameters) || changed;
-      if (content.next) changed = transformContent(content.next, parameters) || changed;
+      if (content.player)
+        changed = transformPlayer(content.player, parameters) || changed;
+      if (content.next)
+        changed = transformContent(content.next, parameters) || changed;
     }
     return changed;
   }
@@ -1468,20 +1851,31 @@
       fields = wireFields(bytes);
     const counts = fields.length > 1 ? new Map() : null;
     const state = { bytes, fields, parent, parentName };
-    const specs = (fieldSpecs[type] ??= new Map(schema[type].map((spec) => [spec[0], spec])));
+    const specs = (fieldSpecs[type] ??= new Map(
+      schema[type].map((spec) => [spec[0], spec])
+    ));
     Object.defineProperty(message, wireState, { value: state });
-    for (const [, name, , repeated] of schema[type]) if (repeated) message[name] = [];
+    for (const [, name, , repeated] of schema[type])
+      if (repeated) message[name] = [];
     if (counts)
       for (const field of fields) {
         const spec = specs.get(field.no);
-        if (!spec || field.wire !== (spec[2] === "bool" || spec[2] === "uint" ? 0 : 2)) continue;
+        if (
+          !spec ||
+          field.wire !== (spec[2] === "bool" || spec[2] === "uint" ? 0 : 2)
+        )
+          continue;
         field.spec = spec;
         if (!spec[3]) counts.set(spec[1], (counts.get(spec[1]) ?? 0) + 1);
       }
     let lazyNames;
     for (const field of fields) {
       const spec = counts ? field.spec : specs.get(field.no);
-      if (!spec || field.wire !== (spec[2] === "bool" || spec[2] === "uint" ? 0 : 2)) continue;
+      if (
+        !spec ||
+        field.wire !== (spec[2] === "bool" || spec[2] === "uint" ? 0 : 2)
+      )
+        continue;
       field.spec = spec;
       const [, name, kind, repeated] = spec;
       if (!repeated && (counts?.get(name) ?? 0) > 1) {
@@ -1499,16 +1893,18 @@
           configurable: true,
           get() {
             const value = repeated
-              ? fields.filter((record) => record.spec?.[1] === name).map((record) => readField(record, depth, state))
+              ? fields
+                  .filter((record) => record.spec?.[1] === name)
+                  .map((record) => readField(record, depth, state))
               : readField(field, depth, state);
             Object.defineProperty(message, name, {
               value,
               enumerable: true,
               writable: true,
-              configurable: true,
+              configurable: true
             });
             return value;
-          },
+          }
         });
       } else {
         const value = readField(field, depth, state);
@@ -1522,7 +1918,8 @@
     const previous = message[name];
     const same =
       Array.isArray(previous) && Array.isArray(value)
-        ? previous.length === value.length && previous.every((item, i) => item === value[i])
+        ? previous.length === value.length &&
+          previous.every((item, i) => item === value[i])
         : previous === value;
     if (same) return false;
     message[name] = value;
@@ -1563,15 +1960,23 @@
     // Filter or append repeated values; preserve survivor order.
     const remaining = new Map(),
       handled = new Set();
-    const identity = (value, kind) => (schema[kind] ? (value[wireState]?.bytes ?? value) : value);
+    const identity = (value, kind) =>
+      schema[kind] ? (value[wireState]?.bytes ?? value) : value;
     function values(spec) {
       const [, name, , repeated] = spec;
-      return repeated ? (message[name] ?? []) : message[name] === undefined ? [] : [message[name]];
+      return repeated
+        ? (message[name] ?? [])
+        : message[name] === undefined
+          ? []
+          : [message[name]];
     }
     for (const spec of schema[type]) {
       const [, name, kind, repeated] = spec;
       if (!repeated || !state?.changed?.has(name)) continue;
-      remaining.set(name, new Map(values(spec).map((value) => [identity(value, kind), value])));
+      remaining.set(
+        name,
+        new Map(values(spec).map((value) => [identity(value, kind), value]))
+      );
     }
     for (const field of state?.fields ?? []) {
       if (!field.spec || !state.changed.has(field.spec[1])) {
@@ -1585,12 +1990,17 @@
         if (!pending.has(field.data)) continue;
         const value = pending.get(field.data);
         pending.delete(field.data);
-        if (!schema[kind] || !value[wireState]?.changed) appendBytes(out, field.raw);
+        if (!schema[kind] || !value[wireState]?.changed)
+          appendBytes(out, field.raw);
         else appendField(out, field.spec, value);
       } else {
         const value = message[name];
         if (value === undefined) continue;
-        if (identity(value, kind) === field.data && (!schema[kind] || !value[wireState]?.changed)) appendBytes(out, field.raw);
+        if (
+          identity(value, kind) === field.data &&
+          (!schema[kind] || !value[wireState]?.changed)
+        )
+          appendBytes(out, field.raw);
         else appendField(out, field.spec, value);
       }
     }
@@ -1598,8 +2008,10 @@
       const [, name, , repeated] = spec;
       if (state && !state.changed.has(name)) continue;
       if (repeated && remaining.has(name)) {
-        for (const value of remaining.get(name).values()) appendField(out, spec, value);
-      } else if (!handled.has(name)) for (const value of values(spec)) appendField(out, spec, value);
+        for (const value of remaining.get(name).values())
+          appendField(out, spec, value);
+      } else if (!handled.has(name))
+        for (const value of values(spec)) appendField(out, spec, value);
     }
   }
   function encodeChunks(type, message) {
@@ -1613,7 +2025,11 @@
     for (const chunk of out.chunks) {
       const start = offset;
       offset += chunk.length;
-      if (chunk.buffer === original.buffer && chunk.byteOffset === original.byteOffset + start) continue;
+      if (
+        chunk.buffer === original.buffer &&
+        chunk.byteOffset === original.byteOffset + start
+      )
+        continue;
       if (!sameBytes(chunk, original.subarray(start, offset))) return false;
     }
     return true;
@@ -1627,12 +2043,14 @@
     const state = message[wireState];
     if (state && !state.changed) return state.bytes;
     const out = encodeChunks(type, message);
-    return state && sameOutput(out, state.bytes) ? state.bytes : concatBytes(out.chunks);
+    return state && sameOutput(out, state.bytes)
+      ? state.bytes
+      : concatBytes(out.chunks);
   }
   function codec(type) {
     return {
       fromBinary: (bytes) => decodeMessage(type, bytes),
-      toBinary: (message) => encodeMessage(type, message),
+      toBinary: (message) => encodeMessage(type, message)
     };
   }
   const EMPTY_FIELDS = [];
@@ -1640,9 +2058,14 @@
     const state = message[wireState];
     if (!state) return EMPTY_FIELDS;
     if (state.unknown) return state.unknown;
-    if (!state.fields.length || (state.fields.length === 1 && state.fields[0].spec)) return EMPTY_FIELDS;
+    if (
+      !state.fields.length ||
+      (state.fields.length === 1 && state.fields[0].spec)
+    )
+      return EMPTY_FIELDS;
     let unknown;
-    for (const field of state.fields) if (!field.spec) (unknown ??= []).push(field);
+    for (const field of state.fields)
+      if (!field.spec) (unknown ??= []).push(field);
     return (state.unknown = unknown ?? EMPTY_FIELDS);
   }
   // Patch opaque fields without adding them to the content schema.
@@ -1684,7 +2107,9 @@
   }
   function rewriteBinaryPath(bytes, path, transform) {
     return path.length
-      ? rewriteFields(bytes, path[0], (data) => rewriteBinaryPath(data, path.slice(1), transform))
+      ? rewriteFields(bytes, path[0], (data) =>
+          rewriteBinaryPath(data, path.slice(1), transform)
+        )
       : transform(bytes);
   }
 
@@ -1694,7 +2119,8 @@
       this.offset = 0;
     }
     readByte() {
-      if (this.offset >= this.buffer.length) throw new Error("Truncated UMP header");
+      if (this.offset >= this.buffer.length)
+        throw new Error("Truncated UMP header");
       return this.buffer[this.offset++];
     }
     readVarint() {
@@ -1708,7 +2134,8 @@
       }
       let bits = size === 5 ? 0 : 8 - size;
       let value = size === 5 ? 0 : first & ((1 << bits) - 1);
-      for (let index = 1; index < size; index++, bits += 8) value += this.readByte() * 2 ** bits;
+      for (let index = 1; index < size; index++, bits += 8)
+        value += this.readByte() * 2 ** bits;
       return value;
     }
     readPart() {
@@ -1716,7 +2143,7 @@
         length = this.readVarint();
       if (length > this.buffer.length - this.offset)
         throw new Error(
-          `Truncated UMP payload: type=${type}, offset=${this.offset}, expected=${length}, available=${this.buffer.length - this.offset}`,
+          `Truncated UMP payload: type=${type}, offset=${this.offset}, expected=${length}, available=${this.buffer.length - this.offset}`
         );
       const data = this.buffer.subarray(this.offset, this.offset + length);
       this.offset += length;
@@ -1733,7 +2160,9 @@
     }
     ensureCapacity(length) {
       if (this.length + length <= this.buffer.length) return;
-      const buffer = new Uint8Array(Math.max(this.buffer.length * 2, this.length + length));
+      const buffer = new Uint8Array(
+        Math.max(this.buffer.length * 2, this.length + length)
+      );
       buffer.set(this.buffer);
       this.buffer = buffer;
     }
@@ -1742,12 +2171,29 @@
       this.buffer[this.length++] = value & 255;
     }
     writeVarint(value) {
-      if (!Number.isInteger(value) || value < 0 || value > 0xffffffff) throw new Error("Invalid UMP integer");
-      const size = value < 128 ? 1 : value < 16384 ? 2 : value < 2097152 ? 3 : value < 268435456 ? 4 : 5;
+      if (!Number.isInteger(value) || value < 0 || value > 0xffffffff)
+        throw new Error("Invalid UMP integer");
+      const size =
+        value < 128
+          ? 1
+          : value < 16384
+            ? 2
+            : value < 2097152
+              ? 3
+              : value < 268435456
+                ? 4
+                : 5;
       if (size === 1) return this.writeByte(value);
       if (size === 5) this.writeByte(240);
-      else this.writeByte((256 - (256 >> (size - 1))) | (value & ((1 << (8 - size)) - 1)));
-      for (let index = 1, shift = size === 5 ? 0 : 8 - size; index < size; index++, shift += 8)
+      else
+        this.writeByte(
+          (256 - (256 >> (size - 1))) | (value & ((1 << (8 - size)) - 1))
+        );
+      for (
+        let index = 1, shift = size === 5 ? 0 : 8 - size;
+        index < size;
+        index++, shift += 8
+      )
         this.writeByte(Math.floor(value / 2 ** shift));
     }
     writeHeader(type, length) {
@@ -1775,9 +2221,14 @@
     let rewriteNextPart = false;
     async function rewritePayload(bytes) {
       const part = envelopeCodec.fromBinary(bytes);
-      if (!(part.encryptedContent instanceof Uint8Array) || part.iv?.length !== 16 || part.hmac?.length !== 32)
+      if (
+        !(part.encryptedContent instanceof Uint8Array) ||
+        part.iv?.length !== 16 ||
+        part.hmac?.length !== 32
+      )
         throw new Error("Malformed encrypted UMP envelope");
-      if ((part.compressionAlgorithm ?? 0) > 1) throw new Error("Unsupported UMP compression");
+      if ((part.compressionAlgorithm ?? 0) > 1)
+        throw new Error("Unsupported UMP compression");
       if (!contexts) {
         const { CryptoContext } = createUmpPrimitives();
         contexts = keys.map((key) => new CryptoContext(key));
@@ -1795,14 +2246,21 @@
       }
       if (!decrypted || !crypto) throw new Error("HMAC verification failed");
       const gzipped = decrypted[0] === 31 && decrypted[1] === 139;
-      if (part.compressionAlgorithm === 1 && !gzipped) throw new Error("Invalid UMP gzip payload");
-      const plaintext = gzipped ? await transformGzip(decrypted, true) : decrypted;
+      if (part.compressionAlgorithm === 1 && !gzipped)
+        throw new Error("Invalid UMP gzip payload");
+      const plaintext = gzipped
+        ? await transformGzip(decrypted, true)
+        : decrypted;
       const content = contentCodec.fromBinary(plaintext);
-      if (options.autoHd !== false) for (const item of content.contents) if (item.player) players.push(item.player);
+      if (options.autoHd !== false)
+        for (const item of content.contents)
+          if (item.player) players.push(item.player);
       if (!transformWatch(content, options)) return;
       const output = encodeChunks("OnesieInnertubeResponse", content);
       if (sameOutput(output, plaintext)) return;
-      const compressed = gzipped ? await transformGzip(gzipInput(output.chunks), false) : concatBytes(output.chunks);
+      const compressed = gzipped
+        ? await transformGzip(gzipInput(output.chunks), false)
+        : concatBytes(output.chunks);
       const encrypted = crypto.encrypt(compressed);
       setField(part, "encryptedContent", encrypted.encryptedContent);
       setField(part, "hmac", encrypted.hmac);
@@ -1835,8 +2293,16 @@
     for (const chunk of chunks) {
       if (!chunk.length) continue;
       const last = spans[spans.length - 1];
-      if (last && last.buffer === chunk.buffer && last.byteOffset + last.byteLength === chunk.byteOffset) {
-        spans[spans.length - 1] = new Uint8Array(chunk.buffer, last.byteOffset, last.byteLength + chunk.byteLength);
+      if (
+        last &&
+        last.buffer === chunk.buffer &&
+        last.byteOffset + last.byteLength === chunk.byteOffset
+      ) {
+        spans[spans.length - 1] = new Uint8Array(
+          chunk.buffer,
+          last.byteOffset,
+          last.byteLength + chunk.byteLength
+        );
       } else {
         // Bound the number of writes for heavily fragmented edits.
         if (spans.length === 32) return [concatBytes(chunks)];
@@ -1846,7 +2312,9 @@
     return spans;
   }
   async function transformGzip(input, decompress) {
-    const stream = decompress ? new DecompressionStream("gzip") : new CompressionStream("gzip");
+    const stream = decompress
+      ? new DecompressionStream("gzip")
+      : new CompressionStream("gzip");
     const reader = stream.readable.getReader();
     const writer = stream.writable.getWriter();
     const reading = (async () => {
@@ -1856,13 +2324,15 @@
         const { value, done } = await reader.read();
         if (done) break;
         length += value.length;
-        if (decompress && length > 16 * 1024 * 1024) throw new Error("UMP decompression exceeds 16 MiB");
+        if (decompress && length > 16 * 1024 * 1024)
+          throw new Error("UMP decompression exceeds 16 MiB");
         chunks.push(value);
       }
       return chunks.length === 1 ? chunks[0] : concatBytes(chunks);
     })();
     const writing = (async () => {
-      for (const bytes of Array.isArray(input) ? input : [input]) await writer.write(bytes);
+      for (const bytes of Array.isArray(input) ? input : [input])
+        await writer.write(bytes);
       await writer.close();
     })();
     try {
@@ -1907,12 +2377,20 @@
     */
   function createUmpPrimitives() {
     function abytes(value, ...lengths) {
-      if (!(value instanceof Uint8Array || (ArrayBuffer.isView(value) && value.constructor.name === "Uint8Array")))
+      if (!(
+        value instanceof Uint8Array ||
+        (ArrayBuffer.isView(value) && value.constructor.name === "Uint8Array")
+      ))
         throw new Error("Uint8Array expected");
-      if (lengths.length && !lengths.includes(value.length)) throw new Error("Invalid byte length: " + value.length);
+      if (lengths.length && !lengths.includes(value.length))
+        throw new Error("Invalid byte length: " + value.length);
     }
     function u32(arr) {
-      return new Uint32Array(arr.buffer, arr.byteOffset, Math.floor(arr.byteLength / 4));
+      return new Uint32Array(
+        arr.buffer,
+        arr.byteOffset,
+        Math.floor(arr.byteLength / 4)
+      );
     }
     function clean(...arrays) {
       for (const array of arrays) array.fill(0);
@@ -1943,7 +2421,9 @@
       box[0] = 99;
       for (let i = 0; i < 255; i++) {
         let x2 = t[255 - i];
-        ((x2 |= x2 << 8), (box[t[i]] = (x2 ^ (x2 >> 4) ^ (x2 >> 5) ^ (x2 >> 6) ^ (x2 >> 7) ^ 99) & 255));
+        ((x2 |= x2 << 8),
+          (box[t[i]] =
+            (x2 ^ (x2 >> 4) ^ (x2 >> 5) ^ (x2 >> 6) ^ (x2 >> 7) ^ 99) & 255));
       }
       return (clean(t), box);
     })();
@@ -1961,11 +2441,16 @@
       for (let i = 0; i < 256; i++)
         for (let j = 0; j < 256; j++) {
           let idx = i * 256 + j;
-          ((T01[idx] = T0[i] ^ T1[j]), (T23[idx] = T2[i] ^ T3[j]), (sbox22[idx] = (sbox2[i] << 8) | sbox2[j]));
+          ((T01[idx] = T0[i] ^ T1[j]),
+            (T23[idx] = T2[i] ^ T3[j]),
+            (sbox22[idx] = (sbox2[i] << 8) | sbox2[j]));
         }
       return { sbox2: sbox22, T01, T23 };
     }
-    var tableEncoding = /* @__PURE__ */ genTtable(sbox, (s) => (mul(s, 3) << 24) | (s << 16) | (s << 8) | mul(s, 2));
+    var tableEncoding = /* @__PURE__ */ genTtable(
+      sbox,
+      (s) => (mul(s, 3) << 24) | (s << 16) | (s << 8) | mul(s, 2)
+    );
     var xPowers = /* @__PURE__ */ (() => {
       let p2 = new Uint8Array(16);
       for (let i = 0, x2 = 1; i < 16; i++, x2 = mul2(x2)) p2[i] = x2;
@@ -1974,7 +2459,10 @@
     function expandKeyLE(key) {
       abytes(key);
       let len = key.length;
-      if (![16, 24, 32].includes(len)) throw new Error("aes: invalid key size, should be 16, 24 or 32, got " + len);
+      if (![16, 24, 32].includes(len))
+        throw new Error(
+          "aes: invalid key size, should be 16, 24 or 32, got " + len
+        );
       let { sbox2 } = tableEncoding,
         toClean = [];
       isAligned32(key) || toClean.push((key = copyBytes(key)));
@@ -1985,16 +2473,24 @@
       xk.set(k32);
       for (let i = Nk; i < xk.length; i++) {
         let t = xk[i - 1];
-        (i % Nk === 0 ? (t = subByte(rotr32_8(t)) ^ xPowers[i / Nk - 1]) : Nk > 6 && i % Nk === 4 && (t = subByte(t)),
+        (i % Nk === 0
+          ? (t = subByte(rotr32_8(t)) ^ xPowers[i / Nk - 1])
+          : Nk > 6 && i % Nk === 4 && (t = subByte(t)),
           (xk[i] = xk[i - Nk] ^ t));
       }
       return (clean(...toClean), xk);
     }
     function apply0123(T01, T23, s0, s1, s2, s3) {
-      return T01[((s0 << 8) & 65280) | ((s1 >>> 8) & 255)] ^ T23[((s2 >>> 8) & 65280) | ((s3 >>> 24) & 255)];
+      return (
+        T01[((s0 << 8) & 65280) | ((s1 >>> 8) & 255)] ^
+        T23[((s2 >>> 8) & 65280) | ((s3 >>> 24) & 255)]
+      );
     }
     function applySbox(sbox2, s0, s1, s2, s3) {
-      return sbox2[(s0 & 255) | (s1 & 65280)] | (sbox2[((s2 >>> 16) & 255) | ((s3 >>> 16) & 65280)] << 16);
+      return (
+        sbox2[(s0 & 255) | (s1 & 65280)] |
+        (sbox2[((s2 >>> 16) & 255) | ((s3 >>> 16) & 65280)] << 16)
+      );
     }
     function encrypt(xk, s0, s1, s2, s3) {
       let { sbox2, T01, T23 } = tableEncoding,
@@ -2030,14 +2526,17 @@
           (dst32[i + 3] = src32[i + 3] ^ s3));
         let carry = 1;
         for (let i2 = ctr2.length - 1; i2 >= 0; i2--)
-          ((carry = (carry + (ctr2[i2] & 255)) | 0), (ctr2[i2] = carry & 255), (carry >>>= 8));
+          ((carry = (carry + (ctr2[i2] & 255)) | 0),
+            (ctr2[i2] = carry & 255),
+            (carry >>>= 8));
         ({ s0, s1, s2, s3 } = encrypt(xk, c32[0], c32[1], c32[2], c32[3]));
       }
       let start = BLOCK_SIZE * Math.floor(src32.length / BLOCK_SIZE32);
       if (start < srcLen) {
         let b32 = new Uint32Array([s0, s1, s2, s3]),
           buf = new Uint8Array(b32.buffer);
-        for (let i = start, pos = 0; i < srcLen; i++, pos++) dst[i] = src[i] ^ buf[pos];
+        for (let i = start, pos = 0; i < srcLen; i++, pos++)
+          dst[i] = src[i] ^ buf[pos];
         clean(b32);
       }
       return dst;
@@ -2065,16 +2564,21 @@
       return (a & b) ^ (a & c) ^ (b & c);
     }
     const SHA256_IV = /* @__PURE__ */ Uint32Array.from([
-      1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225,
+      1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924,
+      528734635, 1541459225
     ]);
     var SHA256_K = /* @__PURE__ */ Uint32Array.from([
-        1116352408, 1899447441, 3049323471, 3921009573, 961987163, 1508970993, 2453635748, 2870763221, 3624381080, 310598401,
-        607225278, 1426881987, 1925078388, 2162078206, 2614888103, 3248222580, 3835390401, 4022224774, 264347078, 604807628,
-        770255983, 1249150122, 1555081692, 1996064986, 2554220882, 2821834349, 2952996808, 3210313671, 3336571891, 3584528711,
-        113926993, 338241895, 666307205, 773529912, 1294757372, 1396182291, 1695183700, 1986661051, 2177026350, 2456956037,
-        2730485921, 2820302411, 3259730800, 3345764771, 3516065817, 3600352804, 4094571909, 275423344, 430227734, 506948616,
-        659060556, 883997877, 958139571, 1322822218, 1537002063, 1747873779, 1955562222, 2024104815, 2227730452, 2361852424,
-        2428436474, 2756734187, 3204031479, 3329325298,
+        1116352408, 1899447441, 3049323471, 3921009573, 961987163, 1508970993,
+        2453635748, 2870763221, 3624381080, 310598401, 607225278, 1426881987,
+        1925078388, 2162078206, 2614888103, 3248222580, 3835390401, 4022224774,
+        264347078, 604807628, 770255983, 1249150122, 1555081692, 1996064986,
+        2554220882, 2821834349, 2952996808, 3210313671, 3336571891, 3584528711,
+        113926993, 338241895, 666307205, 773529912, 1294757372, 1396182291,
+        1695183700, 1986661051, 2177026350, 2456956037, 2730485921, 2820302411,
+        3259730800, 3345764771, 3516065817, 3600352804, 4094571909, 275423344,
+        430227734, 506948616, 659060556, 883997877, 958139571, 1322822218,
+        1537002063, 1747873779, 1955562222, 2024104815, 2227730452, 2361852424,
+        2428436474, 2756734187, 3204031479, 3329325298
       ]),
       SHA256_W = /* @__PURE__ */ new Uint32Array(64),
       SHA256 = class {
@@ -2091,7 +2595,7 @@
             SHA256_IV[4],
             SHA256_IV[5],
             SHA256_IV[6],
-            SHA256_IV[7],
+            SHA256_IV[7]
           );
         }
         update(data) {
@@ -2130,7 +2634,8 @@
           const outputView = createView2(output);
           const { A, B, C, D, E, F, G, H } = this;
           const state = [A, B, C, D, E, F, G, H];
-          for (let i = 0; i < 8; i++) outputView.setUint32(4 * i, state[i], false);
+          for (let i = 0; i < 8; i++)
+            outputView.setUint32(4 * i, state[i], false);
           this.set(0, 0, 0, 0, 0, 0, 0, 0);
           clean(buffer);
           return output;
@@ -2140,7 +2645,8 @@
                 this.A = A | 0, this.B = B | 0, this.C = C | 0, this.D = D2 | 0, this.E = E2 | 0, this.F = F | 0, this.G = G | 0, this.H = H2 | 0;
             }
         process(view, offset) {
-          for (let i = 0; i < 16; i++, offset += 4) SHA256_W[i] = view.getUint32(offset, !1);
+          for (let i = 0; i < 16; i++, offset += 4)
+            SHA256_W[i] = view.getUint32(offset, !1);
           for (let i = 16; i < 64; i++) {
             let W15 = SHA256_W[i - 15],
               W2 = SHA256_W[i - 2],
@@ -2151,9 +2657,18 @@
           let { A, B, C, D: D2, E: E2, F, G, H: H2 } = this;
           for (let i = 0; i < 64; i++) {
             let sigma1 = rotr(E2, 6) ^ rotr(E2, 11) ^ rotr(E2, 25),
-              T1 = (H2 + sigma1 + Chi(E2, F, G) + SHA256_K[i] + SHA256_W[i]) | 0,
-              T2 = ((rotr(A, 2) ^ rotr(A, 13) ^ rotr(A, 22)) + Maj(A, B, C)) | 0;
-            ((H2 = G), (G = F), (F = E2), (E2 = (D2 + T1) | 0), (D2 = C), (C = B), (B = A), (A = (T1 + T2) | 0));
+              T1 =
+                (H2 + sigma1 + Chi(E2, F, G) + SHA256_K[i] + SHA256_W[i]) | 0,
+              T2 =
+                ((rotr(A, 2) ^ rotr(A, 13) ^ rotr(A, 22)) + Maj(A, B, C)) | 0;
+            ((H2 = G),
+              (G = F),
+              (F = E2),
+              (E2 = (D2 + T1) | 0),
+              (D2 = C),
+              (C = B),
+              (B = A),
+              (A = (T1 + T2) | 0));
           }
           ((A = (A + this.A) | 0),
             (B = (B + this.B) | 0),
@@ -2173,10 +2688,18 @@
       }
       signature(content) {
         const pad = new Uint8Array(64);
-        pad.set(this.hmacKey.length > 64 ? new SHA256().update(this.hmacKey).digest() : this.hmacKey);
+        pad.set(
+          this.hmacKey.length > 64
+            ? new SHA256().update(this.hmacKey).digest()
+            : this.hmacKey
+        );
         for (let i = 0; i < pad.length; i++) pad[i] ^= 54;
         // Feed ciphertext and IV separately to avoid a payload copy.
-        const inner = new SHA256().update(pad).update(content).update(this.iv).digest();
+        const inner = new SHA256()
+          .update(pad)
+          .update(content)
+          .update(this.iv)
+          .digest();
         for (let i = 0; i < pad.length; i++) pad[i] ^= 106;
         const signature = new SHA256().update(pad).update(inner).digest();
         clean(pad, inner);
@@ -2185,7 +2708,8 @@
       decrypt(part) {
         this.iv = part.iv;
         const signature = this.signature(part.encryptedContent);
-        if (!equalBytes2(signature, part.hmac)) throw new Error("HMAC verification failed");
+        if (!equalBytes2(signature, part.hmac))
+          throw new Error("HMAC verification failed");
         return aesCtr(this.expandedKey, this.iv, part.encryptedContent);
       }
       encrypt(content) {
@@ -2196,7 +2720,8 @@
     function equalBytes2(left, right) {
       if (left.length !== right.length) return false;
       let difference = 0;
-      for (let index = 0; index < left.length; index++) difference |= left[index] ^ right[index];
+      for (let index = 0; index < left.length; index++)
+        difference |= left[index] ^ right[index];
       return difference === 0;
     }
     return { CryptoContext };
@@ -2210,8 +2735,14 @@
       const status = Number($response.status);
       if (status >= 300 || !$response.body?.length) return $done();
       // initplayback may return redirect URLs or HTTP error documents.
-      const contentType = Object.entries($response.headers ?? {}).find(([name]) => name.toLowerCase() === "content-type")?.[1];
-      if (contentType && !/^application\/vnd\.yt-ump(?:\s*;|\s*$)/i.test(contentType)) return $done();
+      const contentType = Object.entries($response.headers ?? {}).find(
+        ([name]) => name.toLowerCase() === "content-type"
+      )?.[1];
+      if (
+        contentType &&
+        !/^application\/vnd\.yt-ump(?:\s*;|\s*$)/i.test(contentType)
+      )
+        return $done();
       platform = platformKey($request);
       expected = readConfig()[platform];
       if (expected === undefined) return $done();
