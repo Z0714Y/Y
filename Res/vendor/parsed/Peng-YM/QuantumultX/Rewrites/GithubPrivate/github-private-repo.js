@@ -16,7 +16,7 @@ QX下载配置文件的请求不会触发脚本MITM重写。故无法使用。
 // 如果不使用BoxJS配置，可以在这里修改
 let config = {
   username: "Peng-YM", // 用户名
-  token: "Your token" // token
+  token: "Your token", // token
 };
 
 // load user prefs from box
@@ -32,6 +32,9 @@ const username = $request.url.match(
 if (username == config.username) {
   console.log(`ACCESSING PRIVATE REPO: ${$request.url}`);
   $done({
-    headers: { ...$request.headers, Authorization: `token ${config.token}` }
+    headers: {
+      ...$request.headers,
+      Authorization: `token ${config.token}`
+    }
   });
 } else $done({});
