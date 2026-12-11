@@ -170,7 +170,7 @@ func TestRemoveOldDynamicVersionsFromJSDirectory(t *testing.T) {
 	}
 
 	s := &syncer{}
-	s.removeOldVersions(src, 0, "JDPure", "js/JDPure.v2.10.js", "https://example.com/JDPure.js")
+	s.removeOldVersions(src, 0, "JDPure", "js/JDPure.v2.10.js")
 
 	for _, file := range []string{
 		filepath.Join(src.Target, "js", "JDPure.v2.9.js"),

@@ -24,6 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           persist-credentials: false
 
       - name: Setup Go
@@ -44,7 +45,6 @@ jobs:
           [ "$OUTPUT" = 'const value = 1;' ]
 
       - name: Test sync program
-        continue-on-error: true
         run: GO111MODULE=off go test Res/vendor/sync.go Res/vendor/sync_test.go
 
       - name: Sync files
@@ -93,6 +93,10 @@ jobs:
               fi
               printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$KEY" "$SOURCE" "$STATUS" "$NAME" "$DIFF_PATH" "$RELATIVE_PATH" >> "$PENDING_DIR/changelog.tsv"
             done < "$CHANGELOG_FILE"
+            awk -F '\t' '$5 != "-" { print $5 }' "$CHANGELOG_FILE" |
+              while IFS= read -r DIFF_PATH; do
+                [[ "$DIFF_PATH" == /* ]] && rm -f -- "$DIFF_PATH"
+              done
           fi
           CHANGELOG_FILE="$GITHUB_WORKSPACE/$PENDING_DIR/changelog.tsv"
 

@@ -15,6 +15,9 @@
 name: maxmind-sync.yml
 
 on:
+  push:
+    paths:
+      - ".github/workflows/maxmind-sync.yml"
   schedule:
     - cron: "0 21 * * *"
   workflow_dispatch:
@@ -35,6 +38,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           token: ${{ github.token }}
           persist-credentials: false
           fetch-depth: 1

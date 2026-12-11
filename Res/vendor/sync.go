@@ -81,7 +81,7 @@ type group struct {
 }
 
 type manifest struct {
-	Groups  []group  `json:"groups"`
+	Groups []group `json:"groups"`
 }
 
 type treeEntry struct {
@@ -925,12 +925,13 @@ func makeDiff(old, current []byte) string {
 	if err != nil {
 		return ""
 	}
-	defer os.Remove(diffFile.Name())
 	if _, err := diffFile.Write(out); err != nil {
 		diffFile.Close()
+		os.Remove(diffFile.Name())
 		return ""
 	}
 	if err := diffFile.Close(); err != nil {
+		os.Remove(diffFile.Name())
 		return ""
 	}
 	return diffFile.Name()

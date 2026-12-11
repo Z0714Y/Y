@@ -67,17 +67,6 @@ func setSourceReportResult(report *sourceReport, count int, err error) {
   }
 }
 
-// 追加报告异常并同步更新异常数量和来源状态。
-func addSourceReportWarnings(report *sourceReport, warnings []string) {
-  if len(warnings) == 0 {
-    return
-  }
-  report.Warnings = append(report.Warnings, warnings...)
-  if report.Status == "成功" {
-    report.Status = "部分成功"
-  }
-}
-
 // 统计去重后各来源最终保留的规则数量。
 func updateSourceReportCounts(data *dataSet, remoteEntries []entry, removed map[int]bool) {
   sourceCounts := map[string]int{}
