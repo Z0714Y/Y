@@ -1,0 +1,21 @@
+# 本规则仅供换区使用
+DOMAIN,api.biliapi.com
+DOMAIN,api.biliapi.net
+DOMAIN,api.bilibili.com
+DOMAIN,app.biliapi.com
+DOMAIN,app.biliapi.net
+DOMAIN,app.bilibili.com
+DOMAIN,grpc.biliapi.net
+DOMAIN,m.bilibili.com
+DOMAIN,www.bilibili.com
+# CDN
+DOMAIN,upos-hz-mirrorakam.akamaized.net
+DOMAIN,upos-sz-mirrorcosov.bilivideo.com
+
+DOMAIN-SUFFIX,bilivideo.com
+DOMAIN-SUFFIX,bilibili.com
+DOMAIN-SUFFIX,biliapi.com
+DOMAIN-SUFFIX,biliapi.net
+
+-DOMAIN-KEYWORD,cn-hk-eq-bcache-
+-IP-CIDR,121.11.192.0/24,no-resolve

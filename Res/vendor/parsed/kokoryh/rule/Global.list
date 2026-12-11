@@ -1,0 +1,100 @@
+# 机场
+# Teacat
+DOMAIN,teacat.cloud
+DOMAIN,rss.teacat001.xyz
+# 大航海
+DOMAIN,dhh.lol
+DOMAIN,dy.sbgfw.info
+# EF Cloud
+DOMAIN,www.efcloud.net
+# iKuuu
+DOMAIN,ikuuu.co
+DOMAIN,api.ndsxfkjfvhzdsfio.quest
+
+# 代理软件官网 & 激活检测
+# Quantumult X
+DOMAIN-SUFFIX,quantumult.app
+# Surge
+DOMAIN,surge.mitsea.com
+DOMAIN-SUFFIX,nssurge.com
+DOMAIN-SUFFIX,surge-activation.com
+# Stash
+DOMAIN-SUFFIX,stash.ws
+DOMAIN-SUFFIX,stash.wiki
+DOMAIN-SUFFIX,stash-activation.com
+
+# 网页
+DOMAIN-SUFFIX,duckduckgo.com
+DOMAIN-SUFFIX,v2ex.com
+DOMAIN-SUFFIX,colamanhua.com
+DOMAIN-SUFFIX,nhentai.net
+DOMAIN-SUFFIX,javbus.com
+
+# 南+
+DOMAIN,www.south-plus.net
+DOMAIN,www.summer-plus.net
+DOMAIN,bbs.imoutolove.me
+
+# AdGuard
+DOMAIN-SUFFIX,adguard.org
+DOMAIN-SUFFIX,adguard.com
+DOMAIN-SUFFIX,adtidy.org
+
+# Cloudflare
+DOMAIN-SUFFIX,cloudflare.com
+DOMAIN-SUFFIX,cloudflare-dns.com
+
+# Dropbox
+DOMAIN-SUFFIX,dropbox.com
+DOMAIN-SUFFIX,dropboxapi.com
+DOMAIN-SUFFIX,dropboxusercontent.com
+
+# Gitlab
+DOMAIN-SUFFIX,gitlab.com
+
+# Jsdelivr
+DOMAIN-SUFFIX,esm.run
+DOMAIN-SUFFIX,jsdelivr.com
+DOMAIN-SUFFIX,jsdelivr.net
+
+# 杂项
+DOMAIN-SUFFIX,yahoo.com
+
+# Apps
+DOMAIN,sub-store.vercel.app  // SubStore
+DOMAIN-SUFFIX,day.app // Bark
+DOMAIN-SUFFIX,fileball.app // Fileball
+DOMAIN-SUFFIX,mess-lab.com // Http Catcher
+DOMAIN,sdk.fra-01.braze.eu // Spark
+DOMAIN,www.gravatar.com // Spark
+DOMAIN,http-inputs-notion.splunkcloud.com  // Notion
+
+# Final
+DOMAIN,api.revenuecat.com  // 查询内购？
+DOMAIN,sessions.bugsnag.com // Surge 数据反馈
+DOMAIN,statuse.digitalcertvalidation.com // 跟ocsp.digicert.com有关
+DOMAIN-SUFFIX,ingest.sentry.io // 青龙
+DOMAIN-SUFFIX,safebrowsing.apple  // 这条一直走final，且大概率DNS Error，故走代理
+# Spotify
+DOMAIN-SUFFIX,branch.io
+DOMAIN-SUFFIX,scorecardresearch.com
+# GoodNotes
+DOMAIN-SUFFIX,amplitude.com
+DOMAIN-SUFFIX,mixpanel.com
+
+# 好多app都有的
+DOMAIN,in.appcenter.ms
+DOMAIN-SUFFIX,amazonaws.com
+DOMAIN-SUFFIX,amazontrust.com
+DOMAIN-SUFFIX,appsflyer.com
+DOMAIN-SUFFIX,appsflyersdk.com
+DOMAIN-SUFFIX,cloudfront.net
+DOMAIN-SUFFIX,lencr.org
+DOMAIN-SUFFIX,ocsp.sectigo.com
+DOMAIN-SUFFIX,sprig.com
+DOMAIN-SUFFIX,statsig.com
+DOMAIN-SUFFIX,usertrust.com
+
+# 待处理
+DOMAIN,cdn.iframe.ly
+DOMAIN,cdn.polyfill.io
