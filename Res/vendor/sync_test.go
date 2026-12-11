@@ -76,7 +76,6 @@ func TestSyncOne(t *testing.T) {
 	}
 }
 
-
 func TestSyncFileKeepsLocalFileWhenUpstreamJSIsEmpty(t *testing.T) {
 	oldDir, err := os.Getwd()
 	if err != nil {
