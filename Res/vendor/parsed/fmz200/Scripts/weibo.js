@@ -12,7 +12,7 @@ let resp_data = JSON.parse(body);
 try {
   // 1、首次点击发现按钮
   if (url.includes("/search/finder?")) {
-    console.log("进入发现页...");
+    console.log('进入发现页...');
     console.log(body);
     resp_data.channelInfo.channels[0].titleInfo.style.selectTextColor =
       "#333333";
@@ -27,11 +27,9 @@ try {
   }
 
   // 2、发现页面刷新/再次点击发现按钮
-  if (
-    url.includes("/search/container_timeline?") ||
-    url.includes("/search/container_discover?")
-  ) {
-    console.log("刷新发现页...");
+  if (url.includes("/search/container_timeline?") || url.includes(
+      "/search/container_discover?")) {
+    console.log('刷新发现页...');
     processPayload(resp_data);
     if (resp_data.header?.data?.items) {
       removeHeaderAds(resp_data.header.data.items);
@@ -39,15 +37,11 @@ try {
   }
 
   // 3、微博热搜页面刷新
-  if (
-    url.includes("/2/page?") &&
-    resp_data.cards &&
-    resp_data.cards[0].card_group
-  ) {
+  if (url.includes("/2/page?") && resp_data.cards && resp_data.cards[0]
+    .card_group) {
     resp_data.cards[0].card_group = resp_data.cards[0].card_group.filter(
-      (group) => group.promotion == null
-    );
-    console.log("处理微博热搜页面广告结束💕💕");
+      group => group.promotion == null);
+    console.log('处理微博热搜页面广告结束💕💕');
   }
 
   // 微博热搜页面 “热搜”tab页
@@ -56,32 +50,23 @@ try {
     resp_data.pageHeader = {};
     for (let subItem of resp_data.items) {
       if (subItem.itemId === "hotword") {
-        subItem.items = subItem.items.filter(
-          (group) =>
-            group.data.promotion == null &&
-            !group.data.itemid.includes("c_type:51")
-        );
+        subItem.items = subItem.items.filter(group => group.data.promotion ==
+          null && !group.data.itemid.includes("c_type:51"));
         break;
       } else if (subItem.items) {
-        subItem.items = subItem.items.filter(
-          (group) =>
-            group.data.promotion == null &&
-            !group.data.itemid.includes("c_type:51") &&
-            !group.data.itemid.includes("region_data")
-        );
+        subItem.items = subItem.items.filter(group => group.data.promotion ==
+          null && !group.data.itemid.includes("c_type:51") && !group.data
+          .itemid.includes("region_data"));
       }
     }
   }
 
   // 4、微博超话页面
-  if (
-    url.includes("/statuses/container_timeline_topicpage?") &&
-    resp_data.items
-  ) {
-    resp_data.items = resp_data.items.filter(
-      (item) => !item.data || item.data.mblogtypename !== "广告"
-    );
-    console.log("处理微博超话页面广告结束💕💕");
+  if (url.includes("/statuses/container_timeline_topicpage?") && resp_data
+    .items) {
+    resp_data.items = resp_data.items.filter(item => !item.data || item.data
+      .mblogtypename !== "广告");
+    console.log('处理微博超话页面广告结束💕💕');
   }
 
   // 5、微博详情页面
@@ -94,15 +79,13 @@ try {
     delete resp_data.ad_tag_nature;
     delete resp_data.title_source;
     delete resp_data.reward_info;
-    console.log("处理微博详情页面广告结束💕💕");
+    console.log('处理微博详情页面广告结束💕💕');
   }
   if (url.includes("/statuses/container_detail?")) {
     resp_data.pageHeader.data.items = resp_data.pageHeader.data.items.filter(
-      (item) =>
-        item?.category !== "card" &&
-        item?.category !== "group" &&
-        item?.category !== "wboxcard" &&
-        item?.type !== "share"
+      item =>
+      item?.category !== 'card' && item?.category !== "group" && item
+      ?.category !== "wboxcard" && item?.type !== 'share'
     );
     // 详情页面的关注悬浮横幅
     if (resp_data.detailInfo?.extend?.follow_data) {
@@ -124,11 +107,9 @@ try {
   // 7、话题页面 微博话题页面
   if (url.includes("/2/searchall?")) {
     for (let i = 0; i < resp_data.items.length; i++) {
-      if (
-        resp_data.items[i].data?.mblogtypename === "广告" ||
-        resp_data.items[i].data?.ad_state === 1
-      ) {
-        console.log("处理话题页面广告");
+      if (resp_data.items[i].data?.mblogtypename === "广告" || resp_data.items[i]
+        .data?.ad_state === 1) {
+        console.log('处理话题页面广告');
         resp_data.items[i] = {};
         continue;
       } else {
@@ -137,12 +118,10 @@ try {
 
       if (resp_data.items[i].items) {
         for (let j = 0; j < resp_data.items[i].items.length; j++) {
-          if (
-            resp_data.items[i].items[j].data?.card_type === 22 ||
+          if (resp_data.items[i].items[j].data?.card_type === 22 ||
             resp_data.items[i].items[j].data?.ad_state === 1 ||
             resp_data.items[i].items[j].data?.content_auth_info
-              ?.content_auth_title === "广告"
-          ) {
+            ?.content_auth_title === "广告") {
             resp_data.items[i].items[j] = {};
           } else {
             deleteCommonAndSemanticBrandParams(resp_data.items[i].items[j]);
@@ -150,7 +129,7 @@ try {
         }
       }
     }
-    console.log("处理话题页面广告结束💕💕");
+    console.log('处理话题页面广告结束💕💕');
   }
 
   // 8、超话tab页 微博超话tab页
@@ -190,36 +169,35 @@ try {
         }
       }
     }
-    console.log("处理超话tab页广告结束💕💕");
+    console.log('处理超话tab页广告结束💕💕');
   }
 
   // 8、评论区广告
   if (url.includes("/comments/mix_comments?")) {
-    resp_data.datas = resp_data.datas.filter((item) => item.adType !== "广告");
-    console.log("处理评论区广告结束💕💕");
+    resp_data.datas = resp_data.datas.filter(item => item.adType !== "广告");
+    console.log('处理评论区广告结束💕💕');
   }
-  if (
-    url.includes("/statuses/container_detail_comment?") ||
-    url.includes("/statuses/container_detail_mix?")
-  ) {
-    resp_data.items = resp_data.items.filter(
-      (item) => item.type !== "trend" && !item.commentAdType
-    );
-    console.log("处理评论区广告结束💕💕");
+  if (url.includes("/statuses/container_detail_comment?") || url.includes(
+      "/statuses/container_detail_mix?")) {
+    resp_data.items = resp_data.items.filter(item => item.type !== "trend" && !
+      item.commentAdType);
+    console.log('处理评论区广告结束💕💕');
   }
 
   // 9、转发区广告
   if (url.includes("/statuses/container_detail_forward?")) {
-    resp_data.items = resp_data.items.filter((item) => item.type === "forward");
-    console.log("处理转发区广告结束💕💕");
+    resp_data.items = resp_data.items.filter(item => item.type === "forward");
+    console.log('处理转发区广告结束💕💕');
   }
 
-  console.log("广告数据处理完毕🧧🧧");
+  console.log('广告数据处理完毕🧧🧧');
 } catch (e) {
-  console.log("脚本运行出现错误，部分广告未去除⚠️");
-  console.log("错误信息：" + e.message);
+  console.log('脚本运行出现错误，部分广告未去除⚠️');
+  console.log('错误信息：' + e.message);
 }
-$done({ body: JSON.stringify(resp_data) });
+$done({
+  body: JSON.stringify(resp_data)
+});
 /***************************方法主体end*********************************/
 
 function processPayload(payload) {
@@ -247,15 +225,15 @@ function processPayload(payload) {
 function removeChannelsTabs(channels) {
   // 1001：发现，1015：趋势，1016：榜单，1040：热转，1041：热问，1043：智搜
   // 1053：星品，1030：V发布，1063：世界杯，1061：神评，1046：指数
-  const channelIds = [
-    1001, 1015, 1016, 1040, 1041, 1043, 1053, 1030, 1063, 1061, 1046
+  const channelIds = [1001, 1015, 1016, 1040, 1041, 1043, 1053, 1030, 1063,
+    1061, 1046
   ];
   // 反向遍历数组
   for (let i = channels.length - 1; i >= 0; i--) {
     if (!channelIds.includes(channels[i].id)) {
       // 如果当前元素的id不在channelIds中，则从原数组中删除该元素
       channels.splice(i, 1);
-      console.log("移除多余的channel💕💕");
+      console.log('移除多余的channel💕💕');
     }
   }
 }
@@ -281,7 +259,7 @@ function removeCommonAds(items) {
         firstVerticalFound = true;
         continue;
       }
-      console.log("移除内嵌的模块💕💕");
+      console.log('移除内嵌的模块💕💕');
       items[i] = {};
       continue;
     }
@@ -296,45 +274,39 @@ function removeCommonAds(items) {
     }
     // 1.1、"微博热搜"模块
     if (card_type === 17) {
-      console.log("处理微博热搜模块17💕");
+      console.log('处理微博热搜模块17💕');
       removeHotSearchAds(items[i].data.group);
     } else if (card_type === 235) {
-      console.log("处理微博热搜模块235💕");
+      console.log('处理微博热搜模块235💕');
       removeHotSearchAds(items[i].data.channel_list[0]?.group);
     }
     // 118横版广告图片 182热议话题 217错过了热词 247横版视频广告 236微博趋势
     // 删除信息流中的图片广告、推广
-    deleteCommonAndSemanticBrandParams(items[i]);
+    deleteCommonAndSemanticBrandParams(items[i])
   }
 }
 
 // 移除“微博热搜”的广告
 function removeHotSearchAds(groups) {
   if (!groups) return;
-  console.log("移除发现页热搜广告开始💕");
+  console.log('移除发现页热搜广告开始💕');
   for (let i = groups.length - 1; i >= 0; i--) {
     const group = groups[i];
-    if (
-      group.itemid?.includes("is_ad_pos") ||
-      group.itemid?.includes("city_code") ||
-      group.promotion
-    ) {
+    if (group.itemid?.includes("is_ad_pos") || group.itemid?.includes(
+        "city_code") || group.promotion) {
       groups.splice(i, 1);
     }
   }
-  console.log("移除发现页热搜广告结束💕💕");
+  console.log('移除发现页热搜广告结束💕💕');
 }
 
 // 移除“热搜微博”信息流的广告
 function removeCategoryFeedAds(items) {
-  console.log("移除发现页热门微博广告💕");
+  console.log('移除发现页热门微博广告💕');
   for (let i = items.length - 1; i >= 0; i--) {
     const item = items[i];
-    if (
-      item.category === "feed" &&
-      item.data &&
-      item.data.mblogtypename === "广告"
-    ) {
+    if (item.category === "feed" && item.data && item.data.mblogtypename ===
+      "广告") {
       items.splice(i, 1);
     }
   }
@@ -342,7 +314,7 @@ function removeCategoryFeedAds(items) {
 
 // 移除微博首页的多余tab页
 function removePageDataAds(items) {
-  console.log("移除微博首页的多余tab页💕");
+  console.log('移除微博首页的多余tab页💕');
   for (let i = items.length - 1; i >= 0; i--) {
     const item = items[i];
     if (item.pageDataType === "homeExtend") {
@@ -355,10 +327,10 @@ function removePageDataAds(items) {
 function deleteCommonAndSemanticBrandParams(item) {
   // 删除信息流中的图片广告、推广
   if (item.data?.extend_info?.shopwindow_cards) {
-    delete item.data.extend_info.shopwindow_cards;
+    delete item.data.extend_info.shopwindow_cards
   }
   if (item.data?.extend_info?.ad_semantic_brand) {
-    delete item.data.extend_info.ad_semantic_brand;
+    delete item.data.extend_info.ad_semantic_brand
   }
   if (item.data?.common_struct) {
     delete item.data.common_struct;
