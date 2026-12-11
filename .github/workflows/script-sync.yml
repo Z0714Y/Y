@@ -82,6 +82,9 @@ jobs:
           mkdir -p "$PENDING_DIR"
           if [ -s "$CHANGELOG_FILE" ]; then
             while IFS="$(printf '\t')" read -r KEY SOURCE STATUS NAME DIFF_PATH RELATIVE_PATH; do
+              if [ "$STATUS" = "无变化" ] && awk -F '\t' -v key="$KEY" -v path="$RELATIVE_PATH" '$1 == key && $6 == path { found=1; exit } END { exit !found }' "$PENDING_DIR/changelog.tsv" 2>/dev/null; then
+                continue
+              fi
               if [[ -n "$DIFF_PATH" && "$DIFF_PATH" != "-" && -f "$DIFF_PATH" ]]; then
                 DIFF_FILE="$(mktemp "$PENDING_DIR/diff-XXXXXX.patch")"
                 cp -- "$DIFF_PATH" "$DIFF_FILE"
