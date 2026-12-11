@@ -111,7 +111,7 @@ jobs:
             fi
             git commit --allow-empty -m "force update rules and reports"
           else
-            if ! git diff --cached --quiet -- Rules/Direct.txt Rules/Proxy.txt Rules/Direct-loon.txt Rules/Proxy-loon.txt Rules/Direct-loon.txt Rules/Proxy-loon.txt; then
+            if ! git diff --cached --quiet -- Rules/Direct.txt Rules/Proxy.txt Rules/Direct-loon.txt Rules/Proxy-loon.txt; then
               echo "rules_changed=true" >> "$GITHUB_OUTPUT"
             fi
             git commit -m "update rules and reports"
@@ -258,7 +258,7 @@ jobs:
           TITLE: ${{ steps.release_version.outputs.title }}
           TARGET: ${{ steps.release_version.outputs.commit }}
         run: |
-          gh release create "$TAG" Rules/Direct.txt Rules/Proxy.txt \
+          gh release create "$TAG" Rules/Direct.txt Rules/Proxy.txt Rules/Direct-loon.txt Rules/Proxy-loon.txt \
             --repo Z0714Y/Y \
             --target "$TARGET" \
             --title "$TITLE" \
