@@ -975,7 +975,48 @@ func writeReport(results []result) error {
 	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
 	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d · 上游空文件 %d\n\n", failed, writeFailed, formatFailed, empty)
 
-	b.WriteString("## 更新\n\n")
+	b.WriteString("## 异常\n\n")
+	if failed+writeFailed+formatFailed+empty == 0 {
+		b.WriteString("无\n")
+	} else {
+		if failed > 0 {
+			b.WriteString("### 下载失败\n\n")
+			for _, r := range results {
+				if r.Status == "下载失败" {
+					fmt.Fprintf(&b, "- %s/%s · HTTP %s · %s\n", r.Target, r.Name, r.HTTP, r.Error)
+				}
+			}
+			b.WriteString("\n")
+		}
+		if writeFailed > 0 {
+			b.WriteString("### 写入失败\n\n")
+			for _, r := range results {
+				if r.Status == "写入失败" {
+					fmt.Fprintf(&b, "- %s/%s · %s\n", r.Target, r.Name, r.Error)
+				}
+			}
+			b.WriteString("\n")
+		}
+		if empty > 0 {
+			b.WriteString("### 上游空文件\n\n")
+			for _, r := range results {
+				if r.Format == "上游空文件" {
+					fmt.Fprintf(&b, "- %s/%s · HTTP %s · 上游返回空内容\n", r.Target, r.Name, r.HTTP)
+				}
+			}
+			b.WriteString("\n")
+		}
+		if formatFailed > 0 {
+			b.WriteString("### 格式化失败\n\n")
+			for _, r := range results {
+				if r.Format == "失败" {
+					fmt.Fprintf(&b, "- %s/%s · 处理目录保留原始下载内容\n", r.Target, r.Name)
+				}
+			}
+		}
+	}
+
+	b.WriteString("\n## 更新\n\n")
 	hasUpdate := false
 	for _, dir := range dirs {
 		parsedDir := strings.Replace(dir, "Res/vendor/source/", "Res/vendor/parsed/", 1)
@@ -998,33 +1039,6 @@ func writeReport(results []result) error {
 	if !hasUpdate {
 		b.WriteString("无\n")
 	}
-
-	b.WriteString("\n## 失败\n\n")
-	if failed+writeFailed+formatFailed == 0 {
-		b.WriteString("无\n")
-	} else {
-		for _, r := range results {
-			switch {
-			case r.Status == "下载失败":
-				fmt.Fprintf(&b, "- %s/%s · HTTP %s · %s\n", r.Target, r.Name, r.HTTP, r.Error)
-			case r.Status == "写入失败":
-				fmt.Fprintf(&b, "- %s/%s · %s\n", r.Target, r.Name, r.Error)
-			case r.Format == "失败":
-				fmt.Fprintf(&b, "- %s/%s · 格式化失败，处理目录保留原始下载内容\n", r.Target, r.Name)
-			}
-		}
-	}
-	b.WriteString("\n## 上游空文件\n\n")
-	if empty == 0 {
-		b.WriteString("无\n")
-	} else {
-		for _, r := range results {
-			if r.Format == "上游空文件" {
-				fmt.Fprintf(&b, "- %s/%s · HTTP %s · 上游返回空内容\n", r.Target, r.Name, r.HTTP)
-			}
-		}
-	}
-
 	return atomicWrite("Res/vendor/report.md", []byte(b.String()))
 }
 
