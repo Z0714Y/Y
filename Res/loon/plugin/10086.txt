@@ -22,3 +22,7 @@ response if ${url} ~= /^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/
 
 # 12580：过滤非空 angularContent
 response if ${url} ~= /^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/cornerContentQuery/ then response.json.jq("if (.list? | type) == \"array\" then .list |= map(select(((.angularContent? | type) == \"string\" and .angularContent != \"\") | not)) else . end")
+
+
+[MITM]
+hostname = ddgksf2013.top, dev.coc.10086.cn, client.app.coc.10086.cn, apm.app.coc.10086.cn
