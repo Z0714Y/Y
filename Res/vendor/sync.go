@@ -247,8 +247,7 @@ func run() error {
 		m.Groups = append(m.Groups, g)
 	}
 
-	if len(tasks) > 0 {		jobs := make(chan int)
-		var wg sync.WaitGroup
+	if len(tasks) > 0 {		jobs := make(chan int)		var wg sync.WaitGroup
 		for i := 0; i < downloadWorkers; i++ {
 			wg.Add(1)
 			go func() {
@@ -497,8 +496,7 @@ func (s *syncer) treeFiles(rawURL string) ([]string, error) {
 		return nil, errors.New("动态目录 URL 格式应为 /owner/repo/tree/branch/path")
 	}
 	owner, repo, branch := parts[0], parts[1], parts[3]	dir := strings.Join(parts[4:], "/")
-	cacheKey := owner + "/" + repo + "/" + branch
-	all, ok := s.trees[cacheKey]
+	cacheKey := owner + "/" + repo + "/" + branch	all, ok := s.trees[cacheKey]
 	if !ok {
 		api := "https://api.github.com/repos/" + owner + "/" + repo + "/git/trees/" + url.PathEscape(branch) + "?recursive=1"
 		body, _, _, err := s.request(api, "", "application/vnd.github+json")
@@ -747,8 +745,7 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 		}
 		if rawRemoved {
 			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: relativeName, Path: filepath.ToSlash(rawTarget), Status: "删除成功"})
-		}		if parsedRemoved {
-			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: relativeName, Path: filepath.ToSlash(parsedTarget), Status: "删除成功", Diff: parsedDiff, Parsed: true})
+		}		if parsedRemoved {			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: relativeName, Path: filepath.ToSlash(parsedTarget), Status: "删除成功", Diff: parsedDiff, Parsed: true})
 		}
 		if rawRemoved || parsedRemoved {
 			rawStatus, parsedStatus := "无变化", "无变化"
@@ -807,7 +804,7 @@ func fileType(name string) string {
 	return "其他"
 }
 
-//// isNonJavaScript 仅在所有有效行均符合规则或配置格式时返回 true。
+// isNonJavaScript 仅在所有有效行均符合规则或配置格式时返回 true。
 func isNonJavaScript(body []byte) bool {
 	text := strings.TrimSpace(strings.TrimPrefix(string(body), "\uFEFF"))
 	if text == "" || json.Valid([]byte(text)) {
@@ -851,7 +848,7 @@ func isNonJavaScript(body []byte) bool {
 	return found
 }
 
- formatParser 根据文件内容选择 Prettier 解析器。
+// formatParser 根据文件内容选择 Prettier 解析器。
 func formatParser(body []byte) string {
 	if json.Valid(body) {
 		return "json"
@@ -997,8 +994,7 @@ func writeChangelog(file string, changes []change) error {
 
 // writeReport 汇总同步结果并生成 Markdown 报告。
 func writeReport(results []result) error {
-	var b strings.Builder
-	beijing := time.FixedZone("UTC+8", 8*60*60)
+	var b strings.Builder	beijing := time.FixedZone("UTC+8", 8*60*60)
 	fmt.Fprintf(&b, "生成时间：%s（北京时间 UTC+8）\n\n", time.Now().In(beijing).Format("2006-01-02 15:04:05"))
 	total, plugins, scripts, other := 0, 0, 0, 0
 	added, updated, deleted, unchanged, failed, writeFailed, formatFailed, skipped, empty := 0, 0, 0, 0, 0, 0, 0, 0, 0
