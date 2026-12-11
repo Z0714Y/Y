@@ -31,19 +31,15 @@ jobs:
         with:
           go-version: stable
 
-      - name: Install Prettier
-        run: npm install -g prettier@3.10.2 --silent --no-audit --no-fund --ignore-scripts
+      - name: Install js-beautify
+        run: npm install -g js-beautify@2.0.3 --silent --no-audit --no-fund --ignore-scripts
 
-      - name: Verify Prettier isolation
+      - name: Verify js-beautify isolation
         shell: bash
         run: |
           set -euo pipefail
-          PRETTIER_BIN="$(command -v prettier)"
-          TEST_FILE="$(mktemp /tmp/prettier-isolation.XXXXXX)"
-          trap 'rm -f "$TEST_FILE"' EXIT
-          printf 'const value=1\n' > "$TEST_FILE"
-          chmod 644 "$TEST_FILE"
-          OUTPUT="$(sudo -u nobody -- bash -c 'cd /tmp && env PATH="$1" HOME=/tmp "$2" --no-config --no-editorconfig --ignore-path /dev/null --parser babel "$3"' _ "$PATH" "$PRETTIER_BIN" "$TEST_FILE")"
+          BEAUTIFIER_BIN="$(command -v js-beautify)"
+          OUTPUT="$(printf 'const value=1\n' | sudo -u nobody -- bash -c 'cd /tmp && env PATH="$1" HOME=/tmp "$2" --file - --indent-size 2 --end-with-newline' _ "$PATH" "$BEAUTIFIER_BIN")"
           [ "$OUTPUT" = 'const value = 1;' ]
 
       - name: Sync files
