@@ -1,6 +1,43 @@
+#!name = 移动
+#!date = 2026-12-11 21:00:00
+
+
+[Script]
+# 中国移动：模拟响应
+response if ${url} ~= /^https:\/\/ddgksf2013\.top\/__qx_chinamobile_blank__\/(aigou|entertainment)(\?|$)/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=false
+
+response if ${url} ~= /^https:\/\/dev\.coc\.10086\.cn\/coc3\/canvas\/rightsmarket-h5-canvas\/online\/home\?([^#]*&)?channelCode=P00000008211(&|$)/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=false
+
+# 中国移动：修改真实响应正文
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/bottomNavigationService\/getNavigationInfo/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/getNavigation/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/homePage\/getTopAreaList/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/myPageNew\/getMyPageNew/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/mypage\/getMyPageWaterFall/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/multipleInterfaces\/aggregationData/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/homepagePopup\/getSortInfo/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/dropsAdverService\/getDropsAdverNew/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+response if ${url} ~= /^https:\/\/apm\.app\.coc\.10086\.cn\/biz-orange\/DN\/titleBar\/getMetaverse/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverListNew/ then script("https://ddgksf2013.top/scripts/chinamobile.ads.js") with tag="中国移动广告过滤", requires_body=true
+
+
 [Rewrite]
-response if ${url} ~= /^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos/i then response.json.jq("if (.body? | type) == \"array\" then .body |= map(select(.adPosId != 66283)) else . end")
+# 139：过滤广告位 66283
+response if ${url} ~= /^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos/ then response.json.jq("if (.body? | type) == \"array\" then .body |= map(select(.adPosId != 66283)) else . end")
 
-response if ${url} ~= /^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/floor\/banner/i then response.json.jq("if (.list? | type) == \"array\" then .list = [] else . end")
+# 12580：清空 Banner 列表
+response if ${url} ~= /^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/floor\/banner/ then response.json.jq("if (.list? | type) == \"array\" then .list = [] else . end")
 
-response if ${url} ~= /^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/cornerContentQuery/i then response.json.jq("if (.list? | type) == \"array\" then .list |= map(select(((.angularContent? | type) == \"string\" and .angularContent != \"\") | not)) else . end")
+# 12580：过滤非空 angularContent
+response if ${url} ~= /^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/cornerContentQuery/ then response.json.jq("if (.list? | type) == \"array\" then .list |= map(select(((.angularContent? | type) == \"string\" and .angularContent != \"\") | not)) else . end")
