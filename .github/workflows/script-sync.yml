@@ -242,12 +242,14 @@ jobs:
               if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
                 ADDED="$(awk 'NR > 2 && /^\+/ {n++} END {print n+0}' "$DIFF_PATH")"
                 REMOVED="$(awk 'NR > 2 && /^-/ {n++} END {print n+0}' "$DIFF_PATH")"
+                CHANGE_SUMMARY="+$ADDED / -$REMOVED"
               else
-                ADDED=0
-                REMOVED=0
+                CHANGE_SUMMARY="无文本差异"
+                [[ "$STATUS" == "新增成功" ]] && CHANGE_SUMMARY="新增文件（未附全文）"
+                [[ "$STATUS" == "删除成功" ]] && CHANGE_SUMMARY="删除文件"
               fi
-              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · +$ADDED / -$REMOVED"$'\n'
-              printf '**%s**（%s） · +%s / -%s\n\n' "$PUBLIC_NAME" "$LABEL" "$ADDED" "$REMOVED" >> "$CHANGELOG_TMP"
+              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · $CHANGE_SUMMARY"$'\n'
+              printf '**%s**（%s） · %s\n\n' "$PUBLIC_NAME" "$LABEL" "$CHANGE_SUMMARY" >> "$CHANGELOG_TMP"
 
               if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
                 printf '<details>\n<summary>展开差异（+%s / -%s）</summary>\n\n' "$ADDED" "$REMOVED" >> "$CHANGELOG_TMP"
