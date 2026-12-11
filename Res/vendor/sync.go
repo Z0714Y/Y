@@ -130,13 +130,6 @@ type syncTask struct {
 
 var (
 	versionRE  = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
-	ruleRE     = regexp.MustCompile(`^(DOMAIN(-SUFFIX|-KEYWORD|-WILDCARD)?|IP-CIDR6?|IP-ASN|GEOIP|PROCESS-NAME|USER-AGENT|URL-REGEX|RULE-SET|DOMAIN-SET|AND|OR|NOT|DEST-PORT|SRC-IP|IN-PORT|IN-TYPE|IN-USER|IN-PROTOCOL|DEVICE-NAME|WIFI-SSID|FINAL|MATCH),`)
-	rewriteRE  = regexp.MustCompile(`^\^?https\??://.*\s+url\s+(reject(-[a-z-]+)?|script-[a-z-]+)(\s|$)`)
-	taskRE     = regexp.MustCompile(`^(cron|interval|event|script-path|timeout|tag|wake-system|enabled)\s*=`)
-	taskLineRE = regexp.MustCompile(`^\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+https?://`)
-	settingRE  = regexp.MustCompile(`^(hostname|skip-proxy|allow-wifi-access|ipv6|private-ip-answer)\s*=`)
-	sourceRE   = regexp.MustCompile(`^(来源|source)\s*[:：]?\s*https?://`)
-	sectionRE  = regexp.MustCompile(`^\[[A-Za-z_][A-Za-z0-9_ -]*\]$`)
 )
 
 // main 启动第三方资源同步流程。
@@ -615,23 +608,15 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	parsedBody := body
 	formatStatus := "不适用"
 	if strings.HasSuffix(strings.ToLower(name), ".js") {
-		switch {
-		case len(bytes.TrimSpace(body)) == 0:
-			formatStatus = "上游空文件"
-		default:
-			s.formatSem <- struct{}{}
-			formatted, ok := formatJS(body)
-			<-s.formatSem
-			switch {
-			case ok:
-				parsedBody = formatted
-				formatStatus = "成功"
-			case isNonJavaScript(body):
-				formatStatus = "非 JavaScript，已跳过"
-			default:
-				formatStatus = "失败"
-				fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\n", name)
-			}
+		s.formatSem <- struct{}{}
+		formatted, err := formatJS(body)
+		<-s.formatSem
+		if err != nil {
+			formatStatus = "失败"
+			fmt.Printf("::warning title=格式化失败::%s | %v | 保留原始下载内容\n", name, err)
+		} else {
+			parsedBody = formatted
+			formatStatus = "成功"
 		}
 	}
 
@@ -810,94 +795,26 @@ func fileType(name string) string {
 	return "其他"
 }
 
-// isNonJavaScript 仅在所有有效行均符合规则或配置格式时返回 true。
-func isNonJavaScript(body []byte) bool {
-	text := strings.TrimSpace(strings.TrimPrefix(string(body), "\uFEFF"))
-	if text == "" || json.Valid([]byte(text)) {
-		return false
-	}
-
-	found := false
-	inBlock := false
-	for _, line := range strings.Split(text, "\n") {
-		line = strings.TrimSpace(line)
-		if line == "" || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") || sectionRE.MatchString(line) {
-			continue
-		}
-		if inBlock {
-			if end := strings.Index(line, "*/"); end >= 0 {
-				inBlock = false
-				line = strings.TrimSpace(line[end+2:])
-			} else {
-				continue
-			}
-		}
-		if strings.HasPrefix(line, "/*") {
-			if end := strings.Index(line, "*/"); end >= 0 {
-				line = strings.TrimSpace(line[end+2:])
-			} else {
-				inBlock = true
-				continue
-			}
-		}
-		if line == "" {
-			continue
-		}
-		line = strings.ReplaceAll(line, "\\\\/", "/")
-		line = strings.ReplaceAll(line, "\\/", "/")
-		if ruleRE.MatchString(line) || rewriteRE.MatchString(line) || taskRE.MatchString(line) || taskLineRE.MatchString(line) || settingRE.MatchString(line) || sourceRE.MatchString(line) {
-			found = true
-			continue
-		}
-		return false
-	}
-	return found
-}
-
-// formatParser 根据文件内容选择 Prettier 解析器。
-func formatParser(body []byte) string {
-	if json.Valid(body) {
-		return "json"
-	}
-	return "babel"
-}
-
-// formatJS 使用 Prettier 格式化 JavaScript，失败时返回原始内容。
-func formatJS(body []byte) ([]byte, bool) {
-	prettier, err := exec.LookPath("prettier")
+// formatJS 使用 js-beautify 格式化 JavaScript。
+func formatJS(body []byte) ([]byte, error) {
+	beautifier, err := exec.LookPath("js-beautify")
 	if err != nil {
-		return body, false
+		return nil, fmt.Errorf("找不到 js-beautify: %w", err)
 	}
-	in, err := os.CreateTemp("", "prettier-input-*.js")
-	if err != nil {
-		return body, false
-	}
-	defer os.Remove(in.Name())
-	if _, err = in.Write(body); err != nil {
-		in.Close()
-		return body, false
-	}
-	if err = in.Chmod(0644); err != nil {
-		in.Close()
-		return body, false
-	}
-	if err = in.Close(); err != nil {
-		return body, false
-	}
-	cmd := exec.Command("sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", prettier, "--no-config", "--no-editorconfig", "--ignore-path", "/dev/null", "--parser", formatParser(body), "--print-width", "80", "--tab-width", "2", "--trailing-comma", "none", "--end-of-line", "lf", in.Name())
+	cmd := exec.Command("sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", beautifier, "--file", "-", "--indent-size", "2", "--wrap-line-length", "80", "--end-with-newline")
 	cmd.Dir = os.TempDir()
+	cmd.Stdin = bytes.NewReader(body)
 	var out, stderr bytes.Buffer
 	cmd.Stdout = &out
 	cmd.Stderr = &stderr
-	if err := cmd.Run(); err != nil || out.Len() == 0 {
+	if err := cmd.Run(); err != nil {
 		message := strings.TrimSpace(stderr.String())
 		if len(message) > 300 {
 			message = message[:300]
 		}
-		fmt.Printf("::warning title=Prettier 执行失败::%v %s\\n", err, message)
-		return body, false
+		return nil, fmt.Errorf("%v %s", err, message)
 	}
-	return out.Bytes(), true
+	return out.Bytes(), nil
 }
 
 // atomicWrite 通过临时文件和校验安全写入目标文件。
@@ -1036,20 +953,15 @@ func writeReport(results []result) error {
 		default:
 			unchanged++
 		}
-		switch r.Format {
-		case "失败":
+		if r.Format == "失败" {
 			formatFailed++
-		case "非 JavaScript，已跳过":
-			skipped++
-		case "上游空文件":
-			empty++
 		}
 	}
 	sort.Strings(dirs)
 
 	fmt.Fprintf(&b, "## 统计\n\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\n", len(dirs), total, plugins, scripts, other)
 	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
-	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d · 非 JavaScript 跳过 %d · 上游空文件 %d\n\n", failed, writeFailed, formatFailed, skipped, empty)
+	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d\n\n", failed, writeFailed, formatFailed)
 
 	b.WriteString("## 更新\n\n")
 	hasUpdate := false
@@ -1090,17 +1002,6 @@ func writeReport(results []result) error {
 			}
 		}
 	}
-	b.WriteString("\n## 跳过\n\n")
-	if skipped+empty == 0 {
-		b.WriteString("无\n")
-	} else {
-		for _, r := range results {
-			if r.Format == "非 JavaScript，已跳过" || r.Format == "上游空文件" {
-				fmt.Fprintf(&b, "- %s/%s · %s\n", r.Target, r.Name, r.Format)
-			}
-		}
-	}
-
 	return atomicWrite("Res/vendor/report.md", []byte(b.String()))
 }
 
