@@ -257,7 +257,7 @@ func run() error {
 	filteredTasks := tasks[:0]
 	for _, task := range tasks {
 		if task.name == "" || task.name == "." || task.name == ".." || path.IsAbs(task.name) || path.Clean(task.name) != task.name || strings.HasPrefix(task.name, "../") || strings.Contains(task.name, "\\") {
-			filteredTasks = append(filteredTasks, task)
+			s.addFailure(task.src, task.name, fileType(task.name), task.remoteURL, "无效输出路径")
 			continue
 		}
 		target := filepath.ToSlash(filepath.Join(task.src.Target, filepath.FromSlash(task.name)))
