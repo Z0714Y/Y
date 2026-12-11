@@ -52,11 +52,11 @@ func TestSyncOne(t *testing.T) {
 		t.Fatalf("新增: status=%q diff=%q err=%v", status, diff, err)
 	}
 	logFile := filepath.Join(t.TempDir(), "log.tsv")
-	if err := writeChangelog(logFile, []change{{Key: "te", Source: "test", Name: "test.js", Status: status, Parsed: true}}); err != nil {
+	if err := writeChangelog(logFile, []change{{Key: "te", Source: "test", Name: "test.js", Path: "Res/vendor/parsed/test/test.js", Status: status, Parsed: true}}); err != nil {
 		t.Fatal(err)
 	}
 	log, err := os.ReadFile(logFile)
-	if err != nil || !strings.Contains(string(log), strings.Join([]string{"te", "test", "新增成功", "test.js", "", ""}, "\t")) {
+	if err != nil || !strings.Contains(string(log), strings.Join([]string{"te", "test", "新增成功", "test.js", "-", "Res/vendor/parsed/test/test.js"}, "\t")) {
 		t.Fatalf("新增文件未写入更新记录: %v", err)
 	}
 
