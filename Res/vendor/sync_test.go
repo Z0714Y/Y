@@ -66,17 +66,17 @@ func TestIsNonJavaScript(t *testing.T) {
 		body string
 		want bool
 	}{
-		{name: "Surge rules", body: "DOMAIN-SUFFIX,example.com,REJECT\\nIP-CIDR,10.0.0.0/8,DIRECT", want: true},
-		{name: "Surge rules with comments", body: "# rules\\nDOMAIN,example.com,REJECT", want: true},
-		{name: "rewrite configuration", body: "[rewrite_local]\\n^https?:\\\\/\\\\/example.com url reject\\n[mitm]\\nhostname = example.com", want: true},
-		{name: "task configuration", body: "[task_local]\\n0 8 */14 * * https://example.com/task.js, tag=task", want: true},
-		{name: "JavaScript containing rule string", body: "const rule = \"DOMAIN,example.com\";\\nfunction main() { return rule; }", want: false},
-		{name: "JavaScript with rule string in array", body: "const rules = [\\n  \"DOMAIN,example.com\",\\n];", want: false},
-		{name: "JavaScript mixed with configuration-like line", body: "[rewrite_local]\\nconst value = 1;", want: false},
-		{name: "invalid JavaScript is not configuration", body: "const rule = \"DOMAIN,example.com\";\\nfunction broken( {", want: false},
-		{name: "configuration followed by unknown line", body: "DOMAIN,example.com,REJECT\\nnot-a-known-config-line", want: false},
-		{name: "JSON remains eligible for formatting", body: "{\\\"name\\\":\\\"example\\\"}", want: false},
-		{name: "empty", body: " \\n\\t", want: false},
+		{name: "Surge rules", body: "DOMAIN-SUFFIX,example.com,REJECT\nIP-CIDR,10.0.0.0/8,DIRECT", want: true},
+		{name: "Surge rules with comments", body: "# rules\nDOMAIN,example.com,REJECT", want: true},
+		{name: "rewrite configuration", body: "[rewrite_local]\n^https?:\\\\/\\\\/example.com url reject\n[mitm]\nhostname = example.com", want: true},
+		{name: "task configuration", body: "[task_local]\n0 8 */14 * * https://example.com/task.js, tag=task", want: true},
+		{name: "JavaScript containing rule string", body: "const rule = \"DOMAIN,example.com\";\nfunction main() { return rule; }", want: false},
+		{name: "JavaScript with rule string in array", body: "const rules = [\n  \"DOMAIN,example.com\",\n];", want: false},
+		{name: "JavaScript mixed with configuration-like line", body: "[rewrite_local]\nconst value = 1;", want: false},
+		{name: "invalid JavaScript is not configuration", body: "const rule = \"DOMAIN,example.com\";\nfunction broken( {", want: false},
+		{name: "configuration followed by unknown line", body: "DOMAIN,example.com,REJECT\nnot-a-known-config-line", want: false},
+		{name: "JSON remains eligible for formatting", body: "`{"name":"example"}`", want: false},
+		{name: "empty", body: " \n\\t", want: false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
