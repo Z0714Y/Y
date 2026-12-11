@@ -517,7 +517,7 @@ func (s *syncer) treeFiles(rawURL string) ([]string, error) {
 	all, ok := s.trees[cacheKey]
 	if !ok {
 		api := "https://api.github.com/repos/" + owner + "/" + repo + "/git/trees/" + url.PathEscape(branch) + "?recursive=1"
-		body, _, _, err := s.request(api, "", "application/vnd.github+json")
+		body, _, err := s.request(api, "", "application/vnd.github+json")
 		if err != nil {
 			return nil, err
 		}
