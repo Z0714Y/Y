@@ -121,3 +121,71 @@ func TestSyncFileKeepsLocalFileWhenUpstreamJSIsEmpty(t *testing.T) {
 		t.Fatalf("空文件未正确记录: %+v", s.results)
 	}
 }
+
+func TestDynamicOutputPath(t *testing.T) {
+	tests := []struct {
+		remote string
+		want   string
+	}{
+		{remote: "Surge/script/JDPure.v2.10.js", want: "js/JDPure.v2.10.js"},
+		{remote: "QuantumultX/script/Module.conf", want: "config/Module.conf"},
+		{remote: "nested/path/Settings.yaml", want: "config/Settings.yaml"},
+	}
+	for _, tt := range tests {
+		if got := dynamicOutputPath(tt.remote); got != tt.want {
+			t.Errorf("dynamicOutputPath(%q) = %q, want %q", tt.remote, got, tt.want)
+		}
+	}
+}
+
+func TestRemoveOldDynamicVersionsFromJSDirectory(t *testing.T) {
+	oldDir, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	root := t.TempDir()
+	if err := os.Chdir(root); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		if err := os.Chdir(oldDir); err != nil {
+			t.Error(err)
+		}
+	})
+
+	src := source{Name: "test", Key: "te", Target: "Res/vendor/source/test"}
+	parsedRoot := "Res/vendor/parsed/test"
+	for _, file := range []string{
+		filepath.Join(src.Target, "js", "JDPure.v2.9.js"),
+		filepath.Join(src.Target, "js", "JDPure.v2.10.js"),
+		filepath.Join(parsedRoot, "js", "JDPure.v2.9.js"),
+		filepath.Join(parsedRoot, "js", "JDPure.v2.10.js"),
+	} {
+		if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte("const version = true;\n"), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	s := &syncer{}
+	s.removeOldVersions(src, 0, "JDPure", "js/JDPure.v2.10.js", "https://example.com/JDPure.js")
+
+	for _, file := range []string{
+		filepath.Join(src.Target, "js", "JDPure.v2.9.js"),
+		filepath.Join(parsedRoot, "js", "JDPure.v2.9.js"),
+	} {
+		if _, err := os.Stat(file); !os.IsNotExist(err) {
+			t.Errorf("旧版本未删除或检查失败 %s: %v", file, err)
+		}
+	}
+	for _, file := range []string{
+		filepath.Join(src.Target, "js", "JDPure.v2.10.js"),
+		filepath.Join(parsedRoot, "js", "JDPure.v2.10.js"),
+	} {
+		if _, err := os.Stat(file); err != nil {
+			t.Errorf("当前版本不应被删除 %s: %v", file, err)
+		}
+	}
+}
