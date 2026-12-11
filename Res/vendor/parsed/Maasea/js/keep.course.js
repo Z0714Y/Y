@@ -5,4 +5,6 @@ for (const course of courseList) {
   delete course.upgradeCourse;
 }
 
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});

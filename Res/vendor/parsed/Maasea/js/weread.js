@@ -12,7 +12,7 @@ if (url.includes("book/readingstat")) {
     isReading: 0,
     readingCount: 0,
     finishReadingCount: 0,
-    todayReadingCount: 0
+    todayReadingCount: 0,
   };
 } else if (url.includes("book/readingStat")) {
   resp = {
@@ -24,12 +24,18 @@ if (url.includes("book/readingstat")) {
     isReading: 0,
     readingCount: 0,
     finishReadingCount: 0,
-    todayReadingCount: 0
+    todayReadingCount: 0,
   };
 } else if (url.includes("book/chapterReview")) {
-  resp = { synckey: 0, shareCount: 0 };
+  resp = {
+    synckey: 0,
+    shareCount: 0
+  };
 } else if (url.includes("groups/readerEntrance")) {
-  resp = { synckey: parseInt(new Date().getTime() / 1000), hasGroup: 0 };
+  resp = {
+    synckey: parseInt(new Date().getTime() / 1000),
+    hasGroup: 0
+  };
 } else if (url.includes("review/list")) {
   resp = {
     refUsers: [],
@@ -38,7 +44,7 @@ if (url.includes("book/readingstat")) {
     removed: [],
     columns: [],
     atUsers: [],
-    reviews: []
+    reviews: [],
   };
 } else if (url.includes("discoverfeed/new")) {
   resp = JSON.parse($response.body);
@@ -74,5 +80,7 @@ if (url.includes("book/readingstat")) {
   resp.readingExchange = 0;
   resp.friendReviewUpdate = 0;
 }
-if (resp) $done({ body: JSON.stringify(resp) });
+if (resp) $done({
+  body: JSON.stringify(resp)
+});
 else $done({});

@@ -9,4 +9,6 @@ obj.data.bottomBarControl.tabs = obj.data.bottomBarControl.tabs.filter(
   (tab) => !blackList.includes(tab.tabType)
 );
 
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});
