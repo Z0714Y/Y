@@ -221,25 +221,25 @@ func run() error {
 			}
 			prefixes, err := readPrefixes(src.Files[rawURL])
 			if err != nil {
-				s.addFailure(src, "-", "其他", rawURL, "配置值必须是文件名、prefix 对象或 prefix 数组: "+err.Error())
+				s.addFailure(src, "-", "其他", "配置值必须是文件名、prefix 对象或 prefix 数组: "+err.Error())
 				continue
 			}
 			paths, err := s.treeFiles(rawURL)
 			if err != nil {
 				for _, item := range prefixes {
-					s.addFailure(src, item.Prefix, "脚本", rawURL, "获取上游文件列表失败: "+err.Error())
+					s.addFailure(src, item.Prefix, "脚本", "获取上游文件列表失败: "+err.Error())
 				}
 				continue
 			}
 			for _, item := range prefixes {
 				remote := latestFile(paths, item.Prefix)
 				if remote == "" {
-					s.addFailure(src, item.Prefix, "脚本", rawURL, "未找到匹配的版本文件")
+					s.addFailure(src, item.Prefix, "脚本", "未找到匹配的版本文件")
 					continue
 				}
 				remoteURL, err := rawTreeURL(rawURL, remote)
 				if err != nil {
-					s.addFailure(src, item.Prefix, "脚本", rawURL, err.Error())
+					s.addFailure(src, item.Prefix, "脚本", err.Error())
 					continue
 				}
 				name := dynamicOutputPath(remote)
@@ -253,12 +253,12 @@ func run() error {
 	filteredTasks := tasks[:0]
 	for _, task := range tasks {
 		if task.name == "" || task.name == "." || task.name == ".." || path.IsAbs(task.name) || path.Clean(task.name) != task.name || strings.HasPrefix(task.name, "../") || strings.Contains(task.name, "\\") {
-			s.addFailure(task.src, task.name, fileType(task.name), task.remoteURL, "无效输出路径")
+			s.addFailure(task.src, task.name, fileType(task.name), "无效输出路径")
 			continue
 		}
 		target := filepath.ToSlash(filepath.Join(task.src.Target, filepath.FromSlash(task.name)))
 		if previous, ok := seenFiles[target]; ok {
-			s.addFailure(task.src, task.name, fileType(task.name), task.remoteURL, "目标路径重复，已由 "+previous+" 配置")
+			s.addFailure(task.src, task.name, fileType(task.name), "目标路径重复，已由 "+previous+" 配置")
 			continue
 		}
 		seenFiles[target] = task.remoteURL
@@ -289,7 +289,7 @@ func run() error {
 
 		for _, task := range tasks {
 			if task.prefix != "" {
-				s.removeOldVersions(task.src, task.groupID, task.prefix, task.name, task.remoteURL)
+				s.removeOldVersions(task.src, task.groupID, task.prefix, task.name)
 			}
 		}
 	}
@@ -379,25 +379,24 @@ func readPrefixes(raw json.RawMessage) ([]dynamicPrefix, error) {
 }
 
 // request 通过 HTTPS 请求资源，并处理重试与访问限制。
-func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error) {
+func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
 	if strings.Contains(rawURL, "/releases/latest-prerelease/download/") {
 		resolved, err := s.latestPrereleaseURL(rawURL)
 		if err != nil {
-			return nil, 0, "", err
+			return nil, 0, err
 		}
 		rawURL = resolved
 	}
 	u, err := url.Parse(rawURL)
 	if err != nil || u.Scheme != "https" || u.Host == "" {
-		return nil, 0, "", errors.New("仅允许有效 HTTPS URL")
+		return nil, 0, errors.New("仅允许有效 HTTPS URL")
 	}
 	var lastErr error
 	lastStatus := 0
-	lastURL := rawURL
 	for attempt := 0; attempt < 3; attempt++ {
 		req, reqErr := http.NewRequest(http.MethodGet, rawURL, nil)
 		if reqErr != nil {
-			return nil, 0, "", reqErr
+			return nil, 0, reqErr
 		}
 		if ua == "" {
 			ua = "ThirdParty-Sync/1.0"
@@ -411,14 +410,13 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		if strings.HasPrefix(rawURL, "https://api.github.com/repos/Z0714Y/Y/contents/") {
 			if s.token == "" {
-				return nil, 0, "", errors.New("未配置 TOKEN，无法读取私有仓库文件")
+				return nil, 0, errors.New("未配置 TOKEN，无法读取私有仓库文件")
 			}
 			req.Header.Set("Accept", "application/vnd.github.raw")
 		}
 		resp, doErr := s.client.Do(req)
 		if doErr != nil {
 			lastStatus = 0
-			lastURL = rawURL
 			lastErr = doErr
 			if attempt < 2 {
 				time.Sleep(2 * time.Second)
@@ -437,19 +435,18 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 			break
 		}
 		if resp.StatusCode >= 200 && resp.StatusCode < 300 {
-			return body, resp.StatusCode, resp.Request.URL.String(), nil
+			return body, resp.StatusCode, nil
 		}
 		lastStatus = resp.StatusCode
-		lastURL = resp.Request.URL.String()
 		lastErr = fmt.Errorf("HTTP %d", resp.StatusCode)
 		if resp.StatusCode < 500 && resp.StatusCode != 429 {
-			return nil, resp.StatusCode, resp.Request.URL.String(), lastErr
+			return nil, resp.StatusCode, lastErr
 		}
 		if attempt < 2 {
 			time.Sleep(2 * time.Second)
 		}
 	}
-	return nil, lastStatus, lastURL, lastErr
+	return nil, lastStatus, lastErr
 }
 
 // latestPrereleaseURL 将动态预发布链接解析为最新预发布版本的资源地址。
@@ -472,7 +469,7 @@ func (s *syncer) latestPrereleaseURL(rawURL string) (string, error) {
 	}
 
 	api := "https://api.github.com/repos/" + repo + "/releases?per_page=100"
-	body, _, _, err := s.request(api, "", "application/vnd.github+json")
+	body, _, err := s.request(api, "", "application/vnd.github+json")
 	if err != nil {
 		return "", fmt.Errorf("获取 %s 预发布版本失败: %w", repo, err)
 	}
@@ -613,13 +610,10 @@ func rawTreeURL(dirURL, remotePath string) (string, error) {
 // syncFile 下载资源、格式化 JavaScript，并分别写入原始目录和处理目录。
 func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool {
 	if name == "" || name == "." || name == ".." || path.IsAbs(name) || path.Clean(name) != name || strings.HasPrefix(name, "../") || strings.Contains(name, "\\") {
-		s.addFailure(src, name, fileType(name), remoteURL, "本地相对路径无效")
+		s.addFailure(src, name, fileType(name), "本地相对路径无效")
 		return false
 	}
-	body, status, requestURL, err := s.request(remoteURL, src.UA, "")
-	if requestURL == "" {
-		requestURL = remoteURL
-	}
+	body, status, err := s.request(remoteURL, src.UA, "")
 	if err != nil {
 		httpCode := strconv.Itoa(status)
 		if status == 0 {
@@ -721,7 +715,7 @@ func syncOne(file string, body []byte) (string, string, error) {
 }
 
 // removeOldVersions 删除同一前缀下不再使用的旧版本文件。
-func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, rawURL string) {
+func (s *syncer) removeOldVersions(src source, groupID int, prefix, current string) {
 	parsedRoot := strings.Replace(src.Target, "Res/vendor/source/", "Res/vendor/parsed/", 1)
 	dir := path.Dir(current)
 	base := path.Base(current)
@@ -731,7 +725,7 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 	for _, folder := range []string{rawDir, parsedDir} {
 		entries, err := os.ReadDir(folder)
 		if err != nil && !os.IsNotExist(err) {
-			s.addWriteFailure(src, current, "脚本", rawURL, "读取版本目录失败: "+err.Error())
+			s.addWriteFailure(src, current, "脚本", "读取版本目录失败: "+err.Error())
 			return
 		}
 		for _, entry := range entries {
@@ -765,10 +759,10 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 		rawRemoved, rawDiff, rawErr := removeOne(rawTarget)
 		parsedRemoved, parsedDiff, parsedErr := removeOne(parsedTarget)
 		if rawErr != nil {
-			s.addWriteFailure(src, relativeName, "脚本", rawURL, "删除原始旧版本失败: "+rawErr.Error())
+			s.addWriteFailure(src, relativeName, "脚本", "删除原始旧版本失败: "+rawErr.Error())
 		}
 		if parsedErr != nil {
-			s.addWriteFailure(src, relativeName, "脚本", rawURL, "删除处理旧版本失败: "+parsedErr.Error())
+			s.addWriteFailure(src, relativeName, "脚本", "删除处理旧版本失败: "+parsedErr.Error())
 		}
 		if rawRemoved {
 			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: relativeName, Path: filepath.ToSlash(rawTarget), Status: "删除成功"})
@@ -806,7 +800,7 @@ func removeOne(file string) (bool, string, error) {
 }
 
 // addWriteFailure 记录文件写入失败结果并输出警告。
-func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string) {
+func (s *syncer) addWriteFailure(src source, name, kind, message string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: name, Type: kind, Status: "写入失败", HTTP: "-", Error: message, Format: "不适用"})
@@ -814,7 +808,7 @@ func (s *syncer) addWriteFailure(src source, name, kind, rawURL, message string)
 }
 
 // addFailure 记录资源同步失败结果并输出警告。
-func (s *syncer) addFailure(src source, name, kind, rawURL, message string) {
+func (s *syncer) addFailure(src source, name, kind, message string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: name, Type: kind, Status: "下载失败", HTTP: "-", Error: message, Format: "不适用"})
