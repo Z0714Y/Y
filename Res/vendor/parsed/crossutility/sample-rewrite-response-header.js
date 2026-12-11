@@ -11,10 +11,13 @@
 // $response.statusCode, $response.headers
 
 var modifiedHeaders = $response.headers;
-modifiedHeaders["Key"] = "whatever";
+modifiedHeaders['Key'] = 'whatever';
 
-var modifiedStatus = "HTTP/1.1 200 OK";
+var modifiedStatus = 'HTTP/1.1 200 OK';
 
-$done({ status: modifiedStatus, headers: modifiedHeaders });
+$done({
+  status: modifiedStatus,
+  headers: modifiedHeaders
+});
 // $done({headers : modifiedHeaders});
 // $done({}); // Not changed.

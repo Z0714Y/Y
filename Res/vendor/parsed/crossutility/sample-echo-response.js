@@ -7,7 +7,9 @@
  */
 
 const myStatus = "HTTP/1.1 307 Temporary Redirect";
-const myHeaders = { Location: "https://example.com" };
+const myHeaders = {
+  "Location": "https://example.com"
+};
 const myData = "Here we go.";
 
 const myResponse = {

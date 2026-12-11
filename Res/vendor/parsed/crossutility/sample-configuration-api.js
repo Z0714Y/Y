@@ -39,6 +39,7 @@
  * @supported Quantumult X (v1.0.22-build545) iOS 13.0 +
  */
 
+
 /*
 const dict = {"proxy": "Node-002", "cPolicy": "Node-007"};
 const message = {
@@ -85,6 +86,7 @@ const message = {
 };
 */
 
+
 /*
 const message = {
     action: "get_running_mode"
@@ -127,23 +129,25 @@ $configuration.sendMessage(message).then(resolve => {
 });
 */
 
+
+
+
+
 const message = {
   action: "get_policy_state"
 };
 
-$configuration.sendMessage(message).then(
-  (resolve) => {
-    if (resolve.error) {
-      console.log(resolve.error);
-    }
-    if (resolve.ret) {
-      let output = JSON.stringify(resolve.ret);
-      console.log(output);
-    }
-    $done();
-  },
-  (reject) => {
-    // Normally will never happen.
-    $done();
+
+$configuration.sendMessage(message).then(resolve => {
+  if (resolve.error) {
+    console.log(resolve.error);
   }
-);
+  if (resolve.ret) {
+    let output = JSON.stringify(resolve.ret);
+    console.log(output);
+  }
+  $done();
+}, reject => {
+  // Normally will never happen.
+  $done();
+});

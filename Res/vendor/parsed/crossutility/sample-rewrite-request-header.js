@@ -10,10 +10,13 @@
 // $request.scheme, $request.method, $request.url, $request.path, $request.headers
 
 var modifiedHeaders = $request.headers;
-modifiedHeaders["Key"] = "whatever";
+modifiedHeaders['Key'] = 'whatever';
 
-var modifiedPath = "/api2/abc?k=v";
+var modifiedPath = '/api2/abc?k=v';
 
-$done({ path: modifiedPath, headers: modifiedHeaders });
+$done({
+  path: modifiedPath,
+  headers: modifiedHeaders
+});
 // $done({path : modifiedPath});
 // $done({}); // Not changed.

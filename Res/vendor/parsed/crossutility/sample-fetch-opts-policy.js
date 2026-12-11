@@ -7,7 +7,7 @@
  * @supported Quantumult X (v1.0.25-build598)
  */
 
-var url = "http://ip-api.com/json";
+var url = "http://ip-api.com/json"
 var opts = {
   policy: "direct"
 };
@@ -16,15 +16,12 @@ var myRequest = {
   opts: opts
 };
 
-$task.fetch(myRequest).then(
-  (response) => {
-    console.log(response.body);
-    $done();
-  },
-  (reason) => {
-    $done();
-  }
-);
+$task.fetch(myRequest).then(response => {
+  console.log(response.body);
+  $done();
+}, reason => {
+  $done();
+});
 
 // For customized geo location checker with event-interaction task, you can use HTTPS API instead of HTTP API (built-in geo_location_checker only supports HTTP API).
 // The event-interaction task only works when Quantumult X Tunnel is running.

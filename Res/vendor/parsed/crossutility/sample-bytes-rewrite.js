@@ -15,20 +15,21 @@
  * ^https://raw\.githubusercontent\.com/crossutility/Quantumult-X/master/icon-samples/apple\.PNG url script-response-body https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-bytes-rewrite.js
  */
 
+
 const url =
   "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/icon-samples/telegram.PNG";
 const myRequest = {
   url: url
 };
 
-$task.fetch(myRequest).then(
-  (response) => {
-    $done({ bodyBytes: response.bodyBytes });
-  },
-  (reason) => {
-    $done();
-  }
-);
+$task.fetch(myRequest).then(response => {
+  $done({
+    bodyBytes: response.bodyBytes
+  });
+}, reason => {
+  $done();
+});
+
 
 // var originalBuffer = $response.bodyBytes;
 // var buffer = new ArrayBuffer(8);

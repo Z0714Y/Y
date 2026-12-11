@@ -3,12 +3,14 @@
  * in the directory of iCloud Drive/Quantumult X/Data/
  *
  * @supported Quantumult X (v1.0.31-build717)
- *
+ * 
  * $iCloud.writeFile(Uint8Array, path), $iCloud.readFile(path), iCloud.removeFile(path)
  */
 
+
 let filePath = "world/birth.txt";
 // let filePath = "birth.txt";
+
 
 // Write iCloud file.
 let writeContent = "Hello World 😀 !";
@@ -21,6 +23,7 @@ if ($iCloud.writeFile(writeUint8Array, filePath)) {
   console.log("NO");
 }
 $done();
+
 
 // Read iCloud file.
 /*
@@ -35,6 +38,7 @@ if (readUint8Array === undefined) {
 
 $done();
 */
+
 
 // Remove iCloud file.
 /*

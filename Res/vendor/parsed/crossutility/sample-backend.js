@@ -14,10 +14,13 @@
  * @supported Quantumult X (v1.0.14-build358)
  */
 
+
 // The availabel variables: $request.url, $request.path, $request.headers, $request.body, $prefs, $task, $notify(title, subtitle, message), console.log(message), $done(response)
 
 const myStatus = "HTTP/1.1 200 OK";
-const myHeaders = { Connection: "Close" };
+const myHeaders = {
+  "Connection": "Close"
+};
 const myData = "We got you.\n\n";
 
 const myResponse = {
