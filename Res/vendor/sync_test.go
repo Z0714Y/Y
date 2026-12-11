@@ -189,3 +189,66 @@ func TestRemoveOldDynamicVersionsFromJSDirectory(t *testing.T) {
 		}
 	}
 }
+
+
+func TestSyncFileContinuesAfterFormatFailure(t *testing.T) {
+	root := t.TempDir()
+	binDir := filepath.Join(root, "bin")
+	if err := os.MkdirAll(binDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"js-beautify", "sudo"} {
+		file := filepath.Join(binDir, name)
+		if err := os.WriteFile(file, []byte("#!/bin/sh\nexit 1\n"), 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Setenv("PATH", binDir)
+
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("const value=1;\n"))
+	}))
+	defer server.Close()
+
+	oldDir, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chdir(root); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		if err := os.Chdir(oldDir); err != nil {
+			t.Error(err)
+		}
+	})
+
+	src := source{Name: "test", Key: "te", Target: "Res/vendor/source/test"}
+	s := &syncer{client: server.Client(), formatSem: make(chan struct{}, 1)}
+	for _, name := range []string{"first.js", "second.js"} {
+		if !s.syncFile(src, 0, server.URL, name) {
+			t.Fatalf("格式化失败不应阻止同步：%s", name)
+		}
+		for _, file := range []string{
+			filepath.Join(src.Target, name),
+			filepath.Join("Res/vendor/parsed/test", name),
+		} {
+			got, err := os.ReadFile(file)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(got) != "const value=1;\n" {
+				t.Fatalf("格式化失败后应保留原始内容：%s", file)
+			}
+		}
+	}
+
+	if len(s.results) != 2 {
+		t.Fatalf("应继续处理两个文件，实际结果：%d", len(s.results))
+	}
+	for _, r := range s.results {
+		if r.Format != "失败" || !strings.Contains(r.Error, "exit status 1") {
+			t.Errorf("格式化失败未正确记录：%+v", r)
+		}
+	}
+}
