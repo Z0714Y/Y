@@ -77,6 +77,21 @@ jobs:
           GO111MODULE=off TOKEN="$SYNC_TOKEN" go run Res/vendor/sync.go
           unset SYNC_TOKEN
 
+          # 保留待发布记录，直到 R 仓库确认发布成功。
+          PENDING_DIR="Res/vendor/pending-logs"
+          mkdir -p "$PENDING_DIR"
+          if [ -s "$CHANGELOG_FILE" ]; then
+            while IFS="$(printf '\t')" read -r KEY SOURCE STATUS NAME DIFF_PATH RELATIVE_PATH; do
+              if [[ -n "$DIFF_PATH" && "$DIFF_PATH" != "-" && -f "$DIFF_PATH" ]]; then
+                DIFF_FILE="$(mktemp "$PENDING_DIR/diff-XXXXXX.patch")"
+                cp -- "$DIFF_PATH" "$DIFF_FILE"
+                DIFF_PATH="$DIFF_FILE"
+              fi
+              printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$KEY" "$SOURCE" "$STATUS" "$NAME" "$DIFF_PATH" "$RELATIVE_PATH" >> "$PENDING_DIR/changelog.tsv"
+            done < "$CHANGELOG_FILE"
+          fi
+          CHANGELOG_FILE="$GITHUB_WORKSPACE/$PENDING_DIR/changelog.tsv"
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -101,10 +116,10 @@ jobs:
             fi
           done
 
-          # 总报告只有内容变化时才提交。
-          git add -- Res/vendor/report.md
+          # 总报告和待发布记录只有内容变化时才提交。
+          git add -- Res/vendor/report.md Res/vendor/pending-logs
           if ! git diff --cached --quiet; then
-            git commit -m "Update ThirdParty sync report"
+            git commit -m "Update ThirdParty sync report and pending logs"
             CHANGED=1
           fi
 
@@ -160,7 +175,7 @@ jobs:
         shell: bash
         env:
           TOKEN: ${{ secrets.TOKEN }}
-          CHANGELOG_FILE: ${{ runner.temp }}/source-changelog.tsv
+          CHANGELOG_FILE: ${{ github.workspace }}/Res/vendor/pending-logs/changelog.tsv
         run: |
           set -euo pipefail
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
@@ -223,6 +238,9 @@ jobs:
             DETAILS=""
             for ENTRY in "${ENTRIES[@]}"; do
               IFS="$TAB" read -r SOURCE_NAME STATUS NAME DIFF_PATH RELATIVE_PATH <<< "$ENTRY"
+              if [[ -n "$DIFF_PATH" && "$DIFF_PATH" != "-" && "$DIFF_PATH" != /* ]]; then
+                DIFF_PATH="$GITHUB_WORKSPACE/$DIFF_PATH"
+              fi
               case "$STATUS" in
                 新增成功) LABEL="新增" ;;
                 更新成功) LABEL="修改" ;;
@@ -305,6 +323,46 @@ jobs:
             echo "::error::Logs 分支推送在 5 次尝试后仍然失败。"
             exit 1
           fi
+
+      - name: Clear published logs
+        if: steps.publish.outcome == 'success' && steps.sync.outputs.has_changelog == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf Res/vendor/pending-logs
+          git add -A -- Res/vendor/pending-logs
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Clear published ThirdParty logs"
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git_auth() {
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.extraheader \
+            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+            git "$@"
+          }
+          for ATTEMPT in 1 2 3 4 5; do
+            if git_auth push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$ATTEMPT" -lt 5 ]; then
+              git_auth fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "::error::无法将已发布记录清理提交变基到最新 main。"
+                exit 1
+              fi
+              sleep "$ATTEMPT"
+            fi
+          done
+          echo "::error::已发布记录清理提交推送失败。"
+          exit 1
 
       - name: Record public logs failure
         if: steps.r_checkout.outcome == 'failure' || steps.publish.outcome == 'failure'
