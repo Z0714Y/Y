@@ -1205,7 +1205,11 @@ func writeChangelog(file string, changes []change) error {
 		if !c.Parsed {
 			continue
 		}
-		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, c.Diff, c.Path)
+		diff := c.Diff
+		if diff == "" {
+			diff = "-"
+		}
+		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, diff, c.Path)
 	}
 	return os.WriteFile(file, []byte(b.String()), 0600)
 }
