@@ -249,7 +249,7 @@ func run() error {
 					s.addFailure(src, item.Prefix, "脚本", rawURL, err.Error())
 					continue
 				}
-				name := path.Join(item.Path, path.Base(remote))
+				name := resourceTargetPath(remote)
 				tasks = append(tasks, syncTask{src: src, groupID: groupID, remoteURL: remoteURL, name: name, prefix: item.Prefix})
 			}
 		}
@@ -259,8 +259,8 @@ func run() error {
 	seenFiles := make(map[string]string, len(tasks))
 	filteredTasks := tasks[:0]
 	for _, task := range tasks {
-		if task.name == "" || task.name == "." || task.name == ".." || path.IsAbs(task.name) || path.Clean(task.name) != task.name || strings.HasPrefix(task.name, "../") || strings.Contains(task.name, "\\") {
-			s.addFailure(task.src, task.name, fileType(task.name), task.remoteURL, "无效输出路径")
+		if !validResourcePath(task.name) {
+			s.addFailure(task.src, task.name, fileType(task.name), task.remoteURL, "输出路径必须直接位于 js/ 或 config/ 下")
 			continue
 		}
 		target := filepath.ToSlash(filepath.Join(task.src.Target, filepath.FromSlash(task.name)))
@@ -359,6 +359,24 @@ func validateSource(src source) error {
 	return nil
 }
 
+// resourceTargetPath 将动态上游文件统一放入 js/ 或 config/。
+func resourceTargetPath(remote string) string {
+	base := path.Base(remote)
+	dir := "config"
+	if strings.EqualFold(path.Ext(base), ".js") {
+		dir = "js"
+	}
+	return path.Join(dir, base)
+}
+
+// validResourcePath 确保每个作者目录下只使用 js/ 和 config/ 两个平级目录。
+func validResourcePath(name string) bool {
+	if name == "" || path.IsAbs(name) || path.Clean(name) != name || strings.HasPrefix(name, "../") || strings.Contains(name, "\\") {
+		return false
+	}
+	dir := path.Dir(name)
+	return (dir == "js" || dir == "config") && path.Base(name) != "." && path.Base(name) != ".."
+}
 // readPrefixes 解析动态文件配置中的文件名前缀。
 func readPrefixes(raw json.RawMessage) ([]dynamicPrefix, error) {
 	var item dynamicPrefix
@@ -613,8 +631,8 @@ func rawTreeURL(dirURL, remotePath string) (string, error) {
 
 // syncFile 下载资源、格式化 JavaScript，并分别写入原始目录和处理目录。
 func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool {
-	if name == "" || name == "." || name == ".." || path.IsAbs(name) || path.Clean(name) != name || strings.HasPrefix(name, "../") || strings.Contains(name, "\\") {
-		s.addFailure(src, name, fileType(name), remoteURL, "本地相对路径无效")
+	if !validResourcePath(name) {
+		s.addFailure(src, name, fileType(name), remoteURL, "本地输出路径必须直接位于 js/ 或 config/ 下")
 		return false
 	}
 	body, status, requestURL, err := s.request(remoteURL, src.UA, "")

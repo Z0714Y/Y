@@ -10,6 +10,33 @@ import (
 	"testing"
 )
 
+func TestResourceTargetPath(t *testing.T) {
+	tests := map[string]string{
+		"Surge/script/JDPure.v18.js": "js/JDPure.v18.js",
+		"modules/sample.conf":        "config/sample.conf",
+		"modules/sample.sgmodule":    "config/sample.sgmodule",
+		"nested/sample.json":         "config/sample.json",
+	}
+	for remote, want := range tests {
+		if got := resourceTargetPath(remote); got != want {
+			t.Errorf("resourceTargetPath(%q) = %q, want %q", remote, got, want)
+		}
+	}
+}
+
+func TestValidResourcePath(t *testing.T) {
+	for _, name := range []string{"js/a.js", "config/a.conf", "config/a.json"} {
+		if !validResourcePath(name) {
+			t.Errorf("validResourcePath(%q) = false", name)
+		}
+	}
+	for _, name := range []string{"a.js", "Loon/plugin/a.lpx", "js/nested/a.js", "../js/a.js", "other/a.conf", "js\\a.js"} {
+		if validResourcePath(name) {
+			t.Errorf("validResourcePath(%q) = true", name)
+		}
+	}
+}
+
 func TestLatestFile(t *testing.T) {
 	paths := []string{"JD/JDPure.v2.9.js", "JD/JDPure.v2.10.js", "JD/JDPure.v2.8.js", "JD/Other.v9.js"}
 	if got := latestFile(paths, "JDPure"); got != "JD/JDPure.v2.10.js" {
