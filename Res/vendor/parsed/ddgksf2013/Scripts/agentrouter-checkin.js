@@ -47,7 +47,7 @@ const CONFIG = {
   baseUrl: "https://agentrouter.org",
   policy: "", // 留空则按当前分流规则；
   timeoutSeconds: 20,
-  verifyLog: true
+  verifyLog: true,
 };
 
 const LOGIN_PATH = "/api/user/login";
@@ -128,10 +128,8 @@ function notify(title, content) {
 
 function readPersistent(key) {
   try {
-    if (
-      typeof $prefs !== "undefined" &&
-      typeof $prefs.valueForKey === "function"
-    ) {
+    if (typeof $prefs !== "undefined" && typeof $prefs.valueForKey ===
+      "function") {
       const value = $prefs.valueForKey(key);
       return value === null || value === undefined ? "" : value;
     }
@@ -153,9 +151,7 @@ function trimString(value) {
 }
 
 function normalizeUsername(value) {
-  return trimString(value)
-    .replace(/^https?:\/\//i, "")
-    .replace(/\/+$/, "");
+  return trimString(value).replace(/^https?:\/\//i, "").replace(/\/+$/, "");
 }
 
 function parseBoolean(value, fallback) {
@@ -171,10 +167,13 @@ function parseBoolean(value, fallback) {
 function parseAccount(raw) {
   const value = trimString(raw);
   const index = value.indexOf("#");
-  if (index < 0) return { email: normalizeUsername(value), password: "" };
+  if (index < 0) return {
+    email: normalizeUsername(value),
+    password: ""
+  };
   return {
     email: normalizeUsername(value.slice(0, index)),
-    password: value.slice(index + 1).trim()
+    password: value.slice(index + 1).trim(),
   };
 }
 
@@ -189,11 +188,8 @@ function normalizeAccount(item, index) {
     password = parsed.password;
   }
 
-  if (
-    (!email || !password) &&
-    trimString(item.email) &&
-    trimString(item.password)
-  ) {
+  if ((!email || !password) && trimString(item.email) && trimString(item
+      .password)) {
     email = normalizeUsername(item.email);
     password = trimString(item.password);
   }
@@ -202,7 +198,7 @@ function normalizeAccount(item, index) {
   return {
     name: normalizeUsername(item.name) || "账号" + (index + 1),
     email: email,
-    password: password
+    password: password,
   };
 }
 
@@ -223,7 +219,7 @@ function parseAccountArray(value, sourceName) {
   }
 
   return array
-    .map(function (item, index) {
+    .map(function(item, index) {
       return normalizeAccount(item, index);
     })
     .filter(Boolean);
@@ -244,13 +240,11 @@ function collectAccounts() {
   const storedAccount = parseAccount(storedSingle);
   if (storedAccount.email && storedAccount.password) {
     log("已读取持久化单账号配置");
-    return [
-      {
-        name: "默认账号",
-        email: storedAccount.email,
-        password: storedAccount.password
-      }
-    ];
+    return [{
+      name: "默认账号",
+      email: storedAccount.email,
+      password: storedAccount.password
+    }, ];
   }
 
   const inlineAccounts = parseAccountArray(CONFIG.accounts, "CONFIG.accounts");
@@ -262,18 +256,16 @@ function collectAccounts() {
   const inlineAccount = parseAccount(CONFIG.account);
   if (inlineAccount.email && inlineAccount.password) {
     log("已读取脚本内单账号配置");
-    return [
-      {
-        name: "默认账号",
-        email: inlineAccount.email,
-        password: inlineAccount.password
-      }
-    ];
+    return [{
+      name: "默认账号",
+      email: inlineAccount.email,
+      password: inlineAccount.password
+    }, ];
   }
 
   log(
     "未检测到有效配置：请填写 CONFIG.account / CONFIG.accounts，" +
-      "或写入 AGENTROUTER_ACCOUNT / AGENTROUTER_ACCOUNTS"
+    "或写入 AGENTROUTER_ACCOUNT / AGENTROUTER_ACCOUNTS"
   );
   return [];
 }
@@ -285,14 +277,14 @@ function getRuntimeConfig() {
   const storedVerifyLog = readPersistent("AGENTROUTER_VERIFY_LOG");
   const timeout = Number(storedTimeout || CONFIG.timeoutSeconds);
   return {
-    baseUrl: (
-      storedBaseUrl ||
-      trimString(CONFIG.baseUrl) ||
-      "https://agentrouter.org"
-    ).replace(/\/+$/, ""),
+    baseUrl: (storedBaseUrl || trimString(CONFIG.baseUrl) ||
+      "https://agentrouter.org").replace(
+      /\/+$/,
+      ""
+    ),
     policy: storedPolicy || trimString(CONFIG.policy),
     timeoutSeconds: Number.isFinite(timeout) && timeout > 0 ? timeout : 20,
-    verifyLog: parseBoolean(storedVerifyLog, CONFIG.verifyLog !== false)
+    verifyLog: parseBoolean(storedVerifyLog, CONFIG.verifyLog !== false),
   };
 }
 
@@ -301,7 +293,7 @@ function applyNetworkOptions(request, runtime) {
     request.opts = {
       redirection: true,
       "skip-cert-verify": false,
-      "auto-cookie": false
+      "auto-cookie": false,
     };
     if (runtime.policy) request.opts.policy = runtime.policy;
     return request;
@@ -326,7 +318,7 @@ function applyNetworkOptions(request, runtime) {
 }
 
 function nodeRequestOnce(options, runtime) {
-  return new Promise(function (resolve, reject) {
+  return new Promise(function(resolve, reject) {
     let target;
     try {
       target = new URL(options.url);
@@ -340,33 +332,33 @@ function nodeRequestOnce(options, runtime) {
       return;
     }
 
-    const transport = require(target.protocol === "https:" ? "https" : "http");
+    const transport = require(target.protocol === "https:" ? "https" :
+      "http");
     const req = transport.request(
-      target,
-      {
+      target, {
         method: String(options.method || "GET").toUpperCase(),
-        headers: options.headers || {}
+        headers: options.headers || {},
       },
-      function (response) {
+      function(response) {
         const chunks = [];
         response.setEncoding("utf8");
-        response.on("data", function (chunk) {
+        response.on("data", function(chunk) {
           chunks.push(chunk);
         });
-        response.on("end", function () {
+        response.on("end", function() {
           resolve({
             status: Number(response.statusCode || 0),
             headers: response.headers || {},
-            body: chunks.join("")
+            body: chunks.join(""),
           });
         });
       }
     );
 
-    req.setTimeout(runtime.timeoutSeconds * 1000, function () {
+    req.setTimeout(runtime.timeoutSeconds * 1000, function() {
       req.destroy(new Error("请求超时（" + runtime.timeoutSeconds + " 秒）"));
     });
-    req.on("error", function (error) {
+    req.on("error", function(error) {
       reject(error);
     });
     if (options.body !== undefined && options.body !== null) {
@@ -378,7 +370,7 @@ function nodeRequestOnce(options, runtime) {
 
 function deleteHeader(headers, wantedName) {
   const wanted = wantedName.toLowerCase();
-  Object.keys(headers).forEach(function (name) {
+  Object.keys(headers).forEach(function(name) {
     if (name.toLowerCase() === wanted) delete headers[name];
   });
 }
@@ -386,16 +378,16 @@ function deleteHeader(headers, wantedName) {
 function nodeRequest(options, runtime, redirectCount, inheritedSetCookies) {
   const count = redirectCount || 0;
   const previousCookies = inheritedSetCookies || [];
-  return nodeRequestOnce(options, runtime).then(function (response) {
-    const currentCookies = previousCookies.concat(
-      headerValues(response.headers, "set-cookie")
-    );
+  return nodeRequestOnce(options, runtime).then(function(response) {
+    const currentCookies = previousCookies.concat(headerValues(response
+      .headers, "set-cookie"));
     const location = getHeader(response.headers, "location");
-    const isRedirect = [301, 302, 303, 307, 308].indexOf(response.status) >= 0;
+    const isRedirect = [301, 302, 303, 307, 308].indexOf(response.status) >=
+      0;
 
     if (!isRedirect || !location) {
-      if (currentCookies.length)
-        response.headers["set-cookie"] = currentCookies;
+      if (currentCookies.length) response.headers["set-cookie"] =
+        currentCookies;
       return response;
     }
     if (count >= 5) throw new Error("重定向次数过多");
@@ -408,21 +400,20 @@ function nodeRequest(options, runtime, redirectCount, inheritedSetCookies) {
     }
 
     const nextHeaders = Object.assign({}, options.headers || {});
-    const cookieHeader = extractCookieHeader({ "set-cookie": currentCookies });
+    const cookieHeader = extractCookieHeader({
+      "set-cookie": currentCookies
+    });
     if (cookieHeader) nextHeaders.Cookie = cookieHeader;
 
     const nextOptions = {
       url: nextUrl.href,
       method: options.method,
       headers: nextHeaders,
-      body: options.body
+      body: options.body,
     };
     const method = String(options.method || "GET").toUpperCase();
-    if (
-      response.status === 303 ||
-      ((response.status === 301 || response.status === 302) &&
-        method === "POST")
-    ) {
+    if (response.status === 303 || ((response.status === 301 || response
+        .status === 302) && method === "POST")) {
       nextOptions.method = "GET";
       delete nextOptions.body;
       deleteHeader(nextHeaders, "content-type");
@@ -433,17 +424,19 @@ function nodeRequest(options, runtime, redirectCount, inheritedSetCookies) {
 }
 
 function rawRequest(options, runtime) {
-  return new Promise(function (resolve, reject) {
+  return new Promise(function(resolve, reject) {
     if (isQuantumultX()) {
       $task.fetch(options).then(
-        function (response) {
+        function(response) {
           resolve({
-            status: Number(response.statusCode || response.status || 0),
+            status: Number(response.statusCode || response.status ||
+              0),
             headers: response.headers || {},
-            body: typeof response.body === "string" ? response.body : ""
+            body: typeof response.body === "string" ? response.body :
+              "",
           });
         },
-        function (reason) {
+        function(reason) {
           reject(new Error(errorMessage(reason)));
         }
       );
@@ -457,17 +450,16 @@ function rawRequest(options, runtime) {
         reject(new Error("当前工具不支持 HTTP 方法: " + method.toUpperCase()));
         return;
       }
-      clientMethod(options, function (error, response, data) {
+      clientMethod(options, function(error, response, data) {
         if (error) {
           reject(new Error(errorMessage(error)));
           return;
         }
         resolve({
-          status: Number(
-            (response && (response.status || response.statusCode)) || 0
-          ),
+          status: Number((response && (response.status || response
+            .statusCode)) || 0),
           headers: (response && response.headers) || {},
-          body: typeof data === "string" ? data : ""
+          body: typeof data === "string" ? data : "",
         });
       });
       return;
@@ -478,30 +470,28 @@ function rawRequest(options, runtime) {
       return;
     }
 
-    reject(
-      new Error("不支持的脚本环境：缺少 $task.fetch、$httpClient 或 Node.js")
-    );
+    reject(new Error("不支持的脚本环境：缺少 $task.fetch、$httpClient 或 Node.js"));
   });
 }
 
 function request(options, runtime) {
   const configured = applyNetworkOptions(options, runtime);
-  return new Promise(function (resolve, reject) {
+  return new Promise(function(resolve, reject) {
     let settled = false;
-    const timer = setTimeout(function () {
+    const timer = setTimeout(function() {
       if (settled) return;
       settled = true;
       reject(new Error("请求超时（" + runtime.timeoutSeconds + " 秒）"));
     }, runtime.timeoutSeconds * 1000);
 
     rawRequest(configured, runtime).then(
-      function (response) {
+      function(response) {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
         resolve(response);
       },
-      function (error) {
+      function(error) {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
@@ -516,18 +506,19 @@ function headerValues(headers, wantedName) {
   const values = [];
 
   if (Array.isArray(headers)) {
-    headers.forEach(function (header) {
+    headers.forEach(function(header) {
       if (!header || String(header.field || "").toLowerCase() !== wanted)
         return;
-      if (Array.isArray(header.value)) values.push.apply(values, header.value);
-      else if (header.value !== undefined && header.value !== null)
-        values.push(header.value);
+      if (Array.isArray(header.value)) values.push.apply(values, header
+        .value);
+      else if (header.value !== undefined && header.value !== null) values
+        .push(header.value);
     });
     return values;
   }
 
   if (!headers || typeof headers !== "object") return values;
-  Object.keys(headers).forEach(function (name) {
+  Object.keys(headers).forEach(function(name) {
     if (name.toLowerCase() !== wanted) return;
     const value = headers[name];
     if (Array.isArray(value)) values.push.apply(values, value);
@@ -543,14 +534,14 @@ function getHeader(headers, name) {
 
 function extractCookieHeader(headers) {
   const cookiePairs = [];
-  headerValues(headers, "set-cookie").forEach(function (rawValue) {
+  headerValues(headers, "set-cookie").forEach(function(rawValue) {
     String(rawValue)
       .split(/\r?\n/)
       // 不在 Expires=Wed, 09 Jun ... 的逗号处误切分。
-      .reduce(function (parts, line) {
+      .reduce(function(parts, line) {
         return parts.concat(line.split(/,(?=\s*[^;,\s]+=)/));
       }, [])
-      .forEach(function (cookie) {
+      .forEach(function(cookie) {
         const pair = cookie.split(";", 1)[0].trim();
         if (/^[^=;\s]+=.*/.test(pair) && cookiePairs.indexOf(pair) < 0) {
           cookiePairs.push(pair);
@@ -563,12 +554,8 @@ function extractCookieHeader(headers) {
 function parseJsonResponse(response, label) {
   const contentType = getHeader(response.headers, "content-type").toLowerCase();
   if (contentType.indexOf("text/html") >= 0) {
-    throw new Error(
-      label +
-        "返回 HTML（HTTP " +
-        response.status +
-        "），可能被 WAF 拦截或接口已变化"
-    );
+    throw new Error(label + "返回 HTML（HTTP " + response.status +
+      "），可能被 WAF 拦截或接口已变化");
   }
   try {
     return JSON.parse(response.body);
@@ -603,17 +590,17 @@ function quotaDetailsFromUserData(payload, source) {
   const used = quotaToDollars(payload.used_quota);
   const explicitTotal = quotaToDollars(payload.total_quota);
   const total =
-    explicitTotal !== null
-      ? explicitTotal
-      : remaining !== null && used !== null
-        ? Math.round((remaining + used) * 100) / 100
-        : remaining;
+    explicitTotal !== null ?
+    explicitTotal :
+    remaining !== null && used !== null ?
+    Math.round((remaining + used) * 100) / 100 :
+    remaining;
 
   return {
     remaining: remaining,
     used: used,
     total: total,
-    source: source || "unknown"
+    source: source || "unknown",
   };
 }
 
@@ -631,10 +618,8 @@ function errorMessage(error) {
 }
 
 function safeServerMessage(message, account) {
-  let text = String(message || "未知错误")
-    .replace(/[\r\n]+/g, " ")
-    .slice(0, 160);
-  [account.email, account.password].forEach(function (secret) {
+  let text = String(message || "未知错误").replace(/[\r\n]+/g, " ").slice(0, 160);
+  [account.email, account.password].forEach(function(secret) {
     if (secret) text = text.split(secret).join("***");
   });
   return text;
@@ -645,7 +630,7 @@ function makeResult(name, status, message, username, quotaDetails) {
     remaining: null,
     used: null,
     total: null,
-    source: "unknown"
+    source: "unknown",
   };
   const result = {
     name: name,
@@ -656,22 +641,24 @@ function makeResult(name, status, message, username, quotaDetails) {
     usedQuota: details.used,
     totalQuota: details.total,
     quotaSource: details.source,
-    time: formatTime()
+    time: formatTime(),
   };
-  const tags = { success: "✅ 成功", already: "🟡 已签到", fail: "❌ 失败" };
+  const tags = {
+    success: "✅ 成功",
+    already: "🟡 已签到",
+    fail: "❌ 失败"
+  };
   log(
-    "[" +
-      name +
-      "] " +
-      tags[status] +
-      " | " +
-      message +
-      " | 剩余: " +
-      moneyText(result.quota) +
-      " | 已用: " +
-      moneyText(result.usedQuota) +
-      " | 总额: " +
-      moneyText(result.totalQuota)
+    "[" + name + "] " +
+    tags[status] +
+    " | " +
+    message +
+    " | 剩余: " +
+    moneyText(result.quota) +
+    " | 已用: " +
+    moneyText(result.usedQuota) +
+    " | 总额: " +
+    moneyText(result.totalQuota)
   );
   return result;
 }
@@ -685,71 +672,76 @@ function agoText(seconds) {
 }
 
 async function verifyCheckin(runtime, uid, cookieHeader, slackNew, windowDays) {
-  if (!uid) return { level: "error", detail: "缺少 uid，跳过日志核验" };
+  if (!uid) return {
+    level: "error",
+    detail: "缺少 uid，跳过日志核验"
+  };
 
   const headers = {
     Accept: "application/json, text/plain, */*",
     "User-Agent": USER_AGENT,
-    [SELF_LOG_HEADER]: String(uid)
+    [SELF_LOG_HEADER]: String(uid),
   };
   if (cookieHeader) headers.Cookie = cookieHeader;
 
   let response;
   try {
-    response = await request(
-      {
+    response = await request({
         url: runtime.baseUrl + SELF_LOG_PATH + "?p=1&page_size=20",
         method: "GET",
-        headers: headers
+        headers: headers,
       },
       runtime
     );
   } catch (error) {
-    return { level: "error", detail: "日志查询异常: " + errorMessage(error) };
+    return {
+      level: "error",
+      detail: "日志查询异常: " + errorMessage(error)
+    };
   }
 
-  if (
-    response.status !== 200 ||
-    getHeader(response.headers, "content-type")
-      .toLowerCase()
-      .indexOf("text/html") >= 0
-  ) {
-    return { level: "error", detail: "日志接口返回 HTTP " + response.status };
+  if (response.status !== 200 || getHeader(response.headers, "content-type")
+    .toLowerCase().indexOf("text/html") >= 0) {
+    return {
+      level: "error",
+      detail: "日志接口返回 HTTP " + response.status
+    };
   }
 
   let payload;
   try {
     payload = JSON.parse(response.body);
   } catch (error) {
-    return { level: "error", detail: "日志接口返回非 JSON" };
+    return {
+      level: "error",
+      detail: "日志接口返回非 JSON"
+    };
   }
 
   const items =
-    payload && payload.data && Array.isArray(payload.data.items)
-      ? payload.data.items
-      : [];
+    payload && payload.data && Array.isArray(payload.data.items) ? payload
+    .data.items : [];
   let newestTimestamp = null;
   let newestContent = "";
 
-  items.forEach(function (item) {
+  items.forEach(function(item) {
     if (!item || typeof item !== "object") return;
     const content = String(item.content || "");
-    const isCheckin =
-      content.indexOf("签到成功") >= 0 ||
-      Number(item.type) === CHECKIN_LOG_TYPE;
+    const isCheckin = content.indexOf("签到成功") >= 0 || Number(item
+      .type) === CHECKIN_LOG_TYPE;
     const timestamp = Number(item.created_at);
-    if (
-      isCheckin &&
-      Number.isFinite(timestamp) &&
-      (newestTimestamp === null || timestamp > newestTimestamp)
-    ) {
+    if (isCheckin && Number.isFinite(timestamp) && (newestTimestamp ===
+        null || timestamp > newestTimestamp)) {
       newestTimestamp = timestamp;
       newestContent = content;
     }
   });
 
   if (newestTimestamp === null) {
-    return { level: "none", detail: "日志中未找到任何签到记录" };
+    return {
+      level: "none",
+      detail: "日志中未找到任何签到记录"
+    };
   }
 
   const now = Math.floor(Date.now() / 1000);
@@ -760,23 +752,22 @@ async function verifyCheckin(runtime, uid, cookieHeader, slackNew, windowDays) {
       level: "new",
       detail: "本次运行已生成签到日志（" + detailAgo + "）",
       timestamp: newestTimestamp,
-      content: newestContent
+      content: newestContent,
     };
   }
   if (newestTimestamp >= now - windowDays * 86400) {
     return {
       level: "today",
-      detail:
-        "近 " + windowDays + " 天内有签到记录（" + detailAgo + "），本次未新增",
+      detail: "近 " + windowDays + " 天内有签到记录（" + detailAgo + "），本次未新增",
       timestamp: newestTimestamp,
-      content: newestContent
+      content: newestContent,
     };
   }
   return {
     level: "none",
     detail: "最近一条签到日志较旧（" + detailAgo + "）",
     timestamp: newestTimestamp,
-    content: newestContent
+    content: newestContent,
   };
 }
 
@@ -785,38 +776,37 @@ async function fetchQuotaDetails(runtime, uid, cookieHeader, loginData) {
   if (!uid) {
     return {
       details: fallback,
-      warning: "缺少 uid，无法查询完整账户额度"
+      warning: "缺少 uid，无法查询完整账户额度",
     };
   }
 
   const headers = {
     Accept: "application/json, text/plain, */*",
     "User-Agent": USER_AGENT,
-    [SELF_LOG_HEADER]: String(uid)
+    [SELF_LOG_HEADER]: String(uid),
   };
   if (cookieHeader) headers.Cookie = cookieHeader;
 
   let response;
   try {
-    response = await request(
-      {
+    response = await request({
         url: runtime.baseUrl + USER_INFO_PATH,
         method: "GET",
-        headers: headers
+        headers: headers,
       },
       runtime
     );
   } catch (error) {
     return {
       details: fallback,
-      warning: "账户额度查询异常: " + errorMessage(error)
+      warning: "账户额度查询异常: " + errorMessage(error),
     };
   }
 
   if (response.status !== 200) {
     return {
       details: fallback,
-      warning: "账户额度接口返回 HTTP " + response.status
+      warning: "账户额度接口返回 HTTP " + response.status,
     };
   }
 
@@ -824,33 +814,32 @@ async function fetchQuotaDetails(runtime, uid, cookieHeader, loginData) {
   try {
     payload = parseJsonResponse(response, "账户额度接口");
   } catch (error) {
-    return { details: fallback, warning: errorMessage(error) };
-  }
-
-  if (
-    !payload ||
-    !payload.success ||
-    !payload.data ||
-    typeof payload.data !== "object"
-  ) {
     return {
       details: fallback,
-      warning: "账户额度接口未返回有效用户数据"
+      warning: errorMessage(error)
+    };
+  }
+
+  if (!payload || !payload.success || !payload.data || typeof payload.data !==
+    "object") {
+    return {
+      details: fallback,
+      warning: "账户额度接口未返回有效用户数据",
     };
   }
 
   const details = quotaDetailsFromUserData(payload.data, "user-self");
-  if (
-    details.remaining === null &&
-    details.used === null &&
-    details.total === null
-  ) {
+  if (details.remaining === null && details.used === null && details.total ===
+    null) {
     return {
       details: fallback,
-      warning: "账户资料中未找到 quota / used_quota / total_quota"
+      warning: "账户资料中未找到 quota / used_quota / total_quota",
     };
   }
-  return { details: details, warning: "" };
+  return {
+    details: details,
+    warning: ""
+  };
 }
 
 async function passwordLogin(account, runtime) {
@@ -862,8 +851,7 @@ async function passwordLogin(account, runtime) {
   log("====== 开始处理账号（账号密码登录）: " + name + " ======");
   let response;
   try {
-    response = await request(
-      {
+    response = await request({
         url: runtime.baseUrl + LOGIN_PATH,
         method: "POST",
         headers: {
@@ -871,12 +859,12 @@ async function passwordLogin(account, runtime) {
           "Content-Type": "application/json",
           Accept: "application/json, text/plain, */*",
           Referer: runtime.baseUrl + "/login",
-          Origin: runtime.baseUrl
+          Origin: runtime.baseUrl,
         },
         body: JSON.stringify({
           username: account.email,
           password: account.password
-        })
+        }),
       },
       runtime
     );
@@ -907,35 +895,24 @@ async function passwordLogin(account, runtime) {
     );
   }
 
-  const data =
-    payload.data && typeof payload.data === "object" ? payload.data : {};
+  const data = payload.data && typeof payload.data === "object" ? payload
+    .data : {};
   const checkedIn = Boolean(data.checked_in);
-  const username = normalizeUsername(
-    data.username || data.display_name || account.email
-  );
+  const username = normalizeUsername(data.username || data.display_name ||
+    account.email);
   const cookieHeader = extractCookieHeader(response.headers);
-  const quotaResult = await fetchQuotaDetails(
-    runtime,
-    data.id,
-    cookieHeader,
-    data
-  );
+  const quotaResult = await fetchQuotaDetails(runtime, data.id, cookieHeader,
+    data);
   const quotaDetails = quotaResult.details;
   let message;
 
   if (checkedIn && runtime.verifyLog) {
-    const verification = await verifyCheckin(
-      runtime,
-      data.id,
-      cookieHeader,
-      300,
-      1
-    );
+    const verification = await verifyCheckin(runtime, data.id, cookieHeader,
+      300, 1);
     if (verification.level === "new" || verification.level === "today") {
       message = "签到成功，日志已确认（" + verification.detail + "）";
     } else {
-      message =
-        "登录成功且服务端返回已签到，但日志未确认: " + verification.detail;
+      message = "登录成功且服务端返回已签到，但日志未确认: " + verification.detail;
       if (!cookieHeader) message += "；登录响应中未读取到 Set-Cookie";
     }
   } else if (checkedIn) {
@@ -946,8 +923,7 @@ async function passwordLogin(account, runtime) {
 
   if (quotaResult.warning) {
     message += "；" + quotaResult.warning;
-    if (quotaDetails.source === "login-fallback")
-      message += "，当前额度来自登录响应后备值";
+    if (quotaDetails.source === "login-fallback") message += "，当前额度来自登录响应后备值";
   }
 
   return makeResult(name, "success", message, username, quotaDetails);
@@ -955,13 +931,9 @@ async function passwordLogin(account, runtime) {
 
 function buildSummary(results) {
   const accountBlocks = results
-    .map(function (result) {
-      const icon =
-        result.status === "fail"
-          ? "❌"
-          : result.status === "already"
-            ? "🟡"
-            : "✅";
+    .map(function(result) {
+      const icon = result.status === "fail" ? "❌" : result.status ===
+        "already" ? "🟡" : "✅";
       return (
         icon +
         " " +
@@ -978,13 +950,13 @@ function buildSummary(results) {
     })
     .join("\n\n");
 
-  const known = results.filter(function (result) {
+  const known = results.filter(function(result) {
     return finiteNumber(result.totalQuota) !== null;
   });
   if (!known.length) return accountBlocks;
 
   const totals = known.reduce(
-    function (sum, result) {
+    function(sum, result) {
       const remaining = finiteNumber(result.quota);
       const used = finiteNumber(result.usedQuota);
       const total = finiteNumber(result.totalQuota);
@@ -994,8 +966,13 @@ function buildSummary(results) {
       else sum.usedKnown = false;
       if (total !== null) sum.total += total;
       return sum;
-    },
-    { remaining: 0, used: 0, total: 0, remainingKnown: true, usedKnown: true }
+    }, {
+      remaining: 0,
+      used: 0,
+      total: 0,
+      remainingKnown: true,
+      usedKnown: true
+    }
   );
 
   return (
@@ -1025,17 +1002,17 @@ async function main() {
     results.push(await passwordLogin(accounts[i], runtime));
   }
 
-  const failures = results.filter(function (result) {
+  const failures = results.filter(function(result) {
     return result.status === "fail";
   }).length;
-  const title = failures
-    ? "[AgentRouter] 签到完成（失败 " + failures + "/" + results.length + "）"
-    : "[AgentRouter] 签到成功（" + results.length + " 个账号）";
+  const title = failures ?
+    "[AgentRouter] 签到完成（失败 " + failures + "/" + results.length + "）" :
+    "[AgentRouter] 签到成功（" + results.length + " 个账号）";
   notify(title, buildSummary(results));
 }
 
 main()
-  .catch(function (error) {
+  .catch(function(error) {
     const message = "脚本异常: " + errorMessage(error);
     log(message);
     notify("[AgentRouter] 签到失败", message);

@@ -38,9 +38,17 @@ hostname = mp.weixin.qq.com
 
 *****************************************/
 
+
+
+
+
+
+
+
+
 var randomTimeout = Math.floor(Math.random() * (7000 - 5000 + 1)) + 5000;
-var body = $response.body.replace(
-  /<\/script>/,
-  `setTimeout(() => window.history.back(), ${randomTimeout}); </script>`
-);
-$done({ body });
+var body = $response.body.replace(/<\/script>/,
+  `setTimeout(() => window.history.back(), ${randomTimeout}); </script>`);
+$done({
+  body
+});

@@ -20,18 +20,8 @@ var minutes = now.getMinutes();
 var seconds = now.getSeconds();
 
 // 格式化年、月、日、小时、分钟和秒数
-var formattedDateTime =
-  year +
-  "-" +
-  padNumber(month) +
-  "-" +
-  padNumber(day) +
-  " " +
-  padNumber(hours) +
-  ":" +
-  padNumber(minutes) +
-  ":" +
-  padNumber(seconds);
+var formattedDateTime = year + "-" + padNumber(month) + "-" + padNumber(day) +
+  " " + padNumber(hours) + ":" + padNumber(minutes) + ":" + padNumber(seconds);
 
 // 打印结果
 console.log("当前时间：" + formattedDateTime);

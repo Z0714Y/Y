@@ -11,4 +11,6 @@ var body = $response.body.replace(
       }
     </style>`
 );
-$done({ body });
+$done({
+  body
+});

@@ -32,80 +32,75 @@ cron "10 9 * * *" then script("https://github.com/ddgksf2013/Scripts/raw/master/
 hostname = act.you.163.com
 */
 
+
 var YX_KEY = "yx_attendance_own_session_v1",
   YX_ORIGIN = "https://act.you.163.com",
   YX_PAGE = YX_ORIGIN + "/act/pub/ssr/HysmFsmeKj88.html?appConfig=1_1_2";
+
 function yxRead(e) {
-  return "undefined" != typeof $prefs && $prefs.valueForKey
-    ? $prefs.valueForKey(e)
-    : "undefined" != typeof $persistentStore && $persistentStore.read
-      ? $persistentStore.read(e)
-      : null;
+  return "undefined" != typeof $prefs && $prefs.valueForKey ? $prefs
+    .valueForKey(e) : "undefined" != typeof $persistentStore && $persistentStore
+    .read ? $persistentStore.read(e) : null
 }
+
 function yxWrite(e, t) {
-  return "undefined" != typeof $prefs && $prefs.setValueForKey
-    ? $prefs.setValueForKey(e, t)
-    : "undefined" != typeof $persistentStore &&
-        !!$persistentStore.write &&
-        $persistentStore.write(e, t);
+  return "undefined" != typeof $prefs && $prefs.setValueForKey ? $prefs
+    .setValueForKey(e, t) : "undefined" != typeof $persistentStore && !!
+    $persistentStore.write && $persistentStore.write(e, t)
 }
+
 function yxNotify(e, t) {
-  "function" == typeof $notify
-    ? $notify("网易严选签到", e, t || "")
-    : "undefined" != typeof $notification &&
-      $notification.post &&
-      $notification.post("网易严选签到", e, t || "");
+  "function" == typeof $notify ? $notify("网易严选签到", e, t || "") : "undefined" !=
+    typeof $notification && $notification.post && $notification.post("网易严选签到",
+      e, t || "")
 }
+
 function yxHeader(e, t) {
   if (!e) return "";
   var n = t.toLowerCase();
   if (Array.isArray(e)) {
-    var o = e
-      .filter(function (e) {
-        return e && String(e.field || "").toLowerCase() === n;
-      })
-      .map(function (e) {
-        return e.value;
-      });
-    return o.length > 1 ? o : o[0] || "";
+    var o = e.filter(function(e) {
+      return e && String(e.field || "").toLowerCase() === n
+    }).map(function(e) {
+      return e.value
+    });
+    return o.length > 1 ? o : o[0] || ""
   }
   for (var r in e)
     if (Object.prototype.hasOwnProperty.call(e, r) && r.toLowerCase() === n)
       return e[r];
-  return "";
+  return ""
 }
+
 function yxParseCookies(e) {
   var t = {};
-  return (
-    String(e || "")
-      .split(";")
-      .forEach(function (e) {
-        var n = e.indexOf("=");
-        if (!(n < 1)) {
-          var o = e.slice(0, n).trim();
-          o && (t[o] = e.slice(n + 1).trim());
-        }
-      }),
-    t
-  );
+  return String(e || "").split(";").forEach(function(e) {
+    var n = e.indexOf("=");
+    if (!(n < 1)) {
+      var o = e.slice(0, n).trim();
+      o && (t[o] = e.slice(n + 1).trim())
+    }
+  }), t
 }
+
 function yxCookieHeader(e) {
-  return Object.keys(e)
-    .map(function (t) {
-      return t + "=" + e[t];
-    })
-    .join("; ");
+  return Object.keys(e).map(function(t) {
+    return t + "=" + e[t]
+  }).join("; ")
 }
+
 function yxLoad() {
   try {
-    return JSON.parse(yxRead(YX_KEY) || "null");
+    return JSON.parse(yxRead(YX_KEY) || "null")
   } catch (e) {
-    return null;
+    return null
   }
 }
+
 function yxSave(e) {
-  return yxWrite(JSON.stringify(e), YX_KEY);
+  return yxWrite(JSON.stringify(e), YX_KEY)
 }
+
 function yxCapture() {
   try {
     var e = String($request.url || "");
@@ -117,229 +112,155 @@ function yxCapture() {
           r = String(yxHeader($request.headers, "User-Agent") || o.ua || ""),
           i = yxParseCookies(o.cookie),
           s = !o.cookie,
-          a =
-            i.yx_new_sid !== n.yx_new_sid ||
-            i.yx_sid !== n.yx_sid ||
-            i.NTES_YD_SESS !== n.NTES_YD_SESS;
-        (o.cookie !== t || o.ua !== r) &&
-          (yxSave({ cookie: t, ua: r, updatedAt: Date.now() })
-            ? (console.log("[严选签到] 已在本机更新登录态"),
-              (s || a) &&
-                yxNotify(
-                  s ? "Cookie 抓取成功" : "登录态已更新",
-                  "已保存到本机，可运行每日签到"
-                ))
-            : console.log("[严选签到] 登录态保存失败"));
+          a = i.yx_new_sid !== n.yx_new_sid || i.yx_sid !== n.yx_sid || i
+          .NTES_YD_SESS !== n.NTES_YD_SESS;
+        (o.cookie !== t || o.ua !== r) && (yxSave({
+          cookie: t,
+          ua: r,
+          updatedAt: Date.now()
+        }) ? (console.log("[严选签到] 已在本机更新登录态"), (s || a) && yxNotify(s ?
+          "Cookie 抓取成功" : "登录态已更新", "已保存到本机，可运行每日签到")) : console.log(
+          "[严选签到] 登录态保存失败"))
       }
     }
   } catch (u) {
-    console.log("[严选签到] 捕获登录态失败");
+    console.log("[严选签到] 捕获登录态失败")
   }
-  $done({});
+  $done({})
 }
+
 function yxRequest(e, t, n) {
   var o = {
     Accept: n || "application/json, text/javascript, */*; q=0.01",
     Cookie: t.cookie,
-    "User-Agent":
-      t.ua ||
+    "User-Agent": t.ua ||
       "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 yanxuan/9.7.6",
     Referer: YX_PAGE,
     "X-Requested-With": "XMLHttpRequest"
   };
-  return "undefined" != typeof $task && $task.fetch
-    ? $task.fetch({
-        url: e,
-        method: "GET",
-        headers: o,
-        opts: { "auto-cookie": !1 }
-      })
-    : "undefined" != typeof $httpClient && $httpClient.get
-      ? new Promise(function (t, n) {
-          var r = "undefined" != typeof $loon,
-            i = { url: e, headers: o, "auto-cookie": !1, insecure: !1 };
-          ((i.timeout = r ? 15e3 : 15),
-            r || (i["full-header-mode"] = !0),
-            $httpClient.get(i, function (e, o, r) {
-              if (e) return n(Error("网络请求失败"));
-              t({
-                statusCode: o && (o.status || o.statusCode),
-                headers: o && o.headers,
-                body: r
-              });
-            }));
+  return "undefined" != typeof $task && $task.fetch ? $task.fetch({
+    url: e,
+    method: "GET",
+    headers: o,
+    opts: {
+      "auto-cookie": !1
+    }
+  }) : "undefined" != typeof $httpClient && $httpClient.get ? new Promise(
+    function(t, n) {
+      var r = "undefined" != typeof $loon,
+        i = {
+          url: e,
+          headers: o,
+          "auto-cookie": !1,
+          insecure: !1
+        };
+      i.timeout = r ? 15e3 : 15, r || (i["full-header-mode"] = !0),
+        $httpClient.get(i, function(e, o, r) {
+          if (e) return n(Error("网络请求失败"));
+          t({
+            statusCode: o && (o.status || o.statusCode),
+            headers: o && o.headers,
+            body: r
+          })
         })
-      : Promise.reject(Error("当前脚本环境不支持 HTTP 请求"));
+    }) : Promise.reject(Error("当前脚本环境不支持 HTTP 请求"))
 }
+
 function yxMergeSetCookie(e, t) {
   var n = yxHeader(t, "Set-Cookie");
   if (!n) return e;
   var o = Array.isArray(n) ? n : [String(n)],
     r = yxParseCookies(e.cookie),
     i = !1;
-  return (
-    o.forEach(function (e) {
-      for (
-        var t, n = /(?:^|[\r\n,]\s*)(yx_sid|yx_new_sid|yx_csrf)=([^;,\r\n]*)/g;
-        null !== (t = n.exec(String(e)));
-      )
-        t[2] && r[t[1]] !== t[2] && ((r[t[1]] = t[2]), (i = !0));
-    }),
-    i &&
-      ((e.cookie = yxCookieHeader(r)), (e.updatedAt = Date.now()), yxSave(e)),
-    e
-  );
+  return o.forEach(function(e) {
+      for (var t, n =
+          /(?:^|[\r\n,]\s*)(yx_sid|yx_new_sid|yx_csrf)=([^;,\r\n]*)/g; null !==
+        (t = n.exec(String(e)));) t[2] && r[t[1]] !== t[2] && (r[t[1]] = t[2],
+        i = !0)
+    }), i && (e.cookie = yxCookieHeader(r), e.updatedAt = Date.now(), yxSave(
+    e)), e
 }
+
 function yxInit(e) {
   var t = yxParseCookies(e.cookie).yx_csrf,
     n = Date.now();
-  return yxRequest(
-    YX_ORIGIN +
-      "/act/forward/xhr/act/init?callback=yxInit" +
-      n +
-      "&url=" +
-      encodeURIComponent(YX_PAGE) +
-      "&_hd_from=148031&csrf_token=" +
-      encodeURIComponent(t) +
-      "&_=" +
-      n,
-    e,
-    "text/javascript, */*; q=0.01"
-  ).then(
-    function (t) {
-      return (
-        Number(t.statusCode) >= 200 && 300 > Number(t.statusCode)
-          ? yxMergeSetCookie(e, t.headers)
-          : console.log("[严选签到] 活动初始化 HTTP " + Number(t.statusCode)),
-        e
-      );
-    },
-    function () {
-      return (
-        console.log("[严选签到] 活动初始化请求失败，继续检查签到状态"),
-        e
-      );
-    }
-  );
+  return yxRequest(YX_ORIGIN + "/act/forward/xhr/act/init?callback=yxInit" + n +
+      "&url=" + encodeURIComponent(YX_PAGE) + "&_hd_from=148031&csrf_token=" +
+      encodeURIComponent(t) + "&_=" + n, e, "text/javascript, */*; q=0.01")
+    .then(function(t) {
+      return Number(t.statusCode) >= 200 && 300 > Number(t.statusCode) ?
+        yxMergeSetCookie(e, t.headers) : console.log("[严选签到] 活动初始化 HTTP " +
+          Number(t.statusCode)), e
+    }, function() {
+      return console.log("[严选签到] 活动初始化请求失败，继续检查签到状态"), e
+    })
 }
+
 function yxApi(e, t) {
   var n = yxParseCookies(t.cookie).yx_csrf;
-  return n
-    ? yxRequest(
-        YX_ORIGIN +
-          "/act-attendance" +
-          e +
-          "?__timestamp=" +
-          Date.now() +
-          "&csrf_token=" +
-          encodeURIComponent(n),
-        t
-      ).then(function (e) {
-        var t,
-          n = Number(e.statusCode);
-        if (!(n >= 200 && n < 300)) throw Error("接口 HTTP " + n);
-        try {
-          t = JSON.parse(String(e.body || ""));
-        } catch (o) {
-          throw Error("接口响应不是 JSON，可能需要重新登录");
-        }
-        if (200 !== Number(t.code) || !0 !== t.success) {
-          var r = Error("接口返回失败，业务码 " + String(t.code));
-          throw ((r.businessCode = Number(t.code)), r);
-        }
-        return t.data;
-      })
-    : Promise.reject(Error("缺少 yx_csrf，请重新登录并打开活动页"));
+  return n ? yxRequest(YX_ORIGIN + "/act-attendance" + e + "?__timestamp=" +
+    Date.now() + "&csrf_token=" + encodeURIComponent(n), t).then(function(e) {
+    var t, n = Number(e.statusCode);
+    if (!(n >= 200 && n < 300)) throw Error("接口 HTTP " + n);
+    try {
+      t = JSON.parse(String(e.body || ""))
+    } catch (o) {
+      throw Error("接口响应不是 JSON，可能需要重新登录")
+    }
+    if (200 !== Number(t.code) || !0 !== t.success) {
+      var r = Error("接口返回失败，业务码 " + String(t.code));
+      throw r.businessCode = Number(t.code), r
+    }
+    return t.data
+  }) : Promise.reject(Error("缺少 yx_csrf，请重新登录并打开活动页"))
 }
+
 function yxFinish(e, t) {
-  (console.log("[严选签到] " + e + (t ? "：" + t : "")),
-    yxNotify(e, t),
-    $done());
+  console.log("[严选签到] " + e + (t ? "：" + t : "")), yxNotify(e, t), $done()
 }
+
 function yxRun() {
   var e = yxLoad(),
     t = e && yxParseCookies(e.cookie);
   if (!t || !t.yx_csrf || !(t.yx_new_sid || t.yx_sid || t.NTES_YD_SESS)) {
     yxFinish("缺少登录态", "先登录严选，开启对应的抓取规则后打开签到活动页");
-    return;
+    return
   }
-  yxInit(e)
-    .then(function () {
-      return yxApi("/att/v4/index", e);
+  yxInit(e).then(function() {
+    return yxApi("/att/v4/index", e)
+  }).then(function(t) {
+    if (!t || !t.sign) throw Error("未取得签到状态，请更新登录态");
+    var n = {
+      beforePoints: Number(t.points),
+      wasSigned: 1 === Number(t.sign.status)
+    };
+    return yxApi("/att/v3/sign", e).then(function(e) {
+      return n.awarded = e && e.signPoint, n
+    }, function(e) {
+      return n.signError = e && e.message ? e.message : "签到请求失败", n
+        .signCode = e && e.businessCode, n
+    }).then(function() {
+      return yxApi("/att/v4/index", e).then(function(e) {
+        return n.afterPoints = Number(e && e.points), n
+          .afterStatus = e && e.sign && Number(e.sign.status), n
+      }, function() {
+        return n
+      })
     })
-    .then(function (t) {
-      if (!t || !t.sign) throw Error("未取得签到状态，请更新登录态");
-      var n = {
-        beforePoints: Number(t.points),
-        wasSigned: 1 === Number(t.sign.status)
-      };
-      return yxApi("/att/v3/sign", e)
-        .then(
-          function (e) {
-            return ((n.awarded = e && e.signPoint), n);
-          },
-          function (e) {
-            return (
-              (n.signError = e && e.message ? e.message : "签到请求失败"),
-              (n.signCode = e && e.businessCode),
-              n
-            );
-          }
-        )
-        .then(function () {
-          return yxApi("/att/v4/index", e).then(
-            function (e) {
-              return (
-                (n.afterPoints = Number(e && e.points)),
-                (n.afterStatus = e && e.sign && Number(e.sign.status)),
-                n
-              );
-            },
-            function () {
-              return n;
-            }
-          );
-        });
-    })
-    .then(
-      function (e) {
-        var t = Number.isFinite(e.afterPoints),
-          n =
-            t && Number.isFinite(e.beforePoints)
-              ? e.afterPoints - e.beforePoints
-              : NaN;
-        1009 === e.signCode && 1 === e.afterStatus
-          ? yxFinish(
-              "服务端判定今日已签到",
-              "已再次请求签到；积分仍为 " + e.afterPoints
-            )
-          : e.signError
-            ? yxFinish(
-                e.wasSigned ? "重复签到未成功" : "签到失败",
-                e.signError + (t ? "；当前积分 " + e.afterPoints : "")
-              )
-            : n > 0
-              ? yxFinish(
-                  "签到成功",
-                  "积分 +" + n + "，当前积分 " + e.afterPoints
-                )
-              : 0 === n
-                ? yxFinish(
-                    "已调用签到接口",
-                    "积分未增加，当前积分 " + e.afterPoints
-                  )
-                : yxFinish(
-                    "签到接口已响应",
-                    "服务端报告 signPoint=" +
-                      String(e.awarded) +
-                      "，积分复核未完成"
-                  );
-      },
-      function (e) {
-        yxFinish("签到失败", e && e.message ? e.message : "网络或登录态异常");
-      }
-    );
+  }).then(function(e) {
+    var t = Number.isFinite(e.afterPoints),
+      n = t && Number.isFinite(e.beforePoints) ? e.afterPoints - e
+      .beforePoints : NaN;
+    1009 === e.signCode && 1 === e.afterStatus ? yxFinish("服务端判定今日已签到",
+      "已再次请求签到；积分仍为 " + e.afterPoints) : e.signError ? yxFinish(e
+      .wasSigned ? "重复签到未成功" : "签到失败", e.signError + (t ? "；当前积分 " + e
+        .afterPoints : "")) : n > 0 ? yxFinish("签到成功", "积分 +" + n +
+      "，当前积分 " + e.afterPoints) : 0 === n ? yxFinish("已调用签到接口",
+      "积分未增加，当前积分 " + e.afterPoints) : yxFinish("签到接口已响应",
+      "服务端报告 signPoint=" + String(e.awarded) + "，积分复核未完成")
+  }, function(e) {
+    yxFinish("签到失败", e && e.message ? e.message : "网络或登录态异常")
+  })
 }
-"undefined" != typeof $request && $request && $request.url
-  ? yxCapture()
-  : yxRun();
+"undefined" != typeof $request && $request && $request.url ? yxCapture() :
+  yxRun();

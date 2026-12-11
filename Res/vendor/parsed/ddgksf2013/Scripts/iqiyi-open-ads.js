@@ -27,5 +27,18 @@ hostname=*cupid.iqiyi.com
 
 ***********************************/
 
+
+
+
+
+
+
+
+
+
+
+
 let obj = JSON.parse($response.body);
-(delete obj.adSlots, $done({ body: JSON.stringify(obj) }));
+delete obj.adSlots, $done({
+  body: JSON.stringify(obj)
+});

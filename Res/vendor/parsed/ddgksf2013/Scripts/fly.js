@@ -23,4 +23,6 @@ if (ddgksf2013.Variables.data.threaddetail) {
 //delete ddgksf2013.Variables.data.threaddetail.bottomadv;
 //delete ddgksf2013.Variables.data.threaddetail.appdetailadv;
 
-$done({ body: JSON.stringify(ddgksf2013) });
+$done({
+  body: JSON.stringify(ddgksf2013)
+});
