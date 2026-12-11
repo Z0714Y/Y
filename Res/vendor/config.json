@@ -1393,7 +1393,6 @@
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Surge/SafeRedirect/SafeRedirect.sgmodule": "rewrite/Surge/SafeRedirect/SafeRedirect.sgmodule",
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Surge/Upgrade/Upgrade.sgmodule": "rewrite/Surge/Upgrade/Upgrade.sgmodule",
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Surge/Upgrade/Upgrade_Mock.sgmodule": "rewrite/Surge/Upgrade/Upgrade_Mock.sgmodule",
-        "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/applestore/applestore.js": "script/applestore.js",
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/applestore/applestore.lnplugin": "script/applestore/applestore.lnplugin",
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/applestore/applestore.sgmodule": "script/applestore/applestore.sgmodule",
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/luka/luka_signin.js": "script/luka.signin.js",
