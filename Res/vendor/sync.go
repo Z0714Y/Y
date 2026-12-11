@@ -4,130 +4,9 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
-	"errors"
-	"fmt"
-	"io"
-	"net"
-	"net/http"
-	"net/url"
-	"os"
-	"os/exec"
-	"path"
-	"path/filepath"
-	"regexp"
-	"sort"
-	"strconv"
-	"strings"
-	"sync"
-	"time"
-)
-
-// 下载任务的最大并发数。
-const downloadWorkers = 10
-// JavaScript 格式化任务的最大并发数。
-const formatWorkers = 5
-// HTTP 客户端允许保留的最大空闲连接总数。
-const maxIdleConns = 20
-// HTTP 客户端对单个主机保留的最大空闲连接数。
-const maxIdleConnsPerHost = 20
-// HTTP 客户端对单个主机允许的最大连接数。
-const maxConnsPerHost = 20
-
-type source struct {
-	Name   string                     `json:"name"`
-	Key    string                     `json:"key"`
-	Target string                     `json:"target"`
-	UA     string                     `json:"ua"`
-	Files  map[string]json.RawMessage `json:"files"`
-}
-
-type config struct {
-	Sources []source `json:"sources"`
-}
-
-type result struct {
-	Source    string `json:"source"`
-	Key       string `json:"key"`
-	Target    string `json:"target"`
-	Name      string `json:"name"`
-	Type      string `json:"type"`
-	Status    string `json:"status"`
-	HTTP      string `json:"http"`
-	URL       string `json:"url"`
-	Error     string `json:"error"`
-	Format    string `json:"format"`
-	RawStatus string `json:"raw_status"`
-	RawDiff   string `json:"raw_diff"`
-	Diff      string `json:"diff"`
-}
-
-type change struct {
-	Source string `json:"source"`
-	Key    string `json:"key"`
-	Group  int    `json:"group"`
-	Name   string `json:"name"`
-	Path   string `json:"path"`
-	Status string `json:"status"`
-	Diff   string `json:"diff"`
-	Parsed bool   `json:"parsed"`
-}
-
-type group struct {
-	Name    string   `json:"name"`
-	Target  string   `json:"target"`
-	Key     string   `json:"key"`
-	Changed []string `json:"changed"`
-}
-
-type manifest struct {
-	Groups  []group  `json:"groups"`
-	Changes []change `json:"changes"`
-}
-
-type treeEntry struct {
-	Path string `json:"path"`
-	Type string `json:"type"`
-}
-
-type treeResponse struct {
-	Truncated bool        `json:"truncated"`
-	Tree      []treeEntry `json:"tree"`
-}
-
-type dynamicPrefix struct {
-	Prefix string `json:"prefix"`
-	Path   string `json:"path"`
-}
-
-type syncer struct {
-	client        *http.Client
-	token         string
-	results       []result
-	changes       []change
-	trees         map[string][]string
-	releaseAssets map[string]map[string]string
-	releaseMu     sync.Mutex
-	mu            sync.Mutex
-	formatSem     chan struct{}
-}
-
-type syncTask struct {
-	src       source
-	groupID   int
-	remoteURL string
-	name      string
-	prefix    string
-}
-
-var (
-	versionRE  = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js// 同步第三方资源，管理原始文件与格式化文件，并生成更新记录和报告。
-
-package main
-
-import (
-	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -250,137 +129,7 @@ type syncTask struct {
 }
 
 var (
-)
-	sourceKeyRE = regexp.MustCompile(`^[a-z0-9]{2}// 同步第三方资源，管理原始文件与格式化文件，并生成更新记录和报告。
-
-package main
-
-import (
-	"bytes"
-	"context"
-	"encoding/json"
-	"errors"
-	"fmt"
-	"io"
-	"net"
-	"net/http"
-	"net/url"
-	"os"
-	"os/exec"
-	"path"
-	"path/filepath"
-	"regexp"
-	"sort"
-	"strconv"
-	"strings"
-	"sync"
-	"time"
-)
-
-// 下载任务的最大并发数。
-const downloadWorkers = 10
-// JavaScript 格式化任务的最大并发数。
-const formatWorkers = 5
-// HTTP 客户端允许保留的最大空闲连接总数。
-const maxIdleConns = 20
-// HTTP 客户端对单个主机保留的最大空闲连接数。
-const maxIdleConnsPerHost = 20
-// HTTP 客户端对单个主机允许的最大连接数。
-const maxConnsPerHost = 20
-
-type source struct {
-	Name   string                     `json:"name"`
-	Key    string                     `json:"key"`
-	Target string                     `json:"target"`
-	UA     string                     `json:"ua"`
-	Files  map[string]json.RawMessage `json:"files"`
-}
-
-type config struct {
-	Sources []source `json:"sources"`
-}
-
-type result struct {
-	Source    string `json:"source"`
-	Key       string `json:"key"`
-	Target    string `json:"target"`
-	Name      string `json:"name"`
-	Type      string `json:"type"`
-	Status    string `json:"status"`
-	HTTP      string `json:"http"`
-	URL       string `json:"url"`
-	Error     string `json:"error"`
-	Format    string `json:"format"`
-	RawStatus string `json:"raw_status"`
-	RawDiff   string `json:"raw_diff"`
-	Diff      string `json:"diff"`
-}
-
-type change struct {
-	Source string `json:"source"`
-	Key    string `json:"key"`
-	Group  int    `json:"group"`
-	Name   string `json:"name"`
-	Path   string `json:"path"`
-	Status string `json:"status"`
-	Diff   string `json:"diff"`
-	Parsed bool   `json:"parsed"`
-}
-
-type group struct {
-	Name    string   `json:"name"`
-	Target  string   `json:"target"`
-	Key     string   `json:"key"`
-	Changed []string `json:"changed"`
-}
-
-type manifest struct {
-	Groups  []group  `json:"groups"`
-	Changes []change `json:"changes"`
-}
-
-type treeEntry struct {
-	Path string `json:"path"`
-	Type string `json:"type"`
-}
-
-type treeResponse struct {
-	Truncated bool        `json:"truncated"`
-	Tree      []treeEntry `json:"tree"`
-}
-
-type dynamic struct {
-	Prefix string `json:"prefix"`
-	Path   string `json:"path"`
-}
-
-type dynamicPrefix struct {
-	Prefix string `json:"prefix"`
-	Path   string `json:"path"`
-}
-
-type syncer struct {
-	client        *http.Client
-	token         string
-	results       []result
-	changes       []change
-	trees         map[string][]string
-	releaseAssets map[string]map[string]string
-	releaseMu     sync.Mutex
-	mu            sync.Mutex
-	formatSem     chan struct{}
-}
-
-type syncTask struct {
-	src       source
-	groupID   int
-	remoteURL string
-	name      string
-	prefix    string
-}
-
-var (
-)
+	versionRE  = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
 )
 
 // main 启动第三方资源同步流程。
@@ -433,40 +182,21 @@ func run() error {
 	m := manifest{}
 	var tasks []syncTask
 	seenTargets := make(map[string]string, len(cfg.Sources))
-	seenNames := make(map[string]bool, len(cfg.Sources))
-	seenKeys := make(map[string]bool, len(cfg.Sources))
-	for _, src := range cfg.Sources {
+	for i, src := range cfg.Sources {
 		if err := validateSource(src); err != nil {
 			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
 			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
 			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
 			continue
 		}
-		if seenNames[src.Name] || seenKeys[src.Key] {
-			err := errors.New("来源名称或 key 重复")
+		if previous, ok := seenTargets[src.Target]; ok {
+			err := fmt.Errorf("target 与来源 %s 冲突", previous)
 			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
 			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
 			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
 			continue
 		}
-		conflict := ""
-		for target, previous := range seenTargets {
-			if src.Target == target || strings.HasPrefix(src.Target, target+"/") || strings.HasPrefix(target, src.Target+"/") {
-				conflict = previous
-				break
-			}
-		}
-		if conflict != "" {
-			err := fmt.Errorf("target 与来源 %s 冲突", conflict)
-			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
-			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
-			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
-			continue
-		}
-		seenNames[src.Name] = true
-		seenKeys[src.Key] = true
 		seenTargets[src.Target] = src.Name
-		groupID := len(m.Groups)
 		g := group{Name: src.Name, Target: src.Target, Key: src.Key}
 		keys := make([]string, 0, len(src.Files))
 		for rawURL := range src.Files {
@@ -477,7 +207,7 @@ func run() error {
 		for _, rawURL := range keys {
 			var fixed string
 			if json.Unmarshal(src.Files[rawURL], &fixed) == nil && fixed != "" {
-				tasks = append(tasks, syncTask{src: src, groupID: groupID, remoteURL: rawURL, name: fixed})
+				tasks = append(tasks, syncTask{src: src, groupID: i, remoteURL: rawURL, name: fixed})
 				continue
 			}
 			prefixes, err := readPrefixes(src.Files[rawURL])
@@ -504,24 +234,11 @@ func run() error {
 					continue
 				}
 				name := path.Join(item.Path, path.Base(remote))
-				tasks = append(tasks, syncTask{src: src, groupID: groupID, remoteURL: remoteURL, name: name, prefix: item.Prefix})
+				tasks = append(tasks, syncTask{src: src, groupID: i, remoteURL: remoteURL, name: name, prefix: item.Prefix})
 			}
 		}
 		m.Groups = append(m.Groups, g)
 	}
-
-	seenFiles := make(map[string]string, len(tasks))
-	filteredTasks := tasks[:0]
-	for _, task := range tasks {
-		target := filepath.ToSlash(filepath.Join(task.src.Target, filepath.FromSlash(task.name)))
-		if previous, ok := seenFiles[target]; ok {
-			s.addFailure(task.src, task.name, fileType(task.name), task.remoteURL, "目标路径重复，已由 "+previous+" 配置")
-			continue
-		}
-		seenFiles[target] = task.remoteURL
-		filteredTasks = append(filteredTasks, task)
-	}
-	tasks = filteredTasks
 
 	if len(tasks) > 0 {
 		jobs := make(chan int)
@@ -596,7 +313,7 @@ func run() error {
 
 // validateSource 检查资源来源配置是否合法。
 func validateSource(src source) error {
-	if strings.TrimSpace(src.Name) == "" || !sourceKeyRE.MatchString(src.Key) {
+	if strings.TrimSpace(src.Name) == "" || !regexp.MustCompile(`^[a-z0-9]{2}$`).MatchString(src.Key) {
 		return errors.New("来源名称或两位 key 无效")
 	}
 	target := filepath.Clean(src.Target)
@@ -611,16 +328,27 @@ func validateSource(src source) error {
 
 // readPrefixes 解析动态文件配置中的文件名前缀。
 func readPrefixes(raw json.RawMessage) ([]dynamicPrefix, error) {
-	var item dynamicPrefix
-	if json.Unmarshal(raw, &item) == nil && item.Prefix != "" {
-		return []dynamicPrefix{item}, nil
+	var obj dynamic
+	if json.Unmarshal(raw, &obj) == nil && obj.Prefix != "" {
+		return []dynamicPrefix{{Prefix: obj.Prefix, Path: obj.Path}}, nil
 	}
-	var items []dynamicPrefix
-	if json.Unmarshal(raw, &items) == nil && len(items) > 0 {
-		for _, item := range items {
+	var arr []dynamicPrefix
+	if json.Unmarshal(raw, &arr) == nil && len(arr) > 0 {
+		for _, item := range arr {
 			if item.Prefix == "" {
 				return nil, errors.New("prefix 不能为空")
 			}
+		}
+		return arr, nil
+	}
+	var legacy []string
+	if json.Unmarshal(raw, &legacy) == nil && len(legacy) > 0 {
+		items := make([]dynamicPrefix, 0, len(legacy))
+		for _, prefix := range legacy {
+			if prefix == "" {
+				return nil, errors.New("prefix 不能为空")
+			}
+			items = append(items, dynamicPrefix{Prefix: prefix})
 		}
 		return items, nil
 	}
@@ -644,8 +372,10 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 	lastStatus := 0
 	lastURL := rawURL
 	for attempt := 0; attempt < 3; attempt++ {
-		req, reqErr := http.NewRequest(http.MethodGet, rawURL, nil)
+		ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
+		req, reqErr := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
 		if reqErr != nil {
+			cancel()
 			return nil, 0, "", reqErr
 		}
 		req.Header.Set("User-Agent", ua)
@@ -660,12 +390,14 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		if strings.HasPrefix(rawURL, "https://api.github.com/repos/Z0714Y/Y/contents/") {
 			if s.token == "" {
+				cancel()
 				return nil, 0, "", errors.New("未配置 TOKEN，无法读取私有仓库文件")
 			}
 			req.Header.Set("Accept", "application/vnd.github.raw")
 		}
 		resp, doErr := s.client.Do(req)
 		if doErr != nil {
+			cancel()
 			lastErr = doErr
 			if attempt < 2 {
 				time.Sleep(2 * time.Second)
@@ -675,6 +407,7 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		body, readErr := io.ReadAll(resp.Body)
 		resp.Body.Close()
+		cancel()
 		if readErr != nil {
 			lastErr = readErr
 			if attempt < 2 {
@@ -863,17 +596,14 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		s.addFailure(src, name, fileType(name), remoteURL, "本地相对路径无效")
 		return false
 	}
-	body, status, requestURL, err := s.request(remoteURL, src.UA, "")
-	if requestURL == "" {
-		requestURL = remoteURL
-	}
+	body, status, _, err := s.request(remoteURL, src.UA, "")
 	if err != nil {
 		httpCode := strconv.Itoa(status)
 		if status == 0 {
 			httpCode = "-"
 		}
 		s.mu.Lock()
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, URL: requestURL, Error: err.Error(), Format: "不适用"})
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, URL: remoteURL, Error: err.Error(), Format: "不适用"})
 		s.mu.Unlock()
 		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\n", src.Name, name, httpCode, err)
 		return false
@@ -881,7 +611,6 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 
 	parsedBody := body
 	formatStatus := "不适用"
-	formatError := "-"
 	if strings.HasSuffix(strings.ToLower(name), ".js") {
 		if len(bytes.TrimSpace(body)) == 0 {
 			formatStatus = "上游空文件"
@@ -892,7 +621,6 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 			<-s.formatSem
 			if err != nil {
 				formatStatus = "失败"
-				formatError = err.Error()
 				fmt.Printf("::warning title=格式化失败::%s | %v | 保留原始下载内容\n", name, err)
 			} else {
 				parsedBody = formatted
@@ -905,7 +633,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	rawStatus, rawDiff, err := syncOne(rawTarget, body)
 	if err != nil {
 		s.mu.Lock()
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: requestURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
 		s.mu.Unlock()
 		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\n", src.Name, name, err)
 		return false
@@ -921,7 +649,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
 	if err != nil {
 		s.mu.Lock()
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: rawStatus, RawDiff: rawDiff, HTTP: strconv.Itoa(status), URL: requestURL, Error: "保存处理文件失败: " + err.Error(), Format: formatStatus})
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: rawStatus, RawDiff: rawDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存处理文件失败: " + err.Error(), Format: formatStatus})
 		s.mu.Unlock()
 		fmt.Printf("::error title=写入失败::%s/%s 处理文件 | %v\n", src.Name, name, err)
 		return false
@@ -932,7 +660,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		s.mu.Unlock()
 	}
 	s.mu.Lock()
-	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: strconv.Itoa(status), URL: requestURL, Error: formatError, Format: formatStatus})
+	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "-", Format: formatStatus})
 	s.mu.Unlock()
 	if rawStatus != "无变化" || parsedStatus != "无变化" {
 		fmt.Printf("%s %s/%s\n", parsedStatus, src.Name, name)
@@ -955,7 +683,7 @@ func syncOne(file string, body []byte) (string, string, error) {
 	}
 	var diff string
 	if err == nil {
-		diff = makeDiff(old, body)
+		diff = makeDiff(old, body, false)
 	}
 	if err := atomicWrite(file, body); err != nil {
 		return "写入失败", "", err
@@ -1041,7 +769,7 @@ func removeOne(file string) (bool, string, error) {
 	if err != nil {
 		return false, "", err
 	}
-	diff := makeDiff(old, nil)
+	diff := makeDiff(old, nil, false)
 	if err := os.Remove(file); err != nil {
 		return false, "", err
 	}
@@ -1120,11 +848,20 @@ func atomicWrite(file string, data []byte) error {
 	if err != nil {
 		return err
 	}
+	want := sha256.Sum256(data)
+	gotData, err := os.ReadFile(tmp.Name())
+	if err != nil {
+		return err
+	}
+	got := sha256.Sum256(gotData)
+	if hex.EncodeToString(want[:]) != hex.EncodeToString(got[:]) {
+		return errors.New("临时文件 SHA-256 校验失败")
+	}
 	return os.Rename(tmp.Name(), file)
 }
 
 // makeDiff 生成旧内容与新内容之间的差异文件。
-func makeDiff(old, current []byte) string {
+func makeDiff(old, current []byte, added bool) string {
 	oldFile, err := os.CreateTemp("", "sync-old-*.tmp")
 	if err != nil {
 		return ""
@@ -1136,7 +873,9 @@ func makeDiff(old, current []byte) string {
 		return ""
 	}
 	defer os.Remove(newFile.Name())
-	oldFile.Write(old)
+	if !added {
+		oldFile.Write(old)
+	}
 	newFile.Write(current)
 	oldFile.Close()
 	newFile.Close()
@@ -1178,14 +917,10 @@ func writeChangelog(file string, changes []change) error {
 	}
 	var b strings.Builder
 	for _, c := range changes {
-		if !c.Parsed {
+		if !c.Parsed || c.Diff == "" {
 			continue
 		}
-		diff := c.Diff
-		if diff == "" {
-			diff = "-"
-		}
-		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, diff, c.Path)
+		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, c.Diff, c.Path)
 	}
 	return os.WriteFile(file, []byte(b.String()), 0600)
 }
@@ -1275,7 +1010,7 @@ func writeReport(results []result) error {
 			b.WriteString("### 格式化失败\n\n")
 			for _, r := range results {
 				if r.Format == "失败" {
-					fmt.Fprintf(&b, "- %s/%s · 处理目录保留原始下载内容 · %s\n", r.Target, r.Name, strings.ReplaceAll(r.Error, "\n", " "))
+					fmt.Fprintf(&b, "- %s/%s · 处理目录保留原始下载内容\n", r.Target, r.Name)
 				}
 			}
 		}
@@ -1304,15 +1039,7 @@ func writeReport(results []result) error {
 	if !hasUpdate {
 		b.WriteString("无\n")
 	}
-	report := []byte(b.String())
-	if old, err := os.ReadFile("Res/vendor/report.md"); err == nil {
-		oldParts := strings.SplitN(string(old), "\n\n", 2)
-		newParts := strings.SplitN(string(report), "\n\n", 2)
-		if len(oldParts) == 2 && len(newParts) == 2 && oldParts[1] == newParts[1] {
-			report = []byte(oldParts[0] + "\n\n" + newParts[1])
-		}
-	}
-	return atomicWrite("Res/vendor/report.md", report)
+	return atomicWrite("Res/vendor/report.md", []byte(b.String()))
 }
 
 // writeDiff 将差异文件嵌入 Markdown 报告。
