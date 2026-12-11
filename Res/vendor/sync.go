@@ -4,7 +4,6 @@ package main
 
 import (
 	"bytes"
-	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -94,11 +93,6 @@ type treeEntry struct {
 type treeResponse struct {
 	Truncated bool        `json:"truncated"`
 	Tree      []treeEntry `json:"tree"`
-}
-
-type dynamic struct {
-	Prefix string `json:"prefix"`
-	Path   string `json:"path"`
 }
 
 type dynamicPrefix struct {
@@ -617,27 +611,16 @@ func validateSource(src source) error {
 
 // readPrefixes 解析动态文件配置中的文件名前缀。
 func readPrefixes(raw json.RawMessage) ([]dynamicPrefix, error) {
-	var obj dynamic
-	if json.Unmarshal(raw, &obj) == nil && obj.Prefix != "" {
-		return []dynamicPrefix{{Prefix: obj.Prefix, Path: obj.Path}}, nil
+	var item dynamicPrefix
+	if json.Unmarshal(raw, &item) == nil && item.Prefix != "" {
+		return []dynamicPrefix{item}, nil
 	}
-	var arr []dynamicPrefix
-	if json.Unmarshal(raw, &arr) == nil && len(arr) > 0 {
-		for _, item := range arr {
+	var items []dynamicPrefix
+	if json.Unmarshal(raw, &items) == nil && len(items) > 0 {
+		for _, item := range items {
 			if item.Prefix == "" {
 				return nil, errors.New("prefix 不能为空")
 			}
-		}
-		return arr, nil
-	}
-	var legacy []string
-	if json.Unmarshal(raw, &legacy) == nil && len(legacy) > 0 {
-		items := make([]dynamicPrefix, 0, len(legacy))
-		for _, prefix := range legacy {
-			if prefix == "" {
-				return nil, errors.New("prefix 不能为空")
-			}
-			items = append(items, dynamicPrefix{Prefix: prefix})
 		}
 		return items, nil
 	}
@@ -661,10 +644,8 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 	lastStatus := 0
 	lastURL := rawURL
 	for attempt := 0; attempt < 3; attempt++ {
-		ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
-		req, reqErr := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+		req, reqErr := http.NewRequest(http.MethodGet, rawURL, nil)
 		if reqErr != nil {
-			cancel()
 			return nil, 0, "", reqErr
 		}
 		req.Header.Set("User-Agent", ua)
@@ -679,14 +660,12 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		if strings.HasPrefix(rawURL, "https://api.github.com/repos/Z0714Y/Y/contents/") {
 			if s.token == "" {
-				cancel()
 				return nil, 0, "", errors.New("未配置 TOKEN，无法读取私有仓库文件")
 			}
 			req.Header.Set("Accept", "application/vnd.github.raw")
 		}
 		resp, doErr := s.client.Do(req)
 		if doErr != nil {
-			cancel()
 			lastErr = doErr
 			if attempt < 2 {
 				time.Sleep(2 * time.Second)
@@ -696,7 +675,6 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		}
 		body, readErr := io.ReadAll(resp.Body)
 		resp.Body.Close()
-		cancel()
 		if readErr != nil {
 			lastErr = readErr
 			if attempt < 2 {
@@ -977,7 +955,7 @@ func syncOne(file string, body []byte) (string, string, error) {
 	}
 	var diff string
 	if err == nil {
-		diff = makeDiff(old, body, false)
+		diff = makeDiff(old, body)
 	}
 	if err := atomicWrite(file, body); err != nil {
 		return "写入失败", "", err
@@ -1063,7 +1041,7 @@ func removeOne(file string) (bool, string, error) {
 	if err != nil {
 		return false, "", err
 	}
-	diff := makeDiff(old, nil, false)
+	diff := makeDiff(old, nil)
 	if err := os.Remove(file); err != nil {
 		return false, "", err
 	}
@@ -1146,7 +1124,7 @@ func atomicWrite(file string, data []byte) error {
 }
 
 // makeDiff 生成旧内容与新内容之间的差异文件。
-func makeDiff(old, current []byte, added bool) string {
+func makeDiff(old, current []byte) string {
 	oldFile, err := os.CreateTemp("", "sync-old-*.tmp")
 	if err != nil {
 		return ""
@@ -1158,9 +1136,7 @@ func makeDiff(old, current []byte, added bool) string {
 		return ""
 	}
 	defer os.Remove(newFile.Name())
-	if !added {
-		oldFile.Write(old)
-	}
+	oldFile.Write(old)
 	newFile.Write(current)
 	oldFile.Close()
 	newFile.Close()
