@@ -1,15 +1,15 @@
 # 规则处理报告
 
-> 更新时间：2026-12-11 05:21:09（北京时间）
+> 更新时间：2026-12-11 17:41:44（北京时间）
 
 ## 数据源
 
 | <small>来源</small> | <small>类&#8288;型</small> | <small>状态</small> | <small>保留<br>规则</small> | <small>关注<br>项</small> |
 |:---:|:---:|:---:|:---:|:---:|
 | <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>116</small> | <small>0</small> |
-| <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>99</small> | <small>0</small> |
-| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35662</small> | <small>0</small> |
-| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1491</small> | <small>1</small> |
+| <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>100</small> | <small>0</small> |
+| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35696</small> | <small>0</small> |
+| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1490</small> | <small>1</small> |
 | <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
 | <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6334</small> | <small>44</small> |
 | <small>ACL4SSR</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>173</small> | <small>0</small> |
@@ -75,18 +75,18 @@
 
 ## 规则冲突
 
-共 **3488 项**
+共 **3489 项**
 
 ### proxy
 
 | 类型 | 数量 |
 |---|---:|
 | 远程规则覆盖 | 182 |
-| 远程规则重复 | 2749 |
+| 远程规则重复 | 2750 |
 | 白名单过滤 | 1 |
 | 白名单未生效 | 31 |
 
-**proxy · 明细（2963 项）**
+**proxy · 明细（2964 项）**
 
 **远程规则覆盖 · 182 项**
 
@@ -278,7 +278,7 @@
 </details></li>
 </ul>
 
-**远程规则重复 · 2749 项**
+**远程规则重复 · 2750 项**
 
 <ul>
 <li style="list-style:none"><details>
@@ -2290,6 +2290,7 @@
 <p>DOMAIN-SUFFIX,s-cute.com → DOMAIN-SUFFIX,s-cute.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,sankei.com → DOMAIN-SUFFIX,sankei.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,schema.org → DOMAIN-SUFFIX,schema.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
+<p>DOMAIN-SUFFIX,schwab.com → DOMAIN-SUFFIX,schwab.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,scribd.com → DOMAIN-SUFFIX,scribd.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,search.com → DOMAIN-SUFFIX,search.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,sesawe.net → DOMAIN-SUFFIX,sesawe.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
