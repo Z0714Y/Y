@@ -1,5 +1,5 @@
-// Loon 专用版：由 Res/vendor/source/ddgksf2013/js/chinamobile.ads.js 适配
-// 变更：模拟响应改为 Loon Request Script response 对象；响应状态读取 $response.status。
+// Loon / Quantumult X 通用版：由 Res/vendor/source/ddgksf2013/js/chinamobile.ads.js 适配
+// 运行时自动识别：Loon 使用 response.status / Request Script response；Quantumult X 使用 response.statusCode / script-echo-response。
 (function () {
   'use strict';
   const BLANK_BASE = 'https://ddgksf2013.top/__qx_chinamobile_blank__/';
@@ -14,7 +14,7 @@
   // These two synthetic URLs are intercepted by script-echo-response, not hosted pages.
   if (typeof module==='undefined' && typeof $request!=='undefined') {
     const blank=blankResponse($request);
-    if (blank) { $done({response:{status:200,headers:blank.headers,body:blank.body}}); return; }
+    if (blank) { if (typeof $loon !== 'undefined') $done({response:{status:200,headers:blank.headers,body:blank.body}}); else $done(blank); return; }
   }
   // Filled locally from the supplied IPA's static response codec, never from an account.
   const MATERIAL = {"key":[82,89,86,48,104,67,86,49,108,86,50,53,75,89,86,74],"iv":[86,106,70,83,81,49,90,116,86,107,81,120,82,84,108,81]};
