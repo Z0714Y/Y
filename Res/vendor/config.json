@@ -9,7 +9,6 @@
         "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js": "js/weibo.js",
 
         "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_response_kokoryh.js": "js/bilibili.protobuf.response.js",
-
         "https://kelee.one/Resource/JavaScript/Bilibili/Bilibili_proto_request_kokoryh.js": "js/bilibili.protobuf.request.js",
 
         "https://kelee.one/Resource/JavaScript/IThome/IThome_remove_ads.js": "js/ithome.js",
@@ -46,13 +45,9 @@
       "ua": "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0",
       "files": {
         "https://rucu6.pages.dev/Plugins/youtube_gholts.lpx": "Loon/plugin/youtube.lpx",
-
         "https://rucu6.pages.dev/Scripts/youtube/request_gholts.js": "js/youtube.request.js",
-
         "https://rucu6.pages.dev/Scripts/youtube/response_gholts.js": "js/youtube.response.js",
-
         "https://rucu6.pages.dev/Scripts/youtube/key_gholts.js": "js/youtube.key.js",
-
         "https://rucu6.pages.dev/Scripts/youtube/ump_gholts.js": "js/youtube.ump.js",
 
         "https://rucu6.pages.dev/Plugins/bilibili.lpx": "Loon/plugin/bilibili.lpx",
@@ -93,7 +88,6 @@
       "ua": "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)",
       "files": {
         "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf": "Rewrite/AdBlock/Weibo.conf",
-
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js": "Scripts/weibo.json.js",
 
         "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Applet.conf": "Rewrite/AdBlock/Applet.conf",
@@ -440,17 +434,14 @@
       "files": {
         "https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Loon/plugin/weibo.plugin": "Loon/plugin/weibo.plugin",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js": "Scripts/weibo.js",
-
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/weibo.snippet": "QuantumultX/rewrite/weibo.snippet",
 
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAds.plugin": "Loon/plugin/blockAds.plugin",
 
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/cookies.plugin": "Loon/plugin/cookies.plugin",
-
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/cookies.snippet": "QuantumultX/rewrite/cookies.snippet",
 
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/XWebAds.plugin": "Loon/plugin/XWebAds.plugin",
-
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/XWebAds.snippet": "QuantumultX/rewrite/XWebAds.snippet",
 
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/rejectAd.list": "Loon/rule/rejectAd.list",
@@ -475,7 +466,6 @@
         "https://github.com/app2smile/rules/raw/refs/heads/master/module/tieba.sgmodule": "Surge/module/tieba.sgmodule",
         "https://github.com/app2smile/rules/raw/refs/heads/master/plugin/tieba.plugin": "Loon/plugin/tieba.plugin",
         "https://github.com/app2smile/rules/raw/refs/heads/master/js/tieba-json.js": "js/tieba-json.js",
-
         "https://github.com/app2smile/rules/raw/refs/heads/master/js/tieba-proto.js": "js/tieba.protobuf.js",
 
         "https://raw.githubusercontent.com/app2smile/rules/master/plugin/adsense.plugin": "Loon/plugin/adsense.plugin",
@@ -489,7 +479,6 @@
         "https://raw.githubusercontent.com/app2smile/rules/master/plugin/bilibili.plugin": "Loon/plugin/bilibili.plugin",
         "https://raw.githubusercontent.com/app2smile/rules/master/module/bilibili.sgmodule": "Surge/module/bilibili.sgmodule",
         "https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js": "js/bilibili-json.js",
-
         "https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js": "js/bilibili.protobuf.js",
 
         "https://raw.githubusercontent.com/app2smile/rules/master/plugin/qidian.plugin": "Loon/plugin/qidian.plugin",
@@ -503,12 +492,9 @@
         "https://raw.githubusercontent.com/app2smile/rules/master/js/qq-news.js": "js/qq-news.js",
 
         "https://raw.githubusercontent.com/app2smile/rules/master/plugin/spotify.plugin": "Loon/plugin/spotify.plugin",
-
         "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.module": "Surge/module/spotify.module",
-
         "https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.conf": "QuantumultX/spotify.conf",
         "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-json.js": "js/spotify-json.js",
-
         "https://raw.githubusercontent.com/app2smile/rules/master/js/spotify-proto.js": "js/spotify.protobuf.js",
 
         "https://raw.githubusercontent.com/app2smile/rules/master/plugin/vgtime.plugin": "Loon/plugin/vgtime.plugin",
@@ -550,10 +536,8 @@
         "https://github.com/kokoryh/Sparkle/raw/master/release/loon/plugin/bilibili.lpx": "Sparkle/bilibili.lpx",
         "https://github.com/kokoryh/Sparkle/raw/master/release/surge/module/bilibili.sgmodule": "Sparkle/bilibili.sgmodule",
         "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.json.js": "Sparkle/js/bilibili.json.js",
-
         "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.protobuf.request.js": "Sparkle/js/bilibili.protobuf.request.js",
         "https://github.com/kokoryh/Sparkle/raw/master/dist/bilibili.protobuf.response.js": "Sparkle/js/bilibili.protobuf.response.js",
-
         "https://raw.githubusercontent.com/kokoryh/Script/master/js/dev/bilibili.json.js": "js/dev/bilibili.json.js",
 
         "https://github.com/kokoryh/Sparkle/raw/master/release/surge/module/missav.sgmodule": "Sparkle/missav.sgmodule",
@@ -607,9 +591,7 @@
       "ua": "",
       "files": {
         "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.plugin": "ADBlock/plugin/BiliBili.ADBlock.plugin",
-
         "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.snippet": "ADBlock/snippet/BiliBili.ADBlock.snippet",
-
         "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.sgmodule": "ADBlock/module/BiliBili.ADBlock.sgmodule",
         "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.yaml": "ADBlock/module/BiliBili.ADBlock.yaml",
 
@@ -636,54 +618,38 @@
 
         "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.lpx": "WeatherKit/plugin/iringo.weatherkit.lpx",
         "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.sgmodule": "WeatherKit/module/iRingo.WeatherKit.sgmodule",
-
         "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.snippet": "WeatherKit/snippet/iRingo.WeatherKit.snippet",
-
         "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.yaml": "WeatherKit/module/iRingo.WeatherKit.yaml",
         "https://github.com/NSRingo/WeatherKit/releases/latest-prerelease/download/iRingo.WeatherKit.lpx": "WeatherKit/dev/plugin/iringo.weatherkit.lpx",
         "https://github.com/NSRingo/WeatherKit/releases/latest-prerelease/download/iRingo.WeatherKit.sgmodule": "WeatherKit/dev/module/iRingo.WeatherKit.sgmodule",
-
         "https://github.com/NSRingo/WeatherKit/releases/latest-prerelease/download/iRingo.WeatherKit.snippet": "WeatherKit/dev/snippet/iRingo.WeatherKit.snippet",
-
         "https://github.com/NSRingo/WeatherKit/releases/latest-prerelease/download/iRingo.WeatherKit.yaml": "WeatherKit/dev/module/iRingo.WeatherKit.yaml",
-
         "https://github.com/NSRingo/WeatherKit/releases/latest/download/iRingo.WeatherKit.stoverride": "WeatherKit/override/iRingo.WeatherKit.stoverride",
         "https://github.com/NSRingo/WeatherKit/releases/latest-prerelease/download/iRingo.WeatherKit.stoverride": "WeatherKit/dev/override/iRingo.WeatherKit.stoverride",
 
         "https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.lpx": "WeatherKit/Rewrite/iringo.weatherkit.rewrite.lpx",
         "https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.sgmodule": "WeatherKit/Rewrite/iRingo.WeatherKit.Rewrite.sgmodule",
         "https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.yaml": "WeatherKit/Rewrite/iRingo.WeatherKit.Rewrite.yaml",
-
         "https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.srmodule": "WeatherKit/Rewrite/iRingo.WeatherKit.Rewrite.srmodule",
-
         "https://raw.githubusercontent.com/NSRingo/WeatherKit/main/modules/iRingo.WeatherKit.Rewrite.stoverride": "WeatherKit/Rewrite/iRingo.WeatherKit.Rewrite.stoverride",
 
         "https://github.com/NSRingo/MapKit/releases/latest/download/iRingo.Maps.plugin": "MapKit/plugin/iRingo.Maps.plugin",
         "https://github.com/NSRingo/MapKit/releases/latest/download/iRingo.Maps.sgmodule": "MapKit/module/iRingo.Maps.sgmodule",
-
         "https://github.com/NSRingo/MapKit/releases/latest/download/iRingo.Maps.snippet": "MapKit/snippet/iRingo.Maps.snippet",
-
         "https://github.com/NSRingo/MapKit/releases/latest/download/iRingo.Maps.yaml": "MapKit/module/iRingo.Maps.yaml",
-
         "https://github.com/NSRingo/MapKit/releases/latest/download/iRingo.Maps.stoverride": "MapKit/override/iRingo.Maps.stoverride",
 
         "https://raw.githubusercontent.com/NSRingo/MapKit/main/modules/iRingo.MapKit.Rewrite.lpx": "MapKit/Rewrite/iringo.mapkit.rewrite.lpx",
         "https://raw.githubusercontent.com/NSRingo/MapKit/main/modules/iRingo.MapKit.Rewrite.sgmodule": "MapKit/Rewrite/iRingo.MapKit.Rewrite.sgmodule",
         "https://raw.githubusercontent.com/NSRingo/MapKit/main/modules/iRingo.MapKit.Rewrite.yaml": "MapKit/Rewrite/iRingo.MapKit.Rewrite.yaml",
-
         "https://raw.githubusercontent.com/NSRingo/MapKit/main/modules/iRingo.MapKit.Rewrite.srmodule": "MapKit/Rewrite/iRingo.MapKit.Rewrite.srmodule",
-
         "https://raw.githubusercontent.com/NSRingo/MapKit/main/modules/iRingo.MapKit.Rewrite.stoverride": "MapKit/Rewrite/iRingo.MapKit.Rewrite.stoverride",
 
         "https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.plugin": "Enhanced/plugin/Biliverse.Enhanced.plugin",
         "https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.sgmodule": "Enhanced/module/Biliverse.Enhanced.sgmodule",
-
         "https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.snippet": "Enhanced/snippet/Biliverse.Enhanced.snippet",
-
         "https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.yaml": "Enhanced/module/Biliverse.Enhanced.yaml",
-
         "https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.srmodule": "Enhanced/module/Biliverse.Enhanced.srmodule",
-
         "https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.stoverride": "Enhanced/override/Biliverse.Enhanced.stoverride",
 
         "https://github.com/Biliverse/Enhanced/releases/latest/download/Biliverse.Enhanced.PreferencePanes.json": "Enhanced/config/Biliverse.Enhanced.PreferencePanes.json",
@@ -697,13 +663,9 @@
 
         "https://github.com/Biliverse/Global/releases/latest/download/BiliBili.Global.plugin": "Global/plugin/BiliBili.Global.plugin",
         "https://github.com/Biliverse/Global/releases/latest/download/BiliBili.Global.sgmodule": "Global/module/BiliBili.Global.sgmodule",
-
         "https://github.com/Biliverse/Global/releases/latest/download/BiliBili.Global.snippet": "Global/snippet/BiliBili.Global.snippet",
-
         "https://github.com/Biliverse/Global/releases/latest/download/BiliBili.Global.yaml": "Global/module/BiliBili.Global.yaml",
-
         "https://github.com/Biliverse/Global/releases/latest/download/BiliBili.Global.srmodule": "Global/module/BiliBili.Global.srmodule",
-
         "https://github.com/Biliverse/Global/releases/latest/download/BiliBili.Global.stoverride": "Global/override/BiliBili.Global.stoverride",
 
         "https://github.com/Biliverse/Redirect/releases/latest/download/BiliBili.Redirect.boxjs.json": "Redirect/config/BiliBili.Redirect.boxjs.json",
@@ -713,28 +675,19 @@
         "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.boxjs.json": "ADBlock/config/BiliBili.ADBlock.boxjs.json",
 
         "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.srmodule": "ADBlock/module/BiliBili.ADBlock.srmodule",
-
         "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.stoverride": "ADBlock/override/BiliBili.ADBlock.stoverride",
-
         "https://raw.githubusercontent.com/Biliverse/ADBlock/main/modules/BiliBili.ADBlock.Workers.plugin": "ADBlock/Workers/plugin/BiliBili.ADBlock.Workers.plugin",
         "https://raw.githubusercontent.com/Biliverse/ADBlock/main/modules/BiliBili.ADBlock.Workers.sgmodule": "ADBlock/Workers/sgmodule/BiliBili.ADBlock.Workers.sgmodule",
         "https://raw.githubusercontent.com/Biliverse/ADBlock/main/modules/BiliBili.ADBlock.Workers.yaml": "ADBlock/Workers/yaml/BiliBili.ADBlock.Workers.yaml",
-
         "https://raw.githubusercontent.com/Biliverse/ADBlock/main/modules/BiliBili.ADBlock.Workers.srmodule": "ADBlock/Workers/srmodule/BiliBili.ADBlock.Workers.srmodule",
-
         "https://raw.githubusercontent.com/Biliverse/ADBlock/main/modules/BiliBili.ADBlock.Workers.stoverride": "ADBlock/Workers/stoverride/BiliBili.ADBlock.Workers.stoverride",
-
         "https://raw.githubusercontent.com/Biliverse/Roaming/beta/js/BiliBili.Roaming.request.beta.js": "Roaming/dev/js/bilibili.roaming.request.beta.js",
-
         "https://raw.githubusercontent.com/Biliverse/Roaming/beta/modules/BiliBili.Roaming.beta.sgmodule": "Roaming/dev/module/BiliBili.Roaming.beta.sgmodule",
 
         "https://github.com/NSRingo/MapKit/releases/latest-prerelease/download/iRingo.MapKit.plugin": "MapKit/dev/plugin/iRingo.MapKit.plugin",
         "https://github.com/NSRingo/MapKit/releases/latest-prerelease/download/iRingo.MapKit.sgmodule": "MapKit/dev/module/iRingo.MapKit.sgmodule",
-
         "https://github.com/NSRingo/MapKit/releases/latest-prerelease/download/iRingo.MapKit.snippet": "MapKit/dev/snippet/iRingo.MapKit.snippet",
-
         "https://github.com/NSRingo/MapKit/releases/latest-prerelease/download/iRingo.MapKit.yaml": "MapKit/dev/module/iRingo.MapKit.yaml",
-
         "https://github.com/NSRingo/MapKit/releases/latest-prerelease/download/iRingo.MapKit.stoverride": "MapKit/dev/override/iRingo.MapKit.stoverride"
       }
     },
@@ -783,7 +736,6 @@
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet": "QuantumultX/Youtube.snippet",
-
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/youtube.response.js": "js/youtube.response.js",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/BPZJ.js": "js/bpzj.js",
@@ -803,7 +755,6 @@
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/LKXDYF.js": "js/lkxdyf.js",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.js": "js/mt.js",
-
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.snippet": "QuantumultX/MT.snippet",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MTB.js": "js/mtb.js",
@@ -813,7 +764,6 @@
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Nodeseek_NsCheckin.js": "js/nodeseek-nscheckin.js",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Pinduoduo.js": "js/pinduoduo.js",
-
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Pinduoduo.snippet": "QuantumultX/Pinduoduo.snippet",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/PingMe.js": "js/pingme.js",
@@ -841,7 +791,6 @@
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TilingSales_getNav.js": "js/tilingsales-getnav.js",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/TxvideoAD.snippet": "QuantumultX/TxvideoAD.snippet",
-
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Txvideoad.js": "js/txvideoad.js",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/WB.snippet": "QuantumultX/WB.snippet",
@@ -863,7 +812,6 @@
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/helloobike.snippet": "QuantumultX/helloobike.snippet",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/hlwxx_remove_ads.js": "js/hlwxx.js",
-
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/hlwxx_remove_ads.snippet": "QuantumultX/hlwxx_remove_ads.snippet",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/hongze.js": "js/hongze.js",
@@ -879,17 +827,14 @@
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/mixc_signin.js": "js/mixc-signin.js",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/txsports-ad-clean.js": "js/txsports-ad-clean.js",
-
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/txsports-ad-clean.snippet": "QuantumultX/txsports-ad-clean.snippet",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xTerm256.snippet": "QuantumultX/xTerm256.snippet",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.js": "js/xhey-ad-clean.js",
-
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.snippet": "QuantumultX/xhey-ad-clean.snippet",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xzimu-unlock.js": "js/xzimu-unlock.js",
-
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xzimu-unlock.snippet": "QuantumultX/xzimu-unlock.snippet",
 
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/yt-sub-clean.js": "js/yt-sub-clean.js",
@@ -910,7 +855,6 @@
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleDirect.sgmodule": "Surge/module/AppleDirect.sgmodule",
 
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.conf": "QuantumultX/JDPure.qx.conf",
-
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.list": "QuantumultX/JDPure.qx.list",
 
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule": "Surge/module/JDPure.sgmodule",
@@ -1437,17 +1381,13 @@
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangdouduanju/huangdou.js": "huangdouduanju/huangdou.js",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangdouduanju/huangdou.lpx": "huangdouduanju/huangdou.lpx",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangdouduanju/huangdou.sgmodule": "huangdouduanju/huangdou.sgmodule",
-
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangdouduanju/huangdou.snippet": "huangdouduanju/huangdou.snippet",
-
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangdouduanju/modules/huangdou.conf": "huangdouduanju/modules/huangdou.conf",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangdouduanju/modules/huangdou.lpx": "huangdouduanju/modules/huangdou.lpx",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangdouduanju/modules/huangdou.sgmodule": "huangdouduanju/modules/huangdou.sgmodule",
 
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangguoduanju/dist/huangguo.js": "huangguoduanju/dist/huangguo.js",
-
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangguoduanju/huangguo.snippet": "huangguoduanju/huangguo.snippet",
-
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangguoduanju/modules/huangguo.conf": "huangguoduanju/modules/huangguo.conf",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangguoduanju/modules/huangguo.lpx": "huangguoduanju/modules/huangguo.lpx",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/huangguoduanju/modules/huangguo.sgmodule": "huangguoduanju/modules/huangguo.sgmodule",
@@ -1465,7 +1405,6 @@
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/hvvj0/dist/fi11.js": "hvvj0/dist/fi11.js",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/hvvj0/fi11.lpx": "hvvj0/fi11.lpx",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/hvvj0/fi11.sgmodule": "hvvj0/fi11.sgmodule",
-
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/hvvj0/fi11.snippet": "hvvj0/fi11.snippet",
 
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/iTunes.js": "itunes.js",
@@ -1806,7 +1745,6 @@
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/porntube/modules/porntube.sgmodule": "porntube/modules/porntube.sgmodule",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/porntube/porntube-request.js": "porntube/porntube-request.js",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/porntube/porntube.js": "porntube/porntube.js",
-
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/porntube/porntube.snippet": "porntube/porntube.snippet",
 
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/porntube/modules/porntube.shadowrocket.sgmodule": "porntube/modules/porntube.shadowrocket.sgmodule",
@@ -1818,7 +1756,6 @@
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/qishe/qishe.js": "qishe/qishe.js",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/qishe/qishe.plugin": "qishe/qishe.plugin",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/qishe/qishe.sgmodule": "qishe/qishe.sgmodule",
-
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/qishe/qishe.snippet": "qishe/qishe.snippet",
 
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/qiyoushe/dist/qiyoushequ.js": "qiyoushe/dist/qiyoushequ.js",
@@ -1826,7 +1763,6 @@
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/qiyoushe/modules/qiyoushequ.lpx": "qiyoushe/modules/qiyoushequ.lpx",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/qiyoushe/modules/qiyoushequ.sgmodule": "qiyoushe/modules/qiyoushequ.sgmodule",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/qiyoushe/qiyoushequ.js": "qiyoushe/qiyoushequ.js",
-
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/qiyoushe/qiyoushequ.snippet": "qiyoushe/qiyoushequ.snippet",
 
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/rjdd.js": "rjdd.js",
@@ -1847,7 +1783,6 @@
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/super.js": "super.js",
 
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/taoluyingshi.js": "taoluyingshi.js",
-
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/taoluyingshi.snippet": "taoluyingshi.snippet",
 
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/ticaiku.js": "ticaiku.js",
@@ -1855,7 +1790,6 @@
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/tlsm.js": "tlsm.js",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/tlsm.lpx": "tlsm.lpx",
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/tlsm.sgmodule": "tlsm.sgmodule",
-
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/tlsm.snippet": "tlsm.snippet",
 
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/tlsm.surge.js": "tlsm.surge.js",
@@ -2016,42 +1950,30 @@
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Surge/Upgrade/Upgrade_Mock.sgmodule": "rewrite/Surge/Upgrade/Upgrade_Mock.sgmodule",
 
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/applestore/applestore.lnplugin": "script/applestore/applestore.lnplugin",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/applestore/applestore.sgmodule": "script/applestore/applestore.sgmodule",
 
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/luka/luka_signin.js": "script/luka.signin.js",
 
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/luka/luka_signin.sgmodule": "script/luka/luka_signin.sgmodule",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/luka/luka_signin.lnscript": "script/luka/luka_signin.lnscript",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/luka/luka_signin.qxrewrite": "script/luka/luka_signin.qxrewrite",
 
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/quora/quora.lnplugin": "script/quora/quora.lnplugin",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/quora/quora.sgmodule": "script/quora/quora.sgmodule",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/quora/quora.snippet": "script/quora/quora.snippet",
 
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/startup/startup.js": "script/startup.js",
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/startup/startup.sgmodule": "script/startup/startup.sgmodule",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/startup/startup.snippet": "script/startup/startup.snippet",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/startup/startup.lnplugin": "script/startup/startup.lnplugin",
 
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/tieba/tieba_signin.lnplugin": "script/tieba/tieba_signin.lnplugin",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/tieba/tieba_signin.sgmodule": "script/tieba/tieba_signin.sgmodule",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/tieba/tieba_signin.snippet": "script/tieba/tieba_signin.snippet",
 
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zheye/server/workers.js": "script/zheye.workers.js",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zheye/zheye.lnplugin": "script/zheye/zheye.lnplugin",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zheye/zheye.sgmodule": "script/zheye/zheye.sgmodule",
-
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/zheye/zheye.snippet": "script/zheye/zheye.snippet"
       }
     },
@@ -2410,17 +2332,13 @@
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/naver-map/response.js": "scripts/naver-map.response.js",
 
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/cart.js": "scripts/taobao.cart.js",
-
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/icon.js": "scripts/taobao.icon.js",
-
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/native.js": "scripts/taobao.native.js",
-
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/popup.js": "scripts/taobao.popup.js",
 
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/rate-limit.js": "scripts/taobao.rate-limit.js",
 
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/response.js": "scripts/taobao.response.js",
-
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/taobao/transport.js": "scripts/taobao.transport.js",
 
         "https://raw.githubusercontent.com/gholts/surge/main/scripts/youtube/key.js": "scripts/youtube.key.js",
@@ -2471,15 +2389,10 @@
         "https://raw.githubusercontent.com/Biliverse/ADBlock/main/modules/BiliBili.ADBlock.Workers.yaml": "ADBlock/modules/BiliBili.ADBlock.Workers.yaml",
 
         "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/BiliIntl.Enhanced.beta.sgmodule": "Enhanced/unreleased/BiliIntl.Enhanced.beta.sgmodule",
-
         "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/BiliIntl.Enhanced.plugin": "Enhanced/unreleased/BiliIntl.Enhanced.plugin",
-
         "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/BiliIntl.Enhanced.response.beta.js": "Enhanced/unreleased/biliintl.enhanced.response.beta.js",
-
         "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/BiliIntl.Enhanced.sgmodule": "Enhanced/unreleased/BiliIntl.Enhanced.sgmodule",
-
         "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/BiliIntl.Enhanced.snippet": "Enhanced/unreleased/BiliIntl.Enhanced.snippet",
-
         "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/database/BiliIntl.Enhanced.json": "Enhanced/unreleased/database/BiliIntl.Enhanced.json",
 
         "https://raw.githubusercontent.com/Biliverse/Enhanced/main/unreleased/database/Default.json": "Enhanced/unreleased/database/Default.json",
@@ -2490,21 +2403,16 @@
         "https://raw.githubusercontent.com/Biliverse/Enhanced/main/template/Biliverse.Enhanced.PreferencePanes.json": "Enhanced/template/Biliverse.Enhanced.PreferencePanes.json",
 
         "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/BiliIntl.Global.beta.sgmodule": "Global/unreleased/BiliIntl.Global.beta.sgmodule",
-
         "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/BiliIntl.Global.request.beta.js": "Global/unreleased/biliintl.global.request.beta.js",
-
         "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/database/BiliIntl.Global.json": "Global/unreleased/database/BiliIntl.Global.json",
         "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/modules/BiliIntl.Global.plugin": "Global/unreleased/modules/BiliIntl.Global.plugin",
         "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/modules/BiliIntl.Global.sgmodule": "Global/unreleased/modules/BiliIntl.Global.sgmodule",
-
         "https://raw.githubusercontent.com/Biliverse/Global/main/unreleased/modules/BiliIntl.Global.snippet": "Global/unreleased/modules/BiliIntl.Global.snippet",
 
         "https://raw.githubusercontent.com/Biliverse/Redirect/main/modules/BiliBili.Redirect.V2.beta.sgmodule": "Redirect/modules/BiliBili.Redirect.V2.beta.sgmodule",
 
         "https://raw.githubusercontent.com/Biliverse/Roaming/main/database/BiliBili.Roaming.json": "Roaming/database/BiliBili.Roaming.json",
-
         "https://raw.githubusercontent.com/Biliverse/Roaming/main/js/BiliBili.Roaming.request.beta.js": "Roaming/js/bilibili.roaming.request.beta.js",
-
         "https://raw.githubusercontent.com/Biliverse/Roaming/main/modules/BiliBili.Roaming.beta.sgmodule": "Roaming/modules/BiliBili.Roaming.beta.sgmodule",
 
         "https://raw.githubusercontent.com/Biliverse/BoxJs/main/BiliBili.boxjs.beta.json": "BoxJs/BiliBili.boxjs.beta.json",
