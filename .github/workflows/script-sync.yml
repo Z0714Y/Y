@@ -28,7 +28,7 @@ jobs:
         with:
           go-version: stable
           cache: false
-      - name: Check Go formatting
+      - name: Verify Go formatting
         run: test -z "$(gofmt -d Res/vendor/sync.go Res/vendor/sync_test.go)"
       - name: Test vendor sync
         run: GO111MODULE=off go test -race -count=1 Res/vendor/sync.go Res/vendor/sync_test.go
