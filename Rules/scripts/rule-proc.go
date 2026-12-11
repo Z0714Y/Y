@@ -1050,3 +1050,21 @@ func sortRules(rules []string) {
     return rules[i] < rules[j]
   })
 }
+
+
+// convertLoonRules 将通用域名规则转换为 Loon 简写格式。
+func convertLoonRules(rules []string) []string {
+  splitRule, _, _, _ := buildRuleHelpers()
+  result := make([]string, len(rules))
+  for i, rule := range rules {
+    kind, value, ok := splitRule(rule)
+    if ok && kind == "DOMAIN" {
+      result[i] = value
+    } else if ok && kind == "DOMAIN-SUFFIX" {
+      result[i] = "." + value
+    } else {
+      result[i] = rule
+    }
+  }
+  return result
+}
