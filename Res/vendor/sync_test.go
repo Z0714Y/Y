@@ -75,7 +75,7 @@ func TestIsNonJavaScript(t *testing.T) {
 		{name: "JavaScript mixed with configuration-like line", body: "[rewrite_local]\nconst value = 1;", want: false},
 		{name: "invalid JavaScript is not configuration", body: "const rule = \"DOMAIN,example.com\";\nfunction broken( {", want: false},
 		{name: "configuration followed by unknown line", body: "DOMAIN,example.com,REJECT\nnot-a-known-config-line", want: false},
-		{name: "JSON remains eligible for formatting", body: \`{"name":"example"}\`, want: false},
+		{name: "JSON remains eligible for formatting", body: "{\"name\":\"example\"}", want: false},
 		{name: "empty", body: " \n\t", want: false},
 	}
 	for _, tt := range tests {
