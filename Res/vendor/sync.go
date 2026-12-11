@@ -424,6 +424,7 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
 			}
 			break
 		}
+		lastStatus = resp.StatusCode
 		body, readErr := io.ReadAll(resp.Body)
 		resp.Body.Close()
 		if readErr != nil {
@@ -437,7 +438,6 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
 		if resp.StatusCode >= 200 && resp.StatusCode < 300 {
 			return body, resp.StatusCode, nil
 		}
-		lastStatus = resp.StatusCode
 		lastErr = fmt.Errorf("HTTP %d", resp.StatusCode)
 		if resp.StatusCode < 500 && resp.StatusCode != 429 {
 			return nil, resp.StatusCode, lastErr
@@ -641,6 +641,9 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		s.formatSem <- struct{}{}
 		formatted, err := formatJS(body)
 		<-s.formatSem
+		if err == nil && len(bytes.TrimSpace(formatted)) == 0 {
+			err = errors.New("格式化结果为空")
+		}
 		if err != nil {
 			// 仅跳过当前文件的格式化，仍同步原始内容，不影响后续任务。
 			formatStatus = "失败"
