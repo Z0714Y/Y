@@ -218,7 +218,7 @@ jobs:
             COMMIT_BODY=""
             TABLE_ROWS=""
             DETAILS=""
-            for ENTRY in "\${ENTRIES[@]}"; do
+            for ENTRY in "${ENTRIES[@]}"; do
               IFS="$TAB" read -r SOURCE_NAME STATUS NAME DIFF_PATH RELATIVE_PATH <<< "$ENTRY"
               case "$STATUS" in
                 新增成功) LABEL="新增" ;;
@@ -228,11 +228,11 @@ jobs:
                 *) continue ;;
               esac
 
-              NAME_COUNT="$(printf '%s\n' "\${ENTRIES[@]}" | awk -F '\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')"
+              NAME_COUNT="$(printf '%s\n' "${ENTRIES[@]}" | awk -F '\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')"
               if [ "$NAME_COUNT" -gt 1 ]; then
-                SOURCE_PATH="\${RELATIVE_PATH#Res/vendor/parsed/}"
+                SOURCE_PATH="${RELATIVE_PATH#Res/vendor/parsed/}"
                 if [[ "$SOURCE_PATH" == "$SOURCE_NAME/"* ]]; then
-                  SOURCE_PATH="\${SOURCE_PATH#"$SOURCE_NAME"/}"
+                  SOURCE_PATH="${SOURCE_PATH#"$SOURCE_NAME"/}"
                 else
                   SOURCE_PATH="$NAME"
                 fi
