@@ -18,22 +18,17 @@ var url = $request.url;
 if (body && url) {
   try {
     var jsonData = JSON.parse(body);
-    if (
-      url.includes(
+    if (url.includes(
         "https://gateway.chaojitiku.com/h5/goods/goodsInfo/queryUserPayGoods"
-      )
-    ) {
+        )) {
       if (jsonData.data && jsonData.data.isAlreadyBuy !== undefined) {
         jsonData.data.isAlreadyBuy = true;
       }
-    } else if (
-      url.includes(
-        "https://gateway.chaojitiku.com/h5/question/testing/getAppInfo"
-      )
-    ) {
+    } else if (url.includes(
+        "https://gateway.chaojitiku.com/h5/question/testing/getAppInfo")) {
       //memberSubject是否分享？
       if (jsonData.data && jsonData.data.records) {
-        jsonData.data.records.forEach(function (record) {
+        jsonData.data.records.forEach(function(record) {
           if (record.payType) {
             record.payType = "Free";
           }
@@ -64,4 +59,6 @@ if (body && url) {
   }
 }
 
-$done({ body: body });
+$done({
+  body: body
+});

@@ -16,29 +16,32 @@ const $ = new Env("套路SM");
 !(async () => {
   const url = $request.url || "";
   const m = url.match(/\/v\/(\d+)/);
-  if (!m) return $.done({ body: $response.body });
+  if (!m) return $.done({
+    body: $response.body
+  });
 
   const vid = m[1];
-  const host =
-    (url.match(/^(https?:\/\/[^/]+)/) || [])[1] || "https://tlsm.one";
+  const host = (url.match(/^(https?:\/\/[^/]+)/) || [])[1] ||
+    "https://tlsm.one";
   const body = await decodeResponseBody($response);
   if (!body) return $.done({});
 
-  const titleM =
-    body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) ||
-    body.match(/<meta\s+property=["']og:title["']\s+content=["']([^"']+)["']/i);
-  const vodName = (titleM ? titleM[1] : `视频 ${vid}`)
-    .replace(/<[^>]+>/g, "")
+  const titleM = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || body.match(
+    /<meta\s+property=["']og:title["']\s+content=["']([^"']+)["']/i);
+  const vodName = (titleM ? titleM[1] : `视频 ${vid}`).replace(/<[^>]+>/g, "")
     .trim();
   const videoUrl = await resolveVideoUrl(host, vid);
 
   if (!videoUrl) {
     $.log(`未拿到完整视频 vid=${vid}`);
-    return $.done({ body });
+    return $.done({
+      body
+    });
   }
 
   const fileName = vodName.replace(/[<>:"\/\\|?*]/g, "") + ".mp4";
-  const senUrl = `SenPlayer://x-callback-url/download?url=${encodeURIComponent(videoUrl)}&name=${encodeURIComponent(fileName)}`;
+  const senUrl =
+    `SenPlayer://x-callback-url/download?url=${encodeURIComponent(videoUrl)}&name=${encodeURIComponent(fileName)}`;
   const html = `<!DOCTYPE html>
 <html><head>
 <meta charset="UTF-8">
@@ -77,8 +80,10 @@ function tt(m){var e=document.getElementById("toast");e.textContent=m;e.classLis
 </body></html>`;
 
   $.log(`完成 vid=${vid} video=${videoUrl.slice(0, 100)}`);
-  $.done({ body: html });
-})().catch((e) => {
+  $.done({
+    body: html
+  });
+})().catch(e => {
   $.logErr(e);
   $.done({});
 });
@@ -87,17 +92,18 @@ async function resolveVideoUrl(host, vid) {
   try {
     const resp = await $.http.get({
       url: `${host}/download/${vid}`,
-      headers: { "User-Agent": "Mozilla/5.0", Referer: `${host}/v/${vid}` },
+      headers: {
+        "User-Agent": "Mozilla/5.0",
+        Referer: `${host}/v/${vid}`
+      },
       followRedirect: false,
-      timeout: 10000
+      timeout: 10000,
     });
-    const loc =
-      getHeader(resp.headers, "location") ||
-      findMp4Url(JSON.stringify(resp.headers || {})) ||
-      findMp4Url(resp.body || "");
+    const loc = getHeader(resp.headers, "location") || findMp4Url(JSON
+      .stringify(resp.headers || {})) || findMp4Url(resp.body || "");
     if (loc && /\.mp4/i.test(loc)) return String(loc).split("?")[0];
   } catch (e) {
-    $.log(`download 接口失败: ${(e && e.message) || e}`);
+    $.log(`download 接口失败: ${e && e.message || e}`);
   }
   return "";
 }
@@ -107,7 +113,8 @@ async function decodeResponseBody(resp) {
     return resp.body;
 
   const headers = resp.headers || {};
-  const encoding = (getHeader(headers, "content-encoding") || "").toLowerCase();
+  const encoding = (getHeader(headers, "content-encoding") || "")
+  .toLowerCase();
   const bytes = toUint8Array(resp.bodyBytes) || toUint8Array(resp.body);
 
   if (!bytes || !bytes.length) return resp.body || "";
@@ -121,39 +128,36 @@ async function decodeResponseBody(resp) {
 
 async function tryFzstd(bytes) {
   try {
-    let z =
-      typeof fzstd !== "undefined"
-        ? fzstd
-        : typeof globalThis !== "undefined" && globalThis.fzstd;
+    let z = typeof fzstd !== "undefined" ? fzstd : (typeof globalThis !==
+      "undefined" && globalThis.fzstd);
     if (!z) {
-      await loadScript("https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js");
-      z =
-        typeof fzstd !== "undefined"
-          ? fzstd
-          : typeof globalThis !== "undefined" && globalThis.fzstd;
+      await loadScript(
+        "https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js");
+      z = typeof fzstd !== "undefined" ? fzstd : (typeof globalThis !==
+        "undefined" && globalThis.fzstd);
     }
     if (z && typeof z.decompress === "function") return z.decompress(bytes);
-    if (z && typeof z.decompressSync === "function")
-      return z.decompressSync(bytes);
+    if (z && typeof z.decompressSync === "function") return z.decompressSync(
+      bytes);
   } catch (e) {
-    $.log(`zstd 解压失败: ${(e && e.message) || e}`);
+    $.log(`zstd 解压失败: ${e && e.message || e}`);
   }
   return null;
 }
 
 function loadScript(url) {
   return new Promise((resolve, reject) => {
-    $.http
-      .get({ url, timeout: 10000 })
-      .then((resp) => {
-        try {
-          Function(resp.body || "").call(globalThis);
-          resolve();
-        } catch (e) {
-          reject(e);
-        }
-      })
-      .catch(reject);
+    $.http.get({
+      url,
+      timeout: 10000
+    }).then(resp => {
+      try {
+        Function(resp.body || "").call(globalThis);
+        resolve();
+      } catch (e) {
+        reject(e);
+      }
+    }).catch(reject);
   });
 }
 
@@ -168,8 +172,8 @@ function toUint8Array(v) {
     if (v.data) return toUint8Array(v.data);
     if (v.buffer) return toUint8Array(v.buffer);
     const keys = Object.keys(v);
-    if (keys.length && keys.every((k) => /^\d+$/.test(k)))
-      return new Uint8Array(keys.sort((a, b) => a - b).map((k) => v[k]));
+    if (keys.length && keys.every(k => /^\d+$/.test(k))) return new Uint8Array(
+      keys.sort((a, b) => a - b).map(k => v[k]));
   }
   return null;
 }
@@ -200,14 +204,8 @@ function findMp4Url(s) {
 }
 
 function isZstd(bytes) {
-  return (
-    bytes &&
-    bytes.length > 4 &&
-    bytes[0] === 0x28 &&
-    bytes[1] === 0xb5 &&
-    bytes[2] === 0x2f &&
-    bytes[3] === 0xfd
-  );
+  return bytes && bytes.length > 4 && bytes[0] === 0x28 && bytes[1] === 0xb5 &&
+    bytes[2] === 0x2f && bytes[3] === 0xfd;
 }
 
 function looksHtml(s) {
@@ -215,52 +213,52 @@ function looksHtml(s) {
 }
 
 function escapeHtml(s) {
-  return String(s).replace(
-    /[&<>"]/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]
-  );
+  return String(s).replace(/[&<>"]/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;"
+  } [c]));
 }
 
 function Env(name) {
-  return new (class {
+  return new class {
     constructor(name) {
       this.name = name;
       this.startTime = Date.now();
       this.http = {
-        get: (req) => this.send(req, "GET"),
-        post: (req) => this.send(req, "POST")
+        get: req => this.send(req, "GET"),
+        post: req => this.send(req, "POST"),
       };
       this.log(`${name}, 开始!`);
     }
     getEnv() {
-      return typeof Egern !== "undefined"
-        ? "Egern"
-        : typeof $environment !== "undefined" && $environment["surge-version"]
-          ? "Surge"
-          : typeof $environment !== "undefined" && $environment["stash-version"]
-            ? "Stash"
-            : typeof $task !== "undefined"
-              ? "Quantumult X"
-              : typeof $loon !== "undefined"
-                ? "Loon"
-                : typeof $rocket !== "undefined"
-                  ? "Shadowrocket"
-                  : "Unknown";
+      return typeof Egern !== "undefined" ? "Egern" :
+        typeof $environment !== "undefined" && $environment[
+        "surge-version"] ? "Surge" :
+        typeof $environment !== "undefined" && $environment[
+        "stash-version"] ? "Stash" :
+        typeof $task !== "undefined" ? "Quantumult X" :
+        typeof $loon !== "undefined" ? "Loon" :
+        typeof $rocket !== "undefined" ? "Shadowrocket" : "Unknown";
     }
     isQuanX() {
       return this.getEnv() === "Quantumult X";
     }
     send(req, method) {
       return new Promise((resolve, reject) => {
-        req = typeof req === "string" ? { url: req } : req;
+        req = typeof req === "string" ? {
+          url: req
+        } : req;
         req.method = method;
         if (req.followRedirect === false) {
           req["auto-redirect"] = false;
-          req.opts = Object.assign({}, req.opts, { redirection: false });
+          req.opts = Object.assign({}, req.opts, {
+            redirection: false
+          });
         }
-        const timer = req.timeout
-          ? setTimeout(() => reject(new Error("请求超时")), req.timeout)
-          : null;
+        const timer = req.timeout ? setTimeout(() => reject(new Error(
+          "请求超时")), req.timeout) : null;
         const done = (err, resp, body) => {
           if (timer) clearTimeout(timer);
           if (err) return reject(err);
@@ -270,28 +268,24 @@ function Env(name) {
           resolve(resp);
         };
         if (this.isQuanX()) {
-          $task.fetch(req).then(
-            (resp) => done(null, resp, resp.body),
-            (err) => done(err && (err.error || err))
-          );
+          $task.fetch(req).then(resp => done(null, resp, resp.body),
+            err => done(err && (err.error || err)));
         } else {
           $httpClient[method.toLowerCase()](req, done);
         }
       });
     }
     log(...args) {
-      console.log(
-        args.map((v) => (v == null ? String(v) : String(v))).join("\n")
-      );
+      console.log(args.map(v => v == null ? String(v) : String(v)).join(
+        "\n"));
     }
     logErr(e) {
-      this.log(`${this.name}, 错误!`, (e && e.stack) || e);
+      this.log(`${this.name}, 错误!`, e && e.stack || e);
     }
     done(obj = {}) {
       this.log(
-        `${this.name}, 结束!  ${(Date.now() - this.startTime) / 1000} 秒`
-      );
+        `${this.name}, 结束!  ${(Date.now() - this.startTime) / 1000} 秒`);
       $done(obj);
     }
-  })(name);
+  }(name);
 }

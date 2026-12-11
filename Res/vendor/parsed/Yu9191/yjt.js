@@ -14,12 +14,16 @@ const user = /user/;
 
 if (ad.test($request.url)) {
   obj = {};
+
 } else if (user.test($request.url)) {
   obj.info.vip_datetime = "4092599349000";
   obj.info.vip = 1;
   obj.info.group = "永久会员";
 
   obj.info.group_id = "3";
+
 }
 
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});

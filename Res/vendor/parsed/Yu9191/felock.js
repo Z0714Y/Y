@@ -1,7 +1,6 @@
 //7.18
 
-const idTokenArray = [
-  {
+const idTokenArray = [{
     id: "49FFED87DC46DF05-68FD-EC6E-DF9F9EEDCB12",
     token: "oA_01da4ab2467e4f31b514c914ca506ba6__"
   },
@@ -283,18 +282,14 @@ const idTokenArray = [
   }
 ];
 
-const requestHeaders = Object.fromEntries(
-  Object.entries($request.headers).map(([key, value]) => [
-    key.toLowerCase(),
-    value
-  ])
-);
+const requestHeaders = Object.fromEntries(Object.entries($request.headers).map((
+  [key, value]) => [key.toLowerCase(), value]));
 const randomIndex = Math.floor(Math.random() * idTokenArray.length);
 const currentIdToken = idTokenArray[randomIndex];
 Object.assign(requestHeaders, {
-  authorization: currentIdToken.token,
-  deviceid: currentIdToken.id
+  "authorization": currentIdToken.token,
+  "deviceid": currentIdToken.id
 });
 $done({
-  headers: requestHeaders
+  "headers": requestHeaders
 });

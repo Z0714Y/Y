@@ -1,6 +1,6 @@
 /* javhd.js - Build 2026-08-25 09:41:59 */
 const e = (() => {
-  const e = (e) => e in globalThis;
+  const e = e => e in globalThis;
   switch (!0) {
     case e("$task"):
       return "Quantumult X";
@@ -19,7 +19,7 @@ const e = (() => {
     case Boolean(globalThis.process?.versions?.node):
       return "Node.js";
     default:
-      return;
+      return
   }
 })();
 class n {
@@ -33,21 +33,21 @@ class n {
         n.#e.set(e, n.#e.get(e) + 1);
         break;
       case !1:
-        n.#e.set(e, 0);
+        n.#e.set(e, 0)
     }
-    n.log(`${e}: ${n.#e.get(e)}`);
+    n.log(`${e}: ${n.#e.get(e)}`)
   };
   static countReset = (e = "default") => {
     switch (n.#e.has(e)) {
       case !0:
-        (n.#e.set(e, 0), n.log(`${e}: ${n.#e.get(e)}`));
+        n.#e.set(e, 0), n.log(`${e}: ${n.#e.get(e)}`);
         break;
       case !1:
-        n.warn(`Counter "${e}" doesn’t exist`);
+        n.warn(`Counter "${e}" doesn’t exist`)
     }
   };
   static debug = (...e) => {
-    n.#o < 4 || ((e = e.map((e) => `🅱️ ${e}`)), n.log(...e));
+    n.#o < 4 || (e = e.map(e => `🅱️ ${e}`), n.log(...e))
   };
   static error(...t) {
     if (!(n.#o < 1)) {
@@ -59,20 +59,20 @@ class n {
         case "Shadowrocket":
         case "Quantumult X":
         default:
-          t = t.map((e) => `❌ ${e}`);
+          t = t.map(e => `❌ ${e}`);
           break;
         case "Worker":
         case "Node.js":
-          t = t.map((e) => `❌ ${e?.stack ?? e}`);
+          t = t.map(e => `❌ ${e?.stack??e}`)
       }
-      n.log(...t);
+      n.log(...t)
     }
   }
   static exception = (...e) => n.error(...e);
-  static group = (e) => n.#n.unshift(e);
+  static group = e => n.#n.unshift(e);
   static groupEnd = () => n.#n.shift();
   static info(...e) {
-    n.#o < 3 || ((e = e.map((e) => `ℹ️ ${e}`)), n.log(...e));
+    n.#o < 3 || (e = e.map(e => `ℹ️ ${e}`), n.log(...e))
   }
   static #o = 3;
   static get logLevel() {
@@ -89,7 +89,7 @@ class n {
       case 4:
         return "DEBUG";
       case 5:
-        return "ALL";
+        return "ALL"
     }
   }
   static set logLevel(e) {
@@ -100,7 +100,7 @@ class n {
       case "number":
         break;
       default:
-        e = "warn";
+        e = "warn"
     }
     switch (e) {
       case 0:
@@ -127,41 +127,36 @@ class n {
         break;
       case 5:
       case "all":
-        n.#o = 5;
+        n.#o = 5
     }
   }
   static log = (...e) => {
-    0 !== n.#o &&
-      ((e = e.flatMap((e) => {
-        switch (typeof e) {
-          case "object":
-            return [JSON.stringify(e)];
-          case "bigint":
-          case "number":
-          case "boolean":
-            return [e.toString()];
-          case "string":
-            return e.split(/\r?\n/u);
-          default:
-            return [e];
-        }
-      })),
-      n.#n.forEach((n) => {
-        (e = e.map((e) => `  ${e}`)).unshift(`▼ ${n}:`);
-      }),
-      (e = ["", ...e]),
-      console.log(e.join("\n")));
+    0 !== n.#o && (e = e.flatMap(e => {
+      switch (typeof e) {
+        case "object":
+          return [JSON.stringify(e)];
+        case "bigint":
+        case "number":
+        case "boolean":
+          return [e.toString()];
+        case "string":
+          return e.split(/\r?\n/u);
+        default:
+          return [e]
+      }
+    }), n.#n.forEach(n => {
+      (e = e.map(e => `  ${e}`)).unshift(`▼ ${n}:`)
+    }), e = ["", ...e], console.log(e.join("\n")))
   };
   static time = (e = "default") => n.#t.set(e, Date.now());
   static timeEnd = (e = "default") => n.#t.delete(e);
   static timeLog = (e = "default") => {
     const t = n.#t.get(e);
-    t
-      ? n.log(`${e}: ${Date.now() - t}ms`)
-      : n.warn(`Timer "${e}" doesn’t exist`);
+    t ? n.log(`${e}: ${Date.now()-t}ms`) : n.warn(
+      `Timer "${e}" doesn’t exist`)
   };
   static warn(...e) {
-    n.#o < 2 || ((e = e.map((e) => `⚠️ ${e}`)), n.log(...e));
+    n.#o < 2 || (e = e.map(e => `⚠️ ${e}`), n.log(...e))
   }
 }
 class t {
@@ -173,12 +168,12 @@ class t {
       '"': "&quot;",
       "'": "&#39;"
     };
-    return e.replace(/[&<>"']/g, (e) => n[e]);
+    return e.replace(/[&<>"']/g, e => n[e])
   }
   static get(e = {}, n = "", o = void 0) {
     Array.isArray(n) || (n = t.toPath(n));
     const a = n.reduce((e, n) => Object(e)[n], e);
-    return void 0 === a ? o : a;
+    return void 0 === a ? o : a
   }
   static merge(e, ...n) {
     if (null == e) return e;
@@ -192,58 +187,44 @@ class t {
               e[n] = t.merge(r, a);
               break;
             case a instanceof Map && r instanceof Map:
-              if (a.size > 0) for (const [e, n] of a) r.set(e, n);
+              if (a.size > 0)
+                for (const [e, n] of a) r.set(e, n);
               break;
             case a instanceof Set && r instanceof Set:
-              if (a.size > 0) for (const e of a) r.add(e);
+              if (a.size > 0)
+                for (const e of a) r.add(e);
               break;
             case Array.isArray(a) && 0 === a.length && void 0 !== r:
             case a instanceof Map && 0 === a.size && void 0 !== r:
             case a instanceof Set && 0 === a.size && void 0 !== r:
               break;
             case void 0 !== a:
-              e[n] = a;
+              e[n] = a
           }
         }
-    return e;
+    return e
   }
   static #a(e) {
     if (null === e || "object" != typeof e) return !1;
     const n = Object.getPrototypeOf(e);
-    return null === n || n === Object.prototype;
+    return null === n || n === Object.prototype
   }
   static omit(e = {}, n = []) {
-    return (
-      Array.isArray(n) || (n = [n.toString()]),
-      n.forEach((n) => t.unset(e, n)),
-      e
-    );
+    return Array.isArray(n) || (n = [n.toString()]), n.forEach(n => t.unset(e,
+      n)), e
   }
   static pick(e = {}, n = []) {
     Array.isArray(n) || (n = [n.toString()]);
     const t = Object.entries(e).filter(([e, t]) => n.includes(e));
-    return Object.fromEntries(t);
+    return Object.fromEntries(t)
   }
   static set(e, n, o) {
-    return (
-      Array.isArray(n) || (n = t.toPath(n)),
-      (n
-        .slice(0, -1)
-        .reduce(
-          (e, t, o) =>
-            Object(e[t]) === e[t]
-              ? e[t]
-              : (e[t] = /^\d+$/.test(n[o + 1]) ? [] : {}),
-          e
-        )[n[n.length - 1]] = o),
-      e
-    );
+    return Array.isArray(n) || (n = t.toPath(n)), n.slice(0, -1).reduce((e, t,
+        o) => Object(e[t]) === e[t] ? e[t] : e[t] = /^\d+$/.test(n[o + 1]) ?
+      [] : {}, e)[n[n.length - 1]] = o, e
   }
   static toPath(e) {
-    return e
-      .replace(/\[(\d+)\]/g, ".$1")
-      .split(".")
-      .filter(Boolean);
+    return e.replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean)
   }
   static unescape(e) {
     const n = {
@@ -253,14 +234,12 @@ class t {
       "&quot;": '"',
       "&#39;": "'"
     };
-    return e.replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, (e) => n[e]);
+    return e.replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, e => n[e])
   }
   static unset(e = {}, n = "") {
     Array.isArray(n) || (n = t.toPath(n));
-    return n.reduce(
-      (e, t, o) => (o === n.length - 1 ? (delete e[t], !0) : Object(e)[t]),
-      e
-    );
+    return n.reduce((e, t, o) => o === n.length - 1 ? (delete e[t], !0) :
+      Object(e)[t], e)
   }
 }
 class o {
@@ -270,20 +249,14 @@ class o {
       case "string": {
         const a = e.replace(/^\?/, "");
         if (!a) break;
-        const r = Object.fromEntries(
-          a
-            .split("&")
-            .filter(Boolean)
-            .map((e) => {
-              const [n = "", t = ""] = e.split("=", 2);
-              return [
-                o.#r(n).replace(/\[([^\[\]]+)\]/g, ".$1"),
-                o.#r(t).replace(/\"/g, "")
-              ];
-            })
-        );
-        Object.keys(r).forEach((e) => t.set(n, e, r[e]));
-        break;
+        const r = Object.fromEntries(a.split("&").filter(Boolean).map(e => {
+          const [n = "", t = ""] = e.split("=", 2);
+          return [o.#r(n).replace(/\[([^\[\]]+)\]/g, ".$1"), o.#r(t)
+            .replace(/\"/g, "")
+          ]
+        }));
+        Object.keys(r).forEach(e => t.set(n, e, r[e]));
+        break
       }
       case "object":
         switch (e) {
@@ -291,65 +264,48 @@ class o {
             break;
           default: {
             const o = {};
-            (Object.keys(e).forEach((n) => t.set(o, n, e[n])), (n = o));
-            break;
+            Object.keys(e).forEach(n => t.set(o, n, e[n])), n = o;
+            break
           }
         }
         break;
       case "undefined":
-        n = {};
+        n = {}
     }
-    return n;
+    return n
   }
   static stringify(e = {}) {
     if (!e || "object" != typeof e) return "";
     const n = [];
-    return (
-      Object.keys(e).forEach((t) => o.#s(e, t, n)),
-      0 === n.length
-        ? ""
-        : n.map(([e, n]) => `${o.#l(o.#c(e))}=${o.#l(n)}`).join("&")
-    );
+    return Object.keys(e).forEach(t => o.#s(e, t, n)), 0 === n.length ? "" : n
+      .map(([e, n]) => `${o.#l(o.#c(e))}=${o.#l(n)}`).join("&")
   }
   static #s(e, n, a) {
     const r = t.get(e, n);
-    void 0 !== r &&
-      (null !== r
-        ? Array.isArray(r)
-          ? r.forEach((t, r) => {
-              void 0 !== t && o.#s(e, `${n}[${r}]`, a);
-            })
-          : o.#a(r)
-            ? Object.keys(r).forEach((t) => o.#s(e, `${n}.${t}`, a))
-            : a.push([n, String(r)])
-        : a.push([n, ""]));
+    void 0 !== r && (null !== r ? Array.isArray(r) ? r.forEach((t, r) => {
+        void 0 !== t && o.#s(e, `${n}[${r}]`, a)
+      }) : o.#a(r) ? Object.keys(r).forEach(t => o.#s(e, `${n}.${t}`, a)) :
+      a.push([n, String(r)]) : a.push([n, ""]))
   }
   static #c(e) {
     const [n, ...o] = t.toPath(e);
-    return o.reduce(
-      (e, n) => (/^\d+$/.test(n) ? `${e}[${n}]` : `${e}.${n}`),
-      n
-    );
+    return o.reduce((e, n) => /^\d+$/.test(n) ? `${e}[${n}]` : `${e}.${n}`, n)
   }
   static #a(e) {
     if (null === e || "object" != typeof e || Array.isArray(e)) return !1;
     const n = Object.getPrototypeOf(e);
-    return null === n || n === Object.prototype;
+    return null === n || n === Object.prototype
   }
   static #l(e) {
-    return encodeURIComponent(e);
+    return encodeURIComponent(e)
   }
   static #r(e) {
-    return decodeURIComponent(e.replace(/\+/g, " "));
+    return decodeURIComponent(e.replace(/\+/g, " "))
   }
 }
-(n.debug("☑️ $argument"),
-  (globalThis.$argument = o.parse(globalThis.$argument)),
+n.debug("☑️ $argument"), globalThis.$argument = o.parse(globalThis.$argument),
   globalThis.$argument.LogLevel && (n.logLevel = globalThis.$argument.LogLevel),
-  n.debug(
-    "✅ $argument",
-    `$argument: ${JSON.stringify(globalThis.$argument)}`
-  ));
+  n.debug("✅ $argument", `$argument: ${JSON.stringify(globalThis.$argument)}`);
 const a = {
   100: "Continue",
   101: "Switching Protocols",
@@ -412,48 +368,30 @@ const a = {
   510: "Not Extended",
   511: "Network Authentication Required"
 };
+
 function r(o = {}) {
   switch (e) {
     case "Surge":
-      (o.policy && t.set(o, "headers.X-Surge-Policy", o.policy),
-        n.log(
-          "🚩 执行结束!",
-          `🕛 ${new Date().getTime() / 1e3 - $script.startTime} 秒`
-        ),
-        $done(o));
+      o.policy && t.set(o, "headers.X-Surge-Policy", o.policy), n.log(
+          "🚩 执行结束!", `🕛 ${(new Date).getTime()/1e3-$script.startTime} 秒`),
+        $done(o);
       break;
     case "Loon":
-      (o.policy && (o.node = o.policy),
-        n.log(
-          "🚩 执行结束!",
-          `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`
-        ),
-        $done(o));
+      o.policy && (o.node = o.policy), n.log("🚩 执行结束!",
+        `🕛 ${(new Date-$script.startTime)/1e3} 秒`), $done(o);
       break;
     case "Stash":
-      (o.policy &&
-        t.set(o, "headers.X-Stash-Selected-Proxy", encodeURI(o.policy)),
-        n.log(
-          "🚩 执行结束!",
-          `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`
-        ),
-        $done(o));
+      o.policy && t.set(o, "headers.X-Stash-Selected-Proxy", encodeURI(o
+        .policy)), n.log("🚩 执行结束!",
+        `🕛 ${(new Date-$script.startTime)/1e3} 秒`), $done(o);
       break;
     case "Egern":
     case "Shadowrocket":
-      (n.log("🚩 执行结束!"), $done(o));
+      n.log("🚩 执行结束!"), $done(o);
       break;
     case "Quantumult X":
-      switch (
-        (o.policy && t.set(o, "opts.policy", o.policy),
-        typeof (o = t.pick(o, [
-          "status",
-          "url",
-          "headers",
-          "body",
-          "bodyBytes"
-        ])).status)
-      ) {
+      switch (o.policy && t.set(o, "opts.policy", o.policy), typeof(o = t.pick(
+          o, ["status", "url", "headers", "body", "bodyBytes"])).status) {
         case "number":
           o.status = `HTTP/1.1 ${o.status} ${a[o.status]}`;
           break;
@@ -461,41 +399,33 @@ function r(o = {}) {
         case "undefined":
           break;
         default:
-          throw new TypeError(
-            `${Function.name}: 参数类型错误, status 必须为数字或字符串`
-          );
+          throw new TypeError(`${Function.name}: 参数类型错误, status 必须为数字或字符串`)
       }
-      (o.body instanceof ArrayBuffer
-        ? ((o.bodyBytes = o.body), (o.body = void 0))
-        : ArrayBuffer.isView(o.body)
-          ? ((o.bodyBytes = o.body.buffer.slice(
-              o.body.byteOffset,
-              o.body.byteLength + o.body.byteOffset
-            )),
-            (o.body = void 0))
-          : o.body && (o.bodyBytes = void 0),
-        n.log("🚩 执行结束!"),
-        $done(o));
+      o.body instanceof ArrayBuffer ? (o.bodyBytes = o.body, o.body = void 0) :
+        ArrayBuffer.isView(o.body) ? (o.bodyBytes = o.body.buffer.slice(o.body
+            .byteOffset, o.body.byteLength + o.body.byteOffset), o.body =
+          void 0) : o.body && (o.bodyBytes = void 0), n.log("🚩 执行结束!"), $done(
+          o);
       break;
     case "Worker":
     default:
       n.log("🚩 执行结束!");
       break;
     case "Node.js":
-      (n.log("🚩 执行结束!"), process.exit(1));
+      n.log("🚩 执行结束!"), process.exit(1)
   }
 }
+
 function s(e) {
   if ("object" == typeof e && null !== e) return e;
-  const n = String(e)
-    .replace(/^\uFEFF/, "")
-    .trim();
+  const n = String(e).replace(/^\uFEFF/, "").trim();
   try {
-    return JSON.parse(n);
+    return JSON.parse(n)
   } catch {
-    return null;
+    return null
   }
 }
+
 function l(e) {
   if ("object" != typeof e || null === e) return;
   if (Array.isArray(e)) return void e.forEach(l);
@@ -514,29 +444,20 @@ function l(e) {
     requirePremium: !1
   };
   for (const [t, o] of Object.entries(n)) t in e && (e[t] = o);
-  for (const n of Object.keys(e))
-    "object" == typeof e[n] && null !== e[n] && l(e[n]);
+  for (const n of Object.keys(e)) "object" == typeof e[n] && null !== e[n] && l(
+    e[n])
 }
 async function c(e, t) {
   const o = t.body;
   if (!o) return t;
-  const a =
-    "string" == typeof o
-      ? o
-      : new TextDecoder().decode(
-          (function (e) {
-            if (e instanceof Uint8Array) return e;
-            if (e instanceof ArrayBuffer) return new Uint8Array(e);
-            if ("string" == typeof e) return new TextEncoder().encode(e);
-            if (e && void 0 !== e.byteLength)
-              return new Uint8Array(
-                e.buffer || e,
-                e.byteOffset || 0,
-                e.byteLength
-              );
-            throw new Error(`Cannot convert ${typeof e} to Uint8Array`);
-          })(o)
-        );
+  const a = "string" == typeof o ? o : (new TextDecoder).decode(function(e) {
+    if (e instanceof Uint8Array) return e;
+    if (e instanceof ArrayBuffer) return new Uint8Array(e);
+    if ("string" == typeof e) return (new TextEncoder).encode(e);
+    if (e && void 0 !== e.byteLength) return new Uint8Array(e.buffer || e,
+      e.byteOffset || 0, e.byteLength);
+    throw new Error(`Cannot convert ${typeof e} to Uint8Array`)
+  }(o));
   if (a.includes("#EXT-X-STREAM-INF")) {
     const e = a.split("\n"),
       o = [];
@@ -546,220 +467,149 @@ async function c(e, t) {
       if (e[n].startsWith("#EXT-X-STREAM-INF")) {
         const t = e[n].match(/RESOLUTION=\d+x(\d+)/),
           o = t ? parseInt(t[1], 10) : 0;
-        o > r && ((r = o), (s = n));
-      }
-    return s >= 0
-      ? (o.push("#EXTM3U"),
-        o.push(e[s]),
-        o.push(e[s + 1] || ""),
-        n.info(`[m3u8] ${r}p`),
-        (t.body = o.join("\n")),
-        t)
-      : t;
+        o > r && (r = o, s = n)
+      } return s >= 0 ? (o.push("#EXTM3U"), o.push(e[s]), o.push(e[s + 1] ||
+      ""), n.info(`[m3u8] ${r}p`), t.body = o.join("\n"), t) : t
   }
   let r = a;
   if (a.includes("#EXT-X-DISCONTINUITY")) {
     const e = a.split("\n"),
       t = [];
     let o = !1;
-    for (let n = 0; n < e.length; n++)
-      e[n].includes("#EXT-X-DISCONTINUITY") ? (o = !o) : o || t.push(e[n]);
-    ((r = t.join("\n")), n.info("[m3u8] 去广告"));
+    for (let n = 0; n < e.length; n++) e[n].includes("#EXT-X-DISCONTINUITY") ?
+      o = !o : o || t.push(e[n]);
+    r = t.join("\n"), n.info("[m3u8] 去广告")
   }
-  return ((t.body = r), t);
+  return t.body = r, t
 }
 async function i(e, t) {
   const o = e.url || "";
   try {
-    return o.includes("/player_api")
-      ? await (async function (e, t) {
+    return o.includes("/player_api") ? await async function(e, t) {
+        const o = s(t.body);
+        return o ? (void 0 !== o.isPremium && (o.isPremium = !1), void 0 !==
+            o.premium && (o.premium = !1), void 0 !== o.needPremium && (o
+              .needPremium = !1), void 0 !== o.access_level && (o
+              .access_level = "full"), Array.isArray(o.sources) && (o
+              .sources = o.sources.map(e => ({
+                ...e,
+                premium: !1,
+                locked: !1,
+                access: "full"
+              }))), Array.isArray(o.trailers) && (o.trailers = o.trailers
+              .map(e => ({
+                ...e,
+                premium: !1
+              }))), t.body = JSON.stringify(o), n.info("[player] OK"), t) :
+          t
+      }(0, t): /\/studio\/room\/[\w-]+\/video\/[\w-]+/.test(o) ||
+      /\/(sex-categories|japanese-porn-videos|sex-videos|studio\/room)$/
+      .test(o) || /\/japanese-porn-videos\/category\//.test(o) ||
+      /javhd\.com\/zh\/?$/.test(o) ? await async function(e, t) {
+          let o = t.body;
+          if (!o) return t;
+          let a = "string" == typeof o ? o : (new TextDecoder).decode(o);
+          if (!a.includes("<") && !a.includes("html")) return n.error(
+            "[videoPage] 非有效HTML, 跳过"), t;
+          const r = function(e) {
+            let n = e.match(/player_api\?videoId=(\d+)/);
+            return n ? n[1] : (n = e.match(/cms_id=(\d+)/), n ? n[1] :
+              null)
+          }(a);
+          return a = function(e) {
+              let n = e;
+              return n = n.replace(/zone:\s*'NONAUTHORIZED'/gi,
+                  "zone: 'AUTHORIZED'"), n = n.replace(
+                  /user_status:\s*'GUEST'/gi, "user_status: 'MEMBER'"), n =
+                n.replace(/'member_authorized':\s*false/gi,
+                  "'member_authorized': true"), n = n.replace(
+                  /class="app app--GUEST/gi, 'class="app app--MEMBER'), n =
+                n.replace(/data-role="GUEST"/gi, 'data-role="MEMBER"'), n =
+                n.replace(
+                  /<strong[^>]*class="[^"]*player-caption-limit__title[^"]*"[^>]*>[\s\S]*?<\/strong>/gi,
+                  '<strong class="player-caption-limit__title" style="display:none;"></strong>'
+                  ), n = n.replace(
+                  /<span[^>]*class="[^"]*player-caption-limit__subtitle[^"]*"[^>]*>[\s\S]*?<\/span>/gi,
+                  '<span class="player-caption-limit__subtitle" style="display:none;"></span>'
+                  ), n = n.replace(
+                  /<ul[^>]*class="[^"]*player-caption-limit__list[^"]*"[^>]*>[\s\S]*?<\/ul>/gi,
+                  '<ul class="player-caption-limit__list" style="display:none;"></ul>'
+                  ), n = n.replace(
+                  /<div[^>]*class="[^"]*video-info__join[^"]*"[^>]*>[\s\S]*?<\/div>/gi,
+                  ""), n = n.replace(
+                  /<div[^>]*class="age-restricted">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/gi,
+                  ""), n = n.replace(/<link([^>]*)age-restricted([^>]*)>/gi,
+                  '<link$1age-restricted$2 disabled="disabled">'), n = n
+                .replace(/<\/head>/i,
+                  '<style id="javhd-unblur">.thumb__img,.thumb__video,.thumb-gallery__img,.promo__img,.content-banner__img,.dvd-cover__img,.player-caption-limit__picture,.player-caption__thumb img,.player video,.jplayer__poster-img,.vue-lb-modal-image,.avatar img{filter:none!important}.player #jplayer-player-container,.player .jplayer__player-container{pointer-events:auto!important}</style></head>'
+                  ), n = n.replace(
+                  /href="[^"]*\/join\?category_dir=([\w-]+)[^"]*"/gi,
+                  'href="/zh/japanese-porn-videos/category/$1"'), n = n
+                .replace(
+                  /promoUrl:\s*'\/zh\/join'([^]*?)globica:\s*\{[^}]*content:\s*'([\w_-]+)'/gi,
+                  function(e, n, t) {
+                    return "promoUrl: '/zh/studio/room/" + t.replace(/_/g,
+                        "-") + "'" + n +
+                      "globica: { pd: 'studio_of_the_month', pd2: 0, content: '" +
+                      t + "'"
+                  }), n = n.replace(
+                  /joinUrl:\s*'https:\/\/javhd\.com\/zh\/tourjoin\?id=__cms_id__'/gi,
+                  "joinUrl: 'https://javhd.com/zh/id/__cms_id__'"), n = n
+                .replace(
+                  /joinUrl:\s*&quot;\s*https:\/\/javhd\.com\/zh\/tourjoin\?id=__cms_id__\s*&quot;/gi,
+                  "joinUrl: &quot;https://javhd.com/zh/id/__cms_id__&quot;"
+                  ), n = n.replace(/ageRestricted:\s*\{[^}]*\}/gi,
+                  "ageRestricted: { enabled: false, joinUrl: '' }"), n = n
+                .replace(/joinBlock:\s*null/gi, "joinBlock: false"), n = n
+                .replace(/<symbol\s+id="lock"([^>]*)>/gi,
+                  '<symbol id="lock"$1 style="display:none">'), n = n
+                .replace(
+                  /document\.cookie\s*=\s*"is_blur_content=true;\s*path=\/"/gi,
+                  'document.cookie = "is_blur_content=false; path=/"'), n
+            }(a), r && (a = function(e, n) {
+              const t =
+                `\n<div id="javhd-unlock-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:99999;justify-content:center;align-items:center;">\n  <div style="background:#1a1a2e;border-radius:16px;padding:32px;max-width:420px;width:90%;color:#fff;box-shadow:0 8px 32px rgba(0,0,0,0.5);">\n    <h3 style="margin:0 0 20px;font-size:20px;text-align:center;">选择播放器</h3>\n    <select id="javhd-player-select" style="width:100%;padding:12px;border-radius:8px;background:#16213e;border:1px solid #0f3460;color:#fff;font-size:15px;margin-bottom:16px;outline:none;">\n      <option value="lenna">lenna</option>\n      <option value="SenPlayer">SenPlayer</option>\n      <option value="Infuse">Infuse</option>\n      <option value="Fileball">Fileball</option>\n      <option value="VidHub">VidHub</option>\n      <option value="IINA">IINA</option>\n      <option value="Alook">Alook</option>\n      <option value="VLC">VLC</option>\n      <option value="KMPlayer">KMPlayer</option>\n      <option value="NPlayer">NPlayer</option>\n      <option value="Safari">Safari</option>\n      <option value="custom">自定义...</option>\n    </select>\n    <div id="javhd-custom-wrap" style="display:none;margin-bottom:16px;">\n      <input id="javhd-custom-scheme" type="text" placeholder="自定义播放 scheme 如 myapp://play?url=" style="width:100%;padding:10px;border-radius:8px;background:#16213e;border:1px solid #0f3460;color:#fff;font-size:14px;outline:none;" />\n      <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:#aaa;"><input id="javhd-custom-encode" type="checkbox" checked /> URL编码</label>\n    </div>\n    <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:14px;color:#aaa;"><input id="javhd-encode-toggle" type="checkbox" checked /> URL编码 (默认开启)</label>\n    <hr style="border:none;border-top:1px solid #333;margin:16px 0;" />\n    <h3 style="margin:0 0 12px;font-size:16px;color:#aaa;">下载工具</h3>\n    <select id="javhd-download-select" style="width:100%;padding:12px;border-radius:8px;background:#16213e;border:1px solid #0f3460;color:#fff;font-size:15px;margin-bottom:16px;outline:none;">\n      <option value="SenPlayer-dl">SenPlayer (默认)</option>\n      <option value="custom-dl">自定义...</option>\n    </select>\n    <div id="javhd-custom-dl-wrap" style="display:none;margin-bottom:16px;">\n      <input id="javhd-custom-dl-scheme" type="text" placeholder="自定义下载 scheme 如 myapp://download?url=" style="width:100%;padding:10px;border-radius:8px;background:#16213e;border:1px solid #0f3460;color:#fff;font-size:14px;outline:none;" />\n      <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:#aaa;"><input id="javhd-custom-dl-encode" type="checkbox" checked /> URL编码</label>\n    </div>\n    <div style="display:flex;gap:12px;">\n      <button id="javhd-unlock-cancel" style="flex:1;padding:12px;border-radius:8px;background:#333;border:none;color:#fff;font-size:15px;cursor:pointer;">取消</button>\n      <button id="javhd-unlock-play" style="flex:1;padding:12px;border-radius:8px;background:#e94560;border:none;color:#fff;font-size:15px;cursor:pointer;font-weight:600;">播放</button>\n    </div>\n  </div>\n</div>\n<div id="javhd-unlock-loading" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:99999;justify-content:center;align-items:center;">\n  <div style="color:#fff;font-size:18px;">获取视频地址中...</div>\n</div>\n<script>\n(function() {\n  var videoId = '${n}';\n  var PLAYERS = {\n    lenna:          { scheme: 'lenna://x-callback-url/play?url=',        needEncode: true,  supportName: false },\n    SenPlayer:      { scheme: 'SenPlayer://x-callback-url/play?url=',    needEncode: true,  supportName: false },\n    Infuse:         { scheme: 'infuse://x-callback-url/play?url=',       needEncode: true,  supportName: false },\n    'SenPlayer-dl': { scheme: 'SenPlayer://x-callback-url/download?url=',needEncode: true,  supportName: true  },\n    Fileball:       { scheme: 'filebox://play?url=',                     needEncode: true,  supportName: false },\n    VidHub:         { scheme: 'vidhub://x-callback-url/play?url=',       needEncode: true,  supportName: false },\n    IINA:           { scheme: 'iina://weblink?url=',                     needEncode: true,  supportName: false },\n    Alook:          { scheme: 'Alook://',                                needEncode: false, supportName: false },\n    VLC:            { scheme: 'vlc://',                                  needEncode: false, supportName: false },\n    KMPlayer:       { scheme: 'kmplayer://',                             needEncode: false, supportName: false },\n    NPlayer:        { scheme: 'nplayer-http://',                         needEncode: false, supportName: false },\n    Safari:         { scheme: 'http://',                                 needEncode: false, supportName: false },\n  };\n\n  var STORAGE_KEY = 'javhd_unlock_player';\n  var overlay = document.getElementById('javhd-unlock-overlay');\n  var loading = document.getElementById('javhd-unlock-loading');\n  var playerSelect = document.getElementById('javhd-player-select');\n  var customWrap = document.getElementById('javhd-custom-wrap');\n  var customScheme = document.getElementById('javhd-custom-scheme');\n  var customEncode = document.getElementById('javhd-custom-encode');\n  var encodeToggle = document.getElementById('javhd-encode-toggle');\n  var downloadSelect = document.getElementById('javhd-download-select');\n  var customDlWrap = document.getElementById('javhd-custom-dl-wrap');\n  var customDlScheme = document.getElementById('javhd-custom-dl-scheme');\n  var customDlEncode = document.getElementById('javhd-custom-dl-encode');\n  var cancelBtn = document.getElementById('javhd-unlock-cancel');\n  var playBtn = document.getElementById('javhd-unlock-play');\n\n  // 从 localStorage 恢复设置\n  try {\n    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');\n    if (saved.player && PLAYERS[saved.player]) {\n      playerSelect.value = saved.player;\n    } else if (saved.player === 'custom') {\n      playerSelect.value = 'custom';\n      customWrap.style.display = 'block';\n      customScheme.value = saved.customScheme || '';\n      customEncode.checked = saved.customEncode !== false;\n    }\n    if (saved.needEncode !== undefined) encodeToggle.checked = saved.needEncode;\n    if (saved.downloadPlayer === 'custom-dl') {\n      downloadSelect.value = 'custom-dl';\n      customDlWrap.style.display = 'block';\n      customDlScheme.value = saved.customDlScheme || '';\n      customDlEncode.checked = saved.customDlEncode !== false;\n    }\n  } catch(e) {}\n\n  playerSelect.addEventListener('change', function() {\n    customWrap.style.display = playerSelect.value === 'custom' ? 'block' : 'none';\n  });\n  downloadSelect.addEventListener('change', function() {\n    customDlWrap.style.display = downloadSelect.value === 'custom-dl' ? 'block' : 'none';\n  });\n\n  function saveSettings() {\n    var settings = {\n      player: playerSelect.value,\n      needEncode: encodeToggle.checked,\n      customScheme: customScheme.value,\n      customEncode: customEncode.checked,\n      downloadPlayer: downloadSelect.value,\n      customDlScheme: customDlScheme.value,\n      customDlEncode: customDlEncode.checked,\n    };\n    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch(e) {}\n  }\n\n  function buildPlayerUrl(videoSrc, title) {\n    var playerKey = playerSelect.value;\n    var scheme, needEncode;\n    if (playerKey === 'custom') {\n      scheme = customScheme.value || 'http://';\n      needEncode = customEncode.checked;\n    } else {\n      var p = PLAYERS[playerKey];\n      scheme = p.scheme;\n      needEncode = encodeToggle.checked && p.needEncode;\n    }\n    var url = needEncode ? encodeURIComponent(videoSrc) : videoSrc;\n    var fullUrl = scheme + url;\n    if (playerKey === 'SenPlayer-dl' && title) {\n      fullUrl += '&name=' + encodeURIComponent(title);\n    }\n    return fullUrl;\n  }\n\n  function showOverlay() { overlay.style.display = 'flex'; }\n  function hideOverlay() { overlay.style.display = 'none'; }\n  function showLoading() { loading.style.display = 'flex'; }\n  function hideLoading() { loading.style.display = 'none'; }\n\n  // 读取已保存的设置\n  function getSavedSettings() {\n    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { return {}; }\n  }\n  function hasSavedSettings() {\n    var s = getSavedSettings();\n    return !!(s.player && (PLAYERS[s.player] || (s.player === 'custom' && s.customScheme)));\n  }\n\n  cancelBtn.addEventListener('click', hideOverlay);\n\n  // 直接获取视频并跳转 (不弹选择框)\n  function directLaunch() {\n    showLoading();\n    fetch('https://javhd.com/zh/player_api?videoId=' + videoId, {\n      headers: { 'X-Requested-With': 'XMLHttpRequest' }\n    }).then(function(r) { return r.json(); }).then(function(data) {\n      hideLoading();\n      if (data && data.sources && data.sources.length > 0) {\n        var best = data.sources.reduce(function(a, b) {\n          return (b.res || 0) > (a.res || 0) ? b : a;\n        });\n        var title = data.title || '';\n        // 用已保存的设置构建URL\n        var s = getSavedSettings();\n        var scheme, needEncode;\n        if (s.player === 'custom') {\n          scheme = s.customScheme || 'http://';\n          needEncode = s.customEncode !== false;\n        } else {\n          var p = PLAYERS[s.player];\n          scheme = p.scheme;\n          needEncode = s.needEncode && p.needEncode;\n        }\n        var url = needEncode ? encodeURIComponent(best.src) : best.src;\n        var fullUrl = scheme + url;\n        if (s.player === 'SenPlayer-dl' && title) {\n          fullUrl += '&name=' + encodeURIComponent(title);\n        }\n        window.location.href = fullUrl;\n      } else {\n        alert('未找到视频源');\n      }\n    }).catch(function(e) {\n      hideLoading();\n      alert('获取视频失败: ' + e.message);\n    });\n  }\n\n  // 点击: 有设置直接跳, 没设置弹框\n  function handleUnlockClick(e) {\n    e.preventDefault();\n    e.stopPropagation();\n    if (hasSavedSettings()) {\n      directLaunch();\n    } else {\n      showOverlay();\n    }\n  }\n\n  // 下载按钮: 用下载工具\n  function handleDownloadClick(e) {\n    e.preventDefault();\n    e.stopPropagation();\n    var s = getSavedSettings();\n    var dlPlayer = s.downloadPlayer || 'SenPlayer-dl';\n    if (dlPlayer === 'custom-dl' && s.customDlScheme) {\n      directLaunchDownload('custom-dl', s);\n    } else {\n      directLaunchDownload('SenPlayer-dl', s);\n    }\n  }\n\n  // 用下载工具直接获取并跳转\n  function directLaunchDownload(dlKey, saved) {\n    showLoading();\n    fetch('https://javhd.com/zh/player_api?videoId=' + videoId, {\n      headers: { 'X-Requested-With': 'XMLHttpRequest' }\n    }).then(function(r) { return r.json(); }).then(function(data) {\n      hideLoading();\n      if (data && data.sources && data.sources.length > 0) {\n        var best = data.sources.reduce(function(a, b) {\n          return (b.res || 0) > (a.res || 0) ? b : a;\n        });\n        var title = data.title || '';\n        var scheme, needEncode, supportName;\n        if (dlKey === 'custom-dl') {\n          scheme = (saved && saved.customDlScheme) || customDlScheme.value || 'http://';\n          needEncode = (saved && saved.customDlEncode !== undefined) ? saved.customDlEncode : customDlEncode.checked;\n          supportName = false;\n        } else {\n          var p = PLAYERS['SenPlayer-dl'];\n          scheme = p.scheme;\n          needEncode = p.needEncode;\n          supportName = p.supportName;\n        }\n        var url = needEncode ? encodeURIComponent(best.src) : best.src;\n        var fullUrl = scheme + url;\n        if (supportName && title) {\n          fullUrl += '&name=' + encodeURIComponent(title);\n        }\n        window.location.href = fullUrl;\n      } else {\n        alert('未找到视频源');\n      }\n    }).catch(function(e) {\n      hideLoading();\n      alert('获取视频失败: ' + e.message);\n    });\n  }\n\n  playBtn.addEventListener('click', function() {\n    saveSettings();\n    hideOverlay();\n    directLaunch();\n  });\n\n  // 隐藏限制文字 (Vue异步渲染后可能重置)\n  function removeLimitOverlay() {\n    document.querySelectorAll('.player-caption-limit__title, .player-caption-limit__subtitle, .player-caption-limit__list').forEach(function(el) {\n      el.style.display = 'none';\n    });\n    document.querySelectorAll('.video-info__join').forEach(function(el) { el.remove(); });\n  }\n\n  // 替换页面上所有指向 join 的按钮\n  function unlockButtons() {\n    removeLimitOverlay();\n    // 获取完整视频按钮 -> 解锁视频\n    document.querySelectorAll('a[href*="join?cms_id="]').forEach(function(a) {\n      var txt = (a.textContent || '').trim();\n      if (txt.indexOf('获取完整视频') !== -1 || txt.indexOf('无限制') !== -1) {\n        a.href = 'javascript:void(0)';\n        a.removeAttribute('onclick');\n        a.style.background = '#e94560';\n        a.style.borderColor = '#e94560';\n        a.addEventListener('click', handleUnlockClick);\n        var span = a.querySelector('span');\n        if (span) span.textContent = '解锁视频';\n        else a.textContent = '解锁视频';\n        // 在按钮旁插入设置齿轮\n        if (!document.getElementById('javhd-settings-btn')) {\n          var gear = document.createElement('a');\n          gear.id = 'javhd-settings-btn';\n          gear.href = 'javascript:void(0)';\n          gear.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin-left:8px;border-radius:50%;background:rgba(255,255,255,0.15);color:#fff;text-decoration:none;font-size:18px;vertical-align:middle;';\n          gear.innerHTML = '⚙';\n          gear.title = '播放器设置';\n          gear.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); showOverlay(); });\n          a.parentNode.insertBefore(gear, a.nextSibling);\n        }\n      }\n    });\n    // 下载按钮 -> 用下载模式\n    document.querySelectorAll('a.download').forEach(function(a) {\n      if (a.href && a.href.indexOf('join') !== -1) {\n        a.href = 'javascript:void(0)';\n        a.removeAttribute('onclick');\n      }\n      // 避免重复绑定\n      if (!a.dataset.javhdBound) {\n        a.dataset.javhdBound = '1';\n        a.addEventListener('click', handleDownloadClick);\n      }\n    });\n    // 点赞按钮 (join链接)\n    document.querySelectorAll('a.likes[href*="join"]').forEach(function(a) {\n      a.href = 'javascript:void(0)';\n      a.removeAttribute('onclick');\n      a.style.opacity = '0.5';\n      a.style.pointerEvents = 'none';\n    });\n  }\n\n  if (document.readyState === 'loading') {\n    document.addEventListener('DOMContentLoaded', unlockButtons);\n  } else {\n    unlockButtons();\n  }\n  // Vue异步渲染, 延迟再清理一次\n  setTimeout(unlockButtons, 1500);\n})();\n<\/script>`;
+              return -1 !== e.indexOf("</body>") ? e.replace("</body>",
+                t + "\n</body>") : e + t
+            }(a, r)), t.body = a, n.info(`[videoPage] OK ${r||"无videoId"}`),
+            t
+        }(0, t): /\.m3u8(\?|$)/.test(o) ? await c(0, t) : /\/api\//.test(
+        o) ? await async function(e, t) {
           const o = s(t.body);
-          return o
-            ? (void 0 !== o.isPremium && (o.isPremium = !1),
-              void 0 !== o.premium && (o.premium = !1),
-              void 0 !== o.needPremium && (o.needPremium = !1),
-              void 0 !== o.access_level && (o.access_level = "full"),
-              Array.isArray(o.sources) &&
-                (o.sources = o.sources.map((e) => ({
-                  ...e,
-                  premium: !1,
-                  locked: !1,
-                  access: "full"
-                }))),
-              Array.isArray(o.trailers) &&
-                (o.trailers = o.trailers.map((e) => ({ ...e, premium: !1 }))),
-              (t.body = JSON.stringify(o)),
-              n.info("[player] OK"),
-              t)
-            : t;
-        })(0, t)
-      : /\/studio\/room\/[\w-]+\/video\/[\w-]+/.test(o) ||
-          /\/(sex-categories|japanese-porn-videos|sex-videos|studio\/room)$/.test(
-            o
-          ) ||
-          /\/japanese-porn-videos\/category\//.test(o) ||
-          /javhd\.com\/zh\/?$/.test(o)
-        ? await (async function (e, t) {
-            let o = t.body;
-            if (!o) return t;
-            let a = "string" == typeof o ? o : new TextDecoder().decode(o);
-            if (!a.includes("<") && !a.includes("html"))
-              return (n.error("[videoPage] 非有效HTML, 跳过"), t);
-            const r = (function (e) {
-              let n = e.match(/player_api\?videoId=(\d+)/);
-              return n
-                ? n[1]
-                : ((n = e.match(/cms_id=(\d+)/)), n ? n[1] : null);
-            })(a);
-            return (
-              (a = (function (e) {
-                let n = e;
-                return (
-                  (n = n.replace(
-                    /zone:\s*'NONAUTHORIZED'/gi,
-                    "zone: 'AUTHORIZED'"
-                  )),
-                  (n = n.replace(
-                    /user_status:\s*'GUEST'/gi,
-                    "user_status: 'MEMBER'"
-                  )),
-                  (n = n.replace(
-                    /'member_authorized':\s*false/gi,
-                    "'member_authorized': true"
-                  )),
-                  (n = n.replace(
-                    /class="app app--GUEST/gi,
-                    'class="app app--MEMBER'
-                  )),
-                  (n = n.replace(/data-role="GUEST"/gi, 'data-role="MEMBER"')),
-                  (n = n.replace(
-                    /<strong[^>]*class="[^"]*player-caption-limit__title[^"]*"[^>]*>[\s\S]*?<\/strong>/gi,
-                    '<strong class="player-caption-limit__title" style="display:none;"></strong>'
-                  )),
-                  (n = n.replace(
-                    /<span[^>]*class="[^"]*player-caption-limit__subtitle[^"]*"[^>]*>[\s\S]*?<\/span>/gi,
-                    '<span class="player-caption-limit__subtitle" style="display:none;"></span>'
-                  )),
-                  (n = n.replace(
-                    /<ul[^>]*class="[^"]*player-caption-limit__list[^"]*"[^>]*>[\s\S]*?<\/ul>/gi,
-                    '<ul class="player-caption-limit__list" style="display:none;"></ul>'
-                  )),
-                  (n = n.replace(
-                    /<div[^>]*class="[^"]*video-info__join[^"]*"[^>]*>[\s\S]*?<\/div>/gi,
-                    ""
-                  )),
-                  (n = n.replace(
-                    /<div[^>]*class="age-restricted">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/gi,
-                    ""
-                  )),
-                  (n = n.replace(
-                    /<link([^>]*)age-restricted([^>]*)>/gi,
-                    '<link$1age-restricted$2 disabled="disabled">'
-                  )),
-                  (n = n.replace(
-                    /<\/head>/i,
-                    '<style id="javhd-unblur">.thumb__img,.thumb__video,.thumb-gallery__img,.promo__img,.content-banner__img,.dvd-cover__img,.player-caption-limit__picture,.player-caption__thumb img,.player video,.jplayer__poster-img,.vue-lb-modal-image,.avatar img{filter:none!important}.player #jplayer-player-container,.player .jplayer__player-container{pointer-events:auto!important}</style></head>'
-                  )),
-                  (n = n.replace(
-                    /href="[^"]*\/join\?category_dir=([\w-]+)[^"]*"/gi,
-                    'href="/zh/japanese-porn-videos/category/$1"'
-                  )),
-                  (n = n.replace(
-                    /promoUrl:\s*'\/zh\/join'([^]*?)globica:\s*\{[^}]*content:\s*'([\w_-]+)'/gi,
-                    function (e, n, t) {
-                      return (
-                        "promoUrl: '/zh/studio/room/" +
-                        t.replace(/_/g, "-") +
-                        "'" +
-                        n +
-                        "globica: { pd: 'studio_of_the_month', pd2: 0, content: '" +
-                        t +
-                        "'"
-                      );
-                    }
-                  )),
-                  (n = n.replace(
-                    /joinUrl:\s*'https:\/\/javhd\.com\/zh\/tourjoin\?id=__cms_id__'/gi,
-                    "joinUrl: 'https://javhd.com/zh/id/__cms_id__'"
-                  )),
-                  (n = n.replace(
-                    /joinUrl:\s*&quot;\s*https:\/\/javhd\.com\/zh\/tourjoin\?id=__cms_id__\s*&quot;/gi,
-                    "joinUrl: &quot;https://javhd.com/zh/id/__cms_id__&quot;"
-                  )),
-                  (n = n.replace(
-                    /ageRestricted:\s*\{[^}]*\}/gi,
-                    "ageRestricted: { enabled: false, joinUrl: '' }"
-                  )),
-                  (n = n.replace(/joinBlock:\s*null/gi, "joinBlock: false")),
-                  (n = n.replace(
-                    /<symbol\s+id="lock"([^>]*)>/gi,
-                    '<symbol id="lock"$1 style="display:none">'
-                  )),
-                  (n = n.replace(
-                    /document\.cookie\s*=\s*"is_blur_content=true;\s*path=\/"/gi,
-                    'document.cookie = "is_blur_content=false; path=/"'
-                  )),
-                  n
-                );
-              })(a)),
-              r &&
-                (a = (function (e, n) {
-                  const t = `\n<div id="javhd-unlock-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:99999;justify-content:center;align-items:center;">\n  <div style="background:#1a1a2e;border-radius:16px;padding:32px;max-width:420px;width:90%;color:#fff;box-shadow:0 8px 32px rgba(0,0,0,0.5);">\n    <h3 style="margin:0 0 20px;font-size:20px;text-align:center;">选择播放器</h3>\n    <select id="javhd-player-select" style="width:100%;padding:12px;border-radius:8px;background:#16213e;border:1px solid #0f3460;color:#fff;font-size:15px;margin-bottom:16px;outline:none;">\n      <option value="lenna">lenna</option>\n      <option value="SenPlayer">SenPlayer</option>\n      <option value="Infuse">Infuse</option>\n      <option value="Fileball">Fileball</option>\n      <option value="VidHub">VidHub</option>\n      <option value="IINA">IINA</option>\n      <option value="Alook">Alook</option>\n      <option value="VLC">VLC</option>\n      <option value="KMPlayer">KMPlayer</option>\n      <option value="NPlayer">NPlayer</option>\n      <option value="Safari">Safari</option>\n      <option value="custom">自定义...</option>\n    </select>\n    <div id="javhd-custom-wrap" style="display:none;margin-bottom:16px;">\n      <input id="javhd-custom-scheme" type="text" placeholder="自定义播放 scheme 如 myapp://play?url=" style="width:100%;padding:10px;border-radius:8px;background:#16213e;border:1px solid #0f3460;color:#fff;font-size:14px;outline:none;" />\n      <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:#aaa;"><input id="javhd-custom-encode" type="checkbox" checked /> URL编码</label>\n    </div>\n    <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:14px;color:#aaa;"><input id="javhd-encode-toggle" type="checkbox" checked /> URL编码 (默认开启)</label>\n    <hr style="border:none;border-top:1px solid #333;margin:16px 0;" />\n    <h3 style="margin:0 0 12px;font-size:16px;color:#aaa;">下载工具</h3>\n    <select id="javhd-download-select" style="width:100%;padding:12px;border-radius:8px;background:#16213e;border:1px solid #0f3460;color:#fff;font-size:15px;margin-bottom:16px;outline:none;">\n      <option value="SenPlayer-dl">SenPlayer (默认)</option>\n      <option value="custom-dl">自定义...</option>\n    </select>\n    <div id="javhd-custom-dl-wrap" style="display:none;margin-bottom:16px;">\n      <input id="javhd-custom-dl-scheme" type="text" placeholder="自定义下载 scheme 如 myapp://download?url=" style="width:100%;padding:10px;border-radius:8px;background:#16213e;border:1px solid #0f3460;color:#fff;font-size:14px;outline:none;" />\n      <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:#aaa;"><input id="javhd-custom-dl-encode" type="checkbox" checked /> URL编码</label>\n    </div>\n    <div style="display:flex;gap:12px;">\n      <button id="javhd-unlock-cancel" style="flex:1;padding:12px;border-radius:8px;background:#333;border:none;color:#fff;font-size:15px;cursor:pointer;">取消</button>\n      <button id="javhd-unlock-play" style="flex:1;padding:12px;border-radius:8px;background:#e94560;border:none;color:#fff;font-size:15px;cursor:pointer;font-weight:600;">播放</button>\n    </div>\n  </div>\n</div>\n<div id="javhd-unlock-loading" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:99999;justify-content:center;align-items:center;">\n  <div style="color:#fff;font-size:18px;">获取视频地址中...</div>\n</div>\n<script>\n(function() {\n  var videoId = '${n}';\n  var PLAYERS = {\n    lenna:          { scheme: 'lenna://x-callback-url/play?url=',        needEncode: true,  supportName: false },\n    SenPlayer:      { scheme: 'SenPlayer://x-callback-url/play?url=',    needEncode: true,  supportName: false },\n    Infuse:         { scheme: 'infuse://x-callback-url/play?url=',       needEncode: true,  supportName: false },\n    'SenPlayer-dl': { scheme: 'SenPlayer://x-callback-url/download?url=',needEncode: true,  supportName: true  },\n    Fileball:       { scheme: 'filebox://play?url=',                     needEncode: true,  supportName: false },\n    VidHub:         { scheme: 'vidhub://x-callback-url/play?url=',       needEncode: true,  supportName: false },\n    IINA:           { scheme: 'iina://weblink?url=',                     needEncode: true,  supportName: false },\n    Alook:          { scheme: 'Alook://',                                needEncode: false, supportName: false },\n    VLC:            { scheme: 'vlc://',                                  needEncode: false, supportName: false },\n    KMPlayer:       { scheme: 'kmplayer://',                             needEncode: false, supportName: false },\n    NPlayer:        { scheme: 'nplayer-http://',                         needEncode: false, supportName: false },\n    Safari:         { scheme: 'http://',                                 needEncode: false, supportName: false },\n  };\n\n  var STORAGE_KEY = 'javhd_unlock_player';\n  var overlay = document.getElementById('javhd-unlock-overlay');\n  var loading = document.getElementById('javhd-unlock-loading');\n  var playerSelect = document.getElementById('javhd-player-select');\n  var customWrap = document.getElementById('javhd-custom-wrap');\n  var customScheme = document.getElementById('javhd-custom-scheme');\n  var customEncode = document.getElementById('javhd-custom-encode');\n  var encodeToggle = document.getElementById('javhd-encode-toggle');\n  var downloadSelect = document.getElementById('javhd-download-select');\n  var customDlWrap = document.getElementById('javhd-custom-dl-wrap');\n  var customDlScheme = document.getElementById('javhd-custom-dl-scheme');\n  var customDlEncode = document.getElementById('javhd-custom-dl-encode');\n  var cancelBtn = document.getElementById('javhd-unlock-cancel');\n  var playBtn = document.getElementById('javhd-unlock-play');\n\n  // 从 localStorage 恢复设置\n  try {\n    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');\n    if (saved.player && PLAYERS[saved.player]) {\n      playerSelect.value = saved.player;\n    } else if (saved.player === 'custom') {\n      playerSelect.value = 'custom';\n      customWrap.style.display = 'block';\n      customScheme.value = saved.customScheme || '';\n      customEncode.checked = saved.customEncode !== false;\n    }\n    if (saved.needEncode !== undefined) encodeToggle.checked = saved.needEncode;\n    if (saved.downloadPlayer === 'custom-dl') {\n      downloadSelect.value = 'custom-dl';\n      customDlWrap.style.display = 'block';\n      customDlScheme.value = saved.customDlScheme || '';\n      customDlEncode.checked = saved.customDlEncode !== false;\n    }\n  } catch(e) {}\n\n  playerSelect.addEventListener('change', function() {\n    customWrap.style.display = playerSelect.value === 'custom' ? 'block' : 'none';\n  });\n  downloadSelect.addEventListener('change', function() {\n    customDlWrap.style.display = downloadSelect.value === 'custom-dl' ? 'block' : 'none';\n  });\n\n  function saveSettings() {\n    var settings = {\n      player: playerSelect.value,\n      needEncode: encodeToggle.checked,\n      customScheme: customScheme.value,\n      customEncode: customEncode.checked,\n      downloadPlayer: downloadSelect.value,\n      customDlScheme: customDlScheme.value,\n      customDlEncode: customDlEncode.checked,\n    };\n    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch(e) {}\n  }\n\n  function buildPlayerUrl(videoSrc, title) {\n    var playerKey = playerSelect.value;\n    var scheme, needEncode;\n    if (playerKey === 'custom') {\n      scheme = customScheme.value || 'http://';\n      needEncode = customEncode.checked;\n    } else {\n      var p = PLAYERS[playerKey];\n      scheme = p.scheme;\n      needEncode = encodeToggle.checked && p.needEncode;\n    }\n    var url = needEncode ? encodeURIComponent(videoSrc) : videoSrc;\n    var fullUrl = scheme + url;\n    if (playerKey === 'SenPlayer-dl' && title) {\n      fullUrl += '&name=' + encodeURIComponent(title);\n    }\n    return fullUrl;\n  }\n\n  function showOverlay() { overlay.style.display = 'flex'; }\n  function hideOverlay() { overlay.style.display = 'none'; }\n  function showLoading() { loading.style.display = 'flex'; }\n  function hideLoading() { loading.style.display = 'none'; }\n\n  // 读取已保存的设置\n  function getSavedSettings() {\n    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { return {}; }\n  }\n  function hasSavedSettings() {\n    var s = getSavedSettings();\n    return !!(s.player && (PLAYERS[s.player] || (s.player === 'custom' && s.customScheme)));\n  }\n\n  cancelBtn.addEventListener('click', hideOverlay);\n\n  // 直接获取视频并跳转 (不弹选择框)\n  function directLaunch() {\n    showLoading();\n    fetch('https://javhd.com/zh/player_api?videoId=' + videoId, {\n      headers: { 'X-Requested-With': 'XMLHttpRequest' }\n    }).then(function(r) { return r.json(); }).then(function(data) {\n      hideLoading();\n      if (data && data.sources && data.sources.length > 0) {\n        var best = data.sources.reduce(function(a, b) {\n          return (b.res || 0) > (a.res || 0) ? b : a;\n        });\n        var title = data.title || '';\n        // 用已保存的设置构建URL\n        var s = getSavedSettings();\n        var scheme, needEncode;\n        if (s.player === 'custom') {\n          scheme = s.customScheme || 'http://';\n          needEncode = s.customEncode !== false;\n        } else {\n          var p = PLAYERS[s.player];\n          scheme = p.scheme;\n          needEncode = s.needEncode && p.needEncode;\n        }\n        var url = needEncode ? encodeURIComponent(best.src) : best.src;\n        var fullUrl = scheme + url;\n        if (s.player === 'SenPlayer-dl' && title) {\n          fullUrl += '&name=' + encodeURIComponent(title);\n        }\n        window.location.href = fullUrl;\n      } else {\n        alert('未找到视频源');\n      }\n    }).catch(function(e) {\n      hideLoading();\n      alert('获取视频失败: ' + e.message);\n    });\n  }\n\n  // 点击: 有设置直接跳, 没设置弹框\n  function handleUnlockClick(e) {\n    e.preventDefault();\n    e.stopPropagation();\n    if (hasSavedSettings()) {\n      directLaunch();\n    } else {\n      showOverlay();\n    }\n  }\n\n  // 下载按钮: 用下载工具\n  function handleDownloadClick(e) {\n    e.preventDefault();\n    e.stopPropagation();\n    var s = getSavedSettings();\n    var dlPlayer = s.downloadPlayer || 'SenPlayer-dl';\n    if (dlPlayer === 'custom-dl' && s.customDlScheme) {\n      directLaunchDownload('custom-dl', s);\n    } else {\n      directLaunchDownload('SenPlayer-dl', s);\n    }\n  }\n\n  // 用下载工具直接获取并跳转\n  function directLaunchDownload(dlKey, saved) {\n    showLoading();\n    fetch('https://javhd.com/zh/player_api?videoId=' + videoId, {\n      headers: { 'X-Requested-With': 'XMLHttpRequest' }\n    }).then(function(r) { return r.json(); }).then(function(data) {\n      hideLoading();\n      if (data && data.sources && data.sources.length > 0) {\n        var best = data.sources.reduce(function(a, b) {\n          return (b.res || 0) > (a.res || 0) ? b : a;\n        });\n        var title = data.title || '';\n        var scheme, needEncode, supportName;\n        if (dlKey === 'custom-dl') {\n          scheme = (saved && saved.customDlScheme) || customDlScheme.value || 'http://';\n          needEncode = (saved && saved.customDlEncode !== undefined) ? saved.customDlEncode : customDlEncode.checked;\n          supportName = false;\n        } else {\n          var p = PLAYERS['SenPlayer-dl'];\n          scheme = p.scheme;\n          needEncode = p.needEncode;\n          supportName = p.supportName;\n        }\n        var url = needEncode ? encodeURIComponent(best.src) : best.src;\n        var fullUrl = scheme + url;\n        if (supportName && title) {\n          fullUrl += '&name=' + encodeURIComponent(title);\n        }\n        window.location.href = fullUrl;\n      } else {\n        alert('未找到视频源');\n      }\n    }).catch(function(e) {\n      hideLoading();\n      alert('获取视频失败: ' + e.message);\n    });\n  }\n\n  playBtn.addEventListener('click', function() {\n    saveSettings();\n    hideOverlay();\n    directLaunch();\n  });\n\n  // 隐藏限制文字 (Vue异步渲染后可能重置)\n  function removeLimitOverlay() {\n    document.querySelectorAll('.player-caption-limit__title, .player-caption-limit__subtitle, .player-caption-limit__list').forEach(function(el) {\n      el.style.display = 'none';\n    });\n    document.querySelectorAll('.video-info__join').forEach(function(el) { el.remove(); });\n  }\n\n  // 替换页面上所有指向 join 的按钮\n  function unlockButtons() {\n    removeLimitOverlay();\n    // 获取完整视频按钮 -> 解锁视频\n    document.querySelectorAll('a[href*="join?cms_id="]').forEach(function(a) {\n      var txt = (a.textContent || '').trim();\n      if (txt.indexOf('获取完整视频') !== -1 || txt.indexOf('无限制') !== -1) {\n        a.href = 'javascript:void(0)';\n        a.removeAttribute('onclick');\n        a.style.background = '#e94560';\n        a.style.borderColor = '#e94560';\n        a.addEventListener('click', handleUnlockClick);\n        var span = a.querySelector('span');\n        if (span) span.textContent = '解锁视频';\n        else a.textContent = '解锁视频';\n        // 在按钮旁插入设置齿轮\n        if (!document.getElementById('javhd-settings-btn')) {\n          var gear = document.createElement('a');\n          gear.id = 'javhd-settings-btn';\n          gear.href = 'javascript:void(0)';\n          gear.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin-left:8px;border-radius:50%;background:rgba(255,255,255,0.15);color:#fff;text-decoration:none;font-size:18px;vertical-align:middle;';\n          gear.innerHTML = '⚙';\n          gear.title = '播放器设置';\n          gear.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); showOverlay(); });\n          a.parentNode.insertBefore(gear, a.nextSibling);\n        }\n      }\n    });\n    // 下载按钮 -> 用下载模式\n    document.querySelectorAll('a.download').forEach(function(a) {\n      if (a.href && a.href.indexOf('join') !== -1) {\n        a.href = 'javascript:void(0)';\n        a.removeAttribute('onclick');\n      }\n      // 避免重复绑定\n      if (!a.dataset.javhdBound) {\n        a.dataset.javhdBound = '1';\n        a.addEventListener('click', handleDownloadClick);\n      }\n    });\n    // 点赞按钮 (join链接)\n    document.querySelectorAll('a.likes[href*="join"]').forEach(function(a) {\n      a.href = 'javascript:void(0)';\n      a.removeAttribute('onclick');\n      a.style.opacity = '0.5';\n      a.style.pointerEvents = 'none';\n    });\n  }\n\n  if (document.readyState === 'loading') {\n    document.addEventListener('DOMContentLoaded', unlockButtons);\n  } else {\n    unlockButtons();\n  }\n  // Vue异步渲染, 延迟再清理一次\n  setTimeout(unlockButtons, 1500);\n})();\n<\/script>`;
-                  return -1 !== e.indexOf("</body>")
-                    ? e.replace("</body>", t + "\n</body>")
-                    : e + t;
-                })(a, r)),
-              (t.body = a),
-              n.info(`[videoPage] OK ${r || "无videoId"}`),
-              t
-            );
-          })(0, t)
-        : /\.m3u8(\?|$)/.test(o)
-          ? await c(0, t)
-          : /\/api\//.test(o)
-            ? await (async function (e, t) {
-                const o = s(t.body);
-                return o
-                  ? (l(o), (t.body = JSON.stringify(o)), n.info("[api] OK"), t)
-                  : t;
-              })(0, t)
-            : t;
+          return o ? (l(o), t.body = JSON.stringify(o), n.info(
+            "[api] OK"), t) : t
+        }(0, t): t
   } catch (e) {
-    return (n.error(`[Response] ${o} ${e.message}`), t);
+    return n.error(`[Response] ${o} ${e.message}`), t
   }
 }
-let d,
-  u = !1;
+let d, u = !1;
 (async () => {
-  const e = (function () {
+  const e = function() {
     try {
-      return "undefined" != typeof $response ? $response : void 0;
+      return "undefined" != typeof $response ? $response : void 0
     } catch {
-      return;
+      return
     }
-  })();
-  e && ((u = !0), (d = await i($request, e)));
-})()
-  .catch((e) => n.error(e))
-  .finally(() => {
-    switch (typeof d) {
-      case "object":
-        (d.headers?.["Content-Encoding"] &&
-          (d.headers["Content-Encoding"] = "identity"),
-          d.headers?.["content-encoding"] &&
-            (d.headers["content-encoding"] = "identity"),
-          "Quantumult X" === e || u
-            ? (d.status || (d.status = 200),
-              delete d.headers?.["Content-Length"],
-              delete d.headers?.["content-length"],
-              delete d.headers?.["Transfer-Encoding"],
-              r(d))
-            : r({ response: d }));
-        break;
-      case "undefined":
-        r($request);
-        break;
-      default:
-        r({});
-    }
-  });
+  }();
+  e && (u = !0, d = await i($request, e))
+})().catch(e => n.error(e)).finally(() => {
+  switch (typeof d) {
+    case "object":
+      d.headers?.["Content-Encoding"] && (d.headers["Content-Encoding"] =
+        "identity"), d.headers?.["content-encoding"] && (d.headers[
+        "content-encoding"] = "identity"), "Quantumult X" === e || u ? (d
+        .status || (d.status = 200), delete d.headers?.["Content-Length"],
+        delete d.headers?.["content-length"], delete d.headers?.[
+          "Transfer-Encoding"
+        ], r(d)) : r({
+        response: d
+      });
+      break;
+    case "undefined":
+      r($request);
+      break;
+    default:
+      r({})
+  }
+});

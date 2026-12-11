@@ -8,16 +8,18 @@
 hostname = api.safeapp.studio
 */
 let obj = {
-  code: "0",
-  message: "ok",
-  result: {
-    vipType: 211,
-    vipTypeName: "Lifetime",
-    isExpired: false,
-    expiredIn: 4092595200000
+  "code": "0",
+  "message": "ok",
+  "result": {
+    "vipType": 211,
+    "vipTypeName": "Lifetime",
+    "isExpired": false,
+    "expiredIn": 4092595200000
   },
-  requestId: "",
-  success: true
+  "requestId": "",
+  "success": true
 };
 
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});

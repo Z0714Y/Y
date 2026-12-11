@@ -21,24 +21,16 @@ const url = $request.url;
 
 try {
   if (typeof $notify !== "undefined") {
-    $notify(
-      "课程匹配成功",
-      `已匹配到下载地址：${url}`,
-      "点击跳转浏览器下载本地",
-      {
-        "open-url": url
-      }
-    );
+    $notify("课程匹配成功", `已匹配到下载地址：${url}`, "点击跳转浏览器下载本地", {
+      "open-url": url
+    });
   } else if (typeof $notification !== "undefined") {
-    $notification.post(
-      "课程匹配成功",
-      `已匹配到下载地址：${url}`,
-      "点击跳转浏览器下载本地",
-      url
-    );
+    $notification.post("课程匹配成功", `已匹配到下载地址：${url}`, "点击跳转浏览器下载本地", url);
   }
 } catch (error) {
   console.log("通知功能出错: " + error.message);
 }
 
-$done({ headers });
+$done({
+  headers
+});

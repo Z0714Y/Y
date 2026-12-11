@@ -38,13 +38,11 @@ try {
     obj.data.remove_error_limit = "99999";
 
     if (!obj.data.feature_vips) {
-      obj.data.feature_vips = [
-        {
-          id: "1",
-          name: "高级VIP",
-          expiration_time: "2099-09-09 09:09:09"
-        }
-      ];
+      obj.data.feature_vips = [{
+        "id": "1",
+        "name": "高级VIP",
+        "expiration_time": "2099-09-09 09:09:09"
+      }];
     }
 
     if (obj.data.vip_config) {
@@ -56,43 +54,42 @@ try {
     }
   } else if (url.includes("search/getOcrStatus")) {
     obj = {
-      code: "200",
-      data: {
-        limit: "99999",
-        photo_search_status: "1"
+      "code": "200",
+      "data": {
+        "limit": "99999",
+        "photo_search_status": "1"
       },
-      time: String(Math.floor(Date.now() / 1000))
+      "time": String(Math.floor(Date.now() / 1000))
     };
   } else if (url.includes("search/ocr2")) {
     obj = {
-      code: "200",
-      data: {
-        text: "中国外汇交易中心外汇交易系统提供的交易模式包括().",
-        origin_text:
-          "10、中国外汇交易中心外汇交易系统提供的交易模式包括().\nA、询价交易\nB、中央对手方交易\nC、竞价交易\nD、做市商交易\n11、利率与远期汇率和升水、贴水之间的关系是().\n"
+      "code": "200",
+      "data": {
+        "text": "中国外汇交易中心外汇交易系统提供的交易模式包括().",
+        "origin_text": "10、中国外汇交易中心外汇交易系统提供的交易模式包括().\nA、询价交易\nB、中央对手方交易\nC、竞价交易\nD、做市商交易\n11、利率与远期汇率和升水、贴水之间的关系是().\n"
       },
-      time: String(Math.floor(Date.now() / 1000)),
-      encrypt: "pfyH4fnEjUqitg7wTbQ5S7=="
+      "time": String(Math.floor(Date.now() / 1000)),
+      "encrypt": "pfyH4fnEjUqitg7wTbQ5S7=="
     };
   } else if (url.includes("paper/topErrors")) {
     obj = {
-      code: "200",
-      data: {
-        questions: {},
-        total: "0",
-        page_count: "0"
+      "code": "200",
+      "data": {
+        "questions": {},
+        "total": "0",
+        "page_count": "0"
       },
-      time: String(Math.floor(Date.now() / 1000))
+      "time": String(Math.floor(Date.now() / 1000))
     };
   } else if (url.includes("user/coupon/getExpireInfo")) {
     obj = {
-      code: "200",
-      data: {
-        has_coupon: "1",
-        amount: "999",
-        expired_at: "2099-09-09 09:09:09"
+      "code": "200",
+      "data": {
+        "has_coupon": "1",
+        "amount": "999",
+        "expired_at": "2099-09-09 09:09:09"
       },
-      time: String(Math.floor(Date.now() / 1000))
+      "time": String(Math.floor(Date.now() / 1000))
     };
   } else if (url.includes("questions/fetch")) {
     if (obj.code === "404" && obj.msg && obj.msg.includes("付费题库")) {
@@ -117,15 +114,15 @@ try {
       if (obj.data.hasOwnProperty("price")) obj.data.price = "0";
       if (obj.data.hasOwnProperty("have_downed")) obj.data.have_downed = "1";
       if (obj.data.hasOwnProperty("status")) obj.data.status = "8";
-      if (obj.data.hasOwnProperty("free_download_num"))
-        obj.data.free_download_num = "999";
+      if (obj.data.hasOwnProperty("free_download_num")) obj.data
+        .free_download_num = "999";
       if (obj.data.hasOwnProperty("is_buy")) obj.data.is_buy = "1";
       if (obj.data.hasOwnProperty("is_expired")) obj.data.is_expired = "0";
       if (obj.data.hasOwnProperty("exercise_vip")) obj.data.exercise_vip = "1";
-      if (obj.data.hasOwnProperty("expiration_time"))
-        obj.data.expiration_time = "2099-09-09 09:09:09";
-      if (obj.data.hasOwnProperty("need_password"))
-        obj.data.need_password = "0";
+      if (obj.data.hasOwnProperty("expiration_time")) obj.data.expiration_time =
+        "2099-09-09 09:09:09";
+      if (obj.data.hasOwnProperty("need_password")) obj.data.need_password =
+      "0";
       if (obj.data.paid_kaoshi_tip) obj.data.paid_kaoshi_tip = "已解锁";
       if (obj.data.paid_paper_tip) obj.data.paid_paper_tip = "已解锁";
 
@@ -146,7 +143,7 @@ try {
       }
 
       if (obj.data.papers && Array.isArray(obj.data.papers)) {
-        obj.data.papers.forEach((element) => {
+        obj.data.papers.forEach(element => {
           element.price = "0";
           element.enable_download = "1";
           element.is_vip_paper = "1";
@@ -159,7 +156,9 @@ try {
 
   setBuyNumberToZero(obj);
 
-  $done({ body: JSON.stringify(obj) });
+  $done({
+    body: JSON.stringify(obj)
+  });
 } catch (e) {
   $done({});
 }

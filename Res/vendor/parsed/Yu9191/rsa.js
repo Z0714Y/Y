@@ -1,18 +1,18 @@
 /*! JSEncrypt v2.3.0 | https://npmcdn.com/jsencrypt@2.3.0/LICENSE.txt */
 var RSA = {};
-(function (exports) {
+(function(exports) {
   var window = {};
   var navigator = {};
   if (!Array.prototype.forEach) {
-    Array.prototype.forEach = function (callback, thisArg) {
+    Array.prototype.forEach = function(callback, thisArg) {
       var T, k;
       if (this == null) {
-        throw new TypeError(" this is null or not defined");
+        throw new TypeError(' this is null or not defined');
       }
       var O = Object(this);
       var len = O.length >>> 0;
       if (typeof callback !== "function") {
-        throw new TypeError(callback + " is not a function");
+        throw new TypeError(callback + ' is not a function');
       }
       if (arguments.length > 1) {
         T = thisArg;
@@ -27,7 +27,7 @@ var RSA = {};
         k++;
       }
     };
-  }
+  };
   // Copyright (c) 2005  Tom Wu
   // All Rights Reserved.
   // See "LICENSE" for details.
@@ -39,14 +39,14 @@ var RSA = {};
 
   // JavaScript engine analysis
   var canary = 0xdeadbeefcafe;
-  var j_lm = (canary & 0xffffff) == 0xefcafe;
+  var j_lm = ((canary & 0xffffff) == 0xefcafe);
 
   // (public) Constructor
   function BigInteger(a, b, c) {
     if (a != null)
       if ("number" == typeof a) this.fromNumber(a, b, c);
       else if (b == null && "string" != typeof a) this.fromString(a, 256);
-      else this.fromString(a, b);
+    else this.fromString(a, b);
   }
 
   // return new, unset BigInteger
@@ -103,21 +103,20 @@ var RSA = {};
     }
     return c;
   }
-  if (j_lm && navigator.appName == "Microsoft Internet Explorer") {
+  if (j_lm && (navigator.appName == "Microsoft Internet Explorer")) {
     BigInteger.prototype.am = am2;
     dbits = 30;
-  } else if (j_lm && navigator.appName != "Netscape") {
+  } else if (j_lm && (navigator.appName != "Netscape")) {
     BigInteger.prototype.am = am1;
     dbits = 26;
-  } else {
-    // Mozilla/Netscape seems to prefer am3
+  } else { // Mozilla/Netscape seems to prefer am3
     BigInteger.prototype.am = am3;
     dbits = 28;
   }
 
   BigInteger.prototype.DB = dbits;
-  BigInteger.prototype.DM = (1 << dbits) - 1;
-  BigInteger.prototype.DV = 1 << dbits;
+  BigInteger.prototype.DM = ((1 << dbits) - 1);
+  BigInteger.prototype.DV = (1 << dbits);
 
   var BI_FP = 52;
   BigInteger.prototype.FV = Math.pow(2, BI_FP);
@@ -141,7 +140,7 @@ var RSA = {};
 
   function intAt(s, i) {
     var c = BI_RC[s.charCodeAt(i)];
-    return c == null ? -1 : c;
+    return (c == null) ? -1 : c;
   }
 
   // (protected) copy this to r
@@ -154,7 +153,7 @@ var RSA = {};
   // (protected) set from integer value x, -DV <= x < DV
   function bnpFromInt(x) {
     this.t = 1;
-    this.s = x < 0 ? -1 : 0;
+    this.s = (x < 0) ? -1 : 0;
     if (x > 0) this[0] = x;
     else if (x < -1) this[0] = x + this.DV;
     else this.t = 0;
@@ -172,8 +171,7 @@ var RSA = {};
     var k;
     if (b == 16) k = 4;
     else if (b == 8) k = 3;
-    else if (b == 256)
-      k = 8; // byte array
+    else if (b == 256) k = 8; // byte array
     else if (b == 2) k = 1;
     else if (b == 32) k = 5;
     else if (b == 4) k = 2;
@@ -187,17 +185,19 @@ var RSA = {};
       mi = false,
       sh = 0;
     while (--i >= 0) {
-      var x = k == 8 ? s[i] & 0xff : intAt(s, i);
+      var x = (k == 8) ? s[i] & 0xff : intAt(s, i);
       if (x < 0) {
         if (s.charAt(i) == "-") mi = true;
         continue;
       }
       mi = false;
-      if (sh == 0) this[this.t++] = x;
+      if (sh == 0)
+        this[this.t++] = x;
       else if (sh + k > this.DB) {
         this[this.t - 1] |= (x & ((1 << (this.DB - sh)) - 1)) << sh;
-        this[this.t++] = x >> (this.DB - sh);
-      } else this[this.t - 1] |= x << sh;
+        this[this.t++] = (x >> (this.DB - sh));
+      } else
+        this[this.t - 1] |= x << sh;
       sh += k;
       if (sh >= this.DB) sh -= this.DB;
     }
@@ -226,11 +226,10 @@ var RSA = {};
     else if (b == 4) k = 2;
     else return this.toRadix(b);
     var km = (1 << k) - 1,
-      d,
-      m = false,
+      d, m = false,
       r = "",
       i = this.t;
-    var p = this.DB - ((i * this.DB) % k);
+    var p = this.DB - (i * this.DB) % k;
     if (i-- > 0) {
       if (p < this.DB && (d = this[i] >> p) > 0) {
         m = true;
@@ -263,7 +262,7 @@ var RSA = {};
 
   // (public) |this|
   function bnAbs() {
-    return this.s < 0 ? this.negate() : this;
+    return (this.s < 0) ? this.negate() : this;
   }
 
   // (public) return + if this > a, - if this < a, 0 if equal
@@ -272,8 +271,9 @@ var RSA = {};
     if (r != 0) return r;
     var i = this.t;
     r = i - a.t;
-    if (r != 0) return this.s < 0 ? -r : r;
-    while (--i >= 0) if ((r = this[i] - a[i]) != 0) return r;
+    if (r != 0) return (this.s < 0) ? -r : r;
+    while (--i >= 0)
+      if ((r = this[i] - a[i]) != 0) return r;
     return 0;
   }
 
@@ -307,9 +307,8 @@ var RSA = {};
   // (public) return the number of bits in "this"
   function bnBitLength() {
     if (this.t <= 0) return 0;
-    return (
-      this.DB * (this.t - 1) + nbits(this[this.t - 1] ^ (this.s & this.DM))
-    );
+    return this.DB * (this.t - 1) + nbits(this[this.t - 1] ^ (this.s & this
+      .DM));
   }
 
   // (protected) r = this << n*DB
@@ -395,7 +394,7 @@ var RSA = {};
       }
       c -= a.s;
     }
-    r.s = c < 0 ? -1 : 0;
+    r.s = (c < 0) ? -1 : 0;
     if (c < -1) r[i++] = this.DV + c;
     else if (c > 0) r[i++] = c;
     r.t = i;
@@ -419,14 +418,12 @@ var RSA = {};
   // (protected) r = this^2, r != this (HAC 14.16)
   function bnpSquareTo(r) {
     var x = this.abs();
-    var i = (r.t = 2 * x.t);
+    var i = r.t = 2 * x.t;
     while (--i >= 0) r[i] = 0;
     for (i = 0; i < x.t - 1; ++i) {
       var c = x.am(i, x[i], r, 2 * i, 0, 1);
-      if (
-        (r[i + x.t] += x.am(i + 1, 2 * x[i], r, 2 * i + 1, c, x.t - i - 1)) >=
-        x.DV
-      ) {
+      if ((r[i + x.t] += x.am(i + 1, 2 * x[i], r, 2 * i + 1, c, x.t - i -
+        1)) >= x.DV) {
         r[i + x.t] -= x.DV;
         r[i + x.t + 1] = 1;
       }
@@ -462,13 +459,13 @@ var RSA = {};
     var ys = y.t;
     var y0 = y[ys - 1];
     if (y0 == 0) return;
-    var yt = y0 * (1 << this.F1) + (ys > 1 ? y[ys - 2] >> this.F2 : 0);
+    var yt = y0 * (1 << this.F1) + ((ys > 1) ? y[ys - 2] >> this.F2 : 0);
     var d1 = this.FV / yt,
       d2 = (1 << this.F1) / yt,
       e = 1 << this.F2;
     var i = r.t,
       j = i - ys,
-      t = q == null ? nbi() : q;
+      t = (q == null) ? nbi() : q;
     y.dlShiftTo(j, t);
     if (r.compareTo(t) >= 0) {
       r[r.t++] = 1;
@@ -479,10 +476,9 @@ var RSA = {};
     while (y.t < ys) y[y.t++] = 0;
     while (--j >= 0) {
       // Estimate quotient digit
-      var qd =
-        r[--i] == y0 ? this.DM : Math.floor(r[i] * d1 + (r[i - 1] + e) * d2);
-      if ((r[i] += y.am(0, qd, r, j, 0, ys)) < qd) {
-        // Try it out
+      var qd = (r[--i] == y0) ? this.DM : Math.floor(r[i] * d1 + (r[i - 1] +
+        e) * d2);
+      if ((r[i] += y.am(0, qd, r, j, 0, ys)) < qd) { // Try it out
         y.dlShiftTo(j, t);
         r.subTo(t, r);
         while (r[i] < --qd) r.subTo(t, r);
@@ -557,12 +553,13 @@ var RSA = {};
     var y = x & 3; // y == 1/x mod 2^2
     y = (y * (2 - (x & 0xf) * y)) & 0xf; // y == 1/x mod 2^4
     y = (y * (2 - (x & 0xff) * y)) & 0xff; // y == 1/x mod 2^8
-    y = (y * (2 - (((x & 0xffff) * y) & 0xffff))) & 0xffff; // y == 1/x mod 2^16
+    y = (y * (2 - (((x & 0xffff) * y) & 0xffff))) &
+    0xffff; // y == 1/x mod 2^16
     // last step - calculate inverse mod DV directly;
     // assumes 16 < DB <= 32 and assumes ability to handle 48-bit ints
-    y = (y * (2 - ((x * y) % this.DV))) % this.DV; // y == 1/x mod 2^dbits
+    y = (y * (2 - x * y % this.DV)) % this.DV; // y == 1/x mod 2^dbits
     // we really want the negative inverse, and -DV < y < DV
-    return y > 0 ? this.DV - y : -y;
+    return (y > 0) ? this.DV - y : -y;
   }
 
   // Montgomery reduction
@@ -594,16 +591,13 @@ var RSA = {};
 
   // x = x/R mod m (HAC 14.32)
   function montReduce(x) {
-    while (x.t <= this.mt2)
-      // pad x so am has enough room later
+    while (x.t <= this.mt2) // pad x so am has enough room later
       x[x.t++] = 0;
     for (var i = 0; i < this.m.t; ++i) {
       // faster way of calculating u0 = x[i]*mp mod DV
       var j = x[i] & 0x7fff;
-      var u0 =
-        (j * this.mpl +
-          (((j * this.mph + (x[i] >> 15) * this.mpl) & this.um) << 15)) &
-        x.DM;
+      var u0 = (j * this.mpl + (((j * this.mph + (x[i] >> 15) * this.mpl) &
+        this.um) << 15)) & x.DM;
       // use am to combine the multiply-shift-add into one call
       j = i + this.m.t;
       x[j] += this.m.am(0, u0, x, i, 0, this.m.t);
@@ -638,7 +632,7 @@ var RSA = {};
 
   // (protected) true iff this is even
   function bnpIsEven() {
-    return (this.t > 0 ? this[0] & 1 : this.s) == 0;
+    return ((this.t > 0) ? (this[0] & 1) : this.s) == 0;
   }
 
   // (protected) this^e, e < 2^32, doing sqr and mul with "r" (HAC 14.79)
@@ -728,17 +722,17 @@ var RSA = {};
 
   // (public) return value as byte
   function bnByteValue() {
-    return this.t == 0 ? this.s : (this[0] << 24) >> 24;
+    return (this.t == 0) ? this.s : (this[0] << 24) >> 24;
   }
 
   // (public) return value as short (assumes DB>=16)
   function bnShortValue() {
-    return this.t == 0 ? this.s : (this[0] << 16) >> 16;
+    return (this.t == 0) ? this.s : (this[0] << 16) >> 16;
   }
 
   // (protected) return x s.t. r^x < DV
   function bnpChunkSize(r) {
-    return Math.floor((Math.LN2 * this.DB) / Math.log(r));
+    return Math.floor(Math.LN2 * this.DB / Math.log(r));
   }
 
   // (public) 0 if this == 0, 1 if this > 0
@@ -803,14 +797,13 @@ var RSA = {};
       if (a < 2) this.fromInt(1);
       else {
         this.fromNumber(a, c);
-        if (!this.testBit(a - 1))
-          // force MSB set
+        if (!this.testBit(a - 1)) // force MSB set
           this.bitwiseTo(BigInteger.ONE.shiftLeft(a - 1), op_or, this);
         if (this.isEven()) this.dAddOffset(1, 0); // force odd
         while (!this.isProbablePrime(b)) {
           this.dAddOffset(2, 0);
-          if (this.bitLength() > a)
-            this.subTo(BigInteger.ONE.shiftLeft(a - 1), this);
+          if (this.bitLength() > a) this.subTo(BigInteger.ONE.shiftLeft(a -
+            1), this);
         }
       }
     } else {
@@ -819,7 +812,7 @@ var RSA = {};
         t = a & 7;
       x.length = (a >> 3) + 1;
       b.nextBytes(x);
-      if (t > 0) x[0] &= (1 << t) - 1;
+      if (t > 0) x[0] &= ((1 << t) - 1);
       else x[0] = 0;
       this.fromString(x, 256);
     }
@@ -830,9 +823,8 @@ var RSA = {};
     var i = this.t,
       r = new Array();
     r[0] = this.s;
-    var p = this.DB - ((i * this.DB) % 8),
-      d,
-      k = 0;
+    var p = this.DB - (i * this.DB) % 8,
+      d, k = 0;
     if (i-- > 0) {
       if (p < this.DB && (d = this[i] >> p) != (this.s & this.DM) >> p)
         r[k++] = d | (this.s << (this.DB - p));
@@ -856,22 +848,20 @@ var RSA = {};
   }
 
   function bnEquals(a) {
-    return this.compareTo(a) == 0;
+    return (this.compareTo(a) == 0);
   }
 
   function bnMin(a) {
-    return this.compareTo(a) < 0 ? this : a;
+    return (this.compareTo(a) < 0) ? this : a;
   }
 
   function bnMax(a) {
-    return this.compareTo(a) > 0 ? this : a;
+    return (this.compareTo(a) > 0) ? this : a;
   }
 
   // (protected) r = this op a (bitwise)
   function bnpBitwiseTo(a, op, r) {
-    var i,
-      f,
-      m = Math.min(a.t, this.t);
+    var i, f, m = Math.min(a.t, this.t);
     for (i = 0; i < m; ++i) r[i] = op(this[i], a[i]);
     if (a.t < this.t) {
       f = a.s & this.DM;
@@ -1008,8 +998,8 @@ var RSA = {};
   // (public) true iff nth bit is set
   function bnTestBit(n) {
     var j = Math.floor(n / this.DB);
-    if (j >= this.t) return this.s != 0;
-    return (this[j] & (1 << (n % this.DB))) != 0;
+    if (j >= this.t) return (this.s != 0);
+    return ((this[j] & (1 << (n % this.DB))) != 0);
   }
 
   // (protected) this op (1<<n)
@@ -1061,7 +1051,7 @@ var RSA = {};
       }
       c += a.s;
     }
-    r.s = c < 0 ? -1 : 0;
+    r.s = (c < 0) ? -1 : 0;
     if (c > 0) r[i++] = c;
     else if (c < -1) r[i++] = this.DV + c;
     r.t = i;
@@ -1170,8 +1160,8 @@ var RSA = {};
     r.t = i;
     while (i > 0) r[--i] = 0;
     var j;
-    for (j = r.t - this.t; i < j; ++i)
-      r[i + this.t] = this.am(0, a[i], r, i, 0, this.t);
+    for (j = r.t - this.t; i < j; ++i) r[i + this.t] = this.am(0, a[i], r, i,
+      0, this.t);
     for (j = Math.min(a.t, n); i < j; ++i) this.am(0, a[i], r, i, 0, n - i);
     r.clamp();
   }
@@ -1180,7 +1170,7 @@ var RSA = {};
   // "this" should be the larger one if appropriate.
   function bnpMultiplyUpperTo(a, n, r) {
     --n;
-    var i = (r.t = this.t + a.t - n);
+    var i = r.t = this.t + a.t - n;
     r.s = 0; // assumes a,this >= 0
     while (--i >= 0) r[i] = 0;
     for (i = Math.max(n - this.t, 0); i < a.t; ++i)
@@ -1249,8 +1239,7 @@ var RSA = {};
   // (public) this^e % m (HAC 14.85)
   function bnModPow(e, m) {
     var i = e.bitLength(),
-      k,
-      r = nbv(1),
+      k, r = nbv(1),
       z;
     if (i <= 0) return r;
     else if (i < 18) k = 1;
@@ -1258,9 +1247,12 @@ var RSA = {};
     else if (i < 144) k = 4;
     else if (i < 768) k = 5;
     else k = 6;
-    if (i < 8) z = new Classic(m);
-    else if (m.isEven()) z = new Barrett(m);
-    else z = new Montgomery(m);
+    if (i < 8)
+      z = new Classic(m);
+    else if (m.isEven())
+      z = new Barrett(m);
+    else
+      z = new Montgomery(m);
 
     // precomputation
     var g = new Array(),
@@ -1279,8 +1271,7 @@ var RSA = {};
     }
 
     var j = e.t - 1,
-      w,
-      is1 = true,
+      w, is1 = true,
       r2 = nbi(),
       t;
     i = nbits(e[j]) - 1;
@@ -1300,8 +1291,7 @@ var RSA = {};
         i += this.DB;
         --j;
       }
-      if (is1) {
-        // ret == 1, don't bother squaring or multiplying it
+      if (is1) { // ret == 1, don't bother squaring or multiplying it
         g[w].copyTo(r);
         is1 = false;
       } else {
@@ -1335,8 +1325,8 @@ var RSA = {};
 
   // (public) gcd(this,a) (HAC 14.54)
   function bnGCD(a) {
-    var x = this.s < 0 ? this.negate() : this.clone();
-    var y = a.s < 0 ? a.negate() : a.clone();
+    var x = (this.s < 0) ? this.negate() : this.clone();
+    var y = (a.s < 0) ? a.negate() : a.clone();
     if (x.compareTo(y) < 0) {
       var t = x;
       x = y;
@@ -1369,10 +1359,11 @@ var RSA = {};
   function bnpModInt(n) {
     if (n <= 0) return 0;
     var d = this.DV % n,
-      r = this.s < 0 ? n - 1 : 0;
+      r = (this.s < 0) ? n - 1 : 0;
     if (this.t > 0)
       if (d == 0) r = this[0] % n;
-      else for (var i = this.t - 1; i >= 0; --i) r = (d * r + this[i]) % n;
+      else
+        for (var i = this.t - 1; i >= 0; --i) r = (d * r + this[i]) % n;
     return r;
   }
 
@@ -1427,25 +1418,24 @@ var RSA = {};
     else return d;
   }
 
-  var lowprimes = [
-    2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71,
-    73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151,
-    157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233,
-    239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317,
-    331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419,
-    421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503,
-    509, 521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 607,
-    613, 617, 619, 631, 641, 643, 647, 653, 659, 661, 673, 677, 683, 691, 701,
-    709, 719, 727, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797, 809, 811,
-    821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911,
-    919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997
+  var lowprimes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53,
+    59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131,
+    137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199,
+    211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281,
+    283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373,
+    379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457,
+    461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557,
+    563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617, 619, 631, 641,
+    643, 647, 653, 659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733,
+    739, 743, 751, 757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827,
+    829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929,
+    937, 941, 947, 953, 967, 971, 977, 983, 991, 997
   ];
   var lplim = (1 << 26) / lowprimes[lowprimes.length - 1];
 
   // (public) test primality with certainty >= 1-.5^t
   function bnIsProbablePrime(t) {
-    var i,
-      x = this.abs();
+    var i, x = this.abs();
     if (x.t == 1 && x[0] <= lowprimes[lowprimes.length - 1]) {
       for (i = 0; i < lowprimes.length; ++i)
         if (x[0] == lowprimes[i]) return true;
@@ -1458,7 +1448,8 @@ var RSA = {};
         j = i + 1;
       while (j < lowprimes.length && m < lplim) m *= lowprimes[j++];
       m = x.modInt(m);
-      while (i < j) if (m % lowprimes[i++] == 0) return false;
+      while (i < j)
+        if (m % lowprimes[i++] == 0) return false;
     }
     return x.millerRabin(t);
   }
@@ -1561,7 +1552,8 @@ var RSA = {};
   // Initialize arcfour context from key, an array of ints, each from [0..255]
   function ARC4init(key) {
     var i, j, t;
-    for (i = 0; i < 256; ++i) this.S[i] = i;
+    for (i = 0; i < 256; ++i)
+      this.S[i] = i;
     j = 0;
     for (i = 0; i < 256; ++i) {
       j = (j + this.S[i] + key[i % key.length]) & 255;
@@ -1609,16 +1601,18 @@ var RSA = {};
       // Extract entropy (2048 bits) from RNG if available
       var z = new Uint32Array(256);
       window.crypto.getRandomValues(z);
-      for (t = 0; t < z.length; ++t) rng_pool[rng_pptr++] = z[t] & 255;
+      for (t = 0; t < z.length; ++t)
+        rng_pool[rng_pptr++] = z[t] & 255;
     }
 
     // Use mouse events for entropy, if we do not have enough entropy by the time
     // we need it, entropy will be generated by Math.random.
-    var onMouseMoveListener = function (ev) {
+    var onMouseMoveListener = function(ev) {
       this.count = this.count || 0;
       if (this.count >= 256 || rng_pptr >= rng_psize) {
         if (window.removeEventListener)
-          window.removeEventListener("mousemove", onMouseMoveListener, false);
+          window.removeEventListener("mousemove", onMouseMoveListener,
+            false);
         else if (window.detachEvent)
           window.detachEvent("onmousemove", onMouseMoveListener);
         return;
@@ -1635,6 +1629,7 @@ var RSA = {};
       window.addEventListener("mousemove", onMouseMoveListener, false);
     else if (window.attachEvent)
       window.attachEvent("onmousemove", onMouseMoveListener);
+
   }
 
   function rng_get_byte() {
@@ -1683,14 +1678,15 @@ var RSA = {};
   }
 
   function byte2Hex(b) {
-    if (b < 0x10) return "0" + b.toString(16);
-    else return b.toString(16);
+    if (b < 0x10)
+      return "0" + b.toString(16);
+    else
+      return b.toString(16);
   }
 
   // PKCS#1 (type 2, random) pad input string s to n bytes, and return a bigint
   function pkcs1pad2(s, n, type) {
-    if (n < s.length + 11) {
-      // TODO: fix for utf-8
+    if (n < s.length + 11) { // TODO: fix for utf-8
       console.error("Message too long for RSA");
       return null;
     }
@@ -1698,10 +1694,9 @@ var RSA = {};
     var i = s.length - 1;
     while (i >= 0 && n > 0) {
       var c = s.charCodeAt(i--);
-      if (c < 128) {
-        // encode using utf-8
+      if (c < 128) { // encode using utf-8
         ba[--n] = c;
-      } else if (c > 127 && c < 2048) {
+      } else if ((c > 127) && (c < 2048)) {
         ba[--n] = (c & 63) | 128;
         ba[--n] = (c >> 6) | 192;
       } else {
@@ -1714,18 +1709,15 @@ var RSA = {};
     if (type == 2) {
       var rng = new SecureRandom();
       var x = new Array();
-      while (n > 2) {
-        // random non-zero pad
+      while (n > 2) { // random non-zero pad
         x[0] = 0;
         while (x[0] == 0) rng.nextBytes(x);
         ba[--n] = x[0];
       }
-    } else if (type == 0) {
-      // zero pad
+    } else if (type == 0) { // zero pad
       ba[--n] = 0;
     } else {
-      while (n > 2) {
-        // fixed non-zero pad
+      while (n > 2) { // fixed non-zero pad
         ba[--n] = 255;
       }
     }
@@ -1751,7 +1743,8 @@ var RSA = {};
     if (N != null && E != null && N.length > 0 && E.length > 0) {
       this.n = parseBigInt(N, 16);
       this.e = parseInt(E, 16);
-    } else console.error("Invalid RSA public key");
+    } else
+      console.error("Invalid RSA public key");
   }
 
   // Perform raw public operation on "x": return x^e (mod n)
@@ -1803,29 +1796,27 @@ var RSA = {};
   function pkcs1unpad2(d, n, type) {
     var b = d.toByteArray();
     var i = 0;
-    if (type == 0) {
-      // zero pad
+    if (type == 0) { // zero pad
       i = -1;
-    } else {
-      // #
+    } else { // #
       while (i < b.length && b[i] == 0) ++i;
-      if (b.length - i != n - 1 || b[i] != type) return null;
+      if (b.length - i != n - 1 || b[i] != type)
+        return null;
       ++i;
-      while (b[i] != 0) if (++i >= b.length) return null;
+      while (b[i] != 0)
+        if (++i >= b.length) return null;
     }
     var ret = "";
     while (++i < b.length) {
       var c = b[i] & 255;
-      if (c < 128) {
-        // utf-8 decode
+      if (c < 128) { // utf-8 decode
         ret += String.fromCharCode(c);
-      } else if (c > 191 && c < 224) {
+      } else if ((c > 191) && (c < 224)) {
         ret += String.fromCharCode(((c & 31) << 6) | (b[i + 1] & 63));
         ++i;
       } else {
-        ret += String.fromCharCode(
-          ((c & 15) << 12) | ((b[i + 1] & 63) << 6) | (b[i + 2] & 63)
-        );
+        ret += String.fromCharCode(((c & 15) << 12) | ((b[i + 1] & 63) << 6) |
+          (b[i + 2] & 63));
         i += 2;
       }
     }
@@ -1838,7 +1829,8 @@ var RSA = {};
       this.n = parseBigInt(N, 16);
       this.e = parseInt(E, 16);
       this.d = parseBigInt(D, 16);
-    } else console.error("Invalid RSA private key");
+    } else
+      console.error("Invalid RSA private key");
   }
 
   // Set the private key fields N, e, d and CRT params from hex strings
@@ -1852,7 +1844,8 @@ var RSA = {};
       this.dmp1 = parseBigInt(DP, 16);
       this.dmq1 = parseBigInt(DQ, 16);
       this.coeff = parseBigInt(C, 16);
-    } else console.error("Invalid RSA private key");
+    } else
+      console.error("Invalid RSA private key");
   }
 
   // Generate a new random private key B bits long, using public expt E
@@ -1864,21 +1857,13 @@ var RSA = {};
     for (;;) {
       for (;;) {
         this.p = new BigInteger(B - qs, 1, rng);
-        if (
-          this.p.subtract(BigInteger.ONE).gcd(ee).compareTo(BigInteger.ONE) ==
-            0 &&
-          this.p.isProbablePrime(10)
-        )
-          break;
+        if (this.p.subtract(BigInteger.ONE).gcd(ee).compareTo(BigInteger
+          .ONE) == 0 && this.p.isProbablePrime(10)) break;
       }
       for (;;) {
         this.q = new BigInteger(qs, 1, rng);
-        if (
-          this.q.subtract(BigInteger.ONE).gcd(ee).compareTo(BigInteger.ONE) ==
-            0 &&
-          this.q.isProbablePrime(10)
-        )
-          break;
+        if (this.q.subtract(BigInteger.ONE).gcd(ee).compareTo(BigInteger
+          .ONE) == 0 && this.q.isProbablePrime(10)) break;
       }
       if (this.p.compareTo(this.q) <= 0) {
         var t = this.p;
@@ -1901,17 +1886,15 @@ var RSA = {};
 
   // Perform raw private operation on "x": return x^d (mod n)
   function RSADoPrivate(x) {
-    if (this.p == null || this.q == null) return x.modPow(this.d, this.n);
+    if (this.p == null || this.q == null)
+      return x.modPow(this.d, this.n);
     // TODO: re-calculate any missing CRT params
     var xp = x.mod(this.p).modPow(this.dmp1, this.p);
     var xq = x.mod(this.q).modPow(this.dmq1, this.q);
 
-    while (xp.compareTo(xq) < 0) xp = xp.add(this.p);
-    return xp
-      .subtract(xq)
-      .multiply(this.coeff)
-      .mod(this.p)
-      .multiply(this.q)
+    while (xp.compareTo(xq) < 0)
+      xp = xp.add(this.p);
+    return xp.subtract(xq).multiply(this.coeff).mod(this.p).multiply(this.q)
       .add(xq);
   }
 
@@ -1962,9 +1945,10 @@ var RSA = {};
   //
   // ---
 
-  (function () {
+  (function() {
+
     // Generate a new random private key B bits long, using public expt E
-    var RSAGenerateAsync = function (B, E, callback) {
+    var RSAGenerateAsync = function(B, E, callback) {
       //var rng = new SeededRandom();
       var rng = new SecureRandom();
       var qs = B >> 1;
@@ -1973,8 +1957,8 @@ var RSA = {};
       var rsa = this;
       // These functions have non-descript names because they were originally for(;;) loops.
       // I don't know about cryptography to give them better names than loop1-4.
-      var loop1 = function () {
-        var loop4 = function () {
+      var loop1 = function() {
+        var loop4 = function() {
           if (rsa.p.compareTo(rsa.q) <= 0) {
             var t = rsa.p;
             rsa.p = rsa.q;
@@ -1989,21 +1973,19 @@ var RSA = {};
             rsa.dmp1 = rsa.d.mod(p1);
             rsa.dmq1 = rsa.d.mod(q1);
             rsa.coeff = rsa.q.modInverse(rsa.p);
-            setTimeout(function () {
-              callback();
+            setTimeout(function() {
+              callback()
             }, 0); // escape
           } else {
             setTimeout(loop1, 0);
           }
         };
-        var loop3 = function () {
+        var loop3 = function() {
           rsa.q = nbi();
-          rsa.q.fromNumberAsync(qs, 1, rng, function () {
-            rsa.q.subtract(BigInteger.ONE).gcda(ee, function (r) {
-              if (
-                r.compareTo(BigInteger.ONE) == 0 &&
-                rsa.q.isProbablePrime(10)
-              ) {
+          rsa.q.fromNumberAsync(qs, 1, rng, function() {
+            rsa.q.subtract(BigInteger.ONE).gcda(ee, function(r) {
+              if (r.compareTo(BigInteger.ONE) == 0 && rsa.q
+                .isProbablePrime(10)) {
                 setTimeout(loop4, 0);
               } else {
                 setTimeout(loop3, 0);
@@ -2011,14 +1993,12 @@ var RSA = {};
             });
           });
         };
-        var loop2 = function () {
+        var loop2 = function() {
           rsa.p = nbi();
-          rsa.p.fromNumberAsync(B - qs, 1, rng, function () {
-            rsa.p.subtract(BigInteger.ONE).gcda(ee, function (r) {
-              if (
-                r.compareTo(BigInteger.ONE) == 0 &&
-                rsa.p.isProbablePrime(10)
-              ) {
+          rsa.p.fromNumberAsync(B - qs, 1, rng, function() {
+            rsa.p.subtract(BigInteger.ONE).gcda(ee, function(r) {
+              if (r.compareTo(BigInteger.ONE) == 0 && rsa.p
+                .isProbablePrime(10)) {
                 setTimeout(loop3, 0);
               } else {
                 setTimeout(loop2, 0);
@@ -2033,9 +2013,9 @@ var RSA = {};
     RSAKey.prototype.generateAsync = RSAGenerateAsync;
 
     // Public API method
-    var bnGCDAsync = function (a, callback) {
-      var x = this.s < 0 ? this.negate() : this.clone();
-      var y = a.s < 0 ? a.negate() : a.clone();
+    var bnGCDAsync = function(a, callback) {
+      var x = (this.s < 0) ? this.negate() : this.clone();
+      var y = (a.s < 0) ? a.negate() : a.clone();
       if (x.compareTo(y) < 0) {
         var t = x;
         x = y;
@@ -2053,7 +2033,7 @@ var RSA = {};
         y.rShiftTo(g, y);
       }
       // Workhorse of the algorithm, gets called 200 - 800 times per 512 bit keygen.
-      var gcda1 = function () {
+      var gcda1 = function() {
         if ((i = x.getLowestSetBit()) > 0) {
           x.rShiftTo(i, x);
         }
@@ -2069,8 +2049,8 @@ var RSA = {};
         }
         if (!(x.signum() > 0)) {
           if (g > 0) y.lShiftTo(g, y);
-          setTimeout(function () {
-            callback(y);
+          setTimeout(function() {
+            callback(y)
           }, 0); // escape
         } else {
           setTimeout(gcda1, 0);
@@ -2081,7 +2061,7 @@ var RSA = {};
     BigInteger.prototype.gcda = bnGCDAsync;
 
     // (protected) alternate constructor
-    var bnpFromNumberAsync = function (a, b, c, callback) {
+    var bnpFromNumberAsync = function(a, b, c, callback) {
       if ("number" == typeof b) {
         if (a < 2) {
           this.fromInt(1);
@@ -2094,13 +2074,13 @@ var RSA = {};
             this.dAddOffset(1, 0);
           }
           var bnp = this;
-          var bnpfn1 = function () {
+          var bnpfn1 = function() {
             bnp.dAddOffset(2, 0);
-            if (bnp.bitLength() > a)
-              bnp.subTo(BigInteger.ONE.shiftLeft(a - 1), bnp);
+            if (bnp.bitLength() > a) bnp.subTo(BigInteger.ONE.shiftLeft(
+              a - 1), bnp);
             if (bnp.isProbablePrime(b)) {
-              setTimeout(function () {
-                callback();
+              setTimeout(function() {
+                callback()
               }, 0); // escape
             } else {
               setTimeout(bnpfn1, 0);
@@ -2113,12 +2093,13 @@ var RSA = {};
           t = a & 7;
         x.length = (a >> 3) + 1;
         b.nextBytes(x);
-        if (t > 0) x[0] &= (1 << t) - 1;
+        if (t > 0) x[0] &= ((1 << t) - 1);
         else x[0] = 0;
         this.fromString(x, 256);
       }
     };
     BigInteger.prototype.fromNumberAsync = bnpFromNumberAsync;
+
   })();
   var b64map =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -2145,7 +2126,7 @@ var RSA = {};
 
   // convert a base64 string to hex
   function b64tohex(s) {
-    var ret = "";
+    var ret = ""
     var i;
     var k = 0; // b64 state, 0-3
     var slop;
@@ -2172,7 +2153,8 @@ var RSA = {};
         k = 0;
       }
     }
-    if (k == 1) ret += int2char(slop << 2);
+    if (k == 1)
+      ret += int2char(slop << 2);
     return ret;
   }
 
@@ -2196,18 +2178,18 @@ var RSA = {};
 
   var L = JSX,
     OP = Object.prototype,
-    FUNCTION_TOSTRING = "[object Function]",
+    FUNCTION_TOSTRING = '[object Function]',
     ADD = ["toString", "valueOf"];
 
-  JSX.env.parseUA = function (agent) {
-    var numberify = function (s) {
+  JSX.env.parseUA = function(agent) {
+
+    var numberify = function(s) {
         var c = 0;
-        return parseFloat(
-          s.replace(/\./g, function () {
-            return c++ == 1 ? "" : ".";
-          })
-        );
+        return parseFloat(s.replace(/\./g, function() {
+          return (c++ == 1) ? '' : '.';
+        }));
       },
+
       nav = navigator,
       o = {
         ie: 0,
@@ -2226,33 +2208,36 @@ var RSA = {};
         caja: nav && nav.cajaVersion,
         secure: false,
         os: null
+
       },
+
       ua = agent || (navigator && navigator.userAgent),
       loc = window && window.location,
       href = loc && loc.href,
       m;
 
-    o.secure = href && href.toLowerCase().indexOf("https") === 0;
+    o.secure = href && (href.toLowerCase().indexOf("https") === 0);
 
     if (ua) {
-      if (/windows|win32/i.test(ua)) {
-        o.os = "windows";
-      } else if (/macintosh/i.test(ua)) {
-        o.os = "macintosh";
-      } else if (/rhino/i.test(ua)) {
-        o.os = "rhino";
+
+      if ((/windows|win32/i).test(ua)) {
+        o.os = 'windows';
+      } else if ((/macintosh/i).test(ua)) {
+        o.os = 'macintosh';
+      } else if ((/rhino/i).test(ua)) {
+        o.os = 'rhino';
       }
-      if (/KHTML/.test(ua)) {
+      if ((/KHTML/).test(ua)) {
         o.webkit = 1;
       }
       m = ua.match(/AppleWebKit\/([^\s]*)/);
       if (m && m[1]) {
         o.webkit = numberify(m[1]);
         if (/ Mobile\//.test(ua)) {
-          o.mobile = "Apple"; // iPhone or iPod Touch
+          o.mobile = 'Apple'; // iPhone or iPod Touch
           m = ua.match(/OS ([^\s]*)/);
           if (m && m[1]) {
-            m = numberify(m[1].replace("_", "."));
+            m = numberify(m[1].replace('_', '.'));
           }
           o.ios = m;
           o.ipad = o.ipod = o.iphone = 0;
@@ -2266,14 +2251,14 @@ var RSA = {};
             o.mobile = m[0];
           }
           if (/webOS/.test(ua)) {
-            o.mobile = "WebOS";
+            o.mobile = 'WebOS';
             m = ua.match(/webOS\/([^\s]*);/);
             if (m && m[1]) {
               o.webos = numberify(m[1]);
             }
           }
           if (/ Android/.test(ua)) {
-            o.mobile = "Android";
+            o.mobile = 'Android';
             m = ua.match(/Android ([^\s]*);/);
             if (m && m[1]) {
               o.android = numberify(m[1]);
@@ -2302,13 +2287,11 @@ var RSA = {};
           if (m) {
             o.mobile = m[0]; // ex: Opera Mini/2.0.4509/1316
           }
-        } else {
-          // not opera or webkit
+        } else { // not opera or webkit
           m = ua.match(/MSIE\s([^;]*)/);
           if (m && m[1]) {
             o.ie = numberify(m[1]);
-          } else {
-            // not opera, webkit, or ie
+          } else { // not opera, webkit, or ie
             m = ua.match(/Gecko\/([^\s]*)/);
             if (m) {
               o.gecko = 1; // Gecko detected, look for revision
@@ -2326,33 +2309,30 @@ var RSA = {};
 
   JSX.env.ua = JSX.env.parseUA();
 
-  JSX.isFunction = function (o) {
-    return (
-      typeof o === "function" || OP.toString.apply(o) === FUNCTION_TOSTRING
-    );
+  JSX.isFunction = function(o) {
+    return (typeof o === 'function') || OP.toString.apply(o) ===
+      FUNCTION_TOSTRING;
   };
 
-  JSX._IEEnumFix = JSX.env.ua.ie
-    ? function (r, s) {
-        var i, fname, f;
-        for (i = 0; i < ADD.length; i = i + 1) {
-          fname = ADD[i];
-          f = s[fname];
+  JSX._IEEnumFix = (JSX.env.ua.ie) ? function(r, s) {
+    var i, fname, f;
+    for (i = 0; i < ADD.length; i = i + 1) {
 
-          if (L.isFunction(f) && f != OP[fname]) {
-            r[fname] = f;
-          }
-        }
+      fname = ADD[i];
+      f = s[fname];
+
+      if (L.isFunction(f) && f != OP[fname]) {
+        r[fname] = f;
       }
-    : function () {};
-
-  JSX.extend = function (subc, superc, overrides) {
-    if (!superc || !subc) {
-      throw new Error(
-        "extend failed, please check that " + "all dependencies are included."
-      );
     }
-    var F = function () {},
+  } : function() {};
+
+  JSX.extend = function(subc, superc, overrides) {
+    if (!superc || !subc) {
+      throw new Error("extend failed, please check that " +
+        "all dependencies are included.");
+    }
+    var F = function() {},
       i;
     F.prototype = superc.prototype;
     subc.prototype = new F();
@@ -2394,7 +2374,7 @@ var RSA = {};
    * @license <a href="http://kjur.github.io/jsrsasign/license/">MIT License</a>
    */
 
-  /**
+  /** 
    * kjur's class library name space
    * <p>
    * This name space provides following name spaces:
@@ -2460,20 +2440,20 @@ var RSA = {};
    * @classs ASN1 utilities class
    * @since asn1 1.0.2
    */
-  KJUR.asn1.ASN1Util = new (function () {
-    this.integerToByteHex = function (i) {
+  KJUR.asn1.ASN1Util = new function() {
+    this.integerToByteHex = function(i) {
       var h = i.toString(16);
-      if (h.length % 2 == 1) h = "0" + h;
+      if ((h.length % 2) == 1) h = '0' + h;
       return h;
     };
-    this.bigIntToMinTwosComplementsHex = function (bigIntegerValue) {
+    this.bigIntToMinTwosComplementsHex = function(bigIntegerValue) {
       var h = bigIntegerValue.toString(16);
-      if (h.substr(0, 1) != "-") {
+      if (h.substr(0, 1) != '-') {
         if (h.length % 2 == 1) {
-          h = "0" + h;
+          h = '0' + h;
         } else {
           if (!h.match(/^[0-7]/)) {
-            h = "00" + h;
+            h = '00' + h;
           }
         }
       } else {
@@ -2486,13 +2466,13 @@ var RSA = {};
             xorLen += 2;
           }
         }
-        var hMask = "";
+        var hMask = '';
         for (var i = 0; i < xorLen; i++) {
-          hMask += "f";
+          hMask += 'f';
         }
         var biMask = new BigInteger(hMask, 16);
         var biNeg = biMask.xor(bigIntegerValue).add(BigInteger.ONE);
-        h = biNeg.toString(16).replace(/^-/, "");
+        h = biNeg.toString(16).replace(/^-/, '');
       }
       return h;
     };
@@ -2512,23 +2492,17 @@ var RSA = {};
      * YWFh
      * -----END PRIVATE KEY-----
      */
-    this.getPEMStringFromHex = function (dataHex, pemHeader) {
+    this.getPEMStringFromHex = function(dataHex, pemHeader) {
       var dataWA = CryptoJS.enc.Hex.parse(dataHex);
 
       var dataB64 = CryptoJS.enc.Base64.stringify(dataWA);
       var pemBody = dataB64.replace(/(.{64})/g, "$1\r\n");
-      pemBody = pemBody.replace(/\r\n$/, "");
-      return (
-        "-----BEGIN " +
-        pemHeader +
-        "-----\r\n" +
+      pemBody = pemBody.replace(/\r\n$/, '');
+      return "-----BEGIN " + pemHeader + "-----\r\n" +
         pemBody +
-        "\r\n-----END " +
-        pemHeader +
-        "-----\r\n"
-      );
+        "\r\n-----END " + pemHeader + "-----\r\n";
     };
-  })();
+  };
 
   // ********************************************************************
   //  Abstract ASN.1 Classes
@@ -2547,12 +2521,12 @@ var RSA = {};
    * @property {String} hV hexadecimal string of ASN.1 TLV value(V)
    * @description
    */
-  KJUR.asn1.ASN1Object = function () {
+  KJUR.asn1.ASN1Object = function() {
     var isModified = true;
     var hTLV = null;
-    var hT = "00";
-    var hL = "00";
-    var hV = "";
+    var hT = '00'
+    var hL = '00';
+    var hV = '';
 
     /**
      * get hexadecimal ASN.1 TLV length(L) bytes from TLV value(V)
@@ -2561,12 +2535,13 @@ var RSA = {};
      * @function
      * @return {String} hexadecimal string of ASN.1 TLV length(L)
      */
-    this.getLengthHexFromValue = function () {
+    this.getLengthHexFromValue = function() {
       if (typeof this.hV == "undefined" || this.hV == null) {
         throw "this.hV is null or undefined.";
       }
       if (this.hV.length % 2 == 1) {
-        throw "value hex must be even length: n=" + hV.length + ",v=" + this.hV;
+        throw "value hex must be even length: n=" + hV.length + ",v=" +
+          this.hV;
       }
       var n = this.hV.length / 2;
       var hN = n.toString(16);
@@ -2578,9 +2553,8 @@ var RSA = {};
       } else {
         var hNlen = hN.length / 2;
         if (hNlen > 15) {
-          throw (
-            "ASN.1 length too long to represent by 8x: n = " + n.toString(16)
-          );
+          throw "ASN.1 length too long to represent by 8x: n = " + n
+            .toString(16);
         }
         var head = 128 + hNlen;
         return head.toString(16) + hN;
@@ -2594,7 +2568,7 @@ var RSA = {};
      * @function
      * @return {String} hexadecimal string of ASN.1 TLV
      */
-    this.getEncodedHex = function () {
+    this.getEncodedHex = function() {
       if (this.hTLV == null || this.isModified) {
         this.hV = this.getFreshValueHex();
         this.hL = this.getLengthHexFromValue();
@@ -2612,13 +2586,13 @@ var RSA = {};
      * @function
      * @return {String} hexadecimal string of ASN.1 TLV value(V) bytes
      */
-    this.getValueHex = function () {
+    this.getValueHex = function() {
       this.getEncodedHex();
       return this.hV;
-    };
+    }
 
-    this.getFreshValueHex = function () {
-      return "";
+    this.getFreshValueHex = function() {
+      return '';
     };
   };
 
@@ -2640,7 +2614,7 @@ var RSA = {};
    * </ul>
    * NOTE: 'params' can be omitted.
    */
-  KJUR.asn1.DERAbstractString = function (params) {
+  KJUR.asn1.DERAbstractString = function(params) {
     KJUR.asn1.DERAbstractString.superclass.constructor.call(this);
     var s = null;
     var hV = null;
@@ -2652,7 +2626,7 @@ var RSA = {};
      * @function
      * @return {String} string value of this string object
      */
-    this.getString = function () {
+    this.getString = function() {
       return this.s;
     };
 
@@ -2663,7 +2637,7 @@ var RSA = {};
      * @function
      * @param {String} newS value by a string to set
      */
-    this.setString = function (newS) {
+    this.setString = function(newS) {
       this.hTLV = null;
       this.isModified = true;
       this.s = newS;
@@ -2677,22 +2651,22 @@ var RSA = {};
      * @function
      * @param {String} newHexString value by a hexadecimal string to set
      */
-    this.setStringHex = function (newHexString) {
+    this.setStringHex = function(newHexString) {
       this.hTLV = null;
       this.isModified = true;
       this.s = null;
       this.hV = newHexString;
     };
 
-    this.getFreshValueHex = function () {
+    this.getFreshValueHex = function() {
       return this.hV;
     };
 
     if (typeof params != "undefined") {
-      if (typeof params["str"] != "undefined") {
-        this.setString(params["str"]);
-      } else if (typeof params["hex"] != "undefined") {
-        this.setStringHex(params["hex"]);
+      if (typeof params['str'] != "undefined") {
+        this.setString(params['str']);
+      } else if (typeof params['hex'] != "undefined") {
+        this.setStringHex(params['hex']);
       }
     }
   };
@@ -2709,34 +2683,34 @@ var RSA = {};
    * @description
    * @see KJUR.asn1.ASN1Object - superclass
    */
-  KJUR.asn1.DERAbstractTime = function (params) {
+  KJUR.asn1.DERAbstractTime = function(params) {
     KJUR.asn1.DERAbstractTime.superclass.constructor.call(this);
     var s = null;
     var date = null;
 
     // --- PRIVATE METHODS --------------------
-    this.localDateToUTC = function (d) {
-      utc = d.getTime() + d.getTimezoneOffset() * 60000;
+    this.localDateToUTC = function(d) {
+      utc = d.getTime() + (d.getTimezoneOffset() * 60000);
       var utcDate = new Date(utc);
       return utcDate;
     };
 
-    this.formatDate = function (dateObject, type) {
+    this.formatDate = function(dateObject, type) {
       var pad = this.zeroPadding;
       var d = this.localDateToUTC(dateObject);
       var year = String(d.getFullYear());
-      if (type == "utc") year = year.substr(2, 2);
+      if (type == 'utc') year = year.substr(2, 2);
       var month = pad(String(d.getMonth() + 1), 2);
       var day = pad(String(d.getDate()), 2);
       var hour = pad(String(d.getHours()), 2);
       var min = pad(String(d.getMinutes()), 2);
       var sec = pad(String(d.getSeconds()), 2);
-      return year + month + day + hour + min + sec + "Z";
+      return year + month + day + hour + min + sec + 'Z';
     };
 
-    this.zeroPadding = function (s, len) {
+    this.zeroPadding = function(s, len) {
       if (s.length >= len) return s;
-      return new Array(len - s.length + 1).join("0") + s;
+      return new Array(len - s.length + 1).join('0') + s;
     };
 
     // --- PUBLIC METHODS --------------------
@@ -2747,7 +2721,7 @@ var RSA = {};
      * @function
      * @return {String} string value of this time object
      */
-    this.getString = function () {
+    this.getString = function() {
       return this.s;
     };
 
@@ -2758,7 +2732,7 @@ var RSA = {};
      * @function
      * @param {String} newS value by a string to set such like "130430235959Z"
      */
-    this.setString = function (newS) {
+    this.setString = function(newS) {
       this.hTLV = null;
       this.isModified = true;
       this.s = newS;
@@ -2777,14 +2751,13 @@ var RSA = {};
      * @param {Integer} min minutes of date
      * @param {Integer} sec seconds of date
      */
-    this.setByDateValue = function (year, month, day, hour, min, sec) {
-      var dateObject = new Date(
-        Date.UTC(year, month - 1, day, hour, min, sec, 0)
-      );
+    this.setByDateValue = function(year, month, day, hour, min, sec) {
+      var dateObject = new Date(Date.UTC(year, month - 1, day, hour, min,
+        sec, 0));
       this.setByDate(dateObject);
     };
 
-    this.getFreshValueHex = function () {
+    this.getFreshValueHex = function() {
       return this.hV;
     };
   };
@@ -2801,7 +2774,7 @@ var RSA = {};
    * @description
    * @see KJUR.asn1.ASN1Object - superclass
    */
-  KJUR.asn1.DERAbstractStructured = function (params) {
+  KJUR.asn1.DERAbstractStructured = function(params) {
     KJUR.asn1.DERAbstractString.superclass.constructor.call(this);
     var asn1Array = null;
 
@@ -2812,7 +2785,7 @@ var RSA = {};
      * @function
      * @param {array} asn1ObjectArray array of ASN1Object to set
      */
-    this.setByASN1ObjectArray = function (asn1ObjectArray) {
+    this.setByASN1ObjectArray = function(asn1ObjectArray) {
       this.hTLV = null;
       this.isModified = true;
       this.asn1Array = asn1ObjectArray;
@@ -2825,7 +2798,7 @@ var RSA = {};
      * @function
      * @param {ASN1Object} asn1Object to add
      */
-    this.appendASN1Object = function (asn1Object) {
+    this.appendASN1Object = function(asn1Object) {
       this.hTLV = null;
       this.isModified = true;
       this.asn1Array.push(asn1Object);
@@ -2833,12 +2806,13 @@ var RSA = {};
 
     this.asn1Array = new Array();
     if (typeof params != "undefined") {
-      if (typeof params["array"] != "undefined") {
-        this.asn1Array = params["array"];
+      if (typeof params['array'] != "undefined") {
+        this.asn1Array = params['array'];
       }
     }
   };
   JSX.extend(KJUR.asn1.DERAbstractStructured, KJUR.asn1.ASN1Object);
+
 
   // ********************************************************************
   //  ASN.1 Object Classes
@@ -2853,7 +2827,7 @@ var RSA = {};
    * @description
    * @see KJUR.asn1.ASN1Object - superclass
    */
-  KJUR.asn1.DERBoolean = function () {
+  KJUR.asn1.DERBoolean = function() {
     KJUR.asn1.DERBoolean.superclass.constructor.call(this);
     this.hT = "01";
     this.hTLV = "0101ff";
@@ -2877,7 +2851,7 @@ var RSA = {};
    * </ul>
    * NOTE: 'params' can be omitted.
    */
-  KJUR.asn1.DERInteger = function (params) {
+  KJUR.asn1.DERInteger = function(params) {
     KJUR.asn1.DERInteger.superclass.constructor.call(this);
     this.hT = "02";
 
@@ -2888,11 +2862,11 @@ var RSA = {};
      * @function
      * @param {BigInteger} bigIntegerValue to set
      */
-    this.setByBigInteger = function (bigIntegerValue) {
+    this.setByBigInteger = function(bigIntegerValue) {
       this.hTLV = null;
       this.isModified = true;
-      this.hV =
-        KJUR.asn1.ASN1Util.bigIntToMinTwosComplementsHex(bigIntegerValue);
+      this.hV = KJUR.asn1.ASN1Util.bigIntToMinTwosComplementsHex(
+        bigIntegerValue);
     };
 
     /**
@@ -2902,7 +2876,7 @@ var RSA = {};
      * @function
      * @param {Integer} integer value to set
      */
-    this.setByInteger = function (intValue) {
+    this.setByInteger = function(intValue) {
       var bi = new BigInteger(String(intValue), 10);
       this.setByBigInteger(bi);
     };
@@ -2918,21 +2892,21 @@ var RSA = {};
      * NOTE: Value shall be represented by minimum octet length of
      * two's complement representation.
      */
-    this.setValueHex = function (newHexString) {
+    this.setValueHex = function(newHexString) {
       this.hV = newHexString;
     };
 
-    this.getFreshValueHex = function () {
+    this.getFreshValueHex = function() {
       return this.hV;
     };
 
     if (typeof params != "undefined") {
-      if (typeof params["bigint"] != "undefined") {
-        this.setByBigInteger(params["bigint"]);
-      } else if (typeof params["int"] != "undefined") {
-        this.setByInteger(params["int"]);
-      } else if (typeof params["hex"] != "undefined") {
-        this.setValueHex(params["hex"]);
+      if (typeof params['bigint'] != "undefined") {
+        this.setByBigInteger(params['bigint']);
+      } else if (typeof params['int'] != "undefined") {
+        this.setByInteger(params['int']);
+      } else if (typeof params['hex'] != "undefined") {
+        this.setValueHex(params['hex']);
       }
     }
   };
@@ -2955,7 +2929,7 @@ var RSA = {};
    * </ul>
    * NOTE: 'params' can be omitted.
    */
-  KJUR.asn1.DERBitString = function (params) {
+  KJUR.asn1.DERBitString = function(params) {
     KJUR.asn1.DERBitString.superclass.constructor.call(this);
     this.hT = "03";
 
@@ -2966,9 +2940,8 @@ var RSA = {};
      * @function
      * @param {String} newHexStringIncludingUnusedBits
      */
-    this.setHexValueIncludingUnusedBits = function (
-      newHexStringIncludingUnusedBits
-    ) {
+    this.setHexValueIncludingUnusedBits = function(
+      newHexStringIncludingUnusedBits) {
       this.hTLV = null;
       this.isModified = true;
       this.hV = newHexStringIncludingUnusedBits;
@@ -2982,7 +2955,7 @@ var RSA = {};
      * @param {Integer} unusedBits
      * @param {String} hValue
      */
-    this.setUnusedBitsAndHexValue = function (unusedBits, hValue) {
+    this.setUnusedBitsAndHexValue = function(unusedBits, hValue) {
       if (unusedBits < 0 || 7 < unusedBits) {
         throw "unused bits shall be from 0 to 7: u = " + unusedBits;
       }
@@ -3003,23 +2976,23 @@ var RSA = {};
      * 'binaryValue'. <br/>
      * NOTE: Trailing zeros '0' will be ignored.
      */
-    this.setByBinaryString = function (binaryString) {
-      binaryString = binaryString.replace(/0+$/, "");
-      var unusedBits = 8 - (binaryString.length % 8);
+    this.setByBinaryString = function(binaryString) {
+      binaryString = binaryString.replace(/0+$/, '');
+      var unusedBits = 8 - binaryString.length % 8;
       if (unusedBits == 8) unusedBits = 0;
       for (var i = 0; i <= unusedBits; i++) {
-        binaryString += "0";
+        binaryString += '0';
       }
-      var h = "";
+      var h = '';
       for (var i = 0; i < binaryString.length - 1; i += 8) {
         var b = binaryString.substr(i, 8);
         var x = parseInt(b, 2).toString(16);
-        if (x.length == 1) x = "0" + x;
+        if (x.length == 1) x = '0' + x;
         h += x;
       }
       this.hTLV = null;
       this.isModified = true;
-      this.hV = "0" + unusedBits + h;
+      this.hV = '0' + unusedBits + h;
     };
 
     /**
@@ -3031,13 +3004,13 @@ var RSA = {};
      * @description
      * NOTE: Trailing falses will be ignored.
      */
-    this.setByBooleanArray = function (booleanArray) {
-      var s = "";
+    this.setByBooleanArray = function(booleanArray) {
+      var s = '';
       for (var i = 0; i < booleanArray.length; i++) {
         if (booleanArray[i] == true) {
-          s += "1";
+          s += '1';
         } else {
-          s += "0";
+          s += '0';
         }
       }
       this.setByBinaryString(s);
@@ -3053,7 +3026,7 @@ var RSA = {};
      * @description
      * This static method may be useful to initialize boolean array.
      */
-    this.newFalseArray = function (nLength) {
+    this.newFalseArray = function(nLength) {
       var a = new Array(nLength);
       for (var i = 0; i < nLength; i++) {
         a[i] = false;
@@ -3061,17 +3034,17 @@ var RSA = {};
       return a;
     };
 
-    this.getFreshValueHex = function () {
+    this.getFreshValueHex = function() {
       return this.hV;
     };
 
     if (typeof params != "undefined") {
-      if (typeof params["hex"] != "undefined") {
-        this.setHexValueIncludingUnusedBits(params["hex"]);
-      } else if (typeof params["bin"] != "undefined") {
-        this.setByBinaryString(params["bin"]);
-      } else if (typeof params["array"] != "undefined") {
-        this.setByBooleanArray(params["array"]);
+      if (typeof params['hex'] != "undefined") {
+        this.setHexValueIncludingUnusedBits(params['hex']);
+      } else if (typeof params['bin'] != "undefined") {
+        this.setByBinaryString(params['bin']);
+      } else if (typeof params['array'] != "undefined") {
+        this.setByBooleanArray(params['array']);
       }
     }
   };
@@ -3087,7 +3060,7 @@ var RSA = {};
    * @description
    * @see KJUR.asn1.DERAbstractString - superclass
    */
-  KJUR.asn1.DEROctetString = function (params) {
+  KJUR.asn1.DEROctetString = function(params) {
     KJUR.asn1.DEROctetString.superclass.constructor.call(this, params);
     this.hT = "04";
   };
@@ -3102,7 +3075,7 @@ var RSA = {};
    * @description
    * @see KJUR.asn1.ASN1Object - superclass
    */
-  KJUR.asn1.DERNull = function () {
+  KJUR.asn1.DERNull = function() {
     KJUR.asn1.DERNull.superclass.constructor.call(this);
     this.hT = "05";
     this.hTLV = "0500";
@@ -3126,28 +3099,28 @@ var RSA = {};
    * </ul>
    * NOTE: 'params' can be omitted.
    */
-  KJUR.asn1.DERObjectIdentifier = function (params) {
-    var itox = function (i) {
+  KJUR.asn1.DERObjectIdentifier = function(params) {
+    var itox = function(i) {
       var h = i.toString(16);
-      if (h.length == 1) h = "0" + h;
+      if (h.length == 1) h = '0' + h;
       return h;
     };
-    var roidtox = function (roid) {
-      var h = "";
+    var roidtox = function(roid) {
+      var h = '';
       var bi = new BigInteger(roid, 10);
       var b = bi.toString(2);
-      var padLen = 7 - (b.length % 7);
+      var padLen = 7 - b.length % 7;
       if (padLen == 7) padLen = 0;
-      var bPad = "";
-      for (var i = 0; i < padLen; i++) bPad += "0";
+      var bPad = '';
+      for (var i = 0; i < padLen; i++) bPad += '0';
       b = bPad + b;
       for (var i = 0; i < b.length - 1; i += 7) {
         var b8 = b.substr(i, 7);
-        if (i != b.length - 7) b8 = "1" + b8;
+        if (i != b.length - 7) b8 = '1' + b8;
         h += itox(parseInt(b8, 2));
       }
       return h;
-    };
+    }
 
     KJUR.asn1.DERObjectIdentifier.superclass.constructor.call(this);
     this.hT = "06";
@@ -3159,7 +3132,7 @@ var RSA = {};
      * @function
      * @param {String} newHexString hexadecimal value of OID bytes
      */
-    this.setValueHex = function (newHexString) {
+    this.setValueHex = function(newHexString) {
       this.hTLV = null;
       this.isModified = true;
       this.s = null;
@@ -3173,12 +3146,12 @@ var RSA = {};
      * @function
      * @param {String} oidString OID string (ex. 2.5.4.13)
      */
-    this.setValueOidString = function (oidString) {
+    this.setValueOidString = function(oidString) {
       if (!oidString.match(/^[0-9.]+$/)) {
         throw "malformed oid string: " + oidString;
       }
-      var h = "";
-      var a = oidString.split(".");
+      var h = '';
+      var a = oidString.split('.');
       var i0 = parseInt(a[0]) * 40 + parseInt(a[1]);
       h += itox(i0);
       a.splice(0, 2);
@@ -3202,8 +3175,9 @@ var RSA = {};
      * OID name shall be defined in 'KJUR.asn1.x509.OID.name2oidList'.
      * Otherwise raise error.
      */
-    this.setValueName = function (oidName) {
-      if (typeof KJUR.asn1.x509.OID.name2oidList[oidName] != "undefined") {
+    this.setValueName = function(oidName) {
+      if (typeof KJUR.asn1.x509.OID.name2oidList[oidName] !=
+        "undefined") {
         var oid = KJUR.asn1.x509.OID.name2oidList[oidName];
         this.setValueOidString(oid);
       } else {
@@ -3211,17 +3185,17 @@ var RSA = {};
       }
     };
 
-    this.getFreshValueHex = function () {
+    this.getFreshValueHex = function() {
       return this.hV;
     };
 
     if (typeof params != "undefined") {
-      if (typeof params["oid"] != "undefined") {
-        this.setValueOidString(params["oid"]);
-      } else if (typeof params["hex"] != "undefined") {
-        this.setValueHex(params["hex"]);
-      } else if (typeof params["name"] != "undefined") {
-        this.setValueName(params["name"]);
+      if (typeof params['oid'] != "undefined") {
+        this.setValueOidString(params['oid']);
+      } else if (typeof params['hex'] != "undefined") {
+        this.setValueHex(params['hex']);
+      } else if (typeof params['name'] != "undefined") {
+        this.setValueName(params['name']);
       }
     }
   };
@@ -3237,7 +3211,7 @@ var RSA = {};
    * @description
    * @see KJUR.asn1.DERAbstractString - superclass
    */
-  KJUR.asn1.DERUTF8String = function (params) {
+  KJUR.asn1.DERUTF8String = function(params) {
     KJUR.asn1.DERUTF8String.superclass.constructor.call(this, params);
     this.hT = "0c";
   };
@@ -3253,7 +3227,7 @@ var RSA = {};
    * @description
    * @see KJUR.asn1.DERAbstractString - superclass
    */
-  KJUR.asn1.DERNumericString = function (params) {
+  KJUR.asn1.DERNumericString = function(params) {
     KJUR.asn1.DERNumericString.superclass.constructor.call(this, params);
     this.hT = "12";
   };
@@ -3269,7 +3243,7 @@ var RSA = {};
    * @description
    * @see KJUR.asn1.DERAbstractString - superclass
    */
-  KJUR.asn1.DERPrintableString = function (params) {
+  KJUR.asn1.DERPrintableString = function(params) {
     KJUR.asn1.DERPrintableString.superclass.constructor.call(this, params);
     this.hT = "13";
   };
@@ -3285,7 +3259,7 @@ var RSA = {};
    * @description
    * @see KJUR.asn1.DERAbstractString - superclass
    */
-  KJUR.asn1.DERTeletexString = function (params) {
+  KJUR.asn1.DERTeletexString = function(params) {
     KJUR.asn1.DERTeletexString.superclass.constructor.call(this, params);
     this.hT = "14";
   };
@@ -3301,7 +3275,7 @@ var RSA = {};
    * @description
    * @see KJUR.asn1.DERAbstractString - superclass
    */
-  KJUR.asn1.DERIA5String = function (params) {
+  KJUR.asn1.DERIA5String = function(params) {
     KJUR.asn1.DERIA5String.superclass.constructor.call(this, params);
     this.hT = "16";
   };
@@ -3333,7 +3307,7 @@ var RSA = {};
    *
    * var d3 = new KJUR.asn1.DERUTCTime({'date': new Date(Date.UTC(2015, 0, 31, 0, 0, 0, 0))});
    */
-  KJUR.asn1.DERUTCTime = function (params) {
+  KJUR.asn1.DERUTCTime = function(params) {
     KJUR.asn1.DERUTCTime.superclass.constructor.call(this, params);
     this.hT = "17";
 
@@ -3344,21 +3318,21 @@ var RSA = {};
      * @function
      * @param {Date} dateObject Date object to set ASN.1 value(V)
      */
-    this.setByDate = function (dateObject) {
+    this.setByDate = function(dateObject) {
       this.hTLV = null;
       this.isModified = true;
       this.date = dateObject;
-      this.s = this.formatDate(this.date, "utc");
+      this.s = this.formatDate(this.date, 'utc');
       this.hV = stohex(this.s);
     };
 
     if (typeof params != "undefined") {
-      if (typeof params["str"] != "undefined") {
-        this.setString(params["str"]);
-      } else if (typeof params["hex"] != "undefined") {
-        this.setStringHex(params["hex"]);
-      } else if (typeof params["date"] != "undefined") {
-        this.setByDate(params["date"]);
+      if (typeof params['str'] != "undefined") {
+        this.setString(params['str']);
+      } else if (typeof params['hex'] != "undefined") {
+        this.setStringHex(params['hex']);
+      } else if (typeof params['date'] != "undefined") {
+        this.setByDate(params['date']);
       }
     }
   };
@@ -3382,7 +3356,7 @@ var RSA = {};
    * </ul>
    * NOTE: 'params' can be omitted.
    */
-  KJUR.asn1.DERGeneralizedTime = function (params) {
+  KJUR.asn1.DERGeneralizedTime = function(params) {
     KJUR.asn1.DERGeneralizedTime.superclass.constructor.call(this, params);
     this.hT = "18";
 
@@ -3398,21 +3372,21 @@ var RSA = {};
      * var date = new Date(Date.UTC(2015, 0, 31, 23, 59, 59, 0)); #2015JAN31 23:59:59
      * o.setByDate(date);
      */
-    this.setByDate = function (dateObject) {
+    this.setByDate = function(dateObject) {
       this.hTLV = null;
       this.isModified = true;
       this.date = dateObject;
-      this.s = this.formatDate(this.date, "gen");
+      this.s = this.formatDate(this.date, 'gen');
       this.hV = stohex(this.s);
     };
 
     if (typeof params != "undefined") {
-      if (typeof params["str"] != "undefined") {
-        this.setString(params["str"]);
-      } else if (typeof params["hex"] != "undefined") {
-        this.setStringHex(params["hex"]);
-      } else if (typeof params["date"] != "undefined") {
-        this.setByDate(params["date"]);
+      if (typeof params['str'] != "undefined") {
+        this.setString(params['str']);
+      } else if (typeof params['hex'] != "undefined") {
+        this.setStringHex(params['hex']);
+      } else if (typeof params['date'] != "undefined") {
+        this.setByDate(params['date']);
       }
     }
   };
@@ -3433,11 +3407,11 @@ var RSA = {};
    * </ul>
    * NOTE: 'params' can be omitted.
    */
-  KJUR.asn1.DERSequence = function (params) {
+  KJUR.asn1.DERSequence = function(params) {
     KJUR.asn1.DERSequence.superclass.constructor.call(this, params);
     this.hT = "30";
-    this.getFreshValueHex = function () {
-      var h = "";
+    this.getFreshValueHex = function() {
+      var h = '';
       for (var i = 0; i < this.asn1Array.length; i++) {
         var asn1Obj = this.asn1Array[i];
         h += asn1Obj.getEncodedHex();
@@ -3463,17 +3437,17 @@ var RSA = {};
    * </ul>
    * NOTE: 'params' can be omitted.
    */
-  KJUR.asn1.DERSet = function (params) {
+  KJUR.asn1.DERSet = function(params) {
     KJUR.asn1.DERSet.superclass.constructor.call(this, params);
     this.hT = "31";
-    this.getFreshValueHex = function () {
+    this.getFreshValueHex = function() {
       var a = new Array();
       for (var i = 0; i < this.asn1Array.length; i++) {
         var asn1Obj = this.asn1Array[i];
         a.push(asn1Obj.getEncodedHex());
       }
       a.sort();
-      this.hV = a.join("");
+      this.hV = a.join('');
       return this.hV;
     };
   };
@@ -3504,10 +3478,10 @@ var RSA = {};
    * d2 = new KJUR.asn1.DERTaggedObject({'obj': d1});
    * hex = d2.getEncodedHex();
    */
-  KJUR.asn1.DERTaggedObject = function (params) {
+  KJUR.asn1.DERTaggedObject = function(params) {
     KJUR.asn1.DERTaggedObject.superclass.constructor.call(this);
     this.hT = "a0";
-    this.hV = "";
+    this.hV = '';
     this.isExplicit = true;
     this.asn1Object = null;
 
@@ -3520,7 +3494,7 @@ var RSA = {};
      * @param {Integer} tagNoHex hexadecimal string of ASN.1 tag
      * @param {ASN1Object} asn1Object ASN.1 to encapsulate
      */
-    this.setASN1Object = function (isExplicitFlag, tagNoHex, asn1Object) {
+    this.setASN1Object = function(isExplicitFlag, tagNoHex, asn1Object) {
       this.hT = tagNoHex;
       this.isExplicit = isExplicitFlag;
       this.asn1Object = asn1Object;
@@ -3536,19 +3510,19 @@ var RSA = {};
       }
     };
 
-    this.getFreshValueHex = function () {
+    this.getFreshValueHex = function() {
       return this.hV;
     };
 
     if (typeof params != "undefined") {
-      if (typeof params["tag"] != "undefined") {
-        this.hT = params["tag"];
+      if (typeof params['tag'] != "undefined") {
+        this.hT = params['tag'];
       }
-      if (typeof params["explicit"] != "undefined") {
-        this.isExplicit = params["explicit"];
+      if (typeof params['explicit'] != "undefined") {
+        this.isExplicit = params['explicit'];
       }
-      if (typeof params["obj"] != "undefined") {
-        this.asn1Object = params["obj"];
+      if (typeof params['obj'] != "undefined") {
+        this.asn1Object = params['obj'];
         this.setASN1Object(this.isExplicit, this.hT, this.asn1Object);
       }
     }
@@ -3560,7 +3534,7 @@ var RSA = {};
   // Permission to use, copy, modify, and/or distribute this software for any
   // purpose with or without fee is hereby granted, provided that the above
   // copyright notice and this permission notice appear in all copies.
-  //
+  // 
   // THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
   // WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
   // MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
@@ -3570,32 +3544,38 @@ var RSA = {};
   // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
   /*jshint browser: true, strict: true, immed: true, latedef: true, undef: true, regexdash: false */
-  (function (undefined) {
+  (function(undefined) {
     "use strict";
 
     var Hex = {},
       decoder;
 
-    Hex.decode = function (a) {
+    Hex.decode = function(a) {
       var i;
       if (decoder === undefined) {
         var hex = "0123456789ABCDEF",
           ignore = " \f\n\r\t\u00A0\u2028\u2029";
         decoder = [];
-        for (i = 0; i < 16; ++i) decoder[hex.charAt(i)] = i;
+        for (i = 0; i < 16; ++i)
+          decoder[hex.charAt(i)] = i;
         hex = hex.toLowerCase();
-        for (i = 10; i < 16; ++i) decoder[hex.charAt(i)] = i;
-        for (i = 0; i < ignore.length; ++i) decoder[ignore.charAt(i)] = -1;
+        for (i = 10; i < 16; ++i)
+          decoder[hex.charAt(i)] = i;
+        for (i = 0; i < ignore.length; ++i)
+          decoder[ignore.charAt(i)] = -1;
       }
       var out = [],
         bits = 0,
         char_count = 0;
       for (i = 0; i < a.length; ++i) {
         var c = a.charAt(i);
-        if (c == "=") break;
+        if (c == '=')
+          break;
         c = decoder[c];
-        if (c == -1) continue;
-        if (c === undefined) throw "Illegal character at offset " + i;
+        if (c == -1)
+          continue;
+        if (c === undefined)
+          throw 'Illegal character at offset ' + i;
         bits |= c;
         if (++char_count >= 2) {
           out[out.length] = bits;
@@ -3605,7 +3585,8 @@ var RSA = {};
           bits <<= 4;
         }
       }
-      if (char_count) throw "Hex encoding incomplete: 4 bits missing";
+      if (char_count)
+        throw "Hex encoding incomplete: 4 bits missing";
       return out;
     };
 
@@ -3618,7 +3599,7 @@ var RSA = {};
   // Permission to use, copy, modify, and/or distribute this software for any
   // purpose with or without fee is hereby granted, provided that the above
   // copyright notice and this permission notice appear in all copies.
-  //
+  // 
   // THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
   // WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
   // MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
@@ -3628,36 +3609,41 @@ var RSA = {};
   // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
   /*jshint browser: true, strict: true, immed: true, latedef: true, undef: true, regexdash: false */
-  (function (undefined) {
+  (function(undefined) {
     "use strict";
 
     var Base64 = {},
       decoder;
 
-    Base64.decode = function (a) {
+    Base64.decode = function(a) {
       var i;
       if (decoder === undefined) {
         var b64 =
-            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+          "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
           ignore = "= \f\n\r\t\u00A0\u2028\u2029";
         decoder = [];
-        for (i = 0; i < 64; ++i) decoder[b64.charAt(i)] = i;
-        for (i = 0; i < ignore.length; ++i) decoder[ignore.charAt(i)] = -1;
+        for (i = 0; i < 64; ++i)
+          decoder[b64.charAt(i)] = i;
+        for (i = 0; i < ignore.length; ++i)
+          decoder[ignore.charAt(i)] = -1;
       }
       var out = [];
       var bits = 0,
         char_count = 0;
       for (i = 0; i < a.length; ++i) {
         var c = a.charAt(i);
-        if (c == "=") break;
+        if (c == '=')
+          break;
         c = decoder[c];
-        if (c == -1) continue;
-        if (c === undefined) throw "Illegal character at offset " + i;
+        if (c == -1)
+          continue;
+        if (c === undefined)
+          throw 'Illegal character at offset ' + i;
         bits |= c;
         if (++char_count >= 4) {
-          out[out.length] = bits >> 16;
-          out[out.length] = (bits >> 8) & 0xff;
-          out[out.length] = bits & 0xff;
+          out[out.length] = (bits >> 16);
+          out[out.length] = (bits >> 8) & 0xFF;
+          out[out.length] = bits & 0xFF;
           bits = 0;
           char_count = 0;
         } else {
@@ -3668,11 +3654,11 @@ var RSA = {};
         case 1:
           throw "Base64 encoding incomplete: at least 2 bits missing";
         case 2:
-          out[out.length] = bits >> 10;
+          out[out.length] = (bits >> 10);
           break;
         case 3:
-          out[out.length] = bits >> 16;
-          out[out.length] = (bits >> 8) & 0xff;
+          out[out.length] = (bits >> 16);
+          out[out.length] = (bits >> 8) & 0xFF;
           break;
       }
       return out;
@@ -3680,12 +3666,15 @@ var RSA = {};
 
     Base64.re =
       /-----BEGIN [^-]+-----([A-Za-z0-9+\/=\s]+)-----END [^-]+-----|begin-base64[^\n]+\n([A-Za-z0-9+\/=\s]+)====/;
-    Base64.unarmor = function (a) {
+    Base64.unarmor = function(a) {
       var m = Base64.re.exec(a);
       if (m) {
-        if (m[1]) a = m[1];
-        else if (m[2]) a = m[2];
-        else throw "RegExp out of sync";
+        if (m[1])
+          a = m[1];
+        else if (m[2])
+          a = m[2];
+        else
+          throw "RegExp out of sync";
       }
       return Base64.decode(a);
     };
@@ -3699,7 +3688,7 @@ var RSA = {};
   // Permission to use, copy, modify, and/or distribute this software for any
   // purpose with or without fee is hereby granted, provided that the above
   // copyright notice and this permission notice appear in all copies.
-  //
+  // 
   // THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
   // WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
   // MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
@@ -3710,18 +3699,18 @@ var RSA = {};
 
   /*jshint browser: true, strict: true, immed: true, latedef: true, undef: true, regexdash: false */
   /*global oids */
-  (function (undefined) {
+  (function(undefined) {
     "use strict";
 
     var hardLimit = 100,
       ellipsis = "\u2026",
       DOM = {
-        tag: function (tagName, className) {
+        tag: function(tagName, className) {
           var t = document.createElement(tagName);
           t.className = className;
           return t;
         },
-        text: function (str) {
+        text: function(str) {
           return document.createTextNode(str);
         }
       };
@@ -3735,33 +3724,29 @@ var RSA = {};
         this.pos = pos;
       }
     }
-    Stream.prototype.get = function (pos) {
-      if (pos === undefined) pos = this.pos++;
+    Stream.prototype.get = function(pos) {
+      if (pos === undefined)
+        pos = this.pos++;
       if (pos >= this.enc.length)
-        throw (
-          "Requesting byte offset " +
-          pos +
-          " on a stream of length " +
-          this.enc.length
-        );
+        throw 'Requesting byte offset ' + pos +
+          ' on a stream of length ' + this.enc.length;
       return this.enc[pos];
     };
     Stream.prototype.hexDigits = "0123456789ABCDEF";
-    Stream.prototype.hexByte = function (b) {
-      return (
-        this.hexDigits.charAt((b >> 4) & 0xf) + this.hexDigits.charAt(b & 0xf)
-      );
+    Stream.prototype.hexByte = function(b) {
+      return this.hexDigits.charAt((b >> 4) & 0xF) + this.hexDigits
+        .charAt(b & 0xF);
     };
-    Stream.prototype.hexDump = function (start, end, raw) {
+    Stream.prototype.hexDump = function(start, end, raw) {
       var s = "";
       for (var i = start; i < end; ++i) {
         s += this.hexByte(this.get(i));
         if (raw !== true)
-          switch (i & 0xf) {
+          switch (i & 0xF) {
             case 0x7:
               s += "  ";
               break;
-            case 0xf:
+            case 0xF:
               s += "\n";
               break;
             default:
@@ -3770,29 +3755,29 @@ var RSA = {};
       }
       return s;
     };
-    Stream.prototype.parseStringISO = function (start, end) {
+    Stream.prototype.parseStringISO = function(start, end) {
       var s = "";
-      for (var i = start; i < end; ++i) s += String.fromCharCode(this.get(i));
+      for (var i = start; i < end; ++i)
+        s += String.fromCharCode(this.get(i));
       return s;
     };
-    Stream.prototype.parseStringUTF = function (start, end) {
+    Stream.prototype.parseStringUTF = function(start, end) {
       var s = "";
       for (var i = start; i < end;) {
         var c = this.get(i++);
-        if (c < 128) s += String.fromCharCode(c);
-        else if (c > 191 && c < 224)
-          s += String.fromCharCode(((c & 0x1f) << 6) | (this.get(i++) & 0x3f));
+        if (c < 128)
+          s += String.fromCharCode(c);
+        else if ((c > 191) && (c < 224))
+          s += String.fromCharCode(((c & 0x1F) << 6) | (this.get(i++) &
+            0x3F));
         else
-          s += String.fromCharCode(
-            ((c & 0x0f) << 12) |
-              ((this.get(i++) & 0x3f) << 6) |
-              (this.get(i++) & 0x3f)
-          );
+          s += String.fromCharCode(((c & 0x0F) << 12) | ((this.get(i++) &
+            0x3F) << 6) | (this.get(i++) & 0x3F));
       }
       return s;
     };
-    Stream.prototype.parseStringBMP = function (start, end) {
-      var str = "";
+    Stream.prototype.parseStringBMP = function(start, end) {
+      var str = ""
       for (var i = start; i < end; i += 2) {
         var high_byte = this.get(i);
         var low_byte = this.get(i + 1);
@@ -3803,34 +3788,38 @@ var RSA = {};
     };
     Stream.prototype.reTime =
       /^((?:1[89]|2\d)?\d\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])([01]\d|2[0-3])(?:([0-5]\d)(?:([0-5]\d)(?:[.,](\d{1,3}))?)?)?(Z|[-+](?:[0]\d|1[0-2])([0-5]\d)?)?$/;
-    Stream.prototype.parseTime = function (start, end) {
+    Stream.prototype.parseTime = function(start, end) {
       var s = this.parseStringISO(start, end),
         m = this.reTime.exec(s);
-      if (!m) return "Unrecognized time: " + s;
+      if (!m)
+        return "Unrecognized time: " + s;
       s = m[1] + "-" + m[2] + "-" + m[3] + " " + m[4];
       if (m[5]) {
         s += ":" + m[5];
         if (m[6]) {
           s += ":" + m[6];
-          if (m[7]) s += "." + m[7];
+          if (m[7])
+            s += "." + m[7];
         }
       }
       if (m[8]) {
         s += " UTC";
-        if (m[8] != "Z") {
+        if (m[8] != 'Z') {
           s += m[8];
-          if (m[9]) s += ":" + m[9];
+          if (m[9])
+            s += ":" + m[9];
         }
       }
       return s;
     };
-    Stream.prototype.parseInteger = function (start, end) {
+    Stream.prototype.parseInteger = function(start, end) {
       //TODO support negative numbers
       var len = end - start;
       if (len > 4) {
         len <<= 3;
         var s = this.get(start);
-        if (s === 0) len -= 8;
+        if (s === 0)
+          len -= 8;
         else
           while (s < 128) {
             s <<= 1;
@@ -3839,10 +3828,11 @@ var RSA = {};
         return "(" + len + " bit)";
       }
       var n = 0;
-      for (var i = start; i < end; ++i) n = (n << 8) | this.get(i);
+      for (var i = start; i < end; ++i)
+        n = (n << 8) | this.get(i);
       return n;
     };
-    Stream.prototype.parseBitString = function (start, end) {
+    Stream.prototype.parseBitString = function(start, end) {
       var unusedBit = this.get(start),
         lenBit = ((end - start - 1) << 3) - unusedBit,
         s = "(" + lenBit + " bit)";
@@ -3851,34 +3841,38 @@ var RSA = {};
         s += " ";
         for (var i = end - 1; i > start; --i) {
           var b = this.get(i);
-          for (var j = skip; j < 8; ++j) s += (b >> j) & 1 ? "1" : "0";
+          for (var j = skip; j < 8; ++j)
+            s += (b >> j) & 1 ? "1" : "0";
           skip = 0;
         }
       }
       return s;
     };
-    Stream.prototype.parseOctetString = function (start, end) {
+    Stream.prototype.parseOctetString = function(start, end) {
       var len = end - start,
         s = "(" + len + " byte) ";
-      if (len > hardLimit) end = start + hardLimit;
-      for (var i = start; i < end; ++i) s += this.hexByte(this.get(i)); //TODO: also try Latin1?
-      if (len > hardLimit) s += ellipsis;
+      if (len > hardLimit)
+        end = start + hardLimit;
+      for (var i = start; i < end; ++i)
+        s += this.hexByte(this.get(i)); //TODO: also try Latin1?
+      if (len > hardLimit)
+        s += ellipsis;
       return s;
     };
-    Stream.prototype.parseOID = function (start, end) {
-      var s = "",
+    Stream.prototype.parseOID = function(start, end) {
+      var s = '',
         n = 0,
         bits = 0;
       for (var i = start; i < end; ++i) {
         var v = this.get(i);
-        n = (n << 7) | (v & 0x7f);
+        n = (n << 7) | (v & 0x7F);
         bits += 7;
-        if (!(v & 0x80)) {
-          // finished
-          if (s === "") {
-            var m = n < 80 ? (n < 40 ? 0 : 1) : 2;
+        if (!(v & 0x80)) { // finished
+          if (s === '') {
+            var m = n < 80 ? n < 40 ? 0 : 1 : 2;
             s = m + "." + (n - m * 40);
-          } else s += "." + (bits >= 31 ? "bigint" : n);
+          } else
+            s += "." + ((bits >= 31) ? "bigint" : n);
           n = bits = 0;
         }
       }
@@ -3892,11 +3886,12 @@ var RSA = {};
       this.tag = tag;
       this.sub = sub;
     }
-    ASN1.prototype.typeName = function () {
-      if (this.tag === undefined) return "unknown";
+    ASN1.prototype.typeName = function() {
+      if (this.tag === undefined)
+        return "unknown";
       var tagClass = this.tag >> 6,
         tagConstructed = (this.tag >> 5) & 1,
-        tagNumber = this.tag & 0x1f;
+        tagNumber = this.tag & 0x1F;
       switch (tagClass) {
         case 0: // universal
           switch (tagNumber) {
@@ -3920,11 +3915,11 @@ var RSA = {};
               return "EXTERNAL";
             case 0x09:
               return "REAL";
-            case 0x0a:
+            case 0x0A:
               return "ENUMERATED";
-            case 0x0b:
+            case 0x0B:
               return "EMBEDDED_PDV";
-            case 0x0c:
+            case 0x0C:
               return "UTF8String";
             case 0x10:
               return "SEQUENCE";
@@ -3946,13 +3941,13 @@ var RSA = {};
               return "GeneralizedTime";
             case 0x19:
               return "GraphicString";
-            case 0x1a:
+            case 0x1A:
               return "VisibleString"; // ASCII subset
-            case 0x1b:
+            case 0x1B:
               return "GeneralString";
-            case 0x1c:
+            case 0x1C:
               return "UniversalString";
-            case 0x1e:
+            case 0x1E:
               return "BMPString";
             default:
               return "Universal_" + tagNumber.toString(16);
@@ -3966,64 +3961,60 @@ var RSA = {};
       }
     };
     ASN1.prototype.reSeemsASCII = /^[ -~]+$/;
-    ASN1.prototype.content = function () {
-      if (this.tag === undefined) return null;
+    ASN1.prototype.content = function() {
+      if (this.tag === undefined)
+        return null;
       var tagClass = this.tag >> 6,
-        tagNumber = this.tag & 0x1f,
+        tagNumber = this.tag & 0x1F,
         content = this.posContent(),
         len = Math.abs(this.length);
-      if (tagClass !== 0) {
-        // universal
-        if (this.sub !== null) return "(" + this.sub.length + " elem)";
+      if (tagClass !== 0) { // universal
+        if (this.sub !== null)
+          return "(" + this.sub.length + " elem)";
         //TODO: TRY TO PARSE ASCII STRING
-        var s = this.stream.parseStringISO(
-          content,
-          content + Math.min(len, hardLimit)
-        );
+        var s = this.stream.parseStringISO(content, content + Math.min(
+          len, hardLimit));
         if (this.reSeemsASCII.test(s))
-          return (
-            s.substring(0, 2 * hardLimit) +
-            (s.length > 2 * hardLimit ? ellipsis : "")
-          );
-        else return this.stream.parseOctetString(content, content + len);
+          return s.substring(0, 2 * hardLimit) + ((s.length > 2 *
+            hardLimit) ? ellipsis : "");
+        else
+          return this.stream.parseOctetString(content, content + len);
       }
       switch (tagNumber) {
         case 0x01: // BOOLEAN
-          return this.stream.get(content) === 0 ? "false" : "true";
+          return (this.stream.get(content) === 0) ? "false" : "true";
         case 0x02: // INTEGER
           return this.stream.parseInteger(content, content + len);
         case 0x03: // BIT_STRING
-          return this.sub
-            ? "(" + this.sub.length + " elem)"
-            : this.stream.parseBitString(content, content + len);
+          return this.sub ? "(" + this.sub.length + " elem)" :
+            this.stream.parseBitString(content, content + len);
         case 0x04: // OCTET_STRING
-          return this.sub
-            ? "(" + this.sub.length + " elem)"
-            : this.stream.parseOctetString(content, content + len);
-        //case 0x05: // NULL
+          return this.sub ? "(" + this.sub.length + " elem)" :
+            this.stream.parseOctetString(content, content + len);
+          //case 0x05: // NULL
         case 0x06: // OBJECT_IDENTIFIER
           return this.stream.parseOID(content, content + len);
-        //case 0x07: // ObjectDescriptor
-        //case 0x08: // EXTERNAL
-        //case 0x09: // REAL
-        //case 0x0A: // ENUMERATED
-        //case 0x0B: // EMBEDDED_PDV
+          //case 0x07: // ObjectDescriptor
+          //case 0x08: // EXTERNAL
+          //case 0x09: // REAL
+          //case 0x0A: // ENUMERATED
+          //case 0x0B: // EMBEDDED_PDV
         case 0x10: // SEQUENCE
         case 0x11: // SET
           return "(" + this.sub.length + " elem)";
-        case 0x0c: // UTF8String
+        case 0x0C: // UTF8String
           return this.stream.parseStringUTF(content, content + len);
         case 0x12: // NumericString
         case 0x13: // PrintableString
         case 0x14: // TeletexString
         case 0x15: // VideotexString
         case 0x16: // IA5String
-        //case 0x19: // GraphicString
-        case 0x1a: // VisibleString
+          //case 0x19: // GraphicString
+        case 0x1A: // VisibleString
           //case 0x1B: // GeneralString
           //case 0x1C: // UniversalString
           return this.stream.parseStringISO(content, content + len);
-        case 0x1e: // BMPString
+        case 0x1E: // BMPString
           return this.stream.parseStringBMP(content, content + len);
         case 0x17: // UTCTime
         case 0x18: // GeneralizedTime
@@ -4031,46 +4022,40 @@ var RSA = {};
       }
       return null;
     };
-    ASN1.prototype.toString = function () {
-      return (
-        this.typeName() +
-        "@" +
-        this.stream.pos +
-        "[header:" +
-        this.header +
-        ",length:" +
-        this.length +
-        ",sub:" +
-        (this.sub === null ? "null" : this.sub.length) +
-        "]"
-      );
+    ASN1.prototype.toString = function() {
+      return this.typeName() + "@" + this.stream.pos + "[header:" + this
+        .header + ",length:" + this.length + ",sub:" + ((this.sub ===
+          null) ? 'null' : this.sub.length) + "]";
     };
-    ASN1.prototype.print = function (indent) {
-      if (indent === undefined) indent = "";
+    ASN1.prototype.print = function(indent) {
+      if (indent === undefined) indent = '';
       document.writeln(indent + this);
       if (this.sub !== null) {
-        indent += "  ";
+        indent += '  ';
         for (var i = 0, max = this.sub.length; i < max; ++i)
           this.sub[i].print(indent);
       }
     };
-    ASN1.prototype.toPrettyString = function (indent) {
-      if (indent === undefined) indent = "";
+    ASN1.prototype.toPrettyString = function(indent) {
+      if (indent === undefined) indent = '';
       var s = indent + this.typeName() + " @" + this.stream.pos;
-      if (this.length >= 0) s += "+";
+      if (this.length >= 0)
+        s += "+";
       s += this.length;
-      if (this.tag & 0x20) s += " (constructed)";
-      else if ((this.tag == 0x03 || this.tag == 0x04) && this.sub !== null)
+      if (this.tag & 0x20)
+        s += " (constructed)";
+      else if (((this.tag == 0x03) || (this.tag == 0x04)) && (this.sub !==
+          null))
         s += " (encapsulates)";
       s += "\n";
       if (this.sub !== null) {
-        indent += "  ";
+        indent += '  ';
         for (var i = 0, max = this.sub.length; i < max; ++i)
           s += this.sub[i].toPrettyString(indent);
       }
       return s;
     };
-    ASN1.prototype.toDOM = function () {
+    ASN1.prototype.toDOM = function() {
       var node = DOM.tag("div", "node");
       node.asn1 = this;
       var head = DOM.tag("div", "head");
@@ -4089,15 +4074,19 @@ var RSA = {};
       var value = DOM.tag("div", "value");
       s = "Offset: " + this.stream.pos + "<br/>";
       s += "Length: " + this.header + "+";
-      if (this.length >= 0) s += this.length;
-      else s += -this.length + " (undefined)";
-      if (this.tag & 0x20) s += "<br/>(constructed)";
-      else if ((this.tag == 0x03 || this.tag == 0x04) && this.sub !== null)
+      if (this.length >= 0)
+        s += this.length;
+      else
+        s += (-this.length) + " (undefined)";
+      if (this.tag & 0x20)
+        s += "<br/>(constructed)";
+      else if (((this.tag == 0x03) || (this.tag == 0x04)) && (this.sub !==
+          null))
         s += "<br/>(encapsulates)";
       //TODO if (this.tag == 0x03) s += "Unused bits: "
       if (content !== null) {
         s += "<br/>Value:<br/><b>" + content + "</b>";
-        if (typeof oids === "object" && this.tag == 0x06) {
+        if ((typeof oids === 'object') && (this.tag == 0x06)) {
           var oid = oids[content];
           if (oid) {
             if (oid.d) s += "<br/>" + oid.d;
@@ -4114,54 +4103,53 @@ var RSA = {};
           sub.appendChild(this.sub[i].toDOM());
       }
       node.appendChild(sub);
-      head.onclick = function () {
-        node.className =
-          node.className == "node collapsed" ? "node" : "node collapsed";
+      head.onclick = function() {
+        node.className = (node.className == "node collapsed") ? "node" :
+          "node collapsed";
       };
       return node;
     };
-    ASN1.prototype.posStart = function () {
+    ASN1.prototype.posStart = function() {
       return this.stream.pos;
     };
-    ASN1.prototype.posContent = function () {
+    ASN1.prototype.posContent = function() {
       return this.stream.pos + this.header;
     };
-    ASN1.prototype.posEnd = function () {
+    ASN1.prototype.posEnd = function() {
       return this.stream.pos + this.header + Math.abs(this.length);
     };
-    ASN1.prototype.fakeHover = function (current) {
+    ASN1.prototype.fakeHover = function(current) {
       this.node.className += " hover";
-      if (current) this.head.className += " hover";
+      if (current)
+        this.head.className += " hover";
     };
-    ASN1.prototype.fakeOut = function (current) {
+    ASN1.prototype.fakeOut = function(current) {
       var re = / ?hover/;
       this.node.className = this.node.className.replace(re, "");
-      if (current) this.head.className = this.head.className.replace(re, "");
+      if (current)
+        this.head.className = this.head.className.replace(re, "");
     };
-    ASN1.prototype.toHexDOM_sub = function (
-      node,
-      className,
-      stream,
-      start,
-      end
-    ) {
-      if (start >= end) return;
+    ASN1.prototype.toHexDOM_sub = function(node, className, stream, start,
+      end) {
+      if (start >= end)
+        return;
       var sub = DOM.tag("span", className);
-      sub.appendChild(DOM.text(stream.hexDump(start, end)));
+      sub.appendChild(DOM.text(
+        stream.hexDump(start, end)));
       node.appendChild(sub);
     };
-    ASN1.prototype.toHexDOM = function (root) {
+    ASN1.prototype.toHexDOM = function(root) {
       var node = DOM.tag("span", "hex");
       if (root === undefined) root = node;
       this.head.hexNode = node;
-      this.head.onmouseover = function () {
+      this.head.onmouseover = function() {
         this.hexNode.className = "hexCurrent";
       };
-      this.head.onmouseout = function () {
+      this.head.onmouseout = function() {
         this.hexNode.className = "hex";
       };
       node.asn1 = this;
-      node.onmouseover = function () {
+      node.onmouseover = function() {
         var current = !root.selected;
         if (current) {
           root.selected = this.asn1;
@@ -4169,90 +4157,72 @@ var RSA = {};
         }
         this.asn1.fakeHover(current);
       };
-      node.onmouseout = function () {
-        var current = root.selected == this.asn1;
+      node.onmouseout = function() {
+        var current = (root.selected == this.asn1);
         this.asn1.fakeOut(current);
         if (current) {
           root.selected = null;
           this.className = "hex";
         }
       };
-      this.toHexDOM_sub(
-        node,
-        "tag",
-        this.stream,
-        this.posStart(),
-        this.posStart() + 1
-      );
-      this.toHexDOM_sub(
-        node,
-        this.length >= 0 ? "dlen" : "ulen",
-        this.stream,
-        this.posStart() + 1,
-        this.posContent()
-      );
+      this.toHexDOM_sub(node, "tag", this.stream, this.posStart(), this
+        .posStart() + 1);
+      this.toHexDOM_sub(node, (this.length >= 0) ? "dlen" : "ulen", this
+        .stream, this.posStart() + 1, this.posContent());
       if (this.sub === null)
-        node.appendChild(
-          DOM.text(this.stream.hexDump(this.posContent(), this.posEnd()))
-        );
+        node.appendChild(DOM.text(
+          this.stream.hexDump(this.posContent(), this.posEnd())));
       else if (this.sub.length > 0) {
         var first = this.sub[0];
         var last = this.sub[this.sub.length - 1];
-        this.toHexDOM_sub(
-          node,
-          "intro",
-          this.stream,
-          this.posContent(),
-          first.posStart()
-        );
+        this.toHexDOM_sub(node, "intro", this.stream, this.posContent(),
+          first.posStart());
         for (var i = 0, max = this.sub.length; i < max; ++i)
           node.appendChild(this.sub[i].toHexDOM(root));
-        this.toHexDOM_sub(
-          node,
-          "outro",
-          this.stream,
-          last.posEnd(),
-          this.posEnd()
-        );
+        this.toHexDOM_sub(node, "outro", this.stream, last.posEnd(), this
+          .posEnd());
       }
       return node;
     };
-    ASN1.prototype.toHexString = function (root) {
+    ASN1.prototype.toHexString = function(root) {
       return this.stream.hexDump(this.posStart(), this.posEnd(), true);
     };
-    ASN1.decodeLength = function (stream) {
+    ASN1.decodeLength = function(stream) {
       var buf = stream.get(),
-        len = buf & 0x7f;
-      if (len == buf) return len;
+        len = buf & 0x7F;
+      if (len == buf)
+        return len;
       if (len > 3)
-        throw (
-          "Length over 24 bits not supported at position " + (stream.pos - 1)
-        );
-      if (len === 0) return -1; // undefined
+        throw "Length over 24 bits not supported at position " + (stream
+          .pos - 1);
+      if (len === 0)
+        return -1; // undefined
       buf = 0;
-      for (var i = 0; i < len; ++i) buf = (buf << 8) | stream.get();
+      for (var i = 0; i < len; ++i)
+        buf = (buf << 8) | stream.get();
       return buf;
     };
-    ASN1.hasContent = function (tag, len, stream) {
-      if (tag & 0x20)
-        // constructed
+    ASN1.hasContent = function(tag, len, stream) {
+      if (tag & 0x20) // constructed
         return true;
-      if (tag < 0x03 || tag > 0x04) return false;
+      if ((tag < 0x03) || (tag > 0x04))
+        return false;
       var p = new Stream(stream);
-      if (tag == 0x03) p.get(); // BitString unused bits, must be in [0, 7]
+      if (tag == 0x03) p
+    .get(); // BitString unused bits, must be in [0, 7]
       var subTag = p.get();
-      if ((subTag >> 6) & 0x01)
-        // not (universal or context)
+      if ((subTag >> 6) & 0x01) // not (universal or context)
         return false;
       try {
         var subLength = ASN1.decodeLength(p);
-        return p.pos - stream.pos + subLength == len;
+        return ((p.pos - stream.pos) + subLength == len);
       } catch (exception) {
         return false;
       }
     };
-    ASN1.decode = function (stream) {
-      if (!(stream instanceof Stream)) stream = new Stream(stream, 0);
+    ASN1.decode = function(stream) {
+      if (!(stream instanceof Stream))
+        stream = new Stream(stream, 0);
       var streamStart = new Stream(stream),
         tag = stream.get(),
         len = ASN1.decodeLength(stream),
@@ -4261,62 +4231,54 @@ var RSA = {};
       if (ASN1.hasContent(tag, len, stream)) {
         // it has content, so we decode it
         var start = stream.pos;
-        if (tag == 0x03) stream.get(); // skip BitString unused bits, must be in [0, 7]
+        if (tag == 0x03) stream
+      .get(); // skip BitString unused bits, must be in [0, 7]
         sub = [];
         if (len >= 0) {
           // definite length
           var end = start + len;
-          while (stream.pos < end) sub[sub.length] = ASN1.decode(stream);
+          while (stream.pos < end)
+            sub[sub.length] = ASN1.decode(stream);
           if (stream.pos != end)
-            throw (
-              "Content size is not correct for container starting at offset " +
-              start
-            );
+            throw "Content size is not correct for container starting at offset " +
+              start;
         } else {
           // undefined length
           try {
             for (;;) {
               var s = ASN1.decode(stream);
-              if (s.tag === 0) break;
+              if (s.tag === 0)
+                break;
               sub[sub.length] = s;
             }
             len = start - stream.pos;
           } catch (e) {
-            throw "Exception while decoding undefined length content: " + e;
+            throw "Exception while decoding undefined length content: " +
+              e;
           }
         }
-      } else stream.pos += len; // skip content
+      } else
+        stream.pos += len; // skip content
       return new ASN1(streamStart, header, len, tag, sub);
     };
-    ASN1.test = function () {
-      var test = [
-        {
-          value: [0x27],
-          expected: 0x27
-        },
-        {
-          value: [0x81, 0xc9],
-          expected: 0xc9
-        },
-        {
-          value: [0x83, 0xfe, 0xdc, 0xba],
-          expected: 0xfedcba
-        }
-      ];
+    ASN1.test = function() {
+      var test = [{
+        value: [0x27],
+        expected: 0x27
+      }, {
+        value: [0x81, 0xC9],
+        expected: 0xC9
+      }, {
+        value: [0x83, 0xFE, 0xDC, 0xBA],
+        expected: 0xFEDCBA
+      }];
       for (var i = 0, max = test.length; i < max; ++i) {
         var pos = 0,
           stream = new Stream(test[i].value, 0),
           res = ASN1.decodeLength(stream);
         if (res != test[i].expected)
-          document.write(
-            "In test[" +
-              i +
-              "] expected " +
-              test[i].expected +
-              " got " +
-              res +
-              "\n"
-          );
+          document.write("In test[" + i + "] expected " + test[i]
+            .expected + " got " + res + "\n");
       }
     };
 
@@ -4328,7 +4290,7 @@ var RSA = {};
    * @returns {string}
    * @public
    */
-  window.ASN1.prototype.getHexStringValue = function () {
+  window.ASN1.prototype.getHexStringValue = function() {
     var hexString = this.toHexString();
     var offset = this.header * 2;
     var length = this.length * 2;
@@ -4363,12 +4325,13 @@ var RSA = {};
    * @argument {string} pem the pem encoded string, can include the BEGIN/END header/footer
    * @private
    */
-  RSAKey.prototype.parseKey = function (pem) {
+  RSAKey.prototype.parseKey = function(pem) {
     try {
       var modulus = 0;
       var public_exponent = 0;
       var reHex = /^\s*(?:[0-9A-Fa-f][0-9A-Fa-f]\s*)+$/;
-      var der = reHex.test(pem) ? Hex.decode(pem) : window.Base64.unarmor(pem);
+      var der = reHex.test(pem) ? Hex.decode(pem) : window.Base64.unarmor(
+        pem);
       var asn1 = window.ASN1.decode(der);
 
       //Fixes a bug with OpenSSL 1.0+ private keys
@@ -4400,6 +4363,7 @@ var RSA = {};
 
         var coefficient = asn1.sub[8].getHexStringValue(); //bigint
         this.coeff = parseBigInt(coefficient, 16);
+
       } else if (asn1.sub.length === 2) {
         // Parse the public key.
         var bit_string = asn1.sub[1];
@@ -4436,35 +4400,35 @@ var RSA = {};
    * @returns {string}  DER Encoded String representing the rsa private key
    * @private
    */
-  RSAKey.prototype.getPrivateBaseKey = function () {
+  RSAKey.prototype.getPrivateBaseKey = function() {
     var options = {
-      array: [
+      'array': [
         new KJUR.asn1.DERInteger({
-          int: 0
+          'int': 0
         }),
         new KJUR.asn1.DERInteger({
-          bigint: this.n
+          'bigint': this.n
         }),
         new KJUR.asn1.DERInteger({
-          int: this.e
+          'int': this.e
         }),
         new KJUR.asn1.DERInteger({
-          bigint: this.d
+          'bigint': this.d
         }),
         new KJUR.asn1.DERInteger({
-          bigint: this.p
+          'bigint': this.p
         }),
         new KJUR.asn1.DERInteger({
-          bigint: this.q
+          'bigint': this.q
         }),
         new KJUR.asn1.DERInteger({
-          bigint: this.dmp1
+          'bigint': this.dmp1
         }),
         new KJUR.asn1.DERInteger({
-          bigint: this.dmq1
+          'bigint': this.dmq1
         }),
         new KJUR.asn1.DERInteger({
-          bigint: this.coeff
+          'bigint': this.coeff
         })
       ]
     };
@@ -4477,7 +4441,7 @@ var RSA = {};
    * @returns {string} pem encoded representation without header and footer
    * @public
    */
-  RSAKey.prototype.getPrivateBaseKeyB64 = function () {
+  RSAKey.prototype.getPrivateBaseKeyB64 = function() {
     return hex2b64(this.getPrivateBaseKey());
   };
 
@@ -4501,11 +4465,11 @@ var RSA = {};
    * @returns {string} DER Encoded String representing the rsa public key
    * @private
    */
-  RSAKey.prototype.getPublicBaseKey = function () {
+  RSAKey.prototype.getPublicBaseKey = function() {
     var options = {
-      array: [
+      'array': [
         new KJUR.asn1.DERObjectIdentifier({
-          oid: "1.2.840.113549.1.1.1"
+          'oid': '1.2.840.113549.1.1.1'
         }), //RSA Encryption pkcs #1 oid
         new KJUR.asn1.DERNull()
       ]
@@ -4513,24 +4477,27 @@ var RSA = {};
     var first_sequence = new KJUR.asn1.DERSequence(options);
 
     options = {
-      array: [
+      'array': [
         new KJUR.asn1.DERInteger({
-          bigint: this.n
+          'bigint': this.n
         }),
         new KJUR.asn1.DERInteger({
-          int: this.e
+          'int': this.e
         })
       ]
     };
     var second_sequence = new KJUR.asn1.DERSequence(options);
 
     options = {
-      hex: "00" + second_sequence.getEncodedHex()
+      'hex': '00' + second_sequence.getEncodedHex()
     };
     var bit_string = new KJUR.asn1.DERBitString(options);
 
     options = {
-      array: [first_sequence, bit_string]
+      'array': [
+        first_sequence,
+        bit_string
+      ]
     };
     var seq = new KJUR.asn1.DERSequence(options);
     return seq.getEncodedHex();
@@ -4541,7 +4508,7 @@ var RSA = {};
    * @returns {string} pem encoded representation without header and footer
    * @public
    */
-  RSAKey.prototype.getPublicBaseKeyB64 = function () {
+  RSAKey.prototype.getPublicBaseKeyB64 = function() {
     return hex2b64(this.getPublicBaseKey());
   };
 
@@ -4553,13 +4520,13 @@ var RSA = {};
    * @returns {string}
    * @private
    */
-  RSAKey.prototype.wordwrap = function (str, width) {
+  RSAKey.prototype.wordwrap = function(str, width) {
     width = width || 64;
     if (!str) {
       return str;
     }
-    var regex = "(.{1," + width + "})( +|$\n?)|(.{1," + width + "})";
-    return str.match(RegExp(regex, "g")).join("\n");
+    var regex = '(.{1,' + width + '})( +|$\n?)|(.{1,' + width + '})';
+    return str.match(RegExp(regex, 'g')).join('\n');
   };
 
   /**
@@ -4567,7 +4534,7 @@ var RSA = {};
    * @returns {string} the pem encoded private key with header/footer
    * @public
    */
-  RSAKey.prototype.getPrivateKey = function () {
+  RSAKey.prototype.getPrivateKey = function() {
     var key = "-----BEGIN RSA PRIVATE KEY-----\n";
     key += this.wordwrap(this.getPrivateBaseKeyB64()) + "\n";
     key += "-----END RSA PRIVATE KEY-----";
@@ -4579,7 +4546,7 @@ var RSA = {};
    * @returns {string} the pem encoded public key with header/footer
    * @public
    */
-  RSAKey.prototype.getPublicKey = function () {
+  RSAKey.prototype.getPublicKey = function() {
     var key = "-----BEGIN PUBLIC KEY-----\n";
     key += this.wordwrap(this.getPublicBaseKeyB64()) + "\n";
     key += "-----END PUBLIC KEY-----";
@@ -4597,9 +4564,12 @@ var RSA = {};
    * be a parseable integer number
    * @private
    */
-  RSAKey.prototype.hasPublicKeyProperty = function (obj) {
+  RSAKey.prototype.hasPublicKeyProperty = function(obj) {
     obj = obj || {};
-    return obj.hasOwnProperty("n") && obj.hasOwnProperty("e");
+    return (
+      obj.hasOwnProperty('n') &&
+      obj.hasOwnProperty('e')
+    );
   };
 
   /**
@@ -4611,17 +4581,17 @@ var RSA = {};
    * should be parseable bigint objects, the public exponent should be a parseable integer number
    * @private
    */
-  RSAKey.prototype.hasPrivateKeyProperty = function (obj) {
+  RSAKey.prototype.hasPrivateKeyProperty = function(obj) {
     obj = obj || {};
     return (
-      obj.hasOwnProperty("n") &&
-      obj.hasOwnProperty("e") &&
-      obj.hasOwnProperty("d") &&
-      obj.hasOwnProperty("p") &&
-      obj.hasOwnProperty("q") &&
-      obj.hasOwnProperty("dmp1") &&
-      obj.hasOwnProperty("dmq1") &&
-      obj.hasOwnProperty("coeff")
+      obj.hasOwnProperty('n') &&
+      obj.hasOwnProperty('e') &&
+      obj.hasOwnProperty('d') &&
+      obj.hasOwnProperty('p') &&
+      obj.hasOwnProperty('q') &&
+      obj.hasOwnProperty('dmp1') &&
+      obj.hasOwnProperty('dmq1') &&
+      obj.hasOwnProperty('coeff')
     );
   };
 
@@ -4631,10 +4601,10 @@ var RSA = {};
    * @param {Object} obj - the object containing rsa parameters
    * @private
    */
-  RSAKey.prototype.parsePropertiesFrom = function (obj) {
+  RSAKey.prototype.parsePropertiesFrom = function(obj) {
     this.n = obj.n;
     this.e = obj.e;
-    if (obj.hasOwnProperty("d")) {
+    if (obj.hasOwnProperty('d')) {
       this.d = obj.d;
       this.p = obj.p;
       this.q = obj.q;
@@ -4651,13 +4621,13 @@ var RSA = {};
    * the parameters needed to build a RSAKey object.
    * @constructor
    */
-  var JSEncryptRSAKey = function (key) {
+  var JSEncryptRSAKey = function(key) {
     // Call the super constructor.
     RSAKey.call(this);
     // If a key key was provided.
     if (key) {
       // If this is a string...
-      if (typeof key === "string") {
+      if (typeof key === 'string') {
         this.parseKey(key);
       } else if (
         this.hasPrivateKeyProperty(key) ||
@@ -4675,6 +4645,7 @@ var RSA = {};
   // Reset the contructor.
   JSEncryptRSAKey.prototype.constructor = JSEncryptRSAKey;
 
+
   /**
    *
    * @param {Object} [options = {}] - An object to customize JSEncrypt behaviour
@@ -4684,10 +4655,11 @@ var RSA = {};
    * - log                     {boolean} default: false whether log warn/error or not
    * @constructor
    */
-  var JSEncrypt = function (options) {
+  var JSEncrypt = function(options) {
     options = options || {};
     this.default_key_size = parseInt(options.default_key_size) || 1024;
-    this.default_public_exponent = options.default_public_exponent || "010001"; //65537 default openssl public exponent for rsa key type
+    this.default_public_exponent = options.default_public_exponent ||
+      '010001'; //65537 default openssl public exponent for rsa key type
     this.log = options.log || false;
     // The private and public key.
     this.key = null;
@@ -4700,9 +4672,9 @@ var RSA = {};
    * @param {Object|string} key the pem encoded string or an object (with or without header/footer)
    * @public
    */
-  JSEncrypt.prototype.setKey = function (key) {
+  JSEncrypt.prototype.setKey = function(key) {
     if (this.log && this.key) {
-      console.warn("A key was already set, overriding existing.");
+      console.warn('A key was already set, overriding existing.');
     }
     this.key = new JSEncryptRSAKey(key);
   };
@@ -4712,7 +4684,7 @@ var RSA = {};
    * @see setKey
    * @public
    */
-  JSEncrypt.prototype.setPrivateKey = function (privkey) {
+  JSEncrypt.prototype.setPrivateKey = function(privkey) {
     // Create the key.
     this.setKey(privkey);
   };
@@ -4722,7 +4694,7 @@ var RSA = {};
    * @see setKey
    * @public
    */
-  JSEncrypt.prototype.setPublicKey = function (pubkey) {
+  JSEncrypt.prototype.setPublicKey = function(pubkey) {
     // Sets the public key.
     this.setKey(pubkey);
   };
@@ -4735,7 +4707,7 @@ var RSA = {};
    * @return {string} the decrypted string
    * @public
    */
-  JSEncrypt.prototype.private_decrypt = function (string) {
+  JSEncrypt.prototype.private_decrypt = function(string) {
     // Return the decrypted string.
     try {
       return this.getKey().decrypt_private(b64tohex(string));
@@ -4744,7 +4716,7 @@ var RSA = {};
     }
   };
 
-  JSEncrypt.prototype.public_decrypt = function (string) {
+  JSEncrypt.prototype.public_decrypt = function(string) {
     // Return the decrypted string.
     try {
       return this.getKey().decrypt_public(b64tohex(string));
@@ -4761,7 +4733,7 @@ var RSA = {};
    * @return {string} the encrypted string encoded in base64
    * @public
    */
-  JSEncrypt.prototype.public_encrypt = function (string) {
+  JSEncrypt.prototype.public_encrypt = function(string) {
     // Return the encrypted string.
     try {
       return hex2b64(this.getKey().encrypt_public(string));
@@ -4770,7 +4742,7 @@ var RSA = {};
     }
   };
 
-  JSEncrypt.prototype.private_encrypt = function (str) {
+  JSEncrypt.prototype.private_encrypt = function(str) {
     // Return the encrypted string.
     try {
       return hex2b64(this.getKey().encrypt_private(str));
@@ -4789,21 +4761,19 @@ var RSA = {};
    * @returns {JSEncryptRSAKey} the JSEncryptRSAKey object
    * @public
    */
-  JSEncrypt.prototype.getKey = function (cb) {
+  JSEncrypt.prototype.getKey = function(cb) {
     // Only create new if it does not exist.
     if (!this.key) {
       // Get a new private key.
       this.key = new JSEncryptRSAKey();
-      if (cb && {}.toString.call(cb) === "[object Function]") {
-        this.key.generateAsync(
-          this.default_key_size,
-          this.default_public_exponent,
-          cb
-        );
+      if (cb && {}.toString.call(cb) === '[object Function]') {
+        this.key.generateAsync(this.default_key_size, this
+          .default_public_exponent, cb);
         return;
       }
       // Generate the key.
-      this.key.generate(this.default_key_size, this.default_public_exponent);
+      this.key.generate(this.default_key_size, this
+      .default_public_exponent);
     }
     return this.key;
   };
@@ -4814,7 +4784,7 @@ var RSA = {};
    * @returns {string} pem encoded representation of the private key WITH header and footer
    * @public
    */
-  JSEncrypt.prototype.getPrivateKey = function () {
+  JSEncrypt.prototype.getPrivateKey = function() {
     // Return the private representation of this key.
     return this.getKey().getPrivateKey();
   };
@@ -4825,10 +4795,11 @@ var RSA = {};
    * @returns {string} pem encoded representation of the private key WITHOUT header and footer
    * @public
    */
-  JSEncrypt.prototype.getPrivateKeyB64 = function () {
+  JSEncrypt.prototype.getPrivateKeyB64 = function() {
     // Return the private representation of this key.
     return this.getKey().getPrivateBaseKeyB64();
   };
+
 
   /**
    * Returns the pem encoded representation of the public key
@@ -4836,7 +4807,7 @@ var RSA = {};
    * @returns {string} pem encoded representation of the public key WITH header and footer
    * @public
    */
-  JSEncrypt.prototype.getPublicKey = function () {
+  JSEncrypt.prototype.getPublicKey = function() {
     // Return the private representation of this key.
     return this.getKey().getPublicKey();
   };
@@ -4847,7 +4818,7 @@ var RSA = {};
    * @returns {string} pem encoded representation of the public key WITHOUT header and footer
    * @public
    */
-  JSEncrypt.prototype.getPublicKeyB64 = function () {
+  JSEncrypt.prototype.getPublicKeyB64 = function() {
     // Return the private representation of this key.
     return this.getKey().getPublicBaseKeyB64();
   };
@@ -4855,15 +4826,15 @@ var RSA = {};
   JSEncrypt.prototype.setPrivate = RSASetPrivate;
   JSEncrypt.prototype.setPrivateEx = RSASetPrivateEx;
 
-  JSEncrypt.prototype.public_encryptLong = function (string, padding, output) {
+  JSEncrypt.prototype.public_encryptLong = function(string, padding, output) {
     var k = this.getKey();
-    var maxLength = ((k.n.bitLength() + 7) >> 3) - 11;
+    var maxLength = (((k.n.bitLength() + 7) >> 3) - 11);
     try {
       var lt = "";
       var ct = "";
       if (string.length > maxLength) {
         lt = string.match(eval("/.{1," + maxLength + "}/g"));
-        lt.forEach(function (entry) {
+        lt.forEach(function(entry) {
           var t1 = k.encrypt_public(entry, padding);
           ct += t1;
         });
@@ -4877,16 +4848,17 @@ var RSA = {};
     }
   };
 
-  JSEncrypt.prototype.private_decryptLong = function (string, padding, output) {
+  JSEncrypt.prototype.private_decryptLong = function(string, padding,
+  output) {
     var k = this.getKey();
-    var maxLength = ((k.n.bitLength() + 7) >> 3) - 11;
+    var maxLength = (((k.n.bitLength() + 7) >> 3) - 11);
     var MAX_DECRYPT_BLOCK = parseInt((k.n.bitLength() + 1) / 4);
     try {
       var ct = "";
       string = output ? b64tohex(string) : string;
       if (string.length > maxLength) {
         var lt = string.match(eval("/.{1," + MAX_DECRYPT_BLOCK + "}/g"));
-        lt.forEach(function (entry) {
+        lt.forEach(function(entry) {
           var t1 = k.decrypt_private(entry, padding);
           ct += t1;
         });
@@ -4899,15 +4871,16 @@ var RSA = {};
     }
   };
 
-  JSEncrypt.prototype.private_encryptLong = function (string, padding, output) {
+  JSEncrypt.prototype.private_encryptLong = function(string, padding,
+  output) {
     var k = this.getKey();
-    var maxLength = ((k.n.bitLength() + 7) >> 3) - 11;
+    var maxLength = (((k.n.bitLength() + 7) >> 3) - 11);
     try {
       var lt = "";
       var ct = "";
       if (string.length > maxLength) {
         lt = string.match(eval("/.{1," + maxLength + "}/g"));
-        lt.forEach(function (entry) {
+        lt.forEach(function(entry) {
           var t1 = k.encrypt_private(entry, padding);
           ct += t1;
         });
@@ -4921,16 +4894,16 @@ var RSA = {};
     }
   };
 
-  JSEncrypt.prototype.public_decryptLong = function (string, padding, output) {
+  JSEncrypt.prototype.public_decryptLong = function(string, padding, output) {
     var k = this.getKey();
-    var maxLength = ((k.n.bitLength() + 7) >> 3) - 11;
+    var maxLength = (((k.n.bitLength() + 7) >> 3) - 11);
     var MAX_DECRYPT_BLOCK = parseInt((k.n.bitLength() + 1) / 4);
     try {
       var ct = "";
       string = output ? b64tohex(string) : string;
       if (string.length > maxLength) {
         var lt = string.match(eval("/.{1," + MAX_DECRYPT_BLOCK + "}/g"));
-        lt.forEach(function (entry) {
+        lt.forEach(function(entry) {
           var t1 = k.decrypt_public(entry, padding);
           ct += t1;
         });
@@ -4943,7 +4916,7 @@ var RSA = {};
     }
   };
 
-  JSEncrypt.version = "2.3.0";
+  JSEncrypt.version = '2.3.0';
   exports.JSEncrypt = JSEncrypt;
 })(RSA);
 

@@ -12,4 +12,6 @@ obj.data.isR = true;
 obj.data.isSubscribe = true;
 obj.data.timeExpire = "2099-09-09 09:09:09";
 obj.data.timeStart = "2021-09-09 09:09:09";
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});

@@ -47,13 +47,12 @@ function main() {
   // https://acsing.service.kugou.com/ccktv/v1/ktv_room/room/room_config
   else if (url.includes("ktv_room/room/room_config")) {
     const traverse = (o) => {
-      if (typeof o !== "object" || o === null) return;
+      if (typeof o !== 'object' || o === null) return;
       for (let key in o) {
-        if (key === "vipType" || key === "isVip" || key === "is_vip")
-          o[key] = 1;
-        else if (key === "svipLevel") o[key] = 9;
-        else if (key === "auth")
-          o[key] = 1; // 某些权限字段
+        if (key === 'vipType' || key === 'isVip' || key === 'is_vip') o[key] =
+          1;
+        else if (key === 'svipLevel') o[key] = 9;
+        else if (key === 'auth') o[key] = 1; // 某些权限字段
         else traverse(o[key]);
       }
     };
@@ -79,7 +78,7 @@ function main() {
       obj.data.vipExpTime = 4092599349000;
       // 提示语
       if (obj.data.vipTips && Array.isArray(obj.data.vipTips)) {
-        obj.data.vipTips.forEach((tip) => {
+        obj.data.vipTips.forEach(tip => {
           tip.btnText = "SVIP已激活";
           tip.singVipTips = "尊贵SVIP 畅享所有特权";
         });
@@ -94,10 +93,10 @@ function main() {
     if (!obj.data) obj.data = {};
     if (!obj.data.vip_info) {
       obj.data.vip_info = {
-        vip_begin_time: beginDate,
-        vip_end_time: vipDate,
-        su_vip_begin_time: beginDate,
-        su_vip_end_time: vipDate
+        "vip_begin_time": beginDate,
+        "vip_end_time": vipDate,
+        "su_vip_begin_time": beginDate,
+        "su_vip_end_time": vipDate
       };
     } else {
       // 覆盖
@@ -133,23 +132,22 @@ function main() {
   else if (url.includes("sing7/homepage/json/v3/cdn/kroom_tab_enter")) {
     if (obj.data && obj.data.entranceList) {
       // 过滤掉 id 为 14 (唱VIP) 的入口
-      obj.data.entranceList = obj.data.entranceList.filter(
-        (item) => item.id !== 14
-      );
+      obj.data.entranceList = obj.data.entranceList.filter(item => item.id !==
+        14);
     }
   }
 
   // 广告屏蔽 (游戏中心 & 唱将招募)
   // https://gamecenter.kugou.com/v1/home/member_game
   // https://acsing.tx.kugou.com/sing7/homepage/json/v3/cdn/kroom_tab/banners
-  else if (
-    url.includes("v1/home/member_game") ||
-    url.includes("kroom_tab/banners")
-  ) {
+  else if (url.includes("v1/home/member_game") || url.includes(
+      "kroom_tab/banners")) {
     obj.data = [];
   }
 
-  return { body: JSON.stringify(obj) };
+  return {
+    body: JSON.stringify(obj)
+  };
 }
 
 $done(main());

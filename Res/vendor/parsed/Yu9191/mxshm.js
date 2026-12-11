@@ -15,13 +15,13 @@ let body = $response.body;
 // 详情页（substr(22) + Function(b)）
 body = body.replace(
   /<script>!function\(\)\{[\s\S]*?substr\(22\)\);new Function\(b\)\(\)\}\(\);<\/script>\s*<!--HTML固定位置 结束-->\s*<br>/g,
-  ""
-);
+  '');
 
 // 章节页（randoms.init() + document.write）
 body = body.replace(
   /<!--广告代码-->\s*<script>[\s\S]*?randoms\.init\(\);\s*<\/script>\s*<!--广告代码 -->/g,
-  ""
-);
+  '');
 
-$done({ body });
+$done({
+  body
+});

@@ -13,4 +13,6 @@ obj.data.vip_type = 3;
 obj.data.vip_expire = "2099-09-09";
 obj.data.is_clock = 1;
 obj.data.gender = 1;
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});

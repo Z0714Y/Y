@@ -20,11 +20,13 @@ if (url.includes("https://api.dayuclass.com/api/v2/member/detail")) {
   obj.data.vipExpired = 0;
   obj.data.credit1 = 98992;
   obj.data.buy_status = 1;
-  $done({ body: JSON.stringify(obj), status: 200 });
+  $done({
+    body: JSON.stringify(obj),
+    status: 200
+  });
 } else if (url.includes("https://api.dayuclass.com/api/v2/course")) {
   $done({
-    body: $response.body
-      .replace(/"is_watch":\s*false/g, '"is_watch": true')
+    body: $response.body.replace(/"is_watch":\s*false/g, '"is_watch": true')
       .replace(/"is_trailer":\s*0/g, '"is_trailer": 1')
   });
 } else {

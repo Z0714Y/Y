@@ -15,9 +15,11 @@ Object.assign(response.data, {
   vip_expire_date: "2030-06-06",
   show_free_vip_dialog: true,
   is_free_vip: true,
-  is_vip: true
+  is_vip: true,
   // level: "4",
   // nick_name: "991881"
 });
 
-$done({ body: JSON.stringify(response) });
+$done({
+  body: JSON.stringify(response)
+});

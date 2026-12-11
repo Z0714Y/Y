@@ -12,9 +12,9 @@ hostname = api2.vilipix.com
 */
 
 let body = $response.body;
-body = body.replace(
-  /"member_end_date":\w+/g,
-  '"member_end_date": "2099-09-09"'
-);
+body = body.replace(/"member_end_date":\w+/g,
+'"member_end_date": "2099-09-09"');
 body = body.replace(/"user_level":\d/g, '"user_level": 6');
-$done({ body });
+$done({
+  body
+});

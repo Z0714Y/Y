@@ -1,6 +1,6 @@
-const reqUrl =
-  typeof $request !== "undefined" && $request.url ? $request.url : "";
-let pageId = "";
+const reqUrl = (typeof $request !== 'undefined' && $request.url) ? $request
+  .url : '';
+let pageId = '';
 let m = reqUrl.match(/[?&]id=([^&#]+)/);
 if (m) {
   try {
@@ -10,13 +10,13 @@ if (m) {
   }
 } else {
   const mp = reqUrl.match(/\/movies\/([^/?]+)\.html?(?:[?#]|$)/);
-  if (mp && mp[1] && mp[1] !== "player") pageId = mp[1];
+  if (mp && mp[1] && mp[1] !== 'player') pageId = mp[1];
 }
-if (!/^[A-Za-z0-9_\-]+$/.test(pageId || "")) pageId = "";
+if (!/^[A-Za-z0-9_\-]+$/.test(pageId || '')) pageId = '';
 
-let body = $response.body || "";
+let body = $response.body || '';
 
-if (pageId) body = body.split("crazy_love_1993_720").join(pageId);
+if (pageId) body = body.split('crazy_love_1993_720').join(pageId);
 
 const INJECT = `<script>(function(){
   try {
@@ -69,12 +69,14 @@ const INJECT = `<script>(function(){
   } catch(e) {}
 })();</script>`;
 
-if (body.indexOf("<head>") !== -1) {
-  body = body.replace("<head>", "<head>" + INJECT);
-} else if (body.indexOf("<head ") !== -1) {
-  body = body.replace(/<head([^>]*)>/, "<head$1>" + INJECT);
+if (body.indexOf('<head>') !== -1) {
+  body = body.replace('<head>', '<head>' + INJECT);
+} else if (body.indexOf('<head ') !== -1) {
+  body = body.replace(/<head([^>]*)>/, '<head$1>' + INJECT);
 } else {
   body = INJECT + body;
 }
 
-$done({ body });
+$done({
+  body
+});

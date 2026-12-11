@@ -10,7 +10,7 @@ https://nichousha.sjrjyffs.top/api/app/user/getCurrentInfo url script-response-b
 hostname = nichousha.sjrjyffs.top
 */
 
-if ($request.url.includes("api/app/user/getCurrentInfo")) {
+if ($request.url.includes('api/app/user/getCurrentInfo')) {
   let body = JSON.parse($response.body);
   Object.assign(body.data, {
     vipStatus: "1",
@@ -18,7 +18,9 @@ if ($request.url.includes("api/app/user/getCurrentInfo")) {
     vipLabel: "1",
     imgNum: 9999
   });
-  $done({ body: JSON.stringify(body) });
+  $done({
+    body: JSON.stringify(body)
+  });
 } else {
   $done({});
 }

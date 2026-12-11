@@ -1,11 +1,12 @@
 var url = $request.url;
+
 function setQueryString(paramName, paramValue) {
   var urlParts = url.split("?"),
     baseUrl = urlParts[0],
     queryString = urlParts[1];
   var params = {};
   if (queryString) {
-    queryString.split("&").forEach((param) => {
+    queryString.split("&").forEach(param => {
       var keyValue = param.split("=");
       params[keyValue[0]] = keyValue[1];
     });
@@ -22,5 +23,5 @@ url = setQueryString("uid", "1");
 
 url = setQueryString("token", "");
 $done({
-  url: url
+  "url": url
 });

@@ -44,24 +44,32 @@ const BODIES = {
 };
 
 const url = $request.url;
-const data =
-  url.indexOf("/devices") !== -1
-    ? BODIES.devices
-    : url.indexOf("/licenses/activate") !== -1
-      ? BODIES.activate
-      : url.indexOf("/licenses/me") !== -1
-        ? BODIES.me
-        : null;
+const data = url.indexOf("/devices") !== -1 ? BODIES.devices :
+  url.indexOf("/licenses/activate") !== -1 ? BODIES.activate :
+  url.indexOf("/licenses/me") !== -1 ? BODIES.me :
+  null;
 
 if (!data) {
   $done({});
 } else {
   const body = JSON.stringify(data);
-  const headers = { "Content-Type": "application/json" };
+  const headers = {
+    "Content-Type": "application/json"
+  };
 
   if (typeof $task !== "undefined") {
-    $done({ status: "HTTP/1.1 200 OK", headers: headers, body: body });
+    $done({
+      status: "HTTP/1.1 200 OK",
+      headers: headers,
+      body: body
+    });
   } else {
-    $done({ response: { status: 200, headers: headers, body: body } });
+    $done({
+      response: {
+        status: 200,
+        headers: headers,
+        body: body
+      }
+    });
   }
 }

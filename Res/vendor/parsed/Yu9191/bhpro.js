@@ -15,9 +15,10 @@ hostname = litebhapi.belugabh.com
 
 *************************************/
 
+
 var baby = JSON.parse($response.body);
-const vip = "/user_equity_status_list";
-const my = "/my_homepage";
+const vip = '/user_equity_status_list';
+const my = '/my_homepage';
 
 if ($request.url.indexOf(vip) != -1) {
   baby.data.crowd_portraits_remaining_times = 88888; //人像次数
@@ -35,6 +36,9 @@ if ($request.url.indexOf(my) != -1) {
   baby.data.avatar =
     "https://raw.githubusercontent.com/Yu9191/-/main/A559C8EF-B4C6-4A94-8488-3D0BF36A6673.jpeg";
   baby.data.nickname = "lovebabyforever";
+
 }
 
-$done({ body: JSON.stringify(baby) });
+$done({
+  body: JSON.stringify(baby)
+});

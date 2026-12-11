@@ -17,7 +17,7 @@
  * @target huangguoai.com   HTML 页面响应
  */
 
-(function () {
+(function() {
   var body = $response.body;
   if (!body || typeof body !== "string") {
     $done({});
@@ -35,22 +35,29 @@
   // playAd：播放页跳转广告
   // videoInitialData.playAd = { id, url, intervalSec }
   // 置 null 后点击播放器直接播放，不再跳转外部广告页
-  body = body.replace(/"playAd":\s*\{[^}]*\}/g, function () {
-    modified = true;
-    return '"playAd":null';
-  });
+  body = body.replace(
+    /"playAd":\s*\{[^}]*\}/g,
+    function() {
+      modified = true;
+      return '"playAd":null';
+    }
+  );
 
   // prerollAd：播放前贴片视频广告
   // videoInitialData.prerollAd = { id, url, ... }
   // 置 null 后跳过贴片，直接进入正片
-  body = body.replace(/"prerollAd":\s*\{[^}]*\}/g, function () {
-    modified = true;
-    return '"prerollAd":null';
-  });
+  body = body.replace(
+    /"prerollAd":\s*\{[^}]*\}/g,
+    function() {
+      modified = true;
+      return '"prerollAd":null';
+    }
+  );
 
   // heroSlides：首页轮播广告
   // <script data-hero-slides> 内 JSON 数组，过滤 isAd === true 的项
-  var heroRegex = /(<script[^>]*data-hero-slides[^>]*>)([\s\S]*?)(<\/script>)/;
+  var heroRegex =
+  /(<script[^>]*data-hero-slides[^>]*>)([\s\S]*?)(<\/script>)/;
   var heroMatch = body.match(heroRegex);
   if (heroMatch) {
     try {
@@ -91,7 +98,9 @@
   }
 
   if (modified) {
-    $done({ body: body });
+    $done({
+      body: body
+    });
   } else {
     $done({});
   }

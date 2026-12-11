@@ -27,10 +27,10 @@ try {
 
   /* 个人中心 （会员功能无效） */
   if (url.includes("/personal/page")) {
-    if (obj.result.personal_center_banner)
-      obj.result.personal_center_banner = [];
-    if (obj.result.programmaticAdvertising)
-      obj.result.programmaticAdvertising = [];
+    if (obj.result.personal_center_banner) obj.result
+    .personal_center_banner = [];
+    if (obj.result.programmaticAdvertising) obj.result
+      .programmaticAdvertising = [];
 
     if (obj.result.memberRights) {
       obj.result.memberRights.isMember = true;
@@ -70,7 +70,12 @@ try {
     }
   }
 
-  $done({ body: JSON.stringify(obj) });
+  $done({
+    body: JSON.stringify(obj)
+  });
+
 } catch (e) {
-  $done({ body: $response.body });
+  $done({
+    body: $response.body
+  });
 }

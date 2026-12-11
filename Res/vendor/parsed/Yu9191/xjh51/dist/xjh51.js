@@ -1,6 +1,6 @@
 /* xjh51.js - Build 2026-05-16 17:25:05 */
 const e = (() => {
-  const e = (e) => e in globalThis;
+  const e = e => e in globalThis;
   switch (!0) {
     case e("$task"):
       return "Quantumult X";
@@ -19,7 +19,7 @@ const e = (() => {
     case Boolean(globalThis.process?.versions?.node):
       return "Node.js";
     default:
-      return;
+      return
   }
 })();
 class t {
@@ -33,21 +33,21 @@ class t {
         t.#e.set(e, t.#e.get(e) + 1);
         break;
       case !1:
-        t.#e.set(e, 0);
+        t.#e.set(e, 0)
     }
-    t.log(`${e}: ${t.#e.get(e)}`);
+    t.log(`${e}: ${t.#e.get(e)}`)
   };
   static countReset = (e = "default") => {
     switch (t.#e.has(e)) {
       case !0:
-        (t.#e.set(e, 0), t.log(`${e}: ${t.#e.get(e)}`));
+        t.#e.set(e, 0), t.log(`${e}: ${t.#e.get(e)}`);
         break;
       case !1:
-        t.warn(`Counter "${e}" doesn’t exist`);
+        t.warn(`Counter "${e}" doesn’t exist`)
     }
   };
   static debug = (...e) => {
-    t.#s < 4 || ((e = e.map((e) => `🅱️ ${e}`)), t.log(...e));
+    t.#s < 4 || (e = e.map(e => `🅱️ ${e}`), t.log(...e))
   };
   static error(...a) {
     if (!(t.#s < 1)) {
@@ -59,20 +59,20 @@ class t {
         case "Shadowrocket":
         case "Quantumult X":
         default:
-          a = a.map((e) => `❌ ${e}`);
+          a = a.map(e => `❌ ${e}`);
           break;
         case "Worker":
         case "Node.js":
-          a = a.map((e) => `❌ ${e?.stack ?? e}`);
+          a = a.map(e => `❌ ${e?.stack??e}`)
       }
-      t.log(...a);
+      t.log(...a)
     }
   }
   static exception = (...e) => t.error(...e);
-  static group = (e) => t.#t.unshift(e);
+  static group = e => t.#t.unshift(e);
   static groupEnd = () => t.#t.shift();
   static info(...e) {
-    t.#s < 3 || ((e = e.map((e) => `ℹ️ ${e}`)), t.log(...e));
+    t.#s < 3 || (e = e.map(e => `ℹ️ ${e}`), t.log(...e))
   }
   static #s = 3;
   static get logLevel() {
@@ -89,7 +89,7 @@ class t {
       case 4:
         return "DEBUG";
       case 5:
-        return "ALL";
+        return "ALL"
     }
   }
   static set logLevel(e) {
@@ -100,7 +100,7 @@ class t {
       case "number":
         break;
       default:
-        e = "warn";
+        e = "warn"
     }
     switch (e) {
       case 0:
@@ -127,41 +127,36 @@ class t {
         break;
       case 5:
       case "all":
-        t.#s = 5;
+        t.#s = 5
     }
   }
   static log = (...e) => {
-    0 !== t.#s &&
-      ((e = e.flatMap((e) => {
-        switch (typeof e) {
-          case "object":
-            return [JSON.stringify(e)];
-          case "bigint":
-          case "number":
-          case "boolean":
-            return [e.toString()];
-          case "string":
-            return e.split(/\r?\n/u);
-          default:
-            return [e];
-        }
-      })),
-      t.#t.forEach((t) => {
-        (e = e.map((e) => `  ${e}`)).unshift(`▼ ${t}:`);
-      }),
-      (e = ["", ...e]),
-      console.log(e.join("\n")));
+    0 !== t.#s && (e = e.flatMap(e => {
+      switch (typeof e) {
+        case "object":
+          return [JSON.stringify(e)];
+        case "bigint":
+        case "number":
+        case "boolean":
+          return [e.toString()];
+        case "string":
+          return e.split(/\r?\n/u);
+        default:
+          return [e]
+      }
+    }), t.#t.forEach(t => {
+      (e = e.map(e => `  ${e}`)).unshift(`▼ ${t}:`)
+    }), e = ["", ...e], console.log(e.join("\n")))
   };
   static time = (e = "default") => t.#a.set(e, Date.now());
   static timeEnd = (e = "default") => t.#a.delete(e);
   static timeLog = (e = "default") => {
     const a = t.#a.get(e);
-    a
-      ? t.log(`${e}: ${Date.now() - a}ms`)
-      : t.warn(`Timer "${e}" doesn’t exist`);
+    a ? t.log(`${e}: ${Date.now()-a}ms`) : t.warn(
+      `Timer "${e}" doesn’t exist`)
   };
   static warn(...e) {
-    t.#s < 2 || ((e = e.map((e) => `⚠️ ${e}`)), t.log(...e));
+    t.#s < 2 || (e = e.map(e => `⚠️ ${e}`), t.log(...e))
   }
 }
 class a {
@@ -173,12 +168,12 @@ class a {
       '"': "&quot;",
       "'": "&#39;"
     };
-    return e.replace(/[&<>"']/g, (e) => t[e]);
+    return e.replace(/[&<>"']/g, e => t[e])
   }
   static get(e = {}, t = "", s = void 0) {
     Array.isArray(t) || (t = a.toPath(t));
     const r = t.reduce((e, t) => Object(e)[t], e);
-    return void 0 === r ? s : r;
+    return void 0 === r ? s : r
   }
   static merge(e, ...t) {
     if (null == e) return e;
@@ -192,58 +187,44 @@ class a {
               e[t] = a.merge(o, r);
               break;
             case r instanceof Map && o instanceof Map:
-              if (r.size > 0) for (const [e, t] of r) o.set(e, t);
+              if (r.size > 0)
+                for (const [e, t] of r) o.set(e, t);
               break;
             case r instanceof Set && o instanceof Set:
-              if (r.size > 0) for (const e of r) o.add(e);
+              if (r.size > 0)
+                for (const e of r) o.add(e);
               break;
             case Array.isArray(r) && 0 === r.length && void 0 !== o:
             case r instanceof Map && 0 === r.size && void 0 !== o:
             case r instanceof Set && 0 === r.size && void 0 !== o:
               break;
             case void 0 !== r:
-              e[t] = r;
+              e[t] = r
           }
         }
-    return e;
+    return e
   }
   static #r(e) {
     if (null === e || "object" != typeof e) return !1;
     const t = Object.getPrototypeOf(e);
-    return null === t || t === Object.prototype;
+    return null === t || t === Object.prototype
   }
   static omit(e = {}, t = []) {
-    return (
-      Array.isArray(t) || (t = [t.toString()]),
-      t.forEach((t) => a.unset(e, t)),
-      e
-    );
+    return Array.isArray(t) || (t = [t.toString()]), t.forEach(t => a.unset(e,
+      t)), e
   }
   static pick(e = {}, t = []) {
     Array.isArray(t) || (t = [t.toString()]);
     const a = Object.entries(e).filter(([e, a]) => t.includes(e));
-    return Object.fromEntries(a);
+    return Object.fromEntries(a)
   }
   static set(e, t, s) {
-    return (
-      Array.isArray(t) || (t = a.toPath(t)),
-      (t
-        .slice(0, -1)
-        .reduce(
-          (e, a, s) =>
-            Object(e[a]) === e[a]
-              ? e[a]
-              : (e[a] = /^\d+$/.test(t[s + 1]) ? [] : {}),
-          e
-        )[t[t.length - 1]] = s),
-      e
-    );
+    return Array.isArray(t) || (t = a.toPath(t)), t.slice(0, -1).reduce((e, a,
+        s) => Object(e[a]) === e[a] ? e[a] : e[a] = /^\d+$/.test(t[s + 1]) ?
+      [] : {}, e)[t[t.length - 1]] = s, e
   }
   static toPath(e) {
-    return e
-      .replace(/\[(\d+)\]/g, ".$1")
-      .split(".")
-      .filter(Boolean);
+    return e.replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean)
   }
   static unescape(e) {
     const t = {
@@ -253,14 +234,12 @@ class a {
       "&quot;": '"',
       "&#39;": "'"
     };
-    return e.replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, (e) => t[e]);
+    return e.replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, e => t[e])
   }
   static unset(e = {}, t = "") {
     Array.isArray(t) || (t = a.toPath(t));
-    return t.reduce(
-      (e, a, s) => (s === t.length - 1 ? (delete e[a], !0) : Object(e)[a]),
-      e
-    );
+    return t.reduce((e, a, s) => s === t.length - 1 ? (delete e[a], !0) :
+      Object(e)[a], e)
   }
 }
 class s {
@@ -270,20 +249,14 @@ class s {
       case "string": {
         const r = e.replace(/^\?/, "");
         if (!r) break;
-        const o = Object.fromEntries(
-          r
-            .split("&")
-            .filter(Boolean)
-            .map((e) => {
-              const [t = "", a = ""] = e.split("=", 2);
-              return [
-                s.#o(t).replace(/\[([^\[\]]+)\]/g, ".$1"),
-                s.#o(a).replace(/\"/g, "")
-              ];
-            })
-        );
-        Object.keys(o).forEach((e) => a.set(t, e, o[e]));
-        break;
+        const o = Object.fromEntries(r.split("&").filter(Boolean).map(e => {
+          const [t = "", a = ""] = e.split("=", 2);
+          return [s.#o(t).replace(/\[([^\[\]]+)\]/g, ".$1"), s.#o(a)
+            .replace(/\"/g, "")
+          ]
+        }));
+        Object.keys(o).forEach(e => a.set(t, e, o[e]));
+        break
       }
       case "object":
         switch (e) {
@@ -291,65 +264,48 @@ class s {
             break;
           default: {
             const s = {};
-            (Object.keys(e).forEach((t) => a.set(s, t, e[t])), (t = s));
-            break;
+            Object.keys(e).forEach(t => a.set(s, t, e[t])), t = s;
+            break
           }
         }
         break;
       case "undefined":
-        t = {};
+        t = {}
     }
-    return t;
+    return t
   }
   static stringify(e = {}) {
     if (!e || "object" != typeof e) return "";
     const t = [];
-    return (
-      Object.keys(e).forEach((a) => s.#n(e, a, t)),
-      0 === t.length
-        ? ""
-        : t.map(([e, t]) => `${s.#i(s.#c(e))}=${s.#i(t)}`).join("&")
-    );
+    return Object.keys(e).forEach(a => s.#n(e, a, t)), 0 === t.length ? "" : t
+      .map(([e, t]) => `${s.#i(s.#c(e))}=${s.#i(t)}`).join("&")
   }
   static #n(e, t, r) {
     const o = a.get(e, t);
-    void 0 !== o &&
-      (null !== o
-        ? Array.isArray(o)
-          ? o.forEach((a, o) => {
-              void 0 !== a && s.#n(e, `${t}[${o}]`, r);
-            })
-          : s.#r(o)
-            ? Object.keys(o).forEach((a) => s.#n(e, `${t}.${a}`, r))
-            : r.push([t, String(o)])
-        : r.push([t, ""]));
+    void 0 !== o && (null !== o ? Array.isArray(o) ? o.forEach((a, o) => {
+        void 0 !== a && s.#n(e, `${t}[${o}]`, r)
+      }) : s.#r(o) ? Object.keys(o).forEach(a => s.#n(e, `${t}.${a}`, r)) :
+      r.push([t, String(o)]) : r.push([t, ""]))
   }
   static #c(e) {
     const [t, ...s] = a.toPath(e);
-    return s.reduce(
-      (e, t) => (/^\d+$/.test(t) ? `${e}[${t}]` : `${e}.${t}`),
-      t
-    );
+    return s.reduce((e, t) => /^\d+$/.test(t) ? `${e}[${t}]` : `${e}.${t}`, t)
   }
   static #r(e) {
     if (null === e || "object" != typeof e || Array.isArray(e)) return !1;
     const t = Object.getPrototypeOf(e);
-    return null === t || t === Object.prototype;
+    return null === t || t === Object.prototype
   }
   static #i(e) {
-    return encodeURIComponent(e);
+    return encodeURIComponent(e)
   }
   static #o(e) {
-    return decodeURIComponent(e.replace(/\+/g, " "));
+    return decodeURIComponent(e.replace(/\+/g, " "))
   }
 }
-(t.debug("☑️ $argument"),
-  (globalThis.$argument = s.parse(globalThis.$argument)),
+t.debug("☑️ $argument"), globalThis.$argument = s.parse(globalThis.$argument),
   globalThis.$argument.LogLevel && (t.logLevel = globalThis.$argument.LogLevel),
-  t.debug(
-    "✅ $argument",
-    `$argument: ${JSON.stringify(globalThis.$argument)}`
-  ));
+  t.debug("✅ $argument", `$argument: ${JSON.stringify(globalThis.$argument)}`);
 const r = {
   100: "Continue",
   101: "Switching Protocols",
@@ -412,48 +368,30 @@ const r = {
   510: "Not Extended",
   511: "Network Authentication Required"
 };
+
 function o(s = {}) {
   switch (e) {
     case "Surge":
-      (s.policy && a.set(s, "headers.X-Surge-Policy", s.policy),
-        t.log(
-          "🚩 执行结束!",
-          `🕛 ${new Date().getTime() / 1e3 - $script.startTime} 秒`
-        ),
-        $done(s));
+      s.policy && a.set(s, "headers.X-Surge-Policy", s.policy), t.log(
+          "🚩 执行结束!", `🕛 ${(new Date).getTime()/1e3-$script.startTime} 秒`),
+        $done(s);
       break;
     case "Loon":
-      (s.policy && (s.node = s.policy),
-        t.log(
-          "🚩 执行结束!",
-          `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`
-        ),
-        $done(s));
+      s.policy && (s.node = s.policy), t.log("🚩 执行结束!",
+        `🕛 ${(new Date-$script.startTime)/1e3} 秒`), $done(s);
       break;
     case "Stash":
-      (s.policy &&
-        a.set(s, "headers.X-Stash-Selected-Proxy", encodeURI(s.policy)),
-        t.log(
-          "🚩 执行结束!",
-          `🕛 ${(new Date() - $script.startTime) / 1e3} 秒`
-        ),
-        $done(s));
+      s.policy && a.set(s, "headers.X-Stash-Selected-Proxy", encodeURI(s
+        .policy)), t.log("🚩 执行结束!",
+        `🕛 ${(new Date-$script.startTime)/1e3} 秒`), $done(s);
       break;
     case "Egern":
     case "Shadowrocket":
-      (t.log("🚩 执行结束!"), $done(s));
+      t.log("🚩 执行结束!"), $done(s);
       break;
     case "Quantumult X":
-      switch (
-        (s.policy && a.set(s, "opts.policy", s.policy),
-        typeof (s = a.pick(s, [
-          "status",
-          "url",
-          "headers",
-          "body",
-          "bodyBytes"
-        ])).status)
-      ) {
+      switch (s.policy && a.set(s, "opts.policy", s.policy), typeof(s = a.pick(
+          s, ["status", "url", "headers", "body", "bodyBytes"])).status) {
         case "number":
           s.status = `HTTP/1.1 ${s.status} ${r[s.status]}`;
           break;
@@ -461,30 +399,23 @@ function o(s = {}) {
         case "undefined":
           break;
         default:
-          throw new TypeError(
-            `${Function.name}: 参数类型错误, status 必须为数字或字符串`
-          );
+          throw new TypeError(`${Function.name}: 参数类型错误, status 必须为数字或字符串`)
       }
-      (s.body instanceof ArrayBuffer
-        ? ((s.bodyBytes = s.body), (s.body = void 0))
-        : ArrayBuffer.isView(s.body)
-          ? ((s.bodyBytes = s.body.buffer.slice(
-              s.body.byteOffset,
-              s.body.byteLength + s.body.byteOffset
-            )),
-            (s.body = void 0))
-          : s.body && (s.bodyBytes = void 0),
-        t.log("🚩 执行结束!"),
-        $done(s));
+      s.body instanceof ArrayBuffer ? (s.bodyBytes = s.body, s.body = void 0) :
+        ArrayBuffer.isView(s.body) ? (s.bodyBytes = s.body.buffer.slice(s.body
+            .byteOffset, s.body.byteLength + s.body.byteOffset), s.body =
+          void 0) : s.body && (s.bodyBytes = void 0), t.log("🚩 执行结束!"), $done(
+          s);
       break;
     case "Worker":
     default:
       t.log("🚩 执行结束!");
       break;
     case "Node.js":
-      (t.log("🚩 执行结束!"), process.exit(1));
+      t.log("🚩 执行结束!"), process.exit(1)
   }
 }
+
 function n(a = `ℹ️ ${e} 通知`, s = "", r = "", o = {}) {
   const n = i(o);
   switch (e) {
@@ -501,11 +432,9 @@ function n(a = `ℹ️ ${e} 通知`, s = "", r = "", o = {}) {
     case "Worker":
     case "Node.js":
   }
-  (t.group("📣 系统通知"),
-    t.log(a, s, r, JSON.stringify(n, null, 2)),
-    t.groupEnd());
+  t.group("📣 系统通知"), t.log(a, s, r, JSON.stringify(n, null, 2)), t.groupEnd()
 }
-const i = (a) => {
+const i = a => {
   const s = {};
   switch (typeof a) {
     case void 0:
@@ -540,61 +469,58 @@ const i = (a) => {
         case "Egern":
         case "Shadowrocket":
         default:
-          if (
-            (t && ((s.action = "open-url"), (s.url = t)),
-            r && ((s.action = "clipboard"), (s.text = r)),
-            o)
-          )
-            switch (!0) {
-              case o.startsWith("http"):
-                s["media-url"] = o;
-                break;
-              case o.startsWith("data:"): {
-                const e = /^data:(?<MIME>\w+\/\w+);base64,(?<Base64>.+)/,
-                  { MIME: t, Base64: r } = o.match(e).groups;
-                ((s["media-base64"] = r),
-                  (s["media-base64-mime"] = a.mime || t));
-                break;
-              }
-              default:
-                switch (((s["media-base64"] = o), !0)) {
-                  case o.startsWith("CiVQREYt"):
-                  case o.startsWith("JVBERi0"):
-                    s["media-base64-mime"] = "application/pdf";
-                    break;
-                  case o.startsWith("R0lGODdh"):
-                  case o.startsWith("R0lGODlh"):
-                    s["media-base64-mime"] = "image/gif";
-                    break;
-                  case o.startsWith("iVBORw0KGgo"):
-                    s["media-base64-mime"] = "image/png";
-                    break;
-                  case o.startsWith("/9j/"):
-                    s["media-base64-mime"] = "image/jpg";
-                    break;
-                  case o.startsWith("Qk02U"):
-                    s["media-base64-mime"] = "image/bmp";
-                }
+          if (t && (s.action = "open-url", s.url = t), r && (s.action =
+              "clipboard", s.text = r), o) switch (!0) {
+            case o.startsWith("http"):
+              s["media-url"] = o;
+              break;
+            case o.startsWith("data:"): {
+              const e = /^data:(?<MIME>\w+\/\w+);base64,(?<Base64>.+)/,
+                {
+                  MIME: t,
+                  Base64: r
+                } = o.match(e).groups;
+              s["media-base64"] = r, s["media-base64-mime"] = a.mime || t;
+              break
             }
-          (a["auto-dismiss"] && (s["auto-dismiss"] = a["auto-dismiss"]),
-            a.sound && (s.sound = a.sound));
+            default:
+              switch (s["media-base64"] = o, !0) {
+                case o.startsWith("CiVQREYt"):
+                case o.startsWith("JVBERi0"):
+                  s["media-base64-mime"] = "application/pdf";
+                  break;
+                case o.startsWith("R0lGODdh"):
+                case o.startsWith("R0lGODlh"):
+                  s["media-base64-mime"] = "image/gif";
+                  break;
+                case o.startsWith("iVBORw0KGgo"):
+                  s["media-base64-mime"] = "image/png";
+                  break;
+                case o.startsWith("/9j/"):
+                  s["media-base64-mime"] = "image/jpg";
+                  break;
+                case o.startsWith("Qk02U"):
+                  s["media-base64-mime"] = "image/bmp"
+              }
+          }
+          a["auto-dismiss"] && (s["auto-dismiss"] = a["auto-dismiss"]), a
+            .sound && (s.sound = a.sound);
           break;
         case "Loon":
-          (t && (s.openUrl = t), o?.startsWith("http") && (s.mediaUrl = o));
+          t && (s.openUrl = t), o?.startsWith("http") && (s.mediaUrl = o);
           break;
         case "Quantumult X":
-          (t && (s["open-url"] = t),
-            o?.startsWith("http") && (s["media-url"] = o),
-            r && (s["update-pasteboard"] = r));
+          t && (s["open-url"] = t), o?.startsWith("http") && (s["media-url"] =
+            o), r && (s["update-pasteboard"] = r);
         case "Worker":
         case "Node.js":
       }
-      break;
+      break
     }
     default:
-      t.error("不支持的通知参数类型: " + typeof a, "");
+      t.error("不支持的通知参数类型: " + typeof a, "")
   }
-  return s;
+  return s
 };
 class c {
   static data = null;
@@ -604,14 +530,17 @@ class c {
     let r = s;
     switch (t.startsWith("@")) {
       case !0: {
-        const { key: e, path: s } = t.match(c.#l)?.groups;
+        const {
+          key: e,
+          path: s
+        } = t.match(c.#l)?.groups;
         t = e;
         let o = c.getItem(t, {});
-        ("object" != typeof o && (o = {}), (r = a.get(o, s)));
+        "object" != typeof o && (o = {}), r = a.get(o, s);
         try {
-          r = JSON.parse(r);
+          r = JSON.parse(r)
         } catch {}
-        break;
+        break
       }
       default:
         switch (e) {
@@ -626,33 +555,34 @@ class c {
             r = $prefs.valueForKey(t);
             break;
           case "Worker":
-            ((c.data = c.data ?? {}), (r = c.data[t]));
+            c.data = c.data ?? {}, r = c.data[t];
             break;
           case "Node.js":
-            ((c.data = c.#d(c.dataFile)), (r = c.data?.[t]));
+            c.data = c.#d(c.dataFile), r = c.data?.[t];
             break;
           default:
-            r = c.data?.[t] || null;
+            r = c.data?.[t] || null
         }
         try {
-          r = JSON.parse(r);
+          r = JSON.parse(r)
         } catch {}
     }
-    return r ?? s;
+    return r ?? s
   }
-  static setItem(t = new String(), s = new String()) {
+  static setItem(t = new String, s = new String) {
     let r = !1;
     if ("object" == typeof s) s = JSON.stringify(s);
     else s = String(s);
     switch (t.startsWith("@")) {
       case !0: {
-        const { key: e, path: o } = t.match(c.#l)?.groups;
+        const {
+          key: e,
+          path: o
+        } = t.match(c.#l)?.groups;
         t = e;
         let n = c.getItem(t, {});
-        ("object" != typeof n && (n = {}),
-          a.set(n, o, s),
-          (r = c.setItem(t, n)));
-        break;
+        "object" != typeof n && (n = {}), a.set(n, o, s), r = c.setItem(t, n);
+        break
       }
       default:
         switch (e) {
@@ -667,31 +597,30 @@ class c {
             r = $prefs.setValueForKey(s, t);
             break;
           case "Worker":
-            ((c.data = c.data ?? {}), (c.data[t] = s), (r = !0));
+            c.data = c.data ?? {}, c.data[t] = s, r = !0;
             break;
           case "Node.js":
-            ((c.data = c.#d(c.dataFile)),
-              (c.data[t] = s),
-              c.#u(c.dataFile),
-              (r = !0));
+            c.data = c.#d(c.dataFile), c.data[t] = s, c.#u(c.dataFile), r = !
+            0;
             break;
           default:
-            r = c.data?.[t] || null;
+            r = c.data?.[t] || null
         }
     }
-    return r;
+    return r
   }
   static removeItem(t) {
     let s = !1;
     switch (t.startsWith("@")) {
       case !0: {
-        const { key: e, path: r } = t.match(c.#l)?.groups;
+        const {
+          key: e,
+          path: r
+        } = t.match(c.#l)?.groups;
         t = e;
         let o = c.getItem(t);
-        ("object" != typeof o && (o = {}),
-          a.unset(o, r),
-          (s = c.setItem(t, o)));
-        break;
+        "object" != typeof o && (o = {}), a.unset(o, r), s = c.setItem(t, o);
+        break
       }
       default:
         switch (e) {
@@ -709,16 +638,14 @@ class c {
             s = $prefs.removeValueForKey(t);
             break;
           case "Worker":
-            ((c.data = c.data ?? {}), delete c.data[t], (s = !0));
+            c.data = c.data ?? {}, delete c.data[t], s = !0;
             break;
           case "Node.js":
-            ((c.data = c.#d(c.dataFile)),
-              delete c.data[t],
-              c.#u(c.dataFile),
-              (s = !0));
+            c.data = c.#d(c.dataFile), delete c.data[t], c.#u(c.dataFile),
+              s = !0
         }
     }
-    return s;
+    return s
   }
   static clear() {
     let t = !1;
@@ -735,21 +662,18 @@ class c {
         t = $prefs.removeAllValues();
         break;
       case "Worker":
-        ((c.data = {}), (t = !0));
+        c.data = {}, t = !0;
         break;
       case "Node.js":
-        ((c.data = c.#d(c.dataFile)),
-          (c.data = {}),
-          c.#u(c.dataFile),
-          (t = !0));
+        c.data = c.#d(c.dataFile), c.data = {}, c.#u(c.dataFile), t = !0
     }
-    return t;
+    return t
   }
-  static #d = (t) => {
+  static #d = t => {
     if ("Node.js" !== e) return {};
     {
-      ((this.fs = this.fs ? this.fs : require("fs")),
-        (this.path = this.path ? this.path : require("path")));
+      this.fs = this.fs ? this.fs : require("fs"), this.path = this.path ?
+        this.path : require("path");
       const e = this.path.resolve(t),
         a = this.path.resolve(process.cwd(), t),
         s = this.fs.existsSync(e),
@@ -758,29 +682,26 @@ class c {
       {
         const t = s ? e : a;
         try {
-          return JSON.parse(this.fs.readFileSync(t));
+          return JSON.parse(this.fs.readFileSync(t))
         } catch (e) {
-          return {};
+          return {}
         }
       }
     }
   };
   static #u = (t = this.dataFile) => {
     if ("Node.js" === e) {
-      ((this.fs = this.fs ? this.fs : require("fs")),
-        (this.path = this.path ? this.path : require("path")));
+      this.fs = this.fs ? this.fs : require("fs"), this.path = this.path ?
+        this.path : require("path");
       const e = this.path.resolve(t),
         a = this.path.resolve(process.cwd(), t),
         s = this.fs.existsSync(e),
         r = !s && this.fs.existsSync(a),
         o = JSON.stringify(this.data);
-      s
-        ? this.fs.writeFileSync(e, o)
-        : r
-          ? this.fs.writeFileSync(a, o)
-          : this.fs.writeFileSync(e, o);
+      s ? this.fs.writeFileSync(e, o) : r ? this.fs.writeFileSync(a, o) : this
+        .fs.writeFileSync(e, o)
     }
-  };
+  }
 }
 const l = globalThis.$argument ?? {},
   d = Object.freeze({
@@ -839,145 +760,141 @@ const l = globalThis.$argument ?? {},
       needEncode: !0,
       supportName: !1
     },
-    IINA: { scheme: "iina://weblink?url=", needEncode: !0, supportName: !1 },
-    Alook: { scheme: "Alook://", needEncode: !1, supportName: !1 },
-    VLC: { scheme: "vlc://", needEncode: !1, supportName: !1 },
-    KMPlayer: { scheme: "kmplayer://", needEncode: !1, supportName: !1 },
-    NPlayer: { scheme: "nplayer-http://", needEncode: !1, supportName: !1 },
-    potplayer: { scheme: "potplayer://", needEncode: !1, supportName: !1 },
-    Safari: { scheme: "http://", needEncode: !1, supportName: !1 }
+    IINA: {
+      scheme: "iina://weblink?url=",
+      needEncode: !0,
+      supportName: !1
+    },
+    Alook: {
+      scheme: "Alook://",
+      needEncode: !1,
+      supportName: !1
+    },
+    VLC: {
+      scheme: "vlc://",
+      needEncode: !1,
+      supportName: !1
+    },
+    KMPlayer: {
+      scheme: "kmplayer://",
+      needEncode: !1,
+      supportName: !1
+    },
+    NPlayer: {
+      scheme: "nplayer-http://",
+      needEncode: !1,
+      supportName: !1
+    },
+    potplayer: {
+      scheme: "potplayer://",
+      needEncode: !1,
+      supportName: !1
+    },
+    Safari: {
+      scheme: "http://",
+      needEncode: !1,
+      supportName: !1
+    }
   });
-const m = [
-    "popuptext",
-    "popuptext_v2",
-    "popuptext_iOS",
-    "popuptext_Android",
-    "popuptextnew_iOS",
-    "popuptext_Android_purify"
+const m = ["popuptext", "popuptext_v2", "popuptext_iOS", "popuptext_Android",
+    "popuptextnew_iOS", "popuptext_Android_purify"
   ],
-  g = [
-    "adrows",
-    "popuptextlist_iOS",
-    "popuptextlist_Android",
-    "popuptextlist_Android_purify",
-    "popuptextslide_iOS",
-    "popuptextslide_Android",
-    "gameslide_iOS",
-    "gameslide_Android",
-    "gameslide_AndroidV2",
-    "gameactivity_iOS",
-    "gameactivity_Android"
+  g = ["adrows", "popuptextlist_iOS", "popuptextlist_Android",
+    "popuptextlist_Android_purify", "popuptextslide_iOS",
+    "popuptextslide_Android", "gameslide_iOS", "gameslide_Android",
+    "gameslide_AndroidV2", "gameactivity_iOS", "gameactivity_Android"
   ],
   y = ["adgroups", "iOS_adgroups", "Android_adgroups"];
+
 function b(e) {
   if (!e || "object" != typeof e) return !1;
   let t = !1;
-  return (
-    ("1" !== e.isvip && 1 !== e.isvip) || ((e.isvip = "0"), (t = !0)),
-    e.view_price > 0 && ((e.view_price = 0), (t = !0)),
-    e.vip_price > 0 && ((e.vip_price = 0), (t = !0)),
-    e.need_buy > 0 && ((e.need_buy = 0), (t = !0)),
-    0 === e.limit_free && ((e.limit_free = 1), (t = !0)),
-    t
-  );
+  return "1" !== e.isvip && 1 !== e.isvip || (e.isvip = "0", t = !0), e
+    .view_price > 0 && (e.view_price = 0, t = !0), e.vip_price > 0 && (e
+      .vip_price = 0, t = !0), e.need_buy > 0 && (e.need_buy = 0, t = !0), 0 ===
+    e.limit_free && (e.limit_free = 1, t = !0), t
 }
+
 function k(e) {
   let t = !1;
-  if (Array.isArray(e)) for (const a of e) t = b(a) || t;
+  if (Array.isArray(e))
+    for (const a of e) t = b(a) || t;
   else if (e && "object" == typeof e)
     for (const a of Object.keys(e)) Array.isArray(e[a]) && (t = k(e[a]) || t);
-  return t;
+  return t
 }
+
 function w(e) {
   if (!e?.data) return !1;
   const a = k(e.data);
-  return (a && t.info("[video] 列表 VIP 标记已清除"), a);
+  return a && t.info("[video] 列表 VIP 标记已清除"), a
 }
 const S = "undefined" != typeof $task,
   v = "undefined" != typeof $httpClient && "undefined" == typeof $loon,
   $ = "undefined" != typeof $loon;
+
 function j() {
-  const e = (function () {
+  const e = function() {
     const e = c.getItem(p.logLevel, ""),
       t = c.getItem(p.player, ""),
       a = c.getItem(p.scheme, ""),
       s = c.getItem(p.encode, ""),
       r = c.getItem(p.jump, ""),
-      o = { logLevel: "info", player: f, scheme: "", encode: "", jump: "no" };
-    return (
-      e && (o.logLevel = e),
-      "custom" === t && a
-        ? (o.scheme = a)
-        : t && "custom" !== t && (o.player = t),
-      s && (o.encode = s),
-      r && (o.jump = r),
-      o
-    );
-  })();
-  return (
-    (function (e) {
-      if (void 0 === l || !l) return;
-      if ("object" == typeof l && !Array.isArray(l))
-        return (
-          l.logLevel && (e.logLevel = String(l.logLevel)),
-          l.player && (e.player = String(l.player)),
-          l.scheme && (e.scheme = String(l.scheme)),
-          l.encode && (e.encode = String(l.encode)),
-          void (l.jump && (e.jump = String(l.jump)))
-        );
-      const t = String(l);
-      if (t.startsWith("[") && t.endsWith("]")) {
-        const a = t
-          .slice(1, -1)
-          .split(",")
-          .map((e) => e.trim());
-        return (
-          a[0] && (e.logLevel = a[0]),
-          a[1] && (e.player = a[1]),
-          a[2] && (e.scheme = a[2]),
-          a[3] && (e.encode = a[3]),
-          void (a[4] && (e.jump = a[4]))
-        );
-      }
-      const a = Object.fromEntries(new URLSearchParams(t));
-      (a.logLevel && (e.logLevel = decodeURIComponent(a.logLevel)),
-        a.player && (e.player = decodeURIComponent(a.player)),
-        a.scheme && (e.scheme = decodeURIComponent(a.scheme)),
-        a.encode && (e.encode = decodeURIComponent(a.encode)),
-        a.jump && (e.jump = decodeURIComponent(a.jump)));
-    })(e),
-    t.debug(`Settings: ${JSON.stringify(e)}`),
-    e
-  );
+      o = {
+        logLevel: "info",
+        player: f,
+        scheme: "",
+        encode: "",
+        jump: "no"
+      };
+    return e && (o.logLevel = e), "custom" === t && a ? o.scheme = a : t &&
+      "custom" !== t && (o.player = t), s && (o.encode = s), r && (o.jump =
+      r), o
+  }();
+  return function(e) {
+    if (void 0 === l || !l) return;
+    if ("object" == typeof l && !Array.isArray(l)) return l.logLevel && (e
+      .logLevel = String(l.logLevel)), l.player && (e.player = String(l
+      .player)), l.scheme && (e.scheme = String(l.scheme)), l.encode && (e
+      .encode = String(l.encode)), void(l.jump && (e.jump = String(l
+      .jump)));
+    const t = String(l);
+    if (t.startsWith("[") && t.endsWith("]")) {
+      const a = t.slice(1, -1).split(",").map(e => e.trim());
+      return a[0] && (e.logLevel = a[0]), a[1] && (e.player = a[1]), a[2] && (
+        e.scheme = a[2]), a[3] && (e.encode = a[3]), void(a[4] && (e.jump =
+        a[4]))
+    }
+    const a = Object.fromEntries(new URLSearchParams(t));
+    a.logLevel && (e.logLevel = decodeURIComponent(a.logLevel)), a.player && (
+      e.player = decodeURIComponent(a.player)), a.scheme && (e.scheme =
+      decodeURIComponent(a.scheme)), a.encode && (e.encode =
+      decodeURIComponent(a.encode)), a.jump && (e.jump = decodeURIComponent(
+      a.jump))
+  }(e), t.debug(`Settings: ${JSON.stringify(e)}`), e
 }
+
 function _(e, t) {
-  const a = (function (e) {
-      if (!(
-        !(t = e.scheme) ||
-        t.length <= 5 ||
-        "none" === t ||
-        t.includes("{") ||
-        t.includes("}") ||
-        t.includes("完整的") ||
-        t.includes("URLscheme")
-      ))
-        return { scheme: e.scheme, needEncode: !0, supportName: !1 };
+  const a = function(e) {
+      if (!(!(t = e.scheme) || t.length <= 5 || "none" === t || t.includes(
+          "{") || t.includes("}") || t.includes("完整的") || t.includes(
+            "URLscheme"))) return {
+        scheme: e.scheme,
+        needEncode: !0,
+        supportName: !1
+      };
       var t;
       const a = e.player || f,
-        s = Object.keys(h).find((e) => e.toLowerCase() === a.toLowerCase());
-      return s ? h[s] : h[f];
-    })(t),
+        s = Object.keys(h).find(e => e.toLowerCase() === a.toLowerCase());
+      return s ? h[s] : h[f]
+    }(t),
     s = a.scheme;
   if (s.startsWith("http")) return e;
   const r = s.endsWith("=") || s.endsWith("://") ? s : `${s}://`;
   let o = a.needEncode;
   const n = (t.encode || "").toLowerCase();
-  return (
-    ["yes", "1", "true"].includes(n)
-      ? (o = !0)
-      : ["no", "0", "false"].includes(n) && (o = !1),
-    o ? r + encodeURIComponent(e) : r + e
-  );
+  return ["yes", "1", "true"].includes(n) ? o = !0 : ["no", "0", "false"]
+    .includes(n) && (o = !1), o ? r + encodeURIComponent(e) : r + e
 }
 async function O(e, a) {
   const s = "string" == typeof e ? JSON.parse(e) : e;
@@ -987,30 +904,25 @@ async function O(e, a) {
   const o = r[1];
   t.info(`[play] VIP 视频 ${o}，尝试解锁...`);
   const i = "https://preview2.k18e7j.com/vod/preView/{id}/index.m3u8".replace(
-    "{id}",
-    o
-  );
+    "{id}", o);
   let c;
   try {
-    c = await (function (e) {
+    c = await
+    function(e) {
       return new Promise((t, a) => {
-        S
-          ? $task.fetch({ url: e }).then(
-              (e) => t(e.body),
-              (e) => a(e)
-            )
-          : v || $
-            ? $httpClient.get(e, (e, s, r) => {
-                e ? a(e) : t(r);
-              })
-            : a(new Error("unsupported platform"));
-      });
-    })(i);
+        S ? $task.fetch({
+          url: e
+        }).then(e => t(e.body), e => a(e)) : v || $ ? $httpClient.get(e,
+          (e, s, r) => {
+            e ? a(e) : t(r)
+          }) : a(new Error("unsupported platform"))
+      })
+    }(i)
   } catch (e) {
-    return (t.error(`[play] 获取预览 m3u8 失败: ${e?.message || e}`), null);
+    return t.error(`[play] 获取预览 m3u8 失败: ${e?.message||e}`), null
   }
-  if (!c || !c.includes("#EXTM3U"))
-    return (t.error("[play] 预览 m3u8 内容无效"), null);
+  if (!c || !c.includes("#EXTM3U")) return t.error("[play] 预览 m3u8 内容无效"),
+    null;
   t.info(`[play] 解锁成功 → ${i}`);
   try {
     const e = j();
@@ -1018,7 +930,7 @@ async function O(e, a) {
       n("香蕉视频", `VIP 已解锁 · ${o}`, i, {
         "open-url": _(i, e),
         "media-url": i
-      });
+      })
     }
   } catch {}
   return JSON.stringify({
@@ -1029,148 +941,120 @@ async function O(e, a) {
       iszan: 0,
       encurl: 0,
       httpurl: i,
-      httpurls: [{ hdtype: "高清", httpurl: i }]
+      httpurls: [{
+        hdtype: "高清",
+        httpurl: i
+      }]
     }
-  });
+  })
 }
 async function A(e, a) {
   const s = e.url || "";
   if ("OPTIONS" === (e.method || "GET").toUpperCase()) return a;
-  const r = (function (e) {
+  const r = function(e) {
     try {
-      return JSON.parse(e);
+      return JSON.parse(e)
     } catch {
-      return null;
+      return null
     }
-  })(a.body);
-  if (!r) return (t.debug("[route] 非 JSON 响应，跳过"), a);
+  }(a.body);
+  if (!r) return t.debug("[route] 非 JSON 响应，跳过"), a;
   let o = !1;
   if (/\/api\/(?:v2\/)?vod\/reqplay\/\d+/.test(s)) {
     if ([3, 5, 168].includes(r.retcode)) {
       const e = await O(r, s);
-      if (e)
-        return (
-          (a.body = e),
-          t.info(`[route] 播放已解锁 (retcode=${r.retcode})`),
-          a
-        );
+      if (e) return a.body = e, t.info(
+        `[route] 播放已解锁 (retcode=${r.retcode})`), a
     }
-    return (t.debug("[route] reqplay 无需处理"), a);
+    return t.debug("[route] reqplay 无需处理"), a
   }
-  if (/\/api\/ucp\/index/.test(s))
-    o = (function (e) {
-      if (!e?.data) return !1;
-      const { user: a, uinfo: s } = e.data;
-      let r = !1;
-      if (a)
-        for (const [e, t] of Object.entries(d))
-          a[e] !== t && ((a[e] = t), (r = !0));
-      if (s)
-        for (const [e, t] of Object.entries(u))
-          s[e] !== t && ((s[e] = t), (r = !0));
-      return (
-        1 !== e.data.signed && ((e.data.signed = 1), (r = !0)),
-        r && t.info("[user] VIP + 昵称已修改"),
-        r
-      );
-    })(r);
-  else if (/\/api\/init(?:\?|$)/.test(s))
-    o = (function (e) {
-      if (!e?.data?.globalData) return !1;
-      const a = e.data.globalData;
-      let s = !1;
-      for (const e of m) a[e] && a[e].length > 0 && ((a[e] = ""), (s = !0));
-      for (const e of g)
-        Array.isArray(a[e]) && a[e].length > 0 && ((a[e] = []), (s = !0));
-      for (const e of y)
-        a[e] &&
-          "object" == typeof a[e] &&
-          Object.keys(a[e]).length > 0 &&
-          ((a[e] = {}), (s = !0));
-      return (
-        "number" == typeof a.skipAds &&
-          0 !== a.skipAds &&
-          ((a.skipAds = 0), (s = !0)),
-        "number" == typeof a.app_launch_times_adshow &&
-          0 !== a.app_launch_times_adshow &&
-          ((a.app_launch_times_adshow = 0), (s = !0)),
-        a.app_launch_type_adshow &&
-          "object" == typeof a.app_launch_type_adshow &&
-          ((a.app_launch_type_adshow = { iOS: 0, Android: 0 }), (s = !0)),
-        a.splashimage && ((a.splashimage = ""), (s = !0)),
-        a.externalUrlDating && ((a.externalUrlDating = ""), (s = !0)),
-        1 !== a.gameDisabled && ((a.gameDisabled = 1), (s = !0)),
-        s && t.info("[ads] init 广告已全量清除"),
-        s
-      );
-    })(r);
+  if (/\/api\/ucp\/index/.test(s)) o = function(e) {
+    if (!e?.data) return !1;
+    const {
+      user: a,
+      uinfo: s
+    } = e.data;
+    let r = !1;
+    if (a)
+      for (const [e, t] of Object.entries(d)) a[e] !== t && (a[e] = t, r = !
+        0);
+    if (s)
+      for (const [e, t] of Object.entries(u)) s[e] !== t && (s[e] = t, r = !
+        0);
+    return 1 !== e.data.signed && (e.data.signed = 1, r = !0), r && t.info(
+      "[user] VIP + 昵称已修改"), r
+  }(r);
+  else if (/\/api\/init(?:\?|$)/.test(s)) o = function(e) {
+    if (!e?.data?.globalData) return !1;
+    const a = e.data.globalData;
+    let s = !1;
+    for (const e of m) a[e] && a[e].length > 0 && (a[e] = "", s = !0);
+    for (const e of g) Array.isArray(a[e]) && a[e].length > 0 && (a[e] = [],
+      s = !0);
+    for (const e of y) a[e] && "object" == typeof a[e] && Object.keys(a[e])
+      .length > 0 && (a[e] = {}, s = !0);
+    return "number" == typeof a.skipAds && 0 !== a.skipAds && (a.skipAds =
+        0, s = !0), "number" == typeof a.app_launch_times_adshow && 0 !== a
+      .app_launch_times_adshow && (a.app_launch_times_adshow = 0, s = !0), a
+      .app_launch_type_adshow && "object" == typeof a
+      .app_launch_type_adshow && (a.app_launch_type_adshow = {
+        iOS: 0,
+        Android: 0
+      }, s = !0), a.splashimage && (a.splashimage = "", s = !0), a
+      .externalUrlDating && (a.externalUrlDating = "", s = !0), 1 !== a
+      .gameDisabled && (a.gameDisabled = 1, s = !0), s && t.info(
+        "[ads] init 广告已全量清除"), s
+  }(r);
   else if (/\/api\/index(?:\?|$)/.test(s)) {
-    const e = (function (e) {
+    const e = function(e) {
         if (!e?.data) return !1;
         const a = e.data;
         let s = !1;
-        for (const e of [
-          "sliderows",
-          "v2sliderows",
-          "pcsliderows",
-          "mbsliderows"
-        ])
-          a[e]?.length && ((a[e] = []), (s = !0));
-        return (s && t.info("[ads] index 轮播广告已清除"), s);
-      })(r),
+        for (const e of ["sliderows", "v2sliderows", "pcsliderows",
+            "mbsliderows"
+          ]) a[e]?.length && (a[e] = [], s = !0);
+        return s && t.info("[ads] index 轮播广告已清除"), s
+      }(r),
       a = w(r);
-    o = e || a;
-  } else
-    /\/api\/vod\/show\/\d+/.test(s)
-      ? (o = (function (e) {
-          if (!e?.data) return !1;
-          let a = !1;
-          if (
-            (e.data.vodrow && (a = b(e.data.vodrow) || a),
-            Array.isArray(e.data.similarrows))
-          )
-            for (const t of e.data.similarrows) a = b(t) || a;
-          if (Array.isArray(e.data.likerows))
-            for (const t of e.data.likerows) a = b(t) || a;
-          return (a && t.info("[video] 详情 VIP 标记已清除"), a);
-        })(r))
-      : /\/api\/(?:v2\/)?vod\/listing|\/api\/getLikeRows|\/api\/special\/listing/.test(
-            s
-          )
-        ? (o = w(r))
-        : /\/api\/game\/broadcasts/.test(s) &&
-          r.data &&
-          Array.isArray(r.data) &&
-          r.data.length > 0 &&
-          ((r.data = []), (o = !0), t.info("[ads] 游戏广播已清空"));
-  return (
-    o
-      ? (a.body = JSON.stringify(r))
-      : t.debug(`[route] ${s.split("?")[0]} 无需改写`),
-    a
-  );
-}
-(async () => {
+    o = e || a
+  } else /\/api\/vod\/show\/\d+/.test(s) ? o = function(e) {
+      if (!e?.data) return !1;
+      let a = !1;
+      if (e.data.vodrow && (a = b(e.data.vodrow) || a), Array.isArray(e.data
+          .similarrows))
+        for (const t of e.data.similarrows) a = b(t) || a;
+      if (Array.isArray(e.data.likerows))
+        for (const t of e.data.likerows) a = b(t) || a;
+      return a && t.info("[video] 详情 VIP 标记已清除"), a
+    }(r) :
+    /\/api\/(?:v2\/)?vod\/listing|\/api\/getLikeRows|\/api\/special\/listing/
+    .test(s) ? o = w(r) : /\/api\/game\/broadcasts/.test(s) && r.data && Array
+    .isArray(r.data) && r.data.length > 0 && (r.data = [], o = !0, t.info(
+      "[ads] 游戏广播已清空"));
+  return o ? a.body = JSON.stringify(r) : t.debug(
+    `[route] ${s.split("?")[0]} 无需改写`), a
+}(async () => {
   const e = j();
-  return (
-    (t.logLevel = e.logLevel),
-    (function (e) {
+  return t.logLevel = e.logLevel,
+    function(e) {
       const t = e.status || e.statusCode || 200,
-        a = { ...(e.headers || {}) };
-      (delete a["Content-Encoding"],
-        delete a["content-encoding"],
-        delete a["Content-Length"],
-        delete a["content-length"],
-        delete a["Transfer-Encoding"],
-        delete a["transfer-encoding"]);
+        a = {
+          ...e.headers || {}
+        };
+      delete a["Content-Encoding"], delete a["content-encoding"],
+        delete a["Content-Length"], delete a["content-length"], delete a[
+          "Transfer-Encoding"], delete a["transfer-encoding"];
       const s = e.body || "";
-      return o(
-        s ? { status: t, headers: a, body: s } : { status: t, headers: a }
-      );
-    })(await A($request, $response))
-  );
-})().catch((e) => {
-  (t.error(`[香蕉视频] ${e?.stack || e?.message || e}`),
-    n("香蕉视频", "脚本异常", `${e?.message || String(e || "未知错误")}`),
-    o({}));
+      return o(s ? {
+        status: t,
+        headers: a,
+        body: s
+      } : {
+        status: t,
+        headers: a
+      })
+    }(await A($request, $response))
+})().catch(e => {
+  t.error(`[香蕉视频] ${e?.stack||e?.message||e}`), n("香蕉视频", "脚本异常",
+    `${e?.message||String(e||"未知错误")}`), o({})
 });

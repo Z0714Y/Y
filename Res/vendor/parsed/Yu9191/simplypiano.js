@@ -29,10 +29,10 @@ https://asla.joytunes.com/server/asla/accounts/accountAuthenticate url script-re
 hostname = alicdn.joytunescn.com, guitaralicdn.joytunescn.com, sing.joytunes.com, draw-accounts.joytunes.com, fjfoh75b-ios.mobile-messenger.intercom.com
 */
 const replaceFalseWithTrue = (obj) => {
-  if (typeof obj !== "object" || obj === null) return;
+  if (typeof obj !== 'object' || obj === null) return;
   for (const key in obj) {
     if (obj.hasOwnProperty(key)) {
-      if (typeof obj[key] === "object") {
+      if (typeof obj[key] === 'object') {
         replaceFalseWithTrue(obj[key]);
       } else if (obj[key] === false) {
         obj[key] = true;
@@ -56,10 +56,10 @@ if (body) {
     if (url.includes("intercom.com")) {
       if (obj.user) {
         obj.user.custom_attributes = {
-          is_premium: true,
-          plan: "premium_home",
-          status: "active",
-          subscribed: true
+          "is_premium": true,
+          "plan": "premium_home",
+          "status": "active",
+          "subscribed": true
         };
         obj.user.is_premium = true;
       }
@@ -70,23 +70,21 @@ if (body) {
         const DAYS_REMAINING = 27000;
 
         const membershipInfo = {
-          membershipDescription: "高级会员",
-          familyIapID:
-            "com.joytunes.asla.oneyearpremiummembership_trial_180_mpma_fp_5profiles_bundle_family",
-          membershipTier: "premium_home",
-          profilesAccess: "FAMILY",
-          planDuration: "oneyear",
-          membershipType: "JOYTUNESBUNDLE",
-          daysRemaining: DAYS_REMAINING,
-          autoRenewable: 1,
-          dateStarted: "2023-10-14",
-          isTrialPeriod: 0,
-          currentIapID:
-            "com.joytunes.asla.oneyearpremiummembership_trial_180_mpma_fp_5profiles_bundle",
-          upgradeIapID: null,
-          daysPassed: 70,
-          dateExpire: FUTURE_DATE,
-          isAutoRenew: true
+          "membershipDescription": "高级会员",
+          "familyIapID": "com.joytunes.asla.oneyearpremiummembership_trial_180_mpma_fp_5profiles_bundle_family",
+          "membershipTier": "premium_home",
+          "profilesAccess": "FAMILY",
+          "planDuration": "oneyear",
+          "membershipType": "JOYTUNESBUNDLE",
+          "daysRemaining": DAYS_REMAINING,
+          "autoRenewable": 1,
+          "dateStarted": "2023-10-14",
+          "isTrialPeriod": 0,
+          "currentIapID": "com.joytunes.asla.oneyearpremiummembership_trial_180_mpma_fp_5profiles_bundle",
+          "upgradeIapID": null,
+          "daysPassed": 70,
+          "dateExpire": FUTURE_DATE,
+          "isAutoRenew": true
         };
 
         if (obj.accountInfo) {
@@ -96,6 +94,7 @@ if (body) {
     }
 
     response.body = JSON.stringify(obj);
+
   } catch (e) {
     response.body = body;
   }

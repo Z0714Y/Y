@@ -3,21 +3,18 @@
     e = "undefined" != typeof $loon,
     o = $request.url,
     n = $request.headers || {},
-    r =
-      /\.m3u8/i.test(o) ||
-      n["x-playback-session-id"] ||
-      n["X-Playback-Session-Id"];
+    r = /\.m3u8/i.test(o) || n["x-playback-session-id"] || n[
+      "X-Playback-Session-Id"];
   if (r) {
     const i = o.replace(/\/\/(?!long\.)[^\/.]+\./, "//long."),
       s = "SenPlayer://x-callback-url/play?url=" + encodeURIComponent(i);
-    t
-      ? $notify("资源捕获成功", "", "点击立即播放", { "open-url": s })
-      : $notification.post(
-          "资源捕获成功",
-          "",
-          "点击立即播放",
-          e ? { openUrl: s } : { url: s }
-        );
+    t ? $notify("资源捕获成功", "", "点击立即播放", {
+      "open-url": s
+    }) : $notification.post("资源捕获成功", "", "点击立即播放", e ? {
+      openUrl: s
+    } : {
+      url: s
+    })
   }
   $done({});
 })();

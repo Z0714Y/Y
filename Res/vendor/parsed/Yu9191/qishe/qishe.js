@@ -15,7 +15,7 @@ const VIP_GROUP_TITLE = " 妻社 终身VIP";
 const VIP_GROUP_STARS = "Lv.8";
 const VIP_GROUP_COLOR = "#FF6600";
 
-(function () {
+(function() {
   const url = ($request || {}).url || "";
   let body = $response.body;
 
@@ -23,7 +23,9 @@ const VIP_GROUP_COLOR = "#FF6600";
 
   try {
     const json = JSON.parse(body);
-    if (!json || !json.data) return $done({ body });
+    if (!json || !json.data) return $done({
+      body
+    });
 
     const path = extractApiMethod(url);
 
@@ -39,15 +41,18 @@ const VIP_GROUP_COLOR = "#FF6600";
       modifyForum(json.data);
     } else if (/user\.getInfo|user\.getMyinfo|member\.getInfo/i.test(path)) {
       modifyUser(json.data);
-    } else if (/invites/i.test(path)) {
-    } else {
+    } else if (/invites/i.test(path)) {} else {
       deepModify(json.data);
     }
 
-    $done({ body: JSON.stringify(json) });
+    $done({
+      body: JSON.stringify(json)
+    });
   } catch (e) {
     console.log(`[${NAME}] Error: ${e.message || e}`);
-    $done({ body });
+    $done({
+      body
+    });
   }
 })();
 
@@ -182,23 +187,19 @@ function unlockPost(post) {
   }
 
   // 解锁内嵌付费附件
-  if (
-    post.message &&
-    typeof post.message === "string" &&
-    post.message.includes("apptag")
-  ) {
+  if (post.message && typeof post.message === "string" && post.message.includes(
+      "apptag")) {
     post.message = post.message.replace(
       /\{\{apptag=(video|showimg)\}\}(\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\})\{\{\/apptag\}\}/g,
-      function (match, type, jsonStr) {
+      function(match, type, jsonStr) {
         try {
           const obj = JSON.parse(jsonStr);
           if ("price" in obj) obj.price = "0";
           if ("readperm" in obj) obj.readperm = "0";
           obj.payed = 1;
           if (obj.url && !obj.defurl) obj.defurl = obj.url;
-          return (
-            "{{apptag=" + type + "}}" + JSON.stringify(obj) + "{{/apptag}}"
-          );
+          return "{{apptag=" + type + "}}" + JSON.stringify(obj) +
+            "{{/apptag}}";
         } catch (e) {
           return match;
         }

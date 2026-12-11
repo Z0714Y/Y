@@ -10,6 +10,7 @@
 hostname = h5.singerdream.com, platform.singerdream.com, singerdream.com
 */
 
+
 let a = $response.body;
 let b = JSON.parse(a);
 const c = {
@@ -24,10 +25,11 @@ const c = {
   everBoughtVip: true,
   isUnlock: true
 };
+
 function d(e) {
   for (let f in e) {
     if (e.hasOwnProperty(f)) {
-      if (typeof e[f] === "object" && e[f] !== null) {
+      if (typeof e[f] === 'object' && e[f] !== null) {
         d(e[f]);
       } else if (c.hasOwnProperty(f)) {
         e[f] = c[f];
@@ -37,4 +39,6 @@ function d(e) {
 }
 d(b);
 a = JSON.stringify(b);
-$done({ body: a });
+$done({
+  body: a
+});

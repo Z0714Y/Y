@@ -12,4 +12,6 @@ hostname = deerpark.ai
 let baby = JSON.parse($response.body);
 baby.user.phone = "18888888888";
 baby.membership.isActive = true;
-$done({ body: JSON.stringify(baby) });
+$done({
+  body: JSON.stringify(baby)
+});

@@ -2,21 +2,27 @@
 function isQuanX() {
   return typeof $task !== "undefined";
 }
+
 function isSurge() {
   return typeof $httpClient !== "undefined" && typeof $loon === "undefined";
 }
+
 function isLoon() {
   return typeof $loon !== "undefined";
 }
+
 function isNode() {
   return typeof require == "function" && !isQuanX() && !isSurge() && !isLoon();
 }
 
+
 function httpGet(url, callback) {
   if (isQuanX()) {
-    $task.fetch({ url }).then(
-      (resp) => callback(null, resp, resp.body),
-      (err) => callback(err, null, null)
+    $task.fetch({
+      url
+    }).then(
+      resp => callback(null, resp, resp.body),
+      err => callback(err, null, null)
     );
   } else if (isSurge() || isLoon()) {
     $httpClient.get(url, (err, resp, body) => {
@@ -24,17 +30,15 @@ function httpGet(url, callback) {
     });
   } else if (isNode()) {
     const https = require("https");
-    https
-      .get(url, (resp) => {
-        let data = "";
-        resp.on("data", (chunk) => (data += chunk));
-        resp.on("end", () => {
-          callback(null, resp, data);
-        });
-      })
-      .on("error", (err) => {
-        callback(err, null, null);
+    https.get(url, (resp) => {
+      let data = "";
+      resp.on("data", (chunk) => (data += chunk));
+      resp.on("end", () => {
+        callback(null, resp, data);
       });
+    }).on("error", (err) => {
+      callback(err, null, null);
+    });
   } else {
     callback(new Error("未知环境"), null, null);
   }
@@ -64,11 +68,15 @@ httpGet(url, (error, response, data) => {
       headers["Cookie"] = oldCookie
         .replace(/CLSQ-Token=[^;]+/, `CLSQ-Token=${json.newToken}`)
         .replace(/CLSQ-UUID=[^;]+/, `CLSQ-UUID=${json.newUUID}`)
-        .replace(/CLSQ-UserInfo=[^;]+/, `CLSQ-UserInfo=${json.newUserInfo}`);
+        .replace(/CLSQ-UserInfo=[^;]+/,
+        `CLSQ-UserInfo=${json.newUserInfo}`);
     }
 
     console.log("Headers 已替换成功");
-    $done({ headers });
+    $done({
+      headers
+    });
+
   } catch (e) {
     console.log("JSON 解析失败: " + e.message);
     $done({});

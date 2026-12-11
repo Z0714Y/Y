@@ -1,6 +1,7 @@
-// 实际不用改这么多
+// 实际不用改这么多 
 // 懒得动了
 let obj = JSON.parse($response.body);
+
 function e(obj) {
   if (typeof obj === "object") {
     for (let i in obj) {
@@ -22,4 +23,6 @@ function e(obj) {
 }
 
 e(obj);
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});

@@ -7,10 +7,12 @@ hostname = mobile-new.chinaeew.cn
 */
 let obj = JSON.parse($response.body);
 obj.data = {
-  productName: "SVIP",
-  endTime: 4791705729000,
-  vipType: "svip",
-  productId: "earthquake_early_warning_SVIP",
-  upgradePrice: 0
+  "productName": "SVIP",
+  "endTime": 4791705729000,
+  "vipType": "svip",
+  "productId": "earthquake_early_warning_SVIP",
+  "upgradePrice": 0
 };
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});

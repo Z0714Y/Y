@@ -12,4 +12,6 @@ let body = $response.body;
 body = body.replace(/"isLifeVip"\s*:\s*[^,}]+/g, '"isLifeVip":"1"');
 body = body.replace(/"vipEndTime"\s*:\s*[^,}]+/g, '"vipEndTime":"2099-09-09"');
 body = body.replace(/"isVip"\s*:\s*[^,}]+/g, '"isVip":"1"');
-$done({ body });
+$done({
+  body
+});

@@ -19,24 +19,23 @@ const e = "https://www.zju.edu.cn"; // 自定义订阅地址
 
 const f = {
   "Sec-Fetch-Dest": "empty",
-  Connection: "keep-alive",
+  "Connection": "keep-alive",
   "Accept-Encoding": "gzip, deflate, br",
   "Content-Language": "zh-CN",
   "Content-Type": "application/x-www-form-urlencoded",
   "Sec-Fetch-Site": "same-origin",
   Origin: b,
-  "User-Agent":
-    "Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1",
+  "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1",
   "Sec-Fetch-Mode": "cors",
-  Cookie:
-    "crisp-client%2Fsession%2F0fb53ae3-615a-4ee3-8c89-728177c7d57e=session_ded0d9b5-788d-4916-8ebf-c43f220e08e1; X_CACHE_KEY=c57c6371f75bfc86005ac06603dfc099",
+  Cookie: "crisp-client%2Fsession%2F0fb53ae3-615a-4ee3-8c89-728177c7d57e=session_ded0d9b5-788d-4916-8ebf-c43f220e08e1; X_CACHE_KEY=c57c6371f75bfc86005ac06603dfc099",
   Host: "momu.coocs.lol",
   Referer: b,
   "Accept-Language": "zh-CN,zh-Hans;q=0.9",
-  Accept: "*/*"
+  Accept: "*/*",
 };
 
-const g = `email=${encodeURIComponent(c)}&password=${encodeURIComponent(d)}&invite_code=&email_code=`;
+const g =
+  `email=${encodeURIComponent(c)}&password=${encodeURIComponent(d)}&invite_code=&email_code=`;
 
 (async () => {
   try {
@@ -47,30 +46,33 @@ const g = `email=${encodeURIComponent(c)}&password=${encodeURIComponent(d)}&invi
         url: a,
         method: "POST",
         headers: f,
-        body: g
+        body: g,
       });
 
       const i = JSON.parse(h.body);
 
       if (i.data && i.data.token) {
         const j = i.data.token;
-        const k = `http://172.247.127.105:10002/api/v1/client/subscribe?token=${j}`;
+        const k =
+          `http://172.247.127.105:10002/api/v1/client/subscribe?token=${j}`;
         console.log(`生成订阅地址: ${k}`);
 
         const l = await $task.fetch({
           url: k,
-          method: "GET"
+          method: "GET",
         });
 
         console.log("成功获取订阅响应体:", l.body);
 
         $done({
-          body: l.body
+          body: l.body,
         });
       } else {
         console.log("生成订阅地址失败，未找到 token。");
         $done({
-          body: JSON.stringify({ message: "生成订阅地址失败，未找到 token。" })
+          body: JSON.stringify({
+            message: "生成订阅地址失败，未找到 token。"
+          }),
         });
       }
     } else {
@@ -79,7 +81,10 @@ const g = `email=${encodeURIComponent(c)}&password=${encodeURIComponent(d)}&invi
   } catch (m) {
     console.error("脚本执行失败:", m);
     $done({
-      body: JSON.stringify({ message: "脚本执行失败", error: m })
+      body: JSON.stringify({
+        message: "脚本执行失败",
+        error: m
+      }),
     });
   }
 })();

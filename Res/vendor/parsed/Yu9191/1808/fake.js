@@ -2,8 +2,8 @@ const NOW = Math.floor(Date.now() / 1000);
 $done({
   body: JSON.stringify({
     code: 1,
-    message: "",
-    err: "",
+    message: '',
+    err: '',
     paidTime: NOW - 86400 * 365,
     expire: NOW + 86400 * 3650,
     days: 3650,
@@ -11,6 +11,6 @@ $done({
     fs: 99999999,
     fn: 99999,
     vip: 1,
-    isVip: true
+    isVip: true,
   })
 });

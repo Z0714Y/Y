@@ -10,11 +10,9 @@ hostname = medicine-family.meappstore.top
 */
 let url = $request.url;
 
-if (
-  url.includes(
+if (url.includes(
     "https://medicine-family.meappstore.top/medicineModule/api/users/iosUserLogin"
-  )
-) {
+    )) {
   let obj = JSON.parse($response.body);
   obj.data.vipState = 1;
   obj.data.vipEndDataTime = "2099-09-09 09:29:29";
@@ -23,13 +21,10 @@ if (
   $done({
     body: JSON.stringify(obj)
   });
-} else if (
-  url.includes(
-    "https://medicine-family.meappstore.top/medicineModule/api/family/"
-  )
-) {
+} else if (url.includes(
+    "https://medicine-family.meappstore.top/medicineModule/api/family/")) {
   $done({
-    body: $response.body.replace(/("charge"\s*:\s*)true/g, "$1false")
+    body: $response.body.replace(/("charge"\s*:\s*)true/g, '$1false')
   });
 } else {
   $done({});
