@@ -256,6 +256,10 @@ func run() error {
 	seenFiles := make(map[string]string, len(tasks))
 	filteredTasks := tasks[:0]
 	for _, task := range tasks {
+		if task.name == "" || task.name == "." || task.name == ".." || path.IsAbs(task.name) || path.Clean(task.name) != task.name || strings.HasPrefix(task.name, "../") || strings.Contains(task.name, "\\") {
+			filteredTasks = append(filteredTasks, task)
+			continue
+		}
 		target := filepath.ToSlash(filepath.Join(task.src.Target, filepath.FromSlash(task.name)))
 		if previous, ok := seenFiles[target]; ok {
 			s.addFailure(task.src, task.name, fileType(task.name), task.remoteURL, "目标路径重复，已由 "+previous+" 配置")
