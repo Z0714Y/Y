@@ -332,6 +332,11 @@ func run() error {
 	if err := writeReport(s.results); err != nil {
 		return fmt.Errorf("生成同步报告失败: %w", err)
 	}
+	for _, r := range s.results {
+		if r.RawDiff != "" {
+			_ = os.Remove(r.RawDiff)
+		}
+	}
 	printSummary(s.results)
 	return nil
 }
