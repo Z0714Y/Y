@@ -25,12 +25,16 @@ import (
 
 // 下载任务的最大并发数。
 const downloadWorkers = 20
+
 // JavaScript 格式化任务的最大并发数。
 const formatWorkers = 5
+
 // HTTP 客户端允许保留的最大空闲连接总数。
 const maxIdleConns = 50
+
 // HTTP 客户端对单个主机保留的最大空闲连接数。
 const maxIdleConnsPerHost = 20
+
 // HTTP 客户端对单个主机允许的最大连接数。
 const maxConnsPerHost = 20
 
@@ -121,7 +125,7 @@ type syncTask struct {
 }
 
 var (
-	versionRE  = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
+	versionRE   = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
 	sourceKeyRE = regexp.MustCompile(`^[a-z0-9]{2}$`)
 )
 
@@ -149,16 +153,16 @@ func run() error {
 
 	transport := &http.Transport{
 		DialContext: (&net.Dialer{Timeout: 10 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
-		MaxIdleConns:        maxIdleConns,
-		MaxIdleConnsPerHost: maxIdleConnsPerHost,
-		MaxConnsPerHost:     maxConnsPerHost,
-		TLSHandshakeTimeout: 10 * time.Second,
+		MaxIdleConns:          maxIdleConns,
+		MaxIdleConnsPerHost:   maxIdleConnsPerHost,
+		MaxConnsPerHost:       maxConnsPerHost,
+		TLSHandshakeTimeout:   10 * time.Second,
 		ResponseHeaderTimeout: 20 * time.Second,
 	}
 	s := &syncer{
 		client: &http.Client{
 			Transport: transport,
-			Timeout: 45 * time.Second,
+			Timeout:   45 * time.Second,
 			CheckRedirect: func(req *http.Request, via []*http.Request) error {
 				if req.URL.Scheme != "https" || len(via) >= 5 {
 					return errors.New("拒绝非 HTTPS 或过多重定向")
@@ -166,7 +170,7 @@ func run() error {
 				return nil
 			},
 		},
-		token: os.Getenv("TOKEN"),
+		token:         os.Getenv("TOKEN"),
 		trees:         make(map[string][]string),
 		releaseAssets: make(map[string]map[string]string),
 		formatSem:     make(chan struct{}, formatWorkers),
