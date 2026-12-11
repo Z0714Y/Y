@@ -74,6 +74,25 @@ jobs:
           GO111MODULE=off TOKEN="$SYNC_TOKEN" go run Res/vendor/sync.go
           unset SYNC_TOKEN
 
+          # 将指定第三方脚本镜像到统一目录；每次同步后以 source 内容覆盖。
+          MIRROR_FILES=(
+            "Res/vendor/source/kokoryh/js/bilibili.protobuf.request.js"
+            "Res/vendor/source/kokoryh/js/bilibili.protobuf.response.js"
+            "Res/vendor/source/RuCu6/js/youtube.key.js"
+            "Res/vendor/source/RuCu6/js/youtube.request.js"
+            "Res/vendor/source/RuCu6/js/youtube.response.js"
+            "Res/vendor/source/RuCu6/js/youtube.ump.js"
+          )
+          mkdir -p Res/js
+          for SOURCE_FILE in "${MIRROR_FILES[@]}"; do
+            if [[ ! -f "$SOURCE_FILE" ]]; then
+              echo "::error::镜像源文件不存在：$SOURCE_FILE"
+              exit 1
+            fi
+            cp -f -- "$SOURCE_FILE" "Res/js/${SOURCE_FILE##*/}"
+          done
+          rm -f Res/js/.gitkeep
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -102,6 +121,13 @@ jobs:
           git add -- Res/vendor/report.md
           if ! git diff --cached --quiet; then
             git commit -m "Update ThirdParty sync report"
+            CHANGED=1
+          fi
+
+          # 仅当镜像文件内容变化时才产生提交。
+          git add -- Res/js
+          if ! git diff --cached --quiet; then
+            git commit -m "Update mirrored scripts in Res/js"
             CHANGED=1
           fi
 
