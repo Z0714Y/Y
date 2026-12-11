@@ -851,7 +851,7 @@ func isNonJavaScript(body []byte) bool {
 			found = true
 			continue
 		}
-		return false
+		// 遇到无法识别的行时继续检查，避免配置与其他文本混合时误交给格式化器。
 	}
 	return found
 }
