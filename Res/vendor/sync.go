@@ -249,7 +249,7 @@ func run() error {
 					s.addFailure(src, item.Prefix, "脚本", rawURL, err.Error())
 					continue
 				}
-				name := path.Join(item.Path, path.Base(remote))
+				name := dynamicOutputPath(remote)
 				tasks = append(tasks, syncTask{src: src, groupID: groupID, remoteURL: remoteURL, name: name, prefix: item.Prefix})
 			}
 		}
@@ -359,7 +359,7 @@ func validateSource(src source) error {
 	return nil
 }
 
-// readPrefixes 解析动态文件配置中的文件名前缀。
+// dynamicOutputPath 将动态资源统一归类到 js/ 或 config/ 目录。\nfunc dynamicOutputPath(remote string) string {\n\tdir := "config"\n\tif strings.EqualFold(path.Ext(remote), ".js") {\n\t\tdir = "js"\n\t}\n\treturn path.Join(dir, path.Base(remote))\n}\n\n// readPrefixes 解析动态文件配置中的文件名前缀。
 func readPrefixes(raw json.RawMessage) ([]dynamicPrefix, error) {
 	var item dynamicPrefix
 	if json.Unmarshal(raw, &item) == nil && item.Prefix != "" {
