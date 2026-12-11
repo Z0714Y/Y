@@ -56,7 +56,7 @@ func TestSyncOne(t *testing.T) {
 		t.Fatal(err)
 	}
 	log, err := os.ReadFile(logFile)
-	if err != nil || !strings.Contains(string(log), "te\ttest\t新增成功\ttest.js\t\t") {
+	if err != nil || !strings.Contains(string(log), strings.Join([]string{"te", "test", "新增成功", "test.js", "", ""}, "\t")) {
 		t.Fatalf("新增文件未写入更新记录: %v", err)
 	}
 
