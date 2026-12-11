@@ -73,6 +73,8 @@ func TestIsNonJavaScript(t *testing.T) {
 		{name: "rewrite configuration", body: "[rewrite_local]\n^https?:\\/\\/example.com url reject\n[mitm]\nhostname = example.com", want: true},
 		{name: "task configuration", body: "/* comment */\n[task_local]\n0 8 */14 * * https://example.com/task.js, tag=task", want: true},
 		{name: "JavaScript", body: "const config = {};\nconsole.log(config);", want: false},
+		{name: "mixed configuration and JavaScript", body: "[rewrite_local]\n^https?:\\/\\/example.com url reject\nconst value = 1;\nunknown = value", want: true},
+		{name: "configuration followed by unknown lines", body: "DOMAIN,example.com,REJECT\nnot-a-known-config-line", want: true},
 		{name: "empty", body: " \n\t", want: false},
 	}
 	for _, tt := range tests {
