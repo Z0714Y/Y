@@ -209,7 +209,9 @@
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/zhangshanggongjiao.js": "js/zhangshanggongjiao.js",
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/zhenbuka.js": "js/zhenbuka.js",
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/zhihu_openads.js": "js/zhihu-openads.js",
-        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/yanxuan_daily_sign.js": "js/yanxuan-daily-sign.js"
+        "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/yanxuan_daily_sign.js": "js/yanxuan-daily-sign.js",
+        "https://ddgksf2013.top/rewrite/ChinaMobileAds.conf": "config/ChinaMobileAds.conf",
+        "https://ddgksf2013.top/scripts/chinamobile.ads.js": "js/chinamobile.ads.js"
       }
     },
     {
