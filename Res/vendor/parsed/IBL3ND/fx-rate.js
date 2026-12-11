@@ -3,57 +3,129 @@
  */
 
 function getStyleMode(ctx) {
-  const v = String((ctx.env && ctx.env.WIDGET_STYLE) || "glass")
-    .trim()
+  const v = String((ctx.env && ctx.env.WIDGET_STYLE) || 'glass').trim()
     .toLowerCase();
-  return v === "classic" ? "classic" : "glass";
+  return v === 'classic' ? 'classic' : 'glass';
 }
 
 function getColors(isGlass) {
   return {
-    bg: isGlass
-      ? { light: "rgba(255,255,255,0.25)", dark: "rgba(0,0,0,0.25)" }
-      : { light: "#FFFFFF", dark: "#2C2C2E" },
-    title: isGlass
-      ? { light: "#1A1A1A", dark: "#FFFFFF" }
-      : { light: "#000000", dark: "#FFFFFF" },
-    label: isGlass
-      ? { light: "#1A1A1A", dark: "#FFFFFF" }
-      : { light: "#1C1C1E", dark: "#EBEBF5CC" },
-    value: isGlass
-      ? { light: "#1A1A1A", dark: "#FFFFFF" }
-      : { light: "#BF5900", dark: "#FFD60A" },
-    secondary: isGlass
-      ? { light: "rgba(0,0,0,0.6)", dark: "rgba(255,255,255,0.7)" }
-      : { light: "#86868B", dark: "#636366" },
-    error: { light: "#FF3B30", dark: "#FF453A" },
-    divider: isGlass
-      ? { light: "rgba(0,0,0,0.1)", dark: "rgba(255,255,255,0.2)" }
-      : { light: "#00000010", dark: "#FFFFFF18" }
+    bg: isGlass ?
+      {
+        light: "rgba(255,255,255,0.25)",
+        dark: "rgba(0,0,0,0.25)"
+      } :
+      {
+        light: "#FFFFFF",
+        dark: "#2C2C2E"
+      },
+    title: isGlass ?
+      {
+        light: "#1A1A1A",
+        dark: "#FFFFFF"
+      } :
+      {
+        light: "#000000",
+        dark: "#FFFFFF"
+      },
+    label: isGlass ?
+      {
+        light: "#1A1A1A",
+        dark: "#FFFFFF"
+      } :
+      {
+        light: "#1C1C1E",
+        dark: "#EBEBF5CC"
+      },
+    value: isGlass ?
+      {
+        light: "#1A1A1A",
+        dark: "#FFFFFF"
+      } :
+      {
+        light: "#BF5900",
+        dark: "#FFD60A"
+      },
+    secondary: isGlass ?
+      {
+        light: "rgba(0,0,0,0.6)",
+        dark: "rgba(255,255,255,0.7)"
+      } :
+      {
+        light: "#86868B",
+        dark: "#636366"
+      },
+    error: {
+      light: "#FF3B30",
+      dark: "#FF453A"
+    },
+    divider: isGlass ?
+      {
+        light: "rgba(0,0,0,0.1)",
+        dark: "rgba(255,255,255,0.2)"
+      } :
+      {
+        light: "#00000010",
+        dark: "#FFFFFF18"
+      },
   };
 }
 
-export default async function (ctx) {
-  const isGlass = getStyleMode(ctx) === "glass";
+export default async function(ctx) {
+  const isGlass = getStyleMode(ctx) === 'glass';
   const COLORS = getColors(isGlass);
   const family = ctx.widgetFamily;
 
-  const allCurrencies = [
-    { code: "USD", label: "USD", unit: 1, flag: "🇺🇸" },
-    { code: "EUR", label: "EUR", unit: 1, flag: "🇪🇺" },
-    { code: "GBP", label: "GBP", unit: 1, flag: "🇬🇧" },
-    { code: "HKD", label: "HKD", unit: 1, flag: "🇭🇰" },
-    { code: "JPY", label: "JPY(100)", unit: 100, flag: "🇯🇵" },
-    { code: "KRW", label: "KRW(1000)", unit: 1000, flag: "🇰🇷" },
-    { code: "THB", label: "THB", unit: 1, flag: "🇹🇭" }
+  const allCurrencies = [{
+      code: "USD",
+      label: "USD",
+      unit: 1,
+      flag: "🇺🇸"
+    },
+    {
+      code: "EUR",
+      label: "EUR",
+      unit: 1,
+      flag: "🇪🇺"
+    },
+    {
+      code: "GBP",
+      label: "GBP",
+      unit: 1,
+      flag: "🇬🇧"
+    },
+    {
+      code: "HKD",
+      label: "HKD",
+      unit: 1,
+      flag: "🇭🇰"
+    },
+    {
+      code: "JPY",
+      label: "JPY(100)",
+      unit: 100,
+      flag: "🇯🇵"
+    },
+    {
+      code: "KRW",
+      label: "KRW(1000)",
+      unit: 1000,
+      flag: "🇰🇷"
+    },
+    {
+      code: "THB",
+      label: "THB",
+      unit: 1,
+      flag: "🇹🇭"
+    },
   ];
 
   // 磨砂玻璃底：直接赋值
   function widgetWithBg(extra) {
-    const w = Object.assign(
-      { type: "widget", backgroundColor: COLORS.bg },
-      extra
-    );
+    const w = Object.assign({
+      type: "widget",
+      backgroundColor: COLORS.bg
+    }, extra);
     return w;
   }
 
@@ -61,38 +133,38 @@ export default async function (ctx) {
   const adapt = {
     // 根据机型宽度动态计算比例（单位：pt）
     getFlexRatio: (baseFlex, minWidth = 320, maxWidth = 430) => {
-      const screen =
-        ctx.widgetFamily === "systemSmall"
-          ? 320
-          : ctx.widgetFamily === "systemMedium"
-            ? 375
-            : 430;
+      const screen = ctx.widgetFamily === "systemSmall" ? 320 : (ctx
+        .widgetFamily === "systemMedium" ? 375 : 430);
       const ratio = (screen - minWidth) / (maxWidth - minWidth);
       return baseFlex * (0.9 + ratio * 0.2); // 浮动范围 0.9~1.1 倍
     },
     // 动态字体缩放系数
-    getMinScale: () => (ctx.widgetFamily === "systemSmall" ? 0.75 : 0.8)
+    getMinScale: () => ctx.widgetFamily === "systemSmall" ? 0.75 : 0.8,
   };
 
   function errorWidget(msg) {
     return widgetWithBg({
       padding: 14,
       gap: 6,
-      children: [
-        {
+      children: [{
           type: "text",
           text: "加载失败",
-          font: { size: "headline", weight: "bold" },
+          font: {
+            size: "headline",
+            weight: "bold"
+          },
           textColor: COLORS.error
         },
         {
           type: "text",
           text: msg,
-          font: { size: "caption1" },
+          font: {
+            size: "caption1"
+          },
           textColor: COLORS.secondary,
           maxLines: 2
-        }
-      ]
+        },
+      ],
     });
   }
 
@@ -119,7 +191,7 @@ export default async function (ctx) {
       updateTime = d.toLocaleTimeString("zh-CN", {
         hour: "2-digit",
         minute: "2-digit",
-        timeZone: "Asia/Shanghai"
+        timeZone: "Asia/Shanghai",
       });
     }
   } catch (e) {
@@ -165,9 +237,18 @@ export default async function (ctx) {
   }
 
   function trendColor(trend) {
-    if (trend === "up") return { light: "#34C759", dark: "#30D158" };
-    if (trend === "down") return { light: "#FF3B30", dark: "#FF6B35" };
-    return { light: "#86868B", dark: "#636366" };
+    if (trend === "up") return {
+      light: "#34C759",
+      dark: "#30D158"
+    };
+    if (trend === "down") return {
+      light: "#FF3B30",
+      dark: "#FF6B35"
+    };
+    return {
+      light: "#86868B",
+      dark: "#636366"
+    };
   }
 
   // 分隔线颜色适配
@@ -176,7 +257,11 @@ export default async function (ctx) {
     height: 1,
     backgroundColor: COLORS.divider
   };
-  const vDivider = { type: "stack", width: 1, backgroundColor: COLORS.divider };
+  const vDivider = {
+    type: "stack",
+    width: 1,
+    backgroundColor: COLORS.divider
+  };
 
   // ── Small ────────────────────────────────────────────────
   if (family === "systemSmall") {
@@ -196,48 +281,58 @@ export default async function (ctx) {
           {
             type: "text",
             text: c.flag,
-            font: { size: "caption1" },
+            font: {
+              size: "caption1"
+            },
             width: 22,
-            minScale: adapt.getMinScale()
+            minScale: adapt.getMinScale(),
           },
           // 🏷️ 标签：弹性拉伸 + 自动省略
           {
             type: "text",
             text: c.label,
-            font: { size: "caption1", weight: "medium" },
+            font: {
+              size: "caption1",
+              weight: "medium"
+            },
             textColor: COLORS.label,
             flex: flexBase * 1.2, // ✅ 动态 flex 比例
             maxLines: 1,
             minScale: adapt.getMinScale(),
-            truncationMode: "tail" // ✅ 超长自动省略
+            truncationMode: "tail", // ✅ 超长自动省略
           },
           // 💰 数值：右对齐 + 弹性 + 自动缩放
           {
             type: "text",
             text: rate ? `¥${rate}` : "--",
-            font: { size: "caption1", weight: "semibold" },
+            font: {
+              size: "caption1",
+              weight: "semibold"
+            },
             textColor: COLORS.value,
             flex: flexBase,
             textAlign: "right",
             maxLines: 1,
             minScale: adapt.getMinScale() * 0.95,
-            truncationMode: "tail"
+            truncationMode: "tail",
           },
           // 📈 趋势：条件渲染 + 固定宽度
-          ...(trend !== "flat"
-            ? [
-                { type: "spacer", length: 2 },
-                {
-                  type: "text",
-                  text: trendIcon(trend),
-                  font: { size: 8 },
-                  textColor: trendColor(trend),
-                  width: 10,
-                  minScale: adapt.getMinScale()
-                }
-              ]
-            : [])
-        ]
+          ...(trend !== "flat" ? [{
+              type: "spacer",
+              length: 2
+            },
+            {
+              type: "text",
+              text: trendIcon(trend),
+              font: {
+                size: 8
+              },
+              textColor: trendColor(trend),
+              width: 10,
+              minScale: adapt.getMinScale(),
+            },
+          ] : []),
+        ],
       };
     });
 
@@ -245,62 +340,105 @@ export default async function (ctx) {
       padding: [12, 14, 10, 14],
       gap: 0,
       refreshAfter: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
-      children: [
-        {
+      children: [{
           type: "stack",
           direction: "row",
           alignItems: "center",
           gap: 5,
-          children: [
-            {
+          children: [{
               type: "image",
               src: "sf-symbol:banknote.fill",
-              color: { light: "#BF5900", dark: "#FF9F0A" },
+              color: {
+                light: "#BF5900",
+                dark: "#FF9F0A"
+              },
               width: 14,
               height: 14
             },
             {
               type: "text",
               text: "汇率 (CNY)",
-              font: { size: "subheadline", weight: "bold" },
+              font: {
+                size: "subheadline",
+                weight: "bold"
+              },
               textColor: COLORS.title,
               flex: 1, // ✅ 标题弹性占宽
               maxLines: 1,
-              minScale: 0.85
-            }
-          ]
+              minScale: 0.85,
+            },
+          ],
         },
-        { type: "spacer", length: 4 },
+        {
+          type: "spacer",
+          length: 4
+        },
         {
           type: "stack",
           direction: "column",
           flex: 1, // ✅ 列表区域弹性填充
           gap: 0,
           children: rows,
-          justifyContent: "spaceBetween" // ✅ 均匀分布行高
+          justifyContent: "spaceBetween", // ✅ 均匀分布行高
         },
         {
           type: "text",
           text: updateTime ? `更新于 ${updateTime}` : "获取中...",
-          font: { size: "caption2" },
+          font: {
+            size: "caption2"
+          },
           textColor: COLORS.secondary,
           maxLines: 1,
           minScale: 0.9,
-          textAlign: "right" // ✅ 时间右对齐
-        }
-      ]
+          textAlign: "right", // ✅ 时间右对齐
+        },
+      ],
     });
   }
 
   // ── Medium / Large ───────────────────────────────────────
-  const mainCurrency = { code: "USD", label: "美元", unit: 1, flag: "🇺🇸" };
-  const gridCurrencies = [
-    { code: "HKD", label: "HKD", unit: 1, flag: "🇭🇰" },
-    { code: "EUR", label: "EUR", unit: 1, flag: "🇪🇺" },
-    { code: "JPY", label: "JPY", unit: 1, flag: "🇯🇵" },
-    { code: "GBP", label: "GBP", unit: 1, flag: "🇬🇧" },
-    { code: "KRW", label: "KRW", unit: 100, flag: "🇰🇷" },
-    { code: "THB", label: "THB", unit: 1, flag: "🇹🇭" }
+  const mainCurrency = {
+    code: "USD",
+    label: "美元",
+    unit: 1,
+    flag: "🇺🇸"
+  };
+  const gridCurrencies = [{
+      code: "HKD",
+      label: "HKD",
+      unit: 1,
+      flag: "🇭🇰"
+    },
+    {
+      code: "EUR",
+      label: "EUR",
+      unit: 1,
+      flag: "🇪🇺"
+    },
+    {
+      code: "JPY",
+      label: "JPY",
+      unit: 1,
+      flag: "🇯🇵"
+    },
+    {
+      code: "GBP",
+      label: "GBP",
+      unit: 1,
+      flag: "🇬🇧"
+    },
+    {
+      code: "KRW",
+      label: "KRW",
+      unit: 100,
+      flag: "🇰🇷"
+    },
+    {
+      code: "THB",
+      label: "THB",
+      unit: 1,
+      flag: "🇹🇭"
+    },
   ];
 
   const mainRate = getRate(mainCurrency.code, mainCurrency.unit);
@@ -309,8 +447,8 @@ export default async function (ctx) {
   function makeCell(c) {
     const rate = getRate(c.code, c.unit);
     const trend = getTrend(c.code);
-    const unitLabel =
-      c.unit > 1 ? `${c.flag} ${c.unit} ${c.label}` : `${c.flag} 1 ${c.label}`;
+    const unitLabel = c.unit > 1 ? `${c.flag} ${c.unit} ${c.label}` :
+      `${c.flag} 1 ${c.label}`;
     const flexBase = adapt.getFlexRatio(1);
 
     return {
@@ -319,26 +457,30 @@ export default async function (ctx) {
       alignItems: "center",
       flex: 1, // ✅ 单元格弹性占宽
       gap: 0,
-      children: [
-        {
+      children: [{
           type: "text",
           text: unitLabel,
-          font: { size: "footnote", weight: "regular" },
+          font: {
+            size: "footnote",
+            weight: "regular"
+          },
           textColor: COLORS.label,
           flex: flexBase * 5, // ✅ 动态 flex 比例（保持原 5:1:4）
           maxLines: 1,
           minScale: adapt.getMinScale(),
-          truncationMode: "tail"
+          truncationMode: "tail",
         },
         {
           type: "text",
           text: "=",
-          font: { size: "footnote" },
+          font: {
+            size: "footnote"
+          },
           textColor: COLORS.secondary,
           flex: flexBase,
           textAlign: "center",
           maxLines: 1,
-          minScale: adapt.getMinScale()
+          minScale: adapt.getMinScale(),
         },
         {
           type: "stack",
@@ -347,32 +489,34 @@ export default async function (ctx) {
           flex: flexBase * 4,
           gap: 2,
           justifyContent: "flexEnd", // ✅ 数值区域右对齐
-          children: [
-            { type: "spacer" },
+          children: [{
+              type: "spacer"
+            },
             {
               type: "text",
               text: rate ? `¥${rate}` : "--",
-              font: { size: "footnote", weight: "semibold" },
+              font: {
+                size: "footnote",
+                weight: "semibold"
+              },
               textColor: COLORS.value,
               maxLines: 1,
               minScale: adapt.getMinScale() * 0.9,
               textAlign: "right",
-              truncationMode: "tail"
+              truncationMode: "tail",
             },
-            ...(trend !== "flat"
-              ? [
-                  {
-                    type: "text",
-                    text: trendIcon(trend),
-                    font: { size: "caption2" },
-                    textColor: trendColor(trend),
-                    minScale: adapt.getMinScale()
-                  }
-                ]
-              : [])
-          ]
-        }
-      ]
+            ...(trend !== "flat" ? [{
+              type: "text",
+              text: trendIcon(trend),
+              font: {
+                size: "caption2"
+              },
+              textColor: trendColor(trend),
+              minScale: adapt.getMinScale(),
+            }] : []),
+          ],
+        },
+      ],
     };
   }
 
@@ -385,13 +529,26 @@ export default async function (ctx) {
       alignItems: "center",
       flex: 1, // ✅ 整行弹性
       gap: 0,
-      children: [
-        { type: "stack", flex: 1, children: [makeCell(gridCurrencies[i])] },
-        { type: "spacer", length: 6 },
+      children: [{
+          type: "stack",
+          flex: 1,
+          children: [makeCell(gridCurrencies[i])]
+        },
+        {
+          type: "spacer",
+          length: 6
+        },
         vDivider,
-        { type: "spacer", length: 6 },
-        { type: "stack", flex: 1, children: [makeCell(gridCurrencies[i + 1])] }
-      ]
+        {
+          type: "spacer",
+          length: 6
+        },
+        {
+          type: "stack",
+          flex: 1,
+          children: [makeCell(gridCurrencies[i + 1])]
+        },
+      ],
     });
   }
 
@@ -399,57 +556,62 @@ export default async function (ctx) {
     padding: [10, 14, 10, 14],
     gap: 6,
     refreshAfter: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
-    children: [
-      {
+    children: [{
         type: "text",
         text: "汇率看板（人民币 / 单位）",
-        font: { size: "caption2" },
+        font: {
+          size: "caption2"
+        },
         textColor: COLORS.secondary,
         maxLines: 1,
-        minScale: 0.9
+        minScale: 0.9,
       },
       {
         type: "stack",
         direction: "row",
         alignItems: "center",
         gap: 6,
-        children: [
-          {
+        children: [{
             type: "text",
             text: mainCurrency.flag,
-            font: { size: "title3" },
+            font: {
+              size: "title3"
+            },
             minScale: 0.85
           },
           {
             type: "text",
             text: `国际${mainCurrency.label} ¥${mainRate || "--"}`,
-            font: { size: "title3", weight: "bold" },
+            font: {
+              size: "title3",
+              weight: "bold"
+            },
             textColor: COLORS.title,
             flex: 1, // ✅ 主汇率文字弹性占宽
             maxLines: 1,
             minScale: 0.7,
-            truncationMode: "tail"
+            truncationMode: "tail",
           },
-          ...(mainTrend !== "flat"
-            ? [
-                {
-                  type: "text",
-                  text: trendIcon(mainTrend),
-                  font: { size: "caption2" },
-                  textColor: trendColor(mainTrend),
-                  minScale: 0.9
-                }
-              ]
-            : []),
+          ...(mainTrend !== "flat" ? [{
+            type: "text",
+            text: trendIcon(mainTrend),
+            font: {
+              size: "caption2"
+            },
+            textColor: trendColor(mainTrend),
+            minScale: 0.9,
+          }] : []),
           {
             type: "date",
             date: new Date().toISOString(),
             format: "time",
-            font: { size: "caption1" },
+            font: {
+              size: "caption1"
+            },
             textColor: COLORS.secondary,
-            minScale: 0.9
-          }
-        ]
+            minScale: 0.9,
+          },
+        ],
       },
       hDivider,
       {
@@ -458,8 +620,8 @@ export default async function (ctx) {
         flex: 1, // ✅ 网格区域弹性填充剩余高度
         gap: 0,
         justifyContent: "spaceBetween", // ✅ 均匀分布行高
-        children: gridRows
-      }
-    ]
+        children: gridRows,
+      },
+    ],
   });
 }

@@ -14,13 +14,13 @@ const SCHEME = {
   iMe: "ime",
   Nicegram: "ng",
   Lingogram: "lingo",
-  Regram: "regram"
+  Regram: "regram",
 };
 
 function qval(qs, key) {
   if (!qs) return "";
   const re = new RegExp(
-    "(?:^|&)" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^&]*)"
+    "(?:^|&)" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^&]*)",
   );
   const m = qs.match(re);
   return m ? decodeURIComponent(m[1]) : "";
@@ -48,7 +48,7 @@ function deeplink(s, path, qs) {
   return `${s}://resolve?domain=${encodeURIComponent(p[0])}`;
 }
 
-export default async function (ctx) {
+export default async function(ctx) {
   const url = ctx.request.url;
   const m = url.match(/^https?:\/\/(?:t\.me|telegram\.me)\/(.+)$/i);
   if (!m) return;
@@ -73,8 +73,8 @@ export default async function (ctx) {
     status: 302,
     headers: {
       Location: loc,
-      "Cache-Control": "no-store, no-cache"
+      "Cache-Control": "no-store, no-cache",
     },
-    body: ""
+    body: "",
   });
 }

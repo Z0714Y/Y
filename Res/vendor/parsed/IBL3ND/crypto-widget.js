@@ -34,13 +34,28 @@
  * ════════════════════════════════════════════════════
  */
 
-export default async function (ctx) {
+export default async function(ctx) {
   const theme = {
-    bg: { light: "#FFFFFF", dark: "#2C2C2E" },
-    text: { light: "#000000", dark: "#FFFFFF" },
-    textSecondary: { light: "#666666", dark: "#AAAAAA" },
-    up: { light: "#00AA00", dark: "#30D158" },
-    down: { light: "#FF0000", dark: "#FF453A" }
+    bg: {
+      light: "#FFFFFF",
+      dark: "#2C2C2E"
+    },
+    text: {
+      light: "#000000",
+      dark: "#FFFFFF"
+    },
+    textSecondary: {
+      light: "#666666",
+      dark: "#AAAAAA"
+    },
+    up: {
+      light: "#00AA00",
+      dark: "#30D158"
+    },
+    down: {
+      light: "#FF0000",
+      dark: "#FF453A"
+    }
   };
 
   // 没有传入尺寸时（例如脚本预览），按小尺寸处理
@@ -54,56 +69,52 @@ export default async function (ctx) {
   const RETRY_MS = 5 * 60 * 1000; // 获取失败后的重试间隔
 
   const SYMBOL_MAP = {
-    BTC: "BTCUSDT",
-    ETH: "ETHUSDT",
-    BNB: "BNBUSDT",
-    SOL: "SOLUSDT",
-    XRP: "XRPUSDT",
-    ADA: "ADAUSDT",
-    DOGE: "DOGEUSDT",
-    DOT: "DOTUSDT",
-    MATIC: "MATICUSDT",
-    AVAX: "AVAXUSDT",
-    LINK: "LINKUSDT",
-    UNI: "UNIUSDT",
-    SHIB: "SHIBUSDT",
-    PEPE: "PEPEUSDT",
-    FLOKI: "FLOKIUSDT",
-    BONK: "BONKUSDT",
-    WIF: "WIFUSDT",
-    BOME: "BOMEUSDT",
-    TRX: "TRXUSDT",
-    LTC: "LTCUSDT",
-    APT: "APTUSDT"
+    "BTC": "BTCUSDT",
+    "ETH": "ETHUSDT",
+    "BNB": "BNBUSDT",
+    "SOL": "SOLUSDT",
+    "XRP": "XRPUSDT",
+    "ADA": "ADAUSDT",
+    "DOGE": "DOGEUSDT",
+    "DOT": "DOTUSDT",
+    "MATIC": "MATICUSDT",
+    "AVAX": "AVAXUSDT",
+    "LINK": "LINKUSDT",
+    "UNI": "UNIUSDT",
+    "SHIB": "SHIBUSDT",
+    "PEPE": "PEPEUSDT",
+    "FLOKI": "FLOKIUSDT",
+    "BONK": "BONKUSDT",
+    "WIF": "WIFUSDT",
+    "BOME": "BOMEUSDT",
+    "TRX": "TRXUSDT",
+    "LTC": "LTCUSDT",
+    "APT": "APTUSDT"
   };
 
   const parseSymbols = (input) => {
     if (!input) return ["BTCUSDT"];
-    return input
-      .split(",")
-      .map((s) => s.trim().toUpperCase())
-      .map((s) => SYMBOL_MAP[s] || `${s}USDT`)
+    return input.split(",")
+      .map(s => s.trim().toUpperCase())
+      .map(s => SYMBOL_MAP[s] || `${s}USDT`)
       .slice(0, 8);
   };
 
   const formatPrice = (price) => {
     if (price === null || price === undefined) return "0";
-    if (price >= 1000)
-      return price.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    if (price >= 1)
-      return price.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 4
-      });
-    if (price >= 0.01)
-      return price.toLocaleString("en-US", {
-        minimumFractionDigits: 4,
-        maximumFractionDigits: 6
-      });
-    return price.toLocaleString("en-US", {
+    if (price >= 1000) return price.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+    if (price >= 1) return price.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 4
+    });
+    if (price >= 0.01) return price.toLocaleString('en-US', {
+      minimumFractionDigits: 4,
+      maximumFractionDigits: 6
+    });
+    return price.toLocaleString('en-US', {
       minimumFractionDigits: 6,
       maximumFractionDigits: 8
     });
@@ -114,12 +125,19 @@ export default async function (ctx) {
     const symbols = parseSymbols(btcType);
     try {
       const settled = await Promise.all(
-        symbols.map((symbol) =>
-          ctx.http
-            .get(`${API}/ticker/24hr?symbol=${symbol}`, { timeout: 8000 })
-            .then((resp) => resp.json())
-            .then((data) => ({ ok: true, data }))
-            .catch(() => ({ ok: false, symbol }))
+        symbols.map(symbol =>
+          ctx.http.get(`${API}/ticker/24hr?symbol=${symbol}`, {
+            timeout: 8000
+          })
+          .then(resp => resp.json())
+          .then(data => ({
+            ok: true,
+            data
+          }))
+          .catch(() => ({
+            ok: false,
+            symbol
+          }))
         )
       );
       const coins = [];
@@ -140,40 +158,49 @@ export default async function (ctx) {
           failed.push(r.symbol || "?");
         }
       }
-      return { coins, failed };
+      return {
+        coins,
+        failed
+      };
     } catch (e) {
-      return { coins: [], failed: symbols };
+      return {
+        coins: [],
+        failed: symbols
+      };
     }
   };
 
   const getCoinName = (symbol) => {
     const names = {
-      BTC: "Bitcoin",
-      ETH: "Ethereum",
-      BNB: "BNB",
-      SOL: "Solana",
-      XRP: "XRP",
-      ADA: "Cardano",
-      DOGE: "Dogecoin",
-      DOT: "Polkadot",
-      MATIC: "Polygon",
-      AVAX: "Avalanche",
-      LINK: "Chainlink",
-      UNI: "Uniswap",
-      SHIB: "Shiba Inu",
-      PEPE: "Pepe",
-      FLOKI: "Floki",
-      BONK: "Bonk",
-      WIF: "dogwifhat",
-      BOME: "Book of Meme",
-      TRX: "Tron",
-      LTC: "Litecoin",
-      APT: "Aptos"
+      "BTC": "Bitcoin",
+      "ETH": "Ethereum",
+      "BNB": "BNB",
+      "SOL": "Solana",
+      "XRP": "XRP",
+      "ADA": "Cardano",
+      "DOGE": "Dogecoin",
+      "DOT": "Polkadot",
+      "MATIC": "Polygon",
+      "AVAX": "Avalanche",
+      "LINK": "Chainlink",
+      "UNI": "Uniswap",
+      "SHIB": "Shiba Inu",
+      "PEPE": "Pepe",
+      "FLOKI": "Floki",
+      "BONK": "Bonk",
+      "WIF": "dogwifhat",
+      "BOME": "Book of Meme",
+      "TRX": "Tron",
+      "LTC": "Litecoin",
+      "APT": "Aptos"
     };
     return names[symbol] || symbol;
   };
 
-  const { coins: dataSource, failed } = await fetchPrices();
+  const {
+    coins: dataSource,
+    failed
+  } = await fetchPrices();
   const hasFailure = failed.length > 0;
   const updateTime = new Date().toLocaleTimeString("zh-CN", {
     hour: "2-digit",
@@ -183,18 +210,17 @@ export default async function (ctx) {
 
   // 失败提示行：仅在有币种获取失败时显示，避免把不完整的数据当成实时数据展示；
   // 正常时不显示，保持界面干净
-  const statusLine = () =>
-    hasFailure
-      ? {
-          type: "text",
-          text: `⚠️ ${failed.length}个币种获取失败 · ${updateTime}`,
-          font: { size: 10 },
-          textColor: theme.down,
-          textAlign: "center",
-          maxLines: 1,
-          minScale: 0.7
-        }
-      : null;
+  const statusLine = () => hasFailure ? {
+    type: "text",
+    text: `⚠️ ${failed.length}个币种获取失败 · ${updateTime}`,
+    font: {
+      size: 10
+    },
+    textColor: theme.down,
+    textAlign: "center",
+    maxLines: 1,
+    minScale: 0.7
+  } : null;
 
   // 全部获取失败：显示错误页，并安排自动重试（之前这里没有 refreshAfter，会一直卡住）
   if (dataSource.length === 0) {
@@ -202,30 +228,32 @@ export default async function (ctx) {
       type: "widget",
       padding: 16,
       refreshAfter: refreshAfter(RETRY_MS),
-      children: [
-        {
-          type: "stack",
-          direction: "column",
-          alignItems: "center",
-          gap: 8,
-          children: [
-            {
-              type: "text",
-              text: "⚠️ 数据加载失败",
-              font: { size: 15, weight: "medium" },
-              textColor: theme.textSecondary,
-              textAlign: "center"
+      children: [{
+        type: "stack",
+        direction: "column",
+        alignItems: "center",
+        gap: 8,
+        children: [{
+            type: "text",
+            text: "⚠️ 数据加载失败",
+            font: {
+              size: 15,
+              weight: "medium"
             },
-            {
-              type: "text",
-              text: "请检查网络连接，稍后自动重试",
-              font: { size: 11 },
-              textColor: theme.textSecondary,
-              textAlign: "center"
-            }
-          ]
-        }
-      ]
+            textColor: theme.textSecondary,
+            textAlign: "center"
+          },
+          {
+            type: "text",
+            text: "请检查网络连接，稍后自动重试",
+            font: {
+              size: 11
+            },
+            textColor: theme.textSecondary,
+            textAlign: "center"
+          }
+        ]
+      }]
     };
   }
 
@@ -238,27 +266,33 @@ export default async function (ctx) {
       alignItems: "center",
       padding: [8, 0],
       url: `https://www.binance.com/zh-CN/price/${coin.symbol}`,
-      children: [
-        {
+      children: [{
           type: "stack",
           direction: "column",
           flex: 1,
-          children: [
-            {
+          children: [{
               type: "stack",
               direction: "row",
-              children: [
-                {
+              children: [{
                   type: "text",
                   text: coin.symbol,
-                  font: { size: 15, weight: "semibold" },
+                  font: {
+                    size: 15,
+                    weight: "semibold"
+                  },
                   textColor: theme.text
                 },
-                { type: "spacer", flex: 1 },
+                {
+                  type: "spacer",
+                  flex: 1
+                },
                 {
                   type: "text",
                   text: `$${formatPrice(coin.price)}`,
-                  font: { size: 15, weight: "semibold" },
+                  font: {
+                    size: 15,
+                    weight: "semibold"
+                  },
                   textColor: theme.text,
                   textAlign: "right"
                 }
@@ -267,18 +301,24 @@ export default async function (ctx) {
             {
               type: "stack",
               direction: "row",
-              children: [
-                {
+              children: [{
                   type: "text",
                   text: coin.name,
-                  font: { size: 11 },
+                  font: {
+                    size: 11
+                  },
                   textColor: theme.textSecondary
                 },
-                { type: "spacer", flex: 1 },
+                {
+                  type: "spacer",
+                  flex: 1
+                },
                 {
                   type: "text",
                   text: `H:${formatPrice(coin.high)} L:${formatPrice(coin.low)}`,
-                  font: { size: 11 },
+                  font: {
+                    size: 11
+                  },
                   textColor: theme.textSecondary,
                   textAlign: "right"
                 }
@@ -286,7 +326,10 @@ export default async function (ctx) {
             }
           ]
         },
-        { type: "spacer", length: 8 },
+        {
+          type: "spacer",
+          length: 8
+        },
         {
           type: "stack",
           width: 70,
@@ -294,26 +337,39 @@ export default async function (ctx) {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: 4,
-          backgroundColor: isUp
-            ? { light: "#00AA0015", dark: "#30D15825" }
-            : { light: "#FF000015", dark: "#FF453A25" },
+          backgroundColor: isUp ? {
+            light: "#00AA0015",
+            dark: "#30D15825"
+          } : {
+            light: "#FF000015",
+            dark: "#FF453A25"
+          },
           borderWidth: 1,
-          borderColor: isUp
-            ? { light: "#00AA0050", dark: "#30D15860" }
-            : { light: "#FF000050", dark: "#FF453A60" },
-          children: [
-            {
-              type: "text",
-              text: `${isUp ? "+" : ""}${coin.change.toFixed(2)}%`,
-              font: { size: 11, weight: "semibold" },
-              textColor: isUp
-                ? { light: "#008800", dark: "#4CD964" }
-                : { light: "#CC0000", dark: "#FF6B62" },
-              textAlign: "center",
-              maxLines: 1,
-              minScale: 0.6
-            }
-          ]
+          borderColor: isUp ? {
+            light: "#00AA0050",
+            dark: "#30D15860"
+          } : {
+            light: "#FF000050",
+            dark: "#FF453A60"
+          },
+          children: [{
+            type: "text",
+            text: `${isUp ? "+" : ""}${coin.change.toFixed(2)}%`,
+            font: {
+              size: 11,
+              weight: "semibold"
+            },
+            textColor: isUp ? {
+              light: "#008800",
+              dark: "#4CD964"
+            } : {
+              light: "#CC0000",
+              dark: "#FF6B62"
+            },
+            textAlign: "center",
+            maxLines: 1,
+            minScale: 0.6
+          }]
         }
       ]
     };
@@ -322,13 +378,16 @@ export default async function (ctx) {
   // ═══════════ 锁屏专用布局（仅 accessory 系列生效）═══════════
   if (widgetFamily.startsWith("accessory")) {
     // 锁屏背景透明，文字颜色交给系统处理，次要文字用半透明白色
-    const SUB = { light: "#FFFFFFB3", dark: "#FFFFFFB3" };
+    const SUB = {
+      light: "#FFFFFFB3",
+      dark: "#FFFFFFB3"
+    };
     const sign = (n) => `${n >= 0 ? "+" : ""}${n.toFixed(2)}%`;
     // 锁屏空间小：1000 以上不显示小数
-    const lockPrice = (p) =>
-      p >= 1000 ? Math.round(p).toLocaleString("en-US") : formatPrice(p);
-    const compact = (p) =>
-      p >= 1000 ? `${(p / 1000).toFixed(1)}K` : formatPrice(p);
+    const lockPrice = (p) => p >= 1000 ? Math.round(p).toLocaleString(
+      "en-US") : formatPrice(p);
+    const compact = (p) => p >= 1000 ? `${(p / 1000).toFixed(1)}K` :
+      formatPrice(p);
     const c1 = dataSource[0];
 
     // 单行：BTC $82,256 -0.63%
@@ -336,15 +395,16 @@ export default async function (ctx) {
       return {
         type: "widget",
         refreshAfter: refreshAfter(REFRESH_MS),
-        children: [
-          {
-            type: "text",
-            text: `${c1.symbol} $${lockPrice(c1.price)} ${sign(c1.change)}`,
-            font: { size: "caption1", weight: "medium" },
-            maxLines: 1,
-            minScale: 0.5
-          }
-        ]
+        children: [{
+          type: "text",
+          text: `${c1.symbol} $${lockPrice(c1.price)} ${sign(c1.change)}`,
+          font: {
+            size: "caption1",
+            weight: "medium"
+          },
+          maxLines: 1,
+          minScale: 0.5
+        }]
       };
     }
 
@@ -354,12 +414,16 @@ export default async function (ctx) {
         type: "widget",
         padding: 2,
         refreshAfter: refreshAfter(REFRESH_MS),
-        children: [
-          { type: "spacer" },
+        children: [{
+            type: "spacer"
+          },
           {
             type: "text",
             text: c1.symbol,
-            font: { size: "caption2", weight: "medium" },
+            font: {
+              size: "caption2",
+              weight: "medium"
+            },
             textColor: SUB,
             textAlign: "center",
             maxLines: 1
@@ -367,7 +431,10 @@ export default async function (ctx) {
           {
             type: "text",
             text: compact(c1.price),
-            font: { size: "headline", weight: "bold" },
+            font: {
+              size: "headline",
+              weight: "bold"
+            },
             textAlign: "center",
             maxLines: 1,
             minScale: 0.5
@@ -375,13 +442,17 @@ export default async function (ctx) {
           {
             type: "text",
             text: sign(c1.change),
-            font: { size: "caption2" },
+            font: {
+              size: "caption2"
+            },
             textColor: SUB,
             textAlign: "center",
             maxLines: 1,
             minScale: 0.6
           },
-          { type: "spacer" }
+          {
+            type: "spacer"
+          }
         ]
       };
     }
@@ -392,26 +463,35 @@ export default async function (ctx) {
       direction: "row",
       alignItems: "center",
       gap: 4,
-      children: [
-        {
+      children: [{
           type: "text",
           text: coin.symbol,
-          font: { size: "caption2", weight: "medium" },
+          font: {
+            size: "caption2",
+            weight: "medium"
+          },
           textColor: SUB,
           maxLines: 1
         },
-        { type: "spacer" },
+        {
+          type: "spacer"
+        },
         {
           type: "text",
           text: `$${lockPrice(coin.price)}`,
-          font: { size: "caption1", weight: "bold" },
+          font: {
+            size: "caption1",
+            weight: "bold"
+          },
           maxLines: 1,
           minScale: 0.6
         },
         {
           type: "text",
           text: sign(coin.change),
-          font: { size: "caption2" },
+          font: {
+            size: "caption2"
+          },
           textColor: SUB,
           maxLines: 1,
           minScale: 0.6
@@ -424,7 +504,9 @@ export default async function (ctx) {
       rectChildren.push({
         type: "text",
         text: `⚠️ ${failed.length}个币种失败 ${updateTime}`,
-        font: { size: "caption2" },
+        font: {
+          size: "caption2"
+        },
         textColor: SUB,
         textAlign: "center",
         maxLines: 1,
@@ -445,10 +527,8 @@ export default async function (ctx) {
   // ═══════════ 小尺寸专用布局：每个币种一张卡片 ═══════════
   if (widgetFamily === "systemSmall") {
     // 小尺寸空间有限：1000 以上不显示小数
-    const smallPrice = (p) =>
-      p >= 1000
-        ? `$${Math.round(p).toLocaleString("en-US")}`
-        : `$${formatPrice(p)}`;
+    const smallPrice = (p) => p >= 1000 ?
+      `$${Math.round(p).toLocaleString("en-US")}` : `$${formatPrice(p)}`;
 
     const smallCard = (coin) => {
       const isUp = coin.change >= 0;
@@ -461,63 +541,76 @@ export default async function (ctx) {
         gap: 6,
         padding: [4, 8, 4, 8],
         borderRadius: 12,
-        backgroundColor: { light: "#FFFFFF15", dark: "#FFFFFF10" },
+        backgroundColor: {
+          light: "#FFFFFF15",
+          dark: "#FFFFFF10"
+        },
         url: `https://www.binance.com/zh-CN/price/${coin.symbol}`,
-        children: [
-          {
+        children: [{
             // 左边：币种 + 全称
             type: "stack",
             direction: "column",
-            children: [
-              {
+            children: [{
                 type: "stack",
                 direction: "row",
                 alignItems: "center",
-                children: [
-                  {
+                children: [{
                     type: "text",
                     text: coin.symbol,
-                    font: { size: 15, weight: "bold" },
+                    font: {
+                      size: 15,
+                      weight: "bold"
+                    },
                     textColor: theme.text,
                     maxLines: 1
                   },
-                  { type: "spacer" }
+                  {
+                    type: "spacer"
+                  }
                 ]
               },
               {
                 type: "stack",
                 direction: "row",
                 alignItems: "center",
-                children: [
-                  {
+                children: [{
                     type: "text",
                     text: coin.name,
-                    font: { size: 10 },
+                    font: {
+                      size: 10
+                    },
                     textColor: theme.textSecondary,
                     maxLines: 1,
                     minScale: 0.7
                   },
-                  { type: "spacer" }
+                  {
+                    type: "spacer"
+                  }
                 ]
               }
             ]
           },
-          { type: "spacer" },
+          {
+            type: "spacer"
+          },
           {
             // 右边：价格 + 涨跌幅
             type: "stack",
             direction: "column",
-            children: [
-              {
+            children: [{
                 type: "stack",
                 direction: "row",
                 alignItems: "center",
-                children: [
-                  { type: "spacer" },
+                children: [{
+                    type: "spacer"
+                  },
                   {
                     type: "text",
                     text: smallPrice(coin.price),
-                    font: { size: 15, weight: "semibold" },
+                    font: {
+                      size: 15,
+                      weight: "semibold"
+                    },
                     textColor: theme.text,
                     maxLines: 1,
                     minScale: 0.6
@@ -528,12 +621,16 @@ export default async function (ctx) {
                 type: "stack",
                 direction: "row",
                 alignItems: "center",
-                children: [
-                  { type: "spacer" },
+                children: [{
+                    type: "spacer"
+                  },
                   {
                     type: "text",
                     text: `${isUp ? "+" : ""}${coin.change.toFixed(2)}%`,
-                    font: { size: 11, weight: "semibold" },
+                    font: {
+                      size: 11,
+                      weight: "semibold"
+                    },
                     textColor: color,
                     maxLines: 1,
                     minScale: 0.7
@@ -552,10 +649,9 @@ export default async function (ctx) {
       gap: 6,
       url: `https://www.binance.com/zh-CN/price/${dataSource[0].symbol}`,
       refreshAfter: refreshAfter(REFRESH_MS),
-      children: [
-        ...dataSource.slice(0, 3).map(smallCard),
-        ...(hasFailure ? [statusLine()] : [])
-      ]
+      children: [...dataSource.slice(0, 3).map(smallCard), ...(hasFailure ? [
+        statusLine()
+      ] : [])]
     };
   }
   // ═══════════ 小尺寸专用布局结束 ═══════════
@@ -566,13 +662,12 @@ export default async function (ctx) {
       padding: 12,
       refreshAfter: refreshAfter(REFRESH_MS),
       children: [
-        ...dataSource
-          .slice(0, 3)
-          .flatMap((coin, i) => [
-            renderRow(coin),
-            i < 2 ? { type: "spacer", length: 6 } : null
-          ])
-          .filter(Boolean),
+        ...dataSource.slice(0, 3).flatMap((coin, i) => [renderRow(coin), i <
+          2 ? {
+            type: "spacer",
+            length: 6
+          } : null
+        ]).filter(Boolean),
         ...(hasFailure ? [statusLine()] : [])
       ]
     };
@@ -583,13 +678,13 @@ export default async function (ctx) {
     padding: 12,
     refreshAfter: refreshAfter(REFRESH_MS),
     children: [
-      ...dataSource
-        .slice(0, 8)
-        .flatMap((coin, i) => [
-          renderRow(coin),
-          i < 7 ? { type: "spacer", length: 6 } : null
-        ])
-        .filter(Boolean),
+      ...dataSource.slice(0, 8).flatMap((coin, i) => [
+        renderRow(coin),
+        i < 7 ? {
+          type: "spacer",
+          length: 6
+        } : null
+      ]).filter(Boolean),
       ...(hasFailure ? [statusLine()] : [])
     ]
   };

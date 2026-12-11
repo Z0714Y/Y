@@ -35,13 +35,13 @@ const userAgents = [
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 13_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 ];
 
-export default async function (ctx) {
+export default async function(ctx) {
   const rawIds = ctx.env.TF || "";
   if (!rawIds.trim()) return;
 
   const appIds = rawIds.split(/\s*[\n,，;]\s*/).filter(Boolean);
-  const getRandomUA = () =>
-    userAgents[Math.floor(Math.random() * userAgents.length)];
+  const getRandomUA = () => userAgents[Math.floor(Math.random() * userAgents
+    .length)];
 
   console.log(`[TF Monitor] 开始检查：[${appIds}] `);
 
@@ -58,7 +58,9 @@ export default async function (ctx) {
 
     try {
       const resp = await ctx.http.get(url, {
-        headers: { "User-Agent": getRandomUA() },
+        headers: {
+          "User-Agent": getRandomUA()
+        },
         timeout: 10000
       });
 
@@ -75,32 +77,30 @@ export default async function (ctx) {
 
       if (/版本的测试员已满|This beta is full|此 beta 版已额满/.test(data)) {
         console.log(`[F] ${appIdInfo} → 已满`);
-      } else if (
-        /版本目前不接受任何新测试员|This beta isn't accepting any new testers/.test(
-          data
-        )
-      ) {
+      } else if (/版本目前不接受任何新测试员|This beta isn't accepting any new testers/
+        .test(data)) {
         console.log(`[N] ${appIdInfo} → 暂不接受新成员`);
-      } else if (
-        /要加入 Beta 版|To join the|开始测试|itms-beta:\/\/|join the beta/.test(
-          data
-        )
-      ) {
+      } else if (/要加入 Beta 版|To join the|开始测试|itms-beta:\/\/|join the beta/
+        .test(data)) {
         console.log(`[Y] ${appIdInfo} → 可加入 ✅`);
 
         ctx.notify({
           title: "TestFlight 有名额了！",
           subtitle: appName ? `${appName} (${appId})` : `ID: ${appId}`,
           body: "🚀 探测到新名额，请立即点击加入测试",
-          action: { type: "openUrl", url: url }
+          action: {
+            type: "openUrl",
+            url: url
+          }
         });
       } else {
         console.log(`[?] ${appIdInfo} → 状态未知`);
       }
+
     } catch (e) {
       console.log(`[!] ${appIdInfo} → 请求出错: ${e.message}`);
     }
 
-    await new Promise((r) => setTimeout(r, 500));
+    await new Promise(r => setTimeout(r, 500));
   }
 }

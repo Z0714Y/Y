@@ -1,5 +1,5 @@
 const args = {};
-$argument.split("&").forEach((p) => {
+$argument.split("&").forEach(p => {
   const index = p.indexOf("=");
   const key = p.substring(0, index);
   const value = p.substring(index + 1);
@@ -25,49 +25,49 @@ function getResetInfo(resetDay) {
 }
 
 function fetchInfo(url, resetDay) {
-  return new Promise((resolve) => {
-    $httpClient.get(
-      { url, headers: { "User-Agent": "Quantumult%20X/1.5.2" } },
-      (err, resp) => {
-        if (err || !resp || resp.status !== 200) {
-          resolve(`订阅请求失败，状态码：${resp ? resp.status : "请求错误"}`);
-          return;
-        }
-
-        const data = {};
-        const headerKey = Object.keys(resp.headers).find(
-          (k) => k.toLowerCase() === "subscription-userinfo"
-        );
-        if (headerKey && resp.headers[headerKey]) {
-          resp.headers[headerKey].split(";").forEach((p) => {
-            const [k, v] = p.trim().split("=");
-            if (k && v) data[k] = parseInt(v);
-          });
-        }
-
-        const used = (data.upload || 0) + (data.download || 0);
-        const total = data.total || 0;
-        const percent = total > 0 ? Math.round((used / total) * 100) : 0;
-
-        const lines = [
-          `已用：${percent}%`,
-          `流量：${(used / 1024 / 1024 / 1024).toFixed(2)} GB｜${(total / 1024 / 1024 / 1024).toFixed(2)} GB`
-        ];
-
-        if (data.expire) {
-          const d = new Date(data.expire * 1000);
-          lines.push(
-            `到期：${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}号`
-          );
-        }
-
-        if (resetDay) {
-          lines.push(getResetInfo(resetDay));
-        }
-
-        resolve(lines.join("\n"));
+  return new Promise(resolve => {
+    $httpClient.get({
+      url,
+      headers: {
+        "User-Agent": "Quantumult%20X/1.5.2"
       }
-    );
+    }, (err, resp) => {
+      if (err || !resp || resp.status !== 200) {
+        resolve(`订阅请求失败，状态码：${resp ? resp.status : "请求错误"}`);
+        return;
+      }
+
+      const data = {};
+      const headerKey = Object.keys(resp.headers).find(k => k
+        .toLowerCase() === "subscription-userinfo");
+      if (headerKey && resp.headers[headerKey]) {
+        resp.headers[headerKey].split(";").forEach(p => {
+          const [k, v] = p.trim().split("=");
+          if (k && v) data[k] = parseInt(v);
+        });
+      }
+
+      const used = (data.upload || 0) + (data.download || 0);
+      const total = data.total || 0;
+      const percent = total > 0 ? Math.round((used / total) * 100) : 0;
+
+      const lines = [
+        `已用：${percent}%`,
+        `流量：${(used / 1024 / 1024 / 1024).toFixed(2)} GB｜${(total / 1024 / 1024 / 1024).toFixed(2)} GB`
+      ];
+
+      if (data.expire) {
+        const d = new Date(data.expire * 1000);
+        lines.push(
+          `到期：${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}号`);
+      }
+
+      if (resetDay) {
+        lines.push(getResetInfo(resetDay));
+      }
+
+      resolve(lines.join("\n"));
+    });
   });
 }
 
@@ -99,13 +99,10 @@ function isValidUrl(url) {
       continue;
     }
 
-    const content = await fetchInfo(
-      args[urlKey],
-      args[resetKey] ? parseInt(args[resetKey]) : null
-    );
-    panels.push(
-      args[titleKey] ? `机场：${args[titleKey]}\n${content}` : content
-    );
+    const content = await fetchInfo(args[urlKey], args[resetKey] ? parseInt(
+      args[resetKey]) : null);
+    panels.push(args[titleKey] ? `机场：${args[titleKey]}\n${content}` :
+      content);
   }
 
   $done({

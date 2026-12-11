@@ -35,7 +35,7 @@
  * - 加了缓存机制 如果数据存在且距离上次请求未超过 1 小时，则直接返回缓存结果，不再发起网络请求，避免风控 导致机场主拉黑
  */
 
-export default async function (ctx) {
+export default async function(ctx) {
   const MAX = 5;
   const slots = [];
 
@@ -56,35 +56,74 @@ export default async function (ctx) {
     slots.push({
       name: (ctx.env[`NAME${i}`] || "").trim() || "机场订阅",
       url,
-      resetDay
+      resetDay,
     });
   }
 
   const refreshTime = new Date(Date.now() + 1 * 60 * 60 * 1000).toISOString();
   const now = new Date();
-  const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const timeStr =
+    `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
   const colors = {
-    textPrimary: { light: "#000000", dark: "#FFFFFF" },
-    textSecondary: { light: "#555555", dark: "#EBEBF5" },
-    textTertiary: { light: "#888888", dark: "#8E8E93" },
-    accentBlue: { light: "#007AFF", dark: "#0A84FF" },
-    accentGreen: { light: "#34C759", dark: "#30D158" },
-    accentOrange: { light: "#FF9500", dark: "#FF9F0A" },
-    accentRed: { light: "#FF3B30", dark: "#FF453A" },
-    accentPurple: { light: "#5856D6", dark: "#5856D6" },
-    divider: { light: "#E5E5EA", dark: "#48484A" }
+    textPrimary: {
+      light: "#000000",
+      dark: "#FFFFFF"
+    },
+    textSecondary: {
+      light: "#555555",
+      dark: "#EBEBF5"
+    },
+    textTertiary: {
+      light: "#888888",
+      dark: "#8E8E93"
+    },
+    accentBlue: {
+      light: "#007AFF",
+      dark: "#0A84FF"
+    },
+    accentGreen: {
+      light: "#34C759",
+      dark: "#30D158"
+    },
+    accentOrange: {
+      light: "#FF9500",
+      dark: "#FF9F0A"
+    },
+    accentRed: {
+      light: "#FF3B30",
+      dark: "#FF453A"
+    },
+    accentPurple: {
+      light: "#5856D6",
+      dark: "#5856D6"
+    },
+    divider: {
+      light: "#E5E5EA",
+      dark: "#48484A"
+    },
   };
 
   const bgGradient = {
     type: "linear",
-    colors: [
-      { light: "#FFFFFF00", dark: "#2C2C2E00" },
-      { light: "#FFFFFF00", dark: "#2C2C2E00" }
+    colors: [{
+        light: "#FFFFFF00",
+        dark: "#2C2C2E00"
+      },
+      {
+        light: "#FFFFFF00",
+        dark: "#2C2C2E00"
+      },
     ],
     stops: [0, 1],
-    startPoint: { x: 0, y: 0 },
-    endPoint: { x: 0, y: 1 }
+    startPoint: {
+      x: 0,
+      y: 0
+    },
+    endPoint: {
+      x: 0,
+      y: 1
+    },
   };
 
   if (!slots.length) {
@@ -94,29 +133,29 @@ export default async function (ctx) {
       padding: 16,
       gap: 12,
       refreshAfter: refreshTime,
-      children: [
-        {
-          type: "stack",
-          direction: "column",
-          gap: 10,
-          alignItems: "center",
-          children: [
-            {
-              type: "image",
-              src: "sf-symbol:wifi.slash",
-              width: 32,
-              height: 32,
-              color: colors.accentRed
+      children: [{
+        type: "stack",
+        direction: "column",
+        gap: 10,
+        alignItems: "center",
+        children: [{
+            type: "image",
+            src: "sf-symbol:wifi.slash",
+            width: 32,
+            height: 32,
+            color: colors.accentRed
+          },
+          {
+            type: "text",
+            text: "未配置订阅",
+            font: {
+              size: "headline",
+              weight: "semibold"
             },
-            {
-              type: "text",
-              text: "未配置订阅",
-              font: { size: "headline", weight: "semibold" },
-              textColor: colors.textPrimary
-            }
-          ]
-        }
-      ]
+            textColor: colors.textPrimary
+          },
+        ],
+      }, ],
     };
   }
 
@@ -126,7 +165,7 @@ export default async function (ctx) {
   const isLarge = widgetFamily === "systemLarge";
   const isMedium = widgetFamily === "systemMedium";
 
-  const maxDisplay = isLarge ? 5 : isMedium ? 3 : 2;
+  const maxDisplay = isLarge ? 5 : (isMedium ? 3 : 2);
 
   const numSubs = Math.min(slots.length, maxDisplay);
   const isCompact = numSubs >= 2;
@@ -136,17 +175,15 @@ export default async function (ctx) {
   return {
     type: "widget",
     backgroundGradient: bgGradient,
-    padding: isMediumThree ? 6 : isCompact ? 8 : 12,
-    gap: isMediumThree ? 4 : isCompact ? 5 : 8,
+    padding: isMediumThree ? 6 : (isCompact ? 8 : 12),
+    gap: isMediumThree ? 4 : (isCompact ? 5 : 8),
     refreshAfter: refreshTime,
-    children: [
-      {
+    children: [{
         type: "stack",
         direction: "row",
         alignItems: "center",
         gap: 6,
-        children: [
-          {
+        children: [{
             type: "image",
             src: "sf-symbol:network",
             width: 12,
@@ -156,10 +193,15 @@ export default async function (ctx) {
           {
             type: "text",
             text: "机场订阅",
-            font: { size: "subheadline", weight: "bold" },
+            font: {
+              size: "subheadline",
+              weight: "bold"
+            },
             textColor: colors.textPrimary
           },
-          { type: "spacer" },
+          {
+            type: "spacer"
+          },
           {
             type: "image",
             src: "sf-symbol:arrow.clockwise",
@@ -170,20 +212,22 @@ export default async function (ctx) {
           {
             type: "text",
             text: timeStr,
-            font: { size: "caption2", weight: "medium" },
+            font: {
+              size: "caption2",
+              weight: "medium"
+            },
             textColor: colors.textTertiary
-          }
-        ]
+          },
+        ],
       },
       {
         type: "stack",
         direction: "column",
         gap: isMediumThree ? 4 : 6,
-        children: results
-          .slice(0, maxDisplay)
-          .map((r) => buildCard(r, colors, ctx, isMediumThree))
-      }
-    ]
+        children: results.slice(0, maxDisplay).map((r) => buildCard(r,
+          colors, ctx, isMediumThree)),
+      },
+    ],
   };
 }
 
@@ -201,7 +245,7 @@ async function fetchInfo(ctx, slot) {
         return {
           ...parsed.data,
           name: slot.name,
-          remainDays: slot.resetDay ? getRemainingDays(slot.resetDay) : null
+          remainDays: slot.resetDay ? getRemainingDays(slot.resetDay) : null,
         };
       }
       cacheData = parsed.data;
@@ -214,7 +258,9 @@ async function fetchInfo(ctx, slot) {
     for (const url of urls) {
       for (const headers of UA_LIST) {
         try {
-          const resp = await ctx.http[method](url, { headers });
+          const resp = await ctx.http[method](url, {
+            headers
+          });
           const raw = resp.headers.get("subscription-userinfo") || "";
           const info = parseUserInfo(raw);
 
@@ -229,18 +275,19 @@ async function fetchInfo(ctx, slot) {
               totalBytes,
               percent,
               expire: info.expire || null,
-              remainDays: slot.resetDay ? getRemainingDays(slot.resetDay) : null
+              remainDays: slot.resetDay ? getRemainingDays(slot.resetDay) :
+                null,
             };
 
-            await ctx.storage.set(
-              cacheKey,
-              JSON.stringify({
-                time: Date.now(),
-                data: result
-              })
-            );
+            await ctx.storage.set(cacheKey, JSON.stringify({
+              time: Date.now(),
+              data: result,
+            }));
 
-            return { ...result, name: slot.name };
+            return {
+              ...result,
+              name: slot.name
+            };
           }
         } catch (_) {}
       }
@@ -248,14 +295,28 @@ async function fetchInfo(ctx, slot) {
   }
 
   if (cacheData) {
-    return { ...cacheData, name: slot.name };
+    return {
+      ...cacheData,
+      name: slot.name
+    };
   }
 
-  return { name: slot.name, error: true };
+  return {
+    name: slot.name,
+    error: true
+  };
 }
 
 function buildCard(result, colors, ctx, isMediumThree) {
-  const { name, error, used, totalBytes, percent, expire, remainDays } = result;
+  const {
+    name,
+    error,
+    used,
+    totalBytes,
+    percent,
+    expire,
+    remainDays
+  } = result;
 
   let statusColor = colors.accentGreen;
   if (error) statusColor = colors.accentRed;
@@ -274,10 +335,12 @@ function buildCard(result, colors, ctx, isMediumThree) {
       alignItems: "center",
       gap: 6,
       padding: cardPadding,
-      backgroundColor: { light: "#FF3B3015", dark: "#FF453A20" },
+      backgroundColor: {
+        light: "#FF3B3015",
+        dark: "#FF453A20"
+      },
       borderRadius: 8,
-      children: [
-        {
+      children: [{
           type: "image",
           src: "sf-symbol:exclamationmark.circle.fill",
           width: 12,
@@ -287,17 +350,23 @@ function buildCard(result, colors, ctx, isMediumThree) {
         {
           type: "text",
           text: name,
-          font: { size: "caption2", weight: "semibold" },
+          font: {
+            size: "caption2",
+            weight: "semibold"
+          },
           textColor: colors.textPrimary,
           flex: 1
         },
         {
           type: "text",
           text: "失败",
-          font: { size: "caption2", weight: "semibold" },
+          font: {
+            size: "caption2",
+            weight: "semibold"
+          },
           textColor: colors.accentRed
-        }
-      ]
+        },
+      ],
     };
   }
 
@@ -314,7 +383,8 @@ function buildCard(result, colors, ctx, isMediumThree) {
     let ts = Number(expire);
     if (ts < 1e12) ts *= 1000;
     const d = new Date(ts);
-    expireText = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    expireText =
+      `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   } else {
     expireText = "永久有效";
   }
@@ -324,18 +394,19 @@ function buildCard(result, colors, ctx, isMediumThree) {
     direction: "column",
     gap: innerGap,
     padding: cardPadding,
-    backgroundColor: { light: "#FFFFFF15", dark: "#FFFFFF10" },
+    backgroundColor: {
+      light: "#FFFFFF15",
+      dark: "#FFFFFF10"
+    },
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.divider,
-    children: [
-      {
+    children: [{
         type: "stack",
         direction: "row",
         alignItems: "center",
         gap: 5,
-        children: [
-          {
+        children: [{
             type: "image",
             src: "sf-symbol:circle.fill",
             width: 6,
@@ -345,25 +416,30 @@ function buildCard(result, colors, ctx, isMediumThree) {
           {
             type: "text",
             text: name,
-            font: { size: "caption2", weight: "semibold" },
+            font: {
+              size: "caption2",
+              weight: "semibold"
+            },
             textColor: colors.textPrimary,
             flex: 1
           },
           {
             type: "text",
             text: `${Math.round(progressPercent)}%`,
-            font: { size: "caption2", weight: "bold" },
+            font: {
+              size: "caption2",
+              weight: "bold"
+            },
             textColor: statusColor
-          }
-        ]
+          },
+        ],
       },
       {
         type: "stack",
         direction: "row",
         height: barHeight,
         borderRadius: 3,
-        children: [
-          {
+        children: [{
             type: "stack",
             flex: Math.max(progressPercent, 1),
             height: barHeight,
@@ -374,54 +450,70 @@ function buildCard(result, colors, ctx, isMediumThree) {
             type: "stack",
             flex: Math.max(100 - progressPercent, 1),
             height: barHeight,
-            backgroundColor: { light: "#00000015", dark: "#FFFFFF20" },
+            backgroundColor: {
+              light: "#00000015",
+              dark: "#FFFFFF20"
+            },
             borderRadius: 3
-          }
-        ]
+          },
+        ],
       },
       {
         type: "stack",
         direction: "row",
         alignItems: "center",
         gap: 5,
-        children: [
-          {
+        children: [{
             type: "text",
             text: `${usedStr}/${totalStr}`,
-            font: { size: "caption2", weight: "medium" },
+            font: {
+              size: "caption2",
+              weight: "medium"
+            },
             textColor: colors.textSecondary
           },
-          { type: "spacer" },
-          ...(ctx.widgetFamily === "systemSmall"
-            ? []
-            : [
-                {
-                  type: "text",
-                  text: expireText,
-                  font: { size: "caption2", weight: "medium" },
-                  textColor: colors.textTertiary
-                },
-                { type: "spacer" }
-              ]),
+          {
+            type: "spacer"
+          },
+          ...(ctx.widgetFamily === "systemSmall" ? [] : [{
+              type: "text",
+              text: expireText,
+              font: {
+                size: "caption2",
+                weight: "medium"
+              },
+              textColor: colors.textTertiary
+            },
+            {
+              type: "spacer"
+            },
+          ]),
           {
             type: "text",
             text: `剩${remainStr}`,
-            font: { size: "caption2", weight: "semibold" },
+            font: {
+              size: "caption2",
+              weight: "semibold"
+            },
             textColor: colors.accentGreen
-          }
-        ]
-      }
-    ]
+          },
+        ],
+      },
+    ],
   };
 }
 
-const UA_LIST = [
-  { "User-Agent": "Quantumult%20X/1.5.2" },
+const UA_LIST = [{
+    "User-Agent": "Quantumult%20X/1.5.2"
+  },
   {
     "User-Agent": "clash-verge-rev/2.3.1",
     Accept: "application/x-yaml,text/plain,*/*"
   },
-  { "User-Agent": "mihomo/1.19.3", Accept: "application/x-yaml,text/plain,*/*" }
+  {
+    "User-Agent": "mihomo/1.19.3",
+    Accept: "application/x-yaml,text/plain,*/*"
+  },
 ];
 
 function buildVariants(url) {
@@ -447,21 +539,17 @@ function parseUserInfo(header) {
   if (!header) return null;
   const pairs = header.match(/\w+=[\d.eE+-]+/g) || [];
   if (!pairs.length) return null;
-  return Object.fromEntries(
-    pairs.map((p) => {
-      const [k, v] = p.split("=");
-      return [k, Number(v)];
-    })
-  );
+  return Object.fromEntries(pairs.map(p => {
+    const [k, v] = p.split("=");
+    return [k, Number(v)];
+  }));
 }
 
 function formatBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0B";
   const units = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.min(
-    Math.floor(Math.log(bytes) / Math.log(1024)),
-    units.length - 1
-  );
+  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units
+    .length - 1);
   const value = bytes / Math.pow(1024, i);
   return `${value >= 10 ? Math.round(value) : value.toFixed(1)}${units[i]}`;
 }
@@ -475,11 +563,8 @@ function getRemainingDays(resetDay) {
   let next = new Date(now.getFullYear(), now.getMonth(), safeDay);
 
   if (now.getDate() >= safeDay) {
-    const nextMonthMax = new Date(
-      now.getFullYear(),
-      now.getMonth() + 2,
-      0
-    ).getDate();
+    const nextMonthMax = new Date(now.getFullYear(), now.getMonth() + 2, 0)
+      .getDate();
     const nextSafeDay = Math.min(resetDay, nextMonthMax);
     next = new Date(now.getFullYear(), now.getMonth() + 1, nextSafeDay);
   }

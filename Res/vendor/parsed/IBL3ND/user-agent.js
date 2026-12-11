@@ -13,16 +13,18 @@ const langPool = [
 const randomUA = userAgents[Math.floor(Math.random() * userAgents.length)];
 const randomLang = langPool[Math.floor(Math.random() * langPool.length)];
 let headers = $request.headers;
-Object.keys(headers).forEach((key) => {
+Object.keys(headers).forEach(key => {
   const k = key.toLowerCase();
-  if (k.includes("user-agent") || k.includes("accept-language")) {
+  if (k.includes('user-agent') || k.includes('accept-language')) {
     delete headers[key];
   }
 });
-headers["user-agent"] = randomUA;
-headers["accept-language"] = randomLang;
-headers["referer"] = "https://github.com/";
-headers["accept"] =
-  "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
-headers["cache-control"] = "no-cache";
-$done({ headers });
+headers['user-agent'] = randomUA;
+headers['accept-language'] = randomLang;
+headers['referer'] = 'https://github.com/';
+headers['accept'] =
+  'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
+headers['cache-control'] = 'no-cache';
+$done({
+  headers
+});

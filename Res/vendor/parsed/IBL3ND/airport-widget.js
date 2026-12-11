@@ -1,7 +1,7 @@
 // 机场订阅小组件
 // 环境变量：NAME1/URL1/RESET1 ... NAME5/URL5/RESET5
 
-export default async function (ctx) {
+export default async function(ctx) {
   const MAX = 5;
   const slots = [];
 
@@ -11,20 +11,27 @@ export default async function (ctx) {
     slots.push({
       name: (ctx.env[`NAME${i}`] || "").trim() || inferName(url),
       url,
-      resetDay: parseInt(ctx.env[`RESET${i}`] || "", 10) || null
+      resetDay: parseInt(ctx.env[`RESET${i}`] || "", 10) || null,
     });
   }
 
   const refreshTime = new Date(Date.now() + 60 * 60 * 1000).toISOString();
   const now = new Date();
-  const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const timeStr =
+    `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
   const bgGradient = {
     type: "linear",
     colors: ["#1B3A6B", "#1E3A8A", "#2D1B69", "#1A1040"],
     stops: [0, 0.35, 0.7, 1],
-    startPoint: { x: 0, y: 0 },
-    endPoint: { x: 0.8, y: 1 }
+    startPoint: {
+      x: 0,
+      y: 0
+    },
+    endPoint: {
+      x: 0.8,
+      y: 1
+    },
   };
 
   if (!slots.length) {
@@ -34,37 +41,42 @@ export default async function (ctx) {
       gap: 10,
       backgroundGradient: bgGradient,
       refreshAfter: refreshTime,
-      children: [
-        {
+      children: [{
           type: "stack",
           direction: "row",
           alignItems: "center",
           gap: 6,
-          children: [
-            {
+          children: [{
               type: "image",
               src: "sf-symbol:chart.bar.fill",
               width: 13,
               height: 13,
-              color: "#6E7FF3"
+              color: "#6E7FF3",
             },
             {
               type: "text",
               text: "订阅流量",
-              font: { size: "caption1", weight: "semibold" },
-              textColor: "#FFFFFF66"
-            }
-          ]
+              font: {
+                size: "caption1",
+                weight: "semibold"
+              },
+              textColor: "#FFFFFF66",
+            },
+          ],
         },
-        { type: "spacer" },
+        {
+          type: "spacer"
+        },
         {
           type: "text",
           text: "请配置 URL1 环境变量",
-          font: { size: "caption1" },
+          font: {
+            size: "caption1"
+          },
           textColor: "#FF453A",
-          textAlign: "center"
-        }
-      ]
+          textAlign: "center",
+        },
+      ],
     };
   }
 
@@ -84,35 +96,41 @@ export default async function (ctx) {
         direction: "row",
         alignItems: "center",
         gap: 5,
-        children: [
-          {
+        children: [{
             type: "image",
             src: "sf-symbol:chart.bar.fill",
             width: 13,
             height: 13,
-            color: "#6E7FF3"
+            color: "#6E7FF3",
           },
           {
             type: "text",
             text: "订阅流量",
-            font: { size: "caption1", weight: "semibold" },
-            textColor: "#FFFFFF55"
+            font: {
+              size: "caption1",
+              weight: "semibold"
+            },
+            textColor: "#FFFFFF55",
           },
-          { type: "spacer" },
+          {
+            type: "spacer"
+          },
           {
             type: "image",
             src: "sf-symbol:clock",
             width: 11,
             height: 11,
-            color: "#FFFFFF33"
+            color: "#FFFFFF33",
           },
           {
             type: "text",
             text: timeStr,
-            font: { size: "caption2" },
-            textColor: "#FFFFFF44"
-          }
-        ]
+            font: {
+              size: "caption2"
+            },
+            textColor: "#FFFFFF44",
+          },
+        ],
       },
 
       // 卡片列表
@@ -120,26 +138,37 @@ export default async function (ctx) {
         type: "stack",
         direction: "column",
         gap: slots.length === 1 ? 0 : 7,
-        children: cards
+        children: cards,
       },
 
-      { type: "spacer" }
-    ]
+      {
+        type: "spacer"
+      },
+    ],
   };
 }
 
 // ─── 卡片构建 ─────────────────────────────────────────────────
 
 function buildCard(result, total) {
-  const { name, error, used, totalBytes, percent, expire, remainDays } = result;
+  const {
+    name,
+    error,
+    used,
+    totalBytes,
+    percent,
+    expire,
+    remainDays
+  } = result;
 
-  const usageColor = error
-    ? "#FF453A"
-    : percent >= 90
-      ? "#FF453A"
-      : percent >= 70
-        ? "#FF9F0A"
-        : "#34D399";
+  const usageColor =
+    error ?
+    "#FF453A" :
+    percent >= 90 ?
+    "#FF453A" :
+    percent >= 70 ?
+    "#FF9F0A" :
+    "#34D399";
 
   // 错误卡片
   if (error) {
@@ -153,30 +182,34 @@ function buildCard(result, total) {
       borderRadius: 11,
       borderWidth: 0.5,
       borderColor: "#FF453A28",
-      children: [
-        {
+      children: [{
           type: "image",
           src: "sf-symbol:exclamationmark.circle.fill",
           width: 12,
           height: 12,
-          color: "#FF453A"
+          color: "#FF453A",
         },
         {
           type: "text",
           text: name,
-          font: { size: "caption1", weight: "semibold" },
+          font: {
+            size: "caption1",
+            weight: "semibold"
+          },
           textColor: "#FFFFFFCC",
           maxLines: 1,
           minScale: 0.8,
-          flex: 1
+          flex: 1,
         },
         {
           type: "text",
           text: "获取失败",
-          font: { size: "caption2" },
-          textColor: "#FF453A"
-        }
-      ]
+          font: {
+            size: "caption2"
+          },
+          textColor: "#FF453A",
+        },
+      ],
     };
   }
 
@@ -219,34 +252,36 @@ function buildCard(result, total) {
         direction: "row",
         alignItems: "center",
         gap: 5,
-        children: [
-          {
+        children: [{
             type: "image",
             src: "sf-symbol:dot.radiowaves.left.and.right",
             width: 12,
             height: 12,
-            color: usageColor
+            color: usageColor,
           },
           {
             type: "text",
             text: name,
-            font: { size: "caption1", weight: "semibold" },
+            font: {
+              size: "caption1",
+              weight: "semibold"
+            },
             textColor: "#FFFFFFDD",
             maxLines: 1,
             minScale: 0.75,
-            flex: 1
+            flex: 1,
           },
-          ...(expireText
-            ? [
-                {
-                  type: "text",
-                  text: expireText,
-                  font: { size: "caption2" },
-                  textColor: expireColor
-                }
-              ]
-            : [])
-        ]
+          ...(expireText ?
+            [{
+              type: "text",
+              text: expireText,
+              font: {
+                size: "caption2"
+              },
+              textColor: expireColor,
+            }, ] :
+            []),
+        ],
       },
 
       // ── 名称与进度条之间固定间距 ──
@@ -254,7 +289,7 @@ function buildCard(result, total) {
         type: "stack",
         direction: "row",
         height: 10,
-        children: []
+        children: [],
       },
 
       // ── 第二行：进度条 ──
@@ -264,31 +299,27 @@ function buildCard(result, total) {
         gap: 3,
         alignItems: "center",
         children: [
-          ...(barFilled > 0
-            ? [
-                {
-                  type: "stack",
-                  flex: barFilled,
-                  height: isSingle ? 5 : 4,
-                  backgroundColor: usageColor,
-                  borderRadius: 99,
-                  children: []
-                }
-              ]
-            : []),
-          ...(barEmpty > 0
-            ? [
-                {
-                  type: "stack",
-                  flex: barEmpty,
-                  height: isSingle ? 5 : 4,
-                  backgroundColor: "#FFFFFF15",
-                  borderRadius: 99,
-                  children: []
-                }
-              ]
-            : [])
-        ]
+          ...(barFilled > 0 ?
+            [{
+              type: "stack",
+              flex: barFilled,
+              height: isSingle ? 5 : 4,
+              backgroundColor: usageColor,
+              borderRadius: 99,
+              children: [],
+            }, ] :
+            []),
+          ...(barEmpty > 0 ?
+            [{
+              type: "stack",
+              flex: barEmpty,
+              height: isSingle ? 5 : 4,
+              backgroundColor: "#FFFFFF15",
+              borderRadius: 99,
+              children: [],
+            }, ] :
+            []),
+        ],
       },
 
       // ── 进度条与用量行之间固定间距 ──
@@ -296,7 +327,7 @@ function buildCard(result, total) {
         type: "stack",
         direction: "row",
         height: 5,
-        children: []
+        children: [],
       },
 
       // ── 第三行：用量 + 百分比 ──
@@ -304,35 +335,46 @@ function buildCard(result, total) {
         type: "stack",
         direction: "row",
         alignItems: "center",
-        children: [
-          {
+        children: [{
             type: "text",
             text: `${bytesToSize(used)} / ${bytesToSize(totalBytes)}`,
-            font: { size: "caption2", weight: "medium" },
-            textColor: "#FFFFFFAA"
+            font: {
+              size: "caption2",
+              weight: "medium"
+            },
+            textColor: "#FFFFFFAA",
           },
-          { type: "spacer" },
+          {
+            type: "spacer"
+          },
           {
             type: "text",
             text: `${percent.toFixed(1)}%`,
-            font: { size: "caption2", weight: "semibold" },
-            textColor: usageColor
-          }
-        ]
-      }
-    ]
+            font: {
+              size: "caption2",
+              weight: "semibold"
+            },
+            textColor: usageColor,
+          },
+        ],
+      },
+    ],
   };
 }
 
 // ─── 网络请求 ─────────────────────────────────────────────────
 
-const UA_LIST = [
-  { "User-Agent": "Quantumult%20X/1.5.2" },
+const UA_LIST = [{
+    "User-Agent": "Quantumult%20X/1.5.2"
+  },
   {
     "User-Agent": "clash-verge-rev/2.3.1",
     Accept: "application/x-yaml,text/plain,*/*"
   },
-  { "User-Agent": "mihomo/1.19.3", Accept: "application/x-yaml,text/plain,*/*" }
+  {
+    "User-Agent": "mihomo/1.19.3",
+    Accept: "application/x-yaml,text/plain,*/*"
+  },
 ];
 
 async function fetchInfo(ctx, slot) {
@@ -342,7 +384,10 @@ async function fetchInfo(ctx, slot) {
     for (const url of urls) {
       for (const headers of UA_LIST) {
         try {
-          const resp = await ctx.http[method](url, { headers, timeout: 9000 });
+          const resp = await ctx.http[method](url, {
+            headers,
+            timeout: 9000
+          });
           const raw = resp.headers.get("subscription-userinfo") || "";
           const info = parseUserInfo(raw);
           if (info) {
@@ -356,7 +401,8 @@ async function fetchInfo(ctx, slot) {
               totalBytes,
               percent,
               expire: info.expire || null,
-              remainDays: slot.resetDay ? getRemainingDays(slot.resetDay) : null
+              remainDays: slot.resetDay ? getRemainingDays(slot.resetDay) :
+                null,
             };
           }
         } catch (_) {}
@@ -364,7 +410,10 @@ async function fetchInfo(ctx, slot) {
     }
   }
 
-  return { name: slot.name, error: true };
+  return {
+    name: slot.name,
+    error: true
+  };
 }
 
 function buildVariants(url) {
@@ -404,10 +453,8 @@ function parseUserInfo(header) {
 function bytesToSize(bytes) {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
   const units = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.min(
-    Math.floor(Math.log(bytes) / Math.log(1024)),
-    units.length - 1
-  );
+  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units
+    .length - 1);
   return `${(bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 2)} ${units[i]}`;
 }
 
@@ -420,8 +467,8 @@ function getRemainingDays(resetDay) {
   const now = new Date();
   const day = now.getDate();
   let next = new Date(now.getFullYear(), now.getMonth(), resetDay);
-  if (day >= resetDay)
-    next = new Date(now.getFullYear(), now.getMonth() + 1, resetDay);
+  if (day >= resetDay) next = new Date(now.getFullYear(), now.getMonth() + 1,
+    resetDay);
   return Math.max(0, Math.ceil((next - now) / 86400000));
 }
 

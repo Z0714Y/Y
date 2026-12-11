@@ -1,32 +1,57 @@
 // 招商实时金价 - Egern 小组件 (深色模式适配版)
-export default async function (ctx) {
+export default async function(ctx) {
   const API_URL =
     "https://mbmodule-openapi.paas.cmbchina.com/product/v1/func/market-center";
   const widgetFamily = ctx.widgetFamily || "systemMedium";
 
   // 🎨 颜色配置：使用 { light, dark } 格式，由 Egern 自动切换
   const theme = {
-    bg: { light: "#FFFFFF", dark: "#1C1C1E" },
-    card: { light: "#F5F5F7", dark: "#2C2C2E" },
-    title: { light: "#000000", dark: "#FFFFFF" },
-    label: { light: "#666666", dark: "#AAAAAA" },
-    price: { light: "#000000", dark: "#FFFFFF" },
-    up: { light: "#00AA00", dark: "#30D158" },
-    down: { light: "#FF0000", dark: "#FF453A" },
-    time: { light: "#999999", dark: "#888888" }
+    bg: {
+      light: "#FFFFFF",
+      dark: "#1C1C1E"
+    },
+    card: {
+      light: "#F5F5F7",
+      dark: "#2C2C2E"
+    },
+    title: {
+      light: "#000000",
+      dark: "#FFFFFF"
+    },
+    label: {
+      light: "#666666",
+      dark: "#AAAAAA"
+    },
+    price: {
+      light: "#000000",
+      dark: "#FFFFFF"
+    },
+    up: {
+      light: "#00AA00",
+      dark: "#30D158"
+    },
+    down: {
+      light: "#FF0000",
+      dark: "#FF453A"
+    },
+    time: {
+      light: "#999999",
+      dark: "#888888"
+    }
   };
 
   let data = null;
   try {
     const resp = await ctx.http.post(API_URL, {
       headers: {
-        Accept: "application/json, text/plain, */*",
+        "Accept": "application/json, text/plain, */*",
         "Content-Type": "application/x-www-form-urlencoded",
         "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X)"
       },
-      body:
-        "params=" +
-        encodeURIComponent(JSON.stringify([{ prdType: "H", prdCode: "" }])),
+      body: "params=" + encodeURIComponent(JSON.stringify([{
+        prdType: "H",
+        prdCode: ""
+      }])),
       timeout: 8000
     });
     data = await resp.json();
@@ -37,15 +62,16 @@ export default async function (ctx) {
       type: "widget",
       padding: 16,
       backgroundColor: theme.bg,
-      children: [
-        {
-          type: "text",
-          text: "⚠️ 数据获取失败",
-          font: { size: "subheadline", weight: "medium" },
-          textColor: theme.down,
-          textAlign: "center"
-        }
-      ]
+      children: [{
+        type: "text",
+        text: "⚠️ 数据获取失败",
+        font: {
+          size: "subheadline",
+          weight: "medium"
+        },
+        textColor: theme.down,
+        textAlign: "center"
+      }]
     };
   }
 
@@ -57,10 +83,10 @@ export default async function (ctx) {
   // 获取当前时间
   const now = new Date();
   const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  const hours = String(now.getHours()).padStart(2, "0");
-  const minutes = String(now.getMinutes()).padStart(2, "0");
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
   const dateTimeStr = `${year}/${month}/${day} ${hours}:${minutes}`;
 
   const isUp = change.startsWith("+");
@@ -74,23 +100,27 @@ export default async function (ctx) {
       borderRadius: 16,
       refreshAfter: "PT5M",
       backgroundColor: theme.bg,
-      children: [
-        {
+      children: [{
           type: "stack",
           direction: "row",
           alignItems: "center",
           justifyContent: "space-between",
-          children: [
-            {
+          children: [{
               type: "text",
               text: "🏦 招商金价",
-              font: { size: "caption1", weight: "bold" },
+              font: {
+                size: "caption1",
+                weight: "bold"
+              },
               textColor: theme.title
             },
             {
               type: "text",
               text: `${isUp ? "📈" : "📉"} ${change}`,
-              font: { size: "caption2", weight: "semibold" },
+              font: {
+                size: "caption2",
+                weight: "semibold"
+              },
               textColor: isUp ? theme.up : theme.down
             }
           ]
@@ -99,8 +129,7 @@ export default async function (ctx) {
           type: "stack",
           direction: "row",
           gap: 4,
-          children: [
-            {
+          children: [{
               type: "stack",
               direction: "column",
               alignItems: "center",
@@ -108,17 +137,21 @@ export default async function (ctx) {
               padding: [6, 4, 6, 4],
               backgroundColor: theme.card,
               borderRadius: 6,
-              children: [
-                {
+              children: [{
                   type: "text",
                   text: "⬇️买入",
-                  font: { size: "caption2" },
+                  font: {
+                    size: "caption2"
+                  },
                   textColor: theme.label
                 },
                 {
                   type: "text",
                   text: buy,
-                  font: { size: "headline", weight: "bold" },
+                  font: {
+                    size: "headline",
+                    weight: "bold"
+                  },
                   textColor: theme.price
                 }
               ]
@@ -131,17 +164,21 @@ export default async function (ctx) {
               padding: [6, 4, 6, 4],
               backgroundColor: theme.card,
               borderRadius: 6,
-              children: [
-                {
+              children: [{
                   type: "text",
                   text: "⬆️卖出",
-                  font: { size: "caption2" },
+                  font: {
+                    size: "caption2"
+                  },
                   textColor: theme.label
                 },
                 {
                   type: "text",
                   text: sell,
-                  font: { size: "headline", weight: "bold" },
+                  font: {
+                    size: "headline",
+                    weight: "bold"
+                  },
                   textColor: theme.price
                 }
               ]
@@ -160,28 +197,31 @@ export default async function (ctx) {
     borderRadius: 16,
     refreshAfter: "PT5M",
     backgroundColor: theme.bg,
-    children: [
-      {
+    children: [{
         type: "stack",
         direction: "column",
         gap: 4,
-        children: [
-          {
+        children: [{
             type: "stack",
             direction: "row",
             alignItems: "center",
             justifyContent: "space-between",
-            children: [
-              {
+            children: [{
                 type: "text",
                 text: "🏦 招商金价",
-                font: { size: "title3", weight: "bold" },
+                font: {
+                  size: "title3",
+                  weight: "bold"
+                },
                 textColor: theme.title
               },
               {
                 type: "text",
                 text: `${isUp ? "📈" : "📉"} ${change}`,
-                font: { size: "caption1", weight: "semibold" },
+                font: {
+                  size: "caption1",
+                  weight: "semibold"
+                },
                 textColor: isUp ? theme.up : theme.down
               }
             ]
@@ -189,7 +229,9 @@ export default async function (ctx) {
           {
             type: "text",
             text: dateTimeStr,
-            font: { size: "caption2" },
+            font: {
+              size: "caption2"
+            },
             textColor: theme.time
           }
         ]
@@ -198,8 +240,7 @@ export default async function (ctx) {
         type: "stack",
         direction: "row",
         gap: 8,
-        children: [
-          {
+        children: [{
             type: "stack",
             direction: "column",
             alignItems: "center",
@@ -207,23 +248,30 @@ export default async function (ctx) {
             padding: [10, 8, 10, 8],
             backgroundColor: theme.card,
             borderRadius: 10,
-            children: [
-              {
+            children: [{
                 type: "text",
                 text: "⬇️ 买入",
-                font: { size: "caption1", weight: "medium" },
+                font: {
+                  size: "caption1",
+                  weight: "medium"
+                },
                 textColor: theme.label
               },
               {
                 type: "text",
                 text: buy,
-                font: { size: "title2", weight: "bold" },
+                font: {
+                  size: "title2",
+                  weight: "bold"
+                },
                 textColor: theme.price
               },
               {
                 type: "text",
                 text: "元/克",
-                font: { size: "caption2" },
+                font: {
+                  size: "caption2"
+                },
                 textColor: theme.time
               }
             ]
@@ -236,23 +284,30 @@ export default async function (ctx) {
             padding: [10, 8, 10, 8],
             backgroundColor: theme.card,
             borderRadius: 10,
-            children: [
-              {
+            children: [{
                 type: "text",
                 text: "⬆️ 卖出",
-                font: { size: "caption1", weight: "medium" },
+                font: {
+                  size: "caption1",
+                  weight: "medium"
+                },
                 textColor: theme.label
               },
               {
                 type: "text",
                 text: sell,
-                font: { size: "title2", weight: "bold" },
+                font: {
+                  size: "title2",
+                  weight: "bold"
+                },
                 textColor: theme.price
               },
               {
                 type: "text",
                 text: "元/克",
-                font: { size: "caption2" },
+                font: {
+                  size: "caption2"
+                },
                 textColor: theme.time
               }
             ]

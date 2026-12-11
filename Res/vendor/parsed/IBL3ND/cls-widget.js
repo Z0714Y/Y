@@ -1,25 +1,34 @@
 /** 财联社电报小组件
  */
 
-export default async function (ctx) {
+export default async function(ctx) {
   const colors = {
-    bg: { light: "#FFFFFF", dark: "#2C2C2E" },
-    text: { light: "#1c1c1e", dark: "#eee" },
-    textDim: { light: "#8e8e93", dark: "#999" },
-    accent: { light: "#007AFF", dark: "#0A84FF" }
+    bg: {
+      light: "#FFFFFF",
+      dark: "#2C2C2E"
+    },
+    text: {
+      light: "#1c1c1e",
+      dark: "#eee"
+    },
+    textDim: {
+      light: "#8e8e93",
+      dark: "#999"
+    },
+    accent: {
+      light: "#007AFF",
+      dark: "#0A84FF"
+    }
   };
 
   // 根据尺寸显示不同数量的新闻
   let maxItems;
-  if (
-    ["systemSmall", "accessoryCircular", "accessoryInline"].includes(
-      ctx.widgetFamily
-    )
-  ) {
+  if (['systemSmall', 'accessoryCircular', 'accessoryInline'].includes(ctx
+      .widgetFamily)) {
     maxItems = 3;
-  } else if (ctx.widgetFamily === "systemMedium") {
+  } else if (ctx.widgetFamily === 'systemMedium') {
     maxItems = 8;
-  } else if (ctx.widgetFamily === "systemLarge") {
+  } else if (ctx.widgetFamily === 'systemLarge') {
     maxItems = 19;
   } else {
     maxItems = 5;
@@ -28,7 +37,8 @@ export default async function (ctx) {
   let news = [];
 
   try {
-    const res = await ctx.http.get("https://api.98dou.cn/api/hotlist/cls/all", {
+    const res = await ctx.http.get(
+    "https://api.98dou.cn/api/hotlist/cls/all", {
       timeout: 8000
     });
     const data = await res.json();
@@ -40,7 +50,7 @@ export default async function (ctx) {
   const now = new Date().toISOString();
 
   // 过滤掉包含"日涨停分析"的新闻
-  const filteredNews = news.filter((item) => {
+  const filteredNews = news.filter(item => {
     const pattern = /日涨停分析/;
     return !pattern.test(item.title);
   });
@@ -72,7 +82,10 @@ export default async function (ctx) {
           {
             type: "text",
             text: "财联社电报",
-            font: { size: 14, weight: "bold" },
+            font: {
+              size: 14,
+              weight: "bold"
+            },
             textColor: colors.text,
             lineLimit: 1
           },
@@ -85,32 +98,37 @@ export default async function (ctx) {
             type: "date",
             date: now,
             format: "time",
-            font: { size: 11 },
+            font: {
+              size: 11
+            },
             textColor: colors.textDim
           }
         ]
       },
 
       // 新闻列表 - 严格单行
-      ...(filteredNews.length > 0
-        ? filteredNews.map((item, index) => ({
-            type: "text",
-            text: `${index + 1}. ${item.title}`,
-            font: { size: 11 },
-            textColor: colors.text,
-            maxLines: 1,
-            lineLimit: 1,
-            minScale: 0.5,
-            textAlign: "left"
-          }))
-        : [
-            {
-              type: "text",
-              text: "暂无数据",
-              font: { size: 11 },
-              textColor: colors.textDim
-            }
-          ])
+      ...(filteredNews.length > 0 ?
+        filteredNews.map((item, index) => ({
+          type: "text",
+          text: `${index + 1}. ${item.title}`,
+          font: {
+            size: 11
+          },
+          textColor: colors.text,
+          maxLines: 1,
+          lineLimit: 1,
+          minScale: 0.5,
+          textAlign: "left"
+        })) :
+        [{
+          type: "text",
+          text: "暂无数据",
+          font: {
+            size: 11
+          },
+          textColor: colors.textDim
+        }]
+      )
     ]
   };
 }
