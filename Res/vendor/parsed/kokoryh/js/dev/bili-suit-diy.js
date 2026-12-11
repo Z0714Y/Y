@@ -59,7 +59,9 @@ if (body) {
   let load_num = $.getValue("bili_load_num");
   setEquip(user_equip, skin_num, type, "user_equip");
   setEquip(load_equip, load_num, type, "load_equip");
-  $done({ body: JSON.stringify(obj) });
+  $done({
+    body: JSON.stringify(obj)
+  });
 } else {
   $done({});
 }
@@ -68,8 +70,7 @@ function setEquip(equip, equip_num, type, param) {
   if (equip) {
     let equip_list = JSON.parse(equip);
     let num = getNum(equip_num.trim(), type);
-    if (num === 0) {
-    } else if (equip_list.length === 1) {
+    if (num === 0) {} else if (equip_list.length === 1) {
       obj.data[param] = equip_list[0];
     } else if (num <= equip_list.length) {
       obj.data[param] = equip_list[num - 1];
@@ -83,8 +84,8 @@ function setEquip(equip, equip_num, type, param) {
 function getNum(num, type) {
   if (!num) return 1;
   else if (parseInt(num) >= 0) return parseInt(num);
-  else if (/([;；]\d+(:\d+)?){2}/.test(num))
-    return parseInt(num.split(/;|；/)[type + 1].split(":")[0]);
+  else if (/([;；]\d+(:\d+)?){2}/.test(num)) return parseInt(num.split(/;|；/)[
+    type + 1].split(":")[0]);
   else {
     $.notify("B站装扮DIY", "", "参数格式非法，请检查BoxJs设置");
     return 1;
@@ -97,25 +98,25 @@ function getType(obj) {
 }
 
 function kokoryh() {
-  const isQuanX = "undefined" !== typeof $task;
-  const isSurge = "undefined" !== typeof $httpClient;
+  const isQuanX = 'undefined' !== typeof $task;
+  const isSurge = 'undefined' !== typeof $httpClient;
   const notify = (title, subtitle, message) => {
     if (isQuanX) $notify(title, subtitle, message);
     if (isSurge) $notification.post(title, subtitle, message);
-  };
+  }
   const getValue = (key) => {
     if (isQuanX) return $prefs.valueForKey(key);
     if (isSurge) return $persistentStore.read(key);
-  };
+  }
   const setValue = (val, key) => {
     if (isQuanX) return $prefs.setValueForKey(val, key);
     if (isSurge) return $persistentStore.write(val, key);
-  };
+  }
   return {
     isQuanX,
     isSurge,
     notify,
     getValue,
     setValue
-  };
+  }
 }

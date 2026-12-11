@@ -1,121 +1,117 @@
-let url = $request.url;
-let body = null;
+let url = $request.url
+let body = null
 
-if (url.includes("valueadded/alimama/splash_screen")) {
-  // 开屏广告
-  let obj = JSON.parse($response.body);
+if (url.includes("valueadded/alimama/splash_screen")) { // 开屏广告
+  let obj = JSON.parse($response.body)
   if (obj.data?.ad) {
-    obj.data.ad = undefined;
+    obj.data.ad = undefined
     // for (const item of obj.data.ad) {
     //     item.set.setting.display_time = 0
     //     item.creative[0].media.display_time = "0"
     //     item.creative[0].start_time = 2240150400
     //     item.creative[0].end_time = 2240150400
     // }
-    body = JSON.stringify(obj);
+    body = JSON.stringify(obj)
   }
-} else if (url.includes("faas/amap-navigation/main-page")) {
-  // 首页底栏
-  let change = false;
-  let obj = JSON.parse($response.body);
+} else if (url.includes("faas/amap-navigation/main-page")) { // 首页底栏
+  let change = false
+  let obj = JSON.parse($response.body)
   if (obj.data?.cardList) {
-    obj.data.cardList = obj.data.cardList.filter((item) => {
-      return item.dataType === "LoginCard";
-    });
-    change = true;
+    obj.data.cardList = obj.data.cardList.filter(item => {
+      return item.dataType === "LoginCard"
+    })
+    change = true
   }
   if (obj.data?.pull3?.msgs) {
-    obj.data.pull3.msgs = [];
-    change = true;
+    obj.data.pull3.msgs = []
+    change = true
   }
   if (obj.data?.mapBizList) {
-    obj.data.mapBizList = [];
-    change = true;
+    obj.data.mapBizList = []
+    change = true
   }
-  if (change) body = JSON.stringify(obj);
-} else if (url.includes("ws/shield/frogserver/aocs")) {
-  // 首页图层
-  let obj = JSON.parse($response.body);
-  let keys = [
-    "gd_notch_logo",
-    "home_business_position_config",
-    "his_input_tip"
-  ];
-  keys.forEach((key) => {
+  if (change) body = JSON.stringify(obj)
+
+} else if (url.includes("ws/shield/frogserver/aocs")) { // 首页图层
+  let obj = JSON.parse($response.body)
+  let keys = ["gd_notch_logo", "home_business_position_config", "his_input_tip"]
+  keys.forEach(key => {
     if (obj.data?.[key]) {
       obj.data[key] = {
         status: 1,
         version: "",
         value: ""
-      };
+      }
     }
-  });
-  body = JSON.stringify(obj);
-} else if (url.includes("dsp/profile/index/nodefaas")) {
-  // 我的页面
-  let change = false;
-  let obj = JSON.parse($response.body);
+  })
+  body = JSON.stringify(obj)
+
+} else if (url.includes("dsp/profile/index/nodefaas")) { // 我的页面
+  let change = false
+  let obj = JSON.parse($response.body)
   if (obj.data?.tipData) {
-    obj.data.tipData = undefined;
-    change = true;
+    obj.data.tipData = undefined
+    change = true
   }
   if (obj.data?.cardList) {
-    let reserve = ["MyOrderCard", "GdRecommendCard"];
-    obj.data.cardList = obj.data.cardList.filter((item) => {
-      return reserve.includes(item.dataType);
-    });
-    change = true;
+    let reserve = ["MyOrderCard", "GdRecommendCard"]
+    obj.data.cardList = obj.data.cardList.filter(item => {
+      return reserve.includes(item.dataType)
+    })
+    change = true
   }
-  if (change) body = JSON.stringify(obj);
-} else if (url.includes("search/new_hotword")) {
-  // 热词
-  let obj = JSON.parse($response.body);
+  if (change) body = JSON.stringify(obj)
+
+} else if (url.includes("search/new_hotword")) { // 热词
+  let obj = JSON.parse($response.body)
   if (obj.data?.header_hotword) {
-    obj.data.header_hotword = [];
-    body = JSON.stringify(obj);
+    obj.data.header_hotword = []
+    body = JSON.stringify(obj)
   }
-} else if (url.includes("ws/msgbox/pull")) {
-  // 首页顶部横幅
-  let change = false;
-  let obj = JSON.parse($response.body);
+} else if (url.includes("ws/msgbox/pull")) { // 首页顶部横幅
+  let change = false
+  let obj = JSON.parse($response.body)
   if (obj.msgs) {
-    obj.msgs = [];
-    change = true;
+    obj.msgs = []
+    change = true
   }
   if (obj.pull3?.msgs) {
-    obj.pull3.msgs = [];
-    change = true;
+    obj.pull3.msgs = []
+    change = true
   }
-  if (change) body = JSON.stringify(obj);
-} else if (url.includes("ws/message/notice/list")) {
-  // 底部角标
-  let obj = JSON.parse($response.body);
+  if (change) body = JSON.stringify(obj)
+
+} else if (url.includes("ws/message/notice/list")) { // 底部角标
+  let obj = JSON.parse($response.body)
   if (obj.data?.noticeList) {
-    obj.data.noticeList = [];
-    body = JSON.stringify(obj);
+    obj.data.noticeList = []
+    body = JSON.stringify(obj)
   }
-} else if (url.includes("ws/promotion-web/resource")) {
-  // 打车页面
-  let change = false;
-  let obj = JSON.parse($response.body);
+} else if (url.includes("ws/promotion-web/resource")) { // 打车页面
+  let change = false
+  let obj = JSON.parse($response.body)
   for (const i of ["icon", "tips", "popup", "banner"]) {
     if (obj.data?.[i]) {
-      obj.data[i] = undefined;
-      change = true;
+      obj.data[i] = undefined
+      change = true
     }
   }
   if (obj.data?.bubble) {
-    Object.keys(obj.data.bubble).forEach((key) => {
-      obj.data.bubble[key] = [];
-    });
-    change = true;
+    Object.keys(obj.data.bubble).forEach(key => {
+      obj.data.bubble[key] = []
+    })
+    change = true
   }
-  if (change) body = JSON.stringify(obj);
-} else if (url.includes("search/nearbyrec_smart")) {
-  // 附近页面
-  let obj = JSON.parse($response.body);
+  if (change) body = JSON.stringify(obj)
+
+} else if (url.includes("search/nearbyrec_smart")) { // 附近页面
+  let obj = JSON.parse($response.body)
   if (obj.data?.modules) {
-    obj.data.modules = ["head", "search_hot_words", "feed_rec"];
+    obj.data.modules = [
+      "head",
+      "search_hot_words",
+      "feed_rec"
+    ]
     // let module = [
     //     "coupon",           // 右下角广告
     //     "scene",            // 热词底下的广告横幅
@@ -125,14 +121,16 @@ if (url.includes("valueadded/alimama/splash_screen")) {
     // obj.data.modules = obj.data.modules.filter(item => {
     //     return !module.includes(item)
     // })
-    body = JSON.stringify(obj);
+    body = JSON.stringify(obj)
   }
 } else {
-  console.log("匹配到其他url：\n" + url);
+  console.log("匹配到其他url：\n" + url)
 }
 
 if (body) {
-  $done({ body });
+  $done({
+    body
+  })
 } else {
-  $done({});
+  $done({})
 }

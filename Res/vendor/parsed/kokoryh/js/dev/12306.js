@@ -36,8 +36,14 @@ function removeAds() {
   } else {
     body = '{"code":"00","message":"无广告返回"}';
   }
-  if ("undefined" !== typeof $task) $done({ body });
-  else $done({ response: { body } });
+  if ('undefined' !== typeof $task) $done({
+    body
+  });
+  else $done({
+    response: {
+      body
+    }
+  });
 }
 
 function removeAdsOld() {
@@ -50,55 +56,55 @@ function removeAdsOld() {
       obj.materialsList = [{}];
     }
   } else {
-    obj = fakeData();
+    obj = fakeData()
   }
-  $done({ body: JSON.stringify(obj) });
+  $done({
+    body: JSON.stringify(obj)
+  });
 }
 
 function uuid() {
-  return "xxxxxxxxxxxx4xxxyxxxxxxxxxxxxxxx".replace(/[xy]/g, function (c) {
-    var r = (Math.random() * 16) | 0,
-      v = c == "x" ? r : (r & 0x3) | 0x8;
+  return 'xxxxxxxxxxxx4xxxyxxxxxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    var r = Math.random() * 16 | 0,
+      v = c == 'x' ? r : (r & 0x3 | 0x8)
     return v.toString(16);
-  });
+  })
 }
 
 function fakeData() {
   return {
-    code: "00",
-    rid: uuid(),
-    materialsList: [
-      {
-        billId: "250",
-        billMaterialsId: "114514",
-        filePath: "null",
-        title: "12306的傻逼程序员",
-        linkUri: "https://mp.weixin.qq.com/s/GuIM1ix0lw_3stdZg0S0bg",
-        linkType: 2,
-        viewUrlList: [
-          "https://ad.12306.cn/ad/mon/mzc?bid=4611&appId=2&mid=6304&pn=0061&n=1&ct=0&cn=CH&reqDate=1670762668338&rid=e2f930654b784e9dad0b804692a2d222&did=E5D2D21C-AEB7-4402-A9D4-391A8FE0C07F&t=1"
-        ],
-        clickUrlList: [
-          "https://ad.12306.cn/ad/mon/mzc?bid=4611&appId=2&mid=6304&pn=0061&n=1&ct=0&cn=CH&reqDate=1670762668338&rid=e2f930654b784e9dad0b804692a2d222&did=E5D2D21C-AEB7-4402-A9D4-391A8FE0C07F&t=2"
-        ],
-        textDesc: "",
-        dplUrl: "",
-        advNature: 1,
-        pn: "0061",
-        creativeType: 1
-      }
-    ],
-    advertParam: {
-      skipTime: 0,
-      showSkipBtn: 1,
-      skipTimeAgain: 1,
-      chacheTime: 600000,
-      fixedscreen: 3,
-      isDefault: 0,
-      displayNumDi: 1,
-      index: 2
+    "code": "00",
+    "rid": uuid(),
+    "materialsList": [{
+      "billId": "250",
+      "billMaterialsId": "114514",
+      "filePath": "null",
+      "title": "12306的傻逼程序员",
+      "linkUri": "https://mp.weixin.qq.com/s/GuIM1ix0lw_3stdZg0S0bg",
+      "linkType": 2,
+      "viewUrlList": [
+        "https://ad.12306.cn/ad/mon/mzc?bid=4611&appId=2&mid=6304&pn=0061&n=1&ct=0&cn=CH&reqDate=1670762668338&rid=e2f930654b784e9dad0b804692a2d222&did=E5D2D21C-AEB7-4402-A9D4-391A8FE0C07F&t=1"
+      ],
+      "clickUrlList": [
+        "https://ad.12306.cn/ad/mon/mzc?bid=4611&appId=2&mid=6304&pn=0061&n=1&ct=0&cn=CH&reqDate=1670762668338&rid=e2f930654b784e9dad0b804692a2d222&did=E5D2D21C-AEB7-4402-A9D4-391A8FE0C07F&t=2"
+      ],
+      "textDesc": "",
+      "dplUrl": "",
+      "advNature": 1,
+      "pn": "0061",
+      "creativeType": 1
+    }],
+    "advertParam": {
+      "skipTime": 0,
+      "showSkipBtn": 1,
+      "skipTimeAgain": 1,
+      "chacheTime": 600000,
+      "fixedscreen": 3,
+      "isDefault": 0,
+      "displayNumDi": 1,
+      "index": 2
     }
-  };
+  }
 }
 
 function handleSplashNew(obj) {
@@ -119,12 +125,8 @@ function handleSplash(obj) {
 function handleNoTemp(obj) {
   let timestamp = new Date().getTime();
   setValue(obj);
-  let train_12306 =
-    timestamp +
-    "," +
-    obj.materialsList[0].billId +
-    "," +
-    obj.materialsList[0].billMaterialsId;
+  let train_12306 = timestamp + "," + obj.materialsList[0].billId + "," + obj
+    .materialsList[0].billMaterialsId;
   let success = $.setValue(train_12306, "train_12306");
   if (success) {
     // $.notify("12306去广告", "", "参数修改成功，退后台重进即可告别开屏广告");
@@ -144,8 +146,7 @@ function handleSplash2(obj) {
   let train_12306 = $.getValue("train_12306");
   if (train_12306) {
     let arr = train_12306.split(",");
-    if (timestamp - arr[0] < 86400 * 1000 * 7) {
-      // 缓存有效期，暂时设置为7天，以实际为准
+    if (timestamp - arr[0] < 86400 * 1000 * 7) { // 缓存有效期，暂时设置为7天，以实际为准
       obj.materialsList[0].filePath = undefined;
       obj.materialsList[0].billId = arr[1];
       obj.materialsList[0].billMaterialsId = arr[2];
@@ -160,17 +161,11 @@ function handleSplash2(obj) {
 
 function handleNoTemp2(obj, timestamp) {
   obj.advertParam.skipTime = 1;
-  let train_12306 =
-    timestamp +
-    "," +
-    obj.materialsList[0].billId +
-    "," +
-    obj.materialsList[0].billMaterialsId;
+  let train_12306 = timestamp + "," + obj.materialsList[0].billId + "," + obj
+    .materialsList[0].billMaterialsId;
   let success = $.setValue(train_12306, "train_12306");
   if (success) {
-    console.log(
-      "12306去广告 - 获取参数成功，在缓存有效期内你不会看到12306的开屏广告"
-    );
+    console.log("12306去广告 - 获取参数成功，在缓存有效期内你不会看到12306的开屏广告");
   }
 }
 
@@ -183,25 +178,25 @@ function removeValue() {
 }
 
 function kokoryh() {
-  const isQuanX = "undefined" !== typeof $task;
-  const isSurge = "undefined" !== typeof $httpClient;
+  const isQuanX = 'undefined' !== typeof $task;
+  const isSurge = 'undefined' !== typeof $httpClient;
   const notify = (title, subtitle, message) => {
     if (isQuanX) $notify(title, subtitle, message);
     if (isSurge) $notification.post(title, subtitle, message);
-  };
+  }
   const getValue = (key) => {
     if (isQuanX) return $prefs.valueForKey(key);
     if (isSurge) return $persistentStore.read(key);
-  };
+  }
   const setValue = (val, key) => {
     if (isQuanX) return $prefs.setValueForKey(val, key);
     if (isSurge) return $persistentStore.write(val, key);
-  };
+  }
   return {
     isQuanX,
     isSurge,
     notify,
     getValue,
     setValue
-  };
+  }
 }

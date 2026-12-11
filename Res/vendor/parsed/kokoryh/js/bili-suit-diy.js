@@ -8,35 +8,31 @@ if (body) {
     o = $.getValue("bili_load_equip"),
     i = $.getValue("bili_skin_num"),
     n = $.getValue("bili_load_num");
-  (setEquip(t, i, e, "user_equip"),
-    setEquip(o, n, e, "load_equip"),
-    $done({ body: JSON.stringify(obj) }));
+  setEquip(t, i, e, "user_equip"), setEquip(o, n, e, "load_equip"), $done({
+    body: JSON.stringify(obj)
+  })
 } else $done({});
+
 function setEquip(e, t, o, i) {
   if (e) {
     let n = JSON.parse(e),
       s = getNum(t.trim(), o);
-    0 === s ||
-      (1 === n.length
-        ? (obj.data[i] = n[0])
-        : s <= n.length
-          ? (obj.data[i] = n[s - 1])
-          : ($.notify("B站装扮DIY", "", "参数设置过大，请检查BoxJs设置"),
-            (obj.data[i] = n[0])));
+    0 === s || (1 === n.length ? obj.data[i] = n[0] : s <= n.length ? obj.data[
+      i] = n[s - 1] : ($.notify("B站装扮DIY", "", "参数设置过大，请检查BoxJs设置"), obj
+      .data[i] = n[0]))
   }
 }
+
 function getNum(e, t) {
-  return e
-    ? parseInt(e) >= 0
-      ? parseInt(e)
-      : /([;；]\d+(:\d+)?){2}/.test(e)
-        ? parseInt(e.split(/;|；/)[t + 1].split(":")[0])
-        : ($.notify("B站装扮DIY", "", "参数格式非法，请检查BoxJs设置"), 1)
-    : 1;
+  return e ? parseInt(e) >= 0 ? parseInt(e) : /([;；]\d+(:\d+)?){2}/.test(e) ?
+    parseInt(e.split(/;|；/)[t + 1].split(":")[0]) : ($.notify("B站装扮DIY", "",
+      "参数格式非法，请检查BoxJs设置"), 1) : 1
 }
+
 function getType(e) {
-  return e.data.skin_colors ? 0 : 1;
+  return e.data.skin_colors ? 0 : 1
 }
+
 function kokoryh() {
   const e = "undefined" != typeof $task,
     t = "undefined" != typeof $httpClient;
@@ -44,15 +40,11 @@ function kokoryh() {
     isQuanX: e,
     isSurge: t,
     notify: (o, i, n) => {
-      (e && $notify(o, i, n), t && $notification.post(o, i, n));
+      e && $notify(o, i, n), t && $notification.post(o, i, n)
     },
-    getValue: (o) =>
-      e ? $prefs.valueForKey(o) : t ? $persistentStore.read(o) : void 0,
-    setValue: (o, i) =>
-      e
-        ? $prefs.setValueForKey(o, i)
-        : t
-          ? $persistentStore.write(o, i)
-          : void 0
-  };
+    getValue: o => e ? $prefs.valueForKey(o) : t ? $persistentStore.read(o) :
+      void 0,
+    setValue: (o, i) => e ? $prefs.setValueForKey(o, i) : t ? $persistentStore
+      .write(o, i) : void 0
+  }
 }

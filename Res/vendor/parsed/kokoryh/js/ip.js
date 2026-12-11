@@ -123,15 +123,11 @@ var flags = new Map([
   title = flags.get(obj.countryCode) + " " + obj.city,
   subtitle = obj.isp,
   ip = obj.query,
-  description =
-    "地区:" +
-    obj.city +
-    "\n运营商:" +
-    obj.isp +
-    "\n数据中心:" +
-    obj.org +
-    "\nIP:" +
-    obj.query +
-    "\n时区:" +
-    obj.timezone;
-$done({ title: title, subtitle: subtitle, ip: ip, description: description });
+  description = "地区:" + obj.city + "\n运营商:" + obj.isp + "\n数据中心:" + obj.org +
+  "\nIP:" + obj.query + "\n时区:" + obj.timezone;
+$done({
+  title: title,
+  subtitle: subtitle,
+  ip: ip,
+  description: description
+});

@@ -16,8 +16,9 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
       return (
         !item.banner_item &&
         !item.ad_info &&
-        item.card_goto?.indexOf("ad") === -1 &&
-        ["small_cover_v2", "large_cover_v1", "large_cover_single_v9"].includes(
+        item.card_goto?.indexOf("ad") === -1 && ["small_cover_v2",
+          "large_cover_v1", "large_cover_single_v9"
+        ].includes(
           item.card_type
         )
       );
@@ -36,13 +37,12 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
 } else if (url.includes("app.bilibili.com/x/resource/show/tab")) {
   // 标签页处理，如去除会员购等等
   let obj = JSON.parse($response.body);
-  obj.data.tab = [
-    {
+  obj.data.tab = [{
       id: 731,
       name: "直播",
       tab_id: "直播tab",
       uri: "bilibili://live/home",
-      pos: 1
+      pos: 1,
     },
     {
       id: 477,
@@ -50,29 +50,29 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
       tab_id: "推荐tab",
       uri: "bilibili://pegasus/promo",
       pos: 2,
-      default_selected: 1
+      default_selected: 1,
     },
     {
       id: 478,
       name: "热门",
       tab_id: "热门tab",
       uri: "bilibili://pegasus/hottopic",
-      pos: 3
+      pos: 3,
     },
     {
       id: 545,
       name: "追番",
       tab_id: "bangumi",
       uri: "bilibili://pgc/home",
-      pos: 4
+      pos: 4,
     },
     {
       id: 774,
       name: "动画",
       tab_id: "anime",
       uri: "bilibili://following/home_activity_tab/6544",
-      pos: 5
-    }
+      pos: 5,
+    },
   ];
   if (obj.data?.bottom?.length > 3) {
     obj.data.tab[4] = {
@@ -80,19 +80,17 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
       name: "影视",
       tab_id: "film",
       uri: "bilibili://pgc/cinema-tab",
-      pos: 5
+      pos: 5,
     };
-    obj.data.top = [
-      {
-        id: 176,
-        name: "消息",
-        tab_id: "消息Top",
-        uri: "bilibili://link/im_home",
-        icon: "http://i0.hdslb.com/bfs/archive/d43047538e72c9ed8fd8e4e34415fbe3a4f632cb.png",
-        pos: 1
-      }
-    ];
-    const bottomList = ["首页", "动态", "我的"];
+    obj.data.top = [{
+      id: 176,
+      name: "消息",
+      tab_id: "消息Top",
+      uri: "bilibili://link/im_home",
+      icon: "http://i0.hdslb.com/bfs/archive/d43047538e72c9ed8fd8e4e34415fbe3a4f632cb.png",
+      pos: 1,
+    }, ];
+    const bottomList = ['首页', '动态', '我的'];
     obj.data.bottom = obj.data.bottom.filter((e) => {
       return bottomList.includes(e.name);
     });
@@ -109,16 +107,15 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
     */
   let obj = JSON.parse($response.body);
   const map = {
-    ipad_sections: [
-      {
+    ipad_sections: [{
         id: 747,
         title: "离线缓存",
         uri: "bilibili://user_center/download",
         icon: "http://i0.hdslb.com/bfs/feed-admin/9bd72251f7366c491cfe78818d453455473a9678.png",
         mng_resource: {
           icon_id: 0,
-          icon: ""
-        }
+          icon: "",
+        },
       },
       {
         id: 748,
@@ -127,8 +124,8 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
         icon: "http://i0.hdslb.com/bfs/feed-admin/83862e10685f34e16a10cfe1f89dbd7b2884d272.png",
         mng_resource: {
           icon_id: 0,
-          icon: ""
-        }
+          icon: "",
+        },
       },
       {
         id: 749,
@@ -137,8 +134,8 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
         icon: "http://i0.hdslb.com/bfs/feed-admin/6ae7eff6af627590fc4ed80c905e9e0a6f0e8188.png",
         mng_resource: {
           icon_id: 0,
-          icon: ""
-        }
+          icon: "",
+        },
       },
       {
         id: 750,
@@ -147,32 +144,29 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
         icon: "http://i0.hdslb.com/bfs/feed-admin/928ba9f559b02129e51993efc8afe95014edec94.png",
         mng_resource: {
           icon_id: 0,
-          icon: ""
-        }
-      }
+          icon: "",
+        },
+      },
     ],
-    ipad_upper_sections: [
-      {
-        id: 752,
-        title: "创作首页",
-        uri: "/uper/homevc",
-        icon: "http://i0.hdslb.com/bfs/feed-admin/d20dfed3b403c895506b1c92ecd5874abb700c01.png",
-        mng_resource: {
-          icon_id: 0,
-          icon: ""
-        }
-      }
-    ],
-    ipad_recommend_sections: [
-      {
+    ipad_upper_sections: [{
+      id: 752,
+      title: "创作首页",
+      uri: "/uper/homevc",
+      icon: "http://i0.hdslb.com/bfs/feed-admin/d20dfed3b403c895506b1c92ecd5874abb700c01.png",
+      mng_resource: {
+        icon_id: 0,
+        icon: "",
+      },
+    }, ],
+    ipad_recommend_sections: [{
         id: 755,
         title: "我的关注",
         uri: "bilibili://user_center/myfollows",
         icon: "http://i0.hdslb.com/bfs/feed-admin/fdd7f676030c6996d36763a078442a210fc5a8c0.png",
         mng_resource: {
           icon_id: 0,
-          icon: ""
-        }
+          icon: "",
+        },
       },
       {
         id: 756,
@@ -181,20 +175,19 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
         icon: "http://i0.hdslb.com/bfs/feed-admin/e1471740130a08a48b02a4ab29ed9d5f2281e3bf.png",
         mng_resource: {
           icon_id: 0,
-          icon: ""
-        }
-      }
+          icon: "",
+        },
+      },
     ],
-    ipad_more_sections: [
-      {
+    ipad_more_sections: [{
         id: 763,
         title: "我的客服",
         uri: "bilibili://user_center/feedback",
         icon: "http://i0.hdslb.com/bfs/feed-admin/7801a6180fb67cf5f8ee05a66a4668e49fb38788.png",
         mng_resource: {
           icon_id: 0,
-          icon: ""
-        }
+          icon: "",
+        },
       },
       {
         id: 764,
@@ -203,10 +196,10 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
         icon: "http://i0.hdslb.com/bfs/feed-admin/34e8faea00b3dd78977266b58d77398b0ac9410b.png",
         mng_resource: {
           icon_id: 0,
-          icon: ""
-        }
-      }
-    ]
+          icon: "",
+        },
+      },
+    ],
   };
 
   Object.keys(map).forEach((item) => {
@@ -224,7 +217,7 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
       "个性装扮",
       "我的钱包",
       "联系客服",
-      "设置"
+      "设置",
     ];
     // const itemList = [396, 397, 398, 399, 402, 404, 407, 410, 494, 495, 496, 497, 500, 501]
     obj.data.sections_v2.forEach((element) => {
@@ -238,13 +231,13 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
       element.items = element.items.filter((e) => {
         return nameList.includes(e.title);
       });
-      if (element.title === "推荐服务") {
+      if (element.title === '推荐服务') {
         element.items.push({
           id: 622,
           title: "会员购",
           icon: "http://i0.hdslb.com/bfs/archive/19c794f01def1a267b894be84427d6a8f67081a9.png",
           common_op_item: {},
-          uri: "bilibili://mall/home"
+          uri: "bilibili://mall/home",
         });
       }
       element.button = {};
@@ -278,12 +271,10 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
 } else if (url.includes("app.bilibili.com/x/v2/search/square")) {
   // 屏蔽热搜
   let obj = JSON.parse($response.body);
-  obj.data = [
-    {
-      type: "history",
-      title: "搜索历史"
-    }
-  ];
+  obj.data = [{
+    type: "history",
+    title: "搜索历史",
+  }, ];
   body = JSON.stringify(obj);
 } else if (
   url.includes("api.live.bilibili.com/xlive/app-room/v1/index/getInfoByRoom")
@@ -293,7 +284,7 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
   if (obj.data) {
     obj.data.activity_banner_info = undefined;
     obj.data.shopping_info = {
-      is_show: 0
+      is_show: 0,
     };
     body = JSON.stringify(obj);
   }
@@ -306,8 +297,8 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
   if (obj.result?.modules) {
     obj.result.modules.forEach((module) => {
       if (
-        module.style.startsWith("tip") ||
-        [1283, 241, 1441, 1284].includes(module.module_id)
+        module.style.startsWith("tip") || [1283, 241, 1441, 1284].includes(
+          module.module_id)
       ) {
         module.items = [];
       } else if (module.style.startsWith("banner")) {
@@ -325,7 +316,9 @@ if (url.includes("app.bilibili.com/x/v2/splash/")) {
 }
 
 if (body) {
-  $done({ body });
+  $done({
+    body
+  });
 } else {
   $done({});
 }

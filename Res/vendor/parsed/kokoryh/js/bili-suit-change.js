@@ -51,44 +51,29 @@ let $ = kokoryh();
 let bili_skin_num = $.getValue("bili_skin_num");
 let bili_load_num = $.getValue("bili_load_num");
 let bili_suit = $.getValue("bili_suit");
-let loop_data = bili_suit
-  ? JSON.parse(bili_suit).loop
-  : {
-      pink_skin: "1",
-      pink_load: "1",
-      white_skin: "1",
-      white_load: "1"
-    };
+let loop_data = bili_suit ? JSON.parse(bili_suit).loop : {
+  "pink_skin": "1",
+  "pink_load": "1",
+  "white_skin": "1",
+  "white_load": "1"
+};
 let pink_skin = handleData(loop_data.pink_skin.trim());
 let pink_load = handleData(loop_data.pink_load.trim());
 let white_skin = handleData(loop_data.white_skin.trim());
 let white_load = handleData(loop_data.white_load.trim());
 let new_skin_num = handleNum(bili_skin_num, pink_skin, white_skin);
 let new_load_num = handleNum(bili_load_num, pink_load, white_load);
-getNext5Data(
-  new_skin_num,
-  new_load_num,
-  pink_skin,
-  pink_load,
-  white_skin,
-  white_load
-);
+getNext5Data(new_skin_num, new_load_num, pink_skin, pink_load, white_skin,
+  white_load);
 $.setValue(new_skin_num, "bili_skin_num");
 $.setValue(new_load_num, "bili_load_num");
 $done();
 
-function getNext5Data(
-  skin_num,
-  load_num,
-  pink_skin,
-  pink_load,
-  white_skin,
-  white_load
-) {
+function getNext5Data(skin_num, load_num, pink_skin, pink_load, white_skin,
+  white_load) {
   let sn = skin_num;
   let ln = load_num;
-  let log =
-    "后续5次更换顺序如下(第0次为当前配置)：\n        粉色B站            白色B站\n";
+  let log = "后续5次更换顺序如下(第0次为当前配置)：\n        粉色B站            白色B站\n";
   for (let i = 0; i < 6; i++) {
     let ps = sn.split(";")[1].split(":")[0];
     let pl = ln.split(";")[1].split(":")[0];
@@ -117,7 +102,7 @@ function handleNum(num, pink_item, white_item) {
 }
 
 function handleData(str) {
-  if (/^\d+([,，]\d+)*$/.test(str)) {
+  if ((/^\d+([,，]\d+)*$/).test(str)) {
     return str.split(/,|，/);
   } else {
     $.notify("B站装扮DIY", "", "参数格式非法，请检查BoxJs设置");
@@ -126,25 +111,25 @@ function handleData(str) {
 }
 
 function kokoryh() {
-  const isQuanX = "undefined" !== typeof $task;
-  const isSurge = "undefined" !== typeof $httpClient;
+  const isQuanX = 'undefined' !== typeof $task;
+  const isSurge = 'undefined' !== typeof $httpClient;
   const notify = (title, subtitle, message) => {
     if (isQuanX) $notify(title, subtitle, message);
     if (isSurge) $notification.post(title, subtitle, message);
-  };
+  }
   const getValue = (key) => {
     if (isQuanX) return $prefs.valueForKey(key);
     if (isSurge) return $persistentStore.read(key);
-  };
+  }
   const setValue = (val, key) => {
     if (isQuanX) return $prefs.setValueForKey(val, key);
     if (isSurge) return $persistentStore.write(val, key);
-  };
+  }
   return {
     isQuanX,
     isSurge,
     notify,
     getValue,
     setValue
-  };
+  }
 }

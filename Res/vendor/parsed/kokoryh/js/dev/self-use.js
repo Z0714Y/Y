@@ -1,68 +1,67 @@
-let url = $request.url;
-let body = null;
+let url = $request.url
+let body = null
 
-if (url.includes("manga.bilibili.com")) {
-  // 哔哩漫画
-  let obj = JSON.parse($response.body);
-  if (url.includes("HomeFeed")) {
+if (url.includes("manga.bilibili.com")) { // 哔哩漫画
+  let obj = JSON.parse($response.body)
+  if (url.includes('HomeFeed')) {
     if (obj.data?.feeds) {
-      obj.data.feeds = obj.data.feeds.filter((item) => {
-        return !(item.type === 15 || item.type === 30);
-      });
-      body = JSON.stringify(obj);
+      obj.data.feeds = obj.data.feeds.filter(item => {
+        return !(item.type === 15 || item.type === 30)
+      })
+      body = JSON.stringify(obj)
     }
-  } else if (url.includes("AppInit")) {
+  } else if (url.includes('AppInit')) {
     if (obj.data?.operate) {
-      obj.data.operate = null;
-      body = JSON.stringify(obj);
+      obj.data.operate = null
+      body = JSON.stringify(obj)
     }
   }
-} else if (url.includes("wmapi.meituan.com")) {
-  // 美团外卖
-  let obj = JSON.parse($response.body);
+} else if (url.includes("wmapi.meituan.com")) { // 美团外卖
+  let obj = JSON.parse($response.body)
   if (url.includes("loadInfo") && obj.data?.startpicture) {
-    obj.data.startpicture = [];
-    body = JSON.stringify(obj);
+    obj.data.startpicture = []
+    body = JSON.stringify(obj)
   } else if (url.includes("startpicture")) {
-    obj.data = { start_picture: '{"ad":[],"mk":[]}' };
-    body = JSON.stringify(obj);
+    obj.data = {
+      "start_picture": "{\"ad\":[],\"mk\":[]}"
+    }
+    body = JSON.stringify(obj)
   } else if (url.includes("openscreen")) {
     body =
-      '{"data":{"start_picture":"","setStart_picture":true},"code":0,"msg":null,"setMsg":false,"setCode":true,"setData":true}';
+      '{"data":{"start_picture":"","setStart_picture":true},"code":0,"msg":null,"setMsg":false,"setCode":true,"setData":true}'
   }
-} else if (url.includes("mp.weixin.qq.com/mp/getappmsgad")) {
-  // 微信公众号
-  let obj = JSON.parse($response.body);
-  obj["advertisement_num"] = 0;
-  obj["advertisement_info"] = [];
-  body = JSON.stringify(obj);
-} else if (url.includes("amdc/mobileDispatch")) {
-  // 高德地图 | 菜鸟
-  let header = $request.headers;
-  let ua = header["User-Agent"] || header["user-agent"];
+} else if (url.includes("mp.weixin.qq.com/mp/getappmsgad")) { // 微信公众号
+  let obj = JSON.parse($response.body)
+  obj["advertisement_num"] = 0
+  obj["advertisement_info"] = []
+  body = JSON.stringify(obj)
+} else if (url.includes("amdc/mobileDispatch")) { // 高德地图 | 菜鸟
+  let header = $request.headers
+  let ua = header["User-Agent"] || header["user-agent"]
   if (ua.includes("AMap") || ua.includes("Cainiao")) {
-    if ("undefined" !== typeof $task)
-      $done({ status: "HTTP/1.1 404 Not Found" });
-    else $done();
-  } else $done({});
-} else if (url.includes("intsig.net/purchase")) {
-  // 扫描全能王
-  body = '{"data":{"psnl_vip_property":{"expiry":"3287462400"}}}';
-} else if (url.includes("oauth.secure.pixiv.net")) {
-  // Pixiv
-  let obj = JSON.parse($response.body);
+    if ('undefined' !== typeof $task) $done({
+      status: 'HTTP/1.1 404 Not Found'
+    })
+    else $done()
+  } else $done({})
+} else if (url.includes("intsig.net/purchase")) { // 扫描全能王
+  body = '{"data":{"psnl_vip_property":{"expiry":"3287462400"}}}'
+} else if (url.includes("oauth.secure.pixiv.net")) { // Pixiv
+  let obj = JSON.parse($response.body)
   if (obj.user) {
     obj.user.is_premium = true;
   }
-  body = JSON.stringify(obj);
+  body = JSON.stringify(obj)
 } else {
-  console.log("匹配到其他url：\n" + url);
+  console.log("匹配到其他url：\n" + url)
 }
 
 if (body) {
-  $done({ body });
+  $done({
+    body
+  })
 } else {
-  $done({});
+  $done({})
 }
 
 // else if (url.includes("httpdns.n.netease.com")) {  // 网易云
