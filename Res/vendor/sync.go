@@ -978,8 +978,6 @@ func syncOne(file string, body []byte) (string, string, error) {
 	var diff string
 	if err == nil {
 		diff = makeDiff(old, body, false)
-	} else {
-		diff = makeDiff(nil, body, true)
 	}
 	if err := atomicWrite(file, body); err != nil {
 		return "写入失败", "", err
