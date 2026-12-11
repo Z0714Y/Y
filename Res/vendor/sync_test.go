@@ -56,11 +56,11 @@ func TestSyncOne(t *testing.T) {
 		t.Fatal(err)
 	}
 	log, err := os.ReadFile(logFile)
-	if err != nil || !strings.Contains(string(log), "te\\ttest\\t新增成功\\ttest.js\\t\\t") {
+	if err != nil || !strings.Contains(string(log), "te\ttest\t新增成功\ttest.js\t\t") {
 		t.Fatalf("新增文件未写入更新记录: %v", err)
 	}
 
-	status, diff, err = syncOne(file, []byte("const value = 2;\\n"))
+	status, diff, err = syncOne(file, []byte("const value = 2;\n"))
 	if err != nil || status != "更新成功" || diff == "" {
 		t.Fatalf("更新: status=%q diff=%q err=%v", status, diff, err)
 	}
