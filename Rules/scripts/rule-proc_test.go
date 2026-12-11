@@ -411,3 +411,76 @@ func TestReportListsAreCollapsible(t *testing.T) {
 		t.Error("GitHub Actions summary does not contain a collapsible detail section")
 	}
 }
+
+
+func TestConvertLoonRules(t *testing.T) {
+  input := []string{
+    "DOMAIN,www.example.com",
+    "DOMAIN-SUFFIX,example.com",
+    "DOMAIN-KEYWORD,example",
+    "DOMAIN-WILDCARD,*.example.com",
+    "USER-AGENT,Example",
+    "IP-CIDR,192.0.2.0/24",
+    "IP-CIDR6,2001:db8::/32",
+    "IP-ASN,AS64500",
+    "GEOIP,CN",
+    "// retained comment",
+    "",
+  }
+  want := []string{
+    "www.example.com",
+    ".example.com",
+    "DOMAIN-KEYWORD,example",
+    "DOMAIN-WILDCARD,*.example.com",
+    "USER-AGENT,Example",
+    "IP-CIDR,192.0.2.0/24",
+    "IP-CIDR6,2001:db8::/32",
+    "IP-ASN,AS64500",
+    "GEOIP,CN",
+    "// retained comment",
+    "",
+  }
+  if got := convertLoonRules(input); !reflect.DeepEqual(got, want) {
+    t.Fatalf("convertLoonRules() = %#v, want %#v", got, want)
+  }
+}
+
+func TestWriteLoonOutput(t *testing.T) {
+  root := t.TempDir()
+  path := filepath.Join(root, "Rules", "Direct.txt")
+  data := &dataSet{
+    Path: path,
+    Body: []string{"// retained comment", "DOMAIN,www.example.com", "DOMAIN-SUFFIX,example.com", "GEOIP,CN"},
+    Entries: []entry{
+      {Rule: "DOMAIN,www.example.com"},
+      {Rule: "DOMAIN-SUFFIX,example.com"},
+      {Rule: "GEOIP,CN"},
+    },
+    Removed: map[int]bool{},
+  }
+  updated := "2026-12-11 12:34:56"
+  if err := writeLoonOutput(root, data, updated); err != nil {
+    t.Fatalf("writeLoonOutput() error = %v", err)
+  }
+  output := filepath.Join(root, "Rules", "Direct-loon.txt")
+  content, err := os.ReadFile(output)
+  if err != nil {
+    t.Fatalf("read Loon output: %v", err)
+  }
+  value := string(content)
+  for _, want := range []string{
+    "# NAME: Direct-loon.txt",
+    "# UPDATED: " + updated,
+    "// retained comment",
+    "www.example.com",
+    ".example.com",
+    "GEOIP,CN",
+  } {
+    if !strings.Contains(value, want) {
+      t.Errorf("Loon output does not contain %q", want)
+    }
+  }
+  if strings.Contains(value, "DOMAIN,www.example.com") || strings.Contains(value, "DOMAIN-SUFFIX,example.com") {
+    t.Error("Loon output still contains full DOMAIN rule prefixes")
+  }
+}
