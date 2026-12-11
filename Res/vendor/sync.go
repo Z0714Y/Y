@@ -247,8 +247,7 @@ func run() error {
 		m.Groups = append(m.Groups, g)
 	}
 
-	if len(tasks) > 0 {
-		jobs := make(chan int)
+	if len(tasks) > 0 {		jobs := make(chan int)
 		var wg sync.WaitGroup
 		for i := 0; i < downloadWorkers; i++ {
 			wg.Add(1)
@@ -497,8 +496,7 @@ func (s *syncer) treeFiles(rawURL string) ([]string, error) {
 	if len(parts) < 4 || parts[2] != "tree" {
 		return nil, errors.New("动态目录 URL 格式应为 /owner/repo/tree/branch/path")
 	}
-	owner, repo, branch := parts[0], parts[1], parts[3]
-	dir := strings.Join(parts[4:], "/")
+	owner, repo, branch := parts[0], parts[1], parts[3]	dir := strings.Join(parts[4:], "/")
 	cacheKey := owner + "/" + repo + "/" + branch
 	all, ok := s.trees[cacheKey]
 	if !ok {
@@ -618,15 +616,17 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		switch {
 		case len(bytes.TrimSpace(body)) == 0:
 			formatStatus = "上游空文件"
-		case isNonJavaScript(body):
-			formatStatus = "非 JavaScript，已跳过"
 		default:
 			s.formatSem <- struct{}{}
-			defer func() { <-s.formatSem }()
-			if formatted, ok := formatJS(body); ok {
+			formatted, ok := formatJS(body)
+			<-s.formatSem
+			switch {
+			case ok:
 				parsedBody = formatted
 				formatStatus = "成功"
-			} else {
+			case isNonJavaScript(body):
+				formatStatus = "非 JavaScript，已跳过"
+			default:
 				formatStatus = "失败"
 				fmt.Printf("::warning title=格式化失败::%s | 保留原始下载内容\n", name)
 			}
@@ -747,8 +747,7 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 		}
 		if rawRemoved {
 			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: relativeName, Path: filepath.ToSlash(rawTarget), Status: "删除成功"})
-		}
-		if parsedRemoved {
+		}		if parsedRemoved {
 			s.changes = append(s.changes, change{Source: src.Name, Key: src.Key, Group: groupID, Name: relativeName, Path: filepath.ToSlash(parsedTarget), Status: "删除成功", Diff: parsedDiff, Parsed: true})
 		}
 		if rawRemoved || parsedRemoved {
@@ -808,7 +807,7 @@ func fileType(name string) string {
 	return "其他"
 }
 
-// isNonJavaScript 识别规则和任务配置，避免将其交给 JavaScript 格式化器。
+//// isNonJavaScript 仅在所有有效行均符合规则或配置格式时返回 true。
 func isNonJavaScript(body []byte) bool {
 	text := strings.TrimSpace(strings.TrimPrefix(string(body), "\uFEFF"))
 	if text == "" || json.Valid([]byte(text)) {
@@ -817,7 +816,6 @@ func isNonJavaScript(body []byte) bool {
 
 	found := false
 	inBlock := false
-
 	for _, line := range strings.Split(text, "\n") {
 		line = strings.TrimSpace(line)
 		if line == "" || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") || sectionRE.MatchString(line) {
@@ -827,9 +825,6 @@ func isNonJavaScript(body []byte) bool {
 			if end := strings.Index(line, "*/"); end >= 0 {
 				inBlock = false
 				line = strings.TrimSpace(line[end+2:])
-				if line == "" {
-					continue
-				}
 			} else {
 				continue
 			}
@@ -837,13 +832,13 @@ func isNonJavaScript(body []byte) bool {
 		if strings.HasPrefix(line, "/*") {
 			if end := strings.Index(line, "*/"); end >= 0 {
 				line = strings.TrimSpace(line[end+2:])
-				if line == "" {
-					continue
-				}
 			} else {
 				inBlock = true
 				continue
 			}
+		}
+		if line == "" {
+			continue
 		}
 		line = strings.ReplaceAll(line, "\\\\/", "/")
 		line = strings.ReplaceAll(line, "\\/", "/")
@@ -851,12 +846,12 @@ func isNonJavaScript(body []byte) bool {
 			found = true
 			continue
 		}
-		// 遇到无法识别的行时继续检查，避免配置与其他文本混合时误交给格式化器。
+		return false
 	}
 	return found
 }
 
-// formatParser 根据文件内容选择 Prettier 解析器。
+ formatParser 根据文件内容选择 Prettier 解析器。
 func formatParser(body []byte) string {
 	if json.Valid(body) {
 		return "json"
@@ -997,8 +992,7 @@ func writeChangelog(file string, changes []change) error {
 			continue
 		}
 		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, c.Diff, c.Path)
-	}
-	return os.WriteFile(file, []byte(b.String()), 0600)
+	}	return os.WriteFile(file, []byte(b.String()), 0600)
 }
 
 // writeReport 汇总同步结果并生成 Markdown 报告。
