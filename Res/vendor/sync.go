@@ -608,15 +608,20 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	parsedBody := body
 	formatStatus := "不适用"
 	if strings.HasSuffix(strings.ToLower(name), ".js") {
-		s.formatSem <- struct{}{}
-		formatted, err := formatJS(body)
-		<-s.formatSem
-		if err != nil {
-			formatStatus = "失败"
-			fmt.Printf("::warning title=格式化失败::%s | %v | 保留原始下载内容\n", name, err)
+		if len(bytes.TrimSpace(body)) == 0 {
+			formatStatus = "上游空文件"
+			fmt.Printf("::warning title=上游空文件::%s | 下载内容为空\n", name)
 		} else {
-			parsedBody = formatted
-			formatStatus = "成功"
+			s.formatSem <- struct{}{}
+			formatted, err := formatJS(body)
+			<-s.formatSem
+			if err != nil {
+				formatStatus = "失败"
+				fmt.Printf("::warning title=格式化失败::%s | %v | 保留原始下载内容\n", name, err)
+			} else {
+				parsedBody = formatted
+				formatStatus = "成功"
+			}
 		}
 	}
 
@@ -922,7 +927,7 @@ func writeReport(results []result) error {
 	beijing := time.FixedZone("UTC+8", 8*60*60)
 	fmt.Fprintf(&b, "生成时间：%s（北京时间 UTC+8）\n\n", time.Now().In(beijing).Format("2006-01-02 15:04:05"))
 	total, plugins, scripts, other := 0, 0, 0, 0
-	added, updated, deleted, unchanged, failed, writeFailed, formatFailed := 0, 0, 0, 0, 0, 0, 0
+	added, updated, deleted, unchanged, failed, writeFailed, formatFailed, empty := 0, 0, 0, 0, 0, 0, 0, 0
 	dirs := make([]string, 0)
 	seen := map[string]bool{}
 	for _, r := range results {
@@ -953,15 +958,18 @@ func writeReport(results []result) error {
 		default:
 			unchanged++
 		}
-		if r.Format == "失败" {
+		switch r.Format {
+		case "失败":
 			formatFailed++
+		case "上游空文件":
+			empty++
 		}
 	}
 	sort.Strings(dirs)
 
 	fmt.Fprintf(&b, "## 统计\n\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\n", len(dirs), total, plugins, scripts, other)
 	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
-	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d\n\n", failed, writeFailed, formatFailed)
+	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d · 上游空文件 %d\n\n", failed, writeFailed, formatFailed, empty)
 
 	b.WriteString("## 更新\n\n")
 	hasUpdate := false
@@ -1002,6 +1010,17 @@ func writeReport(results []result) error {
 			}
 		}
 	}
+	b.WriteString("\n## 上游空文件\n\n")
+	if empty == 0 {
+		b.WriteString("无\n")
+	} else {
+		for _, r := range results {
+			if r.Format == "上游空文件" {
+				fmt.Fprintf(&b, "- %s/%s · HTTP %s · 上游返回空内容\n", r.Target, r.Name, r.HTTP)
+			}
+		}
+	}
+
 	return atomicWrite("Res/vendor/report.md", []byte(b.String()))
 }
 
