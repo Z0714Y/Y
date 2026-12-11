@@ -131,7 +131,7 @@ type syncTask struct {
 var (
 	versionRE  = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
 	ruleRE     = regexp.MustCompile(`^(DOMAIN(-SUFFIX|-KEYWORD|-WILDCARD)?|IP-CIDR6?|IP-ASN|GEOIP|PROCESS-NAME|USER-AGENT|URL-REGEX|RULE-SET|DOMAIN-SET|AND|OR|NOT|DEST-PORT|SRC-IP|IN-PORT|IN-TYPE|IN-USER|IN-PROTOCOL|DEVICE-NAME|WIFI-SSID|FINAL|MATCH),`)
-	rewriteRE  = regexp.MustCompile(`^\^?https?:.*\s+url\s+(reject(-[a-z-]+)?|script-[a-z-]+)(\s|$)`)
+	rewriteRE  = regexp.MustCompile(`^\^?https?:\\?/\\?/.*\s+url\s+(reject(-[a-z-]+)?|script-[a-z-]+)(\s|$)`)
 	taskRE     = regexp.MustCompile(`^(cron|interval|event|script-path|timeout|tag|wake-system|enabled)\s*=`)
 	taskLineRE = regexp.MustCompile(`^\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+https?://`)
 	settingRE  = regexp.MustCompile(`^(hostname|skip-proxy|allow-wifi-access|ipv6|private-ip-answer)\s*=`)
