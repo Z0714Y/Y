@@ -51,18 +51,15 @@ if (url.includes("/mtop.cainiao.app.e2e.engine.page.fetch")) {
     // 36649 回收旧物
     obj.data.result = obj.data.result.filter(
       (i) =>
-        !(
-          i?.materialContentMapper?.adItemDetail ||
-          (i?.materialContentMapper?.bgImg &&
-            i?.materialContentMapper?.advRecGmtModifiedTime) ||
-          [
-            "common_header_banner",
-            "entertainment",
-            "interests",
-            "kuaishou_banner"
-          ].includes(i?.materialContentMapper?.group_id) ||
-          ["29338", "29339", "32103", "33927", "36649"].includes(i?.id)
-        )
+      !(
+        i?.materialContentMapper?.adItemDetail ||
+        (i?.materialContentMapper?.bgImg && i?.materialContentMapper
+          ?.advRecGmtModifiedTime) || ["common_header_banner",
+          "entertainment", "interests", "kuaishou_banner"
+        ].includes(
+          i?.materialContentMapper?.group_id
+        ) || ["29338", "29339", "32103", "33927", "36649"].includes(i?.id)
+      )
     );
     for (let i of obj.data.result) {
       if (i?.materialContentMapper?.show_tips_content) {
@@ -112,11 +109,11 @@ if (url.includes("/mtop.cainiao.app.e2e.engine.page.fetch")) {
     if (ggContent?.middle?.length > 0) {
       ggContent.middle = ggContent.middle.filter(
         (i) =>
-          ![
-            "guoguo_pickup_empty_page_relation_add", // 添加亲友
-            "guoguo_pickup_helper_feedback", // 反馈组件
-            "guoguo_pickup_helper_tip_view" // 取件小助手
-          ].includes(i?.template?.name)
+        ![
+          "guoguo_pickup_empty_page_relation_add", // 添加亲友
+          "guoguo_pickup_helper_feedback", // 反馈组件
+          "guoguo_pickup_helper_tip_view" // 取件小助手
+        ].includes(i?.template?.name)
       );
     }
   }
@@ -171,10 +168,11 @@ if (url.includes("/mtop.cainiao.app.e2e.engine.page.fetch")) {
 } else if (url.includes("/mtop.nbfriend.message.conversation.list")) {
   // 消息中心
   if (obj?.data?.data?.length > 0) {
-    obj.data.data = obj.data.data.filter((i) =>
-      i?.conversationId?.includes("logistic_message")
-    );
+    obj.data.data = obj.data.data.filter((i) => i?.conversationId?.includes(
+      "logistic_message"));
   }
 }
 
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});

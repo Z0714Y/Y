@@ -45,14 +45,8 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
   }
 } else if (url.includes("/boss/order_web/friendly_information")) {
   // 打车页面
-  const items = [
-    "banners",
-    "carouselTips",
-    "integratedBanners",
-    "integratedTips",
-    "skins",
-    "skinAndTips",
-    "tips"
+  const items = ["banners", "carouselTips", "integratedBanners",
+    "integratedTips", "skins", "skinAndTips", "tips"
   ];
   if (obj?.data?.["105"]) {
     for (let i of items) {
@@ -92,10 +86,8 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
         "sug_items_data" // 高德建议
       ];
       if (obj?.data?.modules?.user_filter_card?.data) {
-        if (
-          obj?.data?.modules?.user_filter_card?.data?.search_button_data
-            ?.rightbgText
-        ) {
+        if (obj?.data?.modules?.user_filter_card?.data?.search_button_data
+          ?.rightbgText) {
           delete obj.data.modules.user_filter_card.data.search_button_data
             .rightbgText; // 查询按钮右上角角标
         }
@@ -122,18 +114,17 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
   // 路线规划页
   if (obj?.data?.children?.length > 0) {
     // 有schema参数的为推广
-    obj.data.children = obj.data.children.filter(
-      (i) => !i.hasOwnProperty("schema")
-    );
+    obj.data.children = obj.data.children.filter((i) => !i.hasOwnProperty(
+      "schema"));
   }
 } else if (url.includes("/faas/amap-navigation/main-page")) {
   // 首页底部卡片
   if (obj?.data?.cardList?.length > 0) {
     obj.data.cardList = obj.data.cardList.filter(
       (i) =>
-        i?.dataKey === "ContinueNavigationCard" || // 继续导航
-        i?.dataKey === "FrequentLocation" || // 常去地点
-        i?.dataKey === "LoginCard" // 登陆卡片
+      i?.dataKey === "ContinueNavigationCard" || // 继续导航
+      i?.dataKey === "FrequentLocation" || // 常去地点
+      i?.dataKey === "LoginCard" // 登陆卡片
     );
   }
   if (obj?.data?.mapBizList?.length > 0) {
@@ -144,9 +135,8 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
 } else if (url.includes("/perception/drive/routeInfo")) {
   // 导航详情页
   if (obj?.data?.tbt?.event?.length > 0) {
-    obj.data.tbt.event = obj.data.tbt.event.filter(
-      (i) => !/ads-\d+/.test(i?.dynamic_id_s)
-    );
+    obj.data.tbt.event = obj.data.tbt.event.filter((i) => !/ads-\d+/.test(i
+      ?.dynamic_id_s));
   }
   if (obj?.data?.front_end) {
     if (obj?.data?.front_end?.assistant) {
@@ -154,15 +144,13 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
     }
     if (obj?.data?.front_end?.guide_tips?.length > 0) {
       // 音乐底栏
-      obj.data.front_end.guide_tips = obj.data.front_end.guide_tips.filter(
-        (i) => i?.biz_type !== "music"
-      );
+      obj.data.front_end.guide_tips = obj.data.front_end.guide_tips.filter((
+        i) => i?.biz_type !== "music");
     }
     if (obj?.data?.front_end?.download?.length > 0) {
       // 导航插播语音广告
-      obj.data.front_end.download = obj.data.front_end.download.filter(
-        (i) => !/ads-\d+/.test(i?.dynamic_id_s)
-      );
+      obj.data.front_end.download = obj.data.front_end.download.filter((i) => !
+        /ads-\d+/.test(i?.dynamic_id_s));
     }
   }
 } else if (url.includes("/perception/drive/routePlan")) {
@@ -180,15 +168,13 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
   }
   if (obj?.data?.tbt?.event?.length > 0) {
     // 导航插播语音广告
-    obj.data.tbt.event = obj.data.tbt.event.filter(
-      (i) => !/ads-\d+/.test(i?.dynamic_id_s)
-    );
+    obj.data.tbt.event = obj.data.tbt.event.filter((i) => !/ads-\d+/.test(i
+      ?.dynamic_id_s));
   }
   if (obj?.data?.front_end?.download?.length > 0) {
     // 导航插播语音广告
-    obj.data.front_end.download = obj.data.front_end.download.filter(
-      (i) => !/ads-\d+/.test(i?.dynamic_id_s)
-    );
+    obj.data.front_end.download = obj.data.front_end.download.filter((i) => !
+      /ads-\d+/.test(i?.dynamic_id_s));
   }
 } else if (url.includes("/promotion-web/resource")) {
   // 打车页面
@@ -223,9 +209,8 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
       delete obj.data.topMixedCard; // 顶部足迹、贡献卡片
     }
     if (obj?.data?.cardList?.length > 0) {
-      obj.data.cardList = obj.data.cardList.filter(
-        (i) => i?.dataKey === "MyOrderCard"
-      );
+      obj.data.cardList = obj.data.cardList.filter((i) => i?.dataKey ===
+        "MyOrderCard");
     }
   }
 } else if (url.includes("/shield/frogserver/aocs/updatable/")) {
@@ -289,7 +274,11 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
   if (obj?.data) {
     for (let i of items) {
       if (obj?.data?.[i]) {
-        obj.data[i] = { status: 1, version: "", value: "" };
+        obj.data[i] = {
+          status: 1,
+          version: "",
+          value: ""
+        };
       }
     }
   }
@@ -531,10 +520,8 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
   if (obj?.data?.headerHotWord?.length > 0) {
     obj.data.headerHotWord = [];
   }
-} else if (
-  url.includes("/shield/search_poi/search/sp") ||
-  url.includes("/shield/search_poi/mps")
-) {
+} else if (url.includes("/shield/search_poi/search/sp") || url.includes(
+    "/shield/search_poi/mps")) {
   if (obj?.data?.list_data) {
     let list = obj.data.list_data.content[0];
     // 详情页 底部 房产推广
@@ -565,22 +552,16 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
       delete list.bottom.bottombar_button.hotel;
     }
     // 搜索页 顶部卡片
-    if (
-      list?.card?.card_id === "SearchCardBrand" &&
-      list?.item_type === "brandAdCard"
-    ) {
+    if (list?.card?.card_id === "SearchCardBrand" && list?.item_type ===
+      "brandAdCard") {
       delete list.card;
     }
-    if (
-      list?.card?.card_id === "NearbyGroupBuy" &&
-      list?.item_type === "toplist"
-    ) {
+    if (list?.card?.card_id === "NearbyGroupBuy" && list?.item_type ===
+      "toplist") {
       delete list.card;
     }
-    if (
-      list?.card?.card_id === "ImageBanner" &&
-      list?.item_type === "ImageBanner"
-    ) {
+    if (list?.card?.card_id === "ImageBanner" && list?.item_type ===
+      "ImageBanner") {
       delete list.card;
     }
   } else if (obj?.data?.district?.poi_list) {
@@ -629,9 +610,8 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
       let list = obj.data.modules.list_data.data;
       if (list?.content?.length > 0) {
         // brandAdCard广告卡片 toplist_al人气榜单 高德指南
-        list.content = list.content.filter(
-          (i) => !["brandAdCard", "toplist_al"].includes(i?.item_type)
-        );
+        list.content = list.content.filter((i) => !["brandAdCard", "toplist_al"]
+          .includes(i?.item_type));
       }
     }
   }
@@ -641,13 +621,10 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
     if (obj?.tip_list?.length > 0) {
       for (let item of obj.tip_list) {
         if (
-          ["12"].includes(item?.tip?.datatype_spec) ||
-          ["ad", "poi_ad", "toplist"].includes(item?.tip?.result_type) ||
-          [
-            "ad",
-            "exct_query_sug_merge_theme",
-            "query_sug_merge_theme",
-            "sp"
+          ["12"].includes(item?.tip?.datatype_spec) || ["ad", "poi_ad",
+            "toplist"
+          ].includes(item?.tip?.result_type) || ["ad",
+            "exct_query_sug_merge_theme", "query_sug_merge_theme", "sp"
           ].includes(item?.tip?.task_tag)
         ) {
           continue;
@@ -713,4 +690,6 @@ if (url.includes("/aos/perception/publicTravel/beforeNavi")) {
   }
 }
 
-$done({ body: JSON.stringify(obj) });
+$done({
+  body: JSON.stringify(obj)
+});

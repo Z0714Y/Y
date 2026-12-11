@@ -9,23 +9,17 @@ const url = $request.url;
 const isHtml = /^\s*<!DOCTYPE html>/i.test($response.body);
 // 整页广告插页 /interstitial?viewkey=X：本身就是广告落地页，不做任何处理、直接换成跳回该视频页的响应（与 2q 配套）
 const interMatch = url.match(
-  /^https:\/\/cn\.pornhub\.com\/interstitial\?[^#]*\bviewkey=([A-Za-z0-9]+)/i
-);
-const interTarget = interMatch
-  ? "https://cn.pornhub.com/view_video.php?viewkey=" + interMatch[1]
-  : "";
+  /^https:\/\/cn\.pornhub\.com\/interstitial\?[^#]*\bviewkey=([A-Za-z0-9]+)/i);
+const interTarget = interMatch ?
+  "https://cn.pornhub.com/view_video.php?viewkey=" + interMatch[1] : "";
 
 if (interTarget) {
   $done({
-    body:
-      '<!DOCTYPE html><html><head><meta charset="utf-8">' +
-      '<meta http-equiv="refresh" content="0;url=' +
-      interTarget +
-      '">' +
-      "<script>location.replace(" +
-      JSON.stringify(interTarget) +
+    body: '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+      '<meta http-equiv="refresh" content="0;url=' + interTarget + '">' +
+      "<script>location.replace(" + JSON.stringify(interTarget) +
       ")</script>" +
-      "</head><body></body></html>"
+      "</head><body></body></html>",
   });
 } else if (isHtml && /^https:\/\/cn\.pornhub\.com\//i.test(url)) {
   let body = $response.body;
@@ -59,9 +53,8 @@ if (interTarget) {
     )
     // 1b. <body> 标签去掉 blurredAVModal / is-blurred 类（服务端下发的初始模糊）
     .replace(/<body\b[^>]*>/g, (tag) =>
-      tag
-        .replace(/\s*\bblurredAVModal\b/g, "")
-        .replace(/\s*\bis-blurred\b/g, "")
+      tag.replace(/\s*\bblurredAVModal\b/g, "").replace(/\s*\bis-blurred\b/g,
+        "")
     )
     // 1c. 删年龄弹窗的遮罩层（空 div）与弹窗本体
     //     弹窗本体以其后紧跟的 avModalContent 数据脚本为锚：非贪婪到第一处「</div></div> + 该脚本」才是弹窗收尾，内部同类闭合不会误伤
@@ -75,7 +68,8 @@ if (interTarget) {
     .replace(/\binitModal\(\);/, "/* initModal disabled */");
 
   // ============ 2. 推广 / 广告（首页 + 播放页） ============
-  let navRemoved = false; // 2d 真删掉顶部付费标签行时置真，第 3 节据此给 #mobileContainer 补顶栏留位（见彼处注释）
+  let navRemoved =
+  false; // 2d 真删掉顶部付费标签行时置真，第 3 节据此给 #mobileContainer 补顶栏留位（见彼处注释）
   // 广告样式块里登记过的轮换类名集合（供 2h 判空壳、是 2p 的识别逻辑前置）：认含 .ad-link 的 <style> 块，
   // 抽其中以 aa/ab/ad 结尾的选择器类名。轮换类名不保证含数字（见 2h 注释的纯字母漏网案例），数字判据之外以此名单为准。
   const adBlockClasses = new Set();
@@ -93,15 +87,11 @@ if (interTarget) {
     .replace(/<script\b[^>]*>\s*var tjPreloadAds =[\s\S]*?<\/script>/g, "")
     // 2b. 掐 TrafficJunky 加载器脚本（同一段里同时拉 embeddedads 与 popunder 两个外部脚本）
     //     这是「点视频、播放页打开前先弹一个广告页」的源头：popunder.min.js 靠它注入，删它则全站（含播放页自身）不再武装弹窗
-    .replace(
-      /<script\b[^>]*>\s*var tjEmbeddedAdsDuration =[\s\S]*?<\/script>/g,
-      ""
-    )
+    .replace(/<script\b[^>]*>\s*var tjEmbeddedAdsDuration =[\s\S]*?<\/script>/g,
+      "")
     // 2c. 删其余直引 trafficjunky 的外部脚本（如 media.trafficjunky.net 的 abp 探测）
-    .replace(
-      /<script\b[^>]*\bsrc="[^"]*trafficjunky[^"]*"[^>]*>\s*<\/script>/g,
-      ""
-    )
+    .replace(/<script\b[^>]*\bsrc="[^"]*trafficjunky[^"]*"[^>]*>\s*<\/script>/g,
+      "")
     // 2d. 顶部付费标签行：<div class="bottomNav clearfix"> 内 4 个 gtm-event-header-paidtabs
     //     （LIVE CAMS / AI JERK OFF / 查看附近炮友 / 今晚想约炮吗，首页与播放页共用同一头部）——用回调确认含 paidtabs 才整行删，避免误伤同名导航
     //     注意：这行 div 自带 padding-top:60px，是给悬浮顶栏 #mobileHeader（position:absolute）留的位；整行删掉后正文会滑进顶栏底下，
@@ -125,8 +115,7 @@ if (interTarget) {
     //     必须排在 2g 前：若先跑 2g，它对这种单收尾容器会越过自身 </div> 继续吞到后面兄弟节点的第一处双收尾（首跑曾误吞 leftMenu 一截，被标签平衡测试抓出）
     .replace(
       /<div\b[^>]*>\s*<ins\b[^>]*\badsbytrafficjunky\b[^>]*><\/ins>\s*<\/div>/g,
-      ""
-    )
+      "")
     // 2g. 横幅容器 <div>：首子元素为 ins.adsbytrafficjunky 的 div 整块删
     //     覆盖：首页顶部/中部/底部 div.rdisc5aa、播放页顶部 div.yv3wlaa.watchpageAd（截图里播放器上方那块带 Ad 标与「去广告」的黑框）与底部 ad-tabSplit
     //     结构均为 div>(ins + tjLinksWrapper + adsRemoveButtonWrapper)，收尾是连续两个 </div>（内层按钮 div + 容器自身）
@@ -142,7 +131,7 @@ if (interTarget) {
     .replace(
       /<div\b[^>]*\bclass="([a-z0-9]+a[bd])"[^>]*>(?:\s|<!--[\s\S]*?-->)*<\/div>/g,
       (m, cls) =>
-        cls.length >= 6 && (/\d/.test(cls) || adBlockClasses.has(cls)) ? "" : m
+      cls.length >= 6 && (/\d/.test(cls) || adBlockClasses.has(cls)) ? "" : m
     )
     // 2p. 样式层兜底（2026-10-30 追加）：站点每页有一整块内联 <style> 专给轮换广告类名定尺寸（顶部位 height/min-height 154px 出自这里），
     //     整块的选择器全挂在广告类名下、不服务任何正文元素。DOM 删除与类名轮换赛跑偶尔漏网时，漏网的壳/容器就是靠这块样式撑出空白；
@@ -154,10 +143,8 @@ if (interTarget) {
         return m;
       const zeroed = css
         .replace(/([;{]\s*(?:min-)?height\s*:\s*)\d+(?:\.\d+)?px/g, "$10px")
-        .replace(
-          /([;{]\s*(?:padding|margin)(?:-[a-z]+)?\s*:\s*)[^;}]+/g,
-          "$10"
-        );
+        .replace(/([;{]\s*(?:padding|margin)(?:-[a-z]+)?\s*:\s*)[^;}]+/g,
+          "$10");
       return open + zeroed + close;
     })
     // 2i. 兜底：任何漏网的裸 <ins class='adsbytrafficjunky'> 占位本身删掉（class 有单/双引号两种写法）
@@ -177,10 +164,9 @@ if (interTarget) {
     //     mediaDefinitions/defaultQuality 等键会被连带吞掉，实测播放器右上角清晰度选择与设置按钮因此消失。
     //     改结构限定：数组元素只允许「普通字符 / 一层 [] / 一层 {}」的组合，匹配范围严格止于数组自身的 ]，与键序无关；
     //     再加回调守卫（长度 <8000 且含广告拉取标记 _xa 才动手），不合条件原样保留——宁可漏删广告也不能伤播放器配置
-    .replace(
-      /"adRollGlobalConfig":\[(?:[^\[\]{}]|\[[^\]]*\]|\{[^{}]*\})*\]/g,
-      (m) =>
-        m.length < 8000 && m.includes("_xa") ? '"adRollGlobalConfig":[]' : m
+    .replace(/"adRollGlobalConfig":\[(?:[^\[\]{}]|\[[^\]]*\]|\{[^{}]*\})*\]/g, (
+        m) =>
+      m.length < 8000 && m.includes("_xa") ? '"adRollGlobalConfig":[]' : m
     )
     //     adOutstreamGlobalConfig（outstream 视频广告）：只抽掉它的 json 拉取地址，对象其余字段原样保留
     //     同样改结构限定（对象内只允许普通字符与一层 []）+ 长度守卫，避免 "json" 不在本对象时跨对象误伤
@@ -223,10 +209,8 @@ if (interTarget) {
   body = body.replace(
     /<script>\s*var interstitial = JSON\.parse\('[^']*'\)[\s\S]*?<\/script>/g,
     (m) =>
-      m.length < 6000 &&
-      m.includes("window.location.href = '/interstitial?viewkey=")
-        ? ""
-        : m
+    m.length < 6000 && m.includes(
+      "window.location.href = '/interstitial?viewkey=") ? "" : m
   );
 
   // 2r. 贴片/浮层残余根除（实测 play-2/home-2 钉死的三处漏网，目标是让页面自己不再发出任何 _xa 请求）：
@@ -241,16 +225,14 @@ if (interTarget) {
   //    整段自包含（定义与调用都在块内、别处不引用），整段删；守卫认 requestHb 定义 + ads_batch + 长度，三缺一不动。
   body = body
     .replace(/var TEXTLINKS\s*=\s*\[[\s\S]*?\];/g, (m) =>
-      m.length < 4000 && m.includes("campaignId") && m.includes("clickUrl")
-        ? "var TEXTLINKS = [];"
-        : m
+      m.length < 4000 && m.includes("campaignId") && m.includes("clickUrl") ?
+      "var TEXTLINKS = [];" :
+      m
     )
-    .replace(/"json":"([^"]*)"/g, (m, u) =>
-      u.includes("_xa") ? '"json":""' : m
-    )
-    .replace(
-      /<script\b[^>]*>\s*function requestHb\([\s\S]*?<\/script>/g,
-      (m) => (m.length < 6000 && m.includes("ads_batch") ? "" : m)
+    .replace(/"json":"([^"]*)"/g, (m, u) => (u.includes("_xa") ? '"json":""' :
+      m))
+    .replace(/<script\b[^>]*>\s*function requestHb\([\s\S]*?<\/script>/g, (m) =>
+      m.length < 6000 && m.includes("ads_batch") ? "" : m
     );
 
   // 2s. 关掉站方 popunder 弹窗源头（用户改走脚本路线、插件 www 跳转规则不动）：页面配置里 "noPopUnder":0 = 弹窗允许，
@@ -265,12 +247,14 @@ if (interTarget) {
   //     防结构变体下 DOM 删除漏网时栏目复现。
   body = body
     .replace(
-      /<div\b[^>]*\bid="shortiesListSection"[^>]*>[\s\S]*?<\/div>\s*<\/div>/g,
-      (m) => (m.length < 2000 && m.includes("modelShorties__title") ? "" : m)
+      /<div\b[^>]*\bid="shortiesListSection"[^>]*>[\s\S]*?<\/div>\s*<\/div>/g, (
+        m) =>
+      m.length < 2000 && m.includes("modelShorties__title") ? "" : m
     )
     .replace(
-      /<div\b[^>]*\bid="modelShortiesVideos"[^>]*>[\s\S]*?<\/ul>\s*<\/div>/g,
-      (m) => (m.length < 60000 && m.includes("shortiesBox") ? "" : m)
+      /<div\b[^>]*\bid="modelShortiesVideos"[^>]*>[\s\S]*?<\/ul>\s*<\/div>/g, (
+        m) =>
+      m.length < 60000 && m.includes("shortiesBox") ? "" : m
     );
 
   // 2u. 相关推荐列表里混着的信息流广告位（实测 play-4 钉死）：<li class="relatedOutstream js-outstreamTJ">，内含空的
@@ -287,12 +271,12 @@ if (interTarget) {
   // 顶栏留位补偿（仅当 2d 真删了付费标签行时才加）：#mobileHeader 是 position:absolute 的悬浮层、自身不占流内高度，
   // 原页面靠 bottomNav 的 padding-top:60px 给它让位；标签行删掉后正文整体上移、顶部约 60px 被不透明顶栏盖住——
   // 首页表现为「为您推荐」标题不见（源码里还在、是被顶栏压在底下），播放页表现为播放器上方一条黑带。给 #mobileContainer 补回 60px 即复位。
-  const navFixCss = navRemoved
-    ? `
+  const navFixCss = navRemoved ?
+    `
       #mobileContainer {
         padding-top: 60px;
-      }`
-    : "";
+      }` :
+    "";
   const cssBlock = `
     <style>
       #ageDisclaimerOverlay,
@@ -475,7 +459,9 @@ if (interTarget) {
     </script>`;
   body = body.replace(/<\/head>/i, returnJs + "\n</head>");
 
-  $done({ body });
+  $done({
+    body
+  });
 } else {
   $done({});
 }
