@@ -7,7 +7,7 @@
  * @Author: @WowYiJiu
  * @Modifier: MaYIHEI <https://github.com/MaYIHEI/paperclip>
  * @Channel: Telegram 频道 https://t.me/mayihei
- * @Updated: 2026-10-28
+ * @Updated: 2026-12-11
  *
  * ===== Loon =====
  * [MITM]
@@ -55,10 +55,45 @@
 const $ = new Env("腾讯视频");
 
 // 签到合集开启「统一通知」时不单独弹通知,结果由签到汇总统一发送
-$.merge = typeof $argument === "object" && !!$argument && $argument.merge ===
-  true;
-if ($.merge) $.msg = (...a) => console.log(a.filter((x) => typeof x ===
-  "string" && x).join("\n"));
+$.merge = typeof $argument === "string" ? /(^|&)merge=true(&|$)/.test(
+  $argument) : typeof $argument === "object" && !!$argument && $argument
+  .merge === true; // Surge 传字符串,Loon 传对象
+// 签到明细:签到时把要弹的通知原文存进 tenvideo_detail(一次运行弹多条就拼在一起),签到战报点开时显示;抓 Cookie 时不存;再跑只得到「今日已签」时战报仍显示上次的明细
+{
+  const post = $.msg.bind($),
+    sent = [],
+    run = Date.now(),
+    capture = typeof $request !== "undefined" && !
+    /^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
+  $.msg = (t = "", s = "", b = "", ...o) => {
+    if (!capture) {
+      sent.push([s, b].filter(Boolean).join("\n"));
+      const get = (k) => {
+        try {
+          return JSON.parse($.getdata(k) || "null");
+        } catch (e) {
+          return null;
+        }
+      };
+      const old = get("tenvideo_detail"),
+        st = get("tenvideo_status");
+      // 上一次运行的明细留作 prev:再跑一次只得到「今日已签」、状态保留了上次的奖励时,战报显示 prev
+      const prev = old && old.r !== run ? (st && st.t >= (old.r || 0) ? {
+        t: old.t,
+        r: old.r,
+        text: old.text
+      } : old.prev) : old && old.prev;
+      $.setdata(JSON.stringify({
+        t: Date.now(),
+        r: run,
+        text: sent.join("\n\n").slice(0, 4000),
+        prev
+      }), "tenvideo_detail");
+    }
+    return $.merge ? console.log([t, s, b].filter((x) => typeof x ===
+      "string" && x).join("\n")) : post(t, s, b, ...o);
+  };
+}
 
 // 补签入口:请求 http://1.1.1.1/checkin/tenvideo 时现跑一次签到,跑完把本脚本的签到状态作为响应返回
 const CHECKIN_RUN = typeof $request !== "undefined" &&
@@ -76,7 +111,7 @@ if (CHECKIN_RUN) {
   });
 }
 
-const SCRIPT_VERSION = "2026-10-28.r3"; // 改一次 +1,确认拉到最新版
+const SCRIPT_VERSION = "2026-12-11.r2"; // 改一次 +1,确认拉到最新版
 $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
 
 const CK = "tenvideo_cookie"; // 完整 cookie(含 vqq_refresh_token 等),刷新后滚动更新
@@ -103,7 +138,12 @@ function captureAuth() {
       `[capture] 触发 ${($request.url || "").split("?")[0]} cookie长度=${cookie.length} refresh_token=${hasRT ? "有" : "无"}`
       );
     if (hasRT) {
+      const ckChanged = ((($.getdata(CK) || "").match(
+        /vqq_refresh_token=([^;]+)/) || [])[1]) !== (cookie.match(
+        /vqq_refresh_token=([^;]+)/) || [])[1];
       $.setdata(cookie, CK);
+      if (ckChanged) $.setdata(String(Date.now()),
+      "tenvideo_ck"); // Cookie 抓取时间(变了才记),签到战报显示 Cookie 已用几天
       $.setdata("", "tenvideo_status"); // 新 Cookie 待签到验证,先撤掉旧的体检结果
       $.msg($.name, "✅ 腾讯视频 Cookie 获取成功", "可关掉网页,cron 自动签到");
       return;
@@ -177,22 +217,28 @@ async function checkin() {
   $.log(`[响应] ${res ? JSON.stringify(res).slice(0, 200) : "无响应"}`);
   const tag = `[${SCRIPT_VERSION}]`;
   if (res && res.ret === 0 && res.check_in_score != null) {
-    saveStatus("ok", `签到成功 +${res.check_in_score} V力值`);
-    $.messages.push(`✅ 签到成功,获得 ${res.check_in_score} V力值`);
+    saveStatus("ok", `+${res.check_in_score} V力值`);
+    $.title = "✅ 签到成功";
+    $.messages.push(`✅ 签到:+${res.check_in_score} V力值`);
   } else if (res && (res.ret === -2002 || /已签|already/i.test(res.err_msg ||
       ""))) {
     saveStatus("ok", "今日已签到");
-    $.messages.push("✨ 今日已签到");
+    $.title = "✨ 今日已签到";
+    $.messages.push("✅ 签到:今日已签到");
   } else if (res && /not login|登录|token|auth|-1009|-10001/i.test(JSON
       .stringify(res))) {
     saveStatus("cookie", "签到鉴权失败");
-    $.messages.push(
-      `${tag} ❌ 签到鉴权失败(vusession 未被接受?): ${JSON.stringify(res).slice(0, 160)}`
-      );
+    $.title = "🚫 Cookie 已失效";
+    $.messages.push(`❌ 签到:鉴权失败(vusession 未被接受)`,
+      `ℹ️ ${tag} ${JSON.stringify(res).slice(0, 160)}`);
   } else {
-    saveStatus("fail", `签到失败: ${res ? JSON.stringify(res) : "无响应"}`);
-    $.messages.push(
-      `${tag} ❌ 签到失败: ${res ? JSON.stringify(res).slice(0, 160) : "无响应"}`);
+    saveStatus("fail", res ?
+      `签到失败 ret=${res.ret}${res.err_msg || res.msg ? ` ${res.err_msg || res.msg}` : ""}`
+      .slice(0, 40) : "签到无响应");
+    $.title = "❌ 签到失败";
+    $.messages.push(`❌ 签到:${res ? "失败" : "无响应"}`, ...(res ? [
+      `ℹ️ ${tag} ${JSON.stringify(res).slice(0, 160)}`
+    ] : []));
   }
 }
 
@@ -352,7 +398,8 @@ if (typeof $request !== "undefined" && !CHECKIN_RUN) {
       $.logErr(e);
     })
     .finally(() => {
-      if ($.messages.length) $.msg($.name, "", $.messages.join("\n"));
+      if ($.messages.length) $.msg($.name, $.title || "", $.messages.join(
+        "\n"));
       $.done();
     });
 }
