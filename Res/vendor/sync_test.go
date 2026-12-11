@@ -2,6 +2,9 @@ package main
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -41,3 +44,29 @@ func TestCompareVersion(t *testing.T) {
 }
 
 
+
+func TestSyncOne(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "test.js")
+	body := []byte("const value = 1;\n")
+
+	status, diff, err := syncOne(file, body)
+	if err != nil || status != "新增成功" || diff == "" {
+		t.Fatalf("新增: status=%q diff=%q err=%v", status, diff, err)
+	}
+	defer os.Remove(diff)
+	data, err := os.ReadFile(diff)
+	if err != nil || !strings.Contains(string(data), "+const value = 1;") {
+		t.Fatalf("新增差异无效: %v", err)
+	}
+
+	status, diff, err = syncOne(file, []byte("const value = 2;\n"))
+	if err != nil || status != "更新成功" || diff == "" {
+		t.Fatalf("更新: status=%q diff=%q err=%v", status, diff, err)
+	}
+	defer os.Remove(diff)
+
+	status, diff, err = syncOne(file, []byte("const value = 2;\n"))
+	if err != nil || status != "无变化" || diff != "" {
+		t.Fatalf("无变化: status=%q diff=%q err=%v", status, diff, err)
+	}
+}
