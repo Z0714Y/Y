@@ -22,7 +22,6 @@ func TestReadPrefixes(t *testing.T) {
 	}{
 		{raw: `{"prefix":"JDPure","path":"Surge/script"}`, want: []dynamicPrefix{{Prefix: "JDPure", Path: "Surge/script"}}},
 		{raw: `[{"prefix":"Txvideoad.ipad","path":"QuantumultX/script"},{"prefix":"Txvideoad.surge","path":"Surge/script"}]`, want: []dynamicPrefix{{Prefix: "Txvideoad.ipad", Path: "QuantumultX/script"}, {Prefix: "Txvideoad.surge", Path: "Surge/script"}}},
-		{raw: `["legacy-a","legacy-b"]`, want: []dynamicPrefix{{Prefix: "legacy-a"}, {Prefix: "legacy-b"}}},
 	}
 	for _, tt := range tests {
 		got, err := readPrefixes(json.RawMessage(tt.raw))
@@ -34,6 +33,9 @@ func TestReadPrefixes(t *testing.T) {
 				t.Fatalf("readPrefixes(%s) = %v", tt.raw, got)
 			}
 		}
+	}
+	if _, err := readPrefixes(json.RawMessage(`["legacy-a"]`)); err == nil {
+		t.Fatal("不应接受旧版字符串数组配置")
 	}
 }
 
