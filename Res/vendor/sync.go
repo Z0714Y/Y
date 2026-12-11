@@ -5,8 +5,6 @@ package main
 import (
 	"bytes"
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -130,6 +128,7 @@ type syncTask struct {
 
 var (
 	versionRE  = regexp.MustCompile(`^(.+)\.v([0-9]+(\.[0-9]+)*)\.js$`)
+	sourceKeyRE = regexp.MustCompile(`^[a-z0-9]{2}$`)
 )
 
 // main 启动第三方资源同步流程。
@@ -182,21 +181,40 @@ func run() error {
 	m := manifest{}
 	var tasks []syncTask
 	seenTargets := make(map[string]string, len(cfg.Sources))
-	for i, src := range cfg.Sources {
+	seenNames := make(map[string]bool, len(cfg.Sources))
+	seenKeys := make(map[string]bool, len(cfg.Sources))
+	for _, src := range cfg.Sources {
 		if err := validateSource(src); err != nil {
 			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
 			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
 			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
 			continue
 		}
-		if previous, ok := seenTargets[src.Target]; ok {
-			err := fmt.Errorf("target 与来源 %s 冲突", previous)
+		if seenNames[src.Name] || seenKeys[src.Key] {
+			err := errors.New("来源名称或 key 重复")
 			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
 			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
 			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
 			continue
 		}
+		conflict := ""
+		for target, previous := range seenTargets {
+			if src.Target == target || strings.HasPrefix(src.Target, target+"/") || strings.HasPrefix(target, src.Target+"/") {
+				conflict = previous
+				break
+			}
+		}
+		if conflict != "" {
+			err := fmt.Errorf("target 与来源 %s 冲突", conflict)
+			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
+			s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", URL: "-", Error: err.Error(), Format: "不适用"})
+			m.Groups = append(m.Groups, group{Name: src.Name, Target: src.Target, Key: src.Key})
+			continue
+		}
+		seenNames[src.Name] = true
+		seenKeys[src.Key] = true
 		seenTargets[src.Target] = src.Name
+		groupID := len(m.Groups)
 		g := group{Name: src.Name, Target: src.Target, Key: src.Key}
 		keys := make([]string, 0, len(src.Files))
 		for rawURL := range src.Files {
@@ -207,7 +225,7 @@ func run() error {
 		for _, rawURL := range keys {
 			var fixed string
 			if json.Unmarshal(src.Files[rawURL], &fixed) == nil && fixed != "" {
-				tasks = append(tasks, syncTask{src: src, groupID: i, remoteURL: rawURL, name: fixed})
+				tasks = append(tasks, syncTask{src: src, groupID: groupID, remoteURL: rawURL, name: fixed})
 				continue
 			}
 			prefixes, err := readPrefixes(src.Files[rawURL])
@@ -234,11 +252,24 @@ func run() error {
 					continue
 				}
 				name := path.Join(item.Path, path.Base(remote))
-				tasks = append(tasks, syncTask{src: src, groupID: i, remoteURL: remoteURL, name: name, prefix: item.Prefix})
+				tasks = append(tasks, syncTask{src: src, groupID: groupID, remoteURL: remoteURL, name: name, prefix: item.Prefix})
 			}
 		}
 		m.Groups = append(m.Groups, g)
 	}
+
+	seenFiles := make(map[string]string, len(tasks))
+	filteredTasks := tasks[:0]
+	for _, task := range tasks {
+		target := filepath.ToSlash(filepath.Join(task.src.Target, filepath.FromSlash(task.name)))
+		if previous, ok := seenFiles[target]; ok {
+			s.addFailure(task.src, task.name, fileType(task.name), task.remoteURL, "目标路径重复，已由 "+previous+" 配置")
+			continue
+		}
+		seenFiles[target] = task.remoteURL
+		filteredTasks = append(filteredTasks, task)
+	}
+	tasks = filteredTasks
 
 	if len(tasks) > 0 {
 		jobs := make(chan int)
@@ -313,7 +344,7 @@ func run() error {
 
 // validateSource 检查资源来源配置是否合法。
 func validateSource(src source) error {
-	if strings.TrimSpace(src.Name) == "" || !regexp.MustCompile(`^[a-z0-9]{2}$`).MatchString(src.Key) {
+	if strings.TrimSpace(src.Name) == "" || !sourceKeyRE.MatchString(src.Key) {
 		return errors.New("来源名称或两位 key 无效")
 	}
 	target := filepath.Clean(src.Target)
@@ -596,14 +627,17 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		s.addFailure(src, name, fileType(name), remoteURL, "本地相对路径无效")
 		return false
 	}
-	body, status, _, err := s.request(remoteURL, src.UA, "")
+	body, status, requestURL, err := s.request(remoteURL, src.UA, "")
+	if requestURL == "" {
+		requestURL = remoteURL
+	}
 	if err != nil {
 		httpCode := strconv.Itoa(status)
 		if status == 0 {
 			httpCode = "-"
 		}
 		s.mu.Lock()
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, URL: remoteURL, Error: err.Error(), Format: "不适用"})
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "下载失败", HTTP: httpCode, URL: requestURL, Error: err.Error(), Format: "不适用"})
 		s.mu.Unlock()
 		fmt.Printf("::warning title=下载失败::%s/%s | %s | %v\n", src.Name, name, httpCode, err)
 		return false
@@ -611,6 +645,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 
 	parsedBody := body
 	formatStatus := "不适用"
+	formatError := "-"
 	if strings.HasSuffix(strings.ToLower(name), ".js") {
 		if len(bytes.TrimSpace(body)) == 0 {
 			formatStatus = "上游空文件"
@@ -621,6 +656,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 			<-s.formatSem
 			if err != nil {
 				formatStatus = "失败"
+				formatError = err.Error()
 				fmt.Printf("::warning title=格式化失败::%s | %v | 保留原始下载内容\n", name, err)
 			} else {
 				parsedBody = formatted
@@ -633,7 +669,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	rawStatus, rawDiff, err := syncOne(rawTarget, body)
 	if err != nil {
 		s.mu.Lock()
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: "写入失败", HTTP: strconv.Itoa(status), URL: requestURL, Error: "保存原始文件失败: " + err.Error(), Format: "不适用"})
 		s.mu.Unlock()
 		fmt.Printf("::error title=写入失败::%s/%s 原始文件 | %v\n", src.Name, name, err)
 		return false
@@ -649,7 +685,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
 	if err != nil {
 		s.mu.Lock()
-		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: rawStatus, RawDiff: rawDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "保存处理文件失败: " + err.Error(), Format: formatStatus})
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "写入失败", RawStatus: rawStatus, RawDiff: rawDiff, HTTP: strconv.Itoa(status), URL: requestURL, Error: "保存处理文件失败: " + err.Error(), Format: formatStatus})
 		s.mu.Unlock()
 		fmt.Printf("::error title=写入失败::%s/%s 处理文件 | %v\n", src.Name, name, err)
 		return false
@@ -660,7 +696,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		s.mu.Unlock()
 	}
 	s.mu.Lock()
-	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: strconv.Itoa(status), URL: remoteURL, Error: "-", Format: formatStatus})
+	s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: parsedStatus, RawStatus: rawStatus, RawDiff: rawDiff, Diff: parsedDiff, HTTP: strconv.Itoa(status), URL: requestURL, Error: formatError, Format: formatStatus})
 	s.mu.Unlock()
 	if rawStatus != "无变化" || parsedStatus != "无变化" {
 		fmt.Printf("%s %s/%s\n", parsedStatus, src.Name, name)
@@ -848,15 +884,6 @@ func atomicWrite(file string, data []byte) error {
 	if err != nil {
 		return err
 	}
-	want := sha256.Sum256(data)
-	gotData, err := os.ReadFile(tmp.Name())
-	if err != nil {
-		return err
-	}
-	got := sha256.Sum256(gotData)
-	if hex.EncodeToString(want[:]) != hex.EncodeToString(got[:]) {
-		return errors.New("临时文件 SHA-256 校验失败")
-	}
 	return os.Rename(tmp.Name(), file)
 }
 
@@ -917,10 +944,14 @@ func writeChangelog(file string, changes []change) error {
 	}
 	var b strings.Builder
 	for _, c := range changes {
-		if !c.Parsed || c.Diff == "" {
+		if !c.Parsed {
 			continue
 		}
-		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, c.Diff, c.Path)
+		diff := c.Diff
+		if diff == "" {
+			diff = "-"
+		}
+		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, diff, c.Path)
 	}
 	return os.WriteFile(file, []byte(b.String()), 0600)
 }
@@ -1010,7 +1041,7 @@ func writeReport(results []result) error {
 			b.WriteString("### 格式化失败\n\n")
 			for _, r := range results {
 				if r.Format == "失败" {
-					fmt.Fprintf(&b, "- %s/%s · 处理目录保留原始下载内容\n", r.Target, r.Name)
+					fmt.Fprintf(&b, "- %s/%s · 处理目录保留原始下载内容 · %s\n", r.Target, r.Name, strings.ReplaceAll(r.Error, "\n", " "))
 				}
 			}
 		}
@@ -1039,7 +1070,15 @@ func writeReport(results []result) error {
 	if !hasUpdate {
 		b.WriteString("无\n")
 	}
-	return atomicWrite("Res/vendor/report.md", []byte(b.String()))
+	report := []byte(b.String())
+	if old, err := os.ReadFile("Res/vendor/report.md"); err == nil {
+		oldParts := strings.SplitN(string(old), "\n\n", 2)
+		newParts := strings.SplitN(string(report), "\n\n", 2)
+		if len(oldParts) == 2 && len(newParts) == 2 && oldParts[1] == newParts[1] {
+			report = []byte(oldParts[0] + "\n\n" + newParts[1])
+		}
+	}
+	return atomicWrite("Res/vendor/report.md", report)
 }
 
 // writeDiff 将差异文件嵌入 Markdown 报告。
