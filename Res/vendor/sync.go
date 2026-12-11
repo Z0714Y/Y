@@ -1047,6 +1047,10 @@ func writeReport(results []result) error {
 	}
 	sort.Strings(dirs)
 
+	fmt.Fprintf(&b, "## 统计\n\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\n", len(dirs), total, plugins, scripts, other)
+	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
+	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d · 非 JavaScript 跳过 %d · 上游空文件 %d\n\n", failed, writeFailed, formatFailed, skipped, empty)
+
 	b.WriteString("## 更新\n\n")
 	hasUpdate := false
 	for _, dir := range dirs {
@@ -1097,9 +1101,6 @@ func writeReport(results []result) error {
 		}
 	}
 
-	fmt.Fprintf(&b, "\n## 统计\n\n目录 %d · 资源 %d · 插件 %d · 脚本 %d · 其他 %d\n", len(dirs), total, plugins, scripts, other)
-	fmt.Fprintf(&b, "新增 %d · 更新 %d · 删除 %d · 无变化 %d\n", added, updated, deleted, unchanged)
-	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d · 非 JavaScript 跳过 %d · 上游空文件 %d\n", failed, writeFailed, formatFailed, skipped, empty)
 	return atomicWrite("Res/vendor/report.md", []byte(b.String()))
 }
 
