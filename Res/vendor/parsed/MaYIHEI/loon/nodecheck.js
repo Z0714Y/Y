@@ -20,10 +20,9 @@ const REQUEST_TIMEOUT = 8000;
 const RESULT_DELAY = 3500;
 const RESULT_RETRY_DELAY = 2500;
 
-const params =
-  typeof $environment !== "undefined" && $environment.params
-    ? $environment.params
-    : {};
+const params = typeof $environment !== "undefined" && $environment.params ?
+  $environment.params :
+  {};
 const nodeName = params.node || "";
 const nodeInfo = params.nodeInfo || {};
 
@@ -39,14 +38,26 @@ if (!nodeName) {
 function run() {
   Promise.all([
     requestGeo(nodeName).then(
-      (data) => ({ ok: true, data }),
-      (error) => ({ ok: false, error: errorMessage(error) })
+      (data) => ({
+        ok: true,
+        data
+      }),
+      (error) => ({
+        ok: false,
+        error: errorMessage(error)
+      })
     ),
     requestGeo("DIRECT").then(
-      (data) => ({ ok: true, data }),
-      (error) => ({ ok: false, error: errorMessage(error) })
+      (data) => ({
+        ok: true,
+        data
+      }),
+      (error) => ({
+        ok: false,
+        error: errorMessage(error)
+      })
     ),
-    checkRemote(nodeInfo)
+    checkRemote(nodeInfo),
   ]).then(
     (results) => render(results[0], results[1], results[2]),
     (error) => finishError(`检测异常: ${errorMessage(error)}`)
@@ -69,8 +80,8 @@ function requestJson(url, node) {
       timeout: REQUEST_TIMEOUT,
       headers: {
         Accept: "application/json",
-        "User-Agent": "Loon Node Check"
-      }
+        "User-Agent": "Loon Node Check",
+      },
     };
     if (node) options.node = node;
 
@@ -100,102 +111,103 @@ function checkRemote(info) {
     return Promise.resolve({
       available: false,
       reachable: false,
-      error: "策略组未提供节点地址，请直接对具体节点运行"
+      error: "策略组未提供节点地址，请直接对具体节点运行",
     });
   }
 
-  const host =
-    address.indexOf(":") !== -1 && address.charAt(0) !== "["
-      ? `[${address}]`
-      : address;
+  const host = address.indexOf(":") !== -1 && address.charAt(0) !== "[" ?
+    `[${address}]` :
+    address;
   const target = `${host}:${port}`;
-  const submitUrl = `${CHECK_HOST}/check-tcp?host=${encodeURIComponent(target)}&max_nodes=10`;
+  const submitUrl =
+    `${CHECK_HOST}/check-tcp?host=${encodeURIComponent(target)}&max_nodes=10`;
 
-  return requestJson(submitUrl, "DIRECT")
-    .then(
-      (submission) => {
-        if (!submission || !submission.ok || !submission.request_id) {
-          return {
-            available: false,
-            reachable: false,
-            target,
-            error: "远端探测提交失败"
-          };
-        }
+  return requestJson(submitUrl, "DIRECT").then(
+    (submission) => {
+      if (!submission || !submission.ok || !submission.request_id) {
+        return {
+          available: false,
+          reachable: false,
+          target,
+          error: "远端探测提交失败",
+        };
+      }
 
-        const nodes = submission.nodes || {};
-        const names = Object.keys(nodes);
-        const countries = {};
-        names.forEach((name) => {
-          countries[name] = Array.isArray(nodes[name]) ? nodes[name][0] : "";
-        });
+      const nodes = submission.nodes || {};
+      const names = Object.keys(nodes);
+      const countries = {};
+      names.forEach((name) => {
+        countries[name] = Array.isArray(nodes[name]) ? nodes[name][0] :
+        "";
+      });
 
-        return wait(RESULT_DELAY)
-          .then(() => getRemoteResult(submission.request_id, names, countries))
-          .then((result) => {
-            if (result.complete) return result;
-            return wait(RESULT_RETRY_DELAY).then(() =>
-              getRemoteResult(submission.request_id, names, countries)
-            );
-          })
-          .then((result) => {
-            if (!result.complete) {
-              return {
-                available: false,
-                reachable: false,
-                target,
-                error: "远端探测暂未返回结果"
-              };
-            }
+      return wait(RESULT_DELAY)
+        .then(() => getRemoteResult(submission.request_id, names, countries))
+        .then((result) => {
+          if (result.complete) return result;
+          return wait(RESULT_RETRY_DELAY)
+            .then(() => getRemoteResult(submission.request_id, names,
+              countries));
+        })
+        .then((result) => {
+          if (!result.complete) {
             return {
-              available: true,
-              reachable: result.reachable,
-              data: result.items,
-              target
+              available: false,
+              reachable: false,
+              target,
+              error: "远端探测暂未返回结果",
             };
-          });
-      },
-      (error) => ({
-        available: false,
-        reachable: false,
-        target,
-        error: `远端探测不可用: ${errorMessage(error)}`
-      })
-    )
-    .then(
-      (result) => result,
-      (error) => ({
-        available: false,
-        reachable: false,
-        target,
-        error: `远端探测不可用: ${errorMessage(error)}`
-      })
-    );
+          }
+          return {
+            available: true,
+            reachable: result.reachable,
+            data: result.items,
+            target,
+          };
+        });
+    },
+    (error) => ({
+      available: false,
+      reachable: false,
+      target,
+      error: `远端探测不可用: ${errorMessage(error)}`,
+    })
+  ).then(
+    (result) => result,
+    (error) => ({
+      available: false,
+      reachable: false,
+      target,
+      error: `远端探测不可用: ${errorMessage(error)}`,
+    })
+  );
 }
 
 function getRemoteResult(requestId, names, countries) {
-  return requestJson(`${CHECK_HOST}/check-result/${requestId}`, "DIRECT").then(
-    (result) => {
-      let reachable = false;
-      let complete = false;
-      const items = names.map((name) => {
-        const records = result && result[name];
-        const record =
-          Array.isArray(records) && records.length ? records[0] : null;
-        const seconds = record && Number(record.time);
-        if (record !== null) complete = true;
-        if (Number.isFinite(seconds) && seconds >= 0) reachable = true;
-        return {
-          flag: getFlag(countries[name]),
-          ms:
-            Number.isFinite(seconds) && seconds >= 0
-              ? formatMs(seconds * 1000)
-              : "--.--ms"
-        };
-      });
-      return { reachable, complete, items };
-    }
-  );
+  return requestJson(`${CHECK_HOST}/check-result/${requestId}`, "DIRECT").then((
+    result) => {
+    let reachable = false;
+    let complete = false;
+    const items = names.map((name) => {
+      const records = result && result[name];
+      const record = Array.isArray(records) && records.length ? records[
+        0] : null;
+      const seconds = record && Number(record.time);
+      if (record !== null) complete = true;
+      if (Number.isFinite(seconds) && seconds >= 0) reachable = true;
+      return {
+        flag: getFlag(countries[name]),
+        ms: Number.isFinite(seconds) && seconds >= 0 ?
+          formatMs(seconds * 1000) :
+          "--.--ms",
+      };
+    });
+    return {
+      reachable,
+      complete,
+      items
+    };
+  });
 }
 
 function wait(ms) {
@@ -209,11 +221,11 @@ function render(node, direct, remote) {
   if (node.ok && node.data) {
     const data = node.data;
     const location = [data.country, data.regionName || data.region, data.city]
-      .filter(Boolean)
-      .join(" - ");
+      .filter(Boolean).join(" - ");
     nodeBlock += `<br/><b>IP</b>: ${escapeHtml(data.ip || data.query || "未知")}`;
     if (location) nodeBlock += `<br/><b>位置</b>: ${escapeHtml(location)}`;
-    nodeBlock += `<br/><b>ISP</b>: ${escapeHtml(data.isp || data.organization || "未知")}`;
+    nodeBlock +=
+      `<br/><b>ISP</b>: ${escapeHtml(data.isp || data.organization || "未知")}`;
   } else if (node.error) {
     nodeBlock += `<br/><small>${escapeHtml(node.error)}</small>`;
   }
@@ -228,8 +240,8 @@ function render(node, direct, remote) {
   let remoteBlock;
   if (!remote.available) {
     remoteBlock = "<b>远端探测</b>: ⚠️ 未完成";
-    if (remote.error)
-      remoteBlock += `<br/><small>${escapeHtml(remote.error)}</small>`;
+    if (remote.error) remoteBlock +=
+      `<br/><small>${escapeHtml(remote.error)}</small>`;
   } else {
     remoteBlock = `<b>远端探测</b>: ${remote.reachable ? "✅ 可达" : "❌ 不可达"}`;
     if (remote.data && remote.data.length) {
@@ -237,8 +249,8 @@ function render(node, direct, remote) {
         const left = remote.data[i];
         const right = remote.data[i + 1];
         remoteBlock += `<br/>${left.flag} <code>${left.ms}</code>`;
-        if (right)
-          remoteBlock += `&emsp;&emsp;${right.flag} <code>${right.ms}</code>`;
+        if (right) remoteBlock +=
+          `&emsp;&emsp;${right.flag} <code>${right.ms}</code>`;
       }
     }
   }
@@ -260,23 +272,21 @@ function render(node, direct, remote) {
   const type = nodeInfo.type ? ` · ${escapeHtml(nodeInfo.type)}` : "";
   parts.push(
     `<b>节点</b>: <span style="color:#467fcf">${escapeHtml(nodeName)}${type}</span>`
-  );
+    );
   if (remote.target) {
     parts.push(`<small>探测目标: ${escapeHtml(remote.target)}</small>`);
   }
 
   $done({
     title: "   🌐 节点阻断检测",
-    htmlMessage: `<div style="font-family:-apple-system;font-size:large">${parts.join("<br/><br/>")}</div>`
+    htmlMessage: `<div style="font-family:-apple-system;font-size:large">${parts.join("<br/><br/>")}</div>`,
   });
 }
 
 function formatMs(ms) {
   if (ms >= 10000) return `${Math.floor(ms)}ms`;
   if (ms >= 1000)
-    return `${Math.floor(ms)
-      .toString()
-      .replace(/\B(?=(\d{3})+(?!\d))/g, ",")}ms`;
+  return `${Math.floor(ms).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}ms`;
   if (ms >= 100) return `${ms.toFixed(1)}ms`;
   if (ms >= 10) return `${ms.toFixed(2)}ms`;
   if (ms <= 0) return "0.00ms";
@@ -285,10 +295,8 @@ function formatMs(ms) {
 
 function getFlag(countryCode) {
   if (!countryCode || String(countryCode).length !== 2) return "🌍";
-  const points = String(countryCode)
-    .toUpperCase()
-    .split("")
-    .map((char) => 127397 + char.charCodeAt());
+  const points = String(countryCode).toUpperCase().split("").map((char) =>
+    127397 + char.charCodeAt());
   return String.fromCodePoint.apply(null, points);
 }
 
@@ -308,6 +316,6 @@ function errorMessage(error) {
 function finishError(message) {
   $done({
     title: "   🌐 节点阻断检测",
-    htmlMessage: `<div style="font-family:-apple-system;font-size:large"><b>🛑 ${escapeHtml(message)}</b></div>`
+    htmlMessage: `<div style="font-family:-apple-system;font-size:large"><b>🛑 ${escapeHtml(message)}</b></div>`,
   });
 }

@@ -61,26 +61,25 @@
 const $ = new Env("123社区");
 
 // 签到合集开启「统一通知」时不单独弹通知,结果由签到汇总统一发送
-$.merge =
-  typeof $argument === "object" && !!$argument && $argument.merge === true;
-if ($.merge)
-  $.msg = (...a) =>
-    console.log(a.filter((x) => typeof x === "string" && x).join("\n"));
+$.merge = typeof $argument === "object" && !!$argument && $argument.merge ===
+  true;
+if ($.merge) $.msg = (...a) => console.log(a.filter((x) => typeof x ===
+  "string" && x).join("\n"));
 
 // 补签入口:请求 http://1.1.1.1/checkin/pan1 时现跑一次签到,跑完把本脚本的签到状态作为响应返回
-const CHECKIN_RUN =
-  typeof $request !== "undefined" &&
+const CHECKIN_RUN = typeof $request !== "undefined" &&
   /^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
 if (CHECKIN_RUN) {
   const end = $.done.bind($);
-  $.done = () =>
-    end({
-      response: {
-        status: 200,
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-        body: $.getdata("pan1_status") || "{}"
-      }
-    });
+  $.done = () => end({
+    response: {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      body: $.getdata("pan1_status") || "{}"
+    }
+  });
 }
 
 const SCRIPT_VERSION = "2026-10-28.r3"; // 改一次 +1,确认拉到最新版
@@ -105,9 +104,7 @@ if (typeof $request !== "undefined" && !CHECKIN_RUN) {
 }
 
 function capture() {
-  $.log(
-    `[INFO] 抓取钩子命中 ${String($request.url || "").replace(/\?.*$/, "")}`
-  );
+  $.log(`[INFO] 抓取钩子命中 ${String($request.url || "").replace(/\?.*$/, "")}`);
   const headers = $request.headers || {};
   const cookie = normalizeCookie(header(headers, "cookie"));
   const token = cookieValue(cookie, "bbs_token");
@@ -120,7 +117,7 @@ function capture() {
   const data = {
     cookie: `bbs_token=${token}`,
     ua: header(headers, "user-agent") || UA_FALLBACK,
-    capturedAt: Date.now()
+    capturedAt: Date.now(),
   };
   const previous = $.getdata(CK_KEY);
   let changed = true;
@@ -141,11 +138,7 @@ async function run() {
   const raw = $.getdata(CK_KEY);
   if (!raw) {
     saveStatus("none", "未抓取 Cookie");
-    $.msg(
-      $.name,
-      "🚫 缺少 Cookie",
-      "请先用 Safari 登录 123网盘社区并打开任意页面"
-    );
+    $.msg($.name, "🚫 缺少 Cookie", "请先用 Safari 登录 123网盘社区并打开任意页面");
     return;
   }
 
@@ -166,11 +159,7 @@ async function run() {
   const result = await signWithRetry(auth);
   if (result.error) {
     saveStatus("fail", "网络错误,已重试 3 次");
-    $.msg(
-      $.name,
-      "❌ 签到失败",
-      `网络错误，已重试 3 次\n${result.error.slice(0, 100)}`
-    );
+    $.msg($.name, "❌ 签到失败", `网络错误，已重试 3 次\n${result.error.slice(0, 100)}`);
     return;
   }
   debug(`status=${result.status} body=${String(result.body).slice(0, 500)}`);
@@ -185,25 +174,18 @@ async function run() {
     data = JSON.parse(result.body);
   } catch (_) {
     const text = stripHtml(result.body);
-    saveStatus(
-      /登录|login/i.test(text) ? "cookie" : "fail",
-      /登录|login/i.test(text) ? "Cookie 已失效" : "响应解析失败"
-    );
+    saveStatus(/登录|login/i.test(text) ? "cookie" : "fail", /登录|login/i.test(
+      text) ? "Cookie 已失效" : "响应解析失败");
     if (/登录|login/i.test(text)) {
       $.msg($.name, "🚫 Cookie 已失效", "请重新登录 123网盘社区并打开任意页面");
     } else {
-      $.msg(
-        $.name,
-        "❌ 响应解析失败",
-        text.slice(0, 120) || "服务端返回空响应"
-      );
+      $.msg($.name, "❌ 响应解析失败", text.slice(0, 120) || "服务端返回空响应");
     }
     return;
   }
 
-  const message = String(data.message || data.msg || "")
-    .replace(/<br\s*\/?>/gi, " ")
-    .trim();
+  const message = String(data.message || data.msg || "").replace(
+    /<br\s*\/?>/gi, " ").trim();
   if (String(data.code) === "0") {
     saveStatus("ok", message || "签到成功");
     $.msg($.name, "✅ 签到成功", message || "经验和金币已到账");
@@ -221,7 +203,11 @@ async function run() {
 
 async function signWithRetry(auth) {
   const delays = [0, 3000, 6000];
-  let last = { status: 0, body: "", error: "网络无响应" };
+  let last = {
+    status: 0,
+    body: "",
+    error: "网络无响应"
+  };
   for (let i = 0; i < delays.length; i++) {
     if (delays[i]) await sleep(delays[i]);
     last = await signOnce(auth);
@@ -229,38 +215,40 @@ async function signWithRetry(auth) {
     if (!retryable) return last;
     $.log(
       `[WARN] 签到网络错误(${i + 1}/${delays.length}): ${last.error || `HTTP ${last.status}`}`
-    );
+      );
   }
   return last;
 }
 
 function signOnce(auth) {
   return new Promise((resolve) => {
-    $.post(
-      {
-        url: SIGN_URL,
-        headers: {
-          accept: "application/json, text/javascript, */*; q=0.01",
-          cookie: auth.cookie,
-          origin: "https://pan1.me",
-          referer: "https://pan1.me/",
-          "user-agent": auth.ua || UA_FALLBACK,
-          "x-requested-with": "XMLHttpRequest"
-        },
-        body: ""
+    $.post({
+      url: SIGN_URL,
+      headers: {
+        accept: "application/json, text/javascript, */*; q=0.01",
+        cookie: auth.cookie,
+        origin: "https://pan1.me",
+        referer: "https://pan1.me/",
+        "user-agent": auth.ua || UA_FALLBACK,
+        "x-requested-with": "XMLHttpRequest",
       },
-      (err, resp, body) => {
-        if (err) {
-          resolve({ status: 0, body: body || "", error: errorText(err) });
-          return;
-        }
+      body: "",
+    }, (err, resp, body) => {
+      if (err) {
         resolve({
-          status: Number((resp && (resp.status || resp.statusCode)) || 0),
+          status: 0,
           body: body || "",
-          error: ""
+          error: errorText(err)
         });
+        return;
       }
-    );
+      resolve({
+        status: Number((resp && (resp.status || resp.statusCode)) ||
+          0),
+        body: body || "",
+        error: "",
+      });
+    });
   });
 }
 
@@ -268,13 +256,9 @@ function signOnce(auth) {
 function saveStatus(s, msg) {
   msg = String(msg).slice(0, 100);
   // 服务器明确提示登录过期的失败,按需要重新抓取处理
-  if (
-    s === "fail" &&
-    /过期|重新登录|未登录|请登录|登录失效|登录已失效|token\s*(失效|过期|无效)|not\s*login/i.test(
-      msg
-    )
-  )
-    s = "cookie";
+  if (s === "fail" &&
+    /过期|重新登录|未登录|请登录|登录失效|登录已失效|token\s*(失效|过期|无效)|not\s*login/i.test(msg)) s =
+    "cookie";
   // 同一天已有带奖励的成功记录时,再次运行得到的「今日已签」不覆盖它的奖励文字,只合并本次的资产等信息
   let keep = null;
   if (s === "ok" && /^今日已/.test(msg)) {
@@ -283,24 +267,21 @@ function saveStatus(s, msg) {
     try {
       old = JSON.parse($.getdata("pan1_status") || "null");
     } catch (e) {}
-    if (
-      old &&
-      old.s === "ok" &&
-      !/^今日已/.test(old.msg) &&
-      day(old.t) === day(Date.now())
-    )
-      keep = old;
+    if (old && old.s === "ok" && !/^今日已/.test(old.msg) && day(old.t) === day(
+        Date.now())) keep = old;
   }
-  checkinReport(
-    "pan1_status",
-    keep ? keepReward(keep, { s, msg }) : { s, msg },
-    {
-      name: "123社区",
-      author: "MaYIHEI",
-      run: "http://1.1.1.1/checkin/pan1",
-      open: "https://pan1.me"
-    }
-  );
+  checkinReport("pan1_status", keep ? keepReward(keep, {
+    s,
+    msg
+  }) : {
+    s,
+    msg
+  }, {
+    name: "123社区",
+    author: "MaYIHEI",
+    run: "http://1.1.1.1/checkin/pan1",
+    open: "https://pan1.me"
+  });
 }
 
 function sleep(ms) {
@@ -317,9 +298,8 @@ function errorText(error) {
 }
 
 function header(headers, name) {
-  const key = Object.keys(headers || {}).find(
-    (item) => item.toLowerCase() === name.toLowerCase()
-  );
+  const key = Object.keys(headers || {}).find((item) => item.toLowerCase() ===
+    name.toLowerCase());
   return key ? String(headers[key] || "") : "";
 }
 
@@ -334,25 +314,19 @@ function normalizeCookie(raw) {
 
 function cookieValue(cookie, name) {
   const prefix = `${name}=`;
-  const item = String(cookie || "")
-    .split(/;\s*/)
-    .find((part) => part.startsWith(prefix));
+  const item = String(cookie || "").split(/;\s*/).find((part) => part
+    .startsWith(prefix));
   return item ? item.slice(prefix.length) : "";
 }
 
 function cookieKeys(cookie) {
-  return String(cookie || "")
-    .split(/;\s*/)
-    .map((item) => item.split("=")[0])
-    .filter(Boolean)
-    .join(",");
+  return String(cookie || "").split(/;\s*/).map((item) => item.split("=")[0])
+    .filter(Boolean).join(",");
 }
 
 function stripHtml(text) {
-  return String(text || "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return String(text || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
+.trim();
 }
 
 function debug(message) {
@@ -375,14 +349,10 @@ function keepReward(old, rec) {
 
 // 签到状态协议 v1:写本次结果,并把自己登记进公共索引 checkin_registry(Loon/Surge/QX/Stash 通用,不依赖 Env)
 function checkinReport(key, rec, info) {
-  const read = (k) =>
-    typeof $prefs !== "undefined"
-      ? $prefs.valueForKey(k)
-      : $persistentStore.read(k);
-  const write = (v, k) =>
-    typeof $prefs !== "undefined"
-      ? $prefs.setValueForKey(v, k)
-      : $persistentStore.write(v, k);
+  const read = (k) => (typeof $prefs !== "undefined" ? $prefs.valueForKey(k) :
+    $persistentStore.read(k));
+  const write = (v, k) => (typeof $prefs !== "undefined" ? $prefs
+    .setValueForKey(v, k) : $persistentStore.write(v, k));
   const registry = () => {
     try {
       return JSON.parse(read("checkin_registry") || "{}") || {};
@@ -390,15 +360,12 @@ function checkinReport(key, rec, info) {
       return {};
     }
   };
-  write(
-    JSON.stringify(
-      Object.assign(
-        { v: 1, t: Date.now(), name: info.name, author: info.author },
-        rec
-      )
-    ),
-    key
-  );
+  write(JSON.stringify(Object.assign({
+    v: 1,
+    t: Date.now(),
+    name: info.name,
+    author: info.author
+  }, rec)), key);
   const reg = registry();
   if (JSON.stringify(reg[key]) === JSON.stringify(info)) return;
   reg[key] = info;
@@ -445,7 +412,7 @@ function Env(s) {
           r.status = r.statusCode;
           cb(null, r, r.body);
         },
-        (e) => cb(e.error || e, null, null)
+        (e) => cb(e.error || e, null, null),
       );
     }
   };

@@ -70,7 +70,7 @@ const SCRIPTS = [
   ["龙湖天街", "lhtj_status"],
   ["味多美", "wedome_status"],
   ["北京华联", "bhg_status"],
-  ["林里", "linli_status"]
+  ["林里", "linli_status"],
 ];
 
 // 签到状态协议 v1:各脚本把自己登记在 checkin_registry({状态 key: {name, author}}),这里按索引发现脚本
@@ -93,8 +93,15 @@ if (typeof $request !== "undefined") {
   $.done({
     response: {
       status: 200,
-      headers: { "Content-Type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ v: 1, t: Date.now(), registry, status })
+      headers: {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      body: JSON.stringify({
+        v: 1,
+        t: Date.now(),
+        registry,
+        status
+      })
     }
   });
 } else {
@@ -111,12 +118,8 @@ function summarize() {
     ok = [];
   let unused = 0;
   for (const key of keys) {
-    if (
-      enabled &&
-      own.has(key) &&
-      enabled[key.replace(/_status$/, "")] !== true
-    )
-      continue;
+    if (enabled && own.has(key) && enabled[key.replace(/_status$/, "")] !==
+      true) continue;
     let r;
     try {
       r = JSON.parse($.getdata(key) || "null");
@@ -128,18 +131,17 @@ function summarize() {
       unused++;
       continue;
     } // 没抓过 Cookie 或没配账号,不算问题
-    const name =
-      (registry[key] && registry[key].name) || r.name || own.get(key) || key;
-    const label = `${name}${day(r.t) === today ? "" : `(${day(r.t)})`}`; // 不是今天的结果标上日期
+    const name = (registry[key] && registry[key].name) || r.name || own.get(
+      key) || key;
+    const label =
+    `${name}${day(r.t) === today ? "" : `(${day(r.t)})`}`; // 不是今天的结果标上日期
     if (r.s === "ok") ok.push(`${label} ${reward(r.msg)}${assetText(r)}`);
     else if (r.s === "cookie") cookie.push(label);
     else fail.push(`${label}(${r.msg})`);
   }
 
-  const counts = [
-    ok.length && `✅ ${ok.length} 成功`,
-    cookie.length && `⚠️ ${cookie.length} 需重抓`,
-    fail.length && `❌ ${fail.length} 失败`
+  const counts = [ok.length && `✅ ${ok.length} 成功`, cookie.length &&
+    `⚠️ ${cookie.length} 需重抓`, fail.length && `❌ ${fail.length} 失败`
   ].filter(Boolean);
   const lines = [];
   if (cookie.length) lines.push(`需重新抓取:${cookie.join("、")}`);
@@ -156,21 +158,30 @@ async function pushUpdates() {
   const arg = typeof $argument === "object" && $argument ? $argument : {};
   const auth = String(arg.push_key || "").trim();
   if (!auth || typeof $httpClient === "undefined") return;
-  const date = new Date(Date.now() + 8 * 3600 * 1000)
-    .toISOString()
-    .slice(0, 10); // 北京日期
+  const date = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0,
+    10); // 北京日期
   let saved = {};
   try {
     saved = JSON.parse($.getdata("checkin_push") || "{}") || {};
   } catch (e) {}
-  if (saved.date !== date) saved = { date, activity: saved.activity, reqs: {} }; // reqs 只留当天发过的请求体
+  if (saved.date !== date) saved = {
+    date,
+    activity: saved.activity,
+    reqs: {}
+  }; // reqs 只留当天发过的请求体
   const st = liveState();
-  const digest = hash(JSON.stringify(Object.assign({}, st, { t: 0 })));
+  const digest = hash(JSON.stringify(Object.assign({}, st, {
+    t: 0
+  })));
   const send = async (path, key, build) => {
     if (!saved.reqs[key]) {
       const body = await build();
-      if (!body) return { ok: false };
-      saved.reqs[key] = Object.assign(body, { idempotency_key: key });
+      if (!body) return {
+        ok: false
+      };
+      saved.reqs[key] = Object.assign(body, {
+        idempotency_key: key
+      });
     }
     $.setdata(JSON.stringify(saved), "checkin_push"); // 先存再发,重发时请求体不变
     const r = await pushCall(auth, path, saved.reqs[key]);
@@ -178,29 +189,22 @@ async function pushUpdates() {
     return r;
   };
 
-  for (const id of String(arg.widget_targets || "")
-    .split(",")
-    .map((x) => x.trim())
-    .filter(Boolean)) {
-    await send(
-      `/widget-targets/${encodeURIComponent(id)}/reload`,
-      `${date}:reload:${id}:${digest}`,
-      async () => ({})
-    );
+  for (const id of String(arg.widget_targets || "").split(",").map((x) => x
+      .trim()).filter(Boolean)) {
+    await send(`/widget-targets/${encodeURIComponent(id)}/reload`,
+      `${date}:reload:${id}:${digest}`, async () => ({}));
   }
 
   const startTarget = String(arg.activity_start_target || "").trim();
   const version = String(arg.template_version || "").trim();
-  if (!startTarget || !version)
-    return $.setdata(JSON.stringify(saved), "checkin_push");
+  if (!startTarget || !version) return $.setdata(JSON.stringify(saved),
+    "checkin_push");
   let act = saved.activity;
-  if (act && act.date !== date) {
-    // 跨天:先结束昨天的,再开新的
-    await send(
-      `/activities/${encodeURIComponent(act.id)}/end`,
-      `${date}:end:${act.id}`,
-      async () => ({ dismiss_at: new Date().toISOString() })
-    );
+  if (act && act.date !== date) { // 跨天:先结束昨天的,再开新的
+    await send(`/activities/${encodeURIComponent(act.id)}/end`,
+      `${date}:end:${act.id}`, async () => ({
+        dismiss_at: new Date().toISOString()
+      }));
     act = saved.activity = null;
   }
   if (!act) {
@@ -210,26 +214,30 @@ async function pushUpdates() {
     };
     const r = await send(
       `/start-targets/${encodeURIComponent(startTarget)}/start`,
-      `${date}:start:${digest}`,
-      async () => ({ template_version: version, state: st, alert })
-    );
-    if (r.ok && r.data && r.data.target_id)
-      saved.activity = { id: r.data.target_id, date, digest };
-  } else if (act.digest !== digest) {
-    // 内容和上次送达的一样就不再更新
+      `${date}:start:${digest}`, async () => ({
+        template_version: version,
+        state: st,
+        alert
+      }));
+    if (r.ok && r.data && r.data.target_id) saved.activity = {
+      id: r.data.target_id,
+      date,
+      digest
+    };
+  } else if (act.digest !== digest) { // 内容和上次送达的一样就不再更新
     const path = `/activities/${encodeURIComponent(act.id)}`;
-    const r = await send(
-      `${path}/update`,
-      `${date}:update:${digest}`,
-      async () => {
-        const cur = await pushCall(auth, `${path}/state`);
-        if (!cur.ok || !cur.data) {
-          $.log(`[push] 读取实时活动状态失败: ${cur.code}`);
-          return null;
-        }
-        return { state: st, expected_revision: cur.data.revision };
+    const r = await send(`${path}/update`, `${date}:update:${digest}`,
+  async () => {
+      const cur = await pushCall(auth, `${path}/state`);
+      if (!cur.ok || !cur.data) {
+        $.log(`[push] 读取实时活动状态失败: ${cur.code}`);
+        return null;
       }
-    );
+      return {
+        state: st,
+        expected_revision: cur.data.revision
+      };
+    });
     if (r.ok) act.digest = digest;
   }
   $.setdata(JSON.stringify(saved), "checkin_push");
@@ -247,33 +255,26 @@ function liveState() {
     } catch (e) {
       r = null;
     }
-    if (
-      !r ||
-      !["ok", "cookie", "fail"].includes(r.s) ||
-      !(r.t >= now - 7 * 86400 * 1000)
-    )
-      continue;
-    list.push({ key, r, reg: registry[key] || {} });
+    if (!r || !["ok", "cookie", "fail"].includes(r.s) || !(r.t >= now - 7 *
+        86400 * 1000)) continue;
+    list.push({
+      key,
+      r,
+      reg: registry[key] || {}
+    });
   }
   const today = day(now);
   const reward = list.reduce((n, e) => {
-    const m =
-      e.r.s === "ok" &&
-      day(e.r.t) === today &&
-      String(e.r.msg || "").match(/\+\s*(\d+(\.\d+)?)/);
+    const m = e.r.s === "ok" && day(e.r.t) === today && String(e.r.msg ||
+      "").match(/\+\s*(\d+(\.\d+)?)/);
     return n + (m ? Number(m[1]) : 0);
   }, 0);
-  const issues = list
-    .filter((e) => e.r.s !== "ok")
-    .sort(
-      (a, b) => (a.r.s === "cookie" ? 0 : 1) - (b.r.s === "cookie" ? 0 : 1)
-    );
-  const cut = (v, n) =>
-    Array.from(String(v == null ? "" : v))
-      .slice(0, n)
-      .join(""); // 按 Unicode 字符数截断
-  const link = (v, n) =>
-    typeof v === "string" && v && Array.from(v).length <= n ? v : undefined; // 截断的链接打不开,超长就不带
+  const issues = list.filter((e) => e.r.s !== "ok").sort((a, b) => (a.r.s ===
+    "cookie" ? 0 : 1) - (b.r.s === "cookie" ? 0 : 1));
+  const cut = (v, n) => Array.from(String(v == null ? "" : v)).slice(0, n).join(
+    ""); // 按 Unicode 字符数截断
+  const link = (v, n) => (typeof v === "string" && v && Array.from(v).length <=
+    n ? v : undefined); // 截断的链接打不开,超长就不带
   const count = (st) => list.filter((e) => e.r.s === st).length;
   return {
     v: 1,
@@ -290,8 +291,8 @@ function liveState() {
       s: e.r.s,
       msg: cut(e.r.msg, 60),
       run: link(e.reg.run, 200),
-      open: link(e.reg.open, 300)
-    }))
+      open: link(e.reg.open, 300),
+    })),
   };
 }
 
@@ -307,16 +308,21 @@ function pushCall(auth, path, body) {
     };
     if (body) opts.body = JSON.stringify(body);
     $httpClient[body ? "post" : "get"](opts, (err, resp, data) => {
-      if (err) return resolve({ ok: false, code: String(err) });
+      if (err) return resolve({
+        ok: false,
+        code: String(err)
+      });
       let j = null;
       try {
         j = JSON.parse(data);
       } catch (e) {}
-      resolve(
-        j && j.ok
-          ? { ok: true, data: j.data }
-          : { ok: false, code: (j && j.code) || `HTTP ${resp && resp.status}` }
-      );
+      resolve(j && j.ok ? {
+        ok: true,
+        data: j.data
+      } : {
+        ok: false,
+        code: (j && j.code) || `HTTP ${resp && resp.status}`
+      });
     });
   });
 }
@@ -324,8 +330,8 @@ function pushCall(auth, path, body) {
 // 内容摘要(FNV-1a),只用来拼幂等 key
 function hash(str) {
   let h = 0x811c9dc5;
-  for (let i = 0; i < str.length; i++)
-    h = Math.imul(h ^ str.charCodeAt(i), 0x01000193) >>> 0;
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i),
+    0x01000193) >>> 0;
   return h.toString(16);
 }
 
@@ -338,9 +344,8 @@ function reward(msg) {
 
 // 资产数值(如「积分 735」);奖励文字里已经写了就不重复
 function assetText(r) {
-  return r.asset && !String(r.msg || "").includes(r.asset)
-    ? ` · ${r.asset}`
-    : "";
+  return r.asset && !String(r.msg || "").includes(r.asset) ? ` · ${r.asset}` :
+    "";
 }
 
 // 北京时间 MM-DD

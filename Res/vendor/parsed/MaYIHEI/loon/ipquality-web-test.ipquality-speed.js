@@ -24,7 +24,10 @@ const session = readSession();
 const requestRun = queryValue($request && $request.url, "run");
 
 if (!session || !session.node || !requestRun || requestRun !== session.id) {
-  respondJson(409, { ok: false, error: "检测会话无效，请返回 Loon 重新启动" });
+  respondJson(409, {
+    ok: false,
+    error: "检测会话无效，请返回 Loon 重新启动"
+  });
 } else if (Date.now() - Number(session.createdAt || 0) > SESSION_TTL_MS) {
   respondJson(410, {
     ok: false,
@@ -32,23 +35,21 @@ if (!session || !session.node || !requestRun || requestRun !== session.id) {
   });
 } else {
   run(session.node).then(
-    (result) =>
-      respondJson(200, {
-        ok: true,
-        module: "speed",
-        title: "节点 HTTPS 轻量测速",
-        node: session.node,
-        elapsedMs: Date.now() - startedAt,
-        html: renderReport(result),
-        version: SPEED_VERSION
-      }),
-    (error) =>
-      respondJson(500, {
-        ok: false,
-        module: "speed",
-        title: "节点 HTTPS 轻量测速",
-        error: errorText(error)
-      })
+    (result) => respondJson(200, {
+      ok: true,
+      module: "speed",
+      title: "节点 HTTPS 轻量测速",
+      node: session.node,
+      elapsedMs: Date.now() - startedAt,
+      html: renderReport(result),
+      version: SPEED_VERSION,
+    }),
+    (error) => respondJson(500, {
+      ok: false,
+      module: "speed",
+      title: "节点 HTTPS 轻量测速",
+      error: errorText(error),
+    })
   );
 }
 
@@ -56,13 +57,12 @@ async function run(nodeName) {
   const latencySamples = [];
   const notes = [];
   for (let index = 0; index < 3 && remaining() > 1200; index += 1) {
-    const probe = await capture(
-      request("GET", `${BASE_URL}/__down?bytes=0&r=${nonce()}`, {
+    const probe = await capture(request("GET",
+      `${BASE_URL}/__down?bytes=0&r=${nonce()}`, {
         node: nodeName,
         timeout: Math.min(2200, remaining()),
-        headers: commonHeaders("text/plain")
-      })
-    );
+        headers: commonHeaders("text/plain"),
+      }));
     if (probe.ok) latencySamples.push(probe.value.elapsedMs);
     else notes.push(`延迟样本 ${index + 1}：${truncate(probe.error, 42)}`);
   }
@@ -93,50 +93,45 @@ async function run(nodeName) {
     latencyCount: latencySamples.length,
     download: download.valid ? download : null,
     upload: upload && upload.valid ? upload : null,
-    notes
+    notes,
   };
 }
 
 async function downloadSample(nodeName, requestedBytes) {
-  if (remaining() < 500)
-    return invalidSample(requestedBytes, "整体时间预算已用尽");
-  const result = await capture(
-    request("GET", `${BASE_URL}/__down?bytes=${requestedBytes}&r=${nonce()}`, {
+  if (remaining() < 500) return invalidSample(requestedBytes, "整体时间预算已用尽");
+  const result = await capture(request("GET",
+    `${BASE_URL}/__down?bytes=${requestedBytes}&r=${nonce()}`, {
       node: nodeName,
       timeout: Math.min(4500, remaining()),
       binaryMode: true,
-      headers: commonHeaders("application/octet-stream")
-    })
-  );
+      headers: commonHeaders("application/octet-stream"),
+    }));
   if (!result.ok) return invalidSample(requestedBytes, result.error);
   const received = bodyLength(result.value.body);
   const declared = contentLength(result.value.response);
-  const complete =
-    received >= requestedBytes * 0.9 &&
-    (!declared || declared >= requestedBytes * 0.9);
+  const complete = received >= requestedBytes * 0.9 && (!declared ||
+    declared >= requestedBytes * 0.9);
   return {
     valid: complete,
     bytes: received,
     requestedBytes,
     elapsedMs: result.value.elapsedMs,
     mbps: complete ? mbps(received, result.value.elapsedMs) : null,
-    error: complete ? "" : `实收 ${received} / ${requestedBytes} 字节`
+    error: complete ? "" : `实收 ${received} / ${requestedBytes} 字节`,
   };
 }
 
 async function uploadSample(nodeName, requestedBytes) {
-  if (remaining() < 500)
-    return invalidSample(requestedBytes, "整体时间预算已用尽");
-  const result = await capture(
-    request("POST", `${BASE_URL}/__up?bytes=${requestedBytes}&r=${nonce()}`, {
+  if (remaining() < 500) return invalidSample(requestedBytes, "整体时间预算已用尽");
+  const result = await capture(request("POST",
+    `${BASE_URL}/__up?bytes=${requestedBytes}&r=${nonce()}`, {
       node: nodeName,
       timeout: Math.min(4500, remaining()),
       headers: Object.assign(commonHeaders("*/*"), {
         "Content-Type": "application/octet-stream"
       }),
-      body: repeatBody(requestedBytes)
-    })
-  );
+      body: repeatBody(requestedBytes),
+    }));
   if (!result.ok) return invalidSample(requestedBytes, result.error);
   return {
     valid: true,
@@ -145,7 +140,7 @@ async function uploadSample(nodeName, requestedBytes) {
     elapsedMs: result.value.elapsedMs,
     mbps: mbps(requestedBytes, result.value.elapsedMs),
     acknowledged: true,
-    error: ""
+    error: "",
   };
 }
 
@@ -155,18 +150,17 @@ function request(method, url, options) {
     const beganAt = Date.now();
     let settled = false;
     const timeoutMs = Math.max(250, Number(config.timeout) || 3000);
-    const timer = setTimeout(
-      () => finish(new Error(`请求超时（${timeoutMs} ms）`)),
-      timeoutMs + 80
-    );
+    const timer = setTimeout(() => finish(new Error(
+      `请求超时（${timeoutMs} ms）`)), timeoutMs + 80);
     const requestOptions = {
       url,
       node: config.node,
       timeout: timeoutMs,
-      headers: config.headers || {}
+      headers: config.headers || {},
     };
     if (config.binaryMode) requestOptions["binary-mode"] = true;
-    if (typeof config.body !== "undefined") requestOptions.body = config.body;
+    if (typeof config.body !== "undefined") requestOptions.body = config
+      .body;
 
     function finish(error, response, body) {
       if (settled) return;
@@ -176,9 +170,8 @@ function request(method, url, options) {
         reject(error instanceof Error ? error : new Error(String(error)));
         return;
       }
-      const status = Number(
-        response && (response.status || response.statusCode)
-      );
+      const status = Number(response && (response.status || response
+        .statusCode));
       if (!Number.isFinite(status) || status < 200 || status >= 300) {
         reject(new Error(`HTTP ${status || "?"}`));
         return;
@@ -190,39 +183,37 @@ function request(method, url, options) {
       });
     }
 
-    const callback = (error, response, body) => finish(error, response, body);
-    if (String(method).toUpperCase() === "POST")
-      $httpClient.post(requestOptions, callback);
+    const callback = (error, response, body) => finish(error, response,
+      body);
+    if (String(method).toUpperCase() === "POST") $httpClient.post(
+      requestOptions, callback);
     else $httpClient.get(requestOptions, callback);
   });
 }
 
 function renderReport(result) {
-  const latency =
-    result.latencyMs === null
-      ? '<b class="bad">未完成</b>'
-      : `<b>${Math.round(result.latencyMs)} ms <small>${result.latencyCount} 次中位数</small></b>`;
-  const download = result.download
-    ? `<b>${result.download.mbps} Mbps <small>${sampleLabel(result.download)}</small></b>`
-    : '<b class="bad">未完成</b>';
-  const upload = result.upload
-    ? `<b>${result.upload.mbps} Mbps <small>${sampleLabel(result.upload)} · 服务端已响应</small></b>`
-    : '<b class="muted-value">未执行或未完成</b>';
-  const notes = result.notes.length
-    ? `<div class="notes">${result.notes.map((item) => `<div>• ${escapeHtml(item)}</div>`).join("")}</div>`
-    : "";
-  return (
-    "<style>" +
-    ".report-root{font-family:-apple-system,BlinkMacSystemFont;font-size:14px;line-height:1.5;text-align:left;padding:18px 0 92px}" +
-    ".report-title{font-size:20px;font-weight:700;margin-bottom:12px}.node-label{color:#8e8e93;font-size:11px;margin-bottom:10px}" +
-    ".report-section{display:block;margin:8px 0;border-top:1px solid rgba(142,142,147,.2)}.section-summary{min-height:42px;color:#0A84FF;font-weight:700;font-size:15px;display:flex;align-items:center}" +
-    ".speed-card{padding:4px 0}.metric{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(142,142,147,.14)}.metric span{color:#8e8e93}.metric b{text-align:right}.metric small{display:block;color:#8e8e93;font-size:10px;font-weight:400}.bad{color:#ff453a}.muted-value{color:#8e8e93}.notes,.method-note{margin-top:10px;color:#8e8e93;font-size:11px;line-height:1.55}.method-note{padding:9px 10px;border-radius:10px;background:rgba(142,142,147,.1)}.report-note{color:#8e8e93;font-size:10px;margin-top:12px}" +
+  const latency = result.latencyMs === null ?
+    '<b class="bad">未完成</b>' :
+    `<b>${Math.round(result.latencyMs)} ms <small>${result.latencyCount} 次中位数</small></b>`;
+  const download = result.download ?
+    `<b>${result.download.mbps} Mbps <small>${sampleLabel(result.download)}</small></b>` :
+    '<b class="bad">未完成</b>';
+  const upload = result.upload ?
+    `<b>${result.upload.mbps} Mbps <small>${sampleLabel(result.upload)} · 服务端已响应</small></b>` :
+    '<b class="muted-value">未执行或未完成</b>';
+  const notes = result.notes.length ?
+    `<div class="notes">${result.notes.map((item) => `<div>• ${escapeHtml(item)}</div>`).join("")}</div>` :
+    "";
+  return '<style>' +
+    '.report-root{font-family:-apple-system,BlinkMacSystemFont;font-size:14px;line-height:1.5;text-align:left;padding:18px 0 92px}' +
+    '.report-title{font-size:20px;font-weight:700;margin-bottom:12px}.node-label{color:#8e8e93;font-size:11px;margin-bottom:10px}' +
+    '.report-section{display:block;margin:8px 0;border-top:1px solid rgba(142,142,147,.2)}.section-summary{min-height:42px;color:#0A84FF;font-weight:700;font-size:15px;display:flex;align-items:center}' +
+    '.speed-card{padding:4px 0}.metric{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(142,142,147,.14)}.metric span{color:#8e8e93}.metric b{text-align:right}.metric small{display:block;color:#8e8e93;font-size:10px;font-weight:400}.bad{color:#ff453a}.muted-value{color:#8e8e93}.notes,.method-note{margin-top:10px;color:#8e8e93;font-size:11px;line-height:1.55}.method-note{padding:9px 10px;border-radius:10px;background:rgba(142,142,147,.1)}.report-note{color:#8e8e93;font-size:10px;margin-top:12px}' +
     '</style><div class="report-root"><div class="report-title">节点 HTTPS 轻量测速</div>' +
     `<div class="node-label">Cloudflare Speed · ${SPEED_VERSION}</div><section class="report-section"><div class="section-summary">▌节点 HTTPS 轻量测速</div><div class="section-body"><div class="speed-card">` +
     `<div class="metric"><span>目标</span><b>Cloudflare Edge<small>HTTPS · 443</small></b></div>` +
     `<div class="metric"><span>HTTPS 响应</span>${latency}</div><div class="metric"><span>下载</span>${download}</div><div class="metric"><span>上传</span>${upload}</div>${notes}<div class="method-note">Cloudflare HTTPS 单连接小样本，适合快速判断节点当前速度；不是 Ookla 或 VPS 本机带宽。</div></div></div></section>` +
-    '<div class="report-note">数据来自目标节点的真实 HTTPS 收发字节与端到端耗时。它适合快速判断节点当前可用速度，不等同于 Ookla 多连接测速或 VPS 本机带宽。</div></div>'
-  );
+    '<div class="report-note">数据来自目标节点的真实 HTTPS 收发字节与端到端耗时。它适合快速判断节点当前可用速度，不等同于 Ookla 多连接测速或 VPS 本机带宽。</div></div>';
 }
 
 function commonHeaders(accept) {
@@ -254,10 +245,9 @@ function queryValue(url, key) {
 }
 
 function contentLength(response) {
-  const headers = (response && response.headers) || {};
-  const key = Object.keys(headers).find(
-    (name) => name.toLowerCase() === "content-length"
-  );
+  const headers = response && response.headers || {};
+  const key = Object.keys(headers).find((name) => name.toLowerCase() ===
+    "content-length");
   const value = key ? Number(headers[key]) : 0;
   return Number.isFinite(value) && value > 0 ? value : 0;
 }
@@ -286,10 +276,9 @@ function invalidSample(requestedBytes, error) {
 }
 
 function sampleLabel(sample) {
-  const size =
-    sample.bytes >= 1048576
-      ? `${(sample.bytes / 1048576).toFixed(1)} MB`
-      : `${Math.round(sample.bytes / 1024)} KB`;
+  const size = sample.bytes >= 1048576 ?
+    `${(sample.bytes / 1048576).toFixed(1)} MB` :
+    `${Math.round(sample.bytes / 1024)} KB`;
   return `${size} / ${sample.elapsedMs} ms`;
 }
 
@@ -297,16 +286,13 @@ function median(values) {
   if (!values.length) return null;
   const sorted = values.slice().sort((left, right) => left - right);
   const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2
-    ? sorted[middle]
-    : (sorted[middle - 1] + sorted[middle]) / 2;
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[
+    middle]) / 2;
 }
 
 function mbps(bytes, ms) {
-  return (
-    Math.round(((Number(bytes) * 8) / (Math.max(1, Number(ms)) * 1000)) * 100) /
-    100
-  );
+  return Math.round(((Number(bytes) * 8) / (Math.max(1, Number(ms)) * 1000)) *
+    100) / 100;
 }
 
 function remaining() {
@@ -319,8 +305,14 @@ function nonce() {
 
 function capture(promise) {
   return Promise.resolve(promise).then(
-    (value) => ({ ok: true, value }),
-    (error) => ({ ok: false, error: errorText(error) })
+    (value) => ({
+      ok: true,
+      value
+    }),
+    (error) => ({
+      ok: false,
+      error: errorText(error)
+    })
   );
 }
 
@@ -330,7 +322,7 @@ function truncate(value, maxLength) {
 }
 
 function errorText(error) {
-  return (error && (error.message || error.toString())) || "未知错误";
+  return error && (error.message || error.toString()) || "未知错误";
 }
 
 function escapeHtml(value) {
@@ -349,9 +341,9 @@ function respondJson(status, value) {
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-store, no-cache, must-revalidate",
         "Access-Control-Allow-Origin": "*",
-        "X-Content-Type-Options": "nosniff"
+        "X-Content-Type-Options": "nosniff",
       },
-      body: JSON.stringify(value)
-    }
+      body: JSON.stringify(value),
+    },
   });
 }

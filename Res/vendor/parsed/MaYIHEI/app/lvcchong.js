@@ -66,8 +66,8 @@ $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
 
 const CK_AUTH = "lvcchong_auth"; // refreshToken 等,抓取写入、每次签到自动滚动更新
 
-$.is_debug =
-  ($.isNode() ? process.env.IS_DEBUG : $.getdata("lvcchong_debug")) || "false";
+$.is_debug = ($.isNode() ? process.env.IS_DEBUG : $.getdata(
+  "lvcchong_debug")) || "false";
 $.messages = [];
 
 const HOST = "https://appapi.lvcchong.com";
@@ -79,7 +79,7 @@ const DEFAULTS = {
   deviceOs: "iOS",
   deviceOsVersion: "26.1",
   deviceName: "iPhone",
-  ownerId: "0"
+  ownerId: "0",
 };
 const UA_APP =
   "Charge/2.8.0 (com.lvcc.charge; build:1; iOS 26.1.0) Alamofire/5.8.0";
@@ -89,22 +89,18 @@ const UA_H5 =
 async function checkin() {
   const auth = $.getjson(CK_AUTH, {}) || {};
   if (!auth.refreshToken) {
-    throw new Error(
-      "未配置凭证,请先开抓包冷启驴充充 App 并进「积分中心/签到」页"
-    );
+    throw new Error("未配置凭证,请先开抓包冷启驴充充 App 并进「积分中心/签到」页");
   }
 
   // 标尺:记录这个 refreshToken 距签发多久(失败时一并打出来,用来量服务端宽限窗口)
   const ageMin = tokenAgeMin(auth.refreshToken);
-  $.log(
-    `[INFO] 当前 refreshToken 距签发 ${ageMin == null ? "?" : ageMin} 分钟`
-  );
+  $.log(`[INFO] 当前 refreshToken 距签发 ${ageMin == null ? "?" : ageMin} 分钟`);
 
   // 1) refreshToken 换新 token。返回里带【新的】refreshToken(滚动),必须写回,否则下次拿旧的就断链。
   const rf = await postForm(
-    "/accessToken/refresh/",
-    { refreshToken: auth.refreshToken },
-    {
+    "/accessToken/refresh/", {
+      refreshToken: auth.refreshToken
+    }, {
       channel_name: auth.channel || DEFAULTS.channel,
       app_version: auth.appVersion || DEFAULTS.appVersion,
       device_type: auth.deviceType || DEFAULTS.deviceType,
@@ -113,15 +109,15 @@ async function checkin() {
       device_name: auth.deviceName || DEFAULTS.deviceName,
       device_id: auth.deviceId || "",
       token: auth.userToken || "",
-      "User-Agent": UA_APP
+      "User-Agent": UA_APP,
     }
   );
   debug(rf, "accessToken/refresh");
   if (!rf || rf.code !== 200 || !rf.data || !rf.data.userToken) {
     throw new Error(
       `换 token 失败,refreshToken 失效(距签发 ${ageMin == null ? "?" : ageMin} 分钟): ` +
-        `${rf ? rf.message || $.toStr(rf) : "无响应"}\n` +
-        "👉 重新开抓包冷启 App 进「积分中心/签到」页重抓 Cookie"
+      `${rf ? rf.message || $.toStr(rf) : "无响应"}\n` +
+      "👉 重新开抓包冷启 App 进「积分中心/签到」页重抓 Cookie"
     );
   }
   auth.userToken = rf.data.userToken;
@@ -131,18 +127,16 @@ async function checkin() {
   // 刷新换回来的 token 多新?若仍是十几分钟的旧货,说明刷新没重置寿命(或被污染),是死穴
   $.log(
     `[INFO] token 已刷新并写回,新 refreshToken 距签发 ${tokenAgeMin(rf.data.refreshToken)} 分钟`
-  );
+    );
 
   // 2) app userToken 换积分 H5 专用 token(签到接口认这个)
   const ae = await postForm(
-    "/appBaseApi/h5/accessEntrance",
-    {
+    "/appBaseApi/h5/accessEntrance", {
       phone: auth.phone || "",
       userId: auth.userId || "",
       ownerId: auth.ownerId || DEFAULTS.ownerId,
       time: Date.now()
-    },
-    {
+    }, {
       token: auth.userToken,
       origin: "https://h5.lvcchong.com",
       referer: "https://h5.lvcchong.com/",
@@ -152,15 +146,14 @@ async function checkin() {
   debug(ae, "h5/accessEntrance");
   if (!ae || ae.code !== 200 || !ae.data || !ae.data.userToken) {
     throw new Error(
-      `换 H5 token 失败: ${ae ? ae.message || $.toStr(ae) : "无响应"}`
-    );
+      `换 H5 token 失败: ${ae ? ae.message || $.toStr(ae) : "无响应"}`);
   }
 
   // 3) 签到,body 固定 sourceType=3(抓包对齐),无签名
   const res = await postForm(
-    "/appBaseApi/scoreUser/sign/userSign",
-    { sourceType: 3 },
-    {
+    "/appBaseApi/scoreUser/sign/userSign", {
+      sourceType: 3
+    }, {
       token: ae.data.userToken,
       origin: "https://h5.lvcchong.com",
       referer: "https://h5.lvcchong.com/",
@@ -174,35 +167,27 @@ async function checkin() {
     const days = d.signDays != null ? `,累计 ${d.signDays} 天` : "";
     const got = d.score != null ? ` +${d.score} 积分` : "";
     $.messages.push(`✅ 签到成功${got}${days}`);
-    if (d.watchVideoScore)
-      $.messages.push(
-        `ℹ️ 看视频另可领 ${d.watchVideoScore} 积分(需手动看广告,脚本不做)`
-      );
-  } else if (
-    res &&
-    (res.code === 402 || /TOKEN|令牌/i.test(res.message || ""))
-  ) {
+    if (d.watchVideoScore) $.messages.push(
+      `ℹ️ 看视频另可领 ${d.watchVideoScore} 积分(需手动看广告,脚本不做)`);
+  } else if (res && (res.code === 402 || /TOKEN|令牌/i.test(res.message ||
+    ""))) {
     $.messages.push(
-      `⚠️ 签到时 token 过期(${res.message || 402}),下次 cron 会重试;反复出现请重抓 Cookie`
-    );
+      `⚠️ 签到时 token 过期(${res.message || 402}),下次 cron 会重试;反复出现请重抓 Cookie`);
   } else if (res && /已签|重复|签过/.test(res.message || "")) {
     $.messages.push("✨ 今日已签到");
   } else {
-    $.messages.push(
-      `❌ 签到失败: ${res ? res.message || $.toStr(res) : "无响应"}`
-    );
+    $.messages.push(`❌ 签到失败: ${res ? res.message || $.toStr(res) : "无响应"}`);
   }
 }
 
 // app 接口全是 application/x-www-form-urlencoded
 function postForm(path, form, extraHeaders) {
   return new Promise((resolve) => {
-    const headers = Object.assign(
-      {
+    const headers = Object.assign({
         "content-type": "application/x-www-form-urlencoded; charset=utf-8",
         accept: "*/*",
         "accept-language": "zh-CN,zh-Hans;q=0.9",
-        "x-lcc-self": "1" // 暗号:抓取脚本看到它就跳过,避免截到自己的流量污染存的 token
+        "x-lcc-self": "1", // 暗号:抓取脚本看到它就跳过,避免截到自己的流量污染存的 token
       },
       extraHeaders || {}
     );
@@ -211,7 +196,10 @@ function postForm(path, form, extraHeaders) {
       headers,
       body: buildForm(form)
     };
-    debug({ url: opts.url, body: opts.body }, `POST ${path}`);
+    debug({
+      url: opts.url,
+      body: opts.body
+    }, `POST ${path}`);
     $.post(opts, (err, resp, data) => {
       if (err) {
         $.log(`[ERROR] POST ${path}: ${$.toStr(err)}`);
@@ -222,8 +210,7 @@ function postForm(path, form, extraHeaders) {
         resolve(typeof data === "string" ? JSON.parse(data) : data);
       } catch (e) {
         $.log(
-          `[ERROR] 响应解析失败 ${path}: ${(data || "").substring(0, 300)}`
-        );
+          `[ERROR] 响应解析失败 ${path}: ${(data || "").substring(0, 300)}`);
         resolve(null);
       }
     });
@@ -318,9 +305,7 @@ function captureAuth() {
           auth.refreshToken = data.refreshToken;
           got.push("refreshToken");
         } else {
-          $.log(
-            `[capture] 忽略更旧的 refreshToken(新${newAge}分 > 存${oldAge}分)`
-          );
+          $.log(`[capture] 忽略更旧的 refreshToken(新${newAge}分 > 存${oldAge}分)`);
         }
       }
       if (data && data.userToken) auth.userToken = data.userToken;
@@ -330,7 +315,7 @@ function captureAuth() {
       const headers = lowerKeys($request.headers);
       const body = parseForm($request.body || "");
       if (/h5\/accessEntrance/.test(url)) {
-        if (body.phone) ((auth.phone = body.phone), got.push("phone"));
+        if (body.phone)(auth.phone = body.phone), got.push("phone");
         if (body.userId) auth.userId = body.userId;
         if (body.ownerId != null) auth.ownerId = body.ownerId;
       }
@@ -350,7 +335,7 @@ function captureAuth() {
     const ep = url.split("?")[0].split("/").pop();
     $.log(
       `[capture] ${isResp ? "resp" : "req"} ${ep} got=[${got.join(",") || "none"}]`
-    );
+      );
     if (!got.length) return;
     $.setjson(auth, CK_AUTH);
 
@@ -360,17 +345,9 @@ function captureAuth() {
     $.setdata(String(Date.now()), "lvcchong_notify_ts");
     const full = auth.refreshToken && auth.phone && auth.userId;
     if (full) {
-      $.msg(
-        $.name,
-        "✅ 驴充充 Cookie 获取成功",
-        "停 2 秒让它存到最新,然后立刻关 App"
-      );
+      $.msg($.name, "✅ 驴充充 Cookie 获取成功", "停 2 秒让它存到最新,然后立刻关 App");
     } else {
-      $.msg(
-        $.name,
-        "⏳ 驴充充 Cookie 还缺 " + missing(auth),
-        "杀进程冷启 App + 进积分签到页"
-      );
+      $.msg($.name, "⏳ 驴充充 Cookie 还缺 " + missing(auth), "杀进程冷启 App + 进积分签到页");
     }
   } catch (e) {
     $.log(`[ERROR] Cookie 抓取异常: ${e}`);
@@ -378,11 +355,9 @@ function captureAuth() {
 }
 
 function missing(auth) {
-  return [
-    !auth.refreshToken && "refreshToken",
-    !auth.phone && "phone",
-    !auth.userId && "userId"
-  ]
+  return [!auth.refreshToken && "refreshToken", !auth.phone && "phone", !auth
+      .userId && "userId"
+    ]
     .filter(Boolean)
     .join("/");
 }
@@ -411,9 +386,9 @@ function pick(auth, headers, dstKey, srcKey) {
 
 function lowerKeys(obj) {
   if (!obj) return {};
-  return Object.fromEntries(
-    Object.entries(obj).map(([k, v]) => [k.toLowerCase(), v])
-  );
+  return Object.fromEntries(Object.entries(obj).map(([k, v]) => [k
+  .toLowerCase(), v
+  ]));
 }
 
 // ============ 入口 ============
@@ -425,7 +400,7 @@ if (typeof $request !== "undefined" || typeof $response !== "undefined") {
   (async () => {
     await checkin();
   })()
-    .catch((e) => {
+  .catch((e) => {
       $.messages.push(e.message || String(e));
       $.logErr(e);
     })
@@ -436,4 +411,463 @@ if (typeof $request !== "undefined" || typeof $response !== "undefined") {
 }
 
 // prettier-ignore
-function Env(t,e){class s{constructor(t){this.env=t}send(t,e="GET"){t="string"==typeof t?{url:t}:t;let s=this.get;return"POST"===e&&(s=this.post),new Promise((e,a)=>{s.call(this,t,(t,s,r)=>{t?a(t):e(s)})})}get(t){return this.send.call(this.env,t)}post(t){return this.send.call(this.env,t,"POST")}}return new class{constructor(t,e){this.name=t,this.http=new s(this),this.data=null,this.dataFile="box.dat",this.logs=[],this.isMute=!1,this.isNeedRewrite=!1,this.logSeparator="\n",this.encoding="utf-8",this.startTime=(new Date).getTime(),Object.assign(this,e),this.log("",`🔔${this.name}, 开始!`)}getEnv(){return"undefined"!=typeof $environment&&$environment["surge-version"]?"Surge":"undefined"!=typeof $environment&&$environment["stash-version"]?"Stash":"undefined"!=typeof module&&module.exports?"Node.js":"undefined"!=typeof $task?"Quantumult X":"undefined"!=typeof $loon?"Loon":"undefined"!=typeof $rocket?"Shadowrocket":void 0}isNode(){return"Node.js"===this.getEnv()}isQuanX(){return"Quantumult X"===this.getEnv()}isSurge(){return"Surge"===this.getEnv()}isLoon(){return"Loon"===this.getEnv()}isShadowrocket(){return"Shadowrocket"===this.getEnv()}isStash(){return"Stash"===this.getEnv()}toObj(t,e=null){try{return JSON.parse(t)}catch{return e}}toStr(t,e=null){try{return JSON.stringify(t)}catch{return e}}getjson(t,e){let s=e;const a=this.getdata(t);if(a)try{s=JSON.parse(this.getdata(t))}catch{}return s}setjson(t,e){try{return this.setdata(JSON.stringify(t),e)}catch{return!1}}getScript(t){return new Promise(e=>{this.get({url:t},(t,s,a)=>e(a))})}loaddata(){if(!this.isNode())return{};{this.fs=this.fs?this.fs:require("fs"),this.path=this.path?this.path:require("path");const t=this.path.resolve(this.dataFile),e=this.path.resolve(process.cwd(),this.dataFile),s=this.fs.existsSync(t),a=!s&&this.fs.existsSync(e);if(!s&&!a)return{};{const a=s?t:e;try{return JSON.parse(this.fs.readFileSync(a))}catch(t){return{}}}}}writedata(){if(this.isNode()){this.fs=this.fs?this.fs:require("fs"),this.path=this.path?this.path:require("path");const t=this.path.resolve(this.dataFile),e=this.path.resolve(process.cwd(),this.dataFile),s=this.fs.existsSync(t),a=!s&&this.fs.existsSync(e),r=JSON.stringify(this.data);s?this.fs.writeFileSync(t,r):a?this.fs.writeFileSync(e,r):this.fs.writeFileSync(t,r)}}getdata(t){return this.getval(t)}setdata(t,e){return this.setval(t,e)}getval(t){switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":return $persistentStore.read(t);case"Quantumult X":return $prefs.valueForKey(t);case"Node.js":return this.data=this.loaddata(),this.data[t];default:return this.data&&this.data[t]||null}}setval(t,e){switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":return $persistentStore.write(t,e);case"Quantumult X":return $prefs.setValueForKey(t,e);case"Node.js":return this.data=this.loaddata(),this.data[e]=t,this.writedata(),!0;default:return this.data&&this.data[e]||null}}initGotEnv(t){this.got=this.got?this.got:require("got"),this.cktough=this.cktough?this.cktough:require("tough-cookie"),this.ckjar=this.ckjar?this.ckjar:new this.cktough.CookieJar,t&&(t.headers=t.headers?t.headers:{},void 0===t.headers.Cookie&&void 0===t.cookieJar&&(t.cookieJar=this.ckjar))}get(t,e=(()=>{})){switch(t.headers&&(delete t.headers["Content-Type"],delete t.headers["Content-Length"],delete t.headers["content-type"],delete t.headers["content-length"]),t.params&&(t.url+="?"+this.queryStr(t.params)),this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":default:this.isSurge()&&this.isNeedRewrite&&(t.headers=t.headers||{},Object.assign(t.headers,{"X-Surge-Skip-Scripting":!1})),$httpClient.get(t,(t,s,a)=>{!t&&s&&(s.body=a,s.statusCode=s.status?s.status:s.statusCode,s.status=s.statusCode),e(t,s,a)});break;case"Quantumult X":this.isNeedRewrite&&(t.opts=t.opts||{},Object.assign(t.opts,{hints:!1})),$task.fetch(t).then(t=>{const{statusCode:s,statusCode:a,headers:r,body:i,bodyBytes:o}=t;e(null,{status:s,statusCode:a,headers:r,body:i,bodyBytes:o},i,o)},t=>e(t&&t.error||"UndefinedError"));break;case"Node.js":let s=require("iconv-lite");this.initGotEnv(t),this.got(t).on("redirect",(t,e)=>{try{if(t.headers["set-cookie"]){const s=t.headers["set-cookie"].map(this.cktough.Cookie.parse).toString();s&&this.ckjar.setCookieSync(s,null),e.cookieJar=this.ckjar}}catch(t){this.logErr(t)}}).then(t=>{const{statusCode:a,statusCode:r,headers:i,rawBody:o}=t,n=s.decode(o,this.encoding);e(null,{status:a,statusCode:r,headers:i,rawBody:o,body:n},n)},t=>{const{message:a,response:r}=t;e(a,r,r&&s.decode(r.rawBody,this.encoding))})}}post(t,e=(()=>{})){const s=t.method?t.method.toLocaleLowerCase():"post";switch(t.body&&t.headers&&!t.headers["Content-Type"]&&!t.headers["content-type"]&&(t.headers["content-type"]="application/x-www-form-urlencoded"),t.headers&&(delete t.headers["Content-Length"],delete t.headers["content-length"]),this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":default:this.isSurge()&&this.isNeedRewrite&&(t.headers=t.headers||{},Object.assign(t.headers,{"X-Surge-Skip-Scripting":!1})),$httpClient[s](t,(t,s,a)=>{!t&&s&&(s.body=a,s.statusCode=s.status?s.status:s.statusCode,s.status=s.statusCode),e(t,s,a)});break;case"Quantumult X":t.method=s,this.isNeedRewrite&&(t.opts=t.opts||{},Object.assign(t.opts,{hints:!1})),$task.fetch(t).then(t=>{const{statusCode:s,statusCode:a,headers:r,body:i,bodyBytes:o}=t;e(null,{status:s,statusCode:a,headers:r,body:i,bodyBytes:o},i,o)},t=>e(t&&t.error||"UndefinedError"));break;case"Node.js":let a=require("iconv-lite");this.initGotEnv(t);const{url:r,...i}=t;this.got[s](r,i).then(t=>{const{statusCode:s,statusCode:r,headers:i,rawBody:o}=t,n=a.decode(o,this.encoding);e(null,{status:s,statusCode:r,headers:i,rawBody:o,body:n},n)},t=>{const{message:s,response:r}=t;e(s,r,r&&a.decode(r.rawBody,this.encoding))})}}time(t,e=null){const s=e?new Date(e):new Date;let a={"M+":s.getMonth()+1,"d+":s.getDate(),"H+":s.getHours(),"m+":s.getMinutes(),"s+":s.getSeconds(),"q+":Math.floor((s.getMonth()+3)/3),S:s.getMilliseconds()};/(y+)/.test(t)&&(t=t.replace(RegExp.$1,(s.getFullYear()+"").substr(4-RegExp.$1.length)));for(let e in a)new RegExp("("+e+")").test(t)&&(t=t.replace(RegExp.$1,1==RegExp.$1.length?a[e]:("00"+a[e]).substr((""+a[e]).length)));return t}queryStr(t){let e="";for(const s in t){let a=t[s];null!=a&&""!==a&&("object"==typeof a&&(a=JSON.stringify(a)),e+=`${s}=${a}&`)}return e=e.substring(0,e.length-1),e}msg(e=t,s="",a="",r){const i=t=>{switch(typeof t){case void 0:return t;case"string":switch(this.getEnv()){case"Surge":case"Stash":default:return{url:t};case"Loon":case"Shadowrocket":return t;case"Quantumult X":return{"open-url":t};case"Node.js":return}case"object":switch(this.getEnv()){case"Surge":case"Stash":case"Shadowrocket":default:{let e=t.url||t.openUrl||t["open-url"];return{url:e}}case"Loon":{let e=t.openUrl||t.url||t["open-url"],s=t.mediaUrl||t["media-url"];return{openUrl:e,mediaUrl:s}}case"Quantumult X":{let e=t["open-url"]||t.url||t.openUrl,s=t["media-url"]||t.mediaUrl,a=t["update-pasteboard"]||t.updatePasteboard;return{"open-url":e,"media-url":s,"update-pasteboard":a}}case"Node.js":return}default:return}};if(!this.isMute)switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":default:$notification.post(e,s,a,i(r));break;case"Quantumult X":$notify(e,s,a,i(r));break;case"Node.js":}if(!this.isMuteLog){let t=["","==============📣系统通知📣=============="];t.push(e),s&&t.push(s),a&&t.push(a),console.log(t.join("\n")),this.logs=this.logs.concat(t)}}log(...t){t.length>0&&(this.logs=[...this.logs,...t]),console.log(t.join(this.logSeparator))}logErr(t,e){switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Quantumult X":default:this.log("",`❗️${this.name}, 错误!`,t);break;case"Node.js":this.log("",`❗️${this.name}, 错误!`,t.stack)}}wait(t){return new Promise(e=>setTimeout(e,t))}done(t={}){const e=(new Date).getTime(),s=(e-this.startTime)/1e3;switch(this.log("",`🔔${this.name}, 结束! 🕛 ${s} 秒`),this.log(),this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Quantumult X":default:$done(t);break;case"Node.js":process.exit(1)}}}(t,e)}
+function Env(t, e) {
+  class s {
+    constructor(t) {
+      this.env = t
+    }
+    send(t, e = "GET") {
+      t = "string" == typeof t ? {
+        url: t
+      } : t;
+      let s = this.get;
+      return "POST" === e && (s = this.post), new Promise((e, a) => {
+        s.call(this, t, (t, s, r) => {
+          t ? a(t) : e(s)
+        })
+      })
+    }
+    get(t) {
+      return this.send.call(this.env, t)
+    }
+    post(t) {
+      return this.send.call(this.env, t, "POST")
+    }
+  }
+  return new class {
+    constructor(t, e) {
+      this.name = t, this.http = new s(this), this.data = null, this
+        .dataFile = "box.dat", this.logs = [], this.isMute = !1, this
+        .isNeedRewrite = !1, this.logSeparator = "\n", this.encoding =
+        "utf-8", this.startTime = (new Date).getTime(), Object.assign(this,
+          e), this.log("", `🔔${this.name}, 开始!`)
+    }
+    getEnv() {
+      return "undefined" != typeof $environment && $environment[
+          "surge-version"] ? "Surge" : "undefined" != typeof $environment &&
+        $environment["stash-version"] ? "Stash" : "undefined" !=
+        typeof module && module.exports ? "Node.js" : "undefined" !=
+        typeof $task ? "Quantumult X" : "undefined" != typeof $loon ?
+        "Loon" : "undefined" != typeof $rocket ? "Shadowrocket" : void 0
+    }
+    isNode() {
+      return "Node.js" === this.getEnv()
+    }
+    isQuanX() {
+      return "Quantumult X" === this.getEnv()
+    }
+    isSurge() {
+      return "Surge" === this.getEnv()
+    }
+    isLoon() {
+      return "Loon" === this.getEnv()
+    }
+    isShadowrocket() {
+      return "Shadowrocket" === this.getEnv()
+    }
+    isStash() {
+      return "Stash" === this.getEnv()
+    }
+    toObj(t, e = null) {
+      try {
+        return JSON.parse(t)
+      } catch {
+        return e
+      }
+    }
+    toStr(t, e = null) {
+      try {
+        return JSON.stringify(t)
+      } catch {
+        return e
+      }
+    }
+    getjson(t, e) {
+      let s = e;
+      const a = this.getdata(t);
+      if (a) try {
+        s = JSON.parse(this.getdata(t))
+      } catch {}
+      return s
+    }
+    setjson(t, e) {
+      try {
+        return this.setdata(JSON.stringify(t), e)
+      } catch {
+        return !1
+      }
+    }
+    getScript(t) {
+      return new Promise(e => {
+        this.get({
+          url: t
+        }, (t, s, a) => e(a))
+      })
+    }
+    loaddata() {
+      if (!this.isNode()) return {};
+      {
+        this.fs = this.fs ? this.fs : require("fs"), this.path = this.path ?
+          this.path : require("path");
+        const t = this.path.resolve(this.dataFile),
+          e = this.path.resolve(process.cwd(), this.dataFile),
+          s = this.fs.existsSync(t),
+          a = !s && this.fs.existsSync(e);
+        if (!s && !a) return {};
+        {
+          const a = s ? t : e;
+          try {
+            return JSON.parse(this.fs.readFileSync(a))
+          } catch (t) {
+            return {}
+          }
+        }
+      }
+    }
+    writedata() {
+      if (this.isNode()) {
+        this.fs = this.fs ? this.fs : require("fs"), this.path = this.path ?
+          this.path : require("path");
+        const t = this.path.resolve(this.dataFile),
+          e = this.path.resolve(process.cwd(), this.dataFile),
+          s = this.fs.existsSync(t),
+          a = !s && this.fs.existsSync(e),
+          r = JSON.stringify(this.data);
+        s ? this.fs.writeFileSync(t, r) : a ? this.fs.writeFileSync(e, r) :
+          this.fs.writeFileSync(t, r)
+      }
+    }
+    getdata(t) {
+      return this.getval(t)
+    }
+    setdata(t, e) {
+      return this.setval(t, e)
+    }
+    getval(t) {
+      switch (this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+          return $persistentStore.read(t);
+        case "Quantumult X":
+          return $prefs.valueForKey(t);
+        case "Node.js":
+          return this.data = this.loaddata(), this.data[t];
+        default:
+          return this.data && this.data[t] || null
+      }
+    }
+    setval(t, e) {
+      switch (this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+          return $persistentStore.write(t, e);
+        case "Quantumult X":
+          return $prefs.setValueForKey(t, e);
+        case "Node.js":
+          return this.data = this.loaddata(), this.data[e] = t, this
+            .writedata(), !0;
+        default:
+          return this.data && this.data[e] || null
+      }
+    }
+    initGotEnv(t) {
+      this.got = this.got ? this.got : require("got"), this.cktough = this
+        .cktough ? this.cktough : require("tough-cookie"), this.ckjar = this
+        .ckjar ? this.ckjar : new this.cktough.CookieJar, t && (t.headers =
+          t.headers ? t.headers : {}, void 0 === t.headers.Cookie &&
+          void 0 === t.cookieJar && (t.cookieJar = this.ckjar))
+    }
+    get(t, e = (() => {})) {
+      switch (t.headers && (delete t.headers["Content-Type"], delete t
+          .headers["Content-Length"], delete t.headers["content-type"],
+          delete t.headers["content-length"]), t.params && (t.url += "?" +
+          this.queryStr(t.params)), this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+        default:
+          this.isSurge() && this.isNeedRewrite && (t.headers = t.headers ||
+          {}, Object.assign(t.headers, {
+            "X-Surge-Skip-Scripting": !1
+          })), $httpClient.get(t, (t, s, a) => {
+            !t && s && (s.body = a, s.statusCode = s.status ? s.status :
+              s.statusCode, s.status = s.statusCode), e(t, s, a)
+          });
+          break;
+        case "Quantumult X":
+          this.isNeedRewrite && (t.opts = t.opts || {}, Object.assign(t
+            .opts, {
+              hints: !1
+            })), $task.fetch(t).then(t => {
+            const {
+              statusCode: s,
+              statusCode: a,
+              headers: r,
+              body: i,
+              bodyBytes: o
+            } = t;
+            e(null, {
+              status: s,
+              statusCode: a,
+              headers: r,
+              body: i,
+              bodyBytes: o
+            }, i, o)
+          }, t => e(t && t.error || "UndefinedError"));
+          break;
+        case "Node.js":
+          let s = require("iconv-lite");
+          this.initGotEnv(t), this.got(t).on("redirect", (t, e) => {
+            try {
+              if (t.headers["set-cookie"]) {
+                const s = t.headers["set-cookie"].map(this.cktough
+                  .Cookie.parse).toString();
+                s && this.ckjar.setCookieSync(s, null), e.cookieJar =
+                  this.ckjar
+              }
+            } catch (t) {
+              this.logErr(t)
+            }
+          }).then(t => {
+            const {
+              statusCode: a,
+              statusCode: r,
+              headers: i,
+              rawBody: o
+            } = t, n = s.decode(o, this.encoding);
+            e(null, {
+              status: a,
+              statusCode: r,
+              headers: i,
+              rawBody: o,
+              body: n
+            }, n)
+          }, t => {
+            const {
+              message: a,
+              response: r
+            } = t;
+            e(a, r, r && s.decode(r.rawBody, this.encoding))
+          })
+      }
+    }
+    post(t, e = (() => {})) {
+      const s = t.method ? t.method.toLocaleLowerCase() : "post";
+      switch (t.body && t.headers && !t.headers["Content-Type"] && !t
+        .headers["content-type"] && (t.headers["content-type"] =
+          "application/x-www-form-urlencoded"), t.headers && (delete t
+          .headers["Content-Length"], delete t.headers["content-length"]),
+        this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+        default:
+          this.isSurge() && this.isNeedRewrite && (t.headers = t.headers ||
+          {}, Object.assign(t.headers, {
+            "X-Surge-Skip-Scripting": !1
+          })), $httpClient[s](t, (t, s, a) => {
+            !t && s && (s.body = a, s.statusCode = s.status ? s.status :
+              s.statusCode, s.status = s.statusCode), e(t, s, a)
+          });
+          break;
+        case "Quantumult X":
+          t.method = s, this.isNeedRewrite && (t.opts = t.opts || {}, Object
+            .assign(t.opts, {
+              hints: !1
+            })), $task.fetch(t).then(t => {
+            const {
+              statusCode: s,
+              statusCode: a,
+              headers: r,
+              body: i,
+              bodyBytes: o
+            } = t;
+            e(null, {
+              status: s,
+              statusCode: a,
+              headers: r,
+              body: i,
+              bodyBytes: o
+            }, i, o)
+          }, t => e(t && t.error || "UndefinedError"));
+          break;
+        case "Node.js":
+          let a = require("iconv-lite");
+          this.initGotEnv(t);
+          const {
+            url: r, ...i
+          } = t;
+          this.got[s](r, i).then(t => {
+            const {
+              statusCode: s,
+              statusCode: r,
+              headers: i,
+              rawBody: o
+            } = t, n = a.decode(o, this.encoding);
+            e(null, {
+              status: s,
+              statusCode: r,
+              headers: i,
+              rawBody: o,
+              body: n
+            }, n)
+          }, t => {
+            const {
+              message: s,
+              response: r
+            } = t;
+            e(s, r, r && a.decode(r.rawBody, this.encoding))
+          })
+      }
+    }
+    time(t, e = null) {
+      const s = e ? new Date(e) : new Date;
+      let a = {
+        "M+": s.getMonth() + 1,
+        "d+": s.getDate(),
+        "H+": s.getHours(),
+        "m+": s.getMinutes(),
+        "s+": s.getSeconds(),
+        "q+": Math.floor((s.getMonth() + 3) / 3),
+        S: s.getMilliseconds()
+      };
+      /(y+)/.test(t) && (t = t.replace(RegExp.$1, (s.getFullYear() + "")
+        .substr(4 - RegExp.$1.length)));
+      for (let e in a) new RegExp("(" + e + ")").test(t) && (t = t.replace(
+        RegExp.$1, 1 == RegExp.$1.length ? a[e] : ("00" + a[e]).substr((
+          "" + a[e]).length)));
+      return t
+    }
+    queryStr(t) {
+      let e = "";
+      for (const s in t) {
+        let a = t[s];
+        null != a && "" !== a && ("object" == typeof a && (a = JSON
+          .stringify(a)), e += `${s}=${a}&`)
+      }
+      return e = e.substring(0, e.length - 1), e
+    }
+    msg(e = t, s = "", a = "", r) {
+      const i = t => {
+        switch (typeof t) {
+          case void 0:
+            return t;
+          case "string":
+            switch (this.getEnv()) {
+              case "Surge":
+              case "Stash":
+              default:
+                return {
+                  url: t
+                };
+              case "Loon":
+              case "Shadowrocket":
+                return t;
+              case "Quantumult X":
+                return {
+                  "open-url": t
+                };
+              case "Node.js":
+                return
+            }
+          case "object":
+            switch (this.getEnv()) {
+              case "Surge":
+              case "Stash":
+              case "Shadowrocket":
+              default: {
+                let e = t.url || t.openUrl || t["open-url"];
+                return {
+                  url: e
+                }
+              }
+              case "Loon": {
+                let e = t.openUrl || t.url || t["open-url"],
+                  s = t.mediaUrl || t["media-url"];
+                return {
+                  openUrl: e,
+                  mediaUrl: s
+                }
+              }
+              case "Quantumult X": {
+                let e = t["open-url"] || t.url || t.openUrl,
+                  s = t["media-url"] || t.mediaUrl,
+                  a = t["update-pasteboard"] || t.updatePasteboard;
+                return {
+                  "open-url": e,
+                  "media-url": s,
+                  "update-pasteboard": a
+                }
+              }
+              case "Node.js":
+                return
+            }
+          default:
+            return
+        }
+      };
+      if (!this.isMute) switch (this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+        default:
+          $notification.post(e, s, a, i(r));
+          break;
+        case "Quantumult X":
+          $notify(e, s, a, i(r));
+          break;
+        case "Node.js":
+      }
+      if (!this.isMuteLog) {
+        let t = ["", "==============📣系统通知📣=============="];
+        t.push(e), s && t.push(s), a && t.push(a), console.log(t.join(
+          "\n")), this.logs = this.logs.concat(t)
+      }
+    }
+    log(...t) {
+      t.length > 0 && (this.logs = [...this.logs, ...t]), console.log(t
+        .join(this.logSeparator))
+    }
+    logErr(t, e) {
+      switch (this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+        case "Quantumult X":
+        default:
+          this.log("", `❗️${this.name}, 错误!`, t);
+          break;
+        case "Node.js":
+          this.log("", `❗️${this.name}, 错误!`, t.stack)
+      }
+    }
+    wait(t) {
+      return new Promise(e => setTimeout(e, t))
+    }
+    done(t = {}) {
+      const e = (new Date).getTime(),
+        s = (e - this.startTime) / 1e3;
+      switch (this.log("", `🔔${this.name}, 结束! 🕛 ${s} 秒`), this.log(),
+        this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+        case "Quantumult X":
+        default:
+          $done(t);
+          break;
+        case "Node.js":
+          process.exit(1)
+      }
+    }
+  }(t, e)
+}

@@ -55,31 +55,31 @@
 const $ = new Env("扫描全能王");
 
 // 签到合集开启「统一通知」时不单独弹通知,结果由签到汇总统一发送
-$.merge =
-  typeof $argument === "object" && !!$argument && $argument.merge === true;
-if ($.merge)
-  $.msg = (...a) =>
-    console.log(a.filter((x) => typeof x === "string" && x).join("\n"));
+$.merge = typeof $argument === "object" && !!$argument && $argument.merge ===
+  true;
+if ($.merge) $.msg = (...a) => console.log(a.filter((x) => typeof x ===
+  "string" && x).join("\n"));
 
 const SCRIPT_VERSION = "2026-10-28.r3";
 $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
 
-const CK_KEY = "camscanner_data";
-const APP_SECRET = "intsig_v2_84ee85cdaaaf1867";
-const CLIENT = "iPhone-iPhone";
-const CLIENT_APP = "CamScanner_IP_FREE@7.19.5.2606111943"; // raw value; @ encodes to %40 in sign
-const APP_VER = "7.19.5.2606111943";
-const COUNTRY = "cn";
-const LANGUAGE = "zh-cn";
-const TIME_ZONE = "8";
+const CK_KEY = 'camscanner_data';
+const APP_SECRET = 'intsig_v2_84ee85cdaaaf1867';
+const CLIENT = 'iPhone-iPhone';
+const CLIENT_APP =
+'CamScanner_IP_FREE@7.19.5.2606111943'; // raw value; @ encodes to %40 in sign
+const APP_VER = '7.19.5.2606111943';
+const COUNTRY = 'cn';
+const LANGUAGE = 'zh-cn';
+const TIME_ZONE = '8';
 
 const PRIZE_NAME = {
-  storage_50m: "50M 云存储",
-  storage_100m: "100M 云存储",
-  pad_coupon_20: "Pad 20元优惠券",
-  cs_privilege_printer_coupon: "打印机优惠券",
-  vip_7day: "7天 VIP",
-  vip_30day: "30天 VIP"
+  storage_50m: '50M 云存储',
+  storage_100m: '100M 云存储',
+  pad_coupon_20: 'Pad 20元优惠券',
+  cs_privilege_printer_coupon: '打印机优惠券',
+  vip_7day: '7天 VIP',
+  vip_30day: '30天 VIP',
 };
 
 // 调试日志:BoxJS 设 camscanner_debug=true 才打印接口原始响应
@@ -87,7 +87,7 @@ function debug(content, title = "debug") {
   if (($.getdata("camscanner_debug") || "false") !== "true") return;
   $.log(
     `\n----- ${title} -----\n${typeof content === "string" ? content : JSON.stringify(content)}\n----- end -----`
-  );
+    );
 }
 
 (async () => {
@@ -102,12 +102,9 @@ function debug(content, title = "debug") {
 
   const ckRaw = $.getdata(CK_KEY);
   if (!ckRaw) {
-    saveStatus("none", "未抓取 Cookie");
-    $.msg(
-      "扫描全能王",
-      "🚫 缺少 Cookie",
-      "请先开启 Cookie 抓取脚本,然后打开扫描全能王 APP 任意页面停留几秒"
-    );
+    saveStatus('none', '未抓取 Cookie');
+    $.msg('扫描全能王', '🚫 缺少 Cookie',
+      '请先开启 Cookie 抓取脚本,然后打开扫描全能王 APP 任意页面停留几秒');
     $.done();
     return;
   }
@@ -116,20 +113,22 @@ function debug(content, title = "debug") {
   try {
     ck = JSON.parse(ckRaw);
   } catch (e) {
-    saveStatus("cookie", "Cookie 格式错误");
-    $.msg("扫描全能王", "🚫 Cookie 格式错误", "请重新抓取");
+    saveStatus('cookie', 'Cookie 格式错误');
+    $.msg('扫描全能王', '🚫 Cookie 格式错误', '请重新抓取');
     $.done();
     return;
   }
 
-  const { token, cs_ept_d, client_id } = ck;
+  const {
+    token,
+    cs_ept_d,
+    client_id
+  } = ck;
   if (!token || !cs_ept_d || !client_id) {
-    saveStatus("cookie", "Cookie 不完整");
-    $.msg(
-      "扫描全能王",
-      "🚫 Cookie 不完整",
-      `缺少: ${[!token && "token", !cs_ept_d && "cs_ept_d", !client_id && "client_id"].filter(Boolean).join(",")} — 请重新抓取`
-    );
+    saveStatus('cookie', 'Cookie 不完整');
+    $.msg('扫描全能王', '🚫 Cookie 不完整',
+      `缺少: ${[!token && 'token', !cs_ept_d && 'cs_ept_d', !client_id && 'client_id'].filter(Boolean).join(',')} — 请重新抓取`
+      );
     $.done();
     return;
   }
@@ -138,33 +137,25 @@ function debug(content, title = "debug") {
     // 1. 查今日剩余次数
     const infoRes = await getLotteryInfo(token, cs_ept_d);
     if (isTokenError(infoRes)) {
-      saveStatus("cookie", "Token 已失效");
-      $.msg(
-        "扫描全能王",
-        "🚫 Token 已失效",
-        "请重新打开扫描全能王 APP 任意页面停留几秒,重新抓取 Cookie"
-      );
+      saveStatus('cookie', 'Token 已失效');
+      $.msg('扫描全能王', '🚫 Token 已失效',
+        '请重新打开扫描全能王 APP 任意页面停留几秒,重新抓取 Cookie');
       $.done();
       return;
     }
     const info = infoRes && infoRes.data ? infoRes.data : null;
     if (!info || info.day_count == null) {
-      saveStatus("fail", `查询次数失败 ${JSON.stringify(infoRes)}`);
-      $.msg(
-        "扫描全能王",
-        "⚠️ 查询次数失败",
-        `服务端返回: ${JSON.stringify(infoRes).slice(0, 120)}`
-      );
+      saveStatus('fail', `查询次数失败 ${JSON.stringify(infoRes)}`);
+      $.msg('扫描全能王', '⚠️ 查询次数失败',
+        `服务端返回: ${JSON.stringify(infoRes).slice(0, 120)}`);
       $.done();
       return;
     }
-    $.log(
-      `[INFO] 今日剩余: ${info.day_count} 次 / 本周累计: ${info.week_count} 次`
-    );
+    $.log(`[INFO] 今日剩余: ${info.day_count} 次 / 本周累计: ${info.week_count} 次`);
 
     if (info.day_count <= 0) {
-      saveStatus("ok", "今日已抽完");
-      $.msg("扫描全能王", "✅ 今日已抽完", `本周累计 ${info.week_count} 次`);
+      saveStatus('ok', '今日已抽完');
+      $.msg('扫描全能王', '✅ 今日已抽完', `本周累计 ${info.week_count} 次`);
       $.done();
       return;
     }
@@ -175,10 +166,11 @@ function debug(content, title = "debug") {
       $.log(`[INFO] 第 ${i + 1} 次抽奖...`);
 
       // 2a. 拿 lottery_code(原生接口,需签名);遇限频(109)重试一次
-      const codeRes = await withRetry(() => getLotteryCode(token, client_id));
+      const codeRes = await withRetry(() => getLotteryCode(token,
+        client_id));
       if (isTokenError(codeRes)) {
-        saveStatus("cookie", "Token 已失效");
-        $.msg("扫描全能王", "🚫 Token 已失效", "请重新抓取 Cookie");
+        saveStatus('cookie', 'Token 已失效');
+        $.msg('扫描全能王', '🚫 Token 已失效', '请重新抓取 Cookie');
         $.done();
         return;
       }
@@ -186,14 +178,13 @@ function debug(content, title = "debug") {
       if (!codeData || !codeData.lottery_code) {
         $.log(`[WARN] 第 ${i + 1} 次获取 lottery_code 失败`);
         debug(JSON.stringify(codeRes), `第${i + 1}次取码响应`);
-        prizes.push("❓ 取码失败");
+        prizes.push('❓ 取码失败');
         break;
       }
 
       // 2b. 用 lottery_code 抽奖(H5 接口);同样对限频重试
-      const drawRes = await withRetry(() =>
-        drawLottery(token, cs_ept_d, codeData.lottery_code)
-      );
+      const drawRes = await withRetry(() => drawLottery(token, cs_ept_d,
+        codeData.lottery_code));
       const item = drawRes && drawRes.data ? drawRes.data.item : undefined;
       if (item) {
         prizes.push(PRIZE_NAME[item] || item);
@@ -201,24 +192,21 @@ function debug(content, title = "debug") {
       } else {
         $.log(`[WARN] 第 ${i + 1} 次抽奖异常`);
         debug(JSON.stringify(drawRes), `第${i + 1}次抽奖响应`);
-        prizes.push("❓ 异常");
+        prizes.push('❓ 异常');
       }
 
       // 拉开间隔避限频
       if (i < info.day_count - 1) await sleep(4000);
     }
 
-    const summary = prizes.map((p, i) => `第${i + 1}次: ${p}`).join(" · ");
-    saveStatus("ok", `抽奖 ${prizes.length} 次:${prizes.join("、")}`);
-    $.msg(
-      "扫描全能王",
-      `🎰 今日抽奖完成(${prizes.length}/${info.day_count} 次)`,
-      summary
-    );
+    const summary = prizes.map((p, i) => `第${i + 1}次: ${p}`).join(' · ');
+    saveStatus('ok', `抽奖 ${prizes.length} 次:${prizes.join('、')}`);
+    $.msg('扫描全能王', `🎰 今日抽奖完成(${prizes.length}/${info.day_count} 次)`,
+      summary);
   } catch (e) {
-    $.log("[ERROR] " + e);
-    saveStatus("fail", String(e));
-    $.msg("扫描全能王", "⚠️ 脚本运行异常", String(e).slice(0, 100));
+    $.log('[ERROR] ' + e);
+    saveStatus('fail', String(e));
+    $.msg('扫描全能王', '⚠️ 脚本运行异常', String(e).slice(0, 100));
   }
 
   $.done();
@@ -230,38 +218,31 @@ function debug(content, title = "debug") {
 function saveStatus(s, msg) {
   msg = String(msg).slice(0, 100);
   // 服务器明确提示登录过期的失败,按需要重新抓取处理
-  if (
-    s === "fail" &&
-    /过期|重新登录|未登录|请登录|登录失效|登录已失效|token\s*(失效|过期|无效)|not\s*login/i.test(
-      msg
-    )
-  )
-    s = "cookie";
+  if (s === 'fail' &&
+    /过期|重新登录|未登录|请登录|登录失效|登录已失效|token\s*(失效|过期|无效)|not\s*login/i.test(msg)) s =
+    'cookie';
   // 同一天已有带奖励的成功记录时,再次运行得到的「今日已签」不覆盖它的奖励文字,只合并本次的资产等信息
   let keep = null;
-  if (s === "ok" && /^今日已/.test(msg)) {
+  if (s === 'ok' && /^今日已/.test(msg)) {
     const day = (t) => new Date(t + 8 * 3600 * 1000).toISOString().slice(0, 10);
     let old = null;
     try {
-      old = JSON.parse($.getdata("camscanner_status") || "null");
+      old = JSON.parse($.getdata('camscanner_status') || 'null');
     } catch (e) {}
-    if (
-      old &&
-      old.s === "ok" &&
-      !/^今日已/.test(old.msg) &&
-      day(old.t) === day(Date.now())
-    )
-      keep = old;
+    if (old && old.s === 'ok' && !/^今日已/.test(old.msg) && day(old.t) === day(
+        Date.now())) keep = old;
   }
-  checkinReport(
-    "camscanner_status",
-    keep ? keepReward(keep, { s, msg }) : { s, msg },
-    {
-      name: "扫描全能王",
-      author: "MaYIHEI",
-      open: "https://apps.apple.com/app/id388627783"
-    }
-  );
+  checkinReport('camscanner_status', keep ? keepReward(keep, {
+    s,
+    msg
+  }) : {
+    s,
+    msg
+  }, {
+    name: '扫描全能王',
+    author: 'MaYIHEI',
+    open: 'https://apps.apple.com/app/id388627783'
+  });
 }
 
 // intsig 约定:成功 ret 为 0 或 "200"(类型不统一,统一转字符串比对)
@@ -269,18 +250,19 @@ function saveStatus(s, msg) {
 function isTokenError(res) {
   if (!res) return false;
   const ret = String(res.ret);
-  return ret === "105" || ret === "116" || /token/i.test(res.err || "");
+  return ret === '105' || ret === '116' || /token/i.test(res.err || '');
 }
+
 function isRateLimit(res) {
   if (!res) return false;
-  return String(res.ret) === "109" || /frequent|频繁/i.test(res.err || "");
+  return String(res.ret) === '109' || /frequent|频繁/i.test(res.err || '');
 }
 
 // 仅对限频(109)重试一次,等 5s——别让一次抽奖机会被静默吞掉
 async function withRetry(fn) {
   let res = await fn();
   if (isRateLimit(res)) {
-    $.log("[WARN] 触发限频(109),等待 5s 后重试一次");
+    $.log('[WARN] 触发限频(109),等待 5s 后重试一次');
     await sleep(5000);
     res = await fn();
   }
@@ -290,8 +272,7 @@ async function withRetry(fn) {
 // ── API ──────────────────────────────────────────────────────────────────────
 
 function getLotteryInfo(token, cs_ept_d) {
-  const url =
-    "https://api-cs.intsig.net/user/cs/reward/big_lottery?" +
+  const url = 'https://api-cs.intsig.net/user/cs/reward/big_lottery?' +
     `cs_ept_d=${enc(cs_ept_d)}&lottery_for_new=1&time_zone=${TIME_ZONE}&token=${enc(token)}`;
   return get(url, h5Headers());
 }
@@ -304,10 +285,10 @@ async function getLotteryCode(token, client_id) {
     client_id: client_id,
     country: COUNTRY,
     language: LANGUAGE,
-    method: "get_lottery_code",
+    method: 'get_lottery_code',
     time_zone: TIME_ZONE,
     timestamp: ts,
-    token: token
+    token: token,
   };
   const sign = computeSign(params);
 
@@ -320,20 +301,18 @@ async function getLotteryCode(token, client_id) {
 function drawLottery(token, cs_ept_d, lottery_code) {
   const params = {
     app_version: APP_VER,
-    award_id: "big_lottery_award",
+    award_id: 'big_lottery_award',
     client_app: CLIENT_APP,
     country: COUNTRY,
     cs_ept_d: cs_ept_d,
     language: LANGUAGE,
     lottery_code: String(lottery_code),
-    lottery_for_new: "1",
+    lottery_for_new: '1',
     time_zone: TIME_ZONE,
-    token: token
+    token: token,
   };
-  const qs = Object.keys(params)
-    .sort()
-    .map((k) => `${k}=${enc(params[k])}`)
-    .join("&");
+  const qs = Object.keys(params).sort().map(k => `${k}=${enc(params[k])}`).join(
+    '&');
   const url = `https://api-cs.intsig.net/user/cs/reward/lottery?${qs}`;
   return get(url, h5Headers());
 }
@@ -342,54 +321,54 @@ function drawLottery(token, cs_ept_d, lottery_code) {
 
 function computeSign(params) {
   const keys = Object.keys(params).sort();
-  const plain =
-    keys.map((k) => `${k}=${enc(String(params[k]))}`).join("&") + APP_SECRET;
+  const plain = keys.map(k => `${k}=${enc(String(params[k]))}`).join('&') +
+    APP_SECRET;
   return md5Hex(plain);
 }
 
 // 构建 URL query:client_app 特殊处理——@ 在 sign 里是 %40,放 URL 时要双编码成 %2540
 // 使服务端解码一次后得到 %40,再算 sign 时就能对上
 function buildQS(params, sign) {
-  const parts = Object.keys(params)
-    .sort()
-    .map((k) => {
-      if (k === "client_app") {
-        // raw CLIENT_APP = "CamScanner_IP_FREE@7.19.5.2606111943"
-        // 双编码: @ → %40 → %2540
-        return `client_app=${CLIENT_APP.replace("@", "%2540")}`;
-      }
-      return `${k}=${enc(String(params[k]))}`;
-    });
+  const parts = Object.keys(params).sort().map(k => {
+    if (k === 'client_app') {
+      // raw CLIENT_APP = "CamScanner_IP_FREE@7.19.5.2606111943"
+      // 双编码: @ → %40 → %2540
+      return `client_app=${CLIENT_APP.replace('@', '%2540')}`;
+    }
+    return `${k}=${enc(String(params[k]))}`;
+  });
   parts.push(`sign=${sign}`);
-  return parts.join("&");
+  return parts.join('&');
 }
 
 // ── HTTP helpers ─────────────────────────────────────────────────────────────
 
 function h5Headers() {
   return {
-    Origin: "https://mo.camscanner.com",
-    Referer: "https://mo.camscanner.com/",
-    "User-Agent":
-      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
-    Accept: "application/json, text/plain, */*",
-    "Accept-Language": "zh-CN,zh-Hans;q=0.9"
+    'Origin': 'https://mo.camscanner.com',
+    'Referer': 'https://mo.camscanner.com/',
+    'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
+    'Accept': 'application/json, text/plain, */*',
+    'Accept-Language': 'zh-CN,zh-Hans;q=0.9',
   };
 }
 
 function nativeHeaders(token) {
   return {
-    "x-is-token": token,
-    "x-is-request-id": randomUUID(),
-    Accept: "*/*",
-    "User-Agent": `CamScanner_Lite/${APP_VER.split(".").slice(0, 3).join(".")} (iPhone; iOS 26.1; Scale/3.00)`,
-    "Accept-Language": "zh-Hans-CN;q=1"
+    'x-is-token': token,
+    'x-is-request-id': randomUUID(),
+    'Accept': '*/*',
+    'User-Agent': `CamScanner_Lite/${APP_VER.split('.').slice(0, 3).join('.')} (iPhone; iOS 26.1; Scale/3.00)`,
+    'Accept-Language': 'zh-Hans-CN;q=1',
   };
 }
 
 function get(url, headers) {
   return new Promise((resolve, reject) => {
-    const opts = { url, headers };
+    const opts = {
+      url,
+      headers
+    };
     const cb = (err, resp, body) => {
       if (err) {
         $.log(`[HTTP ERROR] ${err}\nURL: ${url}`);
@@ -398,33 +377,36 @@ function get(url, headers) {
       try {
         const j = JSON.parse(body);
         // 原始响应只在调试模式打印(BoxJS camscanner_debug=true),平时不刷屏
-        debug(body.slice(0, 300), url.split("?")[0].split("/").pop());
+        debug(body.slice(0, 300), url.split('?')[0].split('/').pop());
         // 返回完整对象({ret, err, data}),让调用方自行判错+拆包
         return resolve(j);
       } catch (e) {
         $.log(`[HTTP PARSE ERROR] ${body.slice(0, 300)}`);
-        return reject(new Error("JSON parse error"));
+        return reject(new Error('JSON parse error'));
       }
     };
     if ($.isQuanX()) {
-      $task.fetch({ method: "GET", url, headers }).then(
-        (r) => cb(null, r, r.body),
-        (e) => cb(e)
-      );
+      $task.fetch({
+        method: 'GET',
+        url,
+        headers
+      }).then(r => cb(null, r, r.body), e => cb(e));
     } else if ($.isSurge()) {
       $httpClient.get(opts, (e, r, b) => cb(e, r, b));
     } else if ($.isLoon()) {
       $httpClient.get(opts, (e, r, b) => cb(e, r, b));
     } else {
-      const https = require("https");
+      const https = require('https');
       const u = new URL(url);
-      https
-        .get({ host: u.host, path: u.pathname + u.search, headers }, (res) => {
-          let d = "";
-          res.on("data", (c) => (d += c));
-          res.on("end", () => cb(null, res, d));
-        })
-        .on("error", (e) => cb(e));
+      https.get({
+        host: u.host,
+        path: u.pathname + u.search,
+        headers
+      }, res => {
+        let d = '';
+        res.on('data', c => d += c);
+        res.on('end', () => cb(null, res, d));
+      }).on('error', e => cb(e));
     }
   });
 }
@@ -434,13 +416,15 @@ function get(url, headers) {
 function enc(s) {
   return encodeURIComponent(String(s));
 }
+
 function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
+  return new Promise(r => setTimeout(r, ms));
 }
+
 function randomUUID() {
-  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-    const r = (Math.random() * 16) | 0;
-    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16).toUpperCase();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16).toUpperCase();
   });
 }
 
@@ -448,22 +432,21 @@ function randomUUID() {
 
 function utf8Bytes(str) {
   const out = [];
-  for (const ch of unescape(encodeURIComponent(str)))
-    out.push(ch.charCodeAt(0));
+  for (const ch of unescape(encodeURIComponent(str))) out.push(ch.charCodeAt(
+  0));
   return out;
 }
 
 function md5Hex(str) {
   const rol = (n, c) => (n << c) | (n >>> (32 - c));
-  const s = [
-    7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5,
-    9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11,
-    16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10,
-    15, 21
+  const s = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
+    5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
+    4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
+    6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21
   ];
   const K = [];
-  for (let i = 0; i < 64; i++)
-    K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
+  for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) *
+    4294967296) >>> 0;
   let a0 = 0x67452301,
     b0 = 0xefcdab89,
     c0 = 0x98badcfe,
@@ -473,16 +456,13 @@ function md5Hex(str) {
   m.push(0x80);
   while (m.length % 64 !== 56) m.push(0);
   const bitLen = origLen * 8;
-  for (let i = 0; i < 8; i++)
-    m.push(Math.floor(bitLen / Math.pow(2, 8 * i)) & 0xff);
+  for (let i = 0; i < 8; i++) m.push(Math.floor(bitLen / Math.pow(2, 8 * i)) &
+    0xff);
   for (let off = 0; off < m.length; off += 64) {
     const M = [];
     for (let i = 0; i < 16; i++)
-      M[i] =
-        m[off + i * 4] |
-        (m[off + i * 4 + 1] << 8) |
-        (m[off + i * 4 + 2] << 16) |
-        (m[off + i * 4 + 3] << 24);
+      M[i] = (m[off + i * 4]) | (m[off + i * 4 + 1] << 8) | (m[off + i * 4 +
+        2] << 16) | (m[off + i * 4 + 3] << 24);
     let A = a0,
       B = b0,
       C = c0,
@@ -514,9 +494,9 @@ function md5Hex(str) {
     d0 = (d0 + D) >>> 0;
   }
   const hexLE = (n) => {
-    let h = "";
-    for (let i = 0; i < 4; i++)
-      h += ((n >>> (i * 8)) & 0xff).toString(16).padStart(2, "0");
+    let h = '';
+    for (let i = 0; i < 4; i++) h += ((n >>> (i * 8)) & 0xff).toString(16)
+      .padStart(2, '0');
     return h;
   };
   return hexLE(a0) + hexLE(b0) + hexLE(c0) + hexLE(d0);
@@ -532,40 +512,33 @@ function keepReward(old, rec) {
     exp: old.exp
   };
   for (const k in rec)
-    if (rec[k] !== undefined && k !== "s" && k !== "msg") out[k] = rec[k];
+    if (rec[k] !== undefined && k !== 's' && k !== 'msg') out[k] = rec[k];
   return out;
 }
 
 // 签到状态协议 v1:写本次结果,并把自己登记进公共索引 checkin_registry(Loon/Surge/QX/Stash 通用,不依赖 Env)
 function checkinReport(key, rec, info) {
-  const read = (k) =>
-    typeof $prefs !== "undefined"
-      ? $prefs.valueForKey(k)
-      : $persistentStore.read(k);
-  const write = (v, k) =>
-    typeof $prefs !== "undefined"
-      ? $prefs.setValueForKey(v, k)
-      : $persistentStore.write(v, k);
+  const read = (k) => (typeof $prefs !== 'undefined' ? $prefs.valueForKey(k) :
+    $persistentStore.read(k));
+  const write = (v, k) => (typeof $prefs !== 'undefined' ? $prefs
+    .setValueForKey(v, k) : $persistentStore.write(v, k));
   const registry = () => {
     try {
-      return JSON.parse(read("checkin_registry") || "{}") || {};
+      return JSON.parse(read('checkin_registry') || '{}') || {};
     } catch (e) {
       return {};
     }
   };
-  write(
-    JSON.stringify(
-      Object.assign(
-        { v: 1, t: Date.now(), name: info.name, author: info.author },
-        rec
-      )
-    ),
-    key
-  );
+  write(JSON.stringify(Object.assign({
+    v: 1,
+    t: Date.now(),
+    name: info.name,
+    author: info.author
+  }, rec)), key);
   const reg = registry();
   if (JSON.stringify(reg[key]) === JSON.stringify(info)) return;
   reg[key] = info;
-  write(JSON.stringify(reg), "checkin_registry");
+  write(JSON.stringify(reg), 'checkin_registry');
   if (!registry()[key]) console.log(`[checkin] ${key} 登记没写上,下次运行再补`);
 }
 
@@ -573,30 +546,30 @@ function checkinReport(key, rec, info) {
 
 function Env(s) {
   this.name = s;
-  this.isSurge = () => typeof $httpClient !== "undefined" && !!$httpClient;
-  this.isQuanX = () => typeof $task !== "undefined" && !!$task;
-  this.isLoon = () => typeof $loon !== "undefined" && !!$loon;
-  this.log = (...a) => console.log(a.join("\n"));
-  this.msg = (t = this.name, s = "", b = "") => {
+  this.isSurge = () => typeof $httpClient !== 'undefined' && !!$httpClient;
+  this.isQuanX = () => typeof $task !== 'undefined' && !!$task;
+  this.isLoon = () => typeof $loon !== 'undefined' && !!$loon;
+  this.log = (...a) => console.log(a.join('\n'));
+  this.msg = (t = this.name, s = '', b = '') => {
     if (this.isSurge() || this.isLoon()) $notification.post(t, s, b);
     else if (this.isQuanX()) $notify(t, s, b);
-    console.log(["", "====📣" + t + "====", s, b].filter(Boolean).join("\n"));
+    console.log(['', '====📣' + t + '====', s, b].filter(Boolean).join('\n'));
   };
   this.getdata = (k) => {
     if (this.isSurge() || this.isLoon()) return $persistentStore.read(k);
     if (this.isQuanX()) return $prefs.valueForKey(k);
-    if (typeof $persistentStore !== "undefined")
-      return $persistentStore.read(k);
+    if (typeof $persistentStore !== 'undefined') return $persistentStore.read(
+      k);
     return null;
   };
   this.setdata = (v, k) => {
     if (this.isSurge() || this.isLoon()) return $persistentStore.write(v, k);
     if (this.isQuanX()) return $prefs.setValueForKey(v, k);
-    if (typeof $persistentStore !== "undefined")
-      return $persistentStore.write(v, k);
+    if (typeof $persistentStore !== 'undefined') return $persistentStore
+      .write(v, k);
     return false;
   };
   this.done = (v = {}) => {
-    if (typeof $done !== "undefined") $done(v);
+    if (typeof $done !== 'undefined') $done(v);
   };
 }

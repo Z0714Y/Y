@@ -53,34 +53,33 @@
 const $ = new Env("龙德广场");
 
 // 签到合集开启「统一通知」时不单独弹通知,结果由签到汇总统一发送
-$.merge =
-  typeof $argument === "object" && !!$argument && $argument.merge === true;
-if ($.merge)
-  $.msg = (...a) =>
-    console.log(a.filter((x) => typeof x === "string" && x).join("\n"));
+$.merge = typeof $argument === "object" && !!$argument && $argument.merge ===
+  true;
+if ($.merge) $.msg = (...a) => console.log(a.filter((x) => typeof x ===
+  "string" && x).join("\n"));
 
 // 补签入口:请求 http://1.1.1.1/checkin/longde 时现跑一次签到,跑完把本脚本的签到状态作为响应返回
-const CHECKIN_RUN =
-  typeof $request !== "undefined" &&
+const CHECKIN_RUN = typeof $request !== "undefined" &&
   /^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
 if (CHECKIN_RUN) {
   const end = $.done.bind($);
-  $.done = () =>
-    end({
-      response: {
-        status: 200,
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-        body: $.getdata("longde_status") || "{}"
-      }
-    });
+  $.done = () => end({
+    response: {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      body: $.getdata("longde_status") || "{}"
+    }
+  });
 }
 
 const SCRIPT_VERSION = "2026-10-28.r4"; // 改一次 +1,确认拉到最新版
 $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
 const CK_NAME = "longde_token";
 $.token = ($.isNode() ? process.env.LONGDE_TOKEN : $.getdata(CK_NAME)) || "";
-$.is_debug =
-  ($.isNode() ? process.env.IS_DEBUG : $.getdata("is_debug")) || "false";
+$.is_debug = ($.isNode() ? process.env.IS_DEBUG : $.getdata("is_debug")) ||
+  "false";
 $.messages = [];
 
 const HOST = "https://a.china-smartech.com";
@@ -91,8 +90,8 @@ const VERSION = "v2.7.24t4livepoint";
 function genNonce(len = 10) {
   const charset = "ABCDEFGHJKMNPQRSTWXYZabcdefhijkmnprstwxyz0123456789";
   let s = "";
-  for (let i = 0; i < len; i++)
-    s += charset.charAt(Math.floor(Math.random() * charset.length));
+  for (let i = 0; i < len; i++) s += charset.charAt(Math.floor(Math.random() *
+    charset.length));
   return s;
 }
 
@@ -117,7 +116,7 @@ function sign(path, body, token) {
     "X-ZHIMA-TIMESTAMP": c,
     "X-ZHIMA-NONCE": s,
     "X-ZHIMA-SIGNATURE": i,
-    "X-ZHIMA-URL": encodeURIComponent(path)
+    "X-ZHIMA-URL": encodeURIComponent(path),
   };
 }
 
@@ -146,20 +145,12 @@ function parseJWT(token) {
 // 会员积分余额(和北京华联同一套 member.info 接口,余额优先 data.balance,否则 data.point);查不到就不写
 async function pointAsset(mallId, memberId) {
   if (!memberId) return undefined;
-  const res = await request(
-    "GET",
-    `restful/mall/${mallId}/member/${memberId}`,
-    null
-  );
+  const res = await request("GET",
+    `restful/mall/${mallId}/member/${memberId}`, null);
   debug(res, "member.info");
   const d = res && res.data;
-  const point =
-    d &&
-    (typeof d.balance === "number"
-      ? d.balance
-      : typeof d.point === "number"
-        ? d.point
-        : null);
+  const point = d && (typeof d.balance === "number" ? d.balance : typeof d
+    .point === "number" ? d.point : null);
   return point != null ? `积分 ${point}` : undefined;
 }
 
@@ -184,7 +175,10 @@ async function checkin() {
 
   // 签到
   const checkinPath = `restful/mall/${mallId}/checkInRecord`;
-  const checkinBody = { latitude: 0, longitude: 0 };
+  const checkinBody = {
+    latitude: 0,
+    longitude: 0
+  };
   const res = await request("POST", checkinPath, checkinBody);
   debug(res, "checkInRecord");
 
@@ -196,20 +190,21 @@ async function checkin() {
 
   // 成功
   if (res.code === 200 && res.data) {
-    const { point, point_total, total_point, extra, num } = res.data;
+    const {
+      point,
+      point_total,
+      total_point,
+      extra,
+      num
+    } = res.data;
     const earned = point_total || point || 0;
     const extraLine = extra && extra > 0 ? ` (含连签 +${extra})` : "";
-    const totalLine =
-      typeof total_point === "number" ? `, 累计 ${total_point} 分` : "";
+    const totalLine = typeof total_point === "number" ?
+      `, 累计 ${total_point} 分` : "";
     const numLine = typeof num === "number" ? `\n📅 本月已签 ${num} 天` : "";
-    saveStatus(
-      "ok",
-      `签到成功 +${earned} 分`,
-      await pointAsset(mallId, payload.sub)
-    );
-    $.messages.push(
-      `✅ 签到成功: +${earned} 分${extraLine}${totalLine}${numLine}`
-    );
+    saveStatus("ok", `签到成功 +${earned} 分`, await pointAsset(mallId, payload
+      .sub));
+    $.messages.push(`✅ 签到成功: +${earned} 分${extraLine}${totalLine}${numLine}`);
     return;
   }
 
@@ -228,9 +223,7 @@ async function checkin() {
   }
 
   saveStatus("fail", `code=${res.code} ${res.msg || $.toStr(res)}`);
-  $.messages.push(
-    `❌ 签到失败: code=${res.code} msg=${res.msg || $.toStr(res)}`
-  );
+  $.messages.push(`❌ 签到失败: code=${res.code} msg=${res.msg || $.toStr(res)}`);
 }
 
 // ============ 请求 ============
@@ -239,13 +232,9 @@ async function checkin() {
 function saveStatus(s, msg, asset) {
   msg = String(msg).slice(0, 100);
   // 服务器明确提示登录过期的失败,按需要重新抓取处理
-  if (
-    s === "fail" &&
-    /过期|重新登录|未登录|请登录|登录失效|登录已失效|token\s*(失效|过期|无效)|not\s*login/i.test(
-      msg
-    )
-  )
-    s = "cookie";
+  if (s === "fail" &&
+    /过期|重新登录|未登录|请登录|登录失效|登录已失效|token\s*(失效|过期|无效)|not\s*login/i.test(msg)) s =
+    "cookie";
   // 同一天已有带奖励的成功记录时,再次运行得到的「今日已签」不覆盖它的奖励文字,只合并本次的资产等信息
   let keep = null;
   if (s === "ok" && /^今日已/.test(msg)) {
@@ -254,45 +243,49 @@ function saveStatus(s, msg, asset) {
     try {
       old = JSON.parse($.getdata("longde_status") || "null");
     } catch (e) {}
-    if (
-      old &&
-      old.s === "ok" &&
-      !/^今日已/.test(old.msg) &&
-      day(old.t) === day(Date.now())
-    )
-      keep = old;
+    if (old && old.s === "ok" && !/^今日已/.test(old.msg) && day(old.t) === day(
+        Date.now())) keep = old;
   }
-  checkinReport(
-    "longde_status",
-    keep
-      ? keepReward(keep, { s, msg, asset, exp: cookieExp() })
-      : { s, msg, asset, exp: cookieExp() },
-    {
-      name: "龙德广场",
-      author: "MaYIHEI",
-      run: "http://1.1.1.1/checkin/longde",
-      open: "weixin://"
-    }
-  );
+  checkinReport("longde_status", keep ? keepReward(keep, {
+    s,
+    msg,
+    asset,
+    exp: cookieExp()
+  }) : {
+    s,
+    msg,
+    asset,
+    exp: cookieExp()
+  }, {
+    name: "龙德广场",
+    author: "MaYIHEI",
+    run: "http://1.1.1.1/checkin/longde",
+    open: "weixin://"
+  });
 }
 
 function request(method, path, body) {
   return new Promise((resolve) => {
     const headers = {
-      Accept: "application/json",
+      "Accept": "application/json",
       "content-type": "application/json",
-      Authorization: `Bearer ${$.token}`,
-      "User-Agent":
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.73(0x18004931) NetType/WIFI Language/zh_CN",
-      Referer:
-        "https://servicewechat.com/wxbed463d49f94aaf3/197/page-frame.html"
+      "Authorization": `Bearer ${$.token}`,
+      "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.73(0x18004931) NetType/WIFI Language/zh_CN",
+      "Referer": "https://servicewechat.com/wxbed463d49f94aaf3/197/page-frame.html",
     };
     Object.assign(headers, sign(path, body, $.token));
 
-    const opts = { url: `${HOST}/${path}`, headers };
+    const opts = {
+      url: `${HOST}/${path}`,
+      headers
+    };
     if (method === "POST" && body) opts.body = JSON.stringify(body);
 
-    debug({ url: opts.url, headers, body: opts.body }, `${method} request`);
+    debug({
+      url: opts.url,
+      headers,
+      body: opts.body
+    }, `${method} request`);
 
     const fn = method === "POST" ? $.post : $.get;
     fn.call($, opts, (err, resp, data) => {
@@ -333,14 +326,10 @@ function getCookie() {
     }
     $.setdata(newToken, CK_NAME);
     $.setdata("", "longde_status"); // 新 Cookie 待签到验证,先撤掉旧的体检结果
-    const expDate = payload.exp
-      ? new Date(payload.exp * 1000).toLocaleDateString()
-      : "?";
-    $.msg(
-      $.name,
-      "✅ 龙德广场 Cookie 获取成功",
-      `mall_id: ${payload.mall_id}\n有效至: ${expDate}`
-    );
+    const expDate = payload.exp ? new Date(payload.exp * 1000)
+      .toLocaleDateString() : "?";
+    $.msg($.name, "✅ 龙德广场 Cookie 获取成功",
+      `mall_id: ${payload.mall_id}\n有效至: ${expDate}`);
   } catch (e) {
     $.log(`[ERROR] cookie 抓取异常: ${e}`);
   }
@@ -350,9 +339,9 @@ function getCookie() {
 
 function ObjectKeys2LowerCase(obj) {
   if (!obj) return {};
-  return Object.fromEntries(
-    Object.entries(obj).map(([k, v]) => [k.toLowerCase(), v])
-  );
+  return Object.fromEntries(Object.entries(obj).map(([k, v]) => [k
+  .toLowerCase(), v
+  ]));
 }
 
 function debug(content, title = "debug") {
@@ -390,8 +379,8 @@ function _sha256_latin1(ascii) {
   let result = "";
   const words = [];
   const asciiBitLength = ascii.length * 8;
-  let hash = (_sha256_latin1.h = _sha256_latin1.h || []);
-  const k = (_sha256_latin1.k = _sha256_latin1.k || []);
+  let hash = _sha256_latin1.h = _sha256_latin1.h || [];
+  const k = _sha256_latin1.k = _sha256_latin1.k || [];
   let primeCounter = k.length;
   const isComposite = {};
   for (let candidate = 2; primeCounter < 64; candidate++) {
@@ -402,41 +391,38 @@ function _sha256_latin1(ascii) {
     }
   }
   hash = [
-    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c,
-    0x1f83d9ab, 0x5be0cd19
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+    0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
   ];
   ascii += "\x80";
-  while ((ascii.length % 64) - 56) ascii += "\x00";
+  while (ascii.length % 64 - 56) ascii += "\x00";
   for (let i = 0; i < ascii.length; i++) {
     const j = ascii.charCodeAt(i);
     if (j >> 8) return; // 调用方必须先做 utf-8 编码
-    words[i >> 2] |= j << (((3 - i) % 4) * 8);
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
   }
-  words[words.length] = (asciiBitLength / maxWord) | 0;
+  words[words.length] = ((asciiBitLength / maxWord) | 0);
   words[words.length] = asciiBitLength;
   for (let j = 0; j < words.length;) {
-    const w = words.slice(j, (j += 16));
+    const w = words.slice(j, j += 16);
     const oldHash = hash.slice(0);
     for (let i = 0; i < 64; i++) {
       const w15 = w[i - 15],
         w2 = w[i - 2];
       const a = hash[0],
         e = hash[4];
-      const temp1 =
-        hash[7] +
+      const temp1 = hash[7] +
         (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
-        ((e & hash[5]) ^ (~e & hash[6])) +
+        ((e & hash[5]) ^ ((~e) & hash[6])) +
         k[i] +
-        (w[i] =
-          i < 16
-            ? w[i]
-            : (w[i - 16] +
-                (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-                w[i - 7] +
-                (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
-              0);
-      const temp2 =
-        (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+        (w[i] = (i < 16) ? w[i] : (
+          w[i - 16] +
+          (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+          w[i - 7] +
+          (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+        ) | 0);
+      const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a,
+          22)) +
         ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
       hash = [(temp1 + temp2) | 0].concat(hash);
       hash[4] = (hash[4] + temp1) | 0;
@@ -446,7 +432,7 @@ function _sha256_latin1(ascii) {
   for (let i = 0; i < 8; i++) {
     for (let j = 3; j + 1; j--) {
       const b = (hash[i] >> (j * 8)) & 255;
-      result += (b < 16 ? "0" : "") + b.toString(16);
+      result += ((b < 16) ? "0" : "") + b.toString(16);
     }
   }
   return result;
@@ -505,7 +491,7 @@ if (typeof $request !== "undefined" && !CHECKIN_RUN) {
     }
     await checkin();
   })()
-    .catch((e) => {
+  .catch((e) => {
       $.messages.push(e.message || String(e));
       $.logErr(e);
     })
@@ -537,14 +523,10 @@ function keepReward(old, rec) {
 
 // 签到状态协议 v1:写本次结果,并把自己登记进公共索引 checkin_registry(Loon/Surge/QX/Stash 通用,不依赖 Env)
 function checkinReport(key, rec, info) {
-  const read = (k) =>
-    typeof $prefs !== "undefined"
-      ? $prefs.valueForKey(k)
-      : $persistentStore.read(k);
-  const write = (v, k) =>
-    typeof $prefs !== "undefined"
-      ? $prefs.setValueForKey(v, k)
-      : $persistentStore.write(v, k);
+  const read = (k) => (typeof $prefs !== "undefined" ? $prefs.valueForKey(k) :
+    $persistentStore.read(k));
+  const write = (v, k) => (typeof $prefs !== "undefined" ? $prefs
+    .setValueForKey(v, k) : $persistentStore.write(v, k));
   const registry = () => {
     try {
       return JSON.parse(read("checkin_registry") || "{}") || {};
@@ -552,15 +534,12 @@ function checkinReport(key, rec, info) {
       return {};
     }
   };
-  write(
-    JSON.stringify(
-      Object.assign(
-        { v: 1, t: Date.now(), name: info.name, author: info.author },
-        rec
-      )
-    ),
-    key
-  );
+  write(JSON.stringify(Object.assign({
+    v: 1,
+    t: Date.now(),
+    name: info.name,
+    author: info.author
+  }, rec)), key);
   const reg = registry();
   if (JSON.stringify(reg[key]) === JSON.stringify(info)) return;
   reg[key] = info;
@@ -569,4 +548,463 @@ function checkinReport(key, rec, info) {
 }
 
 // prettier-ignore
-function Env(t,e){class s{constructor(t){this.env=t}send(t,e="GET"){t="string"==typeof t?{url:t}:t;let s=this.get;return"POST"===e&&(s=this.post),new Promise((e,a)=>{s.call(this,t,(t,s,r)=>{t?a(t):e(s)})})}get(t){return this.send.call(this.env,t)}post(t){return this.send.call(this.env,t,"POST")}}return new class{constructor(t,e){this.name=t,this.http=new s(this),this.data=null,this.dataFile="box.dat",this.logs=[],this.isMute=!1,this.isNeedRewrite=!1,this.logSeparator="\n",this.encoding="utf-8",this.startTime=(new Date).getTime(),Object.assign(this,e),this.log("",`🔔${this.name}, 开始!`)}getEnv(){return"undefined"!=typeof $environment&&$environment["surge-version"]?"Surge":"undefined"!=typeof $environment&&$environment["stash-version"]?"Stash":"undefined"!=typeof module&&module.exports?"Node.js":"undefined"!=typeof $task?"Quantumult X":"undefined"!=typeof $loon?"Loon":"undefined"!=typeof $rocket?"Shadowrocket":void 0}isNode(){return"Node.js"===this.getEnv()}isQuanX(){return"Quantumult X"===this.getEnv()}isSurge(){return"Surge"===this.getEnv()}isLoon(){return"Loon"===this.getEnv()}isShadowrocket(){return"Shadowrocket"===this.getEnv()}isStash(){return"Stash"===this.getEnv()}toObj(t,e=null){try{return JSON.parse(t)}catch{return e}}toStr(t,e=null){try{return JSON.stringify(t)}catch{return e}}getjson(t,e){let s=e;const a=this.getdata(t);if(a)try{s=JSON.parse(this.getdata(t))}catch{}return s}setjson(t,e){try{return this.setdata(JSON.stringify(t),e)}catch{return!1}}getScript(t){return new Promise(e=>{this.get({url:t},(t,s,a)=>e(a))})}loaddata(){if(!this.isNode())return{};{this.fs=this.fs?this.fs:require("fs"),this.path=this.path?this.path:require("path");const t=this.path.resolve(this.dataFile),e=this.path.resolve(process.cwd(),this.dataFile),s=this.fs.existsSync(t),a=!s&&this.fs.existsSync(e);if(!s&&!a)return{};{const a=s?t:e;try{return JSON.parse(this.fs.readFileSync(a))}catch(t){return{}}}}}writedata(){if(this.isNode()){this.fs=this.fs?this.fs:require("fs"),this.path=this.path?this.path:require("path");const t=this.path.resolve(this.dataFile),e=this.path.resolve(process.cwd(),this.dataFile),s=this.fs.existsSync(t),a=!s&&this.fs.existsSync(e),r=JSON.stringify(this.data);s?this.fs.writeFileSync(t,r):a?this.fs.writeFileSync(e,r):this.fs.writeFileSync(t,r)}}getdata(t){return this.getval(t)}setdata(t,e){return this.setval(t,e)}getval(t){switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":return $persistentStore.read(t);case"Quantumult X":return $prefs.valueForKey(t);case"Node.js":return this.data=this.loaddata(),this.data[t];default:return this.data&&this.data[t]||null}}setval(t,e){switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":return $persistentStore.write(t,e);case"Quantumult X":return $prefs.setValueForKey(t,e);case"Node.js":return this.data=this.loaddata(),this.data[e]=t,this.writedata(),!0;default:return this.data&&this.data[e]||null}}initGotEnv(t){this.got=this.got?this.got:require("got"),this.cktough=this.cktough?this.cktough:require("tough-cookie"),this.ckjar=this.ckjar?this.ckjar:new this.cktough.CookieJar,t&&(t.headers=t.headers?t.headers:{},void 0===t.headers.Cookie&&void 0===t.cookieJar&&(t.cookieJar=this.ckjar))}get(t,e=(()=>{})){switch(t.headers&&(delete t.headers["Content-Type"],delete t.headers["Content-Length"],delete t.headers["content-type"],delete t.headers["content-length"]),t.params&&(t.url+="?"+this.queryStr(t.params)),this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":default:this.isSurge()&&this.isNeedRewrite&&(t.headers=t.headers||{},Object.assign(t.headers,{"X-Surge-Skip-Scripting":!1})),$httpClient.get(t,(t,s,a)=>{!t&&s&&(s.body=a,s.statusCode=s.status?s.status:s.statusCode,s.status=s.statusCode),e(t,s,a)});break;case"Quantumult X":this.isNeedRewrite&&(t.opts=t.opts||{},Object.assign(t.opts,{hints:!1})),$task.fetch(t).then(t=>{const{statusCode:s,statusCode:a,headers:r,body:i,bodyBytes:o}=t;e(null,{status:s,statusCode:a,headers:r,body:i,bodyBytes:o},i,o)},t=>e(t&&t.error||"UndefinedError"));break;case"Node.js":let s=require("iconv-lite");this.initGotEnv(t),this.got(t).on("redirect",(t,e)=>{try{if(t.headers["set-cookie"]){const s=t.headers["set-cookie"].map(this.cktough.Cookie.parse).toString();s&&this.ckjar.setCookieSync(s,null),e.cookieJar=this.ckjar}}catch(t){this.logErr(t)}}).then(t=>{const{statusCode:a,statusCode:r,headers:i,rawBody:o}=t,n=s.decode(o,this.encoding);e(null,{status:a,statusCode:r,headers:i,rawBody:o,body:n},n)},t=>{const{message:a,response:r}=t;e(a,r,r&&s.decode(r.rawBody,this.encoding))})}}post(t,e=(()=>{})){const s=t.method?t.method.toLocaleLowerCase():"post";switch(t.body&&t.headers&&!t.headers["Content-Type"]&&!t.headers["content-type"]&&(t.headers["content-type"]="application/x-www-form-urlencoded"),t.headers&&(delete t.headers["Content-Length"],delete t.headers["content-length"]),this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":default:this.isSurge()&&this.isNeedRewrite&&(t.headers=t.headers||{},Object.assign(t.headers,{"X-Surge-Skip-Scripting":!1})),$httpClient[s](t,(t,s,a)=>{!t&&s&&(s.body=a,s.statusCode=s.status?s.status:s.statusCode,s.status=s.statusCode),e(t,s,a)});break;case"Quantumult X":t.method=s,this.isNeedRewrite&&(t.opts=t.opts||{},Object.assign(t.opts,{hints:!1})),$task.fetch(t).then(t=>{const{statusCode:s,statusCode:a,headers:r,body:i,bodyBytes:o}=t;e(null,{status:s,statusCode:a,headers:r,body:i,bodyBytes:o},i,o)},t=>e(t&&t.error||"UndefinedError"));break;case"Node.js":let a=require("iconv-lite");this.initGotEnv(t);const{url:r,...i}=t;this.got[s](r,i).then(t=>{const{statusCode:s,statusCode:r,headers:i,rawBody:o}=t,n=a.decode(o,this.encoding);e(null,{status:s,statusCode:r,headers:i,rawBody:o,body:n},n)},t=>{const{message:s,response:r}=t;e(s,r,r&&a.decode(r.rawBody,this.encoding))})}}time(t,e=null){const s=e?new Date(e):new Date;let a={"M+":s.getMonth()+1,"d+":s.getDate(),"H+":s.getHours(),"m+":s.getMinutes(),"s+":s.getSeconds(),"q+":Math.floor((s.getMonth()+3)/3),S:s.getMilliseconds()};/(y+)/.test(t)&&(t=t.replace(RegExp.$1,(s.getFullYear()+"").substr(4-RegExp.$1.length)));for(let e in a)new RegExp("("+e+")").test(t)&&(t=t.replace(RegExp.$1,1==RegExp.$1.length?a[e]:("00"+a[e]).substr((""+a[e]).length)));return t}queryStr(t){let e="";for(const s in t){let a=t[s];null!=a&&""!==a&&("object"==typeof a&&(a=JSON.stringify(a)),e+=`${s}=${a}&`)}return e=e.substring(0,e.length-1),e}msg(e=t,s="",a="",r){const i=t=>{switch(typeof t){case void 0:return t;case"string":switch(this.getEnv()){case"Surge":case"Stash":default:return{url:t};case"Loon":case"Shadowrocket":return t;case"Quantumult X":return{"open-url":t};case"Node.js":return}case"object":switch(this.getEnv()){case"Surge":case"Stash":case"Shadowrocket":default:{let e=t.url||t.openUrl||t["open-url"];return{url:e}}case"Loon":{let e=t.openUrl||t.url||t["open-url"],s=t.mediaUrl||t["media-url"];return{openUrl:e,mediaUrl:s}}case"Quantumult X":{let e=t["open-url"]||t.url||t.openUrl,s=t["media-url"]||t.mediaUrl,a=t["update-pasteboard"]||t.updatePasteboard;return{"open-url":e,"media-url":s,"update-pasteboard":a}}case"Node.js":return}default:return}};if(!this.isMute)switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":default:$notification.post(e,s,a,i(r));break;case"Quantumult X":$notify(e,s,a,i(r));break;case"Node.js":}if(!this.isMuteLog){let t=["","==============📣系统通知📣=============="];t.push(e),s&&t.push(s),a&&t.push(a),console.log(t.join("\n")),this.logs=this.logs.concat(t)}}log(...t){t.length>0&&(this.logs=[...this.logs,...t]),console.log(t.join(this.logSeparator))}logErr(t,e){switch(this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Quantumult X":default:this.log("",`❗️${this.name}, 错误!`,t);break;case"Node.js":this.log("",`❗️${this.name}, 错误!`,t.stack)}}wait(t){return new Promise(e=>setTimeout(e,t))}done(t={}){const e=(new Date).getTime(),s=(e-this.startTime)/1e3;switch(this.log("",`🔔${this.name}, 结束! 🕛 ${s} 秒`),this.log(),this.getEnv()){case"Surge":case"Loon":case"Stash":case"Shadowrocket":case"Quantumult X":default:$done(t);break;case"Node.js":process.exit(1)}}}(t,e)}
+function Env(t, e) {
+  class s {
+    constructor(t) {
+      this.env = t
+    }
+    send(t, e = "GET") {
+      t = "string" == typeof t ? {
+        url: t
+      } : t;
+      let s = this.get;
+      return "POST" === e && (s = this.post), new Promise((e, a) => {
+        s.call(this, t, (t, s, r) => {
+          t ? a(t) : e(s)
+        })
+      })
+    }
+    get(t) {
+      return this.send.call(this.env, t)
+    }
+    post(t) {
+      return this.send.call(this.env, t, "POST")
+    }
+  }
+  return new class {
+    constructor(t, e) {
+      this.name = t, this.http = new s(this), this.data = null, this
+        .dataFile = "box.dat", this.logs = [], this.isMute = !1, this
+        .isNeedRewrite = !1, this.logSeparator = "\n", this.encoding =
+        "utf-8", this.startTime = (new Date).getTime(), Object.assign(this,
+          e), this.log("", `🔔${this.name}, 开始!`)
+    }
+    getEnv() {
+      return "undefined" != typeof $environment && $environment[
+          "surge-version"] ? "Surge" : "undefined" != typeof $environment &&
+        $environment["stash-version"] ? "Stash" : "undefined" !=
+        typeof module && module.exports ? "Node.js" : "undefined" !=
+        typeof $task ? "Quantumult X" : "undefined" != typeof $loon ?
+        "Loon" : "undefined" != typeof $rocket ? "Shadowrocket" : void 0
+    }
+    isNode() {
+      return "Node.js" === this.getEnv()
+    }
+    isQuanX() {
+      return "Quantumult X" === this.getEnv()
+    }
+    isSurge() {
+      return "Surge" === this.getEnv()
+    }
+    isLoon() {
+      return "Loon" === this.getEnv()
+    }
+    isShadowrocket() {
+      return "Shadowrocket" === this.getEnv()
+    }
+    isStash() {
+      return "Stash" === this.getEnv()
+    }
+    toObj(t, e = null) {
+      try {
+        return JSON.parse(t)
+      } catch {
+        return e
+      }
+    }
+    toStr(t, e = null) {
+      try {
+        return JSON.stringify(t)
+      } catch {
+        return e
+      }
+    }
+    getjson(t, e) {
+      let s = e;
+      const a = this.getdata(t);
+      if (a) try {
+        s = JSON.parse(this.getdata(t))
+      } catch {}
+      return s
+    }
+    setjson(t, e) {
+      try {
+        return this.setdata(JSON.stringify(t), e)
+      } catch {
+        return !1
+      }
+    }
+    getScript(t) {
+      return new Promise(e => {
+        this.get({
+          url: t
+        }, (t, s, a) => e(a))
+      })
+    }
+    loaddata() {
+      if (!this.isNode()) return {};
+      {
+        this.fs = this.fs ? this.fs : require("fs"), this.path = this.path ?
+          this.path : require("path");
+        const t = this.path.resolve(this.dataFile),
+          e = this.path.resolve(process.cwd(), this.dataFile),
+          s = this.fs.existsSync(t),
+          a = !s && this.fs.existsSync(e);
+        if (!s && !a) return {};
+        {
+          const a = s ? t : e;
+          try {
+            return JSON.parse(this.fs.readFileSync(a))
+          } catch (t) {
+            return {}
+          }
+        }
+      }
+    }
+    writedata() {
+      if (this.isNode()) {
+        this.fs = this.fs ? this.fs : require("fs"), this.path = this.path ?
+          this.path : require("path");
+        const t = this.path.resolve(this.dataFile),
+          e = this.path.resolve(process.cwd(), this.dataFile),
+          s = this.fs.existsSync(t),
+          a = !s && this.fs.existsSync(e),
+          r = JSON.stringify(this.data);
+        s ? this.fs.writeFileSync(t, r) : a ? this.fs.writeFileSync(e, r) :
+          this.fs.writeFileSync(t, r)
+      }
+    }
+    getdata(t) {
+      return this.getval(t)
+    }
+    setdata(t, e) {
+      return this.setval(t, e)
+    }
+    getval(t) {
+      switch (this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+          return $persistentStore.read(t);
+        case "Quantumult X":
+          return $prefs.valueForKey(t);
+        case "Node.js":
+          return this.data = this.loaddata(), this.data[t];
+        default:
+          return this.data && this.data[t] || null
+      }
+    }
+    setval(t, e) {
+      switch (this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+          return $persistentStore.write(t, e);
+        case "Quantumult X":
+          return $prefs.setValueForKey(t, e);
+        case "Node.js":
+          return this.data = this.loaddata(), this.data[e] = t, this
+            .writedata(), !0;
+        default:
+          return this.data && this.data[e] || null
+      }
+    }
+    initGotEnv(t) {
+      this.got = this.got ? this.got : require("got"), this.cktough = this
+        .cktough ? this.cktough : require("tough-cookie"), this.ckjar = this
+        .ckjar ? this.ckjar : new this.cktough.CookieJar, t && (t.headers =
+          t.headers ? t.headers : {}, void 0 === t.headers.Cookie &&
+          void 0 === t.cookieJar && (t.cookieJar = this.ckjar))
+    }
+    get(t, e = (() => {})) {
+      switch (t.headers && (delete t.headers["Content-Type"], delete t
+          .headers["Content-Length"], delete t.headers["content-type"],
+          delete t.headers["content-length"]), t.params && (t.url += "?" +
+          this.queryStr(t.params)), this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+        default:
+          this.isSurge() && this.isNeedRewrite && (t.headers = t.headers ||
+          {}, Object.assign(t.headers, {
+            "X-Surge-Skip-Scripting": !1
+          })), $httpClient.get(t, (t, s, a) => {
+            !t && s && (s.body = a, s.statusCode = s.status ? s.status :
+              s.statusCode, s.status = s.statusCode), e(t, s, a)
+          });
+          break;
+        case "Quantumult X":
+          this.isNeedRewrite && (t.opts = t.opts || {}, Object.assign(t
+            .opts, {
+              hints: !1
+            })), $task.fetch(t).then(t => {
+            const {
+              statusCode: s,
+              statusCode: a,
+              headers: r,
+              body: i,
+              bodyBytes: o
+            } = t;
+            e(null, {
+              status: s,
+              statusCode: a,
+              headers: r,
+              body: i,
+              bodyBytes: o
+            }, i, o)
+          }, t => e(t && t.error || "UndefinedError"));
+          break;
+        case "Node.js":
+          let s = require("iconv-lite");
+          this.initGotEnv(t), this.got(t).on("redirect", (t, e) => {
+            try {
+              if (t.headers["set-cookie"]) {
+                const s = t.headers["set-cookie"].map(this.cktough
+                  .Cookie.parse).toString();
+                s && this.ckjar.setCookieSync(s, null), e.cookieJar =
+                  this.ckjar
+              }
+            } catch (t) {
+              this.logErr(t)
+            }
+          }).then(t => {
+            const {
+              statusCode: a,
+              statusCode: r,
+              headers: i,
+              rawBody: o
+            } = t, n = s.decode(o, this.encoding);
+            e(null, {
+              status: a,
+              statusCode: r,
+              headers: i,
+              rawBody: o,
+              body: n
+            }, n)
+          }, t => {
+            const {
+              message: a,
+              response: r
+            } = t;
+            e(a, r, r && s.decode(r.rawBody, this.encoding))
+          })
+      }
+    }
+    post(t, e = (() => {})) {
+      const s = t.method ? t.method.toLocaleLowerCase() : "post";
+      switch (t.body && t.headers && !t.headers["Content-Type"] && !t
+        .headers["content-type"] && (t.headers["content-type"] =
+          "application/x-www-form-urlencoded"), t.headers && (delete t
+          .headers["Content-Length"], delete t.headers["content-length"]),
+        this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+        default:
+          this.isSurge() && this.isNeedRewrite && (t.headers = t.headers ||
+          {}, Object.assign(t.headers, {
+            "X-Surge-Skip-Scripting": !1
+          })), $httpClient[s](t, (t, s, a) => {
+            !t && s && (s.body = a, s.statusCode = s.status ? s.status :
+              s.statusCode, s.status = s.statusCode), e(t, s, a)
+          });
+          break;
+        case "Quantumult X":
+          t.method = s, this.isNeedRewrite && (t.opts = t.opts || {}, Object
+            .assign(t.opts, {
+              hints: !1
+            })), $task.fetch(t).then(t => {
+            const {
+              statusCode: s,
+              statusCode: a,
+              headers: r,
+              body: i,
+              bodyBytes: o
+            } = t;
+            e(null, {
+              status: s,
+              statusCode: a,
+              headers: r,
+              body: i,
+              bodyBytes: o
+            }, i, o)
+          }, t => e(t && t.error || "UndefinedError"));
+          break;
+        case "Node.js":
+          let a = require("iconv-lite");
+          this.initGotEnv(t);
+          const {
+            url: r, ...i
+          } = t;
+          this.got[s](r, i).then(t => {
+            const {
+              statusCode: s,
+              statusCode: r,
+              headers: i,
+              rawBody: o
+            } = t, n = a.decode(o, this.encoding);
+            e(null, {
+              status: s,
+              statusCode: r,
+              headers: i,
+              rawBody: o,
+              body: n
+            }, n)
+          }, t => {
+            const {
+              message: s,
+              response: r
+            } = t;
+            e(s, r, r && a.decode(r.rawBody, this.encoding))
+          })
+      }
+    }
+    time(t, e = null) {
+      const s = e ? new Date(e) : new Date;
+      let a = {
+        "M+": s.getMonth() + 1,
+        "d+": s.getDate(),
+        "H+": s.getHours(),
+        "m+": s.getMinutes(),
+        "s+": s.getSeconds(),
+        "q+": Math.floor((s.getMonth() + 3) / 3),
+        S: s.getMilliseconds()
+      };
+      /(y+)/.test(t) && (t = t.replace(RegExp.$1, (s.getFullYear() + "")
+        .substr(4 - RegExp.$1.length)));
+      for (let e in a) new RegExp("(" + e + ")").test(t) && (t = t.replace(
+        RegExp.$1, 1 == RegExp.$1.length ? a[e] : ("00" + a[e]).substr((
+          "" + a[e]).length)));
+      return t
+    }
+    queryStr(t) {
+      let e = "";
+      for (const s in t) {
+        let a = t[s];
+        null != a && "" !== a && ("object" == typeof a && (a = JSON
+          .stringify(a)), e += `${s}=${a}&`)
+      }
+      return e = e.substring(0, e.length - 1), e
+    }
+    msg(e = t, s = "", a = "", r) {
+      const i = t => {
+        switch (typeof t) {
+          case void 0:
+            return t;
+          case "string":
+            switch (this.getEnv()) {
+              case "Surge":
+              case "Stash":
+              default:
+                return {
+                  url: t
+                };
+              case "Loon":
+              case "Shadowrocket":
+                return t;
+              case "Quantumult X":
+                return {
+                  "open-url": t
+                };
+              case "Node.js":
+                return
+            }
+          case "object":
+            switch (this.getEnv()) {
+              case "Surge":
+              case "Stash":
+              case "Shadowrocket":
+              default: {
+                let e = t.url || t.openUrl || t["open-url"];
+                return {
+                  url: e
+                }
+              }
+              case "Loon": {
+                let e = t.openUrl || t.url || t["open-url"],
+                  s = t.mediaUrl || t["media-url"];
+                return {
+                  openUrl: e,
+                  mediaUrl: s
+                }
+              }
+              case "Quantumult X": {
+                let e = t["open-url"] || t.url || t.openUrl,
+                  s = t["media-url"] || t.mediaUrl,
+                  a = t["update-pasteboard"] || t.updatePasteboard;
+                return {
+                  "open-url": e,
+                  "media-url": s,
+                  "update-pasteboard": a
+                }
+              }
+              case "Node.js":
+                return
+            }
+          default:
+            return
+        }
+      };
+      if (!this.isMute) switch (this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+        default:
+          $notification.post(e, s, a, i(r));
+          break;
+        case "Quantumult X":
+          $notify(e, s, a, i(r));
+          break;
+        case "Node.js":
+      }
+      if (!this.isMuteLog) {
+        let t = ["", "==============📣系统通知📣=============="];
+        t.push(e), s && t.push(s), a && t.push(a), console.log(t.join(
+          "\n")), this.logs = this.logs.concat(t)
+      }
+    }
+    log(...t) {
+      t.length > 0 && (this.logs = [...this.logs, ...t]), console.log(t
+        .join(this.logSeparator))
+    }
+    logErr(t, e) {
+      switch (this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+        case "Quantumult X":
+        default:
+          this.log("", `❗️${this.name}, 错误!`, t);
+          break;
+        case "Node.js":
+          this.log("", `❗️${this.name}, 错误!`, t.stack)
+      }
+    }
+    wait(t) {
+      return new Promise(e => setTimeout(e, t))
+    }
+    done(t = {}) {
+      const e = (new Date).getTime(),
+        s = (e - this.startTime) / 1e3;
+      switch (this.log("", `🔔${this.name}, 结束! 🕛 ${s} 秒`), this.log(),
+        this.getEnv()) {
+        case "Surge":
+        case "Loon":
+        case "Stash":
+        case "Shadowrocket":
+        case "Quantumult X":
+        default:
+          $done(t);
+          break;
+        case "Node.js":
+          process.exit(1)
+      }
+    }
+  }(t, e)
+}

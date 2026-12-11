@@ -53,11 +53,10 @@
 const $ = new Env("WPS");
 
 // 签到合集开启「统一通知」时不单独弹通知,结果由签到汇总统一发送
-$.merge =
-  typeof $argument === "object" && !!$argument && $argument.merge === true;
-if ($.merge)
-  $.msg = (...a) =>
-    console.log(a.filter((x) => typeof x === "string" && x).join("\n"));
+$.merge = typeof $argument === "object" && !!$argument && $argument.merge ===
+  true;
+if ($.merge) $.msg = (...a) => console.log(a.filter((x) => typeof x ===
+  "string" && x).join("\n"));
 
 const SCRIPT_VERSION = "2026-10-28.r3"; // 改一次 +1,确认拉到最新版
 $.log(`[INFO] 脚本版本 ${SCRIPT_VERSION}`);
@@ -75,20 +74,16 @@ function debug(content) {
   if (($.getdata("wps_debug") || "false") !== "true") return;
   $.log(
     `[DEBUG] ${typeof content === "string" ? content : JSON.stringify(content)}`
-  );
+    );
 }
 
 // 记录本次结果,供「签到汇总」:ok 正常 / cookie 需重新抓取 / fail 其他失败 / none 未使用
 function saveStatus(s, msg) {
   msg = String(msg).slice(0, 100);
   // 服务器明确提示登录过期的失败,按需要重新抓取处理
-  if (
-    s === "fail" &&
-    /过期|重新登录|未登录|请登录|登录失效|登录已失效|token\s*(失效|过期|无效)|not\s*login/i.test(
-      msg
-    )
-  )
-    s = "cookie";
+  if (s === "fail" &&
+    /过期|重新登录|未登录|请登录|登录失效|登录已失效|token\s*(失效|过期|无效)|not\s*login/i.test(msg)) s =
+    "cookie";
   // 同一天已有带奖励的成功记录时,再次运行得到的「今日已签」不覆盖它的奖励文字,只合并本次的资产等信息
   let keep = null;
   if (s === "ok" && /^今日已/.test(msg)) {
@@ -97,28 +92,27 @@ function saveStatus(s, msg) {
     try {
       old = JSON.parse($.getdata("wps_status") || "null");
     } catch (e) {}
-    if (
-      old &&
-      old.s === "ok" &&
-      !/^今日已/.test(old.msg) &&
-      day(old.t) === day(Date.now())
-    )
-      keep = old;
+    if (old && old.s === "ok" && !/^今日已/.test(old.msg) && day(old.t) === day(
+        Date.now())) keep = old;
   }
-  checkinReport(
-    "wps_status",
-    keep ? keepReward(keep, { s, msg }) : { s, msg },
-    {
-      name: "WPS",
-      author: "MaYIHEI",
-      open: "https://apps.apple.com/app/id599852710"
-    }
-  );
+  checkinReport("wps_status", keep ? keepReward(keep, {
+    s,
+    msg
+  }) : {
+    s,
+    msg
+  }, {
+    name: "WPS",
+    author: "MaYIHEI",
+    open: "https://apps.apple.com/app/id599852710"
+  });
 }
 
 // ===== 接口 =====
-const ISLOGIN = "https://account.wps.cn/api/v3/islogin"; // 动态取 user_id(脚本不硬编码任何账号信息)
-const ENC_KEY = "https://personal-bus.wps.cn/sign_in/v1/encrypt/key"; // 服务端全局公钥(所有用户共用,每次现拉)
+const ISLOGIN =
+"https://account.wps.cn/api/v3/islogin"; // 动态取 user_id(脚本不硬编码任何账号信息)
+const ENC_KEY =
+"https://personal-bus.wps.cn/sign_in/v1/encrypt/key"; // 服务端全局公钥(所有用户共用,每次现拉)
 const DAY_INFO = "https://personal-bus.wps.cn/sign_in/v1/day_info";
 const SIGN_IN = "https://personal-bus.wps.cn/sign_in/v1/sign_in";
 const COMPONENT =
@@ -129,7 +123,8 @@ const PAGE_INFO =
 // 小程序每日打卡(独立活动,与上面福利中心 H5 不同):info 取动态密钥 s_key,CONF 取动态盐 ss,clock_in 执行
 const CLOCK_INFO = "https://personal-bus.wps.cn/activity/clock_in/v1/info";
 const CLOCK_IN = "https://personal-bus.wps.cn/activity/clock_in/v1/clock_in";
-const CLOCK_REWARD = "https://personal-bus.wps.cn/activity/clock_in/v1/reward"; // 领取昨日打卡奖励(同套 Signature)
+const CLOCK_REWARD =
+"https://personal-bus.wps.cn/activity/clock_in/v1/reward"; // 领取昨日打卡奖励(同套 Signature)
 const CLOCK_CONF =
   "https://personal-act.wpscdn.cn/srcapi/act/rubik-service/honeycomb-adapter/client/module-info?pid=113&mg_id=47736&id=48312";
 
@@ -168,7 +163,7 @@ const COMPONENTS = {
     component_number: "ZJ2025041115200788",
     component_node_id: "FN1744358694RbIn",
     type: 31
-  }
+  },
 };
 
 const UA =
@@ -189,24 +184,18 @@ if (JSON.parse($.getdata("wps_clear") || "false")) {
   $.msg("WPS", "", "✅ Cookie 已清除，请重新抓取");
   $.done();
 } else {
-  main()
-    .catch((e) => {
-      $.log(`[ERROR] 主流程异常: ${e}`);
-      saveStatus("fail", String(e));
-      $.msg("WPS", "❌ 运行异常", String(e));
-    })
-    .finally(() => $.done());
+  main().catch((e) => {
+    $.log(`[ERROR] 主流程异常: ${e}`);
+    saveStatus("fail", String(e));
+    $.msg("WPS", "❌ 运行异常", String(e));
+  }).finally(() => $.done());
 }
 
 async function main() {
   const sid = $.getdata(CK_KEY);
   if (!sid) {
     saveStatus("none", "未抓取 Cookie");
-    $.msg(
-      "WPS",
-      "🚫 缺少 Cookie",
-      "请先开启 cookie 抓取脚本,打开 WPS APP 进任意活动页停留 1 秒"
-    );
+    $.msg("WPS", "🚫 缺少 Cookie", "请先开启 cookie 抓取脚本,打开 WPS APP 进任意活动页停留 1 秒");
     return;
   }
 
@@ -222,11 +211,7 @@ async function main() {
       if (j.result !== "ok" || !j.userid) {
         // 服务端明确判失效 = 真·登录态失效,不重试
         saveStatus("cookie", "wps_sid 已过期");
-        $.msg(
-          "WPS",
-          "🚫 登录态失效",
-          "wps_sid 已过期,请重新抓取(打开 WPS 进活动页)"
-        );
+        $.msg("WPS", "🚫 登录态失效", "wps_sid 已过期,请重新抓取(打开 WPS 进活动页)");
         $.log(`[ERROR] islogin 非 ok: ${r.body.slice(0, 200)}`);
         return;
       }
@@ -241,11 +226,7 @@ async function main() {
   if (!uid) {
     // 重试后仍失败:是网络问题,不是 Cookie 失效——别误导用户去重抓
     saveStatus("fail", "网络异常,未能校验登录态");
-    $.msg(
-      "WPS",
-      "⚠️ 网络异常",
-      "islogin 请求超时(非 Cookie 失效),稍后会自动重试或手动运行一次"
-    );
+    $.msg("WPS", "⚠️ 网络异常", "islogin 请求超时(非 Cookie 失效),稍后会自动重试或手动运行一次");
     $.log(`[ERROR] islogin 重试后仍失败: ${lastErr}`);
     return;
   }
@@ -263,12 +244,12 @@ async function main() {
     ["wps_task_signin", () => taskSignIn(uid)],
     ["wps_task_fragment", () => taskFragment()],
     ["wps_task_lottery", () => taskLottery()],
-    ["wps_task_clockin", () => taskClockIn()]
+    ["wps_task_clockin", () => taskClockIn()],
   ];
   // 打印每个开关实际读到的原始值(排查 BoxJS 是否生效:null=未设置默认开)
   $.log(
     `[INFO] 任务开关 ${tasks.map(([k]) => `${k.slice(9)}=${JSON.stringify($.getdata(k))}`).join(" ")}`
-  );
+    );
 
   let ran = 0;
   for (const [key, run] of tasks) {
@@ -279,7 +260,8 @@ async function main() {
   if (!ran) $.results.push("ℹ️ 所有任务均已关闭(插件设置或 BoxJS)");
 
   $.msg("WPS 任务汇总", "", $.results.join("\n")); // $.msg 已把汇总打到日志,不再重复 $.log
-  saveStatus("ok", $.results.map((r) => r.replace(/^\S+\s*/, "")).join(" · ")); // 汇总里显示各任务结果
+  saveStatus("ok", $.results.map((r) => r.replace(/^\S+\s*/, "")).join(
+  " · ")); // 汇总里显示各任务结果
 }
 
 // ============ 任务:每日签到(请求体加密)============
@@ -302,7 +284,10 @@ async function taskSignIn(uid) {
 
     // aesKey = 22 位随机 + 10 位 unix 秒;extra = AES(明文);token = RSA(aesKey)
     const aesKey = genAesKey();
-    const plain = JSON.stringify({ user_id: uid, platform: 32 }); // 32 = iPhone(平台位码,公开常量)
+    const plain = JSON.stringify({
+      user_id: uid,
+      platform: 32
+    }); // 32 = iPhone(平台位码,公开常量)
     const extra = aesEncrypt(plain, aesKey, aesKey.substr(0, 16));
     const token = rsaEncryptB64(aesKey, pubKeyB64);
 
@@ -312,15 +297,16 @@ async function taskSignIn(uid) {
       pay_origin: "ios_ucs_rwzx sign",
       channel: ""
     });
-    const r = await httpReq("POST", SIGN_IN, { body, token });
+    const r = await httpReq("POST", SIGN_IN, {
+      body,
+      token
+    });
     const j = safeJson(r.body);
     if (j && j.result === "ok") {
-      const names = ((j.data || {}).rewards || [])
-        .map((x) => x.reward_name)
+      const names = ((j.data || {}).rewards || []).map((x) => x.reward_name)
         .filter(Boolean);
       $.results.push(
-        `✅ ${tag}:成功${names.length ? " " + names.join("/") : ""}`
-      );
+        `✅ ${tag}:成功${names.length ? " " + names.join("/") : ""}`);
     } else {
       const st = classify(j && (j.ext_msg || j.msg), "已签到");
       $.results.push(`${st.e} ${tag}:${st.t}`);
@@ -340,7 +326,7 @@ async function taskComponent(tag, comp, action, payload, doneLabel) {
       activity_number: FLZX.activity_number,
       page_number: FLZX.page_number,
       component_number: comp.component_number,
-      component_node_id: comp.component_node_id
+      component_node_id: comp.component_node_id,
     };
 
     const reqObj = {
@@ -370,14 +356,13 @@ async function taskComponent(tag, comp, action, payload, doneLabel) {
     const inner = (j.data || {})[action.split(".")[0]] || {};
     if (inner.success === true) {
       $.results.push(
-        `✅ ${tag}:成功${inner.reward_name ? " " + inner.reward_name : ""}`
-      );
+        `✅ ${tag}:成功${inner.reward_name ? " " + inner.reward_name : ""}`);
     } else {
       // 内层失败:优先看 reason,抽奖次数用完(error_code 10005)归为已达上限
       let reason = inner.reason || "";
       if (!reason && inner.error_code === 10005) reason = "次数用完";
-      if (!reason)
-        reason = j.msg || (inner.error_code ? `code ${inner.error_code}` : "");
+      if (!reason) reason = j.msg || (inner.error_code ?
+        `code ${inner.error_code}` : "");
       const st = classify(reason, doneLabel);
       $.results.push(`${st.e} ${tag}:${st.t}`);
       if (st.e !== "✅") debug(`${tag} 响应: ${r.body.slice(0, 300)}`);
@@ -392,13 +377,14 @@ async function taskComponent(tag, comp, action, payload, doneLabel) {
 // page_info 返回活动页全部组件的实时状态(各组件挂自己的业务字段),多个任务都从这里取状态。
 async function fetchPageInfo() {
   // 必带 filter_params 的 position,否则服务端返回的组件不含本用户态(打卡序列/选择记录读不到)
-  const filter = encodeURIComponent(
-    JSON.stringify({ cs_from: "", mk_key: "", position: FLZX_POSITION })
-  );
-  const pi = await httpReq(
-    "GET",
+  const filter = encodeURIComponent(JSON.stringify({
+    cs_from: "",
+    mk_key: "",
+    position: FLZX_POSITION
+  }));
+  const pi = await httpReq("GET",
     `${PAGE_INFO}?activity_number=${FLZX.activity_number}&page_number=${FLZX.page_number}&filter_params=${filter}`
-  );
+    );
   const pj = safeJson(pi.body);
   if (!pj || pj.result !== "ok" || !Array.isArray(pj.data)) {
     debug(`page_info 异常: ${(pi.body || "").slice(0, 300)}`);
@@ -408,11 +394,8 @@ async function fetchPageInfo() {
 }
 // 在 page_info 组件数组里按组件号 + 节点号定位某个组件
 function findComp(list, number, node) {
-  return (
-    (list || []).find(
-      (c) => c && c.number === number && (!node || c.component_node_id === node)
-    ) || null
-  );
+  return (list || []).find((c) => c && c.number === number && (!node || c
+    .component_node_id === node)) || null;
 }
 
 // ============ 任务:限量爆款「每天10点可领·任选1个」(privilege_select)============
@@ -431,7 +414,8 @@ async function taskHot() {
       $.results.push(`❌ ${tag}:page_info 无响应`);
       return;
     }
-    const node = findComp(list, comp.component_number, comp.component_node_id);
+    const node = findComp(list, comp.component_number, comp
+    .component_node_id);
     const ps = (node && node.privilege_select) || {};
     const details = ps.privilege_select_details || [];
     if (!details.length) {
@@ -446,10 +430,8 @@ async function taskHot() {
     }
 
     // 按价值排序:会员优先,其次积分多的优先(hours*100 + nums,会员再加底分)
-    const score = (d) =>
-      (d.privilege_type === "privilege" ? 10000 : 0) +
-      (d.hours || 0) * 100 +
-      (d.nums || 0);
+    const score = (d) => (d.privilege_type === "privilege" ? 10000 : 0) + (d
+      .hours || 0) * 100 + (d.nums || 0);
     const ranked = details.slice().sort((a, b) => score(b) - score(a));
 
     let done = false;
@@ -459,12 +441,15 @@ async function taskHot() {
           activity_number: FLZX.activity_number,
           page_number: FLZX.page_number,
           component_number: comp.component_number,
-          component_node_id: comp.component_node_id
+          component_node_id: comp.component_node_id,
         },
         component_type: comp.type,
         component_action: "privilege_select.exec",
         // group_id 与 privilege_id 各选项不一定相等(会员是 1/101),都取自 detail
-        privilege_select: { group_id: d.group_id, privilege_id: d.privilege_id }
+        privilege_select: {
+          group_id: d.group_id,
+          privilege_id: d.privilege_id
+        },
       };
       const r = await httpReq("POST", COMPONENT, {
         body: JSON.stringify(reqObj)
@@ -479,7 +464,7 @@ async function taskHot() {
       // 这档没抢到(多半已秒光)→ 记一笔继续抢下一档
       debug(
         `${tag} ${d.title}(pid ${d.privilege_id})未中: ${(r.body || "").slice(0, 200)}`
-      );
+        );
     }
     if (!done) $.results.push(`⚠️ ${tag}:未领到(超级会员已秒光、其余也没抢到)`);
   } catch (e) {
@@ -514,7 +499,7 @@ async function taskFragment() {
     const records = fc.sign_records || [];
     debug(
       `${tag} 读到 series_id=${seriesId || "(空)"} records=${records.map((r) => r.sign_date + ":" + r.sign_status).join(",")}`
-    );
+      );
 
     // 今天已签则跳过(sign_records 里今天 sign_status==signed)
     const todayRec = records.find((r) => r && r.sign_date === today);
@@ -530,7 +515,7 @@ async function taskFragment() {
           activity_number: FLZX.activity_number,
           page_number: FLZX.page_number,
           component_number: comp.component_number,
-          component_node_id: comp.component_node_id
+          component_node_id: comp.component_node_id,
         },
         component_type: comp.type,
         component_action: "fragment_collect.sign_in",
@@ -538,20 +523,29 @@ async function taskFragment() {
           sign_date: today,
           series_id: sid,
           is_new_sign_series: isNew
-        }
+        },
       };
       const r = await httpReq("POST", COMPONENT, {
         body: JSON.stringify(reqObj)
       });
-      return { r, j: safeJson(r.body) };
+      return {
+        r,
+        j: safeJson(r.body)
+      };
     };
     let isNew = !seriesId;
-    let { r, j } = await signIn(seriesId, isNew);
+    let {
+      r,
+      j
+    } = await signIn(seriesId, isNew);
     // 上一个序列周期已结束 → 服务端回「sign date <今天> not in series」,这时才新建序列
-    if (!isNew && /not in se/i.test(r.body || "")) {
+    if (!isNew && /not in se/i.test((r.body || ""))) {
       debug(`${tag} 旧序列已结束,新建序列: ${r.body.slice(0, 200)}`);
       isNew = true;
-      ({ r, j } = await signIn("", true));
+      ({
+        r,
+        j
+      } = await signIn("", true));
     }
     if (!j) {
       $.results.push(`❌ ${tag}:无响应`);
@@ -587,13 +581,13 @@ async function taskLottery() {
   const comp = COMPONENTS.lottery;
   try {
     const list = await fetchPageInfo();
-    const node = findComp(list, comp.component_number, comp.component_node_id);
+    const node = findComp(list, comp.component_number, comp
+    .component_node_id);
     const lv = (node && node.lottery_v2) || {};
     const sessions = lv.lottery_list || [];
     // 优先进行中的场次,取不到再退活动内置 session_id(3002)
-    const sess =
-      sessions.find((s) => s && s.session_status === "IN_PROGRESS") ||
-      sessions[0];
+    const sess = sessions.find((s) => s && s.session_status ===
+      "IN_PROGRESS") || sessions[0];
     const sessionId = (sess && sess.session_id) || comp.session_id;
     const times = (sess && sess.times) || 0;
 
@@ -608,11 +602,13 @@ async function taskLottery() {
         activity_number: FLZX.activity_number,
         page_number: FLZX.page_number,
         component_number: comp.component_number,
-        component_node_id: comp.component_node_id
+        component_node_id: comp.component_node_id,
       },
       component_type: comp.type,
       component_action: "lottery_v2.exec",
-      lottery_v2: { session_id: sessionId }
+      lottery_v2: {
+        session_id: sessionId
+      },
     };
     const r = await httpReq("POST", COMPONENT, {
       body: JSON.stringify(reqObj)
@@ -621,8 +617,7 @@ async function taskLottery() {
     const inner = (j && j.data && j.data.lottery_v2) || {};
     if (j && j.result === "ok" && inner.success === true) {
       $.results.push(
-        `✅ ${tag}:成功${inner.reward_name ? " " + inner.reward_name : ""}`
-      );
+        `✅ ${tag}:成功${inner.reward_name ? " " + inner.reward_name : ""}`);
     } else {
       // 极少数:刚读到次数但 exec 时已被用掉 → error_code 10005 归「次数用完」
       let reason = inner.send_msg || "";
@@ -648,7 +643,7 @@ async function taskTrial() {
       activity_number: FLZX.activity_number,
       page_number: FLZX.page_number,
       component_number: COMPONENTS.trial.component_number,
-      component_node_id: COMPONENTS.trial.component_node_id
+      component_node_id: COMPONENTS.trial.component_node_id,
     };
     const callTrial = async (action, extra) => {
       const reqObj = {
@@ -662,12 +657,13 @@ async function taskTrial() {
       });
       return safeJson(r.body);
     };
-    const short = (t) => String(t || "奖品").replace(/超级会员/g, ""); // 7天卡 / 月卡 / 3个月卡
+    const short = (t) => String(t || "奖品").replace(/超级会员/g,
+    ""); // 7天卡 / 月卡 / 3个月卡
 
     // preview 列出当天奖品
     const pv = await callTrial("divide_prize.preview", {});
-    const details =
-      (((pv || {}).data || {}).divide_prize || {}).divide_prize_details || [];
+    const details = (((pv || {}).data || {}).divide_prize || {})
+      .divide_prize_details || [];
     // 没明细 / 三档都已申领 → 直接收成一句(正常完成,不逐项罗列)
     if (!details.length || details.every((d) => d.has_join)) {
       $.results.push(`✅ ${tag}:全部已申请`);
@@ -696,7 +692,7 @@ async function taskTrial() {
         divide_prize: {
           cycle_id: d.cycle_id,
           session_id: `${d.session_id}_${beijingDate()}`
-        }
+        },
       });
       const inner = ((su || {}).data || {}).divide_prize || {};
       if (su && su.result === "ok" && inner.success === true) {
@@ -711,9 +707,8 @@ async function taskTrial() {
       }
     }
     // 三档全部到位(本次成功或之前已申请)→ 折叠成一句;有问题才逐项罗列
-    $.results.push(
-      allGood ? `✅ ${tag}:全部已申请` : `⚠️ ${tag}:${parts.join(" ")}`
-    );
+    $.results.push(allGood ? `✅ ${tag}:全部已申请` :
+      `⚠️ ${tag}:${parts.join(" ")}`);
   } catch (e) {
     $.results.push(`❌ ${tag}:异常`);
     $.log(`[ERROR] ${tag}: ${e}`);
@@ -753,16 +748,14 @@ async function taskClockIn() {
       if (backoff[i]) await sleep(backoff[i]);
       // 带上与真客户端一致的分页参数:s_key 不带也能回,但 reward_list(领昨日奖励要用)
       // 不带 page_size 实测可能回空 → 领奖永远扫不到东西。对齐真请求,确保列表完整返回。
-      const inf = await rawReq(
-        "GET",
-        `${CLOCK_INFO}?client_type=1&page_index=0&page_size=10`,
-        { sid }
-      );
+      const inf = await rawReq("GET",
+        `${CLOCK_INFO}?client_type=1&page_index=0&page_size=10`, {
+          sid
+        });
       infBody = inf.body || "";
       s_key = ((safeJson(infBody) || {}).data || {}).s_key;
-      if (!s_key)
-        debug(
-          `${tag} info 重试 ${i + 1}/${backoff.length}: ${infBody.slice(0, 120)}`
+      if (!s_key) debug(
+        `${tag} info 重试 ${i + 1}/${backoff.length}: ${infBody.slice(0, 120)}`
         );
     }
 
@@ -770,16 +763,19 @@ async function taskClockIn() {
       // 服务端/网络偶发错,优雅降级为接口异常(不抛 ❌,写清是 ss 还是 s_key 没拿到)
       const which = !ss ? "ss" : "s_key";
       const src = !ss ? cfBody : infBody;
-      const m = (safeJson(src) || {}).msg || src.slice(0, 60) || `缺 ${which}`;
+      const m = ((safeJson(src) || {}).msg) || src.slice(0, 60) ||
+        `缺 ${which}`;
       $.results.push(`⚠️ ${tag}:接口异常(取 ${which} 失败:${m})`);
       debug(
         `${tag} info: ss=${!!ss} s_key=${!!s_key} cf=${cfBody.slice(0, 120)} inf=${infBody.slice(0, 120)}`
-      );
+        );
       return;
     }
 
     // body 键名排序后做规范 JSON,与服务端校验口径一致
-    const bodyStr = canonicalJSON({ client_type: 1 });
+    const bodyStr = canonicalJSON({
+      client_type: 1
+    });
     const date = new Date().toUTCString();
     const signature = hmacSha256Hex(s_key + md5Hex(bodyStr) + date, ss);
 
@@ -792,11 +788,8 @@ async function taskClockIn() {
     const j = safeJson(r.body);
     if (j && j.result === "ok") {
       const d = j.data || {};
-      const rw =
-        d.reward_name ||
-        (d.prize && d.prize.name) ||
-        (d.reward && d.reward.name) ||
-        "";
+      const rw = d.reward_name || (d.prize && d.prize.name) || (d.reward && d
+        .reward.name) || "";
       $.results.push(`✅ ${tag}:成功${rw ? " " + rw : ""}`);
     } else {
       const st = classify(j && j.msg, "已打卡");
@@ -817,21 +810,17 @@ async function taskClockIn() {
 // 奖励是 PDF/图片/AI 体验等 1 天权益,不领次日作废;真正发放靠这一个接口,不需要微信授权 code。
 async function claimClockInRewards(infBody, sid, s_key, ss) {
   try {
-    const list =
-      (((safeJson(infBody) || {}).data || {}).reward_list || {}).list || [];
+    const list = (((safeJson(infBody) || {}).data || {}).reward_list || {})
+      .list || [];
     const pend = list.filter((rw) => rw && rw.reward_status === 1);
     // 诊断:打印整张奖励表的状态分布(0=今天签明天开放 / 1=可领 / 2=已过期 / 3=已领),
     // 用来区分两种「领不到」:列表空=接口/参数没取到;有奖励但无 1=开放时机没到。
     debug(
       `奖励表(${list.length}): ${list.map((rw) => `${rw.reward_id}=${rw.reward_status}`).join(" ") || "空"}`
-    );
+      );
     if (!pend.length) {
       // 空场也报一行,避免「跑没跑、有没有可领」全靠猜;两种成因分开提示
-      $.results.push(
-        list.length
-          ? "ℹ️ 昨日奖励:暂无可领(未到开放时间)"
-          : "⚠️ 领奖:未取到奖励列表"
-      );
+      $.results.push(list.length ? "ℹ️ 昨日奖励:暂无可领(未到开放时间)" : "⚠️ 领奖:未取到奖励列表");
       return;
     }
 
@@ -854,31 +843,33 @@ async function claimClockInRewards(infBody, sid, s_key, ss) {
       const j = safeJson(r.body);
       const name = rw.sku_name || rw.mb_name || "奖励";
       // 成功响应 data.reward_status===true
-      if (j && j.result === "ok" && (j.data || {}).reward_status === true)
-        got.push(name);
+      if (j && j.result === "ok" && (j.data || {}).reward_status === true) got
+        .push(name);
       else {
         fail.push(name);
         debug(
-          `领奖 ${name}(${rw.reward_id}) 失败: ${(r.body || "").slice(0, 200)}`
-        );
+          `领奖 ${name}(${rw.reward_id}) 失败: ${(r.body || "").slice(0, 200)}`);
       }
       await sleep(jitter(ACTION_GAP)); // 多个奖励之间留间隔
     }
     if (got.length) $.results.push(`✅ 领昨日奖励:${got.join("、")}`);
-    if (fail.length)
-      $.results.push(
-        `⚠️ 待领奖励未领成功(可去小程序手动领):${fail.join("、")}`
-      );
+    if (fail.length) $.results.push(
+    `⚠️ 待领奖励未领成功(可去小程序手动领):${fail.join("、")}`);
   } catch (e) {
     $.log(`[ERROR] 领昨日奖励: ${e}`);
   }
 }
 
 // 小程序打卡专用请求:personal-bus 域,X-CSRFToken + Signature 鉴权(与 personal-act 系列 header 不同,单独隔离)
-function rawReq(method, url, { sid, body, date, signature } = {}) {
+function rawReq(method, url, {
+  sid,
+  body,
+  date,
+  signature
+} = {}) {
   const headers = {
     "User-Agent": MINI_UA,
-    Accept: "*/*",
+    "Accept": "*/*",
     "X-CSRFToken": "1234567890"
   };
   if (sid) headers["Cookie"] = `wps_sid=${sid};csrf=1234567890`;
@@ -887,40 +878,50 @@ function rawReq(method, url, { sid, body, date, signature } = {}) {
   if (date) headers["Date"] = date;
   return new Promise((resolve, reject) => {
     const cb = (err, resp, data) =>
-      err
-        ? reject(err)
-        : resolve({
-            status: (resp && (resp.status || resp.statusCode)) || 0,
-            body: data || ""
-          });
-    method === "POST"
-      ? $.post({ url, headers, body }, cb)
-      : $.get({ url, headers, body }, cb);
+      err ? reject(err) : resolve({
+        status: (resp && (resp.status || resp.statusCode)) || 0,
+        body: data || ""
+      });
+    method === "POST" ? $.post({
+      url,
+      headers,
+      body
+    }, cb) : $.get({
+      url,
+      headers,
+      body
+    }, cb);
   });
 }
 
 // 键名排序后 JSON.stringify(与小程序源码 d(t) 的规范化口径一致)
 function canonicalJSON(obj) {
-  const sorted = Object.keys(obj)
-    .sort()
-    .reduce((a, k) => ((a[k] = obj[k]), a), {});
+  const sorted = Object.keys(obj).sort().reduce((a, k) => ((a[k] = obj[k]),
+  a), {});
   return JSON.stringify(sorted);
 }
 
 // ============ HTTP(携带 wps_sid;签到带 token 头)============
 
-function httpReq(method, url, { body, token } = {}) {
+function httpReq(method, url, {
+  body,
+  token
+} = {}) {
   const sid = $.getdata(CK_KEY);
   const headers = {
     "User-Agent": UA,
-    Cookie: `wps_sid=${sid}; wps_sids=${sid}`,
-    Origin: "https://personal-act.wps.cn",
-    Referer: "https://personal-act.wps.cn/"
+    "Cookie": `wps_sid=${sid}; wps_sids=${sid}`,
+    "Origin": "https://personal-act.wps.cn",
+    "Referer": "https://personal-act.wps.cn/",
   };
   if (body) headers["Content-Type"] = "application/json";
   if (token) headers["token"] = token;
   return new Promise((resolve, reject) => {
-    const req = { url, headers, body };
+    const req = {
+      url,
+      headers,
+      body
+    };
     const cb = (err, resp, data) => {
       if (err) return reject(err);
       resolve({
@@ -945,34 +946,40 @@ function safeJson(s) {
 // ✅ = 已做过 / 已达上限(都属正常完结);⚠️ = 没领到(已领完/没资格/其它异常,需留意)。
 function classify(msg, doneLabel) {
   const m = String(msg || "");
-  if (!m) return { e: "⚠️", t: "未成功" };
-  if (/已签|has sign/i.test(m)) return { e: "✅", t: "已签到" };
+  if (!m) return {
+    e: "⚠️",
+    t: "未成功"
+  };
+  if (/已签|has sign/i.test(m)) return {
+    e: "✅",
+    t: "已签到"
+  };
+  if (/Duplicate entry|已领取|已申领|已参与|已参加|已报名|已完成|重复|repeat|already/i.test(m))
+    return {
+      e: "✅",
+      t: doneLabel || "已完成"
+    };
   if (
-    /Duplicate entry|已领取|已申领|已参与|已参加|已报名|已完成|重复|repeat|already/i.test(
-      m
-    )
-  )
-    return { e: "✅", t: doneLabel || "已完成" };
-  if (
-    /无.*次数|没有.*次数|次数.*(用完|不足|为0)|达到?.*上限|已达.*上限|超(出|过).*次数|reach limit|out of limit|上限/i.test(
-      m
-    )
-  )
-    return { e: "✅", t: "已达上限" };
-  if (
-    /售罄|领完|抢完|发完|抢光|领光|out of stock|库存(不足)?|no stock|sold out|stock/i.test(
-      m
-    )
-  )
-    return { e: "⚠️", t: "已领完" };
-  if (
-    /资格|不满足|未满足|不符合|无权限|没有权限|没有资格|not (match|qualified)|不在.*(范围|名单)|未达条件/i.test(
-      m
-    )
-  )
-    return { e: "⚠️", t: "没资格" };
+    /无.*次数|没有.*次数|次数.*(用完|不足|为0)|达到?.*上限|已达.*上限|超(出|过).*次数|reach limit|out of limit|上限/i
+    .test(m)) return {
+    e: "✅",
+    t: "已达上限"
+  };
+  if (/售罄|领完|抢完|发完|抢光|领光|out of stock|库存(不足)?|no stock|sold out|stock/i.test(m))
+    return {
+      e: "⚠️",
+      t: "已领完"
+    };
+  if (/资格|不满足|未满足|不符合|无权限|没有权限|没有资格|not (match|qualified)|不在.*(范围|名单)|未达条件/i
+    .test(m)) return {
+    e: "⚠️",
+    t: "没资格"
+  };
   // 其它服务端原文,原样写清楚(截短)
-  return { e: "⚠️", t: m.length > 30 ? m.slice(0, 30) + "…" : m };
+  return {
+    e: "⚠️",
+    t: m.length > 30 ? m.slice(0, 30) + "…" : m
+  };
 }
 
 // 北京时间 YYYY-MM-DD(青龙服务器可能是 UTC,固定 +8)
@@ -1042,8 +1049,8 @@ function rsaEncryptB64(msg, pemB64) {
   const psLen = k - 3 - m.length;
   if (psLen < 8) throw new Error("RSA 明文过长");
   const block = [0x00, 0x02];
-  for (let i = 0; i < psLen; i++)
-    block.push(1 + Math.floor(Math.random() * 255)); // 非零随机填充
+  for (let i = 0; i < psLen; i++) block.push(1 + Math.floor(Math.random() *
+    255)); // 非零随机填充
   block.push(0x00);
   for (const b of m) block.push(b);
 
@@ -1052,14 +1059,14 @@ function rsaEncryptB64(msg, pemB64) {
   let hex = modpow(mm, e, n).toString(16);
   while (hex.length < k * 2) hex = "0" + hex;
   const cb = [];
-  for (let i = 0; i < hex.length; i += 2)
-    cb.push(parseInt(hex.substr(i, 2), 16));
+  for (let i = 0; i < hex.length; i += 2) cb.push(parseInt(hex.substr(i, 2),
+    16));
   return b64enc(cb);
 }
 
 const _SB = [],
   _ISB = [];
-(function () {
+(function() {
   const p = [],
     l = [];
   let x = 1;
@@ -1084,9 +1091,11 @@ const _SB = [],
   }
 })();
 const _RCON = [1, 2, 4, 8, 16, 32, 64, 128, 27, 54];
+
 function _xt(a) {
   return ((a << 1) ^ (a & 0x80 ? 0x11b : 0)) & 0xff;
 }
+
 function _mul(a, b) {
   let r = 0;
   for (; b; b >>= 1) {
@@ -1095,12 +1104,13 @@ function _mul(a, b) {
   }
   return r;
 }
+
 function _keyExp(key) {
   const Nk = key.length / 4,
     Nr = Nk + 6,
     w = [];
-  for (let i = 0; i < Nk; i++)
-    w[i] = [key[4 * i], key[4 * i + 1], key[4 * i + 2], key[4 * i + 3]];
+  for (let i = 0; i < Nk; i++) w[i] = [key[4 * i], key[4 * i + 1], key[4 * i +
+    2], key[4 * i + 3]];
   for (let i = Nk; i < 4 * (Nr + 1); i++) {
     let t = w[i - 1].slice();
     if (i % Nk === 0) {
@@ -1112,13 +1122,23 @@ function _keyExp(key) {
     }
     w[i] = w[i - Nk].map((b, j) => b ^ t[j]);
   }
-  return { w, Nr };
+  return {
+    w,
+    Nr
+  };
 }
+
 function _enc(inp, ks) {
-  let s = [[], [], [], []];
+  let s = [
+    [],
+    [],
+    [],
+    []
+  ];
   for (let i = 0; i < 16; i++) s[i % 4][i >> 2] = inp[i];
   const ar = (k) => {
-    for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) s[r][c] ^= k[c][r];
+    for (let c = 0; c < 4; c++)
+      for (let r = 0; r < 4; r++) s[r][c] ^= k[c][r];
   };
   ar(ks.w.slice(0, 4));
   for (let rd = 1; rd < ks.Nr; rd++) {
@@ -1148,18 +1168,21 @@ function _enc(inp, ks) {
   for (let i = 0; i < 16; i++) out[i] = s[i % 4][i >> 2];
   return out;
 }
+
 function utf8Bytes(str) {
   const out = [];
-  for (const ch of unescape(encodeURIComponent(str)))
-    out.push(ch.charCodeAt(0));
+  for (const ch of unescape(encodeURIComponent(str))) out.push(ch.charCodeAt(
+  0));
   return out;
 }
+
 function bytesUtf8(b) {
   let s = "";
   for (const x of b) s += String.fromCharCode(x);
   return decodeURIComponent(escape(s));
 }
 const _B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
 function b64enc(bytes) {
   let s = "";
   for (let i = 0; i < bytes.length; i += 3) {
@@ -1172,6 +1195,7 @@ function b64enc(bytes) {
   }
   return s;
 }
+
 function b64dec(str) {
   const out = [];
   let buf = 0,
@@ -1209,15 +1233,14 @@ function aesEncrypt(plain, keyStr, ivStr) {
 
 function md5Hex(str) {
   const rol = (n, c) => (n << c) | (n >>> (32 - c));
-  const s = [
-    7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5,
-    9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11,
-    16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10,
-    15, 21
+  const s = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
+    5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
+    4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
+    6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21
   ];
   const K = [];
-  for (let i = 0; i < 64; i++)
-    K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
+  for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) *
+    4294967296) >>> 0;
   let a0 = 0x67452301,
     b0 = 0xefcdab89,
     c0 = 0x98badcfe,
@@ -1227,16 +1250,13 @@ function md5Hex(str) {
   m.push(0x80);
   while (m.length % 64 !== 56) m.push(0);
   const bitLen = origLen * 8;
-  for (let i = 0; i < 8; i++)
-    m.push(Math.floor(bitLen / Math.pow(2, 8 * i)) & 0xff);
+  for (let i = 0; i < 8; i++) m.push(Math.floor(bitLen / Math.pow(2, 8 * i)) &
+    0xff);
   for (let off = 0; off < m.length; off += 64) {
     const M = [];
     for (let i = 0; i < 16; i++)
-      M[i] =
-        m[off + i * 4] |
-        (m[off + i * 4 + 1] << 8) |
-        (m[off + i * 4 + 2] << 16) |
-        (m[off + i * 4 + 3] << 24);
+      M[i] = (m[off + i * 4]) | (m[off + i * 4 + 1] << 8) | (m[off + i * 4 +
+        2] << 16) | (m[off + i * 4 + 3] << 24);
     let A = a0,
       B = b0,
       C = c0,
@@ -1269,53 +1289,52 @@ function md5Hex(str) {
   }
   const hexLE = (n) => {
     let h = "";
-    for (let i = 0; i < 4; i++)
-      h += ((n >>> (i * 8)) & 0xff).toString(16).padStart(2, "0");
+    for (let i = 0; i < 4; i++) h += ((n >>> (i * 8)) & 0xff).toString(16)
+      .padStart(2, "0");
     return h;
   };
   return hexLE(a0) + hexLE(b0) + hexLE(c0) + hexLE(d0);
 }
 
 function sha256Bytes(bytes) {
-  const K = [
-    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1,
-    0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
-    0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
-    0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  const K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b,
+    0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe,
+    0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa,
+    0x5cb0a9dc, 0x76f988da,
     0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
-    0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
-    0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
-    0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb,
+    0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624,
+    0xf40e3585, 0x106aa070,
     0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
-    0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
-    0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb,
+    0xbef9a3f7, 0xc67178f2
   ];
-  let h = [
-    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c,
-    0x1f83d9ab, 0x5be0cd19
+  let h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f,
+    0x9b05688c, 0x1f83d9ab, 0x5be0cd19
   ];
   const m = bytes.slice();
   const origLen = m.length;
   m.push(0x80);
   while (m.length % 64 !== 56) m.push(0);
   const bitLen = origLen * 8;
-  for (let i = 7; i >= 0; i--)
-    m.push(Math.floor(bitLen / Math.pow(2, 8 * i)) & 0xff);
+  for (let i = 7; i >= 0; i--) m.push(Math.floor(bitLen / Math.pow(2, 8 * i)) &
+    0xff);
   const rotr = (n, c) => (n >>> c) | (n << (32 - c));
   for (let off = 0; off < m.length; off += 64) {
     const w = [];
     for (let i = 0; i < 16; i++)
-      w[i] =
-        ((m[off + i * 4] << 24) |
-          (m[off + i * 4 + 1] << 16) |
-          (m[off + i * 4 + 2] << 8) |
-          m[off + i * 4 + 3]) >>>
-        0;
+      w[i] = ((m[off + i * 4] << 24) | (m[off + i * 4 + 1] << 16) | (m[off + i *
+        4 + 2] << 8) | (m[off + i * 4 + 3])) >>> 0;
     for (let i = 16; i < 64; i++) {
-      const s0 =
-        (rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
-      const s1 =
-        (rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+      const s0 = (rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>>
+        3)) >>> 0;
+      const s1 = (rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>>
+        10)) >>> 0;
       w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
     }
     let a = h[0],
@@ -1352,13 +1371,13 @@ function sha256Bytes(bytes) {
     h[7] = (h[7] + hh) >>> 0;
   }
   const out = [];
-  for (const x of h)
-    out.push((x >>> 24) & 0xff, (x >>> 16) & 0xff, (x >>> 8) & 0xff, x & 0xff);
+  for (const x of h) out.push((x >>> 24) & 0xff, (x >>> 16) & 0xff, (x >>> 8) &
+    0xff, x & 0xff);
   return out;
 }
 
-const bytesToHex = (b) =>
-  b.map((x) => x.toString(16).padStart(2, "0")).join("");
+const bytesToHex = (b) => b.map((x) => x.toString(16).padStart(2, "0")).join(
+"");
 
 // HMAC-SHA256:key/msg 为 UTF8 字符串,输出 hex(crypto-js HmacSHA256(msg,key).toString() 同口径)
 function hmacSha256Hex(msgStr, keyStr) {
@@ -1391,14 +1410,10 @@ function keepReward(old, rec) {
 
 // 签到状态协议 v1:写本次结果,并把自己登记进公共索引 checkin_registry(Loon/Surge/QX/Stash 通用,不依赖 Env)
 function checkinReport(key, rec, info) {
-  const read = (k) =>
-    typeof $prefs !== "undefined"
-      ? $prefs.valueForKey(k)
-      : $persistentStore.read(k);
-  const write = (v, k) =>
-    typeof $prefs !== "undefined"
-      ? $prefs.setValueForKey(v, k)
-      : $persistentStore.write(v, k);
+  const read = (k) => (typeof $prefs !== "undefined" ? $prefs.valueForKey(k) :
+    $persistentStore.read(k));
+  const write = (v, k) => (typeof $prefs !== "undefined" ? $prefs
+    .setValueForKey(v, k) : $persistentStore.write(v, k));
   const registry = () => {
     try {
       return JSON.parse(read("checkin_registry") || "{}") || {};
@@ -1406,15 +1421,12 @@ function checkinReport(key, rec, info) {
       return {};
     }
   };
-  write(
-    JSON.stringify(
-      Object.assign(
-        { v: 1, t: Date.now(), name: info.name, author: info.author },
-        rec
-      )
-    ),
-    key
-  );
+  write(JSON.stringify(Object.assign({
+    v: 1,
+    t: Date.now(),
+    name: info.name,
+    author: info.author
+  }, rec)), key);
   const reg = registry();
   if (JSON.stringify(reg[key]) === JSON.stringify(info)) return;
   reg[key] = info;
@@ -1437,8 +1449,8 @@ function Env(s) {
   this.getdata = (k) => {
     if (this.isSurge() || this.isLoon()) return $persistentStore.read(k);
     if (this.isQuanX()) return $prefs.valueForKey(k);
-    if (typeof process !== "undefined" && process.env)
-      return k in this._node ? this._node[k] : process.env[k] || null;
+    if (typeof process !== "undefined" && process.env) return k in this
+      ._node ? this._node[k] : (process.env[k] || null);
     return null;
   };
   this.setdata = (v, k) => {
@@ -1472,8 +1484,7 @@ function Env(s) {
       // Node(青龙)
       const https = require("https");
       const u = new URL(req.url);
-      const r = https.request(
-        {
+      const r = https.request({
           hostname: u.hostname,
           path: u.pathname + u.search,
           method,
@@ -1482,13 +1493,10 @@ function Env(s) {
         (resp) => {
           let d = "";
           resp.on("data", (c) => (d += c));
-          resp.on("end", () =>
-            cb(
-              null,
-              { status: resp.statusCode, statusCode: resp.statusCode },
-              d
-            )
-          );
+          resp.on("end", () => cb(null, {
+            status: resp.statusCode,
+            statusCode: resp.statusCode
+          }, d));
         }
       );
       r.on("error", (e) => cb(e, null, null));

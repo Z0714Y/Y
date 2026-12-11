@@ -14,21 +14,15 @@ const CK_KEY = "nodeseek_cookie";
 const UA_KEY = "nodeseek_ua";
 
 (function main() {
-  const cookie = (
-    $request.headers["Cookie"] ||
-    $request.headers["cookie"] ||
-    ""
-  ).trim();
+  const cookie = ($request.headers["Cookie"] || $request.headers["cookie"] ||
+    "").trim();
   if (!cookie.includes("pjwt")) {
     $.done();
     return;
   }
 
-  const ua = (
-    $request.headers["User-Agent"] ||
-    $request.headers["user-agent"] ||
-    ""
-  ).trim();
+  const ua = ($request.headers["User-Agent"] || $request.headers[
+    "user-agent"] || "").trim();
   const old = $.getdata(CK_KEY) || "";
   const oldPjwt = (old.match(/pjwt=([^;]+)/) || [])[1] || "";
   const newPjwt = (cookie.match(/pjwt=([^;]+)/) || [])[1] || "";

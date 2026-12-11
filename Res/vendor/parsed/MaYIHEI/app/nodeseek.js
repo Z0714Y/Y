@@ -56,26 +56,25 @@
 const $ = new Env("NodeSeek");
 
 // 签到合集开启「统一通知」时不单独弹通知,结果由签到汇总统一发送
-$.merge =
-  typeof $argument === "object" && !!$argument && $argument.merge === true;
-if ($.merge)
-  $.msg = (...a) =>
-    console.log(a.filter((x) => typeof x === "string" && x).join("\n"));
+$.merge = typeof $argument === "object" && !!$argument && $argument.merge ===
+  true;
+if ($.merge) $.msg = (...a) => console.log(a.filter((x) => typeof x ===
+  "string" && x).join("\n"));
 
 // 补签入口:请求 http://1.1.1.1/checkin/nodeseek 时现跑一次签到,跑完把本脚本的签到状态作为响应返回
-const CHECKIN_RUN =
-  typeof $request !== "undefined" &&
+const CHECKIN_RUN = typeof $request !== "undefined" &&
   /^http:\/\/1\.1\.1\.1\/checkin\//.test($request.url);
 if (CHECKIN_RUN) {
   const end = $.done.bind($);
-  $.done = () =>
-    end({
-      response: {
-        status: 200,
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-        body: $.getdata("nodeseek_status") || "{}"
-      }
-    });
+  $.done = () => end({
+    response: {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      body: $.getdata("nodeseek_status") || "{}"
+    }
+  });
 }
 
 const SCRIPT_VERSION = "2026-10-28.r3";
@@ -91,93 +90,67 @@ if (!cookie.includes("pjwt=")) {
   $.done();
 } else {
   const random = $.getdata("nodeseek_random") === "true";
-  $.post(
-    {
-      url: "https://www.nodeseek.com/api/attendance?random=" + random,
-      headers: {
-        Cookie: cookie,
-        "User-Agent": $.getdata("nodeseek_ua") || UA_FALLBACK,
-        "Content-Type": "text/plain;charset=UTF-8",
-        Accept: "*/*",
-        "Accept-Language": "zh-CN,zh-Hans;q=0.9",
-        Origin: "https://www.nodeseek.com",
-        Referer: "https://www.nodeseek.com/board",
-        "Sec-Fetch-Site": "same-origin",
-        "Sec-Fetch-Mode": "cors",
-        "Sec-Fetch-Dest": "empty"
-      },
-      body: ""
+  $.post({
+    url: "https://www.nodeseek.com/api/attendance?random=" + random,
+    headers: {
+      "Cookie": cookie,
+      "User-Agent": $.getdata("nodeseek_ua") || UA_FALLBACK,
+      "Content-Type": "text/plain;charset=UTF-8",
+      "Accept": "*/*",
+      "Accept-Language": "zh-CN,zh-Hans;q=0.9",
+      "Origin": "https://www.nodeseek.com",
+      "Referer": "https://www.nodeseek.com/board",
+      "Sec-Fetch-Site": "same-origin",
+      "Sec-Fetch-Mode": "cors",
+      "Sec-Fetch-Dest": "empty",
     },
-    (err, resp, data) => {
-      const status = resp && resp.status;
-      const h = (resp && resp.headers) || {};
-      $.log(
-        "[INFO] status=" +
-          status +
-          " cf-ray=" +
-          (h["cf-ray"] || h["CF-RAY"] || "") +
-          " body=" +
-          String(data).slice(0, 200)
-      );
-      if (err) {
-        saveStatus("fail", "网络错误");
-        $.msg("NodeSeek", "❌ 网络错误", String(err));
-        return $.done();
-      }
-      let res;
-      try {
-        res = JSON.parse(data);
-      } catch (_) {
-        const cf = /Just a moment|challenge-platform/.test(data || "");
-        saveStatus(
-          cf ? "cookie" : "fail",
-          cf ? "被 Cloudflare 拦截" : "响应异常 " + status
-        );
-        $.msg(
-          "NodeSeek",
-          cf ? "❌ 被 Cloudflare 拦截" : "❌ 响应异常",
-          cf
-            ? "用浏览器打开 nodeseek.com 刷新 Cookie 后重试"
-            : "status=" + status
-        );
-        return $.done();
-      }
-      const msg = res.message || "";
-      if (res.success === true) {
-        saveStatus(
-          "ok",
-          msg || "签到成功",
-          res.current != null ? `鸡腿 ${res.current}` : undefined
-        );
-        $.msg(
-          "NodeSeek",
-          "✅ 签到成功",
-          msg + (res.current != null ? "\n当前鸡腿 " + res.current : "")
-        );
-      } else if (/已.*签到|重复/.test(msg)) {
-        saveStatus("ok", "今日已签到");
-        $.msg("NodeSeek", "ℹ️ 今日已签到", msg);
-      } else {
-        const relogin = /登录|login/i.test(msg);
-        saveStatus(relogin ? "cookie" : "fail", msg || "签到失败");
-        $.msg("NodeSeek", "❌ 签到失败", msg || "status=" + status);
-      }
-      $.done();
+    body: "",
+  }, (err, resp, data) => {
+    const status = resp && resp.status;
+    const h = (resp && resp.headers) || {};
+    $.log("[INFO] status=" + status + " cf-ray=" + (h["cf-ray"] || h[
+      "CF-RAY"] || "") + " body=" + String(data).slice(0, 200));
+    if (err) {
+      saveStatus("fail", "网络错误");
+      $.msg("NodeSeek", "❌ 网络错误", String(err));
+      return $.done();
     }
-  );
+    let res;
+    try {
+      res = JSON.parse(data);
+    } catch (_) {
+      const cf = /Just a moment|challenge-platform/.test(data || "");
+      saveStatus(cf ? "cookie" : "fail", cf ? "被 Cloudflare 拦截" : "响应异常 " +
+        status);
+      $.msg("NodeSeek", cf ? "❌ 被 Cloudflare 拦截" : "❌ 响应异常", cf ?
+        "用浏览器打开 nodeseek.com 刷新 Cookie 后重试" : "status=" + status);
+      return $.done();
+    }
+    const msg = res.message || "";
+    if (res.success === true) {
+      saveStatus("ok", msg || "签到成功", res.current != null ?
+        `鸡腿 ${res.current}` : undefined);
+      $.msg("NodeSeek", "✅ 签到成功", msg + (res.current != null ? "\n当前鸡腿 " +
+        res.current : ""));
+    } else if (/已.*签到|重复/.test(msg)) {
+      saveStatus("ok", "今日已签到");
+      $.msg("NodeSeek", "ℹ️ 今日已签到", msg);
+    } else {
+      const relogin = /登录|login/i.test(msg);
+      saveStatus(relogin ? "cookie" : "fail", msg || "签到失败");
+      $.msg("NodeSeek", "❌ 签到失败", msg || "status=" + status);
+    }
+    $.done();
+  });
 }
 
 // 记录本次结果,供「签到汇总」:ok 正常 / cookie 需重新抓取 / fail 其他失败 / none 未使用
 function saveStatus(s, msg, asset) {
   msg = String(msg).slice(0, 100);
   // 服务器明确提示登录过期的失败,按需要重新抓取处理
-  if (
-    s === "fail" &&
-    /过期|重新登录|未登录|请登录|登录失效|登录已失效|token\s*(失效|过期|无效)|not\s*login/i.test(
-      msg
-    )
-  )
-    s = "cookie";
+  if (s === "fail" &&
+    /过期|重新登录|未登录|请登录|登录失效|登录已失效|token\s*(失效|过期|无效)|not\s*login/i.test(msg)) s =
+    "cookie";
   // 同一天已有带奖励的成功记录时,再次运行得到的「今日已签」不覆盖它的奖励文字,只合并本次的资产等信息
   let keep = null;
   if (s === "ok" && /^今日已/.test(msg)) {
@@ -186,24 +159,23 @@ function saveStatus(s, msg, asset) {
     try {
       old = JSON.parse($.getdata("nodeseek_status") || "null");
     } catch (e) {}
-    if (
-      old &&
-      old.s === "ok" &&
-      !/^今日已/.test(old.msg) &&
-      day(old.t) === day(Date.now())
-    )
-      keep = old;
+    if (old && old.s === "ok" && !/^今日已/.test(old.msg) && day(old.t) === day(
+        Date.now())) keep = old;
   }
-  checkinReport(
-    "nodeseek_status",
-    keep ? keepReward(keep, { s, msg, asset }) : { s, msg, asset },
-    {
-      name: "NodeSeek",
-      author: "MaYIHEI",
-      run: "http://1.1.1.1/checkin/nodeseek",
-      open: "https://www.nodeseek.com"
-    }
-  );
+  checkinReport("nodeseek_status", keep ? keepReward(keep, {
+    s,
+    msg,
+    asset
+  }) : {
+    s,
+    msg,
+    asset
+  }, {
+    name: "NodeSeek",
+    author: "MaYIHEI",
+    run: "http://1.1.1.1/checkin/nodeseek",
+    open: "https://www.nodeseek.com"
+  });
 }
 
 // 保留当天带奖励的旧记录(状态、奖励文字、时间),合并本次拿到的资产、过期时间等;本次没有的沿用旧值
@@ -222,14 +194,10 @@ function keepReward(old, rec) {
 
 // 签到状态协议 v1:写本次结果,并把自己登记进公共索引 checkin_registry(Loon/Surge/QX/Stash 通用,不依赖 Env)
 function checkinReport(key, rec, info) {
-  const read = (k) =>
-    typeof $prefs !== "undefined"
-      ? $prefs.valueForKey(k)
-      : $persistentStore.read(k);
-  const write = (v, k) =>
-    typeof $prefs !== "undefined"
-      ? $prefs.setValueForKey(v, k)
-      : $persistentStore.write(v, k);
+  const read = (k) => (typeof $prefs !== "undefined" ? $prefs.valueForKey(k) :
+    $persistentStore.read(k));
+  const write = (v, k) => (typeof $prefs !== "undefined" ? $prefs
+    .setValueForKey(v, k) : $persistentStore.write(v, k));
   const registry = () => {
     try {
       return JSON.parse(read("checkin_registry") || "{}") || {};
@@ -237,15 +205,12 @@ function checkinReport(key, rec, info) {
       return {};
     }
   };
-  write(
-    JSON.stringify(
-      Object.assign(
-        { v: 1, t: Date.now(), name: info.name, author: info.author },
-        rec
-      )
-    ),
-    key
-  );
+  write(JSON.stringify(Object.assign({
+    v: 1,
+    t: Date.now(),
+    name: info.name,
+    author: info.author
+  }, rec)), key);
   const reg = registry();
   if (JSON.stringify(reg[key]) === JSON.stringify(info)) return;
   reg[key] = info;

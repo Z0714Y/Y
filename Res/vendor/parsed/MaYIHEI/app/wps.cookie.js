@@ -10,7 +10,8 @@
 
 const $ = new Env("WPS [Cookie]");
 
-const CK_KEY = "wps_sid"; // 只存 wps_sid 这一个长效登录态(activity 接口认 wps_sids,值与 wps_sid 相同)
+const CK_KEY =
+"wps_sid"; // 只存 wps_sid 这一个长效登录态(activity 接口认 wps_sids,值与 wps_sid 相同)
 
 (function main() {
   if (typeof $request === "undefined") {
@@ -25,13 +26,11 @@ const CK_KEY = "wps_sid"; // 只存 wps_sid 这一个长效登录态(activity �
 
   try {
     // page_info 请求头里带整套 cookie,从中只取 wps_sid(域 wps.cn 的持久登录态,不轮换、无需刷新)
-    const cookie =
-      $request.headers["Cookie"] || $request.headers["cookie"] || "";
+    const cookie = ($request.headers["Cookie"] || $request.headers[
+      "cookie"] || "");
     const m = cookie.match(/(?:^|;\s*)wps_sids?=([^;]+)/);
     if (!m) {
-      $.log(
-        "[WARN] 请求头里没找到 wps_sid,可能该请求未带登录态,换个活动页重试"
-      );
+      $.log("[WARN] 请求头里没找到 wps_sid,可能该请求未带登录态,换个活动页重试");
       $.done();
       return;
     }

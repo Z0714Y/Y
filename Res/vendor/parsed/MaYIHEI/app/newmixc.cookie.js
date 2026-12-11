@@ -10,15 +10,15 @@
 
 const $ = new Env("一点万象 [Cookie]");
 
-const CK_KEY = "newmixc_data";
+const CK_KEY = 'newmixc_data';
 
 (function main() {
   if (!$request) {
-    $.log("[ERROR] 该脚本仅作为 http-request 重写脚本运行");
+    $.log('[ERROR] 该脚本仅作为 http-request 重写脚本运行');
     $.done();
     return;
   }
-  if ($request.method === "OPTIONS") {
+  if ($request.method === 'OPTIONS') {
     $.done();
     return;
   }
@@ -26,34 +26,29 @@ const CK_KEY = "newmixc_data";
   try {
     const url = $request.url;
     // 从 URL query 抠所有需要的字段
-    const need = [
-      "token",
-      "mallNo",
-      "imei",
-      "deviceParams",
-      "appVersion",
-      "osVersion"
+    const need = ['token', 'mallNo', 'imei', 'deviceParams', 'appVersion',
+      'osVersion'
     ];
     const got = {};
     for (const k of need) {
-      const m = url.match(new RegExp("[?&]" + k + "=([^&]+)"));
+      const m = url.match(new RegExp('[?&]' + k + '=([^&]+)'));
       if (m) got[k] = decodeURIComponent(m[1]);
     }
 
-    const missing = need.filter((k) => !got[k]);
+    const missing = need.filter(k => !got[k]);
     if (missing.length) {
-      $.log(`[WARN] 缺字段: ${missing.join(",")}`);
+      $.log(`[WARN] 缺字段: ${missing.join(',')}`);
       $.done();
       return;
     }
 
     // 解 deviceParams 拿手机号(显示用)
-    let phone = "";
+    let phone = '';
     try {
       const dpJson = JSON.parse(decodeBase64(got.deviceParams));
-      phone = dpJson.phone || "";
+      phone = dpJson.phone || '';
     } catch (e) {
-      $.log("[WARN] deviceParams 解析失败: " + e);
+      $.log('[WARN] deviceParams 解析失败: ' + e);
     }
 
     const data = {
@@ -63,15 +58,15 @@ const CK_KEY = "newmixc_data";
       deviceParams: got.deviceParams,
       appVersion: got.appVersion,
       osVersion: got.osVersion,
-      phone: phone
+      phone: phone,
     };
 
-    const old = $.getdata(CK_KEY) || "";
+    const old = $.getdata(CK_KEY) || '';
     if (old) {
       try {
         const oldObj = JSON.parse(old);
         if (oldObj.token === data.token && oldObj.mallNo === data.mallNo) {
-          $.log("[INFO] Token 未变,跳过更新");
+          $.log('[INFO] Token 未变,跳过更新');
           $.done();
           return;
         }
@@ -80,31 +75,27 @@ const CK_KEY = "newmixc_data";
 
     $.setdata(JSON.stringify(data), CK_KEY);
     $.log(
-      `[INFO] 已更新 token, phone=${maskPhone(phone)}, mallNo=${data.mallNo}`
-    );
-    $.setdata("", "newmixc_status"); // 新 Cookie 待签到验证,先撤掉旧的体检结果
-    $.msg(
-      "一点万象",
-      "✅ 一点万象 Cookie 获取成功",
-      `账号 ${maskPhone(phone)} · 商场 ${data.mallNo}`
-    );
+      `[INFO] 已更新 token, phone=${maskPhone(phone)}, mallNo=${data.mallNo}`);
+    $.setdata('', 'newmixc_status'); // 新 Cookie 待签到验证,先撤掉旧的体检结果
+    $.msg('一点万象', '✅ 一点万象 Cookie 获取成功',
+      `账号 ${maskPhone(phone)} · 商场 ${data.mallNo}`);
   } catch (e) {
-    $.log("[ERROR] cookie 抓取失败: " + e);
+    $.log('[ERROR] cookie 抓取失败: ' + e);
   }
 
   $.done();
 })();
 
 function maskPhone(p) {
-  if (!p || p.length !== 11) return p || "未知";
-  return p.slice(0, 3) + "****" + p.slice(7);
+  if (!p || p.length !== 11) return p || '未知';
+  return p.slice(0, 3) + '****' + p.slice(7);
 }
 
 function decodeBase64(s) {
-  s = String(s).replace(/-/g, "+").replace(/_/g, "/");
-  while (s.length % 4) s += "=";
-  if (typeof Buffer !== "undefined") {
-    return Buffer.from(s, "base64").toString("utf-8");
+  s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  if (typeof Buffer !== 'undefined') {
+    return Buffer.from(s, 'base64').toString('utf-8');
   }
   // 浏览器/QX 环境 atob
   return decodeURIComponent(escape(atob(s)));
@@ -112,14 +103,14 @@ function decodeBase64(s) {
 
 function Env(s) {
   this.name = s;
-  this.isSurge = () => typeof $httpClient !== "undefined";
-  this.isQuanX = () => typeof $task !== "undefined";
-  this.isLoon = () => typeof $loon !== "undefined";
-  this.log = (...a) => console.log(a.join("\n"));
-  this.msg = (t = this.name, s = "", b = "") => {
+  this.isSurge = () => typeof $httpClient !== 'undefined';
+  this.isQuanX = () => typeof $task !== 'undefined';
+  this.isLoon = () => typeof $loon !== 'undefined';
+  this.log = (...a) => console.log(a.join('\n'));
+  this.msg = (t = this.name, s = '', b = '') => {
     if (this.isSurge() || this.isLoon()) $notification.post(t, s, b);
     else if (this.isQuanX()) $notify(t, s, b);
-    console.log(["", "====📣" + t + "====", s, b].filter(Boolean).join("\n"));
+    console.log(['', '====📣' + t + '====', s, b].filter(Boolean).join('\n'));
   };
   this.getdata = (k) => {
     if (this.isSurge() || this.isLoon()) return $persistentStore.read(k);
@@ -132,6 +123,6 @@ function Env(s) {
     return false;
   };
   this.done = (v = {}) => {
-    if (typeof $done !== "undefined") $done(v);
+    if (typeof $done !== 'undefined') $done(v);
   };
 }

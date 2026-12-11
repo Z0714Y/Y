@@ -74,21 +74,14 @@ function handleResult() {
 
   const state = classifyResult(result);
   if (state === "unconfirmed") {
-    $.msg(
-      "NodeSeek",
-      "❌ 签到未确认",
-      "NodeSeek 未返回成功字段，需进站核对鸡腿是否变化"
-    );
+    $.msg("NodeSeek", "❌ 签到未确认", "NodeSeek 未返回成功字段，需进站核对鸡腿是否变化");
   } else if (state === "already") {
     $.msg("NodeSeek", "ℹ️ 今日已签到", result.message || "");
   } else if (state === "failed") {
     $.msg("NodeSeek", "❌ 签到失败", result.message || "未知错误");
   } else {
-    const detail =
-      (result.message || "") +
-      (result.gain != null
-        ? "\n鸡腿+" + result.gain + " 当前" + result.current
-        : "");
+    const detail = (result.message || "") + (result.gain != null ? "\n鸡腿+" +
+      result.gain + " 当前" + result.current : "");
     $.msg("NodeSeek", "✅ 签到成功", detail);
   }
   $.done({});
@@ -119,10 +112,8 @@ function normalizeRelayResult(result) {
 }
 
 function handleInject() {
-  const ct =
-    $response.headers["Content-Type"] ||
-    $response.headers["content-type"] ||
-    "";
+  const ct = ($response.headers["Content-Type"] || $response.headers[
+    "content-type"] || "");
   if (!ct.includes("text/html")) {
     $.done({});
     return;
@@ -136,12 +127,8 @@ function handleInject() {
 
   const d = new Date();
   // Local date key — prevents re-signing on same calendar day
-  const today =
-    d.getFullYear() +
-    "-" +
-    ("0" + (d.getMonth() + 1)).slice(-2) +
-    "-" +
-    ("0" + d.getDate()).slice(-2);
+  const today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) +
+    "-" + ("0" + d.getDate()).slice(-2);
 
   // Injected into every nodeseek.com HTML page.
   // SW intercepts the fetch and adds refract headers — no manual signing needed.
@@ -167,7 +154,9 @@ function handleInject() {
 })();
 </script>`;
 
-  $.done({ body: body.replace("</head>", script + "</head>") });
+  $.done({
+    body: body.replace("</head>", script + "</head>")
+  });
 }
 
 function Env(s) {
