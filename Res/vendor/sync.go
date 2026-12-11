@@ -96,11 +96,6 @@ type treeResponse struct {
 	Tree      []treeEntry `json:"tree"`
 }
 
-type dynamic struct {
-	Prefix string `json:"prefix"`
-	Path   string `json:"path"`
-}
-
 type dynamicPrefix struct {
 	Prefix string `json:"prefix"`
 	Path   string `json:"path"`
@@ -359,27 +354,16 @@ func validateSource(src source) error {
 
 // readPrefixes 解析动态文件配置中的文件名前缀。
 func readPrefixes(raw json.RawMessage) ([]dynamicPrefix, error) {
-	var obj dynamic
-	if json.Unmarshal(raw, &obj) == nil && obj.Prefix != "" {
-		return []dynamicPrefix{{Prefix: obj.Prefix, Path: obj.Path}}, nil
+	var item dynamicPrefix
+	if json.Unmarshal(raw, &item) == nil && item.Prefix != "" {
+		return []dynamicPrefix{item}, nil
 	}
-	var arr []dynamicPrefix
-	if json.Unmarshal(raw, &arr) == nil && len(arr) > 0 {
-		for _, item := range arr {
+	var items []dynamicPrefix
+	if json.Unmarshal(raw, &items) == nil && len(items) > 0 {
+		for _, item := range items {
 			if item.Prefix == "" {
 				return nil, errors.New("prefix 不能为空")
 			}
-		}
-		return arr, nil
-	}
-	var legacy []string
-	if json.Unmarshal(raw, &legacy) == nil && len(legacy) > 0 {
-		items := make([]dynamicPrefix, 0, len(legacy))
-		for _, prefix := range legacy {
-			if prefix == "" {
-				return nil, errors.New("prefix 不能为空")
-			}
-			items = append(items, dynamicPrefix{Prefix: prefix})
 		}
 		return items, nil
 	}
@@ -719,7 +703,7 @@ func syncOne(file string, body []byte) (string, string, error) {
 	}
 	var diff string
 	if err == nil {
-		diff = makeDiff(old, body, false)
+		diff = makeDiff(old, body)
 	}
 	if err := atomicWrite(file, body); err != nil {
 		return "写入失败", "", err
@@ -805,7 +789,7 @@ func removeOne(file string) (bool, string, error) {
 	if err != nil {
 		return false, "", err
 	}
-	diff := makeDiff(old, nil, false)
+	diff := makeDiff(old, nil)
 	if err := os.Remove(file); err != nil {
 		return false, "", err
 	}
@@ -888,7 +872,7 @@ func atomicWrite(file string, data []byte) error {
 }
 
 // makeDiff 生成旧内容与新内容之间的差异文件。
-func makeDiff(old, current []byte, added bool) string {
+func makeDiff(old, current []byte) string {
 	oldFile, err := os.CreateTemp("", "sync-old-*.tmp")
 	if err != nil {
 		return ""
@@ -900,9 +884,7 @@ func makeDiff(old, current []byte, added bool) string {
 		return ""
 	}
 	defer os.Remove(newFile.Name())
-	if !added {
-		oldFile.Write(old)
-	}
+	oldFile.Write(old)
 	newFile.Write(current)
 	oldFile.Close()
 	newFile.Close()
