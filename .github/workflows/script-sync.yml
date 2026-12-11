@@ -218,7 +218,7 @@ jobs:
             COMMIT_BODY=""
             TABLE_ROWS=""
             DETAILS=""
-            for ENTRY in "${ENTRIES[@]}"; do
+            for ENTRY in "\${ENTRIES[@]}"; do
               IFS="$TAB" read -r SOURCE_NAME STATUS NAME DIFF_PATH RELATIVE_PATH <<< "$ENTRY"
               case "$STATUS" in
                 新增成功) LABEL="新增" ;;
@@ -228,11 +228,11 @@ jobs:
                 *) continue ;;
               esac
 
-              NAME_COUNT="$(printf '%s\n' "${ENTRIES[@]}" | awk -F '\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')"
+              NAME_COUNT="$(printf '%s\n' "\${ENTRIES[@]}" | awk -F '\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')"
               if [ "$NAME_COUNT" -gt 1 ]; then
-                SOURCE_PATH="${RELATIVE_PATH#Res/vendor/parsed/}"
+                SOURCE_PATH="\${RELATIVE_PATH#Res/vendor/parsed/}"
                 if [[ "$SOURCE_PATH" == "$SOURCE_NAME/"* ]]; then
-                  SOURCE_PATH="${SOURCE_PATH#"$SOURCE_NAME"/}"
+                  SOURCE_PATH="\${SOURCE_PATH#"$SOURCE_NAME"/}"
                 else
                   SOURCE_PATH="$NAME"
                 fi
@@ -250,7 +250,20 @@ jobs:
                 [[ "$STATUS" == "新增成功" ]] && CHANGE_SUMMARY="新增文件（未附全文）"
                 [[ "$STATUS" == "删除成功" ]] && CHANGE_SUMMARY="删除文件"
               fi
-              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · $CHANGE_SUMMARY"
+
+              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · $CHANGE_SUMMARY"$'\n'
+              TABLE_NAME="$(printf '%s' "$PUBLIC_NAME" | sed 's/|/\\|/g')"
+              TABLE_SUMMARY="$(printf '%s' "$CHANGE_SUMMARY" | sed 's/|/\\|/g')"
+              TABLE_ROWS+="| $TABLE_NAME | $LABEL | $TABLE_SUMMARY |"$'\n'
+
+              if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
+                DETAILS+="<details>"$'\n'
+                DETAILS+="<summary>$TABLE_NAME · 展开差异（+$ADDED / -$REMOVED）</summary>"$'\n\n'
+                DETAILS+='~~~diff'$'\n'
+                DETAILS+="$(print_diff "$DIFF_PATH")"$'\n'
+                DETAILS+='~~~'$'\n'
+                DETAILS+="</details>"$'\n\n'
+              fi
             done
 
             {
