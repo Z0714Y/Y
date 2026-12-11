@@ -262,8 +262,7 @@
         [4, "categoryId", "uint"]
       ],
       SubSetting: [
-        [61331416, "settingBooleanRenderer", "SettingBooleanRenderer"],
-        [76886494, "settingActionRenderer", "bytes"]
+        [61331416, "settingBooleanRenderer", "SettingBooleanRenderer"]
       ],
       SettingBooleanRenderer: [
         [5, "enableServiceEndpoint", "ServiceEndpoint"],
@@ -448,25 +447,25 @@
     ];
 
   function w(A, g, I, C = n, E = !1) {
-    return pA(A, g, A => AA(A, C) && G(A, I, C, E) ? void 0 : A)
+    return wA(A, g, A => AA(A, C) && G(A, I, C, E) ? void 0 : A)
   }
 
   function D(A, g) {
-    return pA(A, g, A => AA(A, n) && (G(A, r) || G(A, M)) ? void 0 : A)
+    return wA(A, g, A => AA(A, n) && (G(A, r) || G(A, M)) ? void 0 : A)
   }
 
   function Y(A) {
-    return AA(A, n) ? pA(A, 1, A => AA(A, n) ? G(A, [10, ...r]) || G(A, [10,
+    return AA(A, n) ? wA(A, 1, A => AA(A, n) ? G(A, [10, ...r]) || G(A, [10,
       ...M
-    ]) ? void 0 : uA(A, [10, 37098], A => D(D(A, 2), 3)) : A) : A
+    ]) ? void 0 : DA(A, [10, 37098], A => D(D(A, 2), 3)) : A) : A
   }
 
   function l(A) {
-    return AA(A, n) ? pA(A, 10, A => {
+    return AA(A, n) ? wA(A, 10, A => {
       if (!AA(A, n)) return A;
       if (G(A, [15, ...r]) || G(A, [15, ...M])) return;
-      const g = uA(A, [15, 37098], A => D(D(A, 2), 3));
-      return uA(g, [6], A => w(A, 3, [4, 16, 461054335, 4, 169495254,
+      const g = DA(A, [15, 37098], A => D(D(A, 2), 3));
+      return DA(g, [6], A => w(A, 3, [4, 16, 461054335, 4, 169495254,
         138681778, 1
       ]))
     }) : A
@@ -483,7 +482,7 @@
   }
 
   function k(A) {
-    return AA(A, n) ? uA(A, [1], A => {
+    return AA(A, n) ? DA(A, [1], A => {
       const {
         fields: g,
         headers: I,
@@ -498,16 +497,16 @@
   }
 
   function y(A) {
-    return AA(A, n) ? uA(A, [153515154, 172660663, 1, 168777401, 5], A => {
-      let g = pA(A, 386137609, l);
-      return g = uA(g, [413471385, 1], A => pA(A, 2185, Y)), g = uA(g, [
+    return AA(A, n) ? DA(A, [153515154, 172660663, 1, 168777401, 5], A => {
+      let g = wA(A, 386137609, l);
+      return g = DA(g, [413471385, 1], A => wA(A, 2185, Y)), g = DA(g, [
         389155117, 17
-      ], Y), pA(g, 408379376, k)
+      ], Y), wA(g, 408379376, k)
     }) : A
   }
 
   function U(A) {
-    return AA(A, R) ? uA(w(A, 45, [], R, !0), [1, 19, 1, 1, 4, 424915055, 1],
+    return AA(A, R) ? DA(w(A, 45, [], R, !0), [1, 19, 1, 1, 4, 424915055, 1],
       A => w(A, 31, [1, 204158123, 194114827, 1], R, !0)) : A
   }
 
@@ -521,21 +520,21 @@
       } return C
   }
 
-  function u(A, g) {
+  function J(A, g) {
     let I = A;
     for (const A of g)
       if (I = p(I, A, !0), !I) return;
     return I
   }
 
-  function J(A, g) {
-    return lA([A, "", "number" == typeof g ? "uint" : "string" == typeof g ?
+  function u(A, g) {
+    return GA([A, "", "number" == typeof g ? "uint" : "string" == typeof g ?
       "string" : "bytes"
     ], g)
   }
 
   function F(A, g) {
-    for (let I = A.length - 1; I >= 0; I--) g = J(A[I], g);
+    for (let I = A.length - 1; I >= 0; I--) g = u(A[I], g);
     return g
   }
   const d = "on-the-go",
@@ -545,30 +544,30 @@
 
   function f(A) {
     if (!A.renderer) return;
-    const g = yA(A.renderer),
+    const g = MA(A.renderer),
       C = g.find(A => 18 === A.no && 2 === A.wire),
-      E = (C && u(C.data, [3])) ?? g.find(A => 1 === A.no && 2 === A.wire)
+      E = (C && J(C.data, [3])) ?? g.find(A => 1 === A.no && 2 === A.wire)
       ?.data;
     return E && I.decode(E)
   }
 
   function N() {
     const A = "/youtube/app/on_the_go_menu_trigger_state";
-    return J(170382688, o([F([1, 241780379, 1], 1), F([1, 169495254,
+    return u(170382688, o([F([1, 241780379, 1], 1), F([1, 169495254,
       423731020], new Uint8Array), F([1, 169495254, 204158123,
       170382688
-    ], o([F([1, 170382720], o([J(1, A), J(2, o([J(1, A), J(2,
-      1)]))])), F([1, 169495254, 138681778, 10], o([J(1, 1), J(
+    ], o([F([1, 170382720], o([u(1, A), u(2, o([u(1, A), u(2,
+      1)]))])), F([1, 169495254, 138681778, 10], o([u(1, 1), u(
       3, d)]))]))]))
   }
 
   function V(A, g, I, C) {
-    return J(461054335, o([J(2, A), J(4, I), J(5, g), ...C ? [J(17,
-      "id.player_controls." + C + ".button")] : [J(28, 1), J(29, 1)]]))
+    return u(461054335, o([u(2, A), u(4, I), u(5, g), ...C ? [u(17,
+      "id.player_controls." + C + ".button")] : [u(28, 1), u(29, 1)]]))
   }
 
   function H(A) {
-    const g = u(A, [196886555]) ?? u(A, [426171394]),
+    const g = J(A, [196886555]) ?? J(A, [426171394]),
       C = g && p(g, 1, !0);
     return C && I.decode(C)
   }
@@ -587,7 +586,7 @@
     const B = C.map(A => {
       if (2 !== A.wire) return A.raw;
       const C = W(A.data, g, I + 1);
-      return C === A.data ? A.raw : (E = !0, J(A.no, C))
+      return C === A.data ? A.raw : (E = !0, u(A.no, C))
     });
     return E ? o(B) : A
   }
@@ -645,7 +644,7 @@
       const g = A.playerOverlays?.renderer;
       if (!g?.overflowMenu) return !1;
       try {
-        const A = uA(g.overflowMenu, [66439850, 1, 153515154, 172660663, 1,
+        const A = DA(g.overflowMenu, [66439850, 1, 153515154, 172660663, 1,
             168777401, 5, 407694004, 4, 4, 170382688, 1, 169495254,
             443434441, 1, 1, 441573002, 4, 153515154, 172660663, 1,
             168777401, 5, 413471385, 1, 1602
@@ -662,7 +661,7 @@
               new DataView(A.buffer).setFloat32(0, 4, !0), E = o(g.map(
                 g => g === I ? o([Q(45), A]) : g.raw))
             }
-            return uA(E, [10, 1674], A => {
+            return DA(E, [10, 1674], A => {
               const g = K(A),
                 I = g.filter(A => 3 !== A.no || 2 !== A.wire || !AA(A
                   .data, q));
@@ -670,19 +669,19 @@
             })
           }),
           I = !S(A, g.overflowMenu);
-        return I && MA(g, "overflowMenu", A), I
+        return I && hA(g, "overflowMenu", A), I
       } catch (A) {
         return console.log("YouTube speed menu: " + A), !1
       }
     }(B);
     if (b = function(A) {
         try {
-          return UA(A, 13, A => AA(A, X) ? uA(A, [509923604, 2, 153515154,
+          return cA(A, 13, A => AA(A, X) ? DA(A, [509923604, 2, 153515154,
             172660663, 1, 168777401, 5, 413471385, 1, 508686415, 5,
             520990934, 1
-          ], A => pA(A, 1, A => {
+          ], A => wA(A, 1, A => {
             if (!AA(A, X)) return A;
-            const g = u(A, [461054335, 4, 169495254, 48687626, 2]);
+            const g = J(A, [461054335, 4, 169495254, 48687626, 2]);
             return g && S(g, X) ? void 0 : A
           })) : A)
         } catch {
@@ -694,13 +693,13 @@
         if (!E?.overflowMenu || !Array.isArray(C.engagementPanels))
         return !1;
         let B = C.engagementPanels.find(A => f(A) === d);
-        const Q = u(E.overflowMenu, [66439850]);
+        const Q = J(E.overflowMenu, [66439850]);
         if (!Q) return !1;
         const i = K(Q);
         let t, n, R, G = i.length;
         for (const [A, g] of i.entries()) {
           if (1 !== g.no || 2 !== g.wire) continue;
-          const C = u(g.data, m),
+          const C = J(g.data, m),
             E = C && p(C, 10, !0);
           if (!C || !E) continue;
           const B = I.decode(E);
@@ -710,18 +709,18 @@
           }
           if (B.endsWith("/menu_item_additional_settings") && (G = A),
             t ??= g.data, B.endsWith("/menu_item_playback_speed")) {
-            const A = u(C, [4, 4, 170382688]);
+            const A = J(C, [4, 4, 170382688]);
             if (A)
-              for (const g of K(A)) 1 === g.no && u(g.data, [169495254,
+              for (const g of K(A)) 1 === g.no && J(g.data, [169495254,
                 443434441
               ]) && (n = g.data)
           }
         }
         if (!t || B && void 0 === R) return !1;
         const a = B ? void 0 : function(C) {
-          if (yA(C).some(A => 777 === A.no)) return;
+          if (MA(C).some(A => 777 === A.no)) return;
           const E = C.frameworkUpdates,
-            B = E && u(E, [2]);
+            B = E && J(E, [2]);
           if (!B) return;
           const S = new Set,
             Q = new Set;
@@ -729,11 +728,11 @@
             if (2 !== A.wire) continue;
             const g = H(A.data);
             g && (S.add(g), Q.add(g));
-            const C = u(A.data, [328964737]);
+            const C = J(A.data, [328964737]);
             if (C)
               for (const A of K(C, 1)) {
                 if (2 !== A.wire) continue;
-                const g = u(A.data, [1]),
+                const g = J(A.data, [1]),
                   C = K(A.data, 2).find(A => 0 === A.wire);
                 g && C && [1, 2].includes(e(C.data)) && S.add(I.decode(
                   g))
@@ -755,14 +754,14 @@
             const g = H(A.data);
             if (!g) continue;
             a.add(g);
-            const I = u(A.data, [426171394]);
-            I ? G.set(g, I) : u(A.data, [196886555]) && R.push(A.data)
+            const I = J(A.data, [426171394]);
+            I ? G.set(g, I) : J(A.data, [196886555]) && R.push(A.data)
           }
           const r = [],
             M = [];
           let c = A;
           for (const A of R) {
-            let C = u(A, [196886555]),
+            let C = J(A, [196886555]),
               E = H(A);
             const B = [];
             for (const A of K(C, 5).filter(A => 2 === A.wire)) {
@@ -780,12 +779,12 @@
             }
             if (B.length) {
               if (C = W(C, B), B.some(([A]) => AA(C, A))) return;
-              const g = u(C, [2]);
+              const g = J(C, [2]);
               let I = 2166136261;
               for (const A of g) I = Math.imul(I ^ A, 16777619);
               E = E.split("|")[0] + "|" + (I >>> 0).toString(16), C = o(
                   K(C).flatMap(A => 4 === A.no ? [] : 1 === A.no &&
-                    2 === A.wire ? [J(1, E)] : [A.raw])), H(A) === c &&
+                    2 === A.wire ? [u(1, E)] : [A.raw])), H(A) === c &&
                 (c = E)
             }
             Q.has(E) || r.push(F([1, 196886555], C))
@@ -805,7 +804,7 @@
           }
           return {
             template: c,
-            framework: r.length ? uA(E, [2], () => o([B, ...r])) : E
+            framework: r.length ? DA(E, [2], () => o([B, ...r])) : E
           }
         }(C);
         if (!B) {
@@ -813,26 +812,26 @@
           if (B = function(A, g, C, E) {
               const B = A.content?.nextResult;
               if (!B) return;
-              const Q = yA(B).find(A => 4 === A.no && 2 === A.wire),
-                h = Q && u(Q.data, [61479009]),
-                i = yA(A).find(A => 9 === A.no && 2 === A.wire),
-                t = i && u(i.data, [48687757, 1]),
-                n = h && u(h, [17]),
-                R = h && u(h, [1, 1, 1]),
-                G = h && u(h, [10, 1, 1]),
+              const Q = MA(B).find(A => 4 === A.no && 2 === A.wire),
+                h = Q && J(Q.data, [61479009]),
+                i = MA(A).find(A => 9 === A.no && 2 === A.wire),
+                t = i && J(i.data, [48687757, 1]),
+                n = h && J(h, [17]),
+                R = h && J(h, [1, 1, 1]),
+                G = h && J(h, [10, 1, 1]),
                 a = h && p(h, 2, !0);
               if (!(t && n && S(t, n) && /^[\w-]{11}$/.test(I.decode(
                   t)) && R && a)) return;
-              const r = u(g, j),
-                M = r && u(r, [6, 386334485, 1, 1, 1]),
-                c = r && u(r, [6, 386334486, 1, 1]);
+              const r = J(g, j),
+                M = r && J(r, [6, 386334485, 1, 1, 1]),
+                c = r && J(r, [6, 386334486, 1, 1]);
               if (!M || !c) return;
-              const w = o([J(1, 1), J(3, d)]),
+              const w = o([u(1, 1), u(3, d)]),
                 D = o(K(a).map(A => 1 !== A.no || 2 !== A.wire ? A.raw :
-                  J(1, o(K(A.data).map(A => 0 !== A.wire || 2 !== A
-                    .no && 3 !== A.no ? A.raw : J(A.no + 2, e(A
+                  u(1, o(K(A.data).map(A => 0 !== A.wire || 2 !== A
+                    .no && 3 !== A.no ? A.raw : u(A.no + 2, e(A
                       .data))))))),
-                Y = [F([1, 1], R), ...G ? [J(2, G)] : [], F([3, 2329], o([
+                Y = [F([1, 1], R), ...G ? [u(2, G)] : [], F([3, 2329], o([
                   ...[
                     [1, 6, 176991,
                       "youtube_fill_experimental/skip_previous_24pt",
@@ -850,70 +849,70 @@
                       "youtube_fill_experimental/skip_next_24pt",
                       "Next video", "next"
                     ]
-                  ].map(([A, g, I, C, E, B]) => J(A, V(C, E, F([
+                  ].map(([A, g, I, C, E, B]) => u(A, V(C, E, F([
                     169495254, 327511066
-                  ], o([J(1, g), J(2, I)])), B))), J(5, "Play"), J(
-                    6, "Pause"), J(7, "Replay")
-                ])), J(5, D), J(6, V(
+                  ], o([u(1, g), u(2, I)])), B))), u(5, "Play"), u(
+                    6, "Pause"), u(7, "Replay")
+                ])), u(5, D), u(6, V(
                   "youtube_outline_experimental/headset_24pt",
                   "Switch to audio mode", F([169495254, 300135747, 2],
-                    w))), J(12, V(
+                    w))), u(12, V(
                   "youtube_outline_experimental/video_24pt",
                   "Switch to video mode", F([169495254, 300413109, 2],
                     w)))];
-              E && Y.push(J(9, V(
+              E && Y.push(u(9, V(
                 "youtube_outline_experimental/speedometer_24pt",
                 "Playback speed", E)));
               const l = A.engagementPanels.map(f).find(A =>
                 "engagement-panel-macro-markers-auto-chapters" === A ||
                 "engagement-panel-macro-markers-description-chapters" ===
                 A);
-              l && Y.push(J(8, V(
+              l && Y.push(u(8, V(
                 "youtube_outline_experimental/view_list_24pt",
-                "Chapters", F([169495254, 138681778], o([J(3, d), J(
-                  10, o([J(1, 1), J(3, l)]))])))));
-              const s = [J(1, o([J(1, "/youtube/app/engagement_panel"), J(
-                  2, 470855422), J(3, 470855422)])), J(1, o([J(1,
-                    "/youtube/app/player_overlay"), J(2, 470855423),
-                  J(3, 470855423)
+                "Chapters", F([169495254, 138681778], o([u(3, d), u(
+                  10, o([u(1, 1), u(3, l)]))])))));
+              const s = [u(1, o([u(1, "/youtube/app/engagement_panel"), u(
+                  2, 470855422), u(3, 470855422)])), u(1, o([u(1,
+                    "/youtube/app/player_overlay"), u(2, 470855423),
+                  u(3, 470855423)
                 ])), ...[
                   ["menu_trigger", 14],
                   ["audio_only", 18]
-                ].map(([A, g]) => J(1, o([J(1,
-                  "/youtube/app/on_the_go_" + A + "_state"), J(
-                  3, 1), J(3, 2325), J(3, Number(g))]))), J(2,
+                ].map(([A, g]) => u(1, o([u(1,
+                  "/youtube/app/on_the_go_" + A + "_state"), u(
+                  3, 1), u(3, 2325), u(3, Number(g))]))), u(2,
                   413471385)],
-                k = o([J(188490103, o(s)), J(212323971, o([J(1,
-                  413471385), J(2, 5)
-                ])), J(386334485, o([J(1, o([F([1, 1], M), J(2, 4)])),
-                  J(2, 413471385)
-                ])), J(386334486, o([J(1, o([J(1, c), J(2, 6)])), J(2,
+                k = o([u(188490103, o(s)), u(212323971, o([u(1,
+                  413471385), u(2, 5)
+                ])), u(386334485, o([u(1, o([F([1, 1], M), u(2, 4)])),
+                  u(2, 413471385)
+                ])), u(386334486, o([u(1, o([u(1, c), u(2, 6)])), u(2,
                   413471385)]))]);
-              return sA("EngagementPanel").fromBinary(J(138681066, o([F([
+              return aA("EngagementPanel").fromBinary(u(138681066, o([F([
                   2, 138681548, 1, 1, 1
                 ], "On-the-go"), F([3, 49399797, 1, 50195462, 1,
                   153515154, 172660663
                 ], o([F([1, 168777401], o([F([3, 172035250, 1],
                     C), F([5, 413471385, 1, 2325], o(
-                  Y)), J(6, k)
-                ])), F([2, 183314536, 1], C)])), J(5, 282218), J(
-                  6, 1), J(15, 1), J(17, 3), J(18, w), J(20, 1),
-                J(21, 2), J(21, 1), J(36, 2)
+                  Y)), u(6, k)
+                ])), F([2, 183314536, 1], C)])), u(5, 282218), u(
+                  6, 1), u(15, 1), u(17, 3), u(18, w), u(20, 1),
+                u(21, 2), u(21, 1), u(36, 2)
               ])))
             }(C, t, a.template, n), !B) return !1
         }
-        let r = uA(t, m, A => o([...K(A).filter(A => [1, 2, 13, 17]
-          .includes(A.no)).map(A => A.raw), J(4, o([J(2,
-          "youtube_outline_experimental/headset_24pt"), J(3,
-          "On-the-go"), J(4, N())])), J(10, x), J(12, 1)]));
-        r = uA(r, [...j, 6, 188490103, 1, 1], () => g.encode(x)), r = uA(
+        let r = DA(t, m, A => o([...K(A).filter(A => [1, 2, 13, 17]
+          .includes(A.no)).map(A => A.raw), u(4, o([u(2,
+          "youtube_outline_experimental/headset_24pt"), u(3,
+          "On-the-go"), u(4, N())])), u(10, x), u(12, 1)]));
+        r = DA(r, [...j, 6, 188490103, 1, 1], () => g.encode(x)), r = DA(
           r, [153515154, 3, 396644439, 1], () => g.encode(
             "menu_item_on_the_go"));
         const M = i.map(A => A.raw);
-        M.splice(R ?? G, void 0 === R ? 0 : 1, J(1, r));
-        const c = uA(E.overflowMenu, [66439850], () => o(M));
-        return a && (MA(C, "frameworkUpdates", a.framework), MA(C,
-          "engagementPanels", [...C.engagementPanels, B])), MA(E,
+        M.splice(R ?? G, void 0 === R ? 0 : 1, u(1, r));
+        const c = DA(E.overflowMenu, [66439850], () => o(M));
+        return a && (hA(C, "frameworkUpdates", a.framework), hA(C,
+          "engagementPanels", [...C.engagementPanels, B])), hA(E,
           "overflowMenu", c)
       }(B) || b
     } catch (A) {
@@ -938,7 +937,7 @@
           return !!($(A.layoutRender?.eml, C) || C && A.shoppingShelf || A
             .sponsoredVideo || A.sponsoredDisplay || I && A
             .videoLockup && function(A) {
-              let g = yA(A).find(A => 18 === A.no && 2 === A.wire)
+              let g = MA(A).find(A => 18 === A.no && 2 === A.wire)
               ?.data;
               if (!g || !AA(g, v)) return !1;
               try {
@@ -952,7 +951,7 @@
               } catch {
                 return !1
               }
-            }(A.videoLockup)) || yA(A).some(A => 2 === A.wire && (AA(A
+            }(A.videoLockup)) || MA(A).some(A => 2 === A.wire && (AA(A
               .data) || 325515470 === A.no && function(A) {
               if (!AA(A, X)) return !1;
               const g = [2, 11, 1, 4, 170382656, 1, 169495254,
@@ -971,7 +970,7 @@
             }(A.data) || 489973921 === A.no && function(A, g) {
               if (!(AA(A, X) || g && AA(A, _))) return !1;
               try {
-                const I = u(A, [997, 3, 3, 169495254, 48687626, 2]);
+                const I = J(A, [997, 3, 3, 169495254, 48687626, 2]);
                 return !!I && (S(I, X) || g && S(I, _))
               } catch {
                 return !1
@@ -982,7 +981,7 @@
               .data, Z))))
         }(g, i, t, M) || D && (function(A) {
           try {
-            return yA(A).some(A => {
+            return MA(A).some(A => {
               if (408379376 !== A.no || 2 !== A.wire || !AA(A.data,
                   n)) return !1;
               const g = K(A.data, 1).filter(A => 2 === A.wire);
@@ -999,7 +998,7 @@
           }
         }(g) || function(A) {
           try {
-            return yA(A).some(A => {
+            return MA(A).some(A => {
               if (312131490 !== A.no || 2 !== A.wire || !AA(A.data,
                   n)) return !1;
               const g = p(A.data, 20, !0);
@@ -1020,32 +1019,32 @@
           if (I.engagementPanels?.length) {
             const A = I.engagementPanels.filter(A => {
               const g = A.renderer;
-              return !g || !yA(g).some(A => 1 === A.no && 2 === A
+              return !g || !MA(g).some(A => 1 === A.no && 2 === A
                 .wire && S(A.data, n))
             });
-            g = MA(I, "engagementPanels", A) || g;
-            for (const I of A) I.renderer && (g = UA(I.renderer, 10,
+            g = hA(I, "engagementPanels", A) || g;
+            for (const I of A) I.renderer && (g = cA(I.renderer, 10,
               A => AA(A, n) && G(A, [260791572, 1, 153515154,
                 172660663, 1, 168777401, 5, 413471385, 1, 2553,
                 997, 3, 3, 170382688, 1, 169495254, 138681778, 1
               ]) ? void 0 : A) || g)
           }
-          I.playerOverlays?.renderer && (g = UA(I.playerOverlays
-              .renderer, 37, y) || g), g = UA(A, 216561405, A => AA(A,
-              n) ? uA(A, [1], y) : A) || g, g = UA(A, 386137609, l) ||
-            g, g = UA(A, 408379376, k) || g, g = UA(A, 312131490, A =>
-              AA(A, n) ? uA(A, [20], A => w(A, 17, c)) : A) || g;
+          I.playerOverlays?.renderer && (g = cA(I.playerOverlays
+              .renderer, 37, y) || g), g = cA(A, 216561405, A => AA(A,
+              n) ? DA(A, [1], y) : A) || g, g = cA(A, 386137609, l) ||
+            g, g = cA(A, 408379376, k) || g, g = cA(A, 312131490, A =>
+              AA(A, n) ? DA(A, [20], A => w(A, 17, c)) : A) || g;
           const C = A;
-          C.element?.data && (g = UA(C.element.data, 2185, Y) || g), C
-            .videoLockup && (g = UA(C.videoLockup, 18, U) || g), A
-            .videoContent?.videoLockup && (g = UA(A, 6, A => AA(A, R) ?
-              uA(A, [188490103], A => w(A, 1, [1], R, !0)) : A) || g)
+          C.element?.data && (g = cA(C.element.data, 2185, Y) || g), C
+            .videoLockup && (g = cA(C.videoLockup, 18, U) || g), A
+            .videoContent?.videoLockup && (g = cA(A, 6, A => AA(A, R) ?
+              DA(A, [188490103], A => w(A, 1, [1], R, !0)) : A) || g)
         } catch (A) {
           console.log("YouTube AI controls: " + A)
         }
         return g
       }(g) || b);
-      const Q = g[RA];
+      const Q = g[SA];
       for (const S of Object.keys(g)) {
         if (!I && Q?.deferred) {
           const A = C[Q.type].find(([, A]) => A === S);
@@ -1075,17 +1074,17 @@
           B = !!(1 & o) || B, E || h && 1 & o || i && 2 & o ? e ??= K.slice(
             0, g) : e && e.push(C)
         }
-        e && (MA(g, S, e), b = !0, e.length || !h && !i || (o = !0)), M &&
+        e && (hA(g, S, e), b = !0, e.length || !h && !i || (o = !0)), M &&
           "attachments" === S && !(e ?? K).length && void 0 !== g
           .attachmentStateKey && (b = EA(g, "attachmentStateKey") || b)
       }
       return r && g.smartSkipButton && (b = function(A) {
         let g = !1;
         const I = A.controller;
-        if (!0 === I?.promotionMode && (MA(I, "promotionMode", !1),
+        if (!0 === I?.promotionMode && (hA(I, "promotionMode", !1),
             g = !0), A.actions?.items?.length)
           for (const I of [A, ...A.actions.items]) 2147483647 !== I
-            .displayLimit && (MA(I, "displayLimit", 2147483647), g = !
+            .displayLimit && (hA(I, "displayLimit", 2147483647), g = !
             0);
         return g
       }(g.smartSkipButton) || b), (B ? 1 : 0) | (o ? 2 : 0)
@@ -1095,133 +1094,58 @@
   function CA(A, g) {
     let I = IA(A, g);
     I = EA(A, "paidPromotion") || I;
-    for (const g of ["adPlacements", "adSlots"]) A[g]?.length && (MA(A, g,
+    for (const g of ["adPlacements", "adSlots"]) A[g]?.length && (hA(A, g,
     []), I = !0);
     const C = A.playerConfig?.granularVariableSpeedConfig;
     void 0 !== C?.maximumPlaybackRate && C.maximumPlaybackRate > 0 && C
-      .maximumPlaybackRate < 400 && (MA(C, "maximumPlaybackRate", 400), I = !
+      .maximumPlaybackRate < 400 && (hA(C, "maximumPlaybackRate", 400), I = !
         0), A.playbackTracking && (I = EA(A.playbackTracking,
         "pageadViewthroughconversion") || I);
     const E = A.playabilityStatus;
     if (E && !E.status) {
       const A = E.pictureInPictureRender ?? {};
-      MA(E, "pictureInPictureRender", A);
+      hA(E, "pictureInPictureRender", A);
       const g = A.pictureInPictureAbility ?? {};
-      MA(A, "pictureInPictureAbility", g), I = MA(g, "active", !0) || I, I =
-        MA(g, "f4", 0) || I, I = MA(g, "f6", 0) || I, I = MA(g, "f8", 1) || I;
+      hA(A, "pictureInPictureAbility", g), I = hA(g, "active", !0) || I, I =
+        hA(g, "f4", 0) || I, I = hA(g, "f6", 0) || I, I = hA(g, "f8", 1) || I;
       const C = E.backgroundPlayerRender ?? {};
-      MA(E, "backgroundPlayerRender", C);
+      hA(E, "backgroundPlayerRender", C);
       const B = C.backgroundAbility ?? {};
-      MA(C, "backgroundAbility", B), I = MA(B, "active", !0) || I
+      hA(C, "backgroundAbility", B), I = hA(B, "active", !0) || I
     }
     return I
   }
 
   function EA(A, g) {
-    return void 0 !== A[g] && (delete A[g], A[RA] && GA(A[RA], g), !0)
-  }
-  const BA = "https://www.gstatic.com/youtube/img/premium/app_icon/app_icon_",
-    oA = [
-      [1, "default_v2", "Default"],
-      [3, "icon2_v2", "Icon 2"],
-      [2, "icon1", "Icon 3"],
-      [4, "icon3_v3", "Icon 4"],
-      [8, "icon7_v2", "Icon 5"],
-      [6, "icon5", "Icon 6"],
-      [5, "icon4_v2", "Icon 7"],
-      [7, "icon6_v2", "Icon 8"]
-    ];
-
-  function SA(A, g) {
-    const I = new Uint8Array(4);
-    return new DataView(I.buffer).setFloat32(0, g, !0), o([Q(8 * A + 5), I])
+    return void 0 !== A[g] && (delete A[g], A[SA] && QA(A[SA], g), !0)
   }
 
-  function QA(A) {
-    return o([SA(1, A), J(2, 1)])
-  }
-
-  function KA(A, g, I, C) {
-    const E = o([J(1, A), J(3, 3), J(6, o([J(1, 0), J(2, A.length), SA(4, g),
-      J(5, 4287532691), J(8, I)
-    ]))]);
-    return o([F([1, 158796380, 1], E), F([2, 168772996, 8], C)])
-  }
-
-  function eA(A) {
-    return A.some(A => {
-      const g = A.settingActionRenderer;
-      if (!g) return !1;
-      try {
-        return K(g, 13).some(A => 0 === A.wire && 581 === e(A.data))
-      } catch {
-        return !1
-      }
-    })
-  }
-
-  function hA(A) {
-    return o([F([1, 160982084], new Uint8Array), F([2, 168772996], o([...A ? [
-      F([8, 1], QA(16))
-    ] : [], J(10, 1), J(11, 5), J(12, 4)])), ...oA.slice(A, A + 4).map((
-      [A, g, I]) => J(3, function(A, g, I) {
-      const C = o([J(1, o([J(1, BA + g + "_256x256.png"), J(4, 256),
-          J(5, 256)
-        ])), J(1, o([J(1, BA + g + "_128x128.png"), J(4, 128),
-          J(5, 128)
-        ])), J(2, 2), F([3, 154604025], SA(3, 16))]),
-        E = o([F([1, 158796345, 1], C), F([2, 168772996], o([J(2,
-          QA(64)), J(3, QA(64)), J(16, 4)]))]),
-        B = J(170382688, o([F([1, 225399221, 1], 1), F([1,
-          169495254, 2266, 1
-        ], A)]));
-      return o([F([1, 160982084], new Uint8Array), J(2, o([J(
-        168772996, o([F([8, 7], QA(8)), F([9, 8], QA(
-          8)), J(10, 3), J(12, 4)
-        ])), F([168774585, 1], B)])), J(3, E), J(3, KA(I, 12,
-        5, J(1, QA(8))))])
-    }(A, g, I)))])
-  }
-
-  function iA() {
-    const A = [];
-    for (let g = 0; g < oA.length; g += 4) A.push(J(3, hA(g)));
-    const g = o([F([1, 160982084], new Uint8Array), F([2, 168772996], o([J(9,
-        o([J(1, QA(20)), J(3, QA(32)), J(7, QA(16))])), J(10, 3), J(
-        12, 4)])), J(3, KA("App icon", 18, 6, J(3, QA(16)))), ...A]),
-      I = o([F([1, 1, 441573002, 4, 153515154, 172660663], g), J(4, 1)]);
-    return o([F([1, 1, 1], "App icon"), F([3, 1, 1],
-        "Customize your app icon"), F([4, 443434441], I), F([8, 1], 221),
-      J(13, 581)
-    ])
-  }
-
-  function tA(A) {
+  function BA(A) {
     try {
-      return yA(A).some(A => {
+      return MA(A).some(A => {
         if (61520386 !== A.no || 2 !== A.wire) return !1;
-        const g = u(A.data, [1, 48687626, 2]);
+        const g = J(A.data, [1, 48687626, 2]);
         return !!g && S(g, X)
       })
     } catch {
       return !1
     }
   }
-  const nA = Object.create(null),
-    RA = Symbol("wireState");
+  const oA = Object.create(null),
+    SA = Symbol("wireState");
 
-  function GA(A, g) {
+  function QA(A, g) {
     for (; A;)(A.changed ??= new Set).add(g), g = A.parentName, A = A.parent
   }
 
-  function aA(A, g, C) {
+  function KA(A, g, C) {
     const [, E, B] = A.spec;
     return "bytes" === B ? A.data : "string" === B ? I.decode(A.data) :
-      "bool" === B ? 0 !== e(A.data) : "uint" === B ? e(A.data) : rA(B, A
+      "bool" === B ? 0 !== e(A.data) : "uint" === B ? e(A.data) : eA(B, A
         .data, g + 1, C, E)
   }
 
-  function rA(A, g, I = 0, B, o) {
+  function eA(A, g, I = 0, B, o) {
     if (I > 64) throw new Error("Protobuf nesting limit");
     const S = {},
       Q = K(g),
@@ -1232,8 +1156,8 @@
         parent: B,
         parentName: o
       },
-      i = nA[A] ??= new Map(C[A].map(A => [A[0], A]));
-    Object.defineProperty(S, RA, {
+      i = oA[A] ??= new Map(C[A].map(A => [A[0], A]));
+    Object.defineProperty(S, SA, {
       value: h
     });
     for (const [, g, , I] of C[A]) I && (S[g] = []);
@@ -1258,8 +1182,8 @@
             enumerable: !0,
             configurable: !0,
             get() {
-              const A = n ? Q.filter(A => A.spec?.[1] === o).map(A => aA(
-                A, I, h)) : aA(g, I, h);
+              const A = n ? Q.filter(A => A.spec?.[1] === o).map(A => KA(
+                A, I, h)) : KA(g, I, h);
               return Object.defineProperty(S, o, {
                 value: A,
                 enumerable: !0,
@@ -1269,47 +1193,47 @@
             }
           })
       } else {
-        const A = aA(g, I, h);
+        const A = KA(g, I, h);
         n ? S[o].push(A) : S[o] = A
       }
     }
     return S
   }
 
-  function MA(A, g, I) {
+  function hA(A, g, I) {
     const C = A[g];
     return !(Array.isArray(C) && Array.isArray(I) ? C.length === I.length && C
-      .every((A, g) => A === I[g]) : C === I) && (A[g] = I, A[RA] && GA(A[
-      RA], g), !0)
+      .every((A, g) => A === I[g]) : C === I) && (A[g] = I, A[SA] && QA(A[
+      SA], g), !0)
   }
 
-  function cA(A, g) {
+  function iA(A, g) {
     A.chunks.push(g), A.length += g.length
   }
 
-  function wA(A, I, C) {
+  function tA(A, I, C) {
     const [E, , B] = I;
-    if ("bool" === B || "uint" === B) return cA(A, Q(8 * E)), void cA(A, Q(
+    if ("bool" === B || "uint" === B) return iA(A, Q(8 * E)), void iA(A, Q(
       "bool" === B ? Number(!!C) : C));
-    if (cA(A, Q(8 * E + 2)), "bytes" === B || "string" === B) {
+    if (iA(A, Q(8 * E + 2)), "bytes" === B || "string" === B) {
       const I = "bytes" === B ? C : g.encode(C);
-      return cA(A, Q(I.length)), void cA(A, I)
+      return iA(A, Q(I.length)), void iA(A, I)
     }
     const o = A.chunks.length;
-    A.chunks.push(DA);
+    A.chunks.push(nA);
     const S = A.length;
-    YA(A, B, C);
+    RA(A, B, C);
     const K = Q(A.length - S);
     A.chunks[o] = K, A.length += K.length
   }
-  const DA = new Uint8Array;
+  const nA = new Uint8Array;
 
-  function YA(A, g, I) {
-    const E = I[RA];
-    if (E && !E.changed) return cA(A, E.bytes);
+  function RA(A, g, I) {
+    const E = I[SA];
+    if (E && !E.changed) return iA(A, E.bytes);
     const B = new Map,
       o = new Set,
-      S = (A, g) => C[g] ? A[RA]?.bytes ?? A : A;
+      S = (A, g) => C[g] ? A[SA]?.bytes ?? A : A;
 
     function Q(A) {
       const [, g, , C] = A;
@@ -1322,7 +1246,7 @@
     }
     for (const g of E?.fields ?? []) {
       if (!g.spec || !E.changed.has(g.spec[1])) {
-        cA(A, g.raw);
+        iA(A, g.raw);
         continue
       }
       const [, Q, K, e] = g.spec;
@@ -1330,12 +1254,12 @@
         const I = B.get(Q);
         if (!I.has(g.data)) continue;
         const E = I.get(g.data);
-        I.delete(g.data), C[K] && E[RA]?.changed ? wA(A, g.spec, E) : cA(A, g
+        I.delete(g.data), C[K] && E[SA]?.changed ? tA(A, g.spec, E) : iA(A, g
           .raw)
       } else {
         const E = I[Q];
         if (void 0 === E) continue;
-        S(E, K) !== g.data || C[K] && E[RA]?.changed ? wA(A, g.spec, E) : cA(
+        S(E, K) !== g.data || C[K] && E[SA]?.changed ? tA(A, g.spec, E) : iA(
           A, g.raw)
       }
     }
@@ -1343,32 +1267,32 @@
       const [, g, , C] = I;
       if (!E || E.changed.has(g))
         if (C && B.has(g))
-          for (const C of B.get(g).values()) wA(A, I, C);
+          for (const C of B.get(g).values()) tA(A, I, C);
         else if (!o.has(g))
-        for (const g of Q(I)) wA(A, I, g)
+        for (const g of Q(I)) tA(A, I, g)
     }
   }
 
-  function lA(A, g) {
+  function GA(A, g) {
     const I = {
       chunks: [],
       length: 0
     };
-    return wA(I, A, g), o(I.chunks)
+    return tA(I, A, g), o(I.chunks)
   }
 
-  function sA(A) {
+  function aA(A) {
     return {
-      fromBinary: g => rA(A, g),
+      fromBinary: g => eA(A, g),
       toBinary: g => function(A, g) {
-        const I = g[RA];
+        const I = g[SA];
         if (I && !I.changed) return I.bytes;
         const C = function(A, g) {
           const I = {
             chunks: [],
             length: 0
           };
-          return YA(I, A, g), I
+          return RA(I, A, g), I
         }(A, g);
         return I && function(A, g) {
           if (A.length !== g.length) return !1;
@@ -1383,22 +1307,22 @@
       }(A, g)
     }
   }
-  const kA = [];
+  const rA = [];
 
-  function yA(A) {
-    const g = A[RA];
-    if (!g) return kA;
+  function MA(A) {
+    const g = A[SA];
+    if (!g) return rA;
     if (g.unknown) return g.unknown;
     if (!g.fields.length || 1 === g.fields.length && g.fields[0].spec)
-    return kA;
+    return rA;
     let I;
     for (const A of g.fields) A.spec || (I ??= []).push(A);
-    return g.unknown = I ?? kA
+    return g.unknown = I ?? rA
   }
 
-  function UA(A, g, I) {
+  function cA(A, g, I) {
     let C;
-    for (const E of yA(A)) {
+    for (const E of MA(A)) {
       if (E.no !== g || 2 !== E.wire) continue;
       const A = I(E.data);
       A && S(A, E.data) || (C ??= []).push({
@@ -1407,32 +1331,32 @@
       })
     }
     if (!C) return !1;
-    const E = A[RA];
+    const E = A[SA];
     for (const {
         field: A,
         data: I
       }
-      of C) I ? (A.data = I, A.raw = lA([g, "", "bytes"], I)) : E.fields
+      of C) I ? (A.data = I, A.raw = GA([g, "", "bytes"], I)) : E.fields
       .splice(E.fields.indexOf(A), 1);
-    return E.unknown = void 0, GA(E, ""), !0
+    return E.unknown = void 0, QA(E, ""), !0
   }
 
-  function pA(A, g, I) {
+  function wA(A, g, I) {
     let C = !1;
     const E = K(A).flatMap(A => {
       if (A.no !== g || 2 !== A.wire) return [A.raw];
       const E = I(A.data);
-      return E && S(E, A.data) ? [A.raw] : (C = !0, E ? [lA([g, "",
+      return E && S(E, A.data) ? [A.raw] : (C = !0, E ? [GA([g, "",
         "bytes"
       ], E)] : [])
     });
     return C ? o(E) : A
   }
 
-  function uA(A, g, I) {
-    return g.length ? pA(A, g[0], A => uA(A, g.slice(1), I)) : I(A)
+  function DA(A, g, I) {
+    return g.length ? wA(A, g[0], A => DA(A, g.slice(1), I)) : I(A)
   }
-  const JA = {
+  const YA = {
     "navigation/resolve_url": ["ResolveUrl", function(A, g) {
       const I = A.endpoint?.watch?.embedded?.response?.player;
       return !!I && CA(I, g)
@@ -1445,7 +1369,7 @@
       const g = A.entries.filter(A => !A.command?.reelWatchEndpoint
           ?.adClientParams?.isAd),
         I = g.length !== A.entries.length;
-      return I && MA(A, "entries", g), I
+      return I && hA(A, "entries", g), I
     }],
     guide: ["Guide", function(A, g) {
       const I = new Set(["SPunlimited"]);
@@ -1464,15 +1388,15 @@
         if (!Array.isArray(g)) return;
         const E = g.filter(A => !I.has(A.iconRender?.browseId ?? A
           .labelRender?.browseId));
-        E.length !== g.length && (MA(A, "rendererItems", E), C = !0)
+        E.length !== g.length && (hA(A, "rendererItems", E), C = !0)
       }), C
     }],
     "account/get_setting": ["Setting", function(A) {
       let g = !1;
       for (const I of ["settingItems", "collectionItems"]) {
         const C = A[I],
-          E = C.filter(A => !tA(A));
-        E.length !== C.length && (MA(A, I, E), g = !0)
+          E = C.filter(A => !BA(A));
+        E.length !== C.length && (hA(A, I, E), g = !0)
       }
       const I = A => ({
         setClientSettingEndpoint: {
@@ -1486,27 +1410,24 @@
       });
       for (const C of A.settingItems) {
         const A = C.settingCategoryCollectionRenderer;
-        if (!A || 10135 !== A.categoryId && 10005 !== A.categoryId)
-          continue;
-        let E = A.subSettings;
-        E.some(A => 151 === A.settingBooleanRenderer
-          ?.enableServiceEndpoint?.setClientSettingEndpoint
-          ?.settingData?.clientSettingEnum?.item) || (E = [...E, {
-          settingBooleanRenderer: {
-            itemId: 0,
-            enableServiceEndpoint: I(!0),
-            disableServiceEndpoint: I(!1)
-          }
-        }]), 10005 !== A.categoryId || eA(E) || (E = [...E, {
-          settingActionRenderer: iA()
-        }]), E !== A.subSettings && (g = !0, MA(A, "subSettings", E))
+        !A || 10135 !== A.categoryId && 10005 !== A.categoryId || A
+          .subSettings.some(A => 151 === A.settingBooleanRenderer
+            ?.enableServiceEndpoint?.setClientSettingEndpoint
+            ?.settingData?.clientSettingEnum?.item) || (g = !0, hA(A,
+            "subSettings", [...A.subSettings, {
+              settingBooleanRenderer: {
+                itemId: 0,
+                enableServiceEndpoint: I(!0),
+                disableServiceEndpoint: I(!1)
+              }
+            }]))
       }
       for (const I of ["settingItems", "collectionItems"]) {
         const C = A[I];
         if ("collectionItems" === I && !C.length) continue;
         const E = C.find(A => A.backgroundPlayBackSettingRenderer)
           ?.backgroundPlayBackSettingRenderer;
-        E ? g = MA(E, "backgroundPlayback", !0) || g : (g = !0, MA(A, I,
+        E ? g = hA(E, "backgroundPlayback", !0) || g : (g = !0, hA(A, I,
           [...C, {
             backgroundPlayBackSettingRenderer: {
               backgroundPlayback: !0,
@@ -1528,10 +1449,10 @@
   ! function() {
     try {
       const A = $request.url.split("?")[0].split("/youtubei/v1/")[1],
-        C = Object.hasOwn(JA, A) && JA[A];
+        C = Object.hasOwn(YA, A) && YA[A];
       if (!C || Number($response.status) >= 300 || !$response.body?.length)
         return $done();
-      const [E, o] = C, S = sA(E), Q = S.fromBinary($response.body), h =
+      const [E, o] = C, S = aA(E), Q = S.fromBinary($response.body), h =
         function(A = {}) {
           if ("string" != typeof $argument) return A;
           const g = $argument.trim();
@@ -1559,7 +1480,7 @@
         });
       !1 !== h.autoHd && function(A) {
         if (!A.length) return;
-        const C = A.map(A => yA(A).find(A => 4 === A.no && 2 === A.wire)
+        const C = A.map(A => MA(A).find(A => 4 === A.no && 2 === A.wire)
           ?.data).filter(Boolean);
         if (!C.length) return;
         let E;
