@@ -242,12 +242,105 @@ jobs:
               if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
                 ADDED="$(awk 'NR > 2 && /^\+/ {n++} END {print n+0}' "$DIFF_PATH")"
                 REMOVED="$(awk 'NR > 2 && /^-/ {n++} END {print n+0}' "$DIFF_PATH")"
+                CHANGE_SUMMARY="+$ADDED / -$REMOVED"
               else
-                ADDED=0
-                REMOVED=0
+                CHANGE_SUMMARY="无文本差异"
+                [[ "$STATUS" == "新增成功" ]] && CHANGE_SUMMARY="新增文件（未附全文）"
+                [[ "$STATUS" == "删除成功" ]] && CHANGE_SUMMARY="删除文件"
               fi
-              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · +$ADDED / -$REMOVED"$'\n'
-              printf '**%s**（%s） · +%s / -%s\n\n' "$PUBLIC_NAME" "$LABEL" "$ADDED" "$REMOVED" >> "$CHANGELOG_TMP"
+              COMMIT_BODY+="$LABEL: $PUBLIC_NAME · $CHANGE_SUMMARY"
+              if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
+                printf '<details>\n<summary>展开差异（+%s / -%s）</summary>\n\n' "$ADDED" "$REMOVED" >> "$CHANGELOG_TMP"
+                echo ' ```diff' | sed 's/^ //' >> "$CHANGELOG_TMP"
+                print_diff "$DIFF_PATH" >> "$CHANGELOG_TMP"
+                printf '\n```\n</details>\n\n' >> "$CHANGELOG_TMP"
+              fi
+            done
+
+            printf '更新数量：%s\n' "${#ENTRIES[@]}" >> "$CHANGELOG_TMP"
+            if [ -f "$FILE" ]; then
+              sed '/./,$!d' "$FILE" >> "$CHANGELOG_TMP"
+            fi
+            mv "$CHANGELOG_TMP" "$FILE"
+            git add -- "$FILE"
+            if git diff --cached --quiet; then
+              echo "Logs $FILE unchanged; skip commit."
+              continue
+            fi
+            git commit -m "$COMMIT_TITLE" -m "$COMMIT_BODY" -m "更新数量：${#ENTRIES[@]}"
+          done
+
+          PUSHED=false
+          for ATTEMPT in 1 2 3 4 5; do
+            if git_auth push origin HEAD:Logs; then
+              PUSHED=true
+              break
+            fi
+            if [ "$ATTEMPT" -lt 5 ]; then
+              git_auth fetch origin +refs/heads/Logs:refs/remotes/origin/Logs
+              if ! git rebase origin/Logs; then
+                git rebase --abort || true
+                exit 1
+              fi
+            fi
+          done
+          if [ "$PUSHED" != true ]; then
+            echo "::error::Logs 分支推送在 5 次尝试后仍然失败。"
+            exit 1
+          fi
+
+      - name: Record public logs failure
+        if: steps.r_checkout.outcome == 'failure' || steps.publish.outcome == 'failure'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git_auth() {
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.extraheader \
+            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+            git "$@"
+          }
+          MESSAGE="- R 来源更新记录推送失败，请检查 TOKEN 权限及 R 仓库状态。"
+          REPORT="Res/vendor/report.md"
+          if grep -Fqx -- "$MESSAGE" "$REPORT" 2>/dev/null; then
+            echo "该失败信息已经记录，无需重复写入。"
+            exit 0
+          fi
+
+          printf '\n%s\n' "$MESSAGE" >> "$REPORT"
+          git add -- "$REPORT"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record public logs publish failure"
+
+          PUSHED=false
+          for ATTEMPT in 1 2 3 4 5; do
+            if git_auth push origin HEAD:main; then
+              PUSHED=true
+              break
+            fi
+            if [ "$ATTEMPT" -lt 5 ]; then
+              git_auth fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "::error::无法将失败报告变基到最新 main。"
+                exit 1
+              fi
+              sleep "$ATTEMPT"
+            fi
+          done
+          if [ "$PUSHED" != true ]; then
+            echo "::error::失败报告推送在 5 次尝试后仍然失败。"
+            exit 1
+          fi
+\n'
+              printf '**%s**（%s） · %s\n\n' "$PUBLIC_NAME" "$LABEL" "$CHANGE_SUMMARY" >> "$CHANGELOG_TMP"
 
               if [[ -n "$DIFF_PATH" && -f "$DIFF_PATH" ]]; then
                 printf '<details>\n<summary>展开差异（+%s / -%s）</summary>\n\n' "$ADDED" "$REMOVED" >> "$CHANGELOG_TMP"
