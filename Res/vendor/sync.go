@@ -101,7 +101,6 @@ type treeResponse struct {
 
 type dynamicPrefix struct {
 	Prefix string `json:"prefix"`
-	Path   string `json:"path"`
 }
 
 type syncer struct {
