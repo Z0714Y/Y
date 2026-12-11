@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -71,5 +73,52 @@ func TestSyncOne(t *testing.T) {
 	status, diff, err = syncOne(file, []byte("const value = 2;\n"))
 	if err != nil || status != "无变化" || diff != "" {
 		t.Fatalf("无变化: status=%q diff=%q err=%v", status, diff, err)
+	}
+}
+
+
+func TestSyncFileKeepsLocalFileWhenUpstreamJSIsEmpty(t *testing.T) {
+	oldDir, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	root := t.TempDir()
+	if err := os.Chdir(root); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		os.Chdir(oldDir)
+	})
+
+	src := source{Name: "test", Key: "te", Target: "Res/vendor/source/test"}
+	rawFile := filepath.Join(src.Target, "js", "empty.js")
+	parsedFile := filepath.Join("Res/vendor/parsed/test", "js", "empty.js")
+	for _, file := range []string{rawFile, parsedFile} {
+		if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte("const keep = true;\n"), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
+	defer server.Close()
+	s := &syncer{client: server.Client(), formatSem: make(chan struct{}, 1)}
+
+	if s.syncFile(src, 0, server.URL, "js/empty.js") {
+		t.Fatal("空文件不应视为同步成功")
+	}
+	for _, file := range []string{rawFile, parsedFile} {
+		got, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if string(got) != "const keep = true;\n" {
+			t.Fatalf("空文件覆盖了本地内容: %s", file)
+		}
+	}
+	if len(s.results) != 1 || s.results[0].Format != "上游空文件" {
+		t.Fatalf("空文件未正确记录: %+v", s.results)
 	}
 }
