@@ -1,8 +1,0 @@
-#!name=HTTP API
-#!desc=允许WiFi网络访问HTTP API
-#!category=Extra
-
-[General]
-http-api = kokoryh@0.0.0.0:25500
-http-api-tls = false
-http-api-web-dashboard = true
