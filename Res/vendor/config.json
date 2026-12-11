@@ -565,35 +565,29 @@
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.qx.list": "config/JDPure.qx.list",
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule": "config/JDPure.sgmodule",
         "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/JD": {
-          "prefix": "JDPure",
-          "path": "Surge/script"
+          "prefix": "JDPure"
         },
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule": "config/PDDPure.sgmodule",
         "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/PDD": {
-          "prefix": "PDDPure",
-          "path": "Surge/script"
+          "prefix": "PDDPure"
         },
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.sgmodule": "config/TaobaoFlashPure.sgmodule",
         "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/TaobaoFlash": {
-          "prefix": "TaobaoFlashPure",
-          "path": "Surge/script"
+          "prefix": "TaobaoFlashPure"
         },
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.sgmodule": "config/TencentVideoAdBlock.sgmodule",
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.sgmodule": "config/TencentVideoHD-iPad.sgmodule",
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.qx.conf": "config/WeiboPure.qx.conf",
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.sgmodule": "config/WeiboPure.sgmodule",
         "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/Weibo": {
-          "prefix": "WeiboPure",
-          "path": "Surge/script"
+          "prefix": "WeiboPure"
         },
         "https://github.com/Hey-sayiwanna/Surge-Modules/tree/main/TencentVideo": [
           {
-            "prefix": "Txvideoad.ipad",
-            "path": "QuantumultX/script"
+            "prefix": "Txvideoad.ipad"
           },
           {
-            "prefix": "Txvideoad.surge",
-            "path": "Surge/script"
+            "prefix": "Txvideoad.surge"
           }
         ]
       }
