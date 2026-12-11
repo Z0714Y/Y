@@ -76,7 +76,8 @@
         "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf": "SmzdmAds.conf",
         "https://ddgksf2013.top/rewrite/BiliBiliAds.conf": "BiliBiliAds.conf",
         "https://ddgksf2013.top/rewrite/XiaoHongShuAds.conf": "XiaoHongShuAds.conf",
-        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/TieBaAds.conf": "TieBaAds.conf"
+        "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/TieBaAds.conf": "TieBaAds.conf",
+        "https://ddgksf2013.top/rewrite/ChinaMobileAds.conf": "ChinaMobileAds.conf"
       },
       "latest": []
     },
@@ -177,7 +178,8 @@
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/tb_price.js": "tb_price.js",
         "https://ddgksf2013.top/scripts/bilibili.ads.js": "bilibili.ads.js",
         "https://ddgksf2013.top/scripts/redbook.ads.js": "redbook.ads.js",
-        "https://ddgksf2013.top/scripts/zhihu.ads.js": "zhihu.ads.js"
+        "https://ddgksf2013.top/scripts/zhihu.ads.js": "zhihu.ads.js",
+        "https://ddgksf2013.top/scripts/chinamobile.ads.js": "chinamobile.ads.js"
       },
       "latest": []
     },
