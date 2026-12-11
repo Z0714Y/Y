@@ -631,14 +631,18 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		return false
 	}
 
-	parsedBody := body
 	formatStatus := "不适用"
+	if strings.HasSuffix(strings.ToLower(name), ".js") && len(bytes.TrimSpace(body)) == 0 {
+		s.mu.Lock()
+		s.results = append(s.results, result{Source: src.Name, Key: src.Key, Target: src.Target, Name: name, Type: fileType(name), Status: "上游空文件", HTTP: strconv.Itoa(status), URL: requestURL, Error: "上游返回空内容，保留本地文件", Format: "上游空文件"})
+		s.mu.Unlock()
+		fmt.Printf("::warning title=上游空文件::%s | 保留本地文件\n", name)
+		return false
+	}
+
+	parsedBody := body
 	formatError := "-"
 	if strings.HasSuffix(strings.ToLower(name), ".js") {
-		if len(bytes.TrimSpace(body)) == 0 {
-			formatStatus = "上游空文件"
-			fmt.Printf("::warning title=上游空文件::%s | 下载内容为空\n", name)
-		} else {
 			s.formatSem <- struct{}{}
 			formatted, err := formatJS(body)
 			<-s.formatSem
@@ -727,7 +731,7 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current, raw
 		entries, err := os.ReadDir(folder)
 		if err != nil && !os.IsNotExist(err) {
 			s.addWriteFailure(src, current, "脚本", rawURL, "读取版本目录失败: "+err.Error())
-			continue
+			return
 		}
 		for _, entry := range entries {
 			if !entry.IsDir() {
@@ -976,6 +980,7 @@ func writeReport(results []result) error {
 			added++
 		case r.RawStatus == "更新成功" || r.Status == "更新成功":
 			updated++
+		case r.Format == "上游空文件":
 		default:
 			unchanged++
 		}
@@ -1083,7 +1088,7 @@ func writeDiff(b *strings.Builder, file string) {
 
 // printSummary 在终端输出本次同步的统计结果。
 func printSummary(results []result) {
-	added, updated, deleted, unchanged, failed, writeFailed := 0, 0, 0, 0, 0, 0
+	added, updated, deleted, unchanged, failed, writeFailed, empty := 0, 0, 0, 0, 0, 0, 0
 	for _, r := range results {
 		switch {
 		case r.Status == "下载失败":
@@ -1096,13 +1101,15 @@ func printSummary(results []result) {
 			added++
 		case r.RawStatus == "更新成功" || r.Status == "更新成功":
 			updated++
+		case r.Format == "上游空文件":
+			empty++
 		default:
 			unchanged++
 		}
 	}
 	fmt.Println("========== ThirdParty Sync ==========")
-	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 下载失败：%d | 写入失败：%d\n",
-		len(results), added, updated, deleted, unchanged, failed, writeFailed)
+	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 下载失败：%d | 写入失败：%d | 上游空文件：%d\n",
+		len(results), added, updated, deleted, unchanged, failed, writeFailed, empty)
 	fmt.Println("报告：Res/vendor/report.md")
 	fmt.Println("=====================================")
 }
