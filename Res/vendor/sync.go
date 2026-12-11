@@ -643,17 +643,16 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	parsedBody := body
 	formatError := "-"
 	if strings.HasSuffix(strings.ToLower(name), ".js") {
-			s.formatSem <- struct{}{}
-			formatted, err := formatJS(body)
-			<-s.formatSem
-			if err != nil {
-				formatStatus = "失败"
-				formatError = err.Error()
-				fmt.Printf("::warning title=格式化失败::%s | %v | 保留原始下载内容\n", name, err)
-			} else {
-				parsedBody = formatted
-				formatStatus = "成功"
-			}
+		s.formatSem <- struct{}{}
+		formatted, err := formatJS(body)
+		<-s.formatSem
+		if err != nil {
+			formatStatus = "失败"
+			formatError = err.Error()
+			fmt.Printf("::warning title=格式化失败::%s | %v | 保留原始下载内容\n", name, err)
+		} else {
+			parsedBody = formatted
+			formatStatus = "成功"
 		}
 	}
 
