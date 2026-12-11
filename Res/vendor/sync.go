@@ -369,6 +369,8 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		return nil, 0, "", errors.New("仅允许有效 HTTPS URL")
 	}
 	var lastErr error
+	lastStatus := 0
+	lastURL := rawURL
 	for attempt := 0; attempt < 3; attempt++ {
 		ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
 		req, reqErr := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
@@ -417,6 +419,8 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 		if resp.StatusCode >= 200 && resp.StatusCode < 300 {
 			return body, resp.StatusCode, resp.Request.URL.String(), nil
 		}
+		lastStatus = resp.StatusCode
+		lastURL = resp.Request.URL.String()
 		lastErr = fmt.Errorf("HTTP %d", resp.StatusCode)
 		if resp.StatusCode < 500 && resp.StatusCode != 429 {
 			return nil, resp.StatusCode, resp.Request.URL.String(), lastErr
@@ -425,7 +429,7 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, string, error)
 			time.Sleep(2 * time.Second)
 		}
 	}
-	return nil, 0, "", lastErr
+	return nil, lastStatus, lastURL, lastErr
 }
 
 // latestPrereleaseURL 将动态预发布链接解析为最新预发布版本的资源地址。
