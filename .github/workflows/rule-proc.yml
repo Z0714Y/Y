@@ -7,7 +7,7 @@
 #  使用 Go 构建 Rules/scripts 目录；GFWList、GreatFire、V2Fly 分别由根目录中的专用解析器处理，其他远程规则源由 custom_parser.go 自动识别格式。
 #  上游规则优先于自定义规则；统一去重、排序，并记录重复、覆盖及无效规则。
 # 4. 输出结果
-#  生成 Rules/Proxy.txt、Rules/Direct.txt、V2Fly 全量分类数据及 Rules/reports/ 下的处理报告；内容变化时提交并推送到 Y/main，随后同步两个规则文件到 R/Rules。
+#  生成通用规则文件及对应的 Loon 简写文件、V2Fly 全量分类数据和处理报告；内容变化时提交并推送到 Y/main，随后同步四个规则文件到 R/Rules。
 # 5. 触发方式
 #  每天北京时间 05:00 自动运行。
 #  手动运行无条件提交（允许空提交）；定时和监控运行仅在生成内容变化时提交。
@@ -111,7 +111,7 @@ jobs:
             fi
             git commit --allow-empty -m "force update rules and reports"
           else
-            if ! git diff --cached --quiet -- Rules/Direct.txt Rules/Proxy.txt; then
+            if ! git diff --cached --quiet -- Rules/Direct.txt Rules/Proxy.txt Rules/Direct-loon.txt Rules/Proxy-loon.txt Rules/Direct-loon.txt Rules/Proxy-loon.txt; then
               echo "rules_changed=true" >> "$GITHUB_OUTPUT"
             fi
             git commit -m "update rules and reports"
@@ -151,7 +151,7 @@ jobs:
           path: r-repo
           fetch-depth: 0
 
-      - name: Sync Direct and Proxy
+      - name: Sync Rule Files
         id: sync_rules
         shell: bash
         env:
@@ -172,26 +172,25 @@ jobs:
           git -C r-repo checkout -B Rules FETCH_HEAD
 
           # 检查源文件并复制到 R/Rules 根目录。
-          test -s Rules/Direct.txt
-          test -s Rules/Proxy.txt
-          cp Rules/Direct.txt r-repo/Direct.txt
-          cp Rules/Proxy.txt r-repo/Proxy.txt
-          cmp -s Rules/Direct.txt r-repo/Direct.txt
-          cmp -s Rules/Proxy.txt r-repo/Proxy.txt
+          for file in Direct.txt Proxy.txt Direct-loon.txt Proxy-loon.txt; do
+            test -s "Rules/$file"
+            cp "Rules/$file" "r-repo/$file"
+            cmp -s "Rules/$file" "r-repo/$file"
+          done
 
           git -C r-repo config user.name "github-actions[bot]"
           git -C r-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C r-repo add -- Direct.txt Proxy.txt
+          git -C r-repo add -- Direct.txt Proxy.txt Direct-loon.txt Proxy-loon.txt
 
           # 手动运行时即使文件无变化，也创建空提交以强制生成新版本。
           if git -C r-repo diff --cached --quiet; then
             if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
-              echo "Direct.txt 和 Proxy.txt 均无变化，跳过提交。"
+              echo "四个规则文件均无变化，跳过提交。"
               exit 0
             fi
-            git -C r-repo commit --allow-empty -m "Force sync Direct and Proxy"
+            git -C r-repo commit --allow-empty -m "Force sync rule files"
           else
-            git -C r-repo commit -m "Sync Direct and Proxy"
+            git -C r-repo commit -m "Sync rule files"
           fi
 
           # 普通推送失败时先获取远端提交并变基，避免覆盖目标分支历史。
@@ -223,12 +222,12 @@ jobs:
             echo "## R 仓库规则同步"
             echo
             echo "- 目标分支：R/Rules"
-            echo "- 同步文件：Direct.txt、Proxy.txt"
+            echo "- 同步文件：Direct.txt、Proxy.txt、Direct-loon.txt、Proxy-loon.txt"
           } >> "$GITHUB_STEP_SUMMARY"
 
       # ==========================================
       # GitHub Release 发布
-      # 仅在 Direct.txt 或 Proxy.txt 内容变化且 R 同步步骤成功后执行。
+      # 仅在四个规则文件中至少一个内容变化且 R 同步步骤成功后执行。
       # ==========================================
 
       - name: Prepare Release Version
@@ -263,7 +262,7 @@ jobs:
             --repo Z0714Y/Y \
             --target "$TARGET" \
             --title "$TITLE" \
-            --notes "本次发布包含更新后的 Direct.txt 和 Proxy.txt。"
+            --notes "本次发布包含更新后的通用规则文件及 Loon 简写规则文件。"
 
       - name: Create R Release
         id: release_r
@@ -276,11 +275,11 @@ jobs:
         shell: bash
         run: |
           TARGET="$(git -C r-repo rev-parse HEAD)"
-          gh release create "$TAG" r-repo/Direct.txt r-repo/Proxy.txt \
+          gh release create "$TAG" r-repo/Direct.txt r-repo/Proxy.txt r-repo/Direct-loon.txt r-repo/Proxy-loon.txt \
             --repo Z0714Y/R \
             --target "$TARGET" \
             --title "$TITLE" \
-            --notes "本次发布包含更新后的 Direct.txt 和 Proxy.txt。"
+            --notes "本次发布包含更新后的通用规则文件及 Loon 简写规则文件。"
 
       - name: Release Summary
         if: always() && steps.release_version.outcome == 'success'
