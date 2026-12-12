@@ -21,7 +21,7 @@ func TestParseGFWListRulesBase64AndWildcard(t *testing.T) {
 	got := ParseGFWListRules(encoded)
 
 	want := map[string]bool{
-		"DOMAIN-SUFFIX,example.com":         true,
+		"DOMAIN-WILDCARD,*.example.com":    true,
 		"DOMAIN-SUFFIX,example.net":         true,
 		"DOMAIN-WILDCARD,foo.*.example.com": true,
 		"DOMAIN-WILDCARD,cdn*.i-scmp.com":   true,
