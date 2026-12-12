@@ -136,30 +136,15 @@ func ParseGFWList(content string) ([]string, []string) {
 }
 
 // ------ GFWList 规则转换模块 ------
-// 仅将完整前缀通配符转换为域名后缀，避免截断中间通配符造成范围扩大。
-func gfwStripWildcard(domain string) string {
-	domain = strings.TrimSpace(domain)
-	if !strings.Contains(domain, "*") {
-		return domain
-	}
-	if !strings.HasPrefix(domain, "*.") || strings.Count(domain, "*") != 1 {
-		return ""
-	}
-	suffix := strings.TrimPrefix(domain, "*.")
-	if !strings.Contains(suffix, ".") {
-		return ""
-	}
-	return suffix
-}
-
+// 将通配域名保留为 DOMAIN-WILDCARD，避免扩大到整个域名后缀。
 // ParseGFWListRules 将 GFWList 转换为规则，并在解析器内完成白名单过滤。
 func ParseGFWListRules(content string) RuleResult {
 	domainBlack, domainWhite, warnings := parseGFWList(content)
 	rules := make(map[string]struct{})
 	for _, original := range domainBlack {
-		domain := gfwStripWildcard(original)
-		if domain == "" {
-			parsed, err := ParseRuleListAuto("DOMAIN-WILDCARD," + original)
+		domain := strings.TrimSpace(original)
+		if strings.Contains(domain, "*") {
+			parsed, err := ParseRuleListAuto("DOMAIN-WILDCARD," + domain)
 			if err != nil || len(parsed) != 1 {
 				warnings = append(warnings, fmt.Sprintf("通配域名 %q 无效，已跳过", original))
 				continue
