@@ -4,6 +4,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -22,6 +23,9 @@ import (
 	"sync"
 	"time"
 )
+
+// 单个远程资源允许的最大响应体积。
+const maxResponseSize = 128 << 20
 
 // 下载任务的最大并发数。
 const downloadWorkers = 20
@@ -430,7 +434,7 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
 			break
 		}
 		lastStatus = resp.StatusCode
-		body, readErr := io.ReadAll(resp.Body)
+		body, readErr := io.ReadAll(io.LimitReader(resp.Body, maxResponseSize+1))
 		resp.Body.Close()
 		if readErr != nil {
 			lastErr = readErr
@@ -439,6 +443,9 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
 				continue
 			}
 			break
+		}
+		if int64(len(body)) > maxResponseSize {
+			return nil, resp.StatusCode, fmt.Errorf("响应内容超过 %d MiB 上限", maxResponseSize>>20)
 		}
 		if resp.StatusCode >= 200 && resp.StatusCode < 300 {
 			return body, resp.StatusCode, nil
@@ -841,7 +848,9 @@ func formatJS(body []byte) ([]byte, error) {
 	if err != nil {
 		return nil, fmt.Errorf("找不到 js-beautify: %w", err)
 	}
-	cmd := exec.Command("sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", beautifier, "--file", "-", "--indent-size", "2", "--wrap-line-length", "80", "--end-with-newline")
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", beautifier, "--file", "-", "--indent-size", "2", "--wrap-line-length", "80", "--end-with-newline")
 	cmd.Dir = os.TempDir()
 	cmd.Stdin = bytes.NewReader(body)
 	var out, stderr bytes.Buffer

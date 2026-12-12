@@ -943,7 +943,7 @@ func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, 
   }
   // 原子替换程序管理的目录；替换失败时恢复旧目录。
   replaceV2FlyDirectory := func(next, target string) error {
-    backup := target + ".backup-" + filepath.Base(filepath.Dir(next))
+    backup := target + ".backup-" + filepath.Base(next)
     if _, err := os.Lstat(backup); err == nil {
       return fmt.Errorf("V2Fly backup path already exists: %s", backup)
     } else if !os.IsNotExist(err) {
@@ -986,7 +986,11 @@ func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, 
   if err := ensureV2FlyDirectory(baseDir); err != nil {
     return categorySummary, categoryWarnings, err
   }
-  nextSource := filepath.Join(workDir, "source")
+  nextSource, err := os.MkdirTemp(baseDir, ".source-next-")
+  if err != nil {
+    return categorySummary, categoryWarnings, err
+  }
+  defer os.RemoveAll(nextSource)
   if err := copyV2FlyDirectory(sourceDir, nextSource); err != nil {
     return categorySummary, categoryWarnings, fmt.Errorf("copy V2Fly source: %w", err)
   }

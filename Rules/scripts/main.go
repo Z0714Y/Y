@@ -689,8 +689,8 @@ func main() {
   if e != nil {
     fatal(e)
   }
-  http := buildHTTPHelpers()
-  _, loaded, outputs, e := loadConfigWithHTTP(root, http)
+  httpTools := buildHTTPHelpers()
+  _, loaded, outputs, e := loadConfigWithHTTP(root, httpTools)
   if e != nil {
     fatal(e)
   }
@@ -700,16 +700,13 @@ func main() {
   }
   prepared := []*dataSet{}
   for _, o := range outputs {
-    d, e := buildDataWithHTTP(root, o, loaded, http)
+    d, e := buildDataWithHTTP(root, o, loaded, httpTools)
     if e != nil {
       fatal(e)
     }
     if len(d.Active) == 0 {
       if len(d.SourceReports) > 0 {
         prepared = append(prepared, d)
-        if err := writeSourceReports(root, prepared); err != nil {
-          writeLog(fmt.Sprintf("Source report: %v", err))
-        }
       }
       writeLog(fmt.Sprintf("No successful input sources for %s; existing output is left unchanged.", o.Name))
       continue
@@ -717,6 +714,8 @@ func main() {
     deduplicate(d)
     prepareBody(d)
     prepared = append(prepared, d)
+  }
+  if len(prepared) > 0 {
     if err := writeSourceReports(root, prepared); err != nil {
       writeLog(fmt.Sprintf("Source report: %v", err))
     }
