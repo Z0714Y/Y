@@ -110,6 +110,8 @@ func TestGFWHasPath(t *testing.T) {
 		{"https://example.com/path", true},
 		{"example.com?query=1", true},
 		{"example.com^$document", true},
+		{"https://example.com", true},
+		{"example.com:8080^", true},
 		{"example.com#fragment", true},
 	} {
 		if got := gfwHasUnsupportedScope(tt.value); got != tt.want {
