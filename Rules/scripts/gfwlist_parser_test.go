@@ -78,3 +78,42 @@ func TestParseGFWListRulesWhitelistConflict(t *testing.T) {
 		t.Fatalf("unexpected whitelist conflicts: %#v", got.WhiteConflicts)
 	}
 }
+
+
+func TestParseGFWListRulesSkipsURLScopedFilters(t *testing.T) {
+	got := ParseGFWListRules("||ads.example.com/path^\n@@||example.com/allowed")
+	if len(got.Rules) != 0 {
+		t.Fatalf("URL-scoped blacklist must not become a domain rule: %#v", got.Rules)
+	}
+	if len(got.Warnings) != 2 {
+		t.Fatalf("expected two URL-scope warnings, got %#v", got.Warnings)
+	}
+}
+
+func TestParseGFWListRulesPathWhitelistDoesNotBroaden(t *testing.T) {
+	got := ParseGFWListRules("||ads.example.com^\n@@||example.com/allowed")
+	if len(got.Rules) != 1 || got.Rules[0] != "DOMAIN-SUFFIX,ads.example.com" {
+		t.Fatalf("path whitelist must not remove a whole-domain rule: %#v", got.Rules)
+	}
+	if len(got.Warnings) != 1 {
+		t.Fatalf("expected one path-whitelist warning, got %#v", got.Warnings)
+	}
+}
+
+func TestGFWHasPath(t *testing.T) {
+	for _, tt := range []struct {
+		value string
+		want  bool
+	}{
+		{"example.com^", false},
+		{"example.com^$script", false},
+		{"example.com/path^", true},
+		{"https://example.com/path", true},
+		{"example.com?query=1", true},
+		{"example.com#fragment", true},
+	} {
+		if got := gfwHasPath(tt.value); got != tt.want {
+			t.Errorf("gfwHasPath(%q) = %v, want %v", tt.value, got, tt.want)
+		}
+	}
+}
