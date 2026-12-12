@@ -1,13 +1,14 @@
 # NAME: Proxy-loon.txt
-# UPDATED: 2026-12-12 08:31:08
+# UPDATED: 2026-12-12 12:50:56
 # REPO: https://github.com/Z0714Y/Y
-# DOMAIN-SUFFIX: 37223
+# DOMAIN-SUFFIX: 37094
 # DOMAIN-KEYWORD: 63
 # DOMAIN-WILDCARD: 8
 # IP-CIDR: 13
 # IP-CIDR6: 6
 # IP-ASN: 5
-# TOTAL: 37318 (自定义:116条 + greatfire:35696条 + gfwlist:1492条 + telegram:14条)
+# REMOVED: 129
+# TOTAL: 37189 (自定义:116条 + greatfire:35567条 + gfwlist:1492条 + telegram:14条)
 
 .4.gp
 .7g.tv
@@ -2615,7 +2616,6 @@
 .acd.com.au
 .adj.idv.tw
 .ads.com.vn
-.afa.gov.tw
 .afr.com.au
 .agv.com.tw
 .ait.org.tw
@@ -3158,7 +3158,6 @@
 .axl-soft.jp
 .azonline.de
 .a-wha.idv.tw
-.about.google
 .abril.com.br
 .acorn.gov.au
 .adobe.com.hk
@@ -3760,7 +3759,6 @@
 .alriyadh.gov.sa
 .amandala.com.bz
 .applepig.idv.tw
-.archives.gov.tw
 .asahikei.com.tw
 .atmovies.com.tw
 .auliving.com.au
@@ -4779,7 +4777,6 @@
 .bih.nic.in
 .bis.gov.in
 .bit.no.com
-.bli.gov.tw
 .bmw.com.tw
 .bna.com.ar
 .bok.com.tw
@@ -5022,10 +5019,8 @@
 .biza.com.tw
 .blbg.com.tw
 .bltc.com.tw
-.boca.gov.tw
 .book.com.tw
 .bsky.social
-.bsmi.gov.tw
 .buda.idv.tw
 .bit2c.co.il
 .bnaya.co.il
@@ -5722,7 +5717,6 @@
 .blog.tiney.com
 .babynet.com.hk
 .baixaki.com.br
-.banking.gov.tw
 .bccnews.com.tw
 .bedocom.com.ar
 .biogens.com.ar
@@ -6444,7 +6438,6 @@
 .blessingtransportbromoijen.com
 .browser-intake-ap1-datadoghq.com
 .c.ai
-.c.gle
 .cc.cc
 .cc.cd
 .cf.gs
@@ -6874,21 +6867,15 @@
 .ctvnet.ch
 .cubing.gg
 .cursor.so
-.caa.gov.tw
 .cap.org.hk
-.cbc.gov.tw
 .ccc.gov.bd
 .cch.org.tw
 .ccu.edu.tw
-.cdc.gov.tw
 .cdl.com.lb
-.cec.gov.tw
 .ceo.gov.hk
 .cfl.com.my
 .cht.com.tw
-.cip.gov.tw
 .clb.org.hk
-.cmc.gov.tw
 .cmi.org.tw
 .cna.com.hk
 .cna.com.tw
@@ -6901,7 +6888,6 @@
 .ctv.com.tw
 .cup.com.hk
 .cvc.com.br
-.cwa.gov.tw
 .cxe.com.tw
 .cyc.org.tw
 .cyh.org.tw
@@ -7148,13 +7134,10 @@
 .cbtc.org.hk
 .ccfd.org.tw
 .cchr.org.tw
-.cdic.gov.tw
 .cdns.com.tw
 .cebb.org.br
-.cepp.gov.tw
 .cfad.org.tw
 .cgmh.org.tw
-.chcg.gov.tw
 .cihs.edu.hk
 .ciob.org.cn
 .cite.com.my
@@ -7389,7 +7372,6 @@
 .coinf.com.mx
 .conas.com.tw
 .corum.com.tw
-.cpami.gov.tw
 .crama.com.br
 .ctitv.com.tw
 .cyber.gov.au
@@ -7833,7 +7815,6 @@
 .craftip.com.tw
 .creek22.idv.tw
 .cronica.com.ar
-.customs.gov.tw
 .capetalk.co.za
 .coinrail.co.kr
 .cs-stone.co.kr
@@ -8002,10 +7983,7 @@
 .centauro.com.br
 .chen-lin.idv.tw
 .chengpou.com.mo
-.chromeos.google
-.chukuang.gov.tw
 .clioclub.com.ar
-.cns11643.gov.tw
 .cocolong.com.tw
 .colatour.com.tw
 .consumer.org.hk
@@ -9068,7 +9046,6 @@
 .dda.org.in
 .ddc.com.tw
 .doo.idv.tw
-.dot.gov.tw
 .dpp.org.tw
 .dss.gov.au
 .dabr.co.uk
@@ -9237,12 +9214,10 @@
 .durable.co
 .dang.idv.tw
 .dfat.gov.au
-.dgpa.gov.tw
 .diia.gov.ua
 .dncc.gov.bd
 .dolf.org.hk
 .drdo.gov.in
-.drnh.gov.tw
 .dtop.com.tw
 .dginv.click
 .dogma.co.jp
@@ -9412,7 +9387,6 @@
 .dllan.com.ar
 .dlsud.edu.ph
 .dolin.com.vn
-.dorts.gov.tw
 .drive.com.au
 .drpet.com.tw
 .drpig.com.br
@@ -9582,7 +9556,6 @@
 .dafiti.com.mx
 .davila.com.ve
 .ddnews.gov.in
-.design.google
 .direct.gov.uk
 .dulban.com.ar
 .desiporn.tube
@@ -9803,7 +9776,6 @@
 .dabangan.com.tw
 .dadasoft.com.mx
 .dearjohn.idv.tw
-.deepmind.google
 .delicate.idv.tw
 .devmedia.com.br
 .dotblogs.com.tw
@@ -10264,7 +10236,6 @@
 .eveoh.nl
 .exit5.be
 .exway.us
-.ey.gov.tw
 .e-ir.info
 .e2ee.wang
 .eton.club
@@ -10462,7 +10433,6 @@
 .epig.idv.tw
 .etaa.org.au
 .etop.idv.tw
-.exam.gov.tw
 .eyao.com.cn
 .essex.ac.uk
 .etched.page
@@ -10656,7 +10626,6 @@
 .exporadio.ro
 .expressen.se
 .e-info.org.tw
-.e-land.gov.tw
 .e-leva.com.ar
 .e-zone.com.hk
 .eapple.com.tw
@@ -11307,7 +11276,6 @@
 .fuyin.tv
 .fyptt.to
 .f1.com.tw
-.fa.gov.tw
 .falm.info
 .fi11.live
 .funu.club
@@ -11378,7 +11346,6 @@
 .fopxx.com
 .for-j.com
 .forex.com
-.forms.gle
 .forms.new
 .fotki.com
 .fotor.com
@@ -11467,15 +11434,9 @@
 .fxclub.cn
 .fbs.com.tw
 .fci.gov.in
-.fda.gov.tw
 .feg.com.tw
 .feu.edu.tw
 .fia.gov.pk
-.fia.gov.tw
-.fnp.gov.tw
-.frs.gov.tw
-.fsc.gov.tw
-.ftc.gov.tw
 .ftv.com.tw
 .fish.audio
 .fxcm.co.uk
@@ -12158,7 +12119,6 @@
 .faatum.com.my
 .fahdal.com.tw
 .feebee.com.tw
-.forest.gov.tw
 .fortus.com.tr
 .foxbit.com.br
 .fpcetg.com.tw
@@ -12355,7 +12315,6 @@
 .flash2u.com.tw
 .forimex.com.tw
 .fradkin.com.ar
-.freeway.gov.tw
 .ftvnews.com.tw
 .facebook.co.jp
 .facebook.co.za
@@ -13052,7 +13011,6 @@
 .gmx.com
 .gmx.net
 .go5.dev
-.goo.gle
 .gpb.org
 .grc.com
 .gsu.edu
@@ -13564,7 +13522,6 @@
 .gicl.com.hk
 .gnci.org.hk
 .gotj.com.au
-.grow.google
 .gtja.com.hk
 .gopax.co.kr
 .gateio.club
@@ -13699,7 +13656,6 @@
 .gamez.com.tw
 .gamme.com.tw
 .ggyy8.com.tw
-.glass.google
 .gmail.com.br
 .gmail.com.hk
 .gogle.com.hk
@@ -13888,7 +13844,6 @@
 .gymglinde.de
 .galamb.com.ar
 .gayspa.com.tw
-.gemini.google
 .gohome.com.hk
 .google.com.af
 .google.com.ag
@@ -14392,7 +14347,6 @@
 .gudanglagu321.cc
 .gudanglagu456.cc
 .gameschool.idv.tw
-.googlebook.google
 .gospelhome.org.uk
 .great-home.com.tw
 .greenparty.org.tw
@@ -14757,7 +14711,6 @@
 .huobi.sc
 .huobi.vc
 .huobi.vn
-.hl.gov.tw
 .h9i.co.uk
 .hmv.co.jp
 .hnt.co.jp
@@ -14940,14 +14893,11 @@
 .hwnews.in
 .hau.edu.ph
 .hcy.idv.tw
-.hey.google
 .hlc.edu.tw
 .hmk.com.tw
 .hmt.org.au
 .hon.net.au
 .how.com.vn
-.hpa.gov.tw
-.hrd.gov.tw
 .hst.net.tw
 .hys.edu.hk
 .hiks.or.kr
@@ -15304,7 +15254,6 @@
 .hoverair.hk
 .humiseal.cn
 .hypothes.is
-.hakka.gov.tw
 .hdwin.idv.tw
 .hi-on.org.tw
 .hkacm.org.hk
@@ -15624,7 +15573,6 @@
 .holland.idv.tw
 .hotfrog.com.tw
 .hsfoods.com.tw
-.hsinchu.gov.tw
 .hsradio.com.tw
 .hungtea.com.tw
 .hd-pornos.info
@@ -16424,7 +16372,6 @@
 .iit.com.hk
 .ikt.org.tw
 .imi.gov.my
-.iot.gov.tw
 .ipc.gov.in
 .ipn.gov.pl
 .iqc.com.tw
@@ -16949,7 +16896,6 @@
 .infosec.com.tw
 .infoser.com.ar
 .irunner.com.tw
-.itaiwan.gov.tw
 .idbibank.co.in
 .idmobile.co.uk
 .interest.co.nz
@@ -17189,7 +17135,6 @@
 .infinitywallet.io
 .inlinedownhill.ch
 .iclnoticias.com.br
-.immigration.gov.tw
 .insect-mall.idv.tw
 .ivy-biotech.com.tw
 .igavelauctions.com
@@ -17951,7 +17896,6 @@
 .justpaste.it
 .justporno.tv
 .jabber.net.nz
-.jigsaw.google
 .jpline.com.tw
 .jamyang.co.uk
 .johnsto.co.uk
@@ -18099,7 +18043,6 @@
 .jipvankuijk.nl
 .jmcomic-wqw.cc
 .jumboduiven.nl
-.judicial.gov.tw
 .justproxy.co.uk
 .jingjiniao.info
 .jinrizhiyi.news
@@ -18513,8 +18456,6 @@
 .kurier.de
 .kvasir.no
 .kznews.kz
-.kbs.gov.tw
-.kcg.gov.tw
 .kgi.com.tw
 .khc.edu.tw
 .kkp.org.hk
@@ -18627,11 +18568,7 @@
 .kael.com.tr
 .kimo.com.tw
 .kiwi.com.tw
-.klcg.gov.tw
-.kmcc.gov.tw
-.kmdn.gov.tw
 .kmfa.org.tw
-.kmnp.gov.tw
 .kmuh.org.tw
 .knsh.com.tw
 .kpay.com.kw
@@ -18796,7 +18733,6 @@
 .karuna.org.au
 .keikai.web.id
 .kelvin.com.ar
-.kinmen.gov.tw
 .kinmen.org.tw
 .kinmen.travel
 .kiyctc.com.kp
@@ -19178,7 +19114,6 @@
 .lontv.cc
 .luxup.ru
 .li.taipei
-.ly.gov.tw
 .lrb.co.uk
 .lse.ac.uk
 .lvg.co.jp
@@ -20686,23 +20621,16 @@
 .mypron.tv
 .mywife.cc
 .mywife.jp
-.mac.gov.tw
 .mca.gov.in
 .mdc.idv.tw
 .mdm.mil.tw
 .mds.gov.br
 .meb.gov.tr
 .mha.gov.in
-.mnd.gov.tw
 .moe.edu.tw
 .moe.gov.om
-.moe.gov.tw
 .mof.gov.jm
-.mof.gov.tw
 .moi.gov.mm
-.moi.gov.tw
-.moj.gov.tw
-.mol.gov.tw
 .msy.com.tw
 .mega.co.nz
 .mohu.rocks
@@ -20942,17 +20870,11 @@
 .mcut.edu.tw
 .meee.com.tw
 .meow.idv.tw
-.mjib.gov.tw
-.mocs.gov.tw
-.moex.gov.tw
 .mofa.gov.mm
 .mofa.gov.sa
-.mofa.gov.tw
 .mohp.gov.eg
-.mohw.gov.tw
 .momc.gov.sy
 .momo.com.tw
-.motc.gov.tw
 .mtfk.com.tw
 .myav.com.tw
 .max-a.co.jp
@@ -21199,7 +21121,6 @@
 .maila.com.tw
 .mario.net.in
 .match.net.tw
-.matsu.gov.tw
 .matsu.idv.tw
 .media.org.hk
 .meinu.com.tw
@@ -21449,7 +21370,6 @@
 .myprotime.eu
 .mcwsrl.com.ar
 .mendel.eng.br
-.miaoli.gov.tw
 .miluim.idf.il
 .mindef.gob.pe
 .minlun.org.tw
@@ -21672,12 +21592,10 @@
 .myheritage.cn
 .myheritage.nl
 .macusbc.com.tw
-.matsuhb.gov.tw
 .midland.com.hk
 .minghua.org.hk
 .mingpao.com.hk
 .morelia.gob.mx
-.motcmpb.gov.tw
 .mymusic.net.tw
 .myvideo.net.tw
 .mabelous.co.kr
@@ -22082,7 +22000,6 @@
 .modeccomputer.ro
 .mohawkcollege.ca
 .mandanudes.com.br
-.matsu-news.gov.tw
 .maya-house.com.tw
 .maya-house.idv.tw
 .meditation.org.tw
@@ -22453,7 +22370,6 @@
 .nyti.ms
 .nf.id.au
 .nu.ac.bd
-.nic.goog
 .nic.porn
 .ns1.name
 .ns2.name
@@ -22650,24 +22566,17 @@
 .nyrola.se
 .nzlife.nz
 .nab.com.au
-.nat.gov.tw
 .nbe.com.eg
-.ndc.gov.tw
-.nhi.gov.tw
 .nim.com.tw
 .nla.gov.au
 .nlb.gov.sg
 .nlw.edu.hk
-.npa.gov.tw
 .npf.org.tw
 .npm.edu.tw
-.npm.gov.tw
 .npo.org.tw
 .npu.edu.tw
 .nqu.edu.tw
-.nsb.gov.tw
 .nsw.gov.au
-.nta.gov.tw
 .nta.nic.in
 .ntl.edu.tw
 .ntu.edu.tw
@@ -22839,9 +22748,7 @@
 .nstc.org.tw
 .nthu.edu.tw
 .ntpc.edu.tw
-.ntpc.gov.tw
 .ntue.edu.tw
-.ntuh.gov.tw
 .nutn.edu.tw
 .nybc.com.tw
 .nycu.edu.tw
@@ -23012,10 +22919,7 @@
 .noima.edu.gr
 .norky.com.tw
 .nrega.nic.in
-.ntbca.gov.tw
-.ntbna.gov.tw
 .ntdtv.com.tw
-.ntepb.gov.tw
 .news24.co.za
 .nikkei.co.jp
 .nomura.co.jp
@@ -23145,8 +23049,6 @@
 .nudegirls.tv
 .nwzonline.de
 .nagpur.gov.in
-.nankan.gov.tw
-.nantou.gov.tw
 .nblife.com.hk
 .ncsist.org.tw
 .netgti.com.ar
@@ -23360,7 +23262,6 @@
 .net-city.com.tw
 .newsbook.com.mt
 .nilgiris.nic.in
-.notebook.google
 .nakedgirls.mobi
 .nftstorage.link
 .nalandawest.org
@@ -23477,7 +23378,6 @@
 .noibaiairport.vn
 .nextapogee.com.tw
 .nichekenma.com.tw
-.notebooklm.google
 .naturalhigh.co.jp
 .nieldeklerk.co.za
 .nishinippon.co.jp
@@ -23775,7 +23675,6 @@
 .opleht.ee
 .orange.fr
 .oxlife.co
-.oac.gov.tw
 .oao.idv.tw
 .oba.org.tw
 .ocb.com.vn
@@ -23859,12 +23758,10 @@
 .opensea.io
 .orangex.io
 .osphost.fi
-.ocac.gov.tw
 .odra.com.ar
 .oeic.com.tw
 .olis.com.tw
 .open.com.hk
-.osha.gov.tw
 .osul.com.br
 .osym.gov.tr
 .onmypc.info
@@ -24373,7 +24270,6 @@
 .puti.sg
 .pymc.cl
 .pynr.in
-.pki.goog
 .ppp.porn
 .p12p.com
 .p21p.com
@@ -24595,9 +24491,6 @@
 .pttweb.tw
 .punked.us
 .pycode.me
-.pay.google
-.pbs.gov.tw
-.pcc.gov.tw
 .pct.org.tw
 .pjn.gov.ar
 .plm.com.ve
@@ -24824,9 +24717,7 @@
 .pz-news.de
 .php5.idv.tw
 .pitc.com.pk
-.play.google
 .prat.idf.il
-.pthg.gov.tw
 .pubu.com.tw
 .puti.org.my
 .pvfb.org.nz
@@ -25081,7 +24972,6 @@
 .paulo.nom.za
 .pcdvd.com.tw
 .pcnet.idv.tw
-.phpto.gov.tw
 .pilio.idv.tw
 .poems.com.hk
 .poems.com.sg
@@ -25305,7 +25195,6 @@
 .patria.org.ve
 .pchome.com.tw
 .pczone.com.tw
-.penghu.gov.tw
 .pigcha.com.hk
 .plkwcc.edu.hk
 .puichi.edu.hk
@@ -25895,7 +25784,6 @@
 .pinterest.com.mx
 .pmonradio.nic.in
 .president.gov.by
-.president.gov.tw
 .print1689.com.tw
 .pancakeswap.info
 .polcompball.wiki
@@ -27249,9 +27137,7 @@
 .rayneman.com.au
 .recovery.org.tw
 .reformed.com.tw
-.registry.google
 .relieved.com.tw
-.research.google
 .randrlife.co.uk
 .realclick.co.kr
 .renewplus.co.kr
@@ -28872,7 +28758,6 @@
 .swissinfo.ch
 .systemnet.tw
 .s3waas.gov.in
-.safety.google
 .saglik.gov.tr
 .sanjet.com.tw
 .sanmin.com.tw
@@ -29174,7 +29059,6 @@
 .sameway.com.au
 .seamild.com.tw
 .seifert.com.ar
-.service.gov.tw
 .shangma.com.tw
 .signbox.com.ar
 .sinchew.com.my
@@ -30360,7 +30244,6 @@
 .twnic.tw
 .tysol.pl
 .tc.edu.tw
-.th.gov.tw
 .tn.edu.tw
 .tn.nic.in
 .tv.com.pk
@@ -30577,7 +30460,6 @@
 .tpb.gov.au
 .tpi.org.tw
 .trt.net.tr
-.tsa.gov.tw
 .tsu.org.tw
 .ttl.com.tw
 .ttu.org.tw
@@ -30848,7 +30730,6 @@
 .twfc.org.tw
 .twra.org.tw
 .twse.com.tw
-.tycg.gov.tw
 .tasci.av.tr
 .tvtwo.co.za
 .talkai.info
@@ -31093,7 +30974,6 @@
 .tnpsc.gov.in
 .topfx.com.sc
 .topsy.com.hk
-.trade.gov.tw
 .trink.com.tr
 .tszai.org.tw
 .ttnet.com.tr
@@ -31345,7 +31225,6 @@
 .tuoitrevn.es
 .turntable.fm
 .tutifruta.pt
-.taipei.gov.tw
 .taiwan.net.tw
 .taolin.com.tw
 .techhi.com.tw
@@ -31557,7 +31436,6 @@
 .tsdr.uspto.gov
 .taconet.com.tw
 .tadawul.com.sa
-.taitung.gov.tw
 .thevine.org.hk
 .tianhui.org.tw
 .timnews.com.br
@@ -31586,7 +31464,6 @@
 .tv-asahi.co.jp
 .tv-tokyo.co.jp
 .theleader.info
-.translate.goog
 .tabooporns.com
 .tahoe-lafs.org
 .taiwan-sex.com
@@ -31773,7 +31650,6 @@
 .tuktoyaktuk.ca
 .tuttogratis.it
 .twitcasting.tv
-.taichung.gov.tw
 .taichung.travel
 .taisugar.com.tw
 .taiwantt.org.tw
@@ -32157,7 +32033,6 @@
 .traeumtgerade.de
 .tahsintour.com.tw
 .taiwan-one.com.tw
-.taiwanjobs.gov.tw
 .taiwannews.com.tw
 .taiwanstay.net.tw
 .tfc-taiwan.org.tw
@@ -34389,7 +34264,6 @@
 .wowana.me
 .wretch.cc
 .wzyboy.im
-.wda.gov.tw
 .wdd.idv.tw
 .whm.com.tw
 .wit.com.tw
@@ -34637,7 +34511,6 @@
 .writings.io
 .wl.k12.in.us
 .www.antd.org
-.water.gov.tw
 .webex.com.mx
 .wenet.com.ar
 .wugin.com.tw
@@ -34881,7 +34754,6 @@
 .www.xicons.org
 .wiki.gamerp.jp
 .wiki.oauth.net
-.wanfang.gov.tw
 .watoday.com.au
 .webcast.gov.in
 .website.com.tw

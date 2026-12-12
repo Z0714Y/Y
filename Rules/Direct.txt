@@ -1,22 +1,20 @@
 # NAME: Direct.txt
-# UPDATED: 2026-12-12 08:31:08
+# UPDATED: 2026-12-12 12:50:56
 # REPO: https://github.com/Z0714Y/Y
-# DOMAIN: 36
-# DOMAIN-SUFFIX: 6887
+# DOMAIN: 32
+# DOMAIN-SUFFIX: 6866
 # DOMAIN-KEYWORD: 38
 # IP-CIDR: 31
 # IP-CIDR6: 10
 # GEOIP: 1
-# TOTAL: 7003 (自定义:96条 + v2fly:6334条 + acl4ssr:173条 + blackmatrix7:399条)
+# REMOVED: 25
+# TOTAL: 6978 (自定义:96条 + v2fly:6309条 + acl4ssr:173条 + blackmatrix7:399条)
 
-DOMAIN,api.alibabacloud.com
 DOMAIN,api.blipsandchitz.me
 DOMAIN,analytics.strava.com
-DOMAIN,account-cn.alibabacloud.com
 DOMAIN,blzddist1-a.akamaihd.net
 DOMAIN,cdn.angruo.com
 DOMAIN,client.amplifi.com
-DOMAIN,cn.alibabacloud.com
 DOMAIN,cn.download.nvidia.com
 DOMAIN,ctdsb.clouddiffuse.xyz
 DOMAIN,dl.steam.ksyna.com
@@ -36,7 +34,6 @@ DOMAIN,st.dl.eccdnx.com
 DOMAIN,sms.imagetasks.com
 DOMAIN,st.dl.bscstorage.net
 DOMAIN,st.dl.pinyuncloud.com
-DOMAIN,status.alibabacloud.com
 DOMAIN,steamcommunity-a.akamaihd.net
 DOMAIN,steampipe.steamcontent.tnkjmec.com
 DOMAIN,time.izatcloud.net
@@ -1829,13 +1826,8 @@ DOMAIN-SUFFIX,cloudflarestaging.com
 DOMAIN-SUFFIX,cloudshenfuxingqu.com
 DOMAIN-SUFFIX,cncbinternational.com
 DOMAIN-SUFFIX,chinatelecomglobal.com
-DOMAIN-SUFFIX,cn-beijing.aliyuncs.com
-DOMAIN-SUFFIX,cn-chengdu.aliyuncs.com
 DOMAIN-SUFFIX,classix-unlimited.co.uk
 DOMAIN-SUFFIX,cloudflarestoragegw.com
-DOMAIN-SUFFIX,cn-hangzhou.aliyuncs.com
-DOMAIN-SUFFIX,cn-shanghai.aliyuncs.com
-DOMAIN-SUFFIX,cn-guangzhou.aliyuncs.com
 DOMAIN-SUFFIX,cloudflareinsights-cn.com
 DOMAIN-SUFFIX,cloud-industry-delivery.site
 DOMAIN-SUFFIX,dui.ai
@@ -3023,7 +3015,6 @@ DOMAIN-SUFFIX,hkserversolution.com
 DOMAIN-SUFFIX,huaweicloud-idme.com
 DOMAIN-SUFFIX,huaweimarketplace.com
 DOMAIN-SUFFIX,huoshanxiaoshipin.net
-DOMAIN-SUFFIX,hotfix-api.aliyuncs.com
 DOMAIN-SUFFIX,hitevision-solutions.com
 DOMAIN-SUFFIX,huaweicloud-koophone.com
 DOMAIN-SUFFIX,icbc
@@ -4043,7 +4034,6 @@ DOMAIN-SUFFIX,larksuiteimg-pre.com
 DOMAIN-SUFFIX,larkofficeapp-boe.com
 DOMAIN-SUFFIX,larkofficeapp-pre.com
 DOMAIN-SUFFIX,lenovofuturecenter.com
-DOMAIN-SUFFIX,log-global.aliyuncs.com
 DOMAIN-SUFFIX,lark-passport-qa-sg.net
 DOMAIN-SUFFIX,larksuite.com.ttdns1.com
 DOMAIN-SUFFIX,larksuite.com.ttdns2.com
@@ -4565,22 +4555,9 @@ DOMAIN-SUFFIX,oracle-tencent.com
 DOMAIN-SUFFIX,oracle-tencent.net
 DOMAIN-SUFFIX,originalstatic.com
 DOMAIN-SUFFIX,oxfordartonline.com
-DOMAIN-SUFFIX,oss-enet.aliyuncs.com
 DOMAIN-SUFFIX,oxfordmusiconline.com
 DOMAIN-SUFFIX,oascentral.sina.com.hk
 DOMAIN-SUFFIX,oxfordbibliographies.com
-DOMAIN-SUFFIX,oss-cn-heyuan.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-beijing.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-chengdu.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-nanjing.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-qingdao.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-hangzhou.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-shanghai.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-shenzhen.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-guangzhou.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-huhehaote.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-wulanchabu.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-zhangjiakou.aliyuncs.com
 DOMAIN-SUFFIX,p.to
 DOMAIN-SUFFIX,pps.tv
 DOMAIN-SUFFIX,p5w.net
@@ -4953,7 +4930,6 @@ DOMAIN-SUFFIX,rainclassroom.com
 DOMAIN-SUFFIX,realcybertron.com
 DOMAIN-SUFFIX,rubyconfchina.org
 DOMAIN-SUFFIX,runningcheese.com
-DOMAIN-SUFFIX,registry.aliyuncs.com
 DOMAIN-SUFFIX,sina
 DOMAIN-SUFFIX,sohu
 DOMAIN-SUFFIX,sq.cc

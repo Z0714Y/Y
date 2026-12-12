@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-12 08:31:08（北京时间）
+> 更新时间：2026-12-12 12:50:56（北京时间）
 
 ## 数据源
 
@@ -8,18 +8,14 @@
 |:---:|:---:|:---:|:---:|:---:|
 | <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>116</small> | <small>0</small> |
 | <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>96</small> | <small>0</small> |
-| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35696</small> | <small>0</small> |
-| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1492</small> | <small>1</small> |
+| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35567</small> | <small>0</small> |
+| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>1492</small> | <small>0</small> |
 | <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
-| <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6334</small> | <small>44</small> |
+| <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6309</small> | <small>44</small> |
 | <small>ACL4SSR</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>173</small> | <small>0</small> |
 | <small>BLACKMATRIX7</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>399</small> | <small>0</small> |
 
 ### 异常与处理详情
-
-**`GFWLIST` · 处理详情（1 项）**
-
-<p>异常：域名 "85.17.73.31" 无效，已跳过</p>
 
 **`V2FLY` · 处理详情（45 项）**
 
@@ -76,20 +72,20 @@
 
 ## 规则冲突
 
-共 **6783 项**
+共 **6937 项**
 
 ### proxy
 
 | 类型 | 数量 |
 |---|---:|
-| 远程规则覆盖 | 182 |
+| 远程规则覆盖 | 311 |
 | 远程规则重复 | 2750 |
 | 白名单过滤 | 1 |
 | 白名单未生效 | 31 |
 
-**proxy · 明细（2964 项）**
+**proxy · 明细（3093 项）**
 
-**远程规则覆盖 · 182 项**
+**远程规则覆盖 · 311 项**
 
 <ul>
 <li style="list-style:none"><details>
@@ -276,6 +272,135 @@
 <p>DOMAIN-SUFFIX,zh.ecdm.wikia.com → DOMAIN-SUFFIX,wikia.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,zh-hans.cfsh99.com → DOMAIN-SUFFIX,cfsh99.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,zh.pokerstrategy.com → DOMAIN-SUFFIX,pokerstrategy.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,afa.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,about.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,archives.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,bli.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,boca.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,bsmi.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,banking.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,c.gle → DOMAIN-SUFFIX,gle（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,caa.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cbc.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cdc.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cec.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cip.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cmc.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cwa.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cdic.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cepp.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,chcg.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cpami.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,customs.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,chromeos.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,chukuang.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cns11643.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,dot.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,dgpa.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,drnh.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,dorts.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,design.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,deepmind.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ey.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,exam.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,e-land.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,fa.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,forms.gle → DOMAIN-SUFFIX,gle（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,fda.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,fia.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,fnp.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,frs.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,fsc.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ftc.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,forest.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,freeway.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,goo.gle → DOMAIN-SUFFIX,gle（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,grow.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,glass.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,gemini.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,googlebook.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hl.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hey.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hpa.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hrd.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hakka.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hsinchu.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,iot.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,itaiwan.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,immigration.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,jigsaw.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,judicial.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,kbs.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,kcg.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,klcg.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,kmcc.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,kmdn.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,kmnp.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,kinmen.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ly.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,mac.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,mnd.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,moe.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,mof.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,moi.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,moj.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,mol.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,mjib.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,mocs.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,moex.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,mofa.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,mohw.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,motc.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,matsu.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,miaoli.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,matsuhb.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,motcmpb.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,matsu-news.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,nic.goog → DOMAIN-SUFFIX,goog（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,nat.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ndc.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,nhi.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,npa.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,npm.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,nsb.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,nta.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ntpc.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ntuh.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ntbca.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ntbna.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ntepb.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,nankan.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,nantou.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,notebook.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,notebooklm.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oac.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ocac.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,osha.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,pki.goog → DOMAIN-SUFFIX,goog（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,pay.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,pbs.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,pcc.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,play.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,pthg.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,phpto.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,penghu.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,president.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,registry.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,research.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,safety.google → DOMAIN-SUFFIX,google（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,service.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,th.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,tsa.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,tycg.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,trade.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,taipei.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,taitung.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,translate.goog → DOMAIN-SUFFIX,goog（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,taichung.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,taiwanjobs.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,wda.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,water.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,wanfang.gov.tw → DOMAIN-SUFFIX,gov.tw（greatfire ↔ gfwlist）；被其他远程来源的域名后缀规则覆盖，已移除</p>
 </details></li>
 </ul>
 
@@ -3085,13 +3210,13 @@
 
 | 类型 | 数量 |
 |---|---:|
-| 远程规则覆盖 | 124 |
+| 远程规则覆盖 | 149 |
 | 远程规则重复 | 3691 |
 | 完全重复 | 4 |
 
-**direct · 明细（3819 项）**
+**direct · 明细（3844 项）**
 
-**远程规则覆盖 · 124 项**
+**远程规则覆盖 · 149 项**
 
 <ul>
 <li style="list-style:none"><details>
@@ -3220,6 +3345,31 @@
 <p>DOMAIN-SUFFIX,xn--fiq53l6wcx3kp9bc7joo6apn8a.xn--fiqs8s → DOMAIN-SUFFIX,xn--fiqs8s（blackmatrix7 ↔ v2fly）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,xn--kprv4ewxfr9cpxcc7joo6apn8a.xn--fiqs8s → DOMAIN-SUFFIX,xn--fiqs8s（blackmatrix7 ↔ v2fly）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,yiliao.hupan.com → DOMAIN-SUFFIX,hupan.com（blackmatrix7 ↔ v2fly）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN,api.alibabacloud.com → DOMAIN-SUFFIX,alibabacloud.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN,account-cn.alibabacloud.com → DOMAIN-SUFFIX,alibabacloud.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN,cn.alibabacloud.com → DOMAIN-SUFFIX,alibabacloud.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN,status.alibabacloud.com → DOMAIN-SUFFIX,alibabacloud.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cn-beijing.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cn-chengdu.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cn-hangzhou.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cn-shanghai.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cn-guangzhou.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hotfix-api.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,log-global.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-enet.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-heyuan.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-beijing.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-chengdu.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-nanjing.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-qingdao.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-hangzhou.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-shanghai.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-shenzhen.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-guangzhou.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-huhehaote.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-wulanchabu.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,oss-cn-zhangjiakou.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,registry.aliyuncs.com → DOMAIN-SUFFIX,aliyuncs.com（v2fly ↔ acl4ssr）；被其他远程来源的域名后缀规则覆盖，已移除</p>
 </details></li>
 </ul>
 

@@ -1,22 +1,20 @@
 # NAME: Direct-loon.txt
-# UPDATED: 2026-12-12 08:31:08
+# UPDATED: 2026-12-12 12:50:56
 # REPO: https://github.com/Z0714Y/Y
-# DOMAIN: 36
-# DOMAIN-SUFFIX: 6887
+# DOMAIN: 32
+# DOMAIN-SUFFIX: 6866
 # DOMAIN-KEYWORD: 38
 # IP-CIDR: 31
 # IP-CIDR6: 10
 # GEOIP: 1
-# TOTAL: 7003 (自定义:96条 + v2fly:6334条 + acl4ssr:173条 + blackmatrix7:399条)
+# REMOVED: 25
+# TOTAL: 6978 (自定义:96条 + v2fly:6309条 + acl4ssr:173条 + blackmatrix7:399条)
 
-api.alibabacloud.com
 api.blipsandchitz.me
 analytics.strava.com
-account-cn.alibabacloud.com
 blzddist1-a.akamaihd.net
 cdn.angruo.com
 client.amplifi.com
-cn.alibabacloud.com
 cn.download.nvidia.com
 ctdsb.clouddiffuse.xyz
 dl.steam.ksyna.com
@@ -36,7 +34,6 @@ st.dl.eccdnx.com
 sms.imagetasks.com
 st.dl.bscstorage.net
 st.dl.pinyuncloud.com
-status.alibabacloud.com
 steamcommunity-a.akamaihd.net
 steampipe.steamcontent.tnkjmec.com
 time.izatcloud.net
@@ -1829,13 +1826,8 @@ xtratime.qcomgeo2.com
 .cloudshenfuxingqu.com
 .cncbinternational.com
 .chinatelecomglobal.com
-.cn-beijing.aliyuncs.com
-.cn-chengdu.aliyuncs.com
 .classix-unlimited.co.uk
 .cloudflarestoragegw.com
-.cn-hangzhou.aliyuncs.com
-.cn-shanghai.aliyuncs.com
-.cn-guangzhou.aliyuncs.com
 .cloudflareinsights-cn.com
 .cloud-industry-delivery.site
 .dui.ai
@@ -3023,7 +3015,6 @@ xtratime.qcomgeo2.com
 .huaweicloud-idme.com
 .huaweimarketplace.com
 .huoshanxiaoshipin.net
-.hotfix-api.aliyuncs.com
 .hitevision-solutions.com
 .huaweicloud-koophone.com
 .icbc
@@ -4043,7 +4034,6 @@ xtratime.qcomgeo2.com
 .larkofficeapp-boe.com
 .larkofficeapp-pre.com
 .lenovofuturecenter.com
-.log-global.aliyuncs.com
 .lark-passport-qa-sg.net
 .larksuite.com.ttdns1.com
 .larksuite.com.ttdns2.com
@@ -4565,22 +4555,9 @@ xtratime.qcomgeo2.com
 .oracle-tencent.net
 .originalstatic.com
 .oxfordartonline.com
-.oss-enet.aliyuncs.com
 .oxfordmusiconline.com
 .oascentral.sina.com.hk
 .oxfordbibliographies.com
-.oss-cn-heyuan.aliyuncs.com
-.oss-cn-beijing.aliyuncs.com
-.oss-cn-chengdu.aliyuncs.com
-.oss-cn-nanjing.aliyuncs.com
-.oss-cn-qingdao.aliyuncs.com
-.oss-cn-hangzhou.aliyuncs.com
-.oss-cn-shanghai.aliyuncs.com
-.oss-cn-shenzhen.aliyuncs.com
-.oss-cn-guangzhou.aliyuncs.com
-.oss-cn-huhehaote.aliyuncs.com
-.oss-cn-wulanchabu.aliyuncs.com
-.oss-cn-zhangjiakou.aliyuncs.com
 .p.to
 .pps.tv
 .p5w.net
@@ -4953,7 +4930,6 @@ xtratime.qcomgeo2.com
 .realcybertron.com
 .rubyconfchina.org
 .runningcheese.com
-.registry.aliyuncs.com
 .sina
 .sohu
 .sq.cc
