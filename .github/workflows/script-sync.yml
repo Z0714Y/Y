@@ -84,9 +84,6 @@ jobs:
           if [ -s "$CHANGELOG_FILE" ]; then
             while IFS="$(printf '\t')" read -r KEY SOURCE STATUS NAME DIFF_PATH RELATIVE_PATH; do
               [[ "$KEY" == "dd" || "$KEY" == "ke" || "$KEY" == "ru" ]] || continue
-              if [ "$STATUS" = "无变化" ] && awk -F '\t' -v key="$KEY" -v path="$RELATIVE_PATH" '$1 == key && $6 == path { found=1; exit } END { exit !found }' "$PENDING_DIR/changelog.tsv" 2>/dev/null; then
-                continue
-              fi
               if [[ -n "$DIFF_PATH" && "$DIFF_PATH" != "-" && -f "$DIFF_PATH" ]]; then
                 DIFF_FILE="$(mktemp "$PENDING_DIR/diff-XXXXXX.patch")"
                 cp -- "$DIFF_PATH" "$DIFF_FILE"
@@ -100,6 +97,13 @@ jobs:
               done
           fi
           CHANGELOG_FILE="$GITHUB_WORKSPACE/$PENDING_DIR/changelog.tsv"
+
+          # 根据累计待发布记录判断，确保失败记录可在后续无更新时重试。
+          if [ -s "$CHANGELOG_FILE" ]; then
+            echo "has_changelog=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changelog=false" >> "$GITHUB_OUTPUT"
+          fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -133,12 +137,6 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Update resource sync report and pending logs"
             CHANGED=1
-          fi
-
-          if [ -s "$CHANGELOG_FILE" ]; then
-            echo "has_changelog=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_changelog=false" >> "$GITHUB_OUTPUT"
           fi
 
           if [ "$CHANGED" -eq 0 ]; then
