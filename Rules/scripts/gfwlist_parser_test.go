@@ -127,3 +127,11 @@ func TestParseGFWListRulesSkipsExactURLAnchors(t *testing.T) {
 		t.Fatalf("expected two exact-URL warnings, got %#v", got.Warnings)
 	}
 }
+
+
+func TestParseGFWListRulesLeadingWildcardPreservesScope(t *testing.T) {
+	got := ParseGFWListRules("||*.example.com^")
+	if len(got.Rules) != 1 || got.Rules[0] != "DOMAIN-WILDCARD,*.example.com" {
+		t.Fatalf("leading wildcard scope was broadened: %#v", got.Rules)
+	}
+}
