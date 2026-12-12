@@ -857,14 +857,11 @@ func deduplicate(d *dataSet) {
     if len(indices) < 2 {
       continue
     }
-    for _, i := range indices {
+    for _, i := range indices[1:] {
       item := d.Entries[i]
       other := d.Entries[indices[0]]
-      if i == indices[0] {
-        other = d.Entries[indices[1]]
-      }
       logRemoved(item.Rule, item.Source, "DUPLICATE", other.Rule, "custom "+other.Source)
-      d.Events = append(d.Events, event{"DUPLICATE", item.Rule, other.Rule, item.Source, "custom " + other.Source, "与另一条自定义规则完全重复，已从输出中移除；请到自定义输入源手动删除"})
+      d.Events = append(d.Events, event{"DUPLICATE", item.Rule, other.Rule, item.Source, "custom " + other.Source, "与前一条自定义规则完全重复，已从输出中移除；请到自定义输入源手动删除"})
       rm[i] = true
     }
   }
