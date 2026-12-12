@@ -92,16 +92,16 @@ func parseGFWList(content string) ([]string, []string, []string) {
 			continue
 		}
 		var value string
-		var white bool
+		var white, exactURL bool
 		switch {
 		case strings.HasPrefix(line, "@@||"):
 			value, white = line[4:], true
 		case strings.HasPrefix(line, "||"):
 			value = line[2:]
 		case strings.HasPrefix(line, "@@|") && len(line) > 3:
-			value, white = line[3:], true
+			value, white, exactURL = line[3:], true, true
 		case strings.HasPrefix(line, "|") && len(line) > 1:
-			value = line[1:]
+			value, exactURL = line[1:], true
 		default:
 			continue
 		}
@@ -112,8 +112,8 @@ func parseGFWList(content string) ([]string, []string, []string) {
 		if _, err := netip.ParseAddr(domain); err == nil {
 			continue
 		}
-		if gfwHasUnsupportedScope(value) {
-			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 含路径、查询、片段或过滤选项，域名规则无法准确表达，已跳过", line))
+		if exactURL || gfwHasUnsupportedScope(value) {
+			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 使用精确匹配或包含路径、查询、片段及过滤选项，域名规则无法准确表达，已跳过", line))
 			continue
 		}
 		if white {
