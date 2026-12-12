@@ -105,13 +105,14 @@ func TestGFWHasPath(t *testing.T) {
 		want  bool
 	}{
 		{"example.com^", false},
-		{"example.com^$script", false},
+		{"example.com^$script", true},
 		{"example.com/path^", true},
 		{"https://example.com/path", true},
 		{"example.com?query=1", true},
+		{"example.com^$document", true},
 		{"example.com#fragment", true},
 	} {
-		if got := gfwHasPath(tt.value); got != tt.want {
+		if got := gfwHasUnsupportedScope(tt.value); got != tt.want {
 			t.Errorf("gfwHasPath(%q) = %v, want %v", tt.value, got, tt.want)
 		}
 	}
