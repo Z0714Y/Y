@@ -62,7 +62,7 @@ func gfwExtractDomainFromURL(value string) string {
 	return strings.ToLower(host)
 }
 
-// gfwHasPath 检查过滤器是否限定了 URL 路径、查询或片段。
+// gfwHasUnsupportedScope 检查过滤器是否限定了 URL 路径、查询或片段。
 func gfwHasPath(value string) bool {
 	value = strings.TrimSpace(value)
 	if index := strings.IndexByte(value, '$'); index >= 0 {
@@ -113,7 +113,7 @@ func parseGFWList(content string) ([]string, []string, []string) {
 			continue
 		}
 		if gfwHasPath(value) {
-			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 含路径或查询条件，域名规则无法准确表达，已跳过", line))
+			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 含路径、查询、片段或过滤选项，域名规则无法准确表达，已跳过", line))
 			continue
 		}
 		if white {
