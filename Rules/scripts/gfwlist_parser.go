@@ -16,6 +16,7 @@ package main
 import (
   "encoding/base64"
   "fmt"
+  "net/netip"
   "net/url"
   "path/filepath"
   "sort"
@@ -135,6 +136,9 @@ func ParseGFWListRules(content string) RuleResult {
       rules[parsed[0]] = struct{}{}
       continue
     }
+    if _, err := netip.ParseAddr(domain); err == nil {
+      continue
+    }
     normalized, ok := NormalizeDomain(domain)
     if !ok {
       warnings = append(warnings, fmt.Sprintf("域名 %q 无效，已跳过", original))
@@ -174,6 +178,20 @@ func gfwFilterWhitelist(rules, whitelist []string, warnings []string) ([]string,
   removed := []pair{}
   for _, rule := range rules {
     domain := domainOf(rule)
+    if domain == "" {
+      if kind, value, ok := strings.Cut(rule, ","); ok && kind == "DOMAIN-WILDCARD" {
+        if wildcard := strings.IndexByte(value, '*'); wildcard >= 0 {
+          if dot := strings.IndexByte(value[wildcard:], '.'); dot >= 0 {
+            domain = value[wildcard+dot+1:]
+            if normalized, ok := NormalizeDomain(domain); ok {
+              domain = normalized
+            } else {
+              domain = ""
+            }
+          }
+        }
+      }
+    }
     cover := ""
     if domain != "" {
       for _, ancestor := range ancestors(domain) {
