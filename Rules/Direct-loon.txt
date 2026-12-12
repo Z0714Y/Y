@@ -1,5 +1,5 @@
 # NAME: Direct-loon.txt
-# UPDATED: 2026-12-12 12:50:56
+# UPDATED: 2026-12-12 13:25:54
 # REPO: https://github.com/Z0714Y/Y
 # DOMAIN: 32
 # DOMAIN-SUFFIX: 6866
@@ -7,7 +7,6 @@
 # IP-CIDR: 31
 # IP-CIDR6: 10
 # GEOIP: 1
-# REMOVED: 25
 # TOTAL: 6978 (自定义:96条 + v2fly:6309条 + acl4ssr:173条 + blackmatrix7:399条)
 
 api.blipsandchitz.me

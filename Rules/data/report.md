@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-12 12:50:56（北京时间）
+> 更新时间：2026-12-12 13:25:53（北京时间）
 
 ## 数据源
 
@@ -8,14 +8,301 @@
 |:---:|:---:|:---:|:---:|:---:|
 | <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>116</small> | <small>0</small> |
 | <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>96</small> | <small>0</small> |
-| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35567</small> | <small>0</small> |
-| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>1492</small> | <small>0</small> |
+| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35586</small> | <small>0</small> |
+| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1376</small> | <small>279</small> |
 | <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
 | <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6309</small> | <small>44</small> |
 | <small>ACL4SSR</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>173</small> | <small>0</small> |
 | <small>BLACKMATRIX7</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>399</small> | <small>0</small> |
 
 ### 异常与处理详情
+
+**`GFWLIST` · 处理详情（279 项）**
+
+<ul>
+<li style="list-style:none"><details>
+<summary>展开更多</summary>
+<div>异常：URL 规则 "|http://85.17.73.31/" 使用精确匹配，域名规则无法准确表达，已跳过</div>
+<p>异常：URL 规则 "|http://img.dlsite.jp/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.dmm.com/netgame" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://secure.hustler.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://hustlercash.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.hustlercash.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.m-sport.co.uk" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://mo.nightlife141.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://*.pimg.tw/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://radiko.jp" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|https://riseup.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://cdn*.search.xxx/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://viu.tv/ch/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://viu.tv/encore/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://redditlist.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://sipml5.org/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://nyti.ms/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tarr.uspto.gov/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://0rz.tw" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://8-d.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://85cc.us" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://991.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://99cn.info" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://aamacau.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://acg18.me" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://adpl.org.hk" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://afantibbs.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|https://fbcdn*.akamaihd.net/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://akademiye.org/ug" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://alanhou.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://amitabhafoundation.us" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://andygod.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.antd.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://antiwave.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://anysex.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://aofriend.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://appshopper.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://atchinese.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://*2.bahamut.com.tw" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://bangchen.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://baramangaonline.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://bell.wiki" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://biliworld.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://bit.do" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://bit.ly" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://blog.jp" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://blogtd.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://busayari.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://busu.org/news" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://cacnw.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://bbs.cantonese.asia/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://casatibet.org.mx" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://catchgod.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://cgdepot.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://centurys.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|https://chinanewscenter.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://china-review.com.ua" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://chinman.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://chrdnet.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://city365.ca" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.cmoinc.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://vpn.cmu.edu" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://vpn.sv.cmu.edu" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://cn-proxy.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tosh.comedycentral.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://cos-moe.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://cosplayjav.pl" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://cq99.us" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://crocotube.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://library.usc.cuhk.edu.hk" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://mjlsh.usc.cuhk.edu.hk" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://forum.cyberctm.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://d-fukyu.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://d2bay.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://daidostup.ru" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://dalailama.mn" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://dalailamacenter.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://david-kilgour.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://digiland.tw/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|https://bartender.dowjones.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://dscn.info" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://dstk.dk" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://duga.jp" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://dw-world.de" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://e-hentaidb.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://e-zone.com.hk/discuz" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://earlytibet.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.eastturkistan.net/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://efukt.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://emule-ed2k.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://emulefans.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://eromon.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://blog.excite.co.jp" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://facesoftibetanselfimmolators.info" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://faith100.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://falunau.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://uygur.fc2web.com/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://feitianacademy.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://ff.im" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://fhreports.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://feeds.fileforum.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://firearmsworld.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://fleursdeslettres.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://cn.fmnnow.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|https://ss*.4sqi.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://foxgay.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://fpmt.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://freakshare.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://freetibetanheroes.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://freevpn.me" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.zensur.freerk.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://adult.friendfinder.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|https://fulione.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://gmp4.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://g6hentai.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://wiki.gamerp.jp" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://gaopi.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://gaywatch.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://gcpnews.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://gelbooru.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://giantessnight.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://softwaredownload.gitbooks.io" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.gmiddle.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.gmiddle.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://ub0.cc" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://hk.gradconnection.com/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://gu-chu-sum.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://guaguass.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://gvlib.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://h-moe.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://bbs.hanminzu.org/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://hdzog.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://hec.su" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://hegre-art.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://hitomi.la" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://hk-pub.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://homeservershow.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://old.honeynet.org/scans/scan31/sub/doug_eric/spam_translation.html" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://hornytrip.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://huashangnews.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.idlcoyote.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://ift.tt" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://imb.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://insecam.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://iportal.me" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://islam.org.hk" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://itweet.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://jihadology.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://jkb.cc" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://jmscult.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://juoaa.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://kindleren.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.kindleren.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://kiwi.kz" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://gojet.krtco.com.tw" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://lastcombat.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://lhakar.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://link-o-rama.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://looktoronto.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://lyfhk.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://maiplus.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://martsangkagyuofficial.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://mcaf.ee" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://mindrolling.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://mingpaony.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://mingpaosf.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://moby.to" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.monlamit.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://motherless.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://mswe1.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://nbtvpn.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://newcenturymc.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://dynupdate.no-ip.com/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://npnt.me" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://nradio.me" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://nvtongzhisheng.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://nyaa.eu" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://ofile.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://onlytweets.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://onthehunt.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://opus-gaming.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://owl.li" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://ht.ly" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://htl.li" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://mash.to" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.oxid.it" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://pemulihan.or.id" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://pornhubdeutsch.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://pornsharing.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://qmp4.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://quran.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|https://raindrop.io/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://raizoji.or.jp" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://blog.ranxiang.com/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://readydown.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://online.recoveryversion.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://certificate.revocationcheck.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://rxhj.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.s4miniarchive.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://saintyculture.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://sbme.me" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|https://securityinabox.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://*.sf.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://cn.shafaqna.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://shwchurch3.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.skype.com/intl/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.skype.com/zh-Hant" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://socrec.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://soubory.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://ssglobal.co" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://startuplivingchina.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://superzooi.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://suprememastertv.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://surfeasy.com.au" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://taa-usa.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.tablesgenerator.com/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.taiwanonline.cc/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://taoism.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tbssqh.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://thedalailamamovie.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://thegioitinhoc.vn/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://theync.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tibet3rdpole.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tibetancommunityuk.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tibetansports.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tibetanwomen.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://timdir.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tmi.me" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tmpp.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tnp.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://toppornsites.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://torrentproject.se" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tubeislam.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tumutanzi.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tunein.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tushycash.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tuzaijidi.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://*.tuzaijidi.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tw01.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://blog.soylent.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tv.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|https://tw-blog.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tweetcs.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://deck.ly" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tweez.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://twicountry.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://twiends.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://twifan.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://tl.gd/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://twt.tl" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://twtkr.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://ubddns.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://china.ucanews.com/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://hum*.uchicago.edu/faculty/ywang/history" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://unblockdmm.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://uncyclopedia.hk" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://uncyclopedia.tw" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://upornia.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://uymaarip.com/" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://vllcs.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://vovo2000.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://vpnaccount.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://vpncoupons.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|https://w3s.link/ipfs" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://hkcoc.weather.com.hk" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://www.websnapr.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://webwarper.net" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://weisuo.ws" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://wemigrate.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://*.wordpress.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://woyaolian.org" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://xianjian.tw" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://xing.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://xxx.xxx" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://xxxymovies.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://yes-news.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://yeyeclub.com" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://zhenxiang.biz" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+<p>异常：URL 规则 "|http://zhongguo.ca" 使用精确匹配，域名规则无法准确表达，已跳过</p>
+</details></li>
+</ul>
 
 **`V2FLY` · 处理详情（45 项）**
 
@@ -72,46 +359,28 @@
 
 ## 规则冲突
 
-共 **6937 项**
+共 **6781 项**
 
 ### proxy
 
 | 类型 | 数量 |
 |---|---:|
-| 远程规则覆盖 | 311 |
-| 远程规则重复 | 2750 |
+| 远程规则覆盖 | 289 |
+| 远程规则重复 | 2616 |
 | 白名单过滤 | 1 |
 | 白名单未生效 | 31 |
 
-**proxy · 明细（3093 项）**
+**proxy · 明细（2937 项）**
 
-**远程规则覆盖 · 311 项**
+**远程规则覆盖 · 289 项**
 
 <ul>
 <li style="list-style:none"><details>
 <summary>展开更多</summary>
-<div>DOMAIN-SUFFIX,cnbbnews.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</div>
-<p>DOMAIN-SUFFIX,chinaview.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,chenshan20042005.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,freedominfonetweb.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,hka8964.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,hkanews.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,hqsbnet.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,hqsbonline.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,ifreechina.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,investigating.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,jobnewera.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,minghuiyw.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,matthewdgreen.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,pki.goog → DOMAIN-SUFFIX,goog（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
+<div>DOMAIN-SUFFIX,pki.goog → DOMAIN-SUFFIX,goog（gfwlist）；被上游域名后缀规则覆盖，已移除</div>
 <p>DOMAIN-SUFFIX,quote.longbridge.global → DOMAIN-SUFFIX,longbridge.global（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,sujiatun.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,translate.goog → DOMAIN-SUFFIX,goog（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,usercontent.goog → DOMAIN-SUFFIX,goog（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,www.kindleren.com → DOMAIN-SUFFIX,kindleren.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,www.hustlercash.com → DOMAIN-SUFFIX,hustlercash.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,wo3ttt.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,xijie.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist）；被上游域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,app.box.com → DOMAIN-SUFFIX,box.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,app.element.io → DOMAIN-SUFFIX,element.io（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,apps.evozi.com → DOMAIN-SUFFIX,evozi.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -125,7 +394,6 @@
 <p>DOMAIN-SUFFIX,api.steampowered.com → DOMAIN-SUFFIX,steampowered.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,auctions.yahoo.co.jp → DOMAIN-SUFFIX,yahoo.co.jp（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,abematv.akamaized.net → DOMAIN-SUFFIX,akamaized.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,adult.friendfinder.com → DOMAIN-SUFFIX,friendfinder.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,bbs.mychat.to → DOMAIN-SUFFIX,mychat.to（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,bbs.naixi.net → DOMAIN-SUFFIX,naixi.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,b.hatena.ne.jp → DOMAIN-SUFFIX,hatena.ne.jp（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -133,18 +401,13 @@
 <p>DOMAIN-SUFFIX,bbs.mikocon.com → DOMAIN-SUFFIX,mikocon.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,blog.fizzik.com → DOMAIN-SUFFIX,fizzik.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,blog.jackjia.com → DOMAIN-SUFFIX,jackjia.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,blog.ranxiang.com → DOMAIN-SUFFIX,ranxiang.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,bbs.cantonese.asia → DOMAIN-SUFFIX,cantonese.asia（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,basemaps.arcgis.com → DOMAIN-SUFFIX,arcgis.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,blog.cryptographyengineering.com → DOMAIN-SUFFIX,cryptographyengineering.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,cn.fmnnow.com → DOMAIN-SUFFIX,fmnnow.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,cloud.dify.ai → DOMAIN-SUFFIX,dify.ai（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,cloud.mail.ru → DOMAIN-SUFFIX,mail.ru（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,cbs.ntu.edu.tw → DOMAIN-SUFFIX,ntu.edu.tw（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,cn.shafaqna.com → DOMAIN-SUFFIX,shafaqna.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,cdn.jwplayer.com → DOMAIN-SUFFIX,jwplayer.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,cdn.statically.io → DOMAIN-SUFFIX,statically.io（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,china.ucanews.com → DOMAIN-SUFFIX,ucanews.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,cnnews.chosun.com → DOMAIN-SUFFIX,chosun.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,cdn.arstechnica.net → DOMAIN-SUFFIX,arstechnica.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,contests.twilio.com → DOMAIN-SUFFIX,twilio.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -152,9 +415,12 @@
 <p>DOMAIN-SUFFIX,cdn.printfriendly.com → DOMAIN-SUFFIX,printfriendly.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,copilot.microsoft.com → DOMAIN-SUFFIX,microsoft.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,casino.williamhill.com → DOMAIN-SUFFIX,williamhill.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,cnbbnews.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,cn.theaustralian.com.au → DOMAIN-SUFFIX,theaustralian.com.au（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,chinaview.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,cn.sandscotaicentral.com → DOMAIN-SUFFIX,sandscotaicentral.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,cdn-images.mailchimp.com → DOMAIN-SUFFIX,mailchimp.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,chenshan20042005.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,dl.box.net → DOMAIN-SUFFIX,box.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,disk.yandex.ru → DOMAIN-SUFFIX,yandex.ru（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,disk.yandex.com → DOMAIN-SUFFIX,yandex.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -168,12 +434,16 @@
 <p>DOMAIN-SUFFIX,ebook.hyread.com.tw → DOMAIN-SUFFIX,hyread.com.tw（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,experience.arcgis.com → DOMAIN-SUFFIX,arcgis.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,fnc.ebc.net.tw → DOMAIN-SUFFIX,ebc.net.tw（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,forum.cyberctm.com → DOMAIN-SUFFIX,cyberctm.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,freetls.fastly.net → DOMAIN-SUFFIX,fastly.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,freedominfonetweb.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,ga.jspm.io → DOMAIN-SUFFIX,jspm.io（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,global.bing.com → DOMAIN-SUFFIX,bing.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,global.ssl.fastly.net → DOMAIN-SUFFIX,fastly.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,greatfire.us7.list-manage.com → DOMAIN-SUFFIX,list-manage.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hka8964.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hkanews.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hqsbnet.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,hqsbonline.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,ifan.cz.cc → DOMAIN-SUFFIX,cz.cc（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,i.lithium.com → DOMAIN-SUFFIX,lithium.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,id.heroku.com → DOMAIN-SUFFIX,heroku.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -181,13 +451,15 @@
 <p>DOMAIN-SUFFIX,images.prismic.io → DOMAIN-SUFFIX,prismic.io（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,inews-api.tvb.com → DOMAIN-SUFFIX,tvb.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,issues.chromium.org → DOMAIN-SUFFIX,chromium.org（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,ifreechina.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,investigating.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,jmsc.hku.hk → DOMAIN-SUFFIX,hku.hk（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,jpl.nasa.gov → DOMAIN-SUFFIX,nasa.gov（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,jobnewera.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,lt.sntp.uk → DOMAIN-SUFFIX,sntp.uk（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,lab.skk.moe → DOMAIN-SUFFIX,skk.moe（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,line.naver.jp → DOMAIN-SUFFIX,naver.jp（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,livingatlas.arcgis.com → DOMAIN-SUFFIX,arcgis.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,library.usc.cuhk.edu.hk → DOMAIN-SUFFIX,cuhk.edu.hk（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,linear-abematv.akamaized.net → DOMAIN-SUFFIX,akamaized.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,me.ns.ci → DOMAIN-SUFFIX,ns.ci（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,mike.cz.cc → DOMAIN-SUFFIX,cz.cc（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -196,7 +468,8 @@
 <p>DOMAIN-SUFFIX,my.pcloud.com → DOMAIN-SUFFIX,pcloud.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,music.amazon.com → DOMAIN-SUFFIX,amazon.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,movie.eroterest.net → DOMAIN-SUFFIX,eroterest.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,mjlsh.usc.cuhk.edu.hk → DOMAIN-SUFFIX,cuhk.edu.hk（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,minghuiyw.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,matthewdgreen.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,main-ecnpaper-economist.content.pugpig.com → DOMAIN-SUFFIX,pugpig.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,nic.cz.cc → DOMAIN-SUFFIX,cz.cc（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,news.mt.co.kr → DOMAIN-SUFFIX,mt.co.kr（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -208,10 +481,8 @@
 <p>DOMAIN-SUFFIX,nakedsecurity.sophos.com → DOMAIN-SUFFIX,sophos.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,ordns.he.net → DOMAIN-SUFFIX,he.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,one.one.one.one → DOMAIN-SUFFIX,one.one（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,old.honeynet.org → DOMAIN-SUFFIX,honeynet.org（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,open.firstory.me → DOMAIN-SUFFIX,firstory.me（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,onedrive.live.com → DOMAIN-SUFFIX,live.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,online.recoveryversion.org → DOMAIN-SUFFIX,recoveryversion.org（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,pds.nasa.gov → DOMAIN-SUFFIX,nasa.gov（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,posts.careerengine.us → DOMAIN-SUFFIX,careerengine.us（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,payments-jp.amazon.com → DOMAIN-SUFFIX,amazon.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -226,7 +497,6 @@
 <p>DOMAIN-SUFFIX,southpark.cc.com → DOMAIN-SUFFIX,cc.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,share.america.gov → DOMAIN-SUFFIX,america.gov（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,search.yahoo.co.jp → DOMAIN-SUFFIX,yahoo.co.jp（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,secure.hustler.com → DOMAIN-SUFFIX,hustler.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,secure.logmein.com → DOMAIN-SUFFIX,logmein.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,storage.yandex.net → DOMAIN-SUFFIX,yandex.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,spaces.hightail.com → DOMAIN-SUFFIX,hightail.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -238,7 +508,7 @@
 <p>DOMAIN-SUFFIX,sing-box.sagernet.org → DOMAIN-SUFFIX,sagernet.org（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,store.steampowered.com → DOMAIN-SUFFIX,steampowered.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,sports.williamhill.com → DOMAIN-SUFFIX,williamhill.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,softwaredownload.gitbooks.io → DOMAIN-SUFFIX,gitbooks.io（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,sujiatun.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,s3-ap-northeast-1.amazonaws.com → DOMAIN-SUFFIX,amazonaws.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,s3.dualstack.us-west-2.amazonaws.com → DOMAIN-SUFFIX,amazonaws.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,tor.eff.org → DOMAIN-SUFFIX,eff.org（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -247,11 +517,9 @@
 <p>DOMAIN-SUFFIX,tn3.shemalez.com → DOMAIN-SUFFIX,shemalez.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,tv.jtbc.joins.com → DOMAIN-SUFFIX,joins.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,thecenter.mit.edu → DOMAIN-SUFFIX,mit.edu（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,tosh.comedycentral.com → DOMAIN-SUFFIX,comedycentral.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,tunein.streamguys1.com → DOMAIN-SUFFIX,streamguys1.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,timesofindia.indiatimes.com → DOMAIN-SUFFIX,indiatimes.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,unblock.cn.com → DOMAIN-SUFFIX,cn.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,uygur.fc2web.com → DOMAIN-SUFFIX,fc2web.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,updates.tdesktop.com → DOMAIN-SUFFIX,tdesktop.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,umap.openstreetmap.fr → DOMAIN-SUFFIX,openstreetmap.fr（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,video.aol.com → DOMAIN-SUFFIX,aol.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -259,13 +527,10 @@
 <p>DOMAIN-SUFFIX,vod-abematv.akamaized.net → DOMAIN-SUFFIX,akamaized.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,www.msn.com → DOMAIN-SUFFIX,msn.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,www.bing.com → DOMAIN-SUFFIX,bing.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,www.skype.com → DOMAIN-SUFFIX,skype.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,wego.here.com → DOMAIN-SUFFIX,here.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,www.cmoinc.org → DOMAIN-SUFFIX,cmoinc.org（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,www.websnapr.com → DOMAIN-SUFFIX,websnapr.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,www.shadowsocks.com → DOMAIN-SUFFIX,shadowsocks.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,www.eastturkistan.net → DOMAIN-SUFFIX,eastturkistan.net（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
-<p>DOMAIN-SUFFIX,www.zensur.freerk.com → DOMAIN-SUFFIX,freerk.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,wo3ttt.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
+<p>DOMAIN-SUFFIX,xijie.wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,zhao.1984.city → DOMAIN-SUFFIX,1984.city（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,zenmate.com.ru → DOMAIN-SUFFIX,com.ru（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
 <p>DOMAIN-SUFFIX,zh.wikiquote.org → DOMAIN-SUFFIX,wikiquote.org（gfwlist ↔ greatfire）；被较早远程来源的域名后缀规则覆盖，已移除</p>
@@ -404,16 +669,13 @@
 </details></li>
 </ul>
 
-**远程规则重复 · 2750 项**
+**远程规则重复 · 2616 项**
 
 <ul>
 <li style="list-style:none"><details>
 <summary>展开更多</summary>
 <div>DOMAIN-SUFFIX,51.ca → DOMAIN-SUFFIX,51.ca（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</div>
-<p>DOMAIN-SUFFIX,0rz.tw → DOMAIN-SUFFIX,0rz.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,1lib.sk → DOMAIN-SUFFIX,1lib.sk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,8-d.com → DOMAIN-SUFFIX,8-d.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,991.com → DOMAIN-SUFFIX,991.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,996.icu → DOMAIN-SUFFIX,996.icu（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,5278.cc → DOMAIN-SUFFIX,5278.cc（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,6do.news → DOMAIN-SUFFIX,6do.news（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -429,7 +691,6 @@
 <p>DOMAIN-SUFFIX,12bet.com → DOMAIN-SUFFIX,12bet.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,12vpn.com → DOMAIN-SUFFIX,12vpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,32red.com → DOMAIN-SUFFIX,32red.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,99cn.info → DOMAIN-SUFFIX,99cn.info（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,123av.com → DOMAIN-SUFFIX,123av.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,123av.org → DOMAIN-SUFFIX,123av.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,141jj.com → DOMAIN-SUFFIX,141jj.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -503,7 +764,6 @@
 <p>DOMAIN-SUFFIX,acgbox.org → DOMAIN-SUFFIX,acgbox.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,airvpn.org → DOMAIN-SUFFIX,airvpn.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,anobii.com → DOMAIN-SUFFIX,anobii.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,anysex.com → DOMAIN-SUFFIX,anysex.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,aoxvpn.com → DOMAIN-SUFFIX,aoxvpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,apigee.com → DOMAIN-SUFFIX,apigee.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,audacy.com → DOMAIN-SUFFIX,audacy.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -514,11 +774,9 @@
 <p>DOMAIN-SUFFIX,archive.ph → DOMAIN-SUFFIX,archive.ph（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,archive.vn → DOMAIN-SUFFIX,archive.vn（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,avistaz.to → DOMAIN-SUFFIX,avistaz.to（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,adpl.org.hk → DOMAIN-SUFFIX,adpl.org.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,aidc.com.tw → DOMAIN-SUFFIX,aidc.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,aobo.com.au → DOMAIN-SUFFIX,aobo.com.au（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,aspi.org.au → DOMAIN-SUFFIX,aspi.org.au（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,aamacau.com → DOMAIN-SUFFIX,aamacau.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,abplive.com → DOMAIN-SUFFIX,abplive.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,adsense.com → DOMAIN-SUFFIX,adsense.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,alabout.com → DOMAIN-SUFFIX,alabout.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -527,7 +785,6 @@
 <p>DOMAIN-SUFFIX,allinfa.com → DOMAIN-SUFFIX,allinfa.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,amnesty.org → DOMAIN-SUFFIX,amnesty.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,android.com → DOMAIN-SUFFIX,android.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,andygod.com → DOMAIN-SUFFIX,andygod.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,antpool.com → DOMAIN-SUFFIX,antpool.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,anuneko.com → DOMAIN-SUFFIX,anuneko.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,aomedia.org → DOMAIN-SUFFIX,aomedia.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -555,7 +812,6 @@
 <p>DOMAIN-SUFFIX,archive.today → DOMAIN-SUFFIX,archive.today（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,afreecatv.com → DOMAIN-SUFFIX,afreecatv.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,aiosearch.com → DOMAIN-SUFFIX,aiosearch.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,akademiye.org → DOMAIN-SUFFIX,akademiye.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,akiba-web.com → DOMAIN-SUFFIX,akiba-web.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,aljazeera.com → DOMAIN-SUFFIX,aljazeera.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,aljazeera.net → DOMAIN-SUFFIX,aljazeera.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -572,7 +828,6 @@
 <p>DOMAIN-SUFFIX,anchorfree.com → DOMAIN-SUFFIX,anchorfree.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,anonymouse.org → DOMAIN-SUFFIX,anonymouse.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,appledaily.com → DOMAIN-SUFFIX,appledaily.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,appshopper.com → DOMAIN-SUFFIX,appshopper.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,archive-it.org → DOMAIN-SUFFIX,archive-it.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,artstation.com → DOMAIN-SUFFIX,artstation.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,atlanta168.com → DOMAIN-SUFFIX,atlanta168.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -596,8 +851,6 @@
 <p>DOMAIN-SUFFIX,aspistrategist.org.au → DOMAIN-SUFFIX,aspistrategist.org.au（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,advertisercommunity.com → DOMAIN-SUFFIX,advertisercommunity.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bgm.tv → DOMAIN-SUFFIX,bgm.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,bit.do → DOMAIN-SUFFIX,bit.do（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,bit.ly → DOMAIN-SUFFIX,bit.ly（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bnn.co → DOMAIN-SUFFIX,bnn.co（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bbc.com → DOMAIN-SUFFIX,bbc.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,big.one → DOMAIN-SUFFIX,big.one（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -609,7 +862,6 @@
 <p>DOMAIN-SUFFIX,bild.de → DOMAIN-SUFFIX,bild.de（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bitz.ai → DOMAIN-SUFFIX,bitz.ai（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,blog.de → DOMAIN-SUFFIX,blog.de（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,blog.jp → DOMAIN-SUFFIX,blog.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bad.news → DOMAIN-SUFFIX,bad.news（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bod.asia → DOMAIN-SUFFIX,bod.asia（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,beeg.com → DOMAIN-SUFFIX,beeg.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -624,7 +876,6 @@
 <p>DOMAIN-SUFFIX,btbtt.co → DOMAIN-SUFFIX,btbtt.co（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,btbtt.me → DOMAIN-SUFFIX,btbtt.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bbc.co.uk → DOMAIN-SUFFIX,bbc.co.uk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,bell.wiki → DOMAIN-SUFFIX,bell.wiki（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bgvpn.com → DOMAIN-SUFFIX,bgvpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bibox.com → DOMAIN-SUFFIX,bibox.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,boxpn.com → DOMAIN-SUFFIX,boxpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -644,7 +895,6 @@
 <p>DOMAIN-SUFFIX,bitget.com → DOMAIN-SUFFIX,bitget.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bitmex.com → DOMAIN-SUFFIX,bitmex.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,blinkx.com → DOMAIN-SUFFIX,blinkx.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,blogtd.org → DOMAIN-SUFFIX,blogtd.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bullog.org → DOMAIN-SUFFIX,bullog.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bangumi.tv → DOMAIN-SUFFIX,bangumi.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,boylove.cc → DOMAIN-SUFFIX,boylove.cc（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -673,7 +923,6 @@
 <p>DOMAIN-SUFFIX,books.com.tw → DOMAIN-SUFFIX,books.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,badiucao.com → DOMAIN-SUFFIX,badiucao.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bandcamp.com → DOMAIN-SUFFIX,bandcamp.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,bangchen.net → DOMAIN-SUFFIX,bangchen.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bayvoice.net → DOMAIN-SUFFIX,bayvoice.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bitchute.com → DOMAIN-SUFFIX,bitchute.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bitfinex.com → DOMAIN-SUFFIX,bitfinex.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -683,7 +932,6 @@
 <p>DOMAIN-SUFFIX,brazzers.com → DOMAIN-SUFFIX,brazzers.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,breakgfw.com → DOMAIN-SUFFIX,breakgfw.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,buffered.com → DOMAIN-SUFFIX,buffered.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,busayari.com → DOMAIN-SUFFIX,busayari.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,betternet.co → DOMAIN-SUFFIX,betternet.co（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,blockcast.it → DOMAIN-SUFFIX,blockcast.it（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bloomberg.cn → DOMAIN-SUFFIX,bloomberg.cn（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -733,7 +981,6 @@
 <p>DOMAIN-SUFFIX,borgenmagazine.com → DOMAIN-SUFFIX,borgenmagazine.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,breakingtweets.com → DOMAIN-SUFFIX,breakingtweets.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,berlinerbericht.de → DOMAIN-SUFFIX,berlinerbericht.de（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,baramangaonline.com → DOMAIN-SUFFIX,baramangaonline.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bestvpnanalysis.com → DOMAIN-SUFFIX,bestvpnanalysis.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,bestvpnforchina.net → DOMAIN-SUFFIX,bestvpnforchina.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,businessinsider.com → DOMAIN-SUFFIX,businessinsider.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -765,7 +1012,6 @@
 <p>DOMAIN-SUFFIX,carrd.co → DOMAIN-SUFFIX,carrd.co（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ct.org.tw → DOMAIN-SUFFIX,ct.org.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,cw.com.tw → DOMAIN-SUFFIX,cw.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,cacnw.com → DOMAIN-SUFFIX,cacnw.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,canyu.org → DOMAIN-SUFFIX,canyu.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,cattt.com → DOMAIN-SUFFIX,cattt.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,cdpwu.org → DOMAIN-SUFFIX,cdpwu.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -813,12 +1059,9 @@
 <p>DOMAIN-SUFFIX,camfrog.com → DOMAIN-SUFFIX,camfrog.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,catch22.net → DOMAIN-SUFFIX,catch22.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ccthere.com → DOMAIN-SUFFIX,ccthere.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,cgdepot.org → DOMAIN-SUFFIX,cgdepot.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,chatgpt.com → DOMAIN-SUFFIX,chatgpt.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,chatpdf.com → DOMAIN-SUFFIX,chatpdf.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,china21.org → DOMAIN-SUFFIX,china21.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,chinman.net → DOMAIN-SUFFIX,chinman.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,chrdnet.com → DOMAIN-SUFFIX,chrdnet.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,civitai.com → DOMAIN-SUFFIX,civitai.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,coolder.com → DOMAIN-SUFFIX,coolder.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,cotweet.com → DOMAIN-SUFFIX,cotweet.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -834,9 +1077,7 @@
 <p>DOMAIN-SUFFIX,chatgpt.site → DOMAIN-SUFFIX,chatgpt.site（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,cachefly.com → DOMAIN-SUFFIX,cachefly.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,cachefly.net → DOMAIN-SUFFIX,cachefly.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,catchgod.com → DOMAIN-SUFFIX,catchgod.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,cclifefl.org → DOMAIN-SUFFIX,cclifefl.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,centurys.net → DOMAIN-SUFFIX,centurys.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,checkgfw.com → DOMAIN-SUFFIX,checkgfw.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,chhongbi.org → DOMAIN-SUFFIX,chhongbi.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,china101.com → DOMAIN-SUFFIX,china101.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -845,7 +1086,6 @@
 <p>DOMAIN-SUFFIX,chinagfw.org → DOMAIN-SUFFIX,chinagfw.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,circle19.org → DOMAIN-SUFFIX,circle19.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,cmegroup.com → DOMAIN-SUFFIX,cmegroup.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,cn-proxy.com → DOMAIN-SUFFIX,cn-proxy.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,coinbase.com → DOMAIN-SUFFIX,coinbase.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,coinbene.com → DOMAIN-SUFFIX,coinbene.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,comments.app → DOMAIN-SUFFIX,comments.app（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -867,7 +1107,6 @@
 <p>DOMAIN-SUFFIX,colacloud.net → DOMAIN-SUFFIX,colacloud.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,crazypool.org → DOMAIN-SUFFIX,crazypool.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,crazyshit.com → DOMAIN-SUFFIX,crazyshit.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,crocotube.com → DOMAIN-SUFFIX,crocotube.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,crosswall.org → DOMAIN-SUFFIX,crosswall.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,csmonitor.com → DOMAIN-SUFFIX,csmonitor.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ctinsider.com → DOMAIN-SUFFIX,ctinsider.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -876,7 +1115,6 @@
 <p>DOMAIN-SUFFIX,citizenlab.ca → DOMAIN-SUFFIX,citizenlab.ca（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,civicparty.hk → DOMAIN-SUFFIX,civicparty.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,civilmedia.tw → DOMAIN-SUFFIX,civilmedia.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,cosplayjav.pl → DOMAIN-SUFFIX,cosplayjav.pl（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,cmmedia.com.tw → DOMAIN-SUFFIX,cmmedia.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,coinrail.co.kr → DOMAIN-SUFFIX,coinrail.co.kr（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,chaturbate.com → DOMAIN-SUFFIX,chaturbate.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -895,7 +1133,6 @@
 <p>DOMAIN-SUFFIX,comparitech.com → DOMAIN-SUFFIX,comparitech.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,crashlytics.com → DOMAIN-SUFFIX,crashlytics.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,carousell.com.hk → DOMAIN-SUFFIX,carousell.com.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,casatibet.org.mx → DOMAIN-SUFFIX,casatibet.org.mx（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,chinaworker.info → DOMAIN-SUFFIX,chinaworker.info（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,c-est-simple.com → DOMAIN-SUFFIX,c-est-simple.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,caochangqing.com → DOMAIN-SUFFIX,caochangqing.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -926,7 +1163,6 @@
 <p>DOMAIN-SUFFIX,cablegatesearch.net → DOMAIN-SUFFIX,cablegatesearch.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,cartoonmovement.com → DOMAIN-SUFFIX,cartoonmovement.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,channelnewsasia.com → DOMAIN-SUFFIX,channelnewsasia.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,chinanewscenter.com → DOMAIN-SUFFIX,chinanewscenter.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,communistcrimes.org → DOMAIN-SUFFIX,communistcrimes.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,campaign-archive.com → DOMAIN-SUFFIX,campaign-archive.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,chinese-memorial.org → DOMAIN-SUFFIX,chinese-memorial.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -945,11 +1181,9 @@
 <p>DOMAIN-SUFFIX,doh.sb → DOMAIN-SUFFIX,doh.sb（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,dot.sb → DOMAIN-SUFFIX,dot.sb（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ddex.io → DOMAIN-SUFFIX,ddex.io（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,deck.ly → DOMAIN-SUFFIX,deck.ly（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,devv.ai → DOMAIN-SUFFIX,devv.ai（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,disp.cc → DOMAIN-SUFFIX,disp.cc（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,dolc.de → DOMAIN-SUFFIX,dolc.de（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,duga.jp → DOMAIN-SUFFIX,duga.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,dpr.info → DOMAIN-SUFFIX,dpr.info（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,d100.net → DOMAIN-SUFFIX,d100.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,daum.net → DOMAIN-SUFFIX,daum.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -993,7 +1227,6 @@
 <p>DOMAIN-SUFFIX,dtiblog.com → DOMAIN-SUFFIX,dtiblog.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,duyaoss.com → DOMAIN-SUFFIX,duyaoss.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,dragonex.io → DOMAIN-SUFFIX,dragonex.io（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,dw-world.de → DOMAIN-SUFFIX,dw-world.de（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,danmakus.com → DOMAIN-SUFFIX,danmakus.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,dashlane.com → DOMAIN-SUFFIX,dashlane.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,deadline.com → DOMAIN-SUFFIX,deadline.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1022,13 +1255,11 @@
 <p>DOMAIN-SUFFIX,doubibackup.com → DOMAIN-SUFFIX,doubibackup.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,darrenliuwei.com → DOMAIN-SUFFIX,darrenliuwei.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,dockerstatus.com → DOMAIN-SUFFIX,dockerstatus.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,david-kilgour.com → DOMAIN-SUFFIX,david-kilgour.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,depositphotos.com → DOMAIN-SUFFIX,depositphotos.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,diaoyuislands.org → DOMAIN-SUFFIX,diaoyuislands.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,deutsche-welle.de → DOMAIN-SUFFIX,deutsche-welle.de（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,dalailamaworld.com → DOMAIN-SUFFIX,dalailamaworld.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,doublethinklab.org → DOMAIN-SUFFIX,doublethinklab.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,dalailamacenter.org → DOMAIN-SUFFIX,dalailamacenter.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,data-vocabulary.org → DOMAIN-SUFFIX,data-vocabulary.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,duihuahrjournal.org → DOMAIN-SUFFIX,duihuahrjournal.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,documentingreality.com → DOMAIN-SUFFIX,documentingreality.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1039,12 +1270,10 @@
 <p>DOMAIN-SUFFIX,exmo.com → DOMAIN-SUFFIX,exmo.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,eyny.com → DOMAIN-SUFFIX,eyny.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,eevpn.com → DOMAIN-SUFFIX,eevpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,efukt.com → DOMAIN-SUFFIX,efukt.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,elgoog.im → DOMAIN-SUFFIX,elgoog.im（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,eyevio.jp → DOMAIN-SUFFIX,eyevio.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,eic-av.com → DOMAIN-SUFFIX,eic-av.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,elpais.com → DOMAIN-SUFFIX,elpais.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,eromon.net → DOMAIN-SUFFIX,eromon.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,eslite.com → DOMAIN-SUFFIX,eslite.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,expekt.com → DOMAIN-SUFFIX,expekt.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,edigest.hk → DOMAIN-SUFFIX,edigest.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1060,10 +1289,8 @@
 <p>DOMAIN-SUFFIX,exhentai.org → DOMAIN-SUFFIX,exhentai.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,etherscan.io → DOMAIN-SUFFIX,etherscan.io（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,e-info.org.tw → DOMAIN-SUFFIX,e-info.org.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,e-zone.com.hk → DOMAIN-SUFFIX,e-zone.com.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,economist.com → DOMAIN-SUFFIX,economist.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,edubridge.com → DOMAIN-SUFFIX,edubridge.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,emulefans.com → DOMAIN-SUFFIX,emulefans.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,enewstree.com → DOMAIN-SUFFIX,enewstree.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,epochweek.com → DOMAIN-SUFFIX,epochweek.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ethermine.org → DOMAIN-SUFFIX,ethermine.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1077,7 +1304,6 @@
 <p>DOMAIN-SUFFIX,epochtimes.jp → DOMAIN-SUFFIX,epochtimes.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,epochtimes.ru → DOMAIN-SUFFIX,epochtimes.ru（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,epochtimes.se → DOMAIN-SUFFIX,epochtimes.se（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,earlytibet.com → DOMAIN-SUFFIX,earlytibet.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,eksisozluk.com → DOMAIN-SUFFIX,eksisozluk.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,epochtimes.com → DOMAIN-SUFFIX,epochtimes.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,etherdelta.com → DOMAIN-SUFFIX,etherdelta.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1099,7 +1325,6 @@
 <p>DOMAIN-SUFFIX,epochtimes-romania.com → DOMAIN-SUFFIX,epochtimes-romania.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,eastturkistangovernmentinexile.us → DOMAIN-SUFFIX,eastturkistangovernmentinexile.us（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fb.me → DOMAIN-SUFFIX,fb.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,ff.im → DOMAIN-SUFFIX,ff.im（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fb.com → DOMAIN-SUFFIX,fb.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ft.com → DOMAIN-SUFFIX,ft.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,faz.net → DOMAIN-SUFFIX,faz.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1109,7 +1334,6 @@
 <p>DOMAIN-SUFFIX,fast.com → DOMAIN-SUFFIX,fast.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fnac.com → DOMAIN-SUFFIX,fnac.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fofg.org → DOMAIN-SUFFIX,fofg.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,fpmt.org → DOMAIN-SUFFIX,fpmt.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fantv.hk → DOMAIN-SUFFIX,fantv.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fakku.net → DOMAIN-SUFFIX,fakku.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fbcdn.net → DOMAIN-SUFFIX,fbcdn.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1131,17 +1355,14 @@
 <p>DOMAIN-SUFFIX,flyvpn.com → DOMAIN-SUFFIX,flyvpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fooooo.com → DOMAIN-SUFFIX,fooooo.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,forbes.com → DOMAIN-SUFFIX,forbes.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,foxgay.com → DOMAIN-SUFFIX,foxgay.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,freeoz.org → DOMAIN-SUFFIX,freeoz.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,freess.org → DOMAIN-SUFFIX,freess.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,futuhk.com → DOMAIN-SUFFIX,futuhk.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,f95zone.to → DOMAIN-SUFFIX,f95zone.to（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,freegpt.es → DOMAIN-SUFFIX,freegpt.es（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,freessh.us → DOMAIN-SUFFIX,freessh.us（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,freevpn.me → DOMAIN-SUFFIX,freevpn.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,free.com.tw → DOMAIN-SUFFIX,free.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,f-droid.org → DOMAIN-SUFFIX,f-droid.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,falunau.org → DOMAIN-SUFFIX,falunau.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,falunhr.org → DOMAIN-SUFFIX,falunhr.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fastssh.com → DOMAIN-SUFFIX,fastssh.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,feelssh.com → DOMAIN-SUFFIX,feelssh.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1150,7 +1371,6 @@
 <p>DOMAIN-SUFFIX,freegao.com → DOMAIN-SUFFIX,freegao.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fuchsia.dev → DOMAIN-SUFFIX,fuchsia.dev（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fuckccp.com → DOMAIN-SUFFIX,fuckccp.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,fulione.com → DOMAIN-SUFFIX,fulione.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,facebook.de → DOMAIN-SUFFIX,facebook.de（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,facebook.hu → DOMAIN-SUFFIX,facebook.hu（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,facebook.in → DOMAIN-SUFFIX,facebook.in（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1160,7 +1380,6 @@
 <p>DOMAIN-SUFFIX,free-ss.site → DOMAIN-SUFFIX,free-ss.site（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,freegpt.tech → DOMAIN-SUFFIX,freegpt.tech（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,facebook.com → DOMAIN-SUFFIX,facebook.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,faith100.org → DOMAIN-SUFFIX,faith100.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fanswong.com → DOMAIN-SUFFIX,fanswong.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,finchvpn.com → DOMAIN-SUFFIX,finchvpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,flexclip.com → DOMAIN-SUFFIX,flexclip.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1214,13 +1433,11 @@
 <p>DOMAIN-SUFFIX,foreignpolicy.com → DOMAIN-SUFFIX,foreignpolicy.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,fireofliberty.info → DOMAIN-SUFFIX,fireofliberty.info（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,falundafaindia.org → DOMAIN-SUFFIX,falundafaindia.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,feitianacademy.org → DOMAIN-SUFFIX,feitianacademy.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,foreignaffairs.com → DOMAIN-SUFFIX,foreignaffairs.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,freenetproject.org → DOMAIN-SUFFIX,freenetproject.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,friendsoftibet.org → DOMAIN-SUFFIX,friendsoftibet.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,friends-of-tibet.org → DOMAIN-SUFFIX,friends-of-tibet.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,falundafa-florida.org → DOMAIN-SUFFIX,falundafa-florida.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,freetibetanheroes.org → DOMAIN-SUFFIX,freetibetanheroes.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,frontlinedefenders.org → DOMAIN-SUFFIX,frontlinedefenders.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,g.co → DOMAIN-SUFFIX,g.co（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,gcr.io → DOMAIN-SUFFIX,gcr.io（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1375,7 +1592,6 @@
 <p>DOMAIN-SUFFIX,ganjing.com → DOMAIN-SUFFIX,ganjing.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,gaoming.net → DOMAIN-SUFFIX,gaoming.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,gcmasia.com → DOMAIN-SUFFIX,gcmasia.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,gcpnews.com → DOMAIN-SUFFIX,gcpnews.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,getsync.com → DOMAIN-SUFFIX,getsync.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,gfwatch.org → DOMAIN-SUFFIX,gfwatch.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,glarity.app → DOMAIN-SUFFIX,glarity.app（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1409,16 +1625,13 @@
 <p>DOMAIN-SUFFIX,google.co.za → DOMAIN-SUFFIX,google.co.za（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,google.co.zm → DOMAIN-SUFFIX,google.co.zm（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,google.co.zw → DOMAIN-SUFFIX,google.co.zw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,g6hentai.com → DOMAIN-SUFFIX,g6hentai.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,gatecoin.com → DOMAIN-SUFFIX,gatecoin.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,gazotube.com → DOMAIN-SUFFIX,gazotube.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,gelbooru.com → DOMAIN-SUFFIX,gelbooru.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,gencraft.com → DOMAIN-SUFFIX,gencraft.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,getcloak.com → DOMAIN-SUFFIX,getcloak.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,getmalus.com → DOMAIN-SUFFIX,getmalus.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,gofundme.com → DOMAIN-SUFFIX,gofundme.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,gravatar.com → DOMAIN-SUFFIX,gravatar.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,guaguass.com → DOMAIN-SUFFIX,guaguass.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,glorystar.me → DOMAIN-SUFFIX,glorystar.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,google.com.af → DOMAIN-SUFFIX,google.com.af（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,google.com.ag → DOMAIN-SUFFIX,google.com.ag（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1526,7 +1739,6 @@
 <p>DOMAIN-SUFFIX,gospelherald.com → DOMAIN-SUFFIX,gospelherald.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,gotquestions.org → DOMAIN-SUFFIX,gotquestions.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,greatfirevpn.com → DOMAIN-SUFFIX,greatfirevpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,giantessnight.com → DOMAIN-SUFFIX,giantessnight.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,googledomains.com → DOMAIN-SUFFIX,googledomains.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,go-to-zlibrary.se → DOMAIN-SUFFIX,go-to-zlibrary.se（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,googlecommerce.com → DOMAIN-SUFFIX,googlecommerce.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1537,9 +1749,7 @@
 <p>DOMAIN-SUFFIX,googleusercontent.com → DOMAIN-SUFFIX,googleusercontent.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,globalvoicesonline.org → DOMAIN-SUFFIX,globalvoicesonline.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,greatfirewallofchina.org → DOMAIN-SUFFIX,greatfirewallofchina.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,hec.su → DOMAIN-SUFFIX,hec.su（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hoy.tv → DOMAIN-SUFFIX,hoy.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,htl.li → DOMAIN-SUFFIX,htl.li（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hbg.com → DOMAIN-SUFFIX,hbg.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hbo.com → DOMAIN-SUFFIX,hbo.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hrw.org → DOMAIN-SUFFIX,hrw.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1558,8 +1768,6 @@
 <p>DOMAIN-SUFFIX,huobi.li → DOMAIN-SUFFIX,huobi.li（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hive.blog → DOMAIN-SUFFIX,hive.blog（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,home.saxo → DOMAIN-SUFFIX,home.saxo（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,h-moe.com → DOMAIN-SUFFIX,h-moe.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,hdzog.com → DOMAIN-SUFFIX,hdzog.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hinet.net → DOMAIN-SUFFIX,hinet.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hnjhj.com → DOMAIN-SUFFIX,hnjhj.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hottg.com → DOMAIN-SUFFIX,hottg.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1572,13 +1780,11 @@
 <p>DOMAIN-SUFFIX,hackmd.io → DOMAIN-SUFFIX,hackmd.io（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hanime.tv → DOMAIN-SUFFIX,hanime.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hentai.tv → DOMAIN-SUFFIX,hentai.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,hitomi.la → DOMAIN-SUFFIX,hitomi.la（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,huaren.us → DOMAIN-SUFFIX,huaren.us（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hkmap.live → DOMAIN-SUFFIX,hkmap.live（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hexxeh.net → DOMAIN-SUFFIX,hexxeh.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hitbtc.com → DOMAIN-SUFFIX,hitbtc.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hiveon.net → DOMAIN-SUFFIX,hiveon.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,hk-pub.com → DOMAIN-SUFFIX,hk-pub.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hkgpao.com → DOMAIN-SUFFIX,hkgpao.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hoover.org → DOMAIN-SUFFIX,hoover.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hotair.com → DOMAIN-SUFFIX,hotair.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1618,7 +1824,6 @@
 <p>DOMAIN-SUFFIX,hanimeone.me → DOMAIN-SUFFIX,hanimeone.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,halktv.com.tr → DOMAIN-SUFFIX,halktv.com.tr（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,haiwaikan.com → DOMAIN-SUFFIX,haiwaikan.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,hegre-art.com → DOMAIN-SUFFIX,hegre-art.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,herokuapp.com → DOMAIN-SUFFIX,herokuapp.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hideipvpn.com → DOMAIN-SUFFIX,hideipvpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hidemyass.com → DOMAIN-SUFFIX,hidemyass.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1626,7 +1831,6 @@
 <p>DOMAIN-SUFFIX,hkfeature.com → DOMAIN-SUFFIX,hkfeature.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,homedepot.com → DOMAIN-SUFFIX,homedepot.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hootsuite.com → DOMAIN-SUFFIX,hootsuite.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,hornytrip.com → DOMAIN-SUFFIX,hornytrip.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hyperbeam.com → DOMAIN-SUFFIX,hyperbeam.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,humanparty.me → DOMAIN-SUFFIX,humanparty.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hentaiclub.net → DOMAIN-SUFFIX,hentaiclub.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1644,7 +1848,6 @@
 <p>DOMAIN-SUFFIX,helixstudios.net → DOMAIN-SUFFIX,helixstudios.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hkchronicles.com → DOMAIN-SUFFIX,hkchronicles.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,huanghuagang.org → DOMAIN-SUFFIX,huanghuagang.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,huashangnews.com → DOMAIN-SUFFIX,huashangnews.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hidden-advent.org → DOMAIN-SUFFIX,hidden-advent.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,highrockmedia.com → DOMAIN-SUFFIX,highrockmedia.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,hotspotshield.com → DOMAIN-SUFFIX,hotspotshield.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1654,7 +1857,6 @@
 <p>DOMAIN-SUFFIX,himalayan-foundation.org → DOMAIN-SUFFIX,himalayan-foundation.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ift.tt → DOMAIN-SUFFIX,ift.tt（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,iam.soy → DOMAIN-SUFFIX,iam.soy（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,imb.org → DOMAIN-SUFFIX,imb.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,i2p2.de → DOMAIN-SUFFIX,i2p2.de（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,iask.ca → DOMAIN-SUFFIX,iask.ca（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,im88.tw → DOMAIN-SUFFIX,im88.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1683,7 +1885,6 @@
 <p>DOMAIN-SUFFIX,ipfire.org → DOMAIN-SUFFIX,ipfire.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ippotv.com → DOMAIN-SUFFIX,ippotv.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,itiger.com → DOMAIN-SUFFIX,itiger.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,itweet.net → DOMAIN-SUFFIX,itweet.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,iuhrdf.org → DOMAIN-SUFFIX,iuhrdf.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,invidio.us → DOMAIN-SUFFIX,invidio.us（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,icdf.org.tw → DOMAIN-SUFFIX,icdf.org.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1691,7 +1892,6 @@
 <p>DOMAIN-SUFFIX,insecam.org → DOMAIN-SUFFIX,insecam.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,itemfix.com → DOMAIN-SUFFIX,itemfix.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,indsr.org.tw → DOMAIN-SUFFIX,indsr.org.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,islam.org.hk → DOMAIN-SUFFIX,islam.org.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,icedrive.net → DOMAIN-SUFFIX,icedrive.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,idcflare.com → DOMAIN-SUFFIX,idcflare.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,imagefap.com → DOMAIN-SUFFIX,imagefap.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1736,7 +1936,6 @@
 <p>DOMAIN-SUFFIX,illawarramercury.com.au → DOMAIN-SUFFIX,illawarramercury.com.au（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,initiativesforchina.org → DOMAIN-SUFFIX,initiativesforchina.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,j.mp → DOMAIN-SUFFIX,j.mp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,jkb.cc → DOMAIN-SUFFIX,jkb.cc（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,jiji.com → DOMAIN-SUFFIX,jiji.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,jable.tv → DOMAIN-SUFFIX,jable.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,javdb.com → DOMAIN-SUFFIX,javdb.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1756,7 +1955,6 @@
 <p>DOMAIN-SUFFIX,javmobile.net → DOMAIN-SUFFIX,javmobile.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,juliereyc.com → DOMAIN-SUFFIX,juliereyc.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,javlibrary.com → DOMAIN-SUFFIX,javlibrary.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,jihadology.net → DOMAIN-SUFFIX,jihadology.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,justmysocks.net → DOMAIN-SUFFIX,justmysocks.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,japantimes.co.jp → DOMAIN-SUFFIX,japantimes.co.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,jamyangnorbu.com → DOMAIN-SUFFIX,jamyangnorbu.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1770,7 +1968,6 @@
 <p>DOMAIN-SUFFIX,jornaldacidadeonline.com.br → DOMAIN-SUFFIX,jornaldacidadeonline.com.br（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,kex.com → DOMAIN-SUFFIX,kex.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,kik.com → DOMAIN-SUFFIX,kik.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,kiwi.kz → DOMAIN-SUFFIX,kiwi.kz（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,kwcg.ca → DOMAIN-SUFFIX,kwcg.ca（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,kfor.com → DOMAIN-SUFFIX,kfor.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,kobo.com → DOMAIN-SUFFIX,kobo.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1795,7 +1992,6 @@
 <p>DOMAIN-SUFFIX,konachan.com → DOMAIN-SUFFIX,konachan.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,kendatire.com → DOMAIN-SUFFIX,kendatire.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,kimootoko.net → DOMAIN-SUFFIX,kimootoko.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,kindleren.com → DOMAIN-SUFFIX,kindleren.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,kobobooks.com → DOMAIN-SUFFIX,kobobooks.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,kadokawa.co.jp → DOMAIN-SUFFIX,kadokawa.co.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,kannewyork.com → DOMAIN-SUFFIX,kannewyork.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1823,7 +2019,6 @@
 <p>DOMAIN-SUFFIX,linux.sb → DOMAIN-SUFFIX,linux.sb（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,lihkg.com → DOMAIN-SUFFIX,lihkg.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,lvhai.org → DOMAIN-SUFFIX,lvhai.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,lyfhk.net → DOMAIN-SUFFIX,lyfhk.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,lastfm.es → DOMAIN-SUFFIX,lastfm.es（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,lausan.hk → DOMAIN-SUFFIX,lausan.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,lesoir.be → DOMAIN-SUFFIX,lesoir.be（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1864,7 +2059,6 @@
 <p>DOMAIN-SUFFIX,lzjscript.com → DOMAIN-SUFFIX,lzjscript.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,landofhope.tv → DOMAIN-SUFFIX,landofhope.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,lightnovel.cn → DOMAIN-SUFFIX,lightnovel.cn（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,lastcombat.com → DOMAIN-SUFFIX,lastcombat.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,level-plus.net → DOMAIN-SUFFIX,level-plus.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,livestream.com → DOMAIN-SUFFIX,livestream.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,longbridge.com → DOMAIN-SUFFIX,longbridge.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1872,7 +2066,6 @@
 <p>DOMAIN-SUFFIX,localdomain.ws → DOMAIN-SUFFIX,localdomain.ws（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,landbank.com.tw → DOMAIN-SUFFIX,landbank.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,lagranepoca.com → DOMAIN-SUFFIX,lagranepoca.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,link-o-rama.com → DOMAIN-SUFFIX,link-o-rama.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,listennotes.com → DOMAIN-SUFFIX,listennotes.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,lushstories.com → DOMAIN-SUFFIX,lushstories.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,lifesitenews.com → DOMAIN-SUFFIX,lifesitenews.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1907,7 +2100,6 @@
 <p>DOMAIN-SUFFIX,mlzs.work → DOMAIN-SUFFIX,mlzs.work（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mohu.club → DOMAIN-SUFFIX,mohu.club（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mojim.com → DOMAIN-SUFFIX,mojim.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,mswe1.org → DOMAIN-SUFFIX,mswe1.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mybet.com → DOMAIN-SUFFIX,mybet.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,missav.ai → DOMAIN-SUFFIX,missav.ai（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,missav.ws → DOMAIN-SUFFIX,missav.ws（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1930,7 +2122,6 @@
 <p>DOMAIN-SUFFIX,mercari.jp → DOMAIN-SUFFIX,mercari.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mistral.ai → DOMAIN-SUFFIX,mistral.ai（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,missav.live → DOMAIN-SUFFIX,missav.live（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,maiplus.com → DOMAIN-SUFFIX,maiplus.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mangabz.com → DOMAIN-SUFFIX,mangabz.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,meansys.com → DOMAIN-SUFFIX,meansys.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mercari.com → DOMAIN-SUFFIX,mercari.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1968,8 +2159,6 @@
 <p>DOMAIN-SUFFIX,mediawiki.org → DOMAIN-SUFFIX,mediawiki.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,megaproxy.com → DOMAIN-SUFFIX,megaproxy.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,messenger.com → DOMAIN-SUFFIX,messenger.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,mingpaony.com → DOMAIN-SUFFIX,mingpaony.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,mingpaosf.com → DOMAIN-SUFFIX,mingpaosf.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,movements.org → DOMAIN-SUFFIX,movements.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mpfinance.com → DOMAIN-SUFFIX,mpfinance.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mypopescu.com → DOMAIN-SUFFIX,mypopescu.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1985,7 +2174,6 @@
 <p>DOMAIN-SUFFIX,moneynet.com.tw → DOMAIN-SUFFIX,moneynet.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,manyvoices.news → DOMAIN-SUFFIX,manyvoices.news（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mahjongsoul.com → DOMAIN-SUFFIX,mahjongsoul.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,mindrolling.org → DOMAIN-SUFFIX,mindrolling.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mingpaonews.com → DOMAIN-SUFFIX,mingpaonews.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mirrorbooks.com → DOMAIN-SUFFIX,mirrorbooks.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,myaudiocast.com → DOMAIN-SUFFIX,myaudiocast.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2012,7 +2200,6 @@
 <p>DOMAIN-SUFFIX,minzhuzhongguo.org → DOMAIN-SUFFIX,minzhuzhongguo.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,modernchinastudies.org → DOMAIN-SUFFIX,modernchinastudies.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,my-private-network.co.uk → DOMAIN-SUFFIX,my-private-network.co.uk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,martsangkagyuofficial.org → DOMAIN-SUFFIX,martsangkagyuofficial.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nos.nl → DOMAIN-SUFFIX,nos.nl（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nrk.no → DOMAIN-SUFFIX,nrk.no（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ntd.tv → DOMAIN-SUFFIX,ntd.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2025,10 +2212,7 @@
 <p>DOMAIN-SUFFIX,nyt.com → DOMAIN-SUFFIX,nyt.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nbyy.tv → DOMAIN-SUFFIX,nbyy.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,njav.tv → DOMAIN-SUFFIX,njav.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,npnt.me → DOMAIN-SUFFIX,npnt.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,nyaa.eu → DOMAIN-SUFFIX,nyaa.eu（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nyaa.si → DOMAIN-SUFFIX,nyaa.si（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,nyti.ms → DOMAIN-SUFFIX,nyti.ms（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,njav.com → DOMAIN-SUFFIX,njav.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,note.com → DOMAIN-SUFFIX,note.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,netme.cc → DOMAIN-SUFFIX,netme.cc（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2086,14 +2270,12 @@
 <p>DOMAIN-SUFFIX,nftstorage.link → DOMAIN-SUFFIX,nftstorage.link（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nanyangpost.com → DOMAIN-SUFFIX,nanyangpost.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nalandabodhi.org → DOMAIN-SUFFIX,nalandabodhi.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,newcenturymc.com → DOMAIN-SUFFIX,newcenturymc.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,newstatesman.com → DOMAIN-SUFFIX,newstatesman.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nfscofficial.com → DOMAIN-SUFFIX,nfscofficial.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nextdigital.com.hk → DOMAIN-SUFFIX,nextdigital.com.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nationalreview.com → DOMAIN-SUFFIX,nationalreview.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nationthailand.com → DOMAIN-SUFFIX,nationthailand.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,naughtyamerica.com → DOMAIN-SUFFIX,naughtyamerica.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,nvtongzhisheng.org → DOMAIN-SUFFIX,nvtongzhisheng.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nationalinterest.org → DOMAIN-SUFFIX,nationalinterest.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,newindianexpress.com → DOMAIN-SUFFIX,newindianexpress.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nationalawakening.org → DOMAIN-SUFFIX,nationalawakening.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2104,7 +2286,6 @@
 <p>DOMAIN-SUFFIX,on.cc → DOMAIN-SUFFIX,on.cc（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ow.ly → DOMAIN-SUFFIX,ow.ly（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,o3o.ca → DOMAIN-SUFFIX,o3o.ca（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,owl.li → DOMAIN-SUFFIX,owl.li（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,okx.com → DOMAIN-SUFFIX,okx.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,omny.fm → DOMAIN-SUFFIX,omny.fm（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ooni.io → DOMAIN-SUFFIX,ooni.io（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2145,7 +2326,6 @@
 <p>DOMAIN-SUFFIX,openleaks.org → DOMAIN-SUFFIX,openleaks.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,overdaily.org → DOMAIN-SUFFIX,overdaily.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,overdrive.com → DOMAIN-SUFFIX,overdrive.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,onlytweets.com → DOMAIN-SUFFIX,onlytweets.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,opencritic.com → DOMAIN-SUFFIX,opencritic.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,oursteps.com.au → DOMAIN-SUFFIX,oursteps.com.au（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,okayfreedom.com → DOMAIN-SUFFIX,okayfreedom.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2275,7 +2455,6 @@
 <p>DOMAIN-SUFFIX,picacomiccn.com → DOMAIN-SUFFIX,picacomiccn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,playboyplus.com → DOMAIN-SUFFIX,playboyplus.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,pmatehunter.com → DOMAIN-SUFFIX,pmatehunter.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,pornsharing.com → DOMAIN-SUFFIX,pornsharing.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,prestige-av.com → DOMAIN-SUFFIX,prestige-av.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,prism-break.org → DOMAIN-SUFFIX,prism-break.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,pulsehknews.com → DOMAIN-SUFFIX,pulsehknews.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2289,7 +2468,6 @@
 <p>DOMAIN-SUFFIX,privatetunnel.com → DOMAIN-SUFFIX,privatetunnel.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,puffinbrowser.com → DOMAIN-SUFFIX,puffinbrowser.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,politicalchina.org → DOMAIN-SUFFIX,politicalchina.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,pornhubdeutsch.net → DOMAIN-SUFFIX,pornhubdeutsch.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,pornstarbyface.com → DOMAIN-SUFFIX,pornstarbyface.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,pcgamestorrents.com → DOMAIN-SUFFIX,pcgamestorrents.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,project-syndicate.org → DOMAIN-SUFFIX,project-syndicate.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2300,7 +2478,6 @@
 <p>DOMAIN-SUFFIX,qgcmz.com → DOMAIN-SUFFIX,qgcmz.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,qobuz.com → DOMAIN-SUFFIX,qobuz.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,quora.com → DOMAIN-SUFFIX,quora.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,quran.com → DOMAIN-SUFFIX,quran.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,qianmo.tw → DOMAIN-SUFFIX,qianmo.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,qingse.one → DOMAIN-SUFFIX,qingse.one（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,qi-gong.me → DOMAIN-SUFFIX,qi-gong.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2324,11 +2501,9 @@
 <p>DOMAIN-SUFFIX,rthk.hk → DOMAIN-SUFFIX,rthk.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,rael.org → DOMAIN-SUFFIX,rael.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,rojo.com → DOMAIN-SUFFIX,rojo.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,rxhj.net → DOMAIN-SUFFIX,rxhj.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,radio.co → DOMAIN-SUFFIX,radio.co（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,rferl.org → DOMAIN-SUFFIX,rferl.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,rolia.net → DOMAIN-SUFFIX,rolia.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,radiko.jp → DOMAIN-SUFFIX,radiko.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,rcinet.ca → DOMAIN-SUFFIX,rcinet.ca（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,rentry.co → DOMAIN-SUFFIX,rentry.co（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,rule34.us → DOMAIN-SUFFIX,rule34.us（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2336,7 +2511,6 @@
 <p>DOMAIN-SUFFIX,rawgit.com → DOMAIN-SUFFIX,rawgit.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,reason.com → DOMAIN-SUFFIX,reason.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,reddit.com → DOMAIN-SUFFIX,reddit.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,riseup.net → DOMAIN-SUFFIX,riseup.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,rsshub.app → DOMAIN-SUFFIX,rsshub.app（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,rule34.xxx → DOMAIN-SUFFIX,rule34.xxx（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,rumble.com → DOMAIN-SUFFIX,rumble.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2390,7 +2564,6 @@
 <p>DOMAIN-SUFFIX,radioaustralia.net.au → DOMAIN-SUFFIX,radioaustralia.net.au（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,recoveryversion.com.tw → DOMAIN-SUFFIX,recoveryversion.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,sex.com → DOMAIN-SUFFIX,sex.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,sbme.me → DOMAIN-SUFFIX,sbme.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,sex8.cc → DOMAIN-SUFFIX,sex8.cc（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,suno.ai → DOMAIN-SUFFIX,suno.ai（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,scmp.com → DOMAIN-SUFFIX,scmp.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2424,7 +2597,6 @@
 <p>DOMAIN-SUFFIX,signal.org → DOMAIN-SUFFIX,signal.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,sis001.com → DOMAIN-SUFFIX,sis001.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,slides.com → DOMAIN-SUFFIX,slides.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,socrec.org → DOMAIN-SUFFIX,socrec.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,solana.com → DOMAIN-SUFFIX,solana.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,spacex.com → DOMAIN-SUFFIX,spacex.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,sstmlt.moe → DOMAIN-SUFFIX,sstmlt.moe（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2445,7 +2617,6 @@
 <p>DOMAIN-SUFFIX,steemit.com → DOMAIN-SUFFIX,steemit.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,syosetu.com → DOMAIN-SUFFIX,syosetu.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,simplecd.me → DOMAIN-SUFFIX,simplecd.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,ssglobal.co → DOMAIN-SUFFIX,ssglobal.co（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,simplex.chat → DOMAIN-SUFFIX,simplex.chat（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,safechat.com → DOMAIN-SUFFIX,safechat.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,safervpn.com → DOMAIN-SUFFIX,safervpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2500,7 +2671,6 @@
 <p>DOMAIN-SUFFIX,standard.co.uk → DOMAIN-SUFFIX,standard.co.uk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,saveuighur.org → DOMAIN-SUFFIX,saveuighur.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,shooshtime.com → DOMAIN-SUFFIX,shooshtime.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,shwchurch3.com → DOMAIN-SUFFIX,shwchurch3.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,singtaousa.com → DOMAIN-SUFFIX,singtaousa.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,sleazyfork.org → DOMAIN-SUFFIX,sleazyfork.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,slideshare.net → DOMAIN-SUFFIX,slideshare.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2545,12 +2715,10 @@
 <p>DOMAIN-SUFFIX,shadowsocks.com.hk → DOMAIN-SUFFIX,shadowsocks.com.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,sankakucomplex.com → DOMAIN-SUFFIX,sankakucomplex.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,savetibetstore.org → DOMAIN-SUFFIX,savetibetstore.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,securityinabox.org → DOMAIN-SUFFIX,securityinabox.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,steamcommunity.com → DOMAIN-SUFFIX,steamcommunity.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,secureservercdn.net → DOMAIN-SUFFIX,secureservercdn.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,standupfortibet.org → DOMAIN-SUFFIX,standupfortibet.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,stoptibetcrisis.net → DOMAIN-SUFFIX,stoptibetcrisis.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,suprememastertv.com → DOMAIN-SUFFIX,suprememastertv.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,static-economist.com → DOMAIN-SUFFIX,static-economist.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,singaporepools.com.sg → DOMAIN-SUFFIX,singaporepools.com.sg（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,safeguarddefenders.com → DOMAIN-SUFFIX,safeguarddefenders.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2563,7 +2731,6 @@
 <p>DOMAIN-SUFFIX,tx.me → DOMAIN-SUFFIX,tx.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tg.dev → DOMAIN-SUFFIX,tg.dev（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tew.org → DOMAIN-SUFFIX,tew.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,tnp.org → DOMAIN-SUFFIX,tnp.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tiny.cc → DOMAIN-SUFFIX,tiny.cc（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twip.me → DOMAIN-SUFFIX,twip.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,t66y.com → DOMAIN-SUFFIX,t66y.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2571,7 +2738,6 @@
 <p>DOMAIN-SUFFIX,taup.net → DOMAIN-SUFFIX,taup.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tbsn.org → DOMAIN-SUFFIX,tbsn.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,time.com → DOMAIN-SUFFIX,time.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,tmpp.org → DOMAIN-SUFFIX,tmpp.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,taaze.tw → DOMAIN-SUFFIX,taaze.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tibet.nu → DOMAIN-SUFFIX,tibet.nu（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tibet.to → DOMAIN-SUFFIX,tibet.to（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2593,7 +2759,6 @@
 <p>DOMAIN-SUFFIX,tuvpn.com → DOMAIN-SUFFIX,tuvpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tvdy1.com → DOMAIN-SUFFIX,tvdy1.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twimg.com → DOMAIN-SUFFIX,twimg.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,twtkr.com → DOMAIN-SUFFIX,twtkr.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twttr.com → DOMAIN-SUFFIX,twttr.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twitch.tv → DOMAIN-SUFFIX,twitch.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,typora.io → DOMAIN-SUFFIX,typora.io（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2608,17 +2773,13 @@
 <p>DOMAIN-SUFFIX,tgstat.com → DOMAIN-SUFFIX,tgstat.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,thegay.com → DOMAIN-SUFFIX,thegay.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,thehun.net → DOMAIN-SUFFIX,thehun.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,theync.com → DOMAIN-SUFFIX,theync.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,thisav.com → DOMAIN-SUFFIX,thisav.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tiktok.com → DOMAIN-SUFFIX,tiktok.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,timdir.com → DOMAIN-SUFFIX,timdir.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tineye.com → DOMAIN-SUFFIX,tineye.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,topbtc.com → DOMAIN-SUFFIX,topbtc.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,torvpn.com → DOMAIN-SUFFIX,torvpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tt1069.com → DOMAIN-SUFFIX,tt1069.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tumblr.com → DOMAIN-SUFFIX,tumblr.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,tunein.com → DOMAIN-SUFFIX,tunein.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,twifan.com → DOMAIN-SUFFIX,twifan.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twitiq.com → DOMAIN-SUFFIX,twitiq.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tycool.com → DOMAIN-SUFFIX,tycool.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,telegra.ph → DOMAIN-SUFFIX,telegra.ph（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2627,7 +2788,6 @@
 <p>DOMAIN-SUFFIX,twipple.jp → DOMAIN-SUFFIX,twipple.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twitter.jp → DOMAIN-SUFFIX,twitter.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,typeset.io → DOMAIN-SUFFIX,typeset.io（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,taa-usa.org → DOMAIN-SUFFIX,taa-usa.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tagwalk.com → DOMAIN-SUFFIX,tagwalk.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,teco-hk.org → DOMAIN-SUFFIX,teco-hk.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,teco-mo.org → DOMAIN-SUFFIX,teco-mo.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2648,7 +2808,6 @@
 <p>DOMAIN-SUFFIX,tunnelr.com → DOMAIN-SUFFIX,tunnelr.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tunsafe.com → DOMAIN-SUFFIX,tunsafe.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tweepml.org → DOMAIN-SUFFIX,tweepml.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,twiends.com → DOMAIN-SUFFIX,twiends.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twitpic.com → DOMAIN-SUFFIX,twitpic.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twitter.com → DOMAIN-SUFFIX,twitter.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,technews.tw → DOMAIN-SUFFIX,technews.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2692,11 +2851,7 @@
 <p>DOMAIN-SUFFIX,tiltbrush.com → DOMAIN-SUFFIX,tiltbrush.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tmagazine.com → DOMAIN-SUFFIX,tmagazine.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,trendsmap.com → DOMAIN-SUFFIX,trendsmap.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,tubeislam.com → DOMAIN-SUFFIX,tubeislam.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,tumutanzi.com → DOMAIN-SUFFIX,tumutanzi.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,turbohide.com → DOMAIN-SUFFIX,turbohide.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,tushycash.com → DOMAIN-SUFFIX,tushycash.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,tuzaijidi.com → DOMAIN-SUFFIX,tuzaijidi.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tweetdeck.com → DOMAIN-SUFFIX,tweetdeck.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twitonmsn.com → DOMAIN-SUFFIX,twitonmsn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twitter4j.org → DOMAIN-SUFFIX,twitter4j.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2759,14 +2914,11 @@
 <p>DOMAIN-SUFFIX,thetibetpost.com → DOMAIN-SUFFIX,thetibetpost.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,thewirechina.com → DOMAIN-SUFFIX,thewirechina.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,thewitnesshk.com → DOMAIN-SUFFIX,thewitnesshk.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,tibet3rdpole.org → DOMAIN-SUFFIX,tibet3rdpole.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,tibetanwomen.org → DOMAIN-SUFFIX,tibetanwomen.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tibetexpress.net → DOMAIN-SUFFIX,tibetexpress.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tibetnetwork.org → DOMAIN-SUFFIX,tibetnetwork.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tibetsociety.com → DOMAIN-SUFFIX,tibetsociety.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tiktokcdn-us.com → DOMAIN-SUFFIX,tiktokcdn-us.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,timesnownews.com → DOMAIN-SUFFIX,timesnownews.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,toppornsites.com → DOMAIN-SUFFIX,toppornsites.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,torrentleech.org → DOMAIN-SUFFIX,torrentleech.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,transparency.org → DOMAIN-SUFFIX,transparency.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twgreatdaily.com → DOMAIN-SUFFIX,twgreatdaily.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2777,10 +2929,8 @@
 <p>DOMAIN-SUFFIX,theepochtimes.com → DOMAIN-SUFFIX,theepochtimes.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tiananmenuniv.com → DOMAIN-SUFFIX,tiananmenuniv.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tiananmenuniv.net → DOMAIN-SUFFIX,tiananmenuniv.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,tibetansports.org → DOMAIN-SUFFIX,tibetansports.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,truebuddha-md.org → DOMAIN-SUFFIX,truebuddha-md.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,twittergadget.com → DOMAIN-SUFFIX,twittergadget.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,torrentproject.se → DOMAIN-SUFFIX,torrentproject.se（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,thestandard.com.hk → DOMAIN-SUFFIX,thestandard.com.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tibetoffice.com.au → DOMAIN-SUFFIX,tibetoffice.com.au（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,thinkingtaiwan.com → DOMAIN-SUFFIX,thinkingtaiwan.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2817,7 +2967,6 @@
 <p>DOMAIN-SUFFIX,uighur.nl → DOMAIN-SUFFIX,uighur.nl（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,unwire.hk → DOMAIN-SUFFIX,unwire.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,udn.com.tw → DOMAIN-SUFFIX,udn.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,ubddns.org → DOMAIN-SUFFIX,ubddns.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,uproxy.org → DOMAIN-SUFFIX,uproxy.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,urchin.com → DOMAIN-SUFFIX,urchin.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,uscnpm.org → DOMAIN-SUFFIX,uscnpm.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2828,7 +2977,6 @@
 <p>DOMAIN-SUFFIX,ustream.tv → DOMAIN-SUFFIX,ustream.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,uniswap.org → DOMAIN-SUFFIX,uniswap.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,upghsbc.com → DOMAIN-SUFFIX,upghsbc.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,upornia.com → DOMAIN-SUFFIX,upornia.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ultravpn.fr → DOMAIN-SUFFIX,ultravpn.fr（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ultravpn.com → DOMAIN-SUFFIX,ultravpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,unstable.icu → DOMAIN-SUFFIX,unstable.icu（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2846,14 +2994,11 @@
 <p>DOMAIN-SUFFIX,utopianpal.com → DOMAIN-SUFFIX,utopianpal.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,uforadio.com.tw → DOMAIN-SUFFIX,uforadio.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,uscardforum.com → DOMAIN-SUFFIX,uscardforum.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,uncyclopedia.hk → DOMAIN-SUFFIX,uncyclopedia.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,uncyclopedia.tw → DOMAIN-SUFFIX,uncyclopedia.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,uyghurcongress.org → DOMAIN-SUFFIX,uyghurcongress.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,uyghurtribunal.com → DOMAIN-SUFFIX,uyghurtribunal.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,urbandictionary.com → DOMAIN-SUFFIX,urbandictionary.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ustibetcommittee.org → DOMAIN-SUFFIX,ustibetcommittee.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vid.me → DOMAIN-SUFFIX,vid.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,viu.tv → DOMAIN-SUFFIX,viu.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vpn.ac → DOMAIN-SUFFIX,vpn.ac（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vot.org → DOMAIN-SUFFIX,vot.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vox.com → DOMAIN-SUFFIX,vox.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2870,7 +3015,6 @@
 <p>DOMAIN-SUFFIX,vava8.com → DOMAIN-SUFFIX,vava8.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,viber.com → DOMAIN-SUFFIX,viber.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vimeo.com → DOMAIN-SUFFIX,vimeo.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,vllcs.org → DOMAIN-SUFFIX,vllcs.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,voxer.com → DOMAIN-SUFFIX,voxer.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vporn.com → DOMAIN-SUFFIX,vporn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vpsxb.net → DOMAIN-SUFFIX,vpsxb.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2895,7 +3039,6 @@
 <p>DOMAIN-SUFFIX,vtunnel.com → DOMAIN-SUFFIX,vtunnel.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vegasred.com → DOMAIN-SUFFIX,vegasred.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,videobam.com → DOMAIN-SUFFIX,videobam.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,vovo2000.com → DOMAIN-SUFFIX,vovo2000.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,videomega.tv → DOMAIN-SUFFIX,videomega.tv（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vpnsecure.me → DOMAIN-SUFFIX,vpnsecure.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vivthomas.com → DOMAIN-SUFFIX,vivthomas.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2908,7 +3051,6 @@
 <p>DOMAIN-SUFFIX,voachinese.com → DOMAIN-SUFFIX,voachinese.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,voatibetan.com → DOMAIN-SUFFIX,voatibetan.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,voicettank.org → DOMAIN-SUFFIX,voicettank.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,vpncoupons.com → DOMAIN-SUFFIX,vpncoupons.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vpnforgame.net → DOMAIN-SUFFIX,vpnforgame.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vpnreactor.com → DOMAIN-SUFFIX,vpnreactor.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,vpnreviewz.com → DOMAIN-SUFFIX,vpnreviewz.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2935,7 +3077,6 @@
 <p>DOMAIN-SUFFIX,wxw.moe → DOMAIN-SUFFIX,wxw.moe（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,welt.de → DOMAIN-SUFFIX,welt.de（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wd.bible → DOMAIN-SUFFIX,wd.bible（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,w3s.link → DOMAIN-SUFFIX,w3s.link（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,whyx.org → DOMAIN-SUFFIX,whyx.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wire.com → DOMAIN-SUFFIX,wire.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wikis.tw → DOMAIN-SUFFIX,wikis.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2948,7 +3089,6 @@
 <p>DOMAIN-SUFFIX,wnacg.org → DOMAIN-SUFFIX,wnacg.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wwitv.com → DOMAIN-SUFFIX,wwitv.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wainao.me → DOMAIN-SUFFIX,wainao.me（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,weisuo.ws → DOMAIN-SUFFIX,weisuo.ws（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,woopie.jp → DOMAIN-SUFFIX,woopie.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,waybig.com → DOMAIN-SUFFIX,waybig.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,webrtc.org → DOMAIN-SUFFIX,webrtc.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2993,8 +3133,6 @@
 <p>DOMAIN-SUFFIX,waifulabs.com → DOMAIN-SUFFIX,waifulabs.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wangjinbo.org → DOMAIN-SUFFIX,wangjinbo.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,watchmygf.net → DOMAIN-SUFFIX,watchmygf.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,webwarper.net → DOMAIN-SUFFIX,webwarper.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,wemigrate.org → DOMAIN-SUFFIX,wemigrate.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wengewang.org → DOMAIN-SUFFIX,wengewang.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wikibooks.org → DOMAIN-SUFFIX,wikibooks.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wikileaks.org → DOMAIN-SUFFIX,wikileaks.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -3003,7 +3141,6 @@
 <p>DOMAIN-SUFFIX,wikipedia.com → DOMAIN-SUFFIX,wikipedia.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wikipedia.org → DOMAIN-SUFFIX,wikipedia.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,wireguard.com → DOMAIN-SUFFIX,wireguard.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,wordpress.com → DOMAIN-SUFFIX,wordpress.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,waffle1999.com → DOMAIN-SUFFIX,waffle1999.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,want-daily.com → DOMAIN-SUFFIX,want-daily.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,watchinese.com → DOMAIN-SUFFIX,watchinese.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -3044,8 +3181,6 @@
 <p>DOMAIN-SUFFIX,xx.net → DOMAIN-SUFFIX,xx.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,x86.fr → DOMAIN-SUFFIX,x86.fr（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,xxx.com → DOMAIN-SUFFIX,xxx.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,xxx.xxx → DOMAIN-SUFFIX,xxx.xxx（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,xing.com → DOMAIN-SUFFIX,xing.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,xnxx.com → DOMAIN-SUFFIX,xnxx.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,xcafe.in → DOMAIN-SUFFIX,xcafe.in（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,xcity.jp → DOMAIN-SUFFIX,xcity.jp（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -3070,7 +3205,6 @@
 <p>DOMAIN-SUFFIX,xhamster.com → DOMAIN-SUFFIX,xhamster.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,xinmiao.com.hk → DOMAIN-SUFFIX,xinmiao.com.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,xskywalker.com → DOMAIN-SUFFIX,xskywalker.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,xxxymovies.com → DOMAIN-SUFFIX,xxxymovies.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,xn--11xs86f.icu → DOMAIN-SUFFIX,xn--11xs86f.icu（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,xn--noss43i.com → DOMAIN-SUFFIX,xn--noss43i.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,xvideos-cdn.com → DOMAIN-SUFFIX,xvideos-cdn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -3108,7 +3242,6 @@
 <p>DOMAIN-SUFFIX,yahoo.com.hk → DOMAIN-SUFFIX,yahoo.com.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,yahoo.com.tw → DOMAIN-SUFFIX,yahoo.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,yes-news.com → DOMAIN-SUFFIX,yes-news.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,yeyeclub.com → DOMAIN-SUFFIX,yeyeclub.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,yogichen.org → DOMAIN-SUFFIX,yogichen.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,youmaker.com → DOMAIN-SUFFIX,youmaker.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,yourlust.com → DOMAIN-SUFFIX,yourlust.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -3144,13 +3277,11 @@
 <p>DOMAIN-SUFFIX,zodgame.xyz → DOMAIN-SUFFIX,zodgame.xyz（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,zoogvpn.com → DOMAIN-SUFFIX,zoogvpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,zootool.com → DOMAIN-SUFFIX,zootool.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,zhongguo.ca → DOMAIN-SUFFIX,zhongguo.ca（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,z-library.ec → DOMAIN-SUFFIX,z-library.ec（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,z-library.sk → DOMAIN-SUFFIX,z-library.sk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,zmedia.com.tw → DOMAIN-SUFFIX,zmedia.com.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,zerohedge.com → DOMAIN-SUFFIX,zerohedge.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,zhengjian.org → DOMAIN-SUFFIX,zhengjian.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,zhenxiang.biz → DOMAIN-SUFFIX,zhenxiang.biz（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,zhongzidi.com → DOMAIN-SUFFIX,zhongzidi.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,zozovideo.com → DOMAIN-SUFFIX,zozovideo.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,zaochenbao.com → DOMAIN-SUFFIX,zaochenbao.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
