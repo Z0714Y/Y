@@ -223,9 +223,9 @@ func run() error {
 				s.addFailure(src, rawURL, "其他", "URL 与来源 "+previous+" 重复，已跳过")
 				continue
 			}
-			seenURLs[rawURL] = src.Name
 			var fixed string
 			if json.Unmarshal(src.Files[rawURL], &fixed) == nil && fixed != "" {
+				seenURLs[rawURL] = src.Name
 				tasks = append(tasks, syncTask{src: src, groupID: groupID, remoteURL: rawURL, name: fixed})
 				continue
 			}
@@ -234,6 +234,7 @@ func run() error {
 				s.addFailure(src, "-", "其他", "配置值必须是文件名、prefix 对象或 prefix 数组: "+err.Error())
 				continue
 			}
+			seenURLs[rawURL] = src.Name
 			paths, err := s.treeFiles(rawURL)
 			if err != nil {
 				for _, item := range prefixes {
