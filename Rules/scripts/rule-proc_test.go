@@ -511,3 +511,18 @@ func TestRemoteCoverageAcrossSourceOrder(t *testing.T) {
 		t.Fatalf("unexpected network coverage event: %#v", data.Events[1])
 	}
 }
+
+
+func TestNormalizeOutputForCompare(t *testing.T) {
+	old := "# NAME: Proxy.txt\n# UPDATED: old\n# ADDED: 2\n# REMOVED: 1\n# TOTAL: 10\n\n# UPDATED: body-old\nDOMAIN,example.com"
+	current := "# NAME: Proxy.txt\n# UPDATED: new\n# ADDED: 0\n# REMOVED: 0\n# TOTAL: 10\n\n# UPDATED: body-new\nDOMAIN,example.com"
+	if normalizeOutputForCompare(old) == normalizeOutputForCompare(current) {
+		t.Fatal("正文中的同名前缀注释变化不能被忽略")
+	}
+
+	old = "# NAME: Proxy.txt\n# UPDATED: old\n# ADDED: 2\n# REMOVED: 1\n# TOTAL: 10\n\nDOMAIN,example.com"
+	current = "# NAME: Proxy.txt\n# UPDATED: new\n# ADDED: 0\n# REMOVED: 0\n# TOTAL: 10\n\nDOMAIN,example.com"
+	if normalizeOutputForCompare(old) != normalizeOutputForCompare(current) {
+		t.Fatal("文件头部动态字段变化应被忽略")
+	}
+}
