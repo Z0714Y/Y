@@ -230,10 +230,7 @@
       "key": "te",
       "target": "Res/vendor/source/test",
       "ua": "",
-      "files": {
-        "https://api.github.com/repos/Z0714Y/Y/contents/Scripts/sources/testA.js?ref=main": "js/testa.js",
-        "https://api.github.com/repos/Z0714Y/Y/contents/Scripts/sources/testB.js?ref=main": "js/testb.js"
-      }
+      "files": {}
     },
     {
       "name": "zmqcherish",
@@ -1408,8 +1405,6 @@
         "https://raw.githubusercontent.com/chavyleung/scripts/master/v2ex/v2ex.js": "js/v2ex.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/videoqq/videoqq.cookie.js": "js/videoqq.cookie.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/videoqq/videoqq.js": "js/videoqq.js",
-        "https://raw.githubusercontent.com/chavyleung/scripts/master/wanda/wanda.cookie.js": "js/wanda.cookie.js",
-        "https://raw.githubusercontent.com/chavyleung/scripts/master/wanda/wanda.js": "js/wanda.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/wmmeituan/wmmeituan.cookie.js": "js/wmmeituan.cookie.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/wmmeituan/wmmeituan.js": "js/wmmeituan.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/wps/wps.cookie.js": "js/wps.cookie.js",
