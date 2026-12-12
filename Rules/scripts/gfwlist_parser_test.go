@@ -118,7 +118,6 @@ func TestGFWHasPath(t *testing.T) {
 	}
 }
 
-
 func TestParseGFWListRulesSkipsExactURLAnchors(t *testing.T) {
 	got := ParseGFWListRules("|https://ads.example.com|\n@@|https://example.com|")
 	if len(got.Rules) != 0 {
