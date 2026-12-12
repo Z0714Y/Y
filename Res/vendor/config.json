@@ -226,13 +226,6 @@
       }
     },
     {
-      "name": "test",
-      "key": "te",
-      "target": "Res/vendor/source/test",
-      "ua": "",
-      "files": {}
-    },
-    {
       "name": "zmqcherish",
       "key": "zm",
       "target": "Res/vendor/source/zmqcherish",
