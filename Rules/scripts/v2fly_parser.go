@@ -771,7 +771,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
   if err != nil {
     return nil, "", categoryWarnings, err
   }
-  categorySummary, snapshotWarnings, snapshotErr := processV2FlyCategories(sourceDir, root, workDir)
+  categorySummary, snapshotWarnings, snapshotErr := processV2FlyCategories(sourceDir, root)
   categoryWarnings = append(categoryWarnings, snapshotWarnings...)
   if snapshotErr != nil {
     if categorySummary == "" {
@@ -891,7 +891,7 @@ func writeV2FlyFile(path string, content []byte) error {
 
 // ------ V2Fly 独立原始数据输出模块 ------
 // 仅维护 V2Fly 原始分类快照及解析结果，不参与 CN 主规则处理。
-func processV2FlyCategories(sourceDir, root, workDir string) (string, []string, error) {
+func processV2FlyCategories(sourceDir, root string) (string, []string, error) {
   categorySummary := ""
   categoryWarnings := []string{}
   // 读取上一次成功写入的 manifest；不存在时使用空记录，其他错误直接返回。
