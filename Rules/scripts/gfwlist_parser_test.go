@@ -113,7 +113,7 @@ func TestGFWHasPath(t *testing.T) {
 		{"example.com#fragment", true},
 	} {
 		if got := gfwHasUnsupportedScope(tt.value); got != tt.want {
-			t.Errorf("gfwHasPath(%q) = %v, want %v", tt.value, got, tt.want)
+			t.Errorf("gfwHasUnsupportedScope(%q) = %v, want %v", tt.value, got, tt.want)
 		}
 	}
 }
