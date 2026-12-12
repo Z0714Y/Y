@@ -107,12 +107,15 @@ func parseGFWList(content string) ([]string, []string, []string) {
 		default:
 			continue
 		}
-		if gfwHasPath(value) {
-			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 含路径或查询条件，域名规则无法准确表达，已跳过", line))
-			continue
-		}
 		domain := gfwExtractDomainFromURL(value)
 		if domain == "" {
+			continue
+		}
+		if _, err := netip.ParseAddr(domain); err == nil {
+			continue
+		}
+		if gfwHasPath(value) {
+			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 含路径或查询条件，域名规则无法准确表达，已跳过", line))
 			continue
 		}
 		if white {
