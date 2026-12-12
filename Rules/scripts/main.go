@@ -602,13 +602,16 @@ func writeOutputFile(path string, body, old []string, stats outputStatistics, up
   newContent := strings.TrimSuffix(content, "\n")
   normalizeTimestamp := func(value string) string {
     lines := strings.Split(value, "\n")
-    for i, line := range lines {
-      if strings.HasPrefix(line, "# UPDATED: ") {
-        lines[i] = "# UPDATED: <timestamp>"
-        break
+    normalized := lines[:0]
+    for _, line := range lines {
+      if strings.HasPrefix(line, "# UPDATED: ") ||
+        strings.HasPrefix(line, "# ADDED: ") ||
+        strings.HasPrefix(line, "# REMOVED: ") {
+        continue
       }
+      normalized = append(normalized, line)
     }
-    return strings.Join(lines, "\n")
+    return strings.Join(normalized, "\n")
   }
   if len(old) > 0 && os.Getenv("RULE_FORCE_UPDATE") != "true" && normalizeTimestamp(oldContent) == normalizeTimestamp(newContent) {
     writeLog(filepath.Base(path) + " unchanged; skip writing.")
@@ -744,8 +747,6 @@ func main() {
 
 // ------ 报告生成模块 ------
 // 来源报告和冲突报告统一在主流程中生成并写入。
-var sourceCountPattern = regexp.MustCompile(`(?m)(?:^最终保留规则：\s*|^\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*(?:<small>)?)([0-9]+)`)
-
 func reportFilePath(root string) (string, error) {
   return safePath(root, filepath.Join("Rules", "data", "report.md"))
 }
@@ -837,31 +838,6 @@ func writeSourceReports(root string, ds []*dataSet) error {
 		"| <small>来源</small> | <small>类&#8288;型</small> | <small>状态</small> | <small>保留<br>规则</small> | <small>关注<br>项</small> |",
 		"|:---:|:---:|:---:|:---:|:---:|",
 	}
-	sourceCountWarning := func(previous string, current int) string {
-		match := sourceCountPattern.FindStringSubmatch(previous)
-		if len(match) < 2 {
-			return ""
-		}
-		oldCount, err := strconv.Atoi(match[1])
-		if err != nil || oldCount < 100 {
-			return ""
-		}
-		difference := current - oldCount
-		absolute := difference
-		if absolute < 0 {
-			absolute = -absolute
-		}
-		if absolute < 100 || float64(absolute)*2 < float64(oldCount) {
-			return ""
-		}
-		percentage := int(float64(absolute)*100/float64(oldCount) + 0.5)
-		direction := "增加"
-		if difference < 0 {
-			direction = "减少"
-		}
-		return fmt.Sprintf("较上次成功记录%s %d 条（%d%%，%d → %d）；仅提示，不阻止更新。", direction, absolute, percentage, oldCount, current)
-	}
-
 	detailSections := []string{}
 	for _, name := range names {
 		report := reports[name]
@@ -899,36 +875,6 @@ func writeSourceReports(root string, ds []*dataSet) error {
 			details = append(details, "- 异常："+warning)
 		}
 
-		previousSource := ""
-		sourceTitle := "### 来源：" + strings.ToUpper(name)
-		for index, line := range previousLines {
-			if line != sourceTitle {
-				continue
-			}
-			end := len(previousLines)
-			for next := index + 1; next < len(previousLines); next++ {
-				if strings.HasPrefix(previousLines[next], "### 来源：") ||
-					previousLines[next] == "## 规则冲突" ||
-					previousLines[next] == "## 规则冲突与白名单问题" {
-					end = next
-					break
-				}
-			}
-			previousSource = strings.Join(previousLines[index:end], "\n")
-			break
-		}
-		if previousSource == "" {
-			sourceCell := "<small>" + strings.ReplaceAll(strings.ToUpper(name), "_", "<br>") + "</small>"
-			for _, line := range previousLines {
-				if strings.HasPrefix(line, "| "+sourceCell+" |") || strings.HasPrefix(line, "| "+markdownCode(strings.ToUpper(name))+" |") {
-					previousSource = line
-					break
-				}
-			}
-		}
-		if warning := sourceCountWarning(previousSource, report.Count); warning != "" && report.Status != "失败" {
-			details = append(details, "- 数量变化提示："+warning)
-		}
 		if len(details) > 0 {
 			detailSections = append(detailSections, fmt.Sprintf("**%s · 处理详情（%d 项）**", markdownCode(strings.ToUpper(name)), len(details)), "")
 			appendReportList(&detailSections, details)

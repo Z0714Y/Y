@@ -690,6 +690,61 @@ func deduplicate(d *dataSet) {
       }
     }
   }
+
+  // 跨来源统一处理覆盖关系，避免后出现的宽规则留下前面的窄规则。
+  allSuffixes := make(map[string]string)
+  allNetworks := make(map[string]string)
+  for _, item := range remoteEntries {
+    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(item.Rule); domain != "" {
+        allSuffixes[domain] = item.Rule
+      }
+    }
+    if network, ok := ipOf(item.Rule); ok {
+      allNetworks[network.Prefix.String()] = item.Rule
+    }
+  }
+  keptRemote := remoteEntries[:0]
+  for _, item := range remoteEntries {
+    if cover := suffixCoverRule(item.Rule, allSuffixes); cover != "" {
+      d.Events = append(d.Events, event{"UPSTREAM_COVERED", item.Rule, cover, item.Source, remoteSources[cover], "被其他远程来源的域名后缀规则覆盖，已移除"})
+      continue
+    }
+    if network, ok := ipOf(item.Rule); ok {
+      cover := ""
+      for bits := network.Prefix.Bits() - 1; bits >= 0; bits-- {
+        parent := netip.PrefixFrom(network.Prefix.Addr(), bits).Masked()
+        if cover = allNetworks[parent.String()]; cover != "" {
+          break
+        }
+      }
+      if cover != "" {
+        d.Events = append(d.Events, event{"UPSTREAM_COVERED", item.Rule, cover, item.Source, remoteSources[cover], "被其他远程来源的 IP 网段覆盖，已移除"})
+        continue
+      }
+    }
+    keptRemote = append(keptRemote, item)
+  }
+  remoteEntries = keptRemote
+
+  // 重建索引，确保后续本地规则只引用最终保留的远程规则。
+  remoteKeys = make(map[string]entry, len(remoteEntries))
+  remoteSources = make(map[string]string, len(remoteEntries))
+  remoteSuffixes = make(map[string]string)
+  remoteNetworks = make(map[string]string)
+  for _, item := range remoteEntries {
+    remoteKeys[canonical(item.Rule)] = item
+    remoteSources[item.Rule] = item.Source
+    if kind, _, _ := splitRule(item.Rule); kind == "DOMAIN-SUFFIX" {
+      if domain := domainOf(item.Rule); domain != "" {
+        remoteSuffixes[domain] = item.Rule
+      }
+    }
+    if network, ok := ipOf(item.Rule); ok {
+      remoteNetworks[network.Prefix.String()] = item.Rule
+    }
+  }
+
   // 模块二：整理远程规则并保留系统规则
   d.Upstream = make([]string, 0, len(remoteEntries)+1)
   for _, item := range remoteEntries {

@@ -213,19 +213,6 @@ func TestSortRules(t *testing.T) {
 
 
 
-func TestSourceCountPattern(t *testing.T) {
-	for _, line := range []string{
-		"| <small>V2FLY</small> | <small>远程</small> | <small>成功</small> | <small>1234</small> |",
-		"| `V2FLY` | 远程 | 成功 | 1234 |",
-		"最终保留规则：1234",
-	} {
-		match := sourceCountPattern.FindStringSubmatch(line)
-		if len(match) != 2 || match[1] != "1234" {
-			t.Errorf("sourceCountPattern did not match %q: %v", line, match)
-		}
-	}
-}
-
 func TestReportTextEscaping(t *testing.T) {
 	if got, want := escapeWorkflowCommand("a:b,c%\r\n", true), "a%3Ab%2Cc%25%0D%0A"; got != want {
 		t.Fatalf("escapeWorkflowCommand() = %q, want %q", got, want)
@@ -496,4 +483,31 @@ func TestWriteLoonOutput(t *testing.T) {
   if strings.Contains(value, "DOMAIN,www.example.com") || strings.Contains(value, "DOMAIN-SUFFIX,example.com") {
     t.Error("Loon output still contains full DOMAIN rule prefixes")
   }
+}
+
+func TestRemoteCoverageAcrossSourceOrder(t *testing.T) {
+	silenceRuleProcLog(t)
+	data := &dataSet{
+		OrderedEntries: []entry{
+			{Rule: "DOMAIN-SUFFIX,afa.gov.tw", Source: "narrow"},
+			{Rule: "DOMAIN-SUFFIX,gov.tw", Source: "broad"},
+			{Rule: "IP-CIDR,192.0.2.0/25", Source: "narrow-ip"},
+			{Rule: "IP-CIDR,192.0.2.0/24", Source: "broad-ip"},
+		},
+	}
+	deduplicate(data)
+
+	want := []string{"DOMAIN-SUFFIX,gov.tw", "IP-CIDR,192.0.2.0/24"}
+	if !reflect.DeepEqual(data.Upstream, want) {
+		t.Fatalf("upstream rules = %#v, want %#v", data.Upstream, want)
+	}
+	if len(data.Events) != 2 {
+		t.Fatalf("expected two cross-source coverage events, got %#v", data.Events)
+	}
+	if data.Events[0].Source != "narrow" || data.Events[0].Other != "DOMAIN-SUFFIX,gov.tw" {
+		t.Fatalf("unexpected domain coverage event: %#v", data.Events[0])
+	}
+	if data.Events[1].Source != "narrow-ip" || data.Events[1].Other != "IP-CIDR,192.0.2.0/24" {
+		t.Fatalf("unexpected network coverage event: %#v", data.Events[1])
+	}
 }
