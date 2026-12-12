@@ -1,4 +1,4 @@
-name: gofmt-once
+name: gofmt-and-test
 
 on:
   push:
