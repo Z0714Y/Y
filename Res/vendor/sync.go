@@ -1,4 +1,4 @@
-// 同步第三方资源，管理原始文件与格式化文件，并生成更新记录和报告。
+// 同步外部资源，管理原始文件与格式化文件，并生成更新记录和报告。
 
 package main
 
@@ -177,6 +177,7 @@ func run() error {
 	m := manifest{}
 	var tasks []syncTask
 	seenTargets := make(map[string]string, len(cfg.Sources))
+	seenURLs := make(map[string]string)
 	seenNames := make(map[string]bool, len(cfg.Sources))
 	seenKeys := make(map[string]bool, len(cfg.Sources))
 	for _, src := range cfg.Sources {
@@ -218,6 +219,11 @@ func run() error {
 		sort.Strings(keys)
 
 		for _, rawURL := range keys {
+			if previous, ok := seenURLs[rawURL]; ok {
+				s.addFailure(src, rawURL, "其他", "URL 与来源 "+previous+" 重复，已跳过")
+				continue
+			}
+			seenURLs[rawURL] = src.Name
 			var fixed string
 			if json.Unmarshal(src.Files[rawURL], &fixed) == nil && fixed != "" {
 				tasks = append(tasks, syncTask{src: src, groupID: groupID, remoteURL: rawURL, name: fixed})
@@ -408,7 +414,7 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
 			return nil, 0, reqErr
 		}
 		if ua == "" {
-			ua = "ThirdParty-Sync/1.0"
+			ua = "Resource-Sync/1.0"
 		}
 		req.Header.Set("User-Agent", ua)
 		if accept != "" {
@@ -1143,7 +1149,7 @@ func printSummary(results []result) {
 			unchanged++
 		}
 	}
-	fmt.Println("========== ThirdParty Sync ==========")
+	fmt.Println("========== Resource Sync ==========")
 	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 下载失败：%d | 写入失败：%d | 上游空文件：%d\n",
 		len(results), added, updated, deleted, unchanged, failed, writeFailed, empty)
 	fmt.Println("报告：Res/vendor/report.md")
