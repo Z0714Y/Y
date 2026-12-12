@@ -65,10 +65,7 @@ func gfwExtractDomainFromURL(value string) string {
 // gfwHasUnsupportedScope 检查域名规则无法准确表达的路径或修饰条件。
 func gfwHasUnsupportedScope(value string) bool {
 	value = strings.TrimSpace(value)
-	if index := strings.Index(value, "://"); index >= 0 {
-		value = value[index+3:]
-	}
-	if strings.Contains(value, "$") {
+	if strings.ContainsAny(value, "$:") {
 		return true
 	}
 	value = strings.TrimSuffix(strings.Trim(value, "|"), "^")
@@ -117,7 +114,7 @@ func parseGFWList(content string) ([]string, []string, []string) {
 			continue
 		}
 		if gfwHasUnsupportedScope(value) {
-			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 包含路径、查询、片段或过滤选项，域名规则无法准确表达，已跳过", line))
+			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 包含协议、端口、路径、查询、片段或过滤选项，域名规则无法准确表达，已跳过", line))
 			continue
 		}
 		if white {
