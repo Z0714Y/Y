@@ -62,16 +62,16 @@ func gfwExtractDomainFromURL(value string) string {
 	return strings.ToLower(host)
 }
 
-// gfwHasUnsupportedScope 检查过滤器是否限定了 URL 路径、查询或片段。
-func gfwHasPath(value string) bool {
+// gfwHasUnsupportedScope 检查域名规则无法准确表达的路径或修饰条件。
+func gfwHasUnsupportedScope(value string) bool {
 	value = strings.TrimSpace(value)
-	if index := strings.IndexByte(value, '$'); index >= 0 {
-		value = value[:index]
-	}
-	value = strings.TrimSuffix(strings.Trim(value, "|"), "^")
 	if index := strings.Index(value, "://"); index >= 0 {
 		value = value[index+3:]
 	}
+	if strings.Contains(value, "$") {
+		return true
+	}
+	value = strings.TrimSuffix(strings.Trim(value, "|"), "^")
 	return strings.ContainsAny(value, "/?#")
 }
 
@@ -112,7 +112,7 @@ func parseGFWList(content string) ([]string, []string, []string) {
 		if _, err := netip.ParseAddr(domain); err == nil {
 			continue
 		}
-		if gfwHasPath(value) {
+		if gfwHasUnsupportedScope(value) {
 			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 含路径、查询、片段或过滤选项，域名规则无法准确表达，已跳过", line))
 			continue
 		}
