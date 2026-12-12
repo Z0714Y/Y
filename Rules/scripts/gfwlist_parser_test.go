@@ -117,3 +117,14 @@ func TestGFWHasPath(t *testing.T) {
 		}
 	}
 }
+
+
+func TestParseGFWListRulesSkipsExactURLAnchors(t *testing.T) {
+	got := ParseGFWListRules("|https://ads.example.com|\n@@|https://example.com|")
+	if len(got.Rules) != 0 {
+		t.Fatalf("exact URL filters must not become domain rules: %#v", got.Rules)
+	}
+	if len(got.Warnings) != 2 {
+		t.Fatalf("expected two exact-URL warnings, got %#v", got.Warnings)
+	}
+}
