@@ -21,10 +21,10 @@ func TestParseGFWListRulesBase64AndWildcard(t *testing.T) {
 	got := ParseGFWListRules(encoded)
 
 	want := map[string]bool{
-		"DOMAIN-SUFFIX,example.com": true,
-		"DOMAIN-SUFFIX,example.net": true,
+		"DOMAIN-SUFFIX,example.com":         true,
+		"DOMAIN-SUFFIX,example.net":         true,
 		"DOMAIN-WILDCARD,foo.*.example.com": true,
-		"DOMAIN-WILDCARD,cdn*.i-scmp.com": true,
+		"DOMAIN-WILDCARD,cdn*.i-scmp.com":   true,
 	}
 	if len(got.Rules) != len(want) {
 		t.Fatalf("rules = %#v, want %d rules", got.Rules, len(want))
@@ -78,7 +78,6 @@ func TestParseGFWListRulesWhitelistConflict(t *testing.T) {
 		t.Fatalf("unexpected whitelist conflicts: %#v", got.WhiteConflicts)
 	}
 }
-
 
 func TestParseGFWListRulesSkipsURLScopedFilters(t *testing.T) {
 	got := ParseGFWListRules("||ads.example.com/path^\n@@||example.com/allowed")

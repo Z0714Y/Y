@@ -104,24 +104,23 @@ func TestParseCustomSource(t *testing.T) {
 	}
 }
 
-
 func TestParseRuleListAutoCleansInvisibleDomainCharacters(t *testing.T) {
-  got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\u200c")
-  if err != nil {
-    t.Fatalf("parseRuleListAuto() error = %v", err)
-  }
-  if !reflect.DeepEqual(got.Rules, []string{"DOMAIN-SUFFIX,azure-apihub.net"}) {
-    t.Fatalf("rules = %#v", got.Rules)
-  }
-  if len(got.Cleanups) != 1 ||
-    !strings.Contains(strings.Join(got.Cleanups[0].Characters, ","), "U+200C ZERO WIDTH NON-JOINER") ||
-    got.Cleanups[0].Domain != "azure-apihub.net" {
-    t.Fatalf("cleanup records = %#v", got.Cleanups)
-  }
+	got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\u200c")
+	if err != nil {
+		t.Fatalf("parseRuleListAuto() error = %v", err)
+	}
+	if !reflect.DeepEqual(got.Rules, []string{"DOMAIN-SUFFIX,azure-apihub.net"}) {
+		t.Fatalf("rules = %#v", got.Rules)
+	}
+	if len(got.Cleanups) != 1 ||
+		!strings.Contains(strings.Join(got.Cleanups[0].Characters, ","), "U+200C ZERO WIDTH NON-JOINER") ||
+		got.Cleanups[0].Domain != "azure-apihub.net" {
+		t.Fatalf("cleanup records = %#v", got.Cleanups)
+	}
 }
 
 func TestCleanCustomDomainInvisibleDoesNotRewriteUnicodeDomain(t *testing.T) {
-  if cleaned, chars := cleanCustomDomainInvisible("例子\u200c.example"); cleaned != "" || chars != nil {
-    t.Fatalf("unexpected cleanup: %q, %#v", cleaned, chars)
-  }
+	if cleaned, chars := cleanCustomDomainInvisible("例子\u200c.example"); cleaned != "" || chars != nil {
+		t.Fatalf("unexpected cleanup: %q, %#v", cleaned, chars)
+	}
 }

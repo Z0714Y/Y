@@ -124,7 +124,7 @@ func TestPrepareBodyMergesAndSortsRules(t *testing.T) {
 			{Rule: "DOMAIN,example.com"},
 			{Rule: "DOMAIN,removed.example"},
 		},
-		Removed: map[int]bool{3: true},
+		Removed:  map[int]bool{3: true},
 		Upstream: []string{"GEOIP,CN"},
 	}
 	prepareBody(data)
@@ -211,8 +211,6 @@ func TestSortRules(t *testing.T) {
 	}
 }
 
-
-
 func TestReportTextEscaping(t *testing.T) {
 	if got, want := escapeWorkflowCommand("a:b,c%\r\n", true), "a%3Ab%2Cc%25%0D%0A"; got != want {
 		t.Fatalf("escapeWorkflowCommand() = %q, want %q", got, want)
@@ -235,10 +233,10 @@ func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 	data := &dataSet{
 		Output: outputConfig{Name: "proxy"},
 		Events: []event{{
-			Type: "COVERED",
-			Rule: "DOMAIN,sub.example.com",
-			Other: "DOMAIN-SUFFIX,example.com",
-			Source: "自定义",
+			Type:        "COVERED",
+			Rule:        "DOMAIN,sub.example.com",
+			Other:       "DOMAIN-SUFFIX,example.com",
+			Source:      "自定义",
 			OtherSource: "remote",
 		}},
 	}
@@ -262,12 +260,11 @@ func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 	}
 }
 
-
 func TestAppendReportList(t *testing.T) {
 	for _, tc := range []struct {
-		name  string
-		items []string
-		want  string
+		name    string
+		items   []string
+		want    string
 		details int
 	}{
 		{name: "empty"},
@@ -300,30 +297,30 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	data := &dataSet{
 		Output: outputConfig{Name: "proxy"},
 		SourceReports: []sourceReport{{
-			Type: "v2fly",
-			Kind: "远程",
+			Type:   "v2fly",
+			Kind:   "远程",
 			Status: "部分成功",
-			Count: 10,
+			Count:  10,
 			Warnings: []string{
-        "CN 跳过 3 条无法安全转换的正则表达式规则",
-        "ALPHABET 跳过 2 条无法安全转换的正则表达式规则",
-        "TEST 跳过 1 条无法安全转换的正则表达式规则",
-      },
+				"CN 跳过 3 条无法安全转换的正则表达式规则",
+				"ALPHABET 跳过 2 条无法安全转换的正则表达式规则",
+				"TEST 跳过 1 条无法安全转换的正则表达式规则",
+			},
 		}},
 		Events: []event{
 			{Type: "DUPLICATE", Rule: "DOMAIN,a.example.com", Other: "DOMAIN,a.example.com", Source: "local A", OtherSource: "remote B", Action: "与远程规则重复，已移除本地规则"},
-            {Type: "DUPLICATE", Rule: "DOMAIN,a2.example.com", Other: "DOMAIN,a2.example.com", Source: "custom A", OtherSource: "custom B", Action: "与另一条自定义规则完全重复"},
-            {Type: "DUPLICATE", Rule: "DOMAIN,a3.example.com", Other: "DOMAIN,a3.example.com", Source: "custom C", OtherSource: "custom D", Action: "与另一条自定义规则完全重复"},
+			{Type: "DUPLICATE", Rule: "DOMAIN,a2.example.com", Other: "DOMAIN,a2.example.com", Source: "custom A", OtherSource: "custom B", Action: "与另一条自定义规则完全重复"},
+			{Type: "DUPLICATE", Rule: "DOMAIN,a3.example.com", Other: "DOMAIN,a3.example.com", Source: "custom C", OtherSource: "custom D", Action: "与另一条自定义规则完全重复"},
 			{Type: "COVERED", Rule: "DOMAIN,b.example.com", Other: "DOMAIN-SUFFIX,example.com"},
 			{Type: "UPSTREAM_DUPLICATE", Rule: "DOMAIN,c.example.com", Other: "DOMAIN,c.example.com"},
 			{Type: "UPSTREAM_COVERED", Rule: "DOMAIN,d.example.com", Other: "DOMAIN-SUFFIX,example.com"},
 		},
 		WhiteRemoved: []pair{{Rule: "DOMAIN,e.example.com", Cover: "DOMAIN-SUFFIX,example.com"}},
 		WhiteConflicts: []pair{
-          {Rule: "DOMAIN,f.example.com", Cover: "DOMAIN-SUFFIX,example.com"},
-          {Rule: "DOMAIN,f2.example.com", Cover: "DOMAIN-SUFFIX,example.com"},
-          {Rule: "DOMAIN,f3.example.com", Cover: "DOMAIN-SUFFIX,example.com"},
-        },
+			{Rule: "DOMAIN,f.example.com", Cover: "DOMAIN-SUFFIX,example.com"},
+			{Rule: "DOMAIN,f2.example.com", Cover: "DOMAIN-SUFFIX,example.com"},
+			{Rule: "DOMAIN,f3.example.com", Cover: "DOMAIN-SUFFIX,example.com"},
+		},
 	}
 	if err := writeSourceReports(root, []*dataSet{data}); err != nil {
 		t.Fatalf("writeSourceReports() error = %v", err)
@@ -412,77 +409,76 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	}
 }
 
-
 func TestConvertLoonRules(t *testing.T) {
-  input := []string{
-    "DOMAIN,www.example.com",
-    "DOMAIN-SUFFIX,example.com",
-    "DOMAIN-KEYWORD,example",
-    "DOMAIN-WILDCARD,*.example.com",
-    "USER-AGENT,Example",
-    "IP-CIDR,192.0.2.0/24",
-    "IP-CIDR6,2001:db8::/32",
-    "IP-ASN,AS64500",
-    "GEOIP,CN",
-    "// retained comment",
-    "",
-  }
-  want := []string{
-    "www.example.com",
-    ".example.com",
-    "DOMAIN-KEYWORD,example",
-    "DOMAIN-WILDCARD,*.example.com",
-    "USER-AGENT,Example",
-    "IP-CIDR,192.0.2.0/24",
-    "IP-CIDR6,2001:db8::/32",
-    "IP-ASN,AS64500",
-    "GEOIP,CN",
-    "// retained comment",
-    "",
-  }
-  if got := convertLoonRules(input); !reflect.DeepEqual(got, want) {
-    t.Fatalf("convertLoonRules() = %#v, want %#v", got, want)
-  }
+	input := []string{
+		"DOMAIN,www.example.com",
+		"DOMAIN-SUFFIX,example.com",
+		"DOMAIN-KEYWORD,example",
+		"DOMAIN-WILDCARD,*.example.com",
+		"USER-AGENT,Example",
+		"IP-CIDR,192.0.2.0/24",
+		"IP-CIDR6,2001:db8::/32",
+		"IP-ASN,AS64500",
+		"GEOIP,CN",
+		"// retained comment",
+		"",
+	}
+	want := []string{
+		"www.example.com",
+		".example.com",
+		"DOMAIN-KEYWORD,example",
+		"DOMAIN-WILDCARD,*.example.com",
+		"USER-AGENT,Example",
+		"IP-CIDR,192.0.2.0/24",
+		"IP-CIDR6,2001:db8::/32",
+		"IP-ASN,AS64500",
+		"GEOIP,CN",
+		"// retained comment",
+		"",
+	}
+	if got := convertLoonRules(input); !reflect.DeepEqual(got, want) {
+		t.Fatalf("convertLoonRules() = %#v, want %#v", got, want)
+	}
 }
 
 func TestWriteLoonOutput(t *testing.T) {
-  root := t.TempDir()
-  path := filepath.Join(root, "Rules", "Direct.txt")
-  data := &dataSet{
-    Path: path,
-    Body: []string{"// retained comment", "DOMAIN,www.example.com", "DOMAIN-SUFFIX,example.com", "GEOIP,CN"},
-    Entries: []entry{
-      {Rule: "DOMAIN,www.example.com"},
-      {Rule: "DOMAIN-SUFFIX,example.com"},
-      {Rule: "GEOIP,CN"},
-    },
-    Removed: map[int]bool{},
-  }
-  updated := "2026-12-11 12:34:56"
-  if err := writeLoonOutput(root, data, updated); err != nil {
-    t.Fatalf("writeLoonOutput() error = %v", err)
-  }
-  output := filepath.Join(root, "Rules", "Direct-loon.txt")
-  content, err := os.ReadFile(output)
-  if err != nil {
-    t.Fatalf("read Loon output: %v", err)
-  }
-  value := string(content)
-  for _, want := range []string{
-    "# NAME: Direct-loon.txt",
-    "# UPDATED: " + updated,
-    "// retained comment",
-    "www.example.com",
-    ".example.com",
-    "GEOIP,CN",
-  } {
-    if !strings.Contains(value, want) {
-      t.Errorf("Loon output does not contain %q", want)
-    }
-  }
-  if strings.Contains(value, "DOMAIN,www.example.com") || strings.Contains(value, "DOMAIN-SUFFIX,example.com") {
-    t.Error("Loon output still contains full DOMAIN rule prefixes")
-  }
+	root := t.TempDir()
+	path := filepath.Join(root, "Rules", "Direct.txt")
+	data := &dataSet{
+		Path: path,
+		Body: []string{"// retained comment", "DOMAIN,www.example.com", "DOMAIN-SUFFIX,example.com", "GEOIP,CN"},
+		Entries: []entry{
+			{Rule: "DOMAIN,www.example.com"},
+			{Rule: "DOMAIN-SUFFIX,example.com"},
+			{Rule: "GEOIP,CN"},
+		},
+		Removed: map[int]bool{},
+	}
+	updated := "2026-12-11 12:34:56"
+	if err := writeLoonOutput(root, data, updated); err != nil {
+		t.Fatalf("writeLoonOutput() error = %v", err)
+	}
+	output := filepath.Join(root, "Rules", "Direct-loon.txt")
+	content, err := os.ReadFile(output)
+	if err != nil {
+		t.Fatalf("read Loon output: %v", err)
+	}
+	value := string(content)
+	for _, want := range []string{
+		"# NAME: Direct-loon.txt",
+		"# UPDATED: " + updated,
+		"// retained comment",
+		"www.example.com",
+		".example.com",
+		"GEOIP,CN",
+	} {
+		if !strings.Contains(value, want) {
+			t.Errorf("Loon output does not contain %q", want)
+		}
+	}
+	if strings.Contains(value, "DOMAIN,www.example.com") || strings.Contains(value, "DOMAIN-SUFFIX,example.com") {
+		t.Error("Loon output still contains full DOMAIN rule prefixes")
+	}
 }
 
 func TestRemoteCoverageAcrossSourceOrder(t *testing.T) {
@@ -511,7 +507,6 @@ func TestRemoteCoverageAcrossSourceOrder(t *testing.T) {
 		t.Fatalf("unexpected network coverage event: %#v", data.Events[1])
 	}
 }
-
 
 func TestNormalizeOutputForCompare(t *testing.T) {
 	old := "# NAME: Proxy.txt\n# UPDATED: old\n# ADDED: 2\n# REMOVED: 1\n# TOTAL: 10\n\n# UPDATED: body-old\nDOMAIN,example.com"
