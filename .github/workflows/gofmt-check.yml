@@ -1,4 +1,4 @@
-name: gofmt-check
+name: gofmt-check-final
 
 on:
   push:
