@@ -49,6 +49,26 @@ func TestParseGFWListRulesInvalidWildcard(t *testing.T) {
 	}
 }
 
+func TestParseGFWListRulesWildcardWhitelist(t *testing.T) {
+	got := ParseGFWListRules("||foo.*.example.com^\n@@||example.com^")
+	if len(got.Rules) != 0 {
+		t.Fatalf("expected whitelist to remove wildcard rule, got %#v", got.Rules)
+	}
+	if len(got.WhiteRemoved) != 1 || got.WhiteRemoved[0] != (pair{Rule: "DOMAIN-WILDCARD,foo.*.example.com", Cover: "example.com"}) {
+		t.Fatalf("unexpected wildcard whitelist removals: %#v", got.WhiteRemoved)
+	}
+}
+
+func TestParseGFWListRulesIPIsIgnored(t *testing.T) {
+	got := ParseGFWListRules("||http://85.17.73.31/")
+	if len(got.Rules) != 0 {
+		t.Fatalf("expected IP URL to be ignored, got %#v", got.Rules)
+	}
+	if len(got.Warnings) != 0 {
+		t.Fatalf("unexpected warnings for IP URL: %#v", got.Warnings)
+	}
+}
+
 func TestParseGFWListRulesWhitelistConflict(t *testing.T) {
 	got := ParseGFWListRules("||example.com^\n@@||sub.example.com^")
 	if len(got.Rules) != 1 || got.Rules[0] != "DOMAIN-SUFFIX,example.com" {
