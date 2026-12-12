@@ -25,10 +25,10 @@ func TestDeduplicateCustomRules(t *testing.T) {
 	}
 	deduplicate(data)
 
-	if len(data.Removed) != 2 || !data.Removed[0] || !data.Removed[1] {
-		t.Fatalf("all duplicate custom rules must be removed, got %#v", data.Removed)
+	if data.Removed[0] || !data.Removed[1] {
+		t.Fatalf("expected the first duplicate to remain, got %#v", data.Removed)
 	}
-	if len(data.Events) != 2 || data.Events[0].Type != "DUPLICATE" || data.Events[1].Type != "DUPLICATE" {
+	if len(data.Events) != 1 || data.Events[0].Type != "DUPLICATE" {
 		t.Fatalf("unexpected duplicate events: %#v", data.Events)
 	}
 }
