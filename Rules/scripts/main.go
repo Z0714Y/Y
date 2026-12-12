@@ -587,6 +587,27 @@ func buildOutputHeader(name string, stats outputStatistics, updated string) []st
 }
 
 // ------ 文件输出模块 ------
+// normalizeOutputForCompare 只忽略文件头部的动态统计字段。
+func normalizeOutputForCompare(value string) string {
+	lines := strings.Split(value, "\n")
+	normalized := make([]string, 0, len(lines))
+	inHeader := true
+	for _, line := range lines {
+		if inHeader && line == "" {
+			inHeader = false
+			normalized = append(normalized, line)
+			continue
+		}
+		if inHeader && (strings.HasPrefix(line, "# UPDATED: ") ||
+			strings.HasPrefix(line, "# ADDED: ") ||
+			strings.HasPrefix(line, "# REMOVED: ")) {
+			continue
+		}
+		normalized = append(normalized, line)
+	}
+	return strings.Join(normalized, "\n")
+}
+
 // writeOutputFile 统一生成规则文件，并避免内容无变化时重复写入。
 func writeOutputFile(path string, body, old []string, stats outputStatistics, updated string) error {
   formatted := make([]string, 0, len(body))
@@ -600,20 +621,7 @@ func writeOutputFile(path string, body, old []string, stats outputStatistics, up
   content := strings.TrimRight(strings.Join(append(header, formatted...), "\n"), "\n") + "\n"
   oldContent := strings.Join(old, "\n")
   newContent := strings.TrimSuffix(content, "\n")
-  normalizeTimestamp := func(value string) string {
-    lines := strings.Split(value, "\n")
-    normalized := lines[:0]
-    for _, line := range lines {
-      if strings.HasPrefix(line, "# UPDATED: ") ||
-        strings.HasPrefix(line, "# ADDED: ") ||
-        strings.HasPrefix(line, "# REMOVED: ") {
-        continue
-      }
-      normalized = append(normalized, line)
-    }
-    return strings.Join(normalized, "\n")
-  }
-  if len(old) > 0 && os.Getenv("RULE_FORCE_UPDATE") != "true" && normalizeTimestamp(oldContent) == normalizeTimestamp(newContent) {
+  if len(old) > 0 && os.Getenv("RULE_FORCE_UPDATE") != "true" && normalizeOutputForCompare(oldContent) == normalizeOutputForCompare(newContent) {
     writeLog(filepath.Base(path) + " unchanged; skip writing.")
     return nil
   }
@@ -895,8 +903,6 @@ func writeSourceReports(root string, ds []*dataSet) error {
 }
 
 // 汇总各输出文件的冲突和白名单处理结果，生成 Markdown 报告。
-// 汇总各输出文件的冲突和白名单处理结果，生成 Markdown 报告。
-
 
 // ------ 规则冲突报告 ------
 func writeReport(root string, ds []*dataSet) error {
