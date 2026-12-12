@@ -21,7 +21,7 @@ func TestParseGFWListRulesBase64AndWildcard(t *testing.T) {
 	got := ParseGFWListRules(encoded)
 
 	want := map[string]bool{
-		"DOMAIN-WILDCARD,*.example.com":    true,
+		"DOMAIN-WILDCARD,*.example.com":     true,
 		"DOMAIN-SUFFIX,example.net":         true,
 		"DOMAIN-WILDCARD,foo.*.example.com": true,
 		"DOMAIN-WILDCARD,cdn*.i-scmp.com":   true,
@@ -127,7 +127,6 @@ func TestParseGFWListRulesSkipsExactURLAnchors(t *testing.T) {
 		t.Fatalf("expected two exact-URL warnings, got %#v", got.Warnings)
 	}
 }
-
 
 func TestParseGFWListRulesLeadingWildcardPreservesScope(t *testing.T) {
 	got := ParseGFWListRules("||*.example.com^")
