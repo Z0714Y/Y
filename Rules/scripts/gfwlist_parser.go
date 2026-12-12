@@ -105,6 +105,10 @@ func parseGFWList(content string) ([]string, []string, []string) {
 		default:
 			continue
 		}
+		if exactURL {
+			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 使用精确匹配，域名规则无法准确表达，已跳过", line))
+			continue
+		}
 		domain := gfwExtractDomainFromURL(value)
 		if domain == "" {
 			continue
@@ -112,8 +116,8 @@ func parseGFWList(content string) ([]string, []string, []string) {
 		if _, err := netip.ParseAddr(domain); err == nil {
 			continue
 		}
-		if exactURL || gfwHasUnsupportedScope(value) {
-			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 使用精确匹配或包含路径、查询、片段及过滤选项，域名规则无法准确表达，已跳过", line))
+		if gfwHasUnsupportedScope(value) {
+			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 包含路径、查询、片段或过滤选项，域名规则无法准确表达，已跳过", line))
 			continue
 		}
 		if white {
