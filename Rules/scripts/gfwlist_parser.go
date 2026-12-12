@@ -64,44 +64,71 @@ func gfwExtractDomainFromURL(value string) string {
   return strings.ToLower(host)
 }
 
-// ParseGFWList 解码并解析 GFWList，分别返回域名黑名单和白名单。
-func ParseGFWList(content string) ([]string, []string) {
-  decoded, err := base64.StdEncoding.DecodeString(strings.TrimSpace(content))
-  if err == nil {
-    content = string(decoded)
-  }
-  var domainBlack, domainWhite []string
-  for _, raw := range strings.Split(content, "\n") {
-    line := strings.TrimSpace(raw)
-    if line == "" || strings.HasPrefix(line, "!") || strings.HasPrefix(line, "[") {
-      continue
-    }
-    if line == "||addons.mozilla.org/*-*/firefox/addon/ublock-origin/*" ||
-      line == "||addons.mozilla.org/firefox/downloads/file/*/ublock_origin-*.xpi" {
-      continue
-    }
-    switch {
-    case strings.HasPrefix(line, "@@||"):
-      if domain := gfwExtractDomainFromURL(line[4:]); domain != "" {
-        domainWhite = append(domainWhite, domain)
-      }
-    case strings.HasPrefix(line, "||"):
-      if domain := gfwExtractDomainFromURL(line[2:]); domain != "" {
-        domainBlack = append(domainBlack, domain)
-      }
-    case strings.HasPrefix(line, "@@|") && len(line) > 3:
-      if domain := gfwExtractDomainFromURL(line[3:]); domain != "" {
-        domainWhite = append(domainWhite, domain)
-      }
-    case strings.HasPrefix(line, "|") && len(line) > 1:
-      if domain := gfwExtractDomainFromURL(line[1:]); domain != "" {
-        domainBlack = append(domainBlack, domain)
-      }
-    }
-  }
-  return domainBlack, domainWhite
+// gfwHasPath 检查过滤器是否限定了 URL 路径、查询或片段。
+func gfwHasPath(value string) bool {
+	value = strings.TrimSpace(value)
+	if index := strings.IndexByte(value, '$'); index >= 0 {
+		value = value[:index]
+	}
+	value = strings.TrimSuffix(strings.Trim(value, "|"), "^")
+	if index := strings.Index(value, "://"); index >= 0 {
+		value = value[index+3:]
+	}
+	return strings.ContainsAny(value, "/?#")
 }
 
+// parseGFWList 解码 GFWList，并跳过无法用域名规则准确表达的 URL 级过滤器。
+func parseGFWList(content string) ([]string, []string, []string) {
+	decoded, err := base64.StdEncoding.DecodeString(strings.TrimSpace(content))
+	if err == nil {
+		content = string(decoded)
+	}
+	var domainBlack, domainWhite, warnings []string
+	for _, raw := range strings.Split(content, "\n") {
+		line := strings.TrimSpace(raw)
+		if line == "" || strings.HasPrefix(line, "!") || strings.HasPrefix(line, "[") {
+			continue
+		}
+		if line == "||addons.mozilla.org/*-*/firefox/addon/ublock-origin/*" ||
+			line == "||addons.mozilla.org/firefox/downloads/file/*/ublock_origin-*.xpi" {
+			continue
+		}
+		var value string
+		var white bool
+		switch {
+		case strings.HasPrefix(line, "@@||"):
+			value, white = line[4:], true
+		case strings.HasPrefix(line, "||"):
+			value = line[2:]
+		case strings.HasPrefix(line, "@@|") && len(line) > 3:
+			value, white = line[3:], true
+		case strings.HasPrefix(line, "|") && len(line) > 1:
+			value = line[1:]
+		default:
+			continue
+		}
+		if gfwHasPath(value) {
+			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 含路径或查询条件，域名规则无法准确表达，已跳过", line))
+			continue
+		}
+		domain := gfwExtractDomainFromURL(value)
+		if domain == "" {
+			continue
+		}
+		if white {
+			domainWhite = append(domainWhite, domain)
+		} else {
+			domainBlack = append(domainBlack, domain)
+		}
+	}
+	return domainBlack, domainWhite, warnings
+}
+
+// ParseGFWList 保留域名黑名单和白名单解析接口。
+func ParseGFWList(content string) ([]string, []string) {
+	black, white, _ := parseGFWList(content)
+	return black, white
+}
 
 // ------ GFWList 规则转换模块 ------
 // 仅将完整前缀通配符转换为域名后缀，避免截断中间通配符造成范围扩大。
@@ -122,9 +149,8 @@ func gfwStripWildcard(domain string) string {
 
 // ParseGFWListRules 将 GFWList 转换为规则，并在解析器内完成白名单过滤。
 func ParseGFWListRules(content string) RuleResult {
-  domainBlack, domainWhite := ParseGFWList(content)
+  domainBlack, domainWhite, warnings := parseGFWList(content)
   rules := make(map[string]struct{})
-  warnings := []string{}
   for _, original := range domainBlack {
     domain := gfwStripWildcard(original)
     if domain == "" {
