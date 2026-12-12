@@ -1,0 +1,43 @@
+name: gofmt-check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/gofmt-check.yml
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - name: Format Go files
+        run: find Res/vendor Rules/scripts -type f -name '*.go' -print0 | xargs -0 gofmt -w
+      - name: Test Go code
+        run: |
+          cd Rules/scripts
+          go test ./...
+          go vet ./...
+          cd ../../Res/vendor
+          GO111MODULE=off go test
+      - name: Commit formatting
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Res/vendor Rules/scripts
+          if git diff --cached --quiet; then
+            echo "Go files already formatted."
+            exit 0
+          fi
+          git commit -m "Format Go source files"
+          git push origin HEAD:main
