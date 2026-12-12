@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
     paths:
+      - Rules/scripts/**/*.go
+      - Rules/scripts/go.mod
+      - Rules/scripts/go.sum
+      - Res/vendor/**/*.go
       - .github/workflows/gofmt-verify.yml
 
 permissions:
