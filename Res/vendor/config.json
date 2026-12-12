@@ -61,6 +61,8 @@
       "target": "Res/vendor/source/ddgksf2013",
       "ua": "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)",
       "files": {
+        "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf": "config/WeiboEnhanced.conf",
+        "https://ddgksf2013.top/scripts/weibo_json.js": "js/WeiboEnhanced.js",
         "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf": "config/Weibo.conf",
         "https://raw.githubusercontent.com/ddgksf2013/Scripts/master/weibo_json.js": "js/weibo.json.js",
         "https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/Applet.conf": "config/Applet.conf",
@@ -1250,12 +1252,12 @@
       "target": "Res/vendor/source/chavyleung",
       "ua": "",
       "files": {
+        "https://raw.githubusercontent.com/chavyleung/scripts/master/Env.js": "js/env.js",
+        "https://raw.githubusercontent.com/chavyleung/scripts/master/Env.min.js": "js/env.min.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/10000/10000.cookie.js": "js/10000.cookie.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/10000/10000.js": "js/10000.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/10010/10010.cookie.js": "js/10010.cookie.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/10010/10010.js": "js/10010.js",
-        "https://raw.githubusercontent.com/chavyleung/scripts/master/Env.js": "js/env.js",
-        "https://raw.githubusercontent.com/chavyleung/scripts/master/Env.min.js": "js/env.min.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/Loon.cookie.conf": "config/Loon.cookie.conf",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/Loon.task.conf": "config/Loon.task.conf",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/QuantumultX_AppStore_Local_Cookie.conf": "config/QuantumultX_AppStore_Local_Cookie.conf",
@@ -1411,36 +1413,6 @@
         "https://raw.githubusercontent.com/chavyleung/scripts/master/zsfc/zsfc.treasure.js": "js/zsfc.treasure.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/zxhc/zxhc.cookie.js": "js/zxhc.cookie.js",
         "https://raw.githubusercontent.com/chavyleung/scripts/master/zxhc/zxhc.js": "js/zxhc.js"
-      }
-    },
-    {
-      "name": "crossutility",
-      "key": "cu",
-      "target": "Res/vendor/source/crossutility",
-      "ua": "",
-      "files": {
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/backend-icloud-to-http.js": "js/backend-icloud-to-http.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/filter.snippet": "config/filter.snippet",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/no-fake-ip.conf": "config/no-fake-ip.conf",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/resource-parser.js": "js/resource-parser.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-backend.js": "js/sample-backend.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-bytes-rewrite.js": "js/sample-bytes-rewrite.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-configuration-api.js": "js/sample-configuration-api.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-dns-api.js": "js/sample-dns-api.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-echo-response.js": "js/sample-echo-response.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-fetch-opts-filter.js": "js/sample-fetch-opts-filter.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-fetch-opts-policy.js": "js/sample-fetch-opts-policy.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-get-traffic-statistics.js": "js/sample-get-traffic-statistics.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-icloud-storage.js": "js/sample-icloud-storage.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-import-rewrite.snippet": "config/sample-import-rewrite.snippet",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-location-with-script.js": "js/sample-location-with-script.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-rewrite-request-header.js": "js/sample-rewrite-request-header.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-rewrite-response-header.js": "js/sample-rewrite-response-header.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-rewrite-with-script.js": "js/sample-rewrite-with-script.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample-task.js": "js/sample-task.js",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/sample.conf": "config/sample.conf",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/server-complete.snippet": "config/server-complete.snippet",
-        "https://raw.githubusercontent.com/crossutility/Quantumult-X/master/server.snippet": "config/server.snippet"
       }
     },
     {
