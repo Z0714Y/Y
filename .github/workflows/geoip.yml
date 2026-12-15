@@ -1,0 +1,408 @@
+name: geoip.yml
+# GeoIP publication is defined in this workflow; cleanup logic lives in cleanup-history.sh.
+
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "GeoIP/**"
+      - ".github/workflows/geoip.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('geoip-pr-{0}', github.event.pull_request.number) || 'repository-main-writes' }}
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout GeoIP
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: GeoIP/go.mod
+          cache-dependency-path: GeoIP/go.sum
+          cache: true
+
+      - name: Check formatting and shell syntax
+        run: |
+          set -euo pipefail
+          test -z "$(gofmt -l GeoIP)"
+          bash -n cleanup-history.sh
+          ruby -ryaml -e 'w = YAML.load_file(ARGV[0]); s = w.dig("jobs", "build", "steps").find { |x| x["id"] == "publish" }; abort "publish step missing" unless s; print s.fetch("run")' .github/workflows/geoip.yml > "$RUNNER_TEMP/geoip-publish.sh"
+          bash -n "$RUNNER_TEMP/geoip-publish.sh"
+
+      - name: Run Go tests and static analysis
+        working-directory: GeoIP
+        run: |
+          go test ./...
+          go vet ./...
+
+      - name: Checkout private MaxMind sources
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Z0714Y/Y
+          ref: main
+          token: ${{ secrets.TOKEN }}
+          path: .private-source
+          sparse-checkout: |
+            Maxmind/Country.mmdb
+            Maxmind/GeoLite2-Country-CSV.zip
+            Maxmind/ASN.mmdb
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Stage private MaxMind sources
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          set -euo pipefail
+          cn_enabled="$(jq '[.input[] | select(.database == "cn-private" and .enabled == true)] | length' config.json)"
+          csv_enabled="$(jq '[.input[] | select(.database == "cn-private" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' config.json)"
+          asn_enabled="$(jq '[.input[] | select(.database == "asn" and .enabled == true)] | length' config.json)"
+          mkdir -p GeoIP/private/Maxmind
+          if (( cn_enabled > 0 )); then
+            cp .private-source/Maxmind/Country.mmdb GeoIP/private/Maxmind/Country.mmdb
+            test -s GeoIP/private/Maxmind/Country.mmdb
+          fi
+          if (( csv_enabled > 0 )); then
+            cp .private-source/Maxmind/GeoLite2-Country-CSV.zip GeoIP/private/Maxmind/GeoLite2-Country-CSV.zip
+            test -s GeoIP/private/Maxmind/GeoLite2-Country-CSV.zip
+          fi
+          if (( asn_enabled > 0 )); then
+            cp .private-source/Maxmind/ASN.mmdb GeoIP/private/Maxmind/ASN.mmdb
+            test -s GeoIP/private/Maxmind/ASN.mmdb
+          fi
+
+      - name: Build and prepare snapshot without publishing
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GITHUB_EVENT_NAME: pull_request
+          FORCE_UPDATE: "false"
+          GH_TOKEN: ${{ github.token }}
+        working-directory: GeoIP
+        run: go run .
+
+  build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout GeoIP
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: GeoIP/go.mod
+          cache-dependency-path: GeoIP/go.sum
+          cache: true
+
+      - name: Check Go formatting
+        run: test -z "$(gofmt -l GeoIP)"
+
+      - name: Run Go tests and static analysis
+        working-directory: GeoIP
+        run: |
+          go test ./...
+          go vet ./...
+
+      - name: Checkout private MaxMind sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Z0714Y/Y
+          ref: main
+          token: ${{ secrets.TOKEN }}
+          path: .private-source
+          sparse-checkout: |
+            Maxmind/Country.mmdb
+            Maxmind/GeoLite2-Country-CSV.zip
+            Maxmind/ASN.mmdb
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Stage private MaxMind sources
+        run: |
+          set -euo pipefail
+          cn_enabled="$(jq '[.input[] | select(.database == "cn-private" and .enabled == true)] | length' config.json)"
+          csv_enabled="$(jq '[.input[] | select(.database == "cn-private" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' config.json)"
+          asn_enabled="$(jq '[.input[] | select(.database == "asn" and .enabled == true)] | length' config.json)"
+          mkdir -p GeoIP/private/Maxmind
+          if (( cn_enabled > 0 )); then
+            cp .private-source/Maxmind/Country.mmdb GeoIP/private/Maxmind/Country.mmdb
+            test -s GeoIP/private/Maxmind/Country.mmdb
+          fi
+          if (( csv_enabled > 0 )); then
+            cp .private-source/Maxmind/GeoLite2-Country-CSV.zip GeoIP/private/Maxmind/GeoLite2-Country-CSV.zip
+            test -s GeoIP/private/Maxmind/GeoLite2-Country-CSV.zip
+          fi
+          if (( asn_enabled > 0 )); then
+            cp .private-source/Maxmind/ASN.mmdb GeoIP/private/Maxmind/ASN.mmdb
+            test -s GeoIP/private/Maxmind/ASN.mmdb
+          fi
+
+
+      - name: Build, validate, and publish databases
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
+          GH_TOKEN: ${{ github.token }}
+        working-directory: GeoIP
+        run: go run .
+
+      - name: Publish databases
+        id: publish
+        if: ${{ success() && env.MMDB_PUBLISH == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R_TOKEN: ${{ secrets.TOKEN }}
+          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
+          CN_REBUILT: ${{ env.CN_REBUILT }}
+          ASN_REBUILT: ${{ env.ASN_REBUILT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          Y_REPO="$GITHUB_REPOSITORY"
+          R_REPO="Z0714Y/R"
+          Y_AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          R_AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$R_TOKEN" | base64 -w0)"
+          WORK_DIR="$(mktemp -d)"
+          R_DIR="$WORK_DIR/r"
+          trap 'rm -rf "$WORK_DIR"' EXIT
+
+          git_y() { git -c http.extraheader="$Y_AUTH" "$@"; }
+          git_r() { git -c http.extraheader="$R_AUTH" "$@"; }
+          gh_y() { GH_TOKEN="$GH_TOKEN" gh "$@"; }
+          gh_r() { GH_TOKEN="$R_TOKEN" gh "$@"; }
+
+          remote_sha() {
+            git -C "$1" -c http.extraheader="$2" ls-remote origin "refs/heads/$3" |
+              awk 'NR == 1 { print $1 }'
+          }
+
+          verify_assets() {
+            local repo="$1" token="$2" tag="$3" dir="$4" expected_count actual_count metadata
+            local path name id digest expected file
+
+            metadata="$(GH_TOKEN="$token" gh api "repos/$repo/releases/tags/$tag")"
+            [[ "$(jq -r '.draft' <<<"$metadata")" == false ]] || {
+              echo "Release is still a draft: $repo/$tag" >&2
+              return 1
+            }
+
+            expected_count="$(find "$dir" -maxdepth 1 -type f -name '*.mmdb' | wc -l)"
+            actual_count="$(jq '[.assets[] | select(.state == "uploaded")] | length' <<<"$metadata")"
+            [[ "$expected_count" -gt 0 && "$actual_count" == "$expected_count" ]] || {
+              echo "Unexpected Release asset count: $repo/$tag (expected $expected_count, found $actual_count)" >&2
+              return 1
+            }
+
+            for path in "$dir"/*.mmdb; do
+              name="$(basename "$path")"
+              id="$(jq -r --arg name "$name" '[.assets[] | select(.name == $name and .state == "uploaded")][0].id // empty' <<<"$metadata")"
+              digest="$(jq -r --arg name "$name" '[.assets[] | select(.name == $name)][0].digest // empty' <<<"$metadata")"
+              [[ "$id" =~ ^[0-9]+$ ]] || {
+                echo "Missing Release asset: $repo/$name" >&2
+                return 1
+              }
+
+              expected="sha256:$(sha256sum "$path" | awk '{print $1}')"
+              if [[ -n "$digest" ]]; then
+                [[ "$digest" == "$expected" ]] || {
+                  echo "Release asset digest mismatch: $repo/$name" >&2
+                  return 1
+                }
+              else
+                file="$WORK_DIR/$(basename "$repo")-$name"
+                GH_TOKEN="$token" gh api "repos/$repo/releases/assets/$id" \
+                  -H "Accept: application/octet-stream" > "$file"
+                [[ "sha256:$(sha256sum "$file" | awk '{print $1}')" == "$expected" ]] || {
+                  echo "Release asset content mismatch: $repo/$name" >&2
+                  return 1
+                }
+              fi
+            done
+          }
+
+          compgen -G "GeoIP/publish/*.mmdb" >/dev/null || {
+            echo "No valid database snapshot is available." >&2
+            exit 1
+          }
+
+          RELEASE_ASSETS=()
+          for name in cn-private.mmdb asn.mmdb; do
+            case "$name:$CN_REBUILT:$ASN_REBUILT" in
+              cn-private.mmdb:true:*) test -s "GeoIP/release/$name" || exit 1; RELEASE_ASSETS+=("GeoIP/release/$name") ;;
+              asn.mmdb:*:true) test -s "GeoIP/release/$name" || exit 1; RELEASE_ASSETS+=("GeoIP/release/$name") ;;
+              *) test ! -e "GeoIP/release/$name" || {
+                   echo "Unexpected Release asset: $name" >&2
+                   exit 1
+                 } ;;
+            esac
+          done
+          (( ${#RELEASE_ASSETS[@]} > 0 )) || {
+            echo "No successfully built database is available for Release publication." >&2
+            exit 1
+          }
+
+          # 更新 Y/main/GeoIP，只提交 GeoIP 目录，不重写共享主分支历史。
+          Y_OLD_SHA="$(git rev-parse HEAD)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          rm -f GeoIP/Country.mmdb GeoIP/cn.mmdb GeoIP/cn-private.mmdb GeoIP/asn.mmdb
+          cp GeoIP/publish/*.mmdb GeoIP/
+          git add -A -- GeoIP
+
+          Y_UPDATED=true
+          if git diff --cached --quiet; then
+            if [[ "$FORCE_UPDATE" == true ]]; then
+              git commit --allow-empty -m "Force update GeoIP databases"
+            else
+              Y_UPDATED=false
+            fi
+          else
+            git commit -m "Update GeoIP databases"
+          fi
+          Y_NEW_SHA="$(git rev-parse HEAD)"
+
+          # 将 R/GeoIP 重建为仅包含当前数据库的单提交快照。
+          git_r clone --no-checkout "https://github.com/$R_REPO.git" "$R_DIR"
+          git -C "$R_DIR" config user.name "github-actions[bot]"
+          git -C "$R_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          R_OLD_SHA="$(remote_sha "$R_DIR" "$R_AUTH" GeoIP)"
+          if [[ -n "$R_OLD_SHA" ]]; then
+            git_r -C "$R_DIR" fetch origin refs/heads/GeoIP
+            [[ "$(git -C "$R_DIR" rev-parse FETCH_HEAD)" == "$R_OLD_SHA" ]] || {
+              echo "R/GeoIP changed while its original SHA was being recorded." >&2
+              exit 1
+            }
+          fi
+
+          git -C "$R_DIR" checkout --orphan geoip-publication
+          git -C "$R_DIR" rm -rf --ignore-unmatch .
+          rm -f "$R_DIR/Country.mmdb" "$R_DIR/cn.mmdb"
+          cp GeoIP/publish/*.mmdb "$R_DIR/"
+          git -C "$R_DIR" add -A -- .
+
+          R_UPDATED=true
+          if [[ -n "$R_OLD_SHA" ]] && git -C "$R_DIR" diff --cached "$R_OLD_SHA" --quiet; then
+            R_UPDATED=false
+          fi
+          if [[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
+            if git -C "$R_DIR" diff --cached --quiet; then
+              git -C "$R_DIR" commit --allow-empty -m "Force sync GeoIP databases"
+            else
+              git -C "$R_DIR" commit -m "Sync GeoIP databases"
+            fi
+            R_NEW_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
+          else
+            R_NEW_SHA="$R_OLD_SHA"
+            echo "R/GeoIP already contains the current database snapshot."
+          fi
+
+          # 普通提交更新共享的 Y/main，不重写其历史。
+          if [[ "$Y_UPDATED" == true ]]; then
+            git_y push origin HEAD:refs/heads/main
+            [[ "$(remote_sha "$GITHUB_WORKSPACE" "$Y_AUTH" main)" == "$Y_NEW_SHA" ]] || {
+              echo "Y/main push verification failed." >&2
+              exit 1
+            }
+          fi
+
+          if [[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
+            git_r -C "$R_DIR" push \
+              --force-with-lease="refs/heads/GeoIP:$R_OLD_SHA" origin HEAD:refs/heads/GeoIP
+            [[ "$(remote_sha "$R_DIR" "$R_AUTH" GeoIP)" == "$R_NEW_SHA" ]] || {
+              echo "R/GeoIP push verification failed." >&2
+              exit 1
+            }
+          fi
+
+          GH_TOKEN="$R_TOKEN" bash cleanup-history.sh snapshot --repo "$R_REPO" --branch GeoIP
+          R_NEW_SHA="$(remote_sha "$R_DIR" "$R_AUTH" GeoIP)"
+          [[ -n "$R_NEW_SHA" ]] || {
+            echo "Unable to read final R/GeoIP snapshot commit." >&2
+            exit 1
+          }
+
+          if [[ "$Y_UPDATED" != true && "$R_UPDATED" != true && "$FORCE_UPDATE" != true ]]; then
+            echo "Both repositories already contain the current snapshot; Release skipped."
+            exit 0
+          fi
+
+          # 两个仓库共用版本号，避免同一次发布出现不同 Tag。
+          VERSION="$(TZ=Asia/Shanghai date +%Y.%m.%d-%H.%M.%S)"
+          max_count() {
+            GH_TOKEN="$2" gh api --paginate "repos/$1/git/matching-refs/tags/GeoIP-" --jq '.[].ref' |
+              awk -F- '$1 == "refs/tags/GeoIP" && $2 ~ /^[0-9][0-9][0-9][0-9][.][0-9][0-9][.][0-9][0-9]$/ && $3 ~ /^[0-9][0-9][.][0-9][0-9][.][0-9][0-9]$/ && $4 ~ /^[0-9]+$/ && $4 + 0 > max { max = $4 + 0 } END { print max + 1 }'
+          }
+          Y_COUNT="$(max_count "$Y_REPO" "$GH_TOKEN")"
+          R_COUNT="$(max_count "$R_REPO" "$R_TOKEN")"
+          COUNT="$Y_COUNT"
+          (( R_COUNT <= COUNT )) || COUNT="$R_COUNT"
+          TAG="GeoIP-$VERSION-$COUNT"
+
+          NOTES="Build time: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S CST')"
+          for name in cn-private.mmdb asn.mmdb; do
+            if [[ "$name" == cn-private.mmdb && "$CN_REBUILT" == true || "$name" == asn.mmdb && "$ASN_REBUILT" == true ]]; then
+              NOTES+=$'\n'"$name SHA-256: $(sha256sum "GeoIP/release/$name" | awk '{print $1}')"
+              NOTES+=$'\n'"$name: built in this run"
+            elif [[ -s "GeoIP/publish/$name" ]]; then
+              NOTES+=$'\n'"$name: retained from previous snapshot; not included in this Release"
+            else
+              NOTES+=$'\n'"$name: unavailable"
+            fi
+          done
+
+          # 发布 Y Release；R 仅在其分支发生变化或手动强制时发布。
+          gh_y release create "$TAG" "${RELEASE_ASSETS[@]}" \
+            --repo "$Y_REPO" --target "$Y_NEW_SHA" --title "$TAG" --notes "$NOTES"
+          verify_assets "$Y_REPO" "$GH_TOKEN" "$TAG" GeoIP/release
+
+          if [[ "$Y_UPDATED" == true || "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
+            gh_r release create "$TAG" "${RELEASE_ASSETS[@]}" \
+              --repo "$R_REPO" --target "$R_NEW_SHA" --title "$TAG" --notes "$NOTES"
+            verify_assets "$R_REPO" "$R_TOKEN" "$TAG" GeoIP/release
+
+            for path in "${RELEASE_ASSETS[@]}"; do
+              name="$(basename "$path")"
+              curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/$R_REPO@GeoIP/$name" ||
+                echo "Warning: jsDelivr purge failed for $name"
+            done
+          fi
+
+          {
+            echo "## GeoIP publication"
+            echo
+            printf -- '- Version: %s\n' "$TAG"
+            printf -- '- Y/main/GeoIP: %s\n' "$([[ "$Y_UPDATED" == true ]] && echo updated || echo unchanged)"
+            printf -- '- R/GeoIP: %s\n' "$([[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]] && echo updated || echo unchanged)"
+            echo "- Release assets: ${#RELEASE_ASSETS[@]}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep only the latest GeoIP Release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R_TOKEN: ${{ secrets.TOKEN }}
+        run: |
+          set -euo pipefail
+          bash cleanup-history.sh releases --repo Z0714Y/Y --project geoip
+          GH_TOKEN="$R_TOKEN" bash cleanup-history.sh releases --repo Z0714Y/R --project geoip
