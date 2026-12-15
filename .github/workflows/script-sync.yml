@@ -344,7 +344,7 @@ jobs:
             exit 0
           fi
 
-          printf '\\n%s\\n' "$MESSAGE" >> "$REPORT"
+          printf '\n%s\n' "$MESSAGE" >> "$REPORT"
           git add -- "$REPORT"
           git diff --cached --quiet && exit 0
           GH_TOKEN="$GH_TOKEN" bash scripts/cleanup-history.sh snapshot --repo "$GITHUB_REPOSITORY" --branch main --dir "$GITHUB_WORKSPACE"
