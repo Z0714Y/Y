@@ -95,61 +95,33 @@ jobs:
       - name: Create repository snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT_NAME: ${{ github.event_name }}
-          RESET_HISTORY: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_history }}
-        shell: bash
+          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          args=(snapshot --repo "$GITHUB_REPOSITORY" --branch main --dir "$GITHUB_WORKSPACE")
+          [[ "$FORCE_UPDATE" != true ]] || args+=(--force)
+          bash scripts/cleanup-history.sh "${args[@]}"
 
-          BASE_SHA="$(git rev-parse HEAD)"
-          git add -A
-          if git diff --cached "$BASE_SHA" --quiet; then
-            if [ "$EVENT_NAME" != "workflow_dispatch" ] && [ "$RESET_HISTORY" != "true" ]; then
-              echo "Repository unchanged; skip snapshot."
-              exit 0
+      - name: Remove approved legacy branches
+        if: github.event_name == 'workflow_dispatch' && inputs.reset_history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for branch in \
+            "dependabot/github_actions/major-dc5ed02c9f" \
+            "fix/workflow-review-issues" \
+            "refactor/vendor-author-config-js-layout" \
+            "refactor/vendor-author-layout-2026-12-11" \
+            "script-sync-backup-2026-12-10"; do
+            ref="${branch//\//%2F}"
+            if gh api "repos/$GITHUB_REPOSITORY/branches/$ref" >/dev/null 2>&1; then
+              gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$ref"
+              echo "Deleted branch: $branch"
+            else
+              echo "Branch already absent: $branch"
             fi
-          fi
-
-          TREE="$(git write-tree)"
-          SNAPSHOT="$(printf '%s\n' "Update repository snapshot" | git commit-tree "$TREE")"
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git_auth() {
-            GIT_CONFIG_COUNT=1 \
-            GIT_CONFIG_KEY_0=http.extraheader \
-            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
-            git "$@"
-          }
-
-          git_auth push --force-with-lease="refs/heads/main:$BASE_SHA" origin "$SNAPSHOT:refs/heads/main"
-          git reset --hard "$SNAPSHOT"
-
-          # 所有现存标签统一指向最新完整快照，避免旧标签继续保留旧提交历史。
-          mapfile -t TAG_REFS < <(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/" --jq '.[].ref')
-          for REF in "${TAG_REFS[@]}"; do
-            gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/${REF#refs/}" -f sha="$SNAPSHOT" -F force=true >/dev/null
           done
-
-          # 首次迁移时只删除已获用户批准的五个旧分支。
-          if [ "$RESET_HISTORY" = "true" ]; then
-            for BRANCH in \
-              "dependabot/github_actions/major-dc5ed02c9f" \
-              "fix/workflow-review-issues" \
-              "refactor/vendor-author-config-js-layout" \
-              "refactor/vendor-author-layout-2026-12-11" \
-              "script-sync-backup-2026-12-10"; do
-              BRANCH_REF="${BRANCH//\//%2F}"
-              if gh api "repos/$GITHUB_REPOSITORY/branches/$BRANCH_REF" >/dev/null 2>&1; then
-                gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH_REF"
-                echo "Deleted branch: $BRANCH"
-              else
-                echo "Branch already absent: $BRANCH"
-              fi
-            done
-          fi
-
-          echo "Repository snapshot: $SNAPSHOT"
 
       - name: Checkout R Rules
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -227,6 +199,12 @@ jobs:
           echo "::error::多次尝试后仍无法推送 R/Rules。"
           exit 1
 
+      - name: Clean R Rules history
+        if: steps.sync_rules.outputs.committed == 'true' && steps.sync_rules.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+        run: bash scripts/cleanup-history.sh snapshot --repo Z0714Y/R --branch Rules --dir r-repo
+
       - name: Sync Summary
         if: always()
         env:
@@ -300,7 +278,6 @@ jobs:
 
 
       - name: Keep only the latest Rules Release
-        # 有新提交时，必须确认 Y 和 R 两边的新 Release 均发布成功；无新提交时允许清理历史残留。
         if: >-
           always() && steps.sync_rules.outcome == 'success' &&
           (steps.sync_rules.outputs.committed != 'true' ||
@@ -310,58 +287,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           R_TOKEN: ${{ secrets.TOKEN }}
-        shell: bash
         run: |
           set -euo pipefail
-
-          cleanup_repo() {
-            local repo="$1" token="$2" kind="$3"
-            local data count latest_tag entries tag remaining filter
-
-            filter='[.[] | select(.draft == false and .prerelease == false and
-              (if $kind == "y" then
-                (.tag_name | startswith("Rules-"))
-              elif $kind == "rules" then
-                (.tag_name | startswith("Rules-")) and
-                ([.assets[].name] as $a |
-                  ($a | length) >= 2 and
-                  ($a | index("Direct.txt") != null) and
-                  ($a | index("Proxy.txt") != null) and
-                  all($a[]; . == "Direct.txt" or . == "Proxy.txt" or . == "Direct-loon.txt" or . == "Proxy-loon.txt"))
-              else false end))]'
-
-            data="$(GH_TOKEN="$token" gh api --paginate "repos/$repo/releases?per_page=100" | jq -s 'add')" || return 1
-            count="$(jq --arg kind "$kind" "$filter | length" <<< "$data")" || return 1
-            if [[ "$count" == 0 ]]; then
-              echo "No matching published Release to clean up: $repo ($kind)"
-              return 0
-            fi
-
-            latest_tag="$(jq --arg kind "$kind" -r "$filter | sort_by(.published_at) | reverse | .[0].tag_name" <<< "$data")" || return 1
-            entries="$(jq --arg kind "$kind" -r "($filter | sort_by(.published_at) | reverse | .[1:]) | .[].tag_name" <<< "$data")" || return 1
-
-            while IFS= read -r tag; do
-              [[ -n "$tag" ]] || continue
-              echo "Deleting old Rules Release: $repo/$tag"
-              GH_TOKEN="$token" gh release delete "$tag" --cleanup-tag --yes --repo "$repo" || return 1
-            done <<< "$entries"
-
-            data="$(GH_TOKEN="$token" gh api --paginate "repos/$repo/releases?per_page=100" | jq -s 'add')" || return 1
-            remaining="$(jq --arg kind "$kind" "$filter | length" <<< "$data")" || return 1
-            [[ "$remaining" == 1 ]] || {
-              echo "Expected one matching published Release after cleanup; found $remaining in $repo ($kind)" >&2
-              return 1
-            }
-
-            verify_filter='('"$filter"' | sort_by(.published_at) | reverse) as $r | ($r | length) == 1 and $r[0].tag_name == $tag'
-            jq -e --arg kind "$kind" --arg tag "$latest_tag" "$verify_filter" <<< "$data" >/dev/null || return 1
-            echo "Retained latest Rules Release: $repo/$latest_tag"
-          }
-
-          failed=false
-          cleanup_repo "Z0714Y/Y" "$GH_TOKEN" y || failed=true
-          cleanup_repo "Z0714Y/R" "$R_TOKEN" rules || failed=true
-          [[ "$failed" == false ]] || exit 1
+          bash scripts/cleanup-history.sh releases --repo Z0714Y/Y --project rules
+          GH_TOKEN="$R_TOKEN" bash scripts/cleanup-history.sh releases --repo Z0714Y/R --project rules
 
       - name: Release Summary
         if: always() && steps.release_version.outcome == 'success'
