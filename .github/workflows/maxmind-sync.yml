@@ -228,36 +228,12 @@ jobs:
           replace_if_changed "${COUNTRY_FILES[0]}" Maxmind/Country.mmdb
 
       - name: Create repository snapshot
-        if: steps.download.outcome == 'success'
+        if: steps.download.outcome == 'success' && steps.download.outputs.skipped != 'true'
         env:
-          TOKEN: ${{ secrets.TOKEN }}
           GH_TOKEN: ${{ github.token }}
           FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
-        shell: bash
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          BASE_SHA="$(git rev-parse HEAD)"
-          git add -A
-          if git diff --cached "$BASE_SHA" --quiet && [ "$FORCE_UPDATE" != "true" ]; then
-            echo "MaxMind files unchanged; skipping snapshot."
-            exit 0
-          fi
-
-          TREE="$(git write-tree)"
-          SNAPSHOT="$(printf '%s\n' "Update repository snapshot" | git commit-tree "$TREE")"
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          git_auth() {
-            GIT_CONFIG_COUNT=1 \
-            GIT_CONFIG_KEY_0=http.extraheader \
-            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
-            git "$@"
-          }
-          git_auth push --force-with-lease="refs/heads/main:$BASE_SHA" origin "$SNAPSHOT:refs/heads/main"
-          git reset --hard "$SNAPSHOT"
-
-          mapfile -t TAG_REFS < <(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/" --jq '.[].ref')
-          for REF in "${TAG_REFS[@]}"; do
-            gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/${REF#refs/}" -f sha="$SNAPSHOT" -F force=true >/dev/null
-          done
+          args=(snapshot --repo "$GITHUB_REPOSITORY" --branch main --dir "$GITHUB_WORKSPACE")
+          [[ "$FORCE_UPDATE" != true ]] || args+=(--force)
+          bash scripts/cleanup-history.sh "${args[@]}"
