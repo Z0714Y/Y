@@ -228,13 +228,42 @@ jobs:
           replace_if_changed "${ASN_FILES[0]}" Maxmind/ASN.mmdb
           replace_if_changed "${COUNTRY_FILES[0]}" Maxmind/Country.mmdb
 
-      - name: Create repository snapshot
+      - name: Commit and push MaxMind sources to Y/main
         if: steps.download.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
         run: |
           set -euo pipefail
-          args=(snapshot --repo "$GITHUB_REPOSITORY" --branch main --dir "$GITHUB_WORKSPACE")
-          [[ "$FORCE_UPDATE" != true ]] || args+=(--force)
-          bash cleanup-history.sh "${args[@]}"
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- Maxmind
+
+          if git diff --cached --quiet; then
+            if [[ "$FORCE_UPDATE" != true ]]; then
+              echo "MaxMind 源数据无变化，跳过 Y/main 提交。"
+              exit 0
+            fi
+            git commit --allow-empty -m "Force update MaxMind sources"
+          else
+            git commit -m "Update MaxMind sources"
+          fi
+
+          for attempt in 1 2 3 4 5; do
+            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
+              exit 0
+            fi
+            [[ "$attempt" -lt 5 ]] || break
+            git -c http.extraheader="$AUTH_HEADER" fetch origin refs/heads/main
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort || true
+              echo "::error::Y/main 更新期间发生冲突，拒绝覆盖其他目录的提交。"
+              exit 1
+            fi
+            sleep "$attempt"
+          done
+
+          echo "::error::多次尝试后仍无法推送 Y/main。"
+          exit 1
