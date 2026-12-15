@@ -10,10 +10,9 @@
 #  将四个下载压缩包及 ASN.mmdb、Country.mmdb 保存到 Maxmind/；目录内容有变化时提交并推送到 Y/main。
 # 5. 触发方式
 #  每天北京时间 05:00 自动运行；工作流文件变化时自动触发。
-#  定时运行仅在仓库内容变化时创建快照；手动运行即使内容无变化也创建完整仓库快照并推送到 Y/main。
+#  定时运行仅在 MaxMind 源数据变化时提交；手动运行即使内容无变化也创建空提交并推送到 Y/main。
 
 name: maxmind-sync.yml
-# History compaction verifies a parentless snapshot and preserves repository-wide tags. R/Rules and R/Logs use the same cleanup script.
 
 on:
   push:
