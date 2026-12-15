@@ -141,21 +141,9 @@ jobs:
           fi
 
           git add -A
-          if git diff --cached "$BASE_SHA" --quiet && [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; then
-            echo "No changes; skip snapshot."
-            exit 0
-          fi
-
-          TREE="$(git write-tree)"
-          SNAPSHOT="$(printf '%s\n' "Update repository snapshot" | git commit-tree "$TREE")"
-          git_auth push --force-with-lease="refs/heads/main:$BASE_SHA" origin "$SNAPSHOT:refs/heads/main"
-          git reset --hard "$SNAPSHOT"
-
-          # 标签随 main 快照迁移，避免旧标签继续保留旧提交历史。
-          mapfile -t TAG_REFS < <(GH_TOKEN="$GIT_TOKEN" gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/" --jq '.[].ref')
-          for REF in "${TAG_REFS[@]}"; do
-            GH_TOKEN="$GIT_TOKEN" gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/${REF#refs/}" -f sha="$SNAPSHOT" -F force=true >/dev/null
-          done
+          args=(snapshot --repo "$GITHUB_REPOSITORY" --branch main --dir "$GITHUB_WORKSPACE")
+          [[ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]] || args+=(--force)
+          GH_TOKEN="$GIT_TOKEN" bash scripts/cleanup-history.sh "${args[@]}"
 
       - name: Checkout public logs
         id: r_checkout
@@ -332,31 +320,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          BASE_SHA="$(git rev-parse HEAD)"
           rm -rf Res/vendor/pending-logs
-          git add -A
-          if git diff --cached "$BASE_SHA" --quiet; then
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          TREE="$(git write-tree)"
-          SNAPSHOT="$(printf '%s\n' "Clear published resource logs" | git commit-tree "$TREE")"
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git_auth() {
-            GIT_CONFIG_COUNT=1 \
-            GIT_CONFIG_KEY_0=http.extraheader \
-            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
-            git "$@"
-          }
-          git_auth push --force-with-lease="refs/heads/main:$BASE_SHA" origin "$SNAPSHOT:refs/heads/main"
-          git reset --hard "$SNAPSHOT"
-
-          mapfile -t TAG_REFS < <(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/" --jq '.[].ref')
-          for REF in "${TAG_REFS[@]}"; do
-            gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/${REF#refs/}" -f sha="$SNAPSHOT" -F force=true >/dev/null
-          done
+          GH_TOKEN="$GH_TOKEN" bash scripts/cleanup-history.sh snapshot --repo "$GITHUB_REPOSITORY" --branch main --dir "$GITHUB_WORKSPACE"
 
       - name: Record public logs failure
         if: steps.r_checkout.outcome == 'failure' || steps.publish.outcome == 'failure'
@@ -379,20 +344,7 @@ jobs:
             exit 0
           fi
 
-          printf '\n%s\n' "$MESSAGE" >> "$REPORT"
+          printf '\\n%s\\n' "$MESSAGE" >> "$REPORT"
           git add -- "$REPORT"
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          BASE_SHA="$(git rev-parse HEAD)"
-          TREE="$(git write-tree)"
-          SNAPSHOT="$(printf '%s\n' "Record public logs publish failure" | git commit-tree "$TREE")"
-          git_auth push --force-with-lease="refs/heads/main:$BASE_SHA" origin "$SNAPSHOT:refs/heads/main"
-          git reset --hard "$SNAPSHOT"
-
-          mapfile -t TAG_REFS < <(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/" --jq '.[].ref')
-          for REF in "${TAG_REFS[@]}"; do
-            gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/${REF#refs/}" -f sha="$SNAPSHOT" -F force=true >/dev/null
-          done
+          git diff --cached --quiet && exit 0
+          GH_TOKEN="$GH_TOKEN" bash scripts/cleanup-history.sh snapshot --repo "$GITHUB_REPOSITORY" --branch main --dir "$GITHUB_WORKSPACE"
