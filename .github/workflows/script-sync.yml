@@ -141,9 +141,30 @@ jobs:
           fi
 
           git add -A
-          args=(snapshot --repo "$GITHUB_REPOSITORY" --branch main --dir "$GITHUB_WORKSPACE")
-          [[ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]] || args+=(--force)
-          GH_TOKEN="$GIT_TOKEN" bash cleanup-history.sh "${args[@]}"
+          if ! git diff --cached --quiet; then
+            git commit -m "Update resource sync state"
+          fi
+
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && "$BASE_SHA" == "$(git rev-parse HEAD)" ]]; then
+            git commit --allow-empty -m "Force sync resource files"
+          fi
+
+          for attempt in 1 2 3 4 5; do
+            if git_auth push origin HEAD:main; then
+              break
+            fi
+            if [[ "$attempt" -eq 5 ]]; then
+              echo "::error::多次尝试后仍无法推送 Y/main。"
+              exit 1
+            fi
+            git_auth fetch origin refs/heads/main
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort || true
+              echo "::error::Y/main 更新期间发生冲突，拒绝覆盖其他目录的提交。"
+              exit 1
+            fi
+            sleep "$attempt"
+          done
 
       - name: Checkout public logs
         id: r_checkout
@@ -314,10 +335,7 @@ jobs:
           fi
 
       - name: Clean R Logs history
-        if: >-
-          always() && steps.sync.outcome == 'success' &&
-          steps.r_checkout.outcome != 'failure' &&
-          steps.publish.outcome != 'failure'
+        if: steps.r_checkout.outcome == 'success' && steps.publish.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
         run: bash cleanup-history.sh snapshot --repo Z0714Y/R --branch Logs
@@ -330,7 +348,29 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf Res/vendor/pending-logs
-          GH_TOKEN="$GH_TOKEN" bash cleanup-history.sh snapshot --repo "$GITHUB_REPOSITORY" --branch main --dir "$GITHUB_WORKSPACE"
+          git add -A -- Res/vendor/pending-logs
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Clear published resource logs"
+            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            for attempt in 1 2 3 4 5; do
+              if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
+                break
+              fi
+              if [[ "$attempt" -eq 5 ]]; then
+                echo "::error::清理已发布日志后无法推送 Y/main。"
+                exit 1
+              fi
+              git -c http.extraheader="$AUTH_HEADER" fetch origin refs/heads/main
+              if ! git rebase FETCH_HEAD; then
+                git rebase --abort || true
+                echo "::error::Y/main 更新期间发生冲突，拒绝覆盖其他目录的提交。"
+                exit 1
+              fi
+              sleep "$attempt"
+            done
+          fi
 
       - name: Record public logs failure
         if: steps.r_checkout.outcome == 'failure' || steps.publish.outcome == 'failure'
@@ -356,4 +396,23 @@ jobs:
           printf '\n%s\n' "$MESSAGE" >> "$REPORT"
           git add -- "$REPORT"
           git diff --cached --quiet && exit 0
-          GH_TOKEN="$GH_TOKEN" bash cleanup-history.sh snapshot --repo "$GITHUB_REPOSITORY" --branch main --dir "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record public logs publication failure"
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          for attempt in 1 2 3 4 5; do
+            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
+              break
+            fi
+            if [[ "$attempt" -eq 5 ]]; then
+              echo "::error::记录日志发布失败后无法推送 Y/main。"
+              exit 1
+            fi
+            git -c http.extraheader="$AUTH_HEADER" fetch origin refs/heads/main
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort || true
+              echo "::error::Y/main 更新期间发生冲突，拒绝覆盖其他目录的提交。"
+              exit 1
+            fi
+            sleep "$attempt"
+          done
