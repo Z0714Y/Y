@@ -1,0 +1,174 @@
+{
+  "name": "图标订阅",
+  "description": "",
+  "icons": [
+    {
+      "name": "Loon",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Loon.png"
+    },
+    {
+      "name": "Static",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Static.png"
+    },
+    {
+      "name": "Final",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Final.png"
+    },
+    {
+      "name": "Direct",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Direct.png"
+    },
+    {
+      "name": "Proxy",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Proxy.png"
+    },
+    {
+      "name": "Reject",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Reject.png"
+    },
+    {
+      "name": "Ads",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Ads.png"
+    },
+    {
+      "name": "Rule",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Rule.png"
+    },
+    {
+      "name": "Others",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Others.png"
+    },
+    {
+      "name": "Auto",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Auto.png"
+    },
+    {
+      "name": "SG",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/SG.png"
+    },
+    {
+      "name": "HK",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/HK.png"
+    },
+    {
+      "name": "US",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/US.png"
+    },
+    {
+      "name": "JP",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/JP.png"
+    },
+    {
+      "name": "Global",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Global.png"
+    },
+    {
+      "name": "Node",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Node.png"
+    },
+    {
+      "name": "SpeedTest",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/SpeedTest.png"
+    },
+    {
+      "name": "BoxJs",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/BoxJs.png"
+    },
+    {
+      "name": "SubStore",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/SubStore.png"
+    },
+    {
+      "name": "10000",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/10000.png"
+    },
+    {
+      "name": "10010",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/10010.png"
+    },
+    {
+      "name": "10086",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/10086.png"
+    },
+    {
+      "name": "Available",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Available.png"
+    },
+    {
+      "name": "Amap",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Amap.png"
+    },
+    {
+      "name": "Baidu",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Baidu.png"
+    },
+    {
+      "name": "Bilibili",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Bilibili.png"
+    },
+    {
+      "name": "ColorfulCloudsWeather",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/ColorfulCloudsWeather.png"
+    },
+    {
+      "name": "Weather",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Weather.png"
+    },
+    {
+      "name": "Safari",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Safari.png"
+    },
+    {
+      "name": "Coolapk",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Coolapk.png"
+    },
+    {
+      "name": "Meitu",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Meitu.png"
+    },
+    {
+      "name": "Meituan",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Meituan.png"
+    },
+    {
+      "name": "Pinduoduo",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Pinduoduo.png"
+    },
+    {
+      "name": "Qishu",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Qishui.png"
+    },
+    {
+      "name": "NetEaseCloudMusic",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/NetEaseCloudMusic.png"
+    },
+    {
+      "name": "Weibo",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Weibo.png"
+    },
+    {
+      "name": "Xianyu",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Xianyu.png"
+    },
+    {
+      "name": "Xiaohongshu",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Xiaohongshu.png"
+    },
+    {
+      "name": "Xueqiu",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Xueqiu.png"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/YouTube.png"
+    },
+    {
+      "name": "Zhihu",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Zhihu.png"
+    },
+    {
+      "name": "Zhuanzhuan",
+      "url": "https://raw.githubusercontent.com/ZY714IU/Y/main/Icons/Zhuanzhuan.png"
+    }
+  ]
+}

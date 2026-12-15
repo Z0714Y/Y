@@ -1,0 +1,28 @@
+#!name = 移动
+#!date = 2026-12-11 21:00:00
+
+
+[Script]
+# 中国移动：爱购、娱乐空白页面模拟
+request if ${url} ~= /^https:\/\/ddgksf2013\.top\/__qx_chinamobile_blank__\/(?:aigou|entertainment)(?:\?|$)/ then script("https://raw.githubusercontent.com/Z0714Y/Y/refs/heads/main/Res/js/10086.js") with tag="10086 Blank Page", timeout=20
+
+# 中国移动：指定 channelCode 页面模拟
+request if ${url} ~= /^https:\/\/dev\.coc\.10086\.cn\/coc3\/canvas\/rightsmarket-h5-canvas\/online\/home\?(?:[^#]*&)?channelCode=P00000008211(?:&|$)/ then script("https://raw.githubusercontent.com/Z0714Y/Y/refs/heads/main/Res/js/10086.js") with tag="10086 Blank Page", timeout=20
+
+# 中国移动：接口广告及推广内容过滤
+response if ${url} ~= /^https:\/\/(?:client|apm)\.app\.coc\.10086\.cn\/biz-orange\/DN\/(?:init\/startInit|bottomNavigationService\/getNavigationInfo|init\/getNavigation|homePage\/getTopAreaList|myPageNew\/getMyPageNew|mypage\/getMyPageWaterFall|multipleInterfaces\/aggregationData|homepagePopup\/getSortInfo|dropsAdverService\/getDropsAdverNew|titleBar\/getMetaverse|explorePage\/getAdverListNew)/ && ${request.method} == "POST" && ${response.status} == 200 then script("https://raw.githubusercontent.com/Z0714Y/Y/refs/heads/main/Res/js/10086.js") with tag="10086 Response", timeout=60, requires_body=true
+
+
+[Rewrite]
+# 139：过滤广告位 66283
+response if ${url} ~= /^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos/ then response.json.jq("if (.body? | type) == \"array\" then .body |= map(select(.adPosId != 66283)) else . end")
+
+# 12580：清空 Banner 列表
+response if ${url} ~= /^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/floor\/banner/ then response.json.jq("if (.list? | type) == \"array\" then .list = [] else . end")
+
+# 12580：过滤非空 angularContent
+response if ${url} ~= /^https:\/\/fintech\.12580life\.com\/fintech\/wallet\/v1\/cornerContentQuery/ then response.json.jq("if (.list? | type) == \"array\" then .list |= map(select(((.angularContent? | type) == \"string\" and .angularContent != \"\") | not)) else . end")
+
+
+[MITM]
+hostname = ddgksf2013.top, dev.coc.10086.cn, client.app.coc.10086.cn, apm.app.coc.10086.cn, ad.mcloud.139.com, fintech.12580life.com

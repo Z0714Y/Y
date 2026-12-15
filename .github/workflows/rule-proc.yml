@@ -1,0 +1,385 @@
+# 工作流说明
+# 1. 功能目标
+#  根据配置的上游数据和本地自定义规则，生成代理规则、直连规则及各数据源解析报告。
+# 2. 数据来源
+#  以 Rules/scripts/config.json 中启用且被输出引用的输入源为准。
+# 3. 处理流程
+#  使用 Go 构建 Rules/scripts 目录；GFWList、GreatFire、V2Fly 分别由根目录中的专用解析器处理，其他远程规则源由 custom_parser.go 自动识别格式。
+#  上游规则优先于自定义规则；统一去重、排序，并记录重复、覆盖及无效规则。
+# 4. 输出结果
+#  生成通用规则文件及对应的 Loon 简写文件、V2Fly 全量分类数据和处理报告；内容变化时提交并推送到 Y/main，随后同步四个规则文件到 R/Rules。
+# 5. 触发方式
+#  每天北京时间 05:00 自动运行。
+#  手动运行无条件创建完整仓库快照；定时运行仅在仓库内容变化时创建快照。
+#  解析失败的输入或分类保留原有文件。
+
+name: rule-proc.yml
+
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      reset_history:
+        description: "首次迁移时重写整个仓库历史并清理旧分支"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-main-writes
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: Rules/scripts/go.sum
+
+      - name: Test Go modules
+        working-directory: Rules/scripts
+        run: go test ./...
+
+      - name: Vet Go modules
+        working-directory: Rules/scripts
+        run: go vet ./...
+
+  update:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: Rules/scripts/go.sum
+
+      - name: Verify Go modules
+        working-directory: Rules/scripts
+        run: |
+          go mod tidy -diff
+          go mod verify
+
+      - name: Build Go program
+        working-directory: Rules/scripts
+        run: go build -o /tmp/rule-generator .
+
+      - name: Generate rules
+        env:
+          RULE_FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
+        run: /tmp/rule-generator
+
+      - name: Create repository snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          RESET_HISTORY: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_history }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          BASE_SHA="$(git rev-parse HEAD)"
+          git add -A
+          if git diff --cached "$BASE_SHA" --quiet; then
+            if [ "$EVENT_NAME" != "workflow_dispatch" ] && [ "$RESET_HISTORY" != "true" ]; then
+              echo "Repository unchanged; skip snapshot."
+              exit 0
+            fi
+          fi
+
+          TREE="$(git write-tree)"
+          SNAPSHOT="$(printf '%s\n' "Update repository snapshot" | git commit-tree "$TREE")"
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git_auth() {
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.extraheader \
+            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+            git "$@"
+          }
+
+          git_auth push --force-with-lease="refs/heads/main:$BASE_SHA" origin "$SNAPSHOT:refs/heads/main"
+          git reset --hard "$SNAPSHOT"
+
+          # 所有现存标签统一指向最新完整快照，避免旧标签继续保留旧提交历史。
+          mapfile -t TAG_REFS < <(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/" --jq '.[].ref')
+          for REF in "${TAG_REFS[@]}"; do
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/${REF#refs/}" -f sha="$SNAPSHOT" -F force=true >/dev/null
+          done
+
+          # 首次迁移时只删除已获用户批准的五个旧分支。
+          if [ "$RESET_HISTORY" = "true" ]; then
+            for BRANCH in \
+              "dependabot/github_actions/major-dc5ed02c9f" \
+              "fix/workflow-review-issues" \
+              "refactor/vendor-author-config-js-layout" \
+              "refactor/vendor-author-layout-2026-12-11" \
+              "script-sync-backup-2026-12-10"; do
+              BRANCH_REF="${BRANCH//\//%2F}"
+              if gh api "repos/$GITHUB_REPOSITORY/branches/$BRANCH_REF" >/dev/null 2>&1; then
+                gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH_REF"
+                echo "Deleted branch: $BRANCH"
+              else
+                echo "Branch already absent: $BRANCH"
+              fi
+            done
+          fi
+
+          echo "Repository snapshot: $SNAPSHOT"
+
+      - name: Checkout R Rules
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Z0714Y/R
+          ref: Rules
+          token: ${{ secrets.TOKEN }}
+          persist-credentials: false
+          path: r-repo
+          fetch-depth: 0
+
+      - name: Sync Rule Files
+        id: sync_rules
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.TOKEN }}
+        run: |
+          set -Eeuo pipefail
+
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git_auth() {
+            GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=http.extraheader \
+            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+            git "$@"
+          }
+
+          # 更新目标分支到远程最新版本，保留分支中的其他文件。
+          git_auth -C r-repo fetch origin refs/heads/Rules
+          git -C r-repo checkout -B Rules FETCH_HEAD
+
+          # 检查源文件并复制到 R/Rules 根目录。
+          for file in Direct.txt Proxy.txt Direct-loon.txt Proxy-loon.txt; do
+            test -s "Rules/$file"
+            cp "Rules/$file" "r-repo/$file"
+          done
+
+          git -C r-repo config user.name "github-actions[bot]"
+          git -C r-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C r-repo add -- Direct.txt Proxy.txt Direct-loon.txt Proxy-loon.txt
+
+          echo "committed=false" >> "$GITHUB_OUTPUT"
+
+          # 手动运行时即使文件无变化，也创建空提交以强制生成新版本。
+          if git -C r-repo diff --cached --quiet; then
+            if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+              echo "四个规则文件均无变化，跳过提交。"
+              exit 0
+            fi
+            git -C r-repo commit --allow-empty -m "Force sync rule files"
+          else
+            git -C r-repo commit -m "Sync rule files"
+          fi
+
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+          # 普通推送失败时先获取远端提交并变基，避免覆盖目标分支历史。
+          for attempt in 1 2 3 4 5; do
+            if git_auth -C r-repo push origin HEAD:Rules; then
+              exit 0
+            fi
+            echo "推送 R/Rules 失败，第 $attempt 次尝试。"
+            if [ "$attempt" -eq 5 ]; then
+              break
+            fi
+            git_auth -C r-repo fetch origin refs/heads/Rules
+            if ! git -C r-repo rebase FETCH_HEAD; then
+              git -C r-repo rebase --abort || true
+              echo "::error::R/Rules 存在无法自动变基的冲突。"
+              exit 1
+            fi
+            sleep "$attempt"
+          done
+
+          echo "::error::多次尝试后仍无法推送 R/Rules。"
+          exit 1
+
+      - name: Sync Summary
+        if: always()
+        env:
+          COMMITTED: ${{ steps.sync_rules.outputs.committed }}
+          SYNC_RESULT: ${{ steps.sync_rules.outcome }}
+        run: |
+          {
+            echo "## R 仓库规则同步"
+            echo
+            echo "- 同步结果：$SYNC_RESULT"
+            echo "- 是否产生新提交：${COMMITTED:-false}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # ==========================================
+      # GitHub Release 发布
+      # 仅在 R/Rules 真正产生新提交且同步步骤成功后执行。
+      # ==========================================
+
+      - name: Prepare Release Version
+        id: release_version
+        if: steps.sync_rules.outputs.committed == 'true' && steps.sync_rules.outcome == 'success'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R_TOKEN: ${{ secrets.TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="$(TZ=Asia/Shanghai date +%Y.%m.%d-%H.%M.%S)"
+          Y_COUNT="$(gh api --paginate "repos/Z0714Y/Y/git/matching-refs/tags/Rules-" --jq '.[] | select(.ref | test("^refs/tags/Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) | .ref' | awk -F '[-.]' 'NF == 8 && $8 ~ /^[0-9]+$/ && $8 + 0 > max { max = $8 + 0 } END { print max + 1 }')"
+          R_COUNT="$(GH_TOKEN="$R_TOKEN" gh api --paginate "repos/Z0714Y/R/git/matching-refs/tags/Rules-" --jq '.[] | select(.ref | test("^refs/tags/Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) | .ref' | awk -F '[-.]' 'NF == 8 && $8 ~ /^[0-9]+$/ && $8 + 0 > max { max = $8 + 0 } END { print max + 1 }')"
+          COUNT="$Y_COUNT"
+          if (( R_COUNT > COUNT )); then COUNT="$R_COUNT"; fi
+          TAG="Rules-$VERSION-$COUNT"
+
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "title=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Create Y Release
+        id: release_y
+        if: steps.sync_rules.outputs.committed == 'true' && steps.sync_rules.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release_version.outputs.tag }}
+          TITLE: ${{ steps.release_version.outputs.title }}
+          TARGET: ${{ steps.release_version.outputs.commit }}
+        run: |
+          gh release create "$TAG" Rules/Direct.txt Rules/Proxy.txt Rules/Direct-loon.txt Rules/Proxy-loon.txt \
+            --repo Z0714Y/Y \
+            --target "$TARGET" \
+            --title "$TITLE" \
+            --notes "本次发布包含更新后的通用规则文件及 Loon 简写规则文件。"
+
+      - name: Create R Release
+        id: release_r
+        if: steps.sync_rules.outputs.committed == 'true' && steps.sync_rules.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+          TAG: ${{ steps.release_version.outputs.tag }}
+          TITLE: ${{ steps.release_version.outputs.title }}
+        shell: bash
+        run: |
+          TARGET="$(git -C r-repo rev-parse HEAD)"
+          gh release create "$TAG" r-repo/Direct.txt r-repo/Proxy.txt r-repo/Direct-loon.txt r-repo/Proxy-loon.txt \
+            --repo Z0714Y/R \
+            --target "$TARGET" \
+            --title "$TITLE" \
+            --notes "本次发布包含更新后的通用规则文件及 Loon 简写规则文件。"
+
+
+      - name: Keep only the latest Rules Release
+        # 有新提交时，必须确认 Y 和 R 两边的新 Release 均发布成功；无新提交时允许清理历史残留。
+        if: >-
+          always() && steps.sync_rules.outcome == 'success' &&
+          (steps.sync_rules.outputs.committed != 'true' ||
+           (steps.release_version.outcome == 'success' &&
+            steps.release_y.outcome == 'success' &&
+            steps.release_r.outcome == 'success'))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R_TOKEN: ${{ secrets.TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cleanup_repo() {
+            local repo="$1" token="$2" kind="$3"
+            local data count latest_tag entries tag remaining filter
+
+            filter='[.[] | select(.draft == false and .prerelease == false and
+              (if $kind == "y" then
+                (.tag_name | startswith("Rules-"))
+              elif $kind == "rules" then
+                (.tag_name | startswith("Rules-")) and
+                ([.assets[].name] as $a |
+                  ($a | length) >= 2 and
+                  ($a | index("Direct.txt") != null) and
+                  ($a | index("Proxy.txt") != null) and
+                  all($a[]; . == "Direct.txt" or . == "Proxy.txt" or . == "Direct-loon.txt" or . == "Proxy-loon.txt"))
+              else false end))]'
+
+            data="$(GH_TOKEN="$token" gh api --paginate "repos/$repo/releases?per_page=100" | jq -s 'add')" || return 1
+            count="$(jq --arg kind "$kind" "$filter | length" <<< "$data")" || return 1
+            if [[ "$count" == 0 ]]; then
+              echo "No matching published Release to clean up: $repo ($kind)"
+              return 0
+            fi
+
+            latest_tag="$(jq --arg kind "$kind" -r "$filter | sort_by(.published_at) | reverse | .[0].tag_name" <<< "$data")" || return 1
+            entries="$(jq --arg kind "$kind" -r "($filter | sort_by(.published_at) | reverse | .[1:]) | .[].tag_name" <<< "$data")" || return 1
+
+            while IFS= read -r tag; do
+              [[ -n "$tag" ]] || continue
+              echo "Deleting old Rules Release: $repo/$tag"
+              GH_TOKEN="$token" gh release delete "$tag" --cleanup-tag --yes --repo "$repo" || return 1
+            done <<< "$entries"
+
+            data="$(GH_TOKEN="$token" gh api --paginate "repos/$repo/releases?per_page=100" | jq -s 'add')" || return 1
+            remaining="$(jq --arg kind "$kind" "$filter | length" <<< "$data")" || return 1
+            [[ "$remaining" == 1 ]] || {
+              echo "Expected one matching published Release after cleanup; found $remaining in $repo ($kind)" >&2
+              return 1
+            }
+
+            verify_filter='('"$filter"' | sort_by(.published_at) | reverse) as $r | ($r | length) == 1 and $r[0].tag_name == $tag'
+            jq -e --arg kind "$kind" --arg tag "$latest_tag" "$verify_filter" <<< "$data" >/dev/null || return 1
+            echo "Retained latest Rules Release: $repo/$latest_tag"
+          }
+
+          failed=false
+          cleanup_repo "Z0714Y/Y" "$GH_TOKEN" y || failed=true
+          cleanup_repo "Z0714Y/R" "$R_TOKEN" rules || failed=true
+          [[ "$failed" == false ]] || exit 1
+
+      - name: Release Summary
+        if: always() && steps.release_version.outcome == 'success'
+        shell: bash
+        env:
+          Y_RESULT: ${{ steps.release_y.outcome }}
+          R_RESULT: ${{ steps.release_r.outcome }}
+          TAG: ${{ steps.release_version.outputs.tag }}
+        run: |
+          {
+            echo "## GitHub Release 发布"
+            echo
+            printf -- '- 版本：%s\n' "$TAG"
+            echo "- Y 仓库：$Y_RESULT"
+            echo "- R 仓库：$R_RESULT"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ "$Y_RESULT" != "success" || "$R_RESULT" != "success" ]]; then
+            echo "::error::至少一个仓库的 Release 创建失败，请查看对应步骤日志。"
+            exit 1
+          fi
