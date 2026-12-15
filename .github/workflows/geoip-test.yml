@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "GeoIP/**"
+      - ".github/workflows/geoip-test.yml"
+      - ".github/workflows/geoip.yml"
   workflow_dispatch:
 
 permissions:
