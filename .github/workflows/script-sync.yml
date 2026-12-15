@@ -140,7 +140,7 @@ jobs:
             CHANGED=1
           fi
 
-          git add -A
+          git add -A -- Res/vendor
           if ! git diff --cached --quiet; then
             git commit -m "Update resource sync state"
           fi
