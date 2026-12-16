@@ -426,7 +426,7 @@ func cnBuild(config geoIPConfig) databaseResult {
 		return fail(fmt.Errorf("CN conversion: %w", err))
 	}
 	if err := validateCNDatabase(out, sources.hasPrivate); err != nil {
-		return fail(fmt.Errorf("cn-private.mmdb validation: %w", err))
+		return fail(fmt.Errorf("cn.mmdb validation: %w", err))
 	}
 	hash, err := sha256File(out)
 	if err != nil {
@@ -509,7 +509,7 @@ type databaseOutput struct {
 
 // validateOutputConfig 按数据库标识读取输出配置，并限制输出位置和文件名。
 func validateOutputConfig(config geoIPConfig, database string) (databaseOutput, error) {
-	filename := map[string]string{"cn-private": "cn-private.mmdb", "asn": "asn.mmdb"}[database]
+	filename := map[string]string{"cn-private": "cn.mmdb", "asn": "asn.mmdb"}[database]
 	if filename == "" {
 		return databaseOutput{}, fmt.Errorf("unsupported database %q", database)
 	}
@@ -1521,7 +1521,7 @@ func writeJobSummary(result buildResult) {
 		name string
 		data databaseResult
 	}{
-		{"cn-private.mmdb", result.CN},
+		{"cn.mmdb", result.CN},
 		{"asn.mmdb", result.ASN},
 	} {
 		status := "failed"
@@ -1588,7 +1588,7 @@ func coverageDropped(current, previous *big.Int) bool {
 // --- 数据库发布总流程 ---
 // hasSnapshot 检查至少一个数据库快照存在且非空。
 func hasSnapshot(snapshot map[string][]byte) bool {
-	return len(snapshot["cn-private.mmdb"]) > 0 || len(snapshot["asn.mmdb"]) > 0
+	return len(snapshot["cn.mmdb"]) > 0 || len(snapshot["asn.mmdb"]) > 0
 }
 
 // preparePublication 保留有效历史数据，并准备本次成功数据库的发布快照。
@@ -1598,7 +1598,7 @@ func readPreviousSnapshot(repo, branchSHA string, branchExists bool) (map[string
 	if !branchExists {
 		return hashes, databases, nil
 	}
-	for _, name := range []string{"cn-private.mmdb", "asn.mmdb"} {
+	for _, name := range []string{"cn.mmdb", "asn.mmdb"} {
 		data, found, err := downloadDatabase(repo, branchSHA, name)
 		if err != nil {
 			if strings.Contains(err.Error(), "previous "+name+" failed validation:") {
@@ -1616,12 +1616,12 @@ func readPreviousSnapshot(repo, branchSHA string, branchExists bool) (map[string
 }
 
 func prepareDatabasePublication(result buildResult, oldHashes map[string]string, oldDatabases map[string][]byte) (map[string]bool, map[string][]byte, map[string]bool, map[string]string) {
-	built := map[string]databaseResult{"cn-private.mmdb": result.CN, "asn.mmdb": result.ASN}
+	built := map[string]databaseResult{"cn.mmdb": result.CN, "asn.mmdb": result.ASN}
 	changed := make(map[string]bool, 2)
 	successful := make(map[string][]byte, 2)
 	rebuilt := make(map[string]bool, 2)
 	status := make(map[string]string, 2)
-	for _, name := range []string{"cn-private.mmdb", "asn.mmdb"} {
+	for _, name := range []string{"cn.mmdb", "asn.mmdb"} {
 		item := built[name]
 		if !item.Success {
 			status[name] = "disabled"
@@ -1634,7 +1634,7 @@ func prepareDatabasePublication(result buildResult, oldHashes map[string]string,
 		if err != nil {
 			status[name] = "skipped: cannot read build output"
 			fmt.Fprintf(os.Stderr, "publication skipped for %s: cannot read build output: %v\n", name, err)
-			if name == "cn-private.mmdb" {
+			if name == "cn.mmdb" {
 				fmt.Fprintf(os.Stdout, "::warning::CN publication skipped: cannot read build output: %v\n", err)
 			}
 			continue
@@ -1642,12 +1642,12 @@ func prepareDatabasePublication(result buildResult, oldHashes map[string]string,
 		if sha256Bytes(data) != item.SHA256 {
 			status[name] = "rejected: SHA-256 mismatch"
 			fmt.Fprintf(os.Stderr, "publication skipped for %s: output hash changed after validation\n", name)
-			if name == "cn-private.mmdb" {
+			if name == "cn.mmdb" {
 				fmt.Fprintln(os.Stdout, "::warning::CN publication skipped: output hash changed after validation")
 			}
 			continue
 		}
-		if name == "cn-private.mmdb" && len(oldDatabases[name]) > 0 {
+		if name == "cn.mmdb" && len(oldDatabases[name]) > 0 {
 			previous, err := os.CreateTemp("", "geoip-previous-cn-*.mmdb")
 			if err != nil {
 				status[name] = "skipped: cannot create previous database snapshot"
@@ -1722,7 +1722,7 @@ func writePublicationSnapshot(snapshot, successful map[string][]byte, rebuilt ma
 		if err != nil {
 			return err
 		}
-		_, writeErr := fmt.Fprintf(file, "MMDB_PUBLISH=true\nCN_REBUILT=%t\nASN_REBUILT=%t\n", rebuilt["cn-private.mmdb"], rebuilt["asn.mmdb"])
+		_, writeErr := fmt.Fprintf(file, "MMDB_PUBLISH=true\nCN_REBUILT=%t\nASN_REBUILT=%t\n", rebuilt["cn.mmdb"], rebuilt["asn.mmdb"])
 		closeErr := file.Close()
 		if writeErr != nil {
 			return writeErr
@@ -1756,7 +1756,7 @@ func preparePublication(result buildResult, forceUpdate bool) error {
 		snapshot[name] = data
 	}
 	snapshotAvailable := hasSnapshot(snapshot)
-	changedAny := changed["cn-private.mmdb"] || changed["asn.mmdb"]
+	changedAny := changed["cn.mmdb"] || changed["asn.mmdb"]
 	shouldCommit := len(successful) > 0 && snapshotAvailable && (forceUpdate || changedAny)
 	if len(successful) > 0 && snapshotAvailable {
 		if err := writePublicationSnapshot(snapshot, successful, rebuilt); err != nil {
@@ -1771,7 +1771,7 @@ func preparePublication(result buildResult, forceUpdate bool) error {
 	}
 	if summaryPath := os.Getenv("GITHUB_STEP_SUMMARY"); summaryPath != "" {
 		if file, err := os.OpenFile(summaryPath, os.O_APPEND|os.O_WRONLY, 0644); err == nil {
-			fmt.Fprintf(file, "\n## Publication\n\n- Force update: %t\n- CN: %s\n- ASN: %s\n- main/GeoIP: %s\n", forceUpdate, status["cn-private.mmdb"], status["asn.mmdb"], branchStatus)
+			fmt.Fprintf(file, "\n## Publication\n\n- Force update: %t\n- CN: %s\n- ASN: %s\n- main/GeoIP: %s\n", forceUpdate, status["cn.mmdb"], status["asn.mmdb"], branchStatus)
 			file.Close()
 		}
 	}
@@ -1895,7 +1895,7 @@ func downloadDatabase(repo, branchSHA, name string) ([]byte, bool, error) {
 // validateDatabaseFile 验证历史数据库的类型、结构和必要记录。
 func validateDatabaseFile(name, path string) error {
 	switch name {
-	case "cn-private.mmdb":
+	case "cn.mmdb":
 		return validateHistoricalCNDatabase(path)
 	case "asn.mmdb":
 		return validateASNDatabase(path)
