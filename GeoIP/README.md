@@ -2,12 +2,12 @@
 
 ### Downloads
 
-| Database | Y (main) | R (GeoIP) |
+| Database | Y (main) | R (main) |
 | :--: | :--: | :--: |
-| cn-private.mmdb | [Download](https://raw.githubusercontent.com/Z0714Y/Y/main/GeoIP/cn-private.mmdb) | [Download](https://raw.githubusercontent.com/Z0714Y/R/GeoIP/cn-private.mmdb) |
-| asn.mmdb | [Download](https://raw.githubusercontent.com/Z0714Y/Y/main/GeoIP/asn.mmdb) | [Download](https://raw.githubusercontent.com/Z0714Y/R/GeoIP/asn.mmdb) |
+| cn-private.mmdb | [Download](https://raw.githubusercontent.com/Z0714Y/Y/main/GeoIP/cn-private.mmdb) | [Download](https://raw.githubusercontent.com/Z0714Y/R/main/cn-private.mmdb) |
+| asn.mmdb | [Download](https://raw.githubusercontent.com/Z0714Y/Y/main/GeoIP/asn.mmdb) | [Download](https://raw.githubusercontent.com/Z0714Y/R/main/asn.mmdb) |
 
-These branch URLs always point to the latest files on their respective branches.
+The R main-branch URLs always point to the latest files.
 
 ## License
 
