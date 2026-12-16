@@ -1,4 +1,4 @@
-// Built at: 2026/11/21 18:44:24
+// Built at: 2026/12/9 18:59:57
 var x = r => async (e, t) => {
   let s = o => async () => {
     let n = o === r.length ? t : r[o];
@@ -238,7 +238,8 @@ var l = class {
         this.argument, $argument)
     }
     fetch(e) {
-      return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", super.fetch(e)
+      return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", e.policy && (e
+        .node = e.policy), super.fetch(e)
     }
     notify(e = "", t = "", s = "", o = {}) {
       let {
@@ -325,7 +326,7 @@ var $ = (r, e) => {
       selector: "script",
       predicate: s => {
         let o = s.src || "",
-          n = s.innerText || "";
+          n = s.textContent || "";
         return o.includes("tsyndicate.com") || n.includes(
           "TSOutstreamVideo") || n.includes("htmlAds") || n.includes(
           "upload.mrst.ccwu.cc")
