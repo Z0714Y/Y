@@ -11,66 +11,86 @@
       "type": "custom_parser.go",
       "target": "direct",
       "enabled": true,
-      "path": "Rules/data/direct.txt"
+      "args": {
+        "path": "Rules/data/direct.txt"
+      }
     },
     {
       "name": "v2fly",
       "type": "v2fly_parser.go",
       "target": "direct",
       "enabled": true,
-      "uri": "https://github.com/v2fly/domain-list-community.git"
+      "args": {
+        "uri": "https://github.com/v2fly/domain-list-community.git"
+      }
     },
     {
       "name": "acl4ssr",
       "type": "custom_parser.go",
       "target": "direct",
       "enabled": true,
-      "uri": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list"
+      "args": {
+        "uri": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list"
+      }
     },
     {
       "name": "blackmatrix7",
       "type": "custom_parser.go",
       "target": "direct",
       "enabled": true,
-      "uri": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/China/China_Domain.list"
+      "args": {
+        "uri": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/China/China_Domain.list"
+      }
     },
     {
       "name": "custom_proxy",
       "type": "custom_parser.go",
       "target": "proxy",
       "enabled": true,
-      "path": "Rules/data/proxy.txt"
+      "args": {
+        "path": "Rules/data/proxy.txt"
+      }
     },
     {
       "name": "greatfire",
       "type": "greatfire_parser.go",
       "target": "proxy",
       "enabled": true,
-      "uri": "https://en.greatfire.org/api/tags"
+      "args": {
+        "uri": "https://en.greatfire.org/api/tags"
+      }
     },
     {
       "name": "gfwlist",
       "type": "gfwlist_parser.go",
       "target": "proxy",
       "enabled": true,
-      "uri": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
+      "args": {
+        "uri": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
+      }
     },
     {
       "name": "telegram",
       "type": "custom_parser.go",
       "target": "proxy",
       "enabled": true,
-      "uri": "https://core.telegram.org/resources/cidr.txt"
+      "args": {
+        "uri": "https://core.telegram.org/resources/cidr.txt"
+      }
     }
   ],
   "output": [
     {
       "target": "proxy",
-      "path": "Rules/Proxy.txt"
+      "args": {
+        "path": "Rules/Proxy.txt"
+      }
     },
     {
       "target": "direct",
-      "path": "Rules/Direct.txt"
+      "args": {
+        "path": "Rules/Direct.txt"
+      }
     }
   ]
 }
