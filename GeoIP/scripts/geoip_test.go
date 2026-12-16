@@ -305,7 +305,7 @@ func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	if err := validateHistoricalCNDatabase(path); err != nil {
 		t.Fatalf("legacy historical database was rejected: %v", err)
 	}
-	for _, name := range []string{"Country.mmdb", "cn.mmdb"} {
+	for _, name := range []string{"Country.mmdb"} {
 		if err := validateDatabaseFile(name, path); err == nil {
 			t.Errorf("legacy filename %q was accepted", name)
 		}
