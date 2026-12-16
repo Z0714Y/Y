@@ -138,11 +138,11 @@ type geoIPConfig struct {
 	Output []geoIPOutput `json:"output"`
 }
 type geoIPInput struct {
-	Database string          `json:"database"`
-	Type     string          `json:"type"`
-	Action   string          `json:"action"`
-	Enabled  *bool           `json:"enabled"`
-	Args     *geoIPInputArgs `json:"args"`
+	Name    string          `json:"name"`
+	Type    string          `json:"type"`
+	Target  string          `json:"target"`
+	Enabled *bool           `json:"enabled"`
+	Args    *geoIPInputArgs `json:"args"`
 }
 type geoIPInputArgs struct {
 	Path       string `json:"path"`
@@ -155,14 +155,11 @@ type geoIPInputArgs struct {
 	Mark       string `json:"mark"`
 }
 type geoIPOutput struct {
-	Database string           `json:"database"`
-	Type     string           `json:"type"`
-	Action   string           `json:"action"`
-	Args     *geoIPOutputArgs `json:"args"`
+	Target string           `json:"target"`
+	Args   *geoIPOutputArgs `json:"args"`
 }
 type geoIPOutputArgs struct {
-	OutputDir  string `json:"outputDir"`
-	OutputName string `json:"outputName"`
+	Path string `json:"path"`
 }
 
 func parseGeoIPConfig(data []byte) (geoIPConfig, error) {
@@ -203,7 +200,7 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 	}
 	seen := make(map[string]struct{}, len(config.Input))
 	for i, entry := range config.Input {
-		if entry.Database != "cn-private" {
+		if entry.Target != "cn-private" {
 			continue
 		}
 		if entry.Enabled == nil {
@@ -222,13 +219,13 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 		}
 		switch entry.Type {
 		case "maxmindCountryMMDB":
-			if entry.Action != "use" || sources.hasCountryDB || args.Path == "" {
+			if sources.hasCountryDB || args.Path == "" {
 				fmt.Fprintln(os.Stderr, "CN Country MMDB config skipped: invalid or duplicate input")
 				continue
 			}
 			sources.countryDB, sources.hasCountryDB = args.Path, true
 		case "maxmindGeoLite2CountryCSV":
-			if entry.Action != "add" || sources.hasCSV || args.Archive == "" {
+			if sources.hasCSV || args.Archive == "" {
 				fmt.Fprintln(os.Stderr, "CN CSV config skipped: invalid or duplicate input")
 				continue
 			}
@@ -240,8 +237,8 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 			}
 		case "text":
 			uri, family := strings.TrimSpace(args.URI), args.OnlyIPType
-			if entry.Action != "add" || uri == "" || family != "ipv4" && family != "ipv6" {
-				fmt.Fprintf(os.Stderr, "CN source config %d skipped: invalid action, URI, or IP family\n", i)
+			if uri == "" || family != "ipv4" && family != "ipv6" {
+				fmt.Fprintf(os.Stderr, "CN source config %d skipped: invalid URI or IP family\n", i)
 				continue
 			}
 			key := entry.Type + "\x00" + family + "\x00" + uri
@@ -252,7 +249,7 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 			seen[key] = struct{}{}
 			sources.texts = append(sources.texts, entry)
 		case "private":
-			if entry.Action != "add" || sources.hasPrivate {
+			if sources.hasPrivate {
 				fmt.Fprintln(os.Stderr, "CN PRIVATE config skipped: invalid or duplicate input")
 				continue
 			}
@@ -391,7 +388,7 @@ func validateOutputConfig(config geoIPConfig, database string) (databaseOutput, 
 	var output *geoIPOutput
 	for i := range config.Output {
 		entry := &config.Output[i]
-		if entry.Database != database {
+		if entry.Target != database {
 			continue
 		}
 		if output != nil {
@@ -402,10 +399,7 @@ func validateOutputConfig(config geoIPConfig, database string) (databaseOutput, 
 	if output == nil {
 		return databaseOutput{}, fmt.Errorf("config.json: missing %s output", database)
 	}
-	if output.Type != "maxmindMMDB" || output.Action != "output" || output.Args == nil {
-		return databaseOutput{}, fmt.Errorf("config.json: %s output must define maxmindMMDB output args", database)
-	}
-	if filepath.Clean(output.Args.OutputDir) != "output" || output.Args.OutputName != filename {
+	if output.Args == nil || filepath.Clean(output.Args.Path) != filepath.Join("output", filename) {
 		return databaseOutput{}, fmt.Errorf("config.json: %s output must target output/%s", database, filename)
 	}
 	return databaseOutput{OutputDir: "./output", OutputName: filename}, nil
@@ -1042,7 +1036,7 @@ func asnBuild(config geoIPConfig) databaseResult {
 	var source string
 	found, disabled := false, false
 	for _, entry := range config.Input {
-		if entry.Database != "asn" {
+		if entry.Target != "asn" {
 			continue
 		}
 		if found {
@@ -1056,8 +1050,8 @@ func asnBuild(config geoIPConfig) databaseResult {
 			disabled = true
 			continue
 		}
-		if entry.Type != "maxmindMMDB" || entry.Action != "copy" || entry.Args == nil || entry.Args.Path == "" {
-			return fail(errors.New("config.json: ASN input must define a maxmindMMDB copy path"))
+		if entry.Type != "maxmindMMDB" || entry.Args == nil || entry.Args.Path == "" {
+			return fail(errors.New("config.json: ASN input must define a maxmindMMDB path"))
 		}
 		source = entry.Args.Path
 	}
