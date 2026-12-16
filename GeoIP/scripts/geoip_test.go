@@ -462,7 +462,7 @@ func TestValidateDatabaseFileRejectsCorruptHistory(t *testing.T) {
 	if err := os.WriteFile(path, []byte("not an MMDB database"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"cn.mmdb", "cn.mmdb", "Country.mmdb", "asn.mmdb"} {
+	for _, name := range []string{"cn.mmdb", "Country.mmdb", "asn.mmdb"} {
 		if err := validateDatabaseFile(name, path); err == nil {
 			t.Errorf("validateDatabaseFile(%q) accepted corrupt data", name)
 		}
