@@ -46,7 +46,7 @@ type source struct {
 	Name    string                     `json:"name"`
 	Type    string                     `json:"type"`
 	Target  string                     `json:"target"`
-	Enabled bool                       `json:"enabled"`
+	Enabled *bool                      `json:"enabled"`
 	Key     string                     `json:"key"`
 	UA      string                     `json:"ua"`
 	Files   map[string]json.RawMessage `json:"files"`
@@ -152,7 +152,7 @@ func run() error {
 	}
 	enabled := false
 	for _, src := range cfg.Input {
-		if src.Enabled {
+		if src.Enabled != nil && *src.Enabled {
 			enabled = true
 			break
 		}
@@ -223,7 +223,7 @@ func run() error {
 		seenNames[src.Name] = true
 		seenKeys[src.Key] = true
 		seenTargets[src.Target] = src.Name
-		if !src.Enabled {
+		if !*src.Enabled {
 			continue
 		}
 		groupID := len(m.Groups)
@@ -370,7 +370,7 @@ func run() error {
 // validateSource 检查资源来源配置是否合法。
 func validateSource(src source) error {
 	if strings.TrimSpace(src.Name) == "" ||
-		(src.Type != "github" && src.Type != "http") ||
+		(src.Type != "github" && src.Type != "http") || src.Enabled == nil ||
 		!sourceKeyRE.MatchString(src.Key) {
 		return errors.New("来源名称、类型或两位 key 无效")
 	}
