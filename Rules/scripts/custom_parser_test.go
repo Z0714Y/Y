@@ -93,7 +93,7 @@ func TestParseRuleListAuto(t *testing.T) {
 }
 
 func TestParseCustomSource(t *testing.T) {
-	source := sourceData{Config: inputConfig{Args: configArgs{URI: "https://example.test/rules"}}}
+	source := sourceData{Config: inputConfig{Args: inputConfigArgs{URI: "https://example.test/rules"}}}
 	fetch := func(uri string) (string, error) {
 		if uri != source.Config.Args.URI {
 			t.Fatalf("unexpected source URI: %s", uri)
