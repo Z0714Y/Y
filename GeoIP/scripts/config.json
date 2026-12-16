@@ -162,7 +162,7 @@
     {
       "target": "cn-private",
       "args": {
-        "path": "./output/cn-private.mmdb"
+        "path": "./output/cn.mmdb"
       }
     },
     {
