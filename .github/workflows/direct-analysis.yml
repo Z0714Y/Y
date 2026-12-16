@@ -1,0 +1,82 @@
+name: direct-analysis.yml
+# Analyze Direct domain rules against the CN GeoIP database.
+# Reports are uploaded as an artifact; official rules are never modified.
+
+on:
+  workflow_dispatch:
+    inputs:
+      subdomains:
+        description: "Optional repository-relative file containing known subdomains"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: direct-analysis
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: Rules/direct-analysis/go.mod
+          cache-dependency-path: Rules/direct-analysis/go.sum
+          cache: true
+
+      - name: Validate inputs and Go code
+        run: |
+          set -euo pipefail
+          test -s Rules/Direct.txt
+          test -s Rules/data/direct.txt
+          test -s GeoIP/cn-private.mmdb
+          test -z "$(gofmt -l Rules/direct-analysis)"
+          if [[ -n "${{ inputs.subdomains }}" ]]; then
+            test -s "${{ inputs.subdomains }}"
+          fi
+
+      - name: Run tests and static analysis
+        working-directory: Rules/direct-analysis
+        run: |
+          go test ./...
+          go vet ./...
+
+      - name: Analyze Direct rules
+        working-directory: Rules/direct-analysis
+        env:
+          SUBDOMAINS_FILE: ${{ inputs.subdomains }}
+        run: |
+          set -euo pipefail
+          args=(
+            -input ../Direct.txt
+            -custom ../data/direct.txt
+            -mmdb ../../GeoIP/cn-private.mmdb
+            -output report
+            -workers 32
+            -timeout 5s
+          )
+          if [[ -n "$SUBDOMAINS_FILE" ]]; then
+            args+=(-subdomains "../../$SUBDOMAINS_FILE")
+          fi
+          go run . "${args[@]}"
+
+      - name: Upload analysis reports
+        if: always() && hashFiles('Rules/direct-analysis/report/**') != ''
+        uses: actions/upload-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.6.2
+        with:
+          name: direct-analysis-report
+          path: Rules/direct-analysis/report/
+          if-no-files-found: error
+          retention-days: 14
