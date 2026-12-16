@@ -109,7 +109,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # 按 config.json 中的来源顺序分组提交，包含新增、更新和旧版本删除。
+          # 按 config.json 中的来源顺序处理，每个新增、更新或删除的文件单独提交。
           CHANGED=0
           GROUP_COUNT="$(jq '.groups | length' "$SYNC_MANIFEST")"
           for ((INDEX = 0; INDEX < GROUP_COUNT; INDEX++)); do
