@@ -334,6 +334,10 @@ func parseConfig(data []byte) (configFile, error) {
 // validateConfig 校验输入、输出字段及路径关系。
 func validateConfig(root string, cfg configFile) ([]outputConfig, error) {
 	sourceTypePattern := regexp.MustCompile("^[a-z][a-z0-9_]*$")
+	configPath, err := safePath(root, "Rules/scripts/config.json")
+	if err != nil {
+		return nil, err
+	}
 	pathContains := func(parent, child string) bool {
 		relative, err := filepath.Rel(parent, child)
 		return err == nil && (relative == "." || relative != ".." && !strings.HasPrefix(relative, ".."+string(os.PathSeparator)))
