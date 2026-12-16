@@ -2,14 +2,14 @@
   "input": [
     {
       "name": "geoip",
-      "parser": "geoip",
-      "output": "direct",
+      "type": "geoip",
+      "target": "direct",
       "enabled": true
     },
     {
       "name": "custom_direct",
-      "parser": "custom_parser.go",
-      "output": "direct",
+      "type": "custom_parser.go",
+      "target": "direct",
       "enabled": true,
       "args": {
         "path": "Rules/data/direct.txt"
@@ -17,8 +17,8 @@
     },
     {
       "name": "v2fly",
-      "parser": "v2fly_parser.go",
-      "output": "direct",
+      "type": "v2fly_parser.go",
+      "target": "direct",
       "enabled": true,
       "args": {
         "uri": "https://github.com/v2fly/domain-list-community.git"
@@ -26,8 +26,8 @@
     },
     {
       "name": "acl4ssr",
-      "parser": "custom_parser.go",
-      "output": "direct",
+      "type": "custom_parser.go",
+      "target": "direct",
       "enabled": true,
       "args": {
         "uri": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list"
@@ -35,8 +35,8 @@
     },
     {
       "name": "blackmatrix7",
-      "parser": "custom_parser.go",
-      "output": "direct",
+      "type": "custom_parser.go",
+      "target": "direct",
       "enabled": true,
       "args": {
         "uri": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/China/China_Domain.list"
@@ -44,8 +44,8 @@
     },
     {
       "name": "custom_proxy",
-      "parser": "custom_parser.go",
-      "output": "proxy",
+      "type": "custom_parser.go",
+      "target": "proxy",
       "enabled": true,
       "args": {
         "path": "Rules/data/proxy.txt"
@@ -53,8 +53,8 @@
     },
     {
       "name": "greatfire",
-      "parser": "greatfire_parser.go",
-      "output": "proxy",
+      "type": "greatfire_parser.go",
+      "target": "proxy",
       "enabled": true,
       "args": {
         "uri": "https://en.greatfire.org/api/tags"
@@ -62,8 +62,8 @@
     },
     {
       "name": "gfwlist",
-      "parser": "gfwlist_parser.go",
-      "output": "proxy",
+      "type": "gfwlist_parser.go",
+      "target": "proxy",
       "enabled": true,
       "args": {
         "uri": "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
@@ -71,8 +71,8 @@
     },
     {
       "name": "telegram",
-      "parser": "custom_parser.go",
-      "output": "proxy",
+      "type": "custom_parser.go",
+      "target": "proxy",
       "enabled": true,
       "args": {
         "uri": "https://core.telegram.org/resources/cidr.txt"
@@ -81,14 +81,16 @@
   ],
   "output": [
     {
-      "name": "proxy",
-      "path": "Rules/Proxy.txt",
-      "enabled": true
+      "target": "proxy",
+      "args": {
+        "path": "Rules/Proxy.txt"
+      }
     },
     {
-      "name": "direct",
-      "path": "Rules/Direct.txt",
-      "enabled": true
+      "target": "direct",
+      "args": {
+        "path": "Rules/Direct.txt"
+      }
     }
   ]
 }
