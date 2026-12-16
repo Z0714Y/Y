@@ -823,10 +823,10 @@ func TestBuildDataWithHTTPCombinesLocalAndGeoIP(t *testing.T) {
 		"GEOIP,CN",
 		"GEOIP,PRIVATE",
 	}
-	got := []string{}
-	for _, section := range data.Sections {
-		got = append(got, section.Rules...)
+	if len(data.Sections) != 1 || !reflect.DeepEqual(data.Sections[0].Rules, []string{"DOMAIN,example.com"}) {
+		t.Fatalf("local sections = %#v", data.Sections)
 	}
+	got := make([]string, 0, len(data.OrderedEntries))
 	for _, item := range data.OrderedEntries {
 		got = append(got, item.Rule)
 	}
@@ -1042,12 +1042,10 @@ func TestBuildDataWithHTTPFiltersSourcesByTargetAndOrder(t *testing.T) {
 		t.Fatalf("buildDataWithHTTP() error = %v", err)
 	}
 
-	got := []string{}
-	for _, section := range data.Sections {
-		for _, rule := range section.Rules {
-			got = append(got, rule)
-		}
+	if len(data.Sections) != 1 || !reflect.DeepEqual(data.Sections[0].Rules, []string{"DOMAIN,example.com"}) {
+		t.Fatalf("local sections = %#v", data.Sections)
 	}
+	got := make([]string, 0, len(data.OrderedEntries))
 	for _, item := range data.OrderedEntries {
 		got = append(got, item.Rule)
 	}
@@ -1074,7 +1072,7 @@ func TestBuildDataWithHTTPMarksLocalSourcePartiallySuccessful(t *testing.T) {
 			Order: 0,
 			Lines: []string{
 				"DOMAIN,valid.example",
-				"NOT-A-RULE",
+				"DOMAIN,invalid..example",
 			},
 		},
 	}
