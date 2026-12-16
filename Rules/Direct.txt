@@ -1,14 +1,14 @@
 # NAME: Direct.txt
-# UPDATED: 2026-12-16 19:54:01
+# UPDATED: 2026-12-16 22:17:50
 # REPO: https://github.com/Z0714Y/Y
 # DOMAIN: 32
-# DOMAIN-SUFFIX: 6869
+# DOMAIN-SUFFIX: 6872
 # DOMAIN-KEYWORD: 38
 # IP-CIDR: 16
 # IP-CIDR6: 6
 # GEOIP: 2
-# ADDED: 6877
-# TOTAL: 6963 (geoip:2条 + 自定义:80条 + v2fly:6308条 + acl4ssr:173条 + blackmatrix7:400条)
+# ADDED: 3
+# TOTAL: 6966 (geoip:2条 + 自定义:80条 + v2fly:6311条 + acl4ssr:173条 + blackmatrix7:400条)
 
 DOMAIN,api.blipsandchitz.me
 DOMAIN,analytics.strava.com
@@ -677,6 +677,7 @@ DOMAIN-SUFFIX,anhuinews.com
 DOMAIN-SUFFIX,anytocopy.com
 DOMAIN-SUFFIX,apple-dns.net
 DOMAIN-SUFFIX,applogcdn.com
+DOMAIN-SUFFIX,appmiaoda.com
 DOMAIN-SUFFIX,arknights.com
 DOMAIN-SUFFIX,aliexpress.ru
 DOMAIN-SUFFIX,animebytes.tv
@@ -4084,6 +4085,7 @@ DOMAIN-SUFFIX,mieco.net
 DOMAIN-SUFFIX,mifon.com
 DOMAIN-SUFFIX,mipay.com
 DOMAIN-SUFFIX,mlt01.com
+DOMAIN-SUFFIX,moark.com
 DOMAIN-SUFFIX,moedu.com
 DOMAIN-SUFFIX,mogoo.com
 DOMAIN-SUFFIX,motie.com
@@ -5366,6 +5368,7 @@ DOMAIN-SUFFIX,txrjy.com
 DOMAIN-SUFFIX,techo.chat
 DOMAIN-SUFFIX,tools.team
 DOMAIN-SUFFIX,txidc.wang
+DOMAIN-SUFFIX,tabbit.com
 DOMAIN-SUFFIX,tacool.com
 DOMAIN-SUFFIX,tancdn.com
 DOMAIN-SUFFIX,tanwan.com
