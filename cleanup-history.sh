@@ -43,17 +43,19 @@ snapshot() {
   git -C "$dir" add -A
 
   valid=true
+  declare -A seen=()
   while IFS= read -r item; do
     parent="$(git -C "$dir" rev-parse "$item^" 2>/dev/null || true)"
     if [[ -n "$parent" ]]; then
-      count="$(git -C "$dir" diff-tree --no-commit-id --no-renames --name-only -r "$parent" "$item" | wc -l)"
+      mapfile -d '' -t changed < <(git -C "$dir" diff-tree --no-commit-id --no-renames --name-only -r -z "$parent" "$item")
     else
-      count="$(git -C "$dir" diff-tree --root --no-commit-id --no-renames --name-only -r "$item" | wc -l)"
+      mapfile -d '' -t changed < <(git -C "$dir" diff-tree --root --no-commit-id --no-renames --name-only -r -z "$item")
     fi
-    if [[ "$count" -ne 1 ]]; then
+    if [[ "${#changed[@]}" -ne 1 || -n "${seen[${changed[0]}]+x}" ]]; then
       valid=false
       break
     fi
+    seen["${changed[0]}"]=1
   done < <(git -C "$dir" rev-list --reverse "$base")
 
   if git -C "$dir" diff --cached "$base" --quiet && [[ "$valid" == true && "$force" != true ]]; then
