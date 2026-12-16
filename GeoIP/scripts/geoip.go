@@ -86,7 +86,7 @@ func run() error {
 
 	forceUpdate := os.Getenv("FORCE_UPDATE") == "true"
 	result := buildResult{Trigger: trigger}
-	config, configErr := readGeoIPConfig()
+	config, configErr := loadConfig()
 	// CN 与 ASN 并行执行；任意一个构建成功，即可继续发布成功的数据库。
 	var wg sync.WaitGroup
 	wg.Add(2)
@@ -288,8 +288,8 @@ func validateConfig(config geoIPConfig) error {
 	return nil
 }
 
-// readGeoIPConfig 读取配置文件并调用统一解析流程。
-func readGeoIPConfig() (geoIPConfig, error) {
+// loadConfig 读取配置文件并依次解析、校验。
+func loadConfig() (geoIPConfig, error) {
 	file, err := os.Open("config.json")
 	if err != nil {
 		return geoIPConfig{}, err
