@@ -490,12 +490,14 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 		nextSection++
 	}
 	if output.Name == "direct" {
-		data.OrderedEntries = append(data.OrderedEntries, entry{
-			Rule:    "GEOIP,CN",
-			Source:  "系统",
-			Section: nextSection,
-			Index:   0,
-		})
+		for i, rule := range []string{"GEOIP,CN", "GEOIP,PRIVATE"} {
+			data.OrderedEntries = append(data.OrderedEntries, entry{
+				Rule:    rule,
+				Source:  "系统",
+				Section: nextSection,
+				Index:   i,
+			})
+		}
 	}
 	for sectionIndex, section := range data.Sections {
 		name := "(未分组)"
