@@ -49,17 +49,39 @@ func TestRequestHTTPValidatesHTTPSAndResponseSize(t *testing.T) {
 }
 
 func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
-	if _, err := parseGeoIPConfig([]byte(`{"input":[{"target":"cn-private","enabled":"true"}]}`)); err == nil {
-		t.Fatal("string enabled passed typed decoding")
+	valid := `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`
+	cases := []struct {
+		name string
+		data string
+	}{
+		{"wrong enabled type", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":"true"}],"output":[]}`},
+		{"legacy field", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true,"database":"cn-private"}],"output":[]}`},
+		{"empty input", `{"input":[],"output":[]}`},
+		{"missing output", `{"input":[]}`},
+		{"multiple JSON values", valid + ` {}`},
+		{"missing name", `{"input":[{"type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
+		{"duplicate name", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true},{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
+		{"unsupported type", `{"input":[{"name":"source","type":"unknown","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
+		{"wrong target", `{"input":[{"name":"source","type":"maxmindMMDB","target":"cn-private","enabled":true,"args":{"path":"./private/ASN.mmdb"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
+		{"missing text URI", `{"input":[{"name":"source","type":"text","target":"cn-private","enabled":true,"args":{"onlyIPType":"ipv4"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
+		{"unknown output target", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"other","args":{"path":"./output/other.mmdb"}}]}`},
+		{"missing output path", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private"}]}`},
 	}
-	if _, err := parseGeoIPConfig([]byte(`{"input":[{"database":"cn-private","type":"text","target":"cn-private","enabled":true}]}`)); err == nil {
-		t.Fatal("legacy database field was accepted")
+	for _, item := range cases {
+		t.Run(item.name, func(t *testing.T) {
+			if _, err := parseGeoIPConfig([]byte(item.data)); err == nil {
+				t.Fatal("invalid configuration was accepted")
+			}
+		})
 	}
-	if _, err := parseGeoIPConfig([]byte(`{"input":[]}`)); err == nil {
-		t.Fatal("empty input passed validation")
+	if _, err := parseGeoIPConfig([]byte(valid)); err != nil {
+		t.Fatalf("valid configuration was rejected: %v", err)
 	}
-	if _, err := parseGeoIPConfig([]byte(`{"input":[{}]} {}`)); err == nil {
-		t.Fatal("multiple JSON values were accepted")
+	if _, err := parseGeoIPConfig(append([]byte(valid), 0xff)); err == nil {
+		t.Fatal("invalid UTF-8 was accepted")
+	}
+	if _, err := parseGeoIPConfig(make([]byte, (1<<20)+1)); err == nil {
+		t.Fatal("oversized configuration was accepted")
 	}
 }
 
