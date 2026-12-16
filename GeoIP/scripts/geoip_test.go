@@ -68,21 +68,22 @@ func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
 		{"path traversal", `{"input":[{"name":"source","type":"maxmindMMDB","target":"asn","enabled":true,"args":{"path":"../../outside.mmdb"}}],"output":[{"target":"asn","args":{"path":"./output/asn.mmdb"}}]}`},
 		{"unknown output target", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"other","args":{"path":"./output/other.mmdb"}}]}`},
 		{"missing output path", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private"}]}`},
+		{"duplicate output target", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/one.mmdb"}},{"target":"cn-private","args":{"path":"./output/two.mmdb"}}]}`},
 	}
 	for _, item := range cases {
 		t.Run(item.name, func(t *testing.T) {
-			if _, err := parseGeoIPConfig([]byte(item.data)); err == nil {
+			if _, err := parseConfig([]byte(item.data)); err == nil {
 				t.Fatal("invalid configuration was accepted")
 			}
 		})
 	}
-	if _, err := parseGeoIPConfig([]byte(valid)); err != nil {
+	if _, err := parseConfig([]byte(valid)); err != nil {
 		t.Fatalf("valid configuration was rejected: %v", err)
 	}
-	if _, err := parseGeoIPConfig(append([]byte(valid), 0xff)); err == nil {
+	if _, err := parseConfig(append([]byte(valid), 0xff)); err == nil {
 		t.Fatal("invalid UTF-8 was accepted")
 	}
-	if _, err := parseGeoIPConfig(make([]byte, (1<<20)+1)); err == nil {
+	if _, err := parseConfig(make([]byte, (1<<20)+1)); err == nil {
 		t.Fatal("oversized configuration was accepted")
 	}
 }
