@@ -281,10 +281,13 @@ func readGeoIPConfig() (geoIPConfig, error) {
 	if err != nil {
 		return geoIPConfig{}, err
 	}
-	defer file.Close()
-	data, err := io.ReadAll(io.LimitReader(file, (1<<20)+1))
-	if err != nil {
-		return geoIPConfig{}, err
+	data, readErr := io.ReadAll(io.LimitReader(file, (1<<20)+1))
+	closeErr := file.Close()
+	if readErr != nil {
+		return geoIPConfig{}, readErr
+	}
+	if closeErr != nil {
+		return geoIPConfig{}, closeErr
 	}
 	if len(data) > 1<<20 {
 		return geoIPConfig{}, errors.New("config.json exceeds 1 MiB")
