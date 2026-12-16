@@ -54,7 +54,7 @@ snapshot() {
       valid=false
       break
     fi
-  done < <(git -C "$dir" rev-list --first-parent --reverse "$base")
+  done < <(git -C "$dir" rev-list --reverse "$base")
 
   if git -C "$dir" diff --cached "$base" --quiet && [[ "$valid" == true && "$force" != true ]]; then
     echo "No changes in $repo/$branch; per-file snapshot is already valid."
