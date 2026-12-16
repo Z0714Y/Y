@@ -4,7 +4,7 @@
 
 | Database | Y (main) | R (main) |
 | :--: | :--: | :--: |
-| cn-private.mmdb | [Download](https://raw.githubusercontent.com/Z0714Y/Y/main/GeoIP/cn-private.mmdb) | [Download](https://raw.githubusercontent.com/Z0714Y/R/main/cn-private.mmdb) |
+| cn.mmdb | [Download](https://raw.githubusercontent.com/Z0714Y/Y/main/GeoIP/cn.mmdb) | [Download](https://raw.githubusercontent.com/Z0714Y/R/main/cn.mmdb) |
 | asn.mmdb | [Download](https://raw.githubusercontent.com/Z0714Y/Y/main/GeoIP/asn.mmdb) | [Download](https://raw.githubusercontent.com/Z0714Y/R/main/asn.mmdb) |
 
 The R main-branch URLs always point to the latest files.
