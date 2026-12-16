@@ -283,7 +283,7 @@ jobs:
           fi
           Y_NEW_SHA="$(git rev-parse HEAD)"
 
-          # 将 R/GeoIP 重建为仅包含当前数据库的单提交快照。
+          # 将 R/GeoIP 重建为仅包含当前数据库、每个文件单独提交的快照。
           git_r clone --no-checkout "https://github.com/$R_REPO.git" "$R_DIR"
           git -C "$R_DIR" config user.name "github-actions[bot]"
           git -C "$R_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
