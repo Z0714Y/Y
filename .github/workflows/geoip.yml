@@ -70,8 +70,8 @@ jobs:
         if: github.event.pull_request.head.repo.full_name == github.repository
         run: |
           set -euo pipefail
-          cn_enabled="$(jq '[.input[] | select(.target == "cn-private" and .enabled == true)] | length' GeoIP/scripts/config.json)"
-          csv_enabled="$(jq '[.input[] | select(.target == "cn-private" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' GeoIP/scripts/config.json)"
+          cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' GeoIP/scripts/config.json)"
+          csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' GeoIP/scripts/config.json)"
           asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' GeoIP/scripts/config.json)"
           mkdir -p GeoIP/scripts/private/Maxmind
           if (( cn_enabled > 0 )); then
@@ -153,8 +153,8 @@ jobs:
       - name: Stage private MaxMind sources
         run: |
           set -euo pipefail
-          cn_enabled="$(jq '[.input[] | select(.target == "cn-private" and .enabled == true)] | length' GeoIP/scripts/config.json)"
-          csv_enabled="$(jq '[.input[] | select(.target == "cn-private" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' GeoIP/scripts/config.json)"
+          cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' GeoIP/scripts/config.json)"
+          csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' GeoIP/scripts/config.json)"
           asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' GeoIP/scripts/config.json)"
           mkdir -p GeoIP/scripts/private/Maxmind
           if (( cn_enabled > 0 )); then
@@ -280,7 +280,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          rm -f GeoIP/Country.mmdb GeoIP/cn.mmdb GeoIP/cn-private.mmdb GeoIP/asn.mmdb
+          rm -f GeoIP/Country.mmdb GeoIP/cn.mmdb GeoIP/cn.mmdb GeoIP/asn.mmdb
           cp GeoIP/scripts/publish/*.mmdb GeoIP/
           git add -A -- GeoIP
 
