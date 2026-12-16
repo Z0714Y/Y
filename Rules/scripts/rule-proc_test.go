@@ -522,3 +522,235 @@ func TestNormalizeOutputForCompare(t *testing.T) {
 		t.Fatal("文件头部动态字段变化应被忽略")
 	}
 }
+
+
+func testBool(value bool) *bool { return &value }
+
+func writeTestConfig(t *testing.T, root string, content string) {
+	t.Helper()
+	path := filepath.Join(root, "Rules", "scripts", "config.json")
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestParseConfigValidation(t *testing.T) {
+	valid := `{"input":[{"name":"local","type":"custom_parser.go","target":"direct","enabled":true,"args":{"path":"Rules/data/direct.txt"}}],"output":[{"target":"direct","args":{"path":"Rules/Direct.txt"}}]}`
+	tests := []struct {
+		name    string
+		data    []byte
+		wantErr bool
+	}{
+		{name: "valid", data: []byte(valid)},
+		{name: "unknown field", data: []byte(strings.Replace(valid, "\"name\":\"local\"", "\"name\":\"local\",\"unknown\":true", 1)), wantErr: true},
+		{name: "multiple values", data: []byte(valid + ` {}`), wantErr: true},
+		{name: "invalid JSON", data: []byte(`{"input":[}`), wantErr: true},
+		{name: "missing arrays", data: []byte(`{}`), wantErr: true},
+		{name: "empty input", data: []byte(`{"input":[],"output":[]}`), wantErr: true},
+		{name: "invalid UTF-8", data: []byte{0xff}, wantErr: true},
+		{name: "oversized", data: append([]byte(valid), bytes.Repeat([]byte(" "), (1<<20)+1)...), wantErr: true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := parseConfig(tt.data)
+			if (err != nil) != tt.wantErr {
+				t.Fatalf("parseConfig() error = %v, wantErr %v", err, tt.wantErr)
+			}
+		})
+	}
+}
+
+func TestValidateConfigRejectsUnsafeAndConflictingPaths(t *testing.T) {
+	root := t.TempDir()
+	base := func() configFile {
+		return configFile{
+			Input: []inputConfig{{
+				Name: "local", Type: "custom_parser.go", Target: "direct",
+				Enabled: testBool(true), Args: inputConfigArgs{Path: "Rules/data/direct.txt"},
+			}},
+			Output: []outputConfig{{Target: "direct", Args: outputConfigArgs{Path: "Rules/Direct.txt"}}},
+		}
+	}
+	tests := []struct {
+		name string
+		edit func(*configFile)
+	}{
+		{name: "invalid output target", edit: func(c *configFile) { c.Output[0].Target = "Direct" }},
+		{name: "duplicate output", edit: func(c *configFile) { c.Output = append(c.Output, c.Output[0]) }},
+		{name: "missing output path", edit: func(c *configFile) { c.Output[0].Args.Path = "" }},
+		{name: "output traversal", edit: func(c *configFile) { c.Output[0].Args.Path = "../Direct.txt" }},
+		{name: "output overlaps input", edit: func(c *configFile) { c.Output[0].Args.Path = "Rules/data" }},
+		{name: "output in protected scripts", edit: func(c *configFile) { c.Output[0].Args.Path = "Rules/scripts/output.txt" }},
+		{name: "duplicate input", edit: func(c *configFile) { c.Input = append(c.Input, c.Input[0]) }},
+		{name: "missing enabled", edit: func(c *configFile) { c.Input[0].Enabled = nil }},
+		{name: "unknown target", edit: func(c *configFile) { c.Input[0].Target = "proxy" }},
+		{name: "both input paths", edit: func(c *configFile) { c.Input[0].Args.URI = "https://example.com/rules" }},
+		{name: "missing input path", edit: func(c *configFile) { c.Input[0].Args.Path = "" }},
+		{name: "invalid input name", edit: func(c *configFile) { c.Input[0].Name = "Local-Input" }},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			cfg := base()
+			tt.edit(&cfg)
+			if _, err := validateConfig(root, cfg); err == nil {
+				t.Fatal("validateConfig() unexpectedly succeeded")
+			}
+		})
+	}
+}
+
+func TestLoadConfigWithHTTPRespectsEnabledAndReportsInvalidURI(t *testing.T) {
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "Rules", "data"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "Rules", "data", "direct.txt"), []byte("DOMAIN,example.com\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	config := `{
+		"input": [
+			{"name":"geoip","type":"geoip","target":"direct","enabled":true},
+			{"name":"local","type":"custom_parser.go","target":"direct","enabled":true,"args":{"path":"Rules/data/direct.txt"}},
+			{"name":"disabled","type":"custom_parser.go","target":"direct","enabled":false,"args":{"path":"Rules/data/direct.txt"}},
+			{"name":"remote","type":"custom_parser.go","target":"direct","enabled":true,"args":{"uri":"ftp://example.com/rules"}}
+		],
+		"output": [{"target":"direct","args":{"path":"Rules/Direct.txt"}}]
+	}`
+	writeTestConfig(t, root, config)
+
+	cfg, loaded, outputs, err := loadConfigWithHTTP(root, buildHTTPHelpers())
+	if err != nil {
+		t.Fatalf("loadConfigWithHTTP() error = %v", err)
+	}
+	if len(cfg.Input) != 4 || len(outputs) != 1 {
+		t.Fatalf("loaded config sizes = input %d, output %d", len(cfg.Input), len(outputs))
+	}
+	if len(loaded) != 3 {
+		t.Fatalf("loaded sources = %d, want 3 enabled sources", len(loaded))
+	}
+	if _, ok := loaded["disabled"]; ok {
+		t.Fatal("disabled source was loaded")
+	}
+	if got := loaded["local"].Lines; !reflect.DeepEqual(got, []string{"DOMAIN,example.com"}) {
+		t.Fatalf("local source lines = %#v", got)
+	}
+	if loaded["remote"].Error == "" {
+		t.Fatal("invalid remote URI was not recorded as a source error")
+	}
+	if loaded["geoip"].Error != "" {
+		t.Fatalf("built-in GeoIP source has error: %s", loaded["geoip"].Error)
+	}
+}
+
+func TestSafePathRejectsTraversalAndSymlinks(t *testing.T) {
+	root := t.TempDir()
+	if _, err := safePath(root, "../outside"); err == nil {
+		t.Fatal("safePath() accepted a path escaping the repository")
+	}
+	if _, err := safePath(root, filepath.Join(string(filepath.Separator), "outside")); err == nil {
+		t.Fatal("safePath() accepted an absolute path")
+	}
+	if _, err := safePath(root, "."); err == nil {
+		t.Fatal("safePath() accepted the repository root")
+	}
+
+	outside := t.TempDir()
+	if err := os.Symlink(outside, filepath.Join(root, "linked")); err != nil {
+		t.Skipf("symlinks unavailable: %v", err)
+	}
+	if _, err := safePath(root, filepath.Join("linked", "file.txt")); err == nil {
+		t.Fatal("safePath() accepted a path through a symbolic link")
+	}
+}
+
+func TestWriteAtomicFileReplacesContent(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "nested", "rules.txt")
+	if err := writeAtomicFile(path, []byte("first\n")); err != nil {
+		t.Fatalf("first writeAtomicFile() error = %v", err)
+	}
+	if err := writeAtomicFile(path, []byte("second\n")); err != nil {
+		t.Fatalf("second writeAtomicFile() error = %v", err)
+	}
+	content, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(content) != "second\n" {
+		t.Fatalf("file content = %q, want second line", content)
+	}
+	entries, err := os.ReadDir(filepath.Dir(path))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 1 || entries[0].Name() != "rules.txt" {
+		t.Fatalf("temporary files were not cleaned up: %#v", entries)
+	}
+}
+
+func TestCalculateOutputStatisticsAndHeader(t *testing.T) {
+	data := &dataSet{
+		Entries: []entry{
+			{Rule: "DOMAIN,keep.example"},
+			{Rule: "DOMAIN,removed.example"},
+		},
+		Removed: map[int]bool{1: true},
+		Upstream: []string{"GEOIP,CN"},
+		Old: []string{"DOMAIN,keep.example", "DOMAIN,old.example"},
+		SourceReports: []sourceReport{
+			{Type: "custom_a", Kind: "本地", Count: 2, Status: "成功"},
+			{Type: "custom_b", Kind: "本地", Count: 3, Status: "成功"},
+			{Type: "remote", Kind: "远程", Count: 1, Status: "成功"},
+			{Type: "failed", Kind: "远程", Count: 99, Status: "失败"},
+		},
+	}
+	stats := calculateOutputStatistics(data)
+	if stats.Added != 1 || stats.Removed != 1 {
+		t.Fatalf("added/removed = %d/%d, want 1/1", stats.Added, stats.Removed)
+	}
+	if len(stats.NewRules) != 2 || stats.TypeCounts["DOMAIN"] != 1 || stats.TypeCounts["GEOIP"] != 1 {
+		t.Fatalf("unexpected statistics: %#v", stats)
+	}
+	if stats.SourceSummary != "自定义:5条 + remote:1条" {
+		t.Fatalf("source summary = %q", stats.SourceSummary)
+	}
+	header := buildOutputHeader("Direct.txt", stats, "2026-12-16 12:00:00")
+	joined := strings.Join(header, "\n")
+	for _, want := range []string{
+		"# NAME: Direct.txt", "# UPDATED: 2026-12-16 12:00:00",
+		"# DOMAIN: 1", "# GEOIP: 1", "# ADDED: 1", "# REMOVED: 1",
+		"# TOTAL: 2 (自定义:5条 + remote:1条)",
+	} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("header does not contain %q", want)
+		}
+	}
+}
+
+func TestWriteOutputFileWritesHeaderAndRules(t *testing.T) {
+	silenceRuleProcLog(t)
+	path := filepath.Join(t.TempDir(), "Direct.txt")
+	stats := outputStatistics{
+		NewRules: map[string]bool{"DOMAIN,example.com": true, "GEOIP,CN": true},
+		TypeCounts: map[string]int{"DOMAIN": 1, "GEOIP": 1},
+	}
+	body := []string{"DOMAIN,example.com", "GEOIP,CN"}
+	if err := writeOutputFile(path, body, nil, stats, "2026-12-16 12:00:00"); err != nil {
+		t.Fatalf("writeOutputFile() error = %v", err)
+	}
+	content, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	value := string(content)
+	for _, want := range []string{
+		"# NAME: Direct.txt", "# DOMAIN: 1", "# GEOIP: 1",
+		"DOMAIN,example.com", "\n\nGEOIP,CN\n",
+	} {
+		if !strings.Contains(value, want) {
+			t.Errorf("output does not contain %q", want)
+		}
+	}
+}
