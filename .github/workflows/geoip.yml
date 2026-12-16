@@ -260,9 +260,9 @@ jobs:
           }
 
           RELEASE_ASSETS=()
-          for name in cn-private.mmdb asn.mmdb; do
+          for name in cn.mmdb asn.mmdb; do
             case "$name:$CN_REBUILT:$ASN_REBUILT" in
-              cn-private.mmdb:true:*) test -s "GeoIP/scripts/release/$name" || exit 1; RELEASE_ASSETS+=("GeoIP/scripts/release/$name") ;;
+              cn.mmdb:true:*) test -s "GeoIP/scripts/release/$name" || exit 1; RELEASE_ASSETS+=("GeoIP/scripts/release/$name") ;;
               asn.mmdb:*:true) test -s "GeoIP/scripts/release/$name" || exit 1; RELEASE_ASSETS+=("GeoIP/scripts/release/$name") ;;
               *) test ! -e "GeoIP/scripts/release/$name" || {
                    echo "Unexpected Release asset: $name" >&2
@@ -330,14 +330,14 @@ jobs:
           git -C "$R_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           R_OLD_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
 
-          for name in cn-private.mmdb asn.mmdb; do
+          for name in cn.mmdb asn.mmdb; do
             test -s "GeoIP/scripts/publish/$name" || {
               echo "::error::Missing published database: $name"
               exit 1
             }
             cp "GeoIP/scripts/publish/$name" "$R_DIR/$name"
           done
-          git -C "$R_DIR" add -- cn-private.mmdb asn.mmdb
+          git -C "$R_DIR" add -- cn.mmdb asn.mmdb
 
           R_UPDATED=true
           if git -C "$R_DIR" diff --cached --quiet; then
@@ -394,8 +394,8 @@ jobs:
           TAG="GeoIP-$VERSION-$COUNT"
 
           NOTES="Build time: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S CST')"
-          for name in cn-private.mmdb asn.mmdb; do
-            if [[ "$name" == cn-private.mmdb && "$CN_REBUILT" == true || "$name" == asn.mmdb && "$ASN_REBUILT" == true ]]; then
+          for name in cn.mmdb asn.mmdb; do
+            if [[ "$name" == cn.mmdb && "$CN_REBUILT" == true || "$name" == asn.mmdb && "$ASN_REBUILT" == true ]]; then
               NOTES+=$'\n'"$name SHA-256: $(sha256sum "GeoIP/scripts/release/$name" | awk '{print $1}')"
               NOTES+=$'\n'"$name: built in this run"
             elif [[ -s "GeoIP/scripts/publish/$name" ]]; then
