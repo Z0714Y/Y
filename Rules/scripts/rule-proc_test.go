@@ -117,6 +117,7 @@ func TestRemoteSourcePriority(t *testing.T) {
 
 func TestPrepareBodyMergesAndSortsRules(t *testing.T) {
 	data := &dataSet{
+		Output:   outputConfig{Name: "direct"},
 		Sections: []section{{Comments: []string{"// retained comment"}}},
 		Entries: []entry{
 			{Rule: "IP-CIDR,192.0.2.0/24"},
@@ -125,16 +126,16 @@ func TestPrepareBodyMergesAndSortsRules(t *testing.T) {
 			{Rule: "DOMAIN,removed.example"},
 		},
 		Removed:  map[int]bool{3: true},
-		Upstream: []string{"GEOIP,CN"},
+		Upstream: []string{"GEOIP,CN", "GEOIP,PRIVATE"},
 	}
 	prepareBody(data)
 	want := []string{
 		"// retained comment",
+		"GEOIP,CN",
+		"GEOIP,PRIVATE",
 		"DOMAIN,example.com",
 		"DOMAIN-SUFFIX,example.com",
 		"IP-CIDR,192.0.2.0/24",
-		"GEOIP,CN",
-		"GEOIP,PRIVATE",
 	}
 	if !reflect.DeepEqual(data.Body, want) {
 		t.Fatalf("body = %#v, want %#v", data.Body, want)
