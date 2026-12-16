@@ -302,59 +302,38 @@ func loadConfig(root string) (configFile, map[string]sourceData, []outputConfig,
 	return loadConfigWithHTTP(root, buildHTTPHelpers())
 }
 
-// loadConfigWithHTTP 读取配置并校验输入、输出来源。
-func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]sourceData, []outputConfig, error) {
-	sourceTypePattern := regexp.MustCompile("^[a-z][a-z0-9_]*$")
-	// 按指定上限读取文件，避免不受控的内存分配。
-	readLimitedFile := func(path string, limit int64) ([]byte, error) {
-		file, err := os.Open(path)
-		if err != nil {
-			return nil, err
-		}
-		content, readErr := io.ReadAll(io.LimitReader(file, limit+1))
-		closeErr := file.Close()
-		if readErr != nil {
-			return nil, readErr
-		}
-		if closeErr != nil {
-			return nil, closeErr
-		}
-		if int64(len(content)) > limit {
-			return nil, fmt.Errorf("file exceeds %d-byte limit: %s", limit, path)
-		}
-		return content, nil
-	}
-	// 加载并解析配置文件。
+// parseConfig 严格解析 JSON 并检查基本结构。
+func parseConfig(data []byte) (configFile, error) {
 	var cfg configFile
-	configPath, err := safePath(root, "Rules/scripts/config.json")
-	if err != nil {
-		return cfg, nil, nil, err
+	if len(data) > 1<<20 {
+		return cfg, fmt.Errorf("config.json exceeds 1 MiB")
 	}
-	b, err := readLimitedFile(configPath, 1<<20)
-	if err != nil {
-		return cfg, nil, nil, err
+	if !utf8.Valid(data) {
+		return cfg, fmt.Errorf("config.json is not valid UTF-8")
 	}
-	if !utf8.Valid(b) {
-		return cfg, nil, nil, fmt.Errorf("config.json is not valid UTF-8")
-	}
-	decoder := json.NewDecoder(bytes.NewReader(b))
+	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	if err = decoder.Decode(&cfg); err != nil {
-		return cfg, nil, nil, err
+	if err := decoder.Decode(&cfg); err != nil {
+		return cfg, err
 	}
-	if err = decoder.Decode(new(any)); err != io.EOF {
+	if err := decoder.Decode(new(any)); err != io.EOF {
 		if err == nil {
 			err = fmt.Errorf("config.json contains multiple JSON values")
 		}
-		return cfg, nil, nil, err
+		return cfg, err
 	}
 	if cfg.Input == nil || cfg.Output == nil {
-		return cfg, nil, nil, fmt.Errorf("config.json must contain input and output arrays")
+		return cfg, fmt.Errorf("config.json must contain input and output arrays")
 	}
 	if len(cfg.Input) == 0 {
-		return cfg, nil, nil, fmt.Errorf("config.json input must be a non-empty array")
+		return cfg, fmt.Errorf("config.json input must be a non-empty array")
 	}
-	// 校验输出目标和路径。
+	return cfg, nil
+}
+
+// validateConfig 校验输入、输出字段及路径关系。
+func validateConfig(root string, cfg configFile) ([]outputConfig, error) {
+	sourceTypePattern := regexp.MustCompile("^[a-z][a-z0-9_]*$")
 	pathContains := func(parent, child string) bool {
 		relative, err := filepath.Rel(parent, child)
 		return err == nil && (relative == "." || relative != ".." && !strings.HasPrefix(relative, ".."+string(os.PathSeparator)))
@@ -364,21 +343,21 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 	outputs := make([]outputConfig, 0, len(cfg.Output))
 	for _, output := range cfg.Output {
 		if !sourceTypePattern.MatchString(output.Target) {
-			return cfg, nil, nil, fmt.Errorf("invalid output target: %q", output.Target)
+			return nil, fmt.Errorf("invalid output target: %q", output.Target)
 		}
 		if _, exists := outputsByName[output.Target]; exists {
-			return cfg, nil, nil, fmt.Errorf("duplicate output target: %s", output.Target)
+			return nil, fmt.Errorf("duplicate output target: %s", output.Target)
 		}
 		if output.Args.Path == "" {
-			return cfg, nil, nil, fmt.Errorf("output %s must define args.path", output.Target)
+			return nil, fmt.Errorf("output %s must define args.path", output.Target)
 		}
 		path, err := safePath(root, output.Args.Path)
 		if err != nil {
-			return cfg, nil, nil, err
+			return nil, err
 		}
 		for _, existing := range outputPaths {
 			if pathContains(existing, path) || pathContains(path, existing) {
-				return cfg, nil, nil, fmt.Errorf("output paths overlap: %s and %s", existing, path)
+				return nil, fmt.Errorf("output paths overlap: %s and %s", existing, path)
 			}
 		}
 		outputPaths = append(outputPaths, path)
@@ -390,32 +369,32 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 	inputPaths := make(map[string]bool, len(cfg.Input))
 	for _, in := range cfg.Input {
 		if !sourceTypePattern.MatchString(in.Name) {
-			return cfg, nil, nil, fmt.Errorf("invalid input name: %q", in.Name)
+			return nil, fmt.Errorf("invalid input name: %q", in.Name)
 		}
 		if inputNames[in.Name] {
-			return cfg, nil, nil, fmt.Errorf("duplicate input name: %s", in.Name)
+			return nil, fmt.Errorf("duplicate input name: %s", in.Name)
 		}
 		inputNames[in.Name] = true
 		if in.Enabled == nil {
-			return cfg, nil, nil, fmt.Errorf("input %s must define enabled", in.Name)
+			return nil, fmt.Errorf("input %s must define enabled", in.Name)
 		}
 		if strings.TrimSpace(in.Type) == "" {
-			return cfg, nil, nil, fmt.Errorf("input %s must define a type", in.Name)
+			return nil, fmt.Errorf("input %s must define a type", in.Name)
 		}
 		if _, exists := outputsByName[in.Target]; !exists {
-			return cfg, nil, nil, fmt.Errorf("input %s references unknown target: %s", in.Name, in.Target)
+			return nil, fmt.Errorf("input %s references unknown target: %s", in.Name, in.Target)
 		}
 		if in.Type == "geoip" {
 			if in.Target != "direct" || in.Args.Path != "" || in.Args.URI != "" {
-				return cfg, nil, nil, fmt.Errorf("input %s: geoip requires output direct and no args", in.Name)
+				return nil, fmt.Errorf("input %s: geoip requires output direct and no args", in.Name)
 			}
 		} else if (in.Args.Path == "") == (in.Args.URI == "") {
-			return cfg, nil, nil, fmt.Errorf("input %s must define exactly one of args.path or args.uri", in.Name)
+			return nil, fmt.Errorf("input %s must define exactly one of args.path or args.uri", in.Name)
 		}
 		if in.Args.Path != "" {
 			path, err := safePath(root, in.Args.Path)
 			if err != nil {
-				return cfg, nil, nil, err
+				return nil, err
 			}
 			inputPaths[path] = true
 		}
@@ -425,24 +404,54 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 	for _, relative := range []string{"Rules/scripts", "Rules/reports", "Rules/data/v2fly"} {
 		protected, err := safePath(root, relative)
 		if err != nil {
-			return cfg, nil, nil, err
+			return nil, err
 		}
 		protectedDirs = append(protectedDirs, protected)
 	}
 	for _, path := range outputPaths {
 		if pathContains(path, configPath) || pathContains(configPath, path) {
-			return cfg, nil, nil, fmt.Errorf("output path conflicts with the configuration file: %s", path)
+			return nil, fmt.Errorf("output path conflicts with the configuration file: %s", path)
 		}
 		for inputPath := range inputPaths {
 			if pathContains(path, inputPath) || pathContains(inputPath, path) {
-				return cfg, nil, nil, fmt.Errorf("output path conflicts with an input file: %s", path)
+				return nil, fmt.Errorf("output path conflicts with an input file: %s", path)
 			}
 		}
 		for _, protected := range protectedDirs {
 			if pathContains(protected, path) || pathContains(path, protected) {
-				return cfg, nil, nil, fmt.Errorf("output path overlaps a protected directory: %s", path)
+				return nil, fmt.Errorf("output path overlaps a protected directory: %s", path)
 			}
 		}
+	}
+	return outputs, nil
+}
+
+// loadConfigWithHTTP 读取配置并校验输入、输出来源。
+func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]sourceData, []outputConfig, error) {
+	// 读取配置文件。
+	configPath, err := safePath(root, "Rules/scripts/config.json")
+	if err != nil {
+		return configFile{}, nil, nil, err
+	}
+	file, err := os.Open(configPath)
+	if err != nil {
+		return configFile{}, nil, nil, err
+	}
+	data, readErr := io.ReadAll(io.LimitReader(file, (1<<20)+1))
+	closeErr := file.Close()
+	if readErr != nil {
+		return configFile{}, nil, nil, readErr
+	}
+	if closeErr != nil {
+		return configFile{}, nil, nil, closeErr
+	}
+	cfg, err := parseConfig(data)
+	if err != nil {
+		return cfg, nil, nil, err
+	}
+	outputs, err := validateConfig(root, cfg)
+	if err != nil {
+		return cfg, nil, nil, err
 	}
 	// 加载启用的来源并保留配置顺序。
 	loaded := make(map[string]sourceData, len(cfg.Input))
