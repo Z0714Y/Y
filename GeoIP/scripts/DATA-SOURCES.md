@@ -14,7 +14,7 @@ This file records the upstream sources referenced by `config.json`. It is an inf
 | [17mon/china_ip_list](https://github.com/17mon/china_ip_list) | China IPv4 ranges | CC BY-NC-SA 4.0, as stated in the upstream README | NonCommercial and ShareAlike conditions apply. |
 | [metowolf/iplist](https://github.com/metowolf/iplist) | China IPv4 ranges | No explicit data license identified in the upstream README or repository LICENSE file checked for this inventory | The upstream README attributes data to OpenIPDB and references IPinfo and bgp.tools. Public availability alone does not establish redistribution permission. |
 | [ispip.clang.cn](https://ispip.clang.cn/) | China IPv4 and IPv6 ranges | No explicit data license identified | Public availability alone does not establish redistribution permission. |
-| Project-maintained special-purpose ranges | `PRIVATE` category in `cn-private.mmdb` | Project-maintained data; individual source and rights should be assessed where applicable | Includes special-purpose ranges beyond RFC 1918 private-use addresses. |
+| Project-maintained special-purpose ranges | `PRIVATE` category in `cn.mmdb` | Project-maintained data; individual source and rights should be assessed where applicable | Includes special-purpose ranges beyond RFC 1918 private-use addresses. |
 
 ## Important notes
 
