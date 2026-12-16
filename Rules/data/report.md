@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-16 15:04:07（北京时间）
+> 更新时间：2026-12-16 15:13:24（北京时间）
 
 ## 数据源
 
@@ -11,6 +11,7 @@
 | <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35653</small> | <small>0</small> |
 | <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1374</small> | <small>279</small> |
 | <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
+| <small>GEOIP</small> | <small>内置</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1</small> | <small>1</small> |
 
 ### 异常与处理详情
 
@@ -300,6 +301,10 @@
 <p>异常：URL 规则 "|http://zhongguo.ca" 使用精确匹配，域名规则无法准确表达，已跳过</p>
 </details></li>
 </ul>
+
+**`GEOIP` · 处理详情（1 项）**
+
+<p>异常：第 2 条规则 "GEOIP,PRIVATE"：解析器返回了无效规则</p>
 
 ## 规则冲突
 
