@@ -1,9 +1,11 @@
 {
-  "sources": [
+  "input": [
     {
       "name": "kelee",
-      "key": "ke",
+      "type": "http",
       "target": "Res/vendor/source/kelee",
+      "enabled": true,
+      "key": "ke",
       "ua": "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0",
       "files": {
         "https://kelee.one/Resource/JavaScript/Weibo/Weibo_remove_ads.js": "js/weibo.js",
@@ -26,8 +28,10 @@
     },
     {
       "name": "RuCu6",
-      "key": "ru",
+      "type": "http",
       "target": "Res/vendor/source/RuCu6",
+      "enabled": true,
+      "key": "ru",
       "ua": "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0",
       "files": {
         "https://rucu6.pages.dev/Plugins/youtube_gholts.lpx": "config/youtube.lpx",
@@ -57,8 +61,10 @@
     },
     {
       "name": "ddgksf2013",
-      "key": "dd",
+      "type": "github",
       "target": "Res/vendor/source/ddgksf2013",
+      "enabled": true,
+      "key": "dd",
       "ua": "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)",
       "files": {
         "https://ddgksf2013.top/rewrite/WeiboEnhanced.conf": "config/WeiboEnhanced.conf",
@@ -218,8 +224,10 @@
     },
     {
       "name": "KOP-XIAO",
-      "key": "ko",
+      "type": "github",
       "target": "Res/vendor/source/KOP-XIAO",
+      "enabled": true,
+      "key": "ko",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js": "js/resource-parser.js",
@@ -229,8 +237,10 @@
     },
     {
       "name": "zmqcherish",
-      "key": "zm",
+      "type": "github",
       "target": "Res/vendor/source/zmqcherish",
+      "enabled": true,
+      "key": "zm",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/zmqcherish/proxy-script/refs/heads/main/weibo.conf": "config/weibo.conf",
@@ -246,8 +256,10 @@
     },
     {
       "name": "fmz200",
-      "key": "fm",
+      "type": "github",
       "target": "Res/vendor/source/fmz200",
+      "enabled": true,
+      "key": "fm",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js": "js/weibo.js",
@@ -268,8 +280,10 @@
     },
     {
       "name": "app2smile",
-      "key": "ap",
+      "type": "github",
       "target": "Res/vendor/source/app2smile",
+      "enabled": true,
+      "key": "ap",
       "ua": "",
       "files": {
         "https://github.com/app2smile/rules/raw/refs/heads/master/module/tieba-qx.conf": "config/tieba-qx.conf",
@@ -321,8 +335,10 @@
     },
     {
       "name": "kokoryh",
-      "key": "ry",
+      "type": "github",
       "target": "Res/vendor/source/kokoryh",
+      "enabled": true,
+      "key": "ry",
       "ua": "",
       "files": {
         "https://github.com/kokoryh/Sparkle/raw/master/release/loon/plugin/bilibili.lpx": "config/bilibili.lpx",
@@ -343,8 +359,10 @@
     },
     {
       "name": "dcpengx",
-      "key": "dc",
+      "type": "github",
       "target": "Res/vendor/source/dcpengx",
+      "enabled": true,
+      "key": "dc",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/dcpengx/Loon/main/plugin/Streamingcheck/Streaming_check.plugin": "config/Streaming_check.plugin",
@@ -356,8 +374,10 @@
     },
     {
       "name": "Peng-YM",
-      "key": "pe",
+      "type": "github",
       "target": "Res/vendor/source/Peng-YM",
+      "enabled": true,
+      "key": "pe",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.js": "js/github-private-repo.js",
@@ -369,8 +389,10 @@
     },
     {
       "name": "VirgilClyne",
-      "key": "vi",
+      "type": "github",
       "target": "Res/vendor/source/VirgilClyne",
+      "enabled": true,
+      "key": "vi",
       "ua": "",
       "files": {
         "https://github.com/Biliverse/ADBlock/releases/latest/download/BiliBili.ADBlock.plugin": "config/BiliBili.ADBlock.plugin",
@@ -456,8 +478,10 @@
     },
     {
       "name": "Maasea",
-      "key": "ma",
+      "type": "github",
       "target": "Res/vendor/source/Maasea",
+      "enabled": true,
+      "key": "ma",
       "ua": "",
       "files": {
         "https://github.com/Maasea/sgmodule/raw/master/YouTube.Enhance.sgmodule": "config/YouTube.Enhance.sgmodule",
@@ -482,8 +506,10 @@
     },
     {
       "name": "ZenmoFeiShi",
-      "key": "ze",
+      "type": "github",
       "target": "Res/vendor/source/ZenmoFeiShi",
+      "enabled": true,
+      "key": "ze",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Youtube.snippet": "config/Youtube.snippet",
@@ -549,8 +575,10 @@
     },
     {
       "name": "Hey-sayiwanna",
-      "key": "he",
+      "type": "github",
       "target": "Res/vendor/source/Hey-sayiwanna",
+      "enabled": true,
+      "key": "he",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/AppleDirect.sgmodule": "config/AppleDirect.sgmodule",
@@ -592,8 +620,10 @@
     },
     {
       "name": "IBL3ND",
-      "key": "ib",
+      "type": "github",
       "target": "Res/vendor/source/IBL3ND",
+      "enabled": true,
+      "key": "ib",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/IBL3ND/module/main/AAA.js": "js/aaa.js",
@@ -672,8 +702,10 @@
     },
     {
       "name": "MaYIHEI",
-      "key": "my",
+      "type": "github",
       "target": "Res/vendor/source/MaYIHEI",
+      "enabled": true,
+      "key": "my",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/MaYIHEI/paperclip/main/app/agentrouter/agentrouter.js": "js/agentrouter.js",
@@ -752,8 +784,10 @@
     },
     {
       "name": "Roddy-D",
-      "key": "rd",
+      "type": "github",
       "target": "Res/vendor/source/Roddy-D",
+      "enabled": true,
+      "key": "rd",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/Roddy-D/Loon_plugins/main/plugin/ddg_ua_change.lpx": "config/ddg-ua-change.lpx",
@@ -770,8 +804,10 @@
     },
     {
       "name": "Yu9191",
-      "key": "yu",
+      "type": "github",
       "target": "Res/vendor/source/Yu9191",
+      "enabled": true,
+      "key": "yu",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/Yu9191/Rewrite/main/1808/1808.sgmodule": "config/1808.sgmodule",
@@ -1181,8 +1217,10 @@
     },
     {
       "name": "blackmatrix7",
-      "key": "bm",
+      "type": "github",
       "target": "Res/vendor/source/blackmatrix7",
+      "enabled": true,
+      "key": "bm",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Loon/Advertising/Advertising.plugin": "config/Advertising.plugin",
@@ -1257,8 +1295,10 @@
     },
     {
       "name": "chavyleung",
-      "key": "ch",
+      "type": "github",
       "target": "Res/vendor/source/chavyleung",
+      "enabled": true,
+      "key": "ch",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/chavyleung/scripts/master/Env.js": "js/env.js",
@@ -1426,8 +1466,10 @@
     },
     {
       "name": "gholts",
-      "key": "gh",
+      "type": "github",
       "target": "Res/vendor/source/gholts",
+      "enabled": true,
+      "key": "gh",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/gholts/surge/main/modules/aws-lightsail-bandwidth-panel.sgmodule": "config/aws-lightsail-bandwidth-panel.sgmodule",
@@ -1462,8 +1504,10 @@
     },
     {
       "name": "Script-Hub",
-      "key": "sh",
+      "type": "github",
       "target": "Res/vendor/source/Script-Hub",
+      "enabled": true,
+      "key": "sh",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.egern.yaml": "config/script-hub.egern.yaml",
@@ -1482,8 +1526,10 @@
     },
     {
       "name": "Biliverse",
-      "key": "bu",
+      "type": "github",
       "target": "Res/vendor/source/Biliverse",
+      "enabled": true,
+      "key": "bu",
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/Biliverse/ADBlock/main/modules/BiliBili.ADBlock.Workers.plugin": "config/BiliBili.ADBlock.Workers.plugin",
