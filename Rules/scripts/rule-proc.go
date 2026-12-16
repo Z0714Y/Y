@@ -1128,17 +1128,17 @@ func convertLoonRules(rules []string) []string {
 // 保存数据源的远程地址或本地文件路径。
 // 定义一个输入源及其类型、目标和读取参数。
 type inputConfig struct {
-	Name    string     `json:"name"`
-	Type    string     `json:"type"`
-	Target  string     `json:"target"`
-	Enabled *bool      `json:"enabled"`
+	Name    string `json:"name"`
+	Type    string `json:"type"`
+	Target  string `json:"target"`
+	Enabled *bool  `json:"enabled"`
 	URI     string `json:"uri"`
 	Path    string `json:"path"`
 }
 
 // 定义一个输出目标及其生成路径。
 type outputConfig struct {
-	Target string     `json:"target"`
+	Target string `json:"target"`
 	Path   string `json:"path"`
 }
 
