@@ -951,3 +951,64 @@ func TestWriteOutputFileSkipsUnchangedAndHonorsForce(t *testing.T) {
 		t.Fatal("forced update did not refresh the output header")
 	}
 }
+
+
+func TestHTTPSourceRejectsUnsafeRedirectAndOversizedResponse(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/redirect":
+			http.Redirect(w, r, "http://example.com/rules", http.StatusFound)
+		case "/large":
+			w.Header().Set("Content-Length", "134217729")
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+
+	helpers := buildHTTPHelpers()
+	if _, err := helpers.fetchSource(server.URL + "/redirect"); err == nil ||
+		!strings.Contains(err.Error(), "refusing unsafe source redirect") {
+		t.Fatalf("unsafe redirect error = %v", err)
+	}
+	if _, err := helpers.fetchSourceRaw(server.URL + "/large"); err == nil ||
+		!strings.Contains(err.Error(), "exceeds 128 MiB limit") {
+		t.Fatalf("oversized response error = %v", err)
+	}
+}
+
+func TestWriteSourceReportsPreservesConflictSection(t *testing.T) {
+	root := t.TempDir()
+	path := filepath.Join(root, "Rules", "data", "report.md")
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		t.Fatal(err)
+	}
+	previous := "# Existing report\n\n## 规则冲突\n\nExisting conflict details.\n"
+	if err := os.WriteFile(path, []byte(previous), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	data := &dataSet{
+		SourceReports: []sourceReport{{
+			Type: "custom_direct", Kind: "本地", Status: "成功", Count: 2,
+		}},
+	}
+	if err := writeSourceReports(root, []*dataSet{data}); err != nil {
+		t.Fatalf("writeSourceReports() error = %v", err)
+	}
+	content, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	value := string(content)
+	for _, want := range []string{
+		"# 规则处理报告",
+		"custom<br>direct",
+		"## 规则冲突",
+		"Existing conflict details.",
+	} {
+		if !strings.Contains(value, want) {
+			t.Errorf("updated report does not contain %q", want)
+		}
+	}
+}
