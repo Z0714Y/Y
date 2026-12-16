@@ -72,15 +72,23 @@ func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
 	}
 	for _, item := range cases {
 		t.Run(item.name, func(t *testing.T) {
-			if _, err := parseConfig([]byte(item.data)); err == nil {
+			config, err := parseConfig([]byte(item.data))
+			if err == nil {
+				err = validateConfig(config)
+			}
+			if err == nil {
 				t.Fatal("invalid configuration was accepted")
 			}
 		})
 	}
-	if _, err := parseConfig([]byte(valid)); err != nil {
-		t.Fatalf("valid configuration was rejected: %v", err)
+	config, err := parseConfig([]byte(valid))
+	if err != nil {
+		t.Fatalf("valid configuration failed to parse: %v", err)
 	}
-	if _, err := parseConfig(append([]byte(valid), 0xff)); err == nil {
+	if err := validateConfig(config); err != nil {
+		t.Fatalf("valid configuration failed validation: %v", err)
+	}
+		if _, err := parseConfig(append([]byte(valid), 0xff)); err == nil {
 		t.Fatal("invalid UTF-8 was accepted")
 	}
 	if _, err := parseConfig(make([]byte, (1<<20)+1)); err == nil {
