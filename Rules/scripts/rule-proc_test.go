@@ -839,3 +839,115 @@ func TestBuildDataWithHTTPCombinesLocalAndGeoIP(t *testing.T) {
 		t.Fatalf("unexpected build status: incomplete=%v reports=%#v", data.Incomplete, data.SourceReports)
 	}
 }
+
+
+func TestLoadConfigWithHTTPMissingLocalInput(t *testing.T) {
+	root := t.TempDir()
+	config := `{
+		"input": [{
+			"name": "local",
+			"type": "custom_parser.go",
+			"target": "direct",
+			"enabled": true,
+			"args": {"path": "Rules/data/missing.txt"}
+		}],
+		"output": [{"target": "direct", "args": {"path": "Rules/Direct.txt"}}]
+	}`
+	writeTestConfig(t, root, config)
+
+	_, loaded, _, err := loadConfigWithHTTP(root, buildHTTPHelpers())
+	if err != nil {
+		t.Fatalf("loadConfigWithHTTP() should retain source-level errors, got %v", err)
+	}
+	source, ok := loaded["local"]
+	if !ok {
+		t.Fatal("local source is missing from loaded sources")
+	}
+	if source.Error == "" {
+		t.Fatal("missing local input file was not recorded as a source error")
+	}
+}
+
+func TestBuildDataWithHTTPContinuesAfterSourceFailure(t *testing.T) {
+	root := t.TempDir()
+	loaded := map[string]sourceData{
+		"broken": {
+			Config: inputConfig{
+				Name: "broken", Type: "custom_parser.go", Target: "direct",
+				Enabled: testBool(true), Args: inputConfigArgs{URI: "https://example.com/rules"},
+			},
+			Order: 0,
+			Error: "simulated source failure",
+		},
+		"local": {
+			Config: inputConfig{
+				Name: "local", Type: "custom_parser.go", Target: "direct",
+				Enabled: testBool(true), Args: inputConfigArgs{Path: "Rules/data/direct.txt"},
+			},
+			Order: 1,
+			Lines: []string{"DOMAIN,example.com"},
+		},
+	}
+	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "Rules/Direct.txt"}}
+	data, err := buildDataWithHTTP(root, output, loaded, buildHTTPHelpers())
+	if err != nil {
+		t.Fatalf("buildDataWithHTTP() error = %v", err)
+	}
+	if !data.Incomplete {
+		t.Fatal("failed source did not mark the output as incomplete")
+	}
+	if !reflect.DeepEqual(data.Active, []string{"local"}) {
+		t.Fatalf("active sources = %#v, want only local", data.Active)
+	}
+	if len(data.OrderedEntries) != 1 || data.OrderedEntries[0].Rule != "DOMAIN,example.com" {
+		t.Fatalf("successful source rules were not retained: %#v", data.OrderedEntries)
+	}
+	if len(data.SourceReports) != 2 ||
+		data.SourceReports[0].Status != "失败" ||
+		data.SourceReports[1].Status != "成功" {
+		t.Fatalf("source report statuses = %#v", data.SourceReports)
+	}
+}
+
+func TestWriteOutputFileSkipsUnchangedAndHonorsForce(t *testing.T) {
+	silenceRuleProcLog(t)
+	path := filepath.Join(t.TempDir(), "Direct.txt")
+	stats := outputStatistics{
+		NewRules: map[string]bool{"DOMAIN,example.com": true},
+		TypeCounts: map[string]int{"DOMAIN": 1},
+	}
+	body := []string{"DOMAIN,example.com"}
+	initial := append(buildOutputHeader("Direct.txt", stats, "2026-12-15 12:00:00"), body...)
+	initialContent := strings.Join(initial, "\n") + "\n"
+	if err := os.WriteFile(path, []byte(initialContent), 0644); err != nil {
+		t.Fatal(err)
+	}
+	old, err := linesFromFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	t.Setenv("RULE_FORCE_UPDATE", "false")
+	if err := writeOutputFile(path, body, old, stats, "2026-12-16 12:00:00"); err != nil {
+		t.Fatalf("writeOutputFile() error = %v", err)
+	}
+	content, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(content) != initialContent {
+		t.Fatal("unchanged rules unexpectedly rewrote the output file")
+	}
+
+	t.Setenv("RULE_FORCE_UPDATE", "true")
+	if err := writeOutputFile(path, body, old, stats, "2026-12-16 12:00:00"); err != nil {
+		t.Fatalf("forced writeOutputFile() error = %v", err)
+	}
+	content, err = os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(content), "# UPDATED: 2026-12-16 12:00:00") {
+		t.Fatal("forced update did not refresh the output header")
+	}
+}
