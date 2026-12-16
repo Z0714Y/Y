@@ -472,6 +472,18 @@ func prepareBody(d *dataSet) {
 	}
 	rules = append(rules, d.Upstream...)
 	sortRules(rules)
+	if d.Output.Name == "direct" {
+		geoip := []string{}
+		other := rules[:0]
+		for _, rule := range rules {
+			if strings.HasPrefix(rule, "GEOIP,") {
+				geoip = append(geoip, rule)
+			} else {
+				other = append(other, rule)
+			}
+		}
+		rules = append(geoip, other...)
+	}
 	d.Body = append(comments, rules...)
 }
 
