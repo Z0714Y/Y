@@ -189,9 +189,6 @@ func parseConfig(data []byte) (geoIPConfig, error) {
 	if len(config.Input) == 0 {
 		return config, errors.New("config.json: input must be a non-empty array")
 	}
-	if err := validateConfig(config); err != nil {
-		return config, err
-	}
 	return config, nil
 }
 
@@ -205,7 +202,210 @@ func validGeoIPPath(path string) bool {
 
 // validateConfig 校验输入、输出字段及业务关联。
 func validateConfig(config geoIPConfig) error {
-	namePattern := regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
+	namePattern := regexp.MustCompile(`^[a-z][a-z0-9_]*// geoip.go：构建、校验并准备发布定制的中国 IP 与 ASN MaxMind 数据库。
+package main
+
+import (
+	"archive/zip"
+	"bufio"
+	"bytes"
+	"crypto/sha256"
+	"encoding/csv"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"math/big"
+	"net/http"
+	"net/netip"
+	"net/url"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+	"unicode/utf8"
+
+	"github.com/maxmind/mmdbwriter"
+	"github.com/maxmind/mmdbwriter/mmdbtype"
+	"github.com/oschwald/geoip2-golang/v2"
+	"github.com/oschwald/maxminddb-golang/v2"
+	"go4.org/netipx"
+)
+
+// --- 构建结果数据结构 ---
+type databaseResult struct {
+	Success  bool   `json:"success"`
+	Disabled bool   `json:"disabled,omitempty"`
+	Path     string `json:"path,omitempty"`
+	SHA256   string `json:"sha256,omitempty"`
+	Error    string `json:"error,omitempty"`
+}
+
+type buildResult struct {
+	Trigger string         `json:"trigger"`
+	CN      databaseResult `json:"cn"`
+	ASN     databaseResult `json:"asn"`
+}
+
+// --- 全局限制与公共客户端 ---
+const (
+	maxSourceBytes        = 64 * 1024 * 1024
+	maxPrivateSourceBytes = 256 * 1024 * 1024
+	maxArchiveEntryBytes  = 256 * 1024 * 1024
+	maxArchiveBytes       = 512 * 1024 * 1024
+	maxDatabaseBytes      = 70 * 1024 * 1024
+	maxHTTPAttempts       = 3
+	minCNSourceCount      = 2
+	largeDownloadTimeout  = 15 * time.Minute
+)
+
+var (
+	client            = &http.Client{Timeout: 45 * time.Second}
+	errUnsafeRedirect = errors.New("unsafe HTTP redirect")
+)
+
+// --- 程序入口与整体流程调度 ---
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+// run 负责调度数据库构建、校验和发布准备。
+func run() error {
+	// CN 与 ASN 数据库分别构建和校验，互不依赖。
+	if err := os.MkdirAll("output", 0755); err != nil {
+		return err
+	}
+
+	trigger := os.Getenv("GITHUB_EVENT_NAME")
+	if trigger == "" {
+		trigger = "manual"
+	}
+
+	forceUpdate := os.Getenv("FORCE_UPDATE") == "true"
+	result := buildResult{Trigger: trigger}
+	config, configErr := readGeoIPConfig()
+	// CN 与 ASN 并行执行；任意一个构建成功，即可继续发布成功的数据库。
+	var wg sync.WaitGroup
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		if configErr != nil {
+			result.CN = databaseResult{Error: configErr.Error()}
+			return
+		}
+		result.CN = cnBuild(config)
+	}()
+	go func() {
+		defer wg.Done()
+		if configErr != nil {
+			result.ASN = databaseResult{Error: configErr.Error()}
+			return
+		}
+		result.ASN = asnBuild(config)
+	}()
+	wg.Wait()
+
+	if result.CN.Error != "" {
+		fmt.Fprintf(os.Stderr, "CN build failed: %s\n", result.CN.Error)
+		fmt.Fprintf(os.Stdout, "::warning::CN build failed: %s\n", result.CN.Error)
+	}
+	if result.ASN.Error != "" {
+		fmt.Fprintf(os.Stderr, "ASN build failed: %s\n", result.ASN.Error)
+	}
+	writeJobSummary(result)
+	fmt.Printf("CN: %t, ASN: %t\n", result.CN.Success, result.ASN.Success)
+
+	if !result.CN.Success && !result.ASN.Success {
+		if result.CN.Disabled && result.ASN.Disabled {
+			return nil
+		}
+		return errors.New("all enabled database builds failed")
+	}
+	if os.Getenv("GITHUB_ACTIONS") == "true" {
+		if err := preparePublication(result, forceUpdate); err != nil {
+			return fmt.Errorf("publication: %w", err)
+		}
+	}
+	return nil
+}
+
+// --- 数据库配置读取 ---
+// geoIPConfig 定义数据库输入和输出配置。
+type geoIPConfig struct {
+	Input  []geoIPInput  `json:"input"`
+	Output []geoIPOutput `json:"output"`
+}
+type geoIPInput struct {
+	Name    string         `json:"name"`
+	Type    string         `json:"type"`
+	Target  string         `json:"target"`
+	Enabled *bool          `json:"enabled"`
+	Args    geoIPInputArgs `json:"args"`
+}
+type geoIPInputArgs struct {
+	Path       string `json:"path"`
+	Archive    string `json:"archive"`
+	Country    string `json:"country"`
+	IPv4       string `json:"ipv4"`
+	IPv6       string `json:"ipv6"`
+	URI        string `json:"uri"`
+	OnlyIPType string `json:"onlyIPType"`
+	Mark       string `json:"mark"`
+}
+type geoIPOutput struct {
+	Target string          `json:"target"`
+	Args   geoIPOutputArgs `json:"args"`
+}
+type geoIPOutputArgs struct {
+	Path string `json:"path"`
+}
+
+// parseConfig 严格解析 JSON 并检查基本结构。
+func parseConfig(data []byte) (geoIPConfig, error) {
+	var config geoIPConfig
+	if len(data) > 1<<20 {
+		return config, errors.New("config.json exceeds 1 MiB")
+	}
+	if !utf8.Valid(data) {
+		return config, errors.New("config.json is not valid UTF-8")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&config); err != nil {
+		return config, fmt.Errorf("config.json: %w", err)
+	}
+	if err := decoder.Decode(new(any)); err != io.EOF {
+		if err == nil {
+			err = errors.New("multiple JSON values")
+		}
+		return config, fmt.Errorf("config.json: %w", err)
+	}
+	if config.Input == nil || config.Output == nil {
+		return config, errors.New("config.json must contain input and output arrays")
+	}
+	if len(config.Input) == 0 {
+		return config, errors.New("config.json: input must be a non-empty array")
+	}
+	return config, nil
+}
+
+func validGeoIPPath(path string) bool {
+	if strings.TrimSpace(path) == "" || filepath.IsAbs(path) {
+		return false
+	}
+	path = filepath.Clean(path)
+	return path != "." && path != ".." && !strings.HasPrefix(path, ".."+string(os.PathSeparator))
+}
+
+// validateConfig 校验输入、输出字段及业务关联。
+)
 	outputs := make(map[string]bool, len(config.Output))
 	for _, output := range config.Output {
 		if output.Target != "cn-private" && output.Target != "asn" {
@@ -213,6 +413,9 @@ func validateConfig(config geoIPConfig) error {
 		}
 		if !validGeoIPPath(output.Args.Path) {
 			return fmt.Errorf("config.json: output %s must define args.path", output.Target)
+		}
+		if outputs[output.Target] {
+			return fmt.Errorf("config.json: duplicate output target %s", output.Target)
 		}
 		outputs[output.Target] = true
 	}
@@ -302,10 +505,14 @@ func readGeoIPConfig() (geoIPConfig, error) {
 	if closeErr != nil {
 		return geoIPConfig{}, closeErr
 	}
-	if len(data) > 1<<20 {
-		return geoIPConfig{}, errors.New("config.json exceeds 1 MiB")
+	config, err := parseConfig(data)
+	if err != nil {
+		return config, err
 	}
-	return parseConfig(data)
+	if err := validateConfig(config); err != nil {
+		return config, err
+	}
+	return config, nil
 }
 
 // --- CN 数据构建：数据源获取、筛选与转换 ---
