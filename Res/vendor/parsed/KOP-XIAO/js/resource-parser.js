@@ -1,5 +1,5 @@
 /** 
-☑️ 资源解析器 ©𝐒𝐡𝐚𝐰𝐧  ⟦2026-12-16 07:32⟧
+☑️ 资源解析器 ©𝐒𝐡𝐚𝐰𝐧  ⟦2026-12-16 15:10⟧
 ----------------------------------------------------------
 🛠 发现 𝐁𝐔𝐆 请反馈: https://t.me/ShawnKOP_Parser_Bot
 ⛳️ 关注 🆃🅶 相关频道: https://t.me/QuanX_API
@@ -1322,6 +1322,9 @@ const noticeExampleLimit = 3
 const noticeDetailNumbers = ["1️⃣", "2️⃣", "3️⃣"]
 const noticeDetailLimit = noticeDetailNumbers.length
 const nodeIssues = []
+var hasTailscale = false
+var tailPolicies = new Set()
+var tailBuiltin = false
 const githubRawHint = "请使用 GitHub 原始文件（Raw）链接。"
 const clashProviderEntries = new Map()
 var loonProfile, loonRemote, loonConnections, rocketProfile
@@ -1557,7 +1560,12 @@ function LoonRemoteEntry(row, kind) {
   if (options.policy) {
     if (kind != "filter" || !ValidPolicy(options.policy)) NodeInvalid(
       "Loon 远程资源策略无法等价保留")
-    entry += ", force-policy=" + NormalizeRulePolicy(options.policy)
+    var remotePolicy = options.policy
+    if (TailPolicy(remotePolicy)) {
+      if (!Ppolicy) NodeInvalid("Tailscale 无法作为远程规则策略")
+      remotePolicy = Ppolicy
+    }
+    entry += ", force-policy=" + NormalizeRulePolicy(remotePolicy)
   }
   return entry
 }
@@ -1829,7 +1837,10 @@ function Parser() {
         [action ? "点按通知，在资源添加页确认原始链接。" : "请复制资源的原始链接后手动添加。"], "", action)
       return ""
     }
+    content0 = SeparateTailscaleSection(content0)
     var body = content0.trim()
+    if (/tailscale/i.test(body) && (!nodeTarget || PProfile != 0 || Pdst ||
+        /^[ \t]*\[remote rule\]/im.test(body))) ReadTailPolicies(body)
     if (!body) return FailInput("订阅返回空内容", "请检查订阅地址和提供方的返回内容。", body)
     if (body.toLowerCase() == "wrong-link") return FailInput("资源链接无效",
       "请检查资源地址。")
@@ -1962,6 +1973,144 @@ function IsErrorResponse(body) {
   }
 }
 
+// Tailscale 在 VPN 设置中注册。仅识别明确的配置结构，不根据域名或 IP 猜测。
+function SeparateTailscaleSection(text) {
+  if (!/^[ \t]*\[tailscale(?:[ \t]+[^\]\r\n]+)?\][ \t]*\r?$/im.test(text))
+    return text
+  var parts = text.split(/(^[ \t]*\[[^\]\r\n]+\][ \t]*\r?$)/m)
+  for (var i = 1; i < parts.length; i += 2) {
+    if (!/^\[tailscale(?:[ \t]+[^\]]+)?\]$/i.test(parts[i].trim())) continue
+    hasTailscale = true
+    parts[i] = "[Tailscale]"
+    parts[i + 1] = "\n"
+  }
+  return parts.join("")
+}
+
+// 在按资源类型拆段前取得实际代理名。Surge 的 section-name 仅引用注册配置。
+function ReadTailPolicies(text) {
+  var sections = ReadProxyProfileSections(text)
+  var localNames = new Set()
+  var groups = []
+  if (sections) {
+    for (var key of ["proxy", "proxy group", "proxy-group"]) {
+      for (var row of (sections[key] || "").split("\n")) {
+        var m = /^(?![#;\/])([^=]+)=/.exec(row.trim())
+        if (!m) continue
+        var name = UnquoteRuleField(m[1].trim())
+        if (key == "proxy" && IsTailscaleProxy(row.trim())) tailPolicies.add(
+          name)
+        else {
+          localNames.add(name)
+          if (key != "proxy") {
+            var fields = SplitRuleFields(row.slice(row.indexOf("=") + 1))
+            if (fields && /^(?:select|fallback|url-test|load-balance)$/i.test(
+                fields[0]))
+              groups.push({
+                name,
+                proxies: fields.slice(1).map(UnquoteRuleField)
+              })
+          }
+        }
+      }
+    }
+  }
+  for (var name of localNames) tailPolicies.delete(name)
+  AddStaticTailGroups(groups)
+  // 仅识别外部分流语法中的内置出口，保留 QuanX 自定义同名策略。
+  tailBuiltin = ![...localNames].some(name => /^tailscale$/i.test(name)) &&
+    !/^\s*\[(?:filter_local|policy|server_local)\]/im.test(text) &&
+    (/^[ \t]*\[rule\][ \t]*\r?$/im.test(text) ||
+      !sections &&
+      /^(?:[ \t]*\{#.*?#\})?[ \t]*(?:domain(?:-[\w-]+)?|ip-cidr6?|geoip|final|rule-set)[ \t]*,/im
+      .test(text))
+}
+
+// 只处理成员明确且全部为 Tailscale 的静态组，动态来源和混合组保留原名。
+function AddStaticTailGroups(groups) {
+  if (!tailPolicies.size) return
+  for (var group of groups) {
+    if (typeof group?.name == "string" && Array.isArray(group.proxies) && group
+      .proxies.length &&
+      !group.use && !group["use-url"] && !group["include-all"] && !group[
+        "include-all-proxies"] &&
+      !group["include-all-providers"] && group.proxies.every(name =>
+        tailPolicies.has(name)))
+      tailPolicies.add(group.name)
+  }
+}
+
+function ClashTailPolicies(config) {
+  tailBuiltin = false
+  var nodes = Array.isArray(config?.proxies) ? config.proxies.slice() : []
+  for (var provider of Object.values(config?.["proxy-providers"] || {})) {
+    if (provider?.type == "inline" && Array.isArray(provider.payload)) {
+      for (var item of provider.payload) nodes.push(item)
+    }
+  }
+  for (var node of nodes) {
+    if (typeof node?.name == "string" && typeof node.type == "string" &&
+      /^tailscale$/i.test(node.type)) tailPolicies.add(node.name)
+  }
+  for (var node of nodes)
+    if (node && (typeof node.type != "string" || !/^tailscale$/i.test(node
+        .type))) tailPolicies.delete(node.name)
+  if (Array.isArray(config?.["proxy-groups"])) {
+    for (var group of config["proxy-groups"]) tailPolicies.delete(group?.name)
+    AddStaticTailGroups(config["proxy-groups"])
+  }
+}
+
+function TailRuleSet(row, report) {
+  if (Ppolicy || !tailBuiltin && !tailPolicies.size || !IsShadowrocketRuleSet(
+      row)) return false
+  var policy = SplitRuleFields(RuleNoteBody(row.trim()))?.[2]
+  if (!policy || !TailPolicy(UnquoteRuleField(policy))) return false
+  report.tailSkipped = (report.tailSkipped || 0) + 1
+  report.failures.push({
+    rule: row,
+    compatibility: true,
+    reason: "Tailscale 需在 VPN 设置中启用，无法作为规则集策略"
+  })
+  return true
+}
+
+function TailPolicy(name) {
+  return tailPolicies.has(name) || tailBuiltin && /^tailscale$/i.test(name)
+}
+
+// 按替换、筛选后的策略判断，不改变域名、IP、普通出口或用户指定的策略。
+function FilterTailPolicies(rows, report) {
+  if (Ppolicy || !tailBuiltin && !tailPolicies.size) return rows
+  var missing = !!report.tailSkipped
+  return rows.filter(row => {
+    var body = RuleNoteBody(row)
+    if (!
+      /^(?:host(?:-suffix|-keyword|-wildcard)?|ip6?-cidr|ip-asn|geoip|user-agent|final)\s*,/i
+      .test(body)) return true
+    var final = /^final\s*,/i.test(body)
+    var name = body.split(",")[final ? 1 : 2]?.trim()
+    if (!TailPolicy(name) && !(final && missing)) return true
+    report.tailSkipped = (report.tailSkipped || 0) + 1
+    report.failures.push({
+      rule: row,
+      compatibility: true,
+      reason: TailPolicy(name) ?
+        "Tailscale 需在 VPN 设置中启用，无法作为分流策略" : "前置 Tailscale 规则未导入，未保留兜底策略"
+    })
+    missing = true
+    return false
+  })
+}
+
+function TailscaleSetup() {
+  var hint = (version >= 978 ? "" : "请先更新至 Quantumult X build 978 或更高版本。") +
+    "在设置 → 其他设置 → VPN → Tailscale 中注册设备。"
+  if (Pntf0 != 0 || Pcnt) NotifyResource("ℹ️ Tailscale 需在设置中启用", [hint],
+    "已导入 0 条")
+  return FailResource("未导入节点。Tailscale 需单独设置。" + hint)
+}
+
 function RequestNodeUARetry(body) {
   if (!autoRetryEligible || body === undefined) return false
   if (body && (/^\[\s*\]$/.test(body) || body.split("\n").every(
@@ -2090,6 +2239,7 @@ function ResourceParse(body, routingRules) {
         .surgeBodyRows], Preplace))
       ruleReport.filtered += before - total.length
     }
+    total = FilterTailPolicies(total, ruleReport)
     var unique = []
     var seen = new Set()
     for (var row of total) {
@@ -2106,6 +2256,8 @@ function ResourceParse(body, routingRules) {
     var sourceRows = routingRules ? V2rayNRuleRows(routingRules, ruleReport) :
       clashRouting ? ClashRoutingRows(clashRouting, ruleReport) : hostsRows ||
       FilterResourceRows(content0)
+    if (!clashRouting && (tailBuiltin || tailPolicies.size)) sourceRows =
+      sourceRows.filter(row => !TailRuleSet(row, ruleReport))
     if (typec == "filter-shadowrocket") sourceRows = ShadowrocketRuleSets(
       sourceRows, ruleReport)
     var sourceName = link0.split(/[?#]/, 1)[0].replace(/^https?:\/\/[^/]+/i, "")
@@ -2136,6 +2288,7 @@ function ResourceParse(body, routingRules) {
     }
     if (Ppolicyset.length) total = CarryRuleChanges(total, policy_sets(total,
       Ppolicyset), ruleReport).filter(Boolean)
+    total = FilterTailPolicies(total, ruleReport)
     var unique = Array.from(new Set(total))
     ruleReport.warnings = RetainedRuleChanges(unique, ruleReport)
     ruleReport.duplicates = total.length - unique.length
@@ -2158,6 +2311,7 @@ function ResourceParse(body, routingRules) {
       NotifyRuleResult("重写", [], ruleReport, true)
       return ""
     }
+    if (hasTailscale && nodeTarget) return TailscaleSetup()
     return FailInput(nodeTarget ? "无法识别节点内容" : "无法识别资源内容",
       "请核对资源地址、返回格式和解析参数。", body)
   }
@@ -2180,8 +2334,11 @@ function ResourceParse(body, routingRules) {
     }
     if (Pinfo && !nodeFlow) nodeFlow = manualFlowSummary || FlowCheck(nodes)
     var converted = nodes.length
-    if (!converted && !PNS && !nodeCounts.emptyList && !clashProviderEntries
-      .size && !loonRemote?.count &&
+    if (hasTailscale && !converted && !PNS && !nodeIssues.length && !
+      clashProviderEntries.size &&
+      !loonRemote?.count && !loonRemote?.skipped) return TailscaleSetup()
+    if (!hasTailscale && !converted && !PNS && !nodeCounts.emptyList && !
+      clashProviderEntries.size && !loonRemote?.count &&
       RequestNodeUARetry(body)) return ""
     if (nodes.length && (Pin0 || Pout0)) {
       var includeName = CompileNodeKeywords(Pin0)
@@ -2296,6 +2453,14 @@ function ResourceParse(body, routingRules) {
     !ruleReport.filtered && !ruleReport.hostnameFiltered) {
     return ruleReport.rewriteRequired ? FailResource("拒绝正则请通过重写资源导入。") : ""
   }
+  if (empty && ruleReport.tailSkipped && ruleReport.tailSkipped == ruleReport
+    .failures.length &&
+    !ruleReport.filtered && !ruleReport.hostnameFailures.length && !ruleReport
+    .hostnameFiltered && !loonRemote?.count && !ruleReport.ruleSets?.length) {
+    if (Pntf0 != 0 || Pcnt) NotifyRuleResult(flag == 2 ? "重写" : "分流", rows,
+      ruleReport, false)
+    return FailResource("未导入规则。Tailscale 无法作为分流策略，请指定可用策略。")
+  }
   NotifyRuleResult(flag == 2 ? "重写" : "分流", rows, ruleReport, emptyList)
   if (empty && !ruleReport.filtered && !ruleReport.hostnameFiltered) {
     if (ruleReport.failures.length) {
@@ -2312,6 +2477,8 @@ function ResourceParse(body, routingRules) {
 
 function NotifyResource(title, details, counts = "", action, listing = "") {
   var name = typeof subtag == "string" ? subtag : ""
+  if (/tskey-/i.test(name) || hasTailscale && /auth[-_]?key["']?\s*[:=]/i.test(
+      name)) name = ""
   // 部分客户端以原始 URL 充当资源名。只显示便于识别的短名称。
   if (
     /(?:[a-z][\w+.-]*(?::\/\/|%3a%2f%2f)|(?:password|token|secret|uuid|auth|key)\s*(?:=|%3d))/i
@@ -2329,6 +2496,12 @@ function NotifyResource(title, details, counts = "", action, listing = "") {
   }
   if (listing) body = body ? body + "\n\n" + listing : listing
   var subtitle = counts ? name + noticeSeparator + counts : name
+  // 其他失败条目仍保留原样，注册密钥不进入通知或锁屏。
+  if (/tskey-|tailscale/i.test(body) || hasTailscale) {
+    body = body.replace(/tskey-[\w-]+/gi, "[已隐藏]").replace(
+      /(\bauth[-_]?key["']?\s*[:=]\s*)(?:"[^"\r\n]*"|'[^'\r\n]*'|[^,\s&}]+)/gi,
+      "$1[已隐藏]")
+  }
   if (action) $notify(title, subtitle, body, action)
   else $notify(title, subtitle, body)
 }
@@ -2895,6 +3068,10 @@ function Type_Check(subs) {
     typec = "server-quanx"
     type = (typeQ == "unsupported" || typeQ == "server" || typeQ == "uri") ?
       "Subs" : "wrong-field" // QuanX list
+  } else if (allowNodeExtensions && /tailscale/i.test(subs) && subsn.some(
+      IsTailscaleProxy)) {
+    typec = "server"
+    return "Subs"
   } else if (subs.indexOf("[Proxy]") != -1 && typeU != "nodes") {
     typec = "server-surge"
     type = (typeQ == "unsupported" || typeQ == "server" || typeQ == "uri") ?
@@ -3947,13 +4124,16 @@ function LoonRewriteURL(url) {
   return url
 }
 
+// 来源客户端的运行选项不参与 QuanX 脚本分派，不据此跳过规则或提醒。
+function IgnoreScriptRuntimeOption(key) {
+  return /^(?:max[-_]size|timeout|binary(?:[-_]body)?[-_]mode)$/.test(key)
+}
+
 function LoonScriptRewrite(phase, pattern, url, options) {
   if (!NodeBool(options.enable ?? options.enabled, true)) return ""
-  if (Object.keys(options).some(key => !
-      /^(?:enable|enabled|tag|img[-_]url|script-path|requires[-_]body|binary[-_]body[-_]mode|debug)$/
-      .test(key)) ||
-    NodeBool(options["binary-body-mode"] ?? options.binary_body_mode, false) ||
-    NodeBool(options.debug, false)) {
+  if (Object.keys(options).some(key => !IgnoreScriptRuntimeOption(key) &&
+      !/^(?:enable|enabled|tag|img[-_]url|script-path|requires[-_]body|debug)$/
+      .test(key)) || NodeBool(options.debug, false)) {
     NodeInvalid("无法等价保留 Loon 脚本参数或运行选项")
   }
   var stage = NodeBool(options["requires-body"] ?? options.requires_body,
@@ -4158,19 +4338,17 @@ function SurgeHTTPScript(row, original, note, report) {
     var body = NodeBool(options["requires-body"], false)
     var converted = RuleNoteJoin(note, pattern + " url script-" + phase + "-" +
       (body ? "body" : "header") + " " + path)
-    var changes = Object.keys(options).filter(key => !
-      /^(?:type|pattern|script-path|requires-body|enable|enabled|tag)$/.test(
+    var changes = Object.keys(options).filter(key => !IgnoreScriptRuntimeOption(
         key) &&
-      options[key] !== "" && (!(key == "max-size" || key ==
-        "binary-body-mode") || body) &&
-      (!/^(?:binary-body-mode|full-header-mode|debug)$/.test(key) || NodeBool(
-        options[key], false)))
+      !/^(?:type|pattern|script-path|requires-body|enable|enabled|tag)$/.test(
+        key) &&
+      options[key] !== "" && (!/^(?:full-header-mode|debug)$/.test(key) ||
+        NodeBool(options[key], false)))
     if (changes.length) {
       report.changes.set(converted, {
         rule: original,
         critical: true,
-        reason: "已导入脚本规则，需核对运行设置 " + changes.sort().join("、") +
-          (changes.includes("binary-body-mode") ? "。二进制正文使用 bodyBytes" : "")
+        reason: "已导入脚本规则，需核对运行设置 " + changes.sort().join("、")
       })
     }
     return [converted]
@@ -4926,6 +5104,10 @@ function Subs2QX(subs, Pudp, Ptfo, Pcert0, PTls13, sources = [], normalized =
     var row = record ? "" : list0[i].trim()
     if (!record && (row.length <= 3 || /^[;\/#\[]/.test(row))) continue
     var uri = /^([a-z][\w+.-]*):\/\//i.exec(row)
+    if (!uri && !record && IsTailscaleProxy(row)) {
+      hasTailscale = true
+      continue
+    }
     var hy2Kind = HY2LineKind(row)
     var rocket = !uri && typec == "server-shadowrocket" &&
       ShadowrocketProxyKind(row)
@@ -5780,7 +5962,7 @@ function VMessShareRecords(records) {
 }
 
 function DecodeNodeSubscription(payload) {
-  var content = Base64.decode(payload, true)
+  var content = SeparateTailscaleSection(Base64.decode(payload, true))
   var outbounds = ReadOutboundJSON(content)
   if (outbounds) return {
     outbounds
@@ -5802,9 +5984,9 @@ function DecodeNodeSubscription(payload) {
     return ExtendedNodeLine(row) || /^[a-z][\w+.-]*:\/\//i.test(row) ||
       /^(?:shadowsocks|vmess|vless|trojan|anytls|http|socks5|wireguard|tuic)\s*=/i
       .test(row) ||
-      isSurge(row) || IsLoonNode(row)
+      isSurge(row) || IsLoonNode(row) || IsTailscaleProxy(row)
   })
-  return hasNode || ReadLoonProfile(content) ? rows.join("\n") : ""
+  return hasNode || hasTailscale || ReadLoonProfile(content) ? content : ""
 }
 
 function ExtendedClashSnippet(content) {
@@ -5847,8 +6029,17 @@ function ClashRoutingDocument(text) {
     } catch (err) {
       return
     }
+    if (/tailscale/i.test(text)) ClashTailPolicies(config)
   } else {
     var sections = text.split(/^(?=[^\s#-][^\r\n:]*:)/m)
+    if (/tailscale/i.test(text)) {
+      var proxies = sections.filter(part =>
+        /^["']?(?:proxies|proxy-providers|proxy-groups)["']?[ \t]*:/.test(
+          part)).join("\n")
+      try {
+        ClashTailPolicies(new YAML().parse(proxies))
+      } catch (err) {} // 代理段异常不阻断分流
+    }
     var relevant = sections.filter(part =>
       /^["']?(?:rules|rule-providers)["']?[ \t]*:/.test(part)).join("\n")
     if (!relevant) return
@@ -5883,6 +6074,7 @@ function ClashRoutingRows(config, report) {
       rows.push(rule.replace(/^MATCH\s*,/i, "final,"))
       continue
     }
+    if (TailRuleSet(rule, report)) continue
     var fields = SplitRuleFields(rule)
     var provider = fields && Object.prototype.hasOwnProperty.call(providers,
       fields[1]) && providers[fields[1]]
@@ -8329,6 +8521,11 @@ function SS52QX(content) {
   return nserver
 }
 
+function IsTailscaleProxy(row) {
+  return /^[ \t]*(?![#;\/\[\s])[^=\r\n]+=[ \t]*tailscale[ \t]*(?:,|$)/i.test(
+    row)
+}
+
 function IsLoonNode(row, inProfile = false) {
   var match = /^(?![#;\/\[])[^=\r\n]+=\s*([a-z][\w-]*)\s*,(.*)$/i.exec(row
   .trim())
@@ -8336,8 +8533,7 @@ function IsLoonNode(row, inProfile = false) {
   var type = match[1].toLowerCase()
   if (["shadowsocks", "shadowsocksr", "vless", "mieru", "snell"].includes(type))
     return true
-  if (inProfile && ["wireguard", "tailscale", "custom"].includes(type))
-  return true
+  if (inProfile && ["wireguard", "custom"].includes(type)) return true
   var address = /^[^,]+,[^,]+(?:,(.*))?$/.exec(match[2])
   if (!address) return false
   var tail = (address[1] ?? "").trim()
@@ -8597,7 +8793,7 @@ function LoonTLSFields(options, tls, server, sni, fields) {
 
 function Loon2QX(line, source) {
   var protocol = /^[^=]+=\s*([\w-]+)/.exec(line)?.[1].toLowerCase()
-  if (["wireguard", "tailscale", "snell", "custom"].includes(protocol)) {
+  if (["wireguard", "snell", "custom"].includes(protocol)) {
     return NodeSkip(protocol, "无法等价转换此 Loon 节点协议", true, source)
   }
   var {
@@ -8911,15 +9107,22 @@ function ClashProviderNodes(providers, urlGroups) {
 
 // sing-box / Xray 只读取已声明的出站，不执行路由、选择器或链式拨号。
 function ReadOutboundJSON(text) {
-  if (!/^\s*\{/.test(text) || !/"outbounds"\s*:/.test(text)) return
+  if (!/^\s*\{/.test(text) || !/"(?:outbounds|endpoints)"\s*:/.test(text))
+    return
   var parsed
   try {
     parsed = JSON.parse(text)
   } catch (err) {
     return
   }
-  if (!Array.isArray(parsed.outbounds) || parsed.proxies || parsed.servers)
-    return
+  if (parsed.proxies || parsed.servers) return
+  if (Array.isArray(parsed.endpoints) && parsed.endpoints.some(item => item
+      ?.type === "tailscale")) {
+    hasTailscale = true
+    if (parsed.outbounds == null || (Array.isArray(parsed.outbounds) && !parsed
+        .outbounds.length)) return []
+  }
+  if (!Array.isArray(parsed.outbounds)) return
   if (!parsed.outbounds.some(item => item && (typeof item.type == "string" ||
       typeof item.protocol == "string"))) return
   return parsed.outbounds
@@ -9075,6 +9278,10 @@ function OutboundRows(records) {
   for (var record of records) {
     var xray = typeof record?.protocol == "string"
     var type = xray ? record.protocol : record?.type
+    if (typeof type == "string" && type.toLowerCase() == "tailscale") {
+      hasTailscale = true
+      continue
+    }
     if (["direct", "block", "dns", "selector", "urltest", "freedom",
         "blackhole", "loopback"
       ].includes(type)) continue
@@ -9115,7 +9322,7 @@ function OutboundRows(records) {
     }
   }
   outboundFormat = [...formats].join(" / ") || "outbounds JSON"
-  if (!nodes.length && !PNS) nodeIssues.push("配置中没有独立代理出站。")
+  if (!nodes.length && !PNS && !hasTailscale) nodeIssues.push("配置中没有独立代理出站。")
   return ClashNodeRows(nodes, preparedNodeSources, origins)
 }
 
@@ -9174,6 +9381,10 @@ function ClashNodeRows(bb, sources, origins, records, directCount) {
     try {
       var node = bb[i]
       typecc = node && node.type
+      if (typeof typecc == "string" && typecc.toLowerCase() == "tailscale") {
+        hasTailscale = true
+        continue
+      }
       if (node?.["dialer-proxy"]) {
         NodeSkip(typecc, "无法保留 dialer-proxy 指定的上游代理", true, source)
         continue
