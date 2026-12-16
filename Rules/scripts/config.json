@@ -4,7 +4,7 @@
       "name": "geoip",
       "type": "geoip",
       "target": "direct",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "custom_direct",
