@@ -164,7 +164,15 @@ type geoIPOutputArgs struct {
 
 func parseGeoIPConfig(data []byte) (geoIPConfig, error) {
 	var config geoIPConfig
-	if err := json.Unmarshal(data, &config); err != nil {
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&config); err != nil {
+		return geoIPConfig{}, fmt.Errorf("config.json: %w", err)
+	}
+	if err := decoder.Decode(new(any)); err != io.EOF {
+		if err == nil {
+			err = errors.New("multiple JSON values")
+		}
 		return geoIPConfig{}, fmt.Errorf("config.json: %w", err)
 	}
 	if len(config.Input) == 0 {
