@@ -33,7 +33,7 @@ type inputConfig struct {
 	Name    string
 	Type    string
 	Target  string
-	Enabled bool
+	Enabled *bool
 	Args    configArgs
 }
 
@@ -389,6 +389,9 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 			return cfg, nil, nil, fmt.Errorf("duplicate input name: %s", in.Name)
 		}
 		inputNames[in.Name] = true
+		if in.Enabled == nil {
+			return cfg, nil, nil, fmt.Errorf("input %s must define enabled", in.Name)
+		}
 		if strings.TrimSpace(in.Type) == "" {
 			return cfg, nil, nil, fmt.Errorf("input %s must define a type", in.Name)
 		}
@@ -437,7 +440,7 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 	// 加载启用的来源并保留配置顺序。
 	loaded := make(map[string]sourceData, len(cfg.Input))
 	for index, in := range cfg.Input {
-		if !in.Enabled {
+		if !*in.Enabled {
 			continue
 		}
 		source := sourceData{Config: in, Order: index}
