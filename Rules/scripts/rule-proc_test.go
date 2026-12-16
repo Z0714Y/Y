@@ -823,7 +823,10 @@ func TestBuildDataWithHTTPCombinesLocalAndGeoIP(t *testing.T) {
 		"GEOIP,CN",
 		"GEOIP,PRIVATE",
 	}
-	got := make([]string, 0, len(data.OrderedEntries))
+	got := []string{}
+	for _, section := range data.Sections {
+		got = append(got, section.Rules...)
+	}
 	for _, item := range data.OrderedEntries {
 		got = append(got, item.Rule)
 	}
@@ -896,8 +899,8 @@ func TestBuildDataWithHTTPContinuesAfterSourceFailure(t *testing.T) {
 	if !reflect.DeepEqual(data.Active, []string{"local"}) {
 		t.Fatalf("active sources = %#v, want only local", data.Active)
 	}
-	if len(data.OrderedEntries) != 1 || data.OrderedEntries[0].Rule != "DOMAIN,example.com" {
-		t.Fatalf("successful source rules were not retained: %#v", data.OrderedEntries)
+	if len(data.Sections) != 1 || !reflect.DeepEqual(data.Sections[0].Rules, []string{"DOMAIN,example.com"}) {
+		t.Fatalf("successful source rules were not retained: %#v", data.Sections)
 	}
 	if len(data.SourceReports) != 2 ||
 		data.SourceReports[0].Status != "失败" ||
