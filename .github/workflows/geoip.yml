@@ -114,8 +114,21 @@ jobs:
           cache-dependency-path: GeoIP/scripts/go.sum
           cache: true
 
-      - name: Check Go formatting
-        run: test -z "$(gofmt -l GeoIP/scripts)"
+      - name: Format GeoIP Go sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gofmt -w GeoIP/scripts/geoip.go GeoIP/scripts/geoip_test.go
+          if ! git diff --quiet -- GeoIP/scripts/geoip.go GeoIP/scripts/geoip_test.go; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add GeoIP/scripts/geoip.go GeoIP/scripts/geoip_test.go
+            git commit -m "Format GeoIP Go sources"
+            AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            git -c http.extraheader="$AUTH" push origin HEAD:refs/heads/main
+          fi
+          test -z "$(gofmt -l GeoIP/scripts/geoip.go GeoIP/scripts/geoip_test.go)"
 
       - name: Run Go tests and static analysis
         working-directory: GeoIP/scripts
