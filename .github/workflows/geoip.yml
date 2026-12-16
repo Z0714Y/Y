@@ -279,7 +279,7 @@ jobs:
               Y_UPDATED=false
             fi
           else
-            git commit -m "Update GeoIP databases"
+            bash commit-files.sh "Update GeoIP"
           fi
           Y_NEW_SHA="$(git rev-parse HEAD)"
 
@@ -308,9 +308,9 @@ jobs:
           fi
           if [[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
             if git -C "$R_DIR" diff --cached --quiet; then
-              git -C "$R_DIR" commit --allow-empty -m "Force sync GeoIP databases"
+              git -C "$R_DIR" commit --allow-empty -m "Force sync GeoIP"
             else
-              git -C "$R_DIR" commit -m "Sync GeoIP databases"
+              bash "$GITHUB_WORKSPACE/commit-files.sh" "Sync GeoIP" "$R_DIR"
             fi
             R_NEW_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
           else
