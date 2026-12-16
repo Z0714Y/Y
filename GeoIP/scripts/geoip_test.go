@@ -49,26 +49,26 @@ func TestRequestHTTPValidatesHTTPSAndResponseSize(t *testing.T) {
 }
 
 func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
-	valid := `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`
+	valid := `{"input":[{"name":"source","type":"private","target":"cn","enabled":true}],"output":[{"target":"cn","args":{"path":"./output/cn.mmdb"}}]}`
 	cases := []struct {
 		name string
 		data string
 	}{
-		{"wrong enabled type", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":"true"}],"output":[]}`},
-		{"legacy field", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true,"database":"cn-private"}],"output":[]}`},
+		{"wrong enabled type", `{"input":[{"name":"source","type":"private","target":"cn","enabled":"true"}],"output":[]}`},
+		{"legacy field", `{"input":[{"name":"source","type":"private","target":"cn","enabled":true,"database":"cn"}],"output":[]}`},
 		{"empty input", `{"input":[],"output":[]}`},
 		{"missing output", `{"input":[]}`},
 		{"multiple JSON values", valid + ` {}`},
-		{"missing name", `{"input":[{"type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
-		{"duplicate name", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true},{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
-		{"unsupported type", `{"input":[{"name":"source","type":"unknown","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
-		{"wrong target", `{"input":[{"name":"source","type":"maxmindMMDB","target":"cn-private","enabled":true,"args":{"path":"./private/ASN.mmdb"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
-		{"missing text URI", `{"input":[{"name":"source","type":"text","target":"cn-private","enabled":true,"args":{"onlyIPType":"ipv4"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
-		{"insecure text URI", `{"input":[{"name":"source","type":"text","target":"cn-private","enabled":true,"args":{"uri":"http://example.com/cn.txt","onlyIPType":"ipv4"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"missing name", `{"input":[{"type":"private","target":"cn","enabled":true}],"output":[{"target":"cn","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"duplicate name", `{"input":[{"name":"source","type":"private","target":"cn","enabled":true},{"name":"source","type":"private","target":"cn","enabled":true}],"output":[{"target":"cn","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"unsupported type", `{"input":[{"name":"source","type":"unknown","target":"cn","enabled":true}],"output":[{"target":"cn","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"wrong target", `{"input":[{"name":"source","type":"maxmindMMDB","target":"cn","enabled":true,"args":{"path":"./private/ASN.mmdb"}}],"output":[{"target":"cn","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"missing text URI", `{"input":[{"name":"source","type":"text","target":"cn","enabled":true,"args":{"onlyIPType":"ipv4"}}],"output":[{"target":"cn","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"insecure text URI", `{"input":[{"name":"source","type":"text","target":"cn","enabled":true,"args":{"uri":"http://example.com/cn.txt","onlyIPType":"ipv4"}}],"output":[{"target":"cn","args":{"path":"./output/cn.mmdb"}}]}`},
 		{"path traversal", `{"input":[{"name":"source","type":"maxmindMMDB","target":"asn","enabled":true,"args":{"path":"../../outside.mmdb"}}],"output":[{"target":"asn","args":{"path":"./output/asn.mmdb"}}]}`},
-		{"unknown output target", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"other","args":{"path":"./output/other.mmdb"}}]}`},
-		{"missing output path", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private"}]}`},
-		{"duplicate output target", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/one.mmdb"}},{"target":"cn-private","args":{"path":"./output/two.mmdb"}}]}`},
+		{"unknown output target", `{"input":[{"name":"source","type":"private","target":"cn","enabled":true}],"output":[{"target":"other","args":{"path":"./output/other.mmdb"}}]}`},
+		{"missing output path", `{"input":[{"name":"source","type":"private","target":"cn","enabled":true}],"output":[{"target":"cn"}]}`},
+		{"duplicate output target", `{"input":[{"name":"source","type":"private","target":"cn","enabled":true}],"output":[{"target":"cn","args":{"path":"./output/one.mmdb"}},{"target":"cn","args":{"path":"./output/two.mmdb"}}]}`},
 	}
 	for _, item := range cases {
 		t.Run(item.name, func(t *testing.T) {
@@ -98,11 +98,11 @@ func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
 
 func TestValidateOutputConfigIsolatesDatabaseOutputs(t *testing.T) {
 	config := geoIPConfig{Output: []geoIPOutput{
-		{Target: "cn-private", Args: geoIPOutputArgs{Path: "./output/cn.mmdb"}},
+		{Target: "cn", Args: geoIPOutputArgs{Path: "./output/cn.mmdb"}},
 		{Target: "asn", Args: geoIPOutputArgs{Path: "./wrong/wrong.mmdb"}},
 	}}
 
-	if _, err := validateOutputConfig(config, "cn-private"); err != nil {
+	if _, err := validateOutputConfig(config, "cn"); err != nil {
 		t.Fatalf("valid CN output was blocked by invalid ASN output: %v", err)
 	}
 	if _, err := validateOutputConfig(config, "asn"); err == nil {
@@ -110,14 +110,14 @@ func TestValidateOutputConfigIsolatesDatabaseOutputs(t *testing.T) {
 	}
 
 	config.Output = []geoIPOutput{
-		{Target: "cn-private", Args: geoIPOutputArgs{Path: "./wrong/wrong.mmdb"}},
+		{Target: "cn", Args: geoIPOutputArgs{Path: "./wrong/wrong.mmdb"}},
 		{Target: "asn", Args: geoIPOutputArgs{Path: "./output/asn.mmdb"}},
 	}
 
 	if _, err := validateOutputConfig(config, "asn"); err != nil {
 		t.Fatalf("valid ASN output was blocked by invalid CN output: %v", err)
 	}
-	if _, err := validateOutputConfig(config, "cn-private"); err == nil {
+	if _, err := validateOutputConfig(config, "cn"); err == nil {
 		t.Fatal("invalid CN output unexpectedly passed validation")
 	}
 }
@@ -150,17 +150,17 @@ func TestCNBuildRequiresValidCountryMMDBForCrossCheck(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			enabled := true
 			inputs := []geoIPInput{
-				{Target: "cn-private", Type: "text", Enabled: &enabled, Args: geoIPInputArgs{URI: "https://example.com/cn.txt", OnlyIPType: "ipv4"}},
+				{Target: "cn", Type: "text", Enabled: &enabled, Args: geoIPInputArgs{URI: "https://example.com/cn.txt", OnlyIPType: "ipv4"}},
 			}
 			if test.countryDB != "" {
 				inputs = append([]geoIPInput{
-					{Target: "cn-private", Type: "maxmindCountryMMDB", Enabled: &enabled, Args: geoIPInputArgs{Path: test.countryDB}},
+					{Target: "cn", Type: "maxmindCountryMMDB", Enabled: &enabled, Args: geoIPInputArgs{Path: test.countryDB}},
 				}, inputs...)
 			}
 			config := geoIPConfig{
 				Input: inputs,
 				Output: []geoIPOutput{
-					{Target: "cn-private", Args: geoIPOutputArgs{Path: "./output/cn.mmdb"}},
+					{Target: "cn", Args: geoIPOutputArgs{Path: "./output/cn.mmdb"}},
 				},
 			}
 			result := cnBuild(config)
@@ -305,7 +305,7 @@ func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	if err := validateHistoricalCNDatabase(path); err != nil {
 		t.Fatalf("legacy historical database was rejected: %v", err)
 	}
-	for _, name := range []string{"Country.mmdb", "cn-private.mmdb"} {
+	for _, name := range []string{"Country.mmdb", "cn.mmdb"} {
 		if err := validateDatabaseFile(name, path); err == nil {
 			t.Errorf("legacy filename %q was accepted", name)
 		}
@@ -462,7 +462,7 @@ func TestValidateDatabaseFileRejectsCorruptHistory(t *testing.T) {
 	if err := os.WriteFile(path, []byte("not an MMDB database"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"cn.mmdb", "cn-private.mmdb", "Country.mmdb", "asn.mmdb"} {
+	for _, name := range []string{"cn.mmdb", "cn.mmdb", "Country.mmdb", "asn.mmdb"} {
 		if err := validateDatabaseFile(name, path); err == nil {
 			t.Errorf("validateDatabaseFile(%q) accepted corrupt data", name)
 		}
