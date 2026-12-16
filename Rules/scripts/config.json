@@ -1,6 +1,12 @@
 {
   "input": [
     {
+      "name": "geoip",
+      "parser": "geoip",
+      "output": "direct",
+      "enabled": false
+    },
+    {
       "name": "custom_direct",
       "parser": "custom_parser.go",
       "output": "direct",
@@ -82,8 +88,7 @@
     {
       "name": "direct",
       "path": "Rules/Direct.txt",
-      "enabled": true,
-      "include_geoip": false
+      "enabled": true
     }
   ]
 }
