@@ -232,7 +232,7 @@ func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 	t.Setenv("GITHUB_STEP_SUMMARY", "")
 
 	data := &dataSet{
-		Output: outputConfig{Name: "proxy"},
+		Output: outputConfig{Target: "proxy"},
 		Events: []event{{
 			Type:        "COVERED",
 			Rule:        "DOMAIN,sub.example.com",
@@ -296,7 +296,7 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	t.Setenv("GITHUB_STEP_SUMMARY", summary)
 
 	data := &dataSet{
-		Output: outputConfig{Name: "proxy"},
+		Output: outputConfig{Target: "proxy"},
 		SourceReports: []sourceReport{{
 			Type:   "v2fly",
 			Kind:   "远程",
