@@ -144,7 +144,7 @@ type geoIPInput struct {
 	Type    string          `json:"type"`
 	Target  string          `json:"target"`
 	Enabled *bool           `json:"enabled"`
-	Args    *geoIPInputArgs `json:"args"`
+	Args    geoIPInputArgs  `json:"args"`
 }
 type geoIPInputArgs struct {
 	Path       string `json:"path"`
@@ -158,7 +158,7 @@ type geoIPInputArgs struct {
 }
 type geoIPOutput struct {
 	Target string           `json:"target"`
-	Args   *geoIPOutputArgs `json:"args"`
+	Args   geoIPOutputArgs `json:"args"`
 }
 type geoIPOutputArgs struct {
 	Path string `json:"path"`
@@ -210,7 +210,7 @@ func validateGeoIPConfig(config geoIPConfig) error {
 		if output.Target != "cn-private" && output.Target != "asn" {
 			return fmt.Errorf("config.json: unsupported output target %q", output.Target)
 		}
-		if output.Args == nil || !validGeoIPPath(output.Args.Path) {
+		if !validGeoIPPath(output.Args.Path) {
 			return fmt.Errorf("config.json: output %s must define args.path", output.Target)
 		}
 		outputs[output.Target] = true
@@ -232,10 +232,7 @@ func validateGeoIPConfig(config geoIPConfig) error {
 			return fmt.Errorf("config.json: input %s references unknown target %q", input.Name, input.Target)
 		}
 
-		var args geoIPInputArgs
-		if input.Args != nil {
-			args = *input.Args
-		}
+		args := input.Args
 		emptyExcept := func(fields ...string) bool {
 			allowed := make(map[string]bool, len(fields))
 			for _, field := range fields {
@@ -269,7 +266,7 @@ func validateGeoIPConfig(config geoIPConfig) error {
 			}
 		case "text":
 			uri, err := url.Parse(strings.TrimSpace(args.URI))
-			if input.Target != "cn-private" || input.Args == nil || err != nil ||
+			if input.Target != "cn-private" || err != nil ||
 				uri.Scheme != "https" || uri.Host == "" || uri.User != nil ||
 				(args.OnlyIPType != "ipv4" && args.OnlyIPType != "ipv6") ||
 				!emptyExcept("uri", "onlyIPType", "mark") {
@@ -342,10 +339,6 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 		}
 		sources.hasEnabled = true
 		args := entry.Args
-		if args == nil && entry.Type != "private" {
-			fmt.Fprintf(os.Stderr, "CN config input %d skipped: args must be an object\n", i)
-			continue
-		}
 		switch entry.Type {
 		case "maxmindCountryMMDB":
 			if sources.hasCountryDB || args.Path == "" {
@@ -528,7 +521,7 @@ func validateOutputConfig(config geoIPConfig, database string) (databaseOutput, 
 	if output == nil {
 		return databaseOutput{}, fmt.Errorf("config.json: missing %s output", database)
 	}
-	if output.Args == nil || filepath.Clean(output.Args.Path) != filepath.Join("output", filename) {
+	if filepath.Clean(output.Args.Path) != filepath.Join("output", filename) {
 		return databaseOutput{}, fmt.Errorf("config.json: %s output must target output/%s", database, filename)
 	}
 	return databaseOutput{OutputDir: "./output", OutputName: filename}, nil
@@ -1179,7 +1172,7 @@ func asnBuild(config geoIPConfig) databaseResult {
 			disabled = true
 			continue
 		}
-		if entry.Type != "maxmindMMDB" || entry.Args == nil || entry.Args.Path == "" {
+		if entry.Type != "maxmindMMDB" || entry.Args.Path == "" {
 			return fail(errors.New("config.json: ASN input must define a maxmindMMDB path"))
 		}
 		source = entry.Args.Path
