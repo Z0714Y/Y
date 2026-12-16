@@ -16,6 +16,7 @@ fail() {
 snapshot() {
   local repo="$1" branch="$2" dir="$3" force="$4"
   local temp="" base commit remote auth actual merge_base item parent file valid snapshot_branch script_dir
+  local -a changed=()
 
   : "${GH_TOKEN:?GH_TOKEN is required}"
   auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
