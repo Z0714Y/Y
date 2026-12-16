@@ -155,7 +155,7 @@ jobs:
           git_auth -C r-repo fetch origin refs/heads/main
           git -C r-repo checkout -B main FETCH_HEAD
 
-          # 检查源文件并复制到 R/Rules 根目录。
+          # 检查源文件并复制到 R/main 根目录。
           for file in Direct.txt Proxy.txt Direct-loon.txt Proxy-loon.txt; do
             test -s "Rules/$file"
             cp "Rules/$file" "r-repo/$file"
@@ -185,7 +185,7 @@ jobs:
             if git_auth -C r-repo push origin HEAD:main; then
               exit 0
             fi
-            echo "推送 R/Rules 失败，第 $attempt 次尝试。"
+            echo "推送 R/main 失败，第 $attempt 次尝试。"
             if [ "$attempt" -eq 5 ]; then
               break
             fi
