@@ -55,9 +55,10 @@ jobs:
             test -s "$SUBDOMAINS_FILE"
           fi
 
-      - name: Run tests and static analysis
+      - name: Verify dependencies, run tests and static analysis
         working-directory: Rules/direct-analysis
         run: |
+          go mod tidy -diff
           go test ./...
           go vet ./...
 
