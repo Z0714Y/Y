@@ -39,10 +39,9 @@ type inputConfig struct {
 
 // 定义一个输出项及其生成路径和启用状态。
 type outputConfig struct {
-	Name        string
-	Path        string
-	Enabled     bool
-	IncludeGeoIP bool `json:"include_geoip"`
+	Name    string
+	Path    string
+	Enabled bool
 }
 
 // 承载 config.json 中的输入源和输出配置。
@@ -396,7 +395,11 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 		if _, exists := outputsByName[in.Output]; !exists {
 			return cfg, nil, nil, fmt.Errorf("input %s references unknown output: %s", in.Name, in.Output)
 		}
-		if (in.Args.Path == "") == (in.Args.URI == "") {
+		if in.Parser == "geoip" {
+			if in.Output != "direct" || in.Args.Path != "" || in.Args.URI != "" {
+				return cfg, nil, nil, fmt.Errorf("input %s: geoip requires output direct and no args", in.Name)
+			}
+		} else if (in.Args.Path == "") == (in.Args.URI == "") {
 			return cfg, nil, nil, fmt.Errorf("input %s must define exactly one of args.path or args.uri", in.Name)
 		}
 		if in.Args.Path != "" {
@@ -438,7 +441,9 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 			continue
 		}
 		source := sourceData{Config: in, Order: index}
-		if in.Args.Path != "" {
+		if in.Parser == "geoip" {
+			// 内置 GeoIP 来源无需读取外部数据。
+		} else if in.Args.Path != "" {
 			path, err := safePath(root, in.Args.Path)
 			if err != nil {
 				return cfg, nil, nil, err
