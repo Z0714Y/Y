@@ -1039,7 +1039,12 @@ func TestBuildDataWithHTTPFiltersSourcesByTargetAndOrder(t *testing.T) {
 		t.Fatalf("buildDataWithHTTP() error = %v", err)
 	}
 
-	got := make([]string, 0, len(data.OrderedEntries))
+	got := []string{}
+	for _, section := range data.Sections {
+		for _, rule := range section.Rules {
+			got = append(got, rule)
+		}
+	}
 	for _, item := range data.OrderedEntries {
 		got = append(got, item.Rule)
 	}
@@ -1075,8 +1080,8 @@ func TestBuildDataWithHTTPMarksLocalSourcePartiallySuccessful(t *testing.T) {
 	if err != nil {
 		t.Fatalf("buildDataWithHTTP() error = %v", err)
 	}
-	if len(data.OrderedEntries) != 1 || data.OrderedEntries[0].Rule != "DOMAIN,valid.example" {
-		t.Fatalf("valid local rule was not retained: %#v", data.OrderedEntries)
+	if len(data.Sections) != 1 || !reflect.DeepEqual(data.Sections[0].Rules, []string{"DOMAIN,valid.example"}) {
+		t.Fatalf("valid local rule was not retained: %#v", data.Sections)
 	}
 	if data.Incomplete {
 		t.Fatal("a partially valid local source should not mark the entire output incomplete")
