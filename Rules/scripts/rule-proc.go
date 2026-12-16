@@ -273,7 +273,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 	splitRule, _, _, _ := buildRuleHelpers()
 	dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
 	commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
-	path, err := safePath(root, output.Args.Path)
+	path, err := safePath(root, output.Path)
 	if err != nil {
 		return nil, err
 	}
@@ -378,7 +378,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 		data.SourceTypes[source.Config.Name] = sourceType
 		if source.Error != "" {
 			kind := "远程"
-			if source.Config.Args.Path != "" {
+			if source.Config.Path != "" {
 				kind = "本地"
 			}
 			sourceReport := newSourceReport(sourceType, kind)
@@ -388,7 +388,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 			writeGitHubWarning("数据源读取失败", fmt.Sprintf("%s 读取失败，已跳过该来源并继续处理其他来源：%s", sourceType, source.Error))
 			continue
 		}
-		if source.Config.Args.Path != "" {
+		if source.Config.Path != "" {
 			sections := parseSections(source.Lines)
 			warnings := []string{}
 			cleanups := []domainCleanup{}
@@ -1126,28 +1126,20 @@ func convertLoonRules(rules []string) []string {
 
 // 配置结构
 // 保存数据源的远程地址或本地文件路径。
-type inputConfigArgs struct {
-	URI  string `json:"uri"`
-	Path string `json:"path"`
-}
-
-type outputConfigArgs struct {
-	Path string `json:"path"`
-}
-
 // 定义一个输入源及其类型、目标和读取参数。
 type inputConfig struct {
 	Name    string     `json:"name"`
 	Type    string     `json:"type"`
 	Target  string     `json:"target"`
 	Enabled *bool      `json:"enabled"`
-	Args    inputConfigArgs `json:"args"`
+	URI     string `json:"uri"`
+	Path    string `json:"path"`
 }
 
 // 定义一个输出目标及其生成路径。
 type outputConfig struct {
 	Target string     `json:"target"`
-	Args   outputConfigArgs `json:"args"`
+	Path   string `json:"path"`
 }
 
 // 承载 config.json 中的输入源和输出配置。
@@ -1455,10 +1447,10 @@ func validateConfig(root string, cfg configFile) ([]outputConfig, error) {
 		if _, exists := outputsByName[output.Target]; exists {
 			return nil, fmt.Errorf("duplicate output target: %s", output.Target)
 		}
-		if output.Args.Path == "" {
-			return nil, fmt.Errorf("output %s must define args.path", output.Target)
+		if output.Path == "" {
+			return nil, fmt.Errorf("output %s must define path", output.Target)
 		}
-		path, err := safePath(root, output.Args.Path)
+		path, err := safePath(root, output.Path)
 		if err != nil {
 			return nil, err
 		}
@@ -1492,14 +1484,14 @@ func validateConfig(root string, cfg configFile) ([]outputConfig, error) {
 			return nil, fmt.Errorf("input %s references unknown target: %s", in.Name, in.Target)
 		}
 		if in.Type == "geoip" {
-			if in.Target != "direct" || in.Args.Path != "" || in.Args.URI != "" {
-				return nil, fmt.Errorf("input %s: geoip requires output direct and no args", in.Name)
+			if in.Target != "direct" || in.Path != "" || in.URI != "" {
+				return nil, fmt.Errorf("input %s: geoip requires output direct and no path or uri", in.Name)
 			}
-		} else if (in.Args.Path == "") == (in.Args.URI == "") {
-			return nil, fmt.Errorf("input %s must define exactly one of args.path or args.uri", in.Name)
+		} else if (in.Path == "") == (in.URI == "") {
+			return nil, fmt.Errorf("input %s must define exactly one of path or uri", in.Name)
 		}
-		if in.Args.Path != "" {
-			path, err := safePath(root, in.Args.Path)
+		if in.Path != "" {
+			path, err := safePath(root, in.Path)
 			if err != nil {
 				return nil, err
 			}
@@ -1569,8 +1561,8 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 		source := sourceData{Config: in, Order: index}
 		if in.Type == "geoip" {
 			// 内置 GeoIP 来源无需读取外部数据。
-		} else if in.Args.Path != "" {
-			path, err := safePath(root, in.Args.Path)
+		} else if in.Path != "" {
+			path, err := safePath(root, in.Path)
 			if err != nil {
 				return cfg, nil, nil, err
 			}
@@ -1579,7 +1571,7 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 				source.Error = fmt.Sprintf("failed to read required input file: %s: %v", path, err)
 			}
 		} else {
-			uri := strings.TrimSpace(in.Args.URI)
+			uri := strings.TrimSpace(in.URI)
 			if !http.validSourceURL(uri) {
 				source.Error = fmt.Sprintf("input %s requires HTTPS or a loopback test URI: %q", in.Name, uri)
 			}
