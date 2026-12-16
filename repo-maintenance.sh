@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 usage() {
   echo "Usage:"
+  echo "  repo-maintenance.sh commit MESSAGE [DIRECTORY]"
   echo "  repo-maintenance.sh snapshot --repo OWNER/REPO --branch BRANCH [--dir PATH] [--force]"
   echo "  repo-maintenance.sh releases --repo OWNER/REPO --project rules|geoip"
   exit 2
