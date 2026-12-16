@@ -19,7 +19,7 @@
       "name": "v2fly",
       "parser": "v2fly_parser.go",
       "output": "direct",
-      "enabled": false,
+      "enabled": true,
       "args": {
         "uri": "https://github.com/v2fly/domain-list-community.git"
       }
@@ -28,7 +28,7 @@
       "name": "acl4ssr",
       "parser": "custom_parser.go",
       "output": "direct",
-      "enabled": false,
+      "enabled": true,
       "args": {
         "uri": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list"
       }
@@ -37,7 +37,7 @@
       "name": "blackmatrix7",
       "parser": "custom_parser.go",
       "output": "direct",
-      "enabled": false,
+      "enabled": true,
       "args": {
         "uri": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Loon/China/China_Domain.list"
       }
