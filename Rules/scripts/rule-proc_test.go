@@ -1008,3 +1008,85 @@ func TestWriteSourceReportsPreservesConflictSection(t *testing.T) {
 		}
 	}
 }
+
+func TestBuildDataWithHTTPFiltersSourcesByTargetAndOrder(t *testing.T) {
+	root := t.TempDir()
+	loaded := map[string]sourceData{
+		"proxy": {
+			Config: inputConfig{
+				Name: "proxy", Type: "geoip", Target: "proxy", Enabled: testBool(true),
+			},
+			Order: 0,
+		},
+		"later": {
+			Config: inputConfig{
+				Name: "later", Type: "geoip", Target: "direct", Enabled: testBool(true),
+			},
+			Order: 2,
+		},
+		"local": {
+			Config: inputConfig{
+				Name: "local", Type: "custom_parser.go", Target: "direct",
+				Enabled: testBool(true), Args: inputConfigArgs{Path: "Rules/data/direct.txt"},
+			},
+			Order: 1,
+			Lines: []string{"DOMAIN,example.com"},
+		},
+	}
+	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "Rules/Direct.txt"}}
+	data, err := buildDataWithHTTP(root, output, loaded, buildHTTPHelpers())
+	if err != nil {
+		t.Fatalf("buildDataWithHTTP() error = %v", err)
+	}
+
+	got := make([]string, 0, len(data.OrderedEntries))
+	for _, item := range data.OrderedEntries {
+		got = append(got, item.Rule)
+	}
+	want := []string{"DOMAIN,example.com", "GEOIP,CN", "GEOIP,PRIVATE"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("ordered rules = %#v, want %#v", got, want)
+	}
+	if !reflect.DeepEqual(data.Active, []string{"local", "later"}) {
+		t.Fatalf("active sources = %#v, want [local later]", data.Active)
+	}
+	if len(data.SourceReports) != 2 {
+		t.Fatalf("source reports = %d, want 2; proxy source must be excluded", len(data.SourceReports))
+	}
+}
+
+func TestBuildDataWithHTTPMarksLocalSourcePartiallySuccessful(t *testing.T) {
+	root := t.TempDir()
+	loaded := map[string]sourceData{
+		"local": {
+			Config: inputConfig{
+				Name: "local", Type: "custom_parser.go", Target: "direct",
+				Enabled: testBool(true), Args: inputConfigArgs{Path: "Rules/data/direct.txt"},
+			},
+			Order: 0,
+			Lines: []string{
+				"DOMAIN,valid.example",
+				"NOT-A-RULE",
+			},
+		},
+	}
+	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "Rules/Direct.txt"}}
+	data, err := buildDataWithHTTP(root, output, loaded, buildHTTPHelpers())
+	if err != nil {
+		t.Fatalf("buildDataWithHTTP() error = %v", err)
+	}
+	if len(data.OrderedEntries) != 1 || data.OrderedEntries[0].Rule != "DOMAIN,valid.example" {
+		t.Fatalf("valid local rule was not retained: %#v", data.OrderedEntries)
+	}
+	if data.Incomplete {
+		t.Fatal("a partially valid local source should not mark the entire output incomplete")
+	}
+	if len(data.SourceReports) != 1 {
+		t.Fatalf("source reports = %d, want 1", len(data.SourceReports))
+	}
+	report := data.SourceReports[0]
+	if report.Status != "部分成功" || report.Count != 1 || len(report.Warnings) != 1 {
+		t.Fatalf("unexpected partial-success report: %#v", report)
+	}
+}
+
