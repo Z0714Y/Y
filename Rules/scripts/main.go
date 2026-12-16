@@ -347,6 +347,9 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 	if cfg.Input == nil || cfg.Output == nil {
 		return cfg, nil, nil, fmt.Errorf("config.json must contain input and output arrays")
 	}
+	if len(cfg.Input) == 0 {
+		return cfg, nil, nil, fmt.Errorf("config.json input must be a non-empty array")
+	}
 	// 校验输出目标和路径。
 	pathContains := func(parent, child string) bool {
 		relative, err := filepath.Rel(parent, child)
