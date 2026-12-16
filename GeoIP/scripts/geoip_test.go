@@ -88,7 +88,7 @@ func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
 	if err := validateConfig(config); err != nil {
 		t.Fatalf("valid configuration failed validation: %v", err)
 	}
-		if _, err := parseConfig(append([]byte(valid), 0xff)); err == nil {
+	if _, err := parseConfig(append([]byte(valid), 0xff)); err == nil {
 		t.Fatal("invalid UTF-8 was accepted")
 	}
 	if _, err := parseConfig(make([]byte, (1<<20)+1)); err == nil {
