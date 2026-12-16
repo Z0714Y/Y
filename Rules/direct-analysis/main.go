@@ -24,6 +24,7 @@ type result struct {
 	rule
 	status  string
 	ips     string
+	geoip   string
 	country string
 	err     string
 }
@@ -147,6 +148,7 @@ func analyze(item rule, reader *maxminddb.Reader, timeout time.Duration) result 
 	}
 
 	addresses := make([]string, 0, len(ips))
+	ipGeoIP := make([]string, 0, len(ips))
 	countries := map[string]bool{}
 	hasCN, hasOther := false, false
 	for _, ip := range ips {
@@ -157,14 +159,17 @@ func analyze(item rule, reader *maxminddb.Reader, timeout time.Duration) result 
 		addresses = append(addresses, ip.String())
 		var record countryRecord
 		if err := reader.Lookup(ip).Decode(&record); err != nil {
+			ipGeoIP = append(ipGeoIP, ip.String()+"=?")
 			hasOther = true
 			continue
 		}
 		code := strings.ToUpper(record.Country.ISOCode)
 		if code == "" {
+			ipGeoIP = append(ipGeoIP, ip.String()+"=?")
 			hasOther = true
 			continue
 		}
+		ipGeoIP = append(ipGeoIP, ip.String()+"="+code)
 		countries[code] = true
 		if code == "CN" {
 			hasCN = true
@@ -180,6 +185,8 @@ func analyze(item rule, reader *maxminddb.Reader, timeout time.Duration) result 
 	}
 	sort.Strings(countryList)
 	out.ips = strings.Join(unique(addresses), ";")
+	sort.Strings(ipGeoIP)
+	out.geoip = strings.Join(ipGeoIP, ";")
 	out.country = strings.Join(countryList, ";")
 
 	switch {
@@ -220,11 +227,11 @@ func writeCSV(path string, results []result) error {
 	defer file.Close()
 
 	writer := csv.NewWriter(file)
-	if err := writer.Write([]string{"type", "domain", "status", "ips", "countries", "error"}); err != nil {
+	if err := writer.Write([]string{"type", "domain", "status", "ips", "ip_geoip", "countries", "error"}); err != nil {
 		return err
 	}
 	for _, item := range results {
-		if err := writer.Write([]string{item.kind, item.domain, item.status, item.ips, item.country, item.err}); err != nil {
+		if err := writer.Write([]string{item.kind, item.domain, item.status, item.ips, item.geoip, item.country, item.err}); err != nil {
 			return err
 		}
 	}
