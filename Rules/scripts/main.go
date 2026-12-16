@@ -28,20 +28,19 @@ type configArgs struct {
 	Path string
 }
 
-// 定义一个输入源及其解析器、输出目标和读取参数。
+// 定义一个输入源及其类型、目标和读取参数。
 type inputConfig struct {
 	Name    string
-	Parser  string
-	Output  string
+	Type    string
+	Target  string
 	Enabled bool
 	Args    configArgs
 }
 
-// 定义一个输出项及其生成路径和启用状态。
+// 定义一个输出目标及其生成路径。
 type outputConfig struct {
-	Name    string
-	Path    string
-	Enabled bool
+	Target string
+	Args   configArgs
 }
 
 // 承载 config.json 中的输入源和输出配置。
@@ -348,7 +347,7 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 	if cfg.Input == nil || cfg.Output == nil {
 		return cfg, nil, nil, fmt.Errorf("config.json must contain input and output arrays")
 	}
-	// 校验输出名称、路径并收集启用的输出项。
+	// 校验输出目标和路径。
 	pathContains := func(parent, child string) bool {
 		relative, err := filepath.Rel(parent, child)
 		return err == nil && (relative == "." || relative != ".." && !strings.HasPrefix(relative, ".."+string(os.PathSeparator)))
@@ -357,13 +356,16 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 	outputPaths := make([]string, 0, len(cfg.Output))
 	outputs := make([]outputConfig, 0, len(cfg.Output))
 	for _, output := range cfg.Output {
-		if !sourceTypePattern.MatchString(output.Name) {
-			return cfg, nil, nil, fmt.Errorf("invalid output name: %q", output.Name)
+		if !sourceTypePattern.MatchString(output.Target) {
+			return cfg, nil, nil, fmt.Errorf("invalid output target: %q", output.Target)
 		}
-		if _, exists := outputsByName[output.Name]; exists {
-			return cfg, nil, nil, fmt.Errorf("duplicate output name: %s", output.Name)
+		if _, exists := outputsByName[output.Target]; exists {
+			return cfg, nil, nil, fmt.Errorf("duplicate output target: %s", output.Target)
 		}
-		path, err := safePath(root, output.Path)
+		if output.Args.Path == "" {
+			return cfg, nil, nil, fmt.Errorf("output %s must define args.path", output.Target)
+		}
+		path, err := safePath(root, output.Args.Path)
 		if err != nil {
 			return cfg, nil, nil, err
 		}
@@ -373,12 +375,10 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 			}
 		}
 		outputPaths = append(outputPaths, path)
-		outputsByName[output.Name] = output
-		if output.Enabled {
-			outputs = append(outputs, output)
-		}
+		outputsByName[output.Target] = output
+		outputs = append(outputs, output)
 	}
-	// 校验输入名称、解析器、输出关联和来源路径。
+	// 校验输入名称、类型、目标关联和来源路径。
 	inputNames := make(map[string]bool, len(cfg.Input))
 	inputPaths := make(map[string]bool, len(cfg.Input))
 	for _, in := range cfg.Input {
@@ -389,14 +389,14 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 			return cfg, nil, nil, fmt.Errorf("duplicate input name: %s", in.Name)
 		}
 		inputNames[in.Name] = true
-		if strings.TrimSpace(in.Parser) == "" {
-			return cfg, nil, nil, fmt.Errorf("input %s must define a parser", in.Name)
+		if strings.TrimSpace(in.Type) == "" {
+			return cfg, nil, nil, fmt.Errorf("input %s must define a type", in.Name)
 		}
-		if _, exists := outputsByName[in.Output]; !exists {
-			return cfg, nil, nil, fmt.Errorf("input %s references unknown output: %s", in.Name, in.Output)
+		if _, exists := outputsByName[in.Target]; !exists {
+			return cfg, nil, nil, fmt.Errorf("input %s references unknown target: %s", in.Name, in.Target)
 		}
-		if in.Parser == "geoip" {
-			if in.Output != "direct" || in.Args.Path != "" || in.Args.URI != "" {
+		if in.Type == "geoip" {
+			if in.Target != "direct" || in.Args.Path != "" || in.Args.URI != "" {
 				return cfg, nil, nil, fmt.Errorf("input %s: geoip requires output direct and no args", in.Name)
 			}
 		} else if (in.Args.Path == "") == (in.Args.URI == "") {
@@ -437,11 +437,11 @@ func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]s
 	// 加载启用的来源并保留配置顺序。
 	loaded := make(map[string]sourceData, len(cfg.Input))
 	for index, in := range cfg.Input {
-		if !in.Enabled || !outputsByName[in.Output].Enabled {
+		if !in.Enabled {
 			continue
 		}
 		source := sourceData{Config: in, Order: index}
-		if in.Parser == "geoip" {
+		if in.Type == "geoip" {
 			// 内置 GeoIP 来源无需读取外部数据。
 		} else if in.Args.Path != "" {
 			path, err := safePath(root, in.Args.Path)
@@ -914,7 +914,7 @@ func writeReport(root string, ds []*dataSet) error {
 	}
 	all := []item{}
 	for _, d := range ds {
-		name := d.Output.Name
+		name := d.Output.Target
 		for _, e := range d.Events {
 			all = append(all, item{name, e})
 		}
@@ -951,7 +951,7 @@ func writeReport(root string, ds []*dataSet) error {
 		byOutput[x.name] = append(byOutput[x.name], x)
 	}
 	for _, d := range ds {
-		name := d.Output.Name
+		name := d.Output.Target
 		selected := byOutput[name]
 		counts := make(map[string]int, len(selected))
 		for _, x := range selected {
