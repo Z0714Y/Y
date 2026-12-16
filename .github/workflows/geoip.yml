@@ -280,7 +280,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          rm -f GeoIP/Country.mmdb GeoIP/cn.mmdb GeoIP/cn.mmdb GeoIP/asn.mmdb
+          rm -f GeoIP/Country.mmdb GeoIP/cn.mmdb GeoIP/asn.mmdb
           cp GeoIP/scripts/publish/*.mmdb GeoIP/
           git add -A -- GeoIP
 
