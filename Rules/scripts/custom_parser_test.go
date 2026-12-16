@@ -39,6 +39,11 @@ func TestParseRuleListAuto(t *testing.T) {
 			want:  []string{"GEOIP,PRIVATE"},
 		},
 		{
+			name:  "case-insensitive GeoIP type and arbitrary value",
+			input: "gEoIp,custom-region_123",
+			want:  []string{"GEOIP,CUSTOM-REGION_123"},
+		},
+		{
 			name:  "quoted user agent",
 			input: `USER-AGENT,"Mozilla/5.0"`,
 			want:  []string{"USER-AGENT,Mozilla/5.0"},
