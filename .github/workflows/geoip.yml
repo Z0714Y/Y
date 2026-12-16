@@ -33,20 +33,20 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: GeoIP/go.mod
-          cache-dependency-path: GeoIP/go.sum
+          go-version-file: GeoIP/scripts/go.mod
+          cache-dependency-path: GeoIP/scripts/go.sum
           cache: true
 
       - name: Check formatting and shell syntax
         run: |
           set -euo pipefail
-          test -z "$(gofmt -l GeoIP)"
+          test -z "$(gofmt -l GeoIP/scripts)"
           bash -n repo-maint.sh
           ruby -ryaml -e 'w = YAML.load_file(ARGV[0]); s = w.dig("jobs", "build", "steps").find { |x| x["id"] == "publish" }; abort "publish step missing" unless s; print s.fetch("run")' .github/workflows/geoip.yml > "$RUNNER_TEMP/geoip-publish.sh"
           bash -n "$RUNNER_TEMP/geoip-publish.sh"
 
       - name: Run Go tests and static analysis
-        working-directory: GeoIP
+        working-directory: GeoIP/scripts
         run: |
           go test ./...
           go vet ./...
@@ -70,21 +70,21 @@ jobs:
         if: github.event.pull_request.head.repo.full_name == github.repository
         run: |
           set -euo pipefail
-          cn_enabled="$(jq '[.input[] | select(.database == "cn-private" and .enabled == true)] | length' GeoIP/config.json)"
-          csv_enabled="$(jq '[.input[] | select(.database == "cn-private" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' GeoIP/config.json)"
-          asn_enabled="$(jq '[.input[] | select(.database == "asn" and .enabled == true)] | length' GeoIP/config.json)"
-          mkdir -p GeoIP/private/Maxmind
+          cn_enabled="$(jq '[.input[] | select(.database == "cn-private" and .enabled == true)] | length' GeoIP/scripts/config.json)"
+          csv_enabled="$(jq '[.input[] | select(.database == "cn-private" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' GeoIP/scripts/config.json)"
+          asn_enabled="$(jq '[.input[] | select(.database == "asn" and .enabled == true)] | length' GeoIP/scripts/config.json)"
+          mkdir -p GeoIP/scripts/private/Maxmind
           if (( cn_enabled > 0 )); then
-            cp .private-source/Maxmind/Country.mmdb GeoIP/private/Maxmind/Country.mmdb
-            test -s GeoIP/private/Maxmind/Country.mmdb
+            cp .private-source/Maxmind/Country.mmdb GeoIP/scripts/private/Maxmind/Country.mmdb
+            test -s GeoIP/scripts/private/Maxmind/Country.mmdb
           fi
           if (( csv_enabled > 0 )); then
-            cp .private-source/Maxmind/GeoLite2-Country-CSV.zip GeoIP/private/Maxmind/GeoLite2-Country-CSV.zip
-            test -s GeoIP/private/Maxmind/GeoLite2-Country-CSV.zip
+            cp .private-source/Maxmind/GeoLite2-Country-CSV.zip GeoIP/scripts/private/Maxmind/GeoLite2-Country-CSV.zip
+            test -s GeoIP/scripts/private/Maxmind/GeoLite2-Country-CSV.zip
           fi
           if (( asn_enabled > 0 )); then
-            cp .private-source/Maxmind/ASN.mmdb GeoIP/private/Maxmind/ASN.mmdb
-            test -s GeoIP/private/Maxmind/ASN.mmdb
+            cp .private-source/Maxmind/ASN.mmdb GeoIP/scripts/private/Maxmind/ASN.mmdb
+            test -s GeoIP/scripts/private/Maxmind/ASN.mmdb
           fi
 
       - name: Build and prepare snapshot without publishing
@@ -93,7 +93,7 @@ jobs:
           GITHUB_EVENT_NAME: pull_request
           FORCE_UPDATE: "false"
           GH_TOKEN: ${{ github.token }}
-        working-directory: GeoIP
+        working-directory: GeoIP/scripts
         run: go run .
 
   build:
@@ -110,15 +110,15 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: GeoIP/go.mod
-          cache-dependency-path: GeoIP/go.sum
+          go-version-file: GeoIP/scripts/go.mod
+          cache-dependency-path: GeoIP/scripts/go.sum
           cache: true
 
       - name: Check Go formatting
-        run: test -z "$(gofmt -l GeoIP)"
+        run: test -z "$(gofmt -l GeoIP/scripts)"
 
       - name: Run Go tests and static analysis
-        working-directory: GeoIP
+        working-directory: GeoIP/scripts
         run: |
           go test ./...
           go vet ./...
@@ -140,21 +140,21 @@ jobs:
       - name: Stage private MaxMind sources
         run: |
           set -euo pipefail
-          cn_enabled="$(jq '[.input[] | select(.database == "cn-private" and .enabled == true)] | length' GeoIP/config.json)"
-          csv_enabled="$(jq '[.input[] | select(.database == "cn-private" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' GeoIP/config.json)"
-          asn_enabled="$(jq '[.input[] | select(.database == "asn" and .enabled == true)] | length' GeoIP/config.json)"
-          mkdir -p GeoIP/private/Maxmind
+          cn_enabled="$(jq '[.input[] | select(.database == "cn-private" and .enabled == true)] | length' GeoIP/scripts/config.json)"
+          csv_enabled="$(jq '[.input[] | select(.database == "cn-private" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' GeoIP/scripts/config.json)"
+          asn_enabled="$(jq '[.input[] | select(.database == "asn" and .enabled == true)] | length' GeoIP/scripts/config.json)"
+          mkdir -p GeoIP/scripts/private/Maxmind
           if (( cn_enabled > 0 )); then
-            cp .private-source/Maxmind/Country.mmdb GeoIP/private/Maxmind/Country.mmdb
-            test -s GeoIP/private/Maxmind/Country.mmdb
+            cp .private-source/Maxmind/Country.mmdb GeoIP/scripts/private/Maxmind/Country.mmdb
+            test -s GeoIP/scripts/private/Maxmind/Country.mmdb
           fi
           if (( csv_enabled > 0 )); then
-            cp .private-source/Maxmind/GeoLite2-Country-CSV.zip GeoIP/private/Maxmind/GeoLite2-Country-CSV.zip
-            test -s GeoIP/private/Maxmind/GeoLite2-Country-CSV.zip
+            cp .private-source/Maxmind/GeoLite2-Country-CSV.zip GeoIP/scripts/private/Maxmind/GeoLite2-Country-CSV.zip
+            test -s GeoIP/scripts/private/Maxmind/GeoLite2-Country-CSV.zip
           fi
           if (( asn_enabled > 0 )); then
-            cp .private-source/Maxmind/ASN.mmdb GeoIP/private/Maxmind/ASN.mmdb
-            test -s GeoIP/private/Maxmind/ASN.mmdb
+            cp .private-source/Maxmind/ASN.mmdb GeoIP/scripts/private/Maxmind/ASN.mmdb
+            test -s GeoIP/scripts/private/Maxmind/ASN.mmdb
           fi
 
 
@@ -163,7 +163,7 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
           GH_TOKEN: ${{ github.token }}
-        working-directory: GeoIP
+        working-directory: GeoIP/scripts
         run: go run .
 
       - name: Publish databases
@@ -241,7 +241,7 @@ jobs:
             done
           }
 
-          compgen -G "GeoIP/publish/*.mmdb" >/dev/null || {
+          compgen -G "GeoIP/scripts/publish/*.mmdb" >/dev/null || {
             echo "No valid database snapshot is available." >&2
             exit 1
           }
@@ -249,9 +249,9 @@ jobs:
           RELEASE_ASSETS=()
           for name in cn-private.mmdb asn.mmdb; do
             case "$name:$CN_REBUILT:$ASN_REBUILT" in
-              cn-private.mmdb:true:*) test -s "GeoIP/release/$name" || exit 1; RELEASE_ASSETS+=("GeoIP/release/$name") ;;
-              asn.mmdb:*:true) test -s "GeoIP/release/$name" || exit 1; RELEASE_ASSETS+=("GeoIP/release/$name") ;;
-              *) test ! -e "GeoIP/release/$name" || {
+              cn-private.mmdb:true:*) test -s "GeoIP/scripts/release/$name" || exit 1; RELEASE_ASSETS+=("GeoIP/scripts/release/$name") ;;
+              asn.mmdb:*:true) test -s "GeoIP/scripts/release/$name" || exit 1; RELEASE_ASSETS+=("GeoIP/scripts/release/$name") ;;
+              *) test ! -e "GeoIP/scripts/release/$name" || {
                    echo "Unexpected Release asset: $name" >&2
                    exit 1
                  } ;;
@@ -268,7 +268,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           rm -f GeoIP/Country.mmdb GeoIP/cn.mmdb GeoIP/cn-private.mmdb GeoIP/asn.mmdb
-          cp GeoIP/publish/*.mmdb GeoIP/
+          cp GeoIP/scripts/publish/*.mmdb GeoIP/
           git add -A -- GeoIP
 
           Y_UPDATED=true
@@ -318,11 +318,11 @@ jobs:
           R_OLD_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
 
           for name in cn-private.mmdb asn.mmdb; do
-            test -s "GeoIP/publish/$name" || {
+            test -s "GeoIP/scripts/publish/$name" || {
               echo "::error::Missing published database: $name"
               exit 1
             }
-            cp "GeoIP/publish/$name" "$R_DIR/$name"
+            cp "GeoIP/scripts/publish/$name" "$R_DIR/$name"
           done
           git -C "$R_DIR" add -- cn-private.mmdb asn.mmdb
 
@@ -383,9 +383,9 @@ jobs:
           NOTES="Build time: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S CST')"
           for name in cn-private.mmdb asn.mmdb; do
             if [[ "$name" == cn-private.mmdb && "$CN_REBUILT" == true || "$name" == asn.mmdb && "$ASN_REBUILT" == true ]]; then
-              NOTES+=$'\n'"$name SHA-256: $(sha256sum "GeoIP/release/$name" | awk '{print $1}')"
+              NOTES+=$'\n'"$name SHA-256: $(sha256sum "GeoIP/scripts/release/$name" | awk '{print $1}')"
               NOTES+=$'\n'"$name: built in this run"
-            elif [[ -s "GeoIP/publish/$name" ]]; then
+            elif [[ -s "GeoIP/scripts/publish/$name" ]]; then
               NOTES+=$'\n'"$name: retained from previous snapshot; not included in this Release"
             else
               NOTES+=$'\n'"$name: unavailable"
