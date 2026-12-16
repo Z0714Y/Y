@@ -43,15 +43,17 @@ const maxIdleConnsPerHost = 20
 const maxConnsPerHost = 20
 
 type source struct {
-	Name   string                     `json:"name"`
-	Key    string                     `json:"key"`
-	Target string                     `json:"target"`
-	UA     string                     `json:"ua"`
-	Files  map[string]json.RawMessage `json:"files"`
+	Name    string                     `json:"name"`
+	Type    string                     `json:"type"`
+	Target  string                     `json:"target"`
+	Enabled bool                       `json:"enabled"`
+	Key     string                     `json:"key"`
+	UA      string                     `json:"ua"`
+	Files   map[string]json.RawMessage `json:"files"`
 }
 
 type config struct {
-	Sources []source `json:"sources"`
+	Input []source `json:"input"`
 }
 
 type result struct {
@@ -145,8 +147,18 @@ func run() error {
 	if err = json.Unmarshal(data, &cfg); err != nil {
 		return fmt.Errorf("解析配置失败: %w", err)
 	}
-	if len(cfg.Sources) == 0 {
-		return errors.New("config.json 中没有 sources")
+	if len(cfg.Input) == 0 {
+		return errors.New("config.json 中没有 input")
+	}
+	enabled := false
+	for _, src := range cfg.Input {
+		if src.Enabled {
+			enabled = true
+			break
+		}
+	}
+	if !enabled {
+		return errors.New("config.json 中没有启用的 input")
 	}
 
 	transport := &http.Transport{
@@ -176,11 +188,11 @@ func run() error {
 
 	m := manifest{}
 	var tasks []syncTask
-	seenTargets := make(map[string]string, len(cfg.Sources))
+	seenTargets := make(map[string]string, len(cfg.Input))
 	seenURLs := make(map[string]string)
-	seenNames := make(map[string]bool, len(cfg.Sources))
-	seenKeys := make(map[string]bool, len(cfg.Sources))
-	for _, src := range cfg.Sources {
+	seenNames := make(map[string]bool, len(cfg.Input))
+	seenKeys := make(map[string]bool, len(cfg.Input))
+	for _, src := range cfg.Input {
 		if err := validateSource(src); err != nil {
 			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
 			s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", Error: err.Error(), Format: "不适用"})
@@ -211,6 +223,9 @@ func run() error {
 		seenNames[src.Name] = true
 		seenKeys[src.Key] = true
 		seenTargets[src.Target] = src.Name
+		if !src.Enabled {
+			continue
+		}
 		groupID := len(m.Groups)
 		keys := make([]string, 0, len(src.Files))
 		for rawURL := range src.Files {
@@ -305,8 +320,8 @@ func run() error {
 		}
 	}
 
-	sourceOrder := make(map[string]int, len(cfg.Sources))
-	for i, src := range cfg.Sources {
+	sourceOrder := make(map[string]int, len(cfg.Input))
+	for i, src := range cfg.Input {
 		sourceOrder[src.Name] = i
 	}
 	sort.SliceStable(s.results, func(i, j int) bool {
@@ -354,8 +369,10 @@ func run() error {
 
 // validateSource 检查资源来源配置是否合法。
 func validateSource(src source) error {
-	if strings.TrimSpace(src.Name) == "" || !sourceKeyRE.MatchString(src.Key) {
-		return errors.New("来源名称或两位 key 无效")
+	if strings.TrimSpace(src.Name) == "" ||
+		(src.Type != "github" && src.Type != "http") ||
+		!sourceKeyRE.MatchString(src.Key) {
+		return errors.New("来源名称、类型或两位 key 无效")
 	}
 	target := filepath.Clean(src.Target)
 	if target != src.Target || !strings.HasPrefix(target, "Res/vendor/source/") {
