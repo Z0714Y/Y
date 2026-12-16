@@ -1,5 +1,5 @@
 name: geoip.yml
-# GeoIP publication is defined in this workflow; cleanup logic lives in cleanup-history.sh.
+# GeoIP publication and shared Git history operations.
 
 on:
   schedule:
@@ -9,8 +9,7 @@ on:
     paths:
       - "GeoIP/**"
       - ".github/workflows/geoip.yml"
-      - "cleanup-history.sh"
-      - "commit-files.sh"
+      - "git-history.sh"
 
 permissions:
   contents: write
@@ -42,8 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           test -z "$(gofmt -l GeoIP)"
-          bash -n cleanup-history.sh
-          bash -n commit-files.sh
+          bash -n git-history.sh
           ruby -ryaml -e 'w = YAML.load_file(ARGV[0]); s = w.dig("jobs", "build", "steps").find { |x| x["id"] == "publish" }; abort "publish step missing" unless s; print s.fetch("run")' .github/workflows/geoip.yml > "$RUNNER_TEMP/geoip-publish.sh"
           bash -n "$RUNNER_TEMP/geoip-publish.sh"
 
@@ -281,7 +279,7 @@ jobs:
               Y_UPDATED=false
             fi
           else
-            bash commit-files.sh "Update GeoIP"
+            bash git-history.sh commit "Update GeoIP"
           fi
           Y_NEW_SHA="$(git rev-parse HEAD)"
 
@@ -312,7 +310,7 @@ jobs:
             if git -C "$R_DIR" diff --cached --quiet; then
               git -C "$R_DIR" commit --allow-empty -m "Force sync GeoIP"
             else
-              bash "$GITHUB_WORKSPACE/commit-files.sh" "Sync GeoIP" "$R_DIR"
+              bash "$GITHUB_WORKSPACE/git-history.sh" commit "Sync GeoIP" "$R_DIR"
             fi
             R_NEW_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
           else
@@ -338,7 +336,7 @@ jobs:
             }
           fi
 
-          GH_TOKEN="$R_TOKEN" bash cleanup-history.sh snapshot --repo "$R_REPO" --branch GeoIP
+          GH_TOKEN="$R_TOKEN" bash git-history.sh snapshot --repo "$R_REPO" --branch GeoIP
           R_NEW_SHA="$(remote_sha "$R_DIR" "$R_AUTH" GeoIP)"
           [[ -n "$R_NEW_SHA" ]] || {
             echo "Unable to read final R/GeoIP snapshot commit." >&2
@@ -404,7 +402,7 @@ jobs:
         if: success()
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
-        run: bash cleanup-history.sh snapshot --repo Z0714Y/R --branch GeoIP
+        run: bash git-history.sh snapshot --repo Z0714Y/R --branch GeoIP
 
       - name: Keep only the latest GeoIP Release
         if: success()
@@ -413,5 +411,5 @@ jobs:
           R_TOKEN: ${{ secrets.TOKEN }}
         run: |
           set -euo pipefail
-          bash cleanup-history.sh releases --repo Z0714Y/Y --project geoip
-          GH_TOKEN="$R_TOKEN" bash cleanup-history.sh releases --repo Z0714Y/R --project geoip
+          bash git-history.sh releases --repo Z0714Y/Y --project geoip
+          GH_TOKEN="$R_TOKEN" bash git-history.sh releases --repo Z0714Y/R --project geoip
