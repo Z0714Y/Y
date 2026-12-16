@@ -250,19 +250,20 @@
       "target": "Res/vendor/source/fmz200",
       "ua": "",
       "files": {
-        "https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Loon/plugin/weibo.plugin": "config/weibo.plugin",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_ads.js": "js/weibo.js",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/weibo.snippet": "config/weibo.snippet",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/blockAds.plugin": "config/blockAds.plugin",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/cookies.plugin": "config/cookies.plugin",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/cookies.snippet": "config/cookies.snippet",
-        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/XWebAds.plugin": "config/XWebAds.plugin",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/XWebAds.snippet": "config/XWebAds.snippet",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/rejectAd.list": "config/rejectAd.list",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list": "config/AI.list",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/apple_update.list": "config/apple_update.list",
         "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/rewrite.snippet": "config/rewrite.snippet",
-        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/cleanup.snippet": "config/cleanup.snippet"
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/cleanup.snippet": "config/cleanup.snippet",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/Auto_Join_TF.plugin": "config/Auto_Join_TF.plugin",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/Block_HTTPDNS.plugin": "config/Block_HTTPDNS.plugin",
+        "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/WeChatMiniAds.plugin": "config/WeChatMiniAds.plugin"
       }
     },
     {
@@ -360,7 +361,10 @@
       "ua": "",
       "files": {
         "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.js": "js/github-private-repo.js",
-        "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.plugin": "config/github-private-repo.plugin"
+        "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Rewrites/GithubPrivate/github-private-repo.plugin": "config/github-private-repo.plugin",
+        "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Tools/RunningMode/running-mode.plugin": "config/running-mode.plugin",
+        "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Tools/AutoPolicy/auto-policy.plugin": "config/auto-policy.plugin",
+        "https://raw.githubusercontent.com/Peng-YM/QuanX/master/Tools/PersistentPolicy/persistent-policy.plugin": "config/persistent-policy.plugin"
       }
     },
     {
