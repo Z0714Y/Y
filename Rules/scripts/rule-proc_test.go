@@ -774,22 +774,22 @@ func TestHTTPSourceFetch(t *testing.T) {
 	}))
 	defer server.Close()
 
-	http := buildHTTPHelpers()
-	raw, err := http.fetchSourceRaw(server.URL + "/rules")
+	helpers := buildHTTPHelpers()
+	raw, err := helpers.fetchSourceRaw(server.URL + "/rules")
 	if err != nil {
 		t.Fatalf("fetchSourceRaw() error = %v", err)
 	}
 	if string(raw) != "\ufeffDOMAIN,example.com\n" {
 		t.Fatalf("raw response = %q", raw)
 	}
-	text, err := http.fetchSource(server.URL + "/rules")
+	text, err := helpers.fetchSource(server.URL + "/rules")
 	if err != nil {
 		t.Fatalf("fetchSource() error = %v", err)
 	}
 	if text != "DOMAIN,example.com\n" {
 		t.Fatalf("fetchSource() = %q, BOM should be removed", text)
 	}
-	if _, err := http.fetchSource(server.URL + "/missing"); err == nil || !strings.Contains(err.Error(), "HTTP 404") {
+	if _, err := helpers.fetchSource(server.URL + "/missing"); err == nil || !strings.Contains(err.Error(), "HTTP 404") {
 		t.Fatalf("404 response error = %v", err)
 	}
 	if requests != 3 {
