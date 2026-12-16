@@ -821,7 +821,7 @@ func formatV2FlyCategoryWarnings(report v2flyCategoryReport) []string {
 // ------ V2Fly 来源适配模块 ------
 // 将 V2Fly 解析结果转换为主流程使用的统一来源数据。
 func parseV2FlySource(source sourceData, root string) (parsedSource, error) {
-	rules, summary, warnings, err := RunV2Fly(source.Config.URI, root)
+	rules, summary, warnings, err := RunV2Fly(source.Config.Args.URI, root)
 	if err != nil {
 		return parsedSource{Summary: summary, Warnings: warnings}, err
 	}
