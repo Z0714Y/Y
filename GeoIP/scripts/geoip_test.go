@@ -48,12 +48,18 @@ func TestRequestHTTPValidatesHTTPSAndResponseSize(t *testing.T) {
 	}
 }
 
-func TestReadGeoIPConfigRejectsWrongFieldTypes(t *testing.T) {
-	if _, err := parseGeoIPConfig([]byte(`{"input":[{"database":"cn-private","enabled":"true"}]}`)); err == nil {
+func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
+	if _, err := parseGeoIPConfig([]byte(`{"input":[{"target":"cn-private","enabled":"true"}]}`)); err == nil {
 		t.Fatal("string enabled passed typed decoding")
+	}
+	if _, err := parseGeoIPConfig([]byte(`{"input":[{"database":"cn-private","type":"text","target":"cn-private","enabled":true}]}`)); err == nil {
+		t.Fatal("legacy database field was accepted")
 	}
 	if _, err := parseGeoIPConfig([]byte(`{"input":[]}`)); err == nil {
 		t.Fatal("empty input passed validation")
+	}
+	if _, err := parseGeoIPConfig([]byte(`{"input":[{}]} {}`)); err == nil {
+		t.Fatal("multiple JSON values were accepted")
 	}
 }
 
