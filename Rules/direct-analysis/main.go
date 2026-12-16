@@ -6,7 +6,6 @@ import (
 	"flag"
 	"fmt"
 	"net"
-	"net/netip"
 	"os"
 	"sort"
 	"strings"
@@ -232,5 +231,3 @@ func writeCSV(path string, results []result) error {
 	writer.Flush()
 	return writer.Error()
 }
-
-var _ netip.Addr
