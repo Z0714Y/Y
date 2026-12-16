@@ -355,7 +355,7 @@ func parseGreatFireSource(source sourceData, root string, validSourceURL func(st
 	}
 
 	var rawMu sync.Mutex
-	domains, err := parseGreatFire(source.Config.URI, validSourceURL, func(offset int) io.WriteCloser {
+	domains, err := parseGreatFire(source.Config.Args.URI, validSourceURL, func(offset int) io.WriteCloser {
 		if tempDir == "" {
 			return nil
 		}
