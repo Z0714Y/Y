@@ -18,10 +18,12 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
+	"unicode/utf8"
 
 	"github.com/maxmind/mmdbwriter"
 	"github.com/maxmind/mmdbwriter/mmdbtype"
@@ -164,26 +166,128 @@ type geoIPOutputArgs struct {
 
 func parseGeoIPConfig(data []byte) (geoIPConfig, error) {
 	var config geoIPConfig
+	if len(data) > 1<<20 {
+		return config, errors.New("config.json exceeds 1 MiB")
+	}
+	if !utf8.Valid(data) {
+		return config, errors.New("config.json is not valid UTF-8")
+	}
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(&config); err != nil {
-		return geoIPConfig{}, fmt.Errorf("config.json: %w", err)
+		return config, fmt.Errorf("config.json: %w", err)
 	}
 	if err := decoder.Decode(new(any)); err != io.EOF {
 		if err == nil {
 			err = errors.New("multiple JSON values")
 		}
-		return geoIPConfig{}, fmt.Errorf("config.json: %w", err)
+		return config, fmt.Errorf("config.json: %w", err)
+	}
+	if config.Input == nil || config.Output == nil {
+		return config, errors.New("config.json must contain input and output arrays")
 	}
 	if len(config.Input) == 0 {
-		return geoIPConfig{}, errors.New("config.json: input must be a non-empty array")
+		return config, errors.New("config.json: input must be a non-empty array")
+	}
+	if err := validateGeoIPConfig(config); err != nil {
+		return config, err
 	}
 	return config, nil
 }
+
+func validateGeoIPConfig(config geoIPConfig) error {
+	namePattern := regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
+	outputs := make(map[string]bool, len(config.Output))
+	for _, output := range config.Output {
+		if output.Target != "cn-private" && output.Target != "asn" {
+			return fmt.Errorf("config.json: unsupported output target %q", output.Target)
+		}
+		if output.Args == nil || strings.TrimSpace(output.Args.Path) == "" {
+			return fmt.Errorf("config.json: output %s must define args.path", output.Target)
+		}
+		outputs[output.Target] = true
+	}
+
+	inputNames := make(map[string]bool, len(config.Input))
+	for _, input := range config.Input {
+		if !namePattern.MatchString(input.Name) {
+			return fmt.Errorf("config.json: invalid input name %q", input.Name)
+		}
+		if inputNames[input.Name] {
+			return fmt.Errorf("config.json: duplicate input name %s", input.Name)
+		}
+		inputNames[input.Name] = true
+		if input.Enabled == nil {
+			return fmt.Errorf("config.json: input %s enabled must be a boolean", input.Name)
+		}
+		if !outputs[input.Target] {
+			return fmt.Errorf("config.json: input %s references unknown target %q", input.Name, input.Target)
+		}
+
+		var args geoIPInputArgs
+		if input.Args != nil {
+			args = *input.Args
+		}
+		emptyExcept := func(fields ...string) bool {
+			allowed := make(map[string]bool, len(fields))
+			for _, field := range fields {
+				allowed[field] = true
+			}
+			values := map[string]string{
+				"path": args.Path, "archive": args.Archive, "country": args.Country,
+				"ipv4": args.IPv4, "ipv6": args.IPv6, "uri": args.URI,
+				"onlyIPType": args.OnlyIPType, "mark": args.Mark,
+			}
+			for field, value := range values {
+				if value != "" && !allowed[field] {
+					return false
+				}
+			}
+			return true
+		}
+
+		switch input.Type {
+		case "maxmindCountryMMDB":
+			if input.Target != "cn-private" || args.Path == "" || !emptyExcept("path") {
+				return fmt.Errorf("config.json: input %s requires target cn-private and args.path only", input.Name)
+			}
+		case "maxmindGeoLite2CountryCSV":
+			if input.Target != "cn-private" || args.Archive == "" || !emptyExcept("archive", "country", "ipv4", "ipv6") {
+				return fmt.Errorf("config.json: input %s requires target cn-private and args.archive with optional CSV paths", input.Name)
+			}
+		case "text":
+			if input.Target != "cn-private" || input.Args == nil || strings.TrimSpace(args.URI) == "" ||
+				(args.OnlyIPType != "ipv4" && args.OnlyIPType != "ipv6") ||
+				!emptyExcept("uri", "onlyIPType", "mark") {
+				return fmt.Errorf("config.json: input %s requires target cn-private, args.uri and args.onlyIPType (ipv4 or ipv6)", input.Name)
+			}
+		case "private":
+			if input.Target != "cn-private" || !emptyExcept() {
+				return fmt.Errorf("config.json: input %s requires target cn-private and no args", input.Name)
+			}
+		case "maxmindMMDB":
+			if input.Target != "asn" || args.Path == "" || !emptyExcept("path") {
+				return fmt.Errorf("config.json: input %s requires target asn and args.path only", input.Name)
+			}
+		default:
+			return fmt.Errorf("config.json: input %s has unsupported type %q", input.Name, input.Type)
+		}
+	}
+	return nil
+}
+
 func readGeoIPConfig() (geoIPConfig, error) {
-	data, err := os.ReadFile("config.json")
+	file, err := os.Open("config.json")
 	if err != nil {
 		return geoIPConfig{}, err
+	}
+	defer file.Close()
+	data, err := io.ReadAll(io.LimitReader(file, (1<<20)+1))
+	if err != nil {
+		return geoIPConfig{}, err
+	}
+	if len(data) > 1<<20 {
+		return geoIPConfig{}, errors.New("config.json exceeds 1 MiB")
 	}
 	return parseGeoIPConfig(data)
 }
