@@ -613,8 +613,8 @@ func TestWritePublicationSnapshotSeparatesSnapshotAndRelease(t *testing.T) {
 	}
 	t.Setenv("GITHUB_ENV", envPath)
 	snapshot := map[string][]byte{
-		"cn.mmdb": []byte("new CN"),
-		"asn.mmdb":        []byte("retained ASN"),
+		"cn.mmdb":  []byte("new CN"),
+		"asn.mmdb": []byte("retained ASN"),
 	}
 	successful := map[string][]byte{"cn.mmdb": []byte("new CN")}
 	if err := writePublicationSnapshot(snapshot, successful, map[string]bool{"cn.mmdb": true}); err != nil {
