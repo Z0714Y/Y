@@ -11,7 +11,7 @@
 
 ### Project code
 
-The original code in this repository is licensed under the MIT License. See [LICENSE](LICENSE). This license applies only to code authored for this project; it does not relicense third-party data or databases.
+The original code in this repository is licensed under the MIT License. See [LICENSE](../LICENSE). This license applies only to code authored for this project; it does not relicense third-party data or databases.
 
 ### Database and third-party data
 
