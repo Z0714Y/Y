@@ -1,13 +1,15 @@
 # NAME: Proxy-loon.txt
-# UPDATED: 2026-12-16 13:07:07
+# UPDATED: 2026-12-16 14:38:03
 # REPO: https://github.com/Z0714Y/Y
-# DOMAIN-SUFFIX: 37053
+# DOMAIN-SUFFIX: 37068
 # DOMAIN-KEYWORD: 65
 # DOMAIN-WILDCARD: 3
 # IP-CIDR: 13
 # IP-CIDR6: 6
 # IP-ASN: 5
-# TOTAL: 37145 (自定义:119条 + greatfire:35638条 + gfwlist:1374条 + telegram:14条)
+# ADDED: 32
+# REMOVED: 17
+# TOTAL: 37160 (自定义:119条 + greatfire:35653条 + gfwlist:1374条 + telegram:14条)
 
 .4.gp
 .7g.tv
@@ -228,7 +230,6 @@
 .1inch.io
 .2b2t.top
 .2dkf.com
-.2hua.com
 .2ilt.com
 .2kju.com
 .2lib.org
@@ -667,6 +668,7 @@
 .91vpn.com
 .91xww.com
 .91yun.org
+.91porn.is
 .94ero.com
 .94gpt.com
 .94ing.net
@@ -752,7 +754,6 @@
 .730bm.com
 .731bm.com
 .734bm.com
-.737bm.com
 .767pp.com
 .774jj.com
 .777tv.net
@@ -902,7 +903,6 @@
 .89925.com
 .89951.com
 .90001.com
-.90002.com
 .90007.com
 .90011.com
 .90022.com
@@ -918,6 +918,7 @@
 .99864.com
 .101010.pl
 .118114.cn
+.125720.cc
 .221134.cn
 .270700.cc
 .288566.cc
@@ -1311,6 +1312,7 @@
 .365955.com
 .366111.xyz
 .373699.com
+.384659.xyz
 .388285.com
 .388766.com
 .393003.xyz
@@ -2827,6 +2829,7 @@
 .avv425.com
 .avv443.com
 .avv523.com
+.avwife.com
 .avwong.com
 .awwapp.com
 .azfuck.com
@@ -4884,6 +4887,7 @@
 .blogos.com
 .blogtd.org
 .blpink.xyz
+.blty29.com
 .bm2202.com
 .bm2204.com
 .bm3000.com
@@ -5412,7 +5416,6 @@
 .bluemove.net
 .bluesign.com
 .bluffave.com
-.bmw30000.com
 .bmw40000.com
 .bnrmetal.com
 .boboporn.com
@@ -6073,6 +6076,7 @@
 .browserleaks.org
 .brutaldildos.com
 .btc-obmennik.com
+.buchler-gmbh.com
 .buddhistdoor.net
 .buddhistdoor.org
 .buildersshow.com
@@ -6422,6 +6426,7 @@
 .buddhisttempletownsville.com
 .buddhism-controversy-blog.com
 .blessingtransportbromoijen.com
+.basellandschaftlichezeitung.ch
 .browser-intake-ap1-datadoghq.com
 .c.ai
 .c.gp
@@ -8935,6 +8940,7 @@
 .dec12.com
 .dec13.com
 .dec14.com
+.dec15.com
 .deeps.net
 .delem.com
 .delta.app
@@ -9689,6 +9695,8 @@
 .december12.com
 .december13.com
 .december14.com
+.december15.com
+.december16.com
 .definebabe.com
 .deflowered.net
 .derpibooru.org
@@ -10942,6 +10950,7 @@
 .epochtimes.com.tw
 .epochtimes.com.ua
 .eraysecure.com.tw
+.exteriores.gob.es
 .escortguide.co.uk
 .escortswala.co.in
 .eteducation.co.uk
@@ -11400,7 +11409,6 @@
 .finfan.io
 .finfan.vn
 .flatey.is
-.flower.yt
 .flowus.cn
 .forbes.kz
 .foreca.ru
@@ -12446,7 +12454,6 @@
 .falundafa.or.kr
 .faluninfo.or.kr
 .febaradio.co.za
-.friedmann.co.il
 .fromjapan.co.jp
 .fearnation.club
 .focus-news.info
@@ -13707,6 +13714,7 @@
 .gazotube.com
 .gboy1069.com
 .gc555555.com
+.gcatrans.com
 .gcm-asia.com
 .geaworld.org
 .geek-art.net
@@ -14578,6 +14586,7 @@
 .hoob.us
 .hpav.tv
 .hrwf.eu
+.hsck.la
 .hsex.tv
 .hsfo.dk
 .htcc.us
@@ -15196,6 +15205,7 @@
 .howgeli.com
 .hoyolab.com
 .hqbabes.com
+.hsck123.com
 .hsintao.org
 .htcomic.top
 .httpbin.org
@@ -15895,6 +15905,7 @@
 .hostingersite.com
 .hotspotshield.com
 .housewife1on1.com
+.howlongtobeat.com
 .howmanseismic.com
 .howstuffworks.com
 .hqjapanesesex.com
@@ -17296,6 +17307,7 @@
 .jav.guru
 .jav.land
 .jmp.chat
+.jms.aero
 .j20a.com
 .j4b4.com
 .j914.com
@@ -17989,6 +18001,7 @@
 .jieduanxin.com
 .jihadology.net
 .jihadwatch.org
+.jingleball.com
 .jingyindao.com
 .jinlianchu.com
 .jinlisting.com
@@ -18418,7 +18431,6 @@
 .kknews.cc
 .klever.io
 .klimat.cl
-.klumel.lv
 .kompas.tv
 .kompoz.me
 .kproxy.in
@@ -18883,6 +18895,7 @@
 .kurashsultan.com
 .kyujin-ascom.com
 .kadokawabooks.jp
+.kingstongrand.ca
 .krisarruda.com.br
 .kaze-travel.co.jp
 .kuaishangche.buzz
@@ -19894,7 +19907,6 @@
 .learn-nokia.com
 .lebronjames.com
 .leechenyang.com
-.leechermods.com
 .leecheukyan.org
 .lehiweather.com
 .leicarumors.com
@@ -20366,6 +20378,7 @@
 .madou.io
 .madou.la
 .madou.pw
+.madou.tv
 .magri.ca
 .mailp.in
 .malmo.se
@@ -20437,6 +20450,7 @@
 .maaxv.com
 .macat.com
 .macgn.com
+.madou.xxx
 .maiar.com
 .mando.icu
 .manta.com
@@ -20816,7 +20830,6 @@
 .mbetata.ca
 .medecin.fr
 .medilab.us
-.meinthw.de
 .memedia.cn
 .mercari.jp
 .messari.io
@@ -20946,7 +20959,6 @@
 .mhradio.org
 .mianbao.com
 .mianvpn.com
-.miao101.com
 .michaol.xyz
 .mikandi.com
 .mikocon.com
@@ -22655,7 +22667,6 @@
 .nostr1.com
 .notary.net
 .notfun.top
-.notion.com
 .notube.lol
 .notube.net
 .nshens.com
@@ -22911,6 +22922,7 @@
 .nudexxx.pics
 .nutsvpn.work
 .nybooks.info
+.n8vip818.com
 .nacastle.com
 .nairabet.com
 .namejeff.xyz
@@ -23128,6 +23140,7 @@
 .nordstrom.com
 .norwayvpn.com
 .norwoodma.gov
+.nossacasa.net
 .notmycode.dev
 .nouvelobs.com
 .novelfeed.com
@@ -23767,6 +23780,7 @@
 .olehdtv.com
 .olelive.com
 .oma-sex.biz
+.omanvpn.com
 .omeleto.com
 .onedumb.com
 .onehope.net
@@ -25983,6 +25997,7 @@
 .pornoonline.com.br
 .procureauto.com.br
 .prestigeused.co.za
+.paranoiaworks.mobi
 .proxywebproxy.info
 .p-arkmedicalvn.com
 .paltalkconnect.com
@@ -26283,6 +26298,7 @@
 .qcnews.com
 .qeqeqe.com
 .qg1616.com
+.qhaigc.net
 .qimila.net
 .qingse.one
 .qinimg.com
@@ -26689,7 +26705,6 @@
 .rule34.xyz
 .rumble.com
 .runxue.net
-.ruslar.biz
 .ruslar.pro
 .rusvpn.com
 .rwin88.com
@@ -27063,6 +27078,7 @@
 .rethinkdns.com
 .reviewcamp.com
 .reviewporn.com
+.revvracing.com
 .rewrfsrewr.xyz
 .rezonodwes.com
 .rfienglish.com
@@ -27974,7 +27990,6 @@
 .sjg007.com
 .sjg228.com
 .sjhs02.com
-.sjhs03.com
 .sjhs05.com
 .skybet.com
 .slheng.com
@@ -28400,6 +28415,7 @@
 .sunmedia.ca
 .superbuy.my
 .suprnova.cc
+.surfduck.co
 .svencoop.fr
 .swingbop.ch
 .synology.me
@@ -28491,7 +28507,6 @@
 .setopati.com
 .setunnel.com
 .setupvpn.com
-.sex-teen.pro
 .sexbjcam.com
 .sexbombo.com
 .sexcamly.com
@@ -29961,6 +29976,7 @@
 .shemale-porn-galls.com
 .shenyuncollections.com
 .smithbrothersfarms.com
+.snowcherryblossoms.com
 .socialengineaddons.com
 .sorting-algorithms.com
 .splitscreenstudios.com
@@ -32561,7 +32577,6 @@
 .uskip.me
 .utime.kr
 .uc.idv.tw
-.up.gov.lk
 .up.nic.in
 .ucr.ac.cr
 .ufs.ac.za
@@ -33393,7 +33408,6 @@
 .vpnvip.org
 .vpnxxw.com
 .vps000.com
-.vps000.org
 .vrbgay.com
 .vrchat.com
 .vrconk.com
@@ -33980,6 +33994,7 @@
 .welt.de
 .wesa.fm
 .whim.sh
+.whos.tv
 .wiby.me
 .wiki.gd
 .wnoz.de
@@ -34641,6 +34656,7 @@
 .web-check.xyz
 .webappers.com
 .webb-site.com
+.webbphone.com
 .webevader.org
 .weboproxy.com
 .websunday.net
@@ -35354,6 +35370,7 @@
 .x2mate.com
 .xab555.com
 .xab998.com
+.xajjys.com
 .xanime.xyz
 .xanimu.com
 .xasiat.com
@@ -36184,7 +36201,6 @@
 .yzc631.com
 .yzc888.com
 .yzlm22.com
-.yinfeng.ca
 .ymovies.tv
 .ynrsksw.cn
 .yogasku.ng
@@ -36785,6 +36801,7 @@
 .zenvpn.com
 .zenvpn.net
 .zeroak.com
+.zeta-v.com
 .zfreez.com
 .zfshe1.com
 .zggzyd.com
