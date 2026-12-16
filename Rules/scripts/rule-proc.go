@@ -489,7 +489,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 		}
 		nextSection++
 	}
-	if output.Name == "direct" {
+	if output.Name == "direct" && output.IncludeGeoIP {
 		for i, rule := range []string{"GEOIP,CN", "GEOIP,PRIVATE"} {
 			data.OrderedEntries = append(data.OrderedEntries, entry{
 				Rule:    rule,
