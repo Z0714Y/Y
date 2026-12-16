@@ -1003,7 +1003,7 @@ func TestWriteSourceReportsPreservesConflictSection(t *testing.T) {
 	value := string(content)
 	for _, want := range []string{
 		"# 规则处理报告",
-		"custom<br>direct",
+		"CUSTOM<br>DIRECT",
 		"## 规则冲突",
 		"Existing conflict details.",
 	} {
