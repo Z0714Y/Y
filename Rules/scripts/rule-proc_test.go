@@ -526,7 +526,6 @@ func TestNormalizeOutputForCompare(t *testing.T) {
 	}
 }
 
-
 func testBool(value bool) *bool { return &value }
 
 func writeTestConfig(t *testing.T, root string, content string) {
@@ -758,7 +757,6 @@ func TestWriteOutputFileWritesHeaderAndRules(t *testing.T) {
 	}
 }
 
-
 func TestHTTPSourceFetch(t *testing.T) {
 	var requests int
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -839,7 +837,6 @@ func TestBuildDataWithHTTPCombinesLocalAndGeoIP(t *testing.T) {
 		t.Fatalf("unexpected build status: incomplete=%v reports=%#v", data.Incomplete, data.SourceReports)
 	}
 }
-
 
 func TestLoadConfigWithHTTPMissingLocalInput(t *testing.T) {
 	root := t.TempDir()
@@ -951,7 +948,6 @@ func TestWriteOutputFileSkipsUnchangedAndHonorsForce(t *testing.T) {
 		t.Fatal("forced update did not refresh the output header")
 	}
 }
-
 
 func TestHTTPSourceRejectsUnsafeRedirectAndOversizedResponse(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
