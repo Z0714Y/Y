@@ -331,7 +331,7 @@ jobs:
           fi
 
       - name: Ensure per-file R Logs history
-        if: success()
+        if: steps.r_checkout.outcome == 'success' && steps.publish.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
         run: bash cleanup-history.sh snapshot --repo Z0714Y/R --branch Logs
