@@ -721,7 +721,7 @@ func main() {
 			if len(d.SourceReports) > 0 {
 				prepared = append(prepared, d)
 			}
-			writeLog(fmt.Sprintf("No successful input sources for %s; existing output is left unchanged.", o.Name))
+			writeLog(fmt.Sprintf("No successful input sources for %s; existing output is left unchanged.", o.Target))
 			continue
 		}
 		deduplicate(d)
