@@ -82,7 +82,8 @@
     {
       "name": "direct",
       "path": "Rules/Direct.txt",
-      "enabled": true
+      "enabled": true,
+      "include_geoip": false
     }
   ]
 }
