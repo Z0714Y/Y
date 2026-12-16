@@ -15,7 +15,7 @@ fail() {
 
 snapshot() {
   local repo="$1" branch="$2" dir="$3" force="$4"
-  local temp="" base commit remote auth actual merge_base item parent count valid snapshot_branch script_dir
+  local temp="" base commit remote auth actual merge_base item parent file valid snapshot_branch script_dir
 
   : "${GH_TOKEN:?GH_TOKEN is required}"
   auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
@@ -51,11 +51,16 @@ snapshot() {
     else
       mapfile -d '' -t changed < <(git -C "$dir" diff-tree --root --no-commit-id --no-renames --name-only -r -z "$item")
     fi
-    if [[ "${#changed[@]}" -ne 1 || -n "${seen[${changed[0]}]+x}" ]]; then
+    if [[ "${#changed[@]}" -ne 1 ]]; then
       valid=false
       break
     fi
-    seen["${changed[0]}"]=1
+    file="${changed[0]}"
+    if [[ -n "${seen[$file]+x}" ]]; then
+      valid=false
+      break
+    fi
+    seen["$file"]=1
   done < <(git -C "$dir" rev-list --reverse "$base")
 
   if git -C "$dir" diff --cached "$base" --quiet && [[ "$valid" == true && "$force" != true ]]; then
