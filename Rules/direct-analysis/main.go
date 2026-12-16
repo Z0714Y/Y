@@ -33,8 +33,8 @@ type result struct {
 
 type countryRecord struct {
 	Country struct {
-		ISOCode string \`maxminddb:"iso_code"\`
-	} \`maxminddb:"country"\`
+		ISOCode string `maxminddb:"iso_code"`
+	} `maxminddb:"country"`
 }
 
 type lookupResult struct {
