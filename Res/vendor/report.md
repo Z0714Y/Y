@@ -1,9 +1,9 @@
-生成时间：2026-12-16 12:29:58（北京时间 UTC+8）
+生成时间：2026-12-16 14:25:01（北京时间 UTC+8）
 
 ## 统计
 
 目录 23 · 资源 1307 · 插件 266 · 脚本 811 · 其他 230
-新增 0 · 更新 0 · 删除 0 · 无变化 900
+新增 0 · 更新 2 · 删除 0 · 无变化 898
 下载失败 407 · 写入失败 0 · 格式化失败 0 · 上游空文件 0
 
 ## 异常
@@ -421,4 +421,99 @@
 
 ## 更新
 
-无
+- 原始 Res/vendor/source/Hey-sayiwanna/config/PDDPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,9 +1,9 @@
+ #!name=Hey拼多多！
+-#!desc=v16：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
++#!desc=v17：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
+ #!author=Hey-sayiwanna
+ #!category=Surge去广告
+-#!date=2026-12-10
+-#!version=16
++#!date=2026-12-16
++#!version=17
+ #!arguments=脚本引擎:jsc
+ #!arguments-desc=开关都在拼多多 App 里：个人中心 → 服务区最后一个「去广告设置」。\n脚本引擎：jsc=极速低内存（默认推荐），webview=兼容备用
+ 
+
+```
+</details>
+- 处理 Res/vendor/parsed/Hey-sayiwanna/config/PDDPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,9 +1,9 @@
+ #!name=Hey拼多多！
+-#!desc=v16：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
++#!desc=v17：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
+ #!author=Hey-sayiwanna
+ #!category=Surge去广告
+-#!date=2026-12-10
+-#!version=16
++#!date=2026-12-16
++#!version=17
+ #!arguments=脚本引擎:jsc
+ #!arguments-desc=开关都在拼多多 App 里：个人中心 → 服务区最后一个「去广告设置」。\n脚本引擎：jsc=极速低内存（默认推荐），webview=兼容备用
+ 
+
+```
+</details>
+- 原始 Res/vendor/source/Hey-sayiwanna/config/TaobaoFlashPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,11 +1,11 @@
+ #!name=Hey淘宝闪购！
+-#!desc=v20：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页和我的页面。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」。
++#!desc=v21：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页和我的页面。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」。
+ #!author=Hey-sayiwanna
+ #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+ #!icon=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
+ #!category=Surge去广告
+-#!date=2026-12-08
+-#!version=20
++#!date=2026-12-16
++#!version=21
+ 
+ [Rule]
+ # 私有长连接与 QUIC：逼核心网关走 HTTPS（只拦这几个网关，不一刀切 ele.me）
+
+```
+</details>
+- 处理 Res/vendor/parsed/Hey-sayiwanna/config/TaobaoFlashPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,11 +1,11 @@
+ #!name=Hey淘宝闪购！
+-#!desc=v20：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页和我的页面。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」。
++#!desc=v21：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页和我的页面。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」。
+ #!author=Hey-sayiwanna
+ #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+ #!icon=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
+ #!category=Surge去广告
+-#!date=2026-12-08
+-#!version=20
++#!date=2026-12-16
++#!version=21
+ 
+ [Rule]
+ # 私有长连接与 QUIC：逼核心网关走 HTTPS（只拦这几个网关，不一刀切 ele.me）
+
+```
+</details>
