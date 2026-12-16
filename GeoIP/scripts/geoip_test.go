@@ -89,8 +89,8 @@ func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
 
 func TestValidateOutputConfigIsolatesDatabaseOutputs(t *testing.T) {
 	config := geoIPConfig{Output: []geoIPOutput{
-		{Target: "cn-private", Args: &geoIPOutputArgs{Path: "./output/cn-private.mmdb"}},
-		{Target: "asn", Args: &geoIPOutputArgs{Path: "./wrong/wrong.mmdb"}},
+		{Target: "cn-private", Args: geoIPOutputArgs{Path: "./output/cn-private.mmdb"}},
+		{Target: "asn", Args: geoIPOutputArgs{Path: "./wrong/wrong.mmdb"}},
 	}}
 
 	if _, err := validateOutputConfig(config, "cn-private"); err != nil {
@@ -101,8 +101,8 @@ func TestValidateOutputConfigIsolatesDatabaseOutputs(t *testing.T) {
 	}
 
 	config.Output = []geoIPOutput{
-		{Target: "cn-private", Args: &geoIPOutputArgs{Path: "./wrong/wrong.mmdb"}},
-		{Target: "asn", Args: &geoIPOutputArgs{Path: "./output/asn.mmdb"}},
+		{Target: "cn-private", Args: geoIPOutputArgs{Path: "./wrong/wrong.mmdb"}},
+		{Target: "asn", Args: geoIPOutputArgs{Path: "./output/asn.mmdb"}},
 	}
 
 	if _, err := validateOutputConfig(config, "asn"); err != nil {
@@ -141,17 +141,17 @@ func TestCNBuildRequiresValidCountryMMDBForCrossCheck(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			enabled := true
 			inputs := []geoIPInput{
-				{Target: "cn-private", Type: "text", Enabled: &enabled, Args: &geoIPInputArgs{URI: "https://example.com/cn.txt", OnlyIPType: "ipv4"}},
+				{Target: "cn-private", Type: "text", Enabled: &enabled, Args: geoIPInputArgs{URI: "https://example.com/cn.txt", OnlyIPType: "ipv4"}},
 			}
 			if test.countryDB != "" {
 				inputs = append([]geoIPInput{
-					{Target: "cn-private", Type: "maxmindCountryMMDB", Enabled: &enabled, Args: &geoIPInputArgs{Path: test.countryDB}},
+					{Target: "cn-private", Type: "maxmindCountryMMDB", Enabled: &enabled, Args: geoIPInputArgs{Path: test.countryDB}},
 				}, inputs...)
 			}
 			config := geoIPConfig{
 				Input: inputs,
 				Output: []geoIPOutput{
-					{Target: "cn-private", Args: &geoIPOutputArgs{Path: "./output/cn-private.mmdb"}},
+					{Target: "cn-private", Args: geoIPOutputArgs{Path: "./output/cn-private.mmdb"}},
 				},
 			}
 			result := cnBuild(config)
