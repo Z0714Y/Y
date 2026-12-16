@@ -319,6 +319,9 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 			return parseGFWListSource(source, root, http.fetchSourceRaw)
 		},
 		"v2fly_parser.go": parseV2FlySource,
+		"geoip": func(source sourceData, root string) (parsedSource, error) {
+			return parsedSource{Rules: []string{"GEOIP,CN", "GEOIP,PRIVATE"}}, nil
+		},
 	}
 	parseSource := func(source sourceData) (parsedSource, error) {
 		parser, ok := parserRegistry[source.Config.Parser]
@@ -338,7 +341,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 				continue
 			}
 			kind, _, _ := splitRule(rule)
-			if source.Config.Parser != "custom_parser.go" && !dedicatedRuleTypes[kind] {
+			if source.Config.Parser != "custom_parser.go" && source.Config.Parser != "geoip" && !dedicatedRuleTypes[kind] {
 				skipped[kind]++
 				warnings = append(warnings, fmt.Sprintf("第 %d 条规则 %q：解析器不支持规则类型 %s", index+1, rule, kind))
 				continue
@@ -441,7 +444,11 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 			appendSourceReport(data, sourceReport)
 			continue
 		}
-		sourceReport := newSourceReport(sourceType, "远程")
+		kind := "远程"
+		if source.Config.Parser == "geoip" {
+			kind = "内置"
+		}
+		sourceReport := newSourceReport(sourceType, kind)
 		result, err := parseSource(source)
 		sourceReport.Summary = result.Summary
 		sourceReport.Warnings = append(sourceReport.Warnings, result.Warnings...)
@@ -488,16 +495,6 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 			})
 		}
 		nextSection++
-	}
-	if output.Name == "direct" && output.IncludeGeoIP {
-		for i, rule := range []string{"GEOIP,CN", "GEOIP,PRIVATE"} {
-			data.OrderedEntries = append(data.OrderedEntries, entry{
-				Rule:    rule,
-				Source:  "系统",
-				Section: nextSection,
-				Index:   i,
-			})
-		}
 	}
 	for sectionIndex, section := range data.Sections {
 		name := "(未分组)"
