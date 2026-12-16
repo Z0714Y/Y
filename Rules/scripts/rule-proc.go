@@ -265,7 +265,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 	splitRule, _, _, _ := buildRuleHelpers()
 	dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
 	commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
-	path, err := safePath(root, output.Path)
+	path, err := safePath(root, output.Args.Path)
 	if err != nil {
 		return nil, err
 	}
@@ -324,9 +324,9 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 		},
 	}
 	parseSource := func(source sourceData) (parsedSource, error) {
-		parser, ok := parserRegistry[source.Config.Parser]
+		parser, ok := parserRegistry[source.Config.Type]
 		if !ok {
-			return parsedSource{}, fmt.Errorf("unsupported parser: %s", source.Config.Parser)
+			return parsedSource{}, fmt.Errorf("unsupported parser: %s", source.Config.Type)
 		}
 		return parser(source, root)
 	}
@@ -341,7 +341,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 				continue
 			}
 			kind, _, _ := splitRule(rule)
-			if source.Config.Parser != "custom_parser.go" && source.Config.Parser != "geoip" && !dedicatedRuleTypes[kind] {
+			if source.Config.Type != "custom_parser.go" && source.Config.Type != "geoip" && !dedicatedRuleTypes[kind] {
 				skipped[kind]++
 				warnings = append(warnings, fmt.Sprintf("第 %d 条规则 %q：解析器不支持规则类型 %s", index+1, rule, kind))
 				continue
@@ -358,7 +358,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 	nextSection := 0
 	sourceNames := make([]string, 0, len(loaded))
 	for name, source := range loaded {
-		if source.Config.Output == output.Name {
+		if source.Config.Target == output.Target {
 			sourceNames = append(sourceNames, name)
 		}
 	}
@@ -445,7 +445,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 			continue
 		}
 		kind := "远程"
-		if source.Config.Parser == "geoip" {
+		if source.Config.Type == "geoip" {
 			kind = "内置"
 		}
 		sourceReport := newSourceReport(sourceType, kind)
