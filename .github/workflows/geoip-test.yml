@@ -8,6 +8,7 @@ on:
       - "GeoIP/**"
       - ".github/workflows/geoip-test.yml"
       - ".github/workflows/geoip.yml"
+      - "cleanup-history.sh"
   workflow_dispatch:
 
 permissions:
