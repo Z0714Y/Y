@@ -578,7 +578,12 @@
           {
             "prefix": "Txvideoad.surge"
           }
-        ]
+        ],
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.plugin": "config/JDPure.plugin",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.plugin": "config/PDDPure.plugin",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoAdBlock.plugin": "config/TencentVideoAdBlock.plugin",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideoHD-iPad.plugin": "config/TencentVideoHD-iPad.plugin",
+        "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/WeiboPure.plugin": "config/WeiboPure.plugin"
       }
     },
     {
