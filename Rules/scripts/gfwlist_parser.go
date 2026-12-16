@@ -248,7 +248,7 @@ func gfwFilterWhitelist(rules, whitelist []string, warnings []string) ([]string,
 // ------ GFWList 来源适配模块 ------
 // 将 GFWList 解析结果转换为主流程使用的统一来源数据。
 func parseGFWListSource(source sourceData, root string, fetchSource func(string) ([]byte, error)) (parsedSource, error) {
-	raw, err := fetchSource(source.Config.Args.URI)
+	raw, err := fetchSource(source.Config.URI)
 	if err != nil {
 		return parsedSource{}, err
 	}
