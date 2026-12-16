@@ -398,6 +398,12 @@ jobs:
             echo "- Release assets: ${#RELEASE_ASSETS[@]}"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Ensure per-file R GeoIP history
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+        run: bash cleanup-history.sh snapshot --repo Z0714Y/R --branch GeoIP
+
       - name: Keep only the latest GeoIP Release
         if: success()
         env:
