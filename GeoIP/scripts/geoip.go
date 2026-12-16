@@ -205,7 +205,7 @@ func validateConfig(config geoIPConfig) error {
 	namePattern := regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
 	outputs := make(map[string]bool, len(config.Output))
 	for _, output := range config.Output {
-		if output.Target != "cn-private" && output.Target != "asn" {
+		if output.Target != "cn" && output.Target != "asn" {
 			return fmt.Errorf("config.json: unsupported output target %q", output.Target)
 		}
 		if !validGeoIPPath(output.Args.Path) {
@@ -254,28 +254,28 @@ func validateConfig(config geoIPConfig) error {
 
 		switch input.Type {
 		case "maxmindCountryMMDB":
-			if input.Target != "cn-private" || !validGeoIPPath(args.Path) || !emptyExcept("path") {
-				return fmt.Errorf("config.json: input %s requires target cn-private and args.path only", input.Name)
+			if input.Target != "cn" || !validGeoIPPath(args.Path) || !emptyExcept("path") {
+				return fmt.Errorf("config.json: input %s requires target cn and args.path only", input.Name)
 			}
 		case "maxmindGeoLite2CountryCSV":
-			if input.Target != "cn-private" || !validGeoIPPath(args.Archive) ||
+			if input.Target != "cn" || !validGeoIPPath(args.Archive) ||
 				(args.Country != "" && !validGeoIPPath(args.Country)) ||
 				(args.IPv4 != "" && !validGeoIPPath(args.IPv4)) ||
 				(args.IPv6 != "" && !validGeoIPPath(args.IPv6)) ||
 				!emptyExcept("archive", "country", "ipv4", "ipv6") {
-				return fmt.Errorf("config.json: input %s requires target cn-private and args.archive with optional CSV paths", input.Name)
+				return fmt.Errorf("config.json: input %s requires target cn and args.archive with optional CSV paths", input.Name)
 			}
 		case "text":
 			uri, err := url.Parse(strings.TrimSpace(args.URI))
-			if input.Target != "cn-private" || err != nil ||
+			if input.Target != "cn" || err != nil ||
 				uri.Scheme != "https" || uri.Host == "" || uri.User != nil ||
 				(args.OnlyIPType != "ipv4" && args.OnlyIPType != "ipv6") ||
 				!emptyExcept("uri", "onlyIPType", "mark") {
-				return fmt.Errorf("config.json: input %s requires target cn-private, args.uri and args.onlyIPType (ipv4 or ipv6)", input.Name)
+				return fmt.Errorf("config.json: input %s requires target cn, args.uri and args.onlyIPType (ipv4 or ipv6)", input.Name)
 			}
 		case "private":
-			if input.Target != "cn-private" || !emptyExcept() {
-				return fmt.Errorf("config.json: input %s requires target cn-private and no args", input.Name)
+			if input.Target != "cn" || !emptyExcept() {
+				return fmt.Errorf("config.json: input %s requires target cn and no args", input.Name)
 			}
 		case "maxmindMMDB":
 			if input.Target != "asn" || !validGeoIPPath(args.Path) || !emptyExcept("path") {
@@ -332,7 +332,7 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 	}
 	seen := make(map[string]struct{}, len(config.Input))
 	for i, entry := range config.Input {
-		if entry.Target != "cn-private" {
+		if entry.Target != "cn" {
 			continue
 		}
 		if entry.Enabled == nil {
@@ -401,7 +401,7 @@ func cnBuild(config geoIPConfig) databaseResult {
 	if !sources.hasCSV && len(sources.texts) == 0 {
 		return fail(errors.New("config.json has no enabled CN data sources"))
 	}
-	output, err := validateOutputConfig(config, "cn-private")
+	output, err := validateOutputConfig(config, "cn")
 	if err != nil {
 		return fail(err)
 	}
@@ -509,7 +509,7 @@ type databaseOutput struct {
 
 // validateOutputConfig 按数据库标识读取输出配置，并限制输出位置和文件名。
 func validateOutputConfig(config geoIPConfig, database string) (databaseOutput, error) {
-	filename := map[string]string{"cn-private": "cn.mmdb", "asn": "asn.mmdb"}[database]
+	filename := map[string]string{"cn": "cn.mmdb", "asn": "asn.mmdb"}[database]
 	if filename == "" {
 		return databaseOutput{}, fmt.Errorf("unsupported database %q", database)
 	}
