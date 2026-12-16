@@ -39,9 +39,10 @@ type inputConfig struct {
 
 // 定义一个输出项及其生成路径和启用状态。
 type outputConfig struct {
-	Name    string
-	Path    string
-	Enabled bool
+	Name        string
+	Path        string
+	Enabled     bool
+	IncludeGeoIP bool `json:"include_geoip"`
 }
 
 // 承载 config.json 中的输入源和输出配置。
