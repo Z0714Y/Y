@@ -607,7 +607,7 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
 // ------ 自定义来源适配模块 ------
 // 使用通用解析器自动识别规则格式。
 func parseCustomSource(source sourceData, fetchSource func(string) (string, error)) (parsedSource, error) {
-	content, err := fetchSource(source.Config.URI)
+	content, err := fetchSource(source.Config.Args.URI)
 	if err != nil {
 		return parsedSource{}, err
 	}
