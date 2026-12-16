@@ -395,12 +395,12 @@ jobs:
           # 发布 Y Release；R 仅在其分支发生变化或手动强制时发布。
           gh_y release create "$TAG" "${RELEASE_ASSETS[@]}" \
             --repo "$Y_REPO" --target "$Y_NEW_SHA" --title "$TAG" --notes "$NOTES"
-          verify_assets "$Y_REPO" "$GH_TOKEN" "$TAG" GeoIP/release
+          verify_assets "$Y_REPO" "$GH_TOKEN" "$TAG" GeoIP/scripts/release
 
           if [[ "$Y_UPDATED" == true || "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
             gh_r release create "$TAG" "${RELEASE_ASSETS[@]}" \
               --repo "$R_REPO" --target "$R_NEW_SHA" --title "$TAG" --notes "$NOTES"
-            verify_assets "$R_REPO" "$R_TOKEN" "$TAG" GeoIP/release
+            verify_assets "$R_REPO" "$R_TOKEN" "$TAG" GeoIP/scripts/release
 
             for path in "${RELEASE_ASSETS[@]}"; do
               name="$(basename "$path")"
