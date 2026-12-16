@@ -283,6 +283,34 @@ jobs:
           fi
           Y_NEW_SHA="$(git rev-parse HEAD)"
 
+          # 推送到 Y/main；变基时保留其他文件及并发提交。
+          if [[ "$Y_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
+            for attempt in 1 2 3 4 5; do
+              if git_y push origin HEAD:refs/heads/main; then
+                break
+              fi
+              if [[ "$attempt" -eq 5 ]]; then
+                echo "::error::多次尝试后仍无法推送 Y/main。"
+                exit 1
+              fi
+              git_y fetch origin refs/heads/main
+              if ! git rebase FETCH_HEAD; then
+                git rebase --abort || true
+                echo "::error::Y/main 更新期间发生冲突，拒绝覆盖其他文件。"
+                exit 1
+              fi
+              sleep "$attempt"
+            done
+            Y_NEW_SHA="$(git rev-parse HEAD)"
+            [[ "$(remote_sha "$GITHUB_WORKSPACE" "$Y_AUTH" main)" == "$Y_NEW_SHA" ]] || {
+              echo "Y/main push verification failed." >&2
+              exit 1
+            }
+          else
+            git_y fetch origin refs/heads/main
+            Y_NEW_SHA="$(git rev-parse FETCH_HEAD)"
+          fi
+
           # 将两个数据库同步到 R/main 根目录，保留 LICENSE 等其他文件。
           git_r clone "https://github.com/$R_REPO.git" "$R_DIR"
           git -C "$R_DIR" config user.name "github-actions[bot]"
