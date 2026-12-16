@@ -34,6 +34,11 @@ func TestParseRuleListAuto(t *testing.T) {
 			want:  []string{"DOMAIN-WILDCARD,*.example.com", "GEOIP,CN"},
 		},
 		{
+			name:  "private GeoIP",
+			input: "GEOIP,PRIVATE",
+			want:  []string{"GEOIP,PRIVATE"},
+		},
+		{
 			name:  "quoted user agent",
 			input: `USER-AGENT,"Mozilla/5.0"`,
 			want:  []string{"USER-AGENT,Mozilla/5.0"},
