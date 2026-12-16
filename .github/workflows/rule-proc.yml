@@ -105,7 +105,7 @@ jobs:
             fi
             git commit --allow-empty -m "Force update Rules"
           else
-            bash git-history.sh commit "Update Rules"
+            bash repo-maintenance.sh commit "Update Rules"
           fi
 
           for attempt in 1 2 3 4 5; do
@@ -175,7 +175,7 @@ jobs:
             fi
             git -C r-repo commit --allow-empty -m "Force sync rule files"
           else
-            bash git-history.sh commit "Sync Rules" r-repo
+            bash repo-maintenance.sh commit "Sync Rules" r-repo
           fi
 
           echo "committed=true" >> "$GITHUB_OUTPUT"
@@ -205,7 +205,7 @@ jobs:
         if: steps.sync_rules.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
-        run: bash git-history.sh snapshot --repo Z0714Y/R --branch Rules --dir r-repo
+        run: bash repo-maintenance.sh snapshot --repo Z0714Y/R --branch Rules --dir r-repo
 
       - name: Sync Summary
         if: always()
@@ -342,8 +342,8 @@ jobs:
           R_TOKEN: ${{ secrets.TOKEN }}
         run: |
           set -euo pipefail
-          bash git-history.sh releases --repo Z0714Y/Y --project rules
-          GH_TOKEN="$R_TOKEN" bash git-history.sh releases --repo Z0714Y/R --project rules
+          bash repo-maintenance.sh releases --repo Z0714Y/Y --project rules
+          GH_TOKEN="$R_TOKEN" bash repo-maintenance.sh releases --repo Z0714Y/R --project rules
 
       - name: Release Summary
         if: always() && steps.release_version.outcome == 'success'
