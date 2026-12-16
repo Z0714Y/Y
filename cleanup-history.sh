@@ -45,7 +45,7 @@ snapshot() {
   valid=true
   declare -A seen=()
   while IFS= read -r item; do
-    parent="$(git -C "$dir" rev-parse "$item^" 2>/dev/null || true)"
+    parent="$(git -C "$dir" rev-list --parents -n 1 "$item" | awk '{print $2}')"
     if [[ -n "$parent" ]]; then
       mapfile -d '' -t changed < <(git -C "$dir" diff-tree --no-commit-id --no-renames --name-only -r -z "$parent" "$item")
     else
