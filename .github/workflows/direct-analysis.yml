@@ -37,14 +37,22 @@ jobs:
           cache: true
 
       - name: Validate inputs and Go code
+        env:
+          SUBDOMAINS_FILE: ${{ inputs.subdomains }}
         run: |
           set -euo pipefail
           test -s Rules/Direct.txt
           test -s Rules/data/direct.txt
           test -s GeoIP/cn-private.mmdb
           test -z "$(gofmt -l Rules/direct-analysis)"
-          if [[ -n "${{ inputs.subdomains }}" ]]; then
-            test -s "${{ inputs.subdomains }}"
+          if [[ -n "$SUBDOMAINS_FILE" ]]; then
+            case "$SUBDOMAINS_FILE" in
+              /*|../*|*/../*|*/..)
+                echo "::error::Subdomain file must be inside the repository."
+                exit 1
+                ;;
+            esac
+            test -s "$SUBDOMAINS_FILE"
           fi
 
       - name: Run tests and static analysis
