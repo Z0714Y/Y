@@ -1,19 +1,19 @@
 {
   "input": [
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "use",
+      "name": "maxmind_country",
       "type": "maxmindCountryMMDB",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "path": "./private/Maxmind/Country.mmdb"
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "maxmind_geolite2",
       "type": "maxmindGeoLite2CountryCSV",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "country": "./geolite2/GeoLite2-Country-Locations-en.csv",
         "ipv4": "./geolite2/GeoLite2-Country-Blocks-IPv4.csv",
@@ -22,10 +22,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "clang_ipv4",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "苍狼山庄v4",
         "uri": "https://ispip.clang.cn/all_cn.txt",
@@ -33,10 +33,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "clang_ipv6",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "苍狼山庄v6",
         "uri": "https://ispip.clang.cn/all_cn_ipv6.txt",
@@ -44,10 +44,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "ustc_ipv4",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "USTC高一凡v4",
         "uri": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt",
@@ -55,10 +55,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "ustc_ipv6",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "USTC高一凡v6",
         "uri": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt",
@@ -66,10 +66,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "mayaxcn_ipv4",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "mayaxcn-v4",
         "uri": "https://raw.githubusercontent.com/mayaxcn/china-ip-list/master/chnroute.txt",
@@ -77,10 +77,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "mayaxcn_ipv6",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "mayaxcn-v6",
         "uri": "https://raw.githubusercontent.com/mayaxcn/china-ip-list/master/chnroute_v6.txt",
@@ -88,10 +88,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "ipverse_ipv4",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "IPverse GeoIP-v4",
         "uri": "https://raw.githubusercontent.com/ipverse/geo-ip-blocks/master/country/cn/cn-ipv4.txt",
@@ -99,10 +99,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "ipverse_ipv6",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "IPverse GeoIP-v6",
         "uri": "https://raw.githubusercontent.com/ipverse/geo-ip-blocks/master/country/cn/cn-ipv6.txt",
@@ -110,10 +110,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "metowolf",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "纯真IP",
         "uri": "https://raw.githubusercontent.com/metowolf/iplist/master/data/special/china.txt",
@@ -121,10 +121,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "ipip",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "IPIP.NET",
         "uri": "https://raw.githubusercontent.com/17mon/china_ip_list/master/china_ip_list.txt",
@@ -132,10 +132,10 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
+      "name": "misakaio",
       "type": "text",
+      "target": "cn-private",
+      "enabled": true,
       "args": {
         "mark": "misakaio",
         "uri": "https://raw.githubusercontent.com/misakaio/chnroutes2/master/chnroutes.txt",
@@ -143,16 +143,16 @@
       }
     },
     {
-      "database": "cn-private",
-      "enabled": true,
-      "action": "add",
-      "type": "private"
+      "name": "private",
+      "type": "private",
+      "target": "cn-private",
+      "enabled": true
     },
     {
-      "database": "asn",
-      "enabled": true,
-      "action": "copy",
+      "name": "maxmind_asn",
       "type": "maxmindMMDB",
+      "target": "asn",
+      "enabled": true,
       "args": {
         "path": "./private/Maxmind/ASN.mmdb"
       }
@@ -160,21 +160,15 @@
   ],
   "output": [
     {
-      "database": "cn-private",
-      "action": "output",
-      "type": "maxmindMMDB",
+      "target": "cn-private",
       "args": {
-        "outputDir": "./output",
-        "outputName": "cn-private.mmdb"
+        "path": "./output/cn-private.mmdb"
       }
     },
     {
-      "database": "asn",
-      "action": "output",
-      "type": "maxmindMMDB",
+      "target": "asn",
       "args": {
-        "outputDir": "./output",
-        "outputName": "asn.mmdb"
+        "path": "./output/asn.mmdb"
       }
     }
   ]
