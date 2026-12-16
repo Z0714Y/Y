@@ -9,6 +9,8 @@
 # GEOIP: 2
 # TOTAL: 6963 (自定义:80条 + v2fly:6308条 + acl4ssr:173条 + blackmatrix7:400条)
 
+GEOIP,CN
+GEOIP,PRIVATE
 api.blipsandchitz.me
 analytics.strava.com
 blzddist1-a.akamaihd.net
@@ -6970,6 +6972,3 @@ IP-CIDR6,2a0b:b580::/48
 IP-CIDR6,2a0b:b581::/48
 IP-CIDR6,2a0b:b582::/48
 IP-CIDR6,2a0b:b583::/48
-
-GEOIP,CN
-GEOIP,PRIVATE
