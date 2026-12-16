@@ -372,7 +372,7 @@ func validateSource(src source) error {
 	if strings.TrimSpace(src.Name) == "" ||
 		(src.Type != "github" && src.Type != "http") || src.Enabled == nil ||
 		!sourceKeyRE.MatchString(src.Key) {
-		return errors.New("来源名称、类型或两位 key 无效")
+		return errors.New("来源名称、类型、enabled 或两位 key 无效")
 	}
 	target := filepath.Clean(src.Target)
 	if target != src.Target || !strings.HasPrefix(target, "Res/vendor/source/") {
