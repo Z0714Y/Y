@@ -210,6 +210,9 @@ func readHosts(path string) (map[string][]string, error) {
 			bySuffix[suffix] = append(bySuffix[suffix], host)
 		}
 	}
+	for suffix := range bySuffix {
+		sort.Strings(bySuffix[suffix])
+	}
 	return bySuffix, nil
 }
 
