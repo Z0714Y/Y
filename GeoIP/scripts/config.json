@@ -3,7 +3,7 @@
     {
       "name": "maxmind_country",
       "type": "maxmindCountryMMDB",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "path": "./private/Maxmind/Country.mmdb"
@@ -12,7 +12,7 @@
     {
       "name": "maxmind_geolite2",
       "type": "maxmindGeoLite2CountryCSV",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "country": "./geolite2/GeoLite2-Country-Locations-en.csv",
@@ -24,7 +24,7 @@
     {
       "name": "clang_ipv4",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "苍狼山庄v4",
@@ -35,7 +35,7 @@
     {
       "name": "clang_ipv6",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "苍狼山庄v6",
@@ -46,7 +46,7 @@
     {
       "name": "ustc_ipv4",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "USTC高一凡v4",
@@ -57,7 +57,7 @@
     {
       "name": "ustc_ipv6",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "USTC高一凡v6",
@@ -68,7 +68,7 @@
     {
       "name": "mayaxcn_ipv4",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "mayaxcn-v4",
@@ -79,7 +79,7 @@
     {
       "name": "mayaxcn_ipv6",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "mayaxcn-v6",
@@ -90,7 +90,7 @@
     {
       "name": "ipverse_ipv4",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "IPverse GeoIP-v4",
@@ -101,7 +101,7 @@
     {
       "name": "ipverse_ipv6",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "IPverse GeoIP-v6",
@@ -112,7 +112,7 @@
     {
       "name": "metowolf",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "纯真IP",
@@ -123,7 +123,7 @@
     {
       "name": "ipip",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "IPIP.NET",
@@ -134,7 +134,7 @@
     {
       "name": "misakaio",
       "type": "text",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true,
       "args": {
         "mark": "misakaio",
@@ -145,7 +145,7 @@
     {
       "name": "private",
       "type": "private",
-      "target": "cn-private",
+      "target": "cn",
       "enabled": true
     },
     {
@@ -160,7 +160,7 @@
   ],
   "output": [
     {
-      "target": "cn-private",
+      "target": "cn",
       "args": {
         "path": "./output/cn.mmdb"
       }
