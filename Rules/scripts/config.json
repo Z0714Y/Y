@@ -4,7 +4,7 @@
       "name": "geoip",
       "parser": "geoip",
       "output": "direct",
-      "enabled": false
+      "enabled": true
     },
     {
       "name": "custom_direct",
