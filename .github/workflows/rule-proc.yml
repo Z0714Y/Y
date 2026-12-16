@@ -175,7 +175,7 @@ jobs:
             fi
             git -C r-repo commit --allow-empty -m "Force sync rule files"
           else
-            git -C r-repo commit -m "Sync rule files"
+            bash commit-files.sh "Sync Rules" r-repo
           fi
 
           echo "committed=true" >> "$GITHUB_OUTPUT"
