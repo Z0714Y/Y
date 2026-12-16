@@ -38,7 +38,6 @@ var (
 	)
 	reASN      = regexp.MustCompile("^[0-9]+$")
 	reASPrefix = regexp.MustCompile("^AS\\s*[0-9]+$")
-	reGeoIP    = regexp.MustCompile("^(?:[A-Z]{2}|LAN|UNKNOWN|PRIVATE)$")
 )
 
 // Quantumult X 专用规则类型别名。
@@ -445,11 +444,7 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
 			}
 			return ruleType + "," + asn, nil
 		case "GEOIP":
-			region := ruleUpper.String(pythonTrimSpace(value))
-			if region != "LAN" && region != "UNKNOWN" && !reGeoIP.MatchString(region) {
-				return "", fmt.Errorf("invalid GeoIP country or region code at line %d: %s", line, value)
-			}
-			return ruleType + "," + region, nil
+			return ruleType + "," + ruleUpper.String(pythonTrimSpace(value)), nil
 		default:
 			return "", fmt.Errorf("unsupported rule type at line %d: %s", line, ruleType)
 		}
