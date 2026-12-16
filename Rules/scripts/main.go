@@ -23,8 +23,12 @@ import (
 
 // 配置结构
 // 保存数据源的远程地址或本地文件路径。
-type configArgs struct {
+type inputConfigArgs struct {
 	URI  string `json:"uri"`
+	Path string `json:"path"`
+}
+
+type outputConfigArgs struct {
 	Path string `json:"path"`
 }
 
@@ -34,13 +38,13 @@ type inputConfig struct {
 	Type    string     `json:"type"`
 	Target  string     `json:"target"`
 	Enabled *bool      `json:"enabled"`
-	Args    configArgs `json:"args"`
+	Args    inputConfigArgs `json:"args"`
 }
 
 // 定义一个输出目标及其生成路径。
 type outputConfig struct {
 	Target string     `json:"target"`
-	Args   configArgs `json:"args"`
+	Args   outputConfigArgs `json:"args"`
 }
 
 // 承载 config.json 中的输入源和输出配置。
