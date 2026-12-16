@@ -140,11 +140,11 @@ type geoIPConfig struct {
 	Output []geoIPOutput `json:"output"`
 }
 type geoIPInput struct {
-	Name    string          `json:"name"`
-	Type    string          `json:"type"`
-	Target  string          `json:"target"`
-	Enabled *bool           `json:"enabled"`
-	Args    geoIPInputArgs  `json:"args"`
+	Name    string         `json:"name"`
+	Type    string         `json:"type"`
+	Target  string         `json:"target"`
+	Enabled *bool          `json:"enabled"`
+	Args    geoIPInputArgs `json:"args"`
 }
 type geoIPInputArgs struct {
 	Path       string `json:"path"`
@@ -157,7 +157,7 @@ type geoIPInputArgs struct {
 	Mark       string `json:"mark"`
 }
 type geoIPOutput struct {
-	Target string           `json:"target"`
+	Target string          `json:"target"`
 	Args   geoIPOutputArgs `json:"args"`
 }
 type geoIPOutputArgs struct {
