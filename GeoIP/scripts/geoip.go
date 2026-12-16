@@ -133,8 +133,7 @@ func run() error {
 }
 
 // --- 数据库配置读取 ---
-// readGeoIPConfig 读取并解析统一数据库配置。
-// --- 数据库配置读取 ---
+// geoIPConfig 定义数据库输入和输出配置。
 type geoIPConfig struct {
 	Input  []geoIPInput  `json:"input"`
 	Output []geoIPOutput `json:"output"`
@@ -164,7 +163,8 @@ type geoIPOutputArgs struct {
 	Path string `json:"path"`
 }
 
-func parseGeoIPConfig(data []byte) (geoIPConfig, error) {
+// parseConfig 严格解析 JSON 并检查基本结构。
+func parseConfig(data []byte) (geoIPConfig, error) {
 	var config geoIPConfig
 	if len(data) > 1<<20 {
 		return config, errors.New("config.json exceeds 1 MiB")
@@ -189,7 +189,7 @@ func parseGeoIPConfig(data []byte) (geoIPConfig, error) {
 	if len(config.Input) == 0 {
 		return config, errors.New("config.json: input must be a non-empty array")
 	}
-	if err := validateGeoIPConfig(config); err != nil {
+	if err := validateConfig(config); err != nil {
 		return config, err
 	}
 	return config, nil
@@ -203,7 +203,8 @@ func validGeoIPPath(path string) bool {
 	return path != "." && path != ".." && !strings.HasPrefix(path, ".."+string(os.PathSeparator))
 }
 
-func validateGeoIPConfig(config geoIPConfig) error {
+// validateConfig 校验输入、输出字段及业务关联。
+func validateConfig(config geoIPConfig) error {
 	namePattern := regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
 	outputs := make(map[string]bool, len(config.Output))
 	for _, output := range config.Output {
@@ -287,6 +288,7 @@ func validateGeoIPConfig(config geoIPConfig) error {
 	return nil
 }
 
+// readGeoIPConfig 读取配置文件并调用统一解析流程。
 func readGeoIPConfig() (geoIPConfig, error) {
 	file, err := os.Open("config.json")
 	if err != nil {
@@ -303,7 +305,7 @@ func readGeoIPConfig() (geoIPConfig, error) {
 	if len(data) > 1<<20 {
 		return geoIPConfig{}, errors.New("config.json exceeds 1 MiB")
 	}
-	return parseGeoIPConfig(data)
+	return parseConfig(data)
 }
 
 // --- CN 数据构建：数据源获取、筛选与转换 ---
