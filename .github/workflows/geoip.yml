@@ -283,65 +283,51 @@ jobs:
           fi
           Y_NEW_SHA="$(git rev-parse HEAD)"
 
-          # 将 R/GeoIP 重建为仅包含当前数据库、每个文件单独提交的快照。
-          git_r clone --no-checkout "https://github.com/$R_REPO.git" "$R_DIR"
+          # 将两个数据库同步到 R/main 根目录，保留 LICENSE 等其他文件。
+          git_r clone "https://github.com/$R_REPO.git" "$R_DIR"
           git -C "$R_DIR" config user.name "github-actions[bot]"
           git -C "$R_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          R_OLD_SHA="$(remote_sha "$R_DIR" "$R_AUTH" GeoIP)"
-          if [[ -n "$R_OLD_SHA" ]]; then
-            git_r -C "$R_DIR" fetch origin refs/heads/GeoIP
-            [[ "$(git -C "$R_DIR" rev-parse FETCH_HEAD)" == "$R_OLD_SHA" ]] || {
-              echo "R/GeoIP changed while its original SHA was being recorded." >&2
-              exit 1
-            }
-          fi
+          R_OLD_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
 
-          git -C "$R_DIR" checkout --orphan geoip-publication
-          git -C "$R_DIR" rm -rf --ignore-unmatch .
-          rm -f "$R_DIR/Country.mmdb" "$R_DIR/cn.mmdb"
           cp GeoIP/publish/*.mmdb "$R_DIR/"
-          git -C "$R_DIR" add -A -- .
+          git -C "$R_DIR" add -- cn-private.mmdb asn.mmdb
 
           R_UPDATED=true
-          if [[ -n "$R_OLD_SHA" ]] && git -C "$R_DIR" diff --cached "$R_OLD_SHA" --quiet; then
-            R_UPDATED=false
-          fi
-          if [[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
-            if git -C "$R_DIR" diff --cached --quiet; then
-              git -C "$R_DIR" commit --allow-empty -m "Force sync GeoIP"
+          if git -C "$R_DIR" diff --cached --quiet; then
+            if [[ "$FORCE_UPDATE" == true ]]; then
+              git -C "$R_DIR" commit --allow-empty -m "Force sync GeoIP databases"
             else
-              bash "$GITHUB_WORKSPACE/repo-maint.sh" commit "Sync GeoIP" "$R_DIR"
+              R_UPDATED=false
             fi
-            R_NEW_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
           else
-            R_NEW_SHA="$R_OLD_SHA"
-            echo "R/GeoIP already contains the current database snapshot."
+            bash "$GITHUB_WORKSPACE/repo-maint.sh" commit "Sync GeoIP" "$R_DIR"
           fi
+          R_NEW_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
 
-          # 普通提交更新共享的 Y/main，不重写其历史。
-          if [[ "$Y_UPDATED" == true ]]; then
-            git_y push origin HEAD:refs/heads/main
-            [[ "$(remote_sha "$GITHUB_WORKSPACE" "$Y_AUTH" main)" == "$Y_NEW_SHA" ]] || {
-              echo "Y/main push verification failed." >&2
-              exit 1
-            }
-          fi
-
+          # 推送到 R/main；变基时保留其他文件及并发提交。
           if [[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
-            git_r -C "$R_DIR" push \
-              --force-with-lease="refs/heads/GeoIP:$R_OLD_SHA" origin HEAD:refs/heads/GeoIP
-            [[ "$(remote_sha "$R_DIR" "$R_AUTH" GeoIP)" == "$R_NEW_SHA" ]] || {
-              echo "R/GeoIP push verification failed." >&2
+            for attempt in 1 2 3 4 5; do
+              if git_r -C "$R_DIR" push origin HEAD:refs/heads/main; then
+                break
+              fi
+              if [[ "$attempt" -eq 5 ]]; then
+                echo "::error::多次尝试后仍无法推送 R/main。"
+                exit 1
+              fi
+              git_r -C "$R_DIR" fetch origin refs/heads/main
+              if ! git -C "$R_DIR" rebase FETCH_HEAD; then
+                git -C "$R_DIR" rebase --abort || true
+                echo "::error::R/main 更新期间发生冲突，拒绝覆盖其他文件。"
+                exit 1
+              fi
+              sleep "$attempt"
+            done
+            R_NEW_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
+            [[ "$(remote_sha "$R_DIR" "$R_AUTH" main)" == "$R_NEW_SHA" ]] || {
+              echo "R/main push verification failed." >&2
               exit 1
             }
           fi
-
-          GH_TOKEN="$R_TOKEN" bash repo-maint.sh snapshot --repo "$R_REPO" --branch GeoIP
-          R_NEW_SHA="$(remote_sha "$R_DIR" "$R_AUTH" GeoIP)"
-          [[ -n "$R_NEW_SHA" ]] || {
-            echo "Unable to read final R/GeoIP snapshot commit." >&2
-            exit 1
-          }
 
           if [[ "$Y_UPDATED" != true && "$R_UPDATED" != true && "$FORCE_UPDATE" != true ]]; then
             echo "Both repositories already contain the current snapshot; Release skipped."
@@ -384,7 +370,7 @@ jobs:
 
             for path in "${RELEASE_ASSETS[@]}"; do
               name="$(basename "$path")"
-              curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/$R_REPO@GeoIP/$name" ||
+              curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/$R_REPO@main/$name" ||
                 echo "Warning: jsDelivr purge failed for $name"
             done
           fi
@@ -394,15 +380,9 @@ jobs:
             echo
             printf -- '- Version: %s\n' "$TAG"
             printf -- '- Y/main/GeoIP: %s\n' "$([[ "$Y_UPDATED" == true ]] && echo updated || echo unchanged)"
-            printf -- '- R/GeoIP: %s\n' "$([[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]] && echo updated || echo unchanged)"
+            printf -- '- R/main: %s\n' "$([[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]] && echo updated || echo unchanged)"
             echo "- Release assets: ${#RELEASE_ASSETS[@]}"
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Ensure per-file R GeoIP history
-        if: success()
-        env:
-          GH_TOKEN: ${{ secrets.TOKEN }}
-        run: bash repo-maint.sh snapshot --repo Z0714Y/R --branch GeoIP
 
       - name: Keep only the latest GeoIP Release
         if: success()
