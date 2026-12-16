@@ -49,7 +49,7 @@ func TestRequestHTTPValidatesHTTPSAndResponseSize(t *testing.T) {
 }
 
 func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
-	valid := `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`
+	valid := `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`
 	cases := []struct {
 		name string
 		data string
@@ -59,12 +59,12 @@ func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
 		{"empty input", `{"input":[],"output":[]}`},
 		{"missing output", `{"input":[]}`},
 		{"multiple JSON values", valid + ` {}`},
-		{"missing name", `{"input":[{"type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
-		{"duplicate name", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true},{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
-		{"unsupported type", `{"input":[{"name":"source","type":"unknown","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
-		{"wrong target", `{"input":[{"name":"source","type":"maxmindMMDB","target":"cn-private","enabled":true,"args":{"path":"./private/ASN.mmdb"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
-		{"missing text URI", `{"input":[{"name":"source","type":"text","target":"cn-private","enabled":true,"args":{"onlyIPType":"ipv4"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
-		{"insecure text URI", `{"input":[{"name":"source","type":"text","target":"cn-private","enabled":true,"args":{"uri":"http://example.com/cn.txt","onlyIPType":"ipv4"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
+		{"missing name", `{"input":[{"type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"duplicate name", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true},{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"unsupported type", `{"input":[{"name":"source","type":"unknown","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"wrong target", `{"input":[{"name":"source","type":"maxmindMMDB","target":"cn-private","enabled":true,"args":{"path":"./private/ASN.mmdb"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"missing text URI", `{"input":[{"name":"source","type":"text","target":"cn-private","enabled":true,"args":{"onlyIPType":"ipv4"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
+		{"insecure text URI", `{"input":[{"name":"source","type":"text","target":"cn-private","enabled":true,"args":{"uri":"http://example.com/cn.txt","onlyIPType":"ipv4"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn.mmdb"}}]}`},
 		{"path traversal", `{"input":[{"name":"source","type":"maxmindMMDB","target":"asn","enabled":true,"args":{"path":"../../outside.mmdb"}}],"output":[{"target":"asn","args":{"path":"./output/asn.mmdb"}}]}`},
 		{"unknown output target", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"other","args":{"path":"./output/other.mmdb"}}]}`},
 		{"missing output path", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private"}]}`},
@@ -98,7 +98,7 @@ func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
 
 func TestValidateOutputConfigIsolatesDatabaseOutputs(t *testing.T) {
 	config := geoIPConfig{Output: []geoIPOutput{
-		{Target: "cn-private", Args: geoIPOutputArgs{Path: "./output/cn-private.mmdb"}},
+		{Target: "cn-private", Args: geoIPOutputArgs{Path: "./output/cn.mmdb"}},
 		{Target: "asn", Args: geoIPOutputArgs{Path: "./wrong/wrong.mmdb"}},
 	}}
 
@@ -127,7 +127,7 @@ func TestBuildCNDatabaseWithoutCountryMMDB(t *testing.T) {
 	builder.AddPrefix(netip.MustParsePrefix("1.0.0.0/24"))
 	builder.AddPrefix(netip.MustParsePrefix("2400:1000::/32"))
 
-	output := t.TempDir() + "/cn-private.mmdb"
+	output := t.TempDir() + "/cn.mmdb"
 	if err := buildCNDatabase("", output, builder, false); err != nil {
 		t.Fatalf("buildCNDatabase without Country.mmdb: %v", err)
 	}
@@ -160,7 +160,7 @@ func TestCNBuildRequiresValidCountryMMDBForCrossCheck(t *testing.T) {
 			config := geoIPConfig{
 				Input: inputs,
 				Output: []geoIPOutput{
-					{Target: "cn-private", Args: geoIPOutputArgs{Path: "./output/cn-private.mmdb"}},
+					{Target: "cn-private", Args: geoIPOutputArgs{Path: "./output/cn.mmdb"}},
 				},
 			}
 			result := cnBuild(config)
@@ -174,7 +174,7 @@ func TestCNDatabaseKeepsSpecialPurposeRangesPrivate(t *testing.T) {
 	builder := new(netipx.IPSetBuilder)
 	builder.AddPrefix(netip.MustParsePrefix("1.0.0.0/24"))
 	builder.AddPrefix(netip.MustParsePrefix("2400:1000::/32"))
-	path := t.TempDir() + "/cn-private.mmdb"
+	path := t.TempDir() + "/cn.mmdb"
 	if err := buildCNDatabase("", path, builder, true); err != nil {
 		t.Fatal(err)
 	}
@@ -254,7 +254,7 @@ func TestValidateHistoricalCNDatabaseAcceptsNoPrivateRecords(t *testing.T) {
 	builder := new(netipx.IPSetBuilder)
 	builder.AddPrefix(netip.MustParsePrefix("1.0.0.0/24"))
 	builder.AddPrefix(netip.MustParsePrefix("2400:1000::/32"))
-	path := t.TempDir() + "/cn-private.mmdb"
+	path := t.TempDir() + "/cn.mmdb"
 	if err := buildCNDatabase("", path, builder, false); err != nil {
 		t.Fatal(err)
 	}
@@ -305,12 +305,12 @@ func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	if err := validateHistoricalCNDatabase(path); err != nil {
 		t.Fatalf("legacy historical database was rejected: %v", err)
 	}
-	for _, name := range []string{"Country.mmdb", "cn.mmdb"} {
+	for _, name := range []string{"Country.mmdb", "cn-private.mmdb"} {
 		if err := validateDatabaseFile(name, path); err == nil {
 			t.Errorf("legacy filename %q was accepted", name)
 		}
 	}
-	if err := validateDatabaseFile("cn-private.mmdb", path); err != nil {
+	if err := validateDatabaseFile("cn.mmdb", path); err != nil {
 		t.Fatalf("new filename was rejected: %v", err)
 	}
 	if err := validateCNDatabase(path, false); err == nil {
@@ -462,7 +462,7 @@ func TestValidateDatabaseFileRejectsCorruptHistory(t *testing.T) {
 	if err := os.WriteFile(path, []byte("not an MMDB database"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"cn-private.mmdb", "Country.mmdb", "cn.mmdb", "asn.mmdb"} {
+	for _, name := range []string{"cn.mmdb", "cn-private.mmdb", "Country.mmdb", "asn.mmdb"} {
 		if err := validateDatabaseFile(name, path); err == nil {
 			t.Errorf("validateDatabaseFile(%q) accepted corrupt data", name)
 		}
@@ -549,10 +549,10 @@ func TestHasSnapshot(t *testing.T) {
 		snapshot map[string][]byte
 		want     bool
 	}{
-		{"both databases", map[string][]byte{"cn-private.mmdb": {1}, "asn.mmdb": {1}}, true},
-		{"CN only", map[string][]byte{"cn-private.mmdb": {1}}, true},
+		{"both databases", map[string][]byte{"cn.mmdb": {1}, "asn.mmdb": {1}}, true},
+		{"CN only", map[string][]byte{"cn.mmdb": {1}}, true},
 		{"ASN only", map[string][]byte{"asn.mmdb": {1}}, true},
-		{"empty CN", map[string][]byte{"cn-private.mmdb": {}, "asn.mmdb": {1}}, true},
+		{"empty CN", map[string][]byte{"cn.mmdb": {}, "asn.mmdb": {1}}, true},
 		{"empty snapshot", map[string][]byte{}, false},
 	}
 
@@ -567,7 +567,7 @@ func TestHasSnapshot(t *testing.T) {
 
 func TestPrepareDatabasePublicationIsIndependent(t *testing.T) {
 	dir := t.TempDir()
-	cnPath, asnPath := dir+"/cn-private.mmdb", dir+"/asn.mmdb"
+	cnPath, asnPath := dir+"/cn.mmdb", dir+"/asn.mmdb"
 	cnData, asnData := []byte("cn database"), []byte("asn database")
 	if err := os.WriteFile(cnPath, cnData, 0600); err != nil {
 		t.Fatal(err)
@@ -581,8 +581,8 @@ func TestPrepareDatabasePublicationIsIndependent(t *testing.T) {
 		result buildResult
 		want   string
 	}{
-		{"CN only, ASN disabled", buildResult{CN: databaseResult{Success: true, Path: cnPath, SHA256: sha256Bytes(cnData)}, ASN: databaseResult{Disabled: true}}, "cn-private.mmdb"},
-		{"CN only, ASN failed", buildResult{CN: databaseResult{Success: true, Path: cnPath, SHA256: sha256Bytes(cnData)}, ASN: databaseResult{Error: "ASN build failed"}}, "cn-private.mmdb"},
+		{"CN only, ASN disabled", buildResult{CN: databaseResult{Success: true, Path: cnPath, SHA256: sha256Bytes(cnData)}, ASN: databaseResult{Disabled: true}}, "cn.mmdb"},
+		{"CN only, ASN failed", buildResult{CN: databaseResult{Success: true, Path: cnPath, SHA256: sha256Bytes(cnData)}, ASN: databaseResult{Error: "ASN build failed"}}, "cn.mmdb"},
 		{"ASN only, CN disabled", buildResult{CN: databaseResult{Disabled: true}, ASN: databaseResult{Success: true, Path: asnPath, SHA256: sha256Bytes(asnData)}}, "asn.mmdb"},
 		{"ASN only, CN failed", buildResult{CN: databaseResult{Error: "CN build failed"}, ASN: databaseResult{Success: true, Path: asnPath, SHA256: sha256Bytes(asnData)}}, "asn.mmdb"},
 	}
@@ -613,17 +613,17 @@ func TestWritePublicationSnapshotSeparatesSnapshotAndRelease(t *testing.T) {
 	}
 	t.Setenv("GITHUB_ENV", envPath)
 	snapshot := map[string][]byte{
-		"cn-private.mmdb": []byte("new CN"),
+		"cn.mmdb": []byte("new CN"),
 		"asn.mmdb":        []byte("retained ASN"),
 	}
-	successful := map[string][]byte{"cn-private.mmdb": []byte("new CN")}
-	if err := writePublicationSnapshot(snapshot, successful, map[string]bool{"cn-private.mmdb": true}); err != nil {
+	successful := map[string][]byte{"cn.mmdb": []byte("new CN")}
+	if err := writePublicationSnapshot(snapshot, successful, map[string]bool{"cn.mmdb": true}); err != nil {
 		t.Fatal(err)
 	}
 	if data, err := os.ReadFile("publish/asn.mmdb"); err != nil || string(data) != "retained ASN" {
 		t.Fatalf("retained ASN snapshot = %q, err=%v", data, err)
 	}
-	if data, err := os.ReadFile("release/cn-private.mmdb"); err != nil || string(data) != "new CN" {
+	if data, err := os.ReadFile("release/cn.mmdb"); err != nil || string(data) != "new CN" {
 		t.Fatalf("CN release asset = %q, err=%v", data, err)
 	}
 	if _, err := os.Stat("release/asn.mmdb"); !os.IsNotExist(err) {
@@ -745,7 +745,7 @@ func TestBuildCNDatabaseUsesStableFallbackEpoch(t *testing.T) {
 			builder := new(netipx.IPSetBuilder)
 			builder.AddPrefix(netip.MustParsePrefix("1.0.0.0/24"))
 			builder.AddPrefix(netip.MustParsePrefix("2400:1000::/32"))
-			output := t.TempDir() + "/cn-private.mmdb"
+			output := t.TempDir() + "/cn.mmdb"
 			if err := buildCNDatabase(source, output, builder, false); err != nil {
 				t.Fatal(err)
 			}
