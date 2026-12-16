@@ -7,7 +7,7 @@
 #  使用 Go 构建 Rules/scripts 目录；GFWList、GreatFire、V2Fly 分别由根目录中的专用解析器处理，其他远程规则源由 custom_parser.go 自动识别格式。
 #  上游规则优先于自定义规则；统一去重、排序，并记录重复、覆盖及无效规则。
 # 4. 输出结果
-#  生成通用规则文件及对应的 Loon 简写文件、V2Fly 全量分类数据和处理报告；内容变化时提交并推送到 Y/main，随后同步四个规则文件到 R/Rules。
+#  生成通用规则文件及对应的 Loon 简写文件、V2Fly 全量分类数据和处理报告；内容变化时提交并推送到 Y/main，随后同步四个规则文件到 R/main 根目录。
 # 5. 触发方式
 #  每天北京时间 05:00 自动运行。
 #  手动运行无条件提交 Rules；定时运行仅在 Rules 内容变化时提交。
@@ -125,11 +125,11 @@ jobs:
           echo "::error::多次尝试后仍无法推送 Y/main。"
           exit 1
 
-      - name: Checkout R Rules
+      - name: Checkout R main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Z0714Y/R
-          ref: Rules
+          ref: main
           token: ${{ secrets.TOKEN }}
           persist-credentials: false
           path: r-repo
@@ -152,8 +152,8 @@ jobs:
           }
 
           # 更新目标分支到远程最新版本，保留分支中的其他文件。
-          git_auth -C r-repo fetch origin refs/heads/Rules
-          git -C r-repo checkout -B Rules FETCH_HEAD
+          git_auth -C r-repo fetch origin refs/heads/main
+          git -C r-repo checkout -B main FETCH_HEAD
 
           # 检查源文件并复制到 R/Rules 根目录。
           for file in Direct.txt Proxy.txt Direct-loon.txt Proxy-loon.txt; do
@@ -182,30 +182,24 @@ jobs:
 
           # 普通推送失败时先获取远端提交并变基，避免覆盖目标分支历史。
           for attempt in 1 2 3 4 5; do
-            if git_auth -C r-repo push origin HEAD:Rules; then
+            if git_auth -C r-repo push origin HEAD:main; then
               exit 0
             fi
             echo "推送 R/Rules 失败，第 $attempt 次尝试。"
             if [ "$attempt" -eq 5 ]; then
               break
             fi
-            git_auth -C r-repo fetch origin refs/heads/Rules
+            git_auth -C r-repo fetch origin refs/heads/main
             if ! git -C r-repo rebase FETCH_HEAD; then
               git -C r-repo rebase --abort || true
-              echo "::error::R/Rules 存在无法自动变基的冲突。"
+              echo "::error::R/main 存在无法自动变基的冲突。"
               exit 1
             fi
             sleep "$attempt"
           done
 
-          echo "::error::多次尝试后仍无法推送 R/Rules。"
+          echo "::error::多次尝试后仍无法推送 R/main。"
           exit 1
-
-      - name: Clean R Rules history
-        if: steps.sync_rules.outcome == 'success'
-        env:
-          GH_TOKEN: ${{ secrets.TOKEN }}
-        run: bash repo-maint.sh snapshot --repo Z0714Y/R --branch Rules --dir r-repo
 
       - name: Sync Summary
         if: always()
