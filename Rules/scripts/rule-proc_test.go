@@ -2,6 +2,8 @@ package main
 
 import (
 	"bytes"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -753,5 +755,87 @@ func TestWriteOutputFileWritesHeaderAndRules(t *testing.T) {
 		if !strings.Contains(value, want) {
 			t.Errorf("output does not contain %q", want)
 		}
+	}
+}
+
+
+func TestHTTPSourceFetch(t *testing.T) {
+	var requests int
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requests++
+		if r.Method != http.MethodGet || r.Header.Get("User-Agent") != "Mozilla/5.0" {
+			t.Errorf("unexpected request: method=%s user-agent=%q", r.Method, r.Header.Get("User-Agent"))
+		}
+		if r.URL.Path == "/missing" {
+			http.NotFound(w, r)
+			return
+		}
+		_, _ = w.Write([]byte("\ufeffDOMAIN,example.com\n"))
+	}))
+	defer server.Close()
+
+	http := buildHTTPHelpers()
+	raw, err := http.fetchSourceRaw(server.URL + "/rules")
+	if err != nil {
+		t.Fatalf("fetchSourceRaw() error = %v", err)
+	}
+	if string(raw) != "\ufeffDOMAIN,example.com\n" {
+		t.Fatalf("raw response = %q", raw)
+	}
+	text, err := http.fetchSource(server.URL + "/rules")
+	if err != nil {
+		t.Fatalf("fetchSource() error = %v", err)
+	}
+	if text != "DOMAIN,example.com\n" {
+		t.Fatalf("fetchSource() = %q, BOM should be removed", text)
+	}
+	if _, err := http.fetchSource(server.URL + "/missing"); err == nil || !strings.Contains(err.Error(), "HTTP 404") {
+		t.Fatalf("404 response error = %v", err)
+	}
+	if requests != 3 {
+		t.Fatalf("request count = %d, want 3 without retrying HTTP 404", requests)
+	}
+}
+
+func TestBuildDataWithHTTPCombinesLocalAndGeoIP(t *testing.T) {
+	root := t.TempDir()
+	loaded := map[string]sourceData{
+		"custom_direct": {
+			Config: inputConfig{
+				Name: "custom_direct", Type: "custom_parser.go", Target: "direct",
+				Enabled: testBool(true), Args: inputConfigArgs{Path: "Rules/data/direct.txt"},
+			},
+			Order: 0,
+			Lines: []string{"// custom rules", "DOMAIN,example.com"},
+		},
+		"geoip": {
+			Config: inputConfig{
+				Name: "geoip", Type: "geoip", Target: "direct", Enabled: testBool(true),
+			},
+			Order: 1,
+		},
+	}
+	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "Rules/Direct.txt"}}
+	data, err := buildDataWithHTTP(root, output, loaded, buildHTTPHelpers())
+	if err != nil {
+		t.Fatalf("buildDataWithHTTP() error = %v", err)
+	}
+	want := []string{
+		"DOMAIN,example.com",
+		"GEOIP,CN",
+		"GEOIP,PRIVATE",
+	}
+	got := make([]string, 0, len(data.OrderedEntries))
+	for _, item := range data.OrderedEntries {
+		got = append(got, item.Rule)
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("ordered rules = %#v, want %#v", got, want)
+	}
+	if !reflect.DeepEqual(data.Active, []string{"custom_direct", "geoip"}) {
+		t.Fatalf("active sources = %#v", data.Active)
+	}
+	if data.Incomplete || len(data.SourceReports) != 2 {
+		t.Fatalf("unexpected build status: incomplete=%v reports=%#v", data.Incomplete, data.SourceReports)
 	}
 }
