@@ -1,9 +1,9 @@
-生成时间：2026-12-16 10:47:34（北京时间 UTC+8）
+生成时间：2026-12-16 11:48:47（北京时间 UTC+8）
 
 ## 统计
 
-目录 23 · 资源 1308 · 插件 266 · 脚本 812 · 其他 230
-新增 2 · 更新 1 · 删除 1 · 无变化 897
+目录 23 · 资源 1307 · 插件 266 · 脚本 811 · 其他 230
+新增 0 · 更新 2 · 删除 0 · 无变化 898
 下载失败 407 · 写入失败 0 · 格式化失败 0 · 上游空文件 0
 
 ## 异常
@@ -421,1209 +421,9480 @@
 
 ## 更新
 
-- 原始 Res/vendor/source/Hey-sayiwanna/config/PDDPure.sgmodule · 更新成功
+- 原始 Res/vendor/source/chavyleung/js/chavy.box.js · 更新成功
 <details>
 <summary>展开差异</summary>
 
 ```diff
 --- 旧版
 +++ 新版
-@@ -108,13 +108,13 @@
- ^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+@@ -3,7 +3,7 @@
+ // 为 eval 准备的上下文环境
+ const $eval_env = {}
  
- # 搜索热词推广、聊天页商品推荐、个人中心/订单/收藏底部商品推荐瀑布流、商品页弹窗横幅与评价催促弹窗 0ms 秒空
--^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+-$.version = '0.19.30'
++$.version = '0.20.0'
+ $.versionType = 'beta'
  
- [Script]
- # 接管拼多多标准版与长辈版首页（/homepage/hub、/elder、/refresh）、底栏/顶栏、个人中心、商品流与订单页净化；百亿补贴页悬浮挂件与弹窗（widget/getall）
- # App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器
--PDDPure-Settings = type=http-request,pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js
--PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js,script-update-interval=86400
-+PDDPure-Settings = type=http-request,pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js
-+PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js,script-update-interval=86400
+ // 发出的请求需要需要 Surge、QuanX 的 rewrite
+@@ -67,21 +67,24 @@
+       }, {})
+     : {}
  
- [MITM]
- hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
-
-```
-</details>
-- 处理 Res/vendor/parsed/Hey-sayiwanna/config/PDDPure.sgmodule · 更新成功
-<details>
-<summary>展开差异</summary>
-
-```diff
---- 旧版
-+++ 新版
-@@ -108,13 +108,13 @@
- ^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
++  const reqMethod = ($request.method || '').toUpperCase()
+   // 请求类型: GET
+-  $.isGet = $request.method === 'GET'
++  $.isGet = reqMethod === 'GET'
+   // 请求类型: POST
+-  $.isPost = $request.method === 'POST'
++  $.isPost = reqMethod === 'POST'
+   // 请求类型: OPTIONS
+-  $.isOptions = $request.method === 'OPTIONS'
++  $.isOptions = reqMethod === 'OPTIONS'
  
- # 搜索热词推广、聊天页商品推荐、个人中心/订单/收藏底部商品推荐瀑布流、商品页弹窗横幅与评价催促弹窗 0ms 秒空
--^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+-  // 请求类型: page、api、query
++  // 请求类型: page、api、query、mcp
+   $.type = 'page'
++  // MCP 请求: /mcp
++  $.isMcp = /^\/mcp(\/|$|\?)/.test($.path) && !$.isOptions
+   // 查询请求: /query/xxx
+-  $.isQuery = $.isGet && /^\/query\/.*?/.test($.path)
++  $.isQuery = !$.isMcp && $.isGet && /^\/query\/.*?/.test($.path)
+   // 接口请求: /api/xxx
+-  $.isApi = $.isPost && /^\/api\/.*?/.test($.path)
++  $.isApi = !$.isMcp && $.isPost && /^\/api\/.*?/.test($.path)
+   // 页面请求: /xxx
+-  $.isPage = $.isGet && !$.isQuery && !$.isApi
++  $.isPage = !$.isMcp && $.isGet && !$.isQuery && !$.isApi
  
- [Script]
- # 接管拼多多标准版与长辈版首页（/homepage/hub、/elder、/refresh）、底栏/顶栏、个人中心、商品流与订单页净化；百亿补贴页悬浮挂件与弹窗（widget/getall）
- # App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器
--PDDPure-Settings = type=http-request,pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js
--PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js,script-update-interval=86400
-+PDDPure-Settings = type=http-request,pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js
-+PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js,script-update-interval=86400
+   // 升级用户数据
+   upgradeUserData()
+@@ -93,6 +96,11 @@
+     $.type = 'options'
+     await handleOptions()
+   }
++  // 处理`MCP`请求
++  else if ($.isMcp) {
++    $.type = 'mcp'
++    await handleMcp()
++  }
+   // 处理`页面`请求
+   else if ($.isPage) {
+     $.type = 'page'
+@@ -767,36 +775,34 @@
+   $.json = getBoxData()
+ }
  
- [MITM]
- hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
-
-```
-</details>
-- 处理 Res/vendor/parsed/Hey-sayiwanna/js/JDPure.v22.js · 新增成功
-- 原始 Res/vendor/source/Hey-sayiwanna/js/PDDPure.v13.js · 删除成功
-<details>
-<summary>展开差异</summary>
-
-```diff
---- 旧版
-+++ 新版
-@@ -1,492 +0,0 @@
--// PDDPure.v13.js — 拼多多去广告与底栏/首页(含长辈版)/个人中心极致精简脚本 (Hey-sayiwanna)
--// v13：去广告设置去掉「给 AI 的话」和复制按钮，其余同 v12
--// v12：去广告设置底部说明改写：不再收 IP 名单，教大家借助 AI 排查、Fork 后自己增减 IP，附一句可直接复制给 AI 的话，只留仓库地址
--// v11：去广告设置加「顶部横栏」开关（搜索框下面「限时秒杀 · 9块9特卖…」那一排图标，即 icon_set / slide_icon_set / icon_fold_zone，默认不显示）；
--//      「百亿补贴」横栏开关照旧。v9、v10 的「多多买菜」开关没用（买菜只是这排图标里的一个），已撤掉
--// v8：去掉百亿补贴页的三个开关（页面保持原样），惊喜券悬浮挂件和弹窗照旧去掉
--// v7：百亿补贴页三个开关（顶部活动大图、活动卡片横条、商品营销角标，默认都不显示），惊喜券悬浮挂件与页面弹窗直接去掉；
--//     首页顶部分类栏、商品页「问一问」搬进 App 内「去广告设置」，其余开关固定为原默认值，不再读模块 / 插件参数（Loon 各版本参数写法不一，容易拨了没反应）
--// v6：修好「去广告设置」打不开：拼多多会把站内网页统一换到 m.pinduoduo.net 打开（抓包证实，原地址 mobile.yangkeduo.com 被换掉后由服务器 302 到错误页），入口和拦截地址都改成 m.pinduoduo.net
--// v5：新增 App 内「去广告设置」（个人中心 → 服务区最后一个），目前一个开关：首页顶部「百亿补贴」横栏（默认不显示）；页面里写明拼多多按 IP 拦截、广告复发请到仓库 Issues 上报
--// v4：适配拼多多 8.34.0 首页横向滑动金刚区（slide_icon_set）与老用户专区/拼小圈开关（old_user_zone*、timeline_visible），支持 H5 WebView 代理前缀（/proxy/api/），兼容 Surge / Egern / Loon / Quantumult X
--// v3（含 Loon 兼容）：新增 Loon 插件（PDDPure.plugin）原生兼容：支持 Loon 的对象型 $argument（含布尔开关与中文单选下拉项）及请求阶段本地秒回
--// v3：去掉个人中心底部「优惠券即将过期」红包横幅（personal_banner）；商品页右下角「问一问」AI 按钮可选隐藏（默认保留）；
--//     商品页没有要删的内容时不解析、不重写（大响应更快）；同一份脚本兼容 Quantumult X（PDDPure.qx.conf），Surge 下其余行为不变
--(() => {
--  const url = (typeof $request !== "undefined" && $request && $request.url) || "";
--  const IS_QX = typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined");
--  // v5：App 内「去广告设置」
--  const SET_KEY = "PDDPure_settings";
--  const SET_URL = "https://m.pinduoduo.net/pddpure/settings.html";  // 拼多多会把站内网页统一换到 m.pinduoduo.net 打开
--  const SET_ICON = "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/pddpure-settings.png";
--  const REPO_URL = "https://github.com/Hey-sayiwanna/Surge-Modules";
--  const rStore = (k) => { try { return IS_QX ? $prefs.valueForKey(k) : $persistentStore.read(k); } catch (_) { return null; } };
--  const wStore = (v, k) => { try { return IS_QX ? $prefs.setValueForKey(v, k) : $persistentStore.write(v, k); } catch (_) { return false; } };
--  const getCfg = () => { try { const o = JSON.parse(rStore(SET_KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (_) { return {}; } };
--  // 所有开关的默认值（show_* 为 true = 显示）
--  const DEFAULTS = { show_icons: false, show_subsidy: false, top_opts: 2, show_ai: true };
--  const normCfg = (o) => {
--    o = o && typeof o === "object" ? o : {};
--    const t = Number(o.top_opts);
--    return {
--      show_icons: o.show_icons === true,
--      show_subsidy: o.show_subsidy === true,
--      top_opts: t === 0 || t === 1 || t === 2 ? t : DEFAULTS.top_opts,
--      show_ai: o.show_ai !== false
--    };
--  };
--  const cfg = normCfg(getCfg());
--
--  // 0. 请求阶段：Quantumult X 没有 Map Local，这几个需要特定内容的本地应答由脚本直接给出（内容与 Surge 版 Map Local 一致）
--  if (typeof $response === "undefined") {
--    if (/^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com|mobile\.pinduoduo\.com)\/pddpure\//.test(url)) return settingsPage();
--    const LOCAL = [
--      [/\/api\/growth\/nagato\/app\/index\/gather(?:\?|$)/, '{"newer_index_banner":{"valid_data":false},"push_banner":{"valid_data":false}}'],
--      [/\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$)/, '{"success":true,"error_code":1000000,"result":{"red_dot_result_list":[]}}'],
--      [/\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\//, '{"result":{"list":[]},"list":[]}'],
--      [/\/api\/(?:oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup)(?:\?|$)/, '{}']
--    ];
--    for (const [re, b] of LOCAL) {
--      if (re.test(url)) {
--        const headers = { "Content-Type": "application/json" };
--        return IS_QX
--          ? $done({ status: "HTTP/1.1 200 OK", headers, body: b })
--          : $done({ response: { status: 200, headers, body: b } });
--      }
--    }
--    return $done({});
+-async function apiAddAppSubRaw() {
+-  // 直接粘贴 JSON 内容添加订阅（非远程 URL）
+-  // body: { json: '<订阅JSON字符串>', id, name }
+-  const req = $.toObj($request.body) || {}
+-  const rawText = typeof req.json === 'string' ? req.json : ''
++function addAppSubRawCore(req) {
++  req = req || {}
++  const rawText =
++    typeof req.json === 'string'
++      ? req.json
++      : req.subscription && typeof req.subscription === 'object'
++        ? JSON.stringify(req.subscription)
++        : ''
+ 
+   // 体积上限，避免撑爆存储 / 拖垮客户端
+   const MAX_RAW_BYTES = 512 * 1024
+   if (rawText.length === 0) {
+-    $.json = { code: -1, message: '订阅内容为空' }
+-    return
++    return { ok: false, code: -1, message: '订阅内容为空' }
+   }
+   if (rawText.length > MAX_RAW_BYTES) {
+-    $.json = { code: -1, message: '订阅内容过大' }
+-    return
++    return { ok: false, code: -1, message: '订阅内容过大' }
+   }
+ 
+   // 严格解析：必须是合法 JSON 对象，含 id，且 apps 为数组
+   const sub = $.toObj(rawText)
+   if (!sub || typeof sub !== 'object' || Array.isArray(sub)) {
+-    $.json = { code: -1, message: '订阅内容不是合法 JSON 对象' }
+-    return
++    return { ok: false, code: -1, message: '订阅内容不是合法 JSON 对象' }
+   }
+-  if (!sub.hasOwnProperty('id') || !sub.id) {
+-    $.json = { code: -1, message: '订阅缺少 id 字段' }
+-    return
++  if (!Object.prototype.hasOwnProperty.call(sub, 'id') || !sub.id) {
++    return { ok: false, code: -1, message: '订阅缺少 id 字段' }
+   }
+   if (!Array.isArray(sub.apps)) {
+-    $.json = { code: -1, message: '订阅 apps 字段格式错误' }
+-    return
++    return { ok: false, code: -1, message: '订阅 apps 字段格式错误' }
+   }
+ 
+   // 无远程地址：用订阅自带 id 作 key（客户端 appSubCaches / appsubs 均按 url 索引，
+@@ -818,6 +824,23 @@
+   $.setjson(usercfgs, $.KEY_usercfgs)
+ 
+   $.log(`添加订阅(粘贴), 成功! id=${id}`)
++  return {
++    ok: true,
++    id,
++    name: subcaches[id].name || id,
++    appCount: sub.apps.length
++  }
++}
++
++async function apiAddAppSubRaw() {
++  // 直接粘贴 JSON 内容添加订阅（非远程 URL）
++  // body: { json: '<订阅JSON字符串>', id, name }
++  const req = $.toObj($request.body) || {}
++  const res = addAppSubRawCore(req)
++  if (!res.ok) {
++    $.json = { code: res.code, message: res.message }
++    return
++  }
+   $.json = getBoxData()
+ }
+ 
+@@ -917,66 +940,163 @@
+   $.json = getBoxData()
+ }
+ 
+-async function apiRunScript() {
++async function runScriptCore(opts) {
++  opts = opts || {}
++  const prevMute = $.isMute
+   // 取消勿扰模式
+   $.isMute = false
++  try {
++    const httpapi = ($.getdata('@chavy_boxjs_userCfgs.httpapi') || '').trim()
++    const ishttpapi =
++      /.*?@.*?:[0-9]+/.test(httpapi) &&
++      !/^examplekey@127\.0\.0\.1:6166$/.test(httpapi)
++    let script_text = null
++    if (opts.isRemote || (!opts.script && opts.url)) {
++      await $.getScript(opts.url).then((script) => (script_text = script))
++    } else {
++      script_text = opts.script
++    }
++    if (!script_text || typeof script_text !== 'string') {
++      throw new Error('脚本内容为空，请提供有效的 script 或 url')
++    }
++    if (opts.argument !== undefined && opts.argument !== null) {
++      script_text = `globalThis.$argument=${JSON.stringify(
++        typeof opts.argument === 'string'
++          ? opts.argument
++          : JSON.stringify(opts.argument)
++      )};${script_text}`
++    }
++    const useHttpApi =
++      opts.mode === 'eval'
++        ? false
++        : $.isSurge() &&
++          !$.isLoon() &&
++          !$.isShadowrocket() &&
++          !$.isStash() &&
++          ishttpapi
++    if (opts.mode === 'httpapi' && !useHttpApi) {
++      throw new Error(
++        'mode="httpapi" 仅在 Surge 且配置了有效 @chavy_boxjs_userCfgs.httpapi 时可用'
++      )
++    }
++    if (useHttpApi) {
++      const runOpts = { timeout: opts.timeout }
++      const resp = await $.runScript(script_text, runOpts)
++      return $.toObj(resp) ?? { output: resp }
++    } else {
++      const timeoutSec = Number(opts.timeout) > 0 ? Number(opts.timeout) : 20
++      let finished = false
++      let timer = null
++      $eval_env.request = $request
++      $eval_env.cached_logs = []
++      console.cloned_log = console.log
++      try {
++        const result = await new Promise((resolve) => {
++          const finish = (val) => {
++            if (finished) return
++            finished = true
++            if (timer) clearTimeout(timer)
++            resolve(val)
++          }
++          $eval_env.resolve = finish
++          // 避免被执行脚本误认为是 rewrite 环境
++          // 所以需要 `$request = undefined`
++          $request = undefined
++          // 重写 console.log, 把日志记录到 $eval_env.cached_logs
++          console.log = (...args) => {
++            console.cloned_log(...args)
++            $eval_env.cached_logs.push(
++              args
++                .map((item) =>
++                  typeof item === 'object' && item !== null
++                    ? $.toStr(item) || String(item)
++                    : String(item)
++                )
++                .join(' ')
++            )
++          }
++          timer = setTimeout(() => {
++            $eval_env.cached_logs.push(
++              `[BoxJs] 脚本执行超时 (${timeoutSec}s)，未检测到 $done() 调用`
++            )
++            finish({ timeout: true })
++          }, timeoutSec * 1000)
++          // 重写脚本内的 $done, 调用 $done() 即是调用 $eval_env.resolve()
++          script_text = script_text.replace(/\$done/g, '$eval_env.resolve')
++          script_text = script_text.replace(/\$\.done/g, '$eval_env.resolve')
++          try {
++            eval(script_text)
++          } catch (e) {
++            $eval_env.cached_logs.push(e && e.stack ? e.stack : String(e))
++            finish({ error: e && e.message ? e.message : String(e) })
++          }
++        })
++        return {
++          result,
++          output: $eval_env.cached_logs.join('\n')
++        }
++      } finally {
++        if (timer) clearTimeout(timer)
++        // 还原 console.log
++        console.log = console.cloned_log
++        // 还原 $request
++        $request = $eval_env.request
++      }
++    }
++  } finally {
++    $.isMute = prevMute
++  }
++}
++
++async function apiRunScript() {
+   const opts = $.toObj($request.body)
++  $.json = await runScriptCore(opts)
++}
++
++async function surgeApiCore(opts) {
++  opts = Object.assign({}, opts || {})
+   const httpapi = $.getdata('@chavy_boxjs_userCfgs.httpapi')
+   const ishttpapi = /.*?@.*?:[0-9]+/.test(httpapi)
+-  let script_text = null
+-  if (opts.isRemote) {
+-    await $.getScript(opts.url).then((script) => (script_text = script))
+-  } else {
+-    script_text = opts.script
 -  }
--  if (!$response || typeof $response.body !== "string" || $response.body.length < 2) {
--    return $done({});
+-  if (opts.argument) {
+-    script_text = `globalThis.$argument=\`${opts.argument}\`;${script_text}`
 -  }
--  const rawBody = $response.body;
--
--  // 1. 开关：全部来自 App 内「去广告设置」（v7 起不再读模块 / 插件参数，Surge、Loon 一样）
--  const args = {
--    keep_chat: 1,
--    keep_cat_tab: 0,
--    clean_top_opts: cfg.top_opts,
--    hide_icon_set: cfg.show_icons ? 0 : 1,
--    hide_banners: 1,
--    keep_subsidy: cfg.show_subsidy ? 1 : 0,
--    clean_personal: 1,
--    clean_feed_ad: 1,
--    hide_ai: cfg.show_ai ? 0 : 1
--  };
--
--  // 2. 词法级 64 位长整数无损 JSON 解析与序列化（先跳过双引号字符串字面量，防止误改内嵌字符串中的长数字导致 JSON.parse 失败）
--  const JSON_TOKEN_BIGINT_RE = /"(?:\\.|[^"\\])*"|(-?\d{16,})(?!\s*[.eE\d])/g;
--  const BIGINT_UNQUOTE_RE = /"__PDD_BI_(-?\d{16,})__"/g;
--  function parseSafe(str) {
--    const safeStr = str.replace(JSON_TOKEN_BIGINT_RE, (match, num) => (num ? `"__PDD_BI_${num}__"` : match));
--    return JSON.parse(safeStr);
--  }
--  function stringifySafe(obj) {
--    return JSON.stringify(obj).replace(BIGINT_UNQUOTE_RE, "$1");
--  }
--
--  function cleanLinkPage(link) {
--    return String(link || "").split("?")[0].split("#")[0].replace(/^\/+/, "");
--  }
--
--  try {
--    // v7：百亿补贴页的悬浮挂件（「低至5折 惊喜券」）、页面弹窗、退出挽留弹窗、底部条，一律去掉（服务器本来也常常回空）
--    if (url.includes("/api/brand-hermes-special-api/widget/getall")) {
--      const w = parseSafe(rawBody);
--      let hit = false;
--      if (w && w.result && typeof w.result === "object" && !Array.isArray(w.result)) {
--        for (const k of Object.keys(w.result)) {
--          // float_widgets 等挂件、弹窗、底部条；其它（如 external-data 的数据）不动
--          if (/widget|pop|float|bar|notify|atmosphere|group/i.test(k)) { delete w.result[k]; hit = true; }
--        }
+   if (
+-    $.isSurge() &&
+-    !$.isLoon() &&
+-    !$.isShadowrocket() &&
+-    !$.isStash() &&
+-    ishttpapi
++    !$.isSurge() ||
++    $.isLoon() ||
++    $.isShadowrocket() ||
++    $.isStash() ||
++    !ishttpapi
+   ) {
+-    const runOpts = { timeout: opts.timeout }
+-    await $.runScript(script_text, runOpts).then(
+-      (resp) => ($.json = JSON.parse(resp))
++    throw new Error(
++      '仅在 Surge 环境且正确配置 @chavy_boxjs_userCfgs.httpapi 时可用'
+     )
+-  } else {
+-    const result = await new Promise((resolve) => {
+-      $eval_env.resolve = resolve
+-      // 避免被执行脚本误认为是 rewrite 环境
+-      // 所以需要 `$request = undefined`
+-      $eval_env.request = $request
+-      $request = undefined
+-      // 重写 console.log, 把日志记录到 $eval_env.cached_logs
+-      $eval_env.cached_logs = []
+-      console.cloned_log = console.log
+-      console.log = (l) => {
+-        console.cloned_log(l)
+-        $eval_env.cached_logs.push(l)
 -      }
--      return $done(hit ? { body: stringifySafe(w) } : {});
--    }
--    // 快递包裹红包推广秒空
--    if (url.includes("/waybill/red_packet/goods_list")) {
--      return $done({ body: rawBody.replace(/"list"\s*:\s*\[[\s\S]*\]/, '"list":[]') });
--    }
--
--    // 首页与分类瀑布流 (/api/alexa/cells/hub/v3) 极速直通预检：
--    // 拼多多首页 80%~90% 正常商品均带有内部归因字段 item.data.ad（无广告角标 need_ad_logo=false），
--    // 若误删会导致每次下拉刷新只剩 1~2 个历史常购商品、offset 错位卡死在「正在加载中」。
--    // 这里仅在存在显式广告角标 (need_ad_logo:true) 或非商品横幅卡片时才介入过滤，其余正常商品流 0ms 原样直通！
--    if (url.includes("/api/alexa/cells/hub/")) {
--      if (!args.clean_feed_ad) return $done({});
--      if (!rawBody.includes('"need_ad_logo":true') && !rawBody.includes('"card_type"')) {
--        const quickObj = parseSafe(rawBody);
--        const gl = quickObj && quickObj.data && quickObj.data.goods_list;
--        if (!Array.isArray(gl)) return $done({});
--        const hasNonGoodsBanner = gl.some(
--          (it) => !it || (it.type !== undefined && it.type !== 0 && !(it.data && it.data.goods_id))
--        );
--        if (!hasNonGoodsBanner) return $done({});
--        quickObj.data.goods_list = gl.filter(
--          (it) => it && (it.type === undefined || it.type === 0 || Boolean(it.data && it.data.goods_id))
--        );
--        return $done({ body: stringifySafe(quickObj) });
--      }
--    }
--
--    // 商品详情页响应动辄几百 KB：没有要删的字段时直接放行，不解析、不重写
--    if (url.includes("/api/oak/integration/render")) {
--      const needAi = args.hide_ai && rawBody.includes('"ai_entrance"');
--      if (!needAi && !/"(?:bottom_section_list|bottom_section|float_info)"/.test(rawBody)) return $done({});
--    }
--
--    const obj = parseSafe(rawBody);
--    if (!obj || typeof obj !== "object") return $done({});
--    let modified = false;
--
--    // 3. 首页核心布局与底栏/顶栏配置（同时覆盖标准版 /homepage/hub、长辈版 /homepage/hub/elder 与局部刷新 /homepage/hub/refresh）
--    if (url.includes("/api/alexa/homepage/hub")) {
--      const res = obj.result || obj;
--      if (res && typeof res === "object") {
--        // (a) 底栏精简：剔除「多多视频」「12.12点我领券」「多多买菜」等冗余项，清除大促底栏换皮与动图角标
--        const allowedLinks = new Set(["index.html", "personal.html"]);
--        if (args.keep_chat) allowedLinks.add("chat_list.html");
--        if (args.keep_cat_tab) allowedLinks.add("classification.html");
--
--        for (const tabKey of ["bottom_tabs", "buffer_bottom_tabs"]) {
--          if (Array.isArray(res[tabKey])) {
--            const nextTabs = res[tabKey]
--              .filter((t) => t && allowedLinks.has(cleanLinkPage(t.link)))
--              .map((t) => {
--                const copy = Object.assign({}, t);
--                copy.gif_image = "";
--                copy.gif_image_selected = "";
--                delete copy.badge;
--                delete copy.red_spot;
--                delete copy.corner_flag;
--                return copy;
--              });
--            if (nextTabs.length >= 2) {
--              res[tabKey] = nextTabs;
--              modified = true;
--            }
--          }
--        }
--
--        // 清除底栏与顶栏大促皮肤
--        for (const skinKey of ["bottom_skin", "selected_bottom_skin", "top_skin", "icon_set_skin", "home_screen_skin"]) {
--          if (skinKey in res) {
--            delete res[skinKey];
--            modified = true;
--          }
--        }
--        res.is_default_skin = true;
--
--        // (b) 首页顶部分类标签净化（默认 clean_top_opts=2：保留清爽纯文字分类、剥离花哨大促图片图标；设为 1 则仅留「推荐」）
--        if (Array.isArray(res.all_top_opts)) {
--          if (args.clean_top_opts === 1) {
--            const onlyRec = res.all_top_opts.filter(
--              (o) => o && (o.tab_id === 1 || o.id === 0 || o.opt_name === "推荐" || cleanLinkPage(o.url) === "index.html")
--            );
--            if (onlyRec.length > 0) {
--              for (const item of onlyRec) {
--                delete item.image;
--                delete item.selected_image;
--                delete item.width;
--                delete item.height;
--              }
--              res.all_top_opts = onlyRec;
--              res.preload_top_tab_id_list = [];
--              res.top_opt_preload_num = 0;
--              modified = true;
--            }
--          } else if (args.clean_top_opts === 2) {
--            for (const item of res.all_top_opts) {
--              if (item && typeof item === "object") {
--                if ("image" in item || "selected_image" in item) {
--                  delete item.image;
--                  delete item.selected_image;
--                  delete item.width;
--                  delete item.height;
--                  modified = true;
--                }
--              }
--            }
--          }
--        }
--
--        // (c) 首页中部十宫格与 8.34.0 横滑金刚区去除（icon_set / slide_icon_set / icon_fold_zone）
--        if (args.hide_icon_set) {
--          for (const ik of ["icon_set", "slide_icon_set", "icon_fold_zone"]) {
--            if (ik in res) { delete res[ik]; modified = true; }
--          }
--        }
--
--        // (d) 彻底去除首页顶部「多多买菜（明天达）」「百亿补贴（大牌正品）」双横卡、双12大促横幅、新人专区与搜索框预填广告词
--        if (args.hide_banners) {
--          res.carousel_banner_visible = false;
--          if (res.template_ext && typeof res.template_ext === "object" && res.template_ext.is_show_mc) {
--            res.template_ext.is_show_mc = false;
--            modified = true;
--          }
--          if (res.timeline_visible) {
--            res.timeline_visible = false;
--            modified = true;
--          }
--          for (const directKey of [
--            "recommend_fresh_info",
--            "recommend_fresh_info_lite",
--            "irregular_banner",
--            "irregular_banner_dy",
--            "new_user_zone",
--            "new_user_zone_dy",
--            "new_user_zone_v2",
--            "old_user_zone",
--            "old_user_zone_dy",
--            "old_user_zone_v2",
--            "ad_module",
--            "timeline"
--          ]) {
--            if (directKey in res) {
--              delete res[directKey];
--              modified = true;
--            }
--          }
--          if (!args.keep_subsidy) {
--            for (const subKey of ["billion_subsidy_entrance", "billion_subsidy_entrance_dy", "billion_subsidy_entrance_lite"]) {
--              if (subKey in res) {
--                delete res[subKey];
--                modified = true;
--              }
--            }
--          }
--          if (res.dy_module && typeof res.dy_module === "object") {
--            for (const dk of Object.keys(res.dy_module)) {
--              if (args.keep_subsidy && dk.includes("billion_subsidy")) continue;
--              delete res.dy_module[dk];
--              modified = true;
--            }
--          }
--          if (Array.isArray(res.module_order)) {
--            const dropModules = new Set([
--              "irregular_banner_dy",
--              "irregular_banner",
--              "new_user_zone",
--              "new_user_zone_dy",
--              "new_user_zone_v2",
--              "old_user_zone",
--              "old_user_zone_dy",
--              "old_user_zone_v2",
--              "ad_module",
--              "jiyun_entrance",
--              "community_goods",
--              "timeline",
--              "recommend_fresh_info",
--              "recommend_fresh_info_lite",
--              "fresh_info",
--              "maicai_entrance"
--            ]);
--            if (args.hide_icon_set) {
--              dropModules.add("icon_set");
--              dropModules.add("slide_icon_set");
--              dropModules.add("icon_fold_zone");
--            }
--            if (!args.keep_subsidy) {
--              dropModules.add("billion_subsidy_entrance");
--              dropModules.add("billion_subsidy_entrance_dy");
--              dropModules.add("billion_subsidy_entrance_lite");
--            }
--            const beforeLen = res.module_order.length;
--            res.module_order = res.module_order.filter((m) => {
--              if (!m || !m.module_name) return false;
--              const mn = String(m.module_name);
--              if (dropModules.has(mn)) return false;
--              if (mn.includes("fresh_info") || mn.includes("maicai")) return false;
--              if (!args.keep_subsidy && mn.includes("billion_subsidy")) return false;
--              return true;
--            });
--            if (res.module_order.length !== beforeLen) modified = true;
--          }
--          if (res.search_bar_hot_query && typeof res.search_bar_hot_query === "object") {
--            res.search_bar_hot_query.hotqs = [];
--            res.search_bar_hot_query.items = [];
--            delete res.search_bar_hot_query.shade;
--            res.search_bar_hot_query.title = "搜索商品";
--            modified = true;
--          }
--        }
--      }
--    }
--
--    // 4. 首页信息流瀑布流精准去显式广告卡（保留所有正常商品，确保下拉刷新与翻页 100% 顺畅）
--    else if (url.includes("/api/alexa/cells/hub/")) {
--      if (args.clean_feed_ad && obj.data && Array.isArray(obj.data.goods_list)) {
--        const before = obj.data.goods_list.length;
--        obj.data.goods_list = obj.data.goods_list.filter((item) => {
--          if (!item) return false;
--          const d = item.data || {};
--          if (item.need_ad_logo === true || d.need_ad_logo === true) return false;
--          if (item.type !== undefined && item.type !== 0 && !d.goods_id) return false;
--          if (item.card_type && item.card_type !== "goods" && /ad|banner|subject|marketing/i.test(String(item.card_type))) return false;
--          return true;
--        });
--        if (obj.data.goods_list.length !== before) modified = true;
--      } else {
--        return $done({});
--      }
--    }
--
--    // 5. 个人中心精简 (/api/philo/personal/hub 及 /elder)
--    else if (url.includes("/api/philo/personal/hub")) {
--      if (args.clean_personal) {
--        for (const k of [
--          "monthly_card_entrance", "personal_center_style_v2_vo",
--          "activity_section", "floating_window", "marketing_banner_vo",
--          "irregular_banner", "new_user_zone", "recommend_header",
--          "personal_banner"
--        ]) {
--          if (k in obj) { delete obj[k]; modified = true; }
--          if (obj.result && k in obj.result) { delete obj.result[k]; modified = true; }
--        }
--        const target = obj.result || obj;
--        if (target.icon_set && typeof target.icon_set === "object") {
--          if ("icons" in target.icon_set) {
--            delete target.icon_set.icons;
--            modified = true;
--          }
--          if ("service_section" in target.icon_set) {
--            delete target.icon_set.service_section;
--            modified = true;
--          }
--          if (Array.isArray(target.icon_set.top_personal_icons) && target.icon_set.top_personal_icons.length > 0) {
--            const junkNames = /(果园|牧场|视频|消消乐|短剧|火车票|买菜|抽奖|领现金|省钱月卡|大转盘|免单)/;
--            target.icon_set.top_personal_icons = target.icon_set.top_personal_icons
--              .filter((ic) => ic && !junkNames.test(String(ic.title || ic.name || "")))
--              .map((ic) => {
--                const copy = Object.assign({}, ic);
--                delete copy.red_spot;
--                delete copy.corner_flag;
--                delete copy.sub_title;
--                delete copy.badge;
--                return copy;
--              });
--            modified = true;
--          }
--        }
--        if (target.order_section && typeof target.order_section === "object") {
--          for (const ok of ["banner", "order_banner", "promotion_banner", "marketing_tip", "foot_banner"]) {
--            if (ok in target.order_section) {
--              delete target.order_section[ok];
--              modified = true;
--            }
--          }
--        }
--      }
--      // v5：服务区（专属客服 / 收货地址 / 设置）最后加一个「去广告设置」
--      const pt = obj.result || obj;
--      if (pt.icon_set && Array.isArray(pt.icon_set.third_personal_icons) &&
--          !pt.icon_set.third_personal_icons.some((ic) => ic && ic.app_name === "pddpure_settings")) {
--        pt.icon_set.third_personal_icons.push({
--          title: "去广告设置", image: SET_ICON, link: SET_URL, log_sn: 99981, app_name: "pddpure_settings"
--        });
--        modified = true;
--      }
--    }
--
--    // 6. 商品详情页、搜索页与订单列表去冗余推荐
--    else if (url.includes("/api/oak/integration/render")) {
--      if ("bottom_section_list" in obj) { delete obj.bottom_section_list; modified = true; }
--      if (obj.ui && typeof obj.ui === "object") {
--        if ("bottom_section" in obj.ui) { delete obj.ui.bottom_section; modified = true; }
--        if (obj.ui.live_section && "float_info" in obj.ui.live_section) {
--          delete obj.ui.live_section.float_info;
--          modified = true;
--        }
--      }
--      // 商品页右下角「问一问」AI 助手按钮（及顶栏 / 浮层入口），参数开启才去掉
--      if (args.hide_ai && obj.control && typeof obj.control === "object" && "ai_entrance" in obj.control) {
--        delete obj.control.ai_entrance;
--        obj.control.ai_assistant_enable = false;
--        modified = true;
--      }
--    } else if (url.includes("/api/aristotle/order_list_v")) {
--      if (Array.isArray(obj.orders)) {
--        for (const ord of obj.orders) {
--          if (ord && Array.isArray(ord.order_buttons)) {
--            for (const btn of ord.order_buttons) {
--              if (btn && "order_growth_tip" in btn) {
--                delete btn.order_growth_tip;
--                modified = true;
--              }
--            }
--          }
--        }
--      }
--    } else if (url.includes("/order/")) {
--      if ("marketing_banner_vo" in obj) { delete obj.marketing_banner_vo; modified = true; }
--      if (obj.shipping && "banner_above_recommend" in obj.shipping) {
--        delete obj.shipping.banner_above_recommend;
--        modified = true;
--      }
--    } else if (/\/search(?:\?|$)/.test(url)) {
--      if ("expansion" in obj) { delete obj.expansion; modified = true; }
--    }
--
--    return $done(modified ? { body: stringifySafe(obj) } : {});
--  } catch (_) {
--    return $done({});
--  }
--  // v5：App 内「去广告设置」页面（请求阶段本地应答，不经过拼多多服务器）
--  function settingsPage() {
--    const reply = (status, type, body) => {
--      const headers = { "Content-Type": type, "Cache-Control": "no-store" };
--      return IS_QX
--        ? $done({ status: "HTTP/1.1 " + status + " OK", headers, body })
--        : $done({ response: { status, headers, body } });
--    };
--    if (/\/pddpure\/reset/.test(url)) {
--      wStore("", SET_KEY);
--      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
--    }
--    if (/\/pddpure\/save/.test(url)) {
--      const m = url.match(/[?&]d=([^&#]+)/);
--      let inc = {};
--      try { inc = JSON.parse(decodeURIComponent((m && m[1]) || "") || "{}"); } catch (_) { return reply(400, "application/json; charset=utf-8", '{"ok":false}'); }
--      wStore(JSON.stringify(normCfg(inc)), SET_KEY);
--      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
--    }
--    const D = JSON.stringify(cfg);
--    const DF = JSON.stringify(DEFAULTS);
--    const sw = (key, title, desc) => '<div class="row" data-k="' + key + '"><div><span>' + title + '</span><small>' + desc + '</small></div><div class="sw"></div></div>';
--    const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>去广告设置</title><style>' +
--      ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--seg:#e3e3e8;--segon:#fff;--acc:#e02e24}' +
--      '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--sub:#98989f;--line:#38383a;--seg:#2c2c2e;--segon:#636366}}' +
--      '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:16px -apple-system,"PingFang SC",sans-serif;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}' +
--      '.sec{font-size:13px;color:var(--sub);margin:18px 4px 8px}.sec:first-child{margin-top:6px}.card{background:var(--card);border-radius:12px;overflow:hidden}' +
--      '.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}.row+.row,.row+.blk,.blk+.row{border-top:.5px solid var(--line)}.row span,.blk span{font-size:15px}.row small,.blk small{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.4}' +
--      '.sw{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:var(--line);transition:background .2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}.on .sw{background:#34c759}.on .sw:after{transform:translateX(20px)}' +
--      '.blk{padding:13px 16px}.seg{display:flex;margin-top:10px;padding:2px;border-radius:9px;background:var(--seg)}.seg button{flex:1;height:32px;border:0;border-radius:7px;background:transparent;color:var(--fg);font-size:13px;white-space:nowrap}.seg button.on{background:var(--segon);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}' +
--      '.tip{padding:13px 16px;font-size:14px;line-height:1.6}.tip a{color:var(--acc);word-break:break-all}.tip button{margin-top:10px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:13px}' +
--      '.note{font-size:12px;color:var(--sub);margin:10px 4px;line-height:1.5}#toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none;z-index:99;white-space:nowrap}' +
--      '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:.5px solid var(--line)}' +
--      '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
--      '</style></head><body>' +
--      '<div class="sec">首页</div><div class="card">' +
--      sw("show_icons", "顶部横栏", "搜索框下面「限时秒杀 · 9块9特卖 …」那一排图标。打开：显示；关闭（默认）：不显示") +
--      sw("show_subsidy", "「百亿补贴」专区", "横栏下面「百亿补贴 · 官方补贴 100%正品」那一块商品。打开：显示；关闭（默认）：不显示") +
--      '<div class="blk"><span>顶部分类栏</span><small>「推荐 · 食品 · 水果 · 女装」那一排</small><div class="seg" id="topSeg"><button type="button" data-v="2">去掉图标（默认）</button><button type="button" data-v="1">只留推荐</button><button type="button" data-v="0">原样</button></div></div>' +
--      '</div>' +
--      '<div class="sec">商品页</div><div class="card">' +
--      sw("show_ai", "右下角「问一问」按钮", "打开（默认）：显示 AI 助手按钮；关闭：不显示") +
--      '</div>' +
--      '<div class="sec">广告又出现了？</div><div class="card"><div class="tip">目前已知，盲目扩大封锁 IP 可能会导致某些软件的域名出错，因此<b>不再支持添加 IP 名单</b>。若发现拼多多有广告，可以借助 AI 排查没被拦截的加密域名，把仓库 Fork 到自己名下，自己增减 IP。<br><br>仓库地址：<a href="' + REPO_URL + '">' + REPO_URL + '</a></div></div>' +
--      '<div class="note">保存后把拼多多从后台划掉重新打开生效。Surge、Loon 都只认这一页的开关，模块 / 插件里不用再设参数。</div>' +
--      '<div class="bar"><button type="button" class="reset" id="reset">恢复默认</button><button type="button" class="save" id="save">保存</button></div><div id="toast"></div>' +
--      '<script>var S=' + D + ',DF=' + DF + ';' +
--      'var rows=document.querySelectorAll(".row[data-k]"),segs=document.querySelectorAll("#topSeg button");' +
--      'function r(){for(var i=0;i<rows.length;i++){rows[i].className=S[rows[i].getAttribute("data-k")]?"row on":"row"}for(var j=0;j<segs.length;j++){segs[j].className=String(S.top_opts)===segs[j].getAttribute("data-v")?"on":""}}' +
--      'for(var i=0;i<rows.length;i++){rows[i].onclick=function(){var k=this.getAttribute("data-k");S[k]=!S[k];r()}}' +
--      'for(var j=0;j<segs.length;j++){segs[j].onclick=function(){S.top_opts=Number(this.getAttribute("data-v"));r()}}r();' +
--      'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1700)}' +
--      'function req(u,cb){try{var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=8000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.onerror=x.ontimeout=function(){cb(null)};x.send()}catch(e){cb(null)}}' +
--      'document.getElementById("save").onclick=function(){req("/pddpure/save?d="+encodeURIComponent(JSON.stringify(S))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，重开拼多多生效":"保存失败：代理软件没接管这个页面")})};' +
--      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}' +
--      'req("/pddpure/reset?t="+Date.now(),function(j){toast(j&&j.ok?"已恢复默认":"恢复失败：代理软件没接管这个页面");if(j&&j.ok){S=JSON.parse(JSON.stringify(DF));r()}})};' +
--      '</script></body></html>';
--    return reply(200, "text/html; charset=utf-8", html);
--  }
--})();
-
-```
-</details>
-- 处理 Res/vendor/parsed/Hey-sayiwanna/js/PDDPure.v13.js · 删除成功
-<details>
-<summary>展开差异</summary>
-
-```diff
---- 旧版
-+++ 新版
-@@ -1,635 +0,0 @@
--// PDDPure.v13.js — 拼多多去广告与底栏/首页(含长辈版)/个人中心极致精简脚本 (Hey-sayiwanna)
--// v13：去广告设置去掉「给 AI 的话」和复制按钮，其余同 v12
--// v12：去广告设置底部说明改写：不再收 IP 名单，教大家借助 AI 排查、Fork 后自己增减 IP，附一句可直接复制给 AI 的话，只留仓库地址
--// v11：去广告设置加「顶部横栏」开关（搜索框下面「限时秒杀 · 9块9特卖…」那一排图标，即 icon_set / slide_icon_set / icon_fold_zone，默认不显示）；
--//      「百亿补贴」横栏开关照旧。v9、v10 的「多多买菜」开关没用（买菜只是这排图标里的一个），已撤掉
--// v8：去掉百亿补贴页的三个开关（页面保持原样），惊喜券悬浮挂件和弹窗照旧去掉
--// v7：百亿补贴页三个开关（顶部活动大图、活动卡片横条、商品营销角标，默认都不显示），惊喜券悬浮挂件与页面弹窗直接去掉；
--//     首页顶部分类栏、商品页「问一问」搬进 App 内「去广告设置」，其余开关固定为原默认值，不再读模块 / 插件参数（Loon 各版本参数写法不一，容易拨了没反应）
--// v6：修好「去广告设置」打不开：拼多多会把站内网页统一换到 m.pinduoduo.net 打开（抓包证实，原地址 mobile.yangkeduo.com 被换掉后由服务器 302 到错误页），入口和拦截地址都改成 m.pinduoduo.net
--// v5：新增 App 内「去广告设置」（个人中心 → 服务区最后一个），目前一个开关：首页顶部「百亿补贴」横栏（默认不显示）；页面里写明拼多多按 IP 拦截、广告复发请到仓库 Issues 上报
--// v4：适配拼多多 8.34.0 首页横向滑动金刚区（slide_icon_set）与老用户专区/拼小圈开关（old_user_zone*、timeline_visible），支持 H5 WebView 代理前缀（/proxy/api/），兼容 Surge / Egern / Loon / Quantumult X
--// v3（含 Loon 兼容）：新增 Loon 插件（PDDPure.plugin）原生兼容：支持 Loon 的对象型 $argument（含布尔开关与中文单选下拉项）及请求阶段本地秒回
--// v3：去掉个人中心底部「优惠券即将过期」红包横幅（personal_banner）；商品页右下角「问一问」AI 按钮可选隐藏（默认保留）；
--//     商品页没有要删的内容时不解析、不重写（大响应更快）；同一份脚本兼容 Quantumult X（PDDPure.qx.conf），Surge 下其余行为不变
--(() => {
--  const url = (typeof $request !== "undefined" && $request && $request.url) ||
--    "";
--  const IS_QX = typeof $task !== "undefined" || (typeof $prefs !==
--    "undefined" && typeof $persistentStore === "undefined");
--  // v5：App 内「去广告设置」
--  const SET_KEY = "PDDPure_settings";
--  const SET_URL =
--  "https://m.pinduoduo.net/pddpure/settings.html"; // 拼多多会把站内网页统一换到 m.pinduoduo.net 打开
--  const SET_ICON =
--    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/pddpure-settings.png";
--  const REPO_URL = "https://github.com/Hey-sayiwanna/Surge-Modules";
--  const rStore = (k) => {
--    try {
--      return IS_QX ? $prefs.valueForKey(k) : $persistentStore.read(k);
--    } catch (_) {
--      return null;
--    }
--  };
--  const wStore = (v, k) => {
--    try {
--      return IS_QX ? $prefs.setValueForKey(v, k) : $persistentStore.write(v,
--        k);
--    } catch (_) {
--      return false;
--    }
--  };
--  const getCfg = () => {
--    try {
--      const o = JSON.parse(rStore(SET_KEY) || "{}");
--      return o && typeof o === "object" ? o : {};
--    } catch (_) {
--      return {};
--    }
--  };
--  // 所有开关的默认值（show_* 为 true = 显示）
--  const DEFAULTS = {
--    show_icons: false,
--    show_subsidy: false,
--    top_opts: 2,
--    show_ai: true
--  };
--  const normCfg = (o) => {
--    o = o && typeof o === "object" ? o : {};
--    const t = Number(o.top_opts);
--    return {
--      show_icons: o.show_icons === true,
--      show_subsidy: o.show_subsidy === true,
--      top_opts: t === 0 || t === 1 || t === 2 ? t : DEFAULTS.top_opts,
--      show_ai: o.show_ai !== false
--    };
--  };
--  const cfg = normCfg(getCfg());
--
--  // 0. 请求阶段：Quantumult X 没有 Map Local，这几个需要特定内容的本地应答由脚本直接给出（内容与 Surge 版 Map Local 一致）
--  if (typeof $response === "undefined") {
--    if (
--      /^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com|mobile\.pinduoduo\.com)\/pddpure\//
--      .test(url)) return settingsPage();
--    const LOCAL = [
--      [/\/api\/growth\/nagato\/app\/index\/gather(?:\?|$)/,
--        '{"newer_index_banner":{"valid_data":false},"push_banner":{"valid_data":false}}'
--      ],
--      [/\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$)/,
--        '{"success":true,"error_code":1000000,"result":{"red_dot_result_list":[]}}'
--      ],
--      [/\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\//,
--        '{"result":{"list":[]},"list":[]}'
--      ],
--      [/\/api\/(?:oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup)(?:\?|$)/,
--        '{}'
--      ]
--    ];
--    for (const [re, b] of LOCAL) {
--      if (re.test(url)) {
--        const headers = {
--          "Content-Type": "application/json"
--        };
--        return IS_QX ?
--          $done({
--            status: "HTTP/1.1 200 OK",
--            headers,
--            body: b
--          }) :
--          $done({
--            response: {
--              status: 200,
--              headers,
--              body: b
--            }
--          });
--      }
--    }
--    return $done({});
--  }
--  if (!$response || typeof $response.body !== "string" || $response.body
--    .length < 2) {
--    return $done({});
--  }
--  const rawBody = $response.body;
--
--  // 1. 开关：全部来自 App 内「去广告设置」（v7 起不再读模块 / 插件参数，Surge、Loon 一样）
--  const args = {
--    keep_chat: 1,
--    keep_cat_tab: 0,
--    clean_top_opts: cfg.top_opts,
--    hide_icon_set: cfg.show_icons ? 0 : 1,
--    hide_banners: 1,
--    keep_subsidy: cfg.show_subsidy ? 1 : 0,
--    clean_personal: 1,
--    clean_feed_ad: 1,
--    hide_ai: cfg.show_ai ? 0 : 1
--  };
--
--  // 2. 词法级 64 位长整数无损 JSON 解析与序列化（先跳过双引号字符串字面量，防止误改内嵌字符串中的长数字导致 JSON.parse 失败）
--  const JSON_TOKEN_BIGINT_RE = /"(?:\\.|[^"\\])*"|(-?\d{16,})(?!\s*[.eE\d])/g;
--  const BIGINT_UNQUOTE_RE = /"__PDD_BI_(-?\d{16,})__"/g;
--
--  function parseSafe(str) {
--    const safeStr = str.replace(JSON_TOKEN_BIGINT_RE, (match, num) => (num ?
--      `"__PDD_BI_${num}__"` : match));
--    return JSON.parse(safeStr);
--  }
--
--  function stringifySafe(obj) {
--    return JSON.stringify(obj).replace(BIGINT_UNQUOTE_RE, "$1");
--  }
--
--  function cleanLinkPage(link) {
--    return String(link || "").split("?")[0].split("#")[0].replace(/^\/+/, "");
--  }
--
--  try {
--    // v7：百亿补贴页的悬浮挂件（「低至5折 惊喜券」）、页面弹窗、退出挽留弹窗、底部条，一律去掉（服务器本来也常常回空）
--    if (url.includes("/api/brand-hermes-special-api/widget/getall")) {
--      const w = parseSafe(rawBody);
--      let hit = false;
--      if (w && w.result && typeof w.result === "object" && !Array.isArray(w
--          .result)) {
--        for (const k of Object.keys(w.result)) {
--          // float_widgets 等挂件、弹窗、底部条；其它（如 external-data 的数据）不动
--          if (/widget|pop|float|bar|notify|atmosphere|group/i.test(k)) {
--            delete w.result[k];
--            hit = true;
--          }
--        }
--      }
--      return $done(hit ? {
--        body: stringifySafe(w)
--      } : {});
--    }
--    // 快递包裹红包推广秒空
--    if (url.includes("/waybill/red_packet/goods_list")) {
--      return $done({
--        body: rawBody.replace(/"list"\s*:\s*\[[\s\S]*\]/, '"list":[]')
--      });
--    }
--
--    // 首页与分类瀑布流 (/api/alexa/cells/hub/v3) 极速直通预检：
--    // 拼多多首页 80%~90% 正常商品均带有内部归因字段 item.data.ad（无广告角标 need_ad_logo=false），
--    // 若误删会导致每次下拉刷新只剩 1~2 个历史常购商品、offset 错位卡死在「正在加载中」。
--    // 这里仅在存在显式广告角标 (need_ad_logo:true) 或非商品横幅卡片时才介入过滤，其余正常商品流 0ms 原样直通！
--    if (url.includes("/api/alexa/cells/hub/")) {
--      if (!args.clean_feed_ad) return $done({});
--      if (!rawBody.includes('"need_ad_logo":true') && !rawBody.includes(
--          '"card_type"')) {
--        const quickObj = parseSafe(rawBody);
--        const gl = quickObj && quickObj.data && quickObj.data.goods_list;
--        if (!Array.isArray(gl)) return $done({});
--        const hasNonGoodsBanner = gl.some(
--          (it) => !it || (it.type !== undefined && it.type !== 0 && !(it
--            .data && it.data.goods_id))
--        );
--        if (!hasNonGoodsBanner) return $done({});
--        quickObj.data.goods_list = gl.filter(
--          (it) => it && (it.type === undefined || it.type === 0 || Boolean(
--            it.data && it.data.goods_id))
--        );
--        return $done({
--          body: stringifySafe(quickObj)
--        });
--      }
--    }
--
--    // 商品详情页响应动辄几百 KB：没有要删的字段时直接放行，不解析、不重写
--    if (url.includes("/api/oak/integration/render")) {
--      const needAi = args.hide_ai && rawBody.includes('"ai_entrance"');
--      if (!needAi && !/"(?:bottom_section_list|bottom_section|float_info)"/
--        .test(rawBody)) return $done({});
--    }
--
--    const obj = parseSafe(rawBody);
--    if (!obj || typeof obj !== "object") return $done({});
--    let modified = false;
--
--    // 3. 首页核心布局与底栏/顶栏配置（同时覆盖标准版 /homepage/hub、长辈版 /homepage/hub/elder 与局部刷新 /homepage/hub/refresh）
--    if (url.includes("/api/alexa/homepage/hub")) {
--      const res = obj.result || obj;
--      if (res && typeof res === "object") {
--        // (a) 底栏精简：剔除「多多视频」「12.12点我领券」「多多买菜」等冗余项，清除大促底栏换皮与动图角标
--        const allowedLinks = new Set(["index.html", "personal.html"]);
--        if (args.keep_chat) allowedLinks.add("chat_list.html");
--        if (args.keep_cat_tab) allowedLinks.add("classification.html");
--
--        for (const tabKey of ["bottom_tabs", "buffer_bottom_tabs"]) {
--          if (Array.isArray(res[tabKey])) {
--            const nextTabs = res[tabKey]
--              .filter((t) => t && allowedLinks.has(cleanLinkPage(t.link)))
--              .map((t) => {
--                const copy = Object.assign({}, t);
--                copy.gif_image = "";
--                copy.gif_image_selected = "";
--                delete copy.badge;
--                delete copy.red_spot;
--                delete copy.corner_flag;
--                return copy;
--              });
--            if (nextTabs.length >= 2) {
--              res[tabKey] = nextTabs;
--              modified = true;
--            }
--          }
--        }
--
--        // 清除底栏与顶栏大促皮肤
--        for (const skinKey of ["bottom_skin", "selected_bottom_skin",
--            "top_skin", "icon_set_skin", "home_screen_skin"
--          ]) {
--          if (skinKey in res) {
--            delete res[skinKey];
--            modified = true;
--          }
--        }
--        res.is_default_skin = true;
--
--        // (b) 首页顶部分类标签净化（默认 clean_top_opts=2：保留清爽纯文字分类、剥离花哨大促图片图标；设为 1 则仅留「推荐」）
--        if (Array.isArray(res.all_top_opts)) {
--          if (args.clean_top_opts === 1) {
--            const onlyRec = res.all_top_opts.filter(
--              (o) => o && (o.tab_id === 1 || o.id === 0 || o.opt_name ===
--                "推荐" || cleanLinkPage(o.url) === "index.html")
--            );
--            if (onlyRec.length > 0) {
--              for (const item of onlyRec) {
--                delete item.image;
--                delete item.selected_image;
--                delete item.width;
--                delete item.height;
--              }
--              res.all_top_opts = onlyRec;
--              res.preload_top_tab_id_list = [];
--              res.top_opt_preload_num = 0;
--              modified = true;
--            }
--          } else if (args.clean_top_opts === 2) {
--            for (const item of res.all_top_opts) {
--              if (item && typeof item === "object") {
--                if ("image" in item || "selected_image" in item) {
--                  delete item.image;
--                  delete item.selected_image;
--                  delete item.width;
--                  delete item.height;
--                  modified = true;
--                }
--              }
--            }
--          }
--        }
--
--        // (c) 首页中部十宫格与 8.34.0 横滑金刚区去除（icon_set / slide_icon_set / icon_fold_zone）
--        if (args.hide_icon_set) {
--          for (const ik of ["icon_set", "slide_icon_set", "icon_fold_zone"]) {
--            if (ik in res) {
--              delete res[ik];
--              modified = true;
--            }
--          }
--        }
--
--        // (d) 彻底去除首页顶部「多多买菜（明天达）」「百亿补贴（大牌正品）」双横卡、双12大促横幅、新人专区与搜索框预填广告词
--        if (args.hide_banners) {
--          res.carousel_banner_visible = false;
--          if (res.template_ext && typeof res.template_ext === "object" && res
--            .template_ext.is_show_mc) {
--            res.template_ext.is_show_mc = false;
--            modified = true;
--          }
--          if (res.timeline_visible) {
--            res.timeline_visible = false;
--            modified = true;
--          }
--          for (const directKey of [
--              "recommend_fresh_info",
--              "recommend_fresh_info_lite",
--              "irregular_banner",
--              "irregular_banner_dy",
--              "new_user_zone",
--              "new_user_zone_dy",
--              "new_user_zone_v2",
--              "old_user_zone",
--              "old_user_zone_dy",
--              "old_user_zone_v2",
--              "ad_module",
--              "timeline"
--            ]) {
--            if (directKey in res) {
--              delete res[directKey];
--              modified = true;
--            }
--          }
--          if (!args.keep_subsidy) {
--            for (const subKey of ["billion_subsidy_entrance",
--                "billion_subsidy_entrance_dy",
--                "billion_subsidy_entrance_lite"
--              ]) {
--              if (subKey in res) {
--                delete res[subKey];
--                modified = true;
--              }
--            }
--          }
--          if (res.dy_module && typeof res.dy_module === "object") {
--            for (const dk of Object.keys(res.dy_module)) {
--              if (args.keep_subsidy && dk.includes("billion_subsidy"))
--                continue;
--              delete res.dy_module[dk];
--              modified = true;
--            }
--          }
--          if (Array.isArray(res.module_order)) {
--            const dropModules = new Set([
--              "irregular_banner_dy",
--              "irregular_banner",
--              "new_user_zone",
--              "new_user_zone_dy",
--              "new_user_zone_v2",
--              "old_user_zone",
--              "old_user_zone_dy",
--              "old_user_zone_v2",
--              "ad_module",
--              "jiyun_entrance",
--              "community_goods",
--              "timeline",
--              "recommend_fresh_info",
--              "recommend_fresh_info_lite",
--              "fresh_info",
--              "maicai_entrance"
--            ]);
--            if (args.hide_icon_set) {
--              dropModules.add("icon_set");
--              dropModules.add("slide_icon_set");
--              dropModules.add("icon_fold_zone");
--            }
--            if (!args.keep_subsidy) {
--              dropModules.add("billion_subsidy_entrance");
--              dropModules.add("billion_subsidy_entrance_dy");
--              dropModules.add("billion_subsidy_entrance_lite");
--            }
--            const beforeLen = res.module_order.length;
--            res.module_order = res.module_order.filter((m) => {
--              if (!m || !m.module_name) return false;
--              const mn = String(m.module_name);
--              if (dropModules.has(mn)) return false;
--              if (mn.includes("fresh_info") || mn.includes("maicai"))
--                return false;
--              if (!args.keep_subsidy && mn.includes("billion_subsidy"))
--                return false;
--              return true;
--            });
--            if (res.module_order.length !== beforeLen) modified = true;
--          }
--          if (res.search_bar_hot_query && typeof res.search_bar_hot_query ===
--            "object") {
--            res.search_bar_hot_query.hotqs = [];
--            res.search_bar_hot_query.items = [];
--            delete res.search_bar_hot_query.shade;
--            res.search_bar_hot_query.title = "搜索商品";
--            modified = true;
--          }
--        }
--      }
--    }
--
--    // 4. 首页信息流瀑布流精准去显式广告卡（保留所有正常商品，确保下拉刷新与翻页 100% 顺畅）
--    else if (url.includes("/api/alexa/cells/hub/")) {
--      if (args.clean_feed_ad && obj.data && Array.isArray(obj.data
--        .goods_list)) {
--        const before = obj.data.goods_list.length;
--        obj.data.goods_list = obj.data.goods_list.filter((item) => {
--          if (!item) return false;
--          const d = item.data || {};
--          if (item.need_ad_logo === true || d.need_ad_logo === true)
--            return false;
--          if (item.type !== undefined && item.type !== 0 && !d.goods_id)
--            return false;
--          if (item.card_type && item.card_type !== "goods" &&
--            /ad|banner|subject|marketing/i.test(String(item.card_type)))
--            return false;
--          return true;
--        });
--        if (obj.data.goods_list.length !== before) modified = true;
--      } else {
--        return $done({});
--      }
--    }
--
--    // 5. 个人中心精简 (/api/philo/personal/hub 及 /elder)
--    else if (url.includes("/api/philo/personal/hub")) {
--      if (args.clean_personal) {
--        for (const k of [
--            "monthly_card_entrance", "personal_center_style_v2_vo",
--            "activity_section", "floating_window", "marketing_banner_vo",
--            "irregular_banner", "new_user_zone", "recommend_header",
--            "personal_banner"
--          ]) {
--          if (k in obj) {
--            delete obj[k];
--            modified = true;
--          }
--          if (obj.result && k in obj.result) {
--            delete obj.result[k];
--            modified = true;
--          }
--        }
--        const target = obj.result || obj;
--        if (target.icon_set && typeof target.icon_set === "object") {
--          if ("icons" in target.icon_set) {
--            delete target.icon_set.icons;
--            modified = true;
--          }
--          if ("service_section" in target.icon_set) {
--            delete target.icon_set.service_section;
--            modified = true;
--          }
--          if (Array.isArray(target.icon_set.top_personal_icons) && target
--            .icon_set.top_personal_icons.length > 0) {
--            const junkNames = /(果园|牧场|视频|消消乐|短剧|火车票|买菜|抽奖|领现金|省钱月卡|大转盘|免单)/;
--            target.icon_set.top_personal_icons = target.icon_set
--              .top_personal_icons
--              .filter((ic) => ic && !junkNames.test(String(ic.title || ic
--                .name || "")))
--              .map((ic) => {
--                const copy = Object.assign({}, ic);
--                delete copy.red_spot;
--                delete copy.corner_flag;
--                delete copy.sub_title;
--                delete copy.badge;
--                return copy;
--              });
--            modified = true;
--          }
--        }
--        if (target.order_section && typeof target.order_section ===
--          "object") {
--          for (const ok of ["banner", "order_banner", "promotion_banner",
--              "marketing_tip", "foot_banner"
--            ]) {
--            if (ok in target.order_section) {
--              delete target.order_section[ok];
--              modified = true;
--            }
--          }
--        }
--      }
--      // v5：服务区（专属客服 / 收货地址 / 设置）最后加一个「去广告设置」
--      const pt = obj.result || obj;
--      if (pt.icon_set && Array.isArray(pt.icon_set.third_personal_icons) &&
--        !pt.icon_set.third_personal_icons.some((ic) => ic && ic.app_name ===
--          "pddpure_settings")) {
--        pt.icon_set.third_personal_icons.push({
--          title: "去广告设置",
--          image: SET_ICON,
--          link: SET_URL,
--          log_sn: 99981,
--          app_name: "pddpure_settings"
--        });
--        modified = true;
--      }
--    }
--
--    // 6. 商品详情页、搜索页与订单列表去冗余推荐
--    else if (url.includes("/api/oak/integration/render")) {
--      if ("bottom_section_list" in obj) {
--        delete obj.bottom_section_list;
--        modified = true;
--      }
--      if (obj.ui && typeof obj.ui === "object") {
--        if ("bottom_section" in obj.ui) {
--          delete obj.ui.bottom_section;
--          modified = true;
--        }
--        if (obj.ui.live_section && "float_info" in obj.ui.live_section) {
--          delete obj.ui.live_section.float_info;
--          modified = true;
--        }
--      }
--      // 商品页右下角「问一问」AI 助手按钮（及顶栏 / 浮层入口），参数开启才去掉
--      if (args.hide_ai && obj.control && typeof obj.control === "object" &&
--        "ai_entrance" in obj.control) {
--        delete obj.control.ai_entrance;
--        obj.control.ai_assistant_enable = false;
--        modified = true;
--      }
--    } else if (url.includes("/api/aristotle/order_list_v")) {
--      if (Array.isArray(obj.orders)) {
--        for (const ord of obj.orders) {
--          if (ord && Array.isArray(ord.order_buttons)) {
--            for (const btn of ord.order_buttons) {
--              if (btn && "order_growth_tip" in btn) {
--                delete btn.order_growth_tip;
--                modified = true;
--              }
--            }
--          }
--        }
--      }
--    } else if (url.includes("/order/")) {
--      if ("marketing_banner_vo" in obj) {
--        delete obj.marketing_banner_vo;
--        modified = true;
--      }
--      if (obj.shipping && "banner_above_recommend" in obj.shipping) {
--        delete obj.shipping.banner_above_recommend;
--        modified = true;
--      }
--    } else if (/\/search(?:\?|$)/.test(url)) {
--      if ("expansion" in obj) {
--        delete obj.expansion;
--        modified = true;
--      }
--    }
--
--    return $done(modified ? {
--      body: stringifySafe(obj)
--    } : {});
--  } catch (_) {
--    return $done({});
--  }
--  // v5：App 内「去广告设置」页面（请求阶段本地应答，不经过拼多多服务器）
--  function settingsPage() {
--    const reply = (status, type, body) => {
--      const headers = {
--        "Content-Type": type,
--        "Cache-Control": "no-store"
--      };
--      return IS_QX ?
--        $done({
--          status: "HTTP/1.1 " + status + " OK",
--          headers,
--          body
--        }) :
--        $done({
--          response: {
--            status,
--            headers,
--            body
--          }
--        });
--    };
--    if (/\/pddpure\/reset/.test(url)) {
--      wStore("", SET_KEY);
--      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
--    }
--    if (/\/pddpure\/save/.test(url)) {
--      const m = url.match(/[?&]d=([^&#]+)/);
--      let inc = {};
+-      // 重写脚本内的 $done, 调用 $done() 即是调用 $eval_env.resolve()
+-      script_text = script_text.replace(/\$done/g, '$eval_env.resolve')
+-      script_text = script_text.replace(/\$\.done/g, '$eval_env.resolve')
 -      try {
--        inc = JSON.parse(decodeURIComponent((m && m[1]) || "") || "{}");
--      } catch (_) {
--        return reply(400, "application/json; charset=utf-8", '{"ok":false}');
+-        eval(script_text)
+-      } catch (e) {
+-        $eval_env.cached_logs.push(e)
+-        resolve()
 -      }
--      wStore(JSON.stringify(normCfg(inc)), SET_KEY);
--      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
+-    })
+-    // 还原 console.log
+-    console.log = console.cloned_log
+-    // 还原 $request
+-    $request = $eval_env.request
+-    // 返回数据
+-    $.json = {
+-      result,
+-      output: $eval_env.cached_logs.join('\n')
++  }
++  const [key, prefix] = httpapi.split('@')
++  const cleanPath = String(opts.url || opts.path || '').replace(/^\/+/, '')
++  const method = String(opts.method || 'GET').toLowerCase()
++  const reqOpts = {
++    url: `http://${prefix}/${cleanPath}`,
++    headers: {
++      'X-Key': key,
++      Accept: 'application/json, text/plain, */*'
+     }
+   }
++  if (opts.body !== undefined && opts.body !== null) {
++    reqOpts.body =
++      typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body)
++    reqOpts.headers['Content-Type'] = 'application/json'
++  }
++  return await new Promise((resolve, reject) => {
++    const fn = $[method] || $.post
++    if (fn === $.post && method !== 'post') {
++      reqOpts.method = method
++    }
++    fn.call($, reqOpts, (err, _, resp) => {
++      if (err) {
++        reject(new Error(typeof err === 'string' ? err : err.message || String(err)))
++        return
++      }
++      const parsed = $.toObj(resp)
++      resolve(parsed !== null ? parsed : { raw: resp })
++    })
++  })
+ }
+ 
+ async function apiSurge() {
+@@ -990,18 +1110,7 @@
+     !$.isStash() &&
+     ishttpapi
+   ) {
+-    const [key, prefix] = httpapi.split('@')
+-    opts.url = `http://${prefix}/${opts.url}`
+-    opts.headers = {
+-      'X-Key': key,
+-      'Accept': 'application/json, text/plain, */*'
 -    }
--    const D = JSON.stringify(cfg);
--    const DF = JSON.stringify(DEFAULTS);
--    const sw = (key, title, desc) => '<div class="row" data-k="' + key +
--      '"><div><span>' + title + '</span><small>' + desc +
--      '</small></div><div class="sw"></div></div>';
--    const html =
--      '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>去广告设置</title><style>' +
--      ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--seg:#e3e3e8;--segon:#fff;--acc:#e02e24}' +
--      '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--sub:#98989f;--line:#38383a;--seg:#2c2c2e;--segon:#636366}}' +
--      '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:16px -apple-system,"PingFang SC",sans-serif;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}' +
--      '.sec{font-size:13px;color:var(--sub);margin:18px 4px 8px}.sec:first-child{margin-top:6px}.card{background:var(--card);border-radius:12px;overflow:hidden}' +
--      '.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}.row+.row,.row+.blk,.blk+.row{border-top:.5px solid var(--line)}.row span,.blk span{font-size:15px}.row small,.blk small{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.4}' +
--      '.sw{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:var(--line);transition:background .2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}.on .sw{background:#34c759}.on .sw:after{transform:translateX(20px)}' +
--      '.blk{padding:13px 16px}.seg{display:flex;margin-top:10px;padding:2px;border-radius:9px;background:var(--seg)}.seg button{flex:1;height:32px;border:0;border-radius:7px;background:transparent;color:var(--fg);font-size:13px;white-space:nowrap}.seg button.on{background:var(--segon);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}' +
--      '.tip{padding:13px 16px;font-size:14px;line-height:1.6}.tip a{color:var(--acc);word-break:break-all}.tip button{margin-top:10px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:13px}' +
--      '.note{font-size:12px;color:var(--sub);margin:10px 4px;line-height:1.5}#toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none;z-index:99;white-space:nowrap}' +
--      '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:.5px solid var(--line)}' +
--      '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
--      '</style></head><body>' +
--      '<div class="sec">首页</div><div class="card">' +
--      sw("show_icons", "顶部横栏",
--      "搜索框下面「限时秒杀 · 9块9特卖 …」那一排图标。打开：显示；关闭（默认）：不显示") +
--      sw("show_subsidy", "「百亿补贴」专区",
--        "横栏下面「百亿补贴 · 官方补贴 100%正品」那一块商品。打开：显示；关闭（默认）：不显示") +
--      '<div class="blk"><span>顶部分类栏</span><small>「推荐 · 食品 · 水果 · 女装」那一排</small><div class="seg" id="topSeg"><button type="button" data-v="2">去掉图标（默认）</button><button type="button" data-v="1">只留推荐</button><button type="button" data-v="0">原样</button></div></div>' +
--      '</div>' +
--      '<div class="sec">商品页</div><div class="card">' +
--      sw("show_ai", "右下角「问一问」按钮", "打开（默认）：显示 AI 助手按钮；关闭：不显示") +
--      '</div>' +
--      '<div class="sec">广告又出现了？</div><div class="card"><div class="tip">目前已知，盲目扩大封锁 IP 可能会导致某些软件的域名出错，因此<b>不再支持添加 IP 名单</b>。若发现拼多多有广告，可以借助 AI 排查没被拦截的加密域名，把仓库 Fork 到自己名下，自己增减 IP。<br><br>仓库地址：<a href="' +
--      REPO_URL + '">' + REPO_URL + '</a></div></div>' +
--      '<div class="note">保存后把拼多多从后台划掉重新打开生效。Surge、Loon 都只认这一页的开关，模块 / 插件里不用再设参数。</div>' +
--      '<div class="bar"><button type="button" class="reset" id="reset">恢复默认</button><button type="button" class="save" id="save">保存</button></div><div id="toast"></div>' +
--      '<script>var S=' + D + ',DF=' + DF + ';' +
--      'var rows=document.querySelectorAll(".row[data-k]"),segs=document.querySelectorAll("#topSeg button");' +
--      'function r(){for(var i=0;i<rows.length;i++){rows[i].className=S[rows[i].getAttribute("data-k")]?"row on":"row"}for(var j=0;j<segs.length;j++){segs[j].className=String(S.top_opts)===segs[j].getAttribute("data-v")?"on":""}}' +
--      'for(var i=0;i<rows.length;i++){rows[i].onclick=function(){var k=this.getAttribute("data-k");S[k]=!S[k];r()}}' +
--      'for(var j=0;j<segs.length;j++){segs[j].onclick=function(){S.top_opts=Number(this.getAttribute("data-v"));r()}}r();' +
--      'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1700)}' +
--      'function req(u,cb){try{var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=8000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.onerror=x.ontimeout=function(){cb(null)};x.send()}catch(e){cb(null)}}' +
--      'document.getElementById("save").onclick=function(){req("/pddpure/save?d="+encodeURIComponent(JSON.stringify(S))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，重开拼多多生效":"保存失败：代理软件没接管这个页面")})};' +
--      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}' +
--      'req("/pddpure/reset?t="+Date.now(),function(j){toast(j&&j.ok?"已恢复默认":"恢复失败：代理软件没接管这个页面");if(j&&j.ok){S=JSON.parse(JSON.stringify(DF));r()}})};' +
--      '</script></body></html>';
--    return reply(200, "text/html; charset=utf-8", html);
--  }
--})();
+-    await new Promise((resolve) => {
+-      $[opts.method.toLowerCase()](opts, (_, __, resp) => {
+-        $.json = JSON.parse(resp)
+-        resolve($.json)
+-      })
+-    })
++    $.json = await surgeApiCore(opts)
+   }
+ }
+ 
+@@ -1065,49 +1174,47 @@
+ 
+ // 自定义并发控制函数
+ async function limitConcurrency(tasks, limit) {
+-  const results = []
+-  const executing = []
++  const results = [];
++  const executing = [];
+ 
+   for (const task of tasks) {
+-    const promise = task() // 执行任务
+-    results.push(promise)
++    const promise = task(); // 执行任务
++    results.push(promise);
+ 
+     if (executing.length >= limit) {
+-      await Promise.race(executing)
++      await Promise.race(executing);
+     }
+ 
+-    executing.push(promise)
+-    promise
+-      .then(() => {
+-        const index = executing.indexOf(promise)
+-        if (index !== -1) executing.splice(index, 1)
+-      })
+-      .catch(() => {
+-        const index = executing.indexOf(promise)
+-        if (index !== -1) executing.splice(index, 1)
+-      })
++    executing.push(promise);
++    promise.then(() => {
++      const index = executing.indexOf(promise);
++      if (index !== -1) executing.splice(index, 1);
++    }).catch(() => {
++      const index = executing.indexOf(promise);
++      if (index !== -1) executing.splice(index, 1);
++    });
+   }
+ 
+-  return Promise.all(results)
++  return Promise.all(results);
+ }
+ 
+ async function reloadAppSubCaches() {
+-  $.msg($.name, '更新订阅: 开始!')
+-  const reloadActs = []
+-  const usercfgs = getUserCfgs()
+-
++  $.msg($.name, '更新订阅: 开始!');
++  const reloadActs = [];
++  const usercfgs = getUserCfgs();
++  
+   // 收集所有任务（函数形式）
+   usercfgs.appsubs.forEach((sub) => {
+-    reloadActs.push(() => reloadAppSubCache(sub.url)) // 存储函数而不是立即执行的 Promise
+-  })
++    reloadActs.push(() => reloadAppSubCache(sub.url)); // 存储函数而不是立即执行的 Promise
++  });
+ 
+   // 使用并发限制执行任务
+-  await limitConcurrency(reloadActs, 20) // 限制并发数为 20
++  await limitConcurrency(reloadActs, 20); // 限制并发数为 20
+ 
+-  $.log(`全部订阅, 完成!`)
+-  const endTime = new Date().getTime()
+-  const costTime = (endTime - $.startTime) / 1000
+-  $.msg($.name, `更新订阅: 完成! 🕛 ${costTime} 秒`)
++  $.log(`全部订阅, 完成!`);
++  const endTime = new Date().getTime();
++  const costTime = (endTime - $.startTime) / 1000;
++  $.msg($.name, `更新订阅: 完成! 🕛 ${costTime} 秒`);
+ }
+ 
+ function upgradeUserData() {
+@@ -1197,6 +1304,1736 @@
+   $.setjson(sessions, $.KEY_sessions)
+ }
+ 
++function uuidv4() {
++  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
++    const r = (Math.random() * 16) | 0
++    const v = c === 'x' ? r : (r & 0x3) | 0x8
++    return v.toString(16)
++  })
++}
++
++function getAllAppEntries() {
++  const entries = []
++  const usercfgs = getUserCfgs()
++  const appSubCaches = getAppSubCaches()
++  const favSet = new Set(Array.isArray(usercfgs.favapps) ? usercfgs.favapps : [])
++  const curSessions = getCurSessions()
++
++  getSystemApps().forEach((app) => {
++    entries.push({
++      app,
++      isSystem: true,
++      subId: 'system',
++      subUrl: null,
++      subName: '内置应用',
++      subEnable: true,
++      isFav: favSet.has(app.id),
++      curSessionId: curSessions[app.id] || null
++    })
++  })
++
++  ;(usercfgs.appsubs || []).forEach((sub) => {
++    if (!sub || !sub.url) return
++    const subcache = appSubCaches[sub.url]
++    if (subcache && Array.isArray(subcache.apps)) {
++      subcache.apps.forEach((app) => {
++        entries.push({
++          app,
++          isSystem: false,
++          subId: sub.id || subcache.id || sub.url,
++          subUrl: sub.url,
++          subName: subcache.name || sub.id || sub.url,
++          subEnable: sub.enable !== false,
++          isFav: favSet.has(app.id),
++          curSessionId: curSessions[app.id] || null
++        })
++      })
++    }
++  })
++
++  return entries
++}
++
++function findAppEntryById(appId) {
++  return getAllAppEntries().find((entry) => entry.app && entry.app.id === appId) || null
++}
++
++function normalizeStoreVal(key, val) {
++  if (val === null || val === undefined) return ''
++  if (/^@/.test(key)) return val
++  if (typeof val === 'string') return val
++  if (typeof val === 'object') return JSON.stringify(val)
++  return String(val)
++}
++
++/**
++ * ===================================
++ * MCP (Model Context Protocol) 服务端
++ * Streamable HTTP (Stateless JSON-RPC 2.0)
++ * 端点: POST /mcp
++ * ===================================
++ */
++
++function mcpJsonRpcResult(id, result) {
++  return { jsonrpc: '2.0', id, result }
++}
++
++function mcpJsonRpcError(id, code, message, data) {
++  const err = { code, message }
++  if (data !== undefined) err.data = data
++  return { jsonrpc: '2.0', id: id === undefined ? null : id, error: err }
++}
++
++function getMcpTools() {
++  return [
++    // ===== 系统与配置 =====
++    {
++      name: 'boxjs_get_info',
++      description:
++        '获取 BoxJs 运行环境信息与数据概览（代理客户端类型、版本、域名、应用/订阅/会话/备份数量统计）',
++      annotations: { readOnlyHint: true },
++      inputSchema: { type: 'object', properties: {}, additionalProperties: false }
++    },
++    {
++      name: 'boxjs_get_versions',
++      description: '从远程获取 BoxJs 最新版本清单与更新说明（Release Notes），默认返回最近 5 个版本',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          limit: {
++            type: 'number',
++            description: '可选：返回最近版本条数（默认 5；传 0 返回全部）'
++          }
++        },
++        additionalProperties: false
++      }
++    },
++    {
++      name: 'boxjs_get_user_cfgs',
++      description:
++        '读取 BoxJs 用户偏好配置（chavy_boxjs_userCfgs），含收藏应用、订阅列表、查看键、httpapi、http_backend、主题与通知设置等',
++      annotations: { readOnlyHint: true },
++      inputSchema: { type: 'object', properties: {}, additionalProperties: false }
++    },
++    {
++      name: 'boxjs_update_user_cfg',
++      description:
++        '按路径更新 BoxJs 用户偏好配置（chavy_boxjs_userCfgs），如 path="isMute", val=true 或 path="favapps", val=["BoxSetting"]',
++      annotations: { idempotentHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          path: {
++            type: 'string',
++            description:
++              '配置字段路径（支持点号嵌套，如 "isMute"、"theme"、"httpapi"、"viewkeys"，也可带 "usercfgs." 前缀）'
++          },
++          val: {
++            description: '要写入的新值（支持任意 JSON 类型，包括 false、0、空字符串、数组、对象）'
++          }
++        },
++        required: ['path', 'val']
++      }
++    },
++
++    // ===== 持久化数据 (KV) =====
++    {
++      name: 'boxjs_get_data',
++      description:
++        '读取一个或多个持久化存储键的值，支持 BoxJs 的 @rootKey.nestedPath 嵌套路径语法',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: { type: 'string', description: '单个数据键名' },
++          keys: {
++            type: 'array',
++            items: { type: 'string' },
++            description: '多个数据键名数组（与 key 二选一）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_set_data',
++      description:
++        '写入一个或多个持久化存储键值对，支持 @rootKey.nestedPath 嵌套路径；传入 appId 时会同步更新该应用的当前关联会话',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: { type: 'string', description: '单个数据键名（与 items 二选一）' },
++          val: {
++            description:
++              '单个数据值；当 key 为 @arrKey.index 且 val 为 null 时会删除对应数组元素'
++          },
++          items: {
++            type: 'array',
++            description: '批量写入列表 [{ key, val }]',
++            items: {
++              type: 'object',
++              properties: {
++                key: { type: 'string' },
++                val: {}
++              },
++              required: ['key']
++            }
++          },
++          appId: {
++            type: 'string',
++            description: '可选：应用 ID，提供后会同步更新该应用当前关联会话的数据'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_delete_data',
++      description:
++        '清空或删除一个或多个持久化存储键（普通键置空字符串，@arrayKey.index 删除数组对应项）',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: { type: 'string', description: '单个数据键名' },
++          keys: {
++            type: 'array',
++            items: { type: 'string' },
++            description: '多个数据键名数组'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_get_all_datas',
++      description:
++        '分页读取 BoxJs 跟踪的持久化数据（内置应用、订阅应用及 gist_cache_key 中的键），默认最多返回 50 条并对超长值做截断预览；读取完整值请用 boxjs_get_data',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          keyword: {
++            type: 'string',
++            description: '可选：按 key 名不区分大小写模糊过滤'
++          },
++          onlyNonEmpty: {
++            type: 'boolean',
++            description: '可选：仅返回非空值（默认 false）'
++          },
++          includeValues: {
++            type: 'boolean',
++            description: '可选：是否包含值内容，false 时仅返回键名列表以节省上下文（默认 true）'
++          },
++          maxValueLength: {
++            type: 'number',
++            description: '可选：字符串值最大预览字符数，超出截断（默认 200；传 0 不截断）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++
++    // ===== 应用管理 =====
++    {
++      name: 'boxjs_list_apps',
++      description:
++        '分页列出已安装应用摘要（含内置应用与订阅应用），支持按关键词、订阅、收藏状态筛选',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          keyword: {
++            type: 'string',
++            description: '可选：匹配应用 id / name / author / desc'
++          },
++          subId: { type: 'string', description: '可选：仅列出指定订阅 ID 的应用' },
++          subUrl: { type: 'string', description: '可选：仅列出指定订阅 URL 的应用' },
++          favOnly: {
++            type: 'boolean',
++            description: '可选：仅列出已收藏的应用（默认 false）'
++          },
++          includeSystem: {
++            type: 'boolean',
++            description: '可选：是否包含内置应用（默认 true）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_get_app',
++      description:
++        '获取指定应用的完整定义、实时配置项与数据值、脚本列表、已保存会话及当前激活会话',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: { type: 'string', description: '应用 ID' }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_clear_app_data',
++      description: '清空指定应用的全部或部分持久化数据键',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: { type: 'string', description: '应用 ID' },
++          keys: {
++            type: 'array',
++            items: { type: 'string' },
++            description: '可选：仅清空指定的键；省略则清空该应用所有 keys 与 settings 对应键'
++          }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_toggle_fav_app',
++      description: '收藏或取消收藏指定应用',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: { type: 'string', description: '应用 ID' },
++          fav: {
++            type: 'boolean',
++            description: '可选：true 收藏，false 取消收藏；省略则自动反转当前状态'
++          }
++        },
++        required: ['appId']
++      }
++    },
++
++    // ===== 订阅管理 =====
++    {
++      name: 'boxjs_list_subs',
++      description: '列出所有应用订阅及其缓存元信息（名称、作者、应用数、更新时间、是否为本地粘贴订阅）',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          includeApps: {
++            type: 'boolean',
++            description: '可选：是否在每个订阅下附带应用 id/name 列表（默认 false）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_add_sub',
++      description: '添加远程 BoxJs 应用订阅 URL 并立即拉取缓存',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: { type: 'string', description: '订阅 JSON 的 http(s) 地址' },
++          id: { type: 'string', description: '可选：订阅 ID，省略则自动生成 UUID' },
++          enable: { type: 'boolean', description: '可选：是否启用（默认 true）' }
++        },
++        required: ['url']
++      }
++    },
++    {
++      name: 'boxjs_add_sub_raw',
++      description:
++        '直接通过 JSON 内容添加本地订阅（无需远程 URL），需包含 id 与 apps 数组',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          json: {
++            type: 'string',
++            description: '订阅 JSON 字符串（与 subscription 二选一）'
++          },
++          subscription: {
++            type: 'object',
++            description: '订阅 JSON 对象，包含 id、name、apps 等字段（与 json 二选一）'
++          },
++          id: { type: 'string', description: '可选：覆盖订阅 ID' },
++          name: { type: 'string', description: '可选：覆盖订阅名称' }
++        }
++      }
++    },
++    {
++      name: 'boxjs_reload_sub',
++      description: '刷新指定远程订阅缓存；不传参数时刷新全部远程订阅（粘贴订阅自动跳过）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: { type: 'string', description: '可选：要刷新的订阅 URL' },
++          id: { type: 'string', description: '可选：要刷新的订阅 ID' }
++        }
++      }
++    },
++    {
++      name: 'boxjs_delete_sub',
++      description: '按 url 或 id 删除应用订阅',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: { type: 'string', description: '订阅 URL（与 id 二选一）' },
++          id: { type: 'string', description: '订阅 ID（与 url 二选一）' },
++          removeCache: {
++            type: 'boolean',
++            description: '可选：是否同时删除 appSubCaches 中对应缓存（默认 false）'
++          }
++        }
++      }
++    },
++
++    // ===== 会话管理 (多账号切换) =====
++    {
++      name: 'boxjs_list_sessions',
++      description:
++        '列出已保存的应用会话及当前激活会话映射（curSessions），默认返回精简摘要，需查看具体键值时传 includeDatas=true',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: { type: 'string', description: '可选：仅列出指定应用的会话' },
++          includeDatas: {
++            type: 'boolean',
++            description: '可选：是否包含每个会话的具体 datas 内容（默认 false）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_save_session',
++      description:
++        '为指定应用新建一个会话快照；未传 datas 时自动快照该应用当前持久化数据',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: { type: 'string', description: '应用 ID' },
++          name: { type: 'string', description: '可选：会话名称，省略则自动命名为 "会话 N"' },
++          enable: { type: 'boolean', description: '可选：是否启用（默认 true）' },
++          datas: {
++            type: 'array',
++            description: '可选：自定义会话数据 [{ key, val }]，省略则读取应用当前实时数据',
++            items: {
++              type: 'object',
++              properties: {
++                key: { type: 'string' },
++                val: {}
++              },
++              required: ['key']
++            }
++          }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_update_session',
++      description: '修改已有会话的名称、启用状态或数据内容',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: { type: 'string', description: '会话 ID' },
++          name: { type: 'string', description: '可选：新会话名称' },
++          enable: { type: 'boolean', description: '可选：是否启用' },
++          datas: {
++            type: 'array',
++            description: '可选：替换会话数据 [{ key, val }]',
++            items: {
++              type: 'object',
++              properties: {
++                key: { type: 'string' },
++                val: {}
++              },
++              required: ['key']
++            }
++          }
++        },
++        required: ['sessionId']
++      }
++    },
++    {
++      name: 'boxjs_delete_session',
++      description: '删除指定应用会话（若该会话为当前关联会话会同步解除关联）',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: { type: 'string', description: '会话 ID' }
++        },
++        required: ['sessionId']
++      }
++    },
++    {
++      name: 'boxjs_apply_session',
++      description:
++        '应用（切换）指定会话到实时持久化存储：mode="link" 为关联使用（记录到 curSessions），mode="use" 为仅使用（写入数据并取消关联）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: { type: 'string', description: '会话 ID' },
++          mode: {
++            type: 'string',
++            enum: ['link', 'use'],
++            description: '切换模式："link"（默认，关联使用）或 "use"（仅使用不关联）'
++          }
++        },
++        required: ['sessionId']
++      }
++    },
++
++    // ===== 全局备份 =====
++    {
++      name: 'boxjs_list_backups',
++      description: '列出所有全局备份索引列表（id、name、env、version、createTime、tags）',
++      annotations: { readOnlyHint: true },
++      inputSchema: { type: 'object', properties: {}, additionalProperties: false }
++    },
++    {
++      name: 'boxjs_get_backup',
++      description:
++        '读取指定全局备份内容，默认返回结构摘要（section="summary"）以避免 appSubCaches 过大，可按需指定区块读取',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: { type: 'string', description: '备份 ID' },
++          section: {
++            type: 'string',
++            enum: [
++              'summary',
++              'datas',
++              'sessions',
++              'usercfgs',
++              'curSessions',
++              'appSubCaches',
++              'all'
++            ],
++            description:
++              '可选：返回区块，默认 "summary"（各区块统计与 dataKeys 列表）；传 "datas"/"sessions"/"usercfgs"/"curSessions"/"appSubCaches"/"all" 获取对应内容'
++          }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_save_backup',
++      description: '创建当前 BoxJs 全量状态的全局备份（用户偏好、会话、订阅缓存与全部应用数据）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          name: { type: 'string', description: '可选：备份名称' },
++          id: { type: 'string', description: '可选：自定义备份 ID，省略则自动生成 UUID' }
++        }
++      }
++    },
++    {
++      name: 'boxjs_update_backup',
++      description: '重命名指定全局备份',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: { type: 'string', description: '备份 ID' },
++          name: { type: 'string', description: '新的备份名称' }
++        },
++        required: ['backupId', 'name']
++      }
++    },
++    {
++      name: 'boxjs_delete_backup',
++      description: '删除指定全局备份及其持久化存储数据',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: { type: 'string', description: '备份 ID' }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_revert_backup',
++      description: '从指定全局备份还原 BoxJs 全部配置、会话、订阅缓存与应用数据',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: { type: 'string', description: '备份 ID' }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_import_backup',
++      description: '导入一份外部全局备份 JSON 数据并添加到备份列表',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backup: {
++            description: '全局备份内容（JSON 对象或 JSON 字符串）'
++          },
++          name: { type: 'string', description: '可选：备份名称' },
++          id: { type: 'string', description: '可选：备份 ID，省略则自动生成 UUID' }
++        },
++        required: ['backup']
++      }
++    },
++
++    // ===== 脚本执行与 Surge 控制 =====
++    {
++      name: 'boxjs_run_script',
++      description:
++        '在当前代理客户端环境中执行一段 JavaScript 脚本或远程脚本 URL，返回执行结果与 console.log 输出日志（脚本结束时应调用 $done()）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          script: {
++            type: 'string',
++            description: '内联 JavaScript 脚本源码（与 url 二选一）'
++          },
++          url: {
++            type: 'string',
++            description: '远程脚本的 http(s) URL（与 script 二选一）'
++          },
++          argument: {
++            description: '可选：注入给脚本的 $argument 参数（字符串或对象）'
++          },
++          timeout: {
++            type: 'number',
++            description: '可选：执行超时时间（秒，默认 20）'
++          },
++          mode: {
++            type: 'string',
++            enum: ['auto', 'eval', 'httpapi'],
++            description:
++              '可选：执行引擎，"auto"（默认，Surge 配置有效 httpapi 时走 httpapi 否则走 eval）、"eval" 或 "httpapi"'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_surge_api',
++      description:
++        '调用 Surge HTTP-API（仅在 Surge 且配置了 @chavy_boxjs_userCfgs.httpapi 时可用），如 path="v1/policies"、"v1/requests/recent"、"v1/modules"',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          method: {
++            type: 'string',
++            enum: ['GET', 'POST', 'PUT', 'DELETE'],
++            description: 'HTTP 方法（默认 GET）'
++          },
++          path: {
++            type: 'string',
++            description: 'Surge HTTP-API 路径，如 "v1/policies"、"v1/modules"'
++          },
++          body: {
++            description: '可选：请求体（JSON 对象或字符串）'
++          }
++        },
++        required: ['path']
++      }
++    }
++  ]
++}
++
++function getMcpResources() {
++  return [
++    {
++      uri: 'boxjs://info',
++      name: 'BoxJs 系统概览',
++      description: '运行环境、版本号及各类数据统计',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://apps',
++      name: 'BoxJs 应用列表',
++      description: '所有内置应用与订阅应用的摘要列表',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://usercfgs',
++      name: 'BoxJs 用户偏好',
++      description: '当前 chavy_boxjs_userCfgs 配置',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://sessions',
++      name: 'BoxJs 会话列表',
++      description: '全部已保存应用会话及当前激活映射',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://backups',
++      name: 'BoxJs 全局备份列表',
++      description: '所有全局备份索引信息',
++      mimeType: 'application/json'
++    }
++  ]
++}
++
++function getMcpResourceTemplates() {
++  return [
++    {
++      uriTemplate: 'boxjs://app/{appId}',
++      name: 'BoxJs 应用详情',
++      description: '指定应用的完整配置、数据键实时值与会话信息',
++      mimeType: 'application/json'
++    },
++    {
++      uriTemplate: 'boxjs://data/{key}',
++      name: 'BoxJs 持久化键值',
++      description: '指定持久化键的当前值（支持 URL 编码的 @key.path）',
++      mimeType: 'application/json'
++    },
++    {
++      uriTemplate: 'boxjs://backup/{backupId}',
++      name: 'BoxJs 全局备份详情',
++      description: '指定全局备份的完整备份数据',
++      mimeType: 'application/json'
++    }
++  ]
++}
++
++function getMcpToolHandlers() {
++  return {
++    boxjs_get_info() {
++      const boxdata = getBoxData()
++      const allApps = getAllAppEntries()
++      return {
++        env: boxdata.syscfgs.env,
++        version: boxdata.syscfgs.version,
++        versionType: boxdata.syscfgs.versionType,
++        host: $.getdata($.KEY_boxjs_host) || getHost($request.url),
++        counts: {
++          sysApps: boxdata.sysapps.length,
++          subscriptions: boxdata.usercfgs.appsubs.length,
++          subscribedApps: allApps.filter((e) => !e.isSystem).length,
++          totalApps: allApps.length,
++          favApps: (boxdata.usercfgs.favapps || []).length,
++          sessions: boxdata.sessions.length,
++          backups: boxdata.globalbaks.length,
++          trackedKeys: Object.keys(boxdata.datas).length
++        }
++      }
++    },
++
++    async boxjs_get_versions(args) {
++      const resp = await $.http.get($.ver)
++      const parsed = $.toObj(resp && resp.body)
++      if (!parsed) {
++        throw new Error('获取 BoxJs 版本清单失败')
++      }
++      if (Array.isArray(parsed.releases)) {
++        const limit =
++          args.limit === undefined || args.limit === null
++            ? 5
++            : Math.max(0, Number(args.limit) || 0)
++        const releases =
++          limit > 0 ? parsed.releases.slice(0, limit) : parsed.releases
++        return {
++          total: parsed.releases.length,
++          returned: releases.length,
++          releases
++        }
++      }
++      return parsed
++    },
++
++    boxjs_get_user_cfgs() {
++      return getUserCfgs()
++    },
++
++    boxjs_update_user_cfg(args) {
++      if (!args.path || typeof args.path !== 'string') {
++        throw new Error('缺少必填参数 path')
++      }
++      if (!Object.prototype.hasOwnProperty.call(args, 'val')) {
++        throw new Error('缺少必填参数 val')
++      }
++      const cleanPath = args.path.replace(/^usercfgs\./, '')
++      if (!cleanPath) {
++        throw new Error('无效的配置路径 path')
++      }
++      const usercfgs = getUserCfgs()
++      update(usercfgs, cleanPath, args.val)
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      return { path: cleanPath, val: args.val }
++    },
++
++    boxjs_get_data(args) {
++      if (Array.isArray(args.keys) && args.keys.length > 0) {
++        const datas = {}
++        args.keys.forEach((k) => {
++          const v = $.getdata(k)
++          datas[k] = v === undefined ? null : v
++        })
++        return { datas }
++      }
++      if (typeof args.key === 'string' && args.key.length > 0) {
++        const v = $.getdata(args.key)
++        return { key: args.key, val: v === undefined ? null : v }
++      }
++      throw new Error('请提供 key 或非空 keys 数组')
++    },
++
++    boxjs_set_data(args) {
++      let items = []
++      if (Array.isArray(args.items) && args.items.length > 0) {
++        items = args.items
++      } else if (typeof args.key === 'string' && args.key.length > 0) {
++        items = [{ key: args.key, val: args.val }]
++      } else {
++        throw new Error('请提供 key 或非空 items 数组')
++      }
++      const written = []
++      items.forEach((dat) => {
++        if (!dat || typeof dat.key !== 'string' || !dat.key) return
++        if (dat.val === null) {
++          if (/^@[^.]+\.[^.]+$/.test(dat.key)) {
++            dealKey(dat.key)
++          } else {
++            $.setdata('', dat.key)
++          }
++        } else {
++          $.setdata(normalizeStoreVal(dat.key, dat.val), dat.key)
++        }
++        written.push({ key: dat.key, val: $.getdata(dat.key) })
++      })
++      if (args.appId) {
++        const curSessions = getCurSessions()
++        const curSessionId = curSessions[args.appId]
++        if (curSessionId) {
++          const sessions = getAppSessions()
++          const session = sessions.find((s) => s && s.id === curSessionId)
++          if (session) {
++            const merged = Array.isArray(session.datas)
++              ? session.datas.slice()
++              : []
++            written.forEach((w) => {
++              const idx = merged.findIndex((d) => d && d.key === w.key)
++              if (idx > -1) merged[idx] = { key: w.key, val: w.val }
++              else merged.push({ key: w.key, val: w.val })
++            })
++            session.datas = merged
++            $.setjson(sessions, $.KEY_sessions)
++          }
++        }
++      }
++      return { count: written.length, items: written }
++    },
++
++    boxjs_delete_data(args) {
++      const keys = Array.isArray(args.keys)
++        ? args.keys
++        : typeof args.key === 'string' && args.key
++          ? [args.key]
++          : []
++      if (keys.length === 0) {
++        throw new Error('请提供 key 或非空 keys 数组')
++      }
++      keys.forEach((k) => {
++        if (/^@[^.]+\.\d+$/.test(k)) {
++          dealKey(k)
++        } else {
++          $.setdata('', k)
++        }
++      })
++      return { deleted: keys }
++    },
++
++    boxjs_get_all_datas(args) {
++      const boxdata = getBoxData()
++      const kw = args.keyword ? String(args.keyword).toLowerCase() : ''
++      const onlyNonEmpty = Boolean(args.onlyNonEmpty)
++      const includeValues = args.includeValues !== false
++      const maxLen =
++        args.maxValueLength === undefined || args.maxValueLength === null
++          ? 200
++          : Math.max(0, Number(args.maxValueLength) || 0)
++      const limit =
++        args.limit === undefined || args.limit === null
++          ? 50
++          : Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++
++      const matchedKeys = Object.keys(boxdata.datas).filter((k) => {
++        if (kw && !k.toLowerCase().includes(kw)) return false
++        const v = boxdata.datas[k]
++        if (onlyNonEmpty && (v === null || v === undefined || v === '')) {
++          return false
++        }
++        return true
++      })
++      const total = matchedKeys.length
++      const pageKeys =
++        limit > 0 ? matchedKeys.slice(offset, offset + limit) : matchedKeys.slice(offset)
++      const hasMore = offset + pageKeys.length < total
++
++      if (!includeValues) {
++        return { total, offset, returned: pageKeys.length, hasMore, keys: pageKeys }
++      }
++      const datas = {}
++      pageKeys.forEach((k) => {
++        const v = boxdata.datas[k]
++        if (maxLen > 0 && typeof v === 'string' && v.length > maxLen) {
++          datas[k] = `${v.slice(0, maxLen)}...(truncated, total ${v.length} chars)`
++        } else {
++          datas[k] = v
++        }
++      })
++      return { total, offset, returned: pageKeys.length, hasMore, datas }
++    },
++
++    boxjs_list_apps(args) {
++      const kw = args.keyword ? String(args.keyword).toLowerCase() : ''
++      const includeSystem = args.includeSystem !== false
++      const favOnly = Boolean(args.favOnly)
++      const limit =
++        args.limit === undefined || args.limit === null
++          ? 50
++          : Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++      const entries = getAllAppEntries().filter((entry) => {
++        if (!includeSystem && entry.isSystem) return false
++        if (favOnly && !entry.isFav) return false
++        if (args.subId && entry.subId !== args.subId) return false
++        if (args.subUrl && entry.subUrl !== args.subUrl) return false
++        if (kw) {
++          const a = entry.app
++          const hay = [
++            a.id,
++            a.name,
++            a.author,
++            a.desc,
++            Array.isArray(a.descs) ? a.descs.join(' ') : ''
++          ]
++            .filter(Boolean)
++            .join(' ')
++            .toLowerCase()
++          if (!hay.includes(kw)) return false
++        }
++        return true
++      })
++      const total = entries.length
++      const page =
++        limit > 0 ? entries.slice(offset, offset + limit) : entries.slice(offset)
++      return {
++        total,
++        offset,
++        returned: page.length,
++        hasMore: offset + page.length < total,
++        apps: page.map((e) => ({
++          id: e.app.id,
++          name: e.app.name,
++          author: e.app.author || null,
++          repo: e.app.repo || null,
++          isSystem: e.isSystem,
++          subId: e.subId,
++          subUrl: e.subUrl,
++          subName: e.subName,
++          subEnable: e.subEnable,
++          isFav: e.isFav,
++          keysCount: Array.isArray(e.app.keys) ? e.app.keys.length : 0,
++          settingsCount: Array.isArray(e.app.settings) ? e.app.settings.length : 0,
++          scriptsCount:
++            (Array.isArray(e.app.scripts) ? e.app.scripts.length : 0) +
++            (e.app.script ? 1 : 0),
++          curSessionId: e.curSessionId
++        }))
++      }
++    },
++
++    boxjs_get_app(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      if (!entry) throw new Error(`未找到应用: ${args.appId}`)
++      const app = entry.app
++      const datas = getAppDatas(app)
++      const sessions = getAppSessions()
++        .filter((s) => s && s.appId === app.id)
++        .map((s) => ({
++          id: s.id,
++          name: s.name,
++          enable: s.enable,
++          createTime: s.createTime,
++          datasCount: Array.isArray(s.datas) ? s.datas.length : 0
++        }))
++      return {
++        id: app.id,
++        name: app.name,
++        author: app.author || null,
++        repo: app.repo || null,
++        desc: app.desc || null,
++        descs: app.descs || null,
++        isSystem: entry.isSystem,
++        subId: entry.subId,
++        subUrl: entry.subUrl,
++        subName: entry.subName,
++        isFav: entry.isFav,
++        curSessionId: entry.curSessionId,
++        keys: app.keys || [],
++        settings: app.settings || [],
++        script: app.script || null,
++        scripts: app.scripts || [],
++        datas,
++        sessions
++      }
++    },
++
++    boxjs_clear_app_data(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      if (!entry) throw new Error(`未找到应用: ${args.appId}`)
++      const app = entry.app
++      const appKeys = new Set()
++      if (Array.isArray(app.keys)) app.keys.forEach((k) => appKeys.add(k))
++      if (Array.isArray(app.settings)) {
++        app.settings.forEach((s) => s && s.id && appKeys.add(s.id))
++      }
++      const targetKeys =
++        Array.isArray(args.keys) && args.keys.length > 0
++          ? args.keys.filter((k) => appKeys.has(k))
++          : Array.from(appKeys)
++      targetKeys.forEach((k) => $.setdata('', k))
++      return { appId: app.id, clearedKeys: targetKeys }
++    },
++
++    boxjs_toggle_fav_app(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const usercfgs = getUserCfgs()
++      const favapps = Array.isArray(usercfgs.favapps)
++        ? usercfgs.favapps.slice()
++        : []
++      const idx = favapps.indexOf(args.appId)
++      const targetFav =
++        typeof args.fav === 'boolean' ? args.fav : idx === -1
++      if (targetFav && idx === -1) {
++        favapps.push(args.appId)
++      } else if (!targetFav && idx > -1) {
++        favapps.splice(idx, 1)
++      }
++      usercfgs.favapps = favapps
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      return { appId: args.appId, isFav: targetFav, favapps }
++    },
++
++    boxjs_list_subs(args) {
++      const usercfgs = getUserCfgs()
++      const appSubCaches = getAppSubCaches()
++      const includeApps = Boolean(args.includeApps)
++      const subs = (usercfgs.appsubs || []).map((sub) => {
++        const cache = appSubCaches[sub.url] || null
++        const isRaw = !/^https?:\/\//i.test(sub.url || '')
++        const item = {
++          id: sub.id || (cache && cache.id) || sub.url,
++          url: sub.url,
++          enable: sub.enable !== false,
++          isRaw,
++          name: (cache && cache.name) || null,
++          author: (cache && cache.author) || null,
++          repo: (cache && cache.repo) || null,
++          updateTime: (cache && cache.updateTime) || null,
++          cached: Boolean(cache),
++          appCount:
++            cache && Array.isArray(cache.apps) ? cache.apps.length : 0
++        }
++        if (includeApps && cache && Array.isArray(cache.apps)) {
++          item.apps = cache.apps.map((a) => ({ id: a.id, name: a.name }))
++        }
++        return item
++      })
++      return { total: subs.length, subs }
++    },
++
++    async boxjs_add_sub(args) {
++      if (!args.url || typeof args.url !== 'string') {
++        throw new Error('缺少必填参数 url')
++      }
++      const usercfgs = getUserCfgs()
++      const existing = usercfgs.appsubs.find((s) => s && s.url === args.url)
++      const sub = existing || {
++        id: args.id || uuidv4(),
++        url: args.url,
++        enable: args.enable !== false
++      }
++      if (!existing) {
++        usercfgs.appsubs.push(sub)
++        $.setjson(usercfgs, $.KEY_usercfgs)
++      }
++      await reloadAppSubCache(sub.url)
++      const cache = getAppSubCaches()[sub.url] || null
++      return {
++        id: sub.id,
++        url: sub.url,
++        enable: sub.enable,
++        cached: Boolean(cache),
++        name: (cache && cache.name) || null,
++        appCount: cache && Array.isArray(cache.apps) ? cache.apps.length : 0
++      }
++    },
++
++    boxjs_add_sub_raw(args) {
++      const res = addAppSubRawCore(args)
++      if (!res.ok) throw new Error(res.message)
++      return { id: res.id, name: res.name, appCount: res.appCount }
++    },
++
++    async boxjs_reload_sub(args) {
++      const usercfgs = getUserCfgs()
++      if (args.url || args.id) {
++        const matched = usercfgs.appsubs.find(
++          (s) => s && (s.url === args.url || s.id === args.id)
++        )
++        const targetUrl = args.url || (matched && matched.url)
++        if (!targetUrl) {
++          throw new Error(`未找到订阅: ${args.id || args.url}`)
++        }
++        if (!/^https?:\/\//i.test(targetUrl)) {
++          return {
++            url: targetUrl,
++            skipped: true,
++            reason: '粘贴导入的本地订阅无远程地址，已跳过刷新'
++          }
++        }
++        await reloadAppSubCache(targetUrl)
++        const cache = getAppSubCaches()[targetUrl] || null
++        return {
++          url: targetUrl,
++          reloaded: true,
++          cached: Boolean(cache),
++          appCount: cache && Array.isArray(cache.apps) ? cache.apps.length : 0,
++          updateTime: (cache && cache.updateTime) || null
++        }
++      }
++      await reloadAppSubCaches()
++      return {
++        reloadedAll: true,
++        subCount: usercfgs.appsubs.length
++      }
++    },
++
++    boxjs_delete_sub(args) {
++      if (!args.url && !args.id) {
++        throw new Error('请提供 url 或 id')
++      }
++      const usercfgs = getUserCfgs()
++      const removed = []
++      usercfgs.appsubs = usercfgs.appsubs.filter((e) => {
++        if (!e) return false
++        const hit =
++          (args.url && e.url === args.url) || (args.id && e.id === args.id)
++        if (hit) removed.push(e)
++        return !hit
++      })
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      if (args.removeCache && removed.length > 0) {
++        const subcaches = getAppSubCaches()
++        removed.forEach((r) => {
++          if (r.url) delete subcaches[r.url]
++        })
++        $.setjson(subcaches, $.KEY_app_subCaches)
++      }
++      return {
++        removedCount: removed.length,
++        removed,
++        remainingCount: usercfgs.appsubs.length
++      }
++    },
++
++    boxjs_list_sessions(args) {
++      const includeDatas = Boolean(args.includeDatas)
++      const limit =
++        args.limit === undefined || args.limit === null
++          ? 50
++          : Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++      let sessions = getAppSessions()
++      if (args.appId) {
++        sessions = sessions.filter((s) => s && s.appId === args.appId)
++      }
++      const total = sessions.length
++      const page =
++        limit > 0 ? sessions.slice(offset, offset + limit) : sessions.slice(offset)
++      const curSessions = getCurSessions()
++      return {
++        curSessions: args.appId
++          ? { [args.appId]: curSessions[args.appId] || null }
++          : curSessions,
++        total,
++        offset,
++        returned: page.length,
++        hasMore: offset + page.length < total,
++        sessions: includeDatas
++          ? page
++          : page.map((s) => ({
++              id: s.id,
++              name: s.name,
++              appId: s.appId,
++              appName: s.appName,
++              enable: s.enable,
++              createTime: s.createTime,
++              datasCount: Array.isArray(s.datas) ? s.datas.length : 0
++            }))
++      }
++    },
++
++    boxjs_save_session(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      const sessions = getAppSessions()
++      const existingForApp = sessions.filter((s) => s && s.appId === args.appId)
++      let datas = Array.isArray(args.datas) ? args.datas : null
++      if (!datas) {
++        if (!entry) {
++          throw new Error(`未找到应用 ${args.appId}，且未手动提供 datas`)
++        }
++        const liveMap = getAppDatas(entry.app)
++        datas = Object.keys(liveMap).map((key) => ({
++          key,
++          val: liveMap[key] === null || liveMap[key] === undefined ? '' : liveMap[key]
++        }))
++      }
++      const session = {
++        id: uuidv4(),
++        name: args.name || `会话 ${existingForApp.length + 1}`,
++        appId: args.appId,
++        appName: (entry && entry.app.name) || args.appId,
++        enable: args.enable !== false,
++        createTime: new Date(),
++        datas
++      }
++      sessions.push(session)
++      $.setjson(sessions, $.KEY_sessions)
++      return session
++    },
++
++    boxjs_update_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const sessions = getAppSessions()
++      const session = sessions.find((s) => s && s.id === args.sessionId)
++      if (!session) throw new Error(`未找到会话: ${args.sessionId}`)
++      if (typeof args.name === 'string') session.name = args.name
++      if (typeof args.enable === 'boolean') session.enable = args.enable
++      if (Array.isArray(args.datas)) {
++        session.datas = args.datas.map((d) => ({
++          key: d.key,
++          val: d.val === null || d.val === undefined ? '' : d.val
++        }))
++      }
++      $.setjson(sessions, $.KEY_sessions)
++      return session
++    },
++
++    boxjs_delete_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const sessions = getAppSessions()
++      const idx = sessions.findIndex((s) => s && s.id === args.sessionId)
++      if (idx === -1) throw new Error(`未找到会话: ${args.sessionId}`)
++      const [removed] = sessions.splice(idx, 1)
++      $.setjson(sessions, $.KEY_sessions)
++      const curSessions = getCurSessions()
++      if (removed && curSessions[removed.appId] === args.sessionId) {
++        delete curSessions[removed.appId]
++        $.setjson(curSessions, $.KEY_cursessions)
++      }
++      return {
++        deletedSessionId: args.sessionId,
++        remainingCount: sessions.length
++      }
++    },
++
++    boxjs_apply_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const mode = args.mode === 'use' ? 'use' : 'link'
++      const sessions = getAppSessions()
++      const session = sessions.find((s) => s && s.id === args.sessionId)
++      if (!session) throw new Error(`未找到会话: ${args.sessionId}`)
++      const appliedKeys = []
++      ;(session.datas || []).forEach((dat) => {
++        if (!dat || !dat.key) return
++        $.setdata(normalizeStoreVal(dat.key, dat.val), dat.key)
++        appliedKeys.push(dat.key)
++      })
++      const curSessions = getCurSessions()
++      if (mode === 'link') {
++        curSessions[session.appId] = session.id
++      } else {
++        delete curSessions[session.appId]
++      }
++      $.setjson(curSessions, $.KEY_cursessions)
++      return {
++        sessionId: session.id,
++        sessionName: session.name,
++        appId: session.appId,
++        mode,
++        appliedKeys
++      }
++    },
++
++    boxjs_list_backups() {
++      const backups = getGlobalBaks()
++      return { total: backups.length, backups }
++    },
++
++    boxjs_get_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backups = getGlobalBaks()
++      const meta = backups.find((b) => b && b.id === args.backupId) || null
++      const data = $.getjson(args.backupId, null)
++      if (!meta && !data) {
++        throw new Error(`未找到全局备份: ${args.backupId}`)
++      }
++      const section = args.section || 'summary'
++      if (!data || typeof data !== 'object' || section === 'all') {
++        return { backup: meta, section, data }
++      }
++      const {
++        chavy_boxjs_sysCfgs,
++        chavy_boxjs_sysApps,
++        chavy_boxjs_sessions,
++        chavy_boxjs_userCfgs,
++        chavy_boxjs_cur_sessions,
++        chavy_boxjs_app_subCaches,
++        ...datas
++      } = data
++      if (section === 'datas') return { backup: meta, section, datas }
++      if (section === 'sessions') {
++        return { backup: meta, section, sessions: chavy_boxjs_sessions || [] }
++      }
++      if (section === 'usercfgs') {
++        return { backup: meta, section, usercfgs: chavy_boxjs_userCfgs || null }
++      }
++      if (section === 'curSessions') {
++        return {
++          backup: meta,
++          section,
++          curSessions: chavy_boxjs_cur_sessions || {}
++        }
++      }
++      if (section === 'appSubCaches') {
++        return {
++          backup: meta,
++          section,
++          appSubCaches: chavy_boxjs_app_subCaches || {}
++        }
++      }
++      const dataKeys = Object.keys(datas)
++      return {
++        backup: meta,
++        section: 'summary',
++        summary: {
++          hasUserCfgs: Boolean(chavy_boxjs_userCfgs),
++          sessionsCount: Array.isArray(chavy_boxjs_sessions)
++            ? chavy_boxjs_sessions.length
++            : 0,
++          curSessionsCount:
++            chavy_boxjs_cur_sessions && typeof chavy_boxjs_cur_sessions === 'object'
++              ? Object.keys(chavy_boxjs_cur_sessions).length
++              : 0,
++          appSubCachesCount:
++            chavy_boxjs_app_subCaches && typeof chavy_boxjs_app_subCaches === 'object'
++              ? Object.keys(chavy_boxjs_app_subCaches).length
++              : 0,
++          dataKeysCount: dataKeys.length,
++          dataKeys
++        }
++      }
++    },
++
++    boxjs_save_backup(args) {
++      const backups = getGlobalBaks()
++      const boxdata = getBoxData()
++      const syscfgs = boxdata.syscfgs
++      const backup = {
++        id: args.id || uuidv4(),
++        name: args.name || `全局备份 ${backups.length + 1}`,
++        env: syscfgs.env,
++        version: syscfgs.version,
++        versionType: syscfgs.versionType,
++        createTime: new Date(),
++        tags: [syscfgs.env, syscfgs.version, syscfgs.versionType]
++      }
++      const backupData = {}
++      backupData['chavy_boxjs_userCfgs'] = boxdata.usercfgs
++      backupData['chavy_boxjs_sessions'] = boxdata.sessions
++      backupData['chavy_boxjs_cur_sessions'] = boxdata.curSessions
++      backupData['chavy_boxjs_app_subCaches'] = boxdata.appSubCaches
++      Object.assign(backupData, boxdata.datas)
++      backups.push(backup)
++      $.setjson(backups, $.KEY_backups)
++      $.setjson(backupData, backup.id)
++      return backup
++    },
++
++    boxjs_update_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      if (typeof args.name !== 'string' || !args.name) {
++        throw new Error('缺少必填参数 name')
++      }
++      const backups = getGlobalBaks()
++      const backup = backups.find((b) => b && b.id === args.backupId)
++      if (!backup) throw new Error(`未找到全局备份: ${args.backupId}`)
++      backup.name = args.name
++      $.setjson(backups, $.KEY_backups)
++      return backup
++    },
++
++    boxjs_delete_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backups = getGlobalBaks()
++      const idx = backups.findIndex((b) => b && b.id === args.backupId)
++      if (idx === -1) throw new Error(`未找到全局备份: ${args.backupId}`)
++      backups.splice(idx, 1)
++      $.setdata('', args.backupId)
++      $.setjson(backups, $.KEY_backups)
++      return {
++        deletedBackupId: args.backupId,
++        remainingCount: backups.length
++      }
++    },
++
++    boxjs_revert_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backup = $.getjson(args.backupId, null)
++      if (!backup || typeof backup !== 'object') {
++        throw new Error(`未找到全局备份数据: ${args.backupId}`)
++      }
++      const {
++        chavy_boxjs_sysCfgs,
++        chavy_boxjs_sysApps,
++        chavy_boxjs_sessions,
++        chavy_boxjs_userCfgs,
++        chavy_boxjs_cur_sessions,
++        chavy_boxjs_app_subCaches,
++        ...datas
++      } = backup
++      if (chavy_boxjs_sessions !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_sessions), $.KEY_sessions)
++      }
++      if (chavy_boxjs_userCfgs !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_userCfgs), $.KEY_usercfgs)
++      }
++      if (chavy_boxjs_cur_sessions !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_cur_sessions), $.KEY_cursessions)
++      }
++      if (chavy_boxjs_app_subCaches !== undefined) {
++        $.setdata(
++          JSON.stringify(chavy_boxjs_app_subCaches),
++          $.KEY_app_subCaches
++        )
++      }
++      const isNull = (val) =>
++        [undefined, null, 'null', 'undefined', ''].includes(val)
++      const dataKeys = Object.keys(datas)
++      dataKeys.forEach((datkey) =>
++        $.setdata(isNull(datas[datkey]) ? '' : `${datas[datkey]}`, datkey)
++      )
++      return {
++        revertedBackupId: args.backupId,
++        restoredKeyCount: dataKeys.length
++      }
++    },
++
++    boxjs_import_backup(args) {
++      if (args.backup === undefined || args.backup === null) {
++        throw new Error('缺少必填参数 backup')
++      }
++      const backupData =
++        typeof args.backup === 'string' ? $.toObj(args.backup) : args.backup
++      if (
++        !backupData ||
++        typeof backupData !== 'object' ||
++        Array.isArray(backupData)
++      ) {
++        throw new Error('backup 必须是合法的 JSON 对象')
++      }
++      const backups = getGlobalBaks()
++      const syscfgs = getSystemCfgs()
++      const backup = {
++        id: args.id || uuidv4(),
++        name: args.name || `全局备份 ${backups.length + 1}`,
++        env: syscfgs.env,
++        version: syscfgs.version,
++        versionType: syscfgs.versionType,
++        createTime: new Date(),
++        tags: [syscfgs.env, syscfgs.version, syscfgs.versionType]
++      }
++      backups.push(backup)
++      $.setjson(backups, $.KEY_backups)
++      $.setjson(backupData, backup.id)
++      return backup
++    },
++
++    async boxjs_run_script(args) {
++      if (!args.script && !args.url) {
++        throw new Error('请提供 script（内联源码）或 url（远程脚本地址）')
++      }
++      return await runScriptCore({
++        script: args.script,
++        url: args.url,
++        isRemote: !args.script && Boolean(args.url),
++        argument: args.argument,
++        timeout: args.timeout,
++        mode: args.mode || 'auto'
++      })
++    },
++
++    async boxjs_surge_api(args) {
++      if (!args.path) throw new Error('缺少必填参数 path')
++      return await surgeApiCore({
++        method: args.method || 'GET',
++        path: args.path,
++        body: args.body
++      })
++    }
++  }
++}
++
++function readMcpResource(uri) {
++  const handlers = getMcpToolHandlers()
++  if (uri === 'boxjs://info') return handlers.boxjs_get_info({})
++  if (uri === 'boxjs://apps') return handlers.boxjs_list_apps({})
++  if (uri === 'boxjs://usercfgs') return handlers.boxjs_get_user_cfgs({})
++  if (uri === 'boxjs://sessions') return handlers.boxjs_list_sessions({})
++  if (uri === 'boxjs://backups') return handlers.boxjs_list_backups({})
++
++  const appMatch = /^boxjs:\/\/app\/(.+)$/.exec(uri)
++  if (appMatch) {
++    return handlers.boxjs_get_app({ appId: decodeURIComponent(appMatch[1]) })
++  }
++  const dataMatch = /^boxjs:\/\/data\/(.+)$/.exec(uri)
++  if (dataMatch) {
++    return handlers.boxjs_get_data({ key: decodeURIComponent(dataMatch[1]) })
++  }
++  const backupMatch = /^boxjs:\/\/backup\/(.+)$/.exec(uri)
++  if (backupMatch) {
++    return handlers.boxjs_get_backup({
++      backupId: decodeURIComponent(backupMatch[1])
++    })
++  }
++  throw new Error(`未知的资源 URI: ${uri}`)
++}
++
++async function dispatchMcpMessage(msg) {
++  if (
++    !msg ||
++    typeof msg !== 'object' ||
++    Array.isArray(msg) ||
++    msg.jsonrpc !== '2.0' ||
++    typeof msg.method !== 'string'
++  ) {
++    return mcpJsonRpcError(
++      msg && typeof msg === 'object' ? msg.id : null,
++      -32600,
++      'Invalid Request'
++    )
++  }
++
++  const isNotification =
++    !Object.prototype.hasOwnProperty.call(msg, 'id') || msg.id === undefined
++  const params = msg.params || {}
++
++  if (isNotification) {
++    // 通知类消息（如 notifications/initialized、notifications/cancelled）无需响应体
++    return null
++  }
++
++  switch (msg.method) {
++    case 'initialize': {
++      const supportedVersions = [
++        '2025-11-25',
++        '2025-06-18',
++        '2025-03-26',
++        '2024-11-05'
++      ]
++      const reqVer = params.protocolVersion
++      const protocolVersion = supportedVersions.includes(reqVer)
++        ? reqVer
++        : '2025-03-26'
++      return mcpJsonRpcResult(msg.id, {
++        protocolVersion,
++        capabilities: {
++          tools: { listChanged: false },
++          resources: { subscribe: false, listChanged: false }
++        },
++        serverInfo: {
++          name: 'boxjs',
++          version: $.version
++        },
++        instructions:
++          'BoxJs MCP Server running inside the proxy rewrite script. Manage BoxJs persistent key-value data, apps, subscriptions, sessions, global backups, user preferences, Surge HTTP-API, and run scripts directly in the proxy runtime.'
++      })
++    }
++
++    case 'ping':
++      return mcpJsonRpcResult(msg.id, {})
++
++    case 'tools/list':
++      return mcpJsonRpcResult(msg.id, { tools: getMcpTools() })
++
++    case 'tools/call': {
++      const toolName = params.name
++      const toolArgs = params.arguments || {}
++      const handlers = getMcpToolHandlers()
++      if (
++        typeof toolName !== 'string' ||
++        !Object.prototype.hasOwnProperty.call(handlers, toolName)
++      ) {
++        return mcpJsonRpcError(msg.id, -32602, `Unknown tool: ${toolName}`)
++      }
++      try {
++        const result = await handlers[toolName](toolArgs)
++        const text =
++          typeof result === 'string'
++            ? result
++            : JSON.stringify(result === undefined ? null : result, null, 2)
++        return mcpJsonRpcResult(msg.id, {
++          content: [{ type: 'text', text }],
++          isError: false
++        })
++      } catch (e) {
++        const errMsg = e && e.message ? e.message : String(e)
++        return mcpJsonRpcResult(msg.id, {
++          content: [{ type: 'text', text: errMsg }],
++          isError: true
++        })
++      }
++    }
++
++    case 'resources/list':
++      return mcpJsonRpcResult(msg.id, { resources: getMcpResources() })
++
++    case 'resources/templates/list':
++      return mcpJsonRpcResult(msg.id, {
++        resourceTemplates: getMcpResourceTemplates()
++      })
++
++    case 'resources/read': {
++      const uri = params.uri
++      if (typeof uri !== 'string' || !uri) {
++        return mcpJsonRpcError(msg.id, -32602, 'Invalid params: missing uri')
++      }
++      try {
++        const data = readMcpResource(uri)
++        return mcpJsonRpcResult(msg.id, {
++          contents: [
++            {
++              uri,
++              mimeType: 'application/json',
++              text: JSON.stringify(data, null, 2)
++            }
++          ]
++        })
++      } catch (e) {
++        return mcpJsonRpcError(
++          msg.id,
++          -32002,
++          e && e.message ? e.message : String(e)
++        )
++      }
++    }
++
++    case 'prompts/list':
++      return mcpJsonRpcResult(msg.id, { prompts: [] })
++
++    default:
++      return mcpJsonRpcError(
++        msg.id,
++        -32601,
++        `Method not found: ${msg.method}`
++      )
++  }
++}
++
++async function handleMcp() {
++  $.mcpStatus = 200
++  $.mcpHeaders = {}
++  $.mcpBody = ''
++
++  try {
++    if (!$.isPost) {
++      $.mcpStatus = 405
++      $.mcpHeaders = { Allow: 'POST, OPTIONS' }
++      $.mcpBody = $.toStr(
++        mcpJsonRpcError(
++          null,
++          -32000,
++          'Method Not Allowed: stateless MCP server only accepts POST'
++        )
++      )
++      return
++    }
++
++    let payload = null
++    if (typeof $request.body === 'string') {
++      try {
++        payload = JSON.parse($request.body)
++      } catch {
++        $.mcpBody = $.toStr(mcpJsonRpcError(null, -32700, 'Parse error'))
++        return
++      }
++    } else if ($request.body && typeof $request.body === 'object') {
++      payload = $request.body
++    } else {
++      $.mcpBody = $.toStr(mcpJsonRpcError(null, -32700, 'Parse error'))
++      return
++    }
++
++    if (Array.isArray(payload)) {
++      if (payload.length === 0) {
++        $.mcpBody = $.toStr(mcpJsonRpcError(null, -32600, 'Invalid Request'))
++        return
++      }
++      const responses = []
++      for (const item of payload) {
++        const resp = await dispatchMcpMessage(item)
++        if (resp !== null) responses.push(resp)
++      }
++      if (responses.length === 0) {
++        $.mcpStatus = 202
++        $.mcpBody = ''
++      } else {
++        $.mcpBody = $.toStr(responses)
++      }
++      return
++    }
++
++    const resp = await dispatchMcpMessage(payload)
++    if (resp === null) {
++      $.mcpStatus = 202
++      $.mcpBody = ''
++    } else {
++      $.mcpBody = $.toStr(resp)
++    }
++  } catch (e) {
++    $.logErr(e)
++    $.mcpStatus = 200
++    $.mcpBody = $.toStr(
++      mcpJsonRpcError(null, -32603, e && e.message ? e.message : String(e))
++    )
++  }
++}
++
+ /**
+  * ===================================
+  * 结束类函数
+@@ -1206,6 +3043,7 @@
+   // 记录当前使用哪个域名访问
+   $.setdata(getHost($request.url), $.KEY_boxjs_host)
+   if ($.isOptions) doneOptions()
++  else if ($.isMcp) doneMcp()
+   else if ($.isPage) donePage()
+   else if ($.isQuery) doneQuery()
+   else if ($.isApi) doneApi()
+@@ -1218,7 +3056,8 @@
+       'Access-Control-Allow-Origin': '*',
+       'Access-Control-Allow-Methods': 'POST,GET,OPTIONS,PUT,DELETE',
+       'Access-Control-Allow-Headers':
+-        'Origin, X-Requested-With, Content-Type, Accept'
++        'Origin, X-Requested-With, Content-Type, Accept, Authorization, Mcp-Session-Id, MCP-Protocol-Version',
++      'Access-Control-Expose-Headers': 'Mcp-Session-Id, MCP-Protocol-Version'
+     },
+     mixHeaders
+   )
+@@ -1241,6 +3080,31 @@
+   else $.done({ response: { headers } })
+ }
+ 
++function doneMcp() {
++  const status = $.mcpStatus || 200
++  const statusTextMap = {
++    200: 'OK',
++    202: 'Accepted',
++    400: 'Bad Request',
++    405: 'Method Not Allowed'
++  }
++  const headers = getBaseDoneHeaders(
++    Object.assign(
++      status === 202
++        ? {}
++        : { 'Content-Type': 'application/json; charset=utf-8' },
++      $.mcpHeaders || {}
++    )
++  )
++  const body = $.mcpBody === undefined || $.mcpBody === null ? '' : $.mcpBody
++  if ($.isQuanX()) {
++    const statusText = statusTextMap[status] || 'OK'
++    $.done({ status: `HTTP/1.1 ${status} ${statusText}`, headers, body })
++  } else {
++    $.done({ response: { status, headers, body } })
++  }
++}
++
+ function donePage() {
+   const headers = getHtmlDoneHeaders()
+   if ($.isQuanX()) $.done({ status: 'HTTP/1.1 200', headers, body: $.html })
 
 ```
 </details>
-- 原始 Res/vendor/source/Hey-sayiwanna/js/PDDPure.v14.js · 新增成功
-- 处理 Res/vendor/parsed/Hey-sayiwanna/js/PDDPure.v14.js · 新增成功
+- 处理 Res/vendor/parsed/chavyleung/js/chavy.box.js · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -3,7 +3,7 @@
+ // 为 eval 准备的上下文环境
+ const $eval_env = {}
+ 
+-$.version = '0.19.30'
++$.version = '0.20.0'
+ $.versionType = 'beta'
+ 
+ // 发出的请求需要需要 Surge、QuanX 的 rewrite
+@@ -69,21 +69,24 @@
+       }, {}) :
+       {}
+ 
++    const reqMethod = ($request.method || '').toUpperCase()
+     // 请求类型: GET
+-    $.isGet = $request.method === 'GET'
++    $.isGet = reqMethod === 'GET'
+     // 请求类型: POST
+-    $.isPost = $request.method === 'POST'
++    $.isPost = reqMethod === 'POST'
+     // 请求类型: OPTIONS
+-    $.isOptions = $request.method === 'OPTIONS'
++    $.isOptions = reqMethod === 'OPTIONS'
+ 
+-    // 请求类型: page、api、query
++    // 请求类型: page、api、query、mcp
+     $.type = 'page'
++    // MCP 请求: /mcp
++    $.isMcp = /^\/mcp(\/|$|\?)/.test($.path) && !$.isOptions
+     // 查询请求: /query/xxx
+-    $.isQuery = $.isGet && /^\/query\/.*?/.test($.path)
++    $.isQuery = !$.isMcp && $.isGet && /^\/query\/.*?/.test($.path)
+     // 接口请求: /api/xxx
+-    $.isApi = $.isPost && /^\/api\/.*?/.test($.path)
++    $.isApi = !$.isMcp && $.isPost && /^\/api\/.*?/.test($.path)
+     // 页面请求: /xxx
+-    $.isPage = $.isGet && !$.isQuery && !$.isApi
++    $.isPage = !$.isMcp && $.isGet && !$.isQuery && !$.isApi
+ 
+     // 升级用户数据
+     upgradeUserData()
+@@ -95,6 +98,11 @@
+       $.type = 'options'
+       await handleOptions()
+     }
++    // 处理`MCP`请求
++    else if ($.isMcp) {
++      $.type = 'mcp'
++      await handleMcp()
++    }
+     // 处理`页面`请求
+     else if ($.isPage) {
+       $.type = 'page'
+@@ -917,51 +925,54 @@
+   $.json = getBoxData()
+ }
+ 
+-async function apiAddAppSubRaw() {
+-  // 直接粘贴 JSON 内容添加订阅（非远程 URL）
+-  // body: { json: '<订阅JSON字符串>', id, name }
+-  const req = $.toObj($request.body) || {}
+-  const rawText = typeof req.json === 'string' ? req.json : ''
++function addAppSubRawCore(req) {
++  req = req || {}
++  const rawText =
++    typeof req.json === 'string' ?
++    req.json :
++    req.subscription && typeof req.subscription === 'object' ?
++    JSON.stringify(req.subscription) :
++    ''
+ 
+   // 体积上限，避免撑爆存储 / 拖垮客户端
+   const MAX_RAW_BYTES = 512 * 1024
+   if (rawText.length === 0) {
+-    $.json = {
++    return {
++      ok: false,
+       code: -1,
+       message: '订阅内容为空'
+     }
+-    return
+   }
+   if (rawText.length > MAX_RAW_BYTES) {
+-    $.json = {
++    return {
++      ok: false,
+       code: -1,
+       message: '订阅内容过大'
+     }
+-    return
+   }
+ 
+   // 严格解析：必须是合法 JSON 对象，含 id，且 apps 为数组
+   const sub = $.toObj(rawText)
+   if (!sub || typeof sub !== 'object' || Array.isArray(sub)) {
+-    $.json = {
++    return {
++      ok: false,
+       code: -1,
+       message: '订阅内容不是合法 JSON 对象'
+     }
+-    return
+   }
+-  if (!sub.hasOwnProperty('id') || !sub.id) {
+-    $.json = {
++  if (!Object.prototype.hasOwnProperty.call(sub, 'id') || !sub.id) {
++    return {
++      ok: false,
+       code: -1,
+       message: '订阅缺少 id 字段'
+     }
+-    return
+   }
+   if (!Array.isArray(sub.apps)) {
+-    $.json = {
++    return {
++      ok: false,
+       code: -1,
+       message: '订阅 apps 字段格式错误'
+     }
+-    return
+   }
+ 
+   // 无远程地址：用订阅自带 id 作 key（客户端 appSubCaches / appsubs 均按 url 索引，
+@@ -987,6 +998,26 @@
+   $.setjson(usercfgs, $.KEY_usercfgs)
+ 
+   $.log(`添加订阅(粘贴), 成功! id=${id}`)
++  return {
++    ok: true,
++    id,
++    name: subcaches[id].name || id,
++    appCount: sub.apps.length
++  }
++}
++
++async function apiAddAppSubRaw() {
++  // 直接粘贴 JSON 内容添加订阅（非远程 URL）
++  // body: { json: '<订阅JSON字符串>', id, name }
++  const req = $.toObj($request.body) || {}
++  const res = addAppSubRawCore(req)
++  if (!res.ok) {
++    $.json = {
++      code: res.code,
++      message: res.message
++    }
++    return
++  }
+   $.json = getBoxData()
+ }
+ 
+@@ -1091,70 +1122,178 @@
+   $.json = getBoxData()
+ }
+ 
+-async function apiRunScript() {
++async function runScriptCore(opts) {
++  opts = opts || {}
++  const prevMute = $.isMute
+   // 取消勿扰模式
+   $.isMute = false
+-  const opts = $.toObj($request.body)
+-  const httpapi = $.getdata('@chavy_boxjs_userCfgs.httpapi')
+-  const ishttpapi = /.*?@.*?:[0-9]+/.test(httpapi)
+-  let script_text = null
+-  if (opts.isRemote) {
+-    await $.getScript(opts.url).then((script) => (script_text = script))
+-  } else {
+-    script_text = opts.script
+-  }
+-  if (opts.argument) {
+-    script_text = `globalThis.$argument=\`${opts.argument}\`;${script_text}`
+-  }
+-  if (
+-    $.isSurge() &&
+-    !$.isLoon() &&
+-    !$.isShadowrocket() &&
+-    !$.isStash() &&
+-    ishttpapi
+-  ) {
+-    const runOpts = {
+-      timeout: opts.timeout
++  try {
++    const httpapi = ($.getdata('@chavy_boxjs_userCfgs.httpapi') || '').trim()
++    const ishttpapi =
++      /.*?@.*?:[0-9]+/.test(httpapi) &&
++      !/^examplekey@127\.0\.0\.1:6166$/.test(httpapi)
++    let script_text = null
++    if (opts.isRemote || (!opts.script && opts.url)) {
++      await $.getScript(opts.url).then((script) => (script_text = script))
++    } else {
++      script_text = opts.script
+     }
+-    await $.runScript(script_text, runOpts).then(
+-      (resp) => ($.json = JSON.parse(resp))
+-    )
+-  } else {
+-    const result = await new Promise((resolve) => {
+-      $eval_env.resolve = resolve
+-      // 避免被执行脚本误认为是 rewrite 环境
+-      // 所以需要 `$request = undefined`
++    if (!script_text || typeof script_text !== 'string') {
++      throw new Error('脚本内容为空，请提供有效的 script 或 url')
++    }
++    if (opts.argument !== undefined && opts.argument !== null) {
++      script_text = `globalThis.$argument=${JSON.stringify(
++        typeof opts.argument === 'string'
++          ? opts.argument
++          : JSON.stringify(opts.argument)
++      )};${script_text}`
++    }
++    const useHttpApi =
++      opts.mode === 'eval' ?
++      false :
++      $.isSurge() &&
++      !$.isLoon() &&
++      !$.isShadowrocket() &&
++      !$.isStash() &&
++      ishttpapi
++    if (opts.mode === 'httpapi' && !useHttpApi) {
++      throw new Error(
++        'mode="httpapi" 仅在 Surge 且配置了有效 @chavy_boxjs_userCfgs.httpapi 时可用'
++      )
++    }
++    if (useHttpApi) {
++      const runOpts = {
++        timeout: opts.timeout
++      }
++      const resp = await $.runScript(script_text, runOpts)
++      return $.toObj(resp) ?? {
++        output: resp
++      }
++    } else {
++      const timeoutSec = Number(opts.timeout) > 0 ? Number(opts.timeout) : 20
++      let finished = false
++      let timer = null
+       $eval_env.request = $request
+-      $request = undefined
+-      // 重写 console.log, 把日志记录到 $eval_env.cached_logs
+       $eval_env.cached_logs = []
+       console.cloned_log = console.log
+-      console.log = (l) => {
+-        console.cloned_log(l)
+-        $eval_env.cached_logs.push(l)
+-      }
+-      // 重写脚本内的 $done, 调用 $done() 即是调用 $eval_env.resolve()
+-      script_text = script_text.replace(/\$done/g, '$eval_env.resolve')
+-      script_text = script_text.replace(/\$\.done/g, '$eval_env.resolve')
+       try {
+-        eval(script_text)
+-      } catch (e) {
+-        $eval_env.cached_logs.push(e)
+-        resolve()
++        const result = await new Promise((resolve) => {
++          const finish = (val) => {
++            if (finished) return
++            finished = true
++            if (timer) clearTimeout(timer)
++            resolve(val)
++          }
++          $eval_env.resolve = finish
++          // 避免被执行脚本误认为是 rewrite 环境
++          // 所以需要 `$request = undefined`
++          $request = undefined
++          // 重写 console.log, 把日志记录到 $eval_env.cached_logs
++          console.log = (...args) => {
++            console.cloned_log(...args)
++            $eval_env.cached_logs.push(
++              args
++              .map((item) =>
++                typeof item === 'object' && item !== null ?
++                $.toStr(item) || String(item) :
++                String(item)
++              )
++              .join(' ')
++            )
++          }
++          timer = setTimeout(() => {
++            $eval_env.cached_logs.push(
++              `[BoxJs] 脚本执行超时 (${timeoutSec}s)，未检测到 $done() 调用`
++            )
++            finish({
++              timeout: true
++            })
++          }, timeoutSec * 1000)
++          // 重写脚本内的 $done, 调用 $done() 即是调用 $eval_env.resolve()
++          script_text = script_text.replace(/\$done/g,
++            '$eval_env.resolve')
++          script_text = script_text.replace(/\$\.done/g,
++            '$eval_env.resolve')
++          try {
++            eval(script_text)
++          } catch (e) {
++            $eval_env.cached_logs.push(e && e.stack ? e.stack : String(e))
++            finish({
++              error: e && e.message ? e.message : String(e)
++            })
++          }
++        })
++        return {
++          result,
++          output: $eval_env.cached_logs.join('\n')
++        }
++      } finally {
++        if (timer) clearTimeout(timer)
++        // 还原 console.log
++        console.log = console.cloned_log
++        // 还原 $request
++        $request = $eval_env.request
+       }
+-    })
+-    // 还原 console.log
+-    console.log = console.cloned_log
+-    // 还原 $request
+-    $request = $eval_env.request
+-    // 返回数据
+-    $.json = {
+-      result,
+-      output: $eval_env.cached_logs.join('\n')
+     }
++  } finally {
++    $.isMute = prevMute
+   }
+ }
+ 
++async function apiRunScript() {
++  const opts = $.toObj($request.body)
++  $.json = await runScriptCore(opts)
++}
++
++async function surgeApiCore(opts) {
++  opts = Object.assign({}, opts || {})
++  const httpapi = $.getdata('@chavy_boxjs_userCfgs.httpapi')
++  const ishttpapi = /.*?@.*?:[0-9]+/.test(httpapi)
++  if (
++    !$.isSurge() ||
++    $.isLoon() ||
++    $.isShadowrocket() ||
++    $.isStash() ||
++    !ishttpapi
++  ) {
++    throw new Error(
++      '仅在 Surge 环境且正确配置 @chavy_boxjs_userCfgs.httpapi 时可用'
++    )
++  }
++  const [key, prefix] = httpapi.split('@')
++  const cleanPath = String(opts.url || opts.path || '').replace(/^\/+/, '')
++  const method = String(opts.method || 'GET').toLowerCase()
++  const reqOpts = {
++    url: `http://${prefix}/${cleanPath}`,
++    headers: {
++      'X-Key': key,
++      Accept: 'application/json, text/plain, */*'
++    }
++  }
++  if (opts.body !== undefined && opts.body !== null) {
++    reqOpts.body =
++      typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body)
++    reqOpts.headers['Content-Type'] = 'application/json'
++  }
++  return await new Promise((resolve, reject) => {
++    const fn = $[method] || $.post
++    if (fn === $.post && method !== 'post') {
++      reqOpts.method = method
++    }
++    fn.call($, reqOpts, (err, _, resp) => {
++      if (err) {
++        reject(new Error(typeof err === 'string' ? err : err
++          .message || String(err)))
++        return
++      }
++      const parsed = $.toObj(resp)
++      resolve(parsed !== null ? parsed : {
++        raw: resp
++      })
++    })
++  })
++}
++
+ async function apiSurge() {
+   const opts = $.toObj($request.body)
+   const httpapi = $.getdata('@chavy_boxjs_userCfgs.httpapi')
+@@ -1166,18 +1305,7 @@
+     !$.isStash() &&
+     ishttpapi
+   ) {
+-    const [key, prefix] = httpapi.split('@')
+-    opts.url = `http://${prefix}/${opts.url}`
+-    opts.headers = {
+-      'X-Key': key,
+-      'Accept': 'application/json, text/plain, */*'
+-    }
+-    await new Promise((resolve) => {
+-      $[opts.method.toLowerCase()](opts, (_, __, resp) => {
+-        $.json = JSON.parse(resp)
+-        resolve($.json)
+-      })
+-    })
++    $.json = await surgeApiCore(opts)
+   }
+ }
+ 
+@@ -1244,50 +1372,48 @@
+ 
+ // 自定义并发控制函数
+ async function limitConcurrency(tasks, limit) {
+-  const results = []
+-  const executing = []
++  const results = [];
++  const executing = [];
+ 
+   for (const task of tasks) {
+-    const promise = task() // 执行任务
+-    results.push(promise)
++    const promise = task(); // 执行任务
++    results.push(promise);
+ 
+     if (executing.length >= limit) {
+-      await Promise.race(executing)
++      await Promise.race(executing);
+     }
+ 
+-    executing.push(promise)
+-    promise
+-      .then(() => {
+-        const index = executing.indexOf(promise)
+-        if (index !== -1) executing.splice(index, 1)
+-      })
+-      .catch(() => {
+-        const index = executing.indexOf(promise)
+-        if (index !== -1) executing.splice(index, 1)
+-      })
++    executing.push(promise);
++    promise.then(() => {
++      const index = executing.indexOf(promise);
++      if (index !== -1) executing.splice(index, 1);
++    }).catch(() => {
++      const index = executing.indexOf(promise);
++      if (index !== -1) executing.splice(index, 1);
++    });
+   }
+ 
+-  return Promise.all(results)
++  return Promise.all(results);
+ }
+ 
+ async function reloadAppSubCaches() {
+-  $.msg($.name, '更新订阅: 开始!')
+-  const reloadActs = []
+-  const usercfgs = getUserCfgs()
++  $.msg($.name, '更新订阅: 开始!');
++  const reloadActs = [];
++  const usercfgs = getUserCfgs();
+ 
+   // 收集所有任务（函数形式）
+   usercfgs.appsubs.forEach((sub) => {
+     reloadActs.push(() => reloadAppSubCache(sub
+-      .url)) // 存储函数而不是立即执行的 Promise
+-  })
++    .url)); // 存储函数而不是立即执行的 Promise
++  });
+ 
+   // 使用并发限制执行任务
+-  await limitConcurrency(reloadActs, 20) // 限制并发数为 20
++  await limitConcurrency(reloadActs, 20); // 限制并发数为 20
+ 
+-  $.log(`全部订阅, 完成!`)
+-  const endTime = new Date().getTime()
+-  const costTime = (endTime - $.startTime) / 1000
+-  $.msg($.name, `更新订阅: 完成! 🕛 ${costTime} 秒`)
++  $.log(`全部订阅, 完成!`);
++  const endTime = new Date().getTime();
++  const costTime = (endTime - $.startTime) / 1000;
++  $.msg($.name, `更新订阅: 完成! 🕛 ${costTime} 秒`);
+ }
+ 
+ function upgradeUserData() {
+@@ -1377,6 +1503,1995 @@
+   $.setjson(sessions, $.KEY_sessions)
+ }
+ 
++function uuidv4() {
++  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
++    const r = (Math.random() * 16) | 0
++    const v = c === 'x' ? r : (r & 0x3) | 0x8
++    return v.toString(16)
++  })
++}
++
++function getAllAppEntries() {
++  const entries = []
++  const usercfgs = getUserCfgs()
++  const appSubCaches = getAppSubCaches()
++  const favSet = new Set(Array.isArray(usercfgs.favapps) ? usercfgs.favapps :
++  [])
++  const curSessions = getCurSessions()
++
++  getSystemApps().forEach((app) => {
++    entries.push({
++      app,
++      isSystem: true,
++      subId: 'system',
++      subUrl: null,
++      subName: '内置应用',
++      subEnable: true,
++      isFav: favSet.has(app.id),
++      curSessionId: curSessions[app.id] || null
++    })
++  })
++
++  ;
++  (usercfgs.appsubs || []).forEach((sub) => {
++    if (!sub || !sub.url) return
++    const subcache = appSubCaches[sub.url]
++    if (subcache && Array.isArray(subcache.apps)) {
++      subcache.apps.forEach((app) => {
++        entries.push({
++          app,
++          isSystem: false,
++          subId: sub.id || subcache.id || sub.url,
++          subUrl: sub.url,
++          subName: subcache.name || sub.id || sub.url,
++          subEnable: sub.enable !== false,
++          isFav: favSet.has(app.id),
++          curSessionId: curSessions[app.id] || null
++        })
++      })
++    }
++  })
++
++  return entries
++}
++
++function findAppEntryById(appId) {
++  return getAllAppEntries().find((entry) => entry.app && entry.app.id ===
++    appId) || null
++}
++
++function normalizeStoreVal(key, val) {
++  if (val === null || val === undefined) return ''
++  if (/^@/.test(key)) return val
++  if (typeof val === 'string') return val
++  if (typeof val === 'object') return JSON.stringify(val)
++  return String(val)
++}
++
++/**
++ * ===================================
++ * MCP (Model Context Protocol) 服务端
++ * Streamable HTTP (Stateless JSON-RPC 2.0)
++ * 端点: POST /mcp
++ * ===================================
++ */
++
++function mcpJsonRpcResult(id, result) {
++  return {
++    jsonrpc: '2.0',
++    id,
++    result
++  }
++}
++
++function mcpJsonRpcError(id, code, message, data) {
++  const err = {
++    code,
++    message
++  }
++  if (data !== undefined) err.data = data
++  return {
++    jsonrpc: '2.0',
++    id: id === undefined ? null : id,
++    error: err
++  }
++}
++
++function getMcpTools() {
++  return [
++    // ===== 系统与配置 =====
++    {
++      name: 'boxjs_get_info',
++      description: '获取 BoxJs 运行环境信息与数据概览（代理客户端类型、版本、域名、应用/订阅/会话/备份数量统计）',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {},
++        additionalProperties: false
++      }
++    },
++    {
++      name: 'boxjs_get_versions',
++      description: '从远程获取 BoxJs 最新版本清单与更新说明（Release Notes），默认返回最近 5 个版本',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          limit: {
++            type: 'number',
++            description: '可选：返回最近版本条数（默认 5；传 0 返回全部）'
++          }
++        },
++        additionalProperties: false
++      }
++    },
++    {
++      name: 'boxjs_get_user_cfgs',
++      description: '读取 BoxJs 用户偏好配置（chavy_boxjs_userCfgs），含收藏应用、订阅列表、查看键、httpapi、http_backend、主题与通知设置等',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {},
++        additionalProperties: false
++      }
++    },
++    {
++      name: 'boxjs_update_user_cfg',
++      description: '按路径更新 BoxJs 用户偏好配置（chavy_boxjs_userCfgs），如 path="isMute", val=true 或 path="favapps", val=["BoxSetting"]',
++      annotations: {
++        idempotentHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          path: {
++            type: 'string',
++            description: '配置字段路径（支持点号嵌套，如 "isMute"、"theme"、"httpapi"、"viewkeys"，也可带 "usercfgs." 前缀）'
++          },
++          val: {
++            description: '要写入的新值（支持任意 JSON 类型，包括 false、0、空字符串、数组、对象）'
++          }
++        },
++        required: ['path', 'val']
++      }
++    },
++
++    // ===== 持久化数据 (KV) =====
++    {
++      name: 'boxjs_get_data',
++      description: '读取一个或多个持久化存储键的值，支持 BoxJs 的 @rootKey.nestedPath 嵌套路径语法',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: {
++            type: 'string',
++            description: '单个数据键名'
++          },
++          keys: {
++            type: 'array',
++            items: {
++              type: 'string'
++            },
++            description: '多个数据键名数组（与 key 二选一）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_set_data',
++      description: '写入一个或多个持久化存储键值对，支持 @rootKey.nestedPath 嵌套路径；传入 appId 时会同步更新该应用的当前关联会话',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: {
++            type: 'string',
++            description: '单个数据键名（与 items 二选一）'
++          },
++          val: {
++            description: '单个数据值；当 key 为 @arrKey.index 且 val 为 null 时会删除对应数组元素'
++          },
++          items: {
++            type: 'array',
++            description: '批量写入列表 [{ key, val }]',
++            items: {
++              type: 'object',
++              properties: {
++                key: {
++                  type: 'string'
++                },
++                val: {}
++              },
++              required: ['key']
++            }
++          },
++          appId: {
++            type: 'string',
++            description: '可选：应用 ID，提供后会同步更新该应用当前关联会话的数据'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_delete_data',
++      description: '清空或删除一个或多个持久化存储键（普通键置空字符串，@arrayKey.index 删除数组对应项）',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: {
++            type: 'string',
++            description: '单个数据键名'
++          },
++          keys: {
++            type: 'array',
++            items: {
++              type: 'string'
++            },
++            description: '多个数据键名数组'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_get_all_datas',
++      description: '分页读取 BoxJs 跟踪的持久化数据（内置应用、订阅应用及 gist_cache_key 中的键），默认最多返回 50 条并对超长值做截断预览；读取完整值请用 boxjs_get_data',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          keyword: {
++            type: 'string',
++            description: '可选：按 key 名不区分大小写模糊过滤'
++          },
++          onlyNonEmpty: {
++            type: 'boolean',
++            description: '可选：仅返回非空值（默认 false）'
++          },
++          includeValues: {
++            type: 'boolean',
++            description: '可选：是否包含值内容，false 时仅返回键名列表以节省上下文（默认 true）'
++          },
++          maxValueLength: {
++            type: 'number',
++            description: '可选：字符串值最大预览字符数，超出截断（默认 200；传 0 不截断）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++
++    // ===== 应用管理 =====
++    {
++      name: 'boxjs_list_apps',
++      description: '分页列出已安装应用摘要（含内置应用与订阅应用），支持按关键词、订阅、收藏状态筛选',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          keyword: {
++            type: 'string',
++            description: '可选：匹配应用 id / name / author / desc'
++          },
++          subId: {
++            type: 'string',
++            description: '可选：仅列出指定订阅 ID 的应用'
++          },
++          subUrl: {
++            type: 'string',
++            description: '可选：仅列出指定订阅 URL 的应用'
++          },
++          favOnly: {
++            type: 'boolean',
++            description: '可选：仅列出已收藏的应用（默认 false）'
++          },
++          includeSystem: {
++            type: 'boolean',
++            description: '可选：是否包含内置应用（默认 true）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_get_app',
++      description: '获取指定应用的完整定义、实时配置项与数据值、脚本列表、已保存会话及当前激活会话',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: {
++            type: 'string',
++            description: '应用 ID'
++          }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_clear_app_data',
++      description: '清空指定应用的全部或部分持久化数据键',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: {
++            type: 'string',
++            description: '应用 ID'
++          },
++          keys: {
++            type: 'array',
++            items: {
++              type: 'string'
++            },
++            description: '可选：仅清空指定的键；省略则清空该应用所有 keys 与 settings 对应键'
++          }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_toggle_fav_app',
++      description: '收藏或取消收藏指定应用',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: {
++            type: 'string',
++            description: '应用 ID'
++          },
++          fav: {
++            type: 'boolean',
++            description: '可选：true 收藏，false 取消收藏；省略则自动反转当前状态'
++          }
++        },
++        required: ['appId']
++      }
++    },
++
++    // ===== 订阅管理 =====
++    {
++      name: 'boxjs_list_subs',
++      description: '列出所有应用订阅及其缓存元信息（名称、作者、应用数、更新时间、是否为本地粘贴订阅）',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          includeApps: {
++            type: 'boolean',
++            description: '可选：是否在每个订阅下附带应用 id/name 列表（默认 false）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_add_sub',
++      description: '添加远程 BoxJs 应用订阅 URL 并立即拉取缓存',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: {
++            type: 'string',
++            description: '订阅 JSON 的 http(s) 地址'
++          },
++          id: {
++            type: 'string',
++            description: '可选：订阅 ID，省略则自动生成 UUID'
++          },
++          enable: {
++            type: 'boolean',
++            description: '可选：是否启用（默认 true）'
++          }
++        },
++        required: ['url']
++      }
++    },
++    {
++      name: 'boxjs_add_sub_raw',
++      description: '直接通过 JSON 内容添加本地订阅（无需远程 URL），需包含 id 与 apps 数组',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          json: {
++            type: 'string',
++            description: '订阅 JSON 字符串（与 subscription 二选一）'
++          },
++          subscription: {
++            type: 'object',
++            description: '订阅 JSON 对象，包含 id、name、apps 等字段（与 json 二选一）'
++          },
++          id: {
++            type: 'string',
++            description: '可选：覆盖订阅 ID'
++          },
++          name: {
++            type: 'string',
++            description: '可选：覆盖订阅名称'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_reload_sub',
++      description: '刷新指定远程订阅缓存；不传参数时刷新全部远程订阅（粘贴订阅自动跳过）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: {
++            type: 'string',
++            description: '可选：要刷新的订阅 URL'
++          },
++          id: {
++            type: 'string',
++            description: '可选：要刷新的订阅 ID'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_delete_sub',
++      description: '按 url 或 id 删除应用订阅',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: {
++            type: 'string',
++            description: '订阅 URL（与 id 二选一）'
++          },
++          id: {
++            type: 'string',
++            description: '订阅 ID（与 url 二选一）'
++          },
++          removeCache: {
++            type: 'boolean',
++            description: '可选：是否同时删除 appSubCaches 中对应缓存（默认 false）'
++          }
++        }
++      }
++    },
++
++    // ===== 会话管理 (多账号切换) =====
++    {
++      name: 'boxjs_list_sessions',
++      description: '列出已保存的应用会话及当前激活会话映射（curSessions），默认返回精简摘要，需查看具体键值时传 includeDatas=true',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: {
++            type: 'string',
++            description: '可选：仅列出指定应用的会话'
++          },
++          includeDatas: {
++            type: 'boolean',
++            description: '可选：是否包含每个会话的具体 datas 内容（默认 false）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_save_session',
++      description: '为指定应用新建一个会话快照；未传 datas 时自动快照该应用当前持久化数据',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: {
++            type: 'string',
++            description: '应用 ID'
++          },
++          name: {
++            type: 'string',
++            description: '可选：会话名称，省略则自动命名为 "会话 N"'
++          },
++          enable: {
++            type: 'boolean',
++            description: '可选：是否启用（默认 true）'
++          },
++          datas: {
++            type: 'array',
++            description: '可选：自定义会话数据 [{ key, val }]，省略则读取应用当前实时数据',
++            items: {
++              type: 'object',
++              properties: {
++                key: {
++                  type: 'string'
++                },
++                val: {}
++              },
++              required: ['key']
++            }
++          }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_update_session',
++      description: '修改已有会话的名称、启用状态或数据内容',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: {
++            type: 'string',
++            description: '会话 ID'
++          },
++          name: {
++            type: 'string',
++            description: '可选：新会话名称'
++          },
++          enable: {
++            type: 'boolean',
++            description: '可选：是否启用'
++          },
++          datas: {
++            type: 'array',
++            description: '可选：替换会话数据 [{ key, val }]',
++            items: {
++              type: 'object',
++              properties: {
++                key: {
++                  type: 'string'
++                },
++                val: {}
++              },
++              required: ['key']
++            }
++          }
++        },
++        required: ['sessionId']
++      }
++    },
++    {
++      name: 'boxjs_delete_session',
++      description: '删除指定应用会话（若该会话为当前关联会话会同步解除关联）',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: {
++            type: 'string',
++            description: '会话 ID'
++          }
++        },
++        required: ['sessionId']
++      }
++    },
++    {
++      name: 'boxjs_apply_session',
++      description: '应用（切换）指定会话到实时持久化存储：mode="link" 为关联使用（记录到 curSessions），mode="use" 为仅使用（写入数据并取消关联）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: {
++            type: 'string',
++            description: '会话 ID'
++          },
++          mode: {
++            type: 'string',
++            enum: ['link', 'use'],
++            description: '切换模式："link"（默认，关联使用）或 "use"（仅使用不关联）'
++          }
++        },
++        required: ['sessionId']
++      }
++    },
++
++    // ===== 全局备份 =====
++    {
++      name: 'boxjs_list_backups',
++      description: '列出所有全局备份索引列表（id、name、env、version、createTime、tags）',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {},
++        additionalProperties: false
++      }
++    },
++    {
++      name: 'boxjs_get_backup',
++      description: '读取指定全局备份内容，默认返回结构摘要（section="summary"）以避免 appSubCaches 过大，可按需指定区块读取',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: {
++            type: 'string',
++            description: '备份 ID'
++          },
++          section: {
++            type: 'string',
++            enum: [
++              'summary',
++              'datas',
++              'sessions',
++              'usercfgs',
++              'curSessions',
++              'appSubCaches',
++              'all'
++            ],
++            description: '可选：返回区块，默认 "summary"（各区块统计与 dataKeys 列表）；传 "datas"/"sessions"/"usercfgs"/"curSessions"/"appSubCaches"/"all" 获取对应内容'
++          }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_save_backup',
++      description: '创建当前 BoxJs 全量状态的全局备份（用户偏好、会话、订阅缓存与全部应用数据）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          name: {
++            type: 'string',
++            description: '可选：备份名称'
++          },
++          id: {
++            type: 'string',
++            description: '可选：自定义备份 ID，省略则自动生成 UUID'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_update_backup',
++      description: '重命名指定全局备份',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: {
++            type: 'string',
++            description: '备份 ID'
++          },
++          name: {
++            type: 'string',
++            description: '新的备份名称'
++          }
++        },
++        required: ['backupId', 'name']
++      }
++    },
++    {
++      name: 'boxjs_delete_backup',
++      description: '删除指定全局备份及其持久化存储数据',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: {
++            type: 'string',
++            description: '备份 ID'
++          }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_revert_backup',
++      description: '从指定全局备份还原 BoxJs 全部配置、会话、订阅缓存与应用数据',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: {
++            type: 'string',
++            description: '备份 ID'
++          }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_import_backup',
++      description: '导入一份外部全局备份 JSON 数据并添加到备份列表',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backup: {
++            description: '全局备份内容（JSON 对象或 JSON 字符串）'
++          },
++          name: {
++            type: 'string',
++            description: '可选：备份名称'
++          },
++          id: {
++            type: 'string',
++            description: '可选：备份 ID，省略则自动生成 UUID'
++          }
++        },
++        required: ['backup']
++      }
++    },
++
++    // ===== 脚本执行与 Surge 控制 =====
++    {
++      name: 'boxjs_run_script',
++      description: '在当前代理客户端环境中执行一段 JavaScript 脚本或远程脚本 URL，返回执行结果与 console.log 输出日志（脚本结束时应调用 $done()）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          script: {
++            type: 'string',
++            description: '内联 JavaScript 脚本源码（与 url 二选一）'
++          },
++          url: {
++            type: 'string',
++            description: '远程脚本的 http(s) URL（与 script 二选一）'
++          },
++          argument: {
++            description: '可选：注入给脚本的 $argument 参数（字符串或对象）'
++          },
++          timeout: {
++            type: 'number',
++            description: '可选：执行超时时间（秒，默认 20）'
++          },
++          mode: {
++            type: 'string',
++            enum: ['auto', 'eval', 'httpapi'],
++            description: '可选：执行引擎，"auto"（默认，Surge 配置有效 httpapi 时走 httpapi 否则走 eval）、"eval" 或 "httpapi"'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_surge_api',
++      description: '调用 Surge HTTP-API（仅在 Surge 且配置了 @chavy_boxjs_userCfgs.httpapi 时可用），如 path="v1/policies"、"v1/requests/recent"、"v1/modules"',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          method: {
++            type: 'string',
++            enum: ['GET', 'POST', 'PUT', 'DELETE'],
++            description: 'HTTP 方法（默认 GET）'
++          },
++          path: {
++            type: 'string',
++            description: 'Surge HTTP-API 路径，如 "v1/policies"、"v1/modules"'
++          },
++          body: {
++            description: '可选：请求体（JSON 对象或字符串）'
++          }
++        },
++        required: ['path']
++      }
++    }
++  ]
++}
++
++function getMcpResources() {
++  return [{
++      uri: 'boxjs://info',
++      name: 'BoxJs 系统概览',
++      description: '运行环境、版本号及各类数据统计',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://apps',
++      name: 'BoxJs 应用列表',
++      description: '所有内置应用与订阅应用的摘要列表',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://usercfgs',
++      name: 'BoxJs 用户偏好',
++      description: '当前 chavy_boxjs_userCfgs 配置',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://sessions',
++      name: 'BoxJs 会话列表',
++      description: '全部已保存应用会话及当前激活映射',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://backups',
++      name: 'BoxJs 全局备份列表',
++      description: '所有全局备份索引信息',
++      mimeType: 'application/json'
++    }
++  ]
++}
++
++function getMcpResourceTemplates() {
++  return [{
++      uriTemplate: 'boxjs://app/{appId}',
++      name: 'BoxJs 应用详情',
++      description: '指定应用的完整配置、数据键实时值与会话信息',
++      mimeType: 'application/json'
++    },
++    {
++      uriTemplate: 'boxjs://data/{key}',
++      name: 'BoxJs 持久化键值',
++      description: '指定持久化键的当前值（支持 URL 编码的 @key.path）',
++      mimeType: 'application/json'
++    },
++    {
++      uriTemplate: 'boxjs://backup/{backupId}',
++      name: 'BoxJs 全局备份详情',
++      description: '指定全局备份的完整备份数据',
++      mimeType: 'application/json'
++    }
++  ]
++}
++
++function getMcpToolHandlers() {
++  return {
++    boxjs_get_info() {
++      const boxdata = getBoxData()
++      const allApps = getAllAppEntries()
++      return {
++        env: boxdata.syscfgs.env,
++        version: boxdata.syscfgs.version,
++        versionType: boxdata.syscfgs.versionType,
++        host: $.getdata($.KEY_boxjs_host) || getHost($request.url),
++        counts: {
++          sysApps: boxdata.sysapps.length,
++          subscriptions: boxdata.usercfgs.appsubs.length,
++          subscribedApps: allApps.filter((e) => !e.isSystem).length,
++          totalApps: allApps.length,
++          favApps: (boxdata.usercfgs.favapps || []).length,
++          sessions: boxdata.sessions.length,
++          backups: boxdata.globalbaks.length,
++          trackedKeys: Object.keys(boxdata.datas).length
++        }
++      }
++    },
++
++    async boxjs_get_versions(args) {
++      const resp = await $.http.get($.ver)
++      const parsed = $.toObj(resp && resp.body)
++      if (!parsed) {
++        throw new Error('获取 BoxJs 版本清单失败')
++      }
++      if (Array.isArray(parsed.releases)) {
++        const limit =
++          args.limit === undefined || args.limit === null ?
++          5 :
++          Math.max(0, Number(args.limit) || 0)
++        const releases =
++          limit > 0 ? parsed.releases.slice(0, limit) : parsed.releases
++        return {
++          total: parsed.releases.length,
++          returned: releases.length,
++          releases
++        }
++      }
++      return parsed
++    },
++
++    boxjs_get_user_cfgs() {
++      return getUserCfgs()
++    },
++
++    boxjs_update_user_cfg(args) {
++      if (!args.path || typeof args.path !== 'string') {
++        throw new Error('缺少必填参数 path')
++      }
++      if (!Object.prototype.hasOwnProperty.call(args, 'val')) {
++        throw new Error('缺少必填参数 val')
++      }
++      const cleanPath = args.path.replace(/^usercfgs\./, '')
++      if (!cleanPath) {
++        throw new Error('无效的配置路径 path')
++      }
++      const usercfgs = getUserCfgs()
++      update(usercfgs, cleanPath, args.val)
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      return {
++        path: cleanPath,
++        val: args.val
++      }
++    },
++
++    boxjs_get_data(args) {
++      if (Array.isArray(args.keys) && args.keys.length > 0) {
++        const datas = {}
++        args.keys.forEach((k) => {
++          const v = $.getdata(k)
++          datas[k] = v === undefined ? null : v
++        })
++        return {
++          datas
++        }
++      }
++      if (typeof args.key === 'string' && args.key.length > 0) {
++        const v = $.getdata(args.key)
++        return {
++          key: args.key,
++          val: v === undefined ? null : v
++        }
++      }
++      throw new Error('请提供 key 或非空 keys 数组')
++    },
++
++    boxjs_set_data(args) {
++      let items = []
++      if (Array.isArray(args.items) && args.items.length > 0) {
++        items = args.items
++      } else if (typeof args.key === 'string' && args.key.length > 0) {
++        items = [{
++          key: args.key,
++          val: args.val
++        }]
++      } else {
++        throw new Error('请提供 key 或非空 items 数组')
++      }
++      const written = []
++      items.forEach((dat) => {
++        if (!dat || typeof dat.key !== 'string' || !dat.key) return
++        if (dat.val === null) {
++          if (/^@[^.]+\.[^.]+$/.test(dat.key)) {
++            dealKey(dat.key)
++          } else {
++            $.setdata('', dat.key)
++          }
++        } else {
++          $.setdata(normalizeStoreVal(dat.key, dat.val), dat.key)
++        }
++        written.push({
++          key: dat.key,
++          val: $.getdata(dat.key)
++        })
++      })
++      if (args.appId) {
++        const curSessions = getCurSessions()
++        const curSessionId = curSessions[args.appId]
++        if (curSessionId) {
++          const sessions = getAppSessions()
++          const session = sessions.find((s) => s && s.id === curSessionId)
++          if (session) {
++            const merged = Array.isArray(session.datas) ?
++              session.datas.slice() :
++              []
++            written.forEach((w) => {
++              const idx = merged.findIndex((d) => d && d.key === w.key)
++              if (idx > -1) merged[idx] = {
++                key: w.key,
++                val: w.val
++              }
++              else merged.push({
++                key: w.key,
++                val: w.val
++              })
++            })
++            session.datas = merged
++            $.setjson(sessions, $.KEY_sessions)
++          }
++        }
++      }
++      return {
++        count: written.length,
++        items: written
++      }
++    },
++
++    boxjs_delete_data(args) {
++      const keys = Array.isArray(args.keys) ?
++        args.keys :
++        typeof args.key === 'string' && args.key ?
++        [args.key] :
++        []
++      if (keys.length === 0) {
++        throw new Error('请提供 key 或非空 keys 数组')
++      }
++      keys.forEach((k) => {
++        if (/^@[^.]+\.\d+$/.test(k)) {
++          dealKey(k)
++        } else {
++          $.setdata('', k)
++        }
++      })
++      return {
++        deleted: keys
++      }
++    },
++
++    boxjs_get_all_datas(args) {
++      const boxdata = getBoxData()
++      const kw = args.keyword ? String(args.keyword).toLowerCase() : ''
++      const onlyNonEmpty = Boolean(args.onlyNonEmpty)
++      const includeValues = args.includeValues !== false
++      const maxLen =
++        args.maxValueLength === undefined || args.maxValueLength === null ?
++        200 :
++        Math.max(0, Number(args.maxValueLength) || 0)
++      const limit =
++        args.limit === undefined || args.limit === null ?
++        50 :
++        Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++
++      const matchedKeys = Object.keys(boxdata.datas).filter((k) => {
++        if (kw && !k.toLowerCase().includes(kw)) return false
++        const v = boxdata.datas[k]
++        if (onlyNonEmpty && (v === null || v === undefined || v === '')) {
++          return false
++        }
++        return true
++      })
++      const total = matchedKeys.length
++      const pageKeys =
++        limit > 0 ? matchedKeys.slice(offset, offset + limit) : matchedKeys
++        .slice(offset)
++      const hasMore = offset + pageKeys.length < total
++
++      if (!includeValues) {
++        return {
++          total,
++          offset,
++          returned: pageKeys.length,
++          hasMore,
++          keys: pageKeys
++        }
++      }
++      const datas = {}
++      pageKeys.forEach((k) => {
++        const v = boxdata.datas[k]
++        if (maxLen > 0 && typeof v === 'string' && v.length > maxLen) {
++          datas[k] =
++            `${v.slice(0, maxLen)}...(truncated, total ${v.length} chars)`
++        } else {
++          datas[k] = v
++        }
++      })
++      return {
++        total,
++        offset,
++        returned: pageKeys.length,
++        hasMore,
++        datas
++      }
++    },
++
++    boxjs_list_apps(args) {
++      const kw = args.keyword ? String(args.keyword).toLowerCase() : ''
++      const includeSystem = args.includeSystem !== false
++      const favOnly = Boolean(args.favOnly)
++      const limit =
++        args.limit === undefined || args.limit === null ?
++        50 :
++        Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++      const entries = getAllAppEntries().filter((entry) => {
++        if (!includeSystem && entry.isSystem) return false
++        if (favOnly && !entry.isFav) return false
++        if (args.subId && entry.subId !== args.subId) return false
++        if (args.subUrl && entry.subUrl !== args.subUrl) return false
++        if (kw) {
++          const a = entry.app
++          const hay = [
++              a.id,
++              a.name,
++              a.author,
++              a.desc,
++              Array.isArray(a.descs) ? a.descs.join(' ') : ''
++            ]
++            .filter(Boolean)
++            .join(' ')
++            .toLowerCase()
++          if (!hay.includes(kw)) return false
++        }
++        return true
++      })
++      const total = entries.length
++      const page =
++        limit > 0 ? entries.slice(offset, offset + limit) : entries.slice(
++          offset)
++      return {
++        total,
++        offset,
++        returned: page.length,
++        hasMore: offset + page.length < total,
++        apps: page.map((e) => ({
++          id: e.app.id,
++          name: e.app.name,
++          author: e.app.author || null,
++          repo: e.app.repo || null,
++          isSystem: e.isSystem,
++          subId: e.subId,
++          subUrl: e.subUrl,
++          subName: e.subName,
++          subEnable: e.subEnable,
++          isFav: e.isFav,
++          keysCount: Array.isArray(e.app.keys) ? e.app.keys.length : 0,
++          settingsCount: Array.isArray(e.app.settings) ? e.app.settings
++            .length : 0,
++          scriptsCount: (Array.isArray(e.app.scripts) ? e.app.scripts
++              .length : 0) +
++            (e.app.script ? 1 : 0),
++          curSessionId: e.curSessionId
++        }))
++      }
++    },
++
++    boxjs_get_app(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      if (!entry) throw new Error(`未找到应用: ${args.appId}`)
++      const app = entry.app
++      const datas = getAppDatas(app)
++      const sessions = getAppSessions()
++        .filter((s) => s && s.appId === app.id)
++        .map((s) => ({
++          id: s.id,
++          name: s.name,
++          enable: s.enable,
++          createTime: s.createTime,
++          datasCount: Array.isArray(s.datas) ? s.datas.length : 0
++        }))
++      return {
++        id: app.id,
++        name: app.name,
++        author: app.author || null,
++        repo: app.repo || null,
++        desc: app.desc || null,
++        descs: app.descs || null,
++        isSystem: entry.isSystem,
++        subId: entry.subId,
++        subUrl: entry.subUrl,
++        subName: entry.subName,
++        isFav: entry.isFav,
++        curSessionId: entry.curSessionId,
++        keys: app.keys || [],
++        settings: app.settings || [],
++        script: app.script || null,
++        scripts: app.scripts || [],
++        datas,
++        sessions
++      }
++    },
++
++    boxjs_clear_app_data(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      if (!entry) throw new Error(`未找到应用: ${args.appId}`)
++      const app = entry.app
++      const appKeys = new Set()
++      if (Array.isArray(app.keys)) app.keys.forEach((k) => appKeys.add(k))
++      if (Array.isArray(app.settings)) {
++        app.settings.forEach((s) => s && s.id && appKeys.add(s.id))
++      }
++      const targetKeys =
++        Array.isArray(args.keys) && args.keys.length > 0 ?
++        args.keys.filter((k) => appKeys.has(k)) :
++        Array.from(appKeys)
++      targetKeys.forEach((k) => $.setdata('', k))
++      return {
++        appId: app.id,
++        clearedKeys: targetKeys
++      }
++    },
++
++    boxjs_toggle_fav_app(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const usercfgs = getUserCfgs()
++      const favapps = Array.isArray(usercfgs.favapps) ?
++        usercfgs.favapps.slice() :
++        []
++      const idx = favapps.indexOf(args.appId)
++      const targetFav =
++        typeof args.fav === 'boolean' ? args.fav : idx === -1
++      if (targetFav && idx === -1) {
++        favapps.push(args.appId)
++      } else if (!targetFav && idx > -1) {
++        favapps.splice(idx, 1)
++      }
++      usercfgs.favapps = favapps
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      return {
++        appId: args.appId,
++        isFav: targetFav,
++        favapps
++      }
++    },
++
++    boxjs_list_subs(args) {
++      const usercfgs = getUserCfgs()
++      const appSubCaches = getAppSubCaches()
++      const includeApps = Boolean(args.includeApps)
++      const subs = (usercfgs.appsubs || []).map((sub) => {
++        const cache = appSubCaches[sub.url] || null
++        const isRaw = !/^https?:\/\//i.test(sub.url || '')
++        const item = {
++          id: sub.id || (cache && cache.id) || sub.url,
++          url: sub.url,
++          enable: sub.enable !== false,
++          isRaw,
++          name: (cache && cache.name) || null,
++          author: (cache && cache.author) || null,
++          repo: (cache && cache.repo) || null,
++          updateTime: (cache && cache.updateTime) || null,
++          cached: Boolean(cache),
++          appCount: cache && Array.isArray(cache.apps) ? cache.apps
++            .length : 0
++        }
++        if (includeApps && cache && Array.isArray(cache.apps)) {
++          item.apps = cache.apps.map((a) => ({
++            id: a.id,
++            name: a.name
++          }))
++        }
++        return item
++      })
++      return {
++        total: subs.length,
++        subs
++      }
++    },
++
++    async boxjs_add_sub(args) {
++      if (!args.url || typeof args.url !== 'string') {
++        throw new Error('缺少必填参数 url')
++      }
++      const usercfgs = getUserCfgs()
++      const existing = usercfgs.appsubs.find((s) => s && s.url === args.url)
++      const sub = existing || {
++        id: args.id || uuidv4(),
++        url: args.url,
++        enable: args.enable !== false
++      }
++      if (!existing) {
++        usercfgs.appsubs.push(sub)
++        $.setjson(usercfgs, $.KEY_usercfgs)
++      }
++      await reloadAppSubCache(sub.url)
++      const cache = getAppSubCaches()[sub.url] || null
++      return {
++        id: sub.id,
++        url: sub.url,
++        enable: sub.enable,
++        cached: Boolean(cache),
++        name: (cache && cache.name) || null,
++        appCount: cache && Array.isArray(cache.apps) ? cache.apps.length : 0
++      }
++    },
++
++    boxjs_add_sub_raw(args) {
++      const res = addAppSubRawCore(args)
++      if (!res.ok) throw new Error(res.message)
++      return {
++        id: res.id,
++        name: res.name,
++        appCount: res.appCount
++      }
++    },
++
++    async boxjs_reload_sub(args) {
++      const usercfgs = getUserCfgs()
++      if (args.url || args.id) {
++        const matched = usercfgs.appsubs.find(
++          (s) => s && (s.url === args.url || s.id === args.id)
++        )
++        const targetUrl = args.url || (matched && matched.url)
++        if (!targetUrl) {
++          throw new Error(`未找到订阅: ${args.id || args.url}`)
++        }
++        if (!/^https?:\/\//i.test(targetUrl)) {
++          return {
++            url: targetUrl,
++            skipped: true,
++            reason: '粘贴导入的本地订阅无远程地址，已跳过刷新'
++          }
++        }
++        await reloadAppSubCache(targetUrl)
++        const cache = getAppSubCaches()[targetUrl] || null
++        return {
++          url: targetUrl,
++          reloaded: true,
++          cached: Boolean(cache),
++          appCount: cache && Array.isArray(cache.apps) ? cache.apps.length :
++            0,
++          updateTime: (cache && cache.updateTime) || null
++        }
++      }
++      await reloadAppSubCaches()
++      return {
++        reloadedAll: true,
++        subCount: usercfgs.appsubs.length
++      }
++    },
++
++    boxjs_delete_sub(args) {
++      if (!args.url && !args.id) {
++        throw new Error('请提供 url 或 id')
++      }
++      const usercfgs = getUserCfgs()
++      const removed = []
++      usercfgs.appsubs = usercfgs.appsubs.filter((e) => {
++        if (!e) return false
++        const hit =
++          (args.url && e.url === args.url) || (args.id && e.id === args.id)
++        if (hit) removed.push(e)
++        return !hit
++      })
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      if (args.removeCache && removed.length > 0) {
++        const subcaches = getAppSubCaches()
++        removed.forEach((r) => {
++          if (r.url) delete subcaches[r.url]
++        })
++        $.setjson(subcaches, $.KEY_app_subCaches)
++      }
++      return {
++        removedCount: removed.length,
++        removed,
++        remainingCount: usercfgs.appsubs.length
++      }
++    },
++
++    boxjs_list_sessions(args) {
++      const includeDatas = Boolean(args.includeDatas)
++      const limit =
++        args.limit === undefined || args.limit === null ?
++        50 :
++        Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++      let sessions = getAppSessions()
++      if (args.appId) {
++        sessions = sessions.filter((s) => s && s.appId === args.appId)
++      }
++      const total = sessions.length
++      const page =
++        limit > 0 ? sessions.slice(offset, offset + limit) : sessions.slice(
++          offset)
++      const curSessions = getCurSessions()
++      return {
++        curSessions: args.appId ?
++          {
++            [args.appId]: curSessions[args.appId] || null
++          } :
++          curSessions,
++        total,
++        offset,
++        returned: page.length,
++        hasMore: offset + page.length < total,
++        sessions: includeDatas ?
++          page :
++          page.map((s) => ({
++            id: s.id,
++            name: s.name,
++            appId: s.appId,
++            appName: s.appName,
++            enable: s.enable,
++            createTime: s.createTime,
++            datasCount: Array.isArray(s.datas) ? s.datas.length : 0
++          }))
++      }
++    },
++
++    boxjs_save_session(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      const sessions = getAppSessions()
++      const existingForApp = sessions.filter((s) => s && s.appId === args.appId)
++      let datas = Array.isArray(args.datas) ? args.datas : null
++      if (!datas) {
++        if (!entry) {
++          throw new Error(`未找到应用 ${args.appId}，且未手动提供 datas`)
++        }
++        const liveMap = getAppDatas(entry.app)
++        datas = Object.keys(liveMap).map((key) => ({
++          key,
++          val: liveMap[key] === null || liveMap[key] === undefined ? '' :
++            liveMap[key]
++        }))
++      }
++      const session = {
++        id: uuidv4(),
++        name: args.name || `会话 ${existingForApp.length + 1}`,
++        appId: args.appId,
++        appName: (entry && entry.app.name) || args.appId,
++        enable: args.enable !== false,
++        createTime: new Date(),
++        datas
++      }
++      sessions.push(session)
++      $.setjson(sessions, $.KEY_sessions)
++      return session
++    },
++
++    boxjs_update_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const sessions = getAppSessions()
++      const session = sessions.find((s) => s && s.id === args.sessionId)
++      if (!session) throw new Error(`未找到会话: ${args.sessionId}`)
++      if (typeof args.name === 'string') session.name = args.name
++      if (typeof args.enable === 'boolean') session.enable = args.enable
++      if (Array.isArray(args.datas)) {
++        session.datas = args.datas.map((d) => ({
++          key: d.key,
++          val: d.val === null || d.val === undefined ? '' : d.val
++        }))
++      }
++      $.setjson(sessions, $.KEY_sessions)
++      return session
++    },
++
++    boxjs_delete_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const sessions = getAppSessions()
++      const idx = sessions.findIndex((s) => s && s.id === args.sessionId)
++      if (idx === -1) throw new Error(`未找到会话: ${args.sessionId}`)
++      const [removed] = sessions.splice(idx, 1)
++      $.setjson(sessions, $.KEY_sessions)
++      const curSessions = getCurSessions()
++      if (removed && curSessions[removed.appId] === args.sessionId) {
++        delete curSessions[removed.appId]
++        $.setjson(curSessions, $.KEY_cursessions)
++      }
++      return {
++        deletedSessionId: args.sessionId,
++        remainingCount: sessions.length
++      }
++    },
++
++    boxjs_apply_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const mode = args.mode === 'use' ? 'use' : 'link'
++      const sessions = getAppSessions()
++      const session = sessions.find((s) => s && s.id === args.sessionId)
++      if (!session) throw new Error(`未找到会话: ${args.sessionId}`)
++      const appliedKeys = [];
++      (session.datas || []).forEach((dat) => {
++        if (!dat || !dat.key) return
++        $.setdata(normalizeStoreVal(dat.key, dat.val), dat.key)
++        appliedKeys.push(dat.key)
++      })
++      const curSessions = getCurSessions()
++      if (mode === 'link') {
++        curSessions[session.appId] = session.id
++      } else {
++        delete curSessions[session.appId]
++      }
++      $.setjson(curSessions, $.KEY_cursessions)
++      return {
++        sessionId: session.id,
++        sessionName: session.name,
++        appId: session.appId,
++        mode,
++        appliedKeys
++      }
++    },
++
++    boxjs_list_backups() {
++      const backups = getGlobalBaks()
++      return {
++        total: backups.length,
++        backups
++      }
++    },
++
++    boxjs_get_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backups = getGlobalBaks()
++      const meta = backups.find((b) => b && b.id === args.backupId) || null
++      const data = $.getjson(args.backupId, null)
++      if (!meta && !data) {
++        throw new Error(`未找到全局备份: ${args.backupId}`)
++      }
++      const section = args.section || 'summary'
++      if (!data || typeof data !== 'object' || section === 'all') {
++        return {
++          backup: meta,
++          section,
++          data
++        }
++      }
++      const {
++        chavy_boxjs_sysCfgs,
++        chavy_boxjs_sysApps,
++        chavy_boxjs_sessions,
++        chavy_boxjs_userCfgs,
++        chavy_boxjs_cur_sessions,
++        chavy_boxjs_app_subCaches,
++        ...datas
++      } = data
++      if (section === 'datas') return {
++        backup: meta,
++        section,
++        datas
++      }
++      if (section === 'sessions') {
++        return {
++          backup: meta,
++          section,
++          sessions: chavy_boxjs_sessions || []
++        }
++      }
++      if (section === 'usercfgs') {
++        return {
++          backup: meta,
++          section,
++          usercfgs: chavy_boxjs_userCfgs || null
++        }
++      }
++      if (section === 'curSessions') {
++        return {
++          backup: meta,
++          section,
++          curSessions: chavy_boxjs_cur_sessions || {}
++        }
++      }
++      if (section === 'appSubCaches') {
++        return {
++          backup: meta,
++          section,
++          appSubCaches: chavy_boxjs_app_subCaches || {}
++        }
++      }
++      const dataKeys = Object.keys(datas)
++      return {
++        backup: meta,
++        section: 'summary',
++        summary: {
++          hasUserCfgs: Boolean(chavy_boxjs_userCfgs),
++          sessionsCount: Array.isArray(chavy_boxjs_sessions) ?
++            chavy_boxjs_sessions.length :
++            0,
++          curSessionsCount: chavy_boxjs_cur_sessions &&
++            typeof chavy_boxjs_cur_sessions === 'object' ?
++            Object.keys(chavy_boxjs_cur_sessions).length :
++            0,
++          appSubCachesCount: chavy_boxjs_app_subCaches &&
++            typeof chavy_boxjs_app_subCaches === 'object' ?
++            Object.keys(chavy_boxjs_app_subCaches).length :
++            0,
++          dataKeysCount: dataKeys.length,
++          dataKeys
++        }
++      }
++    },
++
++    boxjs_save_backup(args) {
++      const backups = getGlobalBaks()
++      const boxdata = getBoxData()
++      const syscfgs = boxdata.syscfgs
++      const backup = {
++        id: args.id || uuidv4(),
++        name: args.name || `全局备份 ${backups.length + 1}`,
++        env: syscfgs.env,
++        version: syscfgs.version,
++        versionType: syscfgs.versionType,
++        createTime: new Date(),
++        tags: [syscfgs.env, syscfgs.version, syscfgs.versionType]
++      }
++      const backupData = {}
++      backupData['chavy_boxjs_userCfgs'] = boxdata.usercfgs
++      backupData['chavy_boxjs_sessions'] = boxdata.sessions
++      backupData['chavy_boxjs_cur_sessions'] = boxdata.curSessions
++      backupData['chavy_boxjs_app_subCaches'] = boxdata.appSubCaches
++      Object.assign(backupData, boxdata.datas)
++      backups.push(backup)
++      $.setjson(backups, $.KEY_backups)
++      $.setjson(backupData, backup.id)
++      return backup
++    },
++
++    boxjs_update_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      if (typeof args.name !== 'string' || !args.name) {
++        throw new Error('缺少必填参数 name')
++      }
++      const backups = getGlobalBaks()
++      const backup = backups.find((b) => b && b.id === args.backupId)
++      if (!backup) throw new Error(`未找到全局备份: ${args.backupId}`)
++      backup.name = args.name
++      $.setjson(backups, $.KEY_backups)
++      return backup
++    },
++
++    boxjs_delete_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backups = getGlobalBaks()
++      const idx = backups.findIndex((b) => b && b.id === args.backupId)
++      if (idx === -1) throw new Error(`未找到全局备份: ${args.backupId}`)
++      backups.splice(idx, 1)
++      $.setdata('', args.backupId)
++      $.setjson(backups, $.KEY_backups)
++      return {
++        deletedBackupId: args.backupId,
++        remainingCount: backups.length
++      }
++    },
++
++    boxjs_revert_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backup = $.getjson(args.backupId, null)
++      if (!backup || typeof backup !== 'object') {
++        throw new Error(`未找到全局备份数据: ${args.backupId}`)
++      }
++      const {
++        chavy_boxjs_sysCfgs,
++        chavy_boxjs_sysApps,
++        chavy_boxjs_sessions,
++        chavy_boxjs_userCfgs,
++        chavy_boxjs_cur_sessions,
++        chavy_boxjs_app_subCaches,
++        ...datas
++      } = backup
++      if (chavy_boxjs_sessions !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_sessions), $.KEY_sessions)
++      }
++      if (chavy_boxjs_userCfgs !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_userCfgs), $.KEY_usercfgs)
++      }
++      if (chavy_boxjs_cur_sessions !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_cur_sessions), $.KEY_cursessions)
++      }
++      if (chavy_boxjs_app_subCaches !== undefined) {
++        $.setdata(
++          JSON.stringify(chavy_boxjs_app_subCaches),
++          $.KEY_app_subCaches
++        )
++      }
++      const isNull = (val) => [undefined, null, 'null', 'undefined', '']
++        .includes(val)
++      const dataKeys = Object.keys(datas)
++      dataKeys.forEach((datkey) =>
++        $.setdata(isNull(datas[datkey]) ? '' : `${datas[datkey]}`, datkey)
++      )
++      return {
++        revertedBackupId: args.backupId,
++        restoredKeyCount: dataKeys.length
++      }
++    },
++
++    boxjs_import_backup(args) {
++      if (args.backup === undefined || args.backup === null) {
++        throw new Error('缺少必填参数 backup')
++      }
++      const backupData =
++        typeof args.backup === 'string' ? $.toObj(args.backup) : args.backup
++      if (
++        !backupData ||
++        typeof backupData !== 'object' ||
++        Array.isArray(backupData)
++      ) {
++        throw new Error('backup 必须是合法的 JSON 对象')
++      }
++      const backups = getGlobalBaks()
++      const syscfgs = getSystemCfgs()
++      const backup = {
++        id: args.id || uuidv4(),
++        name: args.name || `全局备份 ${backups.length + 1}`,
++        env: syscfgs.env,
++        version: syscfgs.version,
++        versionType: syscfgs.versionType,
++        createTime: new Date(),
++        tags: [syscfgs.env, syscfgs.version, syscfgs.versionType]
++      }
++      backups.push(backup)
++      $.setjson(backups, $.KEY_backups)
++      $.setjson(backupData, backup.id)
++      return backup
++    },
++
++    async boxjs_run_script(args) {
++      if (!args.script && !args.url) {
++        throw new Error('请提供 script（内联源码）或 url（远程脚本地址）')
++      }
++      return await runScriptCore({
++        script: args.script,
++        url: args.url,
++        isRemote: !args.script && Boolean(args.url),
++        argument: args.argument,
++        timeout: args.timeout,
++        mode: args.mode || 'auto'
++      })
++    },
++
++    async boxjs_surge_api(args) {
++      if (!args.path) throw new Error('缺少必填参数 path')
++      return await surgeApiCore({
++        method: args.method || 'GET',
++        path: args.path,
++        body: args.body
++      })
++    }
++  }
++}
++
++function readMcpResource(uri) {
++  const handlers = getMcpToolHandlers()
++  if (uri === 'boxjs://info') return handlers.boxjs_get_info({})
++  if (uri === 'boxjs://apps') return handlers.boxjs_list_apps({})
++  if (uri === 'boxjs://usercfgs') return handlers.boxjs_get_user_cfgs({})
++  if (uri === 'boxjs://sessions') return handlers.boxjs_list_sessions({})
++  if (uri === 'boxjs://backups') return handlers.boxjs_list_backups({})
++
++  const appMatch = /^boxjs:\/\/app\/(.+)$/.exec(uri)
++  if (appMatch) {
++    return handlers.boxjs_get_app({
++      appId: decodeURIComponent(appMatch[1])
++    })
++  }
++  const dataMatch = /^boxjs:\/\/data\/(.+)$/.exec(uri)
++  if (dataMatch) {
++    return handlers.boxjs_get_data({
++      key: decodeURIComponent(dataMatch[1])
++    })
++  }
++  const backupMatch = /^boxjs:\/\/backup\/(.+)$/.exec(uri)
++  if (backupMatch) {
++    return handlers.boxjs_get_backup({
++      backupId: decodeURIComponent(backupMatch[1])
++    })
++  }
++  throw new Error(`未知的资源 URI: ${uri}`)
++}
++
++async function dispatchMcpMessage(msg) {
++  if (
++    !msg ||
++    typeof msg !== 'object' ||
++    Array.isArray(msg) ||
++    msg.jsonrpc !== '2.0' ||
++    typeof msg.method !== 'string'
++  ) {
++    return mcpJsonRpcError(
++      msg && typeof msg === 'object' ? msg.id : null,
++      -32600,
++      'Invalid Request'
++    )
++  }
++
++  const isNotification = !Object.prototype.hasOwnProperty.call(msg, 'id') ||
++    msg.id === undefined
++  const params = msg.params || {}
++
++  if (isNotification) {
++    // 通知类消息（如 notifications/initialized、notifications/cancelled）无需响应体
++    return null
++  }
++
++  switch (msg.method) {
++    case 'initialize': {
++      const supportedVersions = [
++        '2025-11-25',
++        '2025-06-18',
++        '2025-03-26',
++        '2024-11-05'
++      ]
++      const reqVer = params.protocolVersion
++      const protocolVersion = supportedVersions.includes(reqVer) ?
++        reqVer :
++        '2025-03-26'
++      return mcpJsonRpcResult(msg.id, {
++        protocolVersion,
++        capabilities: {
++          tools: {
++            listChanged: false
++          },
++          resources: {
++            subscribe: false,
++            listChanged: false
++          }
++        },
++        serverInfo: {
++          name: 'boxjs',
++          version: $.version
++        },
++        instructions: 'BoxJs MCP Server running inside the proxy rewrite script. Manage BoxJs persistent key-value data, apps, subscriptions, sessions, global backups, user preferences, Surge HTTP-API, and run scripts directly in the proxy runtime.'
++      })
++    }
++
++    case 'ping':
++      return mcpJsonRpcResult(msg.id, {})
++
++    case 'tools/list':
++      return mcpJsonRpcResult(msg.id, {
++        tools: getMcpTools()
++      })
++
++    case 'tools/call': {
++      const toolName = params.name
++      const toolArgs = params.arguments || {}
++      const handlers = getMcpToolHandlers()
++      if (
++        typeof toolName !== 'string' ||
++        !Object.prototype.hasOwnProperty.call(handlers, toolName)
++      ) {
++        return mcpJsonRpcError(msg.id, -32602, `Unknown tool: ${toolName}`)
++      }
++      try {
++        const result = await handlers[toolName](toolArgs)
++        const text =
++          typeof result === 'string' ?
++          result :
++          JSON.stringify(result === undefined ? null : result, null, 2)
++        return mcpJsonRpcResult(msg.id, {
++          content: [{
++            type: 'text',
++            text
++          }],
++          isError: false
++        })
++      } catch (e) {
++        const errMsg = e && e.message ? e.message : String(e)
++        return mcpJsonRpcResult(msg.id, {
++          content: [{
++            type: 'text',
++            text: errMsg
++          }],
++          isError: true
++        })
++      }
++    }
++
++    case 'resources/list':
++      return mcpJsonRpcResult(msg.id, {
++        resources: getMcpResources()
++      })
++
++    case 'resources/templates/list':
++      return mcpJsonRpcResult(msg.id, {
++        resourceTemplates: getMcpResourceTemplates()
++      })
++
++    case 'resources/read': {
++      const uri = params.uri
++      if (typeof uri !== 'string' || !uri) {
++        return mcpJsonRpcError(msg.id, -32602, 'Invalid params: missing uri')
++      }
++      try {
++        const data = readMcpResource(uri)
++        return mcpJsonRpcResult(msg.id, {
++          contents: [{
++            uri,
++            mimeType: 'application/json',
++            text: JSON.stringify(data, null, 2)
++          }]
++        })
++      } catch (e) {
++        return mcpJsonRpcError(
++          msg.id,
++          -32002,
++          e && e.message ? e.message : String(e)
++        )
++      }
++    }
++
++    case 'prompts/list':
++      return mcpJsonRpcResult(msg.id, {
++        prompts: []
++      })
++
++    default:
++      return mcpJsonRpcError(
++        msg.id,
++        -32601,
++        `Method not found: ${msg.method}`
++      )
++  }
++}
++
++async function handleMcp() {
++  $.mcpStatus = 200
++  $.mcpHeaders = {}
++  $.mcpBody = ''
++
++  try {
++    if (!$.isPost) {
++      $.mcpStatus = 405
++      $.mcpHeaders = {
++        Allow: 'POST, OPTIONS'
++      }
++      $.mcpBody = $.toStr(
++        mcpJsonRpcError(
++          null,
++          -32000,
++          'Method Not Allowed: stateless MCP server only accepts POST'
++        )
++      )
++      return
++    }
++
++    let payload = null
++    if (typeof $request.body === 'string') {
++      try {
++        payload = JSON.parse($request.body)
++      } catch {
++        $.mcpBody = $.toStr(mcpJsonRpcError(null, -32700, 'Parse error'))
++        return
++      }
++    } else if ($request.body && typeof $request.body === 'object') {
++      payload = $request.body
++    } else {
++      $.mcpBody = $.toStr(mcpJsonRpcError(null, -32700, 'Parse error'))
++      return
++    }
++
++    if (Array.isArray(payload)) {
++      if (payload.length === 0) {
++        $.mcpBody = $.toStr(mcpJsonRpcError(null, -32600, 'Invalid Request'))
++        return
++      }
++      const responses = []
++      for (const item of payload) {
++        const resp = await dispatchMcpMessage(item)
++        if (resp !== null) responses.push(resp)
++      }
++      if (responses.length === 0) {
++        $.mcpStatus = 202
++        $.mcpBody = ''
++      } else {
++        $.mcpBody = $.toStr(responses)
++      }
++      return
++    }
++
++    const resp = await dispatchMcpMessage(payload)
++    if (resp === null) {
++      $.mcpStatus = 202
++      $.mcpBody = ''
++    } else {
++      $.mcpBody = $.toStr(resp)
++    }
++  } catch (e) {
++    $.logErr(e)
++    $.mcpStatus = 200
++    $.mcpBody = $.toStr(
++      mcpJsonRpcError(null, -32603, e && e.message ? e.message : String(e))
++    )
++  }
++}
++
+ /**
+  * ===================================
+  * 结束类函数
+@@ -1386,6 +3501,7 @@
+   // 记录当前使用哪个域名访问
+   $.setdata(getHost($request.url), $.KEY_boxjs_host)
+   if ($.isOptions) doneOptions()
++  else if ($.isMcp) doneMcp()
+   else if ($.isPage) donePage()
+   else if ($.isQuery) doneQuery()
+   else if ($.isApi) doneApi()
+@@ -1396,7 +3512,8 @@
+   return Object.assign({
+       'Access-Control-Allow-Origin': '*',
+       'Access-Control-Allow-Methods': 'POST,GET,OPTIONS,PUT,DELETE',
+-      'Access-Control-Allow-Headers': 'Origin, X-Requested-With, Content-Type, Accept'
++      'Access-Control-Allow-Headers': 'Origin, X-Requested-With, Content-Type, Accept, Authorization, Mcp-Session-Id, MCP-Protocol-Version',
++      'Access-Control-Expose-Headers': 'Mcp-Session-Id, MCP-Protocol-Version'
+     },
+     mixHeaders
+   )
+@@ -1426,6 +3543,43 @@
+   })
+ }
+ 
++function doneMcp() {
++  const status = $.mcpStatus || 200
++  const statusTextMap = {
++    200: 'OK',
++    202: 'Accepted',
++    400: 'Bad Request',
++    405: 'Method Not Allowed'
++  }
++  const headers = getBaseDoneHeaders(
++    Object.assign(
++      status === 202 ?
++      {} :
++      {
++        'Content-Type': 'application/json; charset=utf-8'
++      },
++      $.mcpHeaders || {}
++    )
++  )
++  const body = $.mcpBody === undefined || $.mcpBody === null ? '' : $.mcpBody
++  if ($.isQuanX()) {
++    const statusText = statusTextMap[status] || 'OK'
++    $.done({
++      status: `HTTP/1.1 ${status} ${statusText}`,
++      headers,
++      body
++    })
++  } else {
++    $.done({
++      response: {
++        status,
++        headers,
++        body
++      }
++    })
++  }
++}
++
+ function donePage() {
+   const headers = getHtmlDoneHeaders()
+   if ($.isQuanX()) $.done({
+
+```
+</details>
+- 原始 Res/vendor/source/chavyleung/js/chavy.boxjs.js · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -3,7 +3,7 @@
+ // 为 eval 准备的上下文环境
+ const $eval_env = {}
+ 
+-$.version = '0.19.30'
++$.version = '0.20.0'
+ $.versionType = 'beta'
+ 
+ // 发出的请求需要需要 Surge、QuanX 的 rewrite
+@@ -67,21 +67,24 @@
+       }, {})
+     : {}
+ 
++  const reqMethod = ($request.method || '').toUpperCase()
+   // 请求类型: GET
+-  $.isGet = $request.method === 'GET'
++  $.isGet = reqMethod === 'GET'
+   // 请求类型: POST
+-  $.isPost = $request.method === 'POST'
++  $.isPost = reqMethod === 'POST'
+   // 请求类型: OPTIONS
+-  $.isOptions = $request.method === 'OPTIONS'
++  $.isOptions = reqMethod === 'OPTIONS'
+ 
+-  // 请求类型: page、api、query
++  // 请求类型: page、api、query、mcp
+   $.type = 'page'
++  // MCP 请求: /mcp
++  $.isMcp = /^\/mcp(\/|$|\?)/.test($.path) && !$.isOptions
+   // 查询请求: /query/xxx
+-  $.isQuery = $.isGet && /^\/query\/.*?/.test($.path)
++  $.isQuery = !$.isMcp && $.isGet && /^\/query\/.*?/.test($.path)
+   // 接口请求: /api/xxx
+-  $.isApi = $.isPost && /^\/api\/.*?/.test($.path)
++  $.isApi = !$.isMcp && $.isPost && /^\/api\/.*?/.test($.path)
+   // 页面请求: /xxx
+-  $.isPage = $.isGet && !$.isQuery && !$.isApi
++  $.isPage = !$.isMcp && $.isGet && !$.isQuery && !$.isApi
+ 
+   // 升级用户数据
+   upgradeUserData()
+@@ -93,6 +96,11 @@
+     $.type = 'options'
+     await handleOptions()
+   }
++  // 处理`MCP`请求
++  else if ($.isMcp) {
++    $.type = 'mcp'
++    await handleMcp()
++  }
+   // 处理`页面`请求
+   else if ($.isPage) {
+     $.type = 'page'
+@@ -767,58 +775,73 @@
+   $.json = getBoxData()
+ }
+ 
+-async function apiAddAppSubRaw() {
+-  // 直接粘贴 JSON 内容添加订阅（非远程 URL）
+-  // body: { json: '<订阅JSON字符串>', id, name }
+-  const req = $.toObj($request.body) || {};
+-  const rawText = typeof req.json === 'string' ? req.json : '';
++function addAppSubRawCore(req) {
++  req = req || {}
++  const rawText =
++    typeof req.json === 'string'
++      ? req.json
++      : req.subscription && typeof req.subscription === 'object'
++        ? JSON.stringify(req.subscription)
++        : ''
+ 
+   // 体积上限，避免撑爆存储 / 拖垮客户端
+-  const MAX_RAW_BYTES = 512 * 1024;
++  const MAX_RAW_BYTES = 512 * 1024
+   if (rawText.length === 0) {
+-    $.json = { code: -1, message: '订阅内容为空' };
+-    return;
++    return { ok: false, code: -1, message: '订阅内容为空' }
+   }
+   if (rawText.length > MAX_RAW_BYTES) {
+-    $.json = { code: -1, message: '订阅内容过大' };
+-    return;
++    return { ok: false, code: -1, message: '订阅内容过大' }
+   }
+ 
+   // 严格解析：必须是合法 JSON 对象，含 id，且 apps 为数组
+-  const sub = $.toObj(rawText);
++  const sub = $.toObj(rawText)
+   if (!sub || typeof sub !== 'object' || Array.isArray(sub)) {
+-    $.json = { code: -1, message: '订阅内容不是合法 JSON 对象' };
+-    return;
++    return { ok: false, code: -1, message: '订阅内容不是合法 JSON 对象' }
+   }
+-  if (!sub.hasOwnProperty('id') || !sub.id) {
+-    $.json = { code: -1, message: '订阅缺少 id 字段' };
+-    return;
++  if (!Object.prototype.hasOwnProperty.call(sub, 'id') || !sub.id) {
++    return { ok: false, code: -1, message: '订阅缺少 id 字段' }
+   }
+   if (!Array.isArray(sub.apps)) {
+-    $.json = { code: -1, message: '订阅 apps 字段格式错误' };
+-    return;
++    return { ok: false, code: -1, message: '订阅 apps 字段格式错误' }
+   }
+ 
+   // 无远程地址：用订阅自带 id 作 key（客户端 appSubCaches / appsubs 均按 url 索引，
+   // 故这里让 url 字段等于 id，两处对齐即可，不引入任何伪协议前缀）
+-  const id = req.id || sub.id;
++  const id = req.id || sub.id
+ 
+   // 写入订阅缓存（与 reloadAppSubCache 一致的结构）
+-  const subcaches = getAppSubCaches();
+-  subcaches[id] = sub;
+-  subcaches[id].url = id;
+-  subcaches[id].updateTime = new Date();
+-  if (req.name) subcaches[id].name = req.name;
+-  $.setjson(subcaches, $.KEY_app_subCaches);
++  const subcaches = getAppSubCaches()
++  subcaches[id] = sub
++  subcaches[id].url = id
++  subcaches[id].updateTime = new Date()
++  if (req.name) subcaches[id].name = req.name
++  $.setjson(subcaches, $.KEY_app_subCaches)
+ 
+   // 写入订阅引用列表（按 id 去重，避免重复粘贴产生多条）
+-  const usercfgs = getUserCfgs();
+-  usercfgs.appsubs = usercfgs.appsubs.filter((e) => e && e.id !== id);
+-  usercfgs.appsubs.push({ url: id, enable: true, id });
+-  $.setjson(usercfgs, $.KEY_usercfgs);
++  const usercfgs = getUserCfgs()
++  usercfgs.appsubs = usercfgs.appsubs.filter((e) => e && e.id !== id)
++  usercfgs.appsubs.push({ url: id, enable: true, id })
++  $.setjson(usercfgs, $.KEY_usercfgs)
+ 
+-  $.log(`添加订阅(粘贴), 成功! id=${id}`);
+-  $.json = getBoxData();
++  $.log(`添加订阅(粘贴), 成功! id=${id}`)
++  return {
++    ok: true,
++    id,
++    name: subcaches[id].name || id,
++    appCount: sub.apps.length
++  }
++}
++
++async function apiAddAppSubRaw() {
++  // 直接粘贴 JSON 内容添加订阅（非远程 URL）
++  // body: { json: '<订阅JSON字符串>', id, name }
++  const req = $.toObj($request.body) || {}
++  const res = addAppSubRawCore(req)
++  if (!res.ok) {
++    $.json = { code: res.code, message: res.message }
++    return
++  }
++  $.json = getBoxData()
+ }
+ 
+ async function apiDeleteAppSub() {
+@@ -917,66 +940,163 @@
+   $.json = getBoxData()
+ }
+ 
+-async function apiRunScript() {
++async function runScriptCore(opts) {
++  opts = opts || {}
++  const prevMute = $.isMute
+   // 取消勿扰模式
+   $.isMute = false
++  try {
++    const httpapi = ($.getdata('@chavy_boxjs_userCfgs.httpapi') || '').trim()
++    const ishttpapi =
++      /.*?@.*?:[0-9]+/.test(httpapi) &&
++      !/^examplekey@127\.0\.0\.1:6166$/.test(httpapi)
++    let script_text = null
++    if (opts.isRemote || (!opts.script && opts.url)) {
++      await $.getScript(opts.url).then((script) => (script_text = script))
++    } else {
++      script_text = opts.script
++    }
++    if (!script_text || typeof script_text !== 'string') {
++      throw new Error('脚本内容为空，请提供有效的 script 或 url')
++    }
++    if (opts.argument !== undefined && opts.argument !== null) {
++      script_text = `globalThis.$argument=${JSON.stringify(
++        typeof opts.argument === 'string'
++          ? opts.argument
++          : JSON.stringify(opts.argument)
++      )};${script_text}`
++    }
++    const useHttpApi =
++      opts.mode === 'eval'
++        ? false
++        : $.isSurge() &&
++          !$.isLoon() &&
++          !$.isShadowrocket() &&
++          !$.isStash() &&
++          ishttpapi
++    if (opts.mode === 'httpapi' && !useHttpApi) {
++      throw new Error(
++        'mode="httpapi" 仅在 Surge 且配置了有效 @chavy_boxjs_userCfgs.httpapi 时可用'
++      )
++    }
++    if (useHttpApi) {
++      const runOpts = { timeout: opts.timeout }
++      const resp = await $.runScript(script_text, runOpts)
++      return $.toObj(resp) ?? { output: resp }
++    } else {
++      const timeoutSec = Number(opts.timeout) > 0 ? Number(opts.timeout) : 20
++      let finished = false
++      let timer = null
++      $eval_env.request = $request
++      $eval_env.cached_logs = []
++      console.cloned_log = console.log
++      try {
++        const result = await new Promise((resolve) => {
++          const finish = (val) => {
++            if (finished) return
++            finished = true
++            if (timer) clearTimeout(timer)
++            resolve(val)
++          }
++          $eval_env.resolve = finish
++          // 避免被执行脚本误认为是 rewrite 环境
++          // 所以需要 `$request = undefined`
++          $request = undefined
++          // 重写 console.log, 把日志记录到 $eval_env.cached_logs
++          console.log = (...args) => {
++            console.cloned_log(...args)
++            $eval_env.cached_logs.push(
++              args
++                .map((item) =>
++                  typeof item === 'object' && item !== null
++                    ? $.toStr(item) || String(item)
++                    : String(item)
++                )
++                .join(' ')
++            )
++          }
++          timer = setTimeout(() => {
++            $eval_env.cached_logs.push(
++              `[BoxJs] 脚本执行超时 (${timeoutSec}s)，未检测到 $done() 调用`
++            )
++            finish({ timeout: true })
++          }, timeoutSec * 1000)
++          // 重写脚本内的 $done, 调用 $done() 即是调用 $eval_env.resolve()
++          script_text = script_text.replace(/\$done/g, '$eval_env.resolve')
++          script_text = script_text.replace(/\$\.done/g, '$eval_env.resolve')
++          try {
++            eval(script_text)
++          } catch (e) {
++            $eval_env.cached_logs.push(e && e.stack ? e.stack : String(e))
++            finish({ error: e && e.message ? e.message : String(e) })
++          }
++        })
++        return {
++          result,
++          output: $eval_env.cached_logs.join('\n')
++        }
++      } finally {
++        if (timer) clearTimeout(timer)
++        // 还原 console.log
++        console.log = console.cloned_log
++        // 还原 $request
++        $request = $eval_env.request
++      }
++    }
++  } finally {
++    $.isMute = prevMute
++  }
++}
++
++async function apiRunScript() {
+   const opts = $.toObj($request.body)
++  $.json = await runScriptCore(opts)
++}
++
++async function surgeApiCore(opts) {
++  opts = Object.assign({}, opts || {})
+   const httpapi = $.getdata('@chavy_boxjs_userCfgs.httpapi')
+   const ishttpapi = /.*?@.*?:[0-9]+/.test(httpapi)
+-  let script_text = null
+-  if (opts.isRemote) {
+-    await $.getScript(opts.url).then((script) => (script_text = script))
+-  } else {
+-    script_text = opts.script
+-  }
+-  if (opts.argument) {
+-    script_text = `globalThis.$argument=\`${opts.argument}\`;${script_text}`
+-  }
+   if (
+-    $.isSurge() &&
+-    !$.isLoon() &&
+-    !$.isShadowrocket() &&
+-    !$.isStash() &&
+-    ishttpapi
++    !$.isSurge() ||
++    $.isLoon() ||
++    $.isShadowrocket() ||
++    $.isStash() ||
++    !ishttpapi
+   ) {
+-    const runOpts = { timeout: opts.timeout }
+-    await $.runScript(script_text, runOpts).then(
+-      (resp) => ($.json = JSON.parse(resp))
++    throw new Error(
++      '仅在 Surge 环境且正确配置 @chavy_boxjs_userCfgs.httpapi 时可用'
+     )
+-  } else {
+-    const result = await new Promise((resolve) => {
+-      $eval_env.resolve = resolve
+-      // 避免被执行脚本误认为是 rewrite 环境
+-      // 所以需要 `$request = undefined`
+-      $eval_env.request = $request
+-      $request = undefined
+-      // 重写 console.log, 把日志记录到 $eval_env.cached_logs
+-      $eval_env.cached_logs = []
+-      console.cloned_log = console.log
+-      console.log = (l) => {
+-        console.cloned_log(l)
+-        $eval_env.cached_logs.push(l)
+-      }
+-      // 重写脚本内的 $done, 调用 $done() 即是调用 $eval_env.resolve()
+-      script_text = script_text.replace(/\$done/g, '$eval_env.resolve')
+-      script_text = script_text.replace(/\$\.done/g, '$eval_env.resolve')
+-      try {
+-        eval(script_text)
+-      } catch (e) {
+-        $eval_env.cached_logs.push(e)
+-        resolve()
+-      }
+-    })
+-    // 还原 console.log
+-    console.log = console.cloned_log
+-    // 还原 $request
+-    $request = $eval_env.request
+-    // 返回数据
+-    $.json = {
+-      result,
+-      output: $eval_env.cached_logs.join('\n')
++  }
++  const [key, prefix] = httpapi.split('@')
++  const cleanPath = String(opts.url || opts.path || '').replace(/^\/+/, '')
++  const method = String(opts.method || 'GET').toLowerCase()
++  const reqOpts = {
++    url: `http://${prefix}/${cleanPath}`,
++    headers: {
++      'X-Key': key,
++      Accept: 'application/json, text/plain, */*'
+     }
+   }
++  if (opts.body !== undefined && opts.body !== null) {
++    reqOpts.body =
++      typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body)
++    reqOpts.headers['Content-Type'] = 'application/json'
++  }
++  return await new Promise((resolve, reject) => {
++    const fn = $[method] || $.post
++    if (fn === $.post && method !== 'post') {
++      reqOpts.method = method
++    }
++    fn.call($, reqOpts, (err, _, resp) => {
++      if (err) {
++        reject(new Error(typeof err === 'string' ? err : err.message || String(err)))
++        return
++      }
++      const parsed = $.toObj(resp)
++      resolve(parsed !== null ? parsed : { raw: resp })
++    })
++  })
+ }
+ 
+ async function apiSurge() {
+@@ -990,18 +1110,7 @@
+     !$.isStash() &&
+     ishttpapi
+   ) {
+-    const [key, prefix] = httpapi.split('@')
+-    opts.url = `http://${prefix}/${opts.url}`
+-    opts.headers = {
+-      'X-Key': key,
+-      'Accept': 'application/json, text/plain, */*'
+-    }
+-    await new Promise((resolve) => {
+-      $[opts.method.toLowerCase()](opts, (_, __, resp) => {
+-        $.json = JSON.parse(resp)
+-        resolve($.json)
+-      })
+-    })
++    $.json = await surgeApiCore(opts)
+   }
+ }
+ 
+@@ -1195,6 +1304,1736 @@
+   $.setjson(sessions, $.KEY_sessions)
+ }
+ 
++function uuidv4() {
++  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
++    const r = (Math.random() * 16) | 0
++    const v = c === 'x' ? r : (r & 0x3) | 0x8
++    return v.toString(16)
++  })
++}
++
++function getAllAppEntries() {
++  const entries = []
++  const usercfgs = getUserCfgs()
++  const appSubCaches = getAppSubCaches()
++  const favSet = new Set(Array.isArray(usercfgs.favapps) ? usercfgs.favapps : [])
++  const curSessions = getCurSessions()
++
++  getSystemApps().forEach((app) => {
++    entries.push({
++      app,
++      isSystem: true,
++      subId: 'system',
++      subUrl: null,
++      subName: '内置应用',
++      subEnable: true,
++      isFav: favSet.has(app.id),
++      curSessionId: curSessions[app.id] || null
++    })
++  })
++
++  ;(usercfgs.appsubs || []).forEach((sub) => {
++    if (!sub || !sub.url) return
++    const subcache = appSubCaches[sub.url]
++    if (subcache && Array.isArray(subcache.apps)) {
++      subcache.apps.forEach((app) => {
++        entries.push({
++          app,
++          isSystem: false,
++          subId: sub.id || subcache.id || sub.url,
++          subUrl: sub.url,
++          subName: subcache.name || sub.id || sub.url,
++          subEnable: sub.enable !== false,
++          isFav: favSet.has(app.id),
++          curSessionId: curSessions[app.id] || null
++        })
++      })
++    }
++  })
++
++  return entries
++}
++
++function findAppEntryById(appId) {
++  return getAllAppEntries().find((entry) => entry.app && entry.app.id === appId) || null
++}
++
++function normalizeStoreVal(key, val) {
++  if (val === null || val === undefined) return ''
++  if (/^@/.test(key)) return val
++  if (typeof val === 'string') return val
++  if (typeof val === 'object') return JSON.stringify(val)
++  return String(val)
++}
++
++/**
++ * ===================================
++ * MCP (Model Context Protocol) 服务端
++ * Streamable HTTP (Stateless JSON-RPC 2.0)
++ * 端点: POST /mcp
++ * ===================================
++ */
++
++function mcpJsonRpcResult(id, result) {
++  return { jsonrpc: '2.0', id, result }
++}
++
++function mcpJsonRpcError(id, code, message, data) {
++  const err = { code, message }
++  if (data !== undefined) err.data = data
++  return { jsonrpc: '2.0', id: id === undefined ? null : id, error: err }
++}
++
++function getMcpTools() {
++  return [
++    // ===== 系统与配置 =====
++    {
++      name: 'boxjs_get_info',
++      description:
++        '获取 BoxJs 运行环境信息与数据概览（代理客户端类型、版本、域名、应用/订阅/会话/备份数量统计）',
++      annotations: { readOnlyHint: true },
++      inputSchema: { type: 'object', properties: {}, additionalProperties: false }
++    },
++    {
++      name: 'boxjs_get_versions',
++      description: '从远程获取 BoxJs 最新版本清单与更新说明（Release Notes），默认返回最近 5 个版本',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          limit: {
++            type: 'number',
++            description: '可选：返回最近版本条数（默认 5；传 0 返回全部）'
++          }
++        },
++        additionalProperties: false
++      }
++    },
++    {
++      name: 'boxjs_get_user_cfgs',
++      description:
++        '读取 BoxJs 用户偏好配置（chavy_boxjs_userCfgs），含收藏应用、订阅列表、查看键、httpapi、http_backend、主题与通知设置等',
++      annotations: { readOnlyHint: true },
++      inputSchema: { type: 'object', properties: {}, additionalProperties: false }
++    },
++    {
++      name: 'boxjs_update_user_cfg',
++      description:
++        '按路径更新 BoxJs 用户偏好配置（chavy_boxjs_userCfgs），如 path="isMute", val=true 或 path="favapps", val=["BoxSetting"]',
++      annotations: { idempotentHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          path: {
++            type: 'string',
++            description:
++              '配置字段路径（支持点号嵌套，如 "isMute"、"theme"、"httpapi"、"viewkeys"，也可带 "usercfgs." 前缀）'
++          },
++          val: {
++            description: '要写入的新值（支持任意 JSON 类型，包括 false、0、空字符串、数组、对象）'
++          }
++        },
++        required: ['path', 'val']
++      }
++    },
++
++    // ===== 持久化数据 (KV) =====
++    {
++      name: 'boxjs_get_data',
++      description:
++        '读取一个或多个持久化存储键的值，支持 BoxJs 的 @rootKey.nestedPath 嵌套路径语法',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: { type: 'string', description: '单个数据键名' },
++          keys: {
++            type: 'array',
++            items: { type: 'string' },
++            description: '多个数据键名数组（与 key 二选一）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_set_data',
++      description:
++        '写入一个或多个持久化存储键值对，支持 @rootKey.nestedPath 嵌套路径；传入 appId 时会同步更新该应用的当前关联会话',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: { type: 'string', description: '单个数据键名（与 items 二选一）' },
++          val: {
++            description:
++              '单个数据值；当 key 为 @arrKey.index 且 val 为 null 时会删除对应数组元素'
++          },
++          items: {
++            type: 'array',
++            description: '批量写入列表 [{ key, val }]',
++            items: {
++              type: 'object',
++              properties: {
++                key: { type: 'string' },
++                val: {}
++              },
++              required: ['key']
++            }
++          },
++          appId: {
++            type: 'string',
++            description: '可选：应用 ID，提供后会同步更新该应用当前关联会话的数据'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_delete_data',
++      description:
++        '清空或删除一个或多个持久化存储键（普通键置空字符串，@arrayKey.index 删除数组对应项）',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: { type: 'string', description: '单个数据键名' },
++          keys: {
++            type: 'array',
++            items: { type: 'string' },
++            description: '多个数据键名数组'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_get_all_datas',
++      description:
++        '分页读取 BoxJs 跟踪的持久化数据（内置应用、订阅应用及 gist_cache_key 中的键），默认最多返回 50 条并对超长值做截断预览；读取完整值请用 boxjs_get_data',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          keyword: {
++            type: 'string',
++            description: '可选：按 key 名不区分大小写模糊过滤'
++          },
++          onlyNonEmpty: {
++            type: 'boolean',
++            description: '可选：仅返回非空值（默认 false）'
++          },
++          includeValues: {
++            type: 'boolean',
++            description: '可选：是否包含值内容，false 时仅返回键名列表以节省上下文（默认 true）'
++          },
++          maxValueLength: {
++            type: 'number',
++            description: '可选：字符串值最大预览字符数，超出截断（默认 200；传 0 不截断）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++
++    // ===== 应用管理 =====
++    {
++      name: 'boxjs_list_apps',
++      description:
++        '分页列出已安装应用摘要（含内置应用与订阅应用），支持按关键词、订阅、收藏状态筛选',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          keyword: {
++            type: 'string',
++            description: '可选：匹配应用 id / name / author / desc'
++          },
++          subId: { type: 'string', description: '可选：仅列出指定订阅 ID 的应用' },
++          subUrl: { type: 'string', description: '可选：仅列出指定订阅 URL 的应用' },
++          favOnly: {
++            type: 'boolean',
++            description: '可选：仅列出已收藏的应用（默认 false）'
++          },
++          includeSystem: {
++            type: 'boolean',
++            description: '可选：是否包含内置应用（默认 true）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_get_app',
++      description:
++        '获取指定应用的完整定义、实时配置项与数据值、脚本列表、已保存会话及当前激活会话',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: { type: 'string', description: '应用 ID' }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_clear_app_data',
++      description: '清空指定应用的全部或部分持久化数据键',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: { type: 'string', description: '应用 ID' },
++          keys: {
++            type: 'array',
++            items: { type: 'string' },
++            description: '可选：仅清空指定的键；省略则清空该应用所有 keys 与 settings 对应键'
++          }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_toggle_fav_app',
++      description: '收藏或取消收藏指定应用',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: { type: 'string', description: '应用 ID' },
++          fav: {
++            type: 'boolean',
++            description: '可选：true 收藏，false 取消收藏；省略则自动反转当前状态'
++          }
++        },
++        required: ['appId']
++      }
++    },
++
++    // ===== 订阅管理 =====
++    {
++      name: 'boxjs_list_subs',
++      description: '列出所有应用订阅及其缓存元信息（名称、作者、应用数、更新时间、是否为本地粘贴订阅）',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          includeApps: {
++            type: 'boolean',
++            description: '可选：是否在每个订阅下附带应用 id/name 列表（默认 false）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_add_sub',
++      description: '添加远程 BoxJs 应用订阅 URL 并立即拉取缓存',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: { type: 'string', description: '订阅 JSON 的 http(s) 地址' },
++          id: { type: 'string', description: '可选：订阅 ID，省略则自动生成 UUID' },
++          enable: { type: 'boolean', description: '可选：是否启用（默认 true）' }
++        },
++        required: ['url']
++      }
++    },
++    {
++      name: 'boxjs_add_sub_raw',
++      description:
++        '直接通过 JSON 内容添加本地订阅（无需远程 URL），需包含 id 与 apps 数组',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          json: {
++            type: 'string',
++            description: '订阅 JSON 字符串（与 subscription 二选一）'
++          },
++          subscription: {
++            type: 'object',
++            description: '订阅 JSON 对象，包含 id、name、apps 等字段（与 json 二选一）'
++          },
++          id: { type: 'string', description: '可选：覆盖订阅 ID' },
++          name: { type: 'string', description: '可选：覆盖订阅名称' }
++        }
++      }
++    },
++    {
++      name: 'boxjs_reload_sub',
++      description: '刷新指定远程订阅缓存；不传参数时刷新全部远程订阅（粘贴订阅自动跳过）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: { type: 'string', description: '可选：要刷新的订阅 URL' },
++          id: { type: 'string', description: '可选：要刷新的订阅 ID' }
++        }
++      }
++    },
++    {
++      name: 'boxjs_delete_sub',
++      description: '按 url 或 id 删除应用订阅',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: { type: 'string', description: '订阅 URL（与 id 二选一）' },
++          id: { type: 'string', description: '订阅 ID（与 url 二选一）' },
++          removeCache: {
++            type: 'boolean',
++            description: '可选：是否同时删除 appSubCaches 中对应缓存（默认 false）'
++          }
++        }
++      }
++    },
++
++    // ===== 会话管理 (多账号切换) =====
++    {
++      name: 'boxjs_list_sessions',
++      description:
++        '列出已保存的应用会话及当前激活会话映射（curSessions），默认返回精简摘要，需查看具体键值时传 includeDatas=true',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: { type: 'string', description: '可选：仅列出指定应用的会话' },
++          includeDatas: {
++            type: 'boolean',
++            description: '可选：是否包含每个会话的具体 datas 内容（默认 false）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_save_session',
++      description:
++        '为指定应用新建一个会话快照；未传 datas 时自动快照该应用当前持久化数据',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: { type: 'string', description: '应用 ID' },
++          name: { type: 'string', description: '可选：会话名称，省略则自动命名为 "会话 N"' },
++          enable: { type: 'boolean', description: '可选：是否启用（默认 true）' },
++          datas: {
++            type: 'array',
++            description: '可选：自定义会话数据 [{ key, val }]，省略则读取应用当前实时数据',
++            items: {
++              type: 'object',
++              properties: {
++                key: { type: 'string' },
++                val: {}
++              },
++              required: ['key']
++            }
++          }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_update_session',
++      description: '修改已有会话的名称、启用状态或数据内容',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: { type: 'string', description: '会话 ID' },
++          name: { type: 'string', description: '可选：新会话名称' },
++          enable: { type: 'boolean', description: '可选：是否启用' },
++          datas: {
++            type: 'array',
++            description: '可选：替换会话数据 [{ key, val }]',
++            items: {
++              type: 'object',
++              properties: {
++                key: { type: 'string' },
++                val: {}
++              },
++              required: ['key']
++            }
++          }
++        },
++        required: ['sessionId']
++      }
++    },
++    {
++      name: 'boxjs_delete_session',
++      description: '删除指定应用会话（若该会话为当前关联会话会同步解除关联）',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: { type: 'string', description: '会话 ID' }
++        },
++        required: ['sessionId']
++      }
++    },
++    {
++      name: 'boxjs_apply_session',
++      description:
++        '应用（切换）指定会话到实时持久化存储：mode="link" 为关联使用（记录到 curSessions），mode="use" 为仅使用（写入数据并取消关联）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: { type: 'string', description: '会话 ID' },
++          mode: {
++            type: 'string',
++            enum: ['link', 'use'],
++            description: '切换模式："link"（默认，关联使用）或 "use"（仅使用不关联）'
++          }
++        },
++        required: ['sessionId']
++      }
++    },
++
++    // ===== 全局备份 =====
++    {
++      name: 'boxjs_list_backups',
++      description: '列出所有全局备份索引列表（id、name、env、version、createTime、tags）',
++      annotations: { readOnlyHint: true },
++      inputSchema: { type: 'object', properties: {}, additionalProperties: false }
++    },
++    {
++      name: 'boxjs_get_backup',
++      description:
++        '读取指定全局备份内容，默认返回结构摘要（section="summary"）以避免 appSubCaches 过大，可按需指定区块读取',
++      annotations: { readOnlyHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: { type: 'string', description: '备份 ID' },
++          section: {
++            type: 'string',
++            enum: [
++              'summary',
++              'datas',
++              'sessions',
++              'usercfgs',
++              'curSessions',
++              'appSubCaches',
++              'all'
++            ],
++            description:
++              '可选：返回区块，默认 "summary"（各区块统计与 dataKeys 列表）；传 "datas"/"sessions"/"usercfgs"/"curSessions"/"appSubCaches"/"all" 获取对应内容'
++          }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_save_backup',
++      description: '创建当前 BoxJs 全量状态的全局备份（用户偏好、会话、订阅缓存与全部应用数据）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          name: { type: 'string', description: '可选：备份名称' },
++          id: { type: 'string', description: '可选：自定义备份 ID，省略则自动生成 UUID' }
++        }
++      }
++    },
++    {
++      name: 'boxjs_update_backup',
++      description: '重命名指定全局备份',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: { type: 'string', description: '备份 ID' },
++          name: { type: 'string', description: '新的备份名称' }
++        },
++        required: ['backupId', 'name']
++      }
++    },
++    {
++      name: 'boxjs_delete_backup',
++      description: '删除指定全局备份及其持久化存储数据',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: { type: 'string', description: '备份 ID' }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_revert_backup',
++      description: '从指定全局备份还原 BoxJs 全部配置、会话、订阅缓存与应用数据',
++      annotations: { destructiveHint: true },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: { type: 'string', description: '备份 ID' }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_import_backup',
++      description: '导入一份外部全局备份 JSON 数据并添加到备份列表',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backup: {
++            description: '全局备份内容（JSON 对象或 JSON 字符串）'
++          },
++          name: { type: 'string', description: '可选：备份名称' },
++          id: { type: 'string', description: '可选：备份 ID，省略则自动生成 UUID' }
++        },
++        required: ['backup']
++      }
++    },
++
++    // ===== 脚本执行与 Surge 控制 =====
++    {
++      name: 'boxjs_run_script',
++      description:
++        '在当前代理客户端环境中执行一段 JavaScript 脚本或远程脚本 URL，返回执行结果与 console.log 输出日志（脚本结束时应调用 $done()）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          script: {
++            type: 'string',
++            description: '内联 JavaScript 脚本源码（与 url 二选一）'
++          },
++          url: {
++            type: 'string',
++            description: '远程脚本的 http(s) URL（与 script 二选一）'
++          },
++          argument: {
++            description: '可选：注入给脚本的 $argument 参数（字符串或对象）'
++          },
++          timeout: {
++            type: 'number',
++            description: '可选：执行超时时间（秒，默认 20）'
++          },
++          mode: {
++            type: 'string',
++            enum: ['auto', 'eval', 'httpapi'],
++            description:
++              '可选：执行引擎，"auto"（默认，Surge 配置有效 httpapi 时走 httpapi 否则走 eval）、"eval" 或 "httpapi"'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_surge_api',
++      description:
++        '调用 Surge HTTP-API（仅在 Surge 且配置了 @chavy_boxjs_userCfgs.httpapi 时可用），如 path="v1/policies"、"v1/requests/recent"、"v1/modules"',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          method: {
++            type: 'string',
++            enum: ['GET', 'POST', 'PUT', 'DELETE'],
++            description: 'HTTP 方法（默认 GET）'
++          },
++          path: {
++            type: 'string',
++            description: 'Surge HTTP-API 路径，如 "v1/policies"、"v1/modules"'
++          },
++          body: {
++            description: '可选：请求体（JSON 对象或字符串）'
++          }
++        },
++        required: ['path']
++      }
++    }
++  ]
++}
++
++function getMcpResources() {
++  return [
++    {
++      uri: 'boxjs://info',
++      name: 'BoxJs 系统概览',
++      description: '运行环境、版本号及各类数据统计',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://apps',
++      name: 'BoxJs 应用列表',
++      description: '所有内置应用与订阅应用的摘要列表',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://usercfgs',
++      name: 'BoxJs 用户偏好',
++      description: '当前 chavy_boxjs_userCfgs 配置',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://sessions',
++      name: 'BoxJs 会话列表',
++      description: '全部已保存应用会话及当前激活映射',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://backups',
++      name: 'BoxJs 全局备份列表',
++      description: '所有全局备份索引信息',
++      mimeType: 'application/json'
++    }
++  ]
++}
++
++function getMcpResourceTemplates() {
++  return [
++    {
++      uriTemplate: 'boxjs://app/{appId}',
++      name: 'BoxJs 应用详情',
++      description: '指定应用的完整配置、数据键实时值与会话信息',
++      mimeType: 'application/json'
++    },
++    {
++      uriTemplate: 'boxjs://data/{key}',
++      name: 'BoxJs 持久化键值',
++      description: '指定持久化键的当前值（支持 URL 编码的 @key.path）',
++      mimeType: 'application/json'
++    },
++    {
++      uriTemplate: 'boxjs://backup/{backupId}',
++      name: 'BoxJs 全局备份详情',
++      description: '指定全局备份的完整备份数据',
++      mimeType: 'application/json'
++    }
++  ]
++}
++
++function getMcpToolHandlers() {
++  return {
++    boxjs_get_info() {
++      const boxdata = getBoxData()
++      const allApps = getAllAppEntries()
++      return {
++        env: boxdata.syscfgs.env,
++        version: boxdata.syscfgs.version,
++        versionType: boxdata.syscfgs.versionType,
++        host: $.getdata($.KEY_boxjs_host) || getHost($request.url),
++        counts: {
++          sysApps: boxdata.sysapps.length,
++          subscriptions: boxdata.usercfgs.appsubs.length,
++          subscribedApps: allApps.filter((e) => !e.isSystem).length,
++          totalApps: allApps.length,
++          favApps: (boxdata.usercfgs.favapps || []).length,
++          sessions: boxdata.sessions.length,
++          backups: boxdata.globalbaks.length,
++          trackedKeys: Object.keys(boxdata.datas).length
++        }
++      }
++    },
++
++    async boxjs_get_versions(args) {
++      const resp = await $.http.get($.ver)
++      const parsed = $.toObj(resp && resp.body)
++      if (!parsed) {
++        throw new Error('获取 BoxJs 版本清单失败')
++      }
++      if (Array.isArray(parsed.releases)) {
++        const limit =
++          args.limit === undefined || args.limit === null
++            ? 5
++            : Math.max(0, Number(args.limit) || 0)
++        const releases =
++          limit > 0 ? parsed.releases.slice(0, limit) : parsed.releases
++        return {
++          total: parsed.releases.length,
++          returned: releases.length,
++          releases
++        }
++      }
++      return parsed
++    },
++
++    boxjs_get_user_cfgs() {
++      return getUserCfgs()
++    },
++
++    boxjs_update_user_cfg(args) {
++      if (!args.path || typeof args.path !== 'string') {
++        throw new Error('缺少必填参数 path')
++      }
++      if (!Object.prototype.hasOwnProperty.call(args, 'val')) {
++        throw new Error('缺少必填参数 val')
++      }
++      const cleanPath = args.path.replace(/^usercfgs\./, '')
++      if (!cleanPath) {
++        throw new Error('无效的配置路径 path')
++      }
++      const usercfgs = getUserCfgs()
++      update(usercfgs, cleanPath, args.val)
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      return { path: cleanPath, val: args.val }
++    },
++
++    boxjs_get_data(args) {
++      if (Array.isArray(args.keys) && args.keys.length > 0) {
++        const datas = {}
++        args.keys.forEach((k) => {
++          const v = $.getdata(k)
++          datas[k] = v === undefined ? null : v
++        })
++        return { datas }
++      }
++      if (typeof args.key === 'string' && args.key.length > 0) {
++        const v = $.getdata(args.key)
++        return { key: args.key, val: v === undefined ? null : v }
++      }
++      throw new Error('请提供 key 或非空 keys 数组')
++    },
++
++    boxjs_set_data(args) {
++      let items = []
++      if (Array.isArray(args.items) && args.items.length > 0) {
++        items = args.items
++      } else if (typeof args.key === 'string' && args.key.length > 0) {
++        items = [{ key: args.key, val: args.val }]
++      } else {
++        throw new Error('请提供 key 或非空 items 数组')
++      }
++      const written = []
++      items.forEach((dat) => {
++        if (!dat || typeof dat.key !== 'string' || !dat.key) return
++        if (dat.val === null) {
++          if (/^@[^.]+\.[^.]+$/.test(dat.key)) {
++            dealKey(dat.key)
++          } else {
++            $.setdata('', dat.key)
++          }
++        } else {
++          $.setdata(normalizeStoreVal(dat.key, dat.val), dat.key)
++        }
++        written.push({ key: dat.key, val: $.getdata(dat.key) })
++      })
++      if (args.appId) {
++        const curSessions = getCurSessions()
++        const curSessionId = curSessions[args.appId]
++        if (curSessionId) {
++          const sessions = getAppSessions()
++          const session = sessions.find((s) => s && s.id === curSessionId)
++          if (session) {
++            const merged = Array.isArray(session.datas)
++              ? session.datas.slice()
++              : []
++            written.forEach((w) => {
++              const idx = merged.findIndex((d) => d && d.key === w.key)
++              if (idx > -1) merged[idx] = { key: w.key, val: w.val }
++              else merged.push({ key: w.key, val: w.val })
++            })
++            session.datas = merged
++            $.setjson(sessions, $.KEY_sessions)
++          }
++        }
++      }
++      return { count: written.length, items: written }
++    },
++
++    boxjs_delete_data(args) {
++      const keys = Array.isArray(args.keys)
++        ? args.keys
++        : typeof args.key === 'string' && args.key
++          ? [args.key]
++          : []
++      if (keys.length === 0) {
++        throw new Error('请提供 key 或非空 keys 数组')
++      }
++      keys.forEach((k) => {
++        if (/^@[^.]+\.\d+$/.test(k)) {
++          dealKey(k)
++        } else {
++          $.setdata('', k)
++        }
++      })
++      return { deleted: keys }
++    },
++
++    boxjs_get_all_datas(args) {
++      const boxdata = getBoxData()
++      const kw = args.keyword ? String(args.keyword).toLowerCase() : ''
++      const onlyNonEmpty = Boolean(args.onlyNonEmpty)
++      const includeValues = args.includeValues !== false
++      const maxLen =
++        args.maxValueLength === undefined || args.maxValueLength === null
++          ? 200
++          : Math.max(0, Number(args.maxValueLength) || 0)
++      const limit =
++        args.limit === undefined || args.limit === null
++          ? 50
++          : Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++
++      const matchedKeys = Object.keys(boxdata.datas).filter((k) => {
++        if (kw && !k.toLowerCase().includes(kw)) return false
++        const v = boxdata.datas[k]
++        if (onlyNonEmpty && (v === null || v === undefined || v === '')) {
++          return false
++        }
++        return true
++      })
++      const total = matchedKeys.length
++      const pageKeys =
++        limit > 0 ? matchedKeys.slice(offset, offset + limit) : matchedKeys.slice(offset)
++      const hasMore = offset + pageKeys.length < total
++
++      if (!includeValues) {
++        return { total, offset, returned: pageKeys.length, hasMore, keys: pageKeys }
++      }
++      const datas = {}
++      pageKeys.forEach((k) => {
++        const v = boxdata.datas[k]
++        if (maxLen > 0 && typeof v === 'string' && v.length > maxLen) {
++          datas[k] = `${v.slice(0, maxLen)}...(truncated, total ${v.length} chars)`
++        } else {
++          datas[k] = v
++        }
++      })
++      return { total, offset, returned: pageKeys.length, hasMore, datas }
++    },
++
++    boxjs_list_apps(args) {
++      const kw = args.keyword ? String(args.keyword).toLowerCase() : ''
++      const includeSystem = args.includeSystem !== false
++      const favOnly = Boolean(args.favOnly)
++      const limit =
++        args.limit === undefined || args.limit === null
++          ? 50
++          : Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++      const entries = getAllAppEntries().filter((entry) => {
++        if (!includeSystem && entry.isSystem) return false
++        if (favOnly && !entry.isFav) return false
++        if (args.subId && entry.subId !== args.subId) return false
++        if (args.subUrl && entry.subUrl !== args.subUrl) return false
++        if (kw) {
++          const a = entry.app
++          const hay = [
++            a.id,
++            a.name,
++            a.author,
++            a.desc,
++            Array.isArray(a.descs) ? a.descs.join(' ') : ''
++          ]
++            .filter(Boolean)
++            .join(' ')
++            .toLowerCase()
++          if (!hay.includes(kw)) return false
++        }
++        return true
++      })
++      const total = entries.length
++      const page =
++        limit > 0 ? entries.slice(offset, offset + limit) : entries.slice(offset)
++      return {
++        total,
++        offset,
++        returned: page.length,
++        hasMore: offset + page.length < total,
++        apps: page.map((e) => ({
++          id: e.app.id,
++          name: e.app.name,
++          author: e.app.author || null,
++          repo: e.app.repo || null,
++          isSystem: e.isSystem,
++          subId: e.subId,
++          subUrl: e.subUrl,
++          subName: e.subName,
++          subEnable: e.subEnable,
++          isFav: e.isFav,
++          keysCount: Array.isArray(e.app.keys) ? e.app.keys.length : 0,
++          settingsCount: Array.isArray(e.app.settings) ? e.app.settings.length : 0,
++          scriptsCount:
++            (Array.isArray(e.app.scripts) ? e.app.scripts.length : 0) +
++            (e.app.script ? 1 : 0),
++          curSessionId: e.curSessionId
++        }))
++      }
++    },
++
++    boxjs_get_app(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      if (!entry) throw new Error(`未找到应用: ${args.appId}`)
++      const app = entry.app
++      const datas = getAppDatas(app)
++      const sessions = getAppSessions()
++        .filter((s) => s && s.appId === app.id)
++        .map((s) => ({
++          id: s.id,
++          name: s.name,
++          enable: s.enable,
++          createTime: s.createTime,
++          datasCount: Array.isArray(s.datas) ? s.datas.length : 0
++        }))
++      return {
++        id: app.id,
++        name: app.name,
++        author: app.author || null,
++        repo: app.repo || null,
++        desc: app.desc || null,
++        descs: app.descs || null,
++        isSystem: entry.isSystem,
++        subId: entry.subId,
++        subUrl: entry.subUrl,
++        subName: entry.subName,
++        isFav: entry.isFav,
++        curSessionId: entry.curSessionId,
++        keys: app.keys || [],
++        settings: app.settings || [],
++        script: app.script || null,
++        scripts: app.scripts || [],
++        datas,
++        sessions
++      }
++    },
++
++    boxjs_clear_app_data(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      if (!entry) throw new Error(`未找到应用: ${args.appId}`)
++      const app = entry.app
++      const appKeys = new Set()
++      if (Array.isArray(app.keys)) app.keys.forEach((k) => appKeys.add(k))
++      if (Array.isArray(app.settings)) {
++        app.settings.forEach((s) => s && s.id && appKeys.add(s.id))
++      }
++      const targetKeys =
++        Array.isArray(args.keys) && args.keys.length > 0
++          ? args.keys.filter((k) => appKeys.has(k))
++          : Array.from(appKeys)
++      targetKeys.forEach((k) => $.setdata('', k))
++      return { appId: app.id, clearedKeys: targetKeys }
++    },
++
++    boxjs_toggle_fav_app(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const usercfgs = getUserCfgs()
++      const favapps = Array.isArray(usercfgs.favapps)
++        ? usercfgs.favapps.slice()
++        : []
++      const idx = favapps.indexOf(args.appId)
++      const targetFav =
++        typeof args.fav === 'boolean' ? args.fav : idx === -1
++      if (targetFav && idx === -1) {
++        favapps.push(args.appId)
++      } else if (!targetFav && idx > -1) {
++        favapps.splice(idx, 1)
++      }
++      usercfgs.favapps = favapps
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      return { appId: args.appId, isFav: targetFav, favapps }
++    },
++
++    boxjs_list_subs(args) {
++      const usercfgs = getUserCfgs()
++      const appSubCaches = getAppSubCaches()
++      const includeApps = Boolean(args.includeApps)
++      const subs = (usercfgs.appsubs || []).map((sub) => {
++        const cache = appSubCaches[sub.url] || null
++        const isRaw = !/^https?:\/\//i.test(sub.url || '')
++        const item = {
++          id: sub.id || (cache && cache.id) || sub.url,
++          url: sub.url,
++          enable: sub.enable !== false,
++          isRaw,
++          name: (cache && cache.name) || null,
++          author: (cache && cache.author) || null,
++          repo: (cache && cache.repo) || null,
++          updateTime: (cache && cache.updateTime) || null,
++          cached: Boolean(cache),
++          appCount:
++            cache && Array.isArray(cache.apps) ? cache.apps.length : 0
++        }
++        if (includeApps && cache && Array.isArray(cache.apps)) {
++          item.apps = cache.apps.map((a) => ({ id: a.id, name: a.name }))
++        }
++        return item
++      })
++      return { total: subs.length, subs }
++    },
++
++    async boxjs_add_sub(args) {
++      if (!args.url || typeof args.url !== 'string') {
++        throw new Error('缺少必填参数 url')
++      }
++      const usercfgs = getUserCfgs()
++      const existing = usercfgs.appsubs.find((s) => s && s.url === args.url)
++      const sub = existing || {
++        id: args.id || uuidv4(),
++        url: args.url,
++        enable: args.enable !== false
++      }
++      if (!existing) {
++        usercfgs.appsubs.push(sub)
++        $.setjson(usercfgs, $.KEY_usercfgs)
++      }
++      await reloadAppSubCache(sub.url)
++      const cache = getAppSubCaches()[sub.url] || null
++      return {
++        id: sub.id,
++        url: sub.url,
++        enable: sub.enable,
++        cached: Boolean(cache),
++        name: (cache && cache.name) || null,
++        appCount: cache && Array.isArray(cache.apps) ? cache.apps.length : 0
++      }
++    },
++
++    boxjs_add_sub_raw(args) {
++      const res = addAppSubRawCore(args)
++      if (!res.ok) throw new Error(res.message)
++      return { id: res.id, name: res.name, appCount: res.appCount }
++    },
++
++    async boxjs_reload_sub(args) {
++      const usercfgs = getUserCfgs()
++      if (args.url || args.id) {
++        const matched = usercfgs.appsubs.find(
++          (s) => s && (s.url === args.url || s.id === args.id)
++        )
++        const targetUrl = args.url || (matched && matched.url)
++        if (!targetUrl) {
++          throw new Error(`未找到订阅: ${args.id || args.url}`)
++        }
++        if (!/^https?:\/\//i.test(targetUrl)) {
++          return {
++            url: targetUrl,
++            skipped: true,
++            reason: '粘贴导入的本地订阅无远程地址，已跳过刷新'
++          }
++        }
++        await reloadAppSubCache(targetUrl)
++        const cache = getAppSubCaches()[targetUrl] || null
++        return {
++          url: targetUrl,
++          reloaded: true,
++          cached: Boolean(cache),
++          appCount: cache && Array.isArray(cache.apps) ? cache.apps.length : 0,
++          updateTime: (cache && cache.updateTime) || null
++        }
++      }
++      await reloadAppSubCaches()
++      return {
++        reloadedAll: true,
++        subCount: usercfgs.appsubs.length
++      }
++    },
++
++    boxjs_delete_sub(args) {
++      if (!args.url && !args.id) {
++        throw new Error('请提供 url 或 id')
++      }
++      const usercfgs = getUserCfgs()
++      const removed = []
++      usercfgs.appsubs = usercfgs.appsubs.filter((e) => {
++        if (!e) return false
++        const hit =
++          (args.url && e.url === args.url) || (args.id && e.id === args.id)
++        if (hit) removed.push(e)
++        return !hit
++      })
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      if (args.removeCache && removed.length > 0) {
++        const subcaches = getAppSubCaches()
++        removed.forEach((r) => {
++          if (r.url) delete subcaches[r.url]
++        })
++        $.setjson(subcaches, $.KEY_app_subCaches)
++      }
++      return {
++        removedCount: removed.length,
++        removed,
++        remainingCount: usercfgs.appsubs.length
++      }
++    },
++
++    boxjs_list_sessions(args) {
++      const includeDatas = Boolean(args.includeDatas)
++      const limit =
++        args.limit === undefined || args.limit === null
++          ? 50
++          : Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++      let sessions = getAppSessions()
++      if (args.appId) {
++        sessions = sessions.filter((s) => s && s.appId === args.appId)
++      }
++      const total = sessions.length
++      const page =
++        limit > 0 ? sessions.slice(offset, offset + limit) : sessions.slice(offset)
++      const curSessions = getCurSessions()
++      return {
++        curSessions: args.appId
++          ? { [args.appId]: curSessions[args.appId] || null }
++          : curSessions,
++        total,
++        offset,
++        returned: page.length,
++        hasMore: offset + page.length < total,
++        sessions: includeDatas
++          ? page
++          : page.map((s) => ({
++              id: s.id,
++              name: s.name,
++              appId: s.appId,
++              appName: s.appName,
++              enable: s.enable,
++              createTime: s.createTime,
++              datasCount: Array.isArray(s.datas) ? s.datas.length : 0
++            }))
++      }
++    },
++
++    boxjs_save_session(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      const sessions = getAppSessions()
++      const existingForApp = sessions.filter((s) => s && s.appId === args.appId)
++      let datas = Array.isArray(args.datas) ? args.datas : null
++      if (!datas) {
++        if (!entry) {
++          throw new Error(`未找到应用 ${args.appId}，且未手动提供 datas`)
++        }
++        const liveMap = getAppDatas(entry.app)
++        datas = Object.keys(liveMap).map((key) => ({
++          key,
++          val: liveMap[key] === null || liveMap[key] === undefined ? '' : liveMap[key]
++        }))
++      }
++      const session = {
++        id: uuidv4(),
++        name: args.name || `会话 ${existingForApp.length + 1}`,
++        appId: args.appId,
++        appName: (entry && entry.app.name) || args.appId,
++        enable: args.enable !== false,
++        createTime: new Date(),
++        datas
++      }
++      sessions.push(session)
++      $.setjson(sessions, $.KEY_sessions)
++      return session
++    },
++
++    boxjs_update_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const sessions = getAppSessions()
++      const session = sessions.find((s) => s && s.id === args.sessionId)
++      if (!session) throw new Error(`未找到会话: ${args.sessionId}`)
++      if (typeof args.name === 'string') session.name = args.name
++      if (typeof args.enable === 'boolean') session.enable = args.enable
++      if (Array.isArray(args.datas)) {
++        session.datas = args.datas.map((d) => ({
++          key: d.key,
++          val: d.val === null || d.val === undefined ? '' : d.val
++        }))
++      }
++      $.setjson(sessions, $.KEY_sessions)
++      return session
++    },
++
++    boxjs_delete_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const sessions = getAppSessions()
++      const idx = sessions.findIndex((s) => s && s.id === args.sessionId)
++      if (idx === -1) throw new Error(`未找到会话: ${args.sessionId}`)
++      const [removed] = sessions.splice(idx, 1)
++      $.setjson(sessions, $.KEY_sessions)
++      const curSessions = getCurSessions()
++      if (removed && curSessions[removed.appId] === args.sessionId) {
++        delete curSessions[removed.appId]
++        $.setjson(curSessions, $.KEY_cursessions)
++      }
++      return {
++        deletedSessionId: args.sessionId,
++        remainingCount: sessions.length
++      }
++    },
++
++    boxjs_apply_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const mode = args.mode === 'use' ? 'use' : 'link'
++      const sessions = getAppSessions()
++      const session = sessions.find((s) => s && s.id === args.sessionId)
++      if (!session) throw new Error(`未找到会话: ${args.sessionId}`)
++      const appliedKeys = []
++      ;(session.datas || []).forEach((dat) => {
++        if (!dat || !dat.key) return
++        $.setdata(normalizeStoreVal(dat.key, dat.val), dat.key)
++        appliedKeys.push(dat.key)
++      })
++      const curSessions = getCurSessions()
++      if (mode === 'link') {
++        curSessions[session.appId] = session.id
++      } else {
++        delete curSessions[session.appId]
++      }
++      $.setjson(curSessions, $.KEY_cursessions)
++      return {
++        sessionId: session.id,
++        sessionName: session.name,
++        appId: session.appId,
++        mode,
++        appliedKeys
++      }
++    },
++
++    boxjs_list_backups() {
++      const backups = getGlobalBaks()
++      return { total: backups.length, backups }
++    },
++
++    boxjs_get_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backups = getGlobalBaks()
++      const meta = backups.find((b) => b && b.id === args.backupId) || null
++      const data = $.getjson(args.backupId, null)
++      if (!meta && !data) {
++        throw new Error(`未找到全局备份: ${args.backupId}`)
++      }
++      const section = args.section || 'summary'
++      if (!data || typeof data !== 'object' || section === 'all') {
++        return { backup: meta, section, data }
++      }
++      const {
++        chavy_boxjs_sysCfgs,
++        chavy_boxjs_sysApps,
++        chavy_boxjs_sessions,
++        chavy_boxjs_userCfgs,
++        chavy_boxjs_cur_sessions,
++        chavy_boxjs_app_subCaches,
++        ...datas
++      } = data
++      if (section === 'datas') return { backup: meta, section, datas }
++      if (section === 'sessions') {
++        return { backup: meta, section, sessions: chavy_boxjs_sessions || [] }
++      }
++      if (section === 'usercfgs') {
++        return { backup: meta, section, usercfgs: chavy_boxjs_userCfgs || null }
++      }
++      if (section === 'curSessions') {
++        return {
++          backup: meta,
++          section,
++          curSessions: chavy_boxjs_cur_sessions || {}
++        }
++      }
++      if (section === 'appSubCaches') {
++        return {
++          backup: meta,
++          section,
++          appSubCaches: chavy_boxjs_app_subCaches || {}
++        }
++      }
++      const dataKeys = Object.keys(datas)
++      return {
++        backup: meta,
++        section: 'summary',
++        summary: {
++          hasUserCfgs: Boolean(chavy_boxjs_userCfgs),
++          sessionsCount: Array.isArray(chavy_boxjs_sessions)
++            ? chavy_boxjs_sessions.length
++            : 0,
++          curSessionsCount:
++            chavy_boxjs_cur_sessions && typeof chavy_boxjs_cur_sessions === 'object'
++              ? Object.keys(chavy_boxjs_cur_sessions).length
++              : 0,
++          appSubCachesCount:
++            chavy_boxjs_app_subCaches && typeof chavy_boxjs_app_subCaches === 'object'
++              ? Object.keys(chavy_boxjs_app_subCaches).length
++              : 0,
++          dataKeysCount: dataKeys.length,
++          dataKeys
++        }
++      }
++    },
++
++    boxjs_save_backup(args) {
++      const backups = getGlobalBaks()
++      const boxdata = getBoxData()
++      const syscfgs = boxdata.syscfgs
++      const backup = {
++        id: args.id || uuidv4(),
++        name: args.name || `全局备份 ${backups.length + 1}`,
++        env: syscfgs.env,
++        version: syscfgs.version,
++        versionType: syscfgs.versionType,
++        createTime: new Date(),
++        tags: [syscfgs.env, syscfgs.version, syscfgs.versionType]
++      }
++      const backupData = {}
++      backupData['chavy_boxjs_userCfgs'] = boxdata.usercfgs
++      backupData['chavy_boxjs_sessions'] = boxdata.sessions
++      backupData['chavy_boxjs_cur_sessions'] = boxdata.curSessions
++      backupData['chavy_boxjs_app_subCaches'] = boxdata.appSubCaches
++      Object.assign(backupData, boxdata.datas)
++      backups.push(backup)
++      $.setjson(backups, $.KEY_backups)
++      $.setjson(backupData, backup.id)
++      return backup
++    },
++
++    boxjs_update_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      if (typeof args.name !== 'string' || !args.name) {
++        throw new Error('缺少必填参数 name')
++      }
++      const backups = getGlobalBaks()
++      const backup = backups.find((b) => b && b.id === args.backupId)
++      if (!backup) throw new Error(`未找到全局备份: ${args.backupId}`)
++      backup.name = args.name
++      $.setjson(backups, $.KEY_backups)
++      return backup
++    },
++
++    boxjs_delete_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backups = getGlobalBaks()
++      const idx = backups.findIndex((b) => b && b.id === args.backupId)
++      if (idx === -1) throw new Error(`未找到全局备份: ${args.backupId}`)
++      backups.splice(idx, 1)
++      $.setdata('', args.backupId)
++      $.setjson(backups, $.KEY_backups)
++      return {
++        deletedBackupId: args.backupId,
++        remainingCount: backups.length
++      }
++    },
++
++    boxjs_revert_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backup = $.getjson(args.backupId, null)
++      if (!backup || typeof backup !== 'object') {
++        throw new Error(`未找到全局备份数据: ${args.backupId}`)
++      }
++      const {
++        chavy_boxjs_sysCfgs,
++        chavy_boxjs_sysApps,
++        chavy_boxjs_sessions,
++        chavy_boxjs_userCfgs,
++        chavy_boxjs_cur_sessions,
++        chavy_boxjs_app_subCaches,
++        ...datas
++      } = backup
++      if (chavy_boxjs_sessions !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_sessions), $.KEY_sessions)
++      }
++      if (chavy_boxjs_userCfgs !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_userCfgs), $.KEY_usercfgs)
++      }
++      if (chavy_boxjs_cur_sessions !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_cur_sessions), $.KEY_cursessions)
++      }
++      if (chavy_boxjs_app_subCaches !== undefined) {
++        $.setdata(
++          JSON.stringify(chavy_boxjs_app_subCaches),
++          $.KEY_app_subCaches
++        )
++      }
++      const isNull = (val) =>
++        [undefined, null, 'null', 'undefined', ''].includes(val)
++      const dataKeys = Object.keys(datas)
++      dataKeys.forEach((datkey) =>
++        $.setdata(isNull(datas[datkey]) ? '' : `${datas[datkey]}`, datkey)
++      )
++      return {
++        revertedBackupId: args.backupId,
++        restoredKeyCount: dataKeys.length
++      }
++    },
++
++    boxjs_import_backup(args) {
++      if (args.backup === undefined || args.backup === null) {
++        throw new Error('缺少必填参数 backup')
++      }
++      const backupData =
++        typeof args.backup === 'string' ? $.toObj(args.backup) : args.backup
++      if (
++        !backupData ||
++        typeof backupData !== 'object' ||
++        Array.isArray(backupData)
++      ) {
++        throw new Error('backup 必须是合法的 JSON 对象')
++      }
++      const backups = getGlobalBaks()
++      const syscfgs = getSystemCfgs()
++      const backup = {
++        id: args.id || uuidv4(),
++        name: args.name || `全局备份 ${backups.length + 1}`,
++        env: syscfgs.env,
++        version: syscfgs.version,
++        versionType: syscfgs.versionType,
++        createTime: new Date(),
++        tags: [syscfgs.env, syscfgs.version, syscfgs.versionType]
++      }
++      backups.push(backup)
++      $.setjson(backups, $.KEY_backups)
++      $.setjson(backupData, backup.id)
++      return backup
++    },
++
++    async boxjs_run_script(args) {
++      if (!args.script && !args.url) {
++        throw new Error('请提供 script（内联源码）或 url（远程脚本地址）')
++      }
++      return await runScriptCore({
++        script: args.script,
++        url: args.url,
++        isRemote: !args.script && Boolean(args.url),
++        argument: args.argument,
++        timeout: args.timeout,
++        mode: args.mode || 'auto'
++      })
++    },
++
++    async boxjs_surge_api(args) {
++      if (!args.path) throw new Error('缺少必填参数 path')
++      return await surgeApiCore({
++        method: args.method || 'GET',
++        path: args.path,
++        body: args.body
++      })
++    }
++  }
++}
++
++function readMcpResource(uri) {
++  const handlers = getMcpToolHandlers()
++  if (uri === 'boxjs://info') return handlers.boxjs_get_info({})
++  if (uri === 'boxjs://apps') return handlers.boxjs_list_apps({})
++  if (uri === 'boxjs://usercfgs') return handlers.boxjs_get_user_cfgs({})
++  if (uri === 'boxjs://sessions') return handlers.boxjs_list_sessions({})
++  if (uri === 'boxjs://backups') return handlers.boxjs_list_backups({})
++
++  const appMatch = /^boxjs:\/\/app\/(.+)$/.exec(uri)
++  if (appMatch) {
++    return handlers.boxjs_get_app({ appId: decodeURIComponent(appMatch[1]) })
++  }
++  const dataMatch = /^boxjs:\/\/data\/(.+)$/.exec(uri)
++  if (dataMatch) {
++    return handlers.boxjs_get_data({ key: decodeURIComponent(dataMatch[1]) })
++  }
++  const backupMatch = /^boxjs:\/\/backup\/(.+)$/.exec(uri)
++  if (backupMatch) {
++    return handlers.boxjs_get_backup({
++      backupId: decodeURIComponent(backupMatch[1])
++    })
++  }
++  throw new Error(`未知的资源 URI: ${uri}`)
++}
++
++async function dispatchMcpMessage(msg) {
++  if (
++    !msg ||
++    typeof msg !== 'object' ||
++    Array.isArray(msg) ||
++    msg.jsonrpc !== '2.0' ||
++    typeof msg.method !== 'string'
++  ) {
++    return mcpJsonRpcError(
++      msg && typeof msg === 'object' ? msg.id : null,
++      -32600,
++      'Invalid Request'
++    )
++  }
++
++  const isNotification =
++    !Object.prototype.hasOwnProperty.call(msg, 'id') || msg.id === undefined
++  const params = msg.params || {}
++
++  if (isNotification) {
++    // 通知类消息（如 notifications/initialized、notifications/cancelled）无需响应体
++    return null
++  }
++
++  switch (msg.method) {
++    case 'initialize': {
++      const supportedVersions = [
++        '2025-11-25',
++        '2025-06-18',
++        '2025-03-26',
++        '2024-11-05'
++      ]
++      const reqVer = params.protocolVersion
++      const protocolVersion = supportedVersions.includes(reqVer)
++        ? reqVer
++        : '2025-03-26'
++      return mcpJsonRpcResult(msg.id, {
++        protocolVersion,
++        capabilities: {
++          tools: { listChanged: false },
++          resources: { subscribe: false, listChanged: false }
++        },
++        serverInfo: {
++          name: 'boxjs',
++          version: $.version
++        },
++        instructions:
++          'BoxJs MCP Server running inside the proxy rewrite script. Manage BoxJs persistent key-value data, apps, subscriptions, sessions, global backups, user preferences, Surge HTTP-API, and run scripts directly in the proxy runtime.'
++      })
++    }
++
++    case 'ping':
++      return mcpJsonRpcResult(msg.id, {})
++
++    case 'tools/list':
++      return mcpJsonRpcResult(msg.id, { tools: getMcpTools() })
++
++    case 'tools/call': {
++      const toolName = params.name
++      const toolArgs = params.arguments || {}
++      const handlers = getMcpToolHandlers()
++      if (
++        typeof toolName !== 'string' ||
++        !Object.prototype.hasOwnProperty.call(handlers, toolName)
++      ) {
++        return mcpJsonRpcError(msg.id, -32602, `Unknown tool: ${toolName}`)
++      }
++      try {
++        const result = await handlers[toolName](toolArgs)
++        const text =
++          typeof result === 'string'
++            ? result
++            : JSON.stringify(result === undefined ? null : result, null, 2)
++        return mcpJsonRpcResult(msg.id, {
++          content: [{ type: 'text', text }],
++          isError: false
++        })
++      } catch (e) {
++        const errMsg = e && e.message ? e.message : String(e)
++        return mcpJsonRpcResult(msg.id, {
++          content: [{ type: 'text', text: errMsg }],
++          isError: true
++        })
++      }
++    }
++
++    case 'resources/list':
++      return mcpJsonRpcResult(msg.id, { resources: getMcpResources() })
++
++    case 'resources/templates/list':
++      return mcpJsonRpcResult(msg.id, {
++        resourceTemplates: getMcpResourceTemplates()
++      })
++
++    case 'resources/read': {
++      const uri = params.uri
++      if (typeof uri !== 'string' || !uri) {
++        return mcpJsonRpcError(msg.id, -32602, 'Invalid params: missing uri')
++      }
++      try {
++        const data = readMcpResource(uri)
++        return mcpJsonRpcResult(msg.id, {
++          contents: [
++            {
++              uri,
++              mimeType: 'application/json',
++              text: JSON.stringify(data, null, 2)
++            }
++          ]
++        })
++      } catch (e) {
++        return mcpJsonRpcError(
++          msg.id,
++          -32002,
++          e && e.message ? e.message : String(e)
++        )
++      }
++    }
++
++    case 'prompts/list':
++      return mcpJsonRpcResult(msg.id, { prompts: [] })
++
++    default:
++      return mcpJsonRpcError(
++        msg.id,
++        -32601,
++        `Method not found: ${msg.method}`
++      )
++  }
++}
++
++async function handleMcp() {
++  $.mcpStatus = 200
++  $.mcpHeaders = {}
++  $.mcpBody = ''
++
++  try {
++    if (!$.isPost) {
++      $.mcpStatus = 405
++      $.mcpHeaders = { Allow: 'POST, OPTIONS' }
++      $.mcpBody = $.toStr(
++        mcpJsonRpcError(
++          null,
++          -32000,
++          'Method Not Allowed: stateless MCP server only accepts POST'
++        )
++      )
++      return
++    }
++
++    let payload = null
++    if (typeof $request.body === 'string') {
++      try {
++        payload = JSON.parse($request.body)
++      } catch {
++        $.mcpBody = $.toStr(mcpJsonRpcError(null, -32700, 'Parse error'))
++        return
++      }
++    } else if ($request.body && typeof $request.body === 'object') {
++      payload = $request.body
++    } else {
++      $.mcpBody = $.toStr(mcpJsonRpcError(null, -32700, 'Parse error'))
++      return
++    }
++
++    if (Array.isArray(payload)) {
++      if (payload.length === 0) {
++        $.mcpBody = $.toStr(mcpJsonRpcError(null, -32600, 'Invalid Request'))
++        return
++      }
++      const responses = []
++      for (const item of payload) {
++        const resp = await dispatchMcpMessage(item)
++        if (resp !== null) responses.push(resp)
++      }
++      if (responses.length === 0) {
++        $.mcpStatus = 202
++        $.mcpBody = ''
++      } else {
++        $.mcpBody = $.toStr(responses)
++      }
++      return
++    }
++
++    const resp = await dispatchMcpMessage(payload)
++    if (resp === null) {
++      $.mcpStatus = 202
++      $.mcpBody = ''
++    } else {
++      $.mcpBody = $.toStr(resp)
++    }
++  } catch (e) {
++    $.logErr(e)
++    $.mcpStatus = 200
++    $.mcpBody = $.toStr(
++      mcpJsonRpcError(null, -32603, e && e.message ? e.message : String(e))
++    )
++  }
++}
++
+ /**
+  * ===================================
+  * 结束类函数
+@@ -1204,6 +3043,7 @@
+   // 记录当前使用哪个域名访问
+   $.setdata(getHost($request.url), $.KEY_boxjs_host)
+   if ($.isOptions) doneOptions()
++  else if ($.isMcp) doneMcp()
+   else if ($.isPage) donePage()
+   else if ($.isQuery) doneQuery()
+   else if ($.isApi) doneApi()
+@@ -1216,7 +3056,8 @@
+       'Access-Control-Allow-Origin': '*',
+       'Access-Control-Allow-Methods': 'POST,GET,OPTIONS,PUT,DELETE',
+       'Access-Control-Allow-Headers':
+-        'Origin, X-Requested-With, Content-Type, Accept'
++        'Origin, X-Requested-With, Content-Type, Accept, Authorization, Mcp-Session-Id, MCP-Protocol-Version',
++      'Access-Control-Expose-Headers': 'Mcp-Session-Id, MCP-Protocol-Version'
+     },
+     mixHeaders
+   )
+@@ -1239,6 +3080,31 @@
+   else $.done({ response: { headers } })
+ }
+ 
++function doneMcp() {
++  const status = $.mcpStatus || 200
++  const statusTextMap = {
++    200: 'OK',
++    202: 'Accepted',
++    400: 'Bad Request',
++    405: 'Method Not Allowed'
++  }
++  const headers = getBaseDoneHeaders(
++    Object.assign(
++      status === 202
++        ? {}
++        : { 'Content-Type': 'application/json; charset=utf-8' },
++      $.mcpHeaders || {}
++    )
++  )
++  const body = $.mcpBody === undefined || $.mcpBody === null ? '' : $.mcpBody
++  if ($.isQuanX()) {
++    const statusText = statusTextMap[status] || 'OK'
++    $.done({ status: `HTTP/1.1 ${status} ${statusText}`, headers, body })
++  } else {
++    $.done({ response: { status, headers, body } })
++  }
++}
++
+ function donePage() {
+   const headers = getHtmlDoneHeaders()
+   if ($.isQuanX()) $.done({ status: 'HTTP/1.1 200', headers, body: $.html })
+
+```
+</details>
+- 处理 Res/vendor/parsed/chavyleung/js/chavy.boxjs.js · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -3,7 +3,7 @@
+ // 为 eval 准备的上下文环境
+ const $eval_env = {}
+ 
+-$.version = '0.19.30'
++$.version = '0.20.0'
+ $.versionType = 'beta'
+ 
+ // 发出的请求需要需要 Surge、QuanX 的 rewrite
+@@ -69,21 +69,24 @@
+       }, {}) :
+       {}
+ 
++    const reqMethod = ($request.method || '').toUpperCase()
+     // 请求类型: GET
+-    $.isGet = $request.method === 'GET'
++    $.isGet = reqMethod === 'GET'
+     // 请求类型: POST
+-    $.isPost = $request.method === 'POST'
++    $.isPost = reqMethod === 'POST'
+     // 请求类型: OPTIONS
+-    $.isOptions = $request.method === 'OPTIONS'
++    $.isOptions = reqMethod === 'OPTIONS'
+ 
+-    // 请求类型: page、api、query
++    // 请求类型: page、api、query、mcp
+     $.type = 'page'
++    // MCP 请求: /mcp
++    $.isMcp = /^\/mcp(\/|$|\?)/.test($.path) && !$.isOptions
+     // 查询请求: /query/xxx
+-    $.isQuery = $.isGet && /^\/query\/.*?/.test($.path)
++    $.isQuery = !$.isMcp && $.isGet && /^\/query\/.*?/.test($.path)
+     // 接口请求: /api/xxx
+-    $.isApi = $.isPost && /^\/api\/.*?/.test($.path)
++    $.isApi = !$.isMcp && $.isPost && /^\/api\/.*?/.test($.path)
+     // 页面请求: /xxx
+-    $.isPage = $.isGet && !$.isQuery && !$.isApi
++    $.isPage = !$.isMcp && $.isGet && !$.isQuery && !$.isApi
+ 
+     // 升级用户数据
+     upgradeUserData()
+@@ -95,6 +98,11 @@
+       $.type = 'options'
+       await handleOptions()
+     }
++    // 处理`MCP`请求
++    else if ($.isMcp) {
++      $.type = 'mcp'
++      await handleMcp()
++    }
+     // 处理`页面`请求
+     else if ($.isPage) {
+       $.type = 'page'
+@@ -917,77 +925,100 @@
+   $.json = getBoxData()
+ }
+ 
+-async function apiAddAppSubRaw() {
+-  // 直接粘贴 JSON 内容添加订阅（非远程 URL）
+-  // body: { json: '<订阅JSON字符串>', id, name }
+-  const req = $.toObj($request.body) || {};
+-  const rawText = typeof req.json === 'string' ? req.json : '';
++function addAppSubRawCore(req) {
++  req = req || {}
++  const rawText =
++    typeof req.json === 'string' ?
++    req.json :
++    req.subscription && typeof req.subscription === 'object' ?
++    JSON.stringify(req.subscription) :
++    ''
+ 
+   // 体积上限，避免撑爆存储 / 拖垮客户端
+-  const MAX_RAW_BYTES = 512 * 1024;
++  const MAX_RAW_BYTES = 512 * 1024
+   if (rawText.length === 0) {
+-    $.json = {
++    return {
++      ok: false,
+       code: -1,
+       message: '订阅内容为空'
+-    };
+-    return;
++    }
+   }
+   if (rawText.length > MAX_RAW_BYTES) {
+-    $.json = {
++    return {
++      ok: false,
+       code: -1,
+       message: '订阅内容过大'
+-    };
+-    return;
++    }
+   }
+ 
+   // 严格解析：必须是合法 JSON 对象，含 id，且 apps 为数组
+-  const sub = $.toObj(rawText);
++  const sub = $.toObj(rawText)
+   if (!sub || typeof sub !== 'object' || Array.isArray(sub)) {
+-    $.json = {
++    return {
++      ok: false,
+       code: -1,
+       message: '订阅内容不是合法 JSON 对象'
+-    };
+-    return;
++    }
+   }
+-  if (!sub.hasOwnProperty('id') || !sub.id) {
+-    $.json = {
++  if (!Object.prototype.hasOwnProperty.call(sub, 'id') || !sub.id) {
++    return {
++      ok: false,
+       code: -1,
+       message: '订阅缺少 id 字段'
+-    };
+-    return;
++    }
+   }
+   if (!Array.isArray(sub.apps)) {
+-    $.json = {
++    return {
++      ok: false,
+       code: -1,
+       message: '订阅 apps 字段格式错误'
+-    };
+-    return;
++    }
+   }
+ 
+   // 无远程地址：用订阅自带 id 作 key（客户端 appSubCaches / appsubs 均按 url 索引，
+   // 故这里让 url 字段等于 id，两处对齐即可，不引入任何伪协议前缀）
+-  const id = req.id || sub.id;
++  const id = req.id || sub.id
+ 
+   // 写入订阅缓存（与 reloadAppSubCache 一致的结构）
+-  const subcaches = getAppSubCaches();
+-  subcaches[id] = sub;
+-  subcaches[id].url = id;
+-  subcaches[id].updateTime = new Date();
+-  if (req.name) subcaches[id].name = req.name;
+-  $.setjson(subcaches, $.KEY_app_subCaches);
++  const subcaches = getAppSubCaches()
++  subcaches[id] = sub
++  subcaches[id].url = id
++  subcaches[id].updateTime = new Date()
++  if (req.name) subcaches[id].name = req.name
++  $.setjson(subcaches, $.KEY_app_subCaches)
+ 
+   // 写入订阅引用列表（按 id 去重，避免重复粘贴产生多条）
+-  const usercfgs = getUserCfgs();
+-  usercfgs.appsubs = usercfgs.appsubs.filter((e) => e && e.id !== id);
++  const usercfgs = getUserCfgs()
++  usercfgs.appsubs = usercfgs.appsubs.filter((e) => e && e.id !== id)
+   usercfgs.appsubs.push({
+     url: id,
+     enable: true,
+     id
+-  });
+-  $.setjson(usercfgs, $.KEY_usercfgs);
++  })
++  $.setjson(usercfgs, $.KEY_usercfgs)
++
++  $.log(`添加订阅(粘贴), 成功! id=${id}`)
++  return {
++    ok: true,
++    id,
++    name: subcaches[id].name || id,
++    appCount: sub.apps.length
++  }
++}
+ 
+-  $.log(`添加订阅(粘贴), 成功! id=${id}`);
+-  $.json = getBoxData();
++async function apiAddAppSubRaw() {
++  // 直接粘贴 JSON 内容添加订阅（非远程 URL）
++  // body: { json: '<订阅JSON字符串>', id, name }
++  const req = $.toObj($request.body) || {}
++  const res = addAppSubRawCore(req)
++  if (!res.ok) {
++    $.json = {
++      code: res.code,
++      message: res.message
++    }
++    return
++  }
++  $.json = getBoxData()
+ }
+ 
+ async function apiDeleteAppSub() {
+@@ -1091,70 +1122,178 @@
+   $.json = getBoxData()
+ }
+ 
+-async function apiRunScript() {
++async function runScriptCore(opts) {
++  opts = opts || {}
++  const prevMute = $.isMute
+   // 取消勿扰模式
+   $.isMute = false
+-  const opts = $.toObj($request.body)
+-  const httpapi = $.getdata('@chavy_boxjs_userCfgs.httpapi')
+-  const ishttpapi = /.*?@.*?:[0-9]+/.test(httpapi)
+-  let script_text = null
+-  if (opts.isRemote) {
+-    await $.getScript(opts.url).then((script) => (script_text = script))
+-  } else {
+-    script_text = opts.script
+-  }
+-  if (opts.argument) {
+-    script_text = `globalThis.$argument=\`${opts.argument}\`;${script_text}`
+-  }
+-  if (
+-    $.isSurge() &&
+-    !$.isLoon() &&
+-    !$.isShadowrocket() &&
+-    !$.isStash() &&
+-    ishttpapi
+-  ) {
+-    const runOpts = {
+-      timeout: opts.timeout
++  try {
++    const httpapi = ($.getdata('@chavy_boxjs_userCfgs.httpapi') || '').trim()
++    const ishttpapi =
++      /.*?@.*?:[0-9]+/.test(httpapi) &&
++      !/^examplekey@127\.0\.0\.1:6166$/.test(httpapi)
++    let script_text = null
++    if (opts.isRemote || (!opts.script && opts.url)) {
++      await $.getScript(opts.url).then((script) => (script_text = script))
++    } else {
++      script_text = opts.script
+     }
+-    await $.runScript(script_text, runOpts).then(
+-      (resp) => ($.json = JSON.parse(resp))
+-    )
+-  } else {
+-    const result = await new Promise((resolve) => {
+-      $eval_env.resolve = resolve
+-      // 避免被执行脚本误认为是 rewrite 环境
+-      // 所以需要 `$request = undefined`
++    if (!script_text || typeof script_text !== 'string') {
++      throw new Error('脚本内容为空，请提供有效的 script 或 url')
++    }
++    if (opts.argument !== undefined && opts.argument !== null) {
++      script_text = `globalThis.$argument=${JSON.stringify(
++        typeof opts.argument === 'string'
++          ? opts.argument
++          : JSON.stringify(opts.argument)
++      )};${script_text}`
++    }
++    const useHttpApi =
++      opts.mode === 'eval' ?
++      false :
++      $.isSurge() &&
++      !$.isLoon() &&
++      !$.isShadowrocket() &&
++      !$.isStash() &&
++      ishttpapi
++    if (opts.mode === 'httpapi' && !useHttpApi) {
++      throw new Error(
++        'mode="httpapi" 仅在 Surge 且配置了有效 @chavy_boxjs_userCfgs.httpapi 时可用'
++      )
++    }
++    if (useHttpApi) {
++      const runOpts = {
++        timeout: opts.timeout
++      }
++      const resp = await $.runScript(script_text, runOpts)
++      return $.toObj(resp) ?? {
++        output: resp
++      }
++    } else {
++      const timeoutSec = Number(opts.timeout) > 0 ? Number(opts.timeout) : 20
++      let finished = false
++      let timer = null
+       $eval_env.request = $request
+-      $request = undefined
+-      // 重写 console.log, 把日志记录到 $eval_env.cached_logs
+       $eval_env.cached_logs = []
+       console.cloned_log = console.log
+-      console.log = (l) => {
+-        console.cloned_log(l)
+-        $eval_env.cached_logs.push(l)
+-      }
+-      // 重写脚本内的 $done, 调用 $done() 即是调用 $eval_env.resolve()
+-      script_text = script_text.replace(/\$done/g, '$eval_env.resolve')
+-      script_text = script_text.replace(/\$\.done/g, '$eval_env.resolve')
+       try {
+-        eval(script_text)
+-      } catch (e) {
+-        $eval_env.cached_logs.push(e)
+-        resolve()
++        const result = await new Promise((resolve) => {
++          const finish = (val) => {
++            if (finished) return
++            finished = true
++            if (timer) clearTimeout(timer)
++            resolve(val)
++          }
++          $eval_env.resolve = finish
++          // 避免被执行脚本误认为是 rewrite 环境
++          // 所以需要 `$request = undefined`
++          $request = undefined
++          // 重写 console.log, 把日志记录到 $eval_env.cached_logs
++          console.log = (...args) => {
++            console.cloned_log(...args)
++            $eval_env.cached_logs.push(
++              args
++              .map((item) =>
++                typeof item === 'object' && item !== null ?
++                $.toStr(item) || String(item) :
++                String(item)
++              )
++              .join(' ')
++            )
++          }
++          timer = setTimeout(() => {
++            $eval_env.cached_logs.push(
++              `[BoxJs] 脚本执行超时 (${timeoutSec}s)，未检测到 $done() 调用`
++            )
++            finish({
++              timeout: true
++            })
++          }, timeoutSec * 1000)
++          // 重写脚本内的 $done, 调用 $done() 即是调用 $eval_env.resolve()
++          script_text = script_text.replace(/\$done/g,
++            '$eval_env.resolve')
++          script_text = script_text.replace(/\$\.done/g,
++            '$eval_env.resolve')
++          try {
++            eval(script_text)
++          } catch (e) {
++            $eval_env.cached_logs.push(e && e.stack ? e.stack : String(e))
++            finish({
++              error: e && e.message ? e.message : String(e)
++            })
++          }
++        })
++        return {
++          result,
++          output: $eval_env.cached_logs.join('\n')
++        }
++      } finally {
++        if (timer) clearTimeout(timer)
++        // 还原 console.log
++        console.log = console.cloned_log
++        // 还原 $request
++        $request = $eval_env.request
+       }
+-    })
+-    // 还原 console.log
+-    console.log = console.cloned_log
+-    // 还原 $request
+-    $request = $eval_env.request
+-    // 返回数据
+-    $.json = {
+-      result,
+-      output: $eval_env.cached_logs.join('\n')
+     }
++  } finally {
++    $.isMute = prevMute
+   }
+ }
+ 
++async function apiRunScript() {
++  const opts = $.toObj($request.body)
++  $.json = await runScriptCore(opts)
++}
++
++async function surgeApiCore(opts) {
++  opts = Object.assign({}, opts || {})
++  const httpapi = $.getdata('@chavy_boxjs_userCfgs.httpapi')
++  const ishttpapi = /.*?@.*?:[0-9]+/.test(httpapi)
++  if (
++    !$.isSurge() ||
++    $.isLoon() ||
++    $.isShadowrocket() ||
++    $.isStash() ||
++    !ishttpapi
++  ) {
++    throw new Error(
++      '仅在 Surge 环境且正确配置 @chavy_boxjs_userCfgs.httpapi 时可用'
++    )
++  }
++  const [key, prefix] = httpapi.split('@')
++  const cleanPath = String(opts.url || opts.path || '').replace(/^\/+/, '')
++  const method = String(opts.method || 'GET').toLowerCase()
++  const reqOpts = {
++    url: `http://${prefix}/${cleanPath}`,
++    headers: {
++      'X-Key': key,
++      Accept: 'application/json, text/plain, */*'
++    }
++  }
++  if (opts.body !== undefined && opts.body !== null) {
++    reqOpts.body =
++      typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body)
++    reqOpts.headers['Content-Type'] = 'application/json'
++  }
++  return await new Promise((resolve, reject) => {
++    const fn = $[method] || $.post
++    if (fn === $.post && method !== 'post') {
++      reqOpts.method = method
++    }
++    fn.call($, reqOpts, (err, _, resp) => {
++      if (err) {
++        reject(new Error(typeof err === 'string' ? err : err
++          .message || String(err)))
++        return
++      }
++      const parsed = $.toObj(resp)
++      resolve(parsed !== null ? parsed : {
++        raw: resp
++      })
++    })
++  })
++}
++
+ async function apiSurge() {
+   const opts = $.toObj($request.body)
+   const httpapi = $.getdata('@chavy_boxjs_userCfgs.httpapi')
+@@ -1166,18 +1305,7 @@
+     !$.isStash() &&
+     ishttpapi
+   ) {
+-    const [key, prefix] = httpapi.split('@')
+-    opts.url = `http://${prefix}/${opts.url}`
+-    opts.headers = {
+-      'X-Key': key,
+-      'Accept': 'application/json, text/plain, */*'
+-    }
+-    await new Promise((resolve) => {
+-      $[opts.method.toLowerCase()](opts, (_, __, resp) => {
+-        $.json = JSON.parse(resp)
+-        resolve($.json)
+-      })
+-    })
++    $.json = await surgeApiCore(opts)
+   }
+ }
+ 
+@@ -1375,6 +1503,1995 @@
+   $.setjson(sessions, $.KEY_sessions)
+ }
+ 
++function uuidv4() {
++  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
++    const r = (Math.random() * 16) | 0
++    const v = c === 'x' ? r : (r & 0x3) | 0x8
++    return v.toString(16)
++  })
++}
++
++function getAllAppEntries() {
++  const entries = []
++  const usercfgs = getUserCfgs()
++  const appSubCaches = getAppSubCaches()
++  const favSet = new Set(Array.isArray(usercfgs.favapps) ? usercfgs.favapps :
++  [])
++  const curSessions = getCurSessions()
++
++  getSystemApps().forEach((app) => {
++    entries.push({
++      app,
++      isSystem: true,
++      subId: 'system',
++      subUrl: null,
++      subName: '内置应用',
++      subEnable: true,
++      isFav: favSet.has(app.id),
++      curSessionId: curSessions[app.id] || null
++    })
++  })
++
++  ;
++  (usercfgs.appsubs || []).forEach((sub) => {
++    if (!sub || !sub.url) return
++    const subcache = appSubCaches[sub.url]
++    if (subcache && Array.isArray(subcache.apps)) {
++      subcache.apps.forEach((app) => {
++        entries.push({
++          app,
++          isSystem: false,
++          subId: sub.id || subcache.id || sub.url,
++          subUrl: sub.url,
++          subName: subcache.name || sub.id || sub.url,
++          subEnable: sub.enable !== false,
++          isFav: favSet.has(app.id),
++          curSessionId: curSessions[app.id] || null
++        })
++      })
++    }
++  })
++
++  return entries
++}
++
++function findAppEntryById(appId) {
++  return getAllAppEntries().find((entry) => entry.app && entry.app.id ===
++    appId) || null
++}
++
++function normalizeStoreVal(key, val) {
++  if (val === null || val === undefined) return ''
++  if (/^@/.test(key)) return val
++  if (typeof val === 'string') return val
++  if (typeof val === 'object') return JSON.stringify(val)
++  return String(val)
++}
++
++/**
++ * ===================================
++ * MCP (Model Context Protocol) 服务端
++ * Streamable HTTP (Stateless JSON-RPC 2.0)
++ * 端点: POST /mcp
++ * ===================================
++ */
++
++function mcpJsonRpcResult(id, result) {
++  return {
++    jsonrpc: '2.0',
++    id,
++    result
++  }
++}
++
++function mcpJsonRpcError(id, code, message, data) {
++  const err = {
++    code,
++    message
++  }
++  if (data !== undefined) err.data = data
++  return {
++    jsonrpc: '2.0',
++    id: id === undefined ? null : id,
++    error: err
++  }
++}
++
++function getMcpTools() {
++  return [
++    // ===== 系统与配置 =====
++    {
++      name: 'boxjs_get_info',
++      description: '获取 BoxJs 运行环境信息与数据概览（代理客户端类型、版本、域名、应用/订阅/会话/备份数量统计）',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {},
++        additionalProperties: false
++      }
++    },
++    {
++      name: 'boxjs_get_versions',
++      description: '从远程获取 BoxJs 最新版本清单与更新说明（Release Notes），默认返回最近 5 个版本',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          limit: {
++            type: 'number',
++            description: '可选：返回最近版本条数（默认 5；传 0 返回全部）'
++          }
++        },
++        additionalProperties: false
++      }
++    },
++    {
++      name: 'boxjs_get_user_cfgs',
++      description: '读取 BoxJs 用户偏好配置（chavy_boxjs_userCfgs），含收藏应用、订阅列表、查看键、httpapi、http_backend、主题与通知设置等',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {},
++        additionalProperties: false
++      }
++    },
++    {
++      name: 'boxjs_update_user_cfg',
++      description: '按路径更新 BoxJs 用户偏好配置（chavy_boxjs_userCfgs），如 path="isMute", val=true 或 path="favapps", val=["BoxSetting"]',
++      annotations: {
++        idempotentHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          path: {
++            type: 'string',
++            description: '配置字段路径（支持点号嵌套，如 "isMute"、"theme"、"httpapi"、"viewkeys"，也可带 "usercfgs." 前缀）'
++          },
++          val: {
++            description: '要写入的新值（支持任意 JSON 类型，包括 false、0、空字符串、数组、对象）'
++          }
++        },
++        required: ['path', 'val']
++      }
++    },
++
++    // ===== 持久化数据 (KV) =====
++    {
++      name: 'boxjs_get_data',
++      description: '读取一个或多个持久化存储键的值，支持 BoxJs 的 @rootKey.nestedPath 嵌套路径语法',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: {
++            type: 'string',
++            description: '单个数据键名'
++          },
++          keys: {
++            type: 'array',
++            items: {
++              type: 'string'
++            },
++            description: '多个数据键名数组（与 key 二选一）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_set_data',
++      description: '写入一个或多个持久化存储键值对，支持 @rootKey.nestedPath 嵌套路径；传入 appId 时会同步更新该应用的当前关联会话',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: {
++            type: 'string',
++            description: '单个数据键名（与 items 二选一）'
++          },
++          val: {
++            description: '单个数据值；当 key 为 @arrKey.index 且 val 为 null 时会删除对应数组元素'
++          },
++          items: {
++            type: 'array',
++            description: '批量写入列表 [{ key, val }]',
++            items: {
++              type: 'object',
++              properties: {
++                key: {
++                  type: 'string'
++                },
++                val: {}
++              },
++              required: ['key']
++            }
++          },
++          appId: {
++            type: 'string',
++            description: '可选：应用 ID，提供后会同步更新该应用当前关联会话的数据'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_delete_data',
++      description: '清空或删除一个或多个持久化存储键（普通键置空字符串，@arrayKey.index 删除数组对应项）',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          key: {
++            type: 'string',
++            description: '单个数据键名'
++          },
++          keys: {
++            type: 'array',
++            items: {
++              type: 'string'
++            },
++            description: '多个数据键名数组'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_get_all_datas',
++      description: '分页读取 BoxJs 跟踪的持久化数据（内置应用、订阅应用及 gist_cache_key 中的键），默认最多返回 50 条并对超长值做截断预览；读取完整值请用 boxjs_get_data',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          keyword: {
++            type: 'string',
++            description: '可选：按 key 名不区分大小写模糊过滤'
++          },
++          onlyNonEmpty: {
++            type: 'boolean',
++            description: '可选：仅返回非空值（默认 false）'
++          },
++          includeValues: {
++            type: 'boolean',
++            description: '可选：是否包含值内容，false 时仅返回键名列表以节省上下文（默认 true）'
++          },
++          maxValueLength: {
++            type: 'number',
++            description: '可选：字符串值最大预览字符数，超出截断（默认 200；传 0 不截断）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++
++    // ===== 应用管理 =====
++    {
++      name: 'boxjs_list_apps',
++      description: '分页列出已安装应用摘要（含内置应用与订阅应用），支持按关键词、订阅、收藏状态筛选',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          keyword: {
++            type: 'string',
++            description: '可选：匹配应用 id / name / author / desc'
++          },
++          subId: {
++            type: 'string',
++            description: '可选：仅列出指定订阅 ID 的应用'
++          },
++          subUrl: {
++            type: 'string',
++            description: '可选：仅列出指定订阅 URL 的应用'
++          },
++          favOnly: {
++            type: 'boolean',
++            description: '可选：仅列出已收藏的应用（默认 false）'
++          },
++          includeSystem: {
++            type: 'boolean',
++            description: '可选：是否包含内置应用（默认 true）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_get_app',
++      description: '获取指定应用的完整定义、实时配置项与数据值、脚本列表、已保存会话及当前激活会话',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: {
++            type: 'string',
++            description: '应用 ID'
++          }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_clear_app_data',
++      description: '清空指定应用的全部或部分持久化数据键',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: {
++            type: 'string',
++            description: '应用 ID'
++          },
++          keys: {
++            type: 'array',
++            items: {
++              type: 'string'
++            },
++            description: '可选：仅清空指定的键；省略则清空该应用所有 keys 与 settings 对应键'
++          }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_toggle_fav_app',
++      description: '收藏或取消收藏指定应用',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: {
++            type: 'string',
++            description: '应用 ID'
++          },
++          fav: {
++            type: 'boolean',
++            description: '可选：true 收藏，false 取消收藏；省略则自动反转当前状态'
++          }
++        },
++        required: ['appId']
++      }
++    },
++
++    // ===== 订阅管理 =====
++    {
++      name: 'boxjs_list_subs',
++      description: '列出所有应用订阅及其缓存元信息（名称、作者、应用数、更新时间、是否为本地粘贴订阅）',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          includeApps: {
++            type: 'boolean',
++            description: '可选：是否在每个订阅下附带应用 id/name 列表（默认 false）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_add_sub',
++      description: '添加远程 BoxJs 应用订阅 URL 并立即拉取缓存',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: {
++            type: 'string',
++            description: '订阅 JSON 的 http(s) 地址'
++          },
++          id: {
++            type: 'string',
++            description: '可选：订阅 ID，省略则自动生成 UUID'
++          },
++          enable: {
++            type: 'boolean',
++            description: '可选：是否启用（默认 true）'
++          }
++        },
++        required: ['url']
++      }
++    },
++    {
++      name: 'boxjs_add_sub_raw',
++      description: '直接通过 JSON 内容添加本地订阅（无需远程 URL），需包含 id 与 apps 数组',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          json: {
++            type: 'string',
++            description: '订阅 JSON 字符串（与 subscription 二选一）'
++          },
++          subscription: {
++            type: 'object',
++            description: '订阅 JSON 对象，包含 id、name、apps 等字段（与 json 二选一）'
++          },
++          id: {
++            type: 'string',
++            description: '可选：覆盖订阅 ID'
++          },
++          name: {
++            type: 'string',
++            description: '可选：覆盖订阅名称'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_reload_sub',
++      description: '刷新指定远程订阅缓存；不传参数时刷新全部远程订阅（粘贴订阅自动跳过）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: {
++            type: 'string',
++            description: '可选：要刷新的订阅 URL'
++          },
++          id: {
++            type: 'string',
++            description: '可选：要刷新的订阅 ID'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_delete_sub',
++      description: '按 url 或 id 删除应用订阅',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          url: {
++            type: 'string',
++            description: '订阅 URL（与 id 二选一）'
++          },
++          id: {
++            type: 'string',
++            description: '订阅 ID（与 url 二选一）'
++          },
++          removeCache: {
++            type: 'boolean',
++            description: '可选：是否同时删除 appSubCaches 中对应缓存（默认 false）'
++          }
++        }
++      }
++    },
++
++    // ===== 会话管理 (多账号切换) =====
++    {
++      name: 'boxjs_list_sessions',
++      description: '列出已保存的应用会话及当前激活会话映射（curSessions），默认返回精简摘要，需查看具体键值时传 includeDatas=true',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: {
++            type: 'string',
++            description: '可选：仅列出指定应用的会话'
++          },
++          includeDatas: {
++            type: 'boolean',
++            description: '可选：是否包含每个会话的具体 datas 内容（默认 false）'
++          },
++          limit: {
++            type: 'number',
++            description: '可选：分页每页条数（默认 50；传 0 不限制）'
++          },
++          offset: {
++            type: 'number',
++            description: '可选：分页偏移量（默认 0）'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_save_session',
++      description: '为指定应用新建一个会话快照；未传 datas 时自动快照该应用当前持久化数据',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          appId: {
++            type: 'string',
++            description: '应用 ID'
++          },
++          name: {
++            type: 'string',
++            description: '可选：会话名称，省略则自动命名为 "会话 N"'
++          },
++          enable: {
++            type: 'boolean',
++            description: '可选：是否启用（默认 true）'
++          },
++          datas: {
++            type: 'array',
++            description: '可选：自定义会话数据 [{ key, val }]，省略则读取应用当前实时数据',
++            items: {
++              type: 'object',
++              properties: {
++                key: {
++                  type: 'string'
++                },
++                val: {}
++              },
++              required: ['key']
++            }
++          }
++        },
++        required: ['appId']
++      }
++    },
++    {
++      name: 'boxjs_update_session',
++      description: '修改已有会话的名称、启用状态或数据内容',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: {
++            type: 'string',
++            description: '会话 ID'
++          },
++          name: {
++            type: 'string',
++            description: '可选：新会话名称'
++          },
++          enable: {
++            type: 'boolean',
++            description: '可选：是否启用'
++          },
++          datas: {
++            type: 'array',
++            description: '可选：替换会话数据 [{ key, val }]',
++            items: {
++              type: 'object',
++              properties: {
++                key: {
++                  type: 'string'
++                },
++                val: {}
++              },
++              required: ['key']
++            }
++          }
++        },
++        required: ['sessionId']
++      }
++    },
++    {
++      name: 'boxjs_delete_session',
++      description: '删除指定应用会话（若该会话为当前关联会话会同步解除关联）',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: {
++            type: 'string',
++            description: '会话 ID'
++          }
++        },
++        required: ['sessionId']
++      }
++    },
++    {
++      name: 'boxjs_apply_session',
++      description: '应用（切换）指定会话到实时持久化存储：mode="link" 为关联使用（记录到 curSessions），mode="use" 为仅使用（写入数据并取消关联）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          sessionId: {
++            type: 'string',
++            description: '会话 ID'
++          },
++          mode: {
++            type: 'string',
++            enum: ['link', 'use'],
++            description: '切换模式："link"（默认，关联使用）或 "use"（仅使用不关联）'
++          }
++        },
++        required: ['sessionId']
++      }
++    },
++
++    // ===== 全局备份 =====
++    {
++      name: 'boxjs_list_backups',
++      description: '列出所有全局备份索引列表（id、name、env、version、createTime、tags）',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {},
++        additionalProperties: false
++      }
++    },
++    {
++      name: 'boxjs_get_backup',
++      description: '读取指定全局备份内容，默认返回结构摘要（section="summary"）以避免 appSubCaches 过大，可按需指定区块读取',
++      annotations: {
++        readOnlyHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: {
++            type: 'string',
++            description: '备份 ID'
++          },
++          section: {
++            type: 'string',
++            enum: [
++              'summary',
++              'datas',
++              'sessions',
++              'usercfgs',
++              'curSessions',
++              'appSubCaches',
++              'all'
++            ],
++            description: '可选：返回区块，默认 "summary"（各区块统计与 dataKeys 列表）；传 "datas"/"sessions"/"usercfgs"/"curSessions"/"appSubCaches"/"all" 获取对应内容'
++          }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_save_backup',
++      description: '创建当前 BoxJs 全量状态的全局备份（用户偏好、会话、订阅缓存与全部应用数据）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          name: {
++            type: 'string',
++            description: '可选：备份名称'
++          },
++          id: {
++            type: 'string',
++            description: '可选：自定义备份 ID，省略则自动生成 UUID'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_update_backup',
++      description: '重命名指定全局备份',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: {
++            type: 'string',
++            description: '备份 ID'
++          },
++          name: {
++            type: 'string',
++            description: '新的备份名称'
++          }
++        },
++        required: ['backupId', 'name']
++      }
++    },
++    {
++      name: 'boxjs_delete_backup',
++      description: '删除指定全局备份及其持久化存储数据',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: {
++            type: 'string',
++            description: '备份 ID'
++          }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_revert_backup',
++      description: '从指定全局备份还原 BoxJs 全部配置、会话、订阅缓存与应用数据',
++      annotations: {
++        destructiveHint: true
++      },
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backupId: {
++            type: 'string',
++            description: '备份 ID'
++          }
++        },
++        required: ['backupId']
++      }
++    },
++    {
++      name: 'boxjs_import_backup',
++      description: '导入一份外部全局备份 JSON 数据并添加到备份列表',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          backup: {
++            description: '全局备份内容（JSON 对象或 JSON 字符串）'
++          },
++          name: {
++            type: 'string',
++            description: '可选：备份名称'
++          },
++          id: {
++            type: 'string',
++            description: '可选：备份 ID，省略则自动生成 UUID'
++          }
++        },
++        required: ['backup']
++      }
++    },
++
++    // ===== 脚本执行与 Surge 控制 =====
++    {
++      name: 'boxjs_run_script',
++      description: '在当前代理客户端环境中执行一段 JavaScript 脚本或远程脚本 URL，返回执行结果与 console.log 输出日志（脚本结束时应调用 $done()）',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          script: {
++            type: 'string',
++            description: '内联 JavaScript 脚本源码（与 url 二选一）'
++          },
++          url: {
++            type: 'string',
++            description: '远程脚本的 http(s) URL（与 script 二选一）'
++          },
++          argument: {
++            description: '可选：注入给脚本的 $argument 参数（字符串或对象）'
++          },
++          timeout: {
++            type: 'number',
++            description: '可选：执行超时时间（秒，默认 20）'
++          },
++          mode: {
++            type: 'string',
++            enum: ['auto', 'eval', 'httpapi'],
++            description: '可选：执行引擎，"auto"（默认，Surge 配置有效 httpapi 时走 httpapi 否则走 eval）、"eval" 或 "httpapi"'
++          }
++        }
++      }
++    },
++    {
++      name: 'boxjs_surge_api',
++      description: '调用 Surge HTTP-API（仅在 Surge 且配置了 @chavy_boxjs_userCfgs.httpapi 时可用），如 path="v1/policies"、"v1/requests/recent"、"v1/modules"',
++      inputSchema: {
++        type: 'object',
++        properties: {
++          method: {
++            type: 'string',
++            enum: ['GET', 'POST', 'PUT', 'DELETE'],
++            description: 'HTTP 方法（默认 GET）'
++          },
++          path: {
++            type: 'string',
++            description: 'Surge HTTP-API 路径，如 "v1/policies"、"v1/modules"'
++          },
++          body: {
++            description: '可选：请求体（JSON 对象或字符串）'
++          }
++        },
++        required: ['path']
++      }
++    }
++  ]
++}
++
++function getMcpResources() {
++  return [{
++      uri: 'boxjs://info',
++      name: 'BoxJs 系统概览',
++      description: '运行环境、版本号及各类数据统计',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://apps',
++      name: 'BoxJs 应用列表',
++      description: '所有内置应用与订阅应用的摘要列表',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://usercfgs',
++      name: 'BoxJs 用户偏好',
++      description: '当前 chavy_boxjs_userCfgs 配置',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://sessions',
++      name: 'BoxJs 会话列表',
++      description: '全部已保存应用会话及当前激活映射',
++      mimeType: 'application/json'
++    },
++    {
++      uri: 'boxjs://backups',
++      name: 'BoxJs 全局备份列表',
++      description: '所有全局备份索引信息',
++      mimeType: 'application/json'
++    }
++  ]
++}
++
++function getMcpResourceTemplates() {
++  return [{
++      uriTemplate: 'boxjs://app/{appId}',
++      name: 'BoxJs 应用详情',
++      description: '指定应用的完整配置、数据键实时值与会话信息',
++      mimeType: 'application/json'
++    },
++    {
++      uriTemplate: 'boxjs://data/{key}',
++      name: 'BoxJs 持久化键值',
++      description: '指定持久化键的当前值（支持 URL 编码的 @key.path）',
++      mimeType: 'application/json'
++    },
++    {
++      uriTemplate: 'boxjs://backup/{backupId}',
++      name: 'BoxJs 全局备份详情',
++      description: '指定全局备份的完整备份数据',
++      mimeType: 'application/json'
++    }
++  ]
++}
++
++function getMcpToolHandlers() {
++  return {
++    boxjs_get_info() {
++      const boxdata = getBoxData()
++      const allApps = getAllAppEntries()
++      return {
++        env: boxdata.syscfgs.env,
++        version: boxdata.syscfgs.version,
++        versionType: boxdata.syscfgs.versionType,
++        host: $.getdata($.KEY_boxjs_host) || getHost($request.url),
++        counts: {
++          sysApps: boxdata.sysapps.length,
++          subscriptions: boxdata.usercfgs.appsubs.length,
++          subscribedApps: allApps.filter((e) => !e.isSystem).length,
++          totalApps: allApps.length,
++          favApps: (boxdata.usercfgs.favapps || []).length,
++          sessions: boxdata.sessions.length,
++          backups: boxdata.globalbaks.length,
++          trackedKeys: Object.keys(boxdata.datas).length
++        }
++      }
++    },
++
++    async boxjs_get_versions(args) {
++      const resp = await $.http.get($.ver)
++      const parsed = $.toObj(resp && resp.body)
++      if (!parsed) {
++        throw new Error('获取 BoxJs 版本清单失败')
++      }
++      if (Array.isArray(parsed.releases)) {
++        const limit =
++          args.limit === undefined || args.limit === null ?
++          5 :
++          Math.max(0, Number(args.limit) || 0)
++        const releases =
++          limit > 0 ? parsed.releases.slice(0, limit) : parsed.releases
++        return {
++          total: parsed.releases.length,
++          returned: releases.length,
++          releases
++        }
++      }
++      return parsed
++    },
++
++    boxjs_get_user_cfgs() {
++      return getUserCfgs()
++    },
++
++    boxjs_update_user_cfg(args) {
++      if (!args.path || typeof args.path !== 'string') {
++        throw new Error('缺少必填参数 path')
++      }
++      if (!Object.prototype.hasOwnProperty.call(args, 'val')) {
++        throw new Error('缺少必填参数 val')
++      }
++      const cleanPath = args.path.replace(/^usercfgs\./, '')
++      if (!cleanPath) {
++        throw new Error('无效的配置路径 path')
++      }
++      const usercfgs = getUserCfgs()
++      update(usercfgs, cleanPath, args.val)
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      return {
++        path: cleanPath,
++        val: args.val
++      }
++    },
++
++    boxjs_get_data(args) {
++      if (Array.isArray(args.keys) && args.keys.length > 0) {
++        const datas = {}
++        args.keys.forEach((k) => {
++          const v = $.getdata(k)
++          datas[k] = v === undefined ? null : v
++        })
++        return {
++          datas
++        }
++      }
++      if (typeof args.key === 'string' && args.key.length > 0) {
++        const v = $.getdata(args.key)
++        return {
++          key: args.key,
++          val: v === undefined ? null : v
++        }
++      }
++      throw new Error('请提供 key 或非空 keys 数组')
++    },
++
++    boxjs_set_data(args) {
++      let items = []
++      if (Array.isArray(args.items) && args.items.length > 0) {
++        items = args.items
++      } else if (typeof args.key === 'string' && args.key.length > 0) {
++        items = [{
++          key: args.key,
++          val: args.val
++        }]
++      } else {
++        throw new Error('请提供 key 或非空 items 数组')
++      }
++      const written = []
++      items.forEach((dat) => {
++        if (!dat || typeof dat.key !== 'string' || !dat.key) return
++        if (dat.val === null) {
++          if (/^@[^.]+\.[^.]+$/.test(dat.key)) {
++            dealKey(dat.key)
++          } else {
++            $.setdata('', dat.key)
++          }
++        } else {
++          $.setdata(normalizeStoreVal(dat.key, dat.val), dat.key)
++        }
++        written.push({
++          key: dat.key,
++          val: $.getdata(dat.key)
++        })
++      })
++      if (args.appId) {
++        const curSessions = getCurSessions()
++        const curSessionId = curSessions[args.appId]
++        if (curSessionId) {
++          const sessions = getAppSessions()
++          const session = sessions.find((s) => s && s.id === curSessionId)
++          if (session) {
++            const merged = Array.isArray(session.datas) ?
++              session.datas.slice() :
++              []
++            written.forEach((w) => {
++              const idx = merged.findIndex((d) => d && d.key === w.key)
++              if (idx > -1) merged[idx] = {
++                key: w.key,
++                val: w.val
++              }
++              else merged.push({
++                key: w.key,
++                val: w.val
++              })
++            })
++            session.datas = merged
++            $.setjson(sessions, $.KEY_sessions)
++          }
++        }
++      }
++      return {
++        count: written.length,
++        items: written
++      }
++    },
++
++    boxjs_delete_data(args) {
++      const keys = Array.isArray(args.keys) ?
++        args.keys :
++        typeof args.key === 'string' && args.key ?
++        [args.key] :
++        []
++      if (keys.length === 0) {
++        throw new Error('请提供 key 或非空 keys 数组')
++      }
++      keys.forEach((k) => {
++        if (/^@[^.]+\.\d+$/.test(k)) {
++          dealKey(k)
++        } else {
++          $.setdata('', k)
++        }
++      })
++      return {
++        deleted: keys
++      }
++    },
++
++    boxjs_get_all_datas(args) {
++      const boxdata = getBoxData()
++      const kw = args.keyword ? String(args.keyword).toLowerCase() : ''
++      const onlyNonEmpty = Boolean(args.onlyNonEmpty)
++      const includeValues = args.includeValues !== false
++      const maxLen =
++        args.maxValueLength === undefined || args.maxValueLength === null ?
++        200 :
++        Math.max(0, Number(args.maxValueLength) || 0)
++      const limit =
++        args.limit === undefined || args.limit === null ?
++        50 :
++        Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++
++      const matchedKeys = Object.keys(boxdata.datas).filter((k) => {
++        if (kw && !k.toLowerCase().includes(kw)) return false
++        const v = boxdata.datas[k]
++        if (onlyNonEmpty && (v === null || v === undefined || v === '')) {
++          return false
++        }
++        return true
++      })
++      const total = matchedKeys.length
++      const pageKeys =
++        limit > 0 ? matchedKeys.slice(offset, offset + limit) : matchedKeys
++        .slice(offset)
++      const hasMore = offset + pageKeys.length < total
++
++      if (!includeValues) {
++        return {
++          total,
++          offset,
++          returned: pageKeys.length,
++          hasMore,
++          keys: pageKeys
++        }
++      }
++      const datas = {}
++      pageKeys.forEach((k) => {
++        const v = boxdata.datas[k]
++        if (maxLen > 0 && typeof v === 'string' && v.length > maxLen) {
++          datas[k] =
++            `${v.slice(0, maxLen)}...(truncated, total ${v.length} chars)`
++        } else {
++          datas[k] = v
++        }
++      })
++      return {
++        total,
++        offset,
++        returned: pageKeys.length,
++        hasMore,
++        datas
++      }
++    },
++
++    boxjs_list_apps(args) {
++      const kw = args.keyword ? String(args.keyword).toLowerCase() : ''
++      const includeSystem = args.includeSystem !== false
++      const favOnly = Boolean(args.favOnly)
++      const limit =
++        args.limit === undefined || args.limit === null ?
++        50 :
++        Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++      const entries = getAllAppEntries().filter((entry) => {
++        if (!includeSystem && entry.isSystem) return false
++        if (favOnly && !entry.isFav) return false
++        if (args.subId && entry.subId !== args.subId) return false
++        if (args.subUrl && entry.subUrl !== args.subUrl) return false
++        if (kw) {
++          const a = entry.app
++          const hay = [
++              a.id,
++              a.name,
++              a.author,
++              a.desc,
++              Array.isArray(a.descs) ? a.descs.join(' ') : ''
++            ]
++            .filter(Boolean)
++            .join(' ')
++            .toLowerCase()
++          if (!hay.includes(kw)) return false
++        }
++        return true
++      })
++      const total = entries.length
++      const page =
++        limit > 0 ? entries.slice(offset, offset + limit) : entries.slice(
++          offset)
++      return {
++        total,
++        offset,
++        returned: page.length,
++        hasMore: offset + page.length < total,
++        apps: page.map((e) => ({
++          id: e.app.id,
++          name: e.app.name,
++          author: e.app.author || null,
++          repo: e.app.repo || null,
++          isSystem: e.isSystem,
++          subId: e.subId,
++          subUrl: e.subUrl,
++          subName: e.subName,
++          subEnable: e.subEnable,
++          isFav: e.isFav,
++          keysCount: Array.isArray(e.app.keys) ? e.app.keys.length : 0,
++          settingsCount: Array.isArray(e.app.settings) ? e.app.settings
++            .length : 0,
++          scriptsCount: (Array.isArray(e.app.scripts) ? e.app.scripts
++              .length : 0) +
++            (e.app.script ? 1 : 0),
++          curSessionId: e.curSessionId
++        }))
++      }
++    },
++
++    boxjs_get_app(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      if (!entry) throw new Error(`未找到应用: ${args.appId}`)
++      const app = entry.app
++      const datas = getAppDatas(app)
++      const sessions = getAppSessions()
++        .filter((s) => s && s.appId === app.id)
++        .map((s) => ({
++          id: s.id,
++          name: s.name,
++          enable: s.enable,
++          createTime: s.createTime,
++          datasCount: Array.isArray(s.datas) ? s.datas.length : 0
++        }))
++      return {
++        id: app.id,
++        name: app.name,
++        author: app.author || null,
++        repo: app.repo || null,
++        desc: app.desc || null,
++        descs: app.descs || null,
++        isSystem: entry.isSystem,
++        subId: entry.subId,
++        subUrl: entry.subUrl,
++        subName: entry.subName,
++        isFav: entry.isFav,
++        curSessionId: entry.curSessionId,
++        keys: app.keys || [],
++        settings: app.settings || [],
++        script: app.script || null,
++        scripts: app.scripts || [],
++        datas,
++        sessions
++      }
++    },
++
++    boxjs_clear_app_data(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      if (!entry) throw new Error(`未找到应用: ${args.appId}`)
++      const app = entry.app
++      const appKeys = new Set()
++      if (Array.isArray(app.keys)) app.keys.forEach((k) => appKeys.add(k))
++      if (Array.isArray(app.settings)) {
++        app.settings.forEach((s) => s && s.id && appKeys.add(s.id))
++      }
++      const targetKeys =
++        Array.isArray(args.keys) && args.keys.length > 0 ?
++        args.keys.filter((k) => appKeys.has(k)) :
++        Array.from(appKeys)
++      targetKeys.forEach((k) => $.setdata('', k))
++      return {
++        appId: app.id,
++        clearedKeys: targetKeys
++      }
++    },
++
++    boxjs_toggle_fav_app(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const usercfgs = getUserCfgs()
++      const favapps = Array.isArray(usercfgs.favapps) ?
++        usercfgs.favapps.slice() :
++        []
++      const idx = favapps.indexOf(args.appId)
++      const targetFav =
++        typeof args.fav === 'boolean' ? args.fav : idx === -1
++      if (targetFav && idx === -1) {
++        favapps.push(args.appId)
++      } else if (!targetFav && idx > -1) {
++        favapps.splice(idx, 1)
++      }
++      usercfgs.favapps = favapps
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      return {
++        appId: args.appId,
++        isFav: targetFav,
++        favapps
++      }
++    },
++
++    boxjs_list_subs(args) {
++      const usercfgs = getUserCfgs()
++      const appSubCaches = getAppSubCaches()
++      const includeApps = Boolean(args.includeApps)
++      const subs = (usercfgs.appsubs || []).map((sub) => {
++        const cache = appSubCaches[sub.url] || null
++        const isRaw = !/^https?:\/\//i.test(sub.url || '')
++        const item = {
++          id: sub.id || (cache && cache.id) || sub.url,
++          url: sub.url,
++          enable: sub.enable !== false,
++          isRaw,
++          name: (cache && cache.name) || null,
++          author: (cache && cache.author) || null,
++          repo: (cache && cache.repo) || null,
++          updateTime: (cache && cache.updateTime) || null,
++          cached: Boolean(cache),
++          appCount: cache && Array.isArray(cache.apps) ? cache.apps
++            .length : 0
++        }
++        if (includeApps && cache && Array.isArray(cache.apps)) {
++          item.apps = cache.apps.map((a) => ({
++            id: a.id,
++            name: a.name
++          }))
++        }
++        return item
++      })
++      return {
++        total: subs.length,
++        subs
++      }
++    },
++
++    async boxjs_add_sub(args) {
++      if (!args.url || typeof args.url !== 'string') {
++        throw new Error('缺少必填参数 url')
++      }
++      const usercfgs = getUserCfgs()
++      const existing = usercfgs.appsubs.find((s) => s && s.url === args.url)
++      const sub = existing || {
++        id: args.id || uuidv4(),
++        url: args.url,
++        enable: args.enable !== false
++      }
++      if (!existing) {
++        usercfgs.appsubs.push(sub)
++        $.setjson(usercfgs, $.KEY_usercfgs)
++      }
++      await reloadAppSubCache(sub.url)
++      const cache = getAppSubCaches()[sub.url] || null
++      return {
++        id: sub.id,
++        url: sub.url,
++        enable: sub.enable,
++        cached: Boolean(cache),
++        name: (cache && cache.name) || null,
++        appCount: cache && Array.isArray(cache.apps) ? cache.apps.length : 0
++      }
++    },
++
++    boxjs_add_sub_raw(args) {
++      const res = addAppSubRawCore(args)
++      if (!res.ok) throw new Error(res.message)
++      return {
++        id: res.id,
++        name: res.name,
++        appCount: res.appCount
++      }
++    },
++
++    async boxjs_reload_sub(args) {
++      const usercfgs = getUserCfgs()
++      if (args.url || args.id) {
++        const matched = usercfgs.appsubs.find(
++          (s) => s && (s.url === args.url || s.id === args.id)
++        )
++        const targetUrl = args.url || (matched && matched.url)
++        if (!targetUrl) {
++          throw new Error(`未找到订阅: ${args.id || args.url}`)
++        }
++        if (!/^https?:\/\//i.test(targetUrl)) {
++          return {
++            url: targetUrl,
++            skipped: true,
++            reason: '粘贴导入的本地订阅无远程地址，已跳过刷新'
++          }
++        }
++        await reloadAppSubCache(targetUrl)
++        const cache = getAppSubCaches()[targetUrl] || null
++        return {
++          url: targetUrl,
++          reloaded: true,
++          cached: Boolean(cache),
++          appCount: cache && Array.isArray(cache.apps) ? cache.apps.length :
++            0,
++          updateTime: (cache && cache.updateTime) || null
++        }
++      }
++      await reloadAppSubCaches()
++      return {
++        reloadedAll: true,
++        subCount: usercfgs.appsubs.length
++      }
++    },
++
++    boxjs_delete_sub(args) {
++      if (!args.url && !args.id) {
++        throw new Error('请提供 url 或 id')
++      }
++      const usercfgs = getUserCfgs()
++      const removed = []
++      usercfgs.appsubs = usercfgs.appsubs.filter((e) => {
++        if (!e) return false
++        const hit =
++          (args.url && e.url === args.url) || (args.id && e.id === args.id)
++        if (hit) removed.push(e)
++        return !hit
++      })
++      $.setjson(usercfgs, $.KEY_usercfgs)
++      if (args.removeCache && removed.length > 0) {
++        const subcaches = getAppSubCaches()
++        removed.forEach((r) => {
++          if (r.url) delete subcaches[r.url]
++        })
++        $.setjson(subcaches, $.KEY_app_subCaches)
++      }
++      return {
++        removedCount: removed.length,
++        removed,
++        remainingCount: usercfgs.appsubs.length
++      }
++    },
++
++    boxjs_list_sessions(args) {
++      const includeDatas = Boolean(args.includeDatas)
++      const limit =
++        args.limit === undefined || args.limit === null ?
++        50 :
++        Math.max(0, Number(args.limit) || 0)
++      const offset = Math.max(0, Number(args.offset) || 0)
++      let sessions = getAppSessions()
++      if (args.appId) {
++        sessions = sessions.filter((s) => s && s.appId === args.appId)
++      }
++      const total = sessions.length
++      const page =
++        limit > 0 ? sessions.slice(offset, offset + limit) : sessions.slice(
++          offset)
++      const curSessions = getCurSessions()
++      return {
++        curSessions: args.appId ?
++          {
++            [args.appId]: curSessions[args.appId] || null
++          } :
++          curSessions,
++        total,
++        offset,
++        returned: page.length,
++        hasMore: offset + page.length < total,
++        sessions: includeDatas ?
++          page :
++          page.map((s) => ({
++            id: s.id,
++            name: s.name,
++            appId: s.appId,
++            appName: s.appName,
++            enable: s.enable,
++            createTime: s.createTime,
++            datasCount: Array.isArray(s.datas) ? s.datas.length : 0
++          }))
++      }
++    },
++
++    boxjs_save_session(args) {
++      if (!args.appId) throw new Error('缺少必填参数 appId')
++      const entry = findAppEntryById(args.appId)
++      const sessions = getAppSessions()
++      const existingForApp = sessions.filter((s) => s && s.appId === args.appId)
++      let datas = Array.isArray(args.datas) ? args.datas : null
++      if (!datas) {
++        if (!entry) {
++          throw new Error(`未找到应用 ${args.appId}，且未手动提供 datas`)
++        }
++        const liveMap = getAppDatas(entry.app)
++        datas = Object.keys(liveMap).map((key) => ({
++          key,
++          val: liveMap[key] === null || liveMap[key] === undefined ? '' :
++            liveMap[key]
++        }))
++      }
++      const session = {
++        id: uuidv4(),
++        name: args.name || `会话 ${existingForApp.length + 1}`,
++        appId: args.appId,
++        appName: (entry && entry.app.name) || args.appId,
++        enable: args.enable !== false,
++        createTime: new Date(),
++        datas
++      }
++      sessions.push(session)
++      $.setjson(sessions, $.KEY_sessions)
++      return session
++    },
++
++    boxjs_update_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const sessions = getAppSessions()
++      const session = sessions.find((s) => s && s.id === args.sessionId)
++      if (!session) throw new Error(`未找到会话: ${args.sessionId}`)
++      if (typeof args.name === 'string') session.name = args.name
++      if (typeof args.enable === 'boolean') session.enable = args.enable
++      if (Array.isArray(args.datas)) {
++        session.datas = args.datas.map((d) => ({
++          key: d.key,
++          val: d.val === null || d.val === undefined ? '' : d.val
++        }))
++      }
++      $.setjson(sessions, $.KEY_sessions)
++      return session
++    },
++
++    boxjs_delete_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const sessions = getAppSessions()
++      const idx = sessions.findIndex((s) => s && s.id === args.sessionId)
++      if (idx === -1) throw new Error(`未找到会话: ${args.sessionId}`)
++      const [removed] = sessions.splice(idx, 1)
++      $.setjson(sessions, $.KEY_sessions)
++      const curSessions = getCurSessions()
++      if (removed && curSessions[removed.appId] === args.sessionId) {
++        delete curSessions[removed.appId]
++        $.setjson(curSessions, $.KEY_cursessions)
++      }
++      return {
++        deletedSessionId: args.sessionId,
++        remainingCount: sessions.length
++      }
++    },
++
++    boxjs_apply_session(args) {
++      if (!args.sessionId) throw new Error('缺少必填参数 sessionId')
++      const mode = args.mode === 'use' ? 'use' : 'link'
++      const sessions = getAppSessions()
++      const session = sessions.find((s) => s && s.id === args.sessionId)
++      if (!session) throw new Error(`未找到会话: ${args.sessionId}`)
++      const appliedKeys = [];
++      (session.datas || []).forEach((dat) => {
++        if (!dat || !dat.key) return
++        $.setdata(normalizeStoreVal(dat.key, dat.val), dat.key)
++        appliedKeys.push(dat.key)
++      })
++      const curSessions = getCurSessions()
++      if (mode === 'link') {
++        curSessions[session.appId] = session.id
++      } else {
++        delete curSessions[session.appId]
++      }
++      $.setjson(curSessions, $.KEY_cursessions)
++      return {
++        sessionId: session.id,
++        sessionName: session.name,
++        appId: session.appId,
++        mode,
++        appliedKeys
++      }
++    },
++
++    boxjs_list_backups() {
++      const backups = getGlobalBaks()
++      return {
++        total: backups.length,
++        backups
++      }
++    },
++
++    boxjs_get_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backups = getGlobalBaks()
++      const meta = backups.find((b) => b && b.id === args.backupId) || null
++      const data = $.getjson(args.backupId, null)
++      if (!meta && !data) {
++        throw new Error(`未找到全局备份: ${args.backupId}`)
++      }
++      const section = args.section || 'summary'
++      if (!data || typeof data !== 'object' || section === 'all') {
++        return {
++          backup: meta,
++          section,
++          data
++        }
++      }
++      const {
++        chavy_boxjs_sysCfgs,
++        chavy_boxjs_sysApps,
++        chavy_boxjs_sessions,
++        chavy_boxjs_userCfgs,
++        chavy_boxjs_cur_sessions,
++        chavy_boxjs_app_subCaches,
++        ...datas
++      } = data
++      if (section === 'datas') return {
++        backup: meta,
++        section,
++        datas
++      }
++      if (section === 'sessions') {
++        return {
++          backup: meta,
++          section,
++          sessions: chavy_boxjs_sessions || []
++        }
++      }
++      if (section === 'usercfgs') {
++        return {
++          backup: meta,
++          section,
++          usercfgs: chavy_boxjs_userCfgs || null
++        }
++      }
++      if (section === 'curSessions') {
++        return {
++          backup: meta,
++          section,
++          curSessions: chavy_boxjs_cur_sessions || {}
++        }
++      }
++      if (section === 'appSubCaches') {
++        return {
++          backup: meta,
++          section,
++          appSubCaches: chavy_boxjs_app_subCaches || {}
++        }
++      }
++      const dataKeys = Object.keys(datas)
++      return {
++        backup: meta,
++        section: 'summary',
++        summary: {
++          hasUserCfgs: Boolean(chavy_boxjs_userCfgs),
++          sessionsCount: Array.isArray(chavy_boxjs_sessions) ?
++            chavy_boxjs_sessions.length :
++            0,
++          curSessionsCount: chavy_boxjs_cur_sessions &&
++            typeof chavy_boxjs_cur_sessions === 'object' ?
++            Object.keys(chavy_boxjs_cur_sessions).length :
++            0,
++          appSubCachesCount: chavy_boxjs_app_subCaches &&
++            typeof chavy_boxjs_app_subCaches === 'object' ?
++            Object.keys(chavy_boxjs_app_subCaches).length :
++            0,
++          dataKeysCount: dataKeys.length,
++          dataKeys
++        }
++      }
++    },
++
++    boxjs_save_backup(args) {
++      const backups = getGlobalBaks()
++      const boxdata = getBoxData()
++      const syscfgs = boxdata.syscfgs
++      const backup = {
++        id: args.id || uuidv4(),
++        name: args.name || `全局备份 ${backups.length + 1}`,
++        env: syscfgs.env,
++        version: syscfgs.version,
++        versionType: syscfgs.versionType,
++        createTime: new Date(),
++        tags: [syscfgs.env, syscfgs.version, syscfgs.versionType]
++      }
++      const backupData = {}
++      backupData['chavy_boxjs_userCfgs'] = boxdata.usercfgs
++      backupData['chavy_boxjs_sessions'] = boxdata.sessions
++      backupData['chavy_boxjs_cur_sessions'] = boxdata.curSessions
++      backupData['chavy_boxjs_app_subCaches'] = boxdata.appSubCaches
++      Object.assign(backupData, boxdata.datas)
++      backups.push(backup)
++      $.setjson(backups, $.KEY_backups)
++      $.setjson(backupData, backup.id)
++      return backup
++    },
++
++    boxjs_update_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      if (typeof args.name !== 'string' || !args.name) {
++        throw new Error('缺少必填参数 name')
++      }
++      const backups = getGlobalBaks()
++      const backup = backups.find((b) => b && b.id === args.backupId)
++      if (!backup) throw new Error(`未找到全局备份: ${args.backupId}`)
++      backup.name = args.name
++      $.setjson(backups, $.KEY_backups)
++      return backup
++    },
++
++    boxjs_delete_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backups = getGlobalBaks()
++      const idx = backups.findIndex((b) => b && b.id === args.backupId)
++      if (idx === -1) throw new Error(`未找到全局备份: ${args.backupId}`)
++      backups.splice(idx, 1)
++      $.setdata('', args.backupId)
++      $.setjson(backups, $.KEY_backups)
++      return {
++        deletedBackupId: args.backupId,
++        remainingCount: backups.length
++      }
++    },
++
++    boxjs_revert_backup(args) {
++      if (!args.backupId) throw new Error('缺少必填参数 backupId')
++      const backup = $.getjson(args.backupId, null)
++      if (!backup || typeof backup !== 'object') {
++        throw new Error(`未找到全局备份数据: ${args.backupId}`)
++      }
++      const {
++        chavy_boxjs_sysCfgs,
++        chavy_boxjs_sysApps,
++        chavy_boxjs_sessions,
++        chavy_boxjs_userCfgs,
++        chavy_boxjs_cur_sessions,
++        chavy_boxjs_app_subCaches,
++        ...datas
++      } = backup
++      if (chavy_boxjs_sessions !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_sessions), $.KEY_sessions)
++      }
++      if (chavy_boxjs_userCfgs !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_userCfgs), $.KEY_usercfgs)
++      }
++      if (chavy_boxjs_cur_sessions !== undefined) {
++        $.setdata(JSON.stringify(chavy_boxjs_cur_sessions), $.KEY_cursessions)
++      }
++      if (chavy_boxjs_app_subCaches !== undefined) {
++        $.setdata(
++          JSON.stringify(chavy_boxjs_app_subCaches),
++          $.KEY_app_subCaches
++        )
++      }
++      const isNull = (val) => [undefined, null, 'null', 'undefined', '']
++        .includes(val)
++      const dataKeys = Object.keys(datas)
++      dataKeys.forEach((datkey) =>
++        $.setdata(isNull(datas[datkey]) ? '' : `${datas[datkey]}`, datkey)
++      )
++      return {
++        revertedBackupId: args.backupId,
++        restoredKeyCount: dataKeys.length
++      }
++    },
++
++    boxjs_import_backup(args) {
++      if (args.backup === undefined || args.backup === null) {
++        throw new Error('缺少必填参数 backup')
++      }
++      const backupData =
++        typeof args.backup === 'string' ? $.toObj(args.backup) : args.backup
++      if (
++        !backupData ||
++        typeof backupData !== 'object' ||
++        Array.isArray(backupData)
++      ) {
++        throw new Error('backup 必须是合法的 JSON 对象')
++      }
++      const backups = getGlobalBaks()
++      const syscfgs = getSystemCfgs()
++      const backup = {
++        id: args.id || uuidv4(),
++        name: args.name || `全局备份 ${backups.length + 1}`,
++        env: syscfgs.env,
++        version: syscfgs.version,
++        versionType: syscfgs.versionType,
++        createTime: new Date(),
++        tags: [syscfgs.env, syscfgs.version, syscfgs.versionType]
++      }
++      backups.push(backup)
++      $.setjson(backups, $.KEY_backups)
++      $.setjson(backupData, backup.id)
++      return backup
++    },
++
++    async boxjs_run_script(args) {
++      if (!args.script && !args.url) {
++        throw new Error('请提供 script（内联源码）或 url（远程脚本地址）')
++      }
++      return await runScriptCore({
++        script: args.script,
++        url: args.url,
++        isRemote: !args.script && Boolean(args.url),
++        argument: args.argument,
++        timeout: args.timeout,
++        mode: args.mode || 'auto'
++      })
++    },
++
++    async boxjs_surge_api(args) {
++      if (!args.path) throw new Error('缺少必填参数 path')
++      return await surgeApiCore({
++        method: args.method || 'GET',
++        path: args.path,
++        body: args.body
++      })
++    }
++  }
++}
++
++function readMcpResource(uri) {
++  const handlers = getMcpToolHandlers()
++  if (uri === 'boxjs://info') return handlers.boxjs_get_info({})
++  if (uri === 'boxjs://apps') return handlers.boxjs_list_apps({})
++  if (uri === 'boxjs://usercfgs') return handlers.boxjs_get_user_cfgs({})
++  if (uri === 'boxjs://sessions') return handlers.boxjs_list_sessions({})
++  if (uri === 'boxjs://backups') return handlers.boxjs_list_backups({})
++
++  const appMatch = /^boxjs:\/\/app\/(.+)$/.exec(uri)
++  if (appMatch) {
++    return handlers.boxjs_get_app({
++      appId: decodeURIComponent(appMatch[1])
++    })
++  }
++  const dataMatch = /^boxjs:\/\/data\/(.+)$/.exec(uri)
++  if (dataMatch) {
++    return handlers.boxjs_get_data({
++      key: decodeURIComponent(dataMatch[1])
++    })
++  }
++  const backupMatch = /^boxjs:\/\/backup\/(.+)$/.exec(uri)
++  if (backupMatch) {
++    return handlers.boxjs_get_backup({
++      backupId: decodeURIComponent(backupMatch[1])
++    })
++  }
++  throw new Error(`未知的资源 URI: ${uri}`)
++}
++
++async function dispatchMcpMessage(msg) {
++  if (
++    !msg ||
++    typeof msg !== 'object' ||
++    Array.isArray(msg) ||
++    msg.jsonrpc !== '2.0' ||
++    typeof msg.method !== 'string'
++  ) {
++    return mcpJsonRpcError(
++      msg && typeof msg === 'object' ? msg.id : null,
++      -32600,
++      'Invalid Request'
++    )
++  }
++
++  const isNotification = !Object.prototype.hasOwnProperty.call(msg, 'id') ||
++    msg.id === undefined
++  const params = msg.params || {}
++
++  if (isNotification) {
++    // 通知类消息（如 notifications/initialized、notifications/cancelled）无需响应体
++    return null
++  }
++
++  switch (msg.method) {
++    case 'initialize': {
++      const supportedVersions = [
++        '2025-11-25',
++        '2025-06-18',
++        '2025-03-26',
++        '2024-11-05'
++      ]
++      const reqVer = params.protocolVersion
++      const protocolVersion = supportedVersions.includes(reqVer) ?
++        reqVer :
++        '2025-03-26'
++      return mcpJsonRpcResult(msg.id, {
++        protocolVersion,
++        capabilities: {
++          tools: {
++            listChanged: false
++          },
++          resources: {
++            subscribe: false,
++            listChanged: false
++          }
++        },
++        serverInfo: {
++          name: 'boxjs',
++          version: $.version
++        },
++        instructions: 'BoxJs MCP Server running inside the proxy rewrite script. Manage BoxJs persistent key-value data, apps, subscriptions, sessions, global backups, user preferences, Surge HTTP-API, and run scripts directly in the proxy runtime.'
++      })
++    }
++
++    case 'ping':
++      return mcpJsonRpcResult(msg.id, {})
++
++    case 'tools/list':
++      return mcpJsonRpcResult(msg.id, {
++        tools: getMcpTools()
++      })
++
++    case 'tools/call': {
++      const toolName = params.name
++      const toolArgs = params.arguments || {}
++      const handlers = getMcpToolHandlers()
++      if (
++        typeof toolName !== 'string' ||
++        !Object.prototype.hasOwnProperty.call(handlers, toolName)
++      ) {
++        return mcpJsonRpcError(msg.id, -32602, `Unknown tool: ${toolName}`)
++      }
++      try {
++        const result = await handlers[toolName](toolArgs)
++        const text =
++          typeof result === 'string' ?
++          result :
++          JSON.stringify(result === undefined ? null : result, null, 2)
++        return mcpJsonRpcResult(msg.id, {
++          content: [{
++            type: 'text',
++            text
++          }],
++          isError: false
++        })
++      } catch (e) {
++        const errMsg = e && e.message ? e.message : String(e)
++        return mcpJsonRpcResult(msg.id, {
++          content: [{
++            type: 'text',
++            text: errMsg
++          }],
++          isError: true
++        })
++      }
++    }
++
++    case 'resources/list':
++      return mcpJsonRpcResult(msg.id, {
++        resources: getMcpResources()
++      })
++
++    case 'resources/templates/list':
++      return mcpJsonRpcResult(msg.id, {
++        resourceTemplates: getMcpResourceTemplates()
++      })
++
++    case 'resources/read': {
++      const uri = params.uri
++      if (typeof uri !== 'string' || !uri) {
++        return mcpJsonRpcError(msg.id, -32602, 'Invalid params: missing uri')
++      }
++      try {
++        const data = readMcpResource(uri)
++        return mcpJsonRpcResult(msg.id, {
++          contents: [{
++            uri,
++            mimeType: 'application/json',
++            text: JSON.stringify(data, null, 2)
++          }]
++        })
++      } catch (e) {
++        return mcpJsonRpcError(
++          msg.id,
++          -32002,
++          e && e.message ? e.message : String(e)
++        )
++      }
++    }
++
++    case 'prompts/list':
++      return mcpJsonRpcResult(msg.id, {
++        prompts: []
++      })
++
++    default:
++      return mcpJsonRpcError(
++        msg.id,
++        -32601,
++        `Method not found: ${msg.method}`
++      )
++  }
++}
++
++async function handleMcp() {
++  $.mcpStatus = 200
++  $.mcpHeaders = {}
++  $.mcpBody = ''
++
++  try {
++    if (!$.isPost) {
++      $.mcpStatus = 405
++      $.mcpHeaders = {
++        Allow: 'POST, OPTIONS'
++      }
++      $.mcpBody = $.toStr(
++        mcpJsonRpcError(
++          null,
++          -32000,
++          'Method Not Allowed: stateless MCP server only accepts POST'
++        )
++      )
++      return
++    }
++
++    let payload = null
++    if (typeof $request.body === 'string') {
++      try {
++        payload = JSON.parse($request.body)
++      } catch {
++        $.mcpBody = $.toStr(mcpJsonRpcError(null, -32700, 'Parse error'))
++        return
++      }
++    } else if ($request.body && typeof $request.body === 'object') {
++      payload = $request.body
++    } else {
++      $.mcpBody = $.toStr(mcpJsonRpcError(null, -32700, 'Parse error'))
++      return
++    }
++
++    if (Array.isArray(payload)) {
++      if (payload.length === 0) {
++        $.mcpBody = $.toStr(mcpJsonRpcError(null, -32600, 'Invalid Request'))
++        return
++      }
++      const responses = []
++      for (const item of payload) {
++        const resp = await dispatchMcpMessage(item)
++        if (resp !== null) responses.push(resp)
++      }
++      if (responses.length === 0) {
++        $.mcpStatus = 202
++        $.mcpBody = ''
++      } else {
++        $.mcpBody = $.toStr(responses)
++      }
++      return
++    }
++
++    const resp = await dispatchMcpMessage(payload)
++    if (resp === null) {
++      $.mcpStatus = 202
++      $.mcpBody = ''
++    } else {
++      $.mcpBody = $.toStr(resp)
++    }
++  } catch (e) {
++    $.logErr(e)
++    $.mcpStatus = 200
++    $.mcpBody = $.toStr(
++      mcpJsonRpcError(null, -32603, e && e.message ? e.message : String(e))
++    )
++  }
++}
++
+ /**
+  * ===================================
+  * 结束类函数
+@@ -1384,6 +3501,7 @@
+   // 记录当前使用哪个域名访问
+   $.setdata(getHost($request.url), $.KEY_boxjs_host)
+   if ($.isOptions) doneOptions()
++  else if ($.isMcp) doneMcp()
+   else if ($.isPage) donePage()
+   else if ($.isQuery) doneQuery()
+   else if ($.isApi) doneApi()
+@@ -1394,7 +3512,8 @@
+   return Object.assign({
+       'Access-Control-Allow-Origin': '*',
+       'Access-Control-Allow-Methods': 'POST,GET,OPTIONS,PUT,DELETE',
+-      'Access-Control-Allow-Headers': 'Origin, X-Requested-With, Content-Type, Accept'
++      'Access-Control-Allow-Headers': 'Origin, X-Requested-With, Content-Type, Accept, Authorization, Mcp-Session-Id, MCP-Protocol-Version',
++      'Access-Control-Expose-Headers': 'Mcp-Session-Id, MCP-Protocol-Version'
+     },
+     mixHeaders
+   )
+@@ -1424,6 +3543,43 @@
+   })
+ }
+ 
++function doneMcp() {
++  const status = $.mcpStatus || 200
++  const statusTextMap = {
++    200: 'OK',
++    202: 'Accepted',
++    400: 'Bad Request',
++    405: 'Method Not Allowed'
++  }
++  const headers = getBaseDoneHeaders(
++    Object.assign(
++      status === 202 ?
++      {} :
++      {
++        'Content-Type': 'application/json; charset=utf-8'
++      },
++      $.mcpHeaders || {}
++    )
++  )
++  const body = $.mcpBody === undefined || $.mcpBody === null ? '' : $.mcpBody
++  if ($.isQuanX()) {
++    const statusText = statusTextMap[status] || 'OK'
++    $.done({
++      status: `HTTP/1.1 ${status} ${statusText}`,
++      headers,
++      body
++    })
++  } else {
++    $.done({
++      response: {
++        status,
++        headers,
++        body
++      }
++    })
++  }
++}
++
+ function donePage() {
+   const headers = getHtmlDoneHeaders()
+   if ($.isQuanX()) $.done({
+
+```
+</details>
