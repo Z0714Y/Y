@@ -64,6 +64,8 @@ func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
 		{"unsupported type", `{"input":[{"name":"source","type":"unknown","target":"cn-private","enabled":true}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
 		{"wrong target", `{"input":[{"name":"source","type":"maxmindMMDB","target":"cn-private","enabled":true,"args":{"path":"./private/ASN.mmdb"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
 		{"missing text URI", `{"input":[{"name":"source","type":"text","target":"cn-private","enabled":true,"args":{"onlyIPType":"ipv4"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
+		{"insecure text URI", `{"input":[{"name":"source","type":"text","target":"cn-private","enabled":true,"args":{"uri":"http://example.com/cn.txt","onlyIPType":"ipv4"}}],"output":[{"target":"cn-private","args":{"path":"./output/cn-private.mmdb"}}]}`},
+		{"path traversal", `{"input":[{"name":"source","type":"maxmindMMDB","target":"asn","enabled":true,"args":{"path":"../../outside.mmdb"}}],"output":[{"target":"asn","args":{"path":"./output/asn.mmdb"}}]}`},
 		{"unknown output target", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"other","args":{"path":"./output/other.mmdb"}}]}`},
 		{"missing output path", `{"input":[{"name":"source","type":"private","target":"cn-private","enabled":true}],"output":[{"target":"cn-private"}]}`},
 	}
