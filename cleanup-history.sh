@@ -15,10 +15,11 @@ fail() {
 
 snapshot() {
   local repo="$1" branch="$2" dir="$3" force="$4"
-  local temp="" base tree commit remote auth actual merge_base parents
+  local temp="" base commit remote auth actual merge_base item parent count valid snapshot_branch script_dir
 
   : "${GH_TOKEN:?GH_TOKEN is required}"
   auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+  script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
   if [[ -z "$dir" ]]; then
     temp="$(mktemp -d)"
@@ -40,31 +41,48 @@ snapshot() {
   git -C "$dir" config user.name "github-actions[bot]"
   git -C "$dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   git -C "$dir" add -A
-  parents="$(gh api "repos/$repo/git/commits/$base" --jq '.parents | length')" ||
-    fail "Unable to inspect parent commits for $repo/$branch."
 
-  if git -C "$dir" diff --cached "$base" --quiet && [[ "$parents" -eq 0 && "$force" != true ]]; then
-    echo "No changes in $repo/$branch; snapshot skipped."
+  valid=true
+  while IFS= read -r item; do
+    parent="$(git -C "$dir" rev-parse "$item^" 2>/dev/null || true)"
+    if [[ -n "$parent" ]]; then
+      count="$(git -C "$dir" diff-tree --no-commit-id --no-renames --name-only -r "$parent" "$item" | wc -l)"
+    else
+      count="$(git -C "$dir" diff-tree --root --no-commit-id --no-renames --name-only -r "$item" | wc -l)"
+    fi
+    if [[ "$count" -ne 1 ]]; then
+      valid=false
+      break
+    fi
+  done < <(git -C "$dir" rev-list --first-parent --reverse "$base")
+
+  if git -C "$dir" diff --cached "$base" --quiet && [[ "$valid" == true && "$force" != true ]]; then
+    echo "No changes in $repo/$branch; per-file snapshot is already valid."
     [[ -z "$temp" ]] || rm -rf "$temp"
     return 0
   fi
 
-  tree="$(git -C "$dir" write-tree)"
-  commit="$(printf '%s\n' "Update repository snapshot" | git -C "$dir" commit-tree "$tree")"
+  snapshot_branch="snapshot-$$"
+  git -C "$dir" checkout --orphan "$snapshot_branch"
+  git -C "$dir" rm -r --cached --ignore-unmatch . >/dev/null
+  git -C "$dir" add -A
+  bash "$script_dir/commit-files.sh" "Snapshot" "$dir"
+
+  if git -C "$dir" diff --cached --quiet && [[ "$(git -C "$dir" rev-parse HEAD 2>/dev/null || true)" == "" ]]; then
+    git -C "$dir" commit --allow-empty -m "Snapshot: empty repository"
+  fi
+
+  commit="$(git -C "$dir" rev-parse HEAD)"
   git -C "$dir" -c http.extraheader="$auth" push \
     --force-with-lease="refs/heads/$branch:$base" origin "$commit:refs/heads/$branch"
-
-  actual_parents="$(gh api "repos/$repo/git/commits/$commit" --jq '.parents | length')" ||
-    fail "Unable to verify snapshot parents for $repo/$branch."
-  [[ "$actual_parents" -eq 0 ]] || fail "Snapshot for $repo/$branch unexpectedly has parents."
 
   actual="$(git -C "$dir" -c http.extraheader="$auth" ls-remote origin "refs/heads/$branch" | awk 'NR == 1 {print $1}')"
   [[ "$actual" == "$commit" ]] || fail "Snapshot verification failed for $repo/$branch."
 
   if [[ -z "$temp" ]]; then
-    git -C "$dir" reset --hard "$commit"
+    git -C "$dir" checkout -B "$branch" "$commit"
   fi
-  echo "Snapshot verified: $repo/$branch $commit"
+  echo "Per-file snapshot verified: $repo/$branch $commit"
   [[ -z "$temp" ]] || rm -rf "$temp"
 }
 
