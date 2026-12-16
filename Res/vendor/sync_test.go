@@ -10,6 +10,30 @@ import (
 	"testing"
 )
 
+func testBool(value bool) *bool {
+	return &value
+}
+
+func TestValidateSource(t *testing.T) {
+	src := source{
+		Name: "test", Type: "github", Target: "Res/vendor/source/test",
+		Enabled: testBool(true), Key: "te",
+		Files: map[string]json.RawMessage{"https://example.com/test.js": json.RawMessage("\"test.js\"")},
+	}
+	if err := validateSource(src); err != nil {
+		t.Fatalf("valid source rejected: %v", err)
+	}
+	src.Type = "invalid"
+	if err := validateSource(src); err == nil {
+		t.Fatal("invalid source type accepted")
+	}
+	src.Type = "github"
+	src.Enabled = nil
+	if err := validateSource(src); err == nil {
+		t.Fatal("missing enabled field accepted")
+	}
+}
+
 func TestLatestFile(t *testing.T) {
 	paths := []string{"JD/JDPure.v2.9.js", "JD/JDPure.v2.10.js", "JD/JDPure.v2.8.js", "JD/Other.v9.js"}
 	if got := latestFile(paths, "JDPure"); got != "JD/JDPure.v2.10.js" {
@@ -89,7 +113,7 @@ func TestSyncFileKeepsLocalFileWhenUpstreamJSIsEmpty(t *testing.T) {
 		os.Chdir(oldDir)
 	})
 
-	src := source{Name: "test", Type: "http", Target: "Res/vendor/source/test", Enabled: true, Key: "te"}
+	src := source{Name: "test", Type: "http", Target: "Res/vendor/source/test", Enabled: testBool(true), Key: "te"}
 	rawFile := filepath.Join(src.Target, "js", "empty.js")
 	parsedFile := filepath.Join("Res/vendor/parsed/test", "js", "empty.js")
 	for _, file := range []string{rawFile, parsedFile} {
@@ -153,7 +177,7 @@ func TestRemoveOldDynamicVersionsFromJSDirectory(t *testing.T) {
 		}
 	})
 
-	src := source{Name: "test", Type: "http", Target: "Res/vendor/source/test", Enabled: true, Key: "te"}
+	src := source{Name: "test", Type: "http", Target: "Res/vendor/source/test", Enabled: testBool(true), Key: "te"}
 	parsedRoot := "Res/vendor/parsed/test"
 	for _, file := range []string{
 		filepath.Join(src.Target, "js", "JDPure.v2.9.js"),
@@ -222,7 +246,7 @@ func TestSyncFileContinuesAfterFormatFailure(t *testing.T) {
 		}
 	})
 
-	src := source{Name: "test", Type: "http", Target: "Res/vendor/source/test", Enabled: true, Key: "te"}
+	src := source{Name: "test", Type: "http", Target: "Res/vendor/source/test", Enabled: testBool(true), Key: "te"}
 	s := &syncer{client: server.Client(), formatSem: make(chan struct{}, 1)}
 	for _, name := range []string{"first.js", "second.js"} {
 		if !s.syncFile(src, 0, server.URL, name) {
