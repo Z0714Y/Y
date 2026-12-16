@@ -38,7 +38,7 @@ var (
 	)
 	reASN      = regexp.MustCompile("^[0-9]+$")
 	reASPrefix = regexp.MustCompile("^AS\\s*[0-9]+$")
-	reGeoIP    = regexp.MustCompile("^[A-Z]{2}$")
+	reGeoIP    = regexp.MustCompile("^(?:[A-Z]{2}|LAN|UNKNOWN|PRIVATE)$")
 )
 
 // Quantumult X 专用规则类型别名。
