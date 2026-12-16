@@ -9,6 +9,7 @@ on:
     paths:
       - "GeoIP/**"
       - ".github/workflows/geoip.yml"
+      - "cleanup-history.sh"
 
 permissions:
   contents: write
