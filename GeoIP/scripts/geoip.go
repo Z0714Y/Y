@@ -195,6 +195,14 @@ func parseGeoIPConfig(data []byte) (geoIPConfig, error) {
 	return config, nil
 }
 
+func validGeoIPPath(path string) bool {
+	if strings.TrimSpace(path) == "" || filepath.IsAbs(path) {
+		return false
+	}
+	path = filepath.Clean(path)
+	return path != "." && path != ".." && !strings.HasPrefix(path, ".."+string(os.PathSeparator))
+}
+
 func validateGeoIPConfig(config geoIPConfig) error {
 	namePattern := regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
 	outputs := make(map[string]bool, len(config.Output))
@@ -202,7 +210,7 @@ func validateGeoIPConfig(config geoIPConfig) error {
 		if output.Target != "cn-private" && output.Target != "asn" {
 			return fmt.Errorf("config.json: unsupported output target %q", output.Target)
 		}
-		if output.Args == nil || strings.TrimSpace(output.Args.Path) == "" {
+		if output.Args == nil || !validGeoIPPath(output.Args.Path) {
 			return fmt.Errorf("config.json: output %s must define args.path", output.Target)
 		}
 		outputs[output.Target] = true
@@ -248,15 +256,21 @@ func validateGeoIPConfig(config geoIPConfig) error {
 
 		switch input.Type {
 		case "maxmindCountryMMDB":
-			if input.Target != "cn-private" || args.Path == "" || !emptyExcept("path") {
+			if input.Target != "cn-private" || !validGeoIPPath(args.Path) || !emptyExcept("path") {
 				return fmt.Errorf("config.json: input %s requires target cn-private and args.path only", input.Name)
 			}
 		case "maxmindGeoLite2CountryCSV":
-			if input.Target != "cn-private" || args.Archive == "" || !emptyExcept("archive", "country", "ipv4", "ipv6") {
+			if input.Target != "cn-private" || !validGeoIPPath(args.Archive) ||
+				(args.Country != "" && !validGeoIPPath(args.Country)) ||
+				(args.IPv4 != "" && !validGeoIPPath(args.IPv4)) ||
+				(args.IPv6 != "" && !validGeoIPPath(args.IPv6)) ||
+				!emptyExcept("archive", "country", "ipv4", "ipv6") {
 				return fmt.Errorf("config.json: input %s requires target cn-private and args.archive with optional CSV paths", input.Name)
 			}
 		case "text":
-			if input.Target != "cn-private" || input.Args == nil || strings.TrimSpace(args.URI) == "" ||
+			uri, err := url.Parse(strings.TrimSpace(args.URI))
+			if input.Target != "cn-private" || input.Args == nil || err != nil ||
+				uri.Scheme != "https" || uri.Host == "" || uri.User != nil ||
 				(args.OnlyIPType != "ipv4" && args.OnlyIPType != "ipv6") ||
 				!emptyExcept("uri", "onlyIPType", "mark") {
 				return fmt.Errorf("config.json: input %s requires target cn-private, args.uri and args.onlyIPType (ipv4 or ipv6)", input.Name)
@@ -266,7 +280,7 @@ func validateGeoIPConfig(config geoIPConfig) error {
 				return fmt.Errorf("config.json: input %s requires target cn-private and no args", input.Name)
 			}
 		case "maxmindMMDB":
-			if input.Target != "asn" || args.Path == "" || !emptyExcept("path") {
+			if input.Target != "asn" || !validGeoIPPath(args.Path) || !emptyExcept("path") {
 				return fmt.Errorf("config.json: input %s requires target asn and args.path only", input.Name)
 			}
 		default:
