@@ -289,7 +289,13 @@ jobs:
           git -C "$R_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           R_OLD_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
 
-          cp GeoIP/publish/*.mmdb "$R_DIR/"
+          for name in cn-private.mmdb asn.mmdb; do
+            test -s "GeoIP/publish/$name" || {
+              echo "::error::Missing published database: $name"
+              exit 1
+            }
+            cp "GeoIP/publish/$name" "$R_DIR/$name"
+          done
           git -C "$R_DIR" add -- cn-private.mmdb asn.mmdb
 
           R_UPDATED=true
