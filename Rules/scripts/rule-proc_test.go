@@ -134,6 +134,7 @@ func TestPrepareBodyMergesAndSortsRules(t *testing.T) {
 		"DOMAIN-SUFFIX,example.com",
 		"IP-CIDR,192.0.2.0/24",
 		"GEOIP,CN",
+		"GEOIP,PRIVATE",
 	}
 	if !reflect.DeepEqual(data.Body, want) {
 		t.Fatalf("body = %#v, want %#v", data.Body, want)
