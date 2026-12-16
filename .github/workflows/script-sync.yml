@@ -121,11 +121,7 @@ jobs:
             NAME="$(jq -r --argjson i "$INDEX" '.groups[$i].name' "$SYNC_MANIFEST")"
             git add -- "${GROUP_FILES[@]}"
             if ! git diff --cached --quiet; then
-              LIST=""
-              for FILE in "${GROUP_FILES[@]}"; do
-                LIST+="- $FILE"$'\n'
-              done
-              git commit -m "Sync $NAME" -m "$LIST"
+              bash commit-files.sh "Sync $NAME"
               CHANGED=1
             fi
           done
@@ -136,13 +132,13 @@ jobs:
             git add -- "$PENDING_DIR"
           fi
           if ! git diff --cached --quiet; then
-            git commit -m "Update resource sync report and pending logs"
+            bash commit-files.sh "Update resource sync"
             CHANGED=1
           fi
 
           git add -A -- Res/vendor
           if ! git diff --cached --quiet; then
-            git commit -m "Update resource sync state"
+            bash commit-files.sh "Update resource sync state"
           fi
 
           if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && "$BASE_SHA" == "$(git rev-parse HEAD)" ]]; then
@@ -352,7 +348,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Clear published resource logs"
+            bash commit-files.sh "Clear published resource logs"
             AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
             for attempt in 1 2 3 4 5; do
               if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
@@ -398,7 +394,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Record public logs publication failure"
+          bash commit-files.sh "Record public logs publication failure"
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           for attempt in 1 2 3 4 5; do
             if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
