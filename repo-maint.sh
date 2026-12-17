@@ -112,27 +112,13 @@ release_filter() {
     rules)
       jq '[.[] | select(
         .draft == false and .prerelease == false and
-        (.tag_name | test("^Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) and
-        ([.assets[]?.name] as $a |
-          ($a | length) == 4 and
-          ($a | unique | length) == ($a | length) and
-          ($a | index("direct.txt") != null) and
-          ($a | index("proxy.txt") != null) and
-          all($a[]; . == "direct.txt" or . == "proxy.txt" or . == "direct-loon.txt" or . == "proxy-loon.txt"))
+        (.tag_name | test("^Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$"))
       )]'
       ;;
     geoip)
       jq '[.[] | select(
         .draft == false and .prerelease == false and
-        (.tag_name | test("^GeoIP-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) and
-        ([.assets[]?.name] as $a |
-          ($a | length) >= 1 and ($a | length) <= 2 and
-          ($a | unique | length) == ($a | length) and
-          all($a[]; . == "cn.mmdb" or . == "cn-private.mmdb" or . == "asn.mmdb") and
-          (($a | length) == 1 or
-           (($a | index("asn.mmdb") != null) and
-            (($a | index("cn.mmdb") != null) or
-             ($a | index("cn-private.mmdb") != null)))))
+        (.tag_name | test("^GeoIP-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$"))
       )]'
       ;;
     *) fail "Unknown Release project: $1" ;;
