@@ -162,7 +162,9 @@
             array(m, 'adverList', xs => xs.filter(x => !isObject(x) || !(String(x.advBusiType)==='627' && ['04','05','06'].includes(String(x.adverLocation)))));
         }
         if (String(a.areaId) === '20240429006') {
-          for (const m of a.moduleList || []) for (const t of m.tabList || []) {
+          for (const m of a.moduleList || []) {
+            if (!isObject(m)) continue;
+            for (const t of m.tabList || []) {
             if (!isObject(t)) continue;
             array(t, 'tabModuleList', xs => xs.filter(tm => !isObject(tm) || !['tab1md1','tab1md2','tab1md3','tytab02','tytab03'].includes(String(tm.tabModuleId))));
             for (const tm of t.tabModuleList || []) if (isObject(tm) && tm.tabModuleId === 'tytab05')
@@ -170,6 +172,7 @@
             // A mixed shortcut module is repeated twice: strip sales destinations in both copies.
             for (const tm of t.tabModuleList || []) if (isObject(tm) && tm.tabModuleId === 'tab1md4')
               array(tm, 'tabModuleAdVerList', xs => xs.filter(x => !isObject(x) || !['1434997037','1434997148','1434997078','1434997132','1169514329'].includes(String(x.markId))));
+            }
           }
         }
       }
