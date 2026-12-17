@@ -3,7 +3,7 @@ name: geoip.yml
 
 env:
   Y_REPO: ${{ github.repository }}
-  R_REPO: Z0714Y/r
+  R_REPO: y20z/r
 
 on:
   schedule:
