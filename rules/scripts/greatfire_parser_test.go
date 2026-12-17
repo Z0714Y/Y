@@ -10,6 +10,7 @@ import (
 	"testing"
 )
 
+// 验证 GreatFire 规则数据的基本定义。
 func TestGreatFireRules(t *testing.T) {
 	domains := map[string]struct{}{
 		"b.example": {},
@@ -24,6 +25,7 @@ func TestGreatFireRules(t *testing.T) {
 	}
 }
 
+// 验证 GreatFire 规则内容解析。
 func TestParseGreatFireRules(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Query().Get("status") != "blocked" || r.URL.Query().Get("limit") != "200" || r.URL.Query().Get("offset") != "0" {
@@ -47,6 +49,7 @@ func TestParseGreatFireRules(t *testing.T) {
 	}
 }
 
+// 验证拒绝超过大小限制的 HTTP 响应。
 func TestParseGreatFireRejectsOversizedResponse(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -64,6 +67,7 @@ type testWriteCloser struct{ io.Writer }
 
 func (testWriteCloser) Close() error { return nil }
 
+// 验证拒绝读取后超过大小限制的响应内容。
 func TestParseGreatFireRejectsOversizedCapturedResponse(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -80,6 +84,7 @@ func TestParseGreatFireRejectsOversizedCapturedResponse(t *testing.T) {
 	}
 }
 
+// 验证 HTTP 错误状态不会被当作有效规则数据。
 func TestParseGreatFireRejectsHTTPError(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "bad request", http.StatusBadRequest)
