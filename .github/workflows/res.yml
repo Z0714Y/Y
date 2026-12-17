@@ -3,6 +3,9 @@
 
 name: res.yml
 
+env:
+  R_REPO: Z0714Y/r
+
 on:
   schedule:
     - cron: "0 21 * * *"
@@ -165,7 +168,7 @@ jobs:
         continue-on-error: true
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Z0714Y/r
+          repository: ${{ env.R_REPO }}
           ref: Logs
           token: ${{ secrets.TOKEN }}
           persist-credentials: false
@@ -331,7 +334,7 @@ jobs:
         if: steps.r_checkout.outcome == 'success' && steps.publish.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
-        run: bash common.sh snapshot --repo Z0714Y/r --branch Logs
+        run: bash common.sh snapshot --repo "$R_REPO" --branch Logs
 
       - name: Clear published logs
         if: steps.publish.outcome == 'success' && steps.sync.outputs.has_changelog == 'true'
