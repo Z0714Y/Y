@@ -5,6 +5,7 @@ import (
 	"testing"
 )
 
+// 验证白名单规则识别。
 func TestParseGFWListRulesWhitelist(t *testing.T) {
 	result := ParseGFWListRules("||ads.example.com^\n@@||example.com^")
 	if len(result.Rules) != 0 {
@@ -15,6 +16,7 @@ func TestParseGFWListRulesWhitelist(t *testing.T) {
 	}
 }
 
+// 验证 Base64 解码及通配符规则转换。
 func TestParseGFWListRulesBase64AndWildcard(t *testing.T) {
 	raw := "||*.example.com^\n||foo.*.example.com^\n||cdn*.i-scmp.com^\n||example.net^"
 	encoded := base64.StdEncoding.EncodeToString([]byte(raw))
@@ -39,6 +41,7 @@ func TestParseGFWListRulesBase64AndWildcard(t *testing.T) {
 	}
 }
 
+// 验证无效通配符被拒绝。
 func TestParseGFWListRulesInvalidWildcard(t *testing.T) {
 	got := ParseGFWListRules("||foo..*.example.com^")
 	if len(got.Rules) != 0 {
@@ -49,6 +52,7 @@ func TestParseGFWListRulesInvalidWildcard(t *testing.T) {
 	}
 }
 
+// 验证通配符白名单不会被错误转换。
 func TestParseGFWListRulesWildcardWhitelist(t *testing.T) {
 	got := ParseGFWListRules("||foo.*.example.com^\n@@||example.com^")
 	if len(got.Rules) != 0 {
@@ -59,6 +63,7 @@ func TestParseGFWListRulesWildcardWhitelist(t *testing.T) {
 	}
 }
 
+// 验证忽略 GFWList 中的 IP 规则。
 func TestParseGFWListRulesIPIsIgnored(t *testing.T) {
 	got := ParseGFWListRules("||http://85.17.73.31/")
 	if len(got.Rules) != 0 {
@@ -69,6 +74,7 @@ func TestParseGFWListRulesIPIsIgnored(t *testing.T) {
 	}
 }
 
+// 验证白名单与代理规则冲突时的处理。
 func TestParseGFWListRulesWhitelistConflict(t *testing.T) {
 	got := ParseGFWListRules("||example.com^\n@@||sub.example.com^")
 	if len(got.Rules) != 1 || got.Rules[0] != "DOMAIN-SUFFIX,example.com" {
@@ -79,6 +85,7 @@ func TestParseGFWListRulesWhitelistConflict(t *testing.T) {
 	}
 }
 
+// 验证跳过带 URL 路径限定的过滤规则。
 func TestParseGFWListRulesSkipsURLScopedFilters(t *testing.T) {
 	got := ParseGFWListRules("||ads.example.com/path^\n@@||example.com/allowed")
 	if len(got.Rules) != 0 {
@@ -89,6 +96,7 @@ func TestParseGFWListRulesSkipsURLScopedFilters(t *testing.T) {
 	}
 }
 
+// 验证路径白名单不会扩大为域名白名单。
 func TestParseGFWListRulesPathWhitelistDoesNotBroaden(t *testing.T) {
 	got := ParseGFWListRules("||ads.example.com^\n@@||example.com/allowed")
 	if len(got.Rules) != 1 || got.Rules[0] != "DOMAIN-SUFFIX,ads.example.com" {
@@ -99,6 +107,7 @@ func TestParseGFWListRulesPathWhitelistDoesNotBroaden(t *testing.T) {
 	}
 }
 
+// 验证 URL 路径范围识别。
 func TestGFWHasPath(t *testing.T) {
 	for _, tt := range []struct {
 		value string
@@ -120,6 +129,7 @@ func TestGFWHasPath(t *testing.T) {
 	}
 }
 
+// 验证跳过限定完整 URL 的锚定规则。
 func TestParseGFWListRulesSkipsExactURLAnchors(t *testing.T) {
 	got := ParseGFWListRules("|https://ads.example.com|\n@@|https://example.com|")
 	if len(got.Rules) != 0 {
@@ -130,6 +140,7 @@ func TestParseGFWListRulesSkipsExactURLAnchors(t *testing.T) {
 	}
 }
 
+// 验证前置通配符不会扩大原始匹配范围。
 func TestParseGFWListRulesLeadingWildcardPreservesScope(t *testing.T) {
 	got := ParseGFWListRules("||*.example.com^")
 	if len(got.Rules) != 1 || got.Rules[0] != "DOMAIN-WILDCARD,*.example.com" {
