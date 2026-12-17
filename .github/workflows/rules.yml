@@ -16,7 +16,7 @@
 name: rules.yml
 
 env:
-  Y_REPO: Z0714Y/y
+  Y_REPO: ${{ github.repository }}
   R_REPO: Z0714Y/r
   RULE_FILE_NAMES: "direct.txt proxy.txt direct-loon.txt proxy-loon.txt"
 
