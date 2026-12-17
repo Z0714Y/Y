@@ -66,7 +66,6 @@
   const lifeRemoveItems = new Set(['1288458003', '1078630012', '1078630007']);
   const popupRemove = new Set(['1', '3', '4', '5', '6', '7', '10', '16', '17', '18']);
   // 按导航数据生成统一的导航项结构。
-
   function nav(list) {
     if (!Array.isArray(list)) return list;
     // Native 12.5.9 fills missing middle slots with built-in commerce/entertainment pages.
@@ -75,7 +74,7 @@
     const home=retained.find(x=>String(x.navigationId)==='CT00033');
     const my=retained.find(x=>String(x.navigationId)==='ZF10001');
     if (!home || !my) return retained;
-  // 生成缺失导航项所需的占位数据。
+    // 生成缺失导航项所需的占位数据。
     function placeholder(iconType,name,slug,id) {
       return {navigationId:id,navigationName:name,navigationTitle:'',navigationUrl:BLANK_BASE+slug,navigationType:'1',iconType:iconType,nativeFunc:'',sdkType:'',homeVer:'',nativeVersion:'',markId:0,loginType:0,isSso:0,lingxiFlag:'0',bubble:'0',bubbleShow:'0',imgSelected:'',imgUnSelected:''};
     }
