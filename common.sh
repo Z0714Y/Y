@@ -120,16 +120,14 @@ commit_files() {
 
 snapshot() {
   local repo="$1" branch="$2"
-  local temp dir base commit remote auth actual item parent file valid snapshot_branch
+  local temp dir base commit remote actual item parent file valid snapshot_branch
   local -a changed=()
 
   : "${GH_TOKEN:?GH_TOKEN is required}"
-  auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-
   temp="$(mktemp -d)"
   dir="$temp/repo"
-  git -c http.extraheader="$auth" clone --no-checkout "https://github.com/$repo.git" "$dir"
-  git -C "$dir" -c http.extraheader="$auth" fetch origin "refs/heads/$branch"
+  git_auth "$GH_TOKEN" clone --no-checkout "https://github.com/$repo.git" "$dir"
+  git_auth "$GH_TOKEN" -C "$dir" fetch origin "refs/heads/$branch"
   git -C "$dir" checkout -B "$branch" FETCH_HEAD
   remote="$(git -C "$dir" rev-parse HEAD)"
   base="$remote"
@@ -175,10 +173,10 @@ snapshot() {
   fi
 
   commit="$(git -C "$dir" rev-parse HEAD)"
-  git -C "$dir" -c http.extraheader="$auth" push \
+  git_auth "$GH_TOKEN" -C "$dir" push \
     --force-with-lease="refs/heads/$branch:$base" origin "$commit:refs/heads/$branch"
 
-  actual="$(git -C "$dir" -c http.extraheader="$auth" ls-remote origin "refs/heads/$branch" | awk 'NR == 1 {print $1}')"
+  actual="$(git_auth "$GH_TOKEN" -C "$dir" ls-remote origin "refs/heads/$branch" | awk 'NR == 1 {print $1}')"
   [[ "$actual" == "$commit" ]] || fail "Snapshot verification failed for $repo/$branch."
 
   echo "Per-file snapshot verified: $repo/$branch $commit"
