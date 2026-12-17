@@ -49,6 +49,7 @@ jobs:
           cache-dependency-path: geoip/scripts/go.sum
           cache: true
 
+      # 检查 Go 格式及工作流调用的 Shell 脚本语法。
       - name: Check formatting and shell syntax
         run: |
           set -euo pipefail
@@ -63,6 +64,7 @@ jobs:
           go test ./...
           go vet ./...
 
+      # 从私有 MaxMind 仓库读取构建所需的源数据库。
       - name: Checkout private MaxMind sources
         if: github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -99,6 +101,7 @@ jobs:
             test -s geoip/scripts/private/maxmind/ASN.mmdb
           fi
 
+      # 构建并验证数据库，生成快照数据；此阶段不直接发布 Release。
       - name: Build and prepare snapshot without publishing
         if: github.event.pull_request.head.repo.full_name == github.repository
         env:
@@ -115,19 +118,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout GeoIP
+      # 检出 GeoIP 源码及构建配置。
+      # 重新检出干净 GeoIP 工作区，避免前置任务产物影响正式构建。
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
 
-      - name: Set up Go
+      # 安装固定版本 Go，供格式检查、测试和数据库构建使用。
+      # 为正式构建任务安装固定版本 Go。
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: geoip/scripts/go.mod
           cache-dependency-path: geoip/scripts/go.sum
           cache: true
 
+      # 格式化 GeoIP Go 源码并检查是否存在未提交的格式变化。
       - name: Format GeoIP Go sources
         env:
           GH_TOKEN: ${{ github.token }}
@@ -142,12 +148,16 @@ jobs:
             git_auth "$GH_TOKEN" push origin HEAD:refs/heads/main
           fi
 
+      # 执行 GeoIP 模块测试和静态检查，失败时阻止后续构建。
+      # 在正式构建前再次运行测试与静态检查。
       - name: Run Go tests and static analysis
         working-directory: geoip/scripts
         run: |
           go test ./...
           go vet ./...
 
+      # 将私有源文件复制到受控暂存目录，并检查输入完整性。
+      # 将私有 MaxMind 数据准备到正式构建所需的输入路径。
       - name: Stage private MaxMind sources
         run: |
           set -euo pipefail
@@ -168,6 +178,7 @@ jobs:
             test -s geoip/scripts/private/maxmind/ASN.mmdb
           fi
 
+      # 构建 CN/ASN 数据库，校验结构、覆盖率和摘要，并准备发布快照。
       - name: Build, validate, and publish databases
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
@@ -176,6 +187,7 @@ jobs:
         working-directory: geoip/scripts
         run: go run .
 
+      # 将验证通过的数据库快照提交到 GeoIP 分支并创建发布资产。
       - name: Publish databases
         id: publish
         if: ${{ success() && env.MMDB_PUBLISH == 'true' }}
@@ -370,6 +382,7 @@ jobs:
             echo "- Release assets: ${#RELEASE_ASSETS[@]}"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # 发布资产验证成功后，清理旧版 GeoIP Release。
       - name: Keep only the latest GeoIP Release
         if: success()
         env:
