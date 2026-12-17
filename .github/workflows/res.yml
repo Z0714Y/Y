@@ -82,8 +82,10 @@ jobs:
           PENDING_DIR="res/vendor/pending-logs"
           mkdir -p "$PENDING_DIR"
           if [ -s "$CHANGELOG_FILE" ]; then
-            while IFS="$(printf '\t')" read -r KEY SOURCE STATUS NAME DIFF_PATH RELATIVE_PATH; do
+            PUBLIC_LOG_KEYS=(dd ke ru)
+            while IFS=$'\t' read -r KEY SOURCE STATUS NAME DIFF_PATH RELATIVE_PATH; do
               [[ "$KEY" == "dd" || "$KEY" == "ke" || "$KEY" == "ru" ]] || continue
+              [[ " ${PUBLIC_LOG_KEYS[*]} " == *" $KEY "* ]] || continue
               if [[ -n "$DIFF_PATH" && "$DIFF_PATH" != "-" && -f "$DIFF_PATH" ]]; then
                 DIFF_FILE="$(mktemp "$PENDING_DIR/diff-XXXXXX.patch")"
                 cp -- "$DIFF_PATH" "$DIFF_FILE"
@@ -96,10 +98,10 @@ jobs:
                 [[ "$DIFF_PATH" == /* ]] && rm -f -- "$DIFF_PATH"
               done
           fi
-          CHANGELOG_FILE="$GITHUB_WORKSPACE/$PENDING_DIR/changelog.tsv"
+          PENDING_CHANGELOG="$GITHUB_WORKSPACE/$PENDING_DIR/changelog.tsv"
 
           # 根据累计待发布记录判断，确保失败记录可在后续无更新时重试。
-          if [ -s "$CHANGELOG_FILE" ]; then
+          if [ -s "$PENDING_CHANGELOG" ]; then
             echo "has_changelog=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_changelog=false" >> "$GITHUB_OUTPUT"
@@ -177,7 +179,7 @@ jobs:
         shell: bash
         env:
           TOKEN: ${{ secrets.TOKEN }}
-          CHANGELOG_FILE: ${{ github.workspace }}/res/vendor/pending-logs/changelog.tsv
+          PENDING_CHANGELOG: ${{ github.workspace }}/res/vendor/pending-logs/changelog.tsv
         run: |
           set -euo pipefail
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
@@ -194,7 +196,7 @@ jobs:
           TAB="$(printf '\t')"
 
           print_diff() {
-            sed '1,2d; s/\x60/\\\x60/g' "$1" | awk '
+            sed '1,2d' "$1" | awk '
               function flush_changes() {
                 for (i = 1; i <= added_count; i++) print added[i]
                 for (i = 1; i <= removed_count; i++) print removed[i]
@@ -208,13 +210,13 @@ jobs:
             '
           }
 
-          if [[ ! -s "$CHANGELOG_FILE" ]]; then
+          if [[ ! -s "$PENDING_CHANGELOG" ]]; then
             echo "::error::Logs 记录文件不存在或为空：$CHANGELOG_FILE"
             exit 1
           fi
 
           # R 仓库仅公开 dd、ke、ru 三个来源的更新记录。
-          mapfile -t CHANGELOG_KEYS < <(awk -F '\t' '$1 == "dd" || $1 == "ke" || $1 == "ru" { print $1 }' "$CHANGELOG_FILE" | sort -u)
+          mapfile -t CHANGELOG_KEYS < <(cut -f1 "$PENDING_CHANGELOG" | sort -u)
           for KEY in "${CHANGELOG_KEYS[@]}"; do
             FILE="$KEY.md"
             mapfile -t ENTRIES < <(awk -F '\t' -v key="$KEY" '
@@ -222,7 +224,7 @@ jobs:
                 rank = ($3 == "无变化" ? 1 : 0)
                 print rank "\t" NR "\t" $2 "\t" $3 "\t" $4 "\t" $5 "\t" $6
               }
-            ' "$CHANGELOG_FILE" | sort -t "$TAB" -k1,1n -k2,2n | cut -f3-)
+            ' "$PENDING_CHANGELOG" | sort -t "$TAB" -k1,1n -k2,2n | cut -f3-)
             [ "${#ENTRIES[@]}" -gt 0 ] || continue
 
             CHANGELOG_TMP="$(mktemp)"
