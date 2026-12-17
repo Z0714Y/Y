@@ -210,7 +210,7 @@ jobs:
           }
 
           if [[ ! -s "$PENDING_CHANGELOG" ]]; then
-            echo "::error::Logs 记录文件不存在或为空：$CHANGELOG_FILE"
+            echo "::error::Logs 记录文件不存在或为空：$PENDING_CHANGELOG"
             exit 1
           fi
 
