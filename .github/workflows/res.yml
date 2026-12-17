@@ -79,7 +79,7 @@ jobs:
           PENDING_DIR="res/vendor/pending-logs"
           mkdir -p "$PENDING_DIR"
           if [ -s "$CHANGELOG_FILE" ]; then
-            while IFS=
+            while read -r KEY SOURCE STATUS NAME DIFF_PATH RELATIVE_PATH; do
               [[ " $PUBLIC_LOG_KEYS " == *" $KEY "* ]] || continue
               if [[ -n "$DIFF_PATH" && "$DIFF_PATH" != "-" && -f "$DIFF_PATH" ]]; then
                 DIFF_FILE="$(mktemp "$PENDING_DIR/diff-XXXXXX.patch")"
