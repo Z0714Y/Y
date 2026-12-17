@@ -1,6 +1,6 @@
 # NAME: proxy-loon.txt
 # UPDATED: 2026-12-17 19:08:15
-# REPO: https://github.com/Z0714Y/y
+# REPO: https://github.com/y20z/y
 # DOMAIN-SUFFIX: 37081
 # DOMAIN-KEYWORD: 65
 # DOMAIN-WILDCARD: 3
