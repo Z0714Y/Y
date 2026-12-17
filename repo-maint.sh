@@ -125,11 +125,11 @@ release_filter() {
         .draft == false and .prerelease == false and
         (.tag_name | startswith("GeoIP-")) and
         ([.assets[].name] as $a |
-          ($a | length) == 2 and
-          ($a | index("asn.mmdb") != null) and
-          (($a | index("cn.mmdb") != null) or
-           ($a | index("cn-private.mmdb") != null)) and
-          all($a[]; . == "cn.mmdb" or . == "cn-private.mmdb" or . == "asn.mmdb"))
+          ($a | length) >= 1 and ($a | length) <= 2 and
+          all($a[]; . == "cn.mmdb" or . == "cn-private.mmdb" or . == "asn.mmdb") and
+          (($a | index("asn.mmdb") != null) or
+           ($a | index("cn.mmdb") != null) or
+           ($a | index("cn-private.mmdb") != null)))
       )]'
       ;;
     *) fail "Unknown Release project: $1" ;;
