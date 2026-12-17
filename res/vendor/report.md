@@ -1,10 +1,10 @@
-生成时间：2026-12-17 12:41:49（北京时间 UTC+8）
+生成时间：2026-12-17 16:53:16（北京时间 UTC+8）
 
 ## 统计
 
 目录 23 · 资源 1316 · 插件 275 · 脚本 811 · 其他 230
-新增 0 · 更新 0 · 删除 0 · 无变化 906
-下载失败 410 · 写入失败 0 · 格式化失败 0 · 上游空文件 0
+新增 0 · 更新 0 · 删除 0 · 无变化 904
+下载失败 412 · 写入失败 0 · 格式化失败 0 · 上游空文件 0
 
 ## 异常
 
@@ -13,7 +13,9 @@
 - res/vendor/source/fmz200/config/XWebAds.snippet · HTTP 404 · HTTP 404
 - res/vendor/source/fmz200/config/weibo.snippet · HTTP 404 · HTTP 404
 - res/vendor/source/ZenmoFeiShi/config/Yt-zh.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/ZenmoFeiShi/js/pingme.js · HTTP 404 · HTTP 404
 - res/vendor/source/ZenmoFeiShi/js/qqmusic.js · HTTP 404 · HTTP 404
+- res/vendor/source/ZenmoFeiShi/js/wetalk.js · HTTP 404 · HTTP 404
 - res/vendor/source/ZenmoFeiShi/js/youtube.response.js · HTTP 404 · HTTP 404
 - res/vendor/source/ZenmoFeiShi/js/yt-sub-clean.js · HTTP 404 · HTTP 404
 - res/vendor/source/ZenmoFeiShi/js/yt-zh-sub.js · HTTP 404 · HTTP 404
