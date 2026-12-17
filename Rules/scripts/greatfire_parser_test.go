@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -42,6 +43,19 @@ func TestParseGreatFireRules(t *testing.T) {
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("rules = %#v, want %#v", got, want)
+	}
+}
+
+func TestParseGreatFireRejectsOversizedResponse(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprint(w, `{"total":0,"items":[]}`)
+		fmt.Fprint(w, strings.Repeat(" ", int(greatFireMaxPageBytes)))
+	}))
+	defer server.Close()
+
+	if _, err := ParseGreatFire(server.URL, func(string) bool { return true }); err == nil || !strings.Contains(err.Error(), "16 MiB") {
+		t.Fatalf("expected oversized response error, got %v", err)
 	}
 }
 

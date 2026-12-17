@@ -31,6 +31,8 @@ import (
 	"golang.org/x/net/idna"
 )
 
+const greatFireMaxPageBytes int64 = 16 << 20
+
 // ------ GreatFire 解析模块 ------
 // ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
 func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string]struct{}, error) {
@@ -147,7 +149,12 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
 			} else {
 				var data greatFirePage
 				if resp.StatusCode == http.StatusOK {
-					var reader io.Reader = resp.Body
+					if resp.ContentLength > greatFireMaxPageBytes {
+						resp.Body.Close()
+						return 0, nil, fmt.Errorf("GreatFire API page exceeds 16 MiB limit")
+					}
+					limited := &io.LimitedReader{R: resp.Body, N: greatFireMaxPageBytes + 1}
+					var reader io.Reader = limited
 					var snapshot io.WriteCloser
 					if capture != nil {
 						snapshot = capture(offset)
@@ -166,6 +173,9 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
 								err = decodeErr
 							}
 						}
+					}
+					if err == nil && limited.N == 0 {
+						err = fmt.Errorf("GreatFire API page exceeds 16 MiB limit")
 					}
 					if snapshot != nil {
 						if closeErr := snapshot.Close(); err == nil && closeErr != nil {

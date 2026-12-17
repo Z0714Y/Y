@@ -869,10 +869,15 @@ func deduplicate(d *dataSet) {
 			duplicates[key] = append(duplicates[key], i)
 		}
 	}
-	for _, indices := range duplicates {
-		if len(indices) < 2 {
-			continue
+	duplicateKeys := make([]string, 0, len(duplicates))
+	for key, indices := range duplicates {
+		if len(indices) > 1 {
+			duplicateKeys = append(duplicateKeys, key)
 		}
+	}
+	sort.Strings(duplicateKeys)
+	for _, key := range duplicateKeys {
+		indices := duplicates[key]
 		for _, i := range indices[1:] {
 			item := d.Entries[i]
 			other := d.Entries[indices[0]]

@@ -95,6 +95,35 @@ func TestResolveV2FlyListDetectsCycle(t *testing.T) {
 	}
 }
 
+func TestParseV2FlyCategoriesCleanupIssuesAreDeterministic(t *testing.T) {
+	root := t.TempDir()
+	sourceDir := filepath.Join(root, "source")
+	parsedDir := filepath.Join(root, "parsed")
+	if err := os.MkdirAll(sourceDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(sourceDir, "cn"), []byte("domain:example.com\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"a.txt", "b.txt"} {
+		dir := filepath.Join(parsedDir, name)
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "keep"), nil, 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	previous := v2flyManifest{ParsedFiles: map[string]string{"b.txt": "b", "a.txt": "a"}}
+	_, report := parseV2FlyCategories(sourceDir, parsedDir, previous)
+	if len(report.Issues) != 2 {
+		t.Fatalf("issues = %#v, want two cleanup failures", report.Issues)
+	}
+	if report.Issues[0].Name != "a.txt" || report.Issues[1].Name != "b.txt" {
+		t.Fatalf("cleanup issues are not sorted: %#v", report.Issues)
+	}
+}
+
 func TestPolishV2FlyEntries(t *testing.T) {
 	entries := []v2flyRule{
 		{kind: "domain", value: "example.com"},

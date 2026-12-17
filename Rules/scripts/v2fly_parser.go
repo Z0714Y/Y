@@ -661,7 +661,13 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
 		report.Issues = append(report.Issues, v2flyCategoryIssue{Name: name, Error: strings.Join(strings.Fields(err.Error()), " ")})
 	}
 	// 只清理上次 manifest 管理且已不属于官方目录的解析文件。
-	for outputName, oldHash := range previous.ParsedFiles {
+	previousFiles := make([]string, 0, len(previous.ParsedFiles))
+	for outputName := range previous.ParsedFiles {
+		previousFiles = append(previousFiles, outputName)
+	}
+	sort.Strings(previousFiles)
+	for _, outputName := range previousFiles {
+		oldHash := previous.ParsedFiles[outputName]
 		if filepath.Base(outputName) != outputName || !strings.HasSuffix(outputName, ".txt") {
 			continue
 		}

@@ -36,6 +36,25 @@ func TestDeduplicateCustomRules(t *testing.T) {
 	}
 }
 
+func TestDeduplicateDuplicateEventsAreDeterministic(t *testing.T) {
+	silenceRuleProcLog(t)
+	data := &dataSet{
+		Entries: []entry{
+			{Rule: "DOMAIN,z.example", Source: "自定义", Section: 0, Index: 0},
+			{Rule: "DOMAIN,z.example", Source: "自定义", Section: 1, Index: 0},
+			{Rule: "DOMAIN,a.example", Source: "自定义", Section: 2, Index: 0},
+			{Rule: "DOMAIN,a.example", Source: "自定义", Section: 3, Index: 0},
+		},
+	}
+	deduplicate(data)
+	if len(data.Events) != 2 {
+		t.Fatalf("events = %#v, want two duplicate events", data.Events)
+	}
+	if data.Events[0].Rule != "DOMAIN,a.example" || data.Events[1].Rule != "DOMAIN,z.example" {
+		t.Fatalf("duplicate events are not sorted: %#v", data.Events)
+	}
+}
+
 func TestDeduplicateCustomDomainCoverage(t *testing.T) {
 	silenceRuleProcLog(t)
 	data := &dataSet{
