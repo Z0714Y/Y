@@ -38,22 +38,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # 检出源码，供独立测试任务使用。
+      # 测试通过后重新检出干净源码，开始生成规则。
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
 
+      # 安装项目指定的 Go 版本。
+      # 为构建和规则生成准备 Go 环境。
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27.4'
           cache-dependency-path: rules/scripts/go.sum
 
+      # 运行各 Go 模块的测试；测试失败会阻止正式更新。
       - name: Test Go modules
         working-directory: rules/scripts
         run: go test ./...
 
+      # 执行静态检查，发现常见代码问题。
       - name: Vet Go modules
         working-directory: rules/scripts
         run: go vet ./...
@@ -77,21 +83,25 @@ jobs:
           go-version: '1.27.4'
           cache-dependency-path: rules/scripts/go.sum
 
+      # 检查模块依赖及构建环境是否可用。
       - name: Verify Go modules
         working-directory: rules/scripts
         run: |
           go mod tidy -diff
           go mod verify
 
+      # 编译规则处理程序。
       - name: Build Go program
         working-directory: rules/scripts
         run: go build -o /tmp/rule-generator .
 
+      # 按配置下载、解析、去重并生成代理和直连规则。
       - name: Generate rules
         env:
           RULE_FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
         run: /tmp/rule-generator
 
+      # 将生成结果提交到 Y/main；推送冲突时变基后重试。
       - name: Commit and push Rules to Y/main
         env:
           GH_TOKEN: ${{ github.token }}
@@ -130,6 +140,7 @@ jobs:
           echo "::error::多次尝试后仍无法推送 Y/main。"
           exit 1
 
+      # 检出 R/main，作为公开规则文件的同步目标。
       - name: Checkout R main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -140,6 +151,7 @@ jobs:
           path: r-repo
           fetch-depth: 0
 
+      # 仅同步指定规则文件，保留 R/main 中其他目录和文件。
       - name: Sync Rule Files
         id: sync_rules
         shell: bash
@@ -200,6 +212,7 @@ jobs:
           echo "::error::多次尝试后仍无法推送 R/main。"
           exit 1
 
+      # 汇总 Y/main 与 R/main 的同步结果。
       - name: Sync Summary
         if: always()
         env:
@@ -218,6 +231,7 @@ jobs:
       # 仅在 R/main 真正产生新提交且同步步骤成功后执行。
       # ==========================================
 
+      # 生成统一时间版本号，并计算 Y、R 两仓库共用的 Release 标签序号。
       - name: Prepare Release Version
         id: release_version
         if: steps.sync_rules.outputs.committed == 'true' && steps.sync_rules.outcome == 'success'
@@ -235,6 +249,7 @@ jobs:
           echo "title=${TAG}" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+      # 在 Y 仓库创建 Release 并上传规则文件。
       - name: Create Y Release
         id: release_y
         if: steps.sync_rules.outputs.committed == 'true' && steps.sync_rules.outcome == 'success'
@@ -252,6 +267,7 @@ jobs:
             --title "$TITLE" \
             --notes "本次发布包含更新后的通用规则文件及 Loon 简写规则文件。"
 
+      # 在 R 仓库创建对应 Release，指向已同步的规则提交。
       - name: Create R Release
         id: release_r
         if: steps.sync_rules.outputs.committed == 'true' && steps.sync_rules.outcome == 'success' && steps.release_y.outcome == 'success'
@@ -271,6 +287,7 @@ jobs:
             --notes "本次发布包含更新后的通用规则文件及 Loon 简写规则文件。"
 
 
+      # 对比两个仓库的 Release 资产数量和内容摘要，确认文件一致。
       - name: Verify Release assets
         id: verify_assets
         if: steps.release_version.outcome == 'success' && steps.release_y.outcome == 'success' && steps.release_r.outcome == 'success'
@@ -290,6 +307,7 @@ jobs:
           verify_release_assets "$R_REPO" "$R_TOKEN" "$TAG" "${R_ASSETS[@]}"
           echo "Both Releases and all eight assets verified."
 
+      # 仅在双仓库 Release 资产验证成功后清理旧版本。
       - name: Keep only the latest Rules Release
         if: >-
           always() && steps.sync_rules.outcome == 'success' &&
@@ -306,6 +324,7 @@ jobs:
           bash common.sh releases --repo "$Y_REPO" --project rules
           GH_TOKEN="$R_TOKEN" bash common.sh releases --repo "$R_REPO" --project rules
 
+      # 汇总发布与校验结果；任一关键步骤失败时使工作流失败。
       - name: Release Summary
         if: always() && steps.release_version.outcome == 'success'
         shell: bash
