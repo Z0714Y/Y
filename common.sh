@@ -179,7 +179,7 @@ case "$action" in
     snapshot "$repo" "$branch"
     ;;
   releases)
-    [[ -n "$project" && -z "$branch" && -z "$dir" && "$force" == false ]] || usage
+    [[ -n "$project" && -z "$branch" ]] || usage
     releases "$repo" "$project"
     ;;
   *) usage ;;
