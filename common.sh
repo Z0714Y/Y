@@ -50,7 +50,7 @@ release_tag() {
           END { print max + 1 }
         '
     )" || fail "Unable to calculate $prefix Release sequence for $repo."
-    (( count > max )) && max="$count"
+    if (( count > max )); then max="$count"; fi
   done
 
   echo "$prefix-$version-$max"
