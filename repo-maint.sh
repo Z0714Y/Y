@@ -126,7 +126,12 @@ release_filter() {
         (.tag_name | startswith("GeoIP-")) and
         ([.assets[].name] as $a |
           ($a | length) >= 1 and ($a | length) <= 2 and
-          all($a[]; . == "cn.mmdb" or . == "cn-private.mmdb" or . == "asn.mmdb"))
+          ($a | unique | length) == ($a | length) and
+          all($a[]; . == "cn.mmdb" or . == "cn-private.mmdb" or . == "asn.mmdb") and
+          (($a | length) == 1 or
+           (($a | index("asn.mmdb") != null) and
+            (($a | index("cn.mmdb") != null) or
+             ($a | index("cn-private.mmdb") != null)))))
       )]'
       ;;
     *) fail "Unknown Release project: $1" ;;
