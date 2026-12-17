@@ -176,7 +176,7 @@ snapshot() {
   fi
 
   # 将当前文件树重建为每个文件各自独立提交的快照历史。
-  snapshot_branch="snapshot-$"
+  snapshot_branch="snapshot-${BASHPID}"
   git -C "$dir" checkout --orphan "$snapshot_branch"
   git -C "$dir" rm -r --cached --ignore-unmatch . >/dev/null
   git -C "$dir" add -A
