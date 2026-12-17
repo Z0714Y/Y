@@ -99,9 +99,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          source common.sh
+          git_identity
           git add -A -- rules
 
           if git diff --cached --quiet; then
@@ -115,11 +114,11 @@ jobs:
           fi
 
           for attempt in 1 2 3 4 5; do
-            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
+            if git_auth "$GH_TOKEN" push origin HEAD:main; then
               exit 0
             fi
             [[ "$attempt" -lt 5 ]] || break
-            git -c http.extraheader="$AUTH_HEADER" fetch origin refs/heads/main
+            git_auth "$GH_TOKEN" fetch origin refs/heads/main
             if ! git rebase FETCH_HEAD; then
               git rebase --abort || true
               echo "::error::Y/main 更新期间发生冲突，拒绝覆盖其他目录的提交。"
@@ -148,18 +147,12 @@ jobs:
           TOKEN: ${{ secrets.TOKEN }}
         run: |
           set -Eeuo pipefail
+          source common.sh
           read -r -a RULE_FILES <<< "$RULE_FILE_NAMES"
-
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          git_auth() {
-            GIT_CONFIG_COUNT=1 \
-            GIT_CONFIG_KEY_0=http.extraheader \
-            GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
-            git "$@"
-          }
+          git_identity r-repo
 
           # 更新目标分支到远程最新版本，保留分支中的其他文件。
-          git_auth -C r-repo fetch origin refs/heads/main
+          git_auth "$TOKEN" -C r-repo fetch origin refs/heads/main
           git -C r-repo checkout -B main FETCH_HEAD
 
           # 检查源文件并复制到 R/main 根目录。
@@ -168,9 +161,7 @@ jobs:
             cp "rules/$file" "r-repo/$file"
           done
 
-          git -C r-repo config user.name "github-actions[bot]"
-          git -C r-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C r-repo add -- "${RULE_FILES[@]}"
+                    git -C r-repo add -- "${RULE_FILES[@]}"
 
           echo "committed=false" >> "$GITHUB_OUTPUT"
 
@@ -235,12 +226,9 @@ jobs:
           R_TOKEN: ${{ secrets.TOKEN }}
         run: |
           set -euo pipefail
+          source common.sh
           VERSION="$(TZ=Asia/Shanghai date +%Y.%m.%d-%H.%M.%S)"
-          Y_COUNT="$(gh api --paginate "repos/$Y_REPO/git/matching-refs/tags/Rules-" --jq '.[] | select(.ref | test("^refs/tags/Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) | .ref' | awk -F '[-.]' 'NF == 8 && $8 ~ /^[0-9]+$/ && $8 + 0 > max { max = $8 + 0 } END { print max + 1 }')"
-          R_COUNT="$(GH_TOKEN="$R_TOKEN" gh api --paginate "repos/$R_REPO/git/matching-refs/tags/Rules-" --jq '.[] | select(.ref | test("^refs/tags/Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) | .ref' | awk -F '[-.]' 'NF == 8 && $8 ~ /^[0-9]+$/ && $8 + 0 > max { max = $8 + 0 } END { print max + 1 }')"
-          COUNT="$Y_COUNT"
-          if (( R_COUNT > COUNT )); then COUNT="$R_COUNT"; fi
-          TAG="Rules-$VERSION-$COUNT"
+          TAG="$(release_tag Rules "$VERSION" "$Y_REPO" "$GH_TOKEN" "$R_REPO" "$R_TOKEN")"
 
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "title=${TAG}" >> "$GITHUB_OUTPUT"
@@ -292,47 +280,13 @@ jobs:
           TAG: ${{ steps.release_version.outputs.tag }}
         run: |
           set -euo pipefail
+          source common.sh
           read -r -a RULE_FILES <<< "$RULE_FILE_NAMES"
+          RULE_ASSETS=("${RULE_FILES[@]/#/rules/}")
+          R_ASSETS=("${RULE_FILES[@]/#/r-repo/}")
 
-          verify() {
-            local repo="$1" token="$2" dir="$3" metadata expected actual path name id digest hash file
-            metadata="$(GH_TOKEN="$token" gh api "repos/$repo/releases/tags/$TAG")"
-            [[ "$(jq -r '.draft' <<<"$metadata")" == false ]]
-            expected="${#RULE_FILES[@]}"
-            actual="$(jq '[.assets[] | select(.state == "uploaded")] | length' <<<"$metadata")"
-            [[ "$actual" == "$expected" ]] || {
-              echo "Unexpected asset count in $repo/$TAG: $actual" >&2
-              return 1
-            }
-
-            for name in "${RULE_FILES[@]}"; do
-              path="$dir/$name"
-              test -s "$path"
-              id="$(jq -r --arg name "$name" '[.assets[] | select(.name == $name and .state == "uploaded")][0].id // empty' <<<"$metadata")"
-              digest="$(jq -r --arg name "$name" '[.assets[] | select(.name == $name)][0].digest // empty' <<<"$metadata")"
-              [[ "$id" =~ ^[0-9]+$ ]] || {
-                echo "Missing Release asset: $repo/$name" >&2
-                return 1
-              }
-              hash="sha256:$(sha256sum "$path" | awk '{print $1}')"
-              if [[ -n "$digest" ]]; then
-                [[ "$digest" == "$hash" ]] || {
-                  echo "Release asset digest mismatch: $repo/$name" >&2
-                  return 1
-                }
-              else
-                file="$RUNNER_TEMP/$(basename "$repo")-$name"
-                GH_TOKEN="$token" gh api "repos/$repo/releases/assets/$id" -H "Accept: application/octet-stream" > "$file"
-                [[ "sha256:$(sha256sum "$file" | awk '{print $1}')" == "$hash" ]] || {
-                  echo "Release asset content mismatch: $repo/$name" >&2
-                  return 1
-                }
-              fi
-            done
-          }
-
-          verify "$Y_REPO" "$GH_TOKEN" rules
-          verify "$R_REPO" "$R_TOKEN" r-repo
+          verify_release_assets "$Y_REPO" "$GH_TOKEN" "$TAG" "${RULE_ASSETS[@]}"
+          verify_release_assets "$R_REPO" "$R_TOKEN" "$TAG" "${R_ASSETS[@]}"
           echo "Both Releases and all eight assets verified."
 
       - name: Keep only the latest Rules Release
