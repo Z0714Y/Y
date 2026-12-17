@@ -159,7 +159,7 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
 					if capture != nil {
 						snapshot = capture(offset)
 						if snapshot != nil {
-							reader = io.TeeReader(resp.Body, snapshot)
+							reader = io.TeeReader(limited, snapshot)
 						}
 					}
 					decoder := json.NewDecoder(reader)
