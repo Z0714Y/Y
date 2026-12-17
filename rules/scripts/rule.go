@@ -1686,7 +1686,7 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
 
 func buildOutputHeader(name string, stats outputStatistics, updated string) []string {
 	typeCounts := stats.TypeCounts
-	header := []string{"# NAME: " + name, "# UPDATED: " + updated, "# REPO: https://github.com/Z0714Y/y"}
+	header := []string{"# NAME: " + name, "# UPDATED: " + updated, "# REPO: https://github.com/y20z/y"}
 	order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"}
 	extra := []string{}
 	for kind := range typeCounts {
