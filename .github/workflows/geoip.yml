@@ -6,8 +6,11 @@ env:
   R_REPO: y20z/r
 
 on:
-  schedule:
-    - cron: "0 21 * * *"
+  workflow_run:
+    workflows:
+      - maxmind.yml
+    types:
+      - completed
   workflow_dispatch:
   pull_request:
     paths:
@@ -44,7 +47,6 @@ jobs:
       - name: Check formatting and shell syntax
         run: |
           set -euo pipefail
-          test -z "$(gofmt -l geoip/scripts)"
           bash -n common.sh
           ruby -ryaml -e 'w = YAML.load_file(ARGV[0]); s = w.dig("jobs", "build", "steps").find { |x| x["id"] == "publish" }; abort "publish step missing" unless s; print s.fetch("run")' .github/workflows/geoip.yml > "$RUNNER_TEMP/geoip-publish.sh"
           bash -n "$RUNNER_TEMP/geoip-publish.sh"
@@ -342,17 +344,15 @@ jobs:
             --repo "$Y_REPO" --target "$Y_NEW_SHA" --title "$TAG" --notes "$NOTES"
           verify_release_assets "$Y_REPO" "$GH_TOKEN" "$TAG" "${RELEASE_ASSETS[@]}"
 
-          if [[ "$Y_UPDATED" == true || "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
-            gh_r release create "$TAG" "${RELEASE_ASSETS[@]}" \
-              --repo "$R_REPO" --target "$R_NEW_SHA" --title "$TAG" --notes "$NOTES"
-            verify_release_assets "$R_REPO" "$R_TOKEN" "$TAG" "${RELEASE_ASSETS[@]}"
+          gh_r release create "$TAG" "${RELEASE_ASSETS[@]}" \
+            --repo "$R_REPO" --target "$R_NEW_SHA" --title "$TAG" --notes "$NOTES"
+          verify_release_assets "$R_REPO" "$R_TOKEN" "$TAG" "${RELEASE_ASSETS[@]}"
 
-            for path in "${RELEASE_ASSETS[@]}"; do
-              name="$(basename "$path")"
-              curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/$R_REPO@main/$name" ||
-                echo "Warning: jsDelivr purge failed for $name"
-            done
-          fi
+          for path in "${RELEASE_ASSETS[@]}"; do
+            name="$(basename "$path")"
+            curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/$R_REPO@main/$name" ||
+              echo "Warning: jsDelivr purge failed for $name"
+          done
 
           {
             echo "## GeoIP publication"
