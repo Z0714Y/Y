@@ -152,16 +152,14 @@ jobs:
             git_auth "$GH_TOKEN" push origin HEAD:refs/heads/main
           fi
 
-      # 执行 GeoIP 模块测试和静态检查，失败时阻止后续构建。
-      # 在正式构建前再次运行测试与静态检查。
+      # 再次执行 GeoIP 测试和静态检查，确保正式构建使用通过验证的代码。
       - name: Run Go tests and static analysis
         working-directory: geoip/scripts
         run: |
           go test ./...
           go vet ./...
 
-      # 将私有源文件复制到受控暂存目录，并检查输入完整性。
-      # 将私有 MaxMind 数据准备到正式构建所需的输入路径。
+      # 将私有 MaxMind 数据准备到正式构建所需的输入路径，并检查文件完整性。
       - name: Stage private MaxMind sources
         run: |
           set -euo pipefail
