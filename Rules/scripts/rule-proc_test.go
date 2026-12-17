@@ -293,8 +293,7 @@ func TestAppendReportList(t *testing.T) {
 func TestAppendReportListEscapesHTML(t *testing.T) {
 	lines := []string{}
 	appendReportList(&lines, []string{`<img src=x onerror=alert(1)> & "quote" 'single'`})
-	got := strings.Join(lines, "
-")
+	got := strings.Join(lines, "\n")
 	for _, want := range []string{"&lt;img", "&gt;", "&amp;", "&#34;quote&#34;", "&#39;single&#39;"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("appendReportList() did not escape %q: %s", want, got)
