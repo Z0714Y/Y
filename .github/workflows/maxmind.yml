@@ -35,6 +35,7 @@ jobs:
       contents: write
 
     steps:
+      # 检出 Y/main，后续下载结果直接更新当前仓库。
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,6 +44,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
+      # 下载四种官方归档；处理限流、临时错误，并在写入仓库前验证压缩包完整性。
       - name: Download and validate MaxMind archives
         id: download
         env:
@@ -70,6 +72,7 @@ jobs:
 
           SKIP_MAXMIND=false
 
+          # 下载单个归档，区分限流、可重试状态码、传输错误和无效空文件。
           download_file() {
             local url="$1"
             local name="$2"
@@ -139,16 +142,19 @@ jobs:
           download_file "${BASE_URL}/GeoLite2-Country-CSV/download?suffix=zip" GeoLite2-Country-CSV.zip
           if [ "$SKIP_MAXMIND" = true ]; then exit 0; fi
 
+          # 四个归档全部通过完整性测试后，才允许进入后续提取和替换阶段。
           echo "Validating all downloaded archives before replacing repository files..."
           tar -tzf "$DOWNLOAD_DIR/GeoLite2-ASN.tar.gz" > /dev/null
           tar -tzf "$DOWNLOAD_DIR/GeoLite2-Country.tar.gz" > /dev/null
           unzip -tq "$DOWNLOAD_DIR/GeoLite2-ASN-CSV.zip" > /dev/null
           unzip -tq "$DOWNLOAD_DIR/GeoLite2-Country-CSV.zip" > /dev/null
 
+      # 遇到 HTTP 429 时明确报告跳过，保留仓库中的现有数据。
       - name: Report skipped MaxMind update
         if: steps.download.outputs.skipped == 'true'
         run: echo "MaxMind quota limit reached; existing repository files were preserved."
 
+      # 安装固定版本 Go，供 MMDB 校验工具使用。
       - name: Set up Go
         if: steps.download.outputs.skipped != 'true'
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -156,10 +162,12 @@ jobs:
           go-version: '1.27.4'
           cache: false
 
+      # 安装 MaxMind 官方 MMDB 校验工具。
       - name: Install MMDB verifier
         if: steps.download.outputs.skipped != 'true'
         run: go install github.com/maxmind/mmdbverify@v1.2.0
 
+      # 从 tar.gz 中提取唯一目标数据库，验证后再安全替换有变化的文件。
       - name: Extract, verify and stage MaxMind files
         if: steps.download.outputs.skipped != 'true'
         shell: bash
@@ -174,6 +182,7 @@ jobs:
           tar -xzf "$DOWNLOAD_DIR/GeoLite2-ASN.tar.gz" -C "$ASN_DIR" --no-same-owner --no-same-permissions
           tar -xzf "$DOWNLOAD_DIR/GeoLite2-Country.tar.gz" -C "$COUNTRY_DIR" --no-same-owner --no-same-permissions
 
+          # 不假定归档内部目录名固定，搜索目标数据库并要求每类恰好一个。
           mapfile -t ASN_FILES < <(find "$ASN_DIR" -type f -name 'GeoLite2-ASN.mmdb' -print)
           mapfile -t COUNTRY_FILES < <(find "$COUNTRY_DIR" -type f -name 'GeoLite2-Country.mmdb' -print)
 
@@ -189,6 +198,7 @@ jobs:
           "$MMDBVERIFY" -file "${COUNTRY_FILES[0]}"
 
           # 所有压缩包和 MMDB 均验证成功后，才开始替换仓库文件。
+          # 先复制到同目录临时文件并复核，再通过 rename 原子替换目标文件。
           replace_if_changed() {
             local source="$1"
             local target="$2"
@@ -226,6 +236,7 @@ jobs:
           replace_if_changed "${ASN_FILES[0]}" maxmind/ASN.mmdb
           replace_if_changed "${COUNTRY_FILES[0]}" maxmind/Country.mmdb
 
+      # 仅在下载与校验成功后提交；定时任务无变化时跳过，手动运行允许空提交。
       - name: Commit and push MaxMind sources to Y/main
         if: steps.download.outcome == 'success' && steps.download.outputs.skipped != 'true'
         env:
@@ -248,6 +259,7 @@ jobs:
             bash common.sh commit "Update MaxMind"
           fi
 
+          # 推送遇到并发更新时先变基；冲突则终止，避免覆盖其他目录的提交。
           for attempt in 1 2 3 4 5; do
             if git_auth "$GH_TOKEN" push origin HEAD:main; then
               exit 0
