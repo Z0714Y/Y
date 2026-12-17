@@ -12,7 +12,7 @@
       "target": "direct",
       "enabled": true,
       "args": {
-        "path": "Rules/data/direct.txt"
+        "path": "Rules/data/direct-custom.txt"
       }
     },
     {
@@ -48,7 +48,7 @@
       "target": "proxy",
       "enabled": true,
       "args": {
-        "path": "Rules/data/proxy.txt"
+        "path": "Rules/data/proxy-custom.txt"
       }
     },
     {
