@@ -180,14 +180,14 @@ jobs:
 
           # 普通推送失败时先获取远端提交并变基，避免覆盖目标分支历史。
           for attempt in 1 2 3 4 5; do
-            if git_auth -C r-repo push origin HEAD:main; then
+            if git_auth "$TOKEN" -C r-repo push origin HEAD:main; then
               exit 0
             fi
             echo "推送 R/main 失败，第 $attempt 次尝试。"
             if [ "$attempt" -eq 5 ]; then
               break
             fi
-            git_auth -C r-repo fetch origin refs/heads/main
+            git_auth "$TOKEN" -C r-repo fetch origin refs/heads/main
             if ! git -C r-repo rebase FETCH_HEAD; then
               git -C r-repo rebase --abort || true
               echo "::error::R/main 存在无法自动变基的冲突。"
