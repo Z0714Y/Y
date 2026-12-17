@@ -119,7 +119,7 @@ jobs:
             NAME="$(jq -r --argjson i "$INDEX" '.groups[$i].name' "$SYNC_MANIFEST")"
             git add -- "${GROUP_FILES[@]}"
             if ! git diff --cached --quiet; then
-              bash repo-maint.sh commit "Sync $NAME"
+              bash repomaint.sh commit "Sync $NAME"
             fi
           done
 
@@ -129,12 +129,12 @@ jobs:
             git add -- "$PENDING_DIR"
           fi
           if ! git diff --cached --quiet; then
-            bash repo-maint.sh commit "Update resource sync"
+            bash repomaint.sh commit "Update resource sync"
           fi
 
           git add -A -- res/vendor
           if ! git diff --cached --quiet; then
-            bash repo-maint.sh commit "Update resource sync state"
+            bash repomaint.sh commit "Update resource sync state"
           fi
 
           if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && "$BASE_SHA" == "$(git rev-parse HEAD)" ]]; then
@@ -330,7 +330,7 @@ jobs:
         if: steps.r_checkout.outcome == 'success' && steps.publish.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
-        run: bash repo-maint.sh snapshot --repo Z0714Y/r --branch Logs
+        run: bash repomaint.sh snapshot --repo Z0714Y/r --branch Logs
 
       - name: Clear published logs
         if: steps.publish.outcome == 'success' && steps.sync.outputs.has_changelog == 'true'
@@ -344,7 +344,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            bash repo-maint.sh commit "Clear published resource logs"
+            bash repomaint.sh commit "Clear published resource logs"
             AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
             for attempt in 1 2 3 4 5; do
               if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
@@ -390,7 +390,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          bash repo-maint.sh commit "Record public logs publication failure"
+          bash repomaint.sh commit "Record public logs publication failure"
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           for attempt in 1 2 3 4 5; do
             if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
