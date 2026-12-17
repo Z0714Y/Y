@@ -39,9 +39,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # 检出 GeoIP 源码，供 PR 验证任务使用。
       - name: Checkout GeoIP
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # 安装固定版本 Go，供 PR 验证任务使用。
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -58,6 +60,7 @@ jobs:
           ruby -ryaml -e 'w = YAML.load_file(ARGV[0]); s = w.dig("jobs", "build", "steps").find { |x| x["id"] == "publish" }; abort "publish step missing" unless s; print s.fetch("run")' .github/workflows/geoip.yml > "$RUNNER_TEMP/geoip-publish.sh"
           bash -n "$RUNNER_TEMP/geoip-publish.sh"
 
+      # 运行 Go 测试和静态分析，验证构建前置条件。
       - name: Run Go tests and static analysis
         working-directory: geoip/scripts
         run: |
@@ -80,6 +83,7 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
+      # 准备 PR 构建所需的私有 MaxMind 输入文件。
       - name: Stage private MaxMind sources
         if: github.event.pull_request.head.repo.full_name == github.repository
         run: |
@@ -118,15 +122,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      # 检出 GeoIP 源码及构建配置。
       # 重新检出干净 GeoIP 工作区，避免前置任务产物影响正式构建。
+      - name: Checkout GeoIP
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
 
-      # 安装固定版本 Go，供格式检查、测试和数据库构建使用。
       # 为正式构建任务安装固定版本 Go。
+      - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: geoip/scripts/go.mod
