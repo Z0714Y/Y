@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-set -Eeuo pipefail
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  set -Eeuo pipefail
+fi
 
 usage() {
   echo "Usage:"
@@ -14,6 +17,7 @@ fail() {
   exit 1
 }
 
+# Git identity and authenticated Git commands.
 git_identity() {
   local repo_dir="${1:-.}"
   git -C "$repo_dir" config user.name "github-actions[bot]"
@@ -22,6 +26,7 @@ git_identity() {
 
 git_auth() {
   local token="$1"
+  : "${token:?GitHub token is required}"
   shift
   GIT_CONFIG_COUNT=1 \
   GIT_CONFIG_KEY_0=http.extraheader \
@@ -29,6 +34,7 @@ git_auth() {
   git "$@"
 }
 
+# Generate one shared sequence number across two repositories.
 release_tag() {
   local prefix="$1" version="$2" repo token count max=0
   shift 2
@@ -56,6 +62,7 @@ release_tag() {
   echo "$prefix-$version-$max"
 }
 
+# Verify uploaded assets against the exact local files.
 verify_release_assets() {
   local repo="$1" token="$2" tag="$3" metadata expected actual path name id digest hash file
   shift 3
