@@ -1,427 +1,6614 @@
-生成时间：2026-12-17 09:46:04（北京时间 UTC+8）
+生成时间：2026-12-17 12:12:21（北京时间 UTC+8）
 
 ## 统计
 
-目录 23 · 资源 1316 · 插件 275 · 脚本 811 · 其他 230
-新增 0 · 更新 0 · 删除 0 · 无变化 906
+目录 23 · 资源 1319 · 插件 275 · 脚本 814 · 其他 230
+新增 3 · 更新 7 · 删除 3 · 无变化 896
 下载失败 410 · 写入失败 0 · 格式化失败 0 · 上游空文件 0
 
 ## 异常
 
 ### 下载失败
 
-- Res/vendor/source/fmz200/config/XWebAds.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/fmz200/config/weibo.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/ZenmoFeiShi/config/Yt-zh.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/ZenmoFeiShi/js/qqmusic.js · HTTP 404 · HTTP 404
-- Res/vendor/source/ZenmoFeiShi/js/youtube.response.js · HTTP 404 · HTTP 404
-- Res/vendor/source/ZenmoFeiShi/js/yt-sub-clean.js · HTTP 404 · HTTP 404
-- Res/vendor/source/ZenmoFeiShi/js/yt-zh-sub.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/1808.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/6lpu5.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/91anwang.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/AGC.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/AppraveTask.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/BiliBiliDailyBonus.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/CADReader.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/JTSP.plugin · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/KuGou.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/MGSP.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/MJGS.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/MJTV.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/RRSP.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/Reven.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/TOPlt.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/Tangtoutiao.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/TgRedirect.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/Ts.plugin · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/appravetask.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/bbaabbyy.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/bsxm.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/cadreader.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/carrot.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/fi11.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/fi11.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/fi11.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/haijiao.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/haijiao.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/haijiao.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/haijiaoshequ.plugin · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangdou.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangdouduanju-modules.huangdou.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangdouduanju-modules.huangdou.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangdouduanju-modules.huangdou.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangdouduanju.huangdou.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangdouduanju.huangdou.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangdouduanju.huangdou.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangguo.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangguo.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangguo.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huangguo.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huanyu.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huanyu.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/huanyu.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/ins.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/insav.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/insav.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/insav.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/insav.tv.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/insav.tv.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/javhd-modules.javhd.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/javhd-modules.javhd.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/javhd-modules.javhd.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/jtsp.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/kd.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/klx.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/kuaiduipdf.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/kuwotask.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/lanjiyin.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/linearitcurve.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/lovekey.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/lovekey.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/luolita.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/luolita.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/luolita.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/m3u8.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/m3u8.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/mdsq.plugin · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/modules.javhd.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/modules.javhd.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/modules.javhd.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/moshi-pro.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/moshi-pro.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/moshi-pro.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/pear.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/pear.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/pluginhub.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/porntube.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/porntube.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/porntube.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/porntube.shadowrocket.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/porntube.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/qishe.plugin · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/qishe.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/qishe.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/qiyoushequ.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/qiyoushequ.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/qiyoushequ.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/qiyoushequ.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/rrsp.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/skbz.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/suanmingmp4.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/taoluyingshi.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/tlsm.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/tlsm.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/tlsm.snippet · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/ttt.plugin · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/xfbs.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/xgn.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/xjh51.conf · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/xjh51.lpx · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/xjh51.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/xv.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/ydm.plugin · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/ydm.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/ydm2.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/config/yyjy1.sgmodule · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/1001.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/1998.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/3dscanner.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/52ywy.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/65kan.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/6fzyy.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/6lpu5.response.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/91anwang.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/91aw.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/abclearning.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/adblockpro.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/again.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/agc.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/aidcj.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ailinghui.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/aimirror.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/appraven.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/appraventask.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/appravetask.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/aymy.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/baiban.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bbaabbyy.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bhpro.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bilibili.modified.response.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bizhi.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bodyok.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bodytune.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bookrclass.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bqwz.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bs.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bsxm.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/bszw.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/cad.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/camscanner.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/camtranslator.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/capymood.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/carrot.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/carrot2.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/celiangyuan.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/chatbotai.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/chsj.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/clipboard.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/cwd.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/daanjl.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/damaopeilian.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/damaopeilian2.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/dictionary.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/dingdangdaiban.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/dist.javhd.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/documents.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/dtk.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/dtpk.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/duetdisplay.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/dydsk.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/dzyj.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ecg.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/emmo.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ewa.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/fake.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/feel.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/feelflow.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/felo.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/felock.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/fi11.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/forest.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/fqzm.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ftzhongwenwang.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/genpix.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/gqjp.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/gtp4o.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/gtp4ohd.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/guangyingxiutu.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/gzm.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/haijiao-dist.haijiao.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/haijiao.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/haijiaoshequ.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/handy.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/hsfxq.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/huangdouduanju-dist.huangdou.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/huangdouduanju.huangdou.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/huangguo.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/hulashaoeryy.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/iam.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/impresso.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ins.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/insav.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/insav.tv.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/insck.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/itunes.clipboard.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/itunes.dzyj.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/itunes.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/itunes.ypjj.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/javhd-dist.javhd.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jgty.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jiazigu.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jieluoxuan.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jisuanqiair.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jls.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jrxy.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jtsp.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jtsp3.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jtsploon.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jvid.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jvid2.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/jzxd.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kandonfang.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kanlixiang.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kaoshibao.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kaoyanxcx.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kaoyaoshi.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kd.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kdf.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kdf.m3u.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kuaiduipdf.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kugou.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kugougainianban.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kugouksong.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kugouv5.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/kuwotask.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/lanjiyin.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/lectmate.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/littlefox.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/lovekey.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/lsp.plpl.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/lsp.wm4k.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/lunwenjun.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/luolita.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/luping.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/lwj.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/m3u.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/m3u8-2.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/m3u8.bsxm.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/m3u8.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/maiduidui.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mdsq.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mdsq2.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mgspck.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mh.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mimo.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mindllama.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mjgs.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mjgs3u8.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mjgsad.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mjgshd.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mjtv.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mlxx.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mmav.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/moguixiangji.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mohe.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mondly.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/morse.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/moshi-pro.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/motivation.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/msb.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mxshm.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/mxy.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/nbshiyanshi.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/nihaixiazydq.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/not.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/nyfm.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/offlinemusicplayer.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/one-daily-task.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/one.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/one1222.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/one2jj.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/onesec.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/page.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/pdfexpert.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/pdfpro.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/pdfreaderfree.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/peak.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/pear.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/picpro.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/picsleap.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/pitaya.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/plpl.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/pollykann.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/polygit.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/porntube-dist.porntube-frontend.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/porntube-dist.porntube-request.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/porntube-dist.porntube.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/porntube-echo.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/porntube-page-request.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/porntube.porntube-frontend.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/porntube.porntube-request.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/porntube.porntube.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/pptds.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/prettyup.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/profit.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/prompt3.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/psexpress.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/pthxx.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ptime.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/purelibro.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/qianbihua.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/qishe.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/qiyoushe-dist.qiyoushequ.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/qiyoushe.qiyoushequ.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/raventask.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/request.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/response.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/retake.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/revenuecat.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ritmovideo.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/rjdd.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/rrsp.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/rsa.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/rsbj.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/rwmm.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/rzjthb.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/sdvpn.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/sgbl.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/sgvpn.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/shellbean.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/shoton.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/shudu.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/side.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/simplypiano.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/sj100.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/skbz.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/smartgym.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/snapedit.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/songsterr.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/sparkai.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/spxz.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/sssmjc.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/standbyus.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/storybeat.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/suanmingmp4.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/sunally.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/super.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/tangtoutiao.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/taoluyingshi.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/tgredirect.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ticaiku.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/tlsm.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/tlsm.surge.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/toplt.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/tubepod.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/typeon.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/tzsp.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/unidream.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/utilshuancun.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/video-parser.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/vllo.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/vpn.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/vpssp.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/wallhaven.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/wk.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/wkmusic.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/wm4k.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/wmyx.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/wpxz.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/wpyx.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/wxcode.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/wyux.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/wyzjh.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xbfn.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xbl.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xdsxy.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xfbs.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xgn.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xgvpn.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xiaohuli.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xiongmaoboshibaike.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xjh51-frontend.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xjh51.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xk.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xmjsq.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xqjs.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xt.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xt2.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xt3.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xv.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/xvideos.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/yangtao.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ydm.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ydm2.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/yjt.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ypjj.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/yxpl.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/yyfysq.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/yyjy1.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/yytt.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/yyxw.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/yyyj.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/yzqnw.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/zbjh.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/zhibojuhe.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/zhouzhouji.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/zimuquan.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/zjsg.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/ztqs.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/zuimeibizhi.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/zyb.js · HTTP 404 · HTTP 404
-- Res/vendor/source/Yu9191/js/zyjh.js · HTTP 404 · HTTP 404
+- res/vendor/source/fmz200/config/XWebAds.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/fmz200/config/weibo.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/ZenmoFeiShi/config/Yt-zh.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/ZenmoFeiShi/js/qqmusic.js · HTTP 404 · HTTP 404
+- res/vendor/source/ZenmoFeiShi/js/youtube.response.js · HTTP 404 · HTTP 404
+- res/vendor/source/ZenmoFeiShi/js/yt-sub-clean.js · HTTP 404 · HTTP 404
+- res/vendor/source/ZenmoFeiShi/js/yt-zh-sub.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/1808.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/6lpu5.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/91anwang.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/AGC.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/AppraveTask.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/BiliBiliDailyBonus.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/CADReader.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/JTSP.plugin · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/KuGou.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/MGSP.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/MJGS.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/MJTV.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/RRSP.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/Reven.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/TOPlt.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/Tangtoutiao.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/TgRedirect.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/Ts.plugin · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/appravetask.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/bbaabbyy.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/bsxm.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/cadreader.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/carrot.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/fi11.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/fi11.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/fi11.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/haijiao.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/haijiao.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/haijiao.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/haijiaoshequ.plugin · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangdou.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangdouduanju-modules.huangdou.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangdouduanju-modules.huangdou.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangdouduanju-modules.huangdou.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangdouduanju.huangdou.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangdouduanju.huangdou.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangdouduanju.huangdou.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangguo.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangguo.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangguo.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huangguo.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huanyu.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huanyu.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/huanyu.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/ins.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/insav.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/insav.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/insav.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/insav.tv.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/insav.tv.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/javhd-modules.javhd.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/javhd-modules.javhd.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/javhd-modules.javhd.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/jtsp.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/kd.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/klx.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/kuaiduipdf.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/kuwotask.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/lanjiyin.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/linearitcurve.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/lovekey.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/lovekey.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/luolita.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/luolita.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/luolita.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/m3u8.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/m3u8.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/mdsq.plugin · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/modules.javhd.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/modules.javhd.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/modules.javhd.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/moshi-pro.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/moshi-pro.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/moshi-pro.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/pear.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/pear.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/pluginhub.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/porntube.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/porntube.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/porntube.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/porntube.shadowrocket.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/porntube.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/qishe.plugin · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/qishe.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/qishe.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/qiyoushequ.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/qiyoushequ.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/qiyoushequ.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/qiyoushequ.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/rrsp.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/skbz.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/suanmingmp4.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/taoluyingshi.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/tlsm.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/tlsm.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/tlsm.snippet · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/ttt.plugin · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/xfbs.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/xgn.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/xjh51.conf · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/xjh51.lpx · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/xjh51.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/xv.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/ydm.plugin · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/ydm.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/ydm2.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/config/yyjy1.sgmodule · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/1001.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/1998.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/3dscanner.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/52ywy.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/65kan.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/6fzyy.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/6lpu5.response.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/91anwang.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/91aw.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/abclearning.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/adblockpro.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/again.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/agc.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/aidcj.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ailinghui.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/aimirror.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/appraven.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/appraventask.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/appravetask.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/aymy.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/baiban.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bbaabbyy.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bhpro.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bilibili.modified.response.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bizhi.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bodyok.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bodytune.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bookrclass.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bqwz.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bs.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bsxm.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/bszw.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/cad.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/camscanner.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/camtranslator.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/capymood.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/carrot.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/carrot2.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/celiangyuan.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/chatbotai.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/chsj.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/clipboard.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/cwd.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/daanjl.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/damaopeilian.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/damaopeilian2.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/dictionary.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/dingdangdaiban.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/dist.javhd.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/documents.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/dtk.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/dtpk.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/duetdisplay.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/dydsk.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/dzyj.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ecg.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/emmo.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ewa.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/fake.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/feel.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/feelflow.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/felo.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/felock.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/fi11.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/forest.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/fqzm.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ftzhongwenwang.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/genpix.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/gqjp.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/gtp4o.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/gtp4ohd.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/guangyingxiutu.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/gzm.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/haijiao-dist.haijiao.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/haijiao.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/haijiaoshequ.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/handy.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/hsfxq.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/huangdouduanju-dist.huangdou.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/huangdouduanju.huangdou.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/huangguo.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/hulashaoeryy.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/iam.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/impresso.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ins.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/insav.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/insav.tv.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/insck.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/itunes.clipboard.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/itunes.dzyj.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/itunes.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/itunes.ypjj.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/javhd-dist.javhd.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jgty.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jiazigu.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jieluoxuan.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jisuanqiair.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jls.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jrxy.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jtsp.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jtsp3.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jtsploon.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jvid.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jvid2.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/jzxd.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kandonfang.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kanlixiang.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kaoshibao.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kaoyanxcx.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kaoyaoshi.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kd.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kdf.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kdf.m3u.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kuaiduipdf.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kugou.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kugougainianban.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kugouksong.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kugouv5.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/kuwotask.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/lanjiyin.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/lectmate.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/littlefox.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/lovekey.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/lsp.plpl.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/lsp.wm4k.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/lunwenjun.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/luolita.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/luping.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/lwj.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/m3u.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/m3u8-2.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/m3u8.bsxm.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/m3u8.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/maiduidui.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mdsq.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mdsq2.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mgspck.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mh.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mimo.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mindllama.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mjgs.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mjgs3u8.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mjgsad.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mjgshd.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mjtv.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mlxx.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mmav.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/moguixiangji.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mohe.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mondly.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/morse.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/moshi-pro.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/motivation.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/msb.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mxshm.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/mxy.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/nbshiyanshi.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/nihaixiazydq.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/not.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/nyfm.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/offlinemusicplayer.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/one-daily-task.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/one.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/one1222.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/one2jj.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/onesec.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/page.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/pdfexpert.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/pdfpro.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/pdfreaderfree.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/peak.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/pear.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/picpro.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/picsleap.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/pitaya.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/plpl.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/pollykann.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/polygit.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/porntube-dist.porntube-frontend.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/porntube-dist.porntube-request.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/porntube-dist.porntube.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/porntube-echo.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/porntube-page-request.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/porntube.porntube-frontend.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/porntube.porntube-request.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/porntube.porntube.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/pptds.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/prettyup.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/profit.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/prompt3.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/psexpress.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/pthxx.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ptime.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/purelibro.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/qianbihua.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/qishe.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/qiyoushe-dist.qiyoushequ.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/qiyoushe.qiyoushequ.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/raventask.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/request.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/response.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/retake.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/revenuecat.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ritmovideo.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/rjdd.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/rrsp.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/rsa.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/rsbj.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/rwmm.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/rzjthb.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/sdvpn.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/sgbl.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/sgvpn.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/shellbean.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/shoton.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/shudu.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/side.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/simplypiano.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/sj100.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/skbz.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/smartgym.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/snapedit.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/songsterr.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/sparkai.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/spxz.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/sssmjc.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/standbyus.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/storybeat.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/suanmingmp4.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/sunally.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/super.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/tangtoutiao.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/taoluyingshi.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/tgredirect.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ticaiku.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/tlsm.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/tlsm.surge.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/toplt.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/tubepod.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/typeon.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/tzsp.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/unidream.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/utilshuancun.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/video-parser.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/vllo.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/vpn.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/vpssp.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/wallhaven.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/wk.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/wkmusic.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/wm4k.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/wmyx.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/wpxz.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/wpyx.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/wxcode.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/wyux.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/wyzjh.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xbfn.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xbl.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xdsxy.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xfbs.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xgn.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xgvpn.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xiaohuli.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xiongmaoboshibaike.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xjh51-frontend.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xjh51.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xk.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xmjsq.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xqjs.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xt.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xt2.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xt3.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xv.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/xvideos.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/yangtao.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ydm.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ydm2.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/yjt.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ypjj.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/yxpl.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/yyfysq.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/yyjy1.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/yytt.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/yyxw.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/yyyj.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/yzqnw.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/zbjh.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/zhibojuhe.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/zhouzhouji.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/zimuquan.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/zjsg.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/ztqs.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/zuimeibizhi.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/zyb.js · HTTP 404 · HTTP 404
+- res/vendor/source/Yu9191/js/zyjh.js · HTTP 404 · HTTP 404
 
 
 ## 更新
 
-无
+- 原始 res/vendor/source/Hey-sayiwanna/config/JDPure.plugin · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,10 +1,10 @@
+ #!name = Hey京东！
+-#!desc = v21：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或插件参数。
++#!desc = v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或插件参数。
+ #!author = Hey-sayiwanna
+ #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+ #!system = iOS,iPadOS
+ #!loon_version = 3.2.1(734)
+-#!date = 2026-12-15
++#!date = 2026-12-17
+ #!tag = 去广告
+ 
+ [Argument]
+@@ -77,15 +77,15 @@
+ 
+ [Script]
+ # 一、京东「我的 → 设置 → 去广告设置」本地开关页面（保存、恢复默认都走这一条；保存的开关值在网址里，不用读请求体）
+-http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js, requires-body=false, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东去广告设置页
++http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js, requires-body=false, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东去广告设置页
+ 
+ # 二、广告弹窗、引导气泡、底栏轮播角标、直播红包雨气泡与搜索框推广词：请求阶段本地 0ms 直接返回（内容与 Surge 版 Map Local 完全一致）
+-http-request ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js, requires-body=false, timeout=8, tag=京东弹窗与角标本地秒空
+-http-request ^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js, requires-body=false, timeout=8, tag=京东秒送搜索热榜秒空
++http-request ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js, requires-body=false, timeout=8, tag=京东弹窗与角标本地秒空
++http-request ^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js, requires-body=false, timeout=8, tag=京东秒送搜索热榜秒空
+ 
+ # 三、京东与京东外卖核心接口及 H5 活动页净化
+-http-response ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东核心页面净化
+-http-response ^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东活动页净化
++http-response ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东核心页面净化
++http-response ^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东活动页净化
+ 
+ [Host]
+ *.jddebug.com = 0.0.0.0
+
+```
+</details>
+- 处理 res/vendor/parsed/Hey-sayiwanna/config/JDPure.plugin · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,10 +1,10 @@
+ #!name = Hey京东！
+-#!desc = v21：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或插件参数。
++#!desc = v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或插件参数。
+ #!author = Hey-sayiwanna
+ #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+ #!system = iOS,iPadOS
+ #!loon_version = 3.2.1(734)
+-#!date = 2026-12-15
++#!date = 2026-12-17
+ #!tag = 去广告
+ 
+ [Argument]
+@@ -77,15 +77,15 @@
+ 
+ [Script]
+ # 一、京东「我的 → 设置 → 去广告设置」本地开关页面（保存、恢复默认都走这一条；保存的开关值在网址里，不用读请求体）
+-http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js, requires-body=false, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东去广告设置页
++http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js, requires-body=false, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东去广告设置页
+ 
+ # 二、广告弹窗、引导气泡、底栏轮播角标、直播红包雨气泡与搜索框推广词：请求阶段本地 0ms 直接返回（内容与 Surge 版 Map Local 完全一致）
+-http-request ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js, requires-body=false, timeout=8, tag=京东弹窗与角标本地秒空
+-http-request ^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js, requires-body=false, timeout=8, tag=京东秒送搜索热榜秒空
++http-request ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js, requires-body=false, timeout=8, tag=京东弹窗与角标本地秒空
++http-request ^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js, requires-body=false, timeout=8, tag=京东秒送搜索热榜秒空
+ 
+ # 三、京东与京东外卖核心接口及 H5 活动页净化
+-http-response ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东核心页面净化
+-http-response ^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东活动页净化
++http-response ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东核心页面净化
++http-response ^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东活动页净化
+ 
+ [Host]
+ *.jddebug.com = 0.0.0.0
+
+```
+</details>
+- 原始 res/vendor/source/Hey-sayiwanna/config/JDPure.qx.conf · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,18 +1,18 @@
+ #!name=Hey京东！
+-#!desc=v21：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（含秒送页按钮和超级补贴开关）。
++#!desc=v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（含秒送页按钮和超级补贴开关）。
+ #!author=Hey-sayiwanna
+ #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+-#!date=2026-12-15
++#!date=2026-12-17
+ 
+ hostname = api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, dns.jd.com, httpdns.jdcloud.com, jddebug.com, *.jddebug.com, jzt.jd.com, *.jzt.jd.com, img-x.jd.com, *.img-x.jd.com, c-nfa.jd.com, *.c-nfa.jd.com, cm.jd.com, *.cm.jd.com, ad.3.cn, *.ad.3.cn, bdsp.x.jd.com, *.bdsp.x.jd.com, bdsp-x.jd.com, *.bdsp-x.jd.com, dsp-x.jd.com, *.dsp-x.jd.com, jd.c-ptsp.com.cn, *.jd.c-ptsp.com.cn, janapi.jd.com, *.janapi.jd.com
+ 
+ # 一、去广告设置页（本地网页，不连京东服务器；保存要读请求内容，所以单独用 analyze 版）
+-^https?:\/\/pro\.m\.jd\.com\/jdpure\/save url script-analyze-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
+-^https?:\/\/pro\.m\.jd\.com\/jdpure\/(?!save) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
++^https?:\/\/pro\.m\.jd\.com\/jdpure\/save url script-analyze-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
++^https?:\/\/pro\.m\.jd\.com\/jdpure\/(?!save) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
+ 
+ # 二、弹窗、引导气泡、底栏角标、直播红包雨气泡、搜索框推广词：本地应答（内容和 Surge 版 Map Local 一样，由脚本给出）
+-^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
+-^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
++^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
++^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
+ 
+ # 三、刷视频「看视频赚现金」活动页、底栏「最高减15」角标、购物车砸金蛋挂件、消息页靠左用的透明图
+ ^https?:\/\/pro\.m\.jd\.com\/mall\/active\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\/ url reject-200
+@@ -30,8 +30,8 @@
+ ^https?:\/\/(?:mars\.jd\.com\/log\/|uranus\.jd\.com\/log\/|saturn\.jd\.com\/log\/|perf(?:-lite)?\.m\.jd\.com\/app_monitor\/|ex\.m\.jd\.com\/exception_monitor\/|cactus\.jd\.com\/behavior_report|h5speed\.m\.jd\.com\/(?:v\d+|event)\/|cltm\.jd\.com\/event\/|anti-sdk-report\.m\.jd\.com\/|dsap\.jd\.com\/api\/v\d+\/websdk\/report|mllog\.jd\.com\/|policy\.jd\.com\/m\/log\/|sgm-w\.jd\.com\/h5|talos-transfer\.jd\.com\/upload) url reject-dict
+ 
+ # 五、页面数据去广告与精简（和 Surge 版同一个脚本）
+-^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) url script-response-body https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
+-^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ url script-response-body https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
++^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) url script-response-body https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
++^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ url script-response-body https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
+ 
+ # 六、去掉加密协商头和字典压缩请求头（j-e-c / j-e-h / available-dictionary），服务器才会回明文、普通压缩，脚本才处理得了
+ # 放在最后：QX 里同一个地址如果只认第一条重写，也要保证上面的去广告脚本先生效
+
+```
+</details>
+- 处理 res/vendor/parsed/Hey-sayiwanna/config/JDPure.qx.conf · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,18 +1,18 @@
+ #!name=Hey京东！
+-#!desc=v21：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（含秒送页按钮和超级补贴开关）。
++#!desc=v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（含秒送页按钮和超级补贴开关）。
+ #!author=Hey-sayiwanna
+ #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+-#!date=2026-12-15
++#!date=2026-12-17
+ 
+ hostname = api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, dns.jd.com, httpdns.jdcloud.com, jddebug.com, *.jddebug.com, jzt.jd.com, *.jzt.jd.com, img-x.jd.com, *.img-x.jd.com, c-nfa.jd.com, *.c-nfa.jd.com, cm.jd.com, *.cm.jd.com, ad.3.cn, *.ad.3.cn, bdsp.x.jd.com, *.bdsp.x.jd.com, bdsp-x.jd.com, *.bdsp-x.jd.com, dsp-x.jd.com, *.dsp-x.jd.com, jd.c-ptsp.com.cn, *.jd.c-ptsp.com.cn, janapi.jd.com, *.janapi.jd.com
+ 
+ # 一、去广告设置页（本地网页，不连京东服务器；保存要读请求内容，所以单独用 analyze 版）
+-^https?:\/\/pro\.m\.jd\.com\/jdpure\/save url script-analyze-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
+-^https?:\/\/pro\.m\.jd\.com\/jdpure\/(?!save) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
++^https?:\/\/pro\.m\.jd\.com\/jdpure\/save url script-analyze-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
++^https?:\/\/pro\.m\.jd\.com\/jdpure\/(?!save) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
+ 
+ # 二、弹窗、引导气泡、底栏角标、直播红包雨气泡、搜索框推广词：本地应答（内容和 Surge 版 Map Local 一样，由脚本给出）
+-^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
+-^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
++^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
++^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) url script-echo-response https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
+ 
+ # 三、刷视频「看视频赚现金」活动页、底栏「最高减15」角标、购物车砸金蛋挂件、消息页靠左用的透明图
+ ^https?:\/\/pro\.m\.jd\.com\/mall\/active\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\/ url reject-200
+@@ -30,8 +30,8 @@
+ ^https?:\/\/(?:mars\.jd\.com\/log\/|uranus\.jd\.com\/log\/|saturn\.jd\.com\/log\/|perf(?:-lite)?\.m\.jd\.com\/app_monitor\/|ex\.m\.jd\.com\/exception_monitor\/|cactus\.jd\.com\/behavior_report|h5speed\.m\.jd\.com\/(?:v\d+|event)\/|cltm\.jd\.com\/event\/|anti-sdk-report\.m\.jd\.com\/|dsap\.jd\.com\/api\/v\d+\/websdk\/report|mllog\.jd\.com\/|policy\.jd\.com\/m\/log\/|sgm-w\.jd\.com\/h5|talos-transfer\.jd\.com\/upload) url reject-dict
+ 
+ # 五、页面数据去广告与精简（和 Surge 版同一个脚本）
+-^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) url script-response-body https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
+-^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ url script-response-body https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
++^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) url script-response-body https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
++^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ url script-response-body https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
+ 
+ # 六、去掉加密协商头和字典压缩请求头（j-e-c / j-e-h / available-dictionary），服务器才会回明文、普通压缩，脚本才处理得了
+ # 放在最后：QX 里同一个地址如果只认第一条重写，也要保证上面的去广告脚本先生效
+
+```
+</details>
+- 原始 res/vendor/source/Hey-sayiwanna/config/JDPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,9 +1,9 @@
+ #!name=Hey京东！
+-#!desc=v21：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。
++#!desc=v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。
+ #!author=Hey-sayiwanna
+ #!category=Surge去广告
+-#!date=2026-12-15
+-#!version=21
++#!date=2026-12-17
++#!version=22
+ #!arguments=顶栏保留特价:1,顶栏保留新品:0,我的保留钱包:0
+ #!arguments-desc=1. 顶栏保留特价：1=首页顶栏保留「特价」（默认），0=去掉，就没有特价页\n2. 顶栏保留新品：1=首页顶栏加上「新品」，0=不要（默认）\n3. 我的保留钱包：1=京东和京东外卖「我的」页保留钱包栏（白条 / 金条 / 银行卡 / 钱包），0=去掉（默认）\n「首页」「秒送」一直保留；也可以在京东「我的 → 设置 → 去广告设置」里改
+ 
+@@ -96,11 +96,11 @@
+ 
+ [Script]
+ # v11：只认 URL 里带 functionId 的目标接口（京东主接口、api-ai、秒送的 color.jddj.com 都算），startup / strategy 这类不带 functionId 的请求不再进脚本
+-JDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js,script-update-interval=86400
++JDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js,script-update-interval=86400
+ # v10：京东「设置 → 去广告设置」打开的本地开关页面（不连京东服务器，脚本直接返回网页；保存写进 Surge 本地存储）
+-JDPure-Settings = type=http-request,pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/,requires-body=1,max-size=65536,timeout=10,engine=webview,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js,script-update-interval=86400
++JDPure-Settings = type=http-request,pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/,requires-body=1,max-size=65536,timeout=10,engine=webview,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js,script-update-interval=86400
+ # v12：H5 活动页——秒送「购物」页藏顶部两排图标；新品页只留商品流
+-JDPure-H5 = type=http-response,pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/,requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js,script-update-interval=86400
++JDPure-H5 = type=http-response,pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/,requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js,script-update-interval=86400
+ 
+ [Host]
+ # v14：京东随机子域名的调试探测（xxxx.jddebug.com），日志里常见 DNS 超时；直接给 0.0.0.0，App 立刻失败，不用等
+
+```
+</details>
+- 处理 res/vendor/parsed/Hey-sayiwanna/config/JDPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,9 +1,9 @@
+ #!name=Hey京东！
+-#!desc=v21：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。
++#!desc=v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。
+ #!author=Hey-sayiwanna
+ #!category=Surge去广告
+-#!date=2026-12-15
+-#!version=21
++#!date=2026-12-17
++#!version=22
+ #!arguments=顶栏保留特价:1,顶栏保留新品:0,我的保留钱包:0
+ #!arguments-desc=1. 顶栏保留特价：1=首页顶栏保留「特价」（默认），0=去掉，就没有特价页\n2. 顶栏保留新品：1=首页顶栏加上「新品」，0=不要（默认）\n3. 我的保留钱包：1=京东和京东外卖「我的」页保留钱包栏（白条 / 金条 / 银行卡 / 钱包），0=去掉（默认）\n「首页」「秒送」一直保留；也可以在京东「我的 → 设置 → 去广告设置」里改
+ 
+@@ -96,11 +96,11 @@
+ 
+ [Script]
+ # v11：只认 URL 里带 functionId 的目标接口（京东主接口、api-ai、秒送的 color.jddj.com 都算），startup / strategy 这类不带 functionId 的请求不再进脚本
+-JDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js,script-update-interval=86400
++JDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js,script-update-interval=86400
+ # v10：京东「设置 → 去广告设置」打开的本地开关页面（不连京东服务器，脚本直接返回网页；保存写进 Surge 本地存储）
+-JDPure-Settings = type=http-request,pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/,requires-body=1,max-size=65536,timeout=10,engine=webview,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js,script-update-interval=86400
++JDPure-Settings = type=http-request,pattern=^https?:\/\/pro\.m\.jd\.com\/jdpure\/,requires-body=1,max-size=65536,timeout=10,engine=webview,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js,script-update-interval=86400
+ # v12：H5 活动页——秒送「购物」页藏顶部两排图标；新品页只留商品流
+-JDPure-H5 = type=http-response,pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/,requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js,script-update-interval=86400
++JDPure-H5 = type=http-response,pattern=^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/,requires-body=1,max-size=2097152,timeout=8,engine=jsc,argument="顶栏保留特价={{{顶栏保留特价}}}&顶栏保留新品={{{顶栏保留新品}}}&我的保留钱包={{{我的保留钱包}}}",script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js,script-update-interval=86400
+ 
+ [Host]
+ # v14：京东随机子域名的调试探测（xxxx.jddebug.com），日志里常见 DNS 超时；直接给 0.0.0.0，App 立刻失败，不用等
+
+```
+</details>
+- 原始 res/vendor/source/Hey-sayiwanna/config/PDDPure.plugin · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,10 +1,10 @@
+ #!name = Hey拼多多！
+-#!desc = v18：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
++#!desc = v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
+ #!author = Hey-sayiwanna
+ #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+ #!system = iOS,iPadOS
+ #!loon_version = 3.2.1(734)
+-#!date = 2026-12-16
++#!date = 2026-12-17
+ #!tag = 去广告
+ 
+ [Rule]
+@@ -111,13 +111,13 @@
+ 
+ [Script]
+ # 一、全屏弹窗层、首页底部悬浮领券条与多多视频红点轮询：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 完全一致）
+-http-request ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:growth\/nagato\/app\/index\/gather(?:\?|$)|light\/live_tab\/query\/live_red_dot(?:\?|$)|(?:aquarius|flow)\/hungary\/(?:window\/)?global\/) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js, requires-body=false, timeout=8, tag=拼多多弹窗与红点本地秒空
++http-request ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:growth\/nagato\/app\/index\/gather(?:\?|$)|light\/live_tab\/query\/live_red_dot(?:\?|$)|(?:aquarius|flow)\/hungary\/(?:window\/)?global\/) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js, requires-body=false, timeout=8, tag=拼多多弹窗与红点本地秒空
+ 
+ # App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器
+-http-request ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js, requires-body=false, timeout=10, tag=拼多多去广告设置
++http-request ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js, requires-body=false, timeout=10, tag=拼多多去广告设置
+ 
+ # 二、接管拼多多标准版与长辈版首页、底栏/顶栏、个人中心、商品详情与订单页净化
+-http-response ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js, requires-body=true, timeout=10, tag=拼多多核心页面净化
++http-response ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js, requires-body=true, timeout=10, tag=拼多多核心页面净化
+ 
+ [Mitm]
+ hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
+
+```
+</details>
+- 处理 res/vendor/parsed/Hey-sayiwanna/config/PDDPure.plugin · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,10 +1,10 @@
+ #!name = Hey拼多多！
+-#!desc = v18：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
++#!desc = v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
+ #!author = Hey-sayiwanna
+ #!homepage = https://github.com/Hey-sayiwanna/Surge-Modules
+ #!system = iOS,iPadOS
+ #!loon_version = 3.2.1(734)
+-#!date = 2026-12-16
++#!date = 2026-12-17
+ #!tag = 去广告
+ 
+ [Rule]
+@@ -111,13 +111,13 @@
+ 
+ [Script]
+ # 一、全屏弹窗层、首页底部悬浮领券条与多多视频红点轮询：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 完全一致）
+-http-request ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:growth\/nagato\/app\/index\/gather(?:\?|$)|light\/live_tab\/query\/live_red_dot(?:\?|$)|(?:aquarius|flow)\/hungary\/(?:window\/)?global\/) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js, requires-body=false, timeout=8, tag=拼多多弹窗与红点本地秒空
++http-request ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:growth\/nagato\/app\/index\/gather(?:\?|$)|light\/live_tab\/query\/live_red_dot(?:\?|$)|(?:aquarius|flow)\/hungary\/(?:window\/)?global\/) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js, requires-body=false, timeout=8, tag=拼多多弹窗与红点本地秒空
+ 
+ # App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器
+-http-request ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js, requires-body=false, timeout=10, tag=拼多多去广告设置
++http-request ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js, requires-body=false, timeout=10, tag=拼多多去广告设置
+ 
+ # 二、接管拼多多标准版与长辈版首页、底栏/顶栏、个人中心、商品详情与订单页净化
+-http-response ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js, requires-body=true, timeout=10, tag=拼多多核心页面净化
++http-response ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js, requires-body=true, timeout=10, tag=拼多多核心页面净化
+ 
+ [Mitm]
+ hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
+
+```
+</details>
+- 原始 res/vendor/source/Hey-sayiwanna/config/PDDPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,9 +1,9 @@
+ #!name=Hey拼多多！
+-#!desc=v17：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
++#!desc=v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
+ #!author=Hey-sayiwanna
+ #!category=Surge去广告
+-#!date=2026-12-16
+-#!version=17
++#!date=2026-12-17
++#!version=19
+ #!arguments=脚本引擎:jsc
+ #!arguments-desc=开关都在拼多多 App 里：个人中心 → 服务区最后一个「去广告设置」。\n脚本引擎：jsc=极速低内存（默认推荐），webview=兼容备用
+ 
+@@ -113,8 +113,8 @@
+ [Script]
+ # 接管拼多多标准版与长辈版首页（/homepage/hub、/elder、/refresh）、底栏/顶栏、个人中心、商品流与订单页净化；百亿补贴页悬浮挂件与弹窗（widget/getall）
+ # App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器
+-PDDPure-Settings = type=http-request,pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js
+-PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js,script-update-interval=86400
++PDDPure-Settings = type=http-request,pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js
++PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js,script-update-interval=86400
+ 
+ [MITM]
+ hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
+
+```
+</details>
+- 处理 res/vendor/parsed/Hey-sayiwanna/config/PDDPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,9 +1,9 @@
+ #!name=Hey拼多多！
+-#!desc=v17：支持拼多多 8.34.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
++#!desc=v19：支持拼多多 8.36.0。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心。自定义：拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
+ #!author=Hey-sayiwanna
+ #!category=Surge去广告
+-#!date=2026-12-16
+-#!version=17
++#!date=2026-12-17
++#!version=19
+ #!arguments=脚本引擎:jsc
+ #!arguments-desc=开关都在拼多多 App 里：个人中心 → 服务区最后一个「去广告设置」。\n脚本引擎：jsc=极速低内存（默认推荐），webview=兼容备用
+ 
+@@ -113,8 +113,8 @@
+ [Script]
+ # 接管拼多多标准版与长辈版首页（/homepage/hub、/elder、/refresh）、底栏/顶栏、个人中心、商品流与订单页净化；百亿补贴页悬浮挂件与弹窗（widget/getall）
+ # App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器
+-PDDPure-Settings = type=http-request,pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js
+-PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js,script-update-interval=86400
++PDDPure-Settings = type=http-request,pattern=^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/,requires-body=0,timeout=10,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js
++PDDPure-Core = type=http-response,pattern=^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|caterham\/v\d+\/query\/order_express_group(?:_elder)?|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$),requires-body=1,max-size=2097152,timeout=8,engine={{{脚本引擎}}},script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js,script-update-interval=86400
+ 
+ [MITM]
+ hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
+
+```
+</details>
+- 原始 res/vendor/source/Hey-sayiwanna/config/TaobaoFlashPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,11 +1,11 @@
+ #!name=Hey淘宝闪购！
+-#!desc=v26：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
++#!desc=v28：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
+ #!author=Hey-sayiwanna
+ #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+ #!icon=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
+ #!category=Surge去广告
+ #!date=2026-12-17
+-#!version=26
++#!version=28
+ 
+ [Rule]
+ # 私有长连接与 QUIC：逼核心网关走 HTTPS（只拦这几个网关，不一刀切 ele.me）
+@@ -85,8 +85,8 @@
+ ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.wireless\.home\.splash) data-type=text data="{\"data\":{},\"ret\":[\"SUCCESS::调用成功\"]}" status-code=200 header="Content-Type:application/json"
+ 
+ [Script]
+-TaobaoFlashPure-Settings = type=http-request,pattern=^https?:\/\/shopping\.ele\.me\/tbpure\/,requires-body=1,max-size=65536,timeout=8,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v22.js,script-update-interval=86400
+-TaobaoFlashPure-Core = type=http-response,pattern=^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|eleme\.order\.detail\.(?:build|adjust|secondpage\.adjust|tb\.window)|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend|ele\.waimai\.channel\.pagequery))(?:\/|\?|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v22.js,script-update-interval=86400
++TaobaoFlashPure-Settings = type=http-request,pattern=^https?:\/\/shopping\.ele\.me\/tbpure\/,requires-body=1,max-size=65536,timeout=8,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js,script-update-interval=86400
++TaobaoFlashPure-Core = type=http-response,pattern=^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|eleme\.order\.detail\.(?:build|adjust|secondpage\.adjust|tb\.window)|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend|ele\.waimai\.channel\.pagequery))(?:\/|\?|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js,script-update-interval=86400
+ 
+ [MITM]
+ hostname = %APPEND% waimai-guide.ele.me, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, app-monitor.ele.me, *.app-monitor.ele.me
+
+```
+</details>
+- 处理 res/vendor/parsed/Hey-sayiwanna/config/TaobaoFlashPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,11 +1,11 @@
+ #!name=Hey淘宝闪购！
+-#!desc=v26：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
++#!desc=v28：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
+ #!author=Hey-sayiwanna
+ #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+ #!icon=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
+ #!category=Surge去广告
+ #!date=2026-12-17
+-#!version=26
++#!version=28
+ 
+ [Rule]
+ # 私有长连接与 QUIC：逼核心网关走 HTTPS（只拦这几个网关，不一刀切 ele.me）
+@@ -85,8 +85,8 @@
+ ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.wireless\.home\.splash) data-type=text data="{\"data\":{},\"ret\":[\"SUCCESS::调用成功\"]}" status-code=200 header="Content-Type:application/json"
+ 
+ [Script]
+-TaobaoFlashPure-Settings = type=http-request,pattern=^https?:\/\/shopping\.ele\.me\/tbpure\/,requires-body=1,max-size=65536,timeout=8,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v22.js,script-update-interval=86400
+-TaobaoFlashPure-Core = type=http-response,pattern=^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|eleme\.order\.detail\.(?:build|adjust|secondpage\.adjust|tb\.window)|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend|ele\.waimai\.channel\.pagequery))(?:\/|\?|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v22.js,script-update-interval=86400
++TaobaoFlashPure-Settings = type=http-request,pattern=^https?:\/\/shopping\.ele\.me\/tbpure\/,requires-body=1,max-size=65536,timeout=8,engine=webview,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js,script-update-interval=86400
++TaobaoFlashPure-Core = type=http-response,pattern=^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|eleme\.order\.detail\.(?:build|adjust|secondpage\.adjust|tb\.window)|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend|ele\.waimai\.channel\.pagequery))(?:\/|\?|$),requires-body=1,max-size=2097152,timeout=8,engine=jsc,script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js,script-update-interval=86400
+ 
+ [MITM]
+ hostname = %APPEND% waimai-guide.ele.me, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, app-monitor.ele.me, *.app-monitor.ele.me
+
+```
+</details>
+- 原始 res/vendor/source/Hey-sayiwanna/js/JDPure.v22.js · 删除成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,846 +0,0 @@
+-// JDPure.v22.js — 京东 16.2+ / 京东外卖 界面精简与去广告脚本 (Hey-sayiwanna)
+-// v22：「秒送 · 保留自提横条」改成「秒送 · 保留顶部两排按钮」：打开后京东 App 秒送页顶部「自营秒送 · 外卖 · 超市秒送…自提 · 领券中心…」两排按钮
+-//      （hours_home 的 floorStyle 37）连同运营标签横条一起保留（实测这个账号的秒送页根本没有单独的「自提更省」横条，自提在按钮里）；
+-//      两个秒送开关只管京东 App，京东外卖 App 不管开没开都和 v20 一样；
+-//      「我的」页订单栏下面的「外卖口味如何？发表评价分享购物体验 · 去评价」条（订单楼层 tnData.commentRemindInfo）去掉
+-// v21：「去广告设置」页新增两个开关（只在设置页里，不进模块参数，默认关 = 和 v20 一样）：
+-//      秒送 · 保留自提横条：秒送页「自提更省 · 领券中心 · 签到领豆」那一排（hours_home / hours_feeds 的 Operation_Tags、floorStyle 92）原样保留；
+-//      秒送 · 保留超级补贴：秒送页「超级补贴」楼层（hours_feeds 的 HourlyGo_HotProductFloor）原样保留；其余净化一概不变
+-// v20：订单列表每单下面的「恭喜您获得 x 元京东购物券 · 去领券」「PLUS 京东家政保洁服务免费兑换 · 解锁权益」横条去掉（queryListAsyncInfo 的 guide）；
+-//      撤掉 v19 的「去掉首页东东」开关：实测删掉底栏配置里的东东没用，它由京东自己的「我的 → 设置 → 通用 → APP底部AI入口」开关控制，设置页里写了说明
+-// v19：订单页顶部「送您 500 元个人补贴金」横幅本地回空（obtainBffGrowingInfo）；首页商品流接口改名 uniformRecommend9c，跟上，「惊喜优惠券」等卡片照旧去掉；
+-//      提速省内存：basicConfig（约 750 KB）不再整包解析再生成，只把要改的十来个小段取出来改完原样拼回；其他页的商品流（订单页、商品页下面的推荐）不解析直接放行
+-// v18（钱包开关修复）：补齐京东 16.2 新架构三合一钱包楼层（threeInOneFloor_v26 / jdmine_threeInOneFloor_v26）识别与本地楼层缓存关闭；
+-//      设置页保存与恢复默认改为 URL 参数 + 请求体双通道（兼容 QX bodyBytes 与 echo-response）并校验读写回显，彻底解决钱包开了关不掉的问题
+-// v18（含 Loon 兼容）：新增 Loon 插件（JDPure.plugin）与 Quantumult X 原生兼容：支持 Loon 的对象型 $argument 开关绑定、$loon 平台识别与 $persistentStore.write(null, key) 标准重置删除；Surge 与 Quantumult X 行为不变
+-// v18：同一份脚本兼容 Quantumult X（JDPure.qx.conf）：本地存储走 $prefs，设置页 / 本地应答按 QX 的 $done 格式返回；
+-//      Surge 里 Map Local 本地应答的几个弹窗 / 角标 / 搜索框推广接口，QX 里改由本脚本按同样内容应答。Surge 下行为不变
+-// v17：新增开关「我的页保留钱包」（默认关）：打开后京东「我的」的钱包栏（白条 / 金条 / 银行卡 / 钱包）和京东外卖「我的」的钱包楼层原样保留
+-// v16：京东外卖 App 首页顶部「钓个外卖」横条和「超级补贴」恢复原样（v15 的空楼层占位会多出一条白条），京东 App 秒送页照旧去掉
+-// v15：修京东外卖 App 首页第一家店被筛选栏盖住（外卖首页顶部楼层删空后 App 排版算错，现在留一个内容为空的楼层占位）
+-// v14：新品页连分页懒加载的楼层也一起藏（页面数据里的 paginationFlrs 名单）；外卖首页 / 翻页、搜索热榜先看有没有要去的东西，没有就不解析；
+-//      模块里把商品曝光 / 广告点击上报（sh.jd.com、ccc-x.jd.com）本地回成功，jddebug.com 探测域名直接解析到 0.0.0.0，不再等 DNS 超时
+-// v13：商品页去底部「您有 1 个红包即将过期」黄条（wareBusiness 的 BottomTipBar）和分享键上的「领福利」气泡（queryWechatDomainActivity_jsf）；
+-//      新品页改成「只藏不删」：v12 把楼层从页面数据里删掉，和服务器先渲染好的页面对不上，商品流顶上的分类就只剩文字了；
+-//      现在页面数据只去悬浮广告，其余楼层用样式藏起来；秒送购物页去右下角「下单返现」悬浮窗；
+-//      商品详情请求去掉 available-dictionary 头（模块里），服务器就不会回 Surge 解不开的字典压缩（dcb），脚本才处理得到
+-// v12：外卖「我的」去「每日赚钱 · 超级月卡 · 领券中心 · 亲密卡 · 签到领券」一排；
+-//      首页顶栏「特价」「新品」直接打开商品页，不再套多分栏容器（顶部「推荐 / 特价二手」「新品推荐 / 新奇集市…」那排没了）；
+-//      新品页只留商品流，去掉新发布 / 十点抢新 / 尖货抽签 / 天天领红包和悬浮广告；
+-//      秒送翻页接口 hours_feeds_page 也去插播横幅；
+-//      试关京东私有加密通道（basicConfig JDCronet 开关）：外卖往下滑时翻页请求先走私有通道被拒、要等十来秒才改走 HTTPS，就是「加载中」卡住的原因
+-// v11：只剩两个开关（顶栏保留「特价」「新品」），首页图标、特价分栏、搜索热榜、秒送常点 / 购物页图标 / 外卖横条全去，按 functionId 分发
+-// 整个脚本包在 try 里：任何意外都直接放行原响应，绝不让 Surge 干等到超时（那样 App 会卡住）
+-function jdpure() {
+-  const url = ($request && $request.url) || "";
+-  const ua = (() => { const h = ($request && $request.headers) || {}; for (const k of Object.keys(h)) if (k.toLowerCase() === "user-agent") return String(h[k]); return ""; })();
+-
+-  // 1. 开关：Surge 参数 → 京东「设置 → 去广告设置」里保存的值（优先）
+-  const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 0, ms_keep_ziti: 0, ms_keep_butie: 0 };
+-  const ARG_MAP = { "顶栏保留特价": "top_keep_tejia", "顶栏保留新品": "top_keep_new", top_keep_tejia: "top_keep_tejia", top_keep_new: "top_keep_new", "我的保留钱包": "keep_wallet", keep_wallet: "keep_wallet" };
+-  const IS_LOON = typeof $loon !== "undefined";
+-  const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
+-  const store = typeof $persistentStore !== "undefined" ? {
+-    read: (k) => $persistentStore.read(k),
+-    write: (v, k) => $persistentStore.write(v === "" || v == null ? null : String(v), k)
+-  } : typeof $prefs !== "undefined" ? {
+-    read: (k) => $prefs.valueForKey(k),
+-    write: (v, k) => {
+-      if (v === "" || v == null) {
+-        try { $prefs.setValueForKey("", k); } catch (_) {}
+-        try { return $prefs.removeValueForKey(k); } catch (_) { return true; }
+-      }
+-      return $prefs.setValueForKey(String(v), k);
+-    }
+-  } : null;
+-  // 本地应答：Surge / Loon 用 {response:{status:200}}，QX 的 script-echo-response 用 {status:"HTTP/1.1 200 OK"}
+-  const STATUS_TEXT = { 200: "OK", 400: "Bad Request" };
+-  const echo = (status, headers, b) => IS_QX
+-    ? $done({ status: "HTTP/1.1 " + status + " " + (STATUS_TEXT[status] || "OK"), headers, body: b })
+-    : $done({ response: { status, headers, body: b } });
+-  const readStore = (k) => { try { return store ? store.read(k) : null; } catch (_) { return null; } };
+-  const writeStore = (v, k) => { try { if (store) store.write(v, k); } catch (_) {} };
+-  const applyArgVal = (rawK, rawV) => {
+-    const key = ARG_MAP[rawK];
+-    if (!key || rawV === undefined || rawV === null || rawV === "") return;
+-    if (typeof rawV === "boolean") { args[key] = rawV ? 1 : 0; return; }
+-    const s = String(rawV).trim();
+-    if (!s || s.startsWith("{{{")) return;
+-    if (s === "true") { args[key] = 1; return; }
+-    if (s === "false") { args[key] = 0; return; }
+-    args[key] = Number(s) ? 1 : 0;
+-  };
+-  if (typeof $argument === "object" && $argument !== null) {
+-    for (const k of Object.keys($argument)) applyArgVal(k, $argument[k]);
+-  } else if (typeof $argument === "string" && $argument) {
+-    const trimmed = $argument.trim();
+-    if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
+-      try {
+-        const parsedArg = JSON.parse(trimmed);
+-        if (parsedArg && typeof parsedArg === "object") {
+-          for (const k of Object.keys(parsedArg)) applyArgVal(k, parsedArg[k]);
+-        }
+-      } catch (_) {}
+-    } else {
+-      for (const pair of $argument.split("&")) {
+-        const eq = pair.indexOf("=");
+-        if (eq <= 0) continue;
+-        let k = pair.slice(0, eq).trim(), v = pair.slice(eq + 1).trim();
+-        try { k = decodeURIComponent(k); v = decodeURIComponent(v); } catch (_) {}
+-        applyArgVal(k, v);
+-      }
+-    }
+-  }
+-  const SETTINGS_KEY = "JDPure_settings";
+-  let saved = null;
+-  try { const raw = readStore(SETTINGS_KEY); if (raw) saved = JSON.parse(raw); } catch (_) { saved = null; }
+-  if (saved && typeof saved === "object") for (const k of Object.keys(args)) if (k in saved) args[k] = Number(saved[k]) ? 1 : 0;
+-
+-  // 2. 请求阶段：本地设置页；以及（QX 用）Surge 里由 Map Local 本地应答的几个接口
+-  if (typeof $response === "undefined") {
+-    if (/^https?:\/\/pro\.m\.jd\.com\/jdpure\//.test(url)) return settingsPage();
+-    const lm = url.match(/[?&]functionId=([^&#]+)/);
+-    const lfid = lm ? lm[1] : "";
+-    const LOCAL = [
+-      [/^(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)$/, '{"code":"0","subCode":"0","isShow":"0","msg":"success","result":{},"success":true}'],
+-      [/^cornerCarousel$/, '{"code":"0","bizCode":"0","message":"success","data":{"cornerInfoList":[]}}'],
+-      [/^getBubbleInfo$/, '{"code":"0","result":[]}'],
+-      [/^searchBoxWord$/, '{"code":"0","data":[],"list":[]}'],
+-      [/^search_recommendRanking$/, '{"code":"0","result":[]}'],
+-      [/^cfc_traces$/, '{"result":"请求成功","resultCode":"1"}'],
+-      [/^obtainBffGrowingInfo$/, '{"code":0,"data":{"floorList":[]},"success":true,"message":"success"}']
+-    ];
+-    for (const [re, b] of LOCAL) if (re.test(lfid)) return echo(200, { "Content-Type": "application/json" }, b);
+-    return $done({});
+-  }
+-  const body = $response && typeof $response.body === "string" ? $response.body : "";
+-  if (body.length < 10) return $done({});
+-
+-  // 3. H5 活动页（秒送「购物」页 / 新品页）
+-  if (/\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\//.test(url)) return h5Page();
+-
+-  const m = url.match(/[?&]functionId=([^&#]+)/);
+-  let fid = m ? m[1] : "";
+-  try { fid = decodeURIComponent(fid); } catch (_) {}
+-  // 商品详情（约 200 KB，下单主流程）不整包解析再生成，只把「BottomTipBar」这一段原样剪掉，其余一个字节都不动
+-  if (fid === "wareBusiness") {
+-    const cut = cutKey(body, "BottomTipBar");
+-    return $done(cut === body ? {} : { body: cut });
+-  }
+-  // v19：basicConfig 约 750 KB，整包解析再生成又慢又占内存（三个大接口同时到时 Surge 容易爆内存），只改要改的那几小段
+-  if (fid === "basicConfig") {
+-    const out = patchBasicConfig(body);
+-    return $done(out === body ? {} : { body: out });
+-  }
+-  // v19：商品流接口只动首页 / 特价页 / 购物车 / 消息页抽屉，其余（订单页、商品页下面的推荐，常常 200 KB）看一眼就放行，不解析
+-  if (/^uniformRecommend/.test(fid) && !/[?&]appid=MessageCenter(?:&|$)/i.test(url)) {
+-    const wanted = /^uniformRecommend(?:6|93|9[a-z]?)$/.test(fid) ||
+-      (fid === "uniformRecommend" && (body.indexOf("recommend_message_tab") >= 0 || (body.indexOf('"userFlagInfo"') >= 0 && body.indexOf('"isRetry"') >= 0)));
+-    if (!wanted) return $done({});
+-  }
+-  const H = handlers();
+-  const handler = (Object.prototype.hasOwnProperty.call(H, fid) && H[fid]) || (/^uniformRecommend/.test(fid) ? recommend : /^hours_feeds_\d+$/.test(fid) ? hoursFeeds : /^queryMessages/.test(fid) ? queryMessages : /^(?:payFinish|getPayFinish)\w*$/.test(fid) ? payFinish : /^(?:dp|dianping)/.test(fid) ? dianping : null);
+-  if (!handler) return $done({});
+-  // 大响应先看一眼有没有要改的东西，没有就不解析
+-  const NEED = {
+-    queryWechatDomainActivity_jsf: /bubbleTextContent/,
+-    hotSearchTerms: /"rankName"/,
+-    hours_feeds_page: /CMS_Banner|Retail_Hot_Products/
+-  };
+-  const need = NEED[fid] || (/^hours_feeds_\d+$/.test(fid) ? /Operation_Tags|HotProductFloor|CMS_Banner|Retail_Hot_Products|"floorStyle":"?92\b/ : null);
+-  if (need && !need.test(body)) return $done({});
+-  const c = body.charAt(0) === "{" ? "{" : body.trimStart().charAt(0);
+-  if (c !== "{") return $done({});
+-  let obj;
+-  try { obj = JSON.parse(body); } catch (_) { return $done({}); }
+-  if (!obj || typeof obj !== "object") return $done({});
+-  let changed = false;
+-  try { changed = handler(obj) === true; } catch (_) { changed = false; }
+-  return $done(changed ? { body: JSON.stringify(obj) } : {});
+-
+-  // ───────────────────────── H5 页 ─────────────────────────
+-  // 页面是服务器先渲染好再由页面脚本接管的，楼层不能从数据里删（删了对不上，样式会乱），只用样式藏：
+-  //   购物页：顶部两排图标（class=quickLinks）；新品页：除商品流（providerData 里带 tabList 的那层）以外的楼层（class=module_楼层号）。
+-  // 悬浮广告（「下单返现」「赢明星红包」）不在服务器渲染的页面里，可以安全地从数据里去掉
+-  function h5Page() {
+-    if (body.includes("jdpure-h5")) return $done({});
+-    const shop = url.includes("3qiRpDyYgnnYFbuzuTatBgbKdtFr");
+-    const hide = shop ? [".quickLinks"] : [];
+-    let out = body;
+-    const mark = "window.__react_data__ = ";
+-    const st = body.indexOf(mark);
+-    const a = st < 0 ? -1 : st + mark.length;
+-    const b = a < 0 ? -1 : body.indexOf("\n", a);
+-    if (b > a) {
+-      let raw = body.slice(a, b).trimEnd();
+-      const semi = raw.endsWith(";");
+-      if (semi) raw = raw.slice(0, -1);
+-      let d = null;
+-      try { d = JSON.parse(raw); } catch (_) { d = null; }
+-      const ad = d && d.activityData;
+-      if (ad && Array.isArray(ad.floorList)) {
+-        if (!shop) {
+-          const isFeed = (f) => f && f.providerData && Array.isArray(f.providerData.tabList);
+-          const feed = ad.floorList.find(isFeed);
+-          if (feed) {
+-            // 页面里已有的楼层 + 分页名单里往下滑才加载的楼层，除了商品流全藏
+-            const ids = new Set();
+-            for (const f of ad.floorList) if (f && f !== feed && f.moduleId != null) ids.add(String(f.moduleId));
+-            try { for (const g of JSON.parse(ad.paginationFlrs || "[]")) if (Array.isArray(g)) for (const id of g) ids.add(String(id)); } catch (_) {}
+-            ids.delete(String(feed.moduleId));
+-            for (const id of ids) if (/^\d+$/.test(id)) hide.push(".module_" + id);
+-          }
+-        }
+-        const isFloat = (f) => f && f.template === "floatLayer";
+-        if (ad.floorList.some(isFloat) || (Array.isArray(ad.floatLayerList) && ad.floatLayerList.length)) {
+-          ad.floorList = ad.floorList.filter((f) => !isFloat(f));
+-          if (Array.isArray(ad.orderedFloorList)) ad.orderedFloorList = ad.orderedFloorList.filter((f) => !isFloat(f));
+-          ad.floatLayerList = [];
+-          if ("haveFloatLayer" in ad) ad.haveFloatLayer = false;
+-          // 写回同一行；</ 和 U+2028/2029 要转义，不然会截断页面里的 <script>
+-          const json = JSON.stringify(d).replace(/<\//g, "<\\/").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+-          out = body.slice(0, a) + json + (semi ? ";" : "") + body.slice(b);
+-        }
+-      }
+-    }
+-    const i = out.indexOf("</head>");
+-    if (hide.length && i > 0) out = out.slice(0, i) + '<style id="jdpure-h5">' + hide.join(",") + "{display:none!important}</style>" + out.slice(i);
+-    return $done(out === body ? {} : { body: out });
+-  }
+-
+-  // ───────────────────────── 工具 ─────────────────────────
+-  function isAd(it) {
+-    if (!it || typeof it !== "object") return false;
+-    if (it.isAd === 1 || it.isAd === true || it.isAd === "1" || it.adFlag === 1 || it.adFlag === true || it.adFlag === "1") return true;
+-    if (it.ad_info || it.advertInfo || it.adInfo || it.adSource) return true;
+-    if (typeof it.clickUrl === "string" && /(?:jzt|img-x|c-nfa|cm|bdsp(?:-x)?|dsp-x)\.jd\.com|ad\.3\.cn/i.test(it.clickUrl)) return true;
+-    return /^(?:recommend_surveyPositive|recommend_surveyProfile|recommend_JDUR_interactive|recommend_ad_\w+)$/i.test(String(it.templateId || it.mId || it.refId || it.floorType || it.moduleId || ""));
+-  }
+-  // 删掉对象里存在的键，返回是否删过
+-  function del(o, keys) {
+-    let hit = false;
+-    if (o && typeof o === "object") for (const k of keys) if (k in o) { delete o[k]; hit = true; }
+-    return hit;
+-  }
+-  // 过滤数组字段，返回是否变了
+-  function filt(o, k, keep) {
+-    const a = o && o[k];
+-    if (!Array.isArray(a)) return false;
+-    const b = a.filter(keep);
+-    if (b.length === a.length) return false;
+-    o[k] = b;
+-    return true;
+-  }
+-  // 特价页的 babelChannel：首页顶栏「特价」链接里带（16.2.0 是 ttt49），处理 welcomeHome 时记下来
+-  function isTejia(o) {
+-    const cp = o && o.channelPoint;
+-    if (!cp || !cp.babelChannel) return false;
+-    const ch = String(cp.babelChannel);
+-    return ch === "ttt49" || String(readStore("JDPure_tejia_channel") || "").split(",").includes(ch);
+-  }
+-
+-  // ───────────────────────── 各接口 ─────────────────────────
+-  // functionId → 处理函数（函数声明会提升，上面分发时就能用）
+-  function handlers() {
+-    return {
+-      basicConfig, start, queryMessagesV1326: queryMessages, accountButtonV714: accountButton, msgConfig, cart,
+-      qryAppBabelFloors: babelFloors, queryUpgradeMultiTab: babelTabs, welcomeHome,
+-      payFinish: payFinish, getPayFinish: payFinish, myOrderInfo, deliverLayer, orderTrackBusiness: deliverLayer,
+-      personinfoBusiness: personinfo, myjdSetBusiness: myjdSet, jdDiscoveryFloorWithList: discovery, videoHb_newCustomerHbLayer: newCustomerHb,
+-      hotSearchTerms, queryWechatDomainActivity_jsf: shareBubble, queryListAsyncInfo: orderListGuide, hours_home: hoursHome, hours_feeds_page: hoursFeedsPage, wmHome, getTabHomeInfo: tabHomeInfo, queryFloorDataForColor: floorDataForColor
+-    };
+-  }
+-
+-  // v19：从原文里取出 data 下某个模块的那一小段 JSON，改完原样拼回（只用原生的查找，不逐字扫整包）
+-  function sectionRange(text, at) {
+-    const start = text.indexOf("{", at);
+-    if (start < 0) return null;
+-    let i = start + 1, depth = 1, inStr = false;
+-    for (; i < text.length && depth; i++) {
+-      const ch = text.charCodeAt(i);
+-      if (inStr) { if (ch === 92) i++; else if (ch === 34) inStr = false; }
+-      else if (ch === 34) inStr = true;
+-      else if (ch === 123) depth++;
+-      else if (ch === 125) depth--;
+-    }
+-    return depth ? null : [start, i];
+-  }
+-  function patchBasicConfig(text) {
+-    const KEYS = ["JDHttpToolKit", "JDFoundationConfig", "JDReact", "JDCart", "JDSearch", "JDUniformRecommend", "JDMyJd", "JDPersonalTN", "JDMessage", "JDXView", "JDCronet"];
+-    // 回包结构是 {"code","msg","version","data":{…},"traceId","configs","metadata":{…}}，metadata 里有同名的模块（存的是实验编号），
+-    // 所以只在 data 这一段里找：data 的结尾就是紧跟着的顶层键（traceId / configs / metadata 里最先出现的那个）
+-    const ds = text.indexOf('"data":{');
+-    if (ds < 0) return wholeBasicConfig(text);
+-    let de = -1;
+-    for (const tail of ['},"traceId":', '},"configs":{', '},"metadata":{']) {
+-      const p = text.indexOf(tail, ds);
+-      if (p > ds && (de < 0 || p < de)) de = p + 1;
+-    }
+-    if (de < 0) return wholeBasicConfig(text);
+-    const found = [];
+-    for (const k of KEYS) {
+-      // 服务器回的是紧凑 JSON，用原生 indexOf 找（比正则、逐字扫都快得多）
+-      const needle = '"' + k + '":{';
+-      const at = text.indexOf(needle, ds);
+-      if (at < 0 || at >= de) continue;
+-      // data 里同名对象出现不止一次，分不清哪个是顶层的：退回老办法整包处理，保证结果和以前一样
+-      const again = text.indexOf(needle, at + needle.length);
+-      if (again >= 0 && again < de) return wholeBasicConfig(text);
+-      const r = sectionRange(text, at + needle.length - 1);
+-      if (!r || r[1] > de) return wholeBasicConfig(text);
+-      let sub;
+-      try { sub = JSON.parse(text.slice(r[0], r[1])); } catch (_) { return wholeBasicConfig(text); }
+-      found.push({ k, r, sub, before: JSON.stringify(sub) });
+-    }
+-    if (!found.length) return text;
+-    for (let a = 1; a < found.length; a++) for (let b = 0; b < a; b++) {
+-      if (found[a].r[0] < found[b].r[1] && found[b].r[0] < found[a].r[1]) return wholeBasicConfig(text); // 段落套在一起，不冒险
+-    }
+-    const d = {};
+-    for (const f of found) d[f.k] = f.sub;
+-    basicConfig({ data: d });
+-    // 只拼回真改了的段；从后往前拼，前面的位置不受影响
+-    found.sort((x, y) => y.r[0] - x.r[0]);
+-    let out = text, changed = false;
+-    for (const f of found) {
+-      const now = JSON.stringify(d[f.k]);
+-      if (now === f.before) continue;
+-      out = out.slice(0, f.r[0]) + now + out.slice(f.r[1]);
+-      changed = true;
+-    }
+-    return changed ? out : text;
+-  }
+-  function wholeBasicConfig(text) {
+-    let obj;
+-    try { obj = JSON.parse(text); } catch (_) { return text; }
+-    return obj && typeof obj === "object" && basicConfig(obj) ? JSON.stringify(obj) : text;
+-  }
+-
+-  function basicConfig(obj) {
+-    const d = obj.data;
+-    if (!d || typeof d !== "object") return false;
+-    if (d.JDHttpToolKit && d.JDHttpToolKit.httpdns) { d.JDHttpToolKit.httpdns.httpdns = "0"; d.JDHttpToolKit.httpdns.dnsvip = ""; }
+-    if (d.JDHttpToolKit && d.JDHttpToolKit.dnsvipV6) d.JDHttpToolKit.dnsvipV6.dnsvip_v6 = "";
+-    const fc = d.JDFoundationConfig;
+-    if (fc && fc.NetworkConfig) { fc.NetworkConfig.encryptTransmission = "0"; fc.NetworkConfig.encryptFailedThreshold = 1; }
+-    if (fc && fc.PhcEngineConfig) fc.PhcEngineConfig.phcEngineConfig = "0";
+-    if (d.JDReact && d.JDReact.JDReactDNS) d.JDReact.JDReactDNS.switch = "0";
+-    if (d.JDCart && d.JDCart.requestEncryption) d.JDCart.requestEncryption.isRequestBodyEncrypt = "0";
+-    const s = d.JDSearch;
+-    if (s && s.couponEncryptBodySwitcher) s.couponEncryptBodySwitcher.shouldOpenEncrypt = "0";
+-    if (s && s.searchRequest) s.searchRequest.isEncryptBody = "0"; // 搜索请求不加密，走普通 HTTPS
+-    // 消息页底部推荐抽屉（source 101）本地缓存张数改 0，不然接口回空了还显示上次的
+-    const cc = d.JDUniformRecommend && d.JDUniformRecommend.cacheCardCount;
+-    if (cc && cc.value && typeof cc.value === "object") cc.value["101"] = "0";
+-    if (d.JDMyJd && d.JDMyJd.recommendPreloadSwitchV15110) d.JDMyJd.recommendPreloadSwitchV15110.value = "0";
+-    const ptn = d.JDPersonalTN;
+-    if (ptn && ptn.TNOtherFloorPerfOptKeys) {
+-      if (typeof ptn.TNOtherFloorPerfOptKeys === "object") ptn.TNOtherFloorPerfOptKeys.threeInOneFloorCacheOpt = "0";
+-      else if (typeof ptn.TNOtherFloorPerfOptKeys === "string" && ptn.TNOtherFloorPerfOptKeys.includes("threeInOneFloorCacheOpt")) {
+-        try { const o = JSON.parse(ptn.TNOtherFloorPerfOptKeys); if (o && typeof o === "object") { o.threeInOneFloorCacheOpt = "0"; ptn.TNOtherFloorPerfOptKeys = JSON.stringify(o); } } catch (_) {}
+-      }
+-    }
+-    const msg = d.JDMessage;
+-    if (msg && msg.socketmonitor) { msg.socketmonitor.isSocketEstablishedAhead = 0; msg.socketmonitor.isSocketReport = 0; }
+-    if (msg && msg.pushguide) { msg.pushguide.popUpTimes = "0"; msg.pushguide.requestTimes = "0"; msg.pushguide.pushDialogStyle4 = "0"; }
+-    if (d.JDXView && d.JDXView.TejiaTabTip && d.JDXView.TejiaTabTip.config) d.JDXView.TejiaTabTip.config.disable = true;
+-    if (d.JDXView && d.JDXView.xviewLaunchReqOptA2) d.JDXView.xviewLaunchReqOptA2.close = 1;
+-    // v12：私有加密通道（抓包里首字节 16 5f 58 的连接，模块一直在拦）的开关和走它的接口名单都在 JDCronet 里（加密的），删掉让请求直接走 HTTPS，
+-    //      省掉每次启动一百多次被拒的连接，也让秒送翻页不用先失败再等十来秒
+-    if (d.JDCronet) del(d.JDCronet, ["enc_switch", "enc_businessTask"]);
+-    return true;
+-  }
+-
+-  // 开屏广告
+-  function start(obj) {
+-    let ch = false;
+-    if (Array.isArray(obj.images) && obj.images.length) { obj.images = []; ch = true; }
+-    if (Array.isArray(obj.data) && obj.data.length) { obj.data = []; ch = true; }
+-    if ("showTimesDaily" in obj && obj.showTimesDaily !== 0) { obj.showTimesDaily = 0; ch = true; }
+-    return ch;
+-  }
+-
+-  // 推荐接口：只动首页（9）/ 特价页（93）/ 购物车（6）/ 消息页抽屉（101），商品卡片流（38 等）原样放行
+-  function recommend(obj) {
+-    if (/[?&]appid=MessageCenter(?:&|$)/i.test(url)) {
+-      for (const k of Object.keys(obj)) delete obj[k];
+-      Object.assign(obj, { code: "0", hasNext: false, wareInfoList: [], floors: [], data: [], list: [] });
+-      return true;
+-    }
+-    if (fid === "uniformRecommend") {
+-      // 消息页抽屉：第 1 页带 recommend_message_tab，往下滑的每一页都带 userFlagInfo + isRetry + title（商品卡片流三个都没有）
+-      const isMsg = (obj.tabTnInfo && JSON.stringify(obj.tabTnInfo).includes("recommend_message_tab")) || ("userFlagInfo" in obj && "isRetry" in obj && "title" in obj);
+-      if (!isMsg) return false;
+-      obj.wareInfoList = []; obj.tabs = []; obj.hasNext = false; delete obj.interactiveTab;
+-      return true;
+-    }
+-    if (fid === "uniformRecommend6") { // 购物车底部「快点来看看」
+-      if (!Array.isArray(obj.wareInfoList)) return false;
+-      obj.wareInfoList = []; obj.hasNext = false;
+-      if ("title" in obj) obj.title = "";
+-      if ("dmTitle" in obj) obj.dmTitle = "";
+-      return true;
+-    }
+-    const home = /^uniformRecommend9[a-z]?$/.test(fid), tejia = fid === "uniformRecommend93"; // v19：首页接口改名 uniformRecommend9c
+-    if (!home && !tejia) return false;
+-    let ch = false;
+-    // v11：特价页商品流上面那排分类（推荐 / 特价权益 / 数码 / 休闲食品…31 个）整排去掉，只看「推荐」
+-    if (tejia && Array.isArray(obj.tabs) && obj.tabs.length) { obj.tabs = []; delete obj.tabTnInfo; ch = true; }
+-    const list = obj.wareInfoList;
+-    if (Array.isArray(list) && list.length) {
+-      const kept = list.filter((it) => {
+-        if (!it || isAd(it)) return false;
+-        if (it.isMonetized === true || it.isMonetized === "true" || it.isMonetized === "True") return false;
+-        if (String(it.itemType) === "66") return false;          // 直播间卡片
+-        if (home && String(it.isStoreGoods) === "1") return false; // 首页里的秒送外卖门店商品
+-        return true;
+-      });
+-      if (kept.length && kept.length !== list.length) { obj.wareInfoList = kept; ch = true; }
+-      // 首页商品点开走完整商品详情页（去掉 rec_mini 沉浸式卡片跳转）
+-      if (home) for (const it of obj.wareInfoList) if (it && it.jumpUrlType === "rec_mini") { delete it.jumpUrlType; delete it.jumpDesUrl; delete it.isJumpApp; ch = true; }
+-    }
+-    return ch;
+-  }
+-
+-  // 消息页：「优惠」「互动」照常显示，点进去是空的；红点清零，活动日历去掉
+-  function queryMessages(obj) {
+-    let ch = false;
+-    const isPromo = (x) => x && (/^(?:Promotion|Interact)$/.test(String(x.tabName)) || String(x.accountType) === "2" || String(x.accountType) === "12" || x.tabId === "1_2" || x.tabId === "1_12");
+-    if (Array.isArray(obj.topTabList)) {
+-      for (const p of obj.topTabList.filter(isPromo)) {
+-        if (p.bubblesCount || p.redPoint || p.oldBubblesCount || p.oldRedPoint) ch = true;
+-        p.bubblesCount = 0; p.oldBubblesCount = 0; p.redPoint = false; p.oldRedPoint = false;
+-        if ("msgTitle" in p) p.msgTitle = "";
+-      }
+-      const cur = typeof obj.index === "number" ? obj.topTabList[obj.index] : null;
+-      if (cur && isPromo(cur)) {
+-        if (Array.isArray(obj.msgEntityList) && obj.msgEntityList.length) { obj.msgEntityList = []; ch = true; }
+-        if (Array.isArray(obj.msgAccountList) && obj.msgAccountList.length) { obj.msgAccountList = []; ch = true; }
+-        obj.cursor = null;
+-      }
+-    }
+-    if (obj.activityCard) { obj.activityCard = null; ch = true; }
+-    if (obj.harmonyShowTabFeeds === true) { obj.harmonyShowTabFeeds = false; ch = true; }
+-    return ch;
+-  }
+-  // 点进「优惠」时右上角的「权益中心」按钮
+-  function accountButton(obj) {
+-    if (!Array.isArray(obj.button) || !obj.button.some((b) => b && (/rights\.m\.jd\.com/.test(String(b.landPageUrl || "")) || b.name === "权益中心"))) return false;
+-    obj.button = null;
+-    return true;
+-  }
+-  // 消息页抽屉不吸底、露出高度 0
+-  function msgConfig(obj) {
+-    const ab = obj.abtestResultMap;
+-    let ch = false;
+-    if (ab && ab.feedStickyBottom && ab.feedStickyBottom.result && ab.feedStickyBottom.result.hitFeedStickyBottom === "1") { ab.feedStickyBottom.result.hitFeedStickyBottom = "0"; ch = true; }
+-    if (ab && ab.feedHeightTest && ab.feedHeightTest.result && ab.feedHeightTest.result.feedHeight !== "0") { ab.feedHeightTest.result.feedHeight = "0"; ch = true; }
+-    return ch;
+-  }
+-  // 购物车：去「推荐榜单」、优惠福利券卡
+-  function cart(obj) {
+-    if (!obj.cartInfo || typeof obj.cartInfo !== "object") return false;
+-    let ch = del(obj, ["emptyCartRecommendFloor"]);
+-    if (obj.coupon && typeof obj.coupon === "object" && obj.coupon.couponId) { delete obj.coupon; ch = true; }
+-    if (obj.cartInfo.isShieldBottomRecommFlag === false) { obj.cartInfo.isShieldBottomRecommFlag = true; ch = true; }
+-    return ch;
+-  }
+-
+-  // 原生活动页：所有页面去弹出浮层；特价页只留商品流楼层
+-  function babelFloors(obj) {
+-    let ch = false;
+-    if (Array.isArray(obj.floatLayerList) && obj.floatLayerList.length) { obj.floatLayerList = []; ch = true; }
+-    if (isTejia(obj) && Array.isArray(obj.floorList)) {
+-      const feeds = obj.floorList.filter((f) => f && f.template === "feeds");
+-      if (feeds.length && feeds.length !== obj.floorList.length) { obj.floorList = feeds; ch = true; }
+-    }
+-    return ch;
+-  }
+-  // 特价页顶部分栏（推荐 / 9.9包邮 / 今日特价 / 特价二手…）只留第一个「推荐」
+-  function babelTabs(obj) {
+-    const mt = obj.upgradeMultiTab;
+-    if (!isTejia(obj) || !mt || !Array.isArray(mt.topTabList)) return false;
+-    let ch = false;
+-    if (mt.topTabList.length > 1) { mt.topTabList = mt.topTabList.slice(0, 1); mt.topTabIndex = 0; ch = true; }
+-    if (mt.tabConfig && del(mt.tabConfig, ["beckonLayerConfig"])) ch = true; // 进页面 10 秒后飘出来的动图
+-    return ch;
+-  }
+-
+-  // 首页
+-  function welcomeHome(obj) {
+-    let ch = false;
+-    const mt = obj.multipleTabs && obj.multipleTabs.content;
+-    if (mt && Array.isArray(mt.data)) {
+-      // 顶栏：首页、秒送一直在；特价、新品看开关
+-      const keep = new Set(["首页", "秒送"]);
+-      if (args.top_keep_tejia) keep.add("特价");
+-      if (args.top_keep_new) keep.add("新品");
+-      for (const tb of mt.data) {
+-        if (tb && String(tb.tabName || "").trim() === "特价" && typeof tb.url === "string") {
+-          const bc = tb.url.match(/[?&]babelChannel=([A-Za-z0-9_]+)/);
+-          if (bc && bc[1] !== readStore("JDPure_tejia_channel")) writeStore(bc[1], "JDPure_tejia_channel");
+-        }
+-      }
+-      const kept = mt.data.filter((tb) => tb && (keep.has(String(tb.tabName || "").trim()) || String(tb.tabType) === "0"));
+-      if (kept.length && kept.length !== mt.data.length) { mt.data = kept; ch = true; }
+-      // v12：「特价」「新品」的链接去掉 mTabId，直接打开商品页，不再套顶部那排分栏（推荐 / 特价二手…）
+-      for (const tb of mt.data) {
+-        if (tb && /^(?:特价|新品)$/.test(String(tb.tabName || "").trim()) && typeof tb.url === "string" && /[?&]mTabId=/.test(tb.url)) {
+-          tb.url = tb.url.replace(/([?&])mTabId=[^&#]*&?/, "$1").replace(/[?&]$/, "");
+-          ch = true;
+-        }
+-      }
+-    }
+-    // 右上角轮播活动、活动日历引导、皮肤 / 浮层
+-    if (del(obj, ["promotionTabs", "calender", "floatLayer", "topBgImgBig", "pullDownFloor", "skinConfig", "searchIcon"])) ch = true;
+-    if (Array.isArray(obj.webViewFloorList) && obj.webViewFloorList.length) { obj.webViewFloorList = []; ch = true; }
+-    // 楼层：活动卡片（hybrid）、图标（dynamicIcon，v11 整排去掉）、各种浮层，只留搜索框和商品流
+-    const DROP = new Set(["hybrid", "dynamicIcon", "bottomXview", "float", "photoCeiling", "ruleFloat", "searchIcon", "topRotate", "tabBarAtmosphere", "xview", "popWindow", "appcenter", "kingkong", "categoryTab", "category", "subTab", "navTab", "topTab", "headTab", "multiTab"]);
+-    if (filt(obj, "floorList", (fl) => fl && !DROP.has(String(fl.type || "")) && !isAd(fl))) ch = true;
+-    return ch;
+-  }
+-
+-  // 支付完成页 / 订单 / 物流页里的广告楼层
+-  function payFinish(obj) {
+-    const AD = new Set(["pay_finish_waimai_rec_floor", "pay_finish_plus_prize_floor", "pay_finish_three_gift_floor", "pay_finish_pull_weed_floor", "pay_finish_nine_box_floor", "pay_finish_compress_nineBox_floor", "pay_finish_channel_flow_floor", "pay_finish_share_growth_floor", "recommendfloor", "recommendFloor", "bannerFloor"]);
+-    const keep = (f) => f && !AD.has(String(f.mId || f.refId || f.moduleId || f.floorId || "")) && !isAd(f);
+-    let ch = filt(obj, "floors", keep);
+-    if (obj.data && filt(obj.data, "floors", keep)) ch = true;
+-    if (obj.result && filt(obj.result, "floors", keep)) ch = true;
+-    return ch;
+-  }
+-  function myOrderInfo(obj) {
+-    const AD = new Set(["bannerFloor", "bpDynamicFloor", "plusFloor", "recommendfloor", "recommendFloor", "order_detail_plant_grass", "plantGrassFloor", "waimaiRecFloor"]);
+-    return filt(obj, "floors", (f) => f && !AD.has(String(f.mId || f.refId || "")));
+-  }
+-  function deliverLayer(obj) {
+-    const AD = new Set(["banner", "jdDeliveryBanner", "recommendfloor", "recommendFloor", "order_detail_plant_grass", "plantGrassFloor"]);
+-    const a = del(obj, ["bannerInfo"]);
+-    return filt(obj, "floors", (f) => f && !AD.has(String(f.mId || f.refId || ""))) || a;
+-  }
+-
+-  // 我的页
+-  function personinfo(obj) {
+-    const DROP = new Set(["bigSaleFloor", "conciseBigSaleFloor", "conciseBigSaleTNFloor", "conciseBigSaleFloorTNLarge", "newBigSaleFloor", "newBigSaleFloorTN", "behaviorFloor", "behaviorFloor_v26", "jdmine_behavior_move", "buyOften", "newAttentionCard", "newStyleAttentionCard", "wmAttentionTN", "elder_attention", "newsFloor", "noticeFloor", "plusFloor", "recommendfloor", "recommendFloor", "recommendFloorTN", "iconToolFloor", "joyFloor", "gameFloor", "loanFloor", "financeFloor", "actionTNFloor"]);
+-    const WALLET_FLOORS = new Set(["simpleCardFloorTN", "simpleCardFloor_v26", "threeInOneFloor", "threeInOneFloor_v26", "jdmine_threeInOneFloor_v26", "newWalletIdFloor", "walletFloor", "walletFloor_v26"]);
+-    const WALLET_TPL_RE = /(?:threeInOneFloor|simpleCardFloor|walletFloor)/i;
+-    const hideWallet = !args.keep_wallet;
+-    const POP = ["commonPopup", "commonPopup_dynamic", "floatLayer", "equityTips", "equityWindows", "equityFloatLayer", "page_tips", "page_windows", "vpage_windows", "freqCardInfoList", "lottieFatigue", "lottieFatigueInfo", "sidebarXview", "dialogXview", "tipsXview", "newPlusBlackCard", "plusBlackCard", "studentCard", "titleBarIconBubble", "titleBarIconBubbleHeadGp", "serviceStripInfo"];
+-    const TN = ["cardList", "cardListStatic", "giftInfo", "lottieList", "lottieFatigue", "redDotList", "bannerList", "tipsInfo", "newsInfo", "concisePlusInfo"];
+-    if (hideWallet) TN.push("walletList");
+-    let ch = false;
+-    const isWalletFloor = (f) => {
+-      const mid = String(f.mId || ""), rid = String(f.refId || "");
+-      if (WALLET_FLOORS.has(mid) || WALLET_FLOORS.has(rid)) return true;
+-      const tc = (f.data && f.data.tnConfig) || f.tnConfig;
+-      if (tc && typeof tc === "object" && (WALLET_TPL_RE.test(String(tc.templateId || "")) || WALLET_TPL_RE.test(String(tc.url || "")))) return true;
+-      return false;
+-    };
+-    const clean = (floors) => {
+-      if (!Array.isArray(floors)) return floors;
+-      const out = [];
+-      for (const f of floors) {
+-        if (!f || typeof f !== "object") continue;
+-        if (DROP.has(String(f.mId || "")) || DROP.has(String(f.refId || ""))) { ch = true; continue; }
+-        if (hideWallet && isWalletFloor(f)) { ch = true; continue; }
+-        const d = f.data;
+-        if (d && typeof d === "object") {
+-          if (del(d, POP)) ch = true;
+-          if (Array.isArray(d.commonTips) && d.commonTips.length) { d.commonTips = []; ch = true; }
+-          if (Array.isArray(d.commonWindows) && d.commonWindows.length) { d.commonWindows = []; ch = true; }
+-          if (d.commentRemindInfo && Array.isArray(d.commentRemindInfo.infos) && d.commentRemindInfo.infos.length) { d.commentRemindInfo.infos = []; ch = true; }
+-          const td = d.tnData;
+-          if (td && typeof td === "object") {
+-            // v22：订单栏下面的「去评价」条，16.2 挂在订单楼层的 tnData 里（服务器没东西可提醒时回的就是 infos: []）
+-            if (td.commentRemindInfo && Array.isArray(td.commentRemindInfo.infos) && td.commentRemindInfo.infos.length) { td.commentRemindInfo.infos = []; ch = true; }
+-            if (del(td, TN)) ch = true;
+-            if (hideWallet && filt(td, "nodes", (n) => !(n && Array.isArray(n.walletList)))) ch = true;
+-            // v11：资产栏里的「秒送」券入口
+-            if (filt(td, "equityList", (q) => !(q && q.functionId === "couponMiaoSong"))) ch = true;
+-          }
+-          // v11：右上角「设置」上冒出来的「工具」气泡
+-          const nav = d.topNavigationBar;
+-          if (nav && Array.isArray(nav.settingInfos)) for (const s of nav.settingInfos) if (s && s.redDot && s.redDot.bubbleText) { delete s.redDot; ch = true; }
+-        }
+-        out.push(f);
+-      }
+-      return out;
+-    };
+-    if (Array.isArray(obj.floors)) obj.floors = clean(obj.floors);
+-    if (obj.others && Array.isArray(obj.others.floors)) obj.others.floors = clean(obj.others.floors);
+-    if (del(obj, ["titleBarIconBubble", "titleBarIconBubbleHeadGp", "equityTips", "equityWindows", "equityFloatLayer"])) ch = true;
+-    return ch;
+-  }
+-
+-  // 设置页：最上面加「去广告设置」入口；头像卡片里「我的生活 · 重要的人…」去掉
+-  function myjdSet(obj) {
+-    if (!Array.isArray(obj.floors)) return false;
+-    let ch = false;
+-    const menu = obj.floors.find((f) => f && f.data && Array.isArray(f.data.nodes) && f.data.nodes.some((n) => n && n.functionId === "tongyong")) ||
+-      obj.floors.find((f) => f && f.tnConfig && /setting_menu/.test(String(f.tnConfig.templateId || "")) && f.data && Array.isArray(f.data.nodes));
+-    if (menu && !menu.data.nodes.some((n) => n && n.functionId === "jdpureSetting")) {
+-      const ref = menu.data.nodes.find((n) => n && n.functionId === "tongyong") || menu.data.nodes[0] || {};
+-      menu.data.nodes.unshift({
+-        functionId: "jdpureSetting", icon: ref.icon || "", iconDark: ref.iconDark || ref.icon || "",
+-        title: { color: (ref.title && ref.title.color) || "#2e2e2e", value: "去广告设置" },
+-        subtitle: { color: (ref.subtitle && ref.subtitle.color) || "#848484", value: "JDPure 模块开关" },
+-        showRedDot: 0, redDotType: 0, updateRedDotTime: 0, jumpStyle: 1,
+-        jumpInfo: { jumpType: 1, needLogin: 0, jumpUrl: "https://pro.m.jd.com/jdpure/settings" }
+-      });
+-      ch = true;
+-    }
+-    for (const f of obj.floors) {
+-      const nodes = f && f.data && Array.isArray(f.data.nodes) ? f.data.nodes : [];
+-      for (const n of nodes) if (n && typeof n === "object" && "lifeInfo" in n) { delete n.lifeInfo; ch = true; }
+-    }
+-    return ch;
+-  }
+-
+-  // 「逛」页只留「关注」分栏（底栏「逛」本身是主程序写死的，去不掉）
+-  function discovery(obj) {
+-    if (!Array.isArray(obj.indexBanner)) return false;
+-    const kept = obj.indexBanner.filter((b) => b && String(b.title || "").trim() === "关注");
+-    if (!kept.length || kept.length === obj.indexBanner.length) return false;
+-    kept[0].redPointStatus = 0;
+-    obj.indexBanner = kept; obj.defaultTabId = String(kept[0].id); obj.redShowTabId = "";
+-    return true;
+-  }
+-  function newCustomerHb(obj) {
+-    const d = obj.data;
+-    if (!d || typeof d !== "object") return false;
+-    del(d, ["popAlertInfo", "popSignInfo", "flipDownInfo", "layerConfigInfo", "layerGoldCoinCapsuleInfo", "newCustomerSignPopInfo", "popTipInfo", "guideDto", "interactiveInfoParam"]);
+-    d.isShow = 0; d.popHb = "0"; d.floatType = 0; d.desktopWidgetFlag = false;
+-    return true;
+-  }
+-
+-  // v11：搜索页底部「京东热榜 / 今日热搜 / 数码极客…」榜单（京东和秒送的搜索页都是这个接口），「搜索发现」不动
+-  function hotSearchTerms(obj) {
+-    if (!Array.isArray(obj.data) || !obj.data.length) return false;
+-    obj.data = [];
+-    return true;
+-  }
+-
+-  // v13：从 JSON 文本里剪掉 "key":{...}（连同一个逗号），只认对象值；找不到或结构不对就原样返回。
+-  //      商品页底部「您有 1 个红包即将过期，快去使用吧」黄条 = tnOverlayDataMap.BottomTipBar
+-  function cutKey(text, key) {
+-    const m = new RegExp('"' + key + '"\\s*:\\s*\\{').exec(text);
+-    if (!m) return text;
+-    let i = m.index + m[0].length, depth = 1, inStr = false;
+-    for (; i < text.length && depth; i++) {
+-      const ch = text.charCodeAt(i);
+-      if (inStr) { if (ch === 92) i++; else if (ch === 34) inStr = false; }
+-      else if (ch === 34) inStr = true;
+-      else if (ch === 123) depth++;
+-      else if (ch === 125) depth--;
+-    }
+-    if (depth) return text;
+-    let a = m.index, b = i;
+-    let j = b; while (j < text.length && /\s/.test(text[j])) j++;
+-    if (text[j] === ",") b = j + 1;
+-    else { let k = a - 1; while (k >= 0 && /\s/.test(text[k])) k--; if (text[k] === ",") a = k; else if (!(text[k] === "{" && text[j] === "}")) return text; }
+-    return text.slice(0, a) + text.slice(b);
+-  }
+-  // v13：商品页右上角分享键上冒出来的「领福利」气泡（分享裂变活动），分享本身不受影响
+-  function shareBubble(obj) {
+-    const d = obj.data;
+-    if (!d || typeof d !== "object" || !d.bubbleTextContent) return false;
+-    d.bubbleTextContent = ""; d.redDotStatus = 0; d.hitActivity = false; d.isHitActivity = false;
+-    return true;
+-  }
+-
+-  // v20：订单列表每单下面的引导横条（领购物券、PLUS 权益兑换），按订单号挂在 data.guide 里，整张清空；订单本身和按钮不在这个接口里
+-  function orderListGuide(obj) {
+-    const d = obj.data;
+-    if (!d || typeof d !== "object" || !d.guide || typeof d.guide !== "object" || !Object.keys(d.guide).length) return false;
+-    d.guide = {};
+-    return true;
+-  }
+-
+-  // 秒送页（hours_home）
+-  function hoursHome(obj) {
+-    const r = obj.result;
+-    if (!r) return false;
+-    let ch = false;
+-    const sf = r.config && r.config.searchFloor;
+-    if (sf && Array.isArray(sf.data)) for (const s of sf.data) if (s && "searchWords" in s) { delete s.searchWords; ch = true; }
+-    // 顶部图标（floorStyle 37）和运营标签横条整排去掉；v22：京东 App 里设置页打开「秒送 · 保留顶部两排按钮」时这两样都留着（京东外卖 App 不受开关影响）
+-    const keepTop = !!args.ms_keep_ziti && !/JDWaimai/i.test(ua);
+-    if (filt(r, "data", (x) => x && (keepTop || (String(x.floorStyle) !== "37" && !(x.tnConfigVO && x.tnConfigVO.businessCode === "nearby_HourlyGo_Operation_Tags"))) && !isAd(x))) ch = true;
+-    // v11：独立秒送页顶部「常点 · 首页 · 购物」去掉「常点」
+-    const tt = r.config && r.config.topTabFloor;
+-    if (tt && Array.isArray(tt.data) && tt.data.length > 1) {
+-      const kept = tt.data.filter((t) => !(t && String(t.tabName || t.name || "").trim() === "常点"));
+-      if (kept.length && kept.length !== tt.data.length) {
+-        if (!kept.some((t) => t && t.selectFlag)) { const home = kept.find((t) => t && String(t.tabName) === "首页"); if (home && "selectFlag" in home) home.selectFlag = 1; }
+-        tt.data = kept; ch = true;
+-      }
+-    }
+-    return ch;
+-  }
+-  // 外卖首页信息流（hours_feeds_xxxx）
+-  function hoursFeeds(obj) {
+-    const r = obj.result;
+-    if (!r) return false;
+-    let ch = false;
+-    // 「钓个外卖 · 再享6折 · 领券中心 · 签到领券」横条（92 / Operation_Tags）、「超级补贴」（38 / HotProductFloor）
+-    // v21：设置页的两个开关打开时，对应那层不算要去的（下面只对京东 App 删，京东外卖 App 这两层一直保留）
+-    const keepZiti = !!args.ms_keep_ziti, keepButie = !!args.ms_keep_butie;
+-    const isAdFloor = (x) => {
+-      const bc = String((x && x.tnConfigVO && x.tnConfigVO.businessCode) || "");
+-      if (!x) return false;
+-      if (bc === "HourlyGo_HotProductFloor") return !keepButie;
+-      return (String(x.floorStyle) === "92" || bc === "nearby_HourlyGo_Operation_Tags") && !keepZiti;
+-    };
+-    // v16：京东外卖 App 里这两层原样保留（删空会让筛选栏盖住第一家店，留空壳又多一条白条）；京东 App 的秒送页照旧去掉
+-    const hcf = r.homeChannelFloorVOS;
+-    if (!/JDWaimai/i.test(ua) && Array.isArray(hcf) && hcf.some(isAdFloor)) {
+-      r.homeChannelFloorVOS = hcf.filter((x) => x && !isAdFloor(x));
+-      ch = true;
+-    }
+-    // v11：插在店铺中间的横幅（今日特价 / 偏好助手 = type 220 CMS_Banner）、超市穿插（type 210 Retail_Hot_Products）
+-    if (Array.isArray(r.feedsDataList)) {
+-      for (const tab of r.feedsDataList) {
+-        if (!tab || !Array.isArray(tab.feedsDataVOList)) continue;
+-        const before = tab.feedsDataVOList.length;
+-        const kept = tab.feedsDataVOList.filter(isStoreItem);
+-        if (kept.length && kept.length !== before) {
+-          tab.feedsDataVOList = kept;
+-          if ("feedsTabDataSize" in tab) tab.feedsTabDataSize = typeof tab.feedsTabDataSize === "number" ? kept.length : String(kept.length); // 条数和列表对上（原来是字符串）
+-          ch = true;
+-        }
+-      }
+-    }
+-    return ch;
+-  }
+-  // 店铺流里插播的横幅（今日特价 / 偏好助手 = CMS_Banner）、超市穿插（Retail_Hot_Products）
+-  function isStoreItem(x) {
+-    return !!x && !/^HourlyGo_(?:CMS_Banner|Retail_Hot_Products\w*)$/.test(String((x.tnConfigVO && x.tnConfigVO.businessCode) || ""));
+-  }
+-  // v12：往下滑翻页（hours_feeds_page，第 2 页起）同样去插播；feedsTabDataSize 是累计条数，删几条就减几条
+-  function hoursFeedsPage(obj) {
+-    const r = obj.result;
+-    if (!r || !Array.isArray(r.data)) return false;
+-    const kept = r.data.filter(isStoreItem);
+-    const n = r.data.length - kept.length;
+-    if (!n || !kept.length) return false;
+-    r.data = kept;
+-    if (r.feedsTabDataSize != null && !isNaN(Number(r.feedsTabDataSize))) {
+-      const v = Math.max(0, Number(r.feedsTabDataSize) - n);
+-      r.feedsTabDataSize = typeof r.feedsTabDataSize === "number" ? v : String(v);
+-    }
+-    return true;
+-  }
+-  function wmHome(obj) {
+-    if (!Array.isArray(obj.floors)) return false;
+-    // v12：「每日赚钱 · 超级月卡 · 领券中心 · 亲密卡 · 签到领券」那一排 = newIconfloorTN
+-    const keepWallet = !!args.keep_wallet;
+-    const isWmWallet = (f) => f.mId === "newWalletIdFloor" || f.refId === "newWalletIdFloor" || /walletFloor|threeInOneFloor|simpleCardFloor/i.test(String((f.data && f.data.tnConfig && f.data.tnConfig.templateId) || ""));
+-    obj.floors = obj.floors.filter((f) => f && (keepWallet || !isWmWallet(f)) && f.mId !== "recommendfloor" && f.refId !== "newIconfloorTN");
+-    const TNW = keepWallet ? ["newsInfo", "cardList", "cardListStatic"] : ["newsInfo", "cardList", "cardListStatic", "walletList"];
+-    for (const f of obj.floors) if (f.data && f.data.tnData) del(f.data.tnData, TNW);
+-    return true;
+-  }
+-  function dianping(obj) {
+-    const d = obj.data;
+-    if (!d || !(d.tabList || d.searchDTO || d.wishlistDTO)) return false;
+-    let ch = false;
+-    if (d.searchDTO && del(d.searchDTO, ["searchWords"])) ch = true;
+-    if (d.wishlistDTO && del(d.wishlistDTO, ["bubbleTip"])) ch = true;
+-    if (Array.isArray(d.tabList)) {
+-      d.tabList = d.tabList.filter((t) => t && (t.code === "recommendation" || t.code === "find_food")).map((t) => {
+-        if (t.code === "recommendation" && Array.isArray(t.dpHomeFeedTabResultDTOList)) t.dpHomeFeedTabResultDTOList = t.dpHomeFeedTabResultDTOList.slice(0, 2);
+-        t.dpHomeBannerResultDTOList = [];
+-        return t;
+-      });
+-      ch = true;
+-    }
+-    return ch;
+-  }
+-  function tabHomeInfo(obj) { return obj.result ? del(obj.result, ["iconInfo", "roofTop"]) : false; }
+-  function floorDataForColor(obj) {
+-    if (!obj.CHANNEL_FLOOR_RES || !obj.CHANNEL_FLOOR_RES.itemDataMap) return false;
+-    obj.CHANNEL_FLOOR_RES.itemDataMap = {};
+-    return true;
+-  }
+-
+-  // ───────────────────────── 本地设置页 ─────────────────────────
+-  // 京东「设置 → 去广告设置」打开 https://pro.m.jd.com/jdpure/settings：请求阶段直接返回页面，不连京东服务器；
+-  // 保存 POST /jdpure/save 写进 Surge 本地存储 JDPure_settings，/jdpure/reset 删掉它，回到模块参数
+-  function settingsPage() {
+-    const ITEMS = [
+-      { k: "top_keep_tejia", n: "首页顶栏保留「特价」", d: "关掉就没有特价页" },
+-      { k: "top_keep_new", n: "首页顶栏保留「新品」" },
+-      { k: "keep_wallet", n: "「我的」页保留钱包", d: "白条、金条、银行卡、钱包那一栏，京东和京东外卖都算" },
+-      { k: "ms_keep_ziti", n: "秒送 · 保留顶部两排按钮", d: "自营秒送、外卖、超市秒送、咖啡奶茶、买药秒送，京东旅行、自提、领券中心…那两排；只管京东 App" },
+-      { k: "ms_keep_butie", n: "秒送 · 保留超级补贴", d: "秒送页的「超级补贴」商品楼层；只管京东 App（京东外卖 App 本来就留着）" }
+-    ];
+-    const reply = (status, type, b) => echo(status, { "Content-Type": type, "Cache-Control": "no-store, no-cache, must-revalidate" }, b);
+-    const readReqJson = () => {
+-      if (!$request) return null;
+-      let raw = typeof $request.body === "string" ? $request.body : "";
+-      if (!raw && $request.bodyBytes) {
+-        try {
+-          const u8 = $request.bodyBytes instanceof Uint8Array ? $request.bodyBytes : new Uint8Array($request.bodyBytes);
+-          if (typeof TextDecoder !== "undefined") raw = new TextDecoder("utf-8").decode(u8);
+-          else { let s = ""; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); raw = decodeURIComponent(escape(s)); }
+-        } catch (_) { raw = ""; }
+-      }
+-      if (!raw) return null;
+-      try { const o = JSON.parse(raw); return o && typeof o === "object" ? o : null; } catch (_) { return null; }
+-    };
+-    if (/\/jdpure\/save(?:\?|$)/.test(url)) {
+-      const inc = readReqJson() || {};
+-      const qIdx = url.indexOf("?");
+-      if (qIdx >= 0) {
+-        for (const pair of url.slice(qIdx + 1).split("&")) {
+-          const eq = pair.indexOf("=");
+-          if (eq <= 0) continue;
+-          let k = pair.slice(0, eq), v = pair.slice(eq + 1);
+-          try { k = decodeURIComponent(k); v = decodeURIComponent(v); } catch (_) {}
+-          if (k && v !== "") inc[k] = Number(v) ? 1 : 0;
+-        }
+-      }
+-      const clean = {};
+-      for (const it of ITEMS) if (it.k in inc) clean[it.k] = Number(inc[it.k]) ? 1 : 0;
+-      if (!Object.keys(clean).length) return reply(400, "application/json", '{"ok":false}');
+-      const payload = JSON.stringify(clean);
+-      writeStore(payload, SETTINGS_KEY);
+-      let ok = true;
+-      if (store) {
+-        try {
+-          const check = JSON.parse(readStore(SETTINGS_KEY) || "null");
+-          ok = !!check && ITEMS.every((it) => !(it.k in clean) || Number(check[it.k]) === clean[it.k]);
+-        } catch (_) { ok = false; }
+-      }
+-      return reply(ok ? 200 : 400, "application/json", JSON.stringify({ ok, cur: clean }));
+-    }
+-    if (/\/jdpure\/reset(?:\?|$)/.test(url)) { writeStore(null, SETTINGS_KEY); return reply(200, "application/json", '{"ok":true}'); }
+-    const data = JSON.stringify({ items: ITEMS, cur: args, saved: !!saved, qx: IS_QX, loon: IS_LOON }).replace(/</g, "\\u003c");
+-    const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>去广告设置</title><style>' +
+-      ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--acc:#ff3b30}' +
+-      '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--line:#38383a}}' +
+-      '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:16px -apple-system,"PingFang SC",sans-serif;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}' +
+-      '.card{background:var(--card);border-radius:12px;overflow:hidden;margin-top:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}.row:first-child{border-top:0}' +
+-      '.d{font-size:12px;color:var(--sub);margin-top:3px}.sw{position:relative;width:51px;height:31px;flex:none}.sw input{display:none}' +
+-      '.sw i{position:absolute;inset:0;border-radius:31px;background:var(--line)}.sw i:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .15s}' +
+-      '.sw input:checked+i{background:#34c759}.sw input:checked+i:after{transform:translateX(20px)}' +
+-      '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg)}' +
+-      '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600;white-space:nowrap}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
+-      '.note{font-size:12px;color:var(--sub);margin:8px 4px}#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none}' +
+-      '</style></head><body><div class="note" id="src"></div><div class="card" id="app"></div>' +
+-      '<div class="note">首页底栏左边的 AI 助手「东东」：在京东「我的 → 设置 → 通用」里关掉「APP底部AI入口」就没了（模块改不了它）。<br>其余去广告功能一直开着。保存后把京东划掉重新打开生效；这里的设置优先于 Surge / Loon 里的参数，点「恢复默认」回到模块或插件参数（Quantumult X 没有模块参数，回到默认）。</div>' +
+-      '<div class="bar"><button class="reset" id="reset">恢复默认</button><button class="save" id="save">保存</button></div><div id="toast"></div>' +
+-      '<script>var D=' + data + ';var V={};var CBS={};D.items.forEach(function(it){V[it.k]=D.cur[it.k]?1:0});' +
+-      'var src=document.getElementById("src");src.textContent=D.saved?"当前用的是这里保存过的设置":(D.qx?"当前用的是默认设置":(D.loon?"当前用的是 Loon 插件参数":"当前用的是 Surge 模块参数"));' +
+-      'var app=document.getElementById("app");D.items.forEach(function(it){var r=document.createElement("div");r.className="row";' +
+-      'var t=document.createElement("div");t.textContent=it.n;if(it.d){var s=document.createElement("div");s.className="d";s.textContent=it.d;t.appendChild(s)}r.appendChild(t);' +
+-      'var l=document.createElement("label");l.className="sw";var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!V[it.k];CBS[it.k]=cb;cb.onchange=function(){V[it.k]=cb.checked?1:0};' +
+-      'l.appendChild(cb);l.appendChild(document.createElement("i"));r.appendChild(l);app.appendChild(r)});' +
+-      'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1600)}' +
+-      'document.getElementById("save").onclick=function(){D.items.forEach(function(it){if(CBS[it.k])V[it.k]=CBS[it.k].checked?1:0});var qs=D.items.map(function(it){return encodeURIComponent(it.k)+"="+(V[it.k]?1:0)}).join("&")+"&_t="+Date.now();fetch("/jdpure/save?"+qs,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(V)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){if(j.cur)D.items.forEach(function(it){if(it.k in j.cur){V[it.k]=j.cur[it.k]?1:0;if(CBS[it.k])CBS[it.k].checked=!!V[it.k]}});toast("已保存，重开京东生效");src.textContent="当前用的是这里保存过的设置"}else{toast("保存失败")}}).catch(function(){toast("保存失败：代理软件没接住请求")})};' +
+-      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}fetch("/jdpure/reset?_t="+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){toast("已恢复默认，重开京东生效");setTimeout(function(){location.replace("/jdpure/settings?_t="+Date.now())},700)}else{toast("恢复默认失败")}}).catch(function(){toast("恢复默认失败：代理软件没接住请求")})};' +
+-      '</script></body></html>';
+-    return reply(200, "text/html; charset=utf-8", html);
+-  }
+-}
+-try { jdpure(); } catch (_) { $done({}); }
+
+```
+</details>
+- 处理 res/vendor/parsed/Hey-sayiwanna/js/JDPure.v22.js · 删除成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,1383 +0,0 @@
+-// JDPure.v22.js — 京东 16.2+ / 京东外卖 界面精简与去广告脚本 (Hey-sayiwanna)
+-// v22：「秒送 · 保留自提横条」改成「秒送 · 保留顶部两排按钮」：打开后京东 App 秒送页顶部「自营秒送 · 外卖 · 超市秒送…自提 · 领券中心…」两排按钮
+-//      （hours_home 的 floorStyle 37）连同运营标签横条一起保留（实测这个账号的秒送页根本没有单独的「自提更省」横条，自提在按钮里）；
+-//      两个秒送开关只管京东 App，京东外卖 App 不管开没开都和 v20 一样；
+-//      「我的」页订单栏下面的「外卖口味如何？发表评价分享购物体验 · 去评价」条（订单楼层 tnData.commentRemindInfo）去掉
+-// v21：「去广告设置」页新增两个开关（只在设置页里，不进模块参数，默认关 = 和 v20 一样）：
+-//      秒送 · 保留自提横条：秒送页「自提更省 · 领券中心 · 签到领豆」那一排（hours_home / hours_feeds 的 Operation_Tags、floorStyle 92）原样保留；
+-//      秒送 · 保留超级补贴：秒送页「超级补贴」楼层（hours_feeds 的 HourlyGo_HotProductFloor）原样保留；其余净化一概不变
+-// v20：订单列表每单下面的「恭喜您获得 x 元京东购物券 · 去领券」「PLUS 京东家政保洁服务免费兑换 · 解锁权益」横条去掉（queryListAsyncInfo 的 guide）；
+-//      撤掉 v19 的「去掉首页东东」开关：实测删掉底栏配置里的东东没用，它由京东自己的「我的 → 设置 → 通用 → APP底部AI入口」开关控制，设置页里写了说明
+-// v19：订单页顶部「送您 500 元个人补贴金」横幅本地回空（obtainBffGrowingInfo）；首页商品流接口改名 uniformRecommend9c，跟上，「惊喜优惠券」等卡片照旧去掉；
+-//      提速省内存：basicConfig（约 750 KB）不再整包解析再生成，只把要改的十来个小段取出来改完原样拼回；其他页的商品流（订单页、商品页下面的推荐）不解析直接放行
+-// v18（钱包开关修复）：补齐京东 16.2 新架构三合一钱包楼层（threeInOneFloor_v26 / jdmine_threeInOneFloor_v26）识别与本地楼层缓存关闭；
+-//      设置页保存与恢复默认改为 URL 参数 + 请求体双通道（兼容 QX bodyBytes 与 echo-response）并校验读写回显，彻底解决钱包开了关不掉的问题
+-// v18（含 Loon 兼容）：新增 Loon 插件（JDPure.plugin）与 Quantumult X 原生兼容：支持 Loon 的对象型 $argument 开关绑定、$loon 平台识别与 $persistentStore.write(null, key) 标准重置删除；Surge 与 Quantumult X 行为不变
+-// v18：同一份脚本兼容 Quantumult X（JDPure.qx.conf）：本地存储走 $prefs，设置页 / 本地应答按 QX 的 $done 格式返回；
+-//      Surge 里 Map Local 本地应答的几个弹窗 / 角标 / 搜索框推广接口，QX 里改由本脚本按同样内容应答。Surge 下行为不变
+-// v17：新增开关「我的页保留钱包」（默认关）：打开后京东「我的」的钱包栏（白条 / 金条 / 银行卡 / 钱包）和京东外卖「我的」的钱包楼层原样保留
+-// v16：京东外卖 App 首页顶部「钓个外卖」横条和「超级补贴」恢复原样（v15 的空楼层占位会多出一条白条），京东 App 秒送页照旧去掉
+-// v15：修京东外卖 App 首页第一家店被筛选栏盖住（外卖首页顶部楼层删空后 App 排版算错，现在留一个内容为空的楼层占位）
+-// v14：新品页连分页懒加载的楼层也一起藏（页面数据里的 paginationFlrs 名单）；外卖首页 / 翻页、搜索热榜先看有没有要去的东西，没有就不解析；
+-//      模块里把商品曝光 / 广告点击上报（sh.jd.com、ccc-x.jd.com）本地回成功，jddebug.com 探测域名直接解析到 0.0.0.0，不再等 DNS 超时
+-// v13：商品页去底部「您有 1 个红包即将过期」黄条（wareBusiness 的 BottomTipBar）和分享键上的「领福利」气泡（queryWechatDomainActivity_jsf）；
+-//      新品页改成「只藏不删」：v12 把楼层从页面数据里删掉，和服务器先渲染好的页面对不上，商品流顶上的分类就只剩文字了；
+-//      现在页面数据只去悬浮广告，其余楼层用样式藏起来；秒送购物页去右下角「下单返现」悬浮窗；
+-//      商品详情请求去掉 available-dictionary 头（模块里），服务器就不会回 Surge 解不开的字典压缩（dcb），脚本才处理得到
+-// v12：外卖「我的」去「每日赚钱 · 超级月卡 · 领券中心 · 亲密卡 · 签到领券」一排；
+-//      首页顶栏「特价」「新品」直接打开商品页，不再套多分栏容器（顶部「推荐 / 特价二手」「新品推荐 / 新奇集市…」那排没了）；
+-//      新品页只留商品流，去掉新发布 / 十点抢新 / 尖货抽签 / 天天领红包和悬浮广告；
+-//      秒送翻页接口 hours_feeds_page 也去插播横幅；
+-//      试关京东私有加密通道（basicConfig JDCronet 开关）：外卖往下滑时翻页请求先走私有通道被拒、要等十来秒才改走 HTTPS，就是「加载中」卡住的原因
+-// v11：只剩两个开关（顶栏保留「特价」「新品」），首页图标、特价分栏、搜索热榜、秒送常点 / 购物页图标 / 外卖横条全去，按 functionId 分发
+-// 整个脚本包在 try 里：任何意外都直接放行原响应，绝不让 Surge 干等到超时（那样 App 会卡住）
+-function jdpure() {
+-  const url = ($request && $request.url) || "";
+-  const ua = (() => {
+-    const h = ($request && $request.headers) || {};
+-    for (const k of Object.keys(h))
+-      if (k.toLowerCase() === "user-agent") return String(h[k]);
+-    return "";
+-  })();
+-
+-  // 1. 开关：Surge 参数 → 京东「设置 → 去广告设置」里保存的值（优先）
+-  const args = {
+-    top_keep_tejia: 1,
+-    top_keep_new: 0,
+-    keep_wallet: 0,
+-    ms_keep_ziti: 0,
+-    ms_keep_butie: 0
+-  };
+-  const ARG_MAP = {
+-    "顶栏保留特价": "top_keep_tejia",
+-    "顶栏保留新品": "top_keep_new",
+-    top_keep_tejia: "top_keep_tejia",
+-    top_keep_new: "top_keep_new",
+-    "我的保留钱包": "keep_wallet",
+-    keep_wallet: "keep_wallet"
+-  };
+-  const IS_LOON = typeof $loon !== "undefined";
+-  const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !==
+-    "undefined" && typeof $persistentStore === "undefined"));
+-  const store = typeof $persistentStore !== "undefined" ? {
+-    read: (k) => $persistentStore.read(k),
+-    write: (v, k) => $persistentStore.write(v === "" || v == null ? null :
+-      String(v), k)
+-  } : typeof $prefs !== "undefined" ? {
+-    read: (k) => $prefs.valueForKey(k),
+-    write: (v, k) => {
+-      if (v === "" || v == null) {
+-        try {
+-          $prefs.setValueForKey("", k);
+-        } catch (_) {}
+-        try {
+-          return $prefs.removeValueForKey(k);
+-        } catch (_) {
+-          return true;
+-        }
+-      }
+-      return $prefs.setValueForKey(String(v), k);
+-    }
+-  } : null;
+-  // 本地应答：Surge / Loon 用 {response:{status:200}}，QX 的 script-echo-response 用 {status:"HTTP/1.1 200 OK"}
+-  const STATUS_TEXT = {
+-    200: "OK",
+-    400: "Bad Request"
+-  };
+-  const echo = (status, headers, b) => IS_QX ?
+-    $done({
+-      status: "HTTP/1.1 " + status + " " + (STATUS_TEXT[status] || "OK"),
+-      headers,
+-      body: b
+-    }) :
+-    $done({
+-      response: {
+-        status,
+-        headers,
+-        body: b
+-      }
+-    });
+-  const readStore = (k) => {
+-    try {
+-      return store ? store.read(k) : null;
+-    } catch (_) {
+-      return null;
+-    }
+-  };
+-  const writeStore = (v, k) => {
+-    try {
+-      if (store) store.write(v, k);
+-    } catch (_) {}
+-  };
+-  const applyArgVal = (rawK, rawV) => {
+-    const key = ARG_MAP[rawK];
+-    if (!key || rawV === undefined || rawV === null || rawV === "") return;
+-    if (typeof rawV === "boolean") {
+-      args[key] = rawV ? 1 : 0;
+-      return;
+-    }
+-    const s = String(rawV).trim();
+-    if (!s || s.startsWith("{{{")) return;
+-    if (s === "true") {
+-      args[key] = 1;
+-      return;
+-    }
+-    if (s === "false") {
+-      args[key] = 0;
+-      return;
+-    }
+-    args[key] = Number(s) ? 1 : 0;
+-  };
+-  if (typeof $argument === "object" && $argument !== null) {
+-    for (const k of Object.keys($argument)) applyArgVal(k, $argument[k]);
+-  } else if (typeof $argument === "string" && $argument) {
+-    const trimmed = $argument.trim();
+-    if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
+-      try {
+-        const parsedArg = JSON.parse(trimmed);
+-        if (parsedArg && typeof parsedArg === "object") {
+-          for (const k of Object.keys(parsedArg)) applyArgVal(k, parsedArg[k]);
+-        }
+-      } catch (_) {}
+-    } else {
+-      for (const pair of $argument.split("&")) {
+-        const eq = pair.indexOf("=");
+-        if (eq <= 0) continue;
+-        let k = pair.slice(0, eq).trim(),
+-          v = pair.slice(eq + 1).trim();
+-        try {
+-          k = decodeURIComponent(k);
+-          v = decodeURIComponent(v);
+-        } catch (_) {}
+-        applyArgVal(k, v);
+-      }
+-    }
+-  }
+-  const SETTINGS_KEY = "JDPure_settings";
+-  let saved = null;
+-  try {
+-    const raw = readStore(SETTINGS_KEY);
+-    if (raw) saved = JSON.parse(raw);
+-  } catch (_) {
+-    saved = null;
+-  }
+-  if (saved && typeof saved === "object")
+-    for (const k of Object.keys(args))
+-      if (k in saved) args[k] = Number(saved[k]) ? 1 : 0;
+-
+-  // 2. 请求阶段：本地设置页；以及（QX 用）Surge 里由 Map Local 本地应答的几个接口
+-  if (typeof $response === "undefined") {
+-    if (/^https?:\/\/pro\.m\.jd\.com\/jdpure\//.test(url))
+-return settingsPage();
+-    const lm = url.match(/[?&]functionId=([^&#]+)/);
+-    const lfid = lm ? lm[1] : "";
+-    const LOCAL = [
+-      [/^(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)$/,
+-        '{"code":"0","subCode":"0","isShow":"0","msg":"success","result":{},"success":true}'
+-      ],
+-      [/^cornerCarousel$/,
+-        '{"code":"0","bizCode":"0","message":"success","data":{"cornerInfoList":[]}}'
+-      ],
+-      [/^getBubbleInfo$/, '{"code":"0","result":[]}'],
+-      [/^searchBoxWord$/, '{"code":"0","data":[],"list":[]}'],
+-      [/^search_recommendRanking$/, '{"code":"0","result":[]}'],
+-      [/^cfc_traces$/, '{"result":"请求成功","resultCode":"1"}'],
+-      [/^obtainBffGrowingInfo$/,
+-        '{"code":0,"data":{"floorList":[]},"success":true,"message":"success"}'
+-      ]
+-    ];
+-    for (const [re, b] of LOCAL)
+-      if (re.test(lfid)) return echo(200, {
+-        "Content-Type": "application/json"
+-      }, b);
+-    return $done({});
+-  }
+-  const body = $response && typeof $response.body === "string" ? $response
+-    .body : "";
+-  if (body.length < 10) return $done({});
+-
+-  // 3. H5 活动页（秒送「购物」页 / 新品页）
+-  if (
+-    /\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\//
+-    .test(url)) return h5Page();
+-
+-  const m = url.match(/[?&]functionId=([^&#]+)/);
+-  let fid = m ? m[1] : "";
+-  try {
+-    fid = decodeURIComponent(fid);
+-  } catch (_) {}
+-  // 商品详情（约 200 KB，下单主流程）不整包解析再生成，只把「BottomTipBar」这一段原样剪掉，其余一个字节都不动
+-  if (fid === "wareBusiness") {
+-    const cut = cutKey(body, "BottomTipBar");
+-    return $done(cut === body ? {} : {
+-      body: cut
+-    });
+-  }
+-  // v19：basicConfig 约 750 KB，整包解析再生成又慢又占内存（三个大接口同时到时 Surge 容易爆内存），只改要改的那几小段
+-  if (fid === "basicConfig") {
+-    const out = patchBasicConfig(body);
+-    return $done(out === body ? {} : {
+-      body: out
+-    });
+-  }
+-  // v19：商品流接口只动首页 / 特价页 / 购物车 / 消息页抽屉，其余（订单页、商品页下面的推荐，常常 200 KB）看一眼就放行，不解析
+-  if (/^uniformRecommend/.test(fid) && !/[?&]appid=MessageCenter(?:&|$)/i.test(
+-      url)) {
+-    const wanted = /^uniformRecommend(?:6|93|9[a-z]?)$/.test(fid) ||
+-      (fid === "uniformRecommend" && (body.indexOf("recommend_message_tab") >=
+-        0 || (body.indexOf('"userFlagInfo"') >= 0 && body.indexOf(
+-          '"isRetry"') >= 0)));
+-    if (!wanted) return $done({});
+-  }
+-  const H = handlers();
+-  const handler = (Object.prototype.hasOwnProperty.call(H, fid) && H[fid]) || (
+-    /^uniformRecommend/.test(fid) ? recommend : /^hours_feeds_\d+$/.test(
+-    fid) ? hoursFeeds : /^queryMessages/.test(fid) ? queryMessages :
+-    /^(?:payFinish|getPayFinish)\w*$/.test(fid) ? payFinish :
+-    /^(?:dp|dianping)/.test(fid) ? dianping : null);
+-  if (!handler) return $done({});
+-  // 大响应先看一眼有没有要改的东西，没有就不解析
+-  const NEED = {
+-    queryWechatDomainActivity_jsf: /bubbleTextContent/,
+-    hotSearchTerms: /"rankName"/,
+-    hours_feeds_page: /CMS_Banner|Retail_Hot_Products/
+-  };
+-  const need = NEED[fid] || (/^hours_feeds_\d+$/.test(fid) ?
+-    /Operation_Tags|HotProductFloor|CMS_Banner|Retail_Hot_Products|"floorStyle":"?92\b/ :
+-    null);
+-  if (need && !need.test(body)) return $done({});
+-  const c = body.charAt(0) === "{" ? "{" : body.trimStart().charAt(0);
+-  if (c !== "{") return $done({});
+-  let obj;
+-  try {
+-    obj = JSON.parse(body);
+-  } catch (_) {
+-    return $done({});
+-  }
+-  if (!obj || typeof obj !== "object") return $done({});
+-  let changed = false;
+-  try {
+-    changed = handler(obj) === true;
+-  } catch (_) {
+-    changed = false;
+-  }
+-  return $done(changed ? {
+-    body: JSON.stringify(obj)
+-  } : {});
+-
+-  // ───────────────────────── H5 页 ─────────────────────────
+-  // 页面是服务器先渲染好再由页面脚本接管的，楼层不能从数据里删（删了对不上，样式会乱），只用样式藏：
+-  //   购物页：顶部两排图标（class=quickLinks）；新品页：除商品流（providerData 里带 tabList 的那层）以外的楼层（class=module_楼层号）。
+-  // 悬浮广告（「下单返现」「赢明星红包」）不在服务器渲染的页面里，可以安全地从数据里去掉
+-  function h5Page() {
+-    if (body.includes("jdpure-h5")) return $done({});
+-    const shop = url.includes("3qiRpDyYgnnYFbuzuTatBgbKdtFr");
+-    const hide = shop ? [".quickLinks"] : [];
+-    let out = body;
+-    const mark = "window.__react_data__ = ";
+-    const st = body.indexOf(mark);
+-    const a = st < 0 ? -1 : st + mark.length;
+-    const b = a < 0 ? -1 : body.indexOf("\n", a);
+-    if (b > a) {
+-      let raw = body.slice(a, b).trimEnd();
+-      const semi = raw.endsWith(";");
+-      if (semi) raw = raw.slice(0, -1);
+-      let d = null;
+-      try {
+-        d = JSON.parse(raw);
+-      } catch (_) {
+-        d = null;
+-      }
+-      const ad = d && d.activityData;
+-      if (ad && Array.isArray(ad.floorList)) {
+-        if (!shop) {
+-          const isFeed = (f) => f && f.providerData && Array.isArray(f
+-            .providerData.tabList);
+-          const feed = ad.floorList.find(isFeed);
+-          if (feed) {
+-            // 页面里已有的楼层 + 分页名单里往下滑才加载的楼层，除了商品流全藏
+-            const ids = new Set();
+-            for (const f of ad.floorList)
+-              if (f && f !== feed && f.moduleId != null) ids.add(String(f
+-                .moduleId));
+-            try {
+-              for (const g of JSON.parse(ad.paginationFlrs || "[]"))
+-                if (Array.isArray(g))
+-                  for (const id of g) ids.add(String(id));
+-            } catch (_) {}
+-            ids.delete(String(feed.moduleId));
+-            for (const id of ids)
+-              if (/^\d+$/.test(id)) hide.push(".module_" + id);
+-          }
+-        }
+-        const isFloat = (f) => f && f.template === "floatLayer";
+-        if (ad.floorList.some(isFloat) || (Array.isArray(ad.floatLayerList) &&
+-            ad.floatLayerList.length)) {
+-          ad.floorList = ad.floorList.filter((f) => !isFloat(f));
+-          if (Array.isArray(ad.orderedFloorList)) ad.orderedFloorList = ad
+-            .orderedFloorList.filter((f) => !isFloat(f));
+-          ad.floatLayerList = [];
+-          if ("haveFloatLayer" in ad) ad.haveFloatLayer = false;
+-          // 写回同一行；</ 和 U+2028/2029 要转义，不然会截断页面里的 <script>
+-          const json = JSON.stringify(d).replace(/<\//g, "<\\/").replace(
+-            /\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+-          out = body.slice(0, a) + json + (semi ? ";" : "") + body.slice(b);
+-        }
+-      }
+-    }
+-    const i = out.indexOf("</head>");
+-    if (hide.length && i > 0) out = out.slice(0, i) + '<style id="jdpure-h5">' +
+-      hide.join(",") + "{display:none!important}</style>" + out.slice(i);
+-    return $done(out === body ? {} : {
+-      body: out
+-    });
+-  }
+-
+-  // ───────────────────────── 工具 ─────────────────────────
+-  function isAd(it) {
+-    if (!it || typeof it !== "object") return false;
+-    if (it.isAd === 1 || it.isAd === true || it.isAd === "1" || it.adFlag ===
+-      1 || it.adFlag === true || it.adFlag === "1") return true;
+-    if (it.ad_info || it.advertInfo || it.adInfo || it.adSource) return true;
+-    if (typeof it.clickUrl === "string" &&
+-      /(?:jzt|img-x|c-nfa|cm|bdsp(?:-x)?|dsp-x)\.jd\.com|ad\.3\.cn/i.test(it
+-        .clickUrl)) return true;
+-    return /^(?:recommend_surveyPositive|recommend_surveyProfile|recommend_JDUR_interactive|recommend_ad_\w+)$/i
+-      .test(String(it.templateId || it.mId || it.refId || it.floorType || it
+-        .moduleId || ""));
+-  }
+-  // 删掉对象里存在的键，返回是否删过
+-  function del(o, keys) {
+-    let hit = false;
+-    if (o && typeof o === "object")
+-      for (const k of keys)
+-        if (k in o) {
+-          delete o[k];
+-          hit = true;
+-        }
+-    return hit;
+-  }
+-  // 过滤数组字段，返回是否变了
+-  function filt(o, k, keep) {
+-    const a = o && o[k];
+-    if (!Array.isArray(a)) return false;
+-    const b = a.filter(keep);
+-    if (b.length === a.length) return false;
+-    o[k] = b;
+-    return true;
+-  }
+-  // 特价页的 babelChannel：首页顶栏「特价」链接里带（16.2.0 是 ttt49），处理 welcomeHome 时记下来
+-  function isTejia(o) {
+-    const cp = o && o.channelPoint;
+-    if (!cp || !cp.babelChannel) return false;
+-    const ch = String(cp.babelChannel);
+-    return ch === "ttt49" || String(readStore("JDPure_tejia_channel") || "")
+-      .split(",").includes(ch);
+-  }
+-
+-  // ───────────────────────── 各接口 ─────────────────────────
+-  // functionId → 处理函数（函数声明会提升，上面分发时就能用）
+-  function handlers() {
+-    return {
+-      basicConfig,
+-      start,
+-      queryMessagesV1326: queryMessages,
+-      accountButtonV714: accountButton,
+-      msgConfig,
+-      cart,
+-      qryAppBabelFloors: babelFloors,
+-      queryUpgradeMultiTab: babelTabs,
+-      welcomeHome,
+-      payFinish: payFinish,
+-      getPayFinish: payFinish,
+-      myOrderInfo,
+-      deliverLayer,
+-      orderTrackBusiness: deliverLayer,
+-      personinfoBusiness: personinfo,
+-      myjdSetBusiness: myjdSet,
+-      jdDiscoveryFloorWithList: discovery,
+-      videoHb_newCustomerHbLayer: newCustomerHb,
+-      hotSearchTerms,
+-      queryWechatDomainActivity_jsf: shareBubble,
+-      queryListAsyncInfo: orderListGuide,
+-      hours_home: hoursHome,
+-      hours_feeds_page: hoursFeedsPage,
+-      wmHome,
+-      getTabHomeInfo: tabHomeInfo,
+-      queryFloorDataForColor: floorDataForColor
+-    };
+-  }
+-
+-  // v19：从原文里取出 data 下某个模块的那一小段 JSON，改完原样拼回（只用原生的查找，不逐字扫整包）
+-  function sectionRange(text, at) {
+-    const start = text.indexOf("{", at);
+-    if (start < 0) return null;
+-    let i = start + 1,
+-      depth = 1,
+-      inStr = false;
+-    for (; i < text.length && depth; i++) {
+-      const ch = text.charCodeAt(i);
+-      if (inStr) {
+-        if (ch === 92) i++;
+-        else if (ch === 34) inStr = false;
+-      } else if (ch === 34) inStr = true;
+-      else if (ch === 123) depth++;
+-      else if (ch === 125) depth--;
+-    }
+-    return depth ? null : [start, i];
+-  }
+-
+-  function patchBasicConfig(text) {
+-    const KEYS = ["JDHttpToolKit", "JDFoundationConfig", "JDReact", "JDCart",
+-      "JDSearch", "JDUniformRecommend", "JDMyJd", "JDPersonalTN", "JDMessage",
+-      "JDXView", "JDCronet"
+-    ];
+-    // 回包结构是 {"code","msg","version","data":{…},"traceId","configs","metadata":{…}}，metadata 里有同名的模块（存的是实验编号），
+-    // 所以只在 data 这一段里找：data 的结尾就是紧跟着的顶层键（traceId / configs / metadata 里最先出现的那个）
+-    const ds = text.indexOf('"data":{');
+-    if (ds < 0) return wholeBasicConfig(text);
+-    let de = -1;
+-    for (const tail of ['},"traceId":', '},"configs":{', '},"metadata":{']) {
+-      const p = text.indexOf(tail, ds);
+-      if (p > ds && (de < 0 || p < de)) de = p + 1;
+-    }
+-    if (de < 0) return wholeBasicConfig(text);
+-    const found = [];
+-    for (const k of KEYS) {
+-      // 服务器回的是紧凑 JSON，用原生 indexOf 找（比正则、逐字扫都快得多）
+-      const needle = '"' + k + '":{';
+-      const at = text.indexOf(needle, ds);
+-      if (at < 0 || at >= de) continue;
+-      // data 里同名对象出现不止一次，分不清哪个是顶层的：退回老办法整包处理，保证结果和以前一样
+-      const again = text.indexOf(needle, at + needle.length);
+-      if (again >= 0 && again < de) return wholeBasicConfig(text);
+-      const r = sectionRange(text, at + needle.length - 1);
+-      if (!r || r[1] > de) return wholeBasicConfig(text);
+-      let sub;
+-      try {
+-        sub = JSON.parse(text.slice(r[0], r[1]));
+-      } catch (_) {
+-        return wholeBasicConfig(text);
+-      }
+-      found.push({
+-        k,
+-        r,
+-        sub,
+-        before: JSON.stringify(sub)
+-      });
+-    }
+-    if (!found.length) return text;
+-    for (let a = 1; a < found.length; a++)
+-      for (let b = 0; b < a; b++) {
+-        if (found[a].r[0] < found[b].r[1] && found[b].r[0] < found[a].r[1])
+-          return wholeBasicConfig(text); // 段落套在一起，不冒险
+-      }
+-    const d = {};
+-    for (const f of found) d[f.k] = f.sub;
+-    basicConfig({
+-      data: d
+-    });
+-    // 只拼回真改了的段；从后往前拼，前面的位置不受影响
+-    found.sort((x, y) => y.r[0] - x.r[0]);
+-    let out = text,
+-      changed = false;
+-    for (const f of found) {
+-      const now = JSON.stringify(d[f.k]);
+-      if (now === f.before) continue;
+-      out = out.slice(0, f.r[0]) + now + out.slice(f.r[1]);
+-      changed = true;
+-    }
+-    return changed ? out : text;
+-  }
+-
+-  function wholeBasicConfig(text) {
+-    let obj;
+-    try {
+-      obj = JSON.parse(text);
+-    } catch (_) {
+-      return text;
+-    }
+-    return obj && typeof obj === "object" && basicConfig(obj) ? JSON.stringify(
+-      obj) : text;
+-  }
+-
+-  function basicConfig(obj) {
+-    const d = obj.data;
+-    if (!d || typeof d !== "object") return false;
+-    if (d.JDHttpToolKit && d.JDHttpToolKit.httpdns) {
+-      d.JDHttpToolKit.httpdns.httpdns = "0";
+-      d.JDHttpToolKit.httpdns.dnsvip = "";
+-    }
+-    if (d.JDHttpToolKit && d.JDHttpToolKit.dnsvipV6) d.JDHttpToolKit.dnsvipV6
+-      .dnsvip_v6 = "";
+-    const fc = d.JDFoundationConfig;
+-    if (fc && fc.NetworkConfig) {
+-      fc.NetworkConfig.encryptTransmission = "0";
+-      fc.NetworkConfig.encryptFailedThreshold = 1;
+-    }
+-    if (fc && fc.PhcEngineConfig) fc.PhcEngineConfig.phcEngineConfig = "0";
+-    if (d.JDReact && d.JDReact.JDReactDNS) d.JDReact.JDReactDNS.switch = "0";
+-    if (d.JDCart && d.JDCart.requestEncryption) d.JDCart.requestEncryption
+-      .isRequestBodyEncrypt = "0";
+-    const s = d.JDSearch;
+-    if (s && s.couponEncryptBodySwitcher) s.couponEncryptBodySwitcher
+-      .shouldOpenEncrypt = "0";
+-    if (s && s.searchRequest) s.searchRequest.isEncryptBody =
+-    "0"; // 搜索请求不加密，走普通 HTTPS
+-    // 消息页底部推荐抽屉（source 101）本地缓存张数改 0，不然接口回空了还显示上次的
+-    const cc = d.JDUniformRecommend && d.JDUniformRecommend.cacheCardCount;
+-    if (cc && cc.value && typeof cc.value === "object") cc.value["101"] = "0";
+-    if (d.JDMyJd && d.JDMyJd.recommendPreloadSwitchV15110) d.JDMyJd
+-      .recommendPreloadSwitchV15110.value = "0";
+-    const ptn = d.JDPersonalTN;
+-    if (ptn && ptn.TNOtherFloorPerfOptKeys) {
+-      if (typeof ptn.TNOtherFloorPerfOptKeys === "object") ptn
+-        .TNOtherFloorPerfOptKeys.threeInOneFloorCacheOpt = "0";
+-      else if (typeof ptn.TNOtherFloorPerfOptKeys === "string" && ptn
+-        .TNOtherFloorPerfOptKeys.includes("threeInOneFloorCacheOpt")) {
+-        try {
+-          const o = JSON.parse(ptn.TNOtherFloorPerfOptKeys);
+-          if (o && typeof o === "object") {
+-            o.threeInOneFloorCacheOpt = "0";
+-            ptn.TNOtherFloorPerfOptKeys = JSON.stringify(o);
+-          }
+-        } catch (_) {}
+-      }
+-    }
+-    const msg = d.JDMessage;
+-    if (msg && msg.socketmonitor) {
+-      msg.socketmonitor.isSocketEstablishedAhead = 0;
+-      msg.socketmonitor.isSocketReport = 0;
+-    }
+-    if (msg && msg.pushguide) {
+-      msg.pushguide.popUpTimes = "0";
+-      msg.pushguide.requestTimes = "0";
+-      msg.pushguide.pushDialogStyle4 = "0";
+-    }
+-    if (d.JDXView && d.JDXView.TejiaTabTip && d.JDXView.TejiaTabTip.config) d
+-      .JDXView.TejiaTabTip.config.disable = true;
+-    if (d.JDXView && d.JDXView.xviewLaunchReqOptA2) d.JDXView
+-      .xviewLaunchReqOptA2.close = 1;
+-    // v12：私有加密通道（抓包里首字节 16 5f 58 的连接，模块一直在拦）的开关和走它的接口名单都在 JDCronet 里（加密的），删掉让请求直接走 HTTPS，
+-    //      省掉每次启动一百多次被拒的连接，也让秒送翻页不用先失败再等十来秒
+-    if (d.JDCronet) del(d.JDCronet, ["enc_switch", "enc_businessTask"]);
+-    return true;
+-  }
+-
+-  // 开屏广告
+-  function start(obj) {
+-    let ch = false;
+-    if (Array.isArray(obj.images) && obj.images.length) {
+-      obj.images = [];
+-      ch = true;
+-    }
+-    if (Array.isArray(obj.data) && obj.data.length) {
+-      obj.data = [];
+-      ch = true;
+-    }
+-    if ("showTimesDaily" in obj && obj.showTimesDaily !== 0) {
+-      obj.showTimesDaily = 0;
+-      ch = true;
+-    }
+-    return ch;
+-  }
+-
+-  // 推荐接口：只动首页（9）/ 特价页（93）/ 购物车（6）/ 消息页抽屉（101），商品卡片流（38 等）原样放行
+-  function recommend(obj) {
+-    if (/[?&]appid=MessageCenter(?:&|$)/i.test(url)) {
+-      for (const k of Object.keys(obj)) delete obj[k];
+-      Object.assign(obj, {
+-        code: "0",
+-        hasNext: false,
+-        wareInfoList: [],
+-        floors: [],
+-        data: [],
+-        list: []
+-      });
+-      return true;
+-    }
+-    if (fid === "uniformRecommend") {
+-      // 消息页抽屉：第 1 页带 recommend_message_tab，往下滑的每一页都带 userFlagInfo + isRetry + title（商品卡片流三个都没有）
+-      const isMsg = (obj.tabTnInfo && JSON.stringify(obj.tabTnInfo).includes(
+-        "recommend_message_tab")) || ("userFlagInfo" in obj && "isRetry" in
+-        obj && "title" in obj);
+-      if (!isMsg) return false;
+-      obj.wareInfoList = [];
+-      obj.tabs = [];
+-      obj.hasNext = false;
+-      delete obj.interactiveTab;
+-      return true;
+-    }
+-    if (fid === "uniformRecommend6") { // 购物车底部「快点来看看」
+-      if (!Array.isArray(obj.wareInfoList)) return false;
+-      obj.wareInfoList = [];
+-      obj.hasNext = false;
+-      if ("title" in obj) obj.title = "";
+-      if ("dmTitle" in obj) obj.dmTitle = "";
+-      return true;
+-    }
+-    const home = /^uniformRecommend9[a-z]?$/.test(fid),
+-      tejia = fid === "uniformRecommend93"; // v19：首页接口改名 uniformRecommend9c
+-    if (!home && !tejia) return false;
+-    let ch = false;
+-    // v11：特价页商品流上面那排分类（推荐 / 特价权益 / 数码 / 休闲食品…31 个）整排去掉，只看「推荐」
+-    if (tejia && Array.isArray(obj.tabs) && obj.tabs.length) {
+-      obj.tabs = [];
+-      delete obj.tabTnInfo;
+-      ch = true;
+-    }
+-    const list = obj.wareInfoList;
+-    if (Array.isArray(list) && list.length) {
+-      const kept = list.filter((it) => {
+-        if (!it || isAd(it)) return false;
+-        if (it.isMonetized === true || it.isMonetized === "true" || it
+-          .isMonetized === "True") return false;
+-        if (String(it.itemType) === "66") return false; // 直播间卡片
+-        if (home && String(it.isStoreGoods) === "1")
+-      return false; // 首页里的秒送外卖门店商品
+-        return true;
+-      });
+-      if (kept.length && kept.length !== list.length) {
+-        obj.wareInfoList = kept;
+-        ch = true;
+-      }
+-      // 首页商品点开走完整商品详情页（去掉 rec_mini 沉浸式卡片跳转）
+-      if (home)
+-        for (const it of obj.wareInfoList)
+-          if (it && it.jumpUrlType === "rec_mini") {
+-            delete it.jumpUrlType;
+-            delete it.jumpDesUrl;
+-            delete it.isJumpApp;
+-            ch = true;
+-          }
+-    }
+-    return ch;
+-  }
+-
+-  // 消息页：「优惠」「互动」照常显示，点进去是空的；红点清零，活动日历去掉
+-  function queryMessages(obj) {
+-    let ch = false;
+-    const isPromo = (x) => x && (/^(?:Promotion|Interact)$/.test(String(x
+-        .tabName)) || String(x.accountType) === "2" || String(x
+-      .accountType) === "12" || x.tabId === "1_2" || x.tabId === "1_12");
+-    if (Array.isArray(obj.topTabList)) {
+-      for (const p of obj.topTabList.filter(isPromo)) {
+-        if (p.bubblesCount || p.redPoint || p.oldBubblesCount || p.oldRedPoint)
+-          ch = true;
+-        p.bubblesCount = 0;
+-        p.oldBubblesCount = 0;
+-        p.redPoint = false;
+-        p.oldRedPoint = false;
+-        if ("msgTitle" in p) p.msgTitle = "";
+-      }
+-      const cur = typeof obj.index === "number" ? obj.topTabList[obj.index] :
+-        null;
+-      if (cur && isPromo(cur)) {
+-        if (Array.isArray(obj.msgEntityList) && obj.msgEntityList.length) {
+-          obj.msgEntityList = [];
+-          ch = true;
+-        }
+-        if (Array.isArray(obj.msgAccountList) && obj.msgAccountList.length) {
+-          obj.msgAccountList = [];
+-          ch = true;
+-        }
+-        obj.cursor = null;
+-      }
+-    }
+-    if (obj.activityCard) {
+-      obj.activityCard = null;
+-      ch = true;
+-    }
+-    if (obj.harmonyShowTabFeeds === true) {
+-      obj.harmonyShowTabFeeds = false;
+-      ch = true;
+-    }
+-    return ch;
+-  }
+-  // 点进「优惠」时右上角的「权益中心」按钮
+-  function accountButton(obj) {
+-    if (!Array.isArray(obj.button) || !obj.button.some((b) => b && (
+-        /rights\.m\.jd\.com/.test(String(b.landPageUrl || "")) || b.name ===
+-        "权益中心"))) return false;
+-    obj.button = null;
+-    return true;
+-  }
+-  // 消息页抽屉不吸底、露出高度 0
+-  function msgConfig(obj) {
+-    const ab = obj.abtestResultMap;
+-    let ch = false;
+-    if (ab && ab.feedStickyBottom && ab.feedStickyBottom.result && ab
+-      .feedStickyBottom.result.hitFeedStickyBottom === "1") {
+-      ab.feedStickyBottom.result.hitFeedStickyBottom = "0";
+-      ch = true;
+-    }
+-    if (ab && ab.feedHeightTest && ab.feedHeightTest.result && ab.feedHeightTest
+-      .result.feedHeight !== "0") {
+-      ab.feedHeightTest.result.feedHeight = "0";
+-      ch = true;
+-    }
+-    return ch;
+-  }
+-  // 购物车：去「推荐榜单」、优惠福利券卡
+-  function cart(obj) {
+-    if (!obj.cartInfo || typeof obj.cartInfo !== "object") return false;
+-    let ch = del(obj, ["emptyCartRecommendFloor"]);
+-    if (obj.coupon && typeof obj.coupon === "object" && obj.coupon.couponId) {
+-      delete obj.coupon;
+-      ch = true;
+-    }
+-    if (obj.cartInfo.isShieldBottomRecommFlag === false) {
+-      obj.cartInfo.isShieldBottomRecommFlag = true;
+-      ch = true;
+-    }
+-    return ch;
+-  }
+-
+-  // 原生活动页：所有页面去弹出浮层；特价页只留商品流楼层
+-  function babelFloors(obj) {
+-    let ch = false;
+-    if (Array.isArray(obj.floatLayerList) && obj.floatLayerList.length) {
+-      obj.floatLayerList = [];
+-      ch = true;
+-    }
+-    if (isTejia(obj) && Array.isArray(obj.floorList)) {
+-      const feeds = obj.floorList.filter((f) => f && f.template === "feeds");
+-      if (feeds.length && feeds.length !== obj.floorList.length) {
+-        obj.floorList = feeds;
+-        ch = true;
+-      }
+-    }
+-    return ch;
+-  }
+-  // 特价页顶部分栏（推荐 / 9.9包邮 / 今日特价 / 特价二手…）只留第一个「推荐」
+-  function babelTabs(obj) {
+-    const mt = obj.upgradeMultiTab;
+-    if (!isTejia(obj) || !mt || !Array.isArray(mt.topTabList)) return false;
+-    let ch = false;
+-    if (mt.topTabList.length > 1) {
+-      mt.topTabList = mt.topTabList.slice(0, 1);
+-      mt.topTabIndex = 0;
+-      ch = true;
+-    }
+-    if (mt.tabConfig && del(mt.tabConfig, ["beckonLayerConfig"])) ch =
+-    true; // 进页面 10 秒后飘出来的动图
+-    return ch;
+-  }
+-
+-  // 首页
+-  function welcomeHome(obj) {
+-    let ch = false;
+-    const mt = obj.multipleTabs && obj.multipleTabs.content;
+-    if (mt && Array.isArray(mt.data)) {
+-      // 顶栏：首页、秒送一直在；特价、新品看开关
+-      const keep = new Set(["首页", "秒送"]);
+-      if (args.top_keep_tejia) keep.add("特价");
+-      if (args.top_keep_new) keep.add("新品");
+-      for (const tb of mt.data) {
+-        if (tb && String(tb.tabName || "").trim() === "特价" && typeof tb.url ===
+-          "string") {
+-          const bc = tb.url.match(/[?&]babelChannel=([A-Za-z0-9_]+)/);
+-          if (bc && bc[1] !== readStore("JDPure_tejia_channel")) writeStore(bc[
+-            1], "JDPure_tejia_channel");
+-        }
+-      }
+-      const kept = mt.data.filter((tb) => tb && (keep.has(String(tb.tabName ||
+-        "").trim()) || String(tb.tabType) === "0"));
+-      if (kept.length && kept.length !== mt.data.length) {
+-        mt.data = kept;
+-        ch = true;
+-      }
+-      // v12：「特价」「新品」的链接去掉 mTabId，直接打开商品页，不再套顶部那排分栏（推荐 / 特价二手…）
+-      for (const tb of mt.data) {
+-        if (tb && /^(?:特价|新品)$/.test(String(tb.tabName || "").trim()) &&
+-          typeof tb.url === "string" && /[?&]mTabId=/.test(tb.url)) {
+-          tb.url = tb.url.replace(/([?&])mTabId=[^&#]*&?/, "$1").replace(
+-            /[?&]$/, "");
+-          ch = true;
+-        }
+-      }
+-    }
+-    // 右上角轮播活动、活动日历引导、皮肤 / 浮层
+-    if (del(obj, ["promotionTabs", "calender", "floatLayer", "topBgImgBig",
+-        "pullDownFloor", "skinConfig", "searchIcon"
+-      ])) ch = true;
+-    if (Array.isArray(obj.webViewFloorList) && obj.webViewFloorList.length) {
+-      obj.webViewFloorList = [];
+-      ch = true;
+-    }
+-    // 楼层：活动卡片（hybrid）、图标（dynamicIcon，v11 整排去掉）、各种浮层，只留搜索框和商品流
+-    const DROP = new Set(["hybrid", "dynamicIcon", "bottomXview", "float",
+-      "photoCeiling", "ruleFloat", "searchIcon", "topRotate",
+-      "tabBarAtmosphere", "xview", "popWindow", "appcenter", "kingkong",
+-      "categoryTab", "category", "subTab", "navTab", "topTab", "headTab",
+-      "multiTab"
+-    ]);
+-    if (filt(obj, "floorList", (fl) => fl && !DROP.has(String(fl.type || "")) &&
+-        !isAd(fl))) ch = true;
+-    return ch;
+-  }
+-
+-  // 支付完成页 / 订单 / 物流页里的广告楼层
+-  function payFinish(obj) {
+-    const AD = new Set(["pay_finish_waimai_rec_floor",
+-      "pay_finish_plus_prize_floor", "pay_finish_three_gift_floor",
+-      "pay_finish_pull_weed_floor", "pay_finish_nine_box_floor",
+-      "pay_finish_compress_nineBox_floor", "pay_finish_channel_flow_floor",
+-      "pay_finish_share_growth_floor", "recommendfloor", "recommendFloor",
+-      "bannerFloor"
+-    ]);
+-    const keep = (f) => f && !AD.has(String(f.mId || f.refId || f.moduleId || f
+-      .floorId || "")) && !isAd(f);
+-    let ch = filt(obj, "floors", keep);
+-    if (obj.data && filt(obj.data, "floors", keep)) ch = true;
+-    if (obj.result && filt(obj.result, "floors", keep)) ch = true;
+-    return ch;
+-  }
+-
+-  function myOrderInfo(obj) {
+-    const AD = new Set(["bannerFloor", "bpDynamicFloor", "plusFloor",
+-      "recommendfloor", "recommendFloor", "order_detail_plant_grass",
+-      "plantGrassFloor", "waimaiRecFloor"
+-    ]);
+-    return filt(obj, "floors", (f) => f && !AD.has(String(f.mId || f.refId ||
+-      "")));
+-  }
+-
+-  function deliverLayer(obj) {
+-    const AD = new Set(["banner", "jdDeliveryBanner", "recommendfloor",
+-      "recommendFloor", "order_detail_plant_grass", "plantGrassFloor"
+-    ]);
+-    const a = del(obj, ["bannerInfo"]);
+-    return filt(obj, "floors", (f) => f && !AD.has(String(f.mId || f.refId ||
+-      ""))) || a;
+-  }
+-
+-  // 我的页
+-  function personinfo(obj) {
+-    const DROP = new Set(["bigSaleFloor", "conciseBigSaleFloor",
+-      "conciseBigSaleTNFloor", "conciseBigSaleFloorTNLarge",
+-      "newBigSaleFloor", "newBigSaleFloorTN", "behaviorFloor",
+-      "behaviorFloor_v26", "jdmine_behavior_move", "buyOften",
+-      "newAttentionCard", "newStyleAttentionCard", "wmAttentionTN",
+-      "elder_attention", "newsFloor", "noticeFloor", "plusFloor",
+-      "recommendfloor", "recommendFloor", "recommendFloorTN",
+-      "iconToolFloor", "joyFloor", "gameFloor", "loanFloor", "financeFloor",
+-      "actionTNFloor"
+-    ]);
+-    const WALLET_FLOORS = new Set(["simpleCardFloorTN", "simpleCardFloor_v26",
+-      "threeInOneFloor", "threeInOneFloor_v26",
+-      "jdmine_threeInOneFloor_v26", "newWalletIdFloor", "walletFloor",
+-      "walletFloor_v26"
+-    ]);
+-    const WALLET_TPL_RE = /(?:threeInOneFloor|simpleCardFloor|walletFloor)/i;
+-    const hideWallet = !args.keep_wallet;
+-    const POP = ["commonPopup", "commonPopup_dynamic", "floatLayer",
+-      "equityTips", "equityWindows", "equityFloatLayer", "page_tips",
+-      "page_windows", "vpage_windows", "freqCardInfoList", "lottieFatigue",
+-      "lottieFatigueInfo", "sidebarXview", "dialogXview", "tipsXview",
+-      "newPlusBlackCard", "plusBlackCard", "studentCard",
+-      "titleBarIconBubble", "titleBarIconBubbleHeadGp", "serviceStripInfo"
+-    ];
+-    const TN = ["cardList", "cardListStatic", "giftInfo", "lottieList",
+-      "lottieFatigue", "redDotList", "bannerList", "tipsInfo", "newsInfo",
+-      "concisePlusInfo"
+-    ];
+-    if (hideWallet) TN.push("walletList");
+-    let ch = false;
+-    const isWalletFloor = (f) => {
+-      const mid = String(f.mId || ""),
+-        rid = String(f.refId || "");
+-      if (WALLET_FLOORS.has(mid) || WALLET_FLOORS.has(rid)) return true;
+-      const tc = (f.data && f.data.tnConfig) || f.tnConfig;
+-      if (tc && typeof tc === "object" && (WALLET_TPL_RE.test(String(tc
+-          .templateId || "")) || WALLET_TPL_RE.test(String(tc.url || ""))))
+-        return true;
+-      return false;
+-    };
+-    const clean = (floors) => {
+-      if (!Array.isArray(floors)) return floors;
+-      const out = [];
+-      for (const f of floors) {
+-        if (!f || typeof f !== "object") continue;
+-        if (DROP.has(String(f.mId || "")) || DROP.has(String(f.refId ||
+-          ""))) {
+-          ch = true;
+-          continue;
+-        }
+-        if (hideWallet && isWalletFloor(f)) {
+-          ch = true;
+-          continue;
+-        }
+-        const d = f.data;
+-        if (d && typeof d === "object") {
+-          if (del(d, POP)) ch = true;
+-          if (Array.isArray(d.commonTips) && d.commonTips.length) {
+-            d.commonTips = [];
+-            ch = true;
+-          }
+-          if (Array.isArray(d.commonWindows) && d.commonWindows.length) {
+-            d.commonWindows = [];
+-            ch = true;
+-          }
+-          if (d.commentRemindInfo && Array.isArray(d.commentRemindInfo
+-            .infos) && d.commentRemindInfo.infos.length) {
+-            d.commentRemindInfo.infos = [];
+-            ch = true;
+-          }
+-          const td = d.tnData;
+-          if (td && typeof td === "object") {
+-            // v22：订单栏下面的「去评价」条，16.2 挂在订单楼层的 tnData 里（服务器没东西可提醒时回的就是 infos: []）
+-            if (td.commentRemindInfo && Array.isArray(td.commentRemindInfo
+-                .infos) && td.commentRemindInfo.infos.length) {
+-              td.commentRemindInfo.infos = [];
+-              ch = true;
+-            }
+-            if (del(td, TN)) ch = true;
+-            if (hideWallet && filt(td, "nodes", (n) => !(n && Array.isArray(n
+-                .walletList)))) ch = true;
+-            // v11：资产栏里的「秒送」券入口
+-            if (filt(td, "equityList", (q) => !(q && q.functionId ===
+-                "couponMiaoSong"))) ch = true;
+-          }
+-          // v11：右上角「设置」上冒出来的「工具」气泡
+-          const nav = d.topNavigationBar;
+-          if (nav && Array.isArray(nav.settingInfos))
+-            for (const s of nav.settingInfos)
+-              if (s && s.redDot && s.redDot.bubbleText) {
+-                delete s.redDot;
+-                ch = true;
+-              }
+-        }
+-        out.push(f);
+-      }
+-      return out;
+-    };
+-    if (Array.isArray(obj.floors)) obj.floors = clean(obj.floors);
+-    if (obj.others && Array.isArray(obj.others.floors)) obj.others.floors =
+-      clean(obj.others.floors);
+-    if (del(obj, ["titleBarIconBubble", "titleBarIconBubbleHeadGp",
+-        "equityTips", "equityWindows", "equityFloatLayer"
+-      ])) ch = true;
+-    return ch;
+-  }
+-
+-  // 设置页：最上面加「去广告设置」入口；头像卡片里「我的生活 · 重要的人…」去掉
+-  function myjdSet(obj) {
+-    if (!Array.isArray(obj.floors)) return false;
+-    let ch = false;
+-    const menu = obj.floors.find((f) => f && f.data && Array.isArray(f.data
+-        .nodes) && f.data.nodes.some((n) => n && n.functionId ===
+-      "tongyong")) ||
+-      obj.floors.find((f) => f && f.tnConfig && /setting_menu/.test(String(f
+-        .tnConfig.templateId || "")) && f.data && Array.isArray(f.data.nodes));
+-    if (menu && !menu.data.nodes.some((n) => n && n.functionId ===
+-        "jdpureSetting")) {
+-      const ref = menu.data.nodes.find((n) => n && n.functionId ===
+-        "tongyong") || menu.data.nodes[0] || {};
+-      menu.data.nodes.unshift({
+-        functionId: "jdpureSetting",
+-        icon: ref.icon || "",
+-        iconDark: ref.iconDark || ref.icon || "",
+-        title: {
+-          color: (ref.title && ref.title.color) || "#2e2e2e",
+-          value: "去广告设置"
+-        },
+-        subtitle: {
+-          color: (ref.subtitle && ref.subtitle.color) || "#848484",
+-          value: "JDPure 模块开关"
+-        },
+-        showRedDot: 0,
+-        redDotType: 0,
+-        updateRedDotTime: 0,
+-        jumpStyle: 1,
+-        jumpInfo: {
+-          jumpType: 1,
+-          needLogin: 0,
+-          jumpUrl: "https://pro.m.jd.com/jdpure/settings"
+-        }
+-      });
+-      ch = true;
+-    }
+-    for (const f of obj.floors) {
+-      const nodes = f && f.data && Array.isArray(f.data.nodes) ? f.data.nodes :
+-        [];
+-      for (const n of nodes)
+-        if (n && typeof n === "object" && "lifeInfo" in n) {
+-          delete n.lifeInfo;
+-          ch = true;
+-        }
+-    }
+-    return ch;
+-  }
+-
+-  // 「逛」页只留「关注」分栏（底栏「逛」本身是主程序写死的，去不掉）
+-  function discovery(obj) {
+-    if (!Array.isArray(obj.indexBanner)) return false;
+-    const kept = obj.indexBanner.filter((b) => b && String(b.title || "")
+-    .trim() === "关注");
+-    if (!kept.length || kept.length === obj.indexBanner.length) return false;
+-    kept[0].redPointStatus = 0;
+-    obj.indexBanner = kept;
+-    obj.defaultTabId = String(kept[0].id);
+-    obj.redShowTabId = "";
+-    return true;
+-  }
+-
+-  function newCustomerHb(obj) {
+-    const d = obj.data;
+-    if (!d || typeof d !== "object") return false;
+-    del(d, ["popAlertInfo", "popSignInfo", "flipDownInfo", "layerConfigInfo",
+-      "layerGoldCoinCapsuleInfo", "newCustomerSignPopInfo", "popTipInfo",
+-      "guideDto", "interactiveInfoParam"
+-    ]);
+-    d.isShow = 0;
+-    d.popHb = "0";
+-    d.floatType = 0;
+-    d.desktopWidgetFlag = false;
+-    return true;
+-  }
+-
+-  // v11：搜索页底部「京东热榜 / 今日热搜 / 数码极客…」榜单（京东和秒送的搜索页都是这个接口），「搜索发现」不动
+-  function hotSearchTerms(obj) {
+-    if (!Array.isArray(obj.data) || !obj.data.length) return false;
+-    obj.data = [];
+-    return true;
+-  }
+-
+-  // v13：从 JSON 文本里剪掉 "key":{...}（连同一个逗号），只认对象值；找不到或结构不对就原样返回。
+-  //      商品页底部「您有 1 个红包即将过期，快去使用吧」黄条 = tnOverlayDataMap.BottomTipBar
+-  function cutKey(text, key) {
+-    const m = new RegExp('"' + key + '"\\s*:\\s*\\{').exec(text);
+-    if (!m) return text;
+-    let i = m.index + m[0].length,
+-      depth = 1,
+-      inStr = false;
+-    for (; i < text.length && depth; i++) {
+-      const ch = text.charCodeAt(i);
+-      if (inStr) {
+-        if (ch === 92) i++;
+-        else if (ch === 34) inStr = false;
+-      } else if (ch === 34) inStr = true;
+-      else if (ch === 123) depth++;
+-      else if (ch === 125) depth--;
+-    }
+-    if (depth) return text;
+-    let a = m.index,
+-      b = i;
+-    let j = b;
+-    while (j < text.length && /\s/.test(text[j])) j++;
+-    if (text[j] === ",") b = j + 1;
+-    else {
+-      let k = a - 1;
+-      while (k >= 0 && /\s/.test(text[k])) k--;
+-      if (text[k] === ",") a = k;
+-      else if (!(text[k] === "{" && text[j] === "}")) return text;
+-    }
+-    return text.slice(0, a) + text.slice(b);
+-  }
+-  // v13：商品页右上角分享键上冒出来的「领福利」气泡（分享裂变活动），分享本身不受影响
+-  function shareBubble(obj) {
+-    const d = obj.data;
+-    if (!d || typeof d !== "object" || !d.bubbleTextContent) return false;
+-    d.bubbleTextContent = "";
+-    d.redDotStatus = 0;
+-    d.hitActivity = false;
+-    d.isHitActivity = false;
+-    return true;
+-  }
+-
+-  // v20：订单列表每单下面的引导横条（领购物券、PLUS 权益兑换），按订单号挂在 data.guide 里，整张清空；订单本身和按钮不在这个接口里
+-  function orderListGuide(obj) {
+-    const d = obj.data;
+-    if (!d || typeof d !== "object" || !d.guide || typeof d.guide !==
+-      "object" || !Object.keys(d.guide).length) return false;
+-    d.guide = {};
+-    return true;
+-  }
+-
+-  // 秒送页（hours_home）
+-  function hoursHome(obj) {
+-    const r = obj.result;
+-    if (!r) return false;
+-    let ch = false;
+-    const sf = r.config && r.config.searchFloor;
+-    if (sf && Array.isArray(sf.data))
+-      for (const s of sf.data)
+-        if (s && "searchWords" in s) {
+-          delete s.searchWords;
+-          ch = true;
+-        }
+-    // 顶部图标（floorStyle 37）和运营标签横条整排去掉；v22：京东 App 里设置页打开「秒送 · 保留顶部两排按钮」时这两样都留着（京东外卖 App 不受开关影响）
+-    const keepTop = !!args.ms_keep_ziti && !/JDWaimai/i.test(ua);
+-    if (filt(r, "data", (x) => x && (keepTop || (String(x.floorStyle) !==
+-        "37" && !(x.tnConfigVO && x.tnConfigVO.businessCode ===
+-          "nearby_HourlyGo_Operation_Tags"))) && !isAd(x))) ch = true;
+-    // v11：独立秒送页顶部「常点 · 首页 · 购物」去掉「常点」
+-    const tt = r.config && r.config.topTabFloor;
+-    if (tt && Array.isArray(tt.data) && tt.data.length > 1) {
+-      const kept = tt.data.filter((t) => !(t && String(t.tabName || t.name ||
+-        "").trim() === "常点"));
+-      if (kept.length && kept.length !== tt.data.length) {
+-        if (!kept.some((t) => t && t.selectFlag)) {
+-          const home = kept.find((t) => t && String(t.tabName) === "首页");
+-          if (home && "selectFlag" in home) home.selectFlag = 1;
+-        }
+-        tt.data = kept;
+-        ch = true;
+-      }
+-    }
+-    return ch;
+-  }
+-  // 外卖首页信息流（hours_feeds_xxxx）
+-  function hoursFeeds(obj) {
+-    const r = obj.result;
+-    if (!r) return false;
+-    let ch = false;
+-    // 「钓个外卖 · 再享6折 · 领券中心 · 签到领券」横条（92 / Operation_Tags）、「超级补贴」（38 / HotProductFloor）
+-    // v21：设置页的两个开关打开时，对应那层不算要去的（下面只对京东 App 删，京东外卖 App 这两层一直保留）
+-    const keepZiti = !!args.ms_keep_ziti,
+-      keepButie = !!args.ms_keep_butie;
+-    const isAdFloor = (x) => {
+-      const bc = String((x && x.tnConfigVO && x.tnConfigVO.businessCode) ||
+-        "");
+-      if (!x) return false;
+-      if (bc === "HourlyGo_HotProductFloor") return !keepButie;
+-      return (String(x.floorStyle) === "92" || bc ===
+-        "nearby_HourlyGo_Operation_Tags") && !keepZiti;
+-    };
+-    // v16：京东外卖 App 里这两层原样保留（删空会让筛选栏盖住第一家店，留空壳又多一条白条）；京东 App 的秒送页照旧去掉
+-    const hcf = r.homeChannelFloorVOS;
+-    if (!/JDWaimai/i.test(ua) && Array.isArray(hcf) && hcf.some(isAdFloor)) {
+-      r.homeChannelFloorVOS = hcf.filter((x) => x && !isAdFloor(x));
+-      ch = true;
+-    }
+-    // v11：插在店铺中间的横幅（今日特价 / 偏好助手 = type 220 CMS_Banner）、超市穿插（type 210 Retail_Hot_Products）
+-    if (Array.isArray(r.feedsDataList)) {
+-      for (const tab of r.feedsDataList) {
+-        if (!tab || !Array.isArray(tab.feedsDataVOList)) continue;
+-        const before = tab.feedsDataVOList.length;
+-        const kept = tab.feedsDataVOList.filter(isStoreItem);
+-        if (kept.length && kept.length !== before) {
+-          tab.feedsDataVOList = kept;
+-          if ("feedsTabDataSize" in tab) tab.feedsTabDataSize = typeof tab
+-            .feedsTabDataSize === "number" ? kept.length : String(kept
+-            .length); // 条数和列表对上（原来是字符串）
+-          ch = true;
+-        }
+-      }
+-    }
+-    return ch;
+-  }
+-  // 店铺流里插播的横幅（今日特价 / 偏好助手 = CMS_Banner）、超市穿插（Retail_Hot_Products）
+-  function isStoreItem(x) {
+-    return !!x && !/^HourlyGo_(?:CMS_Banner|Retail_Hot_Products\w*)$/.test(
+-      String((x.tnConfigVO && x.tnConfigVO.businessCode) || ""));
+-  }
+-  // v12：往下滑翻页（hours_feeds_page，第 2 页起）同样去插播；feedsTabDataSize 是累计条数，删几条就减几条
+-  function hoursFeedsPage(obj) {
+-    const r = obj.result;
+-    if (!r || !Array.isArray(r.data)) return false;
+-    const kept = r.data.filter(isStoreItem);
+-    const n = r.data.length - kept.length;
+-    if (!n || !kept.length) return false;
+-    r.data = kept;
+-    if (r.feedsTabDataSize != null && !isNaN(Number(r.feedsTabDataSize))) {
+-      const v = Math.max(0, Number(r.feedsTabDataSize) - n);
+-      r.feedsTabDataSize = typeof r.feedsTabDataSize === "number" ? v : String(
+-        v);
+-    }
+-    return true;
+-  }
+-
+-  function wmHome(obj) {
+-    if (!Array.isArray(obj.floors)) return false;
+-    // v12：「每日赚钱 · 超级月卡 · 领券中心 · 亲密卡 · 签到领券」那一排 = newIconfloorTN
+-    const keepWallet = !!args.keep_wallet;
+-    const isWmWallet = (f) => f.mId === "newWalletIdFloor" || f.refId ===
+-      "newWalletIdFloor" || /walletFloor|threeInOneFloor|simpleCardFloor/i.test(
+-        String((f.data && f.data.tnConfig && f.data.tnConfig.templateId) || "")
+-        );
+-    obj.floors = obj.floors.filter((f) => f && (keepWallet || !isWmWallet(f)) &&
+-      f.mId !== "recommendfloor" && f.refId !== "newIconfloorTN");
+-    const TNW = keepWallet ? ["newsInfo", "cardList", "cardListStatic"] : [
+-      "newsInfo", "cardList", "cardListStatic", "walletList"
+-    ];
+-    for (const f of obj.floors)
+-      if (f.data && f.data.tnData) del(f.data.tnData, TNW);
+-    return true;
+-  }
+-
+-  function dianping(obj) {
+-    const d = obj.data;
+-    if (!d || !(d.tabList || d.searchDTO || d.wishlistDTO)) return false;
+-    let ch = false;
+-    if (d.searchDTO && del(d.searchDTO, ["searchWords"])) ch = true;
+-    if (d.wishlistDTO && del(d.wishlistDTO, ["bubbleTip"])) ch = true;
+-    if (Array.isArray(d.tabList)) {
+-      d.tabList = d.tabList.filter((t) => t && (t.code === "recommendation" || t
+-        .code === "find_food")).map((t) => {
+-        if (t.code === "recommendation" && Array.isArray(t
+-            .dpHomeFeedTabResultDTOList)) t.dpHomeFeedTabResultDTOList = t
+-          .dpHomeFeedTabResultDTOList.slice(0, 2);
+-        t.dpHomeBannerResultDTOList = [];
+-        return t;
+-      });
+-      ch = true;
+-    }
+-    return ch;
+-  }
+-
+-  function tabHomeInfo(obj) {
+-    return obj.result ? del(obj.result, ["iconInfo", "roofTop"]) : false;
+-  }
+-
+-  function floorDataForColor(obj) {
+-    if (!obj.CHANNEL_FLOOR_RES || !obj.CHANNEL_FLOOR_RES.itemDataMap)
+-    return false;
+-    obj.CHANNEL_FLOOR_RES.itemDataMap = {};
+-    return true;
+-  }
+-
+-  // ───────────────────────── 本地设置页 ─────────────────────────
+-  // 京东「设置 → 去广告设置」打开 https://pro.m.jd.com/jdpure/settings：请求阶段直接返回页面，不连京东服务器；
+-  // 保存 POST /jdpure/save 写进 Surge 本地存储 JDPure_settings，/jdpure/reset 删掉它，回到模块参数
+-  function settingsPage() {
+-    const ITEMS = [{
+-        k: "top_keep_tejia",
+-        n: "首页顶栏保留「特价」",
+-        d: "关掉就没有特价页"
+-      },
+-      {
+-        k: "top_keep_new",
+-        n: "首页顶栏保留「新品」"
+-      },
+-      {
+-        k: "keep_wallet",
+-        n: "「我的」页保留钱包",
+-        d: "白条、金条、银行卡、钱包那一栏，京东和京东外卖都算"
+-      },
+-      {
+-        k: "ms_keep_ziti",
+-        n: "秒送 · 保留顶部两排按钮",
+-        d: "自营秒送、外卖、超市秒送、咖啡奶茶、买药秒送，京东旅行、自提、领券中心…那两排；只管京东 App"
+-      },
+-      {
+-        k: "ms_keep_butie",
+-        n: "秒送 · 保留超级补贴",
+-        d: "秒送页的「超级补贴」商品楼层；只管京东 App（京东外卖 App 本来就留着）"
+-      }
+-    ];
+-    const reply = (status, type, b) => echo(status, {
+-      "Content-Type": type,
+-      "Cache-Control": "no-store, no-cache, must-revalidate"
+-    }, b);
+-    const readReqJson = () => {
+-      if (!$request) return null;
+-      let raw = typeof $request.body === "string" ? $request.body : "";
+-      if (!raw && $request.bodyBytes) {
+-        try {
+-          const u8 = $request.bodyBytes instanceof Uint8Array ? $request
+-            .bodyBytes : new Uint8Array($request.bodyBytes);
+-          if (typeof TextDecoder !== "undefined") raw = new TextDecoder(
+-            "utf-8").decode(u8);
+-          else {
+-            let s = "";
+-            for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[
+-              i]);
+-            raw = decodeURIComponent(escape(s));
+-          }
+-        } catch (_) {
+-          raw = "";
+-        }
+-      }
+-      if (!raw) return null;
+-      try {
+-        const o = JSON.parse(raw);
+-        return o && typeof o === "object" ? o : null;
+-      } catch (_) {
+-        return null;
+-      }
+-    };
+-    if (/\/jdpure\/save(?:\?|$)/.test(url)) {
+-      const inc = readReqJson() || {};
+-      const qIdx = url.indexOf("?");
+-      if (qIdx >= 0) {
+-        for (const pair of url.slice(qIdx + 1).split("&")) {
+-          const eq = pair.indexOf("=");
+-          if (eq <= 0) continue;
+-          let k = pair.slice(0, eq),
+-            v = pair.slice(eq + 1);
+-          try {
+-            k = decodeURIComponent(k);
+-            v = decodeURIComponent(v);
+-          } catch (_) {}
+-          if (k && v !== "") inc[k] = Number(v) ? 1 : 0;
+-        }
+-      }
+-      const clean = {};
+-      for (const it of ITEMS)
+-        if (it.k in inc) clean[it.k] = Number(inc[it.k]) ? 1 : 0;
+-      if (!Object.keys(clean).length) return reply(400, "application/json",
+-        '{"ok":false}');
+-      const payload = JSON.stringify(clean);
+-      writeStore(payload, SETTINGS_KEY);
+-      let ok = true;
+-      if (store) {
+-        try {
+-          const check = JSON.parse(readStore(SETTINGS_KEY) || "null");
+-          ok = !!check && ITEMS.every((it) => !(it.k in clean) || Number(check[
+-            it.k]) === clean[it.k]);
+-        } catch (_) {
+-          ok = false;
+-        }
+-      }
+-      return reply(ok ? 200 : 400, "application/json", JSON.stringify({
+-        ok,
+-        cur: clean
+-      }));
+-    }
+-    if (/\/jdpure\/reset(?:\?|$)/.test(url)) {
+-      writeStore(null, SETTINGS_KEY);
+-      return reply(200, "application/json", '{"ok":true}');
+-    }
+-    const data = JSON.stringify({
+-      items: ITEMS,
+-      cur: args,
+-      saved: !!saved,
+-      qx: IS_QX,
+-      loon: IS_LOON
+-    }).replace(/</g, "\\u003c");
+-    const html =
+-      '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>去广告设置</title><style>' +
+-      ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--acc:#ff3b30}' +
+-      '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--line:#38383a}}' +
+-      '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:16px -apple-system,"PingFang SC",sans-serif;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}' +
+-      '.card{background:var(--card);border-radius:12px;overflow:hidden;margin-top:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}.row:first-child{border-top:0}' +
+-      '.d{font-size:12px;color:var(--sub);margin-top:3px}.sw{position:relative;width:51px;height:31px;flex:none}.sw input{display:none}' +
+-      '.sw i{position:absolute;inset:0;border-radius:31px;background:var(--line)}.sw i:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .15s}' +
+-      '.sw input:checked+i{background:#34c759}.sw input:checked+i:after{transform:translateX(20px)}' +
+-      '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg)}' +
+-      '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600;white-space:nowrap}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
+-      '.note{font-size:12px;color:var(--sub);margin:8px 4px}#toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none}' +
+-      '</style></head><body><div class="note" id="src"></div><div class="card" id="app"></div>' +
+-      '<div class="note">首页底栏左边的 AI 助手「东东」：在京东「我的 → 设置 → 通用」里关掉「APP底部AI入口」就没了（模块改不了它）。<br>其余去广告功能一直开着。保存后把京东划掉重新打开生效；这里的设置优先于 Surge / Loon 里的参数，点「恢复默认」回到模块或插件参数（Quantumult X 没有模块参数，回到默认）。</div>' +
+-      '<div class="bar"><button class="reset" id="reset">恢复默认</button><button class="save" id="save">保存</button></div><div id="toast"></div>' +
+-      '<script>var D=' + data +
+-      ';var V={};var CBS={};D.items.forEach(function(it){V[it.k]=D.cur[it.k]?1:0});' +
+-      'var src=document.getElementById("src");src.textContent=D.saved?"当前用的是这里保存过的设置":(D.qx?"当前用的是默认设置":(D.loon?"当前用的是 Loon 插件参数":"当前用的是 Surge 模块参数"));' +
+-      'var app=document.getElementById("app");D.items.forEach(function(it){var r=document.createElement("div");r.className="row";' +
+-      'var t=document.createElement("div");t.textContent=it.n;if(it.d){var s=document.createElement("div");s.className="d";s.textContent=it.d;t.appendChild(s)}r.appendChild(t);' +
+-      'var l=document.createElement("label");l.className="sw";var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!V[it.k];CBS[it.k]=cb;cb.onchange=function(){V[it.k]=cb.checked?1:0};' +
+-      'l.appendChild(cb);l.appendChild(document.createElement("i"));r.appendChild(l);app.appendChild(r)});' +
+-      'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1600)}' +
+-      'document.getElementById("save").onclick=function(){D.items.forEach(function(it){if(CBS[it.k])V[it.k]=CBS[it.k].checked?1:0});var qs=D.items.map(function(it){return encodeURIComponent(it.k)+"="+(V[it.k]?1:0)}).join("&")+"&_t="+Date.now();fetch("/jdpure/save?"+qs,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(V)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){if(j.cur)D.items.forEach(function(it){if(it.k in j.cur){V[it.k]=j.cur[it.k]?1:0;if(CBS[it.k])CBS[it.k].checked=!!V[it.k]}});toast("已保存，重开京东生效");src.textContent="当前用的是这里保存过的设置"}else{toast("保存失败")}}).catch(function(){toast("保存失败：代理软件没接住请求")})};' +
+-      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}fetch("/jdpure/reset?_t="+Date.now()).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){toast("已恢复默认，重开京东生效");setTimeout(function(){location.replace("/jdpure/settings?_t="+Date.now())},700)}else{toast("恢复默认失败")}}).catch(function(){toast("恢复默认失败：代理软件没接住请求")})};' +
+-      '</script></body></html>';
+-    return reply(200, "text/html; charset=utf-8", html);
+-  }
+-}
+-try {
+-  jdpure();
+-} catch (_) {
+-  $done({});
+-}
+
+```
+</details>
+- 原始 res/vendor/source/Hey-sayiwanna/js/JDPure.v23.js · 新增成功
+- 处理 res/vendor/parsed/Hey-sayiwanna/js/JDPure.v23.js · 新增成功
+- 原始 res/vendor/source/Hey-sayiwanna/js/PDDPure.v14.js · 删除成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,510 +0,0 @@
+-// PDDPure.v14.js — 拼多多去广告与底栏/首页(含长辈版)/个人中心极致精简脚本 (Hey-sayiwanna)
+-// v14：物流页底部「为你推荐」（caterham/v3/query/order_express_group）不再本地回 {}：回 {} 时物流页按「没有推荐」排版，
+-//      卡片整体上移、下面露出整片地图。改成放行真实接口，只把商品清空（goods_list = []、has_more = false），其余字段原样；
+-//      接口结构不认识时，回一份最小的合法空列表
+-// v13：去广告设置去掉「给 AI 的话」和复制按钮，其余同 v12
+-// v12：去广告设置底部说明改写：不再收 IP 名单，教大家借助 AI 排查、Fork 后自己增减 IP，附一句可直接复制给 AI 的话，只留仓库地址
+-// v11：去广告设置加「顶部横栏」开关（搜索框下面「限时秒杀 · 9块9特卖…」那一排图标，即 icon_set / slide_icon_set / icon_fold_zone，默认不显示）；
+-//      「百亿补贴」横栏开关照旧。v9、v10 的「多多买菜」开关没用（买菜只是这排图标里的一个），已撤掉
+-// v8：去掉百亿补贴页的三个开关（页面保持原样），惊喜券悬浮挂件和弹窗照旧去掉
+-// v7：百亿补贴页三个开关（顶部活动大图、活动卡片横条、商品营销角标，默认都不显示），惊喜券悬浮挂件与页面弹窗直接去掉；
+-//     首页顶部分类栏、商品页「问一问」搬进 App 内「去广告设置」，其余开关固定为原默认值，不再读模块 / 插件参数（Loon 各版本参数写法不一，容易拨了没反应）
+-// v6：修好「去广告设置」打不开：拼多多会把站内网页统一换到 m.pinduoduo.net 打开（抓包证实，原地址 mobile.yangkeduo.com 被换掉后由服务器 302 到错误页），入口和拦截地址都改成 m.pinduoduo.net
+-// v5：新增 App 内「去广告设置」（个人中心 → 服务区最后一个），目前一个开关：首页顶部「百亿补贴」横栏（默认不显示）；页面里写明拼多多按 IP 拦截、广告复发请到仓库 Issues 上报
+-// v4：适配拼多多 8.34.0 首页横向滑动金刚区（slide_icon_set）与老用户专区/拼小圈开关（old_user_zone*、timeline_visible），支持 H5 WebView 代理前缀（/proxy/api/），兼容 Surge / Egern / Loon / Quantumult X
+-// v3（含 Loon 兼容）：新增 Loon 插件（PDDPure.plugin）原生兼容：支持 Loon 的对象型 $argument（含布尔开关与中文单选下拉项）及请求阶段本地秒回
+-// v3：去掉个人中心底部「优惠券即将过期」红包横幅（personal_banner）；商品页右下角「问一问」AI 按钮可选隐藏（默认保留）；
+-//     商品页没有要删的内容时不解析、不重写（大响应更快）；同一份脚本兼容 Quantumult X（PDDPure.qx.conf），Surge 下其余行为不变
+-(() => {
+-  const url = (typeof $request !== "undefined" && $request && $request.url) || "";
+-  const IS_QX = typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined");
+-  // v5：App 内「去广告设置」
+-  const SET_KEY = "PDDPure_settings";
+-  const SET_URL = "https://m.pinduoduo.net/pddpure/settings.html";  // 拼多多会把站内网页统一换到 m.pinduoduo.net 打开
+-  const SET_ICON = "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/pddpure-settings.png";
+-  const REPO_URL = "https://github.com/Hey-sayiwanna/Surge-Modules";
+-  const rStore = (k) => { try { return IS_QX ? $prefs.valueForKey(k) : $persistentStore.read(k); } catch (_) { return null; } };
+-  const wStore = (v, k) => { try { return IS_QX ? $prefs.setValueForKey(v, k) : $persistentStore.write(v, k); } catch (_) { return false; } };
+-  const getCfg = () => { try { const o = JSON.parse(rStore(SET_KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (_) { return {}; } };
+-  // 所有开关的默认值（show_* 为 true = 显示）
+-  const DEFAULTS = { show_icons: false, show_subsidy: false, top_opts: 2, show_ai: true };
+-  const normCfg = (o) => {
+-    o = o && typeof o === "object" ? o : {};
+-    const t = Number(o.top_opts);
+-    return {
+-      show_icons: o.show_icons === true,
+-      show_subsidy: o.show_subsidy === true,
+-      top_opts: t === 0 || t === 1 || t === 2 ? t : DEFAULTS.top_opts,
+-      show_ai: o.show_ai !== false
+-    };
+-  };
+-  const cfg = normCfg(getCfg());
+-
+-  // 0. 请求阶段：Quantumult X 没有 Map Local，这几个需要特定内容的本地应答由脚本直接给出（内容与 Surge 版 Map Local 一致）
+-  if (typeof $response === "undefined") {
+-    if (/^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com|mobile\.pinduoduo\.com)\/pddpure\//.test(url)) return settingsPage();
+-    const LOCAL = [
+-      [/\/api\/growth\/nagato\/app\/index\/gather(?:\?|$)/, '{"newer_index_banner":{"valid_data":false},"push_banner":{"valid_data":false}}'],
+-      [/\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$)/, '{"success":true,"error_code":1000000,"result":{"red_dot_result_list":[]}}'],
+-      [/\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\//, '{"result":{"list":[]},"list":[]}'],
+-      [/\/api\/(?:oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup)(?:\?|$)/, '{}']
+-    ];
+-    for (const [re, b] of LOCAL) {
+-      if (re.test(url)) {
+-        const headers = { "Content-Type": "application/json" };
+-        return IS_QX
+-          ? $done({ status: "HTTP/1.1 200 OK", headers, body: b })
+-          : $done({ response: { status: 200, headers, body: b } });
+-      }
+-    }
+-    return $done({});
+-  }
+-  if (!$response || typeof $response.body !== "string" || $response.body.length < 2) {
+-    return $done({});
+-  }
+-  const rawBody = $response.body;
+-
+-  // 1. 开关：全部来自 App 内「去广告设置」（v7 起不再读模块 / 插件参数，Surge、Loon 一样）
+-  const args = {
+-    keep_chat: 1,
+-    keep_cat_tab: 0,
+-    clean_top_opts: cfg.top_opts,
+-    hide_icon_set: cfg.show_icons ? 0 : 1,
+-    hide_banners: 1,
+-    keep_subsidy: cfg.show_subsidy ? 1 : 0,
+-    clean_personal: 1,
+-    clean_feed_ad: 1,
+-    hide_ai: cfg.show_ai ? 0 : 1
+-  };
+-
+-  // 2. 词法级 64 位长整数无损 JSON 解析与序列化（先跳过双引号字符串字面量，防止误改内嵌字符串中的长数字导致 JSON.parse 失败）
+-  const JSON_TOKEN_BIGINT_RE = /"(?:\\.|[^"\\])*"|(-?\d{16,})(?!\s*[.eE\d])/g;
+-  const BIGINT_UNQUOTE_RE = /"__PDD_BI_(-?\d{16,})__"/g;
+-  function parseSafe(str) {
+-    const safeStr = str.replace(JSON_TOKEN_BIGINT_RE, (match, num) => (num ? `"__PDD_BI_${num}__"` : match));
+-    return JSON.parse(safeStr);
+-  }
+-  function stringifySafe(obj) {
+-    return JSON.stringify(obj).replace(BIGINT_UNQUOTE_RE, "$1");
+-  }
+-
+-  function cleanLinkPage(link) {
+-    return String(link || "").split("?")[0].split("#")[0].replace(/^\/+/, "");
+-  }
+-
+-  try {
+-    // v7：百亿补贴页的悬浮挂件（「低至5折 惊喜券」）、页面弹窗、退出挽留弹窗、底部条，一律去掉（服务器本来也常常回空）
+-    if (url.includes("/api/brand-hermes-special-api/widget/getall")) {
+-      const w = parseSafe(rawBody);
+-      let hit = false;
+-      if (w && w.result && typeof w.result === "object" && !Array.isArray(w.result)) {
+-        for (const k of Object.keys(w.result)) {
+-          // float_widgets 等挂件、弹窗、底部条；其它（如 external-data 的数据）不动
+-          if (/widget|pop|float|bar|notify|atmosphere|group/i.test(k)) { delete w.result[k]; hit = true; }
+-        }
+-      }
+-      return $done(hit ? { body: stringifySafe(w) } : {});
+-    }
+-    // v14：物流页底部「为你推荐」：保留接口结构，只清空商品
+-    if (/\/caterham\/v\d+\/query\/order_express_group(?:_elder)?(?:\?|$)/.test(url)) {
+-      let g = null;
+-      try { g = parseSafe(rawBody); } catch (_) { g = null; }
+-      const EMPTY = { success: true, has_more: false, data: { goods_list: [] } };
+-      if (!g || typeof g !== "object" || Array.isArray(g)) return $done({ body: JSON.stringify(EMPTY) });
+-      let hit = false;
+-      if (g.data && typeof g.data === "object" && !Array.isArray(g.data)) {
+-        if (Array.isArray(g.data.goods_list)) { g.data.goods_list = []; hit = true; }
+-      } else if (!("data" in g)) { g.data = { goods_list: [] }; hit = true; }
+-      if (Array.isArray(g.goods_list)) { g.goods_list = []; hit = true; }
+-      if (!hit) return $done({ body: JSON.stringify(EMPTY) });
+-      g.has_more = false;
+-      return $done({ body: stringifySafe(g) });
+-    }
+-    // 快递包裹红包推广秒空
+-    if (url.includes("/waybill/red_packet/goods_list")) {
+-      return $done({ body: rawBody.replace(/"list"\s*:\s*\[[\s\S]*\]/, '"list":[]') });
+-    }
+-
+-    // 首页与分类瀑布流 (/api/alexa/cells/hub/v3) 极速直通预检：
+-    // 拼多多首页 80%~90% 正常商品均带有内部归因字段 item.data.ad（无广告角标 need_ad_logo=false），
+-    // 若误删会导致每次下拉刷新只剩 1~2 个历史常购商品、offset 错位卡死在「正在加载中」。
+-    // 这里仅在存在显式广告角标 (need_ad_logo:true) 或非商品横幅卡片时才介入过滤，其余正常商品流 0ms 原样直通！
+-    if (url.includes("/api/alexa/cells/hub/")) {
+-      if (!args.clean_feed_ad) return $done({});
+-      if (!rawBody.includes('"need_ad_logo":true') && !rawBody.includes('"card_type"')) {
+-        const quickObj = parseSafe(rawBody);
+-        const gl = quickObj && quickObj.data && quickObj.data.goods_list;
+-        if (!Array.isArray(gl)) return $done({});
+-        const hasNonGoodsBanner = gl.some(
+-          (it) => !it || (it.type !== undefined && it.type !== 0 && !(it.data && it.data.goods_id))
+-        );
+-        if (!hasNonGoodsBanner) return $done({});
+-        quickObj.data.goods_list = gl.filter(
+-          (it) => it && (it.type === undefined || it.type === 0 || Boolean(it.data && it.data.goods_id))
+-        );
+-        return $done({ body: stringifySafe(quickObj) });
+-      }
+-    }
+-
+-    // 商品详情页响应动辄几百 KB：没有要删的字段时直接放行，不解析、不重写
+-    if (url.includes("/api/oak/integration/render")) {
+-      const needAi = args.hide_ai && rawBody.includes('"ai_entrance"');
+-      if (!needAi && !/"(?:bottom_section_list|bottom_section|float_info)"/.test(rawBody)) return $done({});
+-    }
+-
+-    const obj = parseSafe(rawBody);
+-    if (!obj || typeof obj !== "object") return $done({});
+-    let modified = false;
+-
+-    // 3. 首页核心布局与底栏/顶栏配置（同时覆盖标准版 /homepage/hub、长辈版 /homepage/hub/elder 与局部刷新 /homepage/hub/refresh）
+-    if (url.includes("/api/alexa/homepage/hub")) {
+-      const res = obj.result || obj;
+-      if (res && typeof res === "object") {
+-        // (a) 底栏精简：剔除「多多视频」「12.12点我领券」「多多买菜」等冗余项，清除大促底栏换皮与动图角标
+-        const allowedLinks = new Set(["index.html", "personal.html"]);
+-        if (args.keep_chat) allowedLinks.add("chat_list.html");
+-        if (args.keep_cat_tab) allowedLinks.add("classification.html");
+-
+-        for (const tabKey of ["bottom_tabs", "buffer_bottom_tabs"]) {
+-          if (Array.isArray(res[tabKey])) {
+-            const nextTabs = res[tabKey]
+-              .filter((t) => t && allowedLinks.has(cleanLinkPage(t.link)))
+-              .map((t) => {
+-                const copy = Object.assign({}, t);
+-                copy.gif_image = "";
+-                copy.gif_image_selected = "";
+-                delete copy.badge;
+-                delete copy.red_spot;
+-                delete copy.corner_flag;
+-                return copy;
+-              });
+-            if (nextTabs.length >= 2) {
+-              res[tabKey] = nextTabs;
+-              modified = true;
+-            }
+-          }
+-        }
+-
+-        // 清除底栏与顶栏大促皮肤
+-        for (const skinKey of ["bottom_skin", "selected_bottom_skin", "top_skin", "icon_set_skin", "home_screen_skin"]) {
+-          if (skinKey in res) {
+-            delete res[skinKey];
+-            modified = true;
+-          }
+-        }
+-        res.is_default_skin = true;
+-
+-        // (b) 首页顶部分类标签净化（默认 clean_top_opts=2：保留清爽纯文字分类、剥离花哨大促图片图标；设为 1 则仅留「推荐」）
+-        if (Array.isArray(res.all_top_opts)) {
+-          if (args.clean_top_opts === 1) {
+-            const onlyRec = res.all_top_opts.filter(
+-              (o) => o && (o.tab_id === 1 || o.id === 0 || o.opt_name === "推荐" || cleanLinkPage(o.url) === "index.html")
+-            );
+-            if (onlyRec.length > 0) {
+-              for (const item of onlyRec) {
+-                delete item.image;
+-                delete item.selected_image;
+-                delete item.width;
+-                delete item.height;
+-              }
+-              res.all_top_opts = onlyRec;
+-              res.preload_top_tab_id_list = [];
+-              res.top_opt_preload_num = 0;
+-              modified = true;
+-            }
+-          } else if (args.clean_top_opts === 2) {
+-            for (const item of res.all_top_opts) {
+-              if (item && typeof item === "object") {
+-                if ("image" in item || "selected_image" in item) {
+-                  delete item.image;
+-                  delete item.selected_image;
+-                  delete item.width;
+-                  delete item.height;
+-                  modified = true;
+-                }
+-              }
+-            }
+-          }
+-        }
+-
+-        // (c) 首页中部十宫格与 8.34.0 横滑金刚区去除（icon_set / slide_icon_set / icon_fold_zone）
+-        if (args.hide_icon_set) {
+-          for (const ik of ["icon_set", "slide_icon_set", "icon_fold_zone"]) {
+-            if (ik in res) { delete res[ik]; modified = true; }
+-          }
+-        }
+-
+-        // (d) 彻底去除首页顶部「多多买菜（明天达）」「百亿补贴（大牌正品）」双横卡、双12大促横幅、新人专区与搜索框预填广告词
+-        if (args.hide_banners) {
+-          res.carousel_banner_visible = false;
+-          if (res.template_ext && typeof res.template_ext === "object" && res.template_ext.is_show_mc) {
+-            res.template_ext.is_show_mc = false;
+-            modified = true;
+-          }
+-          if (res.timeline_visible) {
+-            res.timeline_visible = false;
+-            modified = true;
+-          }
+-          for (const directKey of [
+-            "recommend_fresh_info",
+-            "recommend_fresh_info_lite",
+-            "irregular_banner",
+-            "irregular_banner_dy",
+-            "new_user_zone",
+-            "new_user_zone_dy",
+-            "new_user_zone_v2",
+-            "old_user_zone",
+-            "old_user_zone_dy",
+-            "old_user_zone_v2",
+-            "ad_module",
+-            "timeline"
+-          ]) {
+-            if (directKey in res) {
+-              delete res[directKey];
+-              modified = true;
+-            }
+-          }
+-          if (!args.keep_subsidy) {
+-            for (const subKey of ["billion_subsidy_entrance", "billion_subsidy_entrance_dy", "billion_subsidy_entrance_lite"]) {
+-              if (subKey in res) {
+-                delete res[subKey];
+-                modified = true;
+-              }
+-            }
+-          }
+-          if (res.dy_module && typeof res.dy_module === "object") {
+-            for (const dk of Object.keys(res.dy_module)) {
+-              if (args.keep_subsidy && dk.includes("billion_subsidy")) continue;
+-              delete res.dy_module[dk];
+-              modified = true;
+-            }
+-          }
+-          if (Array.isArray(res.module_order)) {
+-            const dropModules = new Set([
+-              "irregular_banner_dy",
+-              "irregular_banner",
+-              "new_user_zone",
+-              "new_user_zone_dy",
+-              "new_user_zone_v2",
+-              "old_user_zone",
+-              "old_user_zone_dy",
+-              "old_user_zone_v2",
+-              "ad_module",
+-              "jiyun_entrance",
+-              "community_goods",
+-              "timeline",
+-              "recommend_fresh_info",
+-              "recommend_fresh_info_lite",
+-              "fresh_info",
+-              "maicai_entrance"
+-            ]);
+-            if (args.hide_icon_set) {
+-              dropModules.add("icon_set");
+-              dropModules.add("slide_icon_set");
+-              dropModules.add("icon_fold_zone");
+-            }
+-            if (!args.keep_subsidy) {
+-              dropModules.add("billion_subsidy_entrance");
+-              dropModules.add("billion_subsidy_entrance_dy");
+-              dropModules.add("billion_subsidy_entrance_lite");
+-            }
+-            const beforeLen = res.module_order.length;
+-            res.module_order = res.module_order.filter((m) => {
+-              if (!m || !m.module_name) return false;
+-              const mn = String(m.module_name);
+-              if (dropModules.has(mn)) return false;
+-              if (mn.includes("fresh_info") || mn.includes("maicai")) return false;
+-              if (!args.keep_subsidy && mn.includes("billion_subsidy")) return false;
+-              return true;
+-            });
+-            if (res.module_order.length !== beforeLen) modified = true;
+-          }
+-          if (res.search_bar_hot_query && typeof res.search_bar_hot_query === "object") {
+-            res.search_bar_hot_query.hotqs = [];
+-            res.search_bar_hot_query.items = [];
+-            delete res.search_bar_hot_query.shade;
+-            res.search_bar_hot_query.title = "搜索商品";
+-            modified = true;
+-          }
+-        }
+-      }
+-    }
+-
+-    // 4. 首页信息流瀑布流精准去显式广告卡（保留所有正常商品，确保下拉刷新与翻页 100% 顺畅）
+-    else if (url.includes("/api/alexa/cells/hub/")) {
+-      if (args.clean_feed_ad && obj.data && Array.isArray(obj.data.goods_list)) {
+-        const before = obj.data.goods_list.length;
+-        obj.data.goods_list = obj.data.goods_list.filter((item) => {
+-          if (!item) return false;
+-          const d = item.data || {};
+-          if (item.need_ad_logo === true || d.need_ad_logo === true) return false;
+-          if (item.type !== undefined && item.type !== 0 && !d.goods_id) return false;
+-          if (item.card_type && item.card_type !== "goods" && /ad|banner|subject|marketing/i.test(String(item.card_type))) return false;
+-          return true;
+-        });
+-        if (obj.data.goods_list.length !== before) modified = true;
+-      } else {
+-        return $done({});
+-      }
+-    }
+-
+-    // 5. 个人中心精简 (/api/philo/personal/hub 及 /elder)
+-    else if (url.includes("/api/philo/personal/hub")) {
+-      if (args.clean_personal) {
+-        for (const k of [
+-          "monthly_card_entrance", "personal_center_style_v2_vo",
+-          "activity_section", "floating_window", "marketing_banner_vo",
+-          "irregular_banner", "new_user_zone", "recommend_header",
+-          "personal_banner"
+-        ]) {
+-          if (k in obj) { delete obj[k]; modified = true; }
+-          if (obj.result && k in obj.result) { delete obj.result[k]; modified = true; }
+-        }
+-        const target = obj.result || obj;
+-        if (target.icon_set && typeof target.icon_set === "object") {
+-          if ("icons" in target.icon_set) {
+-            delete target.icon_set.icons;
+-            modified = true;
+-          }
+-          if ("service_section" in target.icon_set) {
+-            delete target.icon_set.service_section;
+-            modified = true;
+-          }
+-          if (Array.isArray(target.icon_set.top_personal_icons) && target.icon_set.top_personal_icons.length > 0) {
+-            const junkNames = /(果园|牧场|视频|消消乐|短剧|火车票|买菜|抽奖|领现金|省钱月卡|大转盘|免单)/;
+-            target.icon_set.top_personal_icons = target.icon_set.top_personal_icons
+-              .filter((ic) => ic && !junkNames.test(String(ic.title || ic.name || "")))
+-              .map((ic) => {
+-                const copy = Object.assign({}, ic);
+-                delete copy.red_spot;
+-                delete copy.corner_flag;
+-                delete copy.sub_title;
+-                delete copy.badge;
+-                return copy;
+-              });
+-            modified = true;
+-          }
+-        }
+-        if (target.order_section && typeof target.order_section === "object") {
+-          for (const ok of ["banner", "order_banner", "promotion_banner", "marketing_tip", "foot_banner"]) {
+-            if (ok in target.order_section) {
+-              delete target.order_section[ok];
+-              modified = true;
+-            }
+-          }
+-        }
+-      }
+-      // v5：服务区（专属客服 / 收货地址 / 设置）最后加一个「去广告设置」
+-      const pt = obj.result || obj;
+-      if (pt.icon_set && Array.isArray(pt.icon_set.third_personal_icons) &&
+-          !pt.icon_set.third_personal_icons.some((ic) => ic && ic.app_name === "pddpure_settings")) {
+-        pt.icon_set.third_personal_icons.push({
+-          title: "去广告设置", image: SET_ICON, link: SET_URL, log_sn: 99981, app_name: "pddpure_settings"
+-        });
+-        modified = true;
+-      }
+-    }
+-
+-    // 6. 商品详情页、搜索页与订单列表去冗余推荐
+-    else if (url.includes("/api/oak/integration/render")) {
+-      if ("bottom_section_list" in obj) { delete obj.bottom_section_list; modified = true; }
+-      if (obj.ui && typeof obj.ui === "object") {
+-        if ("bottom_section" in obj.ui) { delete obj.ui.bottom_section; modified = true; }
+-        if (obj.ui.live_section && "float_info" in obj.ui.live_section) {
+-          delete obj.ui.live_section.float_info;
+-          modified = true;
+-        }
+-      }
+-      // 商品页右下角「问一问」AI 助手按钮（及顶栏 / 浮层入口），参数开启才去掉
+-      if (args.hide_ai && obj.control && typeof obj.control === "object" && "ai_entrance" in obj.control) {
+-        delete obj.control.ai_entrance;
+-        obj.control.ai_assistant_enable = false;
+-        modified = true;
+-      }
+-    } else if (url.includes("/api/aristotle/order_list_v")) {
+-      if (Array.isArray(obj.orders)) {
+-        for (const ord of obj.orders) {
+-          if (ord && Array.isArray(ord.order_buttons)) {
+-            for (const btn of ord.order_buttons) {
+-              if (btn && "order_growth_tip" in btn) {
+-                delete btn.order_growth_tip;
+-                modified = true;
+-              }
+-            }
+-          }
+-        }
+-      }
+-    } else if (url.includes("/order/")) {
+-      if ("marketing_banner_vo" in obj) { delete obj.marketing_banner_vo; modified = true; }
+-      if (obj.shipping && "banner_above_recommend" in obj.shipping) {
+-        delete obj.shipping.banner_above_recommend;
+-        modified = true;
+-      }
+-    } else if (/\/search(?:\?|$)/.test(url)) {
+-      if ("expansion" in obj) { delete obj.expansion; modified = true; }
+-    }
+-
+-    return $done(modified ? { body: stringifySafe(obj) } : {});
+-  } catch (_) {
+-    return $done({});
+-  }
+-  // v5：App 内「去广告设置」页面（请求阶段本地应答，不经过拼多多服务器）
+-  function settingsPage() {
+-    const reply = (status, type, body) => {
+-      const headers = { "Content-Type": type, "Cache-Control": "no-store" };
+-      return IS_QX
+-        ? $done({ status: "HTTP/1.1 " + status + " OK", headers, body })
+-        : $done({ response: { status, headers, body } });
+-    };
+-    if (/\/pddpure\/reset/.test(url)) {
+-      wStore("", SET_KEY);
+-      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
+-    }
+-    if (/\/pddpure\/save/.test(url)) {
+-      const m = url.match(/[?&]d=([^&#]+)/);
+-      let inc = {};
+-      try { inc = JSON.parse(decodeURIComponent((m && m[1]) || "") || "{}"); } catch (_) { return reply(400, "application/json; charset=utf-8", '{"ok":false}'); }
+-      wStore(JSON.stringify(normCfg(inc)), SET_KEY);
+-      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
+-    }
+-    const D = JSON.stringify(cfg);
+-    const DF = JSON.stringify(DEFAULTS);
+-    const sw = (key, title, desc) => '<div class="row" data-k="' + key + '"><div><span>' + title + '</span><small>' + desc + '</small></div><div class="sw"></div></div>';
+-    const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>去广告设置</title><style>' +
+-      ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--seg:#e3e3e8;--segon:#fff;--acc:#e02e24}' +
+-      '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--sub:#98989f;--line:#38383a;--seg:#2c2c2e;--segon:#636366}}' +
+-      '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:16px -apple-system,"PingFang SC",sans-serif;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}' +
+-      '.sec{font-size:13px;color:var(--sub);margin:18px 4px 8px}.sec:first-child{margin-top:6px}.card{background:var(--card);border-radius:12px;overflow:hidden}' +
+-      '.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}.row+.row,.row+.blk,.blk+.row{border-top:.5px solid var(--line)}.row span,.blk span{font-size:15px}.row small,.blk small{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.4}' +
+-      '.sw{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:var(--line);transition:background .2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}.on .sw{background:#34c759}.on .sw:after{transform:translateX(20px)}' +
+-      '.blk{padding:13px 16px}.seg{display:flex;margin-top:10px;padding:2px;border-radius:9px;background:var(--seg)}.seg button{flex:1;height:32px;border:0;border-radius:7px;background:transparent;color:var(--fg);font-size:13px;white-space:nowrap}.seg button.on{background:var(--segon);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}' +
+-      '.tip{padding:13px 16px;font-size:14px;line-height:1.6}.tip a{color:var(--acc);word-break:break-all}.tip button{margin-top:10px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:13px}' +
+-      '.note{font-size:12px;color:var(--sub);margin:10px 4px;line-height:1.5}#toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none;z-index:99;white-space:nowrap}' +
+-      '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:.5px solid var(--line)}' +
+-      '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
+-      '</style></head><body>' +
+-      '<div class="sec">首页</div><div class="card">' +
+-      sw("show_icons", "顶部横栏", "搜索框下面「限时秒杀 · 9块9特卖 …」那一排图标。打开：显示；关闭（默认）：不显示") +
+-      sw("show_subsidy", "「百亿补贴」专区", "横栏下面「百亿补贴 · 官方补贴 100%正品」那一块商品。打开：显示；关闭（默认）：不显示") +
+-      '<div class="blk"><span>顶部分类栏</span><small>「推荐 · 食品 · 水果 · 女装」那一排</small><div class="seg" id="topSeg"><button type="button" data-v="2">去掉图标（默认）</button><button type="button" data-v="1">只留推荐</button><button type="button" data-v="0">原样</button></div></div>' +
+-      '</div>' +
+-      '<div class="sec">商品页</div><div class="card">' +
+-      sw("show_ai", "右下角「问一问」按钮", "打开（默认）：显示 AI 助手按钮；关闭：不显示") +
+-      '</div>' +
+-      '<div class="sec">广告又出现了？</div><div class="card"><div class="tip">目前已知，盲目扩大封锁 IP 可能会导致某些软件的域名出错，因此<b>不再支持添加 IP 名单</b>。若发现拼多多有广告，可以借助 AI 排查没被拦截的加密域名，把仓库 Fork 到自己名下，自己增减 IP。<br><br>仓库地址：<a href="' + REPO_URL + '">' + REPO_URL + '</a></div></div>' +
+-      '<div class="note">保存后把拼多多从后台划掉重新打开生效。Surge、Loon 都只认这一页的开关，模块 / 插件里不用再设参数。</div>' +
+-      '<div class="bar"><button type="button" class="reset" id="reset">恢复默认</button><button type="button" class="save" id="save">保存</button></div><div id="toast"></div>' +
+-      '<script>var S=' + D + ',DF=' + DF + ';' +
+-      'var rows=document.querySelectorAll(".row[data-k]"),segs=document.querySelectorAll("#topSeg button");' +
+-      'function r(){for(var i=0;i<rows.length;i++){rows[i].className=S[rows[i].getAttribute("data-k")]?"row on":"row"}for(var j=0;j<segs.length;j++){segs[j].className=String(S.top_opts)===segs[j].getAttribute("data-v")?"on":""}}' +
+-      'for(var i=0;i<rows.length;i++){rows[i].onclick=function(){var k=this.getAttribute("data-k");S[k]=!S[k];r()}}' +
+-      'for(var j=0;j<segs.length;j++){segs[j].onclick=function(){S.top_opts=Number(this.getAttribute("data-v"));r()}}r();' +
+-      'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1700)}' +
+-      'function req(u,cb){try{var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=8000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.onerror=x.ontimeout=function(){cb(null)};x.send()}catch(e){cb(null)}}' +
+-      'document.getElementById("save").onclick=function(){req("/pddpure/save?d="+encodeURIComponent(JSON.stringify(S))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，重开拼多多生效":"保存失败：代理软件没接管这个页面")})};' +
+-      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}' +
+-      'req("/pddpure/reset?t="+Date.now(),function(j){toast(j&&j.ok?"已恢复默认":"恢复失败：代理软件没接管这个页面");if(j&&j.ok){S=JSON.parse(JSON.stringify(DF));r()}})};' +
+-      '</script></body></html>';
+-    return reply(200, "text/html; charset=utf-8", html);
+-  }
+-})();
+
+```
+</details>
+- 处理 res/vendor/parsed/Hey-sayiwanna/js/PDDPure.v14.js · 删除成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,681 +0,0 @@
+-// PDDPure.v14.js — 拼多多去广告与底栏/首页(含长辈版)/个人中心极致精简脚本 (Hey-sayiwanna)
+-// v14：物流页底部「为你推荐」（caterham/v3/query/order_express_group）不再本地回 {}：回 {} 时物流页按「没有推荐」排版，
+-//      卡片整体上移、下面露出整片地图。改成放行真实接口，只把商品清空（goods_list = []、has_more = false），其余字段原样；
+-//      接口结构不认识时，回一份最小的合法空列表
+-// v13：去广告设置去掉「给 AI 的话」和复制按钮，其余同 v12
+-// v12：去广告设置底部说明改写：不再收 IP 名单，教大家借助 AI 排查、Fork 后自己增减 IP，附一句可直接复制给 AI 的话，只留仓库地址
+-// v11：去广告设置加「顶部横栏」开关（搜索框下面「限时秒杀 · 9块9特卖…」那一排图标，即 icon_set / slide_icon_set / icon_fold_zone，默认不显示）；
+-//      「百亿补贴」横栏开关照旧。v9、v10 的「多多买菜」开关没用（买菜只是这排图标里的一个），已撤掉
+-// v8：去掉百亿补贴页的三个开关（页面保持原样），惊喜券悬浮挂件和弹窗照旧去掉
+-// v7：百亿补贴页三个开关（顶部活动大图、活动卡片横条、商品营销角标，默认都不显示），惊喜券悬浮挂件与页面弹窗直接去掉；
+-//     首页顶部分类栏、商品页「问一问」搬进 App 内「去广告设置」，其余开关固定为原默认值，不再读模块 / 插件参数（Loon 各版本参数写法不一，容易拨了没反应）
+-// v6：修好「去广告设置」打不开：拼多多会把站内网页统一换到 m.pinduoduo.net 打开（抓包证实，原地址 mobile.yangkeduo.com 被换掉后由服务器 302 到错误页），入口和拦截地址都改成 m.pinduoduo.net
+-// v5：新增 App 内「去广告设置」（个人中心 → 服务区最后一个），目前一个开关：首页顶部「百亿补贴」横栏（默认不显示）；页面里写明拼多多按 IP 拦截、广告复发请到仓库 Issues 上报
+-// v4：适配拼多多 8.34.0 首页横向滑动金刚区（slide_icon_set）与老用户专区/拼小圈开关（old_user_zone*、timeline_visible），支持 H5 WebView 代理前缀（/proxy/api/），兼容 Surge / Egern / Loon / Quantumult X
+-// v3（含 Loon 兼容）：新增 Loon 插件（PDDPure.plugin）原生兼容：支持 Loon 的对象型 $argument（含布尔开关与中文单选下拉项）及请求阶段本地秒回
+-// v3：去掉个人中心底部「优惠券即将过期」红包横幅（personal_banner）；商品页右下角「问一问」AI 按钮可选隐藏（默认保留）；
+-//     商品页没有要删的内容时不解析、不重写（大响应更快）；同一份脚本兼容 Quantumult X（PDDPure.qx.conf），Surge 下其余行为不变
+-(() => {
+-  const url = (typeof $request !== "undefined" && $request && $request.url) ||
+-    "";
+-  const IS_QX = typeof $task !== "undefined" || (typeof $prefs !==
+-    "undefined" && typeof $persistentStore === "undefined");
+-  // v5：App 内「去广告设置」
+-  const SET_KEY = "PDDPure_settings";
+-  const SET_URL =
+-  "https://m.pinduoduo.net/pddpure/settings.html"; // 拼多多会把站内网页统一换到 m.pinduoduo.net 打开
+-  const SET_ICON =
+-    "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/pddpure-settings.png";
+-  const REPO_URL = "https://github.com/Hey-sayiwanna/Surge-Modules";
+-  const rStore = (k) => {
+-    try {
+-      return IS_QX ? $prefs.valueForKey(k) : $persistentStore.read(k);
+-    } catch (_) {
+-      return null;
+-    }
+-  };
+-  const wStore = (v, k) => {
+-    try {
+-      return IS_QX ? $prefs.setValueForKey(v, k) : $persistentStore.write(v,
+-        k);
+-    } catch (_) {
+-      return false;
+-    }
+-  };
+-  const getCfg = () => {
+-    try {
+-      const o = JSON.parse(rStore(SET_KEY) || "{}");
+-      return o && typeof o === "object" ? o : {};
+-    } catch (_) {
+-      return {};
+-    }
+-  };
+-  // 所有开关的默认值（show_* 为 true = 显示）
+-  const DEFAULTS = {
+-    show_icons: false,
+-    show_subsidy: false,
+-    top_opts: 2,
+-    show_ai: true
+-  };
+-  const normCfg = (o) => {
+-    o = o && typeof o === "object" ? o : {};
+-    const t = Number(o.top_opts);
+-    return {
+-      show_icons: o.show_icons === true,
+-      show_subsidy: o.show_subsidy === true,
+-      top_opts: t === 0 || t === 1 || t === 2 ? t : DEFAULTS.top_opts,
+-      show_ai: o.show_ai !== false
+-    };
+-  };
+-  const cfg = normCfg(getCfg());
+-
+-  // 0. 请求阶段：Quantumult X 没有 Map Local，这几个需要特定内容的本地应答由脚本直接给出（内容与 Surge 版 Map Local 一致）
+-  if (typeof $response === "undefined") {
+-    if (
+-      /^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com|mobile\.pinduoduo\.com)\/pddpure\//
+-      .test(url)) return settingsPage();
+-    const LOCAL = [
+-      [/\/api\/growth\/nagato\/app\/index\/gather(?:\?|$)/,
+-        '{"newer_index_banner":{"valid_data":false},"push_banner":{"valid_data":false}}'
+-      ],
+-      [/\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$)/,
+-        '{"success":true,"error_code":1000000,"result":{"red_dot_result_list":[]}}'
+-      ],
+-      [/\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\//,
+-        '{"result":{"list":[]},"list":[]}'
+-      ],
+-      [/\/api\/(?:oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup)(?:\?|$)/,
+-        '{}'
+-      ]
+-    ];
+-    for (const [re, b] of LOCAL) {
+-      if (re.test(url)) {
+-        const headers = {
+-          "Content-Type": "application/json"
+-        };
+-        return IS_QX ?
+-          $done({
+-            status: "HTTP/1.1 200 OK",
+-            headers,
+-            body: b
+-          }) :
+-          $done({
+-            response: {
+-              status: 200,
+-              headers,
+-              body: b
+-            }
+-          });
+-      }
+-    }
+-    return $done({});
+-  }
+-  if (!$response || typeof $response.body !== "string" || $response.body
+-    .length < 2) {
+-    return $done({});
+-  }
+-  const rawBody = $response.body;
+-
+-  // 1. 开关：全部来自 App 内「去广告设置」（v7 起不再读模块 / 插件参数，Surge、Loon 一样）
+-  const args = {
+-    keep_chat: 1,
+-    keep_cat_tab: 0,
+-    clean_top_opts: cfg.top_opts,
+-    hide_icon_set: cfg.show_icons ? 0 : 1,
+-    hide_banners: 1,
+-    keep_subsidy: cfg.show_subsidy ? 1 : 0,
+-    clean_personal: 1,
+-    clean_feed_ad: 1,
+-    hide_ai: cfg.show_ai ? 0 : 1
+-  };
+-
+-  // 2. 词法级 64 位长整数无损 JSON 解析与序列化（先跳过双引号字符串字面量，防止误改内嵌字符串中的长数字导致 JSON.parse 失败）
+-  const JSON_TOKEN_BIGINT_RE = /"(?:\\.|[^"\\])*"|(-?\d{16,})(?!\s*[.eE\d])/g;
+-  const BIGINT_UNQUOTE_RE = /"__PDD_BI_(-?\d{16,})__"/g;
+-
+-  function parseSafe(str) {
+-    const safeStr = str.replace(JSON_TOKEN_BIGINT_RE, (match, num) => (num ?
+-      `"__PDD_BI_${num}__"` : match));
+-    return JSON.parse(safeStr);
+-  }
+-
+-  function stringifySafe(obj) {
+-    return JSON.stringify(obj).replace(BIGINT_UNQUOTE_RE, "$1");
+-  }
+-
+-  function cleanLinkPage(link) {
+-    return String(link || "").split("?")[0].split("#")[0].replace(/^\/+/, "");
+-  }
+-
+-  try {
+-    // v7：百亿补贴页的悬浮挂件（「低至5折 惊喜券」）、页面弹窗、退出挽留弹窗、底部条，一律去掉（服务器本来也常常回空）
+-    if (url.includes("/api/brand-hermes-special-api/widget/getall")) {
+-      const w = parseSafe(rawBody);
+-      let hit = false;
+-      if (w && w.result && typeof w.result === "object" && !Array.isArray(w
+-          .result)) {
+-        for (const k of Object.keys(w.result)) {
+-          // float_widgets 等挂件、弹窗、底部条；其它（如 external-data 的数据）不动
+-          if (/widget|pop|float|bar|notify|atmosphere|group/i.test(k)) {
+-            delete w.result[k];
+-            hit = true;
+-          }
+-        }
+-      }
+-      return $done(hit ? {
+-        body: stringifySafe(w)
+-      } : {});
+-    }
+-    // v14：物流页底部「为你推荐」：保留接口结构，只清空商品
+-    if (/\/caterham\/v\d+\/query\/order_express_group(?:_elder)?(?:\?|$)/
+-      .test(url)) {
+-      let g = null;
+-      try {
+-        g = parseSafe(rawBody);
+-      } catch (_) {
+-        g = null;
+-      }
+-      const EMPTY = {
+-        success: true,
+-        has_more: false,
+-        data: {
+-          goods_list: []
+-        }
+-      };
+-      if (!g || typeof g !== "object" || Array.isArray(g)) return $done({
+-        body: JSON.stringify(EMPTY)
+-      });
+-      let hit = false;
+-      if (g.data && typeof g.data === "object" && !Array.isArray(g.data)) {
+-        if (Array.isArray(g.data.goods_list)) {
+-          g.data.goods_list = [];
+-          hit = true;
+-        }
+-      } else if (!("data" in g)) {
+-        g.data = {
+-          goods_list: []
+-        };
+-        hit = true;
+-      }
+-      if (Array.isArray(g.goods_list)) {
+-        g.goods_list = [];
+-        hit = true;
+-      }
+-      if (!hit) return $done({
+-        body: JSON.stringify(EMPTY)
+-      });
+-      g.has_more = false;
+-      return $done({
+-        body: stringifySafe(g)
+-      });
+-    }
+-    // 快递包裹红包推广秒空
+-    if (url.includes("/waybill/red_packet/goods_list")) {
+-      return $done({
+-        body: rawBody.replace(/"list"\s*:\s*\[[\s\S]*\]/, '"list":[]')
+-      });
+-    }
+-
+-    // 首页与分类瀑布流 (/api/alexa/cells/hub/v3) 极速直通预检：
+-    // 拼多多首页 80%~90% 正常商品均带有内部归因字段 item.data.ad（无广告角标 need_ad_logo=false），
+-    // 若误删会导致每次下拉刷新只剩 1~2 个历史常购商品、offset 错位卡死在「正在加载中」。
+-    // 这里仅在存在显式广告角标 (need_ad_logo:true) 或非商品横幅卡片时才介入过滤，其余正常商品流 0ms 原样直通！
+-    if (url.includes("/api/alexa/cells/hub/")) {
+-      if (!args.clean_feed_ad) return $done({});
+-      if (!rawBody.includes('"need_ad_logo":true') && !rawBody.includes(
+-          '"card_type"')) {
+-        const quickObj = parseSafe(rawBody);
+-        const gl = quickObj && quickObj.data && quickObj.data.goods_list;
+-        if (!Array.isArray(gl)) return $done({});
+-        const hasNonGoodsBanner = gl.some(
+-          (it) => !it || (it.type !== undefined && it.type !== 0 && !(it
+-            .data && it.data.goods_id))
+-        );
+-        if (!hasNonGoodsBanner) return $done({});
+-        quickObj.data.goods_list = gl.filter(
+-          (it) => it && (it.type === undefined || it.type === 0 || Boolean(
+-            it.data && it.data.goods_id))
+-        );
+-        return $done({
+-          body: stringifySafe(quickObj)
+-        });
+-      }
+-    }
+-
+-    // 商品详情页响应动辄几百 KB：没有要删的字段时直接放行，不解析、不重写
+-    if (url.includes("/api/oak/integration/render")) {
+-      const needAi = args.hide_ai && rawBody.includes('"ai_entrance"');
+-      if (!needAi && !/"(?:bottom_section_list|bottom_section|float_info)"/
+-        .test(rawBody)) return $done({});
+-    }
+-
+-    const obj = parseSafe(rawBody);
+-    if (!obj || typeof obj !== "object") return $done({});
+-    let modified = false;
+-
+-    // 3. 首页核心布局与底栏/顶栏配置（同时覆盖标准版 /homepage/hub、长辈版 /homepage/hub/elder 与局部刷新 /homepage/hub/refresh）
+-    if (url.includes("/api/alexa/homepage/hub")) {
+-      const res = obj.result || obj;
+-      if (res && typeof res === "object") {
+-        // (a) 底栏精简：剔除「多多视频」「12.12点我领券」「多多买菜」等冗余项，清除大促底栏换皮与动图角标
+-        const allowedLinks = new Set(["index.html", "personal.html"]);
+-        if (args.keep_chat) allowedLinks.add("chat_list.html");
+-        if (args.keep_cat_tab) allowedLinks.add("classification.html");
+-
+-        for (const tabKey of ["bottom_tabs", "buffer_bottom_tabs"]) {
+-          if (Array.isArray(res[tabKey])) {
+-            const nextTabs = res[tabKey]
+-              .filter((t) => t && allowedLinks.has(cleanLinkPage(t.link)))
+-              .map((t) => {
+-                const copy = Object.assign({}, t);
+-                copy.gif_image = "";
+-                copy.gif_image_selected = "";
+-                delete copy.badge;
+-                delete copy.red_spot;
+-                delete copy.corner_flag;
+-                return copy;
+-              });
+-            if (nextTabs.length >= 2) {
+-              res[tabKey] = nextTabs;
+-              modified = true;
+-            }
+-          }
+-        }
+-
+-        // 清除底栏与顶栏大促皮肤
+-        for (const skinKey of ["bottom_skin", "selected_bottom_skin",
+-            "top_skin", "icon_set_skin", "home_screen_skin"
+-          ]) {
+-          if (skinKey in res) {
+-            delete res[skinKey];
+-            modified = true;
+-          }
+-        }
+-        res.is_default_skin = true;
+-
+-        // (b) 首页顶部分类标签净化（默认 clean_top_opts=2：保留清爽纯文字分类、剥离花哨大促图片图标；设为 1 则仅留「推荐」）
+-        if (Array.isArray(res.all_top_opts)) {
+-          if (args.clean_top_opts === 1) {
+-            const onlyRec = res.all_top_opts.filter(
+-              (o) => o && (o.tab_id === 1 || o.id === 0 || o.opt_name ===
+-                "推荐" || cleanLinkPage(o.url) === "index.html")
+-            );
+-            if (onlyRec.length > 0) {
+-              for (const item of onlyRec) {
+-                delete item.image;
+-                delete item.selected_image;
+-                delete item.width;
+-                delete item.height;
+-              }
+-              res.all_top_opts = onlyRec;
+-              res.preload_top_tab_id_list = [];
+-              res.top_opt_preload_num = 0;
+-              modified = true;
+-            }
+-          } else if (args.clean_top_opts === 2) {
+-            for (const item of res.all_top_opts) {
+-              if (item && typeof item === "object") {
+-                if ("image" in item || "selected_image" in item) {
+-                  delete item.image;
+-                  delete item.selected_image;
+-                  delete item.width;
+-                  delete item.height;
+-                  modified = true;
+-                }
+-              }
+-            }
+-          }
+-        }
+-
+-        // (c) 首页中部十宫格与 8.34.0 横滑金刚区去除（icon_set / slide_icon_set / icon_fold_zone）
+-        if (args.hide_icon_set) {
+-          for (const ik of ["icon_set", "slide_icon_set", "icon_fold_zone"]) {
+-            if (ik in res) {
+-              delete res[ik];
+-              modified = true;
+-            }
+-          }
+-        }
+-
+-        // (d) 彻底去除首页顶部「多多买菜（明天达）」「百亿补贴（大牌正品）」双横卡、双12大促横幅、新人专区与搜索框预填广告词
+-        if (args.hide_banners) {
+-          res.carousel_banner_visible = false;
+-          if (res.template_ext && typeof res.template_ext === "object" && res
+-            .template_ext.is_show_mc) {
+-            res.template_ext.is_show_mc = false;
+-            modified = true;
+-          }
+-          if (res.timeline_visible) {
+-            res.timeline_visible = false;
+-            modified = true;
+-          }
+-          for (const directKey of [
+-              "recommend_fresh_info",
+-              "recommend_fresh_info_lite",
+-              "irregular_banner",
+-              "irregular_banner_dy",
+-              "new_user_zone",
+-              "new_user_zone_dy",
+-              "new_user_zone_v2",
+-              "old_user_zone",
+-              "old_user_zone_dy",
+-              "old_user_zone_v2",
+-              "ad_module",
+-              "timeline"
+-            ]) {
+-            if (directKey in res) {
+-              delete res[directKey];
+-              modified = true;
+-            }
+-          }
+-          if (!args.keep_subsidy) {
+-            for (const subKey of ["billion_subsidy_entrance",
+-                "billion_subsidy_entrance_dy",
+-                "billion_subsidy_entrance_lite"
+-              ]) {
+-              if (subKey in res) {
+-                delete res[subKey];
+-                modified = true;
+-              }
+-            }
+-          }
+-          if (res.dy_module && typeof res.dy_module === "object") {
+-            for (const dk of Object.keys(res.dy_module)) {
+-              if (args.keep_subsidy && dk.includes("billion_subsidy"))
+-                continue;
+-              delete res.dy_module[dk];
+-              modified = true;
+-            }
+-          }
+-          if (Array.isArray(res.module_order)) {
+-            const dropModules = new Set([
+-              "irregular_banner_dy",
+-              "irregular_banner",
+-              "new_user_zone",
+-              "new_user_zone_dy",
+-              "new_user_zone_v2",
+-              "old_user_zone",
+-              "old_user_zone_dy",
+-              "old_user_zone_v2",
+-              "ad_module",
+-              "jiyun_entrance",
+-              "community_goods",
+-              "timeline",
+-              "recommend_fresh_info",
+-              "recommend_fresh_info_lite",
+-              "fresh_info",
+-              "maicai_entrance"
+-            ]);
+-            if (args.hide_icon_set) {
+-              dropModules.add("icon_set");
+-              dropModules.add("slide_icon_set");
+-              dropModules.add("icon_fold_zone");
+-            }
+-            if (!args.keep_subsidy) {
+-              dropModules.add("billion_subsidy_entrance");
+-              dropModules.add("billion_subsidy_entrance_dy");
+-              dropModules.add("billion_subsidy_entrance_lite");
+-            }
+-            const beforeLen = res.module_order.length;
+-            res.module_order = res.module_order.filter((m) => {
+-              if (!m || !m.module_name) return false;
+-              const mn = String(m.module_name);
+-              if (dropModules.has(mn)) return false;
+-              if (mn.includes("fresh_info") || mn.includes("maicai"))
+-                return false;
+-              if (!args.keep_subsidy && mn.includes("billion_subsidy"))
+-                return false;
+-              return true;
+-            });
+-            if (res.module_order.length !== beforeLen) modified = true;
+-          }
+-          if (res.search_bar_hot_query && typeof res.search_bar_hot_query ===
+-            "object") {
+-            res.search_bar_hot_query.hotqs = [];
+-            res.search_bar_hot_query.items = [];
+-            delete res.search_bar_hot_query.shade;
+-            res.search_bar_hot_query.title = "搜索商品";
+-            modified = true;
+-          }
+-        }
+-      }
+-    }
+-
+-    // 4. 首页信息流瀑布流精准去显式广告卡（保留所有正常商品，确保下拉刷新与翻页 100% 顺畅）
+-    else if (url.includes("/api/alexa/cells/hub/")) {
+-      if (args.clean_feed_ad && obj.data && Array.isArray(obj.data
+-        .goods_list)) {
+-        const before = obj.data.goods_list.length;
+-        obj.data.goods_list = obj.data.goods_list.filter((item) => {
+-          if (!item) return false;
+-          const d = item.data || {};
+-          if (item.need_ad_logo === true || d.need_ad_logo === true)
+-            return false;
+-          if (item.type !== undefined && item.type !== 0 && !d.goods_id)
+-            return false;
+-          if (item.card_type && item.card_type !== "goods" &&
+-            /ad|banner|subject|marketing/i.test(String(item.card_type)))
+-            return false;
+-          return true;
+-        });
+-        if (obj.data.goods_list.length !== before) modified = true;
+-      } else {
+-        return $done({});
+-      }
+-    }
+-
+-    // 5. 个人中心精简 (/api/philo/personal/hub 及 /elder)
+-    else if (url.includes("/api/philo/personal/hub")) {
+-      if (args.clean_personal) {
+-        for (const k of [
+-            "monthly_card_entrance", "personal_center_style_v2_vo",
+-            "activity_section", "floating_window", "marketing_banner_vo",
+-            "irregular_banner", "new_user_zone", "recommend_header",
+-            "personal_banner"
+-          ]) {
+-          if (k in obj) {
+-            delete obj[k];
+-            modified = true;
+-          }
+-          if (obj.result && k in obj.result) {
+-            delete obj.result[k];
+-            modified = true;
+-          }
+-        }
+-        const target = obj.result || obj;
+-        if (target.icon_set && typeof target.icon_set === "object") {
+-          if ("icons" in target.icon_set) {
+-            delete target.icon_set.icons;
+-            modified = true;
+-          }
+-          if ("service_section" in target.icon_set) {
+-            delete target.icon_set.service_section;
+-            modified = true;
+-          }
+-          if (Array.isArray(target.icon_set.top_personal_icons) && target
+-            .icon_set.top_personal_icons.length > 0) {
+-            const junkNames = /(果园|牧场|视频|消消乐|短剧|火车票|买菜|抽奖|领现金|省钱月卡|大转盘|免单)/;
+-            target.icon_set.top_personal_icons = target.icon_set
+-              .top_personal_icons
+-              .filter((ic) => ic && !junkNames.test(String(ic.title || ic
+-                .name || "")))
+-              .map((ic) => {
+-                const copy = Object.assign({}, ic);
+-                delete copy.red_spot;
+-                delete copy.corner_flag;
+-                delete copy.sub_title;
+-                delete copy.badge;
+-                return copy;
+-              });
+-            modified = true;
+-          }
+-        }
+-        if (target.order_section && typeof target.order_section ===
+-          "object") {
+-          for (const ok of ["banner", "order_banner", "promotion_banner",
+-              "marketing_tip", "foot_banner"
+-            ]) {
+-            if (ok in target.order_section) {
+-              delete target.order_section[ok];
+-              modified = true;
+-            }
+-          }
+-        }
+-      }
+-      // v5：服务区（专属客服 / 收货地址 / 设置）最后加一个「去广告设置」
+-      const pt = obj.result || obj;
+-      if (pt.icon_set && Array.isArray(pt.icon_set.third_personal_icons) &&
+-        !pt.icon_set.third_personal_icons.some((ic) => ic && ic.app_name ===
+-          "pddpure_settings")) {
+-        pt.icon_set.third_personal_icons.push({
+-          title: "去广告设置",
+-          image: SET_ICON,
+-          link: SET_URL,
+-          log_sn: 99981,
+-          app_name: "pddpure_settings"
+-        });
+-        modified = true;
+-      }
+-    }
+-
+-    // 6. 商品详情页、搜索页与订单列表去冗余推荐
+-    else if (url.includes("/api/oak/integration/render")) {
+-      if ("bottom_section_list" in obj) {
+-        delete obj.bottom_section_list;
+-        modified = true;
+-      }
+-      if (obj.ui && typeof obj.ui === "object") {
+-        if ("bottom_section" in obj.ui) {
+-          delete obj.ui.bottom_section;
+-          modified = true;
+-        }
+-        if (obj.ui.live_section && "float_info" in obj.ui.live_section) {
+-          delete obj.ui.live_section.float_info;
+-          modified = true;
+-        }
+-      }
+-      // 商品页右下角「问一问」AI 助手按钮（及顶栏 / 浮层入口），参数开启才去掉
+-      if (args.hide_ai && obj.control && typeof obj.control === "object" &&
+-        "ai_entrance" in obj.control) {
+-        delete obj.control.ai_entrance;
+-        obj.control.ai_assistant_enable = false;
+-        modified = true;
+-      }
+-    } else if (url.includes("/api/aristotle/order_list_v")) {
+-      if (Array.isArray(obj.orders)) {
+-        for (const ord of obj.orders) {
+-          if (ord && Array.isArray(ord.order_buttons)) {
+-            for (const btn of ord.order_buttons) {
+-              if (btn && "order_growth_tip" in btn) {
+-                delete btn.order_growth_tip;
+-                modified = true;
+-              }
+-            }
+-          }
+-        }
+-      }
+-    } else if (url.includes("/order/")) {
+-      if ("marketing_banner_vo" in obj) {
+-        delete obj.marketing_banner_vo;
+-        modified = true;
+-      }
+-      if (obj.shipping && "banner_above_recommend" in obj.shipping) {
+-        delete obj.shipping.banner_above_recommend;
+-        modified = true;
+-      }
+-    } else if (/\/search(?:\?|$)/.test(url)) {
+-      if ("expansion" in obj) {
+-        delete obj.expansion;
+-        modified = true;
+-      }
+-    }
+-
+-    return $done(modified ? {
+-      body: stringifySafe(obj)
+-    } : {});
+-  } catch (_) {
+-    return $done({});
+-  }
+-  // v5：App 内「去广告设置」页面（请求阶段本地应答，不经过拼多多服务器）
+-  function settingsPage() {
+-    const reply = (status, type, body) => {
+-      const headers = {
+-        "Content-Type": type,
+-        "Cache-Control": "no-store"
+-      };
+-      return IS_QX ?
+-        $done({
+-          status: "HTTP/1.1 " + status + " OK",
+-          headers,
+-          body
+-        }) :
+-        $done({
+-          response: {
+-            status,
+-            headers,
+-            body
+-          }
+-        });
+-    };
+-    if (/\/pddpure\/reset/.test(url)) {
+-      wStore("", SET_KEY);
+-      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
+-    }
+-    if (/\/pddpure\/save/.test(url)) {
+-      const m = url.match(/[?&]d=([^&#]+)/);
+-      let inc = {};
+-      try {
+-        inc = JSON.parse(decodeURIComponent((m && m[1]) || "") || "{}");
+-      } catch (_) {
+-        return reply(400, "application/json; charset=utf-8", '{"ok":false}');
+-      }
+-      wStore(JSON.stringify(normCfg(inc)), SET_KEY);
+-      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
+-    }
+-    const D = JSON.stringify(cfg);
+-    const DF = JSON.stringify(DEFAULTS);
+-    const sw = (key, title, desc) => '<div class="row" data-k="' + key +
+-      '"><div><span>' + title + '</span><small>' + desc +
+-      '</small></div><div class="sw"></div></div>';
+-    const html =
+-      '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>去广告设置</title><style>' +
+-      ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--seg:#e3e3e8;--segon:#fff;--acc:#e02e24}' +
+-      '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--sub:#98989f;--line:#38383a;--seg:#2c2c2e;--segon:#636366}}' +
+-      '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:16px -apple-system,"PingFang SC",sans-serif;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}' +
+-      '.sec{font-size:13px;color:var(--sub);margin:18px 4px 8px}.sec:first-child{margin-top:6px}.card{background:var(--card);border-radius:12px;overflow:hidden}' +
+-      '.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}.row+.row,.row+.blk,.blk+.row{border-top:.5px solid var(--line)}.row span,.blk span{font-size:15px}.row small,.blk small{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.4}' +
+-      '.sw{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:var(--line);transition:background .2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}.on .sw{background:#34c759}.on .sw:after{transform:translateX(20px)}' +
+-      '.blk{padding:13px 16px}.seg{display:flex;margin-top:10px;padding:2px;border-radius:9px;background:var(--seg)}.seg button{flex:1;height:32px;border:0;border-radius:7px;background:transparent;color:var(--fg);font-size:13px;white-space:nowrap}.seg button.on{background:var(--segon);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}' +
+-      '.tip{padding:13px 16px;font-size:14px;line-height:1.6}.tip a{color:var(--acc);word-break:break-all}.tip button{margin-top:10px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:13px}' +
+-      '.note{font-size:12px;color:var(--sub);margin:10px 4px;line-height:1.5}#toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none;z-index:99;white-space:nowrap}' +
+-      '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:.5px solid var(--line)}' +
+-      '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
+-      '</style></head><body>' +
+-      '<div class="sec">首页</div><div class="card">' +
+-      sw("show_icons", "顶部横栏",
+-      "搜索框下面「限时秒杀 · 9块9特卖 …」那一排图标。打开：显示；关闭（默认）：不显示") +
+-      sw("show_subsidy", "「百亿补贴」专区",
+-        "横栏下面「百亿补贴 · 官方补贴 100%正品」那一块商品。打开：显示；关闭（默认）：不显示") +
+-      '<div class="blk"><span>顶部分类栏</span><small>「推荐 · 食品 · 水果 · 女装」那一排</small><div class="seg" id="topSeg"><button type="button" data-v="2">去掉图标（默认）</button><button type="button" data-v="1">只留推荐</button><button type="button" data-v="0">原样</button></div></div>' +
+-      '</div>' +
+-      '<div class="sec">商品页</div><div class="card">' +
+-      sw("show_ai", "右下角「问一问」按钮", "打开（默认）：显示 AI 助手按钮；关闭：不显示") +
+-      '</div>' +
+-      '<div class="sec">广告又出现了？</div><div class="card"><div class="tip">目前已知，盲目扩大封锁 IP 可能会导致某些软件的域名出错，因此<b>不再支持添加 IP 名单</b>。若发现拼多多有广告，可以借助 AI 排查没被拦截的加密域名，把仓库 Fork 到自己名下，自己增减 IP。<br><br>仓库地址：<a href="' +
+-      REPO_URL + '">' + REPO_URL + '</a></div></div>' +
+-      '<div class="note">保存后把拼多多从后台划掉重新打开生效。Surge、Loon 都只认这一页的开关，模块 / 插件里不用再设参数。</div>' +
+-      '<div class="bar"><button type="button" class="reset" id="reset">恢复默认</button><button type="button" class="save" id="save">保存</button></div><div id="toast"></div>' +
+-      '<script>var S=' + D + ',DF=' + DF + ';' +
+-      'var rows=document.querySelectorAll(".row[data-k]"),segs=document.querySelectorAll("#topSeg button");' +
+-      'function r(){for(var i=0;i<rows.length;i++){rows[i].className=S[rows[i].getAttribute("data-k")]?"row on":"row"}for(var j=0;j<segs.length;j++){segs[j].className=String(S.top_opts)===segs[j].getAttribute("data-v")?"on":""}}' +
+-      'for(var i=0;i<rows.length;i++){rows[i].onclick=function(){var k=this.getAttribute("data-k");S[k]=!S[k];r()}}' +
+-      'for(var j=0;j<segs.length;j++){segs[j].onclick=function(){S.top_opts=Number(this.getAttribute("data-v"));r()}}r();' +
+-      'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1700)}' +
+-      'function req(u,cb){try{var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=8000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.onerror=x.ontimeout=function(){cb(null)};x.send()}catch(e){cb(null)}}' +
+-      'document.getElementById("save").onclick=function(){req("/pddpure/save?d="+encodeURIComponent(JSON.stringify(S))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，重开拼多多生效":"保存失败：代理软件没接管这个页面")})};' +
+-      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}' +
+-      'req("/pddpure/reset?t="+Date.now(),function(j){toast(j&&j.ok?"已恢复默认":"恢复失败：代理软件没接管这个页面");if(j&&j.ok){S=JSON.parse(JSON.stringify(DF));r()}})};' +
+-      '</script></body></html>';
+-    return reply(200, "text/html; charset=utf-8", html);
+-  }
+-})();
+
+```
+</details>
+- 原始 res/vendor/source/Hey-sayiwanna/js/PDDPure.v15.js · 新增成功
+- 处理 res/vendor/parsed/Hey-sayiwanna/js/PDDPure.v15.js · 新增成功
+- 原始 res/vendor/source/Hey-sayiwanna/js/TaobaoFlashPure.v22.js · 删除成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,784 +0,0 @@
+-// TaobaoFlashPure.v22.js — 淘宝闪购（饿了么 12.11+）去广告与界面精简 v22 (Hey-sayiwanna)
+-// 同一份脚本通用 Surge / Loon / Quantumult X；Surge 的 Map Local 在 Loon / QX 由请求阶段本地应答代替。
+-// v22：淘宝「闪购」频道顶部「订单 · 我的闪购」前面加「搜索」（淘宝里这个页面不画自己的搜索框；地址用淘宝国内版闪购搜索框的官方入口）。
+-//      在淘宝里打开去广告设置页时，多一行跳到 Hey淘宝Global！ 的设置。淘宝闪购 App 不变。
+-// v21：爆品团频道页（channel.pagequery）去顶部「疯爆价 · 官方加补 全站低价」大卡片和右下「满 2 立减」悬浮图。
+-//      淘宝 App 里的「闪购」频道（请求头 x-appkey=21380790，淘宝闪购 App 是 24894833，下面三项只认淘宝）：
+-//      去「免单 / 奶茶自由」悬浮球（frontend_float_template）；顶部按钮（miniapp_xsd_kingkong）按去广告设置处理；
+-//      「我的闪购 → 去广告设置」改用淘宝能打开的 https 地址（原来的 eleme:// 淘宝打不开）。
+-// v20：订单详情页去三样：地图右下角「免单 / 开卡领取」浮标（ALSC_ELEMAP_GAMEWINDOW 广告位，在 header 的 triggerService 和
+-//      afterPurchaseService 里）、「本单限时福利」跨频道红包（order.detail.tb.window）、页面底部商品推荐流（order_detail_feeds）。
+-//      订单状态、地图、骑手、商品、客服 / 刷新 / 分享按钮、店铺集点返红包都不动。
+-// v19：底栏 AI 点外卖查清了：服务器底栏接口把中间自带的「爆红包」换成 AI 点外卖，App 把它存在本地；
+-//      模块一直本地回空这个接口，所以开着模块卸载重装一次，中间就变回爆红包。v16–v18 的实验开关、
+-//      eleme_tabbar 改写、Surge 参数 tab_api 全部撤掉；设置页和模块说明里写明「卸载重装一次」。
+-//      开过旧开关的手机：启动配置原样放行一次底栏开关，App 自己换回服务器原值。
+-// v18：抓到底栏接口真实返回了：AI 点外卖是 fields.tab2rdConfig（第二栏换成 AICHAT）加 fields.AICHAT[].ifChange="true"。
+-//      「去掉底栏 AI 点外卖」打开且模块参数 tab_api=off 时，删掉 tab2rdConfig、把 ifChange 改成 "false"；
+-//      默认（tab_api=bottomtab）底栏接口照旧本地回空，和 v17 一样。
+-// v17：AI 点外卖底栏实验第二步（只在 Surge 上、只对改了模块参数的人生效）：模块参数 tab_api 默认 bottomtab，
+-//      底栏接口照旧本地回空，和 v16 完全一样；改成 off 后底栏接口放行到服务器，这里把返回里的 AI 那一栏删掉
+-//      （「去掉底栏 AI 点外卖」开着时），并附上 _tbpure_diag（底栏原文和删了什么），方便抓包看格式。
+-// v16：去广告设置新增「去掉底栏 AI 点外卖（实验）」：打开后把启动配置里的底栏开关 eleme_tabbar 换成
+-//      eleme_tabbar_update=0（本地给出，md5 对得上），让 App 不再用服务器下发的底栏；默认关，行为和 v15 一样
+-//      开过再关，会原样放行服务器的底栏开关，App 自己换回来。
+-// v15：去广告设置新增两个开关：搜索页「搜索发现」和推荐榜单（专属好店 / 为你精选，默认显示）；
+-//      「我的」页「我的关注 · 常点的店」卡片（AI 点外卖版排在更多功能上面，默认去掉）。
+-// v14：会员页（悦享频道、超级吃货卡等）不管开关都原样放行，关着开关从「我的」页的「超级吃货卡」点进去也不再白屏；
+-//      「悦享会员」开关只管「我的」页顶部会员卡和「购卡即享优惠」字样。「天天红包」领券中心一直只留领券和券列表。
+-// v13：「悦享会员」开关（去广告设置 →「我的」页）。
+-//      首页下拉露出的深蓝底是「二楼」互动中心：去掉 AB 实验里的二楼地址，下拉只剩普通刷新。
+-//      精简：设置只读一次；网关本地应答的正则共用前缀；历史版本说明移到 git 提交记录
+-function tbpure() {
+-  const IS_LOON = typeof $loon !== "undefined";
+-  const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
+-  const url = (typeof $request !== "undefined" && $request && $request.url) || "";
+-  const rStore = (k) => { try { return IS_QX ? $prefs.valueForKey(k) : $persistentStore.read(k); } catch (_) { return null; } };
+-  const wStore = (v, k) => {
+-    try {
+-      if (IS_QX) return v ? $prefs.setValueForKey(v, k) : $prefs.removeValueForKey(k);
+-      return $persistentStore.write(v, k);
+-    } catch (_) { return false; }
+-  };
+-  const echo = (status, type, body) => {
+-    const headers = { "Content-Type": type, "Cache-Control": "no-store" };
+-    return IS_QX ? $done({ status: "HTTP/1.1 " + status + (status === 200 ? " OK" : " Bad Request"), headers, body })
+-                 : $done({ response: { status, headers, body } });
+-  };
+-  const SET_KEY = "TaobaoFlashPure_settings", POOL_KEY = "TaobaoFlashPure_kk_pool", FILT_KEY = "TaobaoFlashPure_filter_cache_mini", TB_POOL_KEY = "TaobaoFlashPure_kk_pool_tb";
+-
+-  // ── 请求阶段：去广告设置页；Loon / QX 的本地应答（Surge 用 Map Local，不会走到这里）──
+-  if (typeof $response === "undefined") {
+-    if (url.includes("/tbpure/")) return settingsPage();
+-    const OK = '"ret":["SUCCESS::调用成功"]';
+-    const EMPTY_PAGE = '{"data":{"data":{},"structure":{"root":[]}},' + OK + ',"v":"1.0"}';
+-    const GW = (p) => new RegExp("^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\." + p);
+-    const LOCAL = [
+-      [GW("alsc\\.eleme\\.bootup\\.screen\\.data\\.get\\/"), '{"data":{"code":0,"data":{"fields":{"cacheStrategy":1,"items":[],"ext":{},"content":{"compareThresholdValue":0}},"items":[]},"message":"SUCCESS"},' + OK + ',"v":"1.0"}'],
+-      [GW("alsc\\.eleme\\.trigger\\.respond(?:\\.v\\d+)?\\/"), '{"data":{"code":"500","errorName":"TRIGGER_DECISION_EMPTY","isSuccess":false,"msg":"触点供给决策空"},' + OK + ',"v":"1.0"}'],
+-      [GW("alsc\\.eleme\\.trigger\\.opportunity\\.query\\/"), '{"data":{"code":"200","data":{"events":{},"features":[],"opportunities":[]},"errorName":"SUCCESS","isSuccess":true,"msg":"请求成功"},' + OK + ',"v":"1.0"}'],
+-      [GW("alsc\\.card\\.carddatarecallfacade\\/.+?%22bizSource%22%3A%22app_popup%22"), '{"data":{"data":{},"resulFlag":true,"resultMsg":"SUCCESS"},' + OK + ',"v":"1.0"}'],
+-      [GW("alsc\\.eleme\\.(?:secondfloor|cart\\.feeds)\\/"), EMPTY_PAGE],
+-      [GW("alsc\\.eleme\\.bottomtab\\/"), '{"data":{"fields":{},"userTracks":{}},' + OK + ',"v":"1.0"}'],
+-      [GW("(?:o2o\\.ad(?:\\.(?:exposure|click)\\.get)?|life\\.ad\\.click\\.get|alsc\\.kbtcdp\\.ele\\.(?:feedback|batchfeedback)|alsc\\.notify\\.marketbanneruserfeedback|alsc\\.playgame\\.widget\\.token\\.query|alsc\\.eleme\\.miniapp\\.popup|eleme\\.bulletin|taobao\\.upp\\.service\\.gateway)\\/"), '{"data":{},' + OK + '}'],
+-      [/^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.(?:wireless\.home\.splash|cloudvideo\.video\.query))/, '{"data":{},' + OK + '}']
+-    ];
+-    for (const [re, body] of LOCAL) if (re.test(url)) return echo(200, body[0] === "{" ? "application/json" : "text/plain", body);
+-    return $done({});
+-  }
+-
+-  let raw = $response && $response.body;
+-  if (raw && typeof raw !== "string") {
+-    try { raw = new TextDecoder("utf-8").decode(raw); } catch (_) { return $done({}); }
+-  }
+-  if (typeof raw !== "string" || raw.length < 10) return $done({});
+-
+-  const del = (o, keys) => {
+-    let hit = false;
+-    if (o && typeof o === "object") for (const k of keys) if (k in o && o[k] != null) { delete o[k]; hit = true; }
+-    return hit;
+-  };
+-  const filt = (o, k, keep) => {
+-    const a = o && o[k];
+-    if (!Array.isArray(a)) return false;
+-    const b = a.filter(keep);
+-    if (b.length === a.length) return false;
+-    o[k] = b;
+-    return true;
+-  };
+-  const hasAny = (s, arr) => arr.some((x) => s.includes(x));
+-  // 淘宝 App（不是淘宝闪购 App）发的请求
+-  const IS_TB = (() => {
+-    const h = (typeof $request !== "undefined" && $request && $request.headers) || {};
+-    for (const k of Object.keys(h)) if (k.toLowerCase() === "x-appkey") return String(h[k]) === "21380790";
+-    return false;
+-  })();
+-  // 在 JSON 原文 [from, to) 范围里找 "key": 后面的对象 / 数组，返回 {k: 键的起点, start, end}（跳过字符串里的括号）
+-  const span = (s, from, to, key) => {
+-    const kq = '"' + key + '"';
+-    let i = s.indexOf(kq, from);
+-    while (i >= 0 && i < to) {
+-      let j = i + kq.length;
+-      while (s[j] === " ") j++;
+-      if (s[j] === ":") {
+-        j++;
+-        while (s[j] === " ") j++;
+-        if (s[j] === "{" || s[j] === "[") {
+-          let depth = 0, inStr = false;
+-          for (let q = j; q < to; q++) {
+-            const c = s[q];
+-            if (inStr) { if (c === "\\") q++; else if (c === '"') inStr = false; continue; }
+-            if (c === '"') inStr = true;
+-            else if (c === "{" || c === "[") depth++;
+-            else if (c === "}" || c === "]") { if (--depth === 0) return { k: i, start: j, end: q + 1 }; }
+-          }
+-          return null;
+-        }
+-      }
+-      i = s.indexOf(kq, i + kq.length);
+-    }
+-    return null;
+-  };
+-  // 数组原文 [start, end) 里每个元素的起止位置
+-  const elems = (s, start, end) => {
+-    const out = [];
+-    let depth = 0, inStr = false, b = -1;
+-    for (let q = start + 1; q < end - 1; q++) {
+-      const c = s[q];
+-      if (inStr) { if (c === "\\") q++; else if (c === '"') inStr = false; continue; }
+-      if (c === " " || c === "\n" || c === "\r" || c === "\t") continue;
+-      if (b < 0) b = q;
+-      if (c === '"') inStr = true;
+-      else if (c === "{" || c === "[") depth++;
+-      else if (c === "}" || c === "]") depth--;
+-      else if (c === "," && depth === 0) { out.push([b, q]); b = -1; }
+-    }
+-    if (b >= 0) { let e = end - 1; while (e > b && /\s/.test(s[e - 1])) e--; out.push([b, e]); }
+-    return out;
+-  };
+-  // 删掉一个 "key": 值 成员，连带它前面或后面的逗号
+-  const dropMember = (s, sp) => {
+-    let a = sp.k, b = sp.end;
+-    let r = b; while (s[r] === " ") r++;
+-    if (s[r] === ",") return s.slice(0, a) + s.slice(r + 1);
+-    let l = a - 1; while (l >= 0 && s[l] === " ") l--;
+-    if (s[l] === ",") return s.slice(0, l) + s.slice(b);
+-    return s.slice(0, a) + s.slice(b);
+-  };
+-  const send = (obj, dropHeaders) => {
+-    const body = JSON.stringify(obj);
+-    if (!dropHeaders) return $done({ body });
+-    const headers = Object.assign({}, $response.headers || {});
+-    for (const hk of Object.keys(headers)) if (dropHeaders.test(hk)) delete headers[hk];
+-    return $done({ headers, body });
+-  };
+-  const KK_DROP = new Set(["0元领水果", "免费领水果", "天天抽奖", "天天赚现金", "天天夺宝", "赚吃货豆", "借钱", "信用卡", "数字藏品", "先享后付", "下单返"]);
+-  const isDropKk = (n, bc) => KK_DROP.has(n) || bc.startsWith("JR#") || ["XXHF#1", "YH#1", "YH#4", "YH#7", "YH#9"].includes(bc);
+-  const DROP_FUNC = new Set(["下单返", "天天赚现金", "天天夺宝", "天天抽奖", "免费领水果", "0元领水果", "邀友跑单", "合作开店", "先享后付", "小饿评审", "碳账户", "我的公益", "借钱", "信用卡"]);
+-
+-  // ── 配置下发：全局弹窗引擎、天降红包刷新 ──
+-  if (url.includes("expired-exp-config.json")) {
+-    if (!hasAny(raw, ["globalTriggerEngine", "eleme_global_trigger_jgs_popup_template", "home_recommendList_refreshEnable_tianjiang"])) return $done({});
+-    const next = raw
+-      .replace(/"globalTriggerEngine"\s*:\s*"(?:\\.|[^"\\])*"/g, '"globalTriggerEngine":"{}"')
+-      .replace(/"eleme_global_trigger_jgs_popup_template\\":\\"1\\"/g, '"eleme_global_trigger_jgs_popup_template\\":\\"0\\"')
+-      .replace(/"home_recommendList_refreshEnable_tianjiang"\s*:\s*"(?:\\.|[^"\\])*"/g, '"home_recommendList_refreshEnable_tianjiang":"{\\"enable\\":\\"0\\"}"');
+-    if (next === raw) return $done({});
+-    const headers = Object.assign({}, $response.headers || {});
+-    for (const hk of Object.keys(headers)) if (/^(?:content-length|etag|content-md5|x-oss-hash-crc64ecma|last-modified)$/i.test(hk)) delete headers[hk];
+-    return $done({ headers, body: next });
+-  }
+-
+-  if (url.includes("alsc-config.ele.me/api/config/app/route")) {
+-    const NS = ["popupWindow_globalConfig", "et_home_return", "ios_extlink_page", "extlink_page", "bootup_screen_config", "eleme_splash_config", "eleme_tabbar", "ele_tab_container", "eleme_iOS_H3", "lmagex_prepush_config_home", "lmagex_prepush_config"];
+-    if (!hasAny(raw, NS)) return $done({});
+-    const obj = JSON.parse(raw), DROP_NS = new Set(NS);
+-    if (!obj || !obj.data || !Array.isArray(obj.data.allNamespaces)) return $done({});
+-    let ch = false;
+-    // 开过 v16–v18 实验开关的手机：底栏开关原样放行，让 App 换回服务器原值（eleme_tabbar_update=1）
+-    if (rStore("TaobaoFlashPure_tab_touched") === "1") DROP_NS.delete("eleme_tabbar");
+-    if (filt(obj.data, "allNamespaces", (it) => !DROP_NS.has(String((it && it.namespace) || "")))) ch = true;
+-    return ch ? send(obj, /^(?:content-length|etag)$/i) : $done({});
+-  }
+-
+-  // ── 订单详情页：地图上的免单 / 开卡浮标、「本单限时福利」红包、底部商品推荐流 ──
+-  // 只在原文上精确删这几段，其余内容一个字节不动（整包重新序列化会把 1.0 写成 1，订单页数字多，不冒这个险）
+-  if (url.includes("mtop.alsc.eleme.order.detail.")) {
+-    const AD_MARK = "ALSC_ELEMAP_GAMEWINDOW";
+-    let out = raw;
+-    if (url.includes("order.detail.tb.window")) {
+-      const sp = span(out, 0, out.length, "orderDetailTbWindow");
+-      if (sp && out[sp.start] === "[" && sp.end - sp.start > 2) out = out.slice(0, sp.start) + "[]" + out.slice(sp.end);
+-    } else {
+-      if (!hasAny(raw, [AD_MARK, '"order_detail_feeds"'])) return $done({});
+-      // 页头里的地图浮标：triggerService 只删带浮标广告位的那几项；afterPurchaseService（购后浮标）带广告位才整段删
+-      let svc = span(out, 0, out.length, "order_detail_services");
+-      if (svc && out.slice(svc.start, svc.end).includes(AD_MARK)) {
+-        const tr = span(out, svc.start, svc.end, "triggerService");
+-        if (tr && out[tr.start] === "[") {
+-          const els = elems(out, tr.start, tr.end);
+-          const keep = els.filter((e) => !out.slice(e[0], e[1]).includes(AD_MARK));
+-          if (keep.length !== els.length) out = out.slice(0, tr.start) + "[" + keep.map((e) => out.slice(e[0], e[1])).join(",") + "]" + out.slice(tr.end);
+-        }
+-        svc = span(out, 0, out.length, "order_detail_services");
+-        const ap = svc && span(out, svc.start, svc.end, "afterPurchaseService");
+-        if (ap && out.slice(ap.start, ap.end).includes(AD_MARK)) out = dropMember(out, ap);
+-      }
+-      // 页面底部商品推荐流：清空列表并告诉 App 没有下一页
+-      const fd = span(out, 0, out.length, "order_detail_feeds");
+-      if (fd) {
+-        const it = span(out, fd.start, fd.end, "items");
+-        if (it && out[it.start] === "[" && it.end - it.start > 2) {
+-          out = out.slice(0, it.start) + "[]" + out.slice(it.end);
+-          const fd2 = span(out, 0, out.length, "order_detail_feeds");
+-          const eb = fd2 && span(out, fd2.start, fd2.end, "extendBlock");
+-          if (eb) {
+-            const seg = out.slice(eb.start, eb.end), seg2 = seg.replace(/"hasMore":\s*true/, '"hasMore":false');
+-            if (seg2 !== seg) out = out.slice(0, eb.start) + seg2 + out.slice(eb.end);
+-          }
+-        }
+-      }
+-    }
+-    if (out === raw) return $done({});
+-    try { JSON.parse(out); } catch (_) { return $done({}); }
+-    return $done({ body: out });
+-  }
+-
+-  // ── 消息：底栏红点、消息中心推广、红包助手 ──
+-  if (url.includes("notify.querymisthomecenterbyuserid")) {
+-    const next = raw.replace(/"activityMsgUnReadCount"\s*:\s*"[1-9]\d*"/g, '"activityMsgUnReadCount":"0"');
+-    return next !== raw ? $done({ body: next }) : $done({});
+-  }
+-
+-  if (url.includes("notify.msgcenterfirstpageinfo") || url.includes("notify.msgcentersecondpageinfo")) {
+-    const keepHb = getCfg().keep_hb;
+-    if (!hasAny(raw, ['"marketBanner"', '"热门活动"', '"accountId":349', '"subjectId":"130321"', '"exposureMsgAccountInfoList":[{'].concat(keepHb ? [] : ["红包助手"]))) return $done({});
+-    const obj = JSON.parse(raw), d = obj && obj.data;
+-    if (!d || typeof d !== "object") return $done({});
+-    let ch = del(d, ["marketBanner"]);
+-    if (Array.isArray(d.exposureMsgAccountInfoList) && d.exposureMsgAccountInfoList.length) { d.exposureMsgAccountInfoList = []; ch = true; }
+-    if (filt(d, "notifyMsgs", (m) => m && m.accountName !== "热门活动" && String(m.accountId || "") !== "349" && String(m.subjectId || "") !== "130321")) ch = true;
+-    const isHb = (m) => !!m && typeof m === "object" && [m.accountName, m.name, m.nickName, m.title && m.accountId != null ? m.title : null].some((v) => v === "红包助手");
+-    const dropHb = (o, depth) => {
+-      if (!o || typeof o !== "object" || depth > 6) return;
+-      for (const k of Object.keys(o)) {
+-        const v = o[k];
+-        if (Array.isArray(v)) {
+-          const kept = v.filter((m) => !isHb(m));
+-          if (kept.length !== v.length) { o[k] = kept; ch = true; }
+-          for (const m of o[k]) dropHb(m, depth + 1);
+-        } else if (v && typeof v === "object") dropHb(v, depth + 1);
+-      }
+-    };
+-    // 红包助手：设置里关掉「保留」才去掉（平台消息清空后 App 只会显示「暂无消息」空白）
+-    if (!keepHb && raw.includes("红包助手")) dropHb(d, 0);
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  // ── 商超子底栏「领福利」、天天红包推销、首页弹窗投放 ──
+-  if (url.includes("pizzaservice.getresourcesdata")) {
+-    if (!raw.includes("retail_bottom_tab")) return $done({});
+-    const obj = JSON.parse(raw), inner = obj && obj.data && obj.data.data;
+-    return inner && filt(inner, "retail_bottom_tab", (t) => {
+-      if (!t || typeof t !== "object") return false;
+-      const n = String(t.tabName || "").trim(), td = t.tabData || {}, pt = String(td.pageTitle || "").trim();
+-      return !(n === "领福利" || pt === "领福利" || td.data === "retail_welfare" || n.includes("红包") || n.includes("福利"));
+-    }) ? send(obj) : $done({});
+-  }
+-
+-  if (url.includes("upp.tbet.send")) {
+-    if (!(url.includes("_POP") || raw.includes("popupWindow") || raw.includes("ALSC_ELEPOPUP"))) return $done({});
+-    const obj = JSON.parse(raw);
+-    if (!(obj && obj.data && obj.data.resultObj && Object.keys(obj.data.resultObj).length)) return $done({});
+-    obj.data.resultObj = {}; obj.data.canRetry = false;
+-    return send(obj);
+-  }
+-
+-  if (url.includes("rights.page.recall") || url.includes("rights.component.recall")) {
+-    const obj = JSON.parse(raw), inner = obj && obj.data && obj.data.data;
+-    if (!inner || typeof inner !== "object") return $done({});
+-    const KEEP = new Set(["emod-eat-coupon-center-get-coupon", "emod-coupon-center-coupon-list"]);
+-    const isPage = url.includes("rights.page.recall");
+-    const tgt = isPage ? inner.componentListRecallResult : inner;
+-    if (!tgt || !Array.isArray(tgt.componentData)) return $done({});
+-    // 只净化「天天红包」领券中心；悦享频道（svip-vic）、超级吃货卡（svip-mall）等会员页原样放行，清空会白屏或显示「活动太火爆啦」
+-    const rh = ($request && $request.headers) || {};
+-    let pageUrl = "";
+-    for (const hk of Object.keys(rh)) if (/^(?:x-page-url|referer)$/i.test(hk)) pageUrl += " " + String(rh[hk] || "");
+-    try { pageUrl = decodeURIComponent(pageUrl); } catch (_) {}
+-    const pageName = String((inner.pageConfig && inner.pageConfig.name) || "");
+-    if (!(pageUrl.includes("eat-coupon-center") || pageName === "天天红包" || tgt.componentData.some((c) => c && KEEP.has(String(c.componentName || ""))))) return $done({});
+-    let ch = false;
+-    const kept = [], ids = [];
+-    for (const c of tgt.componentData) {
+-      if (!(c && KEEP.has(String(c.componentName || "")))) { ch = true; continue; }
+-      const arr = c.componentName === "emod-eat-coupon-center-get-coupon" && c.resourceRecallDataMap && c.resourceRecallDataMap.item && c.resourceRecallDataMap.item.data;
+-      if (Array.isArray(arr)) for (const e of arr) {
+-        const rc = e && e.ET_RIGHTS_CENTER_PAGE && e.ET_RIGHTS_CENTER_PAGE.RC_RED_PACKET_DAILY_RIGHTS_CENTER;
+-        if (del(rc, ["skuSellResult"])) ch = true;
+-      }
+-      kept.push(c);
+-      if (c.spComponentId) ids.push(String(c.spComponentId));
+-    }
+-    if (kept.length !== tgt.componentData.length) {
+-      tgt.componentData = kept;
+-      if (isPage) {
+-        if (Array.isArray(inner.recalledComponentIdList)) inner.recalledComponentIdList = ids;
+-        inner.hasMoreComponents = false;
+-      }
+-    }
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  // ── 搜索页（点搜索框后的中间页）：「搜索发现」热词和推荐榜单（专属好店 / 为你精选…），设置里关掉才去 ──
+-  if (url.includes("elemetinyapprecommend.recommend")) {
+-    if (getCfg().show_search || !hasAny(raw, ['"SEARCH_HOT_WORDS"', '"HOT_BOARDS"'])) return $done({});
+-    const obj = JSON.parse(raw), res = obj && obj.data && obj.data.result;
+-    if (!Array.isArray(res)) return $done({});
+-    let ch = false;
+-    for (const r of res) if (r && filt(r, "blocks", (b) => !(b && (b.code === "SEARCH_HOT_WORDS" || b.code === "HOT_BOARDS")))) ch = true;
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  if (url.includes("kingkong.querykingkongs")) {
+-    const obj = JSON.parse(raw), inner = obj && obj.data && obj.data.data;
+-    return inner && filt(inner, "kingkongs", (it) => !isDropKk(String((it && (it.name || it.title)) || "").trim(), String((it && it.bizCode) || ""))) ? send(obj) : $done({});
+-  }
+-
+-  if (url.includes("abtest.app.query")) {
+-    if (!hasAny(raw, ["GlobalCartsFeeds", "popShow", "ASTRA_POP_TIMES", "浮层", "isSecondFloor"])) return $done({});
+-    const obj = JSON.parse(raw), scenes = obj && obj.data && Array.isArray(obj.data.abScenes) ? obj.data.abScenes : null;
+-    if (!scenes) return $done({});
+-    let ch = false;
+-    for (const sc of scenes) {
+-      if (!sc || !Array.isArray(sc.abExperiments)) continue;
+-      if (sc.sceneCode === "ELEME_HOME_PAGE" && filt(sc, "abExperiments", (e) => {
+-        const bv = String((e && e.bucketValue) || ""), bn = String((e && e.bucketName) || "");
+-        return !(bv.includes("popShow") || bv.includes("ASTRA_POP_TIMES") || bn.includes("浮层"));
+-      })) ch = true;
+-      // 首页「二楼」（互动中心）：下拉时露出的深蓝底就是它，去掉地址后下拉只剩普通刷新
+-      if (filt(sc, "abExperiments", (e) => !String((e && e.bucketValue) || "").includes("isSecondFloor=true"))) ch = true;
+-      for (const exp of sc.abExperiments) {
+-        if (exp && exp.experimentCode === "GlobalCartsFeeds" && exp.bucketValue !== '{"enable":"0"}') { exp.bucketValue = '{"enable":"0"}'; ch = true; }
+-      }
+-    }
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  // ── 爆品团频道页：顶部「疯爆价 · 官方加补」大卡片、右下「满 2 立减」悬浮图 ──
+-  if (url.includes("waimai.channel.pagequery")) {
+-    if (!hasAny(raw, ['"pintuan_et_head"', '"pintuan_float_template"'])) return $done({});
+-    const obj = JSON.parse(raw), pd = obj && obj.data;
+-    if (!pd || typeof pd !== "object") return $done({});
+-    const PT = ["pintuan_et_head", "pintuan_float_template"];
+-    let ch = false;
+-    if (pd.structure && filt(pd.structure, "root", (n) => !PT.includes(String((n && n.code) || n || "")))) ch = true;
+-    if (pd.data && del(pd.data, PT)) ch = true;
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  // ── 首页（miniapp.homepagev1 / .meishi / miniapp.collection.homepagev1）──
+-  if (url.includes("homepagev")) {
+-    const isFeed = url.includes("collection.homepagev") || url.includes("homepagev1.meishi");
+-    if (isFeed && !hasAny(raw, ['"isAd":true', '"isAd":"true"', '"reason":"广告"', '"bizCode":"banner"', '"cardType":"banner"', "_ad_", "ad_carousel", "brand_1tN"])) return $done({});
+-    const cfg = getCfg(), isStatic = url.includes(".static");
+-    const obj = JSON.parse(raw), pd = obj && obj.data;
+-    if (!pd || typeof pd !== "object") return $done({});
+-    const dm = pd.data && typeof pd.data === "object" ? pd.data : null;
+-    let ch = false;
+-    const DROP = new Set([
+-      "suspension_template", "homepage_floating_template", "anonymous_float_template", "flexible_jgs_float", "flexible_jgs_float_popup",
+-      "home_float_redpacket_v1", "tab_guide_v1", "bottomTabGuideV2", "homepage_shake_action", "home_secondFloor_guide_template",
+-      "top_magnetic_template", "frontend_magnetic_template", "magnetic_1t2_template_cdp", "sync_magnetic_template",
+-      "miniapp_xsd_super_subsidy_new", "home_sceneCard_container_v3", "home_sceneCardV3_timelinerefresh", "homepage_redpackage_use_banner_v1",
+-      "home_navigation_atmosphere"
+-    ]);
+-    if (IS_TB) DROP.add("frontend_float_template");
+-    if (pd.structure && filt(pd.structure, "root", (n) => !DROP.has(String((n && n.code) || "")))) ch = true;
+-    if (dm && del(dm, DROP)) ch = true;
+-
+-    if (dm && !isFeed) {
+-      // 打开页面自带的下拉刷新头（二楼由 AB 实验那边关掉）
+-      const ptr = pd.pageInfo && pd.pageInfo.pullToRefresh;
+-      if (ptr && ptr.show !== true) { ptr.show = true; ch = true; }
+-
+-      const FK = "frontend_page_filter_recommend";
+-      if (!isStatic && cfg.kk_mode === "none" && dm[FK] && dm[FK].fields) wStore(JSON.stringify(dm[FK]), FILT_KEY);
+-      else if (isStatic && !(dm[FK] && dm[FK].fields)) {
+-        try { const fc = JSON.parse(rStore(FILT_KEY) || "null"); if (fc && fc.fields) { dm[FK] = fc; ch = true; } } catch (_) {}
+-      }
+-
+-      const hwComp = dm.frontend_top_search_bar || dm.home_hotplace_words;
+-      const hw = hwComp && hwComp.fields;
+-      if (hw) {
+-        for (const k of ["homeBgTextList", "homeHotTextList", "bgWordsCands", "homeCornerHotTextList"]) if (Array.isArray(hw[k]) && hw[k].length) { hw[k] = []; ch = true; }
+-        if (hw.extras && hw.extras.abConfigs && hw.extras.abConfigs.refreshSwitchPageHome) { hw.extras.abConfigs.refreshSwitchPageHome = false; ch = true; }
+-      }
+-
+-      const KK = "miniapp_xsd_kingkong_new";
+-      const mk = dm[KK] && dm[KK].fields;
+-      if (mk) {
+-        const stripB = (it) => {
+-          let h = del(it, ["alsc_ad_infos", "cdpFeedBackCode", "cdpFeedBackId", "label", "labelObjectId", "labelImgUrl", "labelImgUrlV2", "labelStyleInfo", "iconTag", "bubble", "superscript", "cornerMark", "badge", "kingKongTag"]);
+-          if (it.isNeedCDPFeedBack === true || it.isNeedCDPFeedBack === "true") { it.isNeedCDPFeedBack = false; h = true; }
+-          return h;
+-        };
+-        // 第一屏 5 个大图标 + 5 个小图标，第二屏其余小图标；数量变了要同步排版
+-        const fixLayout = () => {
+-          const s = (mk.staticKingKong || []).length, d = (mk.dynamicKingKong || []).length;
+-          const first = { countPerRow: 5.0, dynamicKingKongRange: [0, Math.min(d, 5)], staticKingKongRange: [0, Math.min(s, 5)] };
+-          mk.splitScreenLayout = d > 5 ? [first, { countPerRow: 5.0, dynamicKingKongRange: [5, Math.min(d, 15)] }] : [first];
+-        };
+-        const rawS = Array.isArray(mk.staticKingKong) ? mk.staticKingKong : [];
+-        const rawD = Array.isArray(mk.dynamicKingKong) ? mk.dynamicKingKong : [];
+-        const titleOf = (it) => String(it.title || it.entryName || it.name || "").trim();
+-        // 记下见过的按钮，给设置页「自选显示」当候选
+-        let pool = [];
+-        try { pool = JSON.parse(rStore(POOL_KEY) || "[]"); } catch (_) { pool = []; }
+-        const pMap = new Map();
+-        for (const b of getBuiltinKk()) pMap.set(b.title, b);
+-        if (Array.isArray(pool)) for (const p of pool) if (p && p.title) pMap.set(String(p.title).trim(), p);
+-        let dirty = false;
+-        for (const it of rawS.concat(rawD)) {
+-          if (!it || typeof it !== "object") continue;
+-          const t = titleOf(it);
+-          if (!t || isDropKk(t, String(it.bizCode || "")) || !it.herfUrl || !it.actionUrl) continue;
+-          const pv = pMap.get(t);
+-          if (!pv || pv.actionUrl !== it.actionUrl || pv.herfUrl !== it.herfUrl) {
+-            pMap.set(t, { title: t, actionUrl: it.actionUrl, herfUrl: it.herfUrl, bizCode: it.bizCode, id: it.id });
+-            dirty = true;
+-          }
+-        }
+-        if (dirty) wStore(JSON.stringify(Array.from(pMap.values()).slice(0, 32)), POOL_KEY);
+-
+-        const hideKk = () => {
+-          if (pd.structure) filt(pd.structure, "root", (n) => String((n && n.code) || "") !== KK);
+-          delete dm[KK];
+-          ch = true;
+-        };
+-        if (cfg.kk_mode === "none") hideKk();
+-        else if (cfg.kk_mode === "custom") {
+-          const ALIAS = { "买药": "看病买药", "买菜": "水果买菜", "鲜花": "鲜花礼品", "水果鲜花": "鲜花礼品", "天天爆红包": "天天红包", "红包": "天天红包", "更多": "全部" };
+-          const lMap = new Map();
+-          for (const it of rawS.concat(rawD)) {
+-            if (!it || typeof it !== "object") continue;
+-            const t = titleOf(it);
+-            if (t && !lMap.has(t)) { const cp = Object.assign({}, it, { title: t }); stripB(cp); lMap.set(t, cp); }
+-          }
+-          const picked = [], used = new Set();
+-          for (const rn of cfg.kk_list) {
+-            const tgt = ALIAS[rn] || rn, cand = lMap.get(rn) || lMap.get(tgt) || pMap.get(rn) || pMap.get(tgt);
+-            if (cand && !used.has(cand.title)) { used.add(cand.title); picked.push(Object.assign({}, cand)); }
+-          }
+-          if (!picked.length) hideKk();
+-          else {
+-            mk.staticKingKong = picked.slice(0, 5).map((x) => Object.assign(x, { type: "statickingkong" }));
+-            mk.dynamicKingKong = picked.slice(5, 20).map((x) => Object.assign(x, { type: "dynamickingkong" }));
+-            mk.fallback = false;
+-            fixLayout();
+-            ch = true;
+-          }
+-        } else {
+-          for (const it of rawS) if (it && typeof it === "object" && stripB(it)) ch = true;
+-          const nd = rawD.filter((it) => it && typeof it === "object" && !isDropKk(titleOf(it), String(it.bizCode || "")));
+-          for (const it of nd) if (stripB(it)) ch = true;
+-          if (nd.length !== rawD.length) { mk.dynamicKingKong = nd; fixLayout(); ch = true; }
+-        }
+-      }
+-    }
+-
+-    // 淘宝「闪购」频道顶部「订单 · 我的闪购」那一排最前面加「搜索」
+-    const LK = IS_TB && dm && !isFeed && dm.miniapp_xsd_links && dm.miniapp_xsd_links.fields;
+-    if (LK && Array.isArray(LK.landingPageList) && !LK.landingPageList.some((x) => x && (x.bizType === "hey_search" || x.pageText === "搜索"))) {
+-      LK.landingPageList.unshift({
+-        bizType: "hey_search", isNeedCDPFeedBack: false, pageText: "搜索",
+-        pageIcon: "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/search.png",
+-        pageUrl: "https://h5.ele.me/minisearch?uniapp_id=1100347&uniapp_page=eleme_tb_search&channel_code=20202&from=miniapp.taobao&channelInfo=%7B%22subSubChannel%22%3A%22miniapp.taobao.et%22%7D&disableNav=YES&forceThemis=true&alsc_exsrc=ES0006273380"
+-      });
+-      ch = true;
+-    }
+-
+-    // 淘宝「闪购」频道的顶部按钮：同一份设置；按钮地址要淘宝能打开（https），候选池单独存，不混进淘宝闪购 App 的
+-    const TK = "miniapp_xsd_kingkong", tk = IS_TB && dm && !isFeed && dm[TK] && dm[TK].fields;
+-    if (tk) {
+-      const tS = Array.isArray(tk.staticKingKong) ? tk.staticKingKong : [], tD = Array.isArray(tk.dynamicKingKong) ? tk.dynamicKingKong : [];
+-      const tOf = (it) => String(it.title || it.entryName || it.name || "").trim();
+-      const stripT = (it) => {
+-        let h = del(it, ["alsc_ad_infos", "cdpFeedBackCode", "cdpFeedBackId", "label", "labelColor", "labelObjectId", "labelImgUrl", "labelImgUrlV2", "labelStyleInfo", "iconTag", "bubble", "superscript", "cornerMark", "badge", "kingKongTag"]);
+-        if (it.isNeedCDPFeedBack === true || it.isNeedCDPFeedBack === "true") { it.isNeedCDPFeedBack = false; h = true; }
+-        return h;
+-      };
+-      const items = tS.concat(tD).filter((it) => it && typeof it === "object");
+-      let tp = [];
+-      try { tp = JSON.parse(rStore(TB_POOL_KEY) || "[]"); } catch (_) { tp = []; }
+-      const tMap = new Map();
+-      if (Array.isArray(tp)) for (const x of tp) if (x && x.title) tMap.set(String(x.title).trim(), x);
+-      let tDirty = false;
+-      for (const it of items) {
+-        const t = tOf(it);
+-        if (!t || isDropKk(t, String(it.bizCode || "")) || !it.herfUrl || !it.actionUrl) continue;
+-        const pv = tMap.get(t);
+-        if (!pv || pv.actionUrl !== it.actionUrl || pv.herfUrl !== it.herfUrl) { tMap.set(t, { title: t, actionUrl: it.actionUrl, herfUrl: it.herfUrl, bizCode: it.bizCode, id: it.id }); tDirty = true; }
+-      }
+-      if (tDirty) wStore(JSON.stringify(Array.from(tMap.values()).slice(0, 32)), TB_POOL_KEY);
+-      const hideT = () => {
+-        if (pd.structure) filt(pd.structure, "root", (n) => String((n && n.code) || "") !== TK);
+-        delete dm[TK];
+-        ch = true;
+-      };
+-      if (cfg.kk_mode === "none") hideT();
+-      else if (cfg.kk_mode === "custom") {
+-        // 淘宝闪购 App 自带的按钮里，网页类（eleme://web?url=https…）取出 https 地址给淘宝用；App 专用的跳转淘宝打不开，不用
+-        const bMap = new Map();
+-        for (const b of getBuiltinKk()) {
+-          const m = /^eleme:\/\/web\?[^#]*?[?&]url=([^&]+)/.exec(b.actionUrl);
+-          if (m) { try { bMap.set(b.title, { title: b.title, herfUrl: b.herfUrl, actionUrl: decodeURIComponent(m[1]), bizCode: b.bizCode }); } catch (_) {} }
+-        }
+-        const ALIAS = { "买药": "看病买药", "买菜": "水果买菜", "鲜花": "鲜花礼品", "水果鲜花": "鲜花礼品", "天天爆红包": "天天红包", "红包": "天天红包" };
+-        const lMap = new Map();
+-        for (const it of items) { const t = tOf(it); if (t && !lMap.has(t)) { const cp = Object.assign({}, it, { title: t }); stripT(cp); lMap.set(t, cp); } }
+-        const tpl = tS[0] && tS[0].type, picked = [], used = new Set();
+-        for (const rn of cfg.kk_list) {
+-          const tgt = ALIAS[rn] || rn, cand = lMap.get(rn) || lMap.get(tgt) || tMap.get(rn) || tMap.get(tgt) || bMap.get(rn) || bMap.get(tgt);
+-          if (cand && !used.has(cand.title)) {
+-            used.add(cand.title);
+-            const o = Object.assign({}, cand);
+-            if (tpl !== undefined && o.type === undefined) o.type = tpl;
+-            picked.push(o);
+-          }
+-        }
+-        if (!picked.length) hideT();
+-        else { tk.staticKingKong = picked; tk.dynamicKingKong = []; ch = true; }
+-      } else {
+-        const keep = (it) => it && typeof it === "object" && !isDropKk(tOf(it), String(it.bizCode || ""));
+-        if (filt(tk, "staticKingKong", keep)) ch = true;
+-        if (filt(tk, "dynamicKingKong", keep)) ch = true;
+-        for (const it of (tk.staticKingKong || []).concat(tk.dynamicKingKong || [])) if (it && typeof it === "object" && stripT(it)) ch = true;
+-      }
+-    }
+-
+-    // 信息流：横幅、竞价广告店
+-    const AD_RE = /(?:^banner$|_ad_(?:1tn|cell|magex)|ad_carousel|puzzle_ad|brand_1tN|coupons_plus_ad|creative_erect_ad|creative_extra_ad|newretail_ad|hot_pot_lover_ad)/i;
+-    const isTrue = (v) => v === true || v === "true";
+-    const isAd = (it) => {
+-      if (!it || typeof it !== "object") return false;
+-      const bc = String(it.bizCode || ""), f = it.fields, ct = String((f && f.cardType) || "");
+-      if (bc === "banner" || ct === "banner" || AD_RE.test(bc) || AD_RE.test(ct)) return true;
+-      const r = f && f.restaurant;
+-      if (!r || typeof r !== "object") return false;
+-      const ae = r.adShopExt, rc = r.recommend, ai = r.adInfo;
+-      return !!((ae && (isTrue(ae.isAd) || ae.expo || ae.o2o)) || (rc && (isTrue(rc.isAd) || rc.reason === "广告")) || (ai && isTrue(ai.isAd)));
+-    };
+-    if (dm) for (const k of Object.keys(dm)) if (dm[k] && dm[k].fields && filt(dm[k].fields, "items", (it) => !isAd(it))) ch = true;
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  // ── 「我的」页（queryminecenter）与推荐流翻页（queryminecenterfeeds / collectminecenterfeeds）──
+-  if (url.includes("personal.queryminecenter") || url.includes("personal.collectminecenterfeeds")) {
+-    const obj = JSON.parse(raw), pd = obj && obj.data;
+-    if (!pd || typeof pd !== "object") return $done({});
+-    const dm = pd.data && typeof pd.data === "object" ? pd.data : null;
+-    const isFeedApi = url.includes("minecenterfeeds");
+-    let ch = false;
+-    const MINE_DROP = new Set(["personal_my_wallet", "eleme_personal_game_center", "eat_personal_feeds", "eat_personal_operation_strip", "eat_personal_promotiona_popup"]);
+-    // 「我的关注 · 常点的店」卡片（AI 点外卖版有内容、排在更多功能上面；普通版是空的不显示），设置里可打开
+-    if (!getCfg().show_follow) MINE_DROP.add("eat_personal_myfollow");
+-    // 翻页接口保留空的 eat_personal_feeds 节点（只清空内容），避免整页结构为空被 App 当成出错重试
+-    if (pd.structure && filt(pd.structure, "root", (n) => {
+-      const c = String((n && n.code) || "");
+-      return !MINE_DROP.has(c) || (isFeedApi && c === "eat_personal_feeds");
+-    })) ch = true;
+-    if (!dm) return ch ? send(obj) : $done({});
+-
+-    if (isFeedApi) {
+-      const fd = dm.eat_personal_feeds;
+-      if (fd && typeof fd === "object") {
+-        if (fd.fields && Array.isArray(fd.fields.items) && fd.fields.items.length) { fd.fields.items = []; ch = true; }
+-        if (fd.extendBlock && typeof fd.extendBlock === "object") {
+-          if (fd.extendBlock.hasMore !== false) { fd.extendBlock.hasMore = false; ch = true; }
+-          if (del(fd.extendBlock, ["tasteProfileCard"])) ch = true;
+-        }
+-        if (fd.customized && fd.customized.hasNext !== false) { fd.customized.hasNext = false; ch = true; }
+-      }
+-      for (const k of Object.keys(dm)) if (k !== "eat_personal_feeds" && MINE_DROP.has(k)) { delete dm[k]; ch = true; }
+-      return ch ? send(obj) : $done({});
+-    }
+-
+-    if (del(dm, MINE_DROP)) ch = true;
+-    // 顶部会员区 = vipRankInfo：非会员是「闪购会员 高端权益全新上线 去看看」，悦享会员是「悦享SVIP」权益卡；「悦享会员」开关打开就保留
+-    const keepVip = getCfg().keep_vip, uc = dm.eat_personal_userinfo_multi;
+-    if (uc && uc.fields && !keepVip) {
+-      if (del(uc.fields, ["vipRankInfo", "bodyBgIcon", "floatBgIcon", "smallBodyBgIcon"])) ch = true;
+-      if (uc.props && uc.props.supportSkin === "true") { uc.props.supportSkin = "false"; ch = true; }
+-    }
+-    // 超级吃货卡「购卡即享优惠」（开关打开时保留）
+-    const rc = dm.eat_personal_cards_multi && dm.eat_personal_cards_multi.fields;
+-    if (rc && Array.isArray(rc.items)) for (const it of rc.items) {
+-      if (!it) continue;
+-      if (del(it, ["badge", "cdpLogExtInfo", "cdpLogExtInfos"])) ch = true;
+-      if (!keepVip && it.bizType === "vipCard" && Array.isArray(it.subTitles) && filt(it, "subTitles", (x) => !(x && String(x.title || "").includes("购卡")))) ch = true;
+-    }
+-    // 「全部功能」：去活动中心与推广项，第一个放「去广告设置」
+-    const nf = dm.eat_personal_more_functions && dm.eat_personal_more_functions.fields;
+-    if (nf && typeof nf === "object") {
+-      if (Array.isArray(nf.items) && filt(nf, "items", (it) => it && (it.allFunctionsEntry || !DROP_FUNC.has(String(it.title || "").trim())))) ch = true;
+-      const setItem = {
+-          bizId: "tbpure_settings", entry: false, needLogin: "0", position: 1, title: "去广告设置",
+-          image: "https://nr-op.elemecdn.com/image/mussel-1776429866260677.png",
+-          jumpUrl: IS_TB ? "https://shopping.ele.me/tbpure/settings" : "eleme://web?target_name=&navType=0&animation_type=1&title=%E5%8E%BB%E5%B9%BF%E5%91%8A%E8%AE%BE%E7%BD%AE&navColor=&url=https%3A%2F%2Fshopping.ele.me%2Ftbpure%2Fsettings",
+-          userTrack: { bizParamMap: { groupName: "常用功能", realtitle: "去广告设置" } }
+-      };
+-      // v10：翻页布局（moreFunctionsInlineMode 不是 true）直接显示 items 全部功能，没有「全部功能」入口，设置项放进 items 第一个
+-      if (nf.moreFunctionsInlineMode !== true && Array.isArray(nf.items) && !nf.items.some((it) => it && it.allFunctionsEntry)) {
+-        const rest = nf.items.filter((it) => it && it.title !== "去广告设置");
+-        nf.items = [Object.assign({}, setItem)].concat(rest);
+-        nf.items.forEach((it, idx) => { it.position = idx + 1; });
+-        ch = true;
+-      }
+-      if (Array.isArray(nf.allFunctions)) {
+-        const groups = [];
+-        for (const g of nf.allFunctions) {
+-          if (!g || typeof g !== "object") continue;
+-          const gt = String(g.title || "").trim();
+-          if (gt === "活动中心" || gt === "互动娱乐" || gt === "为你推荐" || !Array.isArray(g.items)) continue;
+-          const ci = g.items.filter((it) => {
+-            const t = String((it && it.title) || "").trim();
+-            if (!t || t === "去广告设置" || DROP_FUNC.has(t)) return false;
+-            del(it, ["badge"]);
+-            return true;
+-          });
+-          if (!groups.length) ci.unshift(Object.assign({}, setItem));
+-          if (ci.length) { g.items = ci; groups.push(g); }
+-        }
+-        let pos = 1;
+-        for (const g of groups) for (const it of g.items) it.position = pos++;
+-        nf.allFunctions = groups; ch = true;
+-      }
+-    }
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  return $done({});
+-
+-  function getBuiltinKk() {
+-    const WX = "wh_weex=true&weex_mode=dom", IMM = "&tms_force=true&_wx_statusbar_hidden=true&wx_navbar_hidden=true&disableNav=YES&status_bar_transparent=true";
+-    const img = (id) => "https://nr-op.elemecdn.com/image/mussel-" + id + ".png";
+-    const web = (u, ex) => "eleme://web?target_name=&navType=0&animation_type=1&title=&navColor=&url=" + encodeURIComponent(u) + (ex || "");
+-    const ch = (col, spm, t, aid, cid, bc) =>
+-      "eleme://wm_channel?globe_theme_color=" + col + "&theme_color=" + col + "&structure_type=1&title_bar_image_width=87&target_name=&spmB=" + spm +
+-      "&navType=0&animation_type=1&title=" + encodeURIComponent(t) + "&theme_type=1&activityId=" + aid + "&category_id=" + cid +
+-      "&entryName=" + encodeURIComponent(t) + "&navColor=&bizCode=" + encodeURIComponent(bc);
+-    const nr = (tp) => "https://tb.ele.me/app/elenr/et-channel/home-eleme?" + WX + "&isIndependent=true" + IMM + "&iconBizType=" + tp;
+-    return [
+-      { title: "美食外卖", herfUrl: img("1764730675612514"), actionUrl: web("https://tb.ele.me/app/TBTakeout/et-scene-site/home?" + WX + IMM + "&isTab=false&iconBizType=meishi_channel&isIndependent=true&skiplocation=true") },
+-      { title: "超市便利", herfUrl: img("176472973261268"), actionUrl: web("https://tb.ele.me/app/elenr/channel/uchannel?" + WX + "&_awlays_show_loading=false&_ms_immersive_container=true&wx_use_layoutng=true&page_name=supermarket&lifecycle=retail&componentCode=retail_supermarket_first_async&sceneCode=ELEME_RETAIL_SUPERMARKET_H5&_use_data_prefetch_=true&isInnerPage=false&from=kingkong") },
+-      { title: "看病买药", herfUrl: img("1770277608881304"), actionUrl: "eleme://weex_page?weex_tpl=" + encodeURIComponent("https://tb.ele.me/app/elenr/health/health-channel?" + WX + "&show_bottom_tab=1") + "&lifecycle=retail&wx_use_layoutng=true&target_name=&page_name=ehealth-channel&navType=0&animation_type=1&title=&navColor=" },
+-      { title: "水果买菜", herfUrl: img("1795070522285280"), actionUrl: web(nr("nt_vb")) },
+-      { title: "鲜花礼品", herfUrl: img("1777540001309721"), actionUrl: web(nr("nt_fw")) },
+-      { title: "甜品饮品", bizCode: "DJCY#2", herfUrl: img("1721634164543223"), actionUrl: ch("ff5773", "DessertDrinks", "甜品饮品", 2110048, 3110247, "DJCY#2") },
+-      { title: "奶茶果汁", bizCode: "DJCY#27", herfUrl: img("1692777453010751"), actionUrl: ch("009efe", "MilkTeaJuice", "奶茶果汁", 2110049, 3110255, "DJCY#27") },
+-      { title: "汉堡西餐", bizCode: "DJCY#4", herfUrl: img("170062206923147"), actionUrl: ch("009efe", "HamburgerWestFood", "汉堡西餐", 2110050, 3110256, "DJCY#4") },
+-      { title: "炸卤小吃", bizCode: "DJCY#10", herfUrl: img("1700621140035491"), actionUrl: ch("009efe", "LittleEat", "炸卤小吃", 2110051, 3110262, "DJCY#10") },
+-      { title: "咖啡馆", bizCode: "DJCY#21", herfUrl: img("170062381737457"), actionUrl: ch("009efe", "Coffee", "咖啡馆", 2110055, 3110287, "DJCY#21") },
+-      { title: "跑腿", bizCode: "WL#1", herfUrl: img("1764902657139683"), actionUrl: "eleme://miniapp?url=" + encodeURIComponent("https://m.duanqu.com?_ariver_appid=2021001139691483&query=entrance%3Dnewguide") + "&bizCode=WL%231" },
+-      { title: "校园食堂", bizCode: "XYST#1", herfUrl: img("1792064219399946"), actionUrl: web("https://tb.ele.me/wow/alsc/mod/7f3b7a9e3297365cd33aa5b2", "&bizCode=XYST%231") },
+-      { title: "学生福利", bizCode: "XSFL#99", herfUrl: img("1770197642409705"), actionUrl: web("https://tb.ele.me/app/alsc-user-growth/alsc-student-discount/?pha=true", "&bizCode=XSFL%2399") },
+-      { title: "天天红包", bizCode: "GN#1", herfUrl: img("1765299656442511"), actionUrl: web("https://tb.ele.me/app/conch-page/eat-coupon-center/home?" + WX + "&wx_use_layoutng=true&_wx_statusbar_hidden=true&wx_navbar_hidden=true&disableNav=YES&status_bar_transparent=true&sceneCode=ET_RIGHTS_CENTER&from=jgw&page_name=eat-coupon-center", "&bizCode=GN%231") },
+-      { title: "爆品团", bizCode: "YH#2", herfUrl: img("1785834908467833"), actionUrl: web("https://tb.ele.me/app/TBTakeout/et-pintuan/groupBuy?" + WX + IMM + "&forceThemis=true&weex_force_tms=true&hideNavbar=1&wx_navbar_transparent=true&ptScene=taobao_et_venue&ptChannel=kingkong", "&bizCode=YH%232") },
+-      { title: "全部", bizCode: "quanbu", herfUrl: "https://cube.elemecdn.com/9/3a/c397c2c1967a3dc702e091686c2aepng.png", actionUrl: "eleme://weex_page?weex_tpl=" + encodeURIComponent("https://tb.ele.me/app/mini-foundation/kingkongeditpage/kingkongeditpage?" + WX) + "&page_name=kingkongeditpage&sourceFrom=homepage&revisionAbCode=true" }
+-    ];
+-  }
+-
+-  function getCfg() {
+-    if (getCfg.c) return getCfg.c;
+-    const c = { kk_mode: "default", kk_list: [], keep_hb: true, keep_vip: false, show_search: true, show_follow: false };
+-    try {
+-      const sv = JSON.parse(rStore(SET_KEY) || "null");
+-      if (sv && sv.keep_hb === false) c.keep_hb = false;
+-      if (sv && sv.keep_vip === true) c.keep_vip = true;
+-      if (sv && sv.show_search === false) c.show_search = false;
+-      if (sv && sv.show_follow === true) c.show_follow = true;
+-      if (sv && (sv.kk_mode === "none" || sv.kk_mode === "custom")) {
+-        c.kk_mode = sv.kk_mode;
+-        c.kk_list = Array.isArray(sv.kk_list) ? sv.kk_list.map((x) => String(x || "").trim()).filter(Boolean) : [];
+-        if (c.kk_mode === "custom" && !c.kk_list.length) c.kk_mode = "none";
+-      }
+-    } catch (_) {}
+-    return (getCfg.c = c);
+-  }
+-
+-  function settingsPage() {
+-    const reply = echo;
+-    if (/\/tbpure\/reset/.test(url)) {
+-      wStore("", SET_KEY);
+-      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
+-    }
+-    if (/\/tbpure\/save/.test(url)) {
+-      let rawP = "";
+-      const qm = url.match(/[?&]d=([^&#]+)/);
+-      if (qm && qm[1]) { try { rawP = decodeURIComponent(qm[1]); } catch (_) {} }
+-      if (!rawP && $request && typeof $request.body === "string") rawP = $request.body;
+-      let inc;
+-      try { inc = JSON.parse(rawP || "{}"); } catch (_) { return reply(400, "application/json; charset=utf-8", '{"ok":false}'); }
+-      const mode = inc.kk_mode === "none" || inc.kk_mode === "custom" ? inc.kk_mode : "default";
+-      const list = Array.isArray(inc.kk_list) ? Array.from(new Set(inc.kk_list.map((x) => String(x || "").trim()).filter(Boolean))) : [];
+-      wStore(JSON.stringify({
+-        kk_mode: mode === "custom" && !list.length ? "none" : mode,
+-        kk_list: mode === "custom" ? list.slice(0, 20) : [],
+-        keep_hb: inc.keep_hb !== false,
+-        keep_vip: inc.keep_vip === true,
+-        show_search: inc.show_search !== false,
+-        show_follow: inc.show_follow === true
+-      }), SET_KEY);
+-      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
+-    }
+-    const cfg = getCfg();
+-    let pool = [];
+-    try { const pr = rStore(POOL_KEY); if (pr) pool = JSON.parse(pr); } catch (_) { pool = []; }
+-    const names = [], seen = new Set();
+-    const addN = (t) => { t = String(t || "").trim(); if (t && !seen.has(t)) { seen.add(t); names.push(t); } };
+-    for (const b of getBuiltinKk()) addN(b.title);
+-    if (Array.isArray(pool)) for (const p of pool) addN(p && p.title);
+-    try { const tp = JSON.parse(rStore(TB_POOL_KEY) || "[]"); if (Array.isArray(tp)) for (const p of tp) addN(p && p.title); } catch (_) {}
+-    for (const t of cfg.kk_list) addN(t);
+-    const D = JSON.stringify({ cur: cfg, options: names }).replace(/</g, "\\u003c");
+-    const ua = (() => { const h = ($request && $request.headers) || {}; for (const k of Object.keys(h)) if (k.toLowerCase() === "user-agent") return String(h[k]); return ""; })();
+-    const tbLink = /AliApp\(TB\//.test(ua) ? '<a class="card link" href="https://guide-acs.m.taobao.com/heyglobal/settings"><span>淘宝首页的去广告设置</span><small>顶栏频道、活动横幅、图标栏（需要装 Hey淘宝Global！）</small><i>›</i></a>' : "";
+-    const html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>去广告设置</title><style>' +
+-      ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--acc:#ff3b30;--pill:#f2f2f7;--sel:#ff6200}' +
+-      '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--sub:#98989f;--line:#38383a;--pill:#2c2c2e}}' +
+-      '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:16px -apple-system,"PingFang SC",sans-serif;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}' +
+-      '.sec{font-size:13px;color:var(--sub);margin:6px 4px 8px}.card{background:var(--card);border-radius:12px;overflow:hidden}' +
+-      '.seg{display:flex;gap:6px;padding:12px 16px}.seg button{flex:1;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--pill);color:var(--fg);font-size:14px;font-weight:500}' +
+-      '.seg button.on{background:var(--sel);border-color:var(--sel);color:#fff;font-weight:600}#kkBox{padding:0 16px 14px;border-top:1px solid var(--line)}' +
+-      '#modeDesc{font-size:13px;color:var(--sub);padding:0 16px 13px;line-height:1.45}#orderTip{font-size:12px;color:var(--sub);padding:10px 0 8px;line-height:1.45}.chips{display:flex;flex-wrap:wrap;gap:8px}' +
+-      '.chip{padding:7px 11px;border-radius:8px;background:var(--pill);color:var(--fg);font-size:13px;border:1px solid transparent;display:inline-flex;align-items:center;gap:5px;user-select:none}' +
+-      '.chip.on{background:rgba(255,98,0,.13);border-color:var(--sel);color:var(--sel);font-weight:600}.chip b{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--sel);color:#fff;font-size:11px}' +
+-      '.tools{display:flex;gap:8px;margin-top:12px}.tools button{height:30px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--sub);font-size:12px}' +
+-      '.extra{width:100%;margin-top:10px;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--pill);color:var(--fg);font-size:13px;outline:none}' +
+-      '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:.5px solid var(--line)}' +
+-      '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
+-      '.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}.row span{font-size:15px}.row small{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.4}' +
+-      '.sw{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:var(--line);transition:background .2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}.sw.on{background:#34c759}.sw.on:after{transform:translateX(20px)}' +
+-      '.link{display:flex;flex-wrap:wrap;align-items:center;padding:13px 16px;margin-bottom:14px;color:var(--fg);text-decoration:none}.link span{flex:1;font-size:15px}.link i{font-style:normal;color:var(--sub);font-size:20px}.link small{order:3;width:100%;font-size:12px;color:var(--sub);margin-top:3px}' +
+-      '.note{font-size:12px;color:var(--sub);margin:10px 4px;line-height:1.5}#toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none;z-index:99;white-space:nowrap}' +
+-      '</style></head><body>' + tbLink + '<div class="sec">首页顶部按钮</div>' +
+-      '<div class="card"><div class="seg" id="seg">' +
+-      '<button type="button" data-m="default">默认精简</button><button type="button" data-m="custom">自选显示</button><button type="button" data-m="none">全部去除</button>' +
+-      '</div><div id="modeDesc"></div><div id="kkBox" style="display:none"><div id="orderTip"></div><div class="chips" id="chips"></div>' +
+-      '<div class="tools"><button type="button" id="preset5">只留首排常用 5 项</button><button type="button" id="clearAll">清空重选</button></div>' +
+-      '<input class="extra" id="extraIn" placeholder="补充其他按钮名（可选，逗号分隔）"></div></div>' +
+-      '<div class="sec" style="margin-top:18px">消息页</div><div class="card"><div class="row" id="hbRow"><div><span>平台消息保留「红包助手」</span><small>关掉会去掉红包到账提醒，但 App 会在那里留一块「暂无消息」空白</small></div><div class="sw" id="hbSw"></div></div></div>' +
+-      '<div class="sec" style="margin-top:18px">「我的」页</div><div class="card"><div class="row" id="vipRow"><div><span>悦享会员</span><small>打开：显示顶部悦享会员卡和超级吃货卡「购卡即享优惠」；关闭：不显示。会员页（悦享频道、领红包）开关都能点进去</small></div><div class="sw" id="vipSw"></div></div>' +
+-      '<div class="row" id="followRow" style="border-top:1px solid var(--line)"><div><span>我的关注 · 常点的店</span><small>AI 点外卖版排在更多功能上面的那块卡片，普通版本来就不显示</small></div><div class="sw" id="followSw"></div></div></div>' +
+-      '<div class="sec" style="margin-top:18px">底栏</div><div class="card"><div class="row"><div><span>底栏中间是「AI 点外卖」？</span><small>这是服务器早先下发、App 存在手机里的。开着本模块把淘宝闪购卸载重装一次，打开后中间就变回自带的「爆红包」，之后不会再变回来</small></div></div></div>' +
+-      '<div class="sec" style="margin-top:18px">搜索页</div><div class="card"><div class="row" id="searchRow"><div><span>搜索发现和推荐榜单</span><small>点搜索框后下面的热词和「专属好店 / 为你精选」榜单；历史搜索一直保留</small></div><div class="sw" id="searchSw"></div></div></div>' +
+-      '<div class="note">其余去广告与底栏精简一直开着。「首页顶部按钮」同时管淘宝里「闪购」频道顶部那一排。保存后把淘宝闪购（或淘宝）从后台划掉重新打开生效；点「恢复默认」切回默认精简。</div>' +
+-      '<div class="bar"><button type="button" class="reset" id="reset">恢复默认</button><button type="button" class="save" id="save">保存</button></div><div id="toast"></div>' +
+-      '<script>var D=' + D + ',S={kk_mode:D.cur.kk_mode||"default",kk_list:(D.cur.kk_list||[]).slice(),keep_hb:D.cur.keep_hb!==false,keep_vip:D.cur.keep_vip===true,show_search:D.cur.show_search!==false,show_follow:D.cur.show_follow===true};' +
+-      'var segs=document.querySelectorAll("#seg button"),descEl=document.getElementById("modeDesc"),kkBox=document.getElementById("kkBox"),chipsEl=document.getElementById("chips"),tipEl=document.getElementById("orderTip"),extraEl=document.getElementById("extraIn");' +
+-      'function rSeg(){for(var i=0;i<segs.length;i++)segs[i].className=segs[i].getAttribute("data-m")===S.kk_mode?"on":"";' +
+-      'if(S.kk_mode==="custom"){descEl.style.display="none";kkBox.style.display="block";rChips()}else{kkBox.style.display="none";descEl.style.display="block";descEl.textContent=S.kk_mode==="none"?"整块隐藏首页顶部按钮区，搜索框下方直接显示筛选栏与店铺列表。":"保留常用频道入口，自动剔除赚吃货豆、0元领水果、抽奖、借钱等推广杂项与角标。"}}' +
+-      'function rChips(){chipsEl.innerHTML="";var n=S.kk_list.length;' +
+-      'tipEl.textContent=n?("已按顺序选 "+n+" 项（"+(n<=5?"单排大图标":"前 5 个排首排大图标，其余排第二排")+"）："+S.kk_list.join(" → ")):"请按顺序点选要显示的按钮（不选直接保存将全部去除）";' +
+-      'D.options.forEach(function(nm){var idx=S.kk_list.indexOf(nm),c=document.createElement("div");c.className=idx>=0?"chip on":"chip";' +
+-      'if(idx>=0){var b=document.createElement("b");b.textContent=String(idx+1);c.appendChild(b)}var sp=document.createElement("span");sp.textContent=nm;c.appendChild(sp);' +
+-      'c.onclick=function(){var p=S.kk_list.indexOf(nm);if(p>=0)S.kk_list.splice(p,1);else S.kk_list.push(nm);rChips()};chipsEl.appendChild(c)})}' +
+-      'for(var i=0;i<segs.length;i++)segs[i].onclick=function(){S.kk_mode=this.getAttribute("data-m");if(S.kk_mode==="custom"&&!S.kk_list.length)S.kk_list=["美食外卖","超市便利","看病买药","水果买菜","甜品饮品"];rSeg()};' +
+-      'document.getElementById("preset5").onclick=function(){S.kk_list=["美食外卖","超市便利","看病买药","水果买菜","甜品饮品"];rChips()};' +
+-      'document.getElementById("clearAll").onclick=function(){S.kk_list=[];rChips()};' +
+-      'function tg(row,sw,k){var e=document.getElementById(sw);function r(){e.className=S[k]?"sw on":"sw"}document.getElementById(row).onclick=function(){S[k]=!S[k];r()};r()}' +
+-      'tg("hbRow","hbSw","keep_hb");tg("vipRow","vipSw","keep_vip");tg("followRow","followSw","show_follow");tg("searchRow","searchSw","show_search");' +
+-      'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1700)}' +
+-      'document.getElementById("save").onclick=function(){var list=S.kk_list.slice();if(S.kk_mode==="custom"&&extraEl.value.trim()){extraEl.value.split(/[,，、;\\s]+/).forEach(function(x){x=x.trim();if(x&&list.indexOf(x)<0){list.push(x);if(D.options.indexOf(x)<0)D.options.push(x)}});extraEl.value="";S.kk_list=list;rChips()}' +
+-      'var p={kk_mode:S.kk_mode==="custom"&&!list.length?"none":S.kk_mode,kk_list:S.kk_mode==="custom"?list:[],keep_hb:S.keep_hb,keep_vip:S.keep_vip,show_search:S.show_search,show_follow:S.show_follow};' +
+-      'req("/tbpure/save?d="+encodeURIComponent(JSON.stringify(p))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，划掉 App 重开生效":"保存失败：代理软件没接管这个页面");if(j&&j.ok){S.kk_mode=p.kk_mode;rSeg()}})};' +
+-      // XMLHttpRequest 比 fetch 兼容性好（App 内置网页和 Safari 都能用）
+-      'function req(u,cb){try{var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=8000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.onerror=x.ontimeout=function(){cb(null)};x.send()}catch(e){cb(null)}}' +
+-      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}' +
+-      'req("/tbpure/reset?t="+Date.now(),function(j){toast(j&&j.ok?"已恢复默认":"恢复失败：代理软件没接管这个页面");if(j&&j.ok)setTimeout(function(){location.reload()},800)})};' +
+-      'rSeg();</script></body></html>';
+-    return reply(200, "text/html; charset=utf-8", html);
+-  }
+-}
+-try { tbpure(); } catch (_) { $done({}); }
+
+```
+</details>
+- 处理 res/vendor/parsed/Hey-sayiwanna/js/TaobaoFlashPure.v22.js · 删除成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,1382 +0,0 @@
+-// TaobaoFlashPure.v22.js — 淘宝闪购（饿了么 12.11+）去广告与界面精简 v22 (Hey-sayiwanna)
+-// 同一份脚本通用 Surge / Loon / Quantumult X；Surge 的 Map Local 在 Loon / QX 由请求阶段本地应答代替。
+-// v22：淘宝「闪购」频道顶部「订单 · 我的闪购」前面加「搜索」（淘宝里这个页面不画自己的搜索框；地址用淘宝国内版闪购搜索框的官方入口）。
+-//      在淘宝里打开去广告设置页时，多一行跳到 Hey淘宝Global！ 的设置。淘宝闪购 App 不变。
+-// v21：爆品团频道页（channel.pagequery）去顶部「疯爆价 · 官方加补 全站低价」大卡片和右下「满 2 立减」悬浮图。
+-//      淘宝 App 里的「闪购」频道（请求头 x-appkey=21380790，淘宝闪购 App 是 24894833，下面三项只认淘宝）：
+-//      去「免单 / 奶茶自由」悬浮球（frontend_float_template）；顶部按钮（miniapp_xsd_kingkong）按去广告设置处理；
+-//      「我的闪购 → 去广告设置」改用淘宝能打开的 https 地址（原来的 eleme:// 淘宝打不开）。
+-// v20：订单详情页去三样：地图右下角「免单 / 开卡领取」浮标（ALSC_ELEMAP_GAMEWINDOW 广告位，在 header 的 triggerService 和
+-//      afterPurchaseService 里）、「本单限时福利」跨频道红包（order.detail.tb.window）、页面底部商品推荐流（order_detail_feeds）。
+-//      订单状态、地图、骑手、商品、客服 / 刷新 / 分享按钮、店铺集点返红包都不动。
+-// v19：底栏 AI 点外卖查清了：服务器底栏接口把中间自带的「爆红包」换成 AI 点外卖，App 把它存在本地；
+-//      模块一直本地回空这个接口，所以开着模块卸载重装一次，中间就变回爆红包。v16–v18 的实验开关、
+-//      eleme_tabbar 改写、Surge 参数 tab_api 全部撤掉；设置页和模块说明里写明「卸载重装一次」。
+-//      开过旧开关的手机：启动配置原样放行一次底栏开关，App 自己换回服务器原值。
+-// v18：抓到底栏接口真实返回了：AI 点外卖是 fields.tab2rdConfig（第二栏换成 AICHAT）加 fields.AICHAT[].ifChange="true"。
+-//      「去掉底栏 AI 点外卖」打开且模块参数 tab_api=off 时，删掉 tab2rdConfig、把 ifChange 改成 "false"；
+-//      默认（tab_api=bottomtab）底栏接口照旧本地回空，和 v17 一样。
+-// v17：AI 点外卖底栏实验第二步（只在 Surge 上、只对改了模块参数的人生效）：模块参数 tab_api 默认 bottomtab，
+-//      底栏接口照旧本地回空，和 v16 完全一样；改成 off 后底栏接口放行到服务器，这里把返回里的 AI 那一栏删掉
+-//      （「去掉底栏 AI 点外卖」开着时），并附上 _tbpure_diag（底栏原文和删了什么），方便抓包看格式。
+-// v16：去广告设置新增「去掉底栏 AI 点外卖（实验）」：打开后把启动配置里的底栏开关 eleme_tabbar 换成
+-//      eleme_tabbar_update=0（本地给出，md5 对得上），让 App 不再用服务器下发的底栏；默认关，行为和 v15 一样
+-//      开过再关，会原样放行服务器的底栏开关，App 自己换回来。
+-// v15：去广告设置新增两个开关：搜索页「搜索发现」和推荐榜单（专属好店 / 为你精选，默认显示）；
+-//      「我的」页「我的关注 · 常点的店」卡片（AI 点外卖版排在更多功能上面，默认去掉）。
+-// v14：会员页（悦享频道、超级吃货卡等）不管开关都原样放行，关着开关从「我的」页的「超级吃货卡」点进去也不再白屏；
+-//      「悦享会员」开关只管「我的」页顶部会员卡和「购卡即享优惠」字样。「天天红包」领券中心一直只留领券和券列表。
+-// v13：「悦享会员」开关（去广告设置 →「我的」页）。
+-//      首页下拉露出的深蓝底是「二楼」互动中心：去掉 AB 实验里的二楼地址，下拉只剩普通刷新。
+-//      精简：设置只读一次；网关本地应答的正则共用前缀；历史版本说明移到 git 提交记录
+-function tbpure() {
+-  const IS_LOON = typeof $loon !== "undefined";
+-  const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !==
+-    "undefined" && typeof $persistentStore === "undefined"));
+-  const url = (typeof $request !== "undefined" && $request && $request.url) ||
+-    "";
+-  const rStore = (k) => {
+-    try {
+-      return IS_QX ? $prefs.valueForKey(k) : $persistentStore.read(k);
+-    } catch (_) {
+-      return null;
+-    }
+-  };
+-  const wStore = (v, k) => {
+-    try {
+-      if (IS_QX) return v ? $prefs.setValueForKey(v, k) : $prefs
+-        .removeValueForKey(k);
+-      return $persistentStore.write(v, k);
+-    } catch (_) {
+-      return false;
+-    }
+-  };
+-  const echo = (status, type, body) => {
+-    const headers = {
+-      "Content-Type": type,
+-      "Cache-Control": "no-store"
+-    };
+-    return IS_QX ? $done({
+-        status: "HTTP/1.1 " + status + (status === 200 ? " OK" :
+-          " Bad Request"),
+-        headers,
+-        body
+-      }) :
+-      $done({
+-        response: {
+-          status,
+-          headers,
+-          body
+-        }
+-      });
+-  };
+-  const SET_KEY = "TaobaoFlashPure_settings",
+-    POOL_KEY = "TaobaoFlashPure_kk_pool",
+-    FILT_KEY = "TaobaoFlashPure_filter_cache_mini",
+-    TB_POOL_KEY = "TaobaoFlashPure_kk_pool_tb";
+-
+-  // ── 请求阶段：去广告设置页；Loon / QX 的本地应答（Surge 用 Map Local，不会走到这里）──
+-  if (typeof $response === "undefined") {
+-    if (url.includes("/tbpure/")) return settingsPage();
+-    const OK = '"ret":["SUCCESS::调用成功"]';
+-    const EMPTY_PAGE = '{"data":{"data":{},"structure":{"root":[]}},' + OK +
+-      ',"v":"1.0"}';
+-    const GW = (p) => new RegExp(
+-      "^https?:\\/\\/(?:[\\w-]+\\.)?ele\\.me\\/gw\\/mtop\\." + p);
+-    const LOCAL = [
+-      [GW("alsc\\.eleme\\.bootup\\.screen\\.data\\.get\\/"),
+-        '{"data":{"code":0,"data":{"fields":{"cacheStrategy":1,"items":[],"ext":{},"content":{"compareThresholdValue":0}},"items":[]},"message":"SUCCESS"},' +
+-        OK + ',"v":"1.0"}'
+-      ],
+-      [GW("alsc\\.eleme\\.trigger\\.respond(?:\\.v\\d+)?\\/"),
+-        '{"data":{"code":"500","errorName":"TRIGGER_DECISION_EMPTY","isSuccess":false,"msg":"触点供给决策空"},' +
+-        OK + ',"v":"1.0"}'
+-      ],
+-      [GW("alsc\\.eleme\\.trigger\\.opportunity\\.query\\/"),
+-        '{"data":{"code":"200","data":{"events":{},"features":[],"opportunities":[]},"errorName":"SUCCESS","isSuccess":true,"msg":"请求成功"},' +
+-        OK + ',"v":"1.0"}'
+-      ],
+-      [GW(
+-          "alsc\\.card\\.carddatarecallfacade\\/.+?%22bizSource%22%3A%22app_popup%22"),
+-        '{"data":{"data":{},"resulFlag":true,"resultMsg":"SUCCESS"},' + OK +
+-        ',"v":"1.0"}'
+-      ],
+-      [GW("alsc\\.eleme\\.(?:secondfloor|cart\\.feeds)\\/"), EMPTY_PAGE],
+-      [GW("alsc\\.eleme\\.bottomtab\\/"),
+-        '{"data":{"fields":{},"userTracks":{}},' + OK + ',"v":"1.0"}'
+-      ],
+-      [GW(
+-          "(?:o2o\\.ad(?:\\.(?:exposure|click)\\.get)?|life\\.ad\\.click\\.get|alsc\\.kbtcdp\\.ele\\.(?:feedback|batchfeedback)|alsc\\.notify\\.marketbanneruserfeedback|alsc\\.playgame\\.widget\\.token\\.query|alsc\\.eleme\\.miniapp\\.popup|eleme\\.bulletin|taobao\\.upp\\.service\\.gateway)\\/"),
+-        '{"data":{},' + OK + '}'
+-      ],
+-      [/^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.(?:wireless\.home\.splash|cloudvideo\.video\.query))/,
+-        '{"data":{},' + OK + '}'
+-      ]
+-    ];
+-    for (const [re, body] of LOCAL)
+-      if (re.test(url)) return echo(200, body[0] === "{" ? "application/json" :
+-        "text/plain", body);
+-    return $done({});
+-  }
+-
+-  let raw = $response && $response.body;
+-  if (raw && typeof raw !== "string") {
+-    try {
+-      raw = new TextDecoder("utf-8").decode(raw);
+-    } catch (_) {
+-      return $done({});
+-    }
+-  }
+-  if (typeof raw !== "string" || raw.length < 10) return $done({});
+-
+-  const del = (o, keys) => {
+-    let hit = false;
+-    if (o && typeof o === "object")
+-      for (const k of keys)
+-        if (k in o && o[k] != null) {
+-          delete o[k];
+-          hit = true;
+-        }
+-    return hit;
+-  };
+-  const filt = (o, k, keep) => {
+-    const a = o && o[k];
+-    if (!Array.isArray(a)) return false;
+-    const b = a.filter(keep);
+-    if (b.length === a.length) return false;
+-    o[k] = b;
+-    return true;
+-  };
+-  const hasAny = (s, arr) => arr.some((x) => s.includes(x));
+-  // 淘宝 App（不是淘宝闪购 App）发的请求
+-  const IS_TB = (() => {
+-    const h = (typeof $request !== "undefined" && $request && $request
+-      .headers) || {};
+-    for (const k of Object.keys(h))
+-      if (k.toLowerCase() === "x-appkey") return String(h[k]) ===
+-      "21380790";
+-    return false;
+-  })();
+-  // 在 JSON 原文 [from, to) 范围里找 "key": 后面的对象 / 数组，返回 {k: 键的起点, start, end}（跳过字符串里的括号）
+-  const span = (s, from, to, key) => {
+-    const kq = '"' + key + '"';
+-    let i = s.indexOf(kq, from);
+-    while (i >= 0 && i < to) {
+-      let j = i + kq.length;
+-      while (s[j] === " ") j++;
+-      if (s[j] === ":") {
+-        j++;
+-        while (s[j] === " ") j++;
+-        if (s[j] === "{" || s[j] === "[") {
+-          let depth = 0,
+-            inStr = false;
+-          for (let q = j; q < to; q++) {
+-            const c = s[q];
+-            if (inStr) {
+-              if (c === "\\") q++;
+-              else if (c === '"') inStr = false;
+-              continue;
+-            }
+-            if (c === '"') inStr = true;
+-            else if (c === "{" || c === "[") depth++;
+-            else if (c === "}" || c === "]") {
+-              if (--depth === 0) return {
+-                k: i,
+-                start: j,
+-                end: q + 1
+-              };
+-            }
+-          }
+-          return null;
+-        }
+-      }
+-      i = s.indexOf(kq, i + kq.length);
+-    }
+-    return null;
+-  };
+-  // 数组原文 [start, end) 里每个元素的起止位置
+-  const elems = (s, start, end) => {
+-    const out = [];
+-    let depth = 0,
+-      inStr = false,
+-      b = -1;
+-    for (let q = start + 1; q < end - 1; q++) {
+-      const c = s[q];
+-      if (inStr) {
+-        if (c === "\\") q++;
+-        else if (c === '"') inStr = false;
+-        continue;
+-      }
+-      if (c === " " || c === "\n" || c === "\r" || c === "\t") continue;
+-      if (b < 0) b = q;
+-      if (c === '"') inStr = true;
+-      else if (c === "{" || c === "[") depth++;
+-      else if (c === "}" || c === "]") depth--;
+-      else if (c === "," && depth === 0) {
+-        out.push([b, q]);
+-        b = -1;
+-      }
+-    }
+-    if (b >= 0) {
+-      let e = end - 1;
+-      while (e > b && /\s/.test(s[e - 1])) e--;
+-      out.push([b, e]);
+-    }
+-    return out;
+-  };
+-  // 删掉一个 "key": 值 成员，连带它前面或后面的逗号
+-  const dropMember = (s, sp) => {
+-    let a = sp.k,
+-      b = sp.end;
+-    let r = b;
+-    while (s[r] === " ") r++;
+-    if (s[r] === ",") return s.slice(0, a) + s.slice(r + 1);
+-    let l = a - 1;
+-    while (l >= 0 && s[l] === " ") l--;
+-    if (s[l] === ",") return s.slice(0, l) + s.slice(b);
+-    return s.slice(0, a) + s.slice(b);
+-  };
+-  const send = (obj, dropHeaders) => {
+-    const body = JSON.stringify(obj);
+-    if (!dropHeaders) return $done({
+-      body
+-    });
+-    const headers = Object.assign({}, $response.headers || {});
+-    for (const hk of Object.keys(headers))
+-      if (dropHeaders.test(hk)) delete headers[hk];
+-    return $done({
+-      headers,
+-      body
+-    });
+-  };
+-  const KK_DROP = new Set(["0元领水果", "免费领水果", "天天抽奖", "天天赚现金", "天天夺宝", "赚吃货豆",
+-    "借钱", "信用卡", "数字藏品", "先享后付", "下单返"
+-  ]);
+-  const isDropKk = (n, bc) => KK_DROP.has(n) || bc.startsWith("JR#") || [
+-    "XXHF#1", "YH#1", "YH#4", "YH#7", "YH#9"
+-  ].includes(bc);
+-  const DROP_FUNC = new Set(["下单返", "天天赚现金", "天天夺宝", "天天抽奖", "免费领水果", "0元领水果",
+-    "邀友跑单", "合作开店", "先享后付", "小饿评审", "碳账户", "我的公益", "借钱", "信用卡"
+-  ]);
+-
+-  // ── 配置下发：全局弹窗引擎、天降红包刷新 ──
+-  if (url.includes("expired-exp-config.json")) {
+-    if (!hasAny(raw, ["globalTriggerEngine",
+-        "eleme_global_trigger_jgs_popup_template",
+-        "home_recommendList_refreshEnable_tianjiang"
+-      ])) return $done({});
+-    const next = raw
+-      .replace(/"globalTriggerEngine"\s*:\s*"(?:\\.|[^"\\])*"/g,
+-        '"globalTriggerEngine":"{}"')
+-      .replace(/"eleme_global_trigger_jgs_popup_template\\":\\"1\\"/g,
+-        '"eleme_global_trigger_jgs_popup_template\\":\\"0\\"')
+-      .replace(
+-        /"home_recommendList_refreshEnable_tianjiang"\s*:\s*"(?:\\.|[^"\\])*"/g,
+-        '"home_recommendList_refreshEnable_tianjiang":"{\\"enable\\":\\"0\\"}"'
+-        );
+-    if (next === raw) return $done({});
+-    const headers = Object.assign({}, $response.headers || {});
+-    for (const hk of Object.keys(headers))
+-      if (
+-        /^(?:content-length|etag|content-md5|x-oss-hash-crc64ecma|last-modified)$/i
+-        .test(hk)) delete headers[hk];
+-    return $done({
+-      headers,
+-      body: next
+-    });
+-  }
+-
+-  if (url.includes("alsc-config.ele.me/api/config/app/route")) {
+-    const NS = ["popupWindow_globalConfig", "et_home_return",
+-      "ios_extlink_page", "extlink_page", "bootup_screen_config",
+-      "eleme_splash_config", "eleme_tabbar", "ele_tab_container",
+-      "eleme_iOS_H3", "lmagex_prepush_config_home", "lmagex_prepush_config"
+-    ];
+-    if (!hasAny(raw, NS)) return $done({});
+-    const obj = JSON.parse(raw),
+-      DROP_NS = new Set(NS);
+-    if (!obj || !obj.data || !Array.isArray(obj.data.allNamespaces))
+-    return $done({});
+-    let ch = false;
+-    // 开过 v16–v18 实验开关的手机：底栏开关原样放行，让 App 换回服务器原值（eleme_tabbar_update=1）
+-    if (rStore("TaobaoFlashPure_tab_touched") === "1") DROP_NS.delete(
+-      "eleme_tabbar");
+-    if (filt(obj.data, "allNamespaces", (it) => !DROP_NS.has(String((it && it
+-        .namespace) || "")))) ch = true;
+-    return ch ? send(obj, /^(?:content-length|etag)$/i) : $done({});
+-  }
+-
+-  // ── 订单详情页：地图上的免单 / 开卡浮标、「本单限时福利」红包、底部商品推荐流 ──
+-  // 只在原文上精确删这几段，其余内容一个字节不动（整包重新序列化会把 1.0 写成 1，订单页数字多，不冒这个险）
+-  if (url.includes("mtop.alsc.eleme.order.detail.")) {
+-    const AD_MARK = "ALSC_ELEMAP_GAMEWINDOW";
+-    let out = raw;
+-    if (url.includes("order.detail.tb.window")) {
+-      const sp = span(out, 0, out.length, "orderDetailTbWindow");
+-      if (sp && out[sp.start] === "[" && sp.end - sp.start > 2) out = out.slice(
+-        0, sp.start) + "[]" + out.slice(sp.end);
+-    } else {
+-      if (!hasAny(raw, [AD_MARK, '"order_detail_feeds"'])) return $done({});
+-      // 页头里的地图浮标：triggerService 只删带浮标广告位的那几项；afterPurchaseService（购后浮标）带广告位才整段删
+-      let svc = span(out, 0, out.length, "order_detail_services");
+-      if (svc && out.slice(svc.start, svc.end).includes(AD_MARK)) {
+-        const tr = span(out, svc.start, svc.end, "triggerService");
+-        if (tr && out[tr.start] === "[") {
+-          const els = elems(out, tr.start, tr.end);
+-          const keep = els.filter((e) => !out.slice(e[0], e[1]).includes(
+-            AD_MARK));
+-          if (keep.length !== els.length) out = out.slice(0, tr.start) + "[" +
+-            keep.map((e) => out.slice(e[0], e[1])).join(",") + "]" + out.slice(
+-              tr.end);
+-        }
+-        svc = span(out, 0, out.length, "order_detail_services");
+-        const ap = svc && span(out, svc.start, svc.end, "afterPurchaseService");
+-        if (ap && out.slice(ap.start, ap.end).includes(AD_MARK)) out =
+-          dropMember(out, ap);
+-      }
+-      // 页面底部商品推荐流：清空列表并告诉 App 没有下一页
+-      const fd = span(out, 0, out.length, "order_detail_feeds");
+-      if (fd) {
+-        const it = span(out, fd.start, fd.end, "items");
+-        if (it && out[it.start] === "[" && it.end - it.start > 2) {
+-          out = out.slice(0, it.start) + "[]" + out.slice(it.end);
+-          const fd2 = span(out, 0, out.length, "order_detail_feeds");
+-          const eb = fd2 && span(out, fd2.start, fd2.end, "extendBlock");
+-          if (eb) {
+-            const seg = out.slice(eb.start, eb.end),
+-              seg2 = seg.replace(/"hasMore":\s*true/, '"hasMore":false');
+-            if (seg2 !== seg) out = out.slice(0, eb.start) + seg2 + out.slice(eb
+-              .end);
+-          }
+-        }
+-      }
+-    }
+-    if (out === raw) return $done({});
+-    try {
+-      JSON.parse(out);
+-    } catch (_) {
+-      return $done({});
+-    }
+-    return $done({
+-      body: out
+-    });
+-  }
+-
+-  // ── 消息：底栏红点、消息中心推广、红包助手 ──
+-  if (url.includes("notify.querymisthomecenterbyuserid")) {
+-    const next = raw.replace(/"activityMsgUnReadCount"\s*:\s*"[1-9]\d*"/g,
+-      '"activityMsgUnReadCount":"0"');
+-    return next !== raw ? $done({
+-      body: next
+-    }) : $done({});
+-  }
+-
+-  if (url.includes("notify.msgcenterfirstpageinfo") || url.includes(
+-      "notify.msgcentersecondpageinfo")) {
+-    const keepHb = getCfg().keep_hb;
+-    if (!hasAny(raw, ['"marketBanner"', '"热门活动"', '"accountId":349',
+-        '"subjectId":"130321"', '"exposureMsgAccountInfoList":[{'
+-      ].concat(keepHb ? [] : ["红包助手"]))) return $done({});
+-    const obj = JSON.parse(raw),
+-      d = obj && obj.data;
+-    if (!d || typeof d !== "object") return $done({});
+-    let ch = del(d, ["marketBanner"]);
+-    if (Array.isArray(d.exposureMsgAccountInfoList) && d
+-      .exposureMsgAccountInfoList.length) {
+-      d.exposureMsgAccountInfoList = [];
+-      ch = true;
+-    }
+-    if (filt(d, "notifyMsgs", (m) => m && m.accountName !== "热门活动" && String(m
+-        .accountId || "") !== "349" && String(m.subjectId || "") !== "130321"))
+-      ch = true;
+-    const isHb = (m) => !!m && typeof m === "object" && [m.accountName, m.name,
+-      m.nickName, m.title && m.accountId != null ? m.title : null
+-    ].some((v) => v === "红包助手");
+-    const dropHb = (o, depth) => {
+-      if (!o || typeof o !== "object" || depth > 6) return;
+-      for (const k of Object.keys(o)) {
+-        const v = o[k];
+-        if (Array.isArray(v)) {
+-          const kept = v.filter((m) => !isHb(m));
+-          if (kept.length !== v.length) {
+-            o[k] = kept;
+-            ch = true;
+-          }
+-          for (const m of o[k]) dropHb(m, depth + 1);
+-        } else if (v && typeof v === "object") dropHb(v, depth + 1);
+-      }
+-    };
+-    // 红包助手：设置里关掉「保留」才去掉（平台消息清空后 App 只会显示「暂无消息」空白）
+-    if (!keepHb && raw.includes("红包助手")) dropHb(d, 0);
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  // ── 商超子底栏「领福利」、天天红包推销、首页弹窗投放 ──
+-  if (url.includes("pizzaservice.getresourcesdata")) {
+-    if (!raw.includes("retail_bottom_tab")) return $done({});
+-    const obj = JSON.parse(raw),
+-      inner = obj && obj.data && obj.data.data;
+-    return inner && filt(inner, "retail_bottom_tab", (t) => {
+-      if (!t || typeof t !== "object") return false;
+-      const n = String(t.tabName || "").trim(),
+-        td = t.tabData || {},
+-        pt = String(td.pageTitle || "").trim();
+-      return !(n === "领福利" || pt === "领福利" || td.data ===
+-        "retail_welfare" || n.includes("红包") || n.includes("福利"));
+-    }) ? send(obj) : $done({});
+-  }
+-
+-  if (url.includes("upp.tbet.send")) {
+-    if (!(url.includes("_POP") || raw.includes("popupWindow") || raw.includes(
+-        "ALSC_ELEPOPUP"))) return $done({});
+-    const obj = JSON.parse(raw);
+-    if (!(obj && obj.data && obj.data.resultObj && Object.keys(obj.data
+-        .resultObj).length)) return $done({});
+-    obj.data.resultObj = {};
+-    obj.data.canRetry = false;
+-    return send(obj);
+-  }
+-
+-  if (url.includes("rights.page.recall") || url.includes(
+-      "rights.component.recall")) {
+-    const obj = JSON.parse(raw),
+-      inner = obj && obj.data && obj.data.data;
+-    if (!inner || typeof inner !== "object") return $done({});
+-    const KEEP = new Set(["emod-eat-coupon-center-get-coupon",
+-      "emod-coupon-center-coupon-list"
+-    ]);
+-    const isPage = url.includes("rights.page.recall");
+-    const tgt = isPage ? inner.componentListRecallResult : inner;
+-    if (!tgt || !Array.isArray(tgt.componentData)) return $done({});
+-    // 只净化「天天红包」领券中心；悦享频道（svip-vic）、超级吃货卡（svip-mall）等会员页原样放行，清空会白屏或显示「活动太火爆啦」
+-    const rh = ($request && $request.headers) || {};
+-    let pageUrl = "";
+-    for (const hk of Object.keys(rh))
+-      if (/^(?:x-page-url|referer)$/i.test(hk)) pageUrl += " " + String(rh[
+-        hk] || "");
+-    try {
+-      pageUrl = decodeURIComponent(pageUrl);
+-    } catch (_) {}
+-    const pageName = String((inner.pageConfig && inner.pageConfig.name) || "");
+-    if (!(pageUrl.includes("eat-coupon-center") || pageName === "天天红包" || tgt
+-        .componentData.some((c) => c && KEEP.has(String(c.componentName || "")))
+-        )) return $done({});
+-    let ch = false;
+-    const kept = [],
+-      ids = [];
+-    for (const c of tgt.componentData) {
+-      if (!(c && KEEP.has(String(c.componentName || "")))) {
+-        ch = true;
+-        continue;
+-      }
+-      const arr = c.componentName === "emod-eat-coupon-center-get-coupon" && c
+-        .resourceRecallDataMap && c.resourceRecallDataMap.item && c
+-        .resourceRecallDataMap.item.data;
+-      if (Array.isArray(arr))
+-        for (const e of arr) {
+-          const rc = e && e.ET_RIGHTS_CENTER_PAGE && e.ET_RIGHTS_CENTER_PAGE
+-            .RC_RED_PACKET_DAILY_RIGHTS_CENTER;
+-          if (del(rc, ["skuSellResult"])) ch = true;
+-        }
+-      kept.push(c);
+-      if (c.spComponentId) ids.push(String(c.spComponentId));
+-    }
+-    if (kept.length !== tgt.componentData.length) {
+-      tgt.componentData = kept;
+-      if (isPage) {
+-        if (Array.isArray(inner.recalledComponentIdList)) inner
+-          .recalledComponentIdList = ids;
+-        inner.hasMoreComponents = false;
+-      }
+-    }
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  // ── 搜索页（点搜索框后的中间页）：「搜索发现」热词和推荐榜单（专属好店 / 为你精选…），设置里关掉才去 ──
+-  if (url.includes("elemetinyapprecommend.recommend")) {
+-    if (getCfg().show_search || !hasAny(raw, ['"SEARCH_HOT_WORDS"',
+-        '"HOT_BOARDS"'
+-      ])) return $done({});
+-    const obj = JSON.parse(raw),
+-      res = obj && obj.data && obj.data.result;
+-    if (!Array.isArray(res)) return $done({});
+-    let ch = false;
+-    for (const r of res)
+-      if (r && filt(r, "blocks", (b) => !(b && (b.code === "SEARCH_HOT_WORDS" ||
+-          b.code === "HOT_BOARDS")))) ch = true;
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  if (url.includes("kingkong.querykingkongs")) {
+-    const obj = JSON.parse(raw),
+-      inner = obj && obj.data && obj.data.data;
+-    return inner && filt(inner, "kingkongs", (it) => !isDropKk(String((it && (it
+-        .name || it.title)) || "").trim(), String((it && it.bizCode) || ""))) ?
+-      send(obj) : $done({});
+-  }
+-
+-  if (url.includes("abtest.app.query")) {
+-    if (!hasAny(raw, ["GlobalCartsFeeds", "popShow", "ASTRA_POP_TIMES", "浮层",
+-        "isSecondFloor"
+-      ])) return $done({});
+-    const obj = JSON.parse(raw),
+-      scenes = obj && obj.data && Array.isArray(obj.data.abScenes) ? obj.data
+-      .abScenes : null;
+-    if (!scenes) return $done({});
+-    let ch = false;
+-    for (const sc of scenes) {
+-      if (!sc || !Array.isArray(sc.abExperiments)) continue;
+-      if (sc.sceneCode === "ELEME_HOME_PAGE" && filt(sc, "abExperiments", (
+-        e) => {
+-          const bv = String((e && e.bucketValue) || ""),
+-            bn = String((e && e.bucketName) || "");
+-          return !(bv.includes("popShow") || bv.includes("ASTRA_POP_TIMES") ||
+-            bn.includes("浮层"));
+-        })) ch = true;
+-      // 首页「二楼」（互动中心）：下拉时露出的深蓝底就是它，去掉地址后下拉只剩普通刷新
+-      if (filt(sc, "abExperiments", (e) => !String((e && e.bucketValue) || "")
+-          .includes("isSecondFloor=true"))) ch = true;
+-      for (const exp of sc.abExperiments) {
+-        if (exp && exp.experimentCode === "GlobalCartsFeeds" && exp
+-          .bucketValue !== '{"enable":"0"}') {
+-          exp.bucketValue = '{"enable":"0"}';
+-          ch = true;
+-        }
+-      }
+-    }
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  // ── 爆品团频道页：顶部「疯爆价 · 官方加补」大卡片、右下「满 2 立减」悬浮图 ──
+-  if (url.includes("waimai.channel.pagequery")) {
+-    if (!hasAny(raw, ['"pintuan_et_head"', '"pintuan_float_template"']))
+-    return $done({});
+-    const obj = JSON.parse(raw),
+-      pd = obj && obj.data;
+-    if (!pd || typeof pd !== "object") return $done({});
+-    const PT = ["pintuan_et_head", "pintuan_float_template"];
+-    let ch = false;
+-    if (pd.structure && filt(pd.structure, "root", (n) => !PT.includes(String((
+-        n && n.code) || n || "")))) ch = true;
+-    if (pd.data && del(pd.data, PT)) ch = true;
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  // ── 首页（miniapp.homepagev1 / .meishi / miniapp.collection.homepagev1）──
+-  if (url.includes("homepagev")) {
+-    const isFeed = url.includes("collection.homepagev") || url.includes(
+-      "homepagev1.meishi");
+-    if (isFeed && !hasAny(raw, ['"isAd":true', '"isAd":"true"', '"reason":"广告"',
+-        '"bizCode":"banner"', '"cardType":"banner"', "_ad_", "ad_carousel",
+-        "brand_1tN"
+-      ])) return $done({});
+-    const cfg = getCfg(),
+-      isStatic = url.includes(".static");
+-    const obj = JSON.parse(raw),
+-      pd = obj && obj.data;
+-    if (!pd || typeof pd !== "object") return $done({});
+-    const dm = pd.data && typeof pd.data === "object" ? pd.data : null;
+-    let ch = false;
+-    const DROP = new Set([
+-      "suspension_template", "homepage_floating_template",
+-      "anonymous_float_template", "flexible_jgs_float",
+-      "flexible_jgs_float_popup",
+-      "home_float_redpacket_v1", "tab_guide_v1", "bottomTabGuideV2",
+-      "homepage_shake_action", "home_secondFloor_guide_template",
+-      "top_magnetic_template", "frontend_magnetic_template",
+-      "magnetic_1t2_template_cdp", "sync_magnetic_template",
+-      "miniapp_xsd_super_subsidy_new", "home_sceneCard_container_v3",
+-      "home_sceneCardV3_timelinerefresh",
+-      "homepage_redpackage_use_banner_v1",
+-      "home_navigation_atmosphere"
+-    ]);
+-    if (IS_TB) DROP.add("frontend_float_template");
+-    if (pd.structure && filt(pd.structure, "root", (n) => !DROP.has(String((n &&
+-        n.code) || "")))) ch = true;
+-    if (dm && del(dm, DROP)) ch = true;
+-
+-    if (dm && !isFeed) {
+-      // 打开页面自带的下拉刷新头（二楼由 AB 实验那边关掉）
+-      const ptr = pd.pageInfo && pd.pageInfo.pullToRefresh;
+-      if (ptr && ptr.show !== true) {
+-        ptr.show = true;
+-        ch = true;
+-      }
+-
+-      const FK = "frontend_page_filter_recommend";
+-      if (!isStatic && cfg.kk_mode === "none" && dm[FK] && dm[FK].fields)
+-        wStore(JSON.stringify(dm[FK]), FILT_KEY);
+-      else if (isStatic && !(dm[FK] && dm[FK].fields)) {
+-        try {
+-          const fc = JSON.parse(rStore(FILT_KEY) || "null");
+-          if (fc && fc.fields) {
+-            dm[FK] = fc;
+-            ch = true;
+-          }
+-        } catch (_) {}
+-      }
+-
+-      const hwComp = dm.frontend_top_search_bar || dm.home_hotplace_words;
+-      const hw = hwComp && hwComp.fields;
+-      if (hw) {
+-        for (const k of ["homeBgTextList", "homeHotTextList", "bgWordsCands",
+-            "homeCornerHotTextList"
+-          ])
+-          if (Array.isArray(hw[k]) && hw[k].length) {
+-            hw[k] = [];
+-            ch = true;
+-          }
+-        if (hw.extras && hw.extras.abConfigs && hw.extras.abConfigs
+-          .refreshSwitchPageHome) {
+-          hw.extras.abConfigs.refreshSwitchPageHome = false;
+-          ch = true;
+-        }
+-      }
+-
+-      const KK = "miniapp_xsd_kingkong_new";
+-      const mk = dm[KK] && dm[KK].fields;
+-      if (mk) {
+-        const stripB = (it) => {
+-          let h = del(it, ["alsc_ad_infos", "cdpFeedBackCode",
+-            "cdpFeedBackId", "label", "labelObjectId", "labelImgUrl",
+-            "labelImgUrlV2", "labelStyleInfo", "iconTag", "bubble",
+-            "superscript", "cornerMark", "badge", "kingKongTag"
+-          ]);
+-          if (it.isNeedCDPFeedBack === true || it.isNeedCDPFeedBack ===
+-            "true") {
+-            it.isNeedCDPFeedBack = false;
+-            h = true;
+-          }
+-          return h;
+-        };
+-        // 第一屏 5 个大图标 + 5 个小图标，第二屏其余小图标；数量变了要同步排版
+-        const fixLayout = () => {
+-          const s = (mk.staticKingKong || []).length,
+-            d = (mk.dynamicKingKong || []).length;
+-          const first = {
+-            countPerRow: 5.0,
+-            dynamicKingKongRange: [0, Math.min(d, 5)],
+-            staticKingKongRange: [0, Math.min(s, 5)]
+-          };
+-          mk.splitScreenLayout = d > 5 ? [first, {
+-            countPerRow: 5.0,
+-            dynamicKingKongRange: [5, Math.min(d, 15)]
+-          }] : [first];
+-        };
+-        const rawS = Array.isArray(mk.staticKingKong) ? mk.staticKingKong : [];
+-        const rawD = Array.isArray(mk.dynamicKingKong) ? mk.dynamicKingKong :
+-      [];
+-        const titleOf = (it) => String(it.title || it.entryName || it.name ||
+-          "").trim();
+-        // 记下见过的按钮，给设置页「自选显示」当候选
+-        let pool = [];
+-        try {
+-          pool = JSON.parse(rStore(POOL_KEY) || "[]");
+-        } catch (_) {
+-          pool = [];
+-        }
+-        const pMap = new Map();
+-        for (const b of getBuiltinKk()) pMap.set(b.title, b);
+-        if (Array.isArray(pool))
+-          for (const p of pool)
+-            if (p && p.title) pMap.set(String(p.title).trim(), p);
+-        let dirty = false;
+-        for (const it of rawS.concat(rawD)) {
+-          if (!it || typeof it !== "object") continue;
+-          const t = titleOf(it);
+-          if (!t || isDropKk(t, String(it.bizCode || "")) || !it.herfUrl || !it
+-            .actionUrl) continue;
+-          const pv = pMap.get(t);
+-          if (!pv || pv.actionUrl !== it.actionUrl || pv.herfUrl !== it
+-            .herfUrl) {
+-            pMap.set(t, {
+-              title: t,
+-              actionUrl: it.actionUrl,
+-              herfUrl: it.herfUrl,
+-              bizCode: it.bizCode,
+-              id: it.id
+-            });
+-            dirty = true;
+-          }
+-        }
+-        if (dirty) wStore(JSON.stringify(Array.from(pMap.values()).slice(0,
+-          32)), POOL_KEY);
+-
+-        const hideKk = () => {
+-          if (pd.structure) filt(pd.structure, "root", (n) => String((n && n
+-            .code) || "") !== KK);
+-          delete dm[KK];
+-          ch = true;
+-        };
+-        if (cfg.kk_mode === "none") hideKk();
+-        else if (cfg.kk_mode === "custom") {
+-          const ALIAS = {
+-            "买药": "看病买药",
+-            "买菜": "水果买菜",
+-            "鲜花": "鲜花礼品",
+-            "水果鲜花": "鲜花礼品",
+-            "天天爆红包": "天天红包",
+-            "红包": "天天红包",
+-            "更多": "全部"
+-          };
+-          const lMap = new Map();
+-          for (const it of rawS.concat(rawD)) {
+-            if (!it || typeof it !== "object") continue;
+-            const t = titleOf(it);
+-            if (t && !lMap.has(t)) {
+-              const cp = Object.assign({}, it, {
+-                title: t
+-              });
+-              stripB(cp);
+-              lMap.set(t, cp);
+-            }
+-          }
+-          const picked = [],
+-            used = new Set();
+-          for (const rn of cfg.kk_list) {
+-            const tgt = ALIAS[rn] || rn,
+-              cand = lMap.get(rn) || lMap.get(tgt) || pMap.get(rn) || pMap.get(
+-                tgt);
+-            if (cand && !used.has(cand.title)) {
+-              used.add(cand.title);
+-              picked.push(Object.assign({}, cand));
+-            }
+-          }
+-          if (!picked.length) hideKk();
+-          else {
+-            mk.staticKingKong = picked.slice(0, 5).map((x) => Object.assign(x, {
+-              type: "statickingkong"
+-            }));
+-            mk.dynamicKingKong = picked.slice(5, 20).map((x) => Object.assign(
+-            x, {
+-              type: "dynamickingkong"
+-            }));
+-            mk.fallback = false;
+-            fixLayout();
+-            ch = true;
+-          }
+-        } else {
+-          for (const it of rawS)
+-            if (it && typeof it === "object" && stripB(it)) ch = true;
+-          const nd = rawD.filter((it) => it && typeof it === "object" && !
+-            isDropKk(titleOf(it), String(it.bizCode || "")));
+-          for (const it of nd)
+-            if (stripB(it)) ch = true;
+-          if (nd.length !== rawD.length) {
+-            mk.dynamicKingKong = nd;
+-            fixLayout();
+-            ch = true;
+-          }
+-        }
+-      }
+-    }
+-
+-    // 淘宝「闪购」频道顶部「订单 · 我的闪购」那一排最前面加「搜索」
+-    const LK = IS_TB && dm && !isFeed && dm.miniapp_xsd_links && dm
+-      .miniapp_xsd_links.fields;
+-    if (LK && Array.isArray(LK.landingPageList) && !LK.landingPageList.some((
+-        x) => x && (x.bizType === "hey_search" || x.pageText === "搜索"))) {
+-      LK.landingPageList.unshift({
+-        bizType: "hey_search",
+-        isNeedCDPFeedBack: false,
+-        pageText: "搜索",
+-        pageIcon: "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/search.png",
+-        pageUrl: "https://h5.ele.me/minisearch?uniapp_id=1100347&uniapp_page=eleme_tb_search&channel_code=20202&from=miniapp.taobao&channelInfo=%7B%22subSubChannel%22%3A%22miniapp.taobao.et%22%7D&disableNav=YES&forceThemis=true&alsc_exsrc=ES0006273380"
+-      });
+-      ch = true;
+-    }
+-
+-    // 淘宝「闪购」频道的顶部按钮：同一份设置；按钮地址要淘宝能打开（https），候选池单独存，不混进淘宝闪购 App 的
+-    const TK = "miniapp_xsd_kingkong",
+-      tk = IS_TB && dm && !isFeed && dm[TK] && dm[TK].fields;
+-    if (tk) {
+-      const tS = Array.isArray(tk.staticKingKong) ? tk.staticKingKong : [],
+-        tD = Array.isArray(tk.dynamicKingKong) ? tk.dynamicKingKong : [];
+-      const tOf = (it) => String(it.title || it.entryName || it.name || "")
+-        .trim();
+-      const stripT = (it) => {
+-        let h = del(it, ["alsc_ad_infos", "cdpFeedBackCode", "cdpFeedBackId",
+-          "label", "labelColor", "labelObjectId", "labelImgUrl",
+-          "labelImgUrlV2", "labelStyleInfo", "iconTag", "bubble",
+-          "superscript", "cornerMark", "badge", "kingKongTag"
+-        ]);
+-        if (it.isNeedCDPFeedBack === true || it.isNeedCDPFeedBack ===
+-          "true") {
+-          it.isNeedCDPFeedBack = false;
+-          h = true;
+-        }
+-        return h;
+-      };
+-      const items = tS.concat(tD).filter((it) => it && typeof it === "object");
+-      let tp = [];
+-      try {
+-        tp = JSON.parse(rStore(TB_POOL_KEY) || "[]");
+-      } catch (_) {
+-        tp = [];
+-      }
+-      const tMap = new Map();
+-      if (Array.isArray(tp))
+-        for (const x of tp)
+-          if (x && x.title) tMap.set(String(x.title).trim(), x);
+-      let tDirty = false;
+-      for (const it of items) {
+-        const t = tOf(it);
+-        if (!t || isDropKk(t, String(it.bizCode || "")) || !it.herfUrl || !it
+-          .actionUrl) continue;
+-        const pv = tMap.get(t);
+-        if (!pv || pv.actionUrl !== it.actionUrl || pv.herfUrl !== it.herfUrl) {
+-          tMap.set(t, {
+-            title: t,
+-            actionUrl: it.actionUrl,
+-            herfUrl: it.herfUrl,
+-            bizCode: it.bizCode,
+-            id: it.id
+-          });
+-          tDirty = true;
+-        }
+-      }
+-      if (tDirty) wStore(JSON.stringify(Array.from(tMap.values()).slice(0, 32)),
+-        TB_POOL_KEY);
+-      const hideT = () => {
+-        if (pd.structure) filt(pd.structure, "root", (n) => String((n && n
+-          .code) || "") !== TK);
+-        delete dm[TK];
+-        ch = true;
+-      };
+-      if (cfg.kk_mode === "none") hideT();
+-      else if (cfg.kk_mode === "custom") {
+-        // 淘宝闪购 App 自带的按钮里，网页类（eleme://web?url=https…）取出 https 地址给淘宝用；App 专用的跳转淘宝打不开，不用
+-        const bMap = new Map();
+-        for (const b of getBuiltinKk()) {
+-          const m = /^eleme:\/\/web\?[^#]*?[?&]url=([^&]+)/.exec(b.actionUrl);
+-          if (m) {
+-            try {
+-              bMap.set(b.title, {
+-                title: b.title,
+-                herfUrl: b.herfUrl,
+-                actionUrl: decodeURIComponent(m[1]),
+-                bizCode: b.bizCode
+-              });
+-            } catch (_) {}
+-          }
+-        }
+-        const ALIAS = {
+-          "买药": "看病买药",
+-          "买菜": "水果买菜",
+-          "鲜花": "鲜花礼品",
+-          "水果鲜花": "鲜花礼品",
+-          "天天爆红包": "天天红包",
+-          "红包": "天天红包"
+-        };
+-        const lMap = new Map();
+-        for (const it of items) {
+-          const t = tOf(it);
+-          if (t && !lMap.has(t)) {
+-            const cp = Object.assign({}, it, {
+-              title: t
+-            });
+-            stripT(cp);
+-            lMap.set(t, cp);
+-          }
+-        }
+-        const tpl = tS[0] && tS[0].type,
+-          picked = [],
+-          used = new Set();
+-        for (const rn of cfg.kk_list) {
+-          const tgt = ALIAS[rn] || rn,
+-            cand = lMap.get(rn) || lMap.get(tgt) || tMap.get(rn) || tMap.get(
+-              tgt) || bMap.get(rn) || bMap.get(tgt);
+-          if (cand && !used.has(cand.title)) {
+-            used.add(cand.title);
+-            const o = Object.assign({}, cand);
+-            if (tpl !== undefined && o.type === undefined) o.type = tpl;
+-            picked.push(o);
+-          }
+-        }
+-        if (!picked.length) hideT();
+-        else {
+-          tk.staticKingKong = picked;
+-          tk.dynamicKingKong = [];
+-          ch = true;
+-        }
+-      } else {
+-        const keep = (it) => it && typeof it === "object" && !isDropKk(tOf(it),
+-          String(it.bizCode || ""));
+-        if (filt(tk, "staticKingKong", keep)) ch = true;
+-        if (filt(tk, "dynamicKingKong", keep)) ch = true;
+-        for (const it of (tk.staticKingKong || []).concat(tk.dynamicKingKong ||
+-            []))
+-          if (it && typeof it === "object" && stripT(it)) ch = true;
+-      }
+-    }
+-
+-    // 信息流：横幅、竞价广告店
+-    const AD_RE =
+-      /(?:^banner$|_ad_(?:1tn|cell|magex)|ad_carousel|puzzle_ad|brand_1tN|coupons_plus_ad|creative_erect_ad|creative_extra_ad|newretail_ad|hot_pot_lover_ad)/i;
+-    const isTrue = (v) => v === true || v === "true";
+-    const isAd = (it) => {
+-      if (!it || typeof it !== "object") return false;
+-      const bc = String(it.bizCode || ""),
+-        f = it.fields,
+-        ct = String((f && f.cardType) || "");
+-      if (bc === "banner" || ct === "banner" || AD_RE.test(bc) || AD_RE.test(
+-          ct)) return true;
+-      const r = f && f.restaurant;
+-      if (!r || typeof r !== "object") return false;
+-      const ae = r.adShopExt,
+-        rc = r.recommend,
+-        ai = r.adInfo;
+-      return !!((ae && (isTrue(ae.isAd) || ae.expo || ae.o2o)) || (rc && (
+-          isTrue(rc.isAd) || rc.reason === "广告")) || (ai && isTrue(ai
+-        .isAd)));
+-    };
+-    if (dm)
+-      for (const k of Object.keys(dm))
+-        if (dm[k] && dm[k].fields && filt(dm[k].fields, "items", (it) => !isAd(
+-            it))) ch = true;
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  // ── 「我的」页（queryminecenter）与推荐流翻页（queryminecenterfeeds / collectminecenterfeeds）──
+-  if (url.includes("personal.queryminecenter") || url.includes(
+-      "personal.collectminecenterfeeds")) {
+-    const obj = JSON.parse(raw),
+-      pd = obj && obj.data;
+-    if (!pd || typeof pd !== "object") return $done({});
+-    const dm = pd.data && typeof pd.data === "object" ? pd.data : null;
+-    const isFeedApi = url.includes("minecenterfeeds");
+-    let ch = false;
+-    const MINE_DROP = new Set(["personal_my_wallet",
+-      "eleme_personal_game_center", "eat_personal_feeds",
+-      "eat_personal_operation_strip", "eat_personal_promotiona_popup"
+-    ]);
+-    // 「我的关注 · 常点的店」卡片（AI 点外卖版有内容、排在更多功能上面；普通版是空的不显示），设置里可打开
+-    if (!getCfg().show_follow) MINE_DROP.add("eat_personal_myfollow");
+-    // 翻页接口保留空的 eat_personal_feeds 节点（只清空内容），避免整页结构为空被 App 当成出错重试
+-    if (pd.structure && filt(pd.structure, "root", (n) => {
+-        const c = String((n && n.code) || "");
+-        return !MINE_DROP.has(c) || (isFeedApi && c === "eat_personal_feeds");
+-      })) ch = true;
+-    if (!dm) return ch ? send(obj) : $done({});
+-
+-    if (isFeedApi) {
+-      const fd = dm.eat_personal_feeds;
+-      if (fd && typeof fd === "object") {
+-        if (fd.fields && Array.isArray(fd.fields.items) && fd.fields.items
+-          .length) {
+-          fd.fields.items = [];
+-          ch = true;
+-        }
+-        if (fd.extendBlock && typeof fd.extendBlock === "object") {
+-          if (fd.extendBlock.hasMore !== false) {
+-            fd.extendBlock.hasMore = false;
+-            ch = true;
+-          }
+-          if (del(fd.extendBlock, ["tasteProfileCard"])) ch = true;
+-        }
+-        if (fd.customized && fd.customized.hasNext !== false) {
+-          fd.customized.hasNext = false;
+-          ch = true;
+-        }
+-      }
+-      for (const k of Object.keys(dm))
+-        if (k !== "eat_personal_feeds" && MINE_DROP.has(k)) {
+-          delete dm[k];
+-          ch = true;
+-        }
+-      return ch ? send(obj) : $done({});
+-    }
+-
+-    if (del(dm, MINE_DROP)) ch = true;
+-    // 顶部会员区 = vipRankInfo：非会员是「闪购会员 高端权益全新上线 去看看」，悦享会员是「悦享SVIP」权益卡；「悦享会员」开关打开就保留
+-    const keepVip = getCfg().keep_vip,
+-      uc = dm.eat_personal_userinfo_multi;
+-    if (uc && uc.fields && !keepVip) {
+-      if (del(uc.fields, ["vipRankInfo", "bodyBgIcon", "floatBgIcon",
+-          "smallBodyBgIcon"
+-        ])) ch = true;
+-      if (uc.props && uc.props.supportSkin === "true") {
+-        uc.props.supportSkin = "false";
+-        ch = true;
+-      }
+-    }
+-    // 超级吃货卡「购卡即享优惠」（开关打开时保留）
+-    const rc = dm.eat_personal_cards_multi && dm.eat_personal_cards_multi
+-    .fields;
+-    if (rc && Array.isArray(rc.items))
+-      for (const it of rc.items) {
+-        if (!it) continue;
+-        if (del(it, ["badge", "cdpLogExtInfo", "cdpLogExtInfos"])) ch = true;
+-        if (!keepVip && it.bizType === "vipCard" && Array.isArray(it
+-          .subTitles) && filt(it, "subTitles", (x) => !(x && String(x.title ||
+-            "").includes("购卡")))) ch = true;
+-      }
+-    // 「全部功能」：去活动中心与推广项，第一个放「去广告设置」
+-    const nf = dm.eat_personal_more_functions && dm.eat_personal_more_functions
+-      .fields;
+-    if (nf && typeof nf === "object") {
+-      if (Array.isArray(nf.items) && filt(nf, "items", (it) => it && (it
+-            .allFunctionsEntry || !DROP_FUNC.has(String(it.title || "").trim())
+-            ))) ch = true;
+-      const setItem = {
+-        bizId: "tbpure_settings",
+-        entry: false,
+-        needLogin: "0",
+-        position: 1,
+-        title: "去广告设置",
+-        image: "https://nr-op.elemecdn.com/image/mussel-1776429866260677.png",
+-        jumpUrl: IS_TB ? "https://shopping.ele.me/tbpure/settings" :
+-          "eleme://web?target_name=&navType=0&animation_type=1&title=%E5%8E%BB%E5%B9%BF%E5%91%8A%E8%AE%BE%E7%BD%AE&navColor=&url=https%3A%2F%2Fshopping.ele.me%2Ftbpure%2Fsettings",
+-        userTrack: {
+-          bizParamMap: {
+-            groupName: "常用功能",
+-            realtitle: "去广告设置"
+-          }
+-        }
+-      };
+-      // v10：翻页布局（moreFunctionsInlineMode 不是 true）直接显示 items 全部功能，没有「全部功能」入口，设置项放进 items 第一个
+-      if (nf.moreFunctionsInlineMode !== true && Array.isArray(nf.items) && !nf
+-        .items.some((it) => it && it.allFunctionsEntry)) {
+-        const rest = nf.items.filter((it) => it && it.title !== "去广告设置");
+-        nf.items = [Object.assign({}, setItem)].concat(rest);
+-        nf.items.forEach((it, idx) => {
+-          it.position = idx + 1;
+-        });
+-        ch = true;
+-      }
+-      if (Array.isArray(nf.allFunctions)) {
+-        const groups = [];
+-        for (const g of nf.allFunctions) {
+-          if (!g || typeof g !== "object") continue;
+-          const gt = String(g.title || "").trim();
+-          if (gt === "活动中心" || gt === "互动娱乐" || gt === "为你推荐" || !Array.isArray(
+-              g.items)) continue;
+-          const ci = g.items.filter((it) => {
+-            const t = String((it && it.title) || "").trim();
+-            if (!t || t === "去广告设置" || DROP_FUNC.has(t)) return false;
+-            del(it, ["badge"]);
+-            return true;
+-          });
+-          if (!groups.length) ci.unshift(Object.assign({}, setItem));
+-          if (ci.length) {
+-            g.items = ci;
+-            groups.push(g);
+-          }
+-        }
+-        let pos = 1;
+-        for (const g of groups)
+-          for (const it of g.items) it.position = pos++;
+-        nf.allFunctions = groups;
+-        ch = true;
+-      }
+-    }
+-    return ch ? send(obj) : $done({});
+-  }
+-
+-  return $done({});
+-
+-  function getBuiltinKk() {
+-    const WX = "wh_weex=true&weex_mode=dom",
+-      IMM =
+-      "&tms_force=true&_wx_statusbar_hidden=true&wx_navbar_hidden=true&disableNav=YES&status_bar_transparent=true";
+-    const img = (id) => "https://nr-op.elemecdn.com/image/mussel-" + id +
+-    ".png";
+-    const web = (u, ex) =>
+-      "eleme://web?target_name=&navType=0&animation_type=1&title=&navColor=&url=" +
+-      encodeURIComponent(u) + (ex || "");
+-    const ch = (col, spm, t, aid, cid, bc) =>
+-      "eleme://wm_channel?globe_theme_color=" + col + "&theme_color=" + col +
+-      "&structure_type=1&title_bar_image_width=87&target_name=&spmB=" + spm +
+-      "&navType=0&animation_type=1&title=" + encodeURIComponent(t) +
+-      "&theme_type=1&activityId=" + aid + "&category_id=" + cid +
+-      "&entryName=" + encodeURIComponent(t) + "&navColor=&bizCode=" +
+-      encodeURIComponent(bc);
+-    const nr = (tp) => "https://tb.ele.me/app/elenr/et-channel/home-eleme?" +
+-      WX + "&isIndependent=true" + IMM + "&iconBizType=" + tp;
+-    return [{
+-        title: "美食外卖",
+-        herfUrl: img("1764730675612514"),
+-        actionUrl: web("https://tb.ele.me/app/TBTakeout/et-scene-site/home?" +
+-          WX + IMM +
+-          "&isTab=false&iconBizType=meishi_channel&isIndependent=true&skiplocation=true"
+-          )
+-      },
+-      {
+-        title: "超市便利",
+-        herfUrl: img("176472973261268"),
+-        actionUrl: web("https://tb.ele.me/app/elenr/channel/uchannel?" + WX +
+-          "&_awlays_show_loading=false&_ms_immersive_container=true&wx_use_layoutng=true&page_name=supermarket&lifecycle=retail&componentCode=retail_supermarket_first_async&sceneCode=ELEME_RETAIL_SUPERMARKET_H5&_use_data_prefetch_=true&isInnerPage=false&from=kingkong"
+-          )
+-      },
+-      {
+-        title: "看病买药",
+-        herfUrl: img("1770277608881304"),
+-        actionUrl: "eleme://weex_page?weex_tpl=" + encodeURIComponent(
+-            "https://tb.ele.me/app/elenr/health/health-channel?" + WX +
+-            "&show_bottom_tab=1") +
+-          "&lifecycle=retail&wx_use_layoutng=true&target_name=&page_name=ehealth-channel&navType=0&animation_type=1&title=&navColor="
+-      },
+-      {
+-        title: "水果买菜",
+-        herfUrl: img("1795070522285280"),
+-        actionUrl: web(nr("nt_vb"))
+-      },
+-      {
+-        title: "鲜花礼品",
+-        herfUrl: img("1777540001309721"),
+-        actionUrl: web(nr("nt_fw"))
+-      },
+-      {
+-        title: "甜品饮品",
+-        bizCode: "DJCY#2",
+-        herfUrl: img("1721634164543223"),
+-        actionUrl: ch("ff5773", "DessertDrinks", "甜品饮品", 2110048, 3110247,
+-          "DJCY#2")
+-      },
+-      {
+-        title: "奶茶果汁",
+-        bizCode: "DJCY#27",
+-        herfUrl: img("1692777453010751"),
+-        actionUrl: ch("009efe", "MilkTeaJuice", "奶茶果汁", 2110049, 3110255,
+-          "DJCY#27")
+-      },
+-      {
+-        title: "汉堡西餐",
+-        bizCode: "DJCY#4",
+-        herfUrl: img("170062206923147"),
+-        actionUrl: ch("009efe", "HamburgerWestFood", "汉堡西餐", 2110050, 3110256,
+-          "DJCY#4")
+-      },
+-      {
+-        title: "炸卤小吃",
+-        bizCode: "DJCY#10",
+-        herfUrl: img("1700621140035491"),
+-        actionUrl: ch("009efe", "LittleEat", "炸卤小吃", 2110051, 3110262,
+-          "DJCY#10")
+-      },
+-      {
+-        title: "咖啡馆",
+-        bizCode: "DJCY#21",
+-        herfUrl: img("170062381737457"),
+-        actionUrl: ch("009efe", "Coffee", "咖啡馆", 2110055, 3110287, "DJCY#21")
+-      },
+-      {
+-        title: "跑腿",
+-        bizCode: "WL#1",
+-        herfUrl: img("1764902657139683"),
+-        actionUrl: "eleme://miniapp?url=" + encodeURIComponent(
+-          "https://m.duanqu.com?_ariver_appid=2021001139691483&query=entrance%3Dnewguide"
+-          ) + "&bizCode=WL%231"
+-      },
+-      {
+-        title: "校园食堂",
+-        bizCode: "XYST#1",
+-        herfUrl: img("1792064219399946"),
+-        actionUrl: web(
+-          "https://tb.ele.me/wow/alsc/mod/7f3b7a9e3297365cd33aa5b2",
+-          "&bizCode=XYST%231")
+-      },
+-      {
+-        title: "学生福利",
+-        bizCode: "XSFL#99",
+-        herfUrl: img("1770197642409705"),
+-        actionUrl: web(
+-          "https://tb.ele.me/app/alsc-user-growth/alsc-student-discount/?pha=true",
+-          "&bizCode=XSFL%2399")
+-      },
+-      {
+-        title: "天天红包",
+-        bizCode: "GN#1",
+-        herfUrl: img("1765299656442511"),
+-        actionUrl: web(
+-          "https://tb.ele.me/app/conch-page/eat-coupon-center/home?" + WX +
+-          "&wx_use_layoutng=true&_wx_statusbar_hidden=true&wx_navbar_hidden=true&disableNav=YES&status_bar_transparent=true&sceneCode=ET_RIGHTS_CENTER&from=jgw&page_name=eat-coupon-center",
+-          "&bizCode=GN%231")
+-      },
+-      {
+-        title: "爆品团",
+-        bizCode: "YH#2",
+-        herfUrl: img("1785834908467833"),
+-        actionUrl: web(
+-          "https://tb.ele.me/app/TBTakeout/et-pintuan/groupBuy?" + WX +
+-          IMM +
+-          "&forceThemis=true&weex_force_tms=true&hideNavbar=1&wx_navbar_transparent=true&ptScene=taobao_et_venue&ptChannel=kingkong",
+-          "&bizCode=YH%232")
+-      },
+-      {
+-        title: "全部",
+-        bizCode: "quanbu",
+-        herfUrl: "https://cube.elemecdn.com/9/3a/c397c2c1967a3dc702e091686c2aepng.png",
+-        actionUrl: "eleme://weex_page?weex_tpl=" + encodeURIComponent(
+-            "https://tb.ele.me/app/mini-foundation/kingkongeditpage/kingkongeditpage?" +
+-            WX) +
+-          "&page_name=kingkongeditpage&sourceFrom=homepage&revisionAbCode=true"
+-      }
+-    ];
+-  }
+-
+-  function getCfg() {
+-    if (getCfg.c) return getCfg.c;
+-    const c = {
+-      kk_mode: "default",
+-      kk_list: [],
+-      keep_hb: true,
+-      keep_vip: false,
+-      show_search: true,
+-      show_follow: false
+-    };
+-    try {
+-      const sv = JSON.parse(rStore(SET_KEY) || "null");
+-      if (sv && sv.keep_hb === false) c.keep_hb = false;
+-      if (sv && sv.keep_vip === true) c.keep_vip = true;
+-      if (sv && sv.show_search === false) c.show_search = false;
+-      if (sv && sv.show_follow === true) c.show_follow = true;
+-      if (sv && (sv.kk_mode === "none" || sv.kk_mode === "custom")) {
+-        c.kk_mode = sv.kk_mode;
+-        c.kk_list = Array.isArray(sv.kk_list) ? sv.kk_list.map((x) => String(
+-          x || "").trim()).filter(Boolean) : [];
+-        if (c.kk_mode === "custom" && !c.kk_list.length) c.kk_mode = "none";
+-      }
+-    } catch (_) {}
+-    return (getCfg.c = c);
+-  }
+-
+-  function settingsPage() {
+-    const reply = echo;
+-    if (/\/tbpure\/reset/.test(url)) {
+-      wStore("", SET_KEY);
+-      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
+-    }
+-    if (/\/tbpure\/save/.test(url)) {
+-      let rawP = "";
+-      const qm = url.match(/[?&]d=([^&#]+)/);
+-      if (qm && qm[1]) {
+-        try {
+-          rawP = decodeURIComponent(qm[1]);
+-        } catch (_) {}
+-      }
+-      if (!rawP && $request && typeof $request.body === "string") rawP =
+-        $request.body;
+-      let inc;
+-      try {
+-        inc = JSON.parse(rawP || "{}");
+-      } catch (_) {
+-        return reply(400, "application/json; charset=utf-8", '{"ok":false}');
+-      }
+-      const mode = inc.kk_mode === "none" || inc.kk_mode === "custom" ? inc
+-        .kk_mode : "default";
+-      const list = Array.isArray(inc.kk_list) ? Array.from(new Set(inc.kk_list
+-        .map((x) => String(x || "").trim()).filter(Boolean))) : [];
+-      wStore(JSON.stringify({
+-        kk_mode: mode === "custom" && !list.length ? "none" : mode,
+-        kk_list: mode === "custom" ? list.slice(0, 20) : [],
+-        keep_hb: inc.keep_hb !== false,
+-        keep_vip: inc.keep_vip === true,
+-        show_search: inc.show_search !== false,
+-        show_follow: inc.show_follow === true
+-      }), SET_KEY);
+-      return reply(200, "application/json; charset=utf-8", '{"ok":true}');
+-    }
+-    const cfg = getCfg();
+-    let pool = [];
+-    try {
+-      const pr = rStore(POOL_KEY);
+-      if (pr) pool = JSON.parse(pr);
+-    } catch (_) {
+-      pool = [];
+-    }
+-    const names = [],
+-      seen = new Set();
+-    const addN = (t) => {
+-      t = String(t || "").trim();
+-      if (t && !seen.has(t)) {
+-        seen.add(t);
+-        names.push(t);
+-      }
+-    };
+-    for (const b of getBuiltinKk()) addN(b.title);
+-    if (Array.isArray(pool))
+-      for (const p of pool) addN(p && p.title);
+-    try {
+-      const tp = JSON.parse(rStore(TB_POOL_KEY) || "[]");
+-      if (Array.isArray(tp))
+-        for (const p of tp) addN(p && p.title);
+-    } catch (_) {}
+-    for (const t of cfg.kk_list) addN(t);
+-    const D = JSON.stringify({
+-      cur: cfg,
+-      options: names
+-    }).replace(/</g, "\\u003c");
+-    const ua = (() => {
+-      const h = ($request && $request.headers) || {};
+-      for (const k of Object.keys(h))
+-        if (k.toLowerCase() === "user-agent") return String(h[k]);
+-      return "";
+-    })();
+-    const tbLink = /AliApp\(TB\//.test(ua) ?
+-      '<a class="card link" href="https://guide-acs.m.taobao.com/heyglobal/settings"><span>淘宝首页的去广告设置</span><small>顶栏频道、活动横幅、图标栏（需要装 Hey淘宝Global！）</small><i>›</i></a>' :
+-      "";
+-    const html =
+-      '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>去广告设置</title><style>' +
+-      ':root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--acc:#ff3b30;--pill:#f2f2f7;--sel:#ff6200}' +
+-      '@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--sub:#98989f;--line:#38383a;--pill:#2c2c2e}}' +
+-      '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:16px -apple-system,"PingFang SC",sans-serif;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}' +
+-      '.sec{font-size:13px;color:var(--sub);margin:6px 4px 8px}.card{background:var(--card);border-radius:12px;overflow:hidden}' +
+-      '.seg{display:flex;gap:6px;padding:12px 16px}.seg button{flex:1;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--pill);color:var(--fg);font-size:14px;font-weight:500}' +
+-      '.seg button.on{background:var(--sel);border-color:var(--sel);color:#fff;font-weight:600}#kkBox{padding:0 16px 14px;border-top:1px solid var(--line)}' +
+-      '#modeDesc{font-size:13px;color:var(--sub);padding:0 16px 13px;line-height:1.45}#orderTip{font-size:12px;color:var(--sub);padding:10px 0 8px;line-height:1.45}.chips{display:flex;flex-wrap:wrap;gap:8px}' +
+-      '.chip{padding:7px 11px;border-radius:8px;background:var(--pill);color:var(--fg);font-size:13px;border:1px solid transparent;display:inline-flex;align-items:center;gap:5px;user-select:none}' +
+-      '.chip.on{background:rgba(255,98,0,.13);border-color:var(--sel);color:var(--sel);font-weight:600}.chip b{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--sel);color:#fff;font-size:11px}' +
+-      '.tools{display:flex;gap:8px;margin-top:12px}.tools button{height:30px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--sub);font-size:12px}' +
+-      '.extra{width:100%;margin-top:10px;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--pill);color:var(--fg);font-size:13px;outline:none}' +
+-      '.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:.5px solid var(--line)}' +
+-      '.bar button{flex:1;height:46px;border:0;border-radius:12px;font-size:16px;font-weight:600}.save{background:var(--acc);color:#fff}.reset{background:var(--card);color:var(--fg)}' +
+-      '.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px}.row span{font-size:15px}.row small{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.4}' +
+-      '.sw{position:relative;flex:none;width:51px;height:31px;border-radius:16px;background:var(--line);transition:background .2s}.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}.sw.on{background:#34c759}.sw.on:after{transform:translateX(20px)}' +
+-      '.link{display:flex;flex-wrap:wrap;align-items:center;padding:13px 16px;margin-bottom:14px;color:var(--fg);text-decoration:none}.link span{flex:1;font-size:15px}.link i{font-style:normal;color:var(--sub);font-size:20px}.link small{order:3;width:100%;font-size:12px;color:var(--sub);margin-top:3px}' +
+-      '.note{font-size:12px;color:var(--sub);margin:10px 4px;line-height:1.5}#toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none;z-index:99;white-space:nowrap}' +
+-      '</style></head><body>' + tbLink + '<div class="sec">首页顶部按钮</div>' +
+-      '<div class="card"><div class="seg" id="seg">' +
+-      '<button type="button" data-m="default">默认精简</button><button type="button" data-m="custom">自选显示</button><button type="button" data-m="none">全部去除</button>' +
+-      '</div><div id="modeDesc"></div><div id="kkBox" style="display:none"><div id="orderTip"></div><div class="chips" id="chips"></div>' +
+-      '<div class="tools"><button type="button" id="preset5">只留首排常用 5 项</button><button type="button" id="clearAll">清空重选</button></div>' +
+-      '<input class="extra" id="extraIn" placeholder="补充其他按钮名（可选，逗号分隔）"></div></div>' +
+-      '<div class="sec" style="margin-top:18px">消息页</div><div class="card"><div class="row" id="hbRow"><div><span>平台消息保留「红包助手」</span><small>关掉会去掉红包到账提醒，但 App 会在那里留一块「暂无消息」空白</small></div><div class="sw" id="hbSw"></div></div></div>' +
+-      '<div class="sec" style="margin-top:18px">「我的」页</div><div class="card"><div class="row" id="vipRow"><div><span>悦享会员</span><small>打开：显示顶部悦享会员卡和超级吃货卡「购卡即享优惠」；关闭：不显示。会员页（悦享频道、领红包）开关都能点进去</small></div><div class="sw" id="vipSw"></div></div>' +
+-      '<div class="row" id="followRow" style="border-top:1px solid var(--line)"><div><span>我的关注 · 常点的店</span><small>AI 点外卖版排在更多功能上面的那块卡片，普通版本来就不显示</small></div><div class="sw" id="followSw"></div></div></div>' +
+-      '<div class="sec" style="margin-top:18px">底栏</div><div class="card"><div class="row"><div><span>底栏中间是「AI 点外卖」？</span><small>这是服务器早先下发、App 存在手机里的。开着本模块把淘宝闪购卸载重装一次，打开后中间就变回自带的「爆红包」，之后不会再变回来</small></div></div></div>' +
+-      '<div class="sec" style="margin-top:18px">搜索页</div><div class="card"><div class="row" id="searchRow"><div><span>搜索发现和推荐榜单</span><small>点搜索框后下面的热词和「专属好店 / 为你精选」榜单；历史搜索一直保留</small></div><div class="sw" id="searchSw"></div></div></div>' +
+-      '<div class="note">其余去广告与底栏精简一直开着。「首页顶部按钮」同时管淘宝里「闪购」频道顶部那一排。保存后把淘宝闪购（或淘宝）从后台划掉重新打开生效；点「恢复默认」切回默认精简。</div>' +
+-      '<div class="bar"><button type="button" class="reset" id="reset">恢复默认</button><button type="button" class="save" id="save">保存</button></div><div id="toast"></div>' +
+-      '<script>var D=' + D +
+-      ',S={kk_mode:D.cur.kk_mode||"default",kk_list:(D.cur.kk_list||[]).slice(),keep_hb:D.cur.keep_hb!==false,keep_vip:D.cur.keep_vip===true,show_search:D.cur.show_search!==false,show_follow:D.cur.show_follow===true};' +
+-      'var segs=document.querySelectorAll("#seg button"),descEl=document.getElementById("modeDesc"),kkBox=document.getElementById("kkBox"),chipsEl=document.getElementById("chips"),tipEl=document.getElementById("orderTip"),extraEl=document.getElementById("extraIn");' +
+-      'function rSeg(){for(var i=0;i<segs.length;i++)segs[i].className=segs[i].getAttribute("data-m")===S.kk_mode?"on":"";' +
+-      'if(S.kk_mode==="custom"){descEl.style.display="none";kkBox.style.display="block";rChips()}else{kkBox.style.display="none";descEl.style.display="block";descEl.textContent=S.kk_mode==="none"?"整块隐藏首页顶部按钮区，搜索框下方直接显示筛选栏与店铺列表。":"保留常用频道入口，自动剔除赚吃货豆、0元领水果、抽奖、借钱等推广杂项与角标。"}}' +
+-      'function rChips(){chipsEl.innerHTML="";var n=S.kk_list.length;' +
+-      'tipEl.textContent=n?("已按顺序选 "+n+" 项（"+(n<=5?"单排大图标":"前 5 个排首排大图标，其余排第二排")+"）："+S.kk_list.join(" → ")):"请按顺序点选要显示的按钮（不选直接保存将全部去除）";' +
+-      'D.options.forEach(function(nm){var idx=S.kk_list.indexOf(nm),c=document.createElement("div");c.className=idx>=0?"chip on":"chip";' +
+-      'if(idx>=0){var b=document.createElement("b");b.textContent=String(idx+1);c.appendChild(b)}var sp=document.createElement("span");sp.textContent=nm;c.appendChild(sp);' +
+-      'c.onclick=function(){var p=S.kk_list.indexOf(nm);if(p>=0)S.kk_list.splice(p,1);else S.kk_list.push(nm);rChips()};chipsEl.appendChild(c)})}' +
+-      'for(var i=0;i<segs.length;i++)segs[i].onclick=function(){S.kk_mode=this.getAttribute("data-m");if(S.kk_mode==="custom"&&!S.kk_list.length)S.kk_list=["美食外卖","超市便利","看病买药","水果买菜","甜品饮品"];rSeg()};' +
+-      'document.getElementById("preset5").onclick=function(){S.kk_list=["美食外卖","超市便利","看病买药","水果买菜","甜品饮品"];rChips()};' +
+-      'document.getElementById("clearAll").onclick=function(){S.kk_list=[];rChips()};' +
+-      'function tg(row,sw,k){var e=document.getElementById(sw);function r(){e.className=S[k]?"sw on":"sw"}document.getElementById(row).onclick=function(){S[k]=!S[k];r()};r()}' +
+-      'tg("hbRow","hbSw","keep_hb");tg("vipRow","vipSw","keep_vip");tg("followRow","followSw","show_follow");tg("searchRow","searchSw","show_search");' +
+-      'function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1700)}' +
+-      'document.getElementById("save").onclick=function(){var list=S.kk_list.slice();if(S.kk_mode==="custom"&&extraEl.value.trim()){extraEl.value.split(/[,，、;\\s]+/).forEach(function(x){x=x.trim();if(x&&list.indexOf(x)<0){list.push(x);if(D.options.indexOf(x)<0)D.options.push(x)}});extraEl.value="";S.kk_list=list;rChips()}' +
+-      'var p={kk_mode:S.kk_mode==="custom"&&!list.length?"none":S.kk_mode,kk_list:S.kk_mode==="custom"?list:[],keep_hb:S.keep_hb,keep_vip:S.keep_vip,show_search:S.show_search,show_follow:S.show_follow};' +
+-      'req("/tbpure/save?d="+encodeURIComponent(JSON.stringify(p))+"&t="+Date.now(),function(j){toast(j&&j.ok?"已保存，划掉 App 重开生效":"保存失败：代理软件没接管这个页面");if(j&&j.ok){S.kk_mode=p.kk_mode;rSeg()}})};' +
+-      // XMLHttpRequest 比 fetch 兼容性好（App 内置网页和 Safari 都能用）
+-      'function req(u,cb){try{var x=new XMLHttpRequest();x.open("GET",u,true);x.timeout=8000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText)}catch(e){}cb(j)};x.onerror=x.ontimeout=function(){cb(null)};x.send()}catch(e){cb(null)}}' +
+-      'var armed=0;document.getElementById("reset").onclick=function(){var b=this;if(!armed){armed=1;b.textContent="再点一次确认";setTimeout(function(){armed=0;b.textContent="恢复默认"},2500);return}' +
+-      'req("/tbpure/reset?t="+Date.now(),function(j){toast(j&&j.ok?"已恢复默认":"恢复失败：代理软件没接管这个页面");if(j&&j.ok)setTimeout(function(){location.reload()},800)})};' +
+-      'rSeg();</script></body></html>';
+-    return reply(200, "text/html; charset=utf-8", html);
+-  }
+-}
+-try {
+-  tbpure();
+-} catch (_) {
+-  $done({});
+-}
+
+```
+</details>
+- 原始 res/vendor/source/Hey-sayiwanna/js/TaobaoFlashPure.v24.js · 新增成功
+- 处理 res/vendor/parsed/Hey-sayiwanna/js/TaobaoFlashPure.v24.js · 新增成功
+- 原始 res/vendor/source/RuCu6/config/bilibili.lpx · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -2,7 +2,7 @@
+ #!desc=没有广告的哔哩哔哩更值得干杯。
+ #!author=RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], 可莉🅥[https://gitlab.com/lodepuly/vpn_tool]
+ #!icon=https://rucu6.pages.dev/Icons/app/bilibili.png
+-#!date=2026-12-12 00:55
++#!date=2026-12-17 10:42
+ #!loon_version=3.5.1(978)
+ 
+ [Argument]
+@@ -113,7 +113,7 @@
+ 
+ [Script]
+ request if ${url} ~= /^https:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.(?:app\.view(unite)?\.v1\.View\/ViewProgress|community\.service\.dm\.v1\.DM\/DmSegMobile)$/ then script("https://rucu6.pages.dev/Scripts/bilibili/request.js", {${bsbHost}, ${bsbPolicy}, ${logLevel}}) with enable=${bsb}, tag="bilibili_airborne", requires_body=true, binary_body_mode=true
+-request if ${url} ~= /^https:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$/ then script("https://rucu6.pages.dev/Scripts/bilibili/request.js", {${purifyComment}, ${optimizeCdn}, ${cdnHost}, ${logLevel}}) with enable=${optimizeRequest}, tag="bilibili_request", requires_body=true, binary_body_mode=true
++request if ${url} ~= /^https:\/\/grpc\.biliapi\.net\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$/ then script("https://rucu6.pages.dev/Scripts/bilibili/request.js", {${purifyComment}, ${optimizeCdn}, ${cdnHost}, ${logLevel}}) with enable=${optimizeRequest}, tag="bilibili_request", requires_body=true, binary_body_mode=true
+ response if ${url} ~= /^https:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.(?:app\.(?:dynamic\.v2\.Dynamic\/DynAll|playerunite\.v1\.Player\/PlayViewUnite|playurl\.v1\.PlayURL\/PlayView|show\.v1\.Popular\/Index|view(unite)?\.v1\.View\/(?:AIRelateAsync|RelatesFeed|View|ViewProgress))|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView|polymer\.app\.search\.v1\.Search\/SearchAll)$/ then script("https://rucu6.pages.dev/Scripts/bilibili/response.js", {${displayUpList}, ${purifyComment}, ${bsb}, ${optimizeCdn}, ${cdnHost}, ${logLevel}}) with tag="bilibili_protobuf", requires_body=true, binary_body_mode=true
+ response if ${url} ~= /^https:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.(?:dynamic\.v2\.Dynamic\/Dyn(?:AllPersonal|Video(?:Personal)?)|interface\.v1\.History\/CursorV2)$/ then script("https://rucu6.pages.dev/Scripts/bilibili/response.js", {${cdnHost}, ${logLevel}}) with enable=${optimizeCdn}, tag="bilibili_cdn", requires_body=true, binary_body_mode=true
+ 
+
+```
+</details>
+- 处理 res/vendor/parsed/RuCu6/config/bilibili.lpx · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -2,7 +2,7 @@
+ #!desc=没有广告的哔哩哔哩更值得干杯。
+ #!author=RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], 可莉🅥[https://gitlab.com/lodepuly/vpn_tool]
+ #!icon=https://rucu6.pages.dev/Icons/app/bilibili.png
+-#!date=2026-12-12 00:55
++#!date=2026-12-17 10:42
+ #!loon_version=3.5.1(978)
+ 
+ [Argument]
+@@ -113,7 +113,7 @@
+ 
+ [Script]
+ request if ${url} ~= /^https:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.(?:app\.view(unite)?\.v1\.View\/ViewProgress|community\.service\.dm\.v1\.DM\/DmSegMobile)$/ then script("https://rucu6.pages.dev/Scripts/bilibili/request.js", {${bsbHost}, ${bsbPolicy}, ${logLevel}}) with enable=${bsb}, tag="bilibili_airborne", requires_body=true, binary_body_mode=true
+-request if ${url} ~= /^https:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$/ then script("https://rucu6.pages.dev/Scripts/bilibili/request.js", {${purifyComment}, ${optimizeCdn}, ${cdnHost}, ${logLevel}}) with enable=${optimizeRequest}, tag="bilibili_request", requires_body=true, binary_body_mode=true
++request if ${url} ~= /^https:\/\/grpc\.biliapi\.net\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$/ then script("https://rucu6.pages.dev/Scripts/bilibili/request.js", {${purifyComment}, ${optimizeCdn}, ${cdnHost}, ${logLevel}}) with enable=${optimizeRequest}, tag="bilibili_request", requires_body=true, binary_body_mode=true
+ response if ${url} ~= /^https:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.(?:app\.(?:dynamic\.v2\.Dynamic\/DynAll|playerunite\.v1\.Player\/PlayViewUnite|playurl\.v1\.PlayURL\/PlayView|show\.v1\.Popular\/Index|view(unite)?\.v1\.View\/(?:AIRelateAsync|RelatesFeed|View|ViewProgress))|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView|polymer\.app\.search\.v1\.Search\/SearchAll)$/ then script("https://rucu6.pages.dev/Scripts/bilibili/response.js", {${displayUpList}, ${purifyComment}, ${bsb}, ${optimizeCdn}, ${cdnHost}, ${logLevel}}) with tag="bilibili_protobuf", requires_body=true, binary_body_mode=true
+ response if ${url} ~= /^https:\/\/(?:app\.bilibili\.com|grpc\.biliapi\.net)\/bilibili\.app\.(?:dynamic\.v2\.Dynamic\/Dyn(?:AllPersonal|Video(?:Personal)?)|interface\.v1\.History\/CursorV2)$/ then script("https://rucu6.pages.dev/Scripts/bilibili/response.js", {${cdnHost}, ${logLevel}}) with enable=${optimizeCdn}, tag="bilibili_cdn", requires_body=true, binary_body_mode=true
+ 
+
+```
+</details>
