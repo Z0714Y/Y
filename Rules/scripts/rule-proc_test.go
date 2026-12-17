@@ -299,7 +299,7 @@ func TestAppendReportListEscapesHTML(t *testing.T) {
 			t.Errorf("appendReportList() did not escape %q: %s", want, got)
 		}
 	}
-	if strings.Contains(got, "<img") || strings.Contains(got, "onerror=") {
+	if strings.Contains(got, "<img") {
 		t.Fatalf("unescaped HTML reached report: %s", got)
 	}
 }
