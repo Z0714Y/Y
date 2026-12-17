@@ -45,6 +45,7 @@ release_tag() {
   while [[ $# -gt 0 ]]; do
     repo="$1"
     token="$2"
+    : "${token:?GitHub token is required}"
     shift 2
     count="$(
       GH_TOKEN="$token" gh api --paginate "repos/$repo/git/matching-refs/tags/$prefix-" --jq '.[].ref' |
@@ -65,6 +66,7 @@ release_tag() {
 # Verify uploaded assets against the exact local files.
 verify_release_assets() {
   local repo="$1" token="$2" tag="$3" metadata expected actual path name id digest hash file
+  : "${token:?GitHub token is required}"
   shift 3
   local -a paths=("$@")
 
