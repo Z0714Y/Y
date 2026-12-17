@@ -116,9 +116,9 @@ release_filter() {
         ([.assets[]?.name] as $a |
           ($a | length) == 4 and
           ($a | unique | length) == ($a | length) and
-          ($a | index("Direct.txt") != null) and
-          ($a | index("Proxy.txt") != null) and
-          all($a[]; . == "Direct.txt" or . == "Proxy.txt" or . == "Direct-loon.txt" or . == "Proxy-loon.txt"))
+          ($a | index("direct.txt") != null) and
+          ($a | index("proxy.txt") != null) and
+          all($a[]; . == "direct.txt" or . == "proxy.txt" or . == "direct-loon.txt" or . == "proxy-loon.txt"))
       )]'
       ;;
     geoip)
