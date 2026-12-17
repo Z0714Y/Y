@@ -124,7 +124,7 @@ release_filter() {
       jq '[.[] | select(
         .draft == false and .prerelease == false and
         (.tag_name | test("^GeoIP-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) and
-        ([.assets[].name] as $a |
+        ([.assets[]?.name] as $a |
           ($a | length) >= 1 and ($a | length) <= 2 and
           ($a | unique | length) == ($a | length) and
           all($a[]; . == "cn.mmdb" or . == "cn-private.mmdb" or . == "asn.mmdb") and
