@@ -141,7 +141,7 @@ jobs:
         with:
           repository: Z0714Y/Y
           ref: main
-          token: ${{ secrets.TOKEN }}
+          token: ${{ github.token }}
           path: .private-source
           sparse-checkout: |
             Maxmind/Country.mmdb
