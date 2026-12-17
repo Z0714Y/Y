@@ -139,6 +139,7 @@ func main() {
 
 // run 读取配置、构建任务、并发同步资源并生成报告。
 func run() error {
+	// 读取并校验统一配置，后续所有下载任务均由 input 配置生成。
 	data, err := os.ReadFile("res/vendor/config.json")
 	if err != nil {
 		return err
@@ -151,6 +152,7 @@ func run() error {
 		return errors.New("config.json 中没有 input")
 	}
 	enabled := false
+	// 先验证来源名称、key、目标目录及 URL 唯一性；无效来源只记录错误，不影响其他来源。
 	for _, src := range cfg.Input {
 		if src.Enabled != nil && *src.Enabled {
 			enabled = true
@@ -227,6 +229,7 @@ func run() error {
 			continue
 		}
 		groupID := len(m.Groups)
+		// 对配置中的 URL 排序，确保任务生成和最终提交顺序可重复。
 		keys := make([]string, 0, len(src.Files))
 		for rawURL := range src.Files {
 			keys = append(keys, rawURL)
@@ -244,6 +247,7 @@ func run() error {
 				tasks = append(tasks, syncTask{src: src, groupID: groupID, remoteURL: rawURL, name: fixed})
 				continue
 			}
+			// 动态目录来源先读取前缀配置，再从上游文件列表中选择每个前缀的最新版本。
 			prefixes, err := readPrefixes(src.Files[rawURL])
 			if err != nil {
 				s.addFailure(src, "-", "其他", "配置值必须是文件名、prefix 对象或 prefix 数组: "+err.Error())
@@ -275,6 +279,7 @@ func run() error {
 		m.Groups = append(m.Groups, group{Name: src.Name})
 	}
 
+	// 在启动并发下载前检查最终目标路径，避免不同来源写入同一文件。
 	seenFiles := make(map[string]string, len(tasks))
 	filteredTasks := tasks[:0]
 	for _, task := range tasks {
@@ -292,6 +297,7 @@ func run() error {
 	}
 	tasks = filteredTasks
 
+	// 使用固定数量 worker 并发处理任务；完成下载后再统一清理动态资源旧版本。
 	if len(tasks) > 0 {
 		jobs := make(chan int)
 		var wg sync.WaitGroup
@@ -320,6 +326,7 @@ func run() error {
 		}
 	}
 
+	// 按配置来源顺序和文件路径稳定排序结果，确保报告与提交清单可重复。
 	sourceOrder := make(map[string]int, len(cfg.Input))
 	for i, src := range cfg.Input {
 		sourceOrder[src.Name] = i
@@ -413,6 +420,7 @@ func readPrefixes(raw json.RawMessage) ([]dynamicPrefix, error) {
 
 // request 通过 HTTPS 请求资源，并处理重试与访问限制。
 func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
+	// 将 GitHub latest-prerelease 下载链接解析为最新预发布版本的实际资产地址。
 	if strings.Contains(rawURL, "/releases/latest-prerelease/download/") {
 		resolved, err := s.latestPrereleaseURL(rawURL)
 		if err != nil {
@@ -426,6 +434,7 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
 	}
 	var lastErr error
 	lastStatus := 0
+	// 对网络错误、限流和服务端错误有限重试；普通客户端错误直接返回。
 	for attempt := 0; attempt < 3; attempt++ {
 		req, reqErr := http.NewRequest(http.MethodGet, rawURL, nil)
 		if reqErr != nil {
@@ -504,6 +513,7 @@ func (s *syncer) latestPrereleaseURL(rawURL string) (string, error) {
 		return downloadURL, nil
 	}
 
+	// Release 资产按版本发布时间倒序检查，缓存该仓库最新预发布版本的资产 URL。
 	api := "https://api.github.com/repos/" + repo + "/releases?per_page=100"
 	body, _, err := s.request(api, "", "application/vnd.github+json")
 	if err != nil {
@@ -649,6 +659,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		s.addFailure(src, name, fileType(name), "本地相对路径无效")
 		return false
 	}
+	// 先验证输出路径，再下载资源；下载失败只记录当前文件并返回失败状态。
 	body, status, err := s.request(remoteURL, src.UA, "")
 	if err != nil {
 		httpCode := strconv.Itoa(status)
@@ -662,6 +673,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		return false
 	}
 
+	// JavaScript 空响应视为上游异常，不能用空文件覆盖现有资源。
 	formatStatus := "不适用"
 	if strings.HasSuffix(strings.ToLower(name), ".js") && len(bytes.TrimSpace(body)) == 0 {
 		s.mu.Lock()
@@ -671,6 +683,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		return false
 	}
 
+	// 原始目录保存上游字节；处理目录仅对 JavaScript 应用格式化结果。
 	parsedBody := body
 	formatError := "-"
 	if strings.HasSuffix(strings.ToLower(name), ".js") {
@@ -691,6 +704,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		}
 	}
 
+	// 先写入未经格式化的原始内容，确保格式化失败时仍可保留上游原文。
 	rawTarget := filepath.Join(src.Target, filepath.FromSlash(name))
 	rawStatus, rawDiff, err := syncOne(rawTarget, body)
 	if err != nil {
@@ -706,6 +720,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 		s.mu.Unlock()
 	}
 
+	// 原始文件成功后再写处理目录；两个目录分别记录状态和差异。
 	parsedDir := strings.Replace(src.Target, "res/vendor/source/", "res/vendor/parsed/", 1)
 	parsedTarget := filepath.Join(parsedDir, filepath.FromSlash(name))
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
@@ -760,6 +775,7 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current stri
 	base := path.Base(current)
 	rawDir := filepath.Join(src.Target, filepath.FromSlash(dir))
 	parsedDir := filepath.Join(parsedRoot, filepath.FromSlash(dir))
+	// 合并原始目录与处理目录中的文件名，确保旧版本在两个目录中都能被清理。
 	names := map[string]bool{}
 	for _, folder := range []string{rawDir, parsedDir} {
 		entries, err := os.ReadDir(folder)
@@ -774,12 +790,14 @@ func (s *syncer) removeOldVersions(src source, groupID int, prefix, current stri
 		}
 	}
 
+	// 排序后逐个匹配版本前缀，保留当前版本并删除同前缀旧文件。
 	ordered := make([]string, 0, len(names))
 	for name := range names {
 		ordered = append(ordered, name)
 	}
 	sort.Strings(ordered)
 
+	// 只有匹配当前 prefix 的旧版本才会删除，其他文件保持不变。
 	for _, name := range ordered {
 		if name == base {
 			continue
@@ -1015,6 +1033,7 @@ func writeReport(results []result) error {
 	added, updated, deleted, unchanged, failed, writeFailed, formatFailed, empty := 0, 0, 0, 0, 0, 0, 0, 0
 	dirs := make([]string, 0)
 	seen := map[string]bool{}
+	// 汇总资源类型、文件变更状态和异常类型，避免同一结果重复计数。
 	for _, r := range results {
 		total++
 		switch r.Type {
@@ -1058,6 +1077,7 @@ func writeReport(results []result) error {
 	fmt.Fprintf(&b, "下载失败 %d · 写入失败 %d · 格式化失败 %d · 上游空文件 %d\n\n", failed, writeFailed, formatFailed, empty)
 
 	b.WriteString("## 异常\n\n")
+	// 仅在存在异常时展开异常明细；正常同步结果保持报告简洁。
 	if failed+writeFailed+formatFailed+empty == 0 {
 		b.WriteString("无\n")
 	} else {
@@ -1099,6 +1119,7 @@ func writeReport(results []result) error {
 	}
 
 	b.WriteString("\n## 更新\n\n")
+	// 分别列出原始文件与处理文件的新增、更新和删除记录。
 	hasUpdate := false
 	for _, dir := range dirs {
 		parsedDir := strings.Replace(dir, "res/vendor/source/", "res/vendor/parsed/", 1)
@@ -1122,6 +1143,7 @@ func writeReport(results []result) error {
 		b.WriteString("无\n")
 	}
 	report := []byte(b.String())
+	// 若报告正文未变，仅更新时间变化时复用旧正文，减少无意义的 diff。
 	if old, err := os.ReadFile("res/vendor/report.md"); err == nil {
 		oldParts := strings.SplitN(string(old), "\n\n", 2)
 		newParts := strings.SplitN(string(report), "\n\n", 2)
