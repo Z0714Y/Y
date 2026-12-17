@@ -9,7 +9,7 @@
 //  ||example.com^ -> DOMAIN-SUFFIX,example.com
 //  @@||example.com^ -> 在解析器内过滤匹配的黑名单。
 // 5. 输出格式
-//  返回过滤后的规则及白名单处理报告数据；跨来源去重和最终输出由 rule-proc.go 负责。
+//  返回过滤后的规则及白名单处理报告数据；跨来源去重和最终输出由 rule.go 负责。
 
 package main
 
