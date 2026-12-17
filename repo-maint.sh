@@ -112,9 +112,10 @@ release_filter() {
     rules)
       jq '[.[] | select(
         .draft == false and .prerelease == false and
-        (.tag_name | startswith("Rules-")) and
-        ([.assets[].name] as $a |
+        (.tag_name | test("^Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) and
+        ([.assets[]?.name] as $a |
           ($a | length) == 4 and
+          ($a | unique | length) == ($a | length) and
           ($a | index("Direct.txt") != null) and
           ($a | index("Proxy.txt") != null) and
           all($a[]; . == "Direct.txt" or . == "Proxy.txt" or . == "Direct-loon.txt" or . == "Proxy-loon.txt"))
