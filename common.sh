@@ -3,6 +3,7 @@
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
   set -Eeuo pipefail
 fi
+# 输出命令用法并以参数错误状态退出。
 
 usage() {
   echo "Usage:"
@@ -11,6 +12,7 @@ usage() {
   echo "  common.sh releases --repo OWNER/REPO --project rules|geoip"
   exit 2
 }
+# 输出 GitHub Actions 错误标记并终止当前脚本。
 
 fail() {
   echo "::error::$*" >&2
@@ -23,6 +25,7 @@ git_identity() {
   git -C "$repo_dir" config user.name "github-actions[bot]"
   git -C "$repo_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 }
+# 通过临时 Git 配置注入令牌认证，不将令牌写入远程 URL。
 
 git_auth() {
   local token="$1"
@@ -106,6 +109,7 @@ verify_release_assets() {
     fi
   done
 }
+# 提交指定目录中的文件变更，并跳过无内容变化的提交。
 
 commit_files() {
   local message="$1" repo_dir="${2:-.}" file
@@ -119,6 +123,7 @@ commit_files() {
     git -C "$repo_dir" commit -m "$message: $file" -- "$file"
   done
 }
+# 读取指定仓库分支的文件快照，供跨仓库同步比较使用。
 
 snapshot() {
   local repo="$1" branch="$2"
@@ -183,6 +188,7 @@ snapshot() {
   echo "Per-file snapshot verified: $repo/$branch $commit"
   rm -rf "$temp"
 }
+# 筛选项目对应的历史 Release，供清理流程使用。
 
 release_filter() {
   case "$1" in
@@ -201,6 +207,7 @@ release_filter() {
     *) fail "Unknown Release project: $1" ;;
   esac
 }
+# 保留项目最新 Release，并清理其余历史 Release。
 
 releases() {
   local repo="$1" project="$2" data filtered count latest entries tag remaining verify

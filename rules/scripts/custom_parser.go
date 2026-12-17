@@ -164,11 +164,13 @@ type parsedRuleList struct {
 	Cleanups []domainCleanup
 }
 
+// 解析规则文本并自动识别支持的规则格式，返回标准化规则列表。
 func ParseRuleListAuto(content string) ([]string, error) {
 	result, err := parseRuleListAuto(content)
 	return result.Rules, err
 }
 
+// 执行规则格式识别、逐行解析、字段校验和规则标准化。
 func parseRuleListAuto(content string) (parsedRuleList, error) {
 	cleanups := []domainCleanup{}
 	// 判断字符是否为 ASCII 数字。

@@ -38,6 +38,7 @@ const greatFireMaxPageBytes int64 = 16 << 20
 func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string]struct{}, error) {
 	return parseGreatFire(apiURL, validSourceURL, nil)
 }
+// 分页请求 GreatFire API，校验响应并收集标准化域名。
 func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture func(int) io.WriteCloser) (map[string]struct{}, error) {
 	const greatFirePageSize = 200
 	const greatFireMaxRetryDelay = 30 * time.Second
@@ -481,6 +482,7 @@ type greatFireCaptureWriter struct {
 	failed  bool
 }
 
+// 接收分页响应数据并写入捕获缓冲区，同时执行大小限制检查。
 func (w *greatFireCaptureWriter) Write(data []byte) (int, error) {
 	if w.failed {
 		return len(data), nil
@@ -497,6 +499,7 @@ func (w *greatFireCaptureWriter) Write(data []byte) (int, error) {
 	return n, nil
 }
 
+// 结束捕获写入并将完整响应交给后续 JSON 解析。
 func (w *greatFireCaptureWriter) Close() error {
 	if err := w.file.Close(); err != nil {
 		w.onError(err)

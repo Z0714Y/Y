@@ -192,6 +192,7 @@ func parseConfig(data []byte) (geoIPConfig, error) {
 	return config, nil
 }
 
+// 校验配置中的输出路径，拒绝仓库目录之外及不安全的路径。
 func validGeoIPPath(path string) bool {
 	if strings.TrimSpace(path) == "" || filepath.IsAbs(path) {
 		return false
@@ -325,6 +326,7 @@ type cnBuildSources struct {
 	csvArchive   string
 }
 
+// 根据启用的输入源整理中国 IP 数据库构建所需的文件路径。
 func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 	sources := cnBuildSources{
 		paths: [3]string{"geolite2/GeoLite2-Country-Locations-en.csv", "geolite2/GeoLite2-Country-Blocks-IPv4.csv", "geolite2/GeoLite2-Country-Blocks-IPv6.csv"},
@@ -389,6 +391,7 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 	return sources
 }
 
+// 执行中国 IP 数据库构建，并汇总输入解析、过滤和输出校验结果。
 func cnBuild(config geoIPConfig) databaseResult {
 	fail := func(err error) databaseResult { return databaseResult{Error: err.Error()} }
 	sources := loadCNBuildSources(config)
@@ -597,6 +600,7 @@ func parseMaxMindCountryCSV(paths [3]string, bld *netipx.IPSetBuilder) (int, int
 	return count4, count6, nil
 }
 
+// 读取 MaxMind 网段 CSV，按国家代码筛选并加入 IP 前缀集合。
 func parseMaxMindBlocksCSV(path, family string, countries map[string]string, bld *netipx.IPSetBuilder) (int, error) {
 	file, err := os.Open(path)
 	if err != nil {
@@ -762,6 +766,7 @@ func parsePrefix(line string) (netip.Prefix, error) {
 	return pfx, nil
 }
 
+// 规范化中国 IP 前缀集合，并剔除不应进入数据库的特殊用途网段。
 func processCNPrefixes(bld *netipx.IPSetBuilder) error {
 	sets, err := loadPrivateIPSets()
 	if err != nil {
@@ -828,6 +833,7 @@ func buildCNDatabase(sourcePath, out string, cnBuilder *netipx.IPSetBuilder, inc
 	return writeCNDatabase(out, prefixes, record, epoch, privateSet)
 }
 
+// 从已有国家数据库读取中国记录模板及其稳定时间信息。
 func cnTemplateData(sourcePath string) (mmdbtype.Map, int64) {
 	record, epoch := fallbackChinaRecord(), int64(1577836800)
 	if sourcePath == "" {
@@ -850,6 +856,7 @@ func cnTemplateData(sourcePath string) (mmdbtype.Map, int64) {
 	return record, epoch
 }
 
+// 构建并校验最终可写入数据库的中国 IP 前缀列表。
 func validatedCNPrefixes(builder *netipx.IPSetBuilder) ([]netip.Prefix, error) {
 	set, err := builder.IPSet()
 	if err != nil {
@@ -874,6 +881,7 @@ func validatedCNPrefixes(builder *netipx.IPSetBuilder) ([]netip.Prefix, error) {
 	return prefixes, nil
 }
 
+// 将中国 IP 前缀及国家记录写入 MMDB，并验证生成结果。
 func writeCNDatabase(out string, prefixes []netip.Prefix, record mmdbtype.Map, epoch int64, privateSet *netipx.IPSet) error {
 	writer, err := mmdbwriter.New(mmdbwriter.Options{
 		DatabaseType:            "GeoLite2-Country",
@@ -919,6 +927,7 @@ func writeCNDatabase(out string, prefixes []netip.Prefix, record mmdbtype.Map, e
 	return os.Rename(temp, out)
 }
 
+// 组合国家、注册国家和洲级元数据，生成中国记录。
 func chinaRecord(country, registeredCountry, continent mmdbtype.Map) mmdbtype.Map {
 	return mmdbtype.Map{
 		"continent":          continent,
@@ -927,6 +936,7 @@ func chinaRecord(country, registeredCountry, continent mmdbtype.Map) mmdbtype.Ma
 	}
 }
 
+// 构造亚洲洲级元数据记录。
 func asiaContinentRecord() mmdbtype.Map {
 	return mmdbtype.Map{
 		"code": mmdbtype.String("AS"),
@@ -937,6 +947,7 @@ func asiaContinentRecord() mmdbtype.Map {
 	}
 }
 
+// 在上游数据库缺少中国记录时提供最小兼容记录。
 func fallbackChinaRecord() mmdbtype.Map {
 	country := mmdbtype.Map{
 		"names": mmdbtype.Map{
@@ -948,6 +959,7 @@ func fallbackChinaRecord() mmdbtype.Map {
 	return chinaRecord(country, country, asiaContinentRecord())
 }
 
+// 从 GeoIP 国家查询结果中提取可复用的国家记录字段。
 func countryOf(record geoip2.Country) geoip2.CountryRecord {
 	if record.Country.ISOCode != "" {
 		return record.Country
@@ -963,6 +975,7 @@ func countryOf(record geoip2.Country) geoip2.CountryRecord {
 	}
 }
 
+// 从现有 MMDB 中查找中国记录，供新数据库沿用元数据。
 func findChinaRecord(source *maxminddb.Reader) (mmdbtype.Map, error) {
 	for network := range source.Networks() {
 		var record geoip2.Country
@@ -995,6 +1008,7 @@ func findChinaRecord(source *maxminddb.Reader) (mmdbtype.Map, error) {
 	return nil, errors.New("MaxMind template Country.mmdb contains no CN record")
 }
 
+// 将 GeoIP 国家记录转换为 MMDB 写入器使用的映射结构。
 func countryRecord(country geoip2.CountryRecord) mmdbtype.Map {
 	record := mmdbtype.Map{}
 	if names := maxMindNames(country.Names); len(names) > 0 {
@@ -1012,6 +1026,7 @@ func countryRecord(country geoip2.CountryRecord) mmdbtype.Map {
 	return record
 }
 
+// 将 MaxMind 多语言名称映射转换为 MMDB 记录格式。
 func maxMindNames(names geoip2.Names) mmdbtype.Map {
 	result := mmdbtype.Map{}
 	for key, value := range map[string]string{
@@ -1052,6 +1067,7 @@ var globallyReachableCIDRs = []string{
 	"2001:3::/32", "2001:4:112::/48", "2001:20::/28", "2001:30::/28",
 }
 
+// 打开 MMDB 前检查文件大小、数据库类型及可读性。
 func openValidatedMMDB(path, databaseType string) (*maxminddb.Reader, error) {
 	info, err := os.Stat(path)
 	if err != nil {
@@ -1081,6 +1097,7 @@ type cnDatabaseStats struct {
 	hasPrivateIPv4, hasPrivateIPv6 bool
 }
 
+// 读取中国数据库并统计记录数量、地址覆盖和特殊网段情况。
 func inspectCNDatabase(path string) (cnDatabaseStats, error) {
 	reader, err := openValidatedMMDB(path, "GeoLite2-Country")
 	if err != nil {
@@ -1106,6 +1123,7 @@ func inspectCNDatabase(path string) (cnDatabaseStats, error) {
 	}
 	return stats, nil
 }
+// 验证中国数据库结构、国家记录及私有地址处理是否符合要求。
 func validateCNDatabase(path string, includePrivate bool) error {
 	stats, err := inspectCNDatabase(path)
 	if err != nil {
@@ -1134,6 +1152,7 @@ func validateHistoricalCNDatabase(path string) error {
 	return nil
 }
 
+// 验证 ASN 数据库可打开且包含预期的数据库类型。
 func validateASNDatabase(path string) error {
 	reader, err := openValidatedMMDB(path, "GeoLite2-ASN")
 	if err != nil {
@@ -1316,6 +1335,7 @@ func validateStagedFile(path string, prepare func(string) error) error {
 	return nil
 }
 
+// 下载输入源并限制协议、响应大小及错误响应处理。
 func fetchSource(uri, token string, maxBytes int64) ([]byte, error) {
 	headers := make(http.Header)
 	headers.Set("User-Agent", "GeoIP/1.0")
@@ -1407,10 +1427,12 @@ func requestHTTP(method, uri string, body []byte, headers http.Header, maxBytes 
 	return nil, 0, lastErr
 }
 
+// 判断 HTTP 状态码是否属于可重试的临时错误。
 func retryableHTTPStatus(status int) bool {
 	return status == http.StatusRequestTimeout || status == http.StatusTooManyRequests || status >= 500
 }
 
+// 根据 Retry-After 或退避策略计算下一次 HTTP 请求等待时间。
 func httpRetryDelay(resp *http.Response, attempt int) time.Duration {
 	delay := time.Duration(attempt*2) * time.Second
 	if value := resp.Header.Get("Retry-After"); value != "" {
@@ -1441,6 +1463,7 @@ func httpRetryDelay(resp *http.Response, attempt int) time.Duration {
 	}
 	return delay
 }
+// 复制文件并确保目标目录及文件权限符合构建要求。
 func copyFile(source, target string) error {
 	input, err := os.Open(source)
 	if err != nil {
@@ -1474,6 +1497,7 @@ func copyFile(source, target string) error {
 	return os.Rename(temp, target)
 }
 
+// 计算文件的 SHA-256 摘要，用于内容一致性验证。
 func sha256File(path string) (string, error) {
 	file, err := os.Open(path)
 	if err != nil {
@@ -1615,6 +1639,7 @@ func readPreviousSnapshot(repo, branchSHA string, branchExists bool) (map[string
 	return hashes, databases, nil
 }
 
+// 比较本次构建结果与历史快照，分别确定数据库保留、更新和发布状态。
 func prepareDatabasePublication(result buildResult, oldHashes map[string]string, oldDatabases map[string][]byte) (map[string]bool, map[string][]byte, map[string]bool, map[string]string) {
 	built := map[string]databaseResult{"cn.mmdb": result.CN, "asn.mmdb": result.ASN}
 	changed := make(map[string]bool, 2)
@@ -1692,6 +1717,7 @@ func prepareDatabasePublication(result buildResult, oldHashes map[string]string,
 	return changed, successful, rebuilt, status
 }
 
+// 写入本次可用数据库快照，并区分成功重建的数据与沿用数据。
 func writePublicationSnapshot(snapshot, successful map[string][]byte, rebuilt map[string]bool) error {
 	for _, dir := range []string{"publish", "release"} {
 		if err := os.RemoveAll(dir); err != nil {
@@ -1734,6 +1760,7 @@ func writePublicationSnapshot(snapshot, successful map[string][]byte, rebuilt ma
 	return nil
 }
 
+// 准备发布快照，处理强制更新、历史数据回退和发布文件校验。
 func preparePublication(result buildResult, forceUpdate bool) error {
 	repo := os.Getenv("GITHUB_REPOSITORY")
 	if repo == "" || os.Getenv("GH_TOKEN") == "" {
@@ -1848,6 +1875,7 @@ func branchSHA(repo string) (string, bool, error) {
 	return ref.Object.SHA, true, nil
 }
 
+// 从指定仓库提交读取历史数据库文件，并区分文件不存在与读取失败。
 func downloadDatabase(repo, branchSHA, name string) ([]byte, bool, error) {
 	sourceURL := "https://raw.githubusercontent.com/" + repo + "/" + branchSHA + "/geoip/" + name
 	headers := make(http.Header)

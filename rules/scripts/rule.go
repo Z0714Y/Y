@@ -1621,6 +1621,7 @@ type outputStatistics struct {
 	SourceSummary string
 }
 
+// 统计最终规则集合中各规则类型的数量，用于输出头部和报告。
 func calculateOutputStatistics(d *dataSet) outputStatistics {
 	splitRule, _, _, _ := buildRuleHelpers()
 	stats := outputStatistics{
@@ -1684,6 +1685,7 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
 	return stats
 }
 
+// 根据规则统计和更新时间生成规则文件头部。
 func buildOutputHeader(name string, stats outputStatistics, updated string) []string {
 	typeCounts := stats.TypeCounts
 	header := []string{"# NAME: " + name, "# UPDATED: " + updated, "# REPO: https://github.com/y20z/y"}
@@ -2202,6 +2204,7 @@ func writeReport(root string, ds []*dataSet) error {
 // ------ 过程报告 ------
 var writeLog = func(message string) { fmt.Println(message) }
 
+// 转义 GitHub Actions 命令参数，避免特殊字符被解释为工作流指令。
 func escapeWorkflowCommand(value string, property bool) string {
 	value = strings.ReplaceAll(value, "%", "%25")
 	value = strings.ReplaceAll(value, "\r", "%0D")
