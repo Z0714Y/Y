@@ -1633,7 +1633,7 @@ func hasSnapshot(snapshot map[string][]byte) bool {
 	return len(snapshot["cn.mmdb"]) > 0 || len(snapshot["asn.mmdb"]) > 0
 }
 
-// preparePublication 保留有效历史数据，并准备本次成功数据库的发布快照。
+// readPreviousSnapshot 从指定 main/GeoIP 提交读取历史数据库快照。
 func readPreviousSnapshot(repo, branchSHA string, branchExists bool) (map[string]string, map[string][]byte, error) {
 	hashes := make(map[string]string, 2)
 	databases := make(map[string][]byte, 2)
