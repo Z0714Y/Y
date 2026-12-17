@@ -75,7 +75,7 @@ func TestParseGreatFireRejectsOversizedCapturedResponse(t *testing.T) {
 	defer server.Close()
 
 	capture := func(int) io.WriteCloser { return testWriteCloser{io.Discard} }
-	if _, _, err := parseGreatFire(server.URL, func(string) bool { return true }, capture); err == nil || !strings.Contains(err.Error(), "16 MiB") {
+	if _, err := parseGreatFire(server.URL, func(string) bool { return true }, capture); err == nil || !strings.Contains(err.Error(), "16 MiB") {
 		t.Fatalf("expected oversized captured response error, got %v", err)
 	}
 }
