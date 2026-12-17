@@ -73,18 +73,18 @@ jobs:
           cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
           csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
           asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
-          mkdir -p geoip/scripts/private/Maxmind
+          mkdir -p geoip/scripts/private/maxmind
           if (( cn_enabled > 0 )); then
-            cp .private-source/maxmind/Country.mmdb geoip/scripts/private/Maxmind/Country.mmdb
-            test -s geoip/scripts/private/Maxmind/Country.mmdb
+            cp .private-source/maxmind/Country.mmdb geoip/scripts/private/maxmind/Country.mmdb
+            test -s geoip/scripts/private/maxmind/Country.mmdb
           fi
           if (( csv_enabled > 0 )); then
-            cp .private-source/maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/Maxmind/GeoLite2-Country-CSV.zip
-            test -s geoip/scripts/private/Maxmind/GeoLite2-Country-CSV.zip
+            cp .private-source/maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
+            test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
           fi
           if (( asn_enabled > 0 )); then
-            cp .private-source/maxmind/ASN.mmdb geoip/scripts/private/Maxmind/ASN.mmdb
-            test -s geoip/scripts/private/Maxmind/ASN.mmdb
+            cp .private-source/maxmind/ASN.mmdb geoip/scripts/private/maxmind/ASN.mmdb
+            test -s geoip/scripts/private/maxmind/ASN.mmdb
           fi
 
       - name: Build and prepare snapshot without publishing
@@ -156,18 +156,18 @@ jobs:
           cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
           csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
           asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
-          mkdir -p geoip/scripts/private/Maxmind
+          mkdir -p geoip/scripts/private/maxmind
           if (( cn_enabled > 0 )); then
-            cp .private-source/maxmind/Country.mmdb geoip/scripts/private/Maxmind/Country.mmdb
-            test -s geoip/scripts/private/Maxmind/Country.mmdb
+            cp .private-source/maxmind/Country.mmdb geoip/scripts/private/maxmind/Country.mmdb
+            test -s geoip/scripts/private/maxmind/Country.mmdb
           fi
           if (( csv_enabled > 0 )); then
-            cp .private-source/maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/Maxmind/GeoLite2-Country-CSV.zip
-            test -s geoip/scripts/private/Maxmind/GeoLite2-Country-CSV.zip
+            cp .private-source/maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
+            test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
           fi
           if (( asn_enabled > 0 )); then
-            cp .private-source/maxmind/ASN.mmdb geoip/scripts/private/Maxmind/ASN.mmdb
-            test -s geoip/scripts/private/Maxmind/ASN.mmdb
+            cp .private-source/maxmind/ASN.mmdb geoip/scripts/private/maxmind/ASN.mmdb
+            test -s geoip/scripts/private/maxmind/ASN.mmdb
           fi
 
 
@@ -275,7 +275,7 @@ jobs:
             exit 1
           }
 
-          # 更新 Y/main/GeoIP，只提交 GeoIP 目录，不重写共享主分支历史。
+          # 更新 Y/main/geoip，只提交 GeoIP 目录，不重写共享主分支历史。
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -428,7 +428,7 @@ jobs:
             echo "## GeoIP publication"
             echo
             printf -- '- Version: %s\n' "$TAG"
-            printf -- '- Y/main/GeoIP: %s\n' "$([[ "$Y_UPDATED" == true ]] && echo updated || echo unchanged)"
+            printf -- '- Y/main/geoip: %s\n' "$([[ "$Y_UPDATED" == true ]] && echo updated || echo unchanged)"
             printf -- '- R/main: %s\n' "$([[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]] && echo updated || echo unchanged)"
             echo "- Release assets: ${#RELEASE_ASSETS[@]}"
           } >> "$GITHUB_STEP_SUMMARY"
