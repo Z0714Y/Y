@@ -16,6 +16,7 @@ import (
 	"go4.org/netipx"
 )
 
+// 验证请求协议限制、授权头传递及响应体大小上限。
 func TestRequestHTTPValidatesHTTPSAndResponseSize(t *testing.T) {
 	if _, _, err := requestHTTP(http.MethodGet, "http://example.com", nil, nil, 16, false); err == nil {
 		t.Fatal("insecure URL was accepted")
@@ -48,6 +49,7 @@ func TestRequestHTTPValidatesHTTPSAndResponseSize(t *testing.T) {
 	}
 }
 
+// 验证配置字段、输入输出定义、路径及 JSON 内容的合法性。
 func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
 	valid := `{"input":[{"name":"source","type":"private","target":"cn","enabled":true}],"output":[{"target":"cn","args":{"path":"./output/cn.mmdb"}}]}`
 	cases := []struct {
@@ -96,6 +98,7 @@ func TestReadGeoIPConfigRejectsInvalidFields(t *testing.T) {
 	}
 }
 
+// 验证 ASN 与 CN 输出配置分别校验，互不干扰。
 func TestValidateOutputConfigIsolatesDatabaseOutputs(t *testing.T) {
 	config := geoIPConfig{Output: []geoIPOutput{
 		{Target: "cn", Args: geoIPOutputArgs{Path: "./output/cn.mmdb"}},
@@ -122,6 +125,7 @@ func TestValidateOutputConfigIsolatesDatabaseOutputs(t *testing.T) {
 	}
 }
 
+// 验证不提供 Country 模板时仍可构建中国数据库。
 func TestBuildCNDatabaseWithoutCountryMMDB(t *testing.T) {
 	builder := new(netipx.IPSetBuilder)
 	builder.AddPrefix(netip.MustParsePrefix("1.0.0.0/24"))
@@ -136,6 +140,7 @@ func TestBuildCNDatabaseWithoutCountryMMDB(t *testing.T) {
 	}
 }
 
+// 验证启用交叉校验时必须提供有效的 Country 模板。
 func TestCNBuildRequiresValidCountryMMDBForCrossCheck(t *testing.T) {
 	invalidPath := t.TempDir() + "/Country.mmdb"
 	if err := os.WriteFile(invalidPath, []byte("not an MMDB"), 0600); err != nil {
@@ -170,6 +175,7 @@ func TestCNBuildRequiresValidCountryMMDBForCrossCheck(t *testing.T) {
 		})
 	}
 }
+// 验证特殊用途地址在生成的中国数据库中不会被错误标记为 CN。
 func TestCNDatabaseKeepsSpecialPurposeRangesPrivate(t *testing.T) {
 	builder := new(netipx.IPSetBuilder)
 	builder.AddPrefix(netip.MustParsePrefix("1.0.0.0/24"))
@@ -250,6 +256,7 @@ func TestCNDatabaseKeepsSpecialPurposeRangesPrivate(t *testing.T) {
 	}
 }
 
+// 验证不含私有地址记录的历史数据库可通过兼容性校验。
 func TestValidateHistoricalCNDatabaseAcceptsNoPrivateRecords(t *testing.T) {
 	builder := new(netipx.IPSetBuilder)
 	builder.AddPrefix(netip.MustParsePrefix("1.0.0.0/24"))
@@ -263,6 +270,7 @@ func TestValidateHistoricalCNDatabaseAcceptsNoPrivateRecords(t *testing.T) {
 	}
 }
 
+// 验证包含旧版私有地址记录的历史数据库仍可兼容读取。
 func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	path := t.TempDir() + "/legacy-Country.mmdb"
 	writer, err := mmdbwriter.New(mmdbwriter.Options{
@@ -356,6 +364,7 @@ func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	}
 }
 
+// 验证 IP 前缀解析及异常输入处理。
 func TestParsePrefix(t *testing.T) {
 	tests := []struct {
 		input string
@@ -391,6 +400,7 @@ func TestParsePrefix(t *testing.T) {
 	}
 }
 
+// 验证文本 IP 地址范围的解析。
 func TestParseTextIPRanges(t *testing.T) {
 	builder := new(netipx.IPSetBuilder)
 	data := []byte("\ufeff192.0.2.0/24\n# comment\n198.51.100.1\ninvalid\n")
@@ -429,6 +439,7 @@ func TestParseTextIPRanges(t *testing.T) {
 	}
 }
 
+// 验证中国前缀处理始终剔除保留地址。
 func TestProcessCNPrefixesAlwaysExcludesReservedRanges(t *testing.T) {
 	builder := new(netipx.IPSetBuilder)
 	builder.AddPrefix(netip.MustParsePrefix("10.0.0.0/8"))
@@ -457,6 +468,7 @@ func TestProcessCNPrefixesAlwaysExcludesReservedRanges(t *testing.T) {
 	}
 }
 
+// 验证损坏的历史数据库文件会被拒绝。
 func TestValidateDatabaseFileRejectsCorruptHistory(t *testing.T) {
 	path := t.TempDir() + "/corrupt.mmdb"
 	if err := os.WriteFile(path, []byte("not an MMDB database"), 0600); err != nil {
@@ -469,6 +481,7 @@ func TestValidateDatabaseFileRejectsCorruptHistory(t *testing.T) {
 	}
 }
 
+// 验证打开 MMDB 前会检查文件大小上限。
 func TestOpenValidatedMMDBRejectsOversizedFile(t *testing.T) {
 	file, err := os.CreateTemp(t.TempDir(), "oversized-*.mmdb")
 	if err != nil {
@@ -487,6 +500,7 @@ func TestOpenValidatedMMDBRejectsOversizedFile(t *testing.T) {
 	}
 }
 
+// 验证特殊用途地址集合正确处理全球可达例外网段。
 func TestSpecialPurposeIPSetExcludesGloballyReachableExceptions(t *testing.T) {
 	sets, err := loadPrivateIPSets()
 	if err != nil {
@@ -527,6 +541,7 @@ func TestSpecialPurposeIPSetExcludesGloballyReachableExceptions(t *testing.T) {
 	}
 }
 
+// 验证写入地址集合时排除 IPv6 过渡别名网段。
 func TestWriterIPSetExcludesIPv6TransitionAliasNetworks(t *testing.T) {
 	sets, err := loadPrivateIPSets()
 	if err != nil {
@@ -543,6 +558,7 @@ func TestWriterIPSetExcludesIPv6TransitionAliasNetworks(t *testing.T) {
 	}
 }
 
+// 验证快照存在性判断。
 func TestHasSnapshot(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -565,6 +581,7 @@ func TestHasSnapshot(t *testing.T) {
 	}
 }
 
+// 验证不同数据库的发布准备相互独立。
 func TestPrepareDatabasePublicationIsIndependent(t *testing.T) {
 	dir := t.TempDir()
 	cnPath, asnPath := dir+"/cn.mmdb", dir+"/asn.mmdb"
@@ -596,6 +613,7 @@ func TestPrepareDatabasePublicationIsIndependent(t *testing.T) {
 	}
 }
 
+// 验证快照文件与 Release 资产分别生成。
 func TestWritePublicationSnapshotSeparatesSnapshotAndRelease(t *testing.T) {
 	oldDir, err := os.Getwd()
 	if err != nil {
@@ -638,6 +656,7 @@ func TestWritePublicationSnapshotSeparatesSnapshotAndRelease(t *testing.T) {
 	}
 }
 
+// 验证覆盖率下降阈值判断。
 func TestCoverageDropped(t *testing.T) {
 	tests := []struct {
 		current  int64
@@ -657,6 +676,7 @@ func TestCoverageDropped(t *testing.T) {
 	}
 }
 
+// 验证中国地址数量统计排除历史私有网段。
 func TestCNAddressCountsExcludesLegacyPrivateRanges(t *testing.T) {
 	path := t.TempDir() + "/legacy-Country.mmdb"
 	writer, err := mmdbwriter.New(mmdbwriter.Options{
@@ -701,6 +721,7 @@ func TestCNAddressCountsExcludesLegacyPrivateRanges(t *testing.T) {
 	}
 }
 
+// 验证无有效模板时间戳时使用稳定的回退 BuildEpoch。
 func TestBuildCNDatabaseUsesStableFallbackEpoch(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -761,6 +782,7 @@ func TestBuildCNDatabaseUsesStableFallbackEpoch(t *testing.T) {
 	}
 }
 
+// 验证暂存文件存在、非空并通过指定校验器。
 func TestValidateStagedFile(t *testing.T) {
 	path := t.TempDir() + "/source.bin"
 	if err := os.WriteFile(path, []byte("private source"), 0600); err != nil {
@@ -779,6 +801,7 @@ func TestValidateStagedFile(t *testing.T) {
 	}
 }
 
+// 验证内存数据与文件计算出的 SHA-256 一致。
 func TestSHA256Consistency(t *testing.T) {
 	const want = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 	if got := sha256Bytes([]byte("abc")); got != want {
@@ -798,6 +821,7 @@ func TestSHA256Consistency(t *testing.T) {
 	}
 }
 
+// 验证中国模板记录保留 registered_country 等字段。
 func TestFindChinaRecordIncludesRegisteredCountry(t *testing.T) {
 	template := t.TempDir() + "/template.mmdb"
 	writer, err := mmdbwriter.New(mmdbwriter.Options{
@@ -861,6 +885,7 @@ func TestFindChinaRecordIncludesRegisteredCountry(t *testing.T) {
 	}
 }
 
+// 验证过滤非中国前缀且保留未被完整分类的地址。
 func TestFilterNonChinaPrefixes(t *testing.T) {
 	template := t.TempDir() + "/country.mmdb"
 	writer, err := mmdbwriter.New(mmdbwriter.Options{
@@ -930,6 +955,7 @@ func (f roundTripFunc) RoundTrip(request *http.Request) (*http.Response, error) 
 	return f(request)
 }
 
+// 验证历史快照读取、缺失资源及 HTTP 错误重试。
 func TestReadPreviousSnapshot(t *testing.T) {
 	tests := []struct {
 		name         string
