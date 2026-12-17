@@ -290,6 +290,21 @@ func TestAppendReportList(t *testing.T) {
 	}
 }
 
+func TestAppendReportListEscapesHTML(t *testing.T) {
+	lines := []string{}
+	appendReportList(&lines, []string{`<img src=x onerror=alert(1)> & "quote" 'single'`})
+	got := strings.Join(lines, "
+")
+	for _, want := range []string{"&lt;img", "&gt;", "&amp;", "&#34;quote&#34;", "&#39;single&#39;"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("appendReportList() did not escape %q: %s", want, got)
+		}
+	}
+	if strings.Contains(got, "<img") || strings.Contains(got, "onerror=") {
+		t.Fatalf("unescaped HTML reached report: %s", got)
+	}
+}
+
 func TestReportListsAreCollapsible(t *testing.T) {
 	root := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(root, "Rules", "data"), 0755); err != nil {
