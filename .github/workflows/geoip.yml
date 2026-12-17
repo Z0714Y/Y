@@ -57,7 +57,7 @@ jobs:
         with:
           repository: Z0714Y/Y
           ref: main
-          token: ${{ secrets.TOKEN }}
+          token: ${{ github.token }}
           path: .private-source
           sparse-checkout: |
             Maxmind/Country.mmdb
@@ -276,7 +276,6 @@ jobs:
           }
 
           # 更新 Y/main/GeoIP，只提交 GeoIP 目录，不重写共享主分支历史。
-          Y_OLD_SHA="$(git rev-parse HEAD)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -328,7 +327,6 @@ jobs:
           git_r clone "https://github.com/$R_REPO.git" "$R_DIR"
           git -C "$R_DIR" config user.name "github-actions[bot]"
           git -C "$R_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          R_OLD_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
 
           for name in cn.mmdb asn.mmdb; do
             test -s "GeoIP/scripts/publish/$name" || {
