@@ -165,13 +165,13 @@
           for (const m of a.moduleList || []) {
             if (!isObject(m)) continue;
             for (const t of m.tabList || []) {
-            if (!isObject(t)) continue;
-            array(t, 'tabModuleList', xs => xs.filter(tm => !isObject(tm) || !['tab1md1','tab1md2','tab1md3','tytab02','tytab03'].includes(String(tm.tabModuleId))));
-            for (const tm of t.tabModuleList || []) if (isObject(tm) && tm.tabModuleId === 'tytab05')
-              array(tm, 'tabModuleAdVerList', xs => xs.filter(x => !isObject(x) || !['1434997149','1434997036','1488146001'].includes(String(x.markId))));
-            // A mixed shortcut module is repeated twice: strip sales destinations in both copies.
-            for (const tm of t.tabModuleList || []) if (isObject(tm) && tm.tabModuleId === 'tab1md4')
-              array(tm, 'tabModuleAdVerList', xs => xs.filter(x => !isObject(x) || !['1434997037','1434997148','1434997078','1434997132','1169514329'].includes(String(x.markId))));
+              if (!isObject(t)) continue;
+              array(t, 'tabModuleList', xs => xs.filter(tm => !isObject(tm) || !['tab1md1','tab1md2','tab1md3','tytab02','tytab03'].includes(String(tm.tabModuleId))));
+              for (const tm of t.tabModuleList || []) if (isObject(tm) && tm.tabModuleId === 'tytab05')
+                array(tm, 'tabModuleAdVerList', xs => xs.filter(x => !isObject(x) || !['1434997149','1434997036','1488146001'].includes(String(x.markId))));
+              // A mixed shortcut module is repeated twice: strip sales destinations in both copies.
+              for (const tm of t.tabModuleList || []) if (isObject(tm) && tm.tabModuleId === 'tab1md4')
+                array(tm, 'tabModuleAdVerList', xs => xs.filter(x => !isObject(x) || !['1434997037','1434997148','1434997078','1434997132','1169514329'].includes(String(x.markId))));
             }
           }
         }
