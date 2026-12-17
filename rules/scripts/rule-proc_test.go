@@ -248,7 +248,7 @@ func TestReportTextEscaping(t *testing.T) {
 
 func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 	root := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(root, "Rules", "data"), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, "rules", "data"), 0755); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("GITHUB_STEP_SUMMARY", "")
@@ -267,7 +267,7 @@ func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 		t.Fatalf("writeReport() error = %v", err)
 	}
 
-	content, err := os.ReadFile(filepath.Join(root, "Rules", "data", "report.md"))
+	content, err := os.ReadFile(filepath.Join(root, "rules", "data", "report.md"))
 	if err != nil {
 		t.Fatalf("read report: %v", err)
 	}
@@ -325,7 +325,7 @@ func TestAppendReportListEscapesHTML(t *testing.T) {
 
 func TestReportListsAreCollapsible(t *testing.T) {
 	root := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(root, "Rules", "data"), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, "rules", "data"), 0755); err != nil {
 		t.Fatal(err)
 	}
 	summary := filepath.Join(root, "step-summary.md")
@@ -366,7 +366,7 @@ func TestReportListsAreCollapsible(t *testing.T) {
 		t.Fatalf("writeReport() error = %v", err)
 	}
 
-	content, err := os.ReadFile(filepath.Join(root, "Rules", "data", "report.md"))
+	content, err := os.ReadFile(filepath.Join(root, "rules", "data", "report.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -480,7 +480,7 @@ func TestConvertLoonRules(t *testing.T) {
 
 func TestWriteLoonOutput(t *testing.T) {
 	root := t.TempDir()
-	path := filepath.Join(root, "Rules", "direct.txt")
+	path := filepath.Join(root, "rules", "direct.txt")
 	data := &dataSet{
 		Path: path,
 		Body: []string{"// retained comment", "DOMAIN,www.example.com", "DOMAIN-SUFFIX,example.com", "GEOIP,CN"},
@@ -495,7 +495,7 @@ func TestWriteLoonOutput(t *testing.T) {
 	if err := writeLoonOutput(root, data, updated); err != nil {
 		t.Fatalf("writeLoonOutput() error = %v", err)
 	}
-	output := filepath.Join(root, "Rules", "direct-loon.txt")
+	output := filepath.Join(root, "rules", "direct-loon.txt")
 	content, err := os.ReadFile(output)
 	if err != nil {
 		t.Fatalf("read Loon output: %v", err)
@@ -563,7 +563,7 @@ func testBool(value bool) *bool { return &value }
 
 func writeTestConfig(t *testing.T, root string, content string) {
 	t.Helper()
-	path := filepath.Join(root, "Rules", "scripts", "config.json")
+	path := filepath.Join(root, "rules", "scripts", "config.json")
 	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
 		t.Fatal(err)
 	}
@@ -639,10 +639,10 @@ func TestValidateConfigRejectsUnsafeAndConflictingPaths(t *testing.T) {
 
 func TestLoadConfigWithHTTPRespectsEnabledAndReportsInvalidURI(t *testing.T) {
 	root := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(root, "Rules", "data"), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, "rules", "data"), 0755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(root, "Rules", "data", "direct.txt"), []byte("DOMAIN,example.com\n"), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "rules", "data", "direct.txt"), []byte("DOMAIN,example.com\n"), 0644); err != nil {
 		t.Fatal(err)
 	}
 	config := `{
@@ -1011,7 +1011,7 @@ func TestHTTPSourceRejectsUnsafeRedirectAndOversizedResponse(t *testing.T) {
 
 func TestWriteSourceReportsPreservesConflictSection(t *testing.T) {
 	root := t.TempDir()
-	path := filepath.Join(root, "Rules", "data", "report.md")
+	path := filepath.Join(root, "rules", "data", "report.md")
 	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
 		t.Fatal(err)
 	}

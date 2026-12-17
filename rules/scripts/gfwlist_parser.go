@@ -270,7 +270,7 @@ func parseGFWListSource(source sourceData, root string, fetchSource func(string)
 // ------ 独立原始数据输出模块 ------
 // 仅保存 GFWList 原始响应和解析结果，不参与主规则处理。
 func writeGFWListData(root string, raw []byte, rules []string) error {
-	base := filepath.Join(root, "Rules", "data", "gfwlist")
+	base := filepath.Join(root, "rules", "data", "gfwlist")
 	if err := writeAtomicFile(filepath.Join(base, "source", "gfwlist.txt"), raw); err != nil {
 		return err
 	}

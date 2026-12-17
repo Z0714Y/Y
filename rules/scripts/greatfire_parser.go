@@ -354,7 +354,7 @@ func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]str
 // ------ 独立原始数据输出模块 ------
 // 独立管理 GreatFire 原始分页快照和解析结果，不参与主规则处理。
 func parseGreatFireSource(source sourceData, root string, validSourceURL func(string) bool) (parsedSource, error) {
-	base := filepath.Join(root, "Rules", "data", "greatfire")
+	base := filepath.Join(root, "rules", "data", "greatfire")
 	snapshotErr := os.MkdirAll(base, 0755)
 	var tempDir string
 	if snapshotErr == nil {

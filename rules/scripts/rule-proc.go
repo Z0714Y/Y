@@ -1801,7 +1801,7 @@ func main() {
 			return "", err
 		}
 		for {
-			if _, e := os.Stat(filepath.Join(d, "Rules", "scripts", "config.json")); e == nil {
+			if _, e := os.Stat(filepath.Join(d, "rules", "scripts", "config.json")); e == nil {
 				return d, nil
 			}
 			p := filepath.Dir(d)
@@ -1889,7 +1889,7 @@ func main() {
 // ------ 报告生成模块 ------
 // 来源报告和冲突报告统一在主流程中生成并写入。
 func reportFilePath(root string) (string, error) {
-	return safePath(root, filepath.Join("Rules", "data", "report.md"))
+	return safePath(root, filepath.Join("rules", "data", "report.md"))
 }
 
 // 将不可信文本安全地放入 Markdown 行内代码。

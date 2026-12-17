@@ -987,7 +987,7 @@ func processV2FlyCategories(sourceDir, root string) (string, []string, error) {
 		}
 		return writeV2FlyFile(path, append(content, '\n'))
 	}
-	baseDir := filepath.Join(root, "Rules", "data", "v2fly")
+	baseDir := filepath.Join(root, "rules", "data", "v2fly")
 	if err := ensureV2FlyDirectory(baseDir); err != nil {
 		return categorySummary, categoryWarnings, err
 	}

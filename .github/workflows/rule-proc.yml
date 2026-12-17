@@ -97,7 +97,7 @@ jobs:
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- Rules
+          git add -A -- rules
 
           if git diff --cached --quiet; then
             if [[ "$FORCE_UPDATE" != true ]]; then
@@ -320,7 +320,7 @@ jobs:
             done
           }
 
-          verify Z0714Y/y "$GH_TOKEN" Rules
+          verify Z0714Y/y "$GH_TOKEN" rules
           verify Z0714Y/r "$R_TOKEN" r-repo
           echo "Both Releases and all eight assets verified."
 

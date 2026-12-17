@@ -281,7 +281,7 @@ jobs:
 
           rm -f geoip/Country.mmdb geoip/cn.mmdb geoip/asn.mmdb
           cp geoip/scripts/publish/*.mmdb geoip/
-          git add -A -- GeoIP
+          git add -A -- geoip
 
           Y_UPDATED=true
           if git diff --cached --quiet; then
