@@ -315,6 +315,7 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
 	if list == nil {
 		return nil, fmt.Errorf("V2Fly included list not found: %s", name)
 	}
+	// 状态 2 表示该列表已解析完成，可直接复用缓存结果；状态 1 表示递归环。
 	if states[name] == 2 {
 		return list.resolved, nil
 	}
@@ -328,10 +329,12 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
 			states[name] = 0
 		}
 	}()
+	// 以规范化规则键去重当前列表及其 include 展开的条目。
 	entries := make(map[string]v2flyRule, len(list.entries))
 	for _, entry := range list.entries {
 		entries[v2flyRuleKey(entry)] = entry
 	}
+	// 递归展开依赖列表，并按 include 声明的属性条件筛选继承规则。
 	for _, include := range list.includes {
 		childEntries, err := resolveV2FlyList(include.name, lists, states)
 		if err != nil {
@@ -344,6 +347,7 @@ func resolveV2FlyList(name string, lists map[string]*v2flyList, states map[strin
 		}
 	}
 	list.resolved = make([]v2flyRule, 0, len(entries))
+	// 读取并校验官方分类文件，记录源文件摘要；单个分类解析错误单独保存。
 	for _, entry := range entries {
 		list.resolved = append(list.resolved, entry)
 	}
@@ -360,6 +364,7 @@ func v2flyRuleKey(rule v2flyRule) string {
 
 // 按官方算法去除冗余子域名；属性规则只与相同属性的父级规则匹配。
 func polishV2FlyEntries(entries []v2flyRule) []v2flyRule {
+	// 先收集所有父级域名，再过滤已被父级覆盖的子域名规则。
 	parents := make(map[string]bool)
 	queued := make([]v2flyRule, 0, len(entries))
 	seen := make(map[string]bool, len(entries))
@@ -383,6 +388,7 @@ func polishV2FlyEntries(entries []v2flyRule) []v2flyRule {
 			queued = append(queued, entry)
 		}
 	}
+	// regexp 和 keyword 不参与域名层级覆盖；domain/full 仅保留最宽有效项。
 	for _, entry := range queued {
 		parent := entry.value
 		if len(entry.attrs) > 0 {
@@ -624,6 +630,7 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
 	}
 	sort.Strings(names)
 	report.Total = len(names)
+	// 按分类名称稳定排序，逐个展开依赖、转换规则并写入解析文件。
 	states := make(map[string]uint8, len(lists))
 	for _, name := range names {
 		key := strings.ToUpper(name)
@@ -661,6 +668,7 @@ func parseV2FlyCategories(sourceDir, parsedDir string, previous v2flyManifest) (
 		report.Issues = append(report.Issues, v2flyCategoryIssue{Name: name, Error: strings.Join(strings.Fields(err.Error()), " ")})
 	}
 	// 只清理上次 manifest 管理且已不属于官方目录的解析文件。
+	// 只清理旧 manifest 明确管理且已从上游目录移除的解析文件。
 	previousFiles := make([]string, 0, len(previous.ParsedFiles))
 	for outputName := range previous.ParsedFiles {
 		previousFiles = append(previousFiles, outputName)
@@ -747,6 +755,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
 		}
 		return nil
 	}
+	// 使用浅克隆和 sparse-checkout 只获取官方 data 目录，避免下载无关仓库内容。
 	uri = strings.TrimSpace(uri)
 	if !validV2FlyURI(uri) {
 		return nil, "", nil, fmt.Errorf("invalid V2Fly GitHub repository URI: %q", uri)
@@ -774,6 +783,7 @@ func RunV2Fly(uri, root string) ([]string, string, []string, error) {
 	if err != nil {
 		return nil, "", categoryWarnings, err
 	}
+	// CN 主规则解析与全量分类快照独立执行；分类快照异常作为警告返回，不丢弃已解析的 CN 规则。
 	categorySummary, snapshotWarnings, snapshotErr := processV2FlyCategories(sourceDir, root)
 	categoryWarnings = append(categoryWarnings, snapshotWarnings...)
 	if snapshotErr != nil {
@@ -987,6 +997,7 @@ func processV2FlyCategories(sourceDir, root string) (string, []string, error) {
 		}
 		return writeV2FlyFile(path, append(content, '\n'))
 	}
+	// 先准备临时 source 目录并完成替换，再解析分类和更新 manifest。
 	baseDir := filepath.Join(root, "rules", "data", "v2fly")
 	if err := ensureV2FlyDirectory(baseDir); err != nil {
 		return categorySummary, categoryWarnings, err
