@@ -84,7 +84,6 @@ jobs:
           if [ -s "$CHANGELOG_FILE" ]; then
             PUBLIC_LOG_KEYS=(dd ke ru)
             while IFS=$'\t' read -r KEY SOURCE STATUS NAME DIFF_PATH RELATIVE_PATH; do
-              [[ "$KEY" == "dd" || "$KEY" == "ke" || "$KEY" == "ru" ]] || continue
               [[ " ${PUBLIC_LOG_KEYS[*]} " == *" $KEY "* ]] || continue
               if [[ -n "$DIFF_PATH" && "$DIFF_PATH" != "-" && -f "$DIFF_PATH" ]]; then
                 DIFF_FILE="$(mktemp "$PENDING_DIR/diff-XXXXXX.patch")"
