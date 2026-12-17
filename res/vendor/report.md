@@ -1,9 +1,9 @@
-生成时间：2026-12-17 16:53:16（北京时间 UTC+8）
+生成时间：2026-12-17 19:06:38（北京时间 UTC+8）
 
 ## 统计
 
 目录 23 · 资源 1316 · 插件 275 · 脚本 811 · 其他 230
-新增 0 · 更新 0 · 删除 0 · 无变化 904
+新增 0 · 更新 1 · 删除 0 · 无变化 903
 下载失败 412 · 写入失败 0 · 格式化失败 0 · 上游空文件 0
 
 ## 异常
@@ -426,4 +426,69 @@
 
 ## 更新
 
-无
+- 原始 res/vendor/source/Hey-sayiwanna/config/TaobaoFlashPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,11 +1,11 @@
+ #!name=Hey淘宝闪购！
+-#!desc=v28：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
++#!desc=v29：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
+ #!author=Hey-sayiwanna
+ #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+ #!icon=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
+ #!category=Surge去广告
+ #!date=2026-12-17
+-#!version=28
++#!version=29
+ 
+ [Rule]
+ # 私有长连接与 QUIC：逼核心网关走 HTTPS（只拦这几个网关，不一刀切 ele.me）
+@@ -23,6 +23,8 @@
+ AND,((DOMAIN,alsc-config.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+ AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+ AND,((DOMAIN,acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
++# v29：我的淘宝、淘宝设置页在 trade-acs 上；这里也逼它走 HTTPS，免得私有协议连接先撞上下面的 taobao.com 直连（Loon 插件顺序不对时我的淘宝去广告、去广告设置入口都不生效）
++AND,((DOMAIN,trade-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+ AND,((DOMAIN,openacs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+ # 阿里 HTTPDNS（AMDC）、广告图 CDN、监控埋点
+ DOMAIN,o2oad.elemecdn.com,REJECT-NO-DROP,pre-matching
+
+```
+</details>
+- 处理 res/vendor/parsed/Hey-sayiwanna/config/TaobaoFlashPure.sgmodule · 更新成功
+<details>
+<summary>展开差异</summary>
+
+```diff
+--- 旧版
++++ 新版
+@@ -1,11 +1,11 @@
+ #!name=Hey淘宝闪购！
+-#!desc=v28：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
++#!desc=v29：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
+ #!author=Hey-sayiwanna
+ #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+ #!icon=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
+ #!category=Surge去广告
+ #!date=2026-12-17
+-#!version=28
++#!version=29
+ 
+ [Rule]
+ # 私有长连接与 QUIC：逼核心网关走 HTTPS（只拦这几个网关，不一刀切 ele.me）
+@@ -23,6 +23,8 @@
+ AND,((DOMAIN,alsc-config.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+ AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+ AND,((DOMAIN,acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
++# v29：我的淘宝、淘宝设置页在 trade-acs 上；这里也逼它走 HTTPS，免得私有协议连接先撞上下面的 taobao.com 直连（Loon 插件顺序不对时我的淘宝去广告、去广告设置入口都不生效）
++AND,((DOMAIN,trade-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+ AND,((DOMAIN,openacs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+ # 阿里 HTTPDNS（AMDC）、广告图 CDN、监控埋点
+ DOMAIN,o2oad.elemecdn.com,REJECT-NO-DROP,pre-matching
+
+```
+</details>
