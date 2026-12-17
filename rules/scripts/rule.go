@@ -2216,6 +2216,7 @@ func escapeWorkflowCommand(value string, property bool) string {
 	return value
 }
 
+// 将单条异常写入 GitHub Actions 日志，并保留标题和消息边界。
 func writeGitHubWarning(title, message string) {
 	fmt.Printf("::warning title=%s::%s\n", escapeWorkflowCommand(title, true), escapeWorkflowCommand(message, false))
 }
