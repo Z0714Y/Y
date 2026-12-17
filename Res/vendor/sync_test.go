@@ -100,6 +100,33 @@ func TestSyncOne(t *testing.T) {
 	}
 }
 
+func TestWriteDiffUsesSafeFence(t *testing.T) {
+	tests := []struct {
+		name  string
+		diff  string
+		fence string
+	}{
+		{name: "no backticks", diff: "@@\n+plain text\n", fence: "```"},
+		{name: "three backticks", diff: "@@\n+const value = ```;\n", fence: "````"},
+		{name: "four backticks", diff: "@@\n+const value = ````;\n", fence: "`````"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			file := filepath.Join(t.TempDir(), "diff.patch")
+			if err := os.WriteFile(file, []byte(tt.diff), 0600); err != nil {
+				t.Fatal(err)
+			}
+			var b strings.Builder
+			writeDiff(&b, file)
+			got := b.String()
+			if !strings.Contains(got, "\n"+tt.fence+"diff\n") ||
+				!strings.Contains(got, "\n"+tt.fence+"\n</details>") {
+				t.Fatalf("writeDiff() did not use matching safe fence %q: %s", tt.fence, got)
+			}
+		})
+	}
+}
+
 func TestSyncFileKeepsLocalFileWhenUpstreamJSIsEmpty(t *testing.T) {
 	oldDir, err := os.Getwd()
 	if err != nil {
