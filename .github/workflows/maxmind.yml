@@ -247,7 +247,7 @@ jobs:
             fi
             git commit --allow-empty -m "Force update MaxMind sources"
           else
-            bash repo-maint.sh commit "Update MaxMind"
+            bash repomaint.sh commit "Update MaxMind"
           fi
 
           for attempt in 1 2 3 4 5; do
