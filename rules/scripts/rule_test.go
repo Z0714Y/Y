@@ -18,6 +18,7 @@ func silenceRuleProcLog(t *testing.T) {
 	t.Cleanup(func() { writeLog = oldLog })
 }
 
+// 验证自定义规则去重。
 func TestDeduplicateCustomRules(t *testing.T) {
 	silenceRuleProcLog(t)
 	data := &dataSet{
@@ -36,6 +37,7 @@ func TestDeduplicateCustomRules(t *testing.T) {
 	}
 }
 
+// 验证重复事件处理结果具有确定性。
 func TestDeduplicateDuplicateEventsAreDeterministic(t *testing.T) {
 	silenceRuleProcLog(t)
 	data := &dataSet{
@@ -55,6 +57,7 @@ func TestDeduplicateDuplicateEventsAreDeterministic(t *testing.T) {
 	}
 }
 
+// 验证域名规则去重时保留必要覆盖范围。
 func TestDeduplicateCustomDomainCoverage(t *testing.T) {
 	silenceRuleProcLog(t)
 	data := &dataSet{
@@ -73,6 +76,7 @@ func TestDeduplicateCustomDomainCoverage(t *testing.T) {
 	}
 }
 
+// 验证 IP 规则去重时保留必要覆盖范围。
 func TestDeduplicateCustomIPCoverage(t *testing.T) {
 	silenceRuleProcLog(t)
 	data := &dataSet{
@@ -91,6 +95,7 @@ func TestDeduplicateCustomIPCoverage(t *testing.T) {
 	}
 }
 
+// 验证自定义规则与远程规则之间的去重。
 func TestDeduplicateCustomRuleAgainstRemote(t *testing.T) {
 	silenceRuleProcLog(t)
 	data := &dataSet{
@@ -112,6 +117,7 @@ func TestDeduplicateCustomRuleAgainstRemote(t *testing.T) {
 	}
 }
 
+// 验证远程来源优先级。
 func TestRemoteSourcePriority(t *testing.T) {
 	silenceRuleProcLog(t)
 	data := &dataSet{
@@ -137,6 +143,7 @@ func TestRemoteSourcePriority(t *testing.T) {
 	}
 }
 
+// 验证规则正文合并与排序。
 func TestPrepareBodyMergesAndSortsRules(t *testing.T) {
 	data := &dataSet{
 		Sections: []section{{Comments: []string{"// retained comment"}}},
@@ -163,6 +170,7 @@ func TestPrepareBodyMergesAndSortsRules(t *testing.T) {
 	}
 }
 
+// 验证规则必须符合标准化格式。
 func TestValidRuleRequiresNormalizedFormat(t *testing.T) {
 	tests := []struct {
 		rule string
@@ -181,6 +189,7 @@ func TestValidRuleRequiresNormalizedFormat(t *testing.T) {
 	}
 }
 
+// 验证规则构造辅助函数。
 func TestBuildRuleHelpers(t *testing.T) {
 	_, domainOf, ipOf, ancestors := buildRuleHelpers()
 	if got := domainOf("DOMAIN-SUFFIX,Sub.Example.com"); got != "sub.example.com" {
@@ -196,6 +205,7 @@ func TestBuildRuleHelpers(t *testing.T) {
 	}
 }
 
+// 验证来源 URL 校验。
 func TestSourceURLValidation(t *testing.T) {
 	valid := buildHTTPHelpers().validSourceURL
 	tests := []struct {
@@ -215,6 +225,7 @@ func TestSourceURLValidation(t *testing.T) {
 	}
 }
 
+// 验证规则排序。
 func TestSortRules(t *testing.T) {
 	rules := []string{
 		"IP-CIDR,192.0.2.0/24",
@@ -234,6 +245,7 @@ func TestSortRules(t *testing.T) {
 	}
 }
 
+// 验证报告文本转义。
 func TestReportTextEscaping(t *testing.T) {
 	if got, want := escapeWorkflowCommand("a:b,c%\r\n", true), "a%3Ab%2Cc%25%0D%0A"; got != want {
 		t.Fatalf("escapeWorkflowCommand() = %q, want %q", got, want)
@@ -246,6 +258,7 @@ func TestReportTextEscaping(t *testing.T) {
 	}
 }
 
+// 验证报告包含自定义规则清理说明。
 func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 	root := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(root, "rules", "data"), 0755); err != nil {
@@ -283,6 +296,7 @@ func TestWriteReportIncludesCustomCleanupInstruction(t *testing.T) {
 	}
 }
 
+// 验证报告列表追加。
 func TestAppendReportList(t *testing.T) {
 	for _, tc := range []struct {
 		name    string
@@ -309,6 +323,7 @@ func TestAppendReportList(t *testing.T) {
 	}
 }
 
+// 验证报告列表正确转义 HTML。
 func TestAppendReportListEscapesHTML(t *testing.T) {
 	lines := []string{}
 	appendReportList(&lines, []string{`<img src=x onerror=alert(1)> & "quote" 'single'`})
@@ -323,6 +338,7 @@ func TestAppendReportListEscapesHTML(t *testing.T) {
 	}
 }
 
+// 验证报告列表使用可折叠结构。
 func TestReportListsAreCollapsible(t *testing.T) {
 	root := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(root, "rules", "data"), 0755); err != nil {
@@ -446,6 +462,7 @@ func TestReportListsAreCollapsible(t *testing.T) {
 	}
 }
 
+// 验证规则转换为 Loon 格式。
 func TestConvertLoonRules(t *testing.T) {
 	input := []string{
 		"DOMAIN,www.example.com",
@@ -478,6 +495,7 @@ func TestConvertLoonRules(t *testing.T) {
 	}
 }
 
+// 验证 Loon 规则文件写入。
 func TestWriteLoonOutput(t *testing.T) {
 	root := t.TempDir()
 	path := filepath.Join(root, "rules", "direct.txt")
@@ -518,6 +536,7 @@ func TestWriteLoonOutput(t *testing.T) {
 	}
 }
 
+// 验证不同来源顺序下的远程规则覆盖关系。
 func TestRemoteCoverageAcrossSourceOrder(t *testing.T) {
 	silenceRuleProcLog(t)
 	data := &dataSet{
@@ -545,6 +564,7 @@ func TestRemoteCoverageAcrossSourceOrder(t *testing.T) {
 	}
 }
 
+// 验证比较前输出内容标准化。
 func TestNormalizeOutputForCompare(t *testing.T) {
 	old := "# NAME: proxy.txt\n# UPDATED: old\n# ADDED: 2\n# REMOVED: 1\n# TOTAL: 10\n\n# UPDATED: body-old\nDOMAIN,example.com"
 	current := "# NAME: proxy.txt\n# UPDATED: new\n# ADDED: 0\n# REMOVED: 0\n# TOTAL: 10\n\n# UPDATED: body-new\nDOMAIN,example.com"
@@ -572,6 +592,7 @@ func writeTestConfig(t *testing.T, root string, content string) {
 	}
 }
 
+// 验证配置结构与字段校验。
 func TestParseConfigValidation(t *testing.T) {
 	valid := `{"input":[{"name":"local","type":"custom_parser.go","target":"direct","enabled":true,"args":{"path":"rules/data/direct-custom.txt"}}],"output":[{"target":"direct","args":{"path":"rules/direct.txt"}}]}`
 	tests := []struct {
@@ -598,6 +619,7 @@ func TestParseConfigValidation(t *testing.T) {
 	}
 }
 
+// 验证配置拒绝目录穿越及冲突路径。
 func TestValidateConfigRejectsUnsafeAndConflictingPaths(t *testing.T) {
 	root := t.TempDir()
 	base := func() configFile {
@@ -637,6 +659,7 @@ func TestValidateConfigRejectsUnsafeAndConflictingPaths(t *testing.T) {
 	}
 }
 
+// 验证 HTTP 来源遵循 enabled 设置并报告非法 URI。
 func TestLoadConfigWithHTTPRespectsEnabledAndReportsInvalidURI(t *testing.T) {
 	root := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(root, "rules", "data"), 0755); err != nil {
@@ -680,6 +703,7 @@ func TestLoadConfigWithHTTPRespectsEnabledAndReportsInvalidURI(t *testing.T) {
 	}
 }
 
+// 验证安全路径拒绝目录穿越和符号链接。
 func TestSafePathRejectsTraversalAndSymlinks(t *testing.T) {
 	root := t.TempDir()
 	if _, err := safePath(root, "../outside"); err == nil {
@@ -701,6 +725,7 @@ func TestSafePathRejectsTraversalAndSymlinks(t *testing.T) {
 	}
 }
 
+// 验证原子写入替换文件内容。
 func TestWriteAtomicFileReplacesContent(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "nested", "rules.txt")
 	if err := writeAtomicFile(path, []byte("first\n")); err != nil {
@@ -725,6 +750,7 @@ func TestWriteAtomicFileReplacesContent(t *testing.T) {
 	}
 }
 
+// 验证输出统计及文件头生成。
 func TestCalculateOutputStatisticsAndHeader(t *testing.T) {
 	data := &dataSet{
 		Entries: []entry{
@@ -764,6 +790,7 @@ func TestCalculateOutputStatisticsAndHeader(t *testing.T) {
 	}
 }
 
+// 验证规则输出文件包含文件头和规则正文。
 func TestWriteOutputFileWritesHeaderAndRules(t *testing.T) {
 	silenceRuleProcLog(t)
 	path := filepath.Join(t.TempDir(), "direct.txt")
@@ -790,6 +817,7 @@ func TestWriteOutputFileWritesHeaderAndRules(t *testing.T) {
 	}
 }
 
+// 验证 HTTP 来源请求及响应处理。
 func TestHTTPSourceFetch(t *testing.T) {
 	var requests int
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -828,6 +856,7 @@ func TestHTTPSourceFetch(t *testing.T) {
 	}
 }
 
+// 验证本地数据与 GeoIP 数据合并。
 func TestBuildDataWithHTTPCombinesLocalAndGeoIP(t *testing.T) {
 	root := t.TempDir()
 	loaded := map[string]sourceData{
@@ -874,6 +903,7 @@ func TestBuildDataWithHTTPCombinesLocalAndGeoIP(t *testing.T) {
 	}
 }
 
+// 验证本地输入缺失时 HTTP 配置加载行为。
 func TestLoadConfigWithHTTPMissingLocalInput(t *testing.T) {
 	root := t.TempDir()
 	config := `{
@@ -901,6 +931,7 @@ func TestLoadConfigWithHTTPMissingLocalInput(t *testing.T) {
 	}
 }
 
+// 验证单个来源失败不会中断其他来源处理。
 func TestBuildDataWithHTTPContinuesAfterSourceFailure(t *testing.T) {
 	root := t.TempDir()
 	loaded := map[string]sourceData{
@@ -942,6 +973,7 @@ func TestBuildDataWithHTTPContinuesAfterSourceFailure(t *testing.T) {
 	}
 }
 
+// 验证无变化时跳过写入并遵循强制写入参数。
 func TestWriteOutputFileSkipsUnchangedAndHonorsForce(t *testing.T) {
 	silenceRuleProcLog(t)
 	path := filepath.Join(t.TempDir(), "direct.txt")
@@ -985,6 +1017,7 @@ func TestWriteOutputFileSkipsUnchangedAndHonorsForce(t *testing.T) {
 	}
 }
 
+// 验证拒绝不安全重定向及超限 HTTP 响应。
 func TestHTTPSourceRejectsUnsafeRedirectAndOversizedResponse(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
@@ -1009,6 +1042,7 @@ func TestHTTPSourceRejectsUnsafeRedirectAndOversizedResponse(t *testing.T) {
 	}
 }
 
+// 验证来源报告更新时保留冲突区段。
 func TestWriteSourceReportsPreservesConflictSection(t *testing.T) {
 	root := t.TempDir()
 	path := filepath.Join(root, "rules", "data", "report.md")
@@ -1045,6 +1079,7 @@ func TestWriteSourceReportsPreservesConflictSection(t *testing.T) {
 	}
 }
 
+// 验证来源按目标类型和配置顺序筛选。
 func TestBuildDataWithHTTPFiltersSourcesByTargetAndOrder(t *testing.T) {
 	root := t.TempDir()
 	loaded := map[string]sourceData{
@@ -1094,6 +1129,7 @@ func TestBuildDataWithHTTPFiltersSourcesByTargetAndOrder(t *testing.T) {
 	}
 }
 
+// 验证本地来源部分成功时正确记录状态。
 func TestBuildDataWithHTTPMarksLocalSourcePartiallySuccessful(t *testing.T) {
 	root := t.TempDir()
 	loaded := map[string]sourceData{
