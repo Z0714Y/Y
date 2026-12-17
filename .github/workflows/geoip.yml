@@ -180,65 +180,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
-          Y_AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          R_AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$R_TOKEN" | base64 -w0)"
+          source "$GITHUB_WORKSPACE/common.sh"
           WORK_DIR="$(mktemp -d)"
           R_DIR="$WORK_DIR/r"
           trap 'rm -rf "$WORK_DIR"' EXIT
 
-          git_y() { git -c http.extraheader="$Y_AUTH" "$@"; }
-          git_r() { git -c http.extraheader="$R_AUTH" "$@"; }
+          git_y() { git_auth "$GH_TOKEN" "$@"; }
+          git_r() { git_auth "$R_TOKEN" "$@"; }
           gh_y() { GH_TOKEN="$GH_TOKEN" gh "$@"; }
           gh_r() { GH_TOKEN="$R_TOKEN" gh "$@"; }
 
           remote_sha() {
-            git -C "$1" -c http.extraheader="$2" ls-remote origin "refs/heads/$3" |
+            git_auth "$2" -C "$1" ls-remote origin "refs/heads/$3" |
               awk 'NR == 1 { print $1 }'
-          }
-
-          verify_assets() {
-            local repo="$1" token="$2" tag="$3" dir="$4" expected_count actual_count metadata
-            local path name id digest expected file
-
-            metadata="$(GH_TOKEN="$token" gh api "repos/$repo/releases/tags/$tag")"
-            [[ "$(jq -r '.draft' <<<"$metadata")" == false ]] || {
-              echo "Release is still a draft: $repo/$tag" >&2
-              return 1
-            }
-
-            expected_count="$(find "$dir" -maxdepth 1 -type f -name '*.mmdb' | wc -l)"
-            actual_count="$(jq '[.assets[] | select(.state == "uploaded")] | length' <<<"$metadata")"
-            [[ "$expected_count" -gt 0 && "$actual_count" == "$expected_count" ]] || {
-              echo "Unexpected Release asset count: $repo/$tag (expected $expected_count, found $actual_count)" >&2
-              return 1
-            }
-
-            for path in "$dir"/*.mmdb; do
-              name="$(basename "$path")"
-              id="$(jq -r --arg name "$name" '[.assets[] | select(.name == $name and .state == "uploaded")][0].id // empty' <<<"$metadata")"
-              digest="$(jq -r --arg name "$name" '[.assets[] | select(.name == $name)][0].digest // empty' <<<"$metadata")"
-              [[ "$id" =~ ^[0-9]+$ ]] || {
-                echo "Missing Release asset: $repo/$name" >&2
-                return 1
-              }
-
-              expected="sha256:$(sha256sum "$path" | awk '{print $1}')"
-              if [[ -n "$digest" ]]; then
-                [[ "$digest" == "$expected" ]] || {
-                  echo "Release asset digest mismatch: $repo/$name" >&2
-                  return 1
-                }
-              else
-                file="$WORK_DIR/$(basename "$repo")-$name"
-                GH_TOKEN="$token" gh api "repos/$repo/releases/assets/$id" \
-                  -H "Accept: application/octet-stream" > "$file"
-                [[ "sha256:$(sha256sum "$file" | awk '{print $1}')" == "$expected" ]] || {
-                  echo "Release asset content mismatch: $repo/$name" >&2
-                  return 1
-                }
-              fi
-            done
           }
 
           compgen -G "geoip/scripts/publish/*.mmdb" >/dev/null || {
@@ -263,8 +217,7 @@ jobs:
           }
 
           # 更新 Y/main/geoip，只提交 GeoIP 目录，不重写共享主分支历史。
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git_identity
 
           rm -f geoip/cn.mmdb geoip/asn.mmdb
           cp geoip/scripts/publish/*.mmdb geoip/
@@ -312,8 +265,7 @@ jobs:
 
           # 将两个数据库同步到 R/main 根目录，保留 LICENSE 等其他文件。
           git_r clone "https://github.com/$R_REPO.git" "$R_DIR"
-          git -C "$R_DIR" config user.name "github-actions[bot]"
-          git -C "$R_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git_identity "$R_DIR"
 
           R_FILES=()
           for name in cn.mmdb asn.mmdb; do
@@ -372,15 +324,7 @@ jobs:
 
           # 两个仓库共用版本号，避免同一次发布出现不同 Tag。
           VERSION="$(TZ=Asia/Shanghai date +%Y.%m.%d-%H.%M.%S)"
-          max_count() {
-            GH_TOKEN="$2" gh api --paginate "repos/$1/git/matching-refs/tags/GeoIP-" --jq '.[].ref' |
-              awk -F- '$1 == "refs/tags/GeoIP" && $2 ~ /^[0-9][0-9][0-9][0-9][.][0-9][0-9][.][0-9][0-9]$/ && $3 ~ /^[0-9][0-9][.][0-9][0-9][.][0-9][0-9]$/ && $4 ~ /^[0-9]+$/ && $4 + 0 > max { max = $4 + 0 } END { print max + 1 }'
-          }
-          Y_COUNT="$(max_count "$Y_REPO" "$GH_TOKEN")"
-          R_COUNT="$(max_count "$R_REPO" "$R_TOKEN")"
-          COUNT="$Y_COUNT"
-          (( R_COUNT <= COUNT )) || COUNT="$R_COUNT"
-          TAG="GeoIP-$VERSION-$COUNT"
+          TAG="$(release_tag GeoIP "$VERSION" "$Y_REPO" "$GH_TOKEN" "$R_REPO" "$R_TOKEN")"
 
           NOTES="Build time: $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S CST')"
           for name in cn.mmdb asn.mmdb; do
@@ -397,12 +341,12 @@ jobs:
           # 发布 Y Release；R 仅在其分支发生变化或手动强制时发布。
           gh_y release create "$TAG" "${RELEASE_ASSETS[@]}" \
             --repo "$Y_REPO" --target "$Y_NEW_SHA" --title "$TAG" --notes "$NOTES"
-          verify_assets "$Y_REPO" "$GH_TOKEN" "$TAG" geoip/scripts/release
+          verify_release_assets "$Y_REPO" "$GH_TOKEN" "$TAG" "${RELEASE_ASSETS[@]}"
 
           if [[ "$Y_UPDATED" == true || "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
             gh_r release create "$TAG" "${RELEASE_ASSETS[@]}" \
               --repo "$R_REPO" --target "$R_NEW_SHA" --title "$TAG" --notes "$NOTES"
-            verify_assets "$R_REPO" "$R_TOKEN" "$TAG" geoip/scripts/release
+            verify_release_assets "$R_REPO" "$R_TOKEN" "$TAG" "${RELEASE_ASSETS[@]}"
 
             for path in "${RELEASE_ASSETS[@]}"; do
               name="$(basename "$path")"
