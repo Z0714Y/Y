@@ -83,13 +83,13 @@
     {
       "target": "proxy",
       "args": {
-        "path": "rules/Proxy.txt"
+        "path": "rules/proxy.txt"
       }
     },
     {
       "target": "direct",
       "args": {
-        "path": "rules/Direct.txt"
+        "path": "rules/direct.txt"
       }
     }
   ]
