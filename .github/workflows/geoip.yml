@@ -9,7 +9,7 @@ on:
     paths:
       - "geoip/**"
       - ".github/workflows/geoip.yml"
-      - "repo-maint.sh"
+      - "repomaint.sh"
 
 permissions:
   contents: write
@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           test -z "$(gofmt -l geoip/scripts)"
-          bash -n repo-maint.sh
+          bash -n repomaint.sh
           ruby -ryaml -e 'w = YAML.load_file(ARGV[0]); s = w.dig("jobs", "build", "steps").find { |x| x["id"] == "publish" }; abort "publish step missing" unless s; print s.fetch("run")' .github/workflows/geoip.yml > "$RUNNER_TEMP/geoip-publish.sh"
           bash -n "$RUNNER_TEMP/geoip-publish.sh"
 
@@ -291,7 +291,7 @@ jobs:
               Y_UPDATED=false
             fi
           else
-            bash repo-maint.sh commit "Update GeoIP"
+            bash repomaint.sh commit "Update GeoIP"
           fi
           Y_NEW_SHA="$(git rev-parse HEAD)"
 
@@ -349,7 +349,7 @@ jobs:
               R_UPDATED=false
             fi
           else
-            bash "$GITHUB_WORKSPACE/repo-maint.sh" commit "Sync GeoIP" "$R_DIR"
+            bash "$GITHUB_WORKSPACE/repomaint.sh" commit "Sync GeoIP" "$R_DIR"
           fi
           R_NEW_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
 
@@ -440,5 +440,5 @@ jobs:
           R_TOKEN: ${{ secrets.TOKEN }}
         run: |
           set -euo pipefail
-          bash repo-maint.sh releases --repo Z0714Y/y --project geoip
-          GH_TOKEN="$R_TOKEN" bash repo-maint.sh releases --repo Z0714Y/r --project geoip
+          bash repomaint.sh releases --repo Z0714Y/y --project geoip
+          GH_TOKEN="$R_TOKEN" bash repomaint.sh releases --repo Z0714Y/r --project geoip
