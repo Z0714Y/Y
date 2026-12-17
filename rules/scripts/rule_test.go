@@ -11,6 +11,7 @@ import (
 	"testing"
 )
 
+// silenceRuleProcLog 在测试期间屏蔽规则处理日志，并在结束时恢复输出目标。
 func silenceRuleProcLog(t *testing.T) {
 	t.Helper()
 	oldLog := writeLog
@@ -579,8 +580,10 @@ func TestNormalizeOutputForCompare(t *testing.T) {
 	}
 }
 
+// testBool 返回布尔值指针，用于构造可选配置字段。
 func testBool(value bool) *bool { return &value }
 
+// writeTestConfig 将测试配置写入临时仓库目录。
 func writeTestConfig(t *testing.T, root string, content string) {
 	t.Helper()
 	path := filepath.Join(root, "rules", "scripts", "config.json")
