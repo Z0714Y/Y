@@ -2,9 +2,9 @@
 # 1. 功能目标
 #  根据配置的上游数据和本地自定义规则，生成代理规则、直连规则及各数据源解析报告。
 # 2. 数据来源
-#  以 Rules/scripts/config.json 中启用且被输出引用的输入源为准。
+#  以 rules/scripts/config.json 中启用且被输出引用的输入源为准。
 # 3. 处理流程
-#  使用 Go 构建 Rules/scripts 目录；GFWList、GreatFire、V2Fly 分别由根目录中的专用解析器处理，其他远程规则源由 custom_parser.go 自动识别格式。
+#  使用 Go 构建 rules/scripts 目录；GFWList、GreatFire、V2Fly 分别由根目录中的专用解析器处理，其他远程规则源由 custom_parser.go 自动识别格式。
 #  上游规则优先于自定义规则；统一去重、排序，并记录重复、覆盖及无效规则。
 # 4. 输出结果
 #  生成通用规则文件及对应的 Loon 简写文件、V2Fly 全量分类数据和处理报告；内容变化时提交并推送到 Y/main，随后同步四个规则文件到 R/main 根目录。
@@ -43,14 +43,14 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27.4'
-          cache-dependency-path: Rules/scripts/go.sum
+          cache-dependency-path: rules/scripts/go.sum
 
       - name: Test Go modules
-        working-directory: Rules/scripts
+        working-directory: rules/scripts
         run: go test ./...
 
       - name: Vet Go modules
-        working-directory: Rules/scripts
+        working-directory: rules/scripts
         run: go vet ./...
 
   update:
@@ -70,16 +70,16 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27.4'
-          cache-dependency-path: Rules/scripts/go.sum
+          cache-dependency-path: rules/scripts/go.sum
 
       - name: Verify Go modules
-        working-directory: Rules/scripts
+        working-directory: rules/scripts
         run: |
           go mod tidy -diff
           go mod verify
 
       - name: Build Go program
-        working-directory: Rules/scripts
+        working-directory: rules/scripts
         run: go build -o /tmp/rule-generator .
 
       - name: Generate rules
@@ -129,7 +129,7 @@ jobs:
       - name: Checkout R main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Z0714Y/R
+          repository: Z0714Y/r
           ref: main
           token: ${{ secrets.TOKEN }}
           persist-credentials: false
@@ -157,14 +157,14 @@ jobs:
           git -C r-repo checkout -B main FETCH_HEAD
 
           # 检查源文件并复制到 R/main 根目录。
-          for file in Direct.txt Proxy.txt Direct-loon.txt Proxy-loon.txt; do
-            test -s "Rules/$file"
-            cp "Rules/$file" "r-repo/$file"
+          for file in direct.txt proxy.txt direct-loon.txt proxy-loon.txt; do
+            test -s "rules/$file"
+            cp "rules/$file" "r-repo/$file"
           done
 
           git -C r-repo config user.name "github-actions[bot]"
           git -C r-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C r-repo add -- Direct.txt Proxy.txt Direct-loon.txt Proxy-loon.txt
+          git -C r-repo add -- direct.txt proxy.txt direct-loon.txt proxy-loon.txt
 
           echo "committed=false" >> "$GITHUB_OUTPUT"
 
@@ -230,8 +230,8 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="$(TZ=Asia/Shanghai date +%Y.%m.%d-%H.%M.%S)"
-          Y_COUNT="$(gh api --paginate "repos/Z0714Y/Y/git/matching-refs/tags/Rules-" --jq '.[] | select(.ref | test("^refs/tags/Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) | .ref' | awk -F '[-.]' 'NF == 8 && $8 ~ /^[0-9]+$/ && $8 + 0 > max { max = $8 + 0 } END { print max + 1 }')"
-          R_COUNT="$(GH_TOKEN="$R_TOKEN" gh api --paginate "repos/Z0714Y/R/git/matching-refs/tags/Rules-" --jq '.[] | select(.ref | test("^refs/tags/Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) | .ref' | awk -F '[-.]' 'NF == 8 && $8 ~ /^[0-9]+$/ && $8 + 0 > max { max = $8 + 0 } END { print max + 1 }')"
+          Y_COUNT="$(gh api --paginate "repos/Z0714Y/y/git/matching-refs/tags/Rules-" --jq '.[] | select(.ref | test("^refs/tags/Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) | .ref' | awk -F '[-.]' 'NF == 8 && $8 ~ /^[0-9]+$/ && $8 + 0 > max { max = $8 + 0 } END { print max + 1 }')"
+          R_COUNT="$(GH_TOKEN="$R_TOKEN" gh api --paginate "repos/Z0714Y/r/git/matching-refs/tags/Rules-" --jq '.[] | select(.ref | test("^refs/tags/Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$")) | .ref' | awk -F '[-.]' 'NF == 8 && $8 ~ /^[0-9]+$/ && $8 + 0 > max { max = $8 + 0 } END { print max + 1 }')"
           COUNT="$Y_COUNT"
           if (( R_COUNT > COUNT )); then COUNT="$R_COUNT"; fi
           TAG="Rules-$VERSION-$COUNT"
@@ -249,8 +249,8 @@ jobs:
           TITLE: ${{ steps.release_version.outputs.title }}
           TARGET: ${{ steps.release_version.outputs.commit }}
         run: |
-          gh release create "$TAG" Rules/Direct.txt Rules/Proxy.txt Rules/Direct-loon.txt Rules/Proxy-loon.txt \
-            --repo Z0714Y/Y \
+          gh release create "$TAG" rules/direct.txt rules/proxy.txt rules/direct-loon.txt rules/proxy-loon.txt \
+            --repo Z0714Y/y \
             --target "$TARGET" \
             --title "$TITLE" \
             --notes "本次发布包含更新后的通用规则文件及 Loon 简写规则文件。"
@@ -265,8 +265,8 @@ jobs:
         shell: bash
         run: |
           TARGET="$(git -C r-repo rev-parse HEAD)"
-          gh release create "$TAG" r-repo/Direct.txt r-repo/Proxy.txt r-repo/Direct-loon.txt r-repo/Proxy-loon.txt \
-            --repo Z0714Y/R \
+          gh release create "$TAG" r-repo/direct.txt r-repo/proxy.txt r-repo/direct-loon.txt r-repo/proxy-loon.txt \
+            --repo Z0714Y/r \
             --target "$TARGET" \
             --title "$TITLE" \
             --notes "本次发布包含更新后的通用规则文件及 Loon 简写规则文件。"
@@ -294,7 +294,7 @@ jobs:
               return 1
             }
 
-            for name in Direct.txt Proxy.txt Direct-loon.txt Proxy-loon.txt; do
+            for name in direct.txt proxy.txt direct-loon.txt proxy-loon.txt; do
               path="$dir/$name"
               test -s "$path"
               id="$(jq -r --arg name "$name" '[.assets[] | select(.name == $name and .state == "uploaded")][0].id // empty' <<<"$metadata")"
@@ -320,8 +320,8 @@ jobs:
             done
           }
 
-          verify Z0714Y/Y "$GH_TOKEN" Rules
-          verify Z0714Y/R "$R_TOKEN" r-repo
+          verify Z0714Y/y "$GH_TOKEN" Rules
+          verify Z0714Y/r "$R_TOKEN" r-repo
           echo "Both Releases and all eight assets verified."
 
       - name: Keep only the latest Rules Release
@@ -337,8 +337,8 @@ jobs:
           R_TOKEN: ${{ secrets.TOKEN }}
         run: |
           set -euo pipefail
-          bash repo-maint.sh releases --repo Z0714Y/Y --project rules
-          GH_TOKEN="$R_TOKEN" bash repo-maint.sh releases --repo Z0714Y/R --project rules
+          bash repo-maint.sh releases --repo Z0714Y/y --project rules
+          GH_TOKEN="$R_TOKEN" bash repo-maint.sh releases --repo Z0714Y/r --project rules
 
       - name: Release Summary
         if: always() && steps.release_version.outcome == 'success'

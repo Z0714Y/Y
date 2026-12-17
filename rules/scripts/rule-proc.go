@@ -1443,7 +1443,7 @@ func parseConfig(data []byte) (configFile, error) {
 // validateConfig 校验输入、输出字段及路径关系。
 func validateConfig(root string, cfg configFile) ([]outputConfig, error) {
 	sourceTypePattern := regexp.MustCompile("^[a-z][a-z0-9_]*$")
-	configPath, err := safePath(root, "Rules/scripts/config.json")
+	configPath, err := safePath(root, "rules/scripts/config.json")
 	if err != nil {
 		return nil, err
 	}
@@ -1514,7 +1514,7 @@ func validateConfig(root string, cfg configFile) ([]outputConfig, error) {
 	}
 	// 检查输出路径是否与输入、配置文件或受保护目录冲突。
 	protectedDirs := make([]string, 0, 3)
-	for _, relative := range []string{"Rules/scripts", "Rules/reports", "Rules/data/v2fly"} {
+	for _, relative := range []string{"rules/scripts", "rules/reports", "rules/data/v2fly"} {
 		protected, err := safePath(root, relative)
 		if err != nil {
 			return nil, err
@@ -1542,7 +1542,7 @@ func validateConfig(root string, cfg configFile) ([]outputConfig, error) {
 // loadConfigWithHTTP 读取配置并校验输入、输出来源。
 func loadConfigWithHTTP(root string, http httpHelpers) (configFile, map[string]sourceData, []outputConfig, error) {
 	// 读取配置文件。
-	configPath, err := safePath(root, "Rules/scripts/config.json")
+	configPath, err := safePath(root, "rules/scripts/config.json")
 	if err != nil {
 		return configFile{}, nil, nil, err
 	}
@@ -1686,7 +1686,7 @@ func calculateOutputStatistics(d *dataSet) outputStatistics {
 
 func buildOutputHeader(name string, stats outputStatistics, updated string) []string {
 	typeCounts := stats.TypeCounts
-	header := []string{"# NAME: " + name, "# UPDATED: " + updated, "# REPO: https://github.com/Z0714Y/Y"}
+	header := []string{"# NAME: " + name, "# UPDATED: " + updated, "# REPO: https://github.com/Z0714Y/y"}
 	order := []string{"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP"}
 	extra := []string{}
 	for kind := range typeCounts {

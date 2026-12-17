@@ -1849,7 +1849,7 @@ func branchSHA(repo string) (string, bool, error) {
 }
 
 func downloadDatabase(repo, branchSHA, name string) ([]byte, bool, error) {
-	sourceURL := "https://raw.githubusercontent.com/" + repo + "/" + branchSHA + "/GeoIP/" + name
+	sourceURL := "https://raw.githubusercontent.com/" + repo + "/" + branchSHA + "/geoip/" + name
 	headers := make(http.Header)
 	headers.Set("User-Agent", "GeoIP/1.0")
 	if token := os.Getenv("GH_TOKEN"); token != "" {

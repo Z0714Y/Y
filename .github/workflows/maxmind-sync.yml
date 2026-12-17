@@ -7,7 +7,7 @@
 #  下载 ASN、Country 的四个压缩包；仅从两个 tar.gz 中提取 MMDB，与现有数据库比较后决定是否替换。
 #  ASN 与 Country MMDB 仅在内容变化时替换。两个 CSV zip 只下载保存，不参与本工作流的解压处理。
 # 4. 输出结果
-#  将四个下载压缩包及 ASN.mmdb、Country.mmdb 保存到 Maxmind/；目录内容有变化时提交并推送到 Y/main。
+#  将四个下载压缩包及 ASN.mmdb、Country.mmdb 保存到 maxmind/；目录内容有变化时提交并推送到 Y/main。
 # 5. 触发方式
 #  每天北京时间 05:00 自动运行；工作流文件变化时自动触发。
 #  定时运行仅在 MaxMind 源数据变化时提交；手动运行即使内容无变化也创建空提交并推送到 Y/main。
@@ -220,12 +220,12 @@ jobs:
             echo "Updated: $target"
           }
 
-          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-ASN.tar.gz" Maxmind/GeoLite2-ASN.tar.gz
-          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-ASN-CSV.zip" Maxmind/GeoLite2-ASN-CSV.zip
-          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-Country.tar.gz" Maxmind/GeoLite2-Country.tar.gz
-          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-Country-CSV.zip" Maxmind/GeoLite2-Country-CSV.zip
-          replace_if_changed "${ASN_FILES[0]}" Maxmind/ASN.mmdb
-          replace_if_changed "${COUNTRY_FILES[0]}" Maxmind/Country.mmdb
+          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-ASN.tar.gz" maxmind/GeoLite2-ASN.tar.gz
+          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-ASN-CSV.zip" maxmind/GeoLite2-ASN-CSV.zip
+          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-Country.tar.gz" maxmind/GeoLite2-Country.tar.gz
+          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-Country-CSV.zip" maxmind/GeoLite2-Country-CSV.zip
+          replace_if_changed "${ASN_FILES[0]}" maxmind/ASN.mmdb
+          replace_if_changed "${COUNTRY_FILES[0]}" maxmind/Country.mmdb
 
       - name: Commit and push MaxMind sources to Y/main
         if: steps.download.outcome == 'success' && steps.download.outputs.skipped != 'true'

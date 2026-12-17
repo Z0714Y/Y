@@ -1,6 +1,6 @@
-# NAME: Proxy.txt
+# NAME: proxy.txt
 # UPDATED: 2026-12-17 10:54:02
-# REPO: https://github.com/Z0714Y/Y
+# REPO: https://github.com/Z0714Y/y
 # DOMAIN-SUFFIX: 37068
 # DOMAIN-KEYWORD: 65
 # DOMAIN-WILDCARD: 3

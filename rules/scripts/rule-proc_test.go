@@ -480,7 +480,7 @@ func TestConvertLoonRules(t *testing.T) {
 
 func TestWriteLoonOutput(t *testing.T) {
 	root := t.TempDir()
-	path := filepath.Join(root, "Rules", "Direct.txt")
+	path := filepath.Join(root, "Rules", "direct.txt")
 	data := &dataSet{
 		Path: path,
 		Body: []string{"// retained comment", "DOMAIN,www.example.com", "DOMAIN-SUFFIX,example.com", "GEOIP,CN"},
@@ -495,14 +495,14 @@ func TestWriteLoonOutput(t *testing.T) {
 	if err := writeLoonOutput(root, data, updated); err != nil {
 		t.Fatalf("writeLoonOutput() error = %v", err)
 	}
-	output := filepath.Join(root, "Rules", "Direct-loon.txt")
+	output := filepath.Join(root, "Rules", "direct-loon.txt")
 	content, err := os.ReadFile(output)
 	if err != nil {
 		t.Fatalf("read Loon output: %v", err)
 	}
 	value := string(content)
 	for _, want := range []string{
-		"# NAME: Direct-loon.txt",
+		"# NAME: direct-loon.txt",
 		"# UPDATED: " + updated,
 		"// retained comment",
 		"www.example.com",
@@ -546,14 +546,14 @@ func TestRemoteCoverageAcrossSourceOrder(t *testing.T) {
 }
 
 func TestNormalizeOutputForCompare(t *testing.T) {
-	old := "# NAME: Proxy.txt\n# UPDATED: old\n# ADDED: 2\n# REMOVED: 1\n# TOTAL: 10\n\n# UPDATED: body-old\nDOMAIN,example.com"
-	current := "# NAME: Proxy.txt\n# UPDATED: new\n# ADDED: 0\n# REMOVED: 0\n# TOTAL: 10\n\n# UPDATED: body-new\nDOMAIN,example.com"
+	old := "# NAME: proxy.txt\n# UPDATED: old\n# ADDED: 2\n# REMOVED: 1\n# TOTAL: 10\n\n# UPDATED: body-old\nDOMAIN,example.com"
+	current := "# NAME: proxy.txt\n# UPDATED: new\n# ADDED: 0\n# REMOVED: 0\n# TOTAL: 10\n\n# UPDATED: body-new\nDOMAIN,example.com"
 	if normalizeOutputForCompare(old) == normalizeOutputForCompare(current) {
 		t.Fatal("正文中的同名前缀注释变化不能被忽略")
 	}
 
-	old = "# NAME: Proxy.txt\n# UPDATED: old\n# ADDED: 2\n# REMOVED: 1\n# TOTAL: 10\n\nDOMAIN,example.com"
-	current = "# NAME: Proxy.txt\n# UPDATED: new\n# ADDED: 0\n# REMOVED: 0\n# TOTAL: 10\n\nDOMAIN,example.com"
+	old = "# NAME: proxy.txt\n# UPDATED: old\n# ADDED: 2\n# REMOVED: 1\n# TOTAL: 10\n\nDOMAIN,example.com"
+	current = "# NAME: proxy.txt\n# UPDATED: new\n# ADDED: 0\n# REMOVED: 0\n# TOTAL: 10\n\nDOMAIN,example.com"
 	if normalizeOutputForCompare(old) != normalizeOutputForCompare(current) {
 		t.Fatal("文件头部动态字段变化应被忽略")
 	}
@@ -573,7 +573,7 @@ func writeTestConfig(t *testing.T, root string, content string) {
 }
 
 func TestParseConfigValidation(t *testing.T) {
-	valid := `{"input":[{"name":"local","type":"custom_parser.go","target":"direct","enabled":true,"args":{"path":"Rules/data/direct-custom.txt"}}],"output":[{"target":"direct","args":{"path":"Rules/Direct.txt"}}]}`
+	valid := `{"input":[{"name":"local","type":"custom_parser.go","target":"direct","enabled":true,"args":{"path":"rules/data/direct-custom.txt"}}],"output":[{"target":"direct","args":{"path":"rules/direct.txt"}}]}`
 	tests := []struct {
 		name    string
 		data    []byte
@@ -604,9 +604,9 @@ func TestValidateConfigRejectsUnsafeAndConflictingPaths(t *testing.T) {
 		return configFile{
 			Input: []inputConfig{{
 				Name: "local", Type: "custom_parser.go", Target: "direct",
-				Enabled: testBool(true), Args: inputConfigArgs{Path: "Rules/data/direct-custom.txt"},
+				Enabled: testBool(true), Args: inputConfigArgs{Path: "rules/data/direct-custom.txt"},
 			}},
-			Output: []outputConfig{{Target: "direct", Args: outputConfigArgs{Path: "Rules/Direct.txt"}}},
+			Output: []outputConfig{{Target: "direct", Args: outputConfigArgs{Path: "rules/direct.txt"}}},
 		}
 	}
 	tests := []struct {
@@ -616,9 +616,9 @@ func TestValidateConfigRejectsUnsafeAndConflictingPaths(t *testing.T) {
 		{name: "invalid output target", edit: func(c *configFile) { c.Output[0].Target = "Direct" }},
 		{name: "duplicate output", edit: func(c *configFile) { c.Output = append(c.Output, c.Output[0]) }},
 		{name: "missing output path", edit: func(c *configFile) { c.Output[0].Args.Path = "" }},
-		{name: "output traversal", edit: func(c *configFile) { c.Output[0].Args.Path = "../Direct.txt" }},
-		{name: "output overlaps input", edit: func(c *configFile) { c.Output[0].Args.Path = "Rules/data" }},
-		{name: "output in protected scripts", edit: func(c *configFile) { c.Output[0].Args.Path = "Rules/scripts/output.txt" }},
+		{name: "output traversal", edit: func(c *configFile) { c.Output[0].Args.Path = "../direct.txt" }},
+		{name: "output overlaps input", edit: func(c *configFile) { c.Output[0].Args.Path = "rules/data" }},
+		{name: "output in protected scripts", edit: func(c *configFile) { c.Output[0].Args.Path = "rules/scripts/output.txt" }},
 		{name: "duplicate input", edit: func(c *configFile) { c.Input = append(c.Input, c.Input[0]) }},
 		{name: "missing enabled", edit: func(c *configFile) { c.Input[0].Enabled = nil }},
 		{name: "unknown target", edit: func(c *configFile) { c.Input[0].Target = "proxy" }},
@@ -648,11 +648,11 @@ func TestLoadConfigWithHTTPRespectsEnabledAndReportsInvalidURI(t *testing.T) {
 	config := `{
 		"input": [
 			{"name":"geoip","type":"geoip","target":"direct","enabled":true},
-			{"name":"local","type":"custom_parser.go","target":"direct","enabled":true,"args":{"path":"Rules/data/direct-custom.txt"}},
-			{"name":"disabled","type":"custom_parser.go","target":"direct","enabled":false,"args":{"path":"Rules/data/direct-custom.txt"}},
+			{"name":"local","type":"custom_parser.go","target":"direct","enabled":true,"args":{"path":"rules/data/direct-custom.txt"}},
+			{"name":"disabled","type":"custom_parser.go","target":"direct","enabled":false,"args":{"path":"rules/data/direct-custom.txt"}},
 			{"name":"remote","type":"custom_parser.go","target":"direct","enabled":true,"args":{"uri":"ftp://example.com/rules"}}
 		],
-		"output": [{"target":"direct","args":{"path":"Rules/Direct.txt"}}]
+		"output": [{"target":"direct","args":{"path":"rules/direct.txt"}}]
 	}`
 	writeTestConfig(t, root, config)
 
@@ -751,10 +751,10 @@ func TestCalculateOutputStatisticsAndHeader(t *testing.T) {
 	if stats.SourceSummary != "自定义:5条 + remote:1条" {
 		t.Fatalf("source summary = %q", stats.SourceSummary)
 	}
-	header := buildOutputHeader("Direct.txt", stats, "2026-12-16 12:00:00")
+	header := buildOutputHeader("direct.txt", stats, "2026-12-16 12:00:00")
 	joined := strings.Join(header, "\n")
 	for _, want := range []string{
-		"# NAME: Direct.txt", "# UPDATED: 2026-12-16 12:00:00",
+		"# NAME: direct.txt", "# UPDATED: 2026-12-16 12:00:00",
 		"# DOMAIN: 1", "# GEOIP: 1", "# ADDED: 1", "# REMOVED: 1",
 		"# TOTAL: 2 (自定义:5条 + remote:1条)",
 	} {
@@ -766,7 +766,7 @@ func TestCalculateOutputStatisticsAndHeader(t *testing.T) {
 
 func TestWriteOutputFileWritesHeaderAndRules(t *testing.T) {
 	silenceRuleProcLog(t)
-	path := filepath.Join(t.TempDir(), "Direct.txt")
+	path := filepath.Join(t.TempDir(), "direct.txt")
 	stats := outputStatistics{
 		NewRules: map[string]bool{"DOMAIN,example.com": true, "GEOIP,CN": true},
 		TypeCounts: map[string]int{"DOMAIN": 1, "GEOIP": 1},
@@ -781,7 +781,7 @@ func TestWriteOutputFileWritesHeaderAndRules(t *testing.T) {
 	}
 	value := string(content)
 	for _, want := range []string{
-		"# NAME: Direct.txt", "# DOMAIN: 1", "# GEOIP: 1",
+		"# NAME: direct.txt", "# DOMAIN: 1", "# GEOIP: 1",
 		"DOMAIN,example.com", "\n\nGEOIP,CN\n",
 	} {
 		if !strings.Contains(value, want) {
@@ -834,7 +834,7 @@ func TestBuildDataWithHTTPCombinesLocalAndGeoIP(t *testing.T) {
 		"custom_direct": {
 			Config: inputConfig{
 				Name: "custom_direct", Type: "custom_parser.go", Target: "direct",
-				Enabled: testBool(true), Args: inputConfigArgs{Path: "Rules/data/direct-custom.txt"},
+				Enabled: testBool(true), Args: inputConfigArgs{Path: "rules/data/direct-custom.txt"},
 			},
 			Order: 0,
 			Lines: []string{"// custom rules", "DOMAIN,example.com"},
@@ -846,7 +846,7 @@ func TestBuildDataWithHTTPCombinesLocalAndGeoIP(t *testing.T) {
 			Order: 1,
 		},
 	}
-	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "Rules/Direct.txt"}}
+	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "rules/direct.txt"}}
 	data, err := buildDataWithHTTP(root, output, loaded, buildHTTPHelpers())
 	if err != nil {
 		t.Fatalf("buildDataWithHTTP() error = %v", err)
@@ -882,9 +882,9 @@ func TestLoadConfigWithHTTPMissingLocalInput(t *testing.T) {
 			"type": "custom_parser.go",
 			"target": "direct",
 			"enabled": true,
-			"args": {"path": "Rules/data/missing.txt"}
+			"args": {"path": "rules/data/missing.txt"}
 		}],
-		"output": [{"target": "direct", "args": {"path": "Rules/Direct.txt"}}]
+		"output": [{"target": "direct", "args": {"path": "rules/direct.txt"}}]
 	}`
 	writeTestConfig(t, root, config)
 
@@ -915,13 +915,13 @@ func TestBuildDataWithHTTPContinuesAfterSourceFailure(t *testing.T) {
 		"local": {
 			Config: inputConfig{
 				Name: "local", Type: "custom_parser.go", Target: "direct",
-				Enabled: testBool(true), Args: inputConfigArgs{Path: "Rules/data/direct-custom.txt"},
+				Enabled: testBool(true), Args: inputConfigArgs{Path: "rules/data/direct-custom.txt"},
 			},
 			Order: 1,
 			Lines: []string{"DOMAIN,example.com"},
 		},
 	}
-	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "Rules/Direct.txt"}}
+	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "rules/direct.txt"}}
 	data, err := buildDataWithHTTP(root, output, loaded, buildHTTPHelpers())
 	if err != nil {
 		t.Fatalf("buildDataWithHTTP() error = %v", err)
@@ -944,13 +944,13 @@ func TestBuildDataWithHTTPContinuesAfterSourceFailure(t *testing.T) {
 
 func TestWriteOutputFileSkipsUnchangedAndHonorsForce(t *testing.T) {
 	silenceRuleProcLog(t)
-	path := filepath.Join(t.TempDir(), "Direct.txt")
+	path := filepath.Join(t.TempDir(), "direct.txt")
 	stats := outputStatistics{
 		NewRules: map[string]bool{"DOMAIN,example.com": true},
 		TypeCounts: map[string]int{"DOMAIN": 1},
 	}
 	body := []string{"DOMAIN,example.com"}
-	initial := append(buildOutputHeader("Direct.txt", stats, "2026-12-15 12:00:00"), body...)
+	initial := append(buildOutputHeader("direct.txt", stats, "2026-12-15 12:00:00"), body...)
 	initialContent := strings.Join(initial, "\n") + "\n"
 	if err := os.WriteFile(path, []byte(initialContent), 0644); err != nil {
 		t.Fatal(err)
@@ -1063,13 +1063,13 @@ func TestBuildDataWithHTTPFiltersSourcesByTargetAndOrder(t *testing.T) {
 		"local": {
 			Config: inputConfig{
 				Name: "local", Type: "custom_parser.go", Target: "direct",
-				Enabled: testBool(true), Args: inputConfigArgs{Path: "Rules/data/direct-custom.txt"},
+				Enabled: testBool(true), Args: inputConfigArgs{Path: "rules/data/direct-custom.txt"},
 			},
 			Order: 1,
 			Lines: []string{"DOMAIN,example.com"},
 		},
 	}
-	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "Rules/Direct.txt"}}
+	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "rules/direct.txt"}}
 	data, err := buildDataWithHTTP(root, output, loaded, buildHTTPHelpers())
 	if err != nil {
 		t.Fatalf("buildDataWithHTTP() error = %v", err)
@@ -1100,7 +1100,7 @@ func TestBuildDataWithHTTPMarksLocalSourcePartiallySuccessful(t *testing.T) {
 		"local": {
 			Config: inputConfig{
 				Name: "local", Type: "custom_parser.go", Target: "direct",
-				Enabled: testBool(true), Args: inputConfigArgs{Path: "Rules/data/direct-custom.txt"},
+				Enabled: testBool(true), Args: inputConfigArgs{Path: "rules/data/direct-custom.txt"},
 			},
 			Order: 0,
 			Lines: []string{
@@ -1109,7 +1109,7 @@ func TestBuildDataWithHTTPMarksLocalSourcePartiallySuccessful(t *testing.T) {
 			},
 		},
 	}
-	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "Rules/Direct.txt"}}
+	output := outputConfig{Target: "direct", Args: outputConfigArgs{Path: "rules/direct.txt"}}
 	data, err := buildDataWithHTTP(root, output, loaded, buildHTTPHelpers())
 	if err != nil {
 		t.Fatalf("buildDataWithHTTP() error = %v", err)

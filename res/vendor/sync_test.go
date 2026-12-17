@@ -16,7 +16,7 @@ func testBool(value bool) *bool {
 
 func TestValidateSource(t *testing.T) {
 	src := source{
-		Name: "test", Type: "github", Target: "Res/vendor/source/test",
+		Name: "test", Type: "github", Target: "res/vendor/source/test",
 		Enabled: testBool(true), Key: "te",
 		Files: map[string]json.RawMessage{"https://example.com/test.js": json.RawMessage("\"test.js\"")},
 	}
@@ -80,11 +80,11 @@ func TestSyncOne(t *testing.T) {
 		t.Fatalf("新增: status=%q diff=%q err=%v", status, diff, err)
 	}
 	logFile := filepath.Join(t.TempDir(), "log.tsv")
-	if err := writeChangelog(logFile, []change{{Key: "te", Source: "test", Name: "test.js", Path: "Res/vendor/parsed/test/test.js", Status: status, Parsed: true}}); err != nil {
+	if err := writeChangelog(logFile, []change{{Key: "te", Source: "test", Name: "test.js", Path: "res/vendor/parsed/test/test.js", Status: status, Parsed: true}}); err != nil {
 		t.Fatal(err)
 	}
 	log, err := os.ReadFile(logFile)
-	if err != nil || !strings.Contains(string(log), strings.Join([]string{"te", "test", "新增成功", "test.js", "-", "Res/vendor/parsed/test/test.js"}, "\t")) {
+	if err != nil || !strings.Contains(string(log), strings.Join([]string{"te", "test", "新增成功", "test.js", "-", "res/vendor/parsed/test/test.js"}, "\t")) {
 		t.Fatalf("新增文件未写入更新记录: %v", err)
 	}
 
@@ -140,9 +140,9 @@ func TestSyncFileKeepsLocalFileWhenUpstreamJSIsEmpty(t *testing.T) {
 		os.Chdir(oldDir)
 	})
 
-	src := source{Name: "test", Type: "http", Target: "Res/vendor/source/test", Enabled: testBool(true), Key: "te"}
+	src := source{Name: "test", Type: "http", Target: "res/vendor/source/test", Enabled: testBool(true), Key: "te"}
 	rawFile := filepath.Join(src.Target, "js", "empty.js")
-	parsedFile := filepath.Join("Res/vendor/parsed/test", "js", "empty.js")
+	parsedFile := filepath.Join("res/vendor/parsed/test", "js", "empty.js")
 	for _, file := range []string{rawFile, parsedFile} {
 		if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
 			t.Fatal(err)
@@ -204,8 +204,8 @@ func TestRemoveOldDynamicVersionsFromJSDirectory(t *testing.T) {
 		}
 	})
 
-	src := source{Name: "test", Type: "http", Target: "Res/vendor/source/test", Enabled: testBool(true), Key: "te"}
-	parsedRoot := "Res/vendor/parsed/test"
+	src := source{Name: "test", Type: "http", Target: "res/vendor/source/test", Enabled: testBool(true), Key: "te"}
+	parsedRoot := "res/vendor/parsed/test"
 	for _, file := range []string{
 		filepath.Join(src.Target, "js", "JDPure.v2.9.js"),
 		filepath.Join(src.Target, "js", "JDPure.v2.10.js"),
@@ -273,7 +273,7 @@ func TestSyncFileContinuesAfterFormatFailure(t *testing.T) {
 		}
 	})
 
-	src := source{Name: "test", Type: "http", Target: "Res/vendor/source/test", Enabled: testBool(true), Key: "te"}
+	src := source{Name: "test", Type: "http", Target: "res/vendor/source/test", Enabled: testBool(true), Key: "te"}
 	s := &syncer{client: server.Client(), formatSem: make(chan struct{}, 1)}
 	for _, name := range []string{"first.js", "second.js"} {
 		if !s.syncFile(src, 0, server.URL, name) {
@@ -281,7 +281,7 @@ func TestSyncFileContinuesAfterFormatFailure(t *testing.T) {
 		}
 		for _, file := range []string{
 			filepath.Join(src.Target, name),
-			filepath.Join("Res/vendor/parsed/test", name),
+			filepath.Join("res/vendor/parsed/test", name),
 		} {
 			got, err := os.ReadFile(file)
 			if err != nil {
