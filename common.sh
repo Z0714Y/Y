@@ -49,7 +49,7 @@ release_tag() {
     count="$(
       GH_TOKEN="$token" gh api --paginate "repos/$repo/git/matching-refs/tags/$prefix-" --jq '.[].ref' |
         awk -F '[-.]' -v prefix="refs/tags/$prefix" '
-          $1 == prefix && $2 ~ /^[0-9]{4}$/ && $3 ~ /^[0-9]{2}$/ &&
+          NF == 8 && $1 == prefix && $2 ~ /^[0-9]{4}$/ && $3 ~ /^[0-9]{2}$/ &&
           $4 ~ /^[0-9]{2}$/ && $5 ~ /^[0-9]{2}$/ &&
           $6 ~ /^[0-9]{2}$/ && $7 ~ /^[0-9]{2}$/ &&
           $8 ~ /^[0-9]+$/ && $8 + 0 > max { max = $8 + 0 }
