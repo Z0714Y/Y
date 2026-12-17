@@ -254,7 +254,7 @@ jobs:
               sleep "$attempt"
             done
             Y_NEW_SHA="$(git rev-parse HEAD)"
-            [[ "$(remote_sha "$GITHUB_WORKSPACE" "$Y_AUTH" main)" == "$Y_NEW_SHA" ]] || {
+            [[ "$(remote_sha "$GITHUB_WORKSPACE" "$GH_TOKEN" main)" == "$Y_NEW_SHA" ]] || {
               echo "Y/main push verification failed." >&2
               exit 1
             }
@@ -311,7 +311,7 @@ jobs:
               sleep "$attempt"
             done
             R_NEW_SHA="$(git -C "$R_DIR" rev-parse HEAD)"
-            [[ "$(remote_sha "$R_DIR" "$R_AUTH" main)" == "$R_NEW_SHA" ]] || {
+            [[ "$(remote_sha "$R_DIR" "$R_TOKEN" main)" == "$R_NEW_SHA" ]] || {
               echo "R/main push verification failed." >&2
               exit 1
             }
