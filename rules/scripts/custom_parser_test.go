@@ -6,6 +6,7 @@ import (
 	"testing"
 )
 
+// 验证自动识别并解析不同规则列表格式。
 func TestParseRuleListAuto(t *testing.T) {
 	tests := []struct {
 		name    string
@@ -92,6 +93,7 @@ func TestParseRuleListAuto(t *testing.T) {
 	}
 }
 
+// 验证自定义规则来源解析。
 func TestParseCustomSource(t *testing.T) {
 	source := sourceData{Config: inputConfig{Args: inputConfigArgs{URI: "https://example.test/rules"}}}
 	fetch := func(uri string) (string, error) {
@@ -114,6 +116,7 @@ func TestParseCustomSource(t *testing.T) {
 	}
 }
 
+// 验证解析时清理域名中的不可见字符。
 func TestParseRuleListAutoCleansInvisibleDomainCharacters(t *testing.T) {
 	got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\u200c")
 	if err != nil {
@@ -129,6 +132,7 @@ func TestParseRuleListAutoCleansInvisibleDomainCharacters(t *testing.T) {
 	}
 }
 
+// 验证清理过程不会改写合法 Unicode 域名。
 func TestCleanCustomDomainInvisibleDoesNotRewriteUnicodeDomain(t *testing.T) {
 	if cleaned, chars := cleanCustomDomainInvisible("例子\u200c.example"); cleaned != "" || chars != nil {
 		t.Fatalf("unexpected cleanup: %q, %#v", cleaned, chars)
