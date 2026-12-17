@@ -1,13 +1,15 @@
 # NAME: proxy-loon.txt
-# UPDATED: 2026-12-17 12:40:24
+# UPDATED: 2026-12-17 15:19:00
 # REPO: https://github.com/Z0714Y/y
-# DOMAIN-SUFFIX: 37068
+# DOMAIN-SUFFIX: 37081
 # DOMAIN-KEYWORD: 65
 # DOMAIN-WILDCARD: 3
 # IP-CIDR: 13
 # IP-CIDR6: 6
 # IP-ASN: 5
-# TOTAL: 37160 (自定义:119条 + greatfire:35653条 + gfwlist:1374条 + telegram:14条)
+# ADDED: 25
+# REMOVED: 12
+# TOTAL: 37173 (自定义:119条 + greatfire:35666条 + gfwlist:1374条 + telegram:14条)
 
 .4.gp
 .7g.tv
@@ -594,6 +596,7 @@
 .18wos.org
 .18game.co
 .18jack.cc
+.18jack.tw
 .18porn.cc
 .19lib.com
 .22hg8.com
@@ -1160,7 +1163,6 @@
 .7888pk.com
 .7889aa.com
 .9001cc.com
-.9119dd.com
 .9288js.com
 .9728ll.com
 .9919dd.com
@@ -1785,7 +1787,6 @@
 .18comic5.biz
 .18hcomic.top
 .18hmanga.com
-.18xgroup.com
 .20minutes.fr
 .21uscity.com
 .22ing.com.tw
@@ -3855,6 +3856,7 @@
 .atozmanuals.com
 .australia51.com
 .autoespacio.com
+.avdanyuwiki.com
 .avstockings.com
 .axureformac.com
 .azofreeware.com
@@ -4399,7 +4401,6 @@
 .b464.com
 .b49t.com
 .b572.com
-.b582.com
 .b583.com
 .b631.com
 .b665.com
@@ -5928,7 +5929,6 @@
 .beyond-eden.org
 .beyondterra.com
 .bhorerkagoj.com
-.bigbuttbear.com
 .bigcommerce.com
 .bigjockcock.com
 .bigtitsboss.com
@@ -6075,6 +6075,7 @@
 .brutaldildos.com
 .btc-obmennik.com
 .buchler-gmbh.com
+.buddhistdoor.com
 .buddhistdoor.net
 .buddhistdoor.org
 .buildersshow.com
@@ -6607,6 +6608,7 @@
 .cp98.com
 .cphi.com
 .cppc.top
+.cqzb.top
 .crts.edu
 .csdn.net
 .csis.org
@@ -6641,6 +6643,7 @@
 .coinx.ph
 .color.tc
 .comix.to
+.copus.io
 .curve.fi
 .ca.org.br
 .co.ng.mil
@@ -6744,6 +6747,7 @@
 .civic.com
 .ck101.com
 .cldup.com
+.clerk.com
 .clg00.xyz
 .clg88.net
 .clios.com
@@ -6907,7 +6911,6 @@
 .ca5066.com
 .ca6055.com
 .ca6088.com
-.ca6666.com
 .ca6699.com
 .ca7055.com
 .ca7066.com
@@ -7910,6 +7913,7 @@
 .cocomanhua.com
 .codecanyon.net
 .coedcherry.com
+.coiledfist.org
 .coinchoice.net
 .coincircle.com
 .coindirect.com
@@ -8939,6 +8943,7 @@
 .dec13.com
 .dec14.com
 .dec15.com
+.dec17.com
 .deeps.net
 .delem.com
 .delta.app
@@ -9695,6 +9700,7 @@
 .december14.com
 .december15.com
 .december16.com
+.december17.com
 .definebabe.com
 .deflowered.net
 .derpibooru.org
@@ -9976,6 +9982,7 @@
 .dyndns-server.com
 .deutsche-welle.de
 .diocesismalaga.es
+.drikung-aachen.de
 .dataipeivet.com.tw
 .delvallegnc.com.ar
 .demartinsrl.com.ar
@@ -11420,7 +11427,6 @@
 .fumara.gr
 .fuqing.cz
 .futaku.cc
-.fuzaii.cc
 .fxclub.cn
 .fbs.com.tw
 .fci.gov.in
@@ -11938,6 +11944,7 @@
 .feiji888.com
 .felixcat.net
 .femdomss.com
+.fengloua.com
 .fengyuxs.com
 .fetcherx.com
 .fetisale.com
@@ -14474,6 +14481,7 @@
 .gloryholeswallow.com
 .goodbusinesspark.com
 .google-analytics.com
+.googleadservices.com
 .googleartproject.com
 .guardianbookshop.com
 .gutteruncensored.com
@@ -15659,6 +15667,7 @@
 .hentaihaven.me
 .hentaimanga.me
 .hentaiworld.tv
+.hinduonline.co
 .hoctienganh.vn
 .hopechannel.eu
 .hotporntube.cc
@@ -18744,7 +18753,6 @@
 .kimootoko.net
 .kindgirls.com
 .kindleren.com
-.kingcomix.com
 .kingeshop.com
 .kingminer.com
 .kinkykink.com
@@ -19484,6 +19492,7 @@
 .lousa.com.tw
 .lamnia.co.uk
 .lazada.co.id
+.linlin.works
 .lafibre.info
 .link666.info
 .loadmp4.info
@@ -19684,6 +19693,7 @@
 .letsbonus.com
 .letsdoeit.com
 .lezcuties.com
+.lfconnect.com
 .lhasapost.com
 .lhjingtou.com
 .lianjiajr.net
@@ -22412,6 +22422,7 @@
 .new96.ca
 .news1.kr
 .newsr.in
+.nfgzm.cc
 .nftgo.io
 .nnews.eu
 .nobel.se
@@ -25227,6 +25238,7 @@
 .pdfonline.com
 .peacefire.org
 .peacehall.com
+.pearquote.com
 .pediasure.com
 .peekshows.com
 .penisporn.com
@@ -28774,6 +28786,7 @@
 .sophos.com.au
 .sowers.org.hk
 .spbook.com.tw
+.suntar.com.sg
 .swyftx.com.au
 .sydney.edu.au
 .seikado.or.jp
@@ -28827,6 +28840,7 @@
 .sendspace.com
 .seneporno.com
 .seondlife.com
+.seqing911.com
 .serieslan.com
 .servebeer.com
 .servegame.com
@@ -29861,7 +29875,6 @@
 .smartrecruiters.com
 .snakesandlattes.com
 .softwarebychuck.com
-.sonofgod-church.com
 .sourcingjournal.com
 .southernstrokes.com
 .spacesdashboard.com
@@ -30024,6 +30037,7 @@
 .simpleyoutubeconverter.com
 .southernhighlandnews.com.au
 .smcyinternationalfamily.org
+.southerntierbicycleclub.org
 .southcarolinapublicradio.org
 .stadtbibliothek-paderborn.de
 .sportsmansoutdoorsuperstore.com
@@ -31896,6 +31910,7 @@
 .thaipbsworld.com
 .thalitapulsa.com
 .thatsnotnice.com
+.the99percent.com
 .thebikinihut.com
 .thechinabeat.org
 .thecloseteur.com
@@ -32052,6 +32067,7 @@
 .technocarotte.com
 .techsmartcity.com
 .teen-x-videos.com
+.teen-xxx-tube.net
 .teenmegaworld.net
 .teenpornvideo.sex
 .teenpornvideo.xxx
@@ -32468,7 +32484,6 @@
 .ua.com
 .uc.com
 .uh.edu
-.un.org
 .ur.com
 .us.com
 .uu.com
@@ -32625,6 +32640,7 @@
 .uu-gg.org
 .uu316.net
 .uu777.net
+.uuapi.net
 .uun57.com
 .uuu36.net
 .uygur.com
@@ -33040,6 +33056,7 @@
 .unblockwebsites.com
 .unificationnews.com
 .unsilencedmovie.com
+.untourfoodtours.com
 .urbandictionary.com
 .use-time-wisely.com
 .uitzendinggemist.nl
@@ -34024,7 +34041,6 @@
 .wboi.org
 .wbur.com
 .wbur.org
-.wc6q.com
 .wccm.org
 .wcia.com
 .wcnc.com
@@ -34721,7 +34737,6 @@
 .wuhaozhan.net
 .wuushiang.com
 .ww4report.com
-.wwbibleus.org
 .www72631a.com
 .www79167a.com
 .www93296c.app
@@ -35716,6 +35731,7 @@
 .xvideos88.com
 .xvideos91.com
 .xxlmovies.com
+.xxlwoofia.com
 .xxvideoss.org
 .xxxbunker.com
 .xxxchurch.com
@@ -36516,7 +36532,6 @@
 .youthele.com.tw
 .youwould.com.au
 .yuyanzhibo.live
-.yahoogroups.com
 .yanghengjun.com
 .yanwomarket.com
 .yazhouribao.com
