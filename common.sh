@@ -12,14 +12,14 @@ usage() {
   echo "  common.sh releases --repo OWNER/REPO --project rules|geoip"
   exit 2
 }
-# 输出 GitHub Actions 错误标记并终止当前脚本。
 
+# 输出 GitHub Actions 错误标记并终止当前脚本。
 fail() {
   echo "::error::$*" >&2
   exit 1
 }
 
-# Git identity and authenticated Git commands.
+# 配置提交身份，供后续 Git 提交复用。
 git_identity() {
   local repo_dir="${1:-.}"
   git -C "$repo_dir" config user.name "github-actions[bot]"
@@ -29,6 +29,7 @@ git_identity() {
 
 git_auth() {
   local token="$1"
+  # 认证信息仅作用于当前 Git 命令，不写入仓库配置或远程地址。
   : "${token:?GitHub token is required}"
   shift
   GIT_CONFIG_COUNT=1 \
@@ -37,7 +38,7 @@ git_auth() {
   git "$@"
 }
 
-# Generate one shared sequence number across two repositories.
+# 根据两个仓库现有标签生成统一的下一个 Release 序号。
 release_tag() {
   local prefix="$1" version="$2" repo token count max=0
   shift 2
@@ -45,6 +46,7 @@ release_tag() {
   [[ "$prefix" == Rules || "$prefix" == GeoIP ]] || fail "Unknown Release prefix: $prefix"
   [[ $# -eq 4 ]] || fail "release_tag requires two repositories and tokens."
 
+  # 分别读取两个仓库的现有序号，取较大值后递增，避免标签重复。
   while [[ $# -gt 0 ]]; do
     repo="$1"
     token="$2"
@@ -66,7 +68,7 @@ release_tag() {
   echo "$prefix-$version-$max"
 }
 
-# Verify uploaded assets against the exact local files.
+# 校验 Release 资产数量及其内容是否与本地文件完全一致。
 verify_release_assets() {
   local repo="$1" token="$2" tag="$3" metadata expected actual path name id digest hash file
   : "${token:?GitHub token is required}"
@@ -79,6 +81,7 @@ verify_release_assets() {
   [[ "$(jq -r '.draft' <<< "$metadata")" == false ]] ||
     fail "Release is still a draft: $repo/$tag."
 
+  # 先核对资产数量，再逐个检查文件名及 SHA-256 内容摘要。
   expected="${#paths[@]}"
   actual="$(jq '[.assets[] | select(.state == "uploaded")] | length' <<< "$metadata")"
   [[ "$actual" == "$expected" ]] || {
@@ -86,6 +89,7 @@ verify_release_assets() {
     return 1
   }
 
+  # 优先比较 Release 元数据中的 digest；缺少摘要时下载资产进行复核。
   for path in "${paths[@]}"; do
     test -s "$path" || fail "Missing local Release asset: $path."
     name="$(basename "$path")"
@@ -109,12 +113,13 @@ verify_release_assets() {
     fi
   done
 }
-# 提交指定目录中的文件变更，并跳过无内容变化的提交。
 
+# 提交指定目录中的文件变更，并跳过无内容变化的提交。
 commit_files() {
   local message="$1" repo_dir="${2:-.}" file
   local -a files=()
 
+  # 按路径排序后逐文件提交，保证提交顺序稳定且便于追踪。
   mapfile -d '' -t files < <(
     git -C "$repo_dir" diff --cached --no-renames --name-only -z | LC_ALL=C sort -z
   )
@@ -123,8 +128,8 @@ commit_files() {
     git -C "$repo_dir" commit -m "$message: $file" -- "$file"
   done
 }
-# 读取指定仓库分支的文件快照，供跨仓库同步比较使用。
 
+# 读取指定仓库分支并生成可验证的逐文件快照。
 snapshot() {
   local repo="$1" branch="$2"
   local temp dir base commit remote actual item parent file valid snapshot_branch
@@ -141,6 +146,7 @@ snapshot() {
   git_identity "$dir"
   git -C "$dir" add -A
 
+  # 检查历史提交是否满足每个提交只修改一个文件，以判断快照历史能否复用。
   valid=true
   declare -A seen=()
   while IFS= read -r item; do
@@ -162,13 +168,15 @@ snapshot() {
     seen["$file"]=1
   done < <(git -C "$dir" rev-list --reverse "$base")
 
+  # 文件内容未变且历史结构有效时，无需重建快照分支。
   if git -C "$dir" diff --cached "$base" --quiet && [[ "$valid" == true ]]; then
     echo "No changes in $repo/$branch; per-file snapshot is already valid."
     rm -rf "$temp"
     return 0
   fi
 
-  snapshot_branch="snapshot-$$"
+  # 将当前文件树重建为每个文件各自独立提交的快照历史。
+  snapshot_branch="snapshot-$"
   git -C "$dir" checkout --orphan "$snapshot_branch"
   git -C "$dir" rm -r --cached --ignore-unmatch . >/dev/null
   git -C "$dir" add -A
@@ -182,15 +190,17 @@ snapshot() {
   git_auth "$GH_TOKEN" -C "$dir" push \
     --force-with-lease="refs/heads/$branch:$base" origin "$commit:refs/heads/$branch"
 
+  # 推送后重新读取远端分支，确认远端确实指向本次生成的提交。
   actual="$(git_auth "$GH_TOKEN" -C "$dir" ls-remote origin "refs/heads/$branch" | awk 'NR == 1 {print $1}')"
   [[ "$actual" == "$commit" ]] || fail "Snapshot verification failed for $repo/$branch."
 
   echo "Per-file snapshot verified: $repo/$branch $commit"
   rm -rf "$temp"
 }
-# 筛选项目对应的历史 Release，供清理流程使用。
 
+# 按项目标签格式筛选正式 Release，排除草稿和预发布版本。
 release_filter() {
+  # 仅识别项目约定格式的正式 Release，忽略草稿、预发布及其他标签。
   case "$1" in
     rules)
       jq '[.[] | select(
@@ -207,8 +217,8 @@ release_filter() {
     *) fail "Unknown Release project: $1" ;;
   esac
 }
-# 保留项目最新 Release，并清理其余历史 Release。
 
+# 保留项目最新的正式 Release，删除其余匹配的历史版本并复核结果。
 releases() {
   local repo="$1" project="$2" data filtered count latest entries tag remaining verify
   : "${GH_TOKEN:?GH_TOKEN is required}"
@@ -227,6 +237,7 @@ releases() {
   latest="$(jq -r 'sort_by(.published_at) | reverse | .[0].tag_name' <<< "$filtered")"
   entries="$(jq -r 'sort_by(.published_at) | reverse | .[1:][] | .tag_name' <<< "$filtered")"
 
+  # 待删除列表从第二个版本开始，确保最新 Release 不会被删除。
   while IFS= read -r tag; do
     [[ -n "$tag" ]] || continue
     echo "Deleting old $project Release: $repo/$tag"
