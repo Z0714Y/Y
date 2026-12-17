@@ -14,6 +14,7 @@ func testBool(value bool) *bool {
 	return &value
 }
 
+// 验证资源来源配置的字段及路径约束。
 func TestValidateSource(t *testing.T) {
 	src := source{
 		Name: "test", Type: "github", Target: "res/vendor/source/test",
@@ -34,6 +35,7 @@ func TestValidateSource(t *testing.T) {
 	}
 }
 
+// 验证同一资源多个版本中的最新文件选择。
 func TestLatestFile(t *testing.T) {
 	paths := []string{"JD/JDPure.v2.9.js", "JD/JDPure.v2.10.js", "JD/JDPure.v2.8.js", "JD/Other.v9.js"}
 	if got := latestFile(paths, "JDPure"); got != "JD/JDPure.v2.10.js" {
@@ -41,6 +43,7 @@ func TestLatestFile(t *testing.T) {
 	}
 }
 
+// 验证版本前缀列表读取。
 func TestReadPrefixes(t *testing.T) {
 	tests := []struct {
 		raw  string
@@ -65,12 +68,14 @@ func TestReadPrefixes(t *testing.T) {
 	}
 }
 
+// 验证版本号比较。
 func TestCompareVersion(t *testing.T) {
 	if compareVersion("2.10", "2.9") <= 0 || compareVersion("1.2.0", "1.2") != 0 {
 		t.Fatal("numeric version comparison failed")
 	}
 }
 
+// 验证单文件新增、更新和无变化判断。
 func TestSyncOne(t *testing.T) {
 	file := filepath.Join(t.TempDir(), "test.js")
 	body := []byte("const value = 1;\n")
@@ -100,6 +105,7 @@ func TestSyncOne(t *testing.T) {
 	}
 }
 
+// 验证差异内容包含反引号时使用安全的 Markdown 围栏。
 func TestWriteDiffUsesSafeFence(t *testing.T) {
 	tests := []struct {
 		name  string
@@ -127,6 +133,7 @@ func TestWriteDiffUsesSafeFence(t *testing.T) {
 	}
 }
 
+// 验证上游 JavaScript 为空时保留本地文件。
 func TestSyncFileKeepsLocalFileWhenUpstreamJSIsEmpty(t *testing.T) {
 	oldDir, err := os.Getwd()
 	if err != nil {
@@ -173,6 +180,7 @@ func TestSyncFileKeepsLocalFileWhenUpstreamJSIsEmpty(t *testing.T) {
 	}
 }
 
+// 验证动态资源的输出路径生成。
 func TestDynamicOutputPath(t *testing.T) {
 	tests := []struct {
 		remote string
@@ -189,6 +197,7 @@ func TestDynamicOutputPath(t *testing.T) {
 	}
 }
 
+// 验证同步新版本后清理旧版动态脚本。
 func TestRemoveOldDynamicVersionsFromJSDirectory(t *testing.T) {
 	oldDir, err := os.Getwd()
 	if err != nil {
@@ -241,6 +250,7 @@ func TestRemoveOldDynamicVersionsFromJSDirectory(t *testing.T) {
 	}
 }
 
+// 验证格式化失败不阻断原始文件同步。
 func TestSyncFileContinuesAfterFormatFailure(t *testing.T) {
 	root := t.TempDir()
 	binDir := filepath.Join(root, "bin")
