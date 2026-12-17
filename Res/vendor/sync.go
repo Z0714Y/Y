@@ -1141,11 +1141,22 @@ func writeDiff(b *strings.Builder, file string) {
 	if err != nil || len(diff) == 0 {
 		return
 	}
-	b.WriteString("<details>\n<summary>展开差异</summary>\n\n" + strings.Repeat("`", 3) + "diff\n")
+	maxRun, currentRun := 0, 0
+	for _, char := range diff {
+		if char == '`' {
+			currentRun++
+			if currentRun > maxRun {
+				maxRun = currentRun
+			}
+		} else {
+			currentRun = 0
+		}
+	}
+	fence := strings.Repeat("`", maxRun+1)
+	b.WriteString("<details>\n<summary>展开差异</summary>\n\n" + fence + "diff\n")
 	b.Write(diff)
-	b.WriteString("\n" + strings.Repeat("`", 3) + "\n</details>\n")
+	b.WriteString("\n" + fence + "\n</details>\n")
 }
-
 // printSummary 在终端输出本次同步的统计结果。
 func printSummary(results []result) {
 	added, updated, deleted, unchanged, failed, writeFailed, empty := 0, 0, 0, 0, 0, 0, 0
