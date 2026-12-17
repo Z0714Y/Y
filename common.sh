@@ -4,7 +4,7 @@ set -Eeuo pipefail
 usage() {
   echo "Usage:"
   echo "  common.sh commit MESSAGE [DIRECTORY]"
-  echo "  common.sh snapshot --repo OWNER/REPO --branch BRANCH [--dir PATH] [--force]"
+  echo "  common.sh snapshot --repo OWNER/REPO --branch BRANCH"
   echo "  common.sh releases --repo OWNER/REPO --project rules|geoip"
   exit 2
 }
@@ -28,29 +28,19 @@ commit_files() {
 }
 
 snapshot() {
-  local repo="$1" branch="$2" dir="$3" force="$4"
-  local temp="" base commit remote auth actual merge_base item parent file valid snapshot_branch
+  local repo="$1" branch="$2"
+  local temp dir base commit remote auth actual item parent file valid snapshot_branch
   local -a changed=()
 
   : "${GH_TOKEN:?GH_TOKEN is required}"
   auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
 
-  if [[ -z "$dir" ]]; then
-    temp="$(mktemp -d)"
-    dir="$temp/repo"
-    git -c http.extraheader="$auth" clone --no-checkout "https://github.com/$repo.git" "$dir"
-    git -C "$dir" -c http.extraheader="$auth" fetch origin "refs/heads/$branch"
-    git -C "$dir" checkout -B "$branch" FETCH_HEAD
-    remote="$(git -C "$dir" rev-parse HEAD)"
-  else
-    [[ -d "$dir/.git" ]] || fail "Not a Git working tree: $dir"
-    git -C "$dir" -c http.extraheader="$auth" fetch origin "refs/heads/$branch"
-    remote="$(git -C "$dir" rev-parse FETCH_HEAD)"
-    base="$(git -C "$dir" rev-parse HEAD)"
-    merge_base="$(git -C "$dir" merge-base "$base" "$remote")"
-    [[ "$merge_base" == "$remote" ]] || fail "$repo/$branch changed since checkout; refusing to overwrite it."
-  fi
-
+  temp="$(mktemp -d)"
+  dir="$temp/repo"
+  git -c http.extraheader="$auth" clone --no-checkout "https://github.com/$repo.git" "$dir"
+  git -C "$dir" -c http.extraheader="$auth" fetch origin "refs/heads/$branch"
+  git -C "$dir" checkout -B "$branch" FETCH_HEAD
+  remote="$(git -C "$dir" rev-parse HEAD)"
   base="$remote"
   git -C "$dir" config user.name "github-actions[bot]"
   git -C "$dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -77,9 +67,9 @@ snapshot() {
     seen["$file"]=1
   done < <(git -C "$dir" rev-list --reverse "$base")
 
-  if git -C "$dir" diff --cached "$base" --quiet && [[ "$valid" == true && "$force" != true ]]; then
+  if git -C "$dir" diff --cached "$base" --quiet && [[ "$valid" == true ]]; then
     echo "No changes in $repo/$branch; per-file snapshot is already valid."
-    [[ -z "$temp" ]] || rm -rf "$temp"
+    rm -rf "$temp"
     return 0
   fi
 
@@ -100,11 +90,8 @@ snapshot() {
   actual="$(git -C "$dir" -c http.extraheader="$auth" ls-remote origin "refs/heads/$branch" | awk 'NR == 1 {print $1}')"
   [[ "$actual" == "$commit" ]] || fail "Snapshot verification failed for $repo/$branch."
 
-  if [[ -z "$temp" ]]; then
-    git -C "$dir" checkout -B "$branch" "$commit"
-  fi
   echo "Per-file snapshot verified: $repo/$branch $commit"
-  [[ -z "$temp" ]] || rm -rf "$temp"
+  rm -rf "$temp"
 }
 
 release_filter() {
@@ -174,17 +161,13 @@ fi
 
 repo=""
 branch=""
-dir=""
 project=""
-force=false
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --repo) repo="${2:?}"; shift 2 ;;
     --branch) branch="${2:?}"; shift 2 ;;
-    --dir) dir="${2:?}"; shift 2 ;;
     --project) project="${2:?}"; shift 2 ;;
-    --force) force=true; shift ;;
     *) usage ;;
   esac
 done
@@ -193,7 +176,7 @@ done
 case "$action" in
   snapshot)
     [[ -n "$branch" && -z "$project" ]] || usage
-    snapshot "$repo" "$branch" "$dir" "$force"
+    snapshot "$repo" "$branch"
     ;;
   releases)
     [[ -n "$project" && -z "$branch" && -z "$dir" && "$force" == false ]] || usage
