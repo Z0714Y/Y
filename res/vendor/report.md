@@ -1,4 +1,4 @@
-生成时间：2026-12-17 19:06:38（北京时间 UTC+8）
+生成时间：2026-12-17 21:12:35（北京时间 UTC+8）
 
 ## 统计
 
@@ -426,69 +426,69 @@
 
 ## 更新
 
-- 原始 res/vendor/source/Hey-sayiwanna/config/TaobaoFlashPure.sgmodule · 更新成功
+- 原始 res/vendor/source/ZenmoFeiShi/config/Didichuxing.snippet · 更新成功
 <details>
 <summary>展开差异</summary>
 
 ```diff
 --- 旧版
 +++ 新版
-@@ -1,11 +1,11 @@
- #!name=Hey淘宝闪购！
--#!desc=v28：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
-+#!desc=v29：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
- #!author=Hey-sayiwanna
- #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
- #!icon=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
- #!category=Surge去广告
- #!date=2026-12-17
--#!version=28
-+#!version=29
+@@ -1,6 +1,6 @@
+ #!name = 滴滴出行
+ #!author = 怎么肥事
+-#!update = 2026-6-13
++#!update = 2026-12-17
  
- [Rule]
- # 私有长连接与 QUIC：逼核心网关走 HTTPS（只拦这几个网关，不一刀切 ele.me）
-@@ -23,6 +23,8 @@
- AND,((DOMAIN,alsc-config.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
- AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
- AND,((DOMAIN,acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-+# v29：我的淘宝、淘宝设置页在 trade-acs 上；这里也逼它走 HTTPS，免得私有协议连接先撞上下面的 taobao.com 直连（Loon 插件顺序不对时我的淘宝去广告、去广告设置入口都不生效）
-+AND,((DOMAIN,trade-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
- AND,((DOMAIN,openacs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
- # 阿里 HTTPDNS（AMDC）、广告图 CDN、监控埋点
- DOMAIN,o2oad.elemecdn.com,REJECT-NO-DROP,pre-matching
+ host, gwp.xiaojukeji.com, reject
+ ip-cidr, 139.199.244.6/32, reject
+@@ -24,10 +24,10 @@
+ ^https:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds url reject-dict
+ ^https:\/\/freight\.xiaojukeji\.com\/gateway url reject-dict
+ ^https:\/\/daijia\.kuaidadi\.com:443\/gateway url reject-dict
+-^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget url reject-dict
+-^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast url reject-dict
+-^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow url reject-dict
+-^https:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf url reject-dict
++^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget url jsonjq-response-body 'if (type) == "object" then (if (.data | type) == "object" then .data = {} else . end) else . end'
++^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast url jsonjq-response-body 'if (type) == "object" then (if (.data | type) == "object" then (if (.data.order_cards | type) == "object" then .data.order_cards |= del(.marketing_card, .super_banner_card, .car_owner_widget_card, .widget_card) else . end) | (if (.data.disorder_cards | type) == "object" then .data.disorder_cards |= del(.communicate_card, .not_login_bottom_bar, .riding_code_card) else . end) | (if (.data.disorder_cards.car_icon.data | type) == "object" then .data.disorder_cards.car_icon.data |= del(.icon_info_new_agreement) else . end) else . end) else . end'
++^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow url jsonjq-response-body 'if (type) == "object" then (if (.data | type) == "object" then (if (.data.order_cards | type) == "object" then .data.order_cards |= del(.new_loss_banner_card) else . end) else . end) else . end'
++^https:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf url jsonjq-response-body 'if (type) == "object" then (if (.data | type) == "object" then (.data |= del(.bottom_bar)) | (if (.data.dache_card_info | type) == "object" then .data.dache_card_info = {} else . end) else . end) else . end'
+ ^https:\/\/api\.udache\.com\/gulfstream\/watson\/v1\/bubble\/getBubble url reject-dict
+ ^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/getInsActivityV2 url reject-dict
+ ^https:\/\/conf\.diditaxi\.com\.cn\/ota\/na\/yuantu\/infoList url reject-dict
 
 ```
 </details>
-- 处理 res/vendor/parsed/Hey-sayiwanna/config/TaobaoFlashPure.sgmodule · 更新成功
+- 处理 res/vendor/parsed/ZenmoFeiShi/config/Didichuxing.snippet · 更新成功
 <details>
 <summary>展开差异</summary>
 
 ```diff
 --- 旧版
 +++ 新版
-@@ -1,11 +1,11 @@
- #!name=Hey淘宝闪购！
--#!desc=v28：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
-+#!desc=v29：支持淘宝闪购（饿了么）12.11.68。主要功能：去除开屏广告及各类弹窗广告，精简首页、搜索页、订单页、爆品团和我的页面；淘宝里的「闪购」频道同样生效，并在顶部加「搜索」入口。自定义：淘宝闪购「我的 → 更多功能 / 全部功能 → 去广告设置」；淘宝里是「闪购 → 我的闪购 → 全部功能 → 去广告设置」。
- #!author=Hey-sayiwanna
- #!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
- #!icon=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/icon.png
- #!category=Surge去广告
- #!date=2026-12-17
--#!version=28
-+#!version=29
+@@ -1,6 +1,6 @@
+ #!name = 滴滴出行
+ #!author = 怎么肥事
+-#!update = 2026-6-13
++#!update = 2026-12-17
  
- [Rule]
- # 私有长连接与 QUIC：逼核心网关走 HTTPS（只拦这几个网关，不一刀切 ele.me）
-@@ -23,6 +23,8 @@
- AND,((DOMAIN,alsc-config.ele.me,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
- AND,((DOMAIN,guide-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
- AND,((DOMAIN,acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
-+# v29：我的淘宝、淘宝设置页在 trade-acs 上；这里也逼它走 HTTPS，免得私有协议连接先撞上下面的 taobao.com 直连（Loon 插件顺序不对时我的淘宝去广告、去广告设置入口都不生效）
-+AND,((DOMAIN,trade-acs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
- AND,((DOMAIN,openacs.m.taobao.com,extended-matching),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
- # 阿里 HTTPDNS（AMDC）、广告图 CDN、监控埋点
- DOMAIN,o2oad.elemecdn.com,REJECT-NO-DROP,pre-matching
+ host, gwp.xiaojukeji.com, reject
+ ip-cidr, 139.199.244.6/32, reject
+@@ -24,10 +24,10 @@
+ ^https:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds url reject-dict
+ ^https:\/\/freight\.xiaojukeji\.com\/gateway url reject-dict
+ ^https:\/\/daijia\.kuaidadi\.com:443\/gateway url reject-dict
+-^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget url reject-dict
+-^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast url reject-dict
+-^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow url reject-dict
+-^https:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf url reject-dict
++^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget url jsonjq-response-body 'if (type) == "object" then (if (.data | type) == "object" then .data = {} else . end) else . end'
++^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast url jsonjq-response-body 'if (type) == "object" then (if (.data | type) == "object" then (if (.data.order_cards | type) == "object" then .data.order_cards |= del(.marketing_card, .super_banner_card, .car_owner_widget_card, .widget_card) else . end) | (if (.data.disorder_cards | type) == "object" then .data.disorder_cards |= del(.communicate_card, .not_login_bottom_bar, .riding_code_card) else . end) | (if (.data.disorder_cards.car_icon.data | type) == "object" then .data.disorder_cards.car_icon.data |= del(.icon_info_new_agreement) else . end) else . end) else . end'
++^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow url jsonjq-response-body 'if (type) == "object" then (if (.data | type) == "object" then (if (.data.order_cards | type) == "object" then .data.order_cards |= del(.new_loss_banner_card) else . end) else . end) else . end'
++^https:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf url jsonjq-response-body 'if (type) == "object" then (if (.data | type) == "object" then (.data |= del(.bottom_bar)) | (if (.data.dache_card_info | type) == "object" then .data.dache_card_info = {} else . end) else . end) else . end'
+ ^https:\/\/api\.udache\.com\/gulfstream\/watson\/v1\/bubble\/getBubble url reject-dict
+ ^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/getInsActivityV2 url reject-dict
+ ^https:\/\/conf\.diditaxi\.com\.cn\/ota\/na\/yuantu\/infoList url reject-dict
 
 ```
 </details>
