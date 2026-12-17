@@ -441,7 +441,7 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
 		if u.Host == "api.github.com" && s.token != "" {
 			req.Header.Set("Authorization", "Bearer "+s.token)
 		}
-		if strings.HasPrefix(rawURL, "https://api.github.com/repos/Z0714Y/y/contents/") {
+		if strings.HasPrefix(rawURL, "https://api.github.com/repos/y20z/y/contents/") {
 			if s.token == "" {
 				return nil, 0, errors.New("未配置 TOKEN，无法读取私有仓库文件")
 			}
