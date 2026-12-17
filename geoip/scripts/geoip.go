@@ -86,9 +86,11 @@ func run() error {
 
 	forceUpdate := os.Getenv("FORCE_UPDATE") == "true"
 	result := buildResult{Trigger: trigger}
+	// CN 与 ASN 独立构建，单个数据库失败不会阻止另一个结果完成。
 	config, configErr := loadConfig()
 	// CN 与 ASN 并行执行；任意一个构建成功，即可继续发布成功的数据库。
 	var wg sync.WaitGroup
+	// 并行构建两个数据库，并在等待完成后统一汇总结果。
 	wg.Add(2)
 	go func() {
 		defer wg.Done()
@@ -108,6 +110,7 @@ func run() error {
 	}()
 	wg.Wait()
 
+	// 单独报告各数据库错误；只有所有启用的构建均失败时才终止流程。
 	if result.CN.Error != "" {
 		fmt.Fprintf(os.Stderr, "CN build failed: %s\n", result.CN.Error)
 		fmt.Fprintf(os.Stdout, "::warning::CN build failed: %s\n", result.CN.Error)
@@ -124,6 +127,7 @@ func run() error {
 		}
 		return errors.New("all enabled database builds failed")
 	}
+	// 本地运行只负责构建；GitHub Actions 环境才准备跨仓库发布快照。
 	if os.Getenv("GITHUB_ACTIONS") == "true" {
 		if err := preparePublication(result, forceUpdate); err != nil {
 			return fmt.Errorf("publication: %w", err)
@@ -394,6 +398,7 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 // 执行中国 IP 数据库构建，并汇总输入解析、过滤和输出校验结果。
 func cnBuild(config geoIPConfig) databaseResult {
 	fail := func(err error) databaseResult { return databaseResult{Error: err.Error()} }
+	// 先汇总配置中启用的 CN 数据源，再决定是否构建及所需输入。
 	sources := loadCNBuildSources(config)
 	if !sources.hasEnabled {
 		if sources.hasInvalid {
@@ -414,6 +419,7 @@ func cnBuild(config geoIPConfig) databaseResult {
 	if err := validateStagedFile(sources.countryDB, validateCountryMMDB); err != nil {
 		return fail(fmt.Errorf("MaxMind template Country.mmdb validation failed: %w", err))
 	}
+	// CSV 作为基础来源；单个 CSV 解析失败时保留文本来源继续构建。
 	if sources.hasCSV {
 		if err := validateStagedFile(sources.csvArchive, func(path string) error { return extractCSVArchive(path, sources.paths) }); err != nil {
 			fmt.Fprintf(os.Stderr, "CN CSV archive skipped: %v\n", err)
@@ -455,6 +461,7 @@ func collectCNPrefixes(paths [3]string, hasCSV bool, texts []geoIPInput, cnDB st
 			}
 		}
 	}
+	// 各文本来源独立下载和解析，失败只跳过当前来源。
 	for i, entry := range texts {
 		args := entry.Args
 		name := args.Mark
@@ -488,6 +495,7 @@ func collectCNPrefixes(paths [3]string, hasCSV bool, texts []geoIPInput, cnDB st
 	if sourceCount4 < minCNSourceCount || sourceCount6 < minCNSourceCount {
 		return nil, fmt.Errorf("insufficient CN source coverage: IPv4 sources=%d, IPv6 sources=%d, minimum=%d", sourceCount4, sourceCount6, minCNSourceCount)
 	}
+	// 合并文本来源后，使用 Country 数据库剔除明确属于非中国的网段。
 	textSet, err := textBuilder.IPSet()
 	if err != nil {
 		return nil, fmt.Errorf("CN text source set: %w", err)
@@ -546,6 +554,7 @@ func parseMaxMindCountryCSV(paths [3]string, bld *netipx.IPSetBuilder) (int, int
 	defer file.Close()
 	reader := csv.NewReader(file)
 	reader.FieldsPerRecord = -1
+	// 先建立 location ID 到国家代码的映射，再用该映射筛选 IPv4/IPv6 blocks。
 	header, err := reader.Read()
 	if err != nil {
 		return 0, 0, err
@@ -631,6 +640,7 @@ func parseMaxMindBlocksCSV(path, family string, countries map[string]string, bld
 			return 0, errors.New("invalid blocks CSV header")
 		}
 	}
+	// 每条 blocks 记录优先按 geoname、registered、represented country 查找归属。
 	count := 0
 	for {
 		row, err := reader.Read()
@@ -772,6 +782,7 @@ func processCNPrefixes(bld *netipx.IPSetBuilder) error {
 	if err != nil {
 		return err
 	}
+	// 从中国候选集合中统一剔除 IANA 特殊用途地址，避免误标为 CN。
 	bld.RemoveSet(sets.reserved)
 	return nil
 }
@@ -817,6 +828,7 @@ var loadPrivateIPSets = sync.OnceValues(func() (privateIPSets, error) {
 // --- CN MMDB 写入与校验 ---
 // buildCNDatabase 将 CN 网段写入 MMDB，并按配置追加 PRIVATE 分类。
 func buildCNDatabase(sourcePath, out string, cnBuilder *netipx.IPSetBuilder, includePrivate bool) error {
+	// 沿用有效 Country 模板中的中国记录和时间信息，必要时使用稳定回退值。
 	record, epoch := cnTemplateData(sourcePath)
 	var privateSet *netipx.IPSet
 	if includePrivate {
@@ -867,6 +879,7 @@ func validatedCNPrefixes(builder *netipx.IPSetBuilder) ([]netip.Prefix, error) {
 		return nil, errors.New("no CN prefixes remain after private exclusions")
 	}
 	count4, count6 := 0, 0
+	// 先写入中国前缀，再按需写入 PRIVATE 前缀，最后通过临时文件原子替换。
 	for _, prefix := range prefixes {
 		if prefix.Addr().Is4() {
 			count4++
@@ -1182,6 +1195,7 @@ func validateASNDatabase(path string) error {
 func asnBuild(config geoIPConfig) databaseResult {
 	fail := func(err error) databaseResult { return databaseResult{Error: err.Error()} }
 	var source string
+	// ASN 输入单独校验，明确区分未配置、禁用和配置无效三种状态。
 	found, disabled := false, false
 	for _, entry := range config.Input {
 		if entry.Target != "asn" {
@@ -1370,6 +1384,7 @@ func requestHTTP(method, uri string, body []byte, headers http.Header, maxBytes 
 		return nil, 0, errors.New("response size limit must be positive")
 	}
 
+	// 使用请求级客户端副本设置大小与重定向策略，不修改全局客户端。
 	requestClient := *client
 	if maxBytes > maxSourceBytes {
 		requestClient.Timeout = largeDownloadTimeout
@@ -1392,6 +1407,7 @@ func requestHTTP(method, uri string, body []byte, headers http.Header, maxBytes 
 	}
 
 	var lastErr error
+	// 对网络错误和指定临时 HTTP 状态执行有限次数重试，安全重定向错误立即返回。
 	for attempt := 1; attempt <= maxHTTPAttempts; attempt++ {
 		req, err := http.NewRequest(method, uri, bytes.NewReader(body))
 		if err != nil {
@@ -1624,6 +1640,7 @@ func readPreviousSnapshot(repo, branchSHA string, branchExists bool) (map[string
 	if !branchExists {
 		return hashes, databases, nil
 	}
+	// 分别检查 CN 和 ASN 构建结果，只接纳文件存在且摘要与构建阶段一致的产物。
 	for _, name := range []string{"cn.mmdb", "asn.mmdb"} {
 		data, found, err := downloadDatabase(repo, branchSHA, name)
 		if err != nil {
@@ -1674,6 +1691,7 @@ func prepareDatabasePublication(result buildResult, oldHashes map[string]string,
 			}
 			continue
 		}
+		// CN 更新额外比较新旧 IPv4/IPv6 覆盖量，下降超过阈值时拒绝发布。
 		if name == "cn.mmdb" && len(oldDatabases[name]) > 0 {
 			previous, err := os.CreateTemp("", "geoip-previous-cn-*.mmdb")
 			if err != nil {
@@ -1729,6 +1747,7 @@ func writePublicationSnapshot(snapshot, successful map[string][]byte, rebuilt ma
 			return err
 		}
 	}
+	// publish 保存可持续使用的快照；release 只包含本次成功重建的数据库。
 	for name, data := range snapshot {
 		if len(data) == 0 {
 			continue
@@ -1776,7 +1795,7 @@ func preparePublication(result buildResult, forceUpdate bool) error {
 	if err != nil {
 		return err
 	}
-	changed, successful, rebuilt, status := prepareDatabasePublication(result, oldHashes, oldDatabases)
+	// 结合历史快照和本次构建结果，决定保留文件、发布资产及是否需要提交。
 	snapshot := make(map[string][]byte, 2)
 	for name, data := range oldDatabases {
 		snapshot[name] = data
