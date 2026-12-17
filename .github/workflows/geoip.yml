@@ -123,14 +123,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          source common.sh
           find geoip/scripts -type f -name '*.go' -exec gofmt -w {} +
           if ! git diff --quiet -- geoip/scripts; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git_identity
             git add -- geoip/scripts
             git commit -m "Format GeoIP Go sources"
-            AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-            git -c http.extraheader="$AUTH" push origin HEAD:refs/heads/main
+            git_auth "$GH_TOKEN" push origin HEAD:refs/heads/main
           fi
           test -z "$(gofmt -l geoip/scripts)"
           
