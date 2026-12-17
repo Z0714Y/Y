@@ -25,21 +25,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # 检出资源同步代码及配置。
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
 
+      # 安装运行资源同步程序所需的 Go 版本。
       - name: Setup Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.27.4'
           cache: false
 
+      # 安装固定版本的 JavaScript 格式化工具。
       - name: Install js-beautify
         run: npm install -g js-beautify@2.0.3 --silent --no-audit --no-fund --ignore-scripts
 
+      # 以低权限用户和独立工作目录运行格式化工具，验证其隔离性。
       - name: Verify js-beautify isolation
         shell: bash
         run: |
@@ -48,9 +52,11 @@ jobs:
           OUTPUT="$(printf 'const value=1;\n' | sudo -u nobody -- bash -c 'cd /tmp && env PATH="$1" HOME=/tmp "$2" --file - --indent-size 2 --end-with-newline' _ "$PATH" "$BEAUTIFIER_BIN")"
           [ "$OUTPUT" = 'const value = 1;' ]
 
+      # 在执行网络同步前运行同步程序单元测试。
       - name: Test sync program
         run: GO111MODULE=off go test res/vendor/sync.go res/vendor/sync_test.go
 
+      # 执行资源下载、差异识别、分组提交，并将待发布记录推送到 Y/main。
       - name: Sync files
         id: sync
         shell: bash
@@ -62,6 +68,7 @@ jobs:
         run: |
           set -euo pipefail
 
+          # 分离资源源站令牌与 GitHub 写入令牌，避免将凭据传入不相关子进程。
           SYNC_TOKEN="$TOKEN"
           GIT_TOKEN="$GH_TOKEN"
           unset TOKEN GH_TOKEN
@@ -75,7 +82,7 @@ jobs:
           GO111MODULE=off TOKEN="$SYNC_TOKEN" go run res/vendor/sync.go
           unset SYNC_TOKEN
 
-          # 保留待发布记录，直到 R 仓库确认发布成功。
+          # 仅累计允许公开的来源记录；发布成功前保留这些记录以便失败后重试。
           PENDING_DIR="res/vendor/pending-logs"
           mkdir -p "$PENDING_DIR"
           if [ -s "$CHANGELOG_FILE" ]; then
@@ -154,6 +161,7 @@ jobs:
             sleep "$attempt"
           done
 
+      # 仅在存在待发布记录时检出 R 仓库 Logs 分支。
       - name: Checkout public logs
         id: r_checkout
         if: steps.sync.outputs.has_changelog == 'true'
@@ -166,6 +174,7 @@ jobs:
           persist-credentials: false
           path: R-public
 
+      # 将允许公开的来源变更整理为匿名 Markdown 日志并推送到 R/Logs。
       - name: Publish anonymous logs
         id: publish
         if: steps.sync.outputs.has_changelog == 'true' && steps.r_checkout.outcome == 'success'
@@ -181,6 +190,7 @@ jobs:
           git_identity
           TAB="$(printf '\t')"
 
+          # 调整 diff 中新增与删除行的显示顺序，便于阅读替换内容。
           print_diff() {
             sed '1,2d' "$1" | awk '
               function flush_changes() {
@@ -295,6 +305,7 @@ jobs:
             git commit -m "$COMMIT_TITLE" -m "$COMMIT_BODY" -m "更新数量：${#ENTRIES[@]}"
           done
 
+          # 推送失败时重新获取远端并变基，避免覆盖并发写入。
           PUSHED=false
           for ATTEMPT in 1 2 3 4 5; do
             if git_auth "$TOKEN" push origin HEAD:Logs; then
@@ -314,12 +325,14 @@ jobs:
             exit 1
           fi
 
+      # 将 Logs 分支整理为逐文件提交历史，便于追踪单个日志文件。
       - name: Ensure per-file R Logs history
         if: steps.r_checkout.outcome == 'success' && steps.publish.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
         run: bash common.sh snapshot --repo "$R_REPO" --branch Logs
 
+      # 只有公开日志发布成功后才清除 Y/main 中对应的待发布记录。
       - name: Clear published logs
         if: steps.publish.outcome == 'success' && steps.sync.outputs.has_changelog == 'true'
         shell: bash
@@ -351,6 +364,7 @@ jobs:
             done
           fi
 
+      # 发布失败时在资源报告中记录错误，保留待发布记录供下次重试。
       - name: Record public logs failure
         if: steps.r_checkout.outcome == 'failure' || steps.publish.outcome == 'failure'
         shell: bash
