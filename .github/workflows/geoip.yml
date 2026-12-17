@@ -328,14 +328,18 @@ jobs:
           git -C "$R_DIR" config user.name "github-actions[bot]"
           git -C "$R_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          R_FILES=()
           for name in cn.mmdb asn.mmdb; do
-            test -s "GeoIP/scripts/publish/$name" || {
-              echo "::error::Missing published database: $name"
-              exit 1
-            }
-            cp "GeoIP/scripts/publish/$name" "$R_DIR/$name"
+            if [[ -s "GeoIP/scripts/publish/$name" ]]; then
+              cp "GeoIP/scripts/publish/$name" "$R_DIR/$name"
+              R_FILES+=("$name")
+            fi
           done
-          git -C "$R_DIR" add -- cn.mmdb asn.mmdb
+          (( ${#R_FILES[@]} > 0 )) || {
+            echo "::error::No valid database is available for R synchronization."
+            exit 1
+          }
+          git -C "$R_DIR" add -- "${R_FILES[@]}"
 
           R_UPDATED=true
           if git -C "$R_DIR" diff --cached --quiet; then
