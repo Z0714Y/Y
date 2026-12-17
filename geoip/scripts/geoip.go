@@ -1123,6 +1123,7 @@ func inspectCNDatabase(path string) (cnDatabaseStats, error) {
 	}
 	return stats, nil
 }
+
 // 验证中国数据库结构、国家记录及私有地址处理是否符合要求。
 func validateCNDatabase(path string, includePrivate bool) error {
 	stats, err := inspectCNDatabase(path)
@@ -1463,6 +1464,7 @@ func httpRetryDelay(resp *http.Response, attempt int) time.Duration {
 	}
 	return delay
 }
+
 // 复制文件并确保目标目录及文件权限符合构建要求。
 func copyFile(source, target string) error {
 	input, err := os.Open(source)
