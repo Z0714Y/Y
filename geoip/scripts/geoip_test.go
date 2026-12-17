@@ -951,6 +951,7 @@ func TestFilterNonChinaPrefixes(t *testing.T) {
 
 type roundTripFunc func(*http.Request) (*http.Response, error)
 
+// RoundTrip 将测试函数适配为可注入的 HTTP RoundTripper。
 func (f roundTripFunc) RoundTrip(request *http.Request) (*http.Response, error) {
 	return f(request)
 }
