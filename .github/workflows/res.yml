@@ -218,7 +218,7 @@ jobs:
           fi
 
           # R 仓库仅公开 dd、ke、ru 三个来源的更新记录。
-          mapfile -t CHANGELOG_KEYS < <(cut -f1 "$PENDING_CHANGELOG" | grep -xFf <(printf '%s\n' "${PUBLIC_LOG_KEYS[@]}") | sort -u)
+          mapfile -t CHANGELOG_KEYS < <(cut -f1 "$PENDING_CHANGELOG" | grep -xE 'dd|ke|ru' | sort -u)
           for KEY in "${CHANGELOG_KEYS[@]}"; do
             FILE="$KEY.md"
             mapfile -t ENTRIES < <(awk -F '\t' -v key="$KEY" '
