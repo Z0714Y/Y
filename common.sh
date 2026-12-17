@@ -14,6 +14,90 @@ fail() {
   exit 1
 }
 
+git_identity() {
+  local repo_dir="${1:-.}"
+  git -C "$repo_dir" config user.name "github-actions[bot]"
+  git -C "$repo_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+}
+
+git_auth() {
+  local token="$1"
+  shift
+  GIT_CONFIG_COUNT=1 \
+  GIT_CONFIG_KEY_0=http.extraheader \
+  GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)" \
+  git "$@"
+}
+
+release_tag() {
+  local prefix="$1" version="$2" repo token count max=0
+  shift 2
+
+  [[ "$prefix" == Rules || "$prefix" == GeoIP ]] || fail "Unknown Release prefix: $prefix"
+  [[ $# -eq 4 ]] || fail "release_tag requires two repositories and tokens."
+
+  while [[ $# -gt 0 ]]; do
+    repo="$1"
+    token="$2"
+    shift 2
+    count="$(
+      GH_TOKEN="$token" gh api --paginate "repos/$repo/git/matching-refs/tags/$prefix-" --jq '.[].ref' |
+        awk -F '[-.]' -v prefix="refs/tags/$prefix" '
+          $1 == prefix && $2 ~ /^[0-9]{4}$/ && $3 ~ /^[0-9]{2}$/ &&
+          $4 ~ /^[0-9]{2}$/ && $5 ~ /^[0-9]{2}$/ &&
+          $6 ~ /^[0-9]{2}$/ && $7 ~ /^[0-9]{2}$/ &&
+          $8 ~ /^[0-9]+$/ && $8 + 0 > max { max = $8 + 0 }
+          END { print max + 1 }
+        '
+    )" || fail "Unable to calculate $prefix Release sequence for $repo."
+    (( count > max )) && max="$count"
+  done
+
+  echo "$prefix-$version-$max"
+}
+
+verify_release_assets() {
+  local repo="$1" token="$2" tag="$3" metadata expected actual path name id digest hash file
+  shift 3
+  local -a paths=("$@")
+
+  (( ${#paths[@]} > 0 )) || fail "No Release assets supplied for $repo/$tag."
+  metadata="$(GH_TOKEN="$token" gh api "repos/$repo/releases/tags/$tag")" ||
+    fail "Unable to read Release metadata: $repo/$tag."
+  [[ "$(jq -r '.draft' <<< "$metadata")" == false ]] ||
+    fail "Release is still a draft: $repo/$tag."
+
+  expected="${#paths[@]}"
+  actual="$(jq '[.assets[] | select(.state == "uploaded")] | length' <<< "$metadata")"
+  [[ "$actual" == "$expected" ]] || {
+    echo "Unexpected Release asset count in $repo/$tag: $actual (expected $expected)" >&2
+    return 1
+  }
+
+  for path in "${paths[@]}"; do
+    test -s "$path" || fail "Missing local Release asset: $path."
+    name="$(basename "$path")"
+    id="$(jq -r --arg name "$name" '[.assets[] | select(.name == $name and .state == "uploaded")][0].id // empty' <<< "$metadata")"
+    digest="$(jq -r --arg name "$name" '[.assets[] | select(.name == $name)][0].digest // empty' <<< "$metadata")"
+    [[ "$id" =~ ^[0-9]+$ ]] || fail "Missing Release asset: $repo/$name."
+    hash="sha256:$(sha256sum "$path" | awk '{print $1}')"
+
+    if [[ -n "$digest" ]]; then
+      [[ "$digest" == "$hash" ]] || fail "Release asset digest mismatch: $repo/$name."
+    else
+      file="$(mktemp)"
+      if ! GH_TOKEN="$token" gh api "repos/$repo/releases/assets/$id" \
+        -H "Accept: application/octet-stream" > "$file"; then
+        rm -f "$file"
+        fail "Unable to download Release asset: $repo/$name."
+      fi
+      actual="sha256:$(sha256sum "$file" | awk '{print $1}')"
+      rm -f "$file"
+      [[ "$actual" == "$hash" ]] || fail "Release asset content mismatch: $repo/$name."
+    fi
+  done
+}
+
 commit_files() {
   local message="$1" repo_dir="${2:-.}" file
   local -a files=()
@@ -149,7 +233,8 @@ releases() {
   echo "Retained latest $project Release: $repo/$latest"
 }
 
-[[ $# -ge 1 ]] || usage
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  [[ $# -ge 1 ]] || usage
 action="$1"
 shift
 
@@ -184,3 +269,5 @@ case "$action" in
     ;;
   *) usage ;;
 esac
+
+fi
