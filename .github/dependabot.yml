@@ -1,3 +1,5 @@
+# 依赖更新：分别检查 Go modules 和 GitHub Actions。
+# 更新按北京时间每天 03:00 执行；次要/补丁版本与主版本分别归组。
 version: 2
 updates:
   - package-ecosystem: "gomod"

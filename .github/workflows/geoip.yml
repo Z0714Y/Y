@@ -1,5 +1,9 @@
+# 功能：构建、校验并发布中国 IP 与 ASN 数据库。
+# 输入：geoip/scripts/config.json 定义的数据源和输出；MaxMind 原始数据由 MaxMind 工作流准备。
+# 流程：PR 仅验证；MaxMind 工作流成功完成或手动触发后，执行构建、快照比较、Y/R 同步和 Release 发布。
+# 约束：单个数据库构建失败不覆盖已有有效快照；推送前先变基，避免覆盖并发提交。
+
 name: geoip.yml
-# GeoIP publication and shared Git history operations.
 
 env:
   Y_REPO: ${{ github.repository }}
@@ -27,6 +31,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # PR 检查：格式、Shell 语法、Go 测试及本地构建准备，不发布数据。
   validate:
     if: github.event_name == 'pull_request'
     permissions:
@@ -104,6 +109,7 @@ jobs:
         run: go run .
 
 # MaxMind 工作流失败时不启动 GeoIP；HTTP 429 被 MaxMind 工作流作为成功的跳过处理，仍使用现有数据重建。
+  # 正式构建：校验数据库、准备发布快照，并同步 Y/R 两个仓库。
   build:
     if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest

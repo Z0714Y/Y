@@ -4,6 +4,7 @@
   'use strict';
   const BLANK_BASE = 'https://ddgksf2013.top/__qx_chinamobile_blank__/';
   const BLANK_HTML = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title></head><body></body></html>';
+  // 拦截两个合成占位地址及指定底部导航请求，返回空白 HTML 响应。
   function blankResponse(request) {
     const match=/^https:\/\/ddgksf2013\.top\/__qx_chinamobile_blank__\/(aigou|entertainment)(?:\?[^#]*)?(?:#.*)?$/.exec(request.url || '');
     const real=/^https:\/\/dev\.coc\.10086\.cn\/coc3\/canvas\/rightsmarket-h5-canvas\/online\/home\?([^#]*)/.exec(request.url || '');
@@ -33,7 +34,9 @@
     'DN/titleBar/getMetaverse': 'titleBar',
     'DN/explorePage/getAdverListNew': 'entertainment'
   };
+  // 判断值是否为非数组对象。
   const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  // 判断对象是否拥有指定的自有属性。
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const keepNav = new Set(['CT00033', 'ZF10001']);
   const keepTabs = new Set(['1081277021', '1319224075', '1473045001']);
@@ -62,6 +65,7 @@
   const featureRemoveItems = new Set(['1075468007', '1075388008', '1258486002']);
   const lifeRemoveItems = new Set(['1288458003', '1078630012', '1078630007']);
   const popupRemove = new Set(['1', '3', '4', '5', '6', '7', '10', '16', '17', '18']);
+  // 按导航数据生成统一的导航项结构。
 
   function nav(list) {
     if (!Array.isArray(list)) return list;
@@ -71,18 +75,23 @@
     const home=retained.find(x=>String(x.navigationId)==='CT00033');
     const my=retained.find(x=>String(x.navigationId)==='ZF10001');
     if (!home || !my) return retained;
+  // 生成缺失导航项所需的占位数据。
     function placeholder(iconType,name,slug,id) {
       return {navigationId:id,navigationName:name,navigationTitle:'',navigationUrl:BLANK_BASE+slug,navigationType:'1',iconType:iconType,nativeFunc:'',sdkType:'',homeVer:'',nativeVersion:'',markId:0,loginType:0,isSso:0,lingxiFlag:'0',bubble:'0',bubbleShow:'0',imgSelected:'',imgUnSelected:''};
     }
     return [home,placeholder('4','爱购','aigou','QX_CMCC_BLANK_AIGOU'),placeholder('7','娱乐','entertainment','QX_CMCC_BLANK_ENTERTAINMENT'),my];
   }
+  // 仅当目标字段为数组时，对数组元素执行传入的转换函数。
   function array(o, k, f) { if (isObject(o) && Array.isArray(o[k])) o[k] = f(o[k]); }
+  // 仅清空对象中已存在的数组字段，不创建新字段。
   function emptyExisting(o, k) {
     if (!isObject(o) || !has(o, k)) return;
     if (Array.isArray(o[k])) o[k] = [];
     else if (isObject(o[k])) o[k] = {};
   }
+  // 仅清空对象中已存在的字符串字段。
   function emptyString(o, k) { if (isObject(o) && typeof o[k] === 'string') o[k] = ''; }
+  // 清理个人页面模块中的动态内容，同时保留页面结构。
   function cleanMyModules(area) {
     if (!Array.isArray(area.moduleList)) return;
     area.moduleList = area.moduleList.filter(m => !isObject(m) || m.moduleId !== 'hyrkmd');
@@ -101,6 +110,7 @@
         for (const item of m.adverList) if (isObject(item) && String(item.markId) === '1287710001' && item.vSubject1 === '多订多折') item.vSubject1 = '';
     }
   }
+  // 按接口路由对响应数据执行对应的广告清理和结构调整。
   function transform(data, route) {
     if (!isObject(data) || data.retCode !== '000000') return false;
     const r = data.rspBody;
@@ -199,6 +209,7 @@
 
   // Self-contained AES-CBC / PKCS#7; no remote libraries or QX-specific binary APIs.
   function mul(a,b) { let r=0; for(let i=0;i<8;i++){ if(b&1)r^=a; a=((a<<1)^((a&128)?283:0))&255; b>>>=1; } return r; }
+  // 通过平方乘法计算 AES 有限域幂。
   function power(a,n) { let r=1; while(n){if(n&1)r=mul(r,a);a=mul(a,a);n>>>=1;}return r; }
   const SB=[], ISB=[];
   for(let i=0;i<256;i++) { const a=i?power(i,254):0; let b=a; for(let n=1;n<=4;n++)b^=((a<<n)|(a>>>(8-n)))&255; b^=99; SB[i]=b; ISB[b]=i; }
@@ -210,8 +221,11 @@
     let d=(GM[14][b]<<24)|(GM[9][b]<<16)|(GM[13][b]<<8)|GM[11][b];
     for(let j=0;j<4;j++){TE[j][i]=e;TD[j][i]=d;e=(e>>>8)|(e<<24);d=(d>>>8)|(d<<24);}
   }
+  // 将四个字节组合为一个 32 位字。
   function word(a,b,c,d){return (a<<24)|(b<<16)|(c<<8)|d;}
+  // 对 AES 轮密钥执行逆 MixColumns 变换。
   function invKey(v){const a=v>>>24,b=v>>>16&255,c=v>>>8&255,d=v&255;return word(GM[14][a]^GM[11][b]^GM[13][c]^GM[9][d],GM[9][a]^GM[14][b]^GM[11][c]^GM[13][d],GM[13][a]^GM[9][b]^GM[14][c]^GM[11][d],GM[11][a]^GM[13][b]^GM[9][c]^GM[14][d]);}
+  // 根据原始密钥生成 AES 加解密轮密钥。
   function expand(key) {
     const nk=key.length/4,nr=nk+6,w=key.slice();let rc=1;
     if (![4,6,8].includes(nk)) throw Error('key-size');
@@ -226,6 +240,7 @@
     for(let r=0;r<=nr;r++)for(let c=0;c<4;c++){const v=ek[(nr-r)*4+c];dk[r*4+c]=(r===0||r===nr)?v:invKey(v);}
     return {w,nr,ek,dk};
   }
+  // 对单个 AES 数据块执行加密或解密轮变换。
   function block(input,ctx,dec) {
     const k=dec?ctx.dk:ctx.ek,t=dec?TD:TE,nr=ctx.nr;
     let a=word(input[0],input[1],input[2],input[3])^k[0],b=word(input[4],input[5],input[6],input[7])^k[1],c=word(input[8],input[9],input[10],input[11])^k[2],d=word(input[12],input[13],input[14],input[15])^k[3];
@@ -243,15 +258,20 @@
     return [aa>>>24,aa>>>16&255,aa>>>8&255,aa&255,bb>>>24,bb>>>16&255,bb>>>8&255,bb&255,cc>>>24,cc>>>16&255,cc>>>8&255,cc&255,dd>>>24,dd>>>16&255,dd>>>8&255,dd&255];
   }
   const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  // 将 Base64 字符串解码为字节数组。
   function b64decode(str) {
     str=str.replace(/\s/g,'');if(!str || str.length%4 || !/^[A-Za-z0-9+/]*={0,2}$/.test(str))throw Error('base64');
     const out=[];let bits=0,value=0;for(const ch of str){if(ch==='=')break;value=(value<<6)|B64.indexOf(ch);bits+=6;if(bits>=8){bits-=8;out.push((value>>>bits)&255);}}return out;
   }
+  // 将字节数组编码为 Base64 字符串。
   function b64encode(bytes) {
     let out='';for(let i=0;i<bytes.length;i+=3){const n=(bytes[i]<<16)|((bytes[i+1]||0)<<8)|(bytes[i+2]||0);out+=B64[n>>>18&63]+B64[n>>>12&63]+(i+1<bytes.length?B64[n>>>6&63]:'=')+(i+2<bytes.length?B64[n&63]:'=');}return out;
   }
+  // 将 JavaScript 字符串严格编码为 UTF-8 字节数组。
   function utf8encode(str){const a=[];for(let i=0;i<str.length;i++){let c=str.charCodeAt(i);if(c>=0xd800&&c<=0xdbff){const l=str.charCodeAt(++i);if(!(l>=0xdc00&&l<=0xdfff))throw Error('utf8');c=0x10000+((c-0xd800)<<10)+l-0xdc00;}else if(c>=0xdc00&&c<=0xdfff)throw Error('utf8');if(c<128)a.push(c);else if(c<2048)a.push(192|(c>>>6),128|(c&63));else if(c<65536)a.push(224|(c>>>12),128|((c>>>6)&63),128|(c&63));else a.push(240|(c>>>18),128|((c>>>12)&63),128|((c>>>6)&63),128|(c&63));}return a;}
+  // 严格解码 UTF-8 字节数组，并拒绝非法编码序列。
   function utf8decode(a){const chunks=[],units=[];for(let i=0;i<a.length;){const lead=a[i++];let c=lead,n=0,min=0;if(lead>=0xc2&&lead<=0xdf){c=lead&31;n=1;min=128;}else if(lead>=0xe0&&lead<=0xef){c=lead&15;n=2;min=2048;}else if(lead>=0xf0&&lead<=0xf4){c=lead&7;n=3;min=65536;}else if(lead>=128)throw Error('utf8');for(let j=0;j<n;j++){const b=a[i++];if(b===undefined||(b&192)!==128)throw Error('utf8');c=(c<<6)|(b&63);}if(c<min||c>0x10ffff||(c>=0xd800&&c<=0xdfff))throw Error('utf8');if(c>0xffff){c-=0x10000;units.push(0xd800|(c>>>10),0xdc00|(c&1023));}else units.push(c);if(units.length>=8192){chunks.push(String.fromCharCode.apply(null,units));units.length=0;}}if(units.length)chunks.push(String.fromCharCode.apply(null,units));return chunks.join('');}
+  // 使用 AES-CBC 和 PKCS#7 填充处理完整数据。
   function cbc(bytes,dec) {
     const ctx=expand(MATERIAL.key);let prev=MATERIAL.iv.slice(),out=[];bytes=bytes.slice();
     if(!dec){const n=16-bytes.length%16;for(let i=0;i<n;i++)bytes.push(n);}
@@ -260,7 +280,9 @@
     if(dec){const n=out[out.length-1];if(n<1||n>16||!out.slice(-n).every(x=>x===n))throw Error('padding');out.length-=n;}
     return out;
   }
+  // 不区分响应头字段名大小写地读取指定请求头。
   function header(headers,name){for(const k of Object.keys(headers||{}))if(k.toLowerCase()===name)return String(headers[k]);return '';}
+  // 根据请求域名、路径和路由映射解密并改写目标响应。
   function rewrite(request,response) {
     const match=/^https:\/\/([^/:?#]+)(?::\d+)?([^?#]*)/.exec(request.url||'');
     if(!match || !HOSTS.includes(match[1]) || match[2].indexOf(BASE)!==0 || request.method!=='POST')return null;
