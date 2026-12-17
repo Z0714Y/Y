@@ -106,7 +106,7 @@ jobs:
             fi
             git commit --allow-empty -m "Force update Rules"
           else
-            bash repo-maint.sh commit "Update Rules"
+            bash repomaint.sh commit "Update Rules"
           fi
 
           for attempt in 1 2 3 4 5; do
@@ -176,7 +176,7 @@ jobs:
             fi
             git -C r-repo commit --allow-empty -m "Force sync rule files"
           else
-            bash repo-maint.sh commit "Sync Rules" r-repo
+            bash repomaint.sh commit "Sync Rules" r-repo
           fi
 
           echo "committed=true" >> "$GITHUB_OUTPUT"
@@ -337,8 +337,8 @@ jobs:
           R_TOKEN: ${{ secrets.TOKEN }}
         run: |
           set -euo pipefail
-          bash repo-maint.sh releases --repo Z0714Y/y --project rules
-          GH_TOKEN="$R_TOKEN" bash repo-maint.sh releases --repo Z0714Y/r --project rules
+          bash repomaint.sh releases --repo Z0714Y/y --project rules
+          GH_TOKEN="$R_TOKEN" bash repomaint.sh releases --repo Z0714Y/r --project rules
 
       - name: Release Summary
         if: always() && steps.release_version.outcome == 'success'
