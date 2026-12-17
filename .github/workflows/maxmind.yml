@@ -235,9 +235,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          source common.sh
+          git_identity
           git add -A -- maxmind
 
           if git diff --cached --quiet; then
@@ -251,11 +250,11 @@ jobs:
           fi
 
           for attempt in 1 2 3 4 5; do
-            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
+            if git_auth "$GH_TOKEN" push origin HEAD:main; then
               exit 0
             fi
             [[ "$attempt" -lt 5 ]] || break
-            git -c http.extraheader="$AUTH_HEADER" fetch origin refs/heads/main
+            git_auth "$GH_TOKEN" fetch origin refs/heads/main
             if ! git rebase FETCH_HEAD; then
               git rebase --abort || true
               echo "::error::Y/main 更新期间发生冲突，拒绝覆盖其他目录的提交。"
