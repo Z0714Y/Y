@@ -7,6 +7,7 @@ import (
 	"testing"
 )
 
+// 验证 V2Fly 规则格式转换。
 func TestV2FlyRuleFormatting(t *testing.T) {
 	entries := []v2flyRule{
 		{kind: "domain", value: "example.com"},
@@ -32,6 +33,7 @@ func TestV2FlyRuleFormatting(t *testing.T) {
 	}
 }
 
+// 验证 V2Fly 列表解析。
 func TestParseV2FlyList(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "TEST")
 	content := "domain:example.com @cn @cn\nfull:www.other.com &COMMON\ninclude:COMMON @cn @-ads\n"
@@ -59,6 +61,7 @@ func TestParseV2FlyList(t *testing.T) {
 	}
 }
 
+// 验证列表引用展开及属性过滤。
 func TestResolveV2FlyListIncludesAndFiltersAttrs(t *testing.T) {
 	lists := map[string]*v2flyList{
 		"COMMON": {
@@ -85,6 +88,7 @@ func TestResolveV2FlyListIncludesAndFiltersAttrs(t *testing.T) {
 	}
 }
 
+// 验证检测 V2Fly 列表引用循环。
 func TestResolveV2FlyListDetectsCycle(t *testing.T) {
 	lists := map[string]*v2flyList{
 		"A": {name: "A", includes: []v2flyInclude{{name: "B"}}},
@@ -95,6 +99,7 @@ func TestResolveV2FlyListDetectsCycle(t *testing.T) {
 	}
 }
 
+// 验证分类清理问题的输出顺序稳定。
 func TestParseV2FlyCategoriesCleanupIssuesAreDeterministic(t *testing.T) {
 	root := t.TempDir()
 	sourceDir := filepath.Join(root, "source")
@@ -124,6 +129,7 @@ func TestParseV2FlyCategoriesCleanupIssuesAreDeterministic(t *testing.T) {
 	}
 }
 
+// 验证 V2Fly 条目规范化。
 func TestPolishV2FlyEntries(t *testing.T) {
 	entries := []v2flyRule{
 		{kind: "domain", value: "example.com"},
