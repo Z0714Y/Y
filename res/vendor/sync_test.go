@@ -10,6 +10,7 @@ import (
 	"testing"
 )
 
+// testBool 返回布尔值指针，用于构造可选启用状态。
 func testBool(value bool) *bool {
 	return &value
 }
