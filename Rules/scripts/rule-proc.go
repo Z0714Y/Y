@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"io"
 	"net/http"
 	"net/netip"
@@ -1911,7 +1912,7 @@ func appendReportList(lines *[]string, items []string) {
 	}
 	clean := func(item string) string {
 		item = strings.TrimPrefix(item, "- ")
-		return strings.ReplaceAll(item, "`", "")
+		return html.EscapeString(strings.ReplaceAll(item, "`", ""))
 	}
 	if len(items) <= 2 {
 		for _, item := range items {
