@@ -145,6 +145,7 @@ jobs:
         shell: bash
         env:
           TOKEN: ${{ secrets.TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -Eeuo pipefail
           source common.sh
@@ -161,13 +162,13 @@ jobs:
             cp "rules/$file" "r-repo/$file"
           done
 
-                    git -C r-repo add -- "${RULE_FILES[@]}"
+          git -C r-repo add -- "${RULE_FILES[@]}"
 
           echo "committed=false" >> "$GITHUB_OUTPUT"
 
           # 手动运行时即使文件无变化，也创建空提交以强制生成新版本。
           if git -C r-repo diff --cached --quiet; then
-            if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            if [ "$EVENT_NAME" != "workflow_dispatch" ]; then
               echo "四个规则文件均无变化，跳过提交。"
               exit 0
             fi
@@ -253,7 +254,7 @@ jobs:
 
       - name: Create R Release
         id: release_r
-        if: steps.sync_rules.outputs.committed == 'true' && steps.sync_rules.outcome == 'success'
+        if: steps.sync_rules.outputs.committed == 'true' && steps.sync_rules.outcome == 'success' && steps.release_y.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
           TAG: ${{ steps.release_version.outputs.tag }}
