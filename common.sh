@@ -133,8 +133,7 @@ snapshot() {
   git -C "$dir" checkout -B "$branch" FETCH_HEAD
   remote="$(git -C "$dir" rev-parse HEAD)"
   base="$remote"
-  git -C "$dir" config user.name "github-actions[bot]"
-  git -C "$dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+  git_identity "$dir"
   git -C "$dir" add -A
 
   valid=true
