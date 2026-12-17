@@ -1,6 +1,10 @@
 name: geoip.yml
 # GeoIP publication and shared Git history operations.
 
+env:
+  Y_REPO: ${{ github.repository }}
+  R_REPO: Z0714Y/r
+
 on:
   schedule:
     - cron: "0 21 * * *"
@@ -55,7 +59,7 @@ jobs:
         if: github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Z0714Y/y
+          repository: ${{ env.Y_REPO }}
           ref: main
           token: ${{ github.token }}
           path: .private-source
@@ -136,20 +140,6 @@ jobs:
           go test ./...
           go vet ./...
 
-      - name: Checkout private MaxMind sources
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: Z0714Y/y
-          ref: main
-          token: ${{ github.token }}
-          path: .private-source
-          sparse-checkout: |
-            maxmind/Country.mmdb
-            maxmind/GeoLite2-Country-CSV.zip
-            maxmind/ASN.mmdb
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
-
       - name: Stage private MaxMind sources
         run: |
           set -euo pipefail
@@ -158,18 +148,17 @@ jobs:
           asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
           mkdir -p geoip/scripts/private/maxmind
           if (( cn_enabled > 0 )); then
-            cp .private-source/maxmind/Country.mmdb geoip/scripts/private/maxmind/Country.mmdb
+            cp maxmind/Country.mmdb geoip/scripts/private/maxmind/Country.mmdb
             test -s geoip/scripts/private/maxmind/Country.mmdb
           fi
           if (( csv_enabled > 0 )); then
-            cp .private-source/maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
+            cp maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
             test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
           fi
           if (( asn_enabled > 0 )); then
-            cp .private-source/maxmind/ASN.mmdb geoip/scripts/private/maxmind/ASN.mmdb
+            cp maxmind/ASN.mmdb geoip/scripts/private/maxmind/ASN.mmdb
             test -s geoip/scripts/private/maxmind/ASN.mmdb
           fi
-
 
       - name: Build, validate, and publish databases
         env:
@@ -192,8 +181,6 @@ jobs:
         run: |
           set -euo pipefail
 
-          Y_REPO="$GITHUB_REPOSITORY"
-          R_REPO="Z0714Y/r"
           Y_AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           R_AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$R_TOKEN" | base64 -w0)"
           WORK_DIR="$(mktemp -d)"
@@ -279,7 +266,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          rm -f geoip/Country.mmdb geoip/cn.mmdb geoip/asn.mmdb
+          rm -f geoip/cn.mmdb geoip/asn.mmdb
           cp geoip/scripts/publish/*.mmdb geoip/
           git add -A -- geoip
 
@@ -440,5 +427,5 @@ jobs:
           R_TOKEN: ${{ secrets.TOKEN }}
         run: |
           set -euo pipefail
-          bash common.sh releases --repo Z0714Y/y --project geoip
-          GH_TOKEN="$R_TOKEN" bash common.sh releases --repo Z0714Y/r --project geoip
+          bash common.sh releases --repo "$Y_REPO" --project geoip
+          GH_TOKEN="$R_TOKEN" bash common.sh releases --repo "$R_REPO" --project geoip
