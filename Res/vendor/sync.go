@@ -1152,7 +1152,11 @@ func writeDiff(b *strings.Builder, file string) {
 			currentRun = 0
 		}
 	}
-	fence := strings.Repeat("`", maxRun+1)
+	fenceLength := maxRun + 1
+	if fenceLength < 3 {
+		fenceLength = 3
+	}
+	fence := strings.Repeat("`", fenceLength)
 	b.WriteString("<details>\n<summary>展开差异</summary>\n\n" + fence + "diff\n")
 	b.Write(diff)
 	b.WriteString("\n" + fence + "\n</details>\n")
