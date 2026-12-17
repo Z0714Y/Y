@@ -138,14 +138,14 @@ jobs:
           fi
 
           for attempt in 1 2 3 4 5; do
-            if git_auth push origin HEAD:main; then
+            if git_auth "$GIT_TOKEN" push origin HEAD:main; then
               break
             fi
             if [[ "$attempt" -eq 5 ]]; then
               echo "::error::多次尝试后仍无法推送 Y/main。"
               exit 1
             fi
-            git_auth fetch origin refs/heads/main
+            git_auth "$GIT_TOKEN" fetch origin refs/heads/main
             if ! git rebase FETCH_HEAD; then
               git rebase --abort || true
               echo "::error::Y/main 更新期间发生冲突，拒绝覆盖其他目录的提交。"
@@ -372,14 +372,14 @@ jobs:
           git_identity
           bash common.sh commit "Record public logs publication failure"
           for attempt in 1 2 3 4 5; do
-            if git -c http.extraheader="$AUTH_HEADER" push origin HEAD:main; then
+            if git_auth "$GH_TOKEN" push origin HEAD:main; then
               break
             fi
             if [[ "$attempt" -eq 5 ]]; then
               echo "::error::记录日志发布失败后无法推送 Y/main。"
               exit 1
             fi
-            git -c http.extraheader="$AUTH_HEADER" fetch origin refs/heads/main
+            git_auth "$GH_TOKEN" fetch origin refs/heads/main
             if ! git rebase FETCH_HEAD; then
               git rebase --abort || true
               echo "::error::Y/main 更新期间发生冲突，拒绝覆盖其他目录的提交。"
