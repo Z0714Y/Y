@@ -642,7 +642,7 @@ func TestLoadConfigWithHTTPRespectsEnabledAndReportsInvalidURI(t *testing.T) {
 	if err := os.MkdirAll(filepath.Join(root, "rules", "data"), 0755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(root, "rules", "data", "direct.txt"), []byte("DOMAIN,example.com\n"), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "rules", "data", "direct-custom.txt"), []byte("DOMAIN,example.com\n"), 0644); err != nil {
 		t.Fatal(err)
 	}
 	config := `{
