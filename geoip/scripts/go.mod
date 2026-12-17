@@ -1,4 +1,4 @@
-module github.com/Z0714Y/y/geoip/scripts
+module github.com/y20z/y/geoip/scripts
 
 go 1.27.3
 
