@@ -135,7 +135,7 @@ func TestBuildCNDatabaseWithoutCountryMMDB(t *testing.T) {
 	if err := buildCNDatabase("", output, builder, false); err != nil {
 		t.Fatalf("buildCNDatabase without Country.mmdb: %v", err)
 	}
-	if err := validateCNDatabase(output, false); err != nil {
+	if err := validateCNDatabase(output, false, true); err != nil {
 		t.Fatalf("validateCNDatabase without Country.mmdb: %v", err)
 	}
 }
@@ -185,10 +185,10 @@ func TestCNDatabaseKeepsSpecialPurposeRangesPrivate(t *testing.T) {
 	if err := buildCNDatabase("", path, builder, true); err != nil {
 		t.Fatal(err)
 	}
-	if err := validateCNDatabase(path, true); err != nil {
+	if err := validateCNDatabase(path, true, true); err != nil {
 		t.Fatalf("strict CN database validation failed: %v", err)
 	}
-	if err := validateCNDatabase(path, false); err != nil {
+	if err := validateCNDatabase(path, false, false); err != nil {
 		t.Fatalf("historical CN database validation failed: %v", err)
 	}
 
