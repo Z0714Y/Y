@@ -229,22 +229,17 @@ list_releases() {
 
 # 按项目标签格式筛选正式 Release，排除草稿和预发布版本。
 release_filter() {
-  # 仅识别项目约定格式的正式 Release，忽略草稿、预发布及其他标签。
+  local prefix pattern
+  # 项目只决定标签前缀，其余时间戳和序号格式共用同一校验规则。
   case "$1" in
-    rules)
-      jq '[.[] | select(
-        .draft == false and .prerelease == false and
-        (.tag_name | test("^Rules-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$"))
-      )]'
-      ;;
-    geoip)
-      jq '[.[] | select(
-        .draft == false and .prerelease == false and
-        (.tag_name | test("^GeoIP-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+$"))
-      )]'
-      ;;
+    rules) prefix="Rules" ;;
+    geoip) prefix="GeoIP" ;;
     *) fail "Unknown Release project: $1" ;;
   esac
+  pattern="^\${prefix}-[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]{2}\.[0-9]{2}\.[0-9]{2}-[0-9]+$"
+  jq --arg pattern "$pattern" '[.[] | select(
+    .draft == false and .prerelease == false and (.tag_name | test($pattern))
+  )]'
 }
 
 # 保留项目最新的正式 Release，删除其余匹配的历史版本并复核结果。
