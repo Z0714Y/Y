@@ -108,7 +108,7 @@ func updateSourceReportCounts(data *dataSet, remoteEntries []entry, removed map[
 // ------ 公共定义 ------
 // 一、公共规则常量与匹配器
 // 供远程专用解析器和规则排序共用的域名规则类型。
-var domainRuleTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
+var dedicatedRuleTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
 
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
@@ -350,7 +350,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 				continue
 			}
 			kind, _, _ := splitRule(rule)
-			if source.Config.Type != "custom_parser.go" && source.Config.Type != "geoip" && !domainRuleTypes[kind] {
+			if source.Config.Type != "custom_parser.go" && source.Config.Type != "geoip" && !dedicatedRuleTypes[kind] {
 				skipped[kind]++
 				warnings = append(warnings, fmt.Sprintf("第 %d 条规则 %q：解析器不支持规则类型 %s", index+1, rule, kind))
 				continue
@@ -983,7 +983,7 @@ func sortRules(rules []string) {
 			return oa < ob
 		}
 		// 模块三：域名规则排序
-		if domainRuleTypes[ka] {
+		if dedicatedRuleTypes[ka] {
 			a, b = va, vb
 			pa := digitPrefix(a)
 			pb := digitPrefix(b)
