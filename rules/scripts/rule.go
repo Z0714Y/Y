@@ -135,7 +135,7 @@ func validRule(rule string) bool {
 	if !ok || !knownTypes[strings.TrimSpace(kind)] {
 		return false
 	}
-	normalized, err := ParseRuleListAuto(rule)
+	normalized, err := parseRuleListAutoRules(rule)
 	return err == nil && len(normalized) == 1 && normalized[0] == rule
 }
 
