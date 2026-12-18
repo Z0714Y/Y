@@ -140,7 +140,7 @@ func ParseGFWListRules(content string) RuleResult {
 	for _, original := range domainBlack {
 		domain := strings.TrimSpace(original)
 		if strings.Contains(domain, "*") {
-			parsed, err := ParseRuleListAuto("DOMAIN-WILDCARD," + domain)
+			parsed, err := parseRuleListAutoRules("DOMAIN-WILDCARD," + domain)
 			if err != nil || len(parsed) != 1 {
 				warnings = append(warnings, fmt.Sprintf("通配域名 %q 无效，已跳过", original))
 				continue
