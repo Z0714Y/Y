@@ -135,7 +135,7 @@ jobs:
             bash common.sh commit "Update resource sync"
           fi
 
-          git add -A -- res/scripts
+          git add -A -- res/scripts res/source res/parsed
           if ! git diff --cached --quiet; then
             bash common.sh commit "Update resource sync state"
           fi
