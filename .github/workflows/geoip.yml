@@ -148,22 +148,8 @@ jobs:
       - name: Stage private MaxMind sources
         run: |
           set -euo pipefail
-          cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
-          csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
-          asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
-          mkdir -p geoip/scripts/private/maxmind
-          if (( cn_enabled > 0 )); then
-            cp maxmind/Country.mmdb geoip/scripts/private/maxmind/Country.mmdb
-            test -s geoip/scripts/private/maxmind/Country.mmdb
-          fi
-          if (( csv_enabled > 0 )); then
-            cp maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
-            test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
-          fi
-          if (( asn_enabled > 0 )); then
-            cp maxmind/ASN.mmdb geoip/scripts/private/maxmind/ASN.mmdb
-            test -s geoip/scripts/private/maxmind/ASN.mmdb
-          fi
+          source common.sh
+          stage_maxmind maxmind
 
       # 构建 CN/ASN 数据库，校验结构、覆盖率和摘要，并准备发布快照。
       - name: Build and validate databases
