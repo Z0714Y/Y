@@ -501,13 +501,21 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
 	return nil, lastStatus, lastErr
 }
 
+// parseGitHubURL 解析 GitHub 网页链接，统一校验 HTTPS 协议和主机名。
+func parseGitHubURL(rawURL string) ([]string, error) {
+	u, err := url.Parse(rawURL)
+	if err != nil || u.Scheme != "https" || u.Host != "github.com" {
+		return nil, errors.New("GitHub URL 无效")
+	}
+	return strings.Split(strings.Trim(u.Path, "/"), "/"), nil
+}
+
 // latestPrereleaseURL 将动态预发布链接解析为最新预发布版本的资源地址。
 func (s *syncer) latestPrereleaseURL(rawURL string) (string, error) {
-	u, err := url.Parse(rawURL)
-	if err != nil || u.Host != "github.com" {
+	parts, err := parseGitHubURL(rawURL)
+	if err != nil {
 		return "", errors.New("动态预发布 URL 无效")
 	}
-	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
 	if len(parts) != 6 || parts[2] != "releases" || parts[3] != "latest-prerelease" || parts[4] != "download" {
 		return "", errors.New("动态预发布 URL 格式应为 /owner/repo/releases/latest-prerelease/download/asset")
 	}
@@ -556,11 +564,10 @@ func (s *syncer) latestPrereleaseURL(rawURL string) (string, error) {
 
 // treeFiles 获取并缓存 GitHub 目录中的文件列表。
 func (s *syncer) treeFiles(rawURL string) ([]string, error) {
-	u, err := url.Parse(rawURL)
-	if err != nil || u.Host != "github.com" {
-		return nil, errors.New("动态目录 URL 必须是 github.com/tree 链接")
+	parts, err := parseGitHubURL(rawURL)
+	if err != nil {
+		return nil, errors.New("动态目录 URL 必须是 HTTPS github.com/tree 链接")
 	}
-	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
 	if len(parts) < 4 || parts[2] != "tree" {
 		return nil, errors.New("动态目录 URL 格式应为 /owner/repo/tree/branch/path")
 	}
@@ -649,11 +656,10 @@ func compareVersion(a, b string) int {
 
 // rawTreeURL 将 GitHub 目录链接转换为文件原始内容链接。
 func rawTreeURL(dirURL, remotePath string) (string, error) {
-	u, err := url.Parse(dirURL)
+	parts, err := parseGitHubURL(dirURL)
 	if err != nil {
 		return "", err
 	}
-	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
 	if len(parts) < 4 {
 		return "", errors.New("动态目录 URL 无法解析")
 	}
@@ -1057,19 +1063,18 @@ func writeReport(results []result) error {
 			seen[r.Target] = true
 			dirs = append(dirs, r.Target)
 		}
-		switch {
-		case r.Status == "下载失败":
+		switch classifyResult(r) {
+		case "下载失败":
 			failed++
-		case r.Status == "写入失败":
+		case "写入失败":
 			writeFailed++
-		case r.RawStatus == "删除成功" || r.Status == "删除成功":
+		case "删除成功":
 			deleted++
-		case r.RawStatus == "新增成功" || r.Status == "新增成功":
+		case "新增成功":
 			added++
-		case r.RawStatus == "更新成功" || r.Status == "更新成功":
+		case "更新成功":
 			updated++
-		case r.Format == "上游空文件":
-		default:
+		case "无变化":
 			unchanged++
 		}
 		switch r.Format {
@@ -1192,24 +1197,44 @@ func writeDiff(b *strings.Builder, file string) {
 	b.Write(diff)
 	b.WriteString("\n" + fence + "\n</details>\n")
 }
+// classifyResult 统一识别单个资源的最终状态，供报告和终端统计共用。
+func classifyResult(r result) string {
+	switch {
+	case r.Status == "下载失败":
+		return "下载失败"
+	case r.Status == "写入失败":
+		return "写入失败"
+	case r.RawStatus == "删除成功" || r.Status == "删除成功":
+		return "删除成功"
+	case r.RawStatus == "新增成功" || r.Status == "新增成功":
+		return "新增成功"
+	case r.RawStatus == "更新成功" || r.Status == "更新成功":
+		return "更新成功"
+	case r.Format == "上游空文件":
+		return "上游空文件"
+	default:
+		return "无变化"
+	}
+}
+
 // printSummary 在终端输出本次同步的统计结果。
 func printSummary(results []result) {
 	added, updated, deleted, unchanged, failed, writeFailed, empty := 0, 0, 0, 0, 0, 0, 0
 	for _, r := range results {
-		switch {
-		case r.Status == "下载失败":
+		switch classifyResult(r) {
+		case "下载失败":
 			failed++
-		case r.Status == "写入失败":
+		case "写入失败":
 			writeFailed++
-		case r.RawStatus == "删除成功" || r.Status == "删除成功":
+		case "删除成功":
 			deleted++
-		case r.RawStatus == "新增成功" || r.Status == "新增成功":
+		case "新增成功":
 			added++
-		case r.RawStatus == "更新成功" || r.Status == "更新成功":
+		case "更新成功":
 			updated++
-		case r.Format == "上游空文件":
+		case "上游空文件":
 			empty++
-		default:
+		case "无变化":
 			unchanged++
 		}
 	}
