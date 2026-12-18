@@ -107,6 +107,9 @@ func updateSourceReportCounts(data *dataSet, remoteEntries []entry, removed map[
 
 // ------ 公共定义 ------
 // 一、公共规则常量与匹配器
+// 供远程专用解析器和规则排序共用的域名规则类型。
+var domainRuleTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
+
 // 支持写入最终规则文件的规则类型集合。
 var knownTypes = ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT", "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP")
 
@@ -264,15 +267,9 @@ func buildRuleHelpers() (
 }
 
 // ------ 数据构建模块 ------
-// buildData 保留独立调用入口；主流程通过 buildDataWithHTTP 复用 HTTP 能力。
-func buildData(root string, output outputConfig, loaded map[string]sourceData) (*dataSet, error) {
-	return buildDataWithHTTP(root, output, loaded, buildHTTPHelpers())
-}
-
 // buildDataWithHTTP 加载指定输出的来源并构建规则数据集。
 func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourceData, http httpHelpers) (*dataSet, error) {
 	splitRule, _, _, _ := buildRuleHelpers()
-	dedicatedRuleTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
 	commentedRule := regexp.MustCompile(`^#\s*([A-Z-]+)\s*,`)
 	path, err := safePath(root, output.Args.Path)
 	if err != nil {
@@ -353,7 +350,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 				continue
 			}
 			kind, _, _ := splitRule(rule)
-			if source.Config.Type != "custom_parser.go" && source.Config.Type != "geoip" && !dedicatedRuleTypes[kind] {
+			if source.Config.Type != "custom_parser.go" && source.Config.Type != "geoip" && !domainRuleTypes[kind] {
 				skipped[kind]++
 				warnings = append(warnings, fmt.Sprintf("第 %d 条规则 %q：解析器不支持规则类型 %s", index+1, rule, kind))
 				continue
@@ -919,7 +916,6 @@ func sortRules(rules []string) {
 		}
 		return value[:index]
 	}
-	domainSortTypes := ruleTypeSet("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD", "USER-AGENT")
 	// 模块一：自然数值比较
 	naturalLess := func(a, b string) bool {
 		a = strings.ToLower(a)
@@ -987,7 +983,7 @@ func sortRules(rules []string) {
 			return oa < ob
 		}
 		// 模块三：域名规则排序
-		if domainSortTypes[ka] {
+		if domainRuleTypes[ka] {
 			a, b = va, vb
 			pa := digitPrefix(a)
 			pb := digitPrefix(b)
