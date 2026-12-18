@@ -442,7 +442,7 @@ func cnBuild(config geoIPConfig) databaseResult {
 	if err := buildCNDatabase(sources.countryDB, out, bld, sources.hasPrivate); err != nil {
 		return fail(fmt.Errorf("CN conversion: %w", err))
 	}
-	if err := validateCNDatabase(out, sources.hasPrivate); err != nil {
+	if err := validateCNDatabase(out, sources.hasPrivate, true); err != nil {
 		return fail(fmt.Errorf("cn.mmdb validation: %w", err))
 	}
 	hash, err := sha256File(out)
@@ -1114,13 +1114,15 @@ func inspectCNDatabase(path string) (cnDatabaseStats, error) {
 }
 
 // 验证中国数据库结构、国家记录及私有地址处理是否符合要求。
-func validateCNDatabase(path string, strict bool) error {
+func validateCNDatabase(path string, includePrivate, strict bool) error {
 	stats, err := inspectCNDatabase(path)
 	if err != nil {
 		return err
 	}
-	invalidPrivate := stats.hasPrivateIPv4 != stats.hasPrivateIPv6 ||
-		strict && (!stats.hasPrivateIPv4 || !stats.hasPrivateIPv6)
+	invalidPrivate := stats.hasPrivateIPv4 != stats.hasPrivateIPv6
+	if strict {
+		invalidPrivate = invalidPrivate || includePrivate != stats.hasPrivateIPv4
+	}
 	if !stats.hasCN || !stats.hasIPv4 || !stats.hasIPv6 || invalidPrivate {
 		return fmt.Errorf("CN MMDB records are incomplete: CN=%t, IPv4=%t, IPv6=%t, PRIVATE IPv4=%t, PRIVATE IPv6=%t",
 			stats.hasCN, stats.hasIPv4, stats.hasIPv6, stats.hasPrivateIPv4, stats.hasPrivateIPv6)
@@ -1899,7 +1901,7 @@ func downloadDatabase(repo, branchSHA, name string) ([]byte, bool, error) {
 func validateDatabaseFile(name, path string) error {
 	switch name {
 	case "cn.mmdb":
-		return validateCNDatabase(path, false)
+		return validateCNDatabase(path, false, false)
 	case "asn.mmdb":
 		return validateASNDatabase(path)
 	default:
