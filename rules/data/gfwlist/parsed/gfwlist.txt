@@ -2329,6 +2329,7 @@ DOMAIN-SUFFIX,microvpn.com
 DOMAIN-SUFFIX,miraheze.org
 DOMAIN-SUFFIX,mizzmona.com
 DOMAIN-SUFFIX,mobile01.com
+DOMAIN-SUFFIX,mobilism.org
 DOMAIN-SUFFIX,moviefap.com
 DOMAIN-SUFFIX,multiply.com
 DOMAIN-SUFFIX,mycnnews.com
