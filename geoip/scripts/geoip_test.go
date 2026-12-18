@@ -557,7 +557,11 @@ func TestWriterIPSetExcludesIPv6TransitionAliasNetworks(t *testing.T) {
 	}
 	defer reader.Close()
 	for _, address := range []string{"2001::1", "2002::1"} {
-		var record geoip2.Country
+		var record struct {
+			Country struct {
+				ISOCode string `maxminddb:"iso_code"`
+			} `maxminddb:"country"`
+		}
 		if err := reader.Lookup(netip.MustParseAddr(address)).Decode(&record); err != nil {
 			t.Fatal(err)
 		}
@@ -565,7 +569,11 @@ func TestWriterIPSetExcludesIPv6TransitionAliasNetworks(t *testing.T) {
 			t.Errorf("IPv6 transition alias %s was explicitly inserted as PRIVATE", address)
 		}
 	}
-	var record geoip2.Country
+	var record struct {
+		Country struct {
+			ISOCode string `maxminddb:"iso_code"`
+		} `maxminddb:"country"`
+	}
 	if err := reader.Lookup(netip.MustParseAddr("2001:2::1")).Decode(&record); err != nil {
 		t.Fatal(err)
 	}
