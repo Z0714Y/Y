@@ -7,7 +7,7 @@ import (
 )
 
 // 验证自动识别并解析不同规则列表格式。
-func TestparseRuleListAutoRules(t *testing.T) {
+func TestParseRuleListAutoRules(t *testing.T) {
 	tests := []struct {
 		name    string
 		input   string
@@ -117,7 +117,7 @@ func TestParseCustomSource(t *testing.T) {
 }
 
 // 验证解析时清理域名中的不可见字符。
-func TestparseRuleListAutoRulesCleansInvisibleDomainCharacters(t *testing.T) {
+func TestParseRuleListAutoRulesCleansInvisibleDomainCharacters(t *testing.T) {
 	got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\u200c")
 	if err != nil {
 		t.Fatalf("parseRuleListAuto() error = %v", err)
