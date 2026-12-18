@@ -36,9 +36,9 @@ func TestparseGreatFireRules(t *testing.T) {
 	}))
 	defer server.Close()
 
-	got, err := ParseGreatFireRules(server.URL, func(string) bool { return true })
+	got, err := parseGreatFireRules(server.URL, func(string) bool { return true })
 	if err != nil {
-		t.Fatalf("ParseGreatFireRules() error = %v", err)
+		t.Fatalf("parseGreatFireRules() error = %v", err)
 	}
 	want := []string{
 		"DOMAIN-SUFFIX,example.com",
@@ -92,7 +92,7 @@ func TestParseGreatFireRejectsHTTPError(t *testing.T) {
 	}))
 	defer server.Close()
 
-	if _, err := ParseGreatFire(server.URL, func(string) bool { return true }); err == nil {
+	if _, err := parseGreatFireDomains(server.URL, func(string) bool { return true }); err == nil {
 		t.Fatal("expected non-200 API response to fail")
 	}
 }
