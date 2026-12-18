@@ -7,7 +7,7 @@ import (
 )
 
 // 验证自动识别并解析不同规则列表格式。
-func TestParseRuleListAuto(t *testing.T) {
+func TestparseRuleListAutoRules(t *testing.T) {
 	tests := []struct {
 		name    string
 		input   string
@@ -82,12 +82,12 @@ func TestParseRuleListAuto(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := ParseRuleListAuto(tt.input)
+			got, err := parseRuleListAutoRules(tt.input)
 			if (err != nil) != tt.wantErr {
-				t.Fatalf("ParseRuleListAuto() error = %v, wantErr %v", err, tt.wantErr)
+				t.Fatalf("parseRuleListAutoRules() error = %v, wantErr %v", err, tt.wantErr)
 			}
 			if !tt.wantErr && !reflect.DeepEqual(got, tt.want) {
-				t.Fatalf("ParseRuleListAuto() = %#v, want %#v", got, tt.want)
+				t.Fatalf("parseRuleListAutoRules() = %#v, want %#v", got, tt.want)
 			}
 		})
 	}
@@ -117,7 +117,7 @@ func TestParseCustomSource(t *testing.T) {
 }
 
 // 验证解析时清理域名中的不可见字符。
-func TestParseRuleListAutoCleansInvisibleDomainCharacters(t *testing.T) {
+func TestparseRuleListAutoRulesCleansInvisibleDomainCharacters(t *testing.T) {
 	got, err := parseRuleListAuto("DOMAIN-SUFFIX,azure-apihub.net\u200c")
 	if err != nil {
 		t.Fatalf("parseRuleListAuto() error = %v", err)
