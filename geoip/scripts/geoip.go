@@ -937,6 +937,22 @@ func cnTemplateData(sourcePath string) (mmdbtype.Map, int64) {
 	return record, int64(source.Metadata.BuildEpoch)
 }
 
+// 从 GeoIP 国家查询结果中提取可复用的国家记录字段。
+func countryOf(record geoip2.Country) geoip2.CountryRecord {
+	if record.Country.ISOCode != "" {
+		return record.Country
+	}
+	if record.RegisteredCountry.ISOCode != "" {
+		return record.RegisteredCountry
+	}
+	return geoip2.CountryRecord{
+		Names:             record.RepresentedCountry.Names,
+		ISOCode:           record.RepresentedCountry.ISOCode,
+		GeoNameID:         record.RepresentedCountry.GeoNameID,
+		IsInEuropeanUnion: record.RepresentedCountry.IsInEuropeanUnion,
+	}
+}
+
 // cnRecord 从 MaxMind Reader 提取中国记录；source 为空时返回稳定的兼容默认记录。
 func cnRecord(source *maxminddb.Reader) (mmdbtype.Map, error) {
 	// 将 MaxMind 多语言名称转换为 MMDB 可写入的语言映射。
@@ -991,18 +1007,7 @@ func cnRecord(source *maxminddb.Reader) (mmdbtype.Map, error) {
 		if err := network.Decode(&record); err != nil {
 			return nil, err
 		}
-		country := record.Country
-		if country.ISOCode == "" {
-			country = record.RegisteredCountry
-		}
-		if country.ISOCode == "" {
-			country = geoip2.CountryRecord{
-				Names:             record.RepresentedCountry.Names,
-				ISOCode:           record.RepresentedCountry.ISOCode,
-				GeoNameID:         record.RepresentedCountry.GeoNameID,
-				IsInEuropeanUnion: record.RepresentedCountry.IsInEuropeanUnion,
-			}
-		}
+		country := countryOf(record)
 		if !strings.EqualFold(strings.TrimSpace(country.ISOCode), "CN") {
 			continue
 		}
