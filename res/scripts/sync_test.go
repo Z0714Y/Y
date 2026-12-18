@@ -313,3 +313,47 @@ func TestSyncFileContinuesAfterFormatFailure(t *testing.T) {
 		}
 	}
 }
+
+// 验证 GitHub 链接解析只接受 HTTPS 和 github.com。
+func TestParseGitHubURL(t *testing.T) {
+	tests := []struct {
+		raw  string
+		want []string
+		ok   bool
+	}{
+		{raw: "https://github.com/owner/repo/tree/main/path", want: []string{"owner", "repo", "tree", "main", "path"}, ok: true},
+		{raw: "http://github.com/owner/repo", ok: false},
+		{raw: "https://example.com/owner/repo", ok: false},
+	}
+	for _, tt := range tests {
+		got, err := parseGitHubURL(tt.raw)
+		if (err == nil) != tt.ok {
+			t.Errorf("parseGitHubURL(%q) error = %v", tt.raw, err)
+			continue
+		}
+		if tt.ok && strings.Join(got, "/") != strings.Join(tt.want, "/") {
+			t.Errorf("parseGitHubURL(%q) = %v, want %v", tt.raw, got, tt.want)
+		}
+	}
+}
+
+// 验证报告和终端统计共用同一状态分类。
+func TestClassifyResult(t *testing.T) {
+	tests := []struct {
+		result result
+		want   string
+	}{
+		{result: result{Status: "下载失败"}, want: "下载失败"},
+		{result: result{Status: "写入失败"}, want: "写入失败"},
+		{result: result{RawStatus: "删除成功"}, want: "删除成功"},
+		{result: result{Status: "新增成功"}, want: "新增成功"},
+		{result: result{RawStatus: "更新成功"}, want: "更新成功"},
+		{result: result{Format: "上游空文件"}, want: "上游空文件"},
+		{result: result{Status: "无变化"}, want: "无变化"},
+	}
+	for _, tt := range tests {
+		if got := classifyResult(tt.result); got != tt.want {
+			t.Errorf("classifyResult(%+v) = %q, want %q", tt.result, got, tt.want)
+		}
+	}
+}
