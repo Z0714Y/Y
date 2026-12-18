@@ -131,12 +131,6 @@ func parseGFWList(content string) ([]string, []string, []string) {
 	return domainBlack, domainWhite, warnings
 }
 
-// ParseGFWList 保留域名黑名单和白名单解析接口。
-func ParseGFWList(content string) ([]string, []string) {
-	black, white, _ := parseGFWList(content)
-	return black, white
-}
-
 // ------ GFWList 规则转换模块 ------
 // 将通配域名保留为 DOMAIN-WILDCARD，避免扩大到整个域名后缀。
 // ParseGFWListRules 将 GFWList 转换为规则，并在解析器内完成白名单过滤。
