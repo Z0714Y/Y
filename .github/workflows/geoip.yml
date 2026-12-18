@@ -87,22 +87,8 @@ jobs:
         if: github.event.pull_request.head.repo.full_name == github.repository
         run: |
           set -euo pipefail
-          cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
-          csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
-          asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
-          mkdir -p geoip/scripts/private/maxmind
-          if (( cn_enabled > 0 )); then
-            cp .private-source/maxmind/Country.mmdb geoip/scripts/private/maxmind/Country.mmdb
-            test -s geoip/scripts/private/maxmind/Country.mmdb
-          fi
-          if (( csv_enabled > 0 )); then
-            cp .private-source/maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
-            test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
-          fi
-          if (( asn_enabled > 0 )); then
-            cp .private-source/maxmind/ASN.mmdb geoip/scripts/private/maxmind/ASN.mmdb
-            test -s geoip/scripts/private/maxmind/ASN.mmdb
-          fi
+          source common.sh
+          stage_maxmind .private-source/maxmind
 
       # 构建并验证数据库，生成快照数据；此阶段不直接发布 Release。
       - name: Build and prepare snapshot without publishing
