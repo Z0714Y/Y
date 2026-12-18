@@ -107,6 +107,7 @@ type dynamicPrefix struct {
 type syncer struct {
 	client        *http.Client
 	token         string
+	repository    string
 	results       []result
 	changes       []change
 	trees         map[string][]string
@@ -122,6 +123,7 @@ type syncTask struct {
 	remoteURL string
 	name      string
 	prefix    string
+	success   bool
 }
 
 var (
@@ -183,6 +185,7 @@ func run() error {
 			},
 		},
 		token:         os.Getenv("TOKEN"),
+		repository:    os.Getenv("GITHUB_REPOSITORY"),
 		trees:         make(map[string][]string),
 		releaseAssets: make(map[string]map[string]string),
 		formatSem:     make(chan struct{}, formatWorkers),
@@ -196,16 +199,12 @@ func run() error {
 	seenKeys := make(map[string]bool, len(cfg.Input))
 	for _, src := range cfg.Input {
 		if err := validateSource(src); err != nil {
-			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
-			s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", Error: err.Error(), Format: "不适用"})
-			m.Groups = append(m.Groups, group{Name: src.Name})
+			recordConfigFailure(s, &m, src, err)
 			continue
 		}
 		if seenNames[src.Name] || seenKeys[src.Key] {
 			err := errors.New("来源名称或 key 重复")
-			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
-			s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", Error: err.Error(), Format: "不适用"})
-			m.Groups = append(m.Groups, group{Name: src.Name})
+			recordConfigFailure(s, &m, src, err)
 			continue
 		}
 		conflict := ""
@@ -217,9 +216,7 @@ func run() error {
 		}
 		if conflict != "" {
 			err := fmt.Errorf("target 与来源 %s 冲突", conflict)
-			fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
-			s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", Error: err.Error(), Format: "不适用"})
-			m.Groups = append(m.Groups, group{Name: src.Name})
+			recordConfigFailure(s, &m, src, err)
 			continue
 		}
 		seenNames[src.Name] = true
@@ -307,9 +304,7 @@ func run() error {
 				defer wg.Done()
 				for index := range jobs {
 					task := tasks[index]
-					if !s.syncFile(task.src, task.groupID, task.remoteURL, task.name) {
-						tasks[index].prefix = ""
-					}
+					tasks[index].success = s.syncFile(task.src, task.groupID, task.remoteURL, task.name)
 				}
 			}()
 		}
@@ -320,7 +315,7 @@ func run() error {
 		wg.Wait()
 
 		for _, task := range tasks {
-			if task.prefix != "" {
+			if task.success && task.prefix != "" {
 				s.removeOldVersions(task.src, task.groupID, task.prefix, task.name)
 			}
 		}
@@ -374,6 +369,13 @@ func run() error {
 	return nil
 }
 
+// recordConfigFailure 记录单个来源的配置错误，并保留对应的空分组。
+func recordConfigFailure(s *syncer, m *manifest, src source, err error) {
+	fmt.Printf("::error title=配置错误::%s: %v\n", src.Name, err)
+	s.results = append(s.results, result{Source: src.Name, Target: src.Target, Name: "-", Type: "其他", Status: "下载失败", HTTP: "-", Error: err.Error(), Format: "不适用"})
+	m.Groups = append(m.Groups, group{Name: src.Name})
+}
+
 // validateSource 检查资源来源配置是否合法。
 func validateSource(src source) error {
 	if strings.TrimSpace(src.Name) == "" ||
@@ -389,6 +391,11 @@ func validateSource(src source) error {
 		return errors.New("files 为空")
 	}
 	return nil
+}
+
+// parsedDirOf 将 res/source 下的目录映射到对应的 res/parsed 目录。
+func parsedDirOf(sourceDir string) string {
+	return strings.Replace(sourceDir, "res/source/", "res/parsed/", 1)
 }
 
 // dynamicOutputPath 将动态资源统一归类到 js/ 或 config/ 目录。
@@ -450,7 +457,7 @@ func (s *syncer) request(rawURL, ua, accept string) ([]byte, int, error) {
 		if u.Host == "api.github.com" && s.token != "" {
 			req.Header.Set("Authorization", "Bearer "+s.token)
 		}
-		if strings.HasPrefix(rawURL, "https://api.github.com/repos/y20z/y/contents/") {
+		if u.Host == "api.github.com" && s.repository != "" && strings.HasPrefix(u.Path, "/repos/"+s.repository+"/contents/") {
 			if s.token == "" {
 				return nil, 0, errors.New("未配置 TOKEN，无法读取私有仓库文件")
 			}
@@ -721,7 +728,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	}
 
 	// 原始文件成功后再写处理目录；两个目录分别记录状态和差异。
-	parsedDir := strings.Replace(src.Target, "res/source/", "res/parsed/", 1)
+	parsedDir := parsedDirOf(src.Target)
 	parsedTarget := filepath.Join(parsedDir, filepath.FromSlash(name))
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
 	if err != nil {
@@ -751,15 +758,16 @@ func syncOne(file string, body []byte) (string, string, error) {
 	if err != nil && !os.IsNotExist(err) {
 		return "写入失败", "", err
 	}
-	if err == nil && bytes.Equal(old, body) {
+	exists := err == nil
+	if exists && bytes.Equal(old, body) {
 		return "无变化", "", nil
 	}
 	status := "新增成功"
-	if err == nil {
+	if exists {
 		status = "更新成功"
 	}
 	var diff string
-	if err == nil {
+	if exists {
 		diff = makeDiff(old, body)
 	}
 	if err := atomicWrite(file, body); err != nil {
@@ -770,7 +778,7 @@ func syncOne(file string, body []byte) (string, string, error) {
 
 // removeOldVersions 删除同一前缀下不再使用的旧版本文件。
 func (s *syncer) removeOldVersions(src source, groupID int, prefix, current string) {
-	parsedRoot := strings.Replace(src.Target, "res/source/", "res/parsed/", 1)
+	parsedRoot := parsedDirOf(src.Target)
 	dir := path.Dir(current)
 	base := path.Base(current)
 	rawDir := filepath.Join(src.Target, filepath.FromSlash(dir))
@@ -892,6 +900,7 @@ func formatJS(body []byte) ([]byte, error) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
+	// 使用无特权用户运行格式化器，限制第三方 JavaScript 在格式化阶段可获得的权限。
 	cmd := exec.CommandContext(ctx, "sudo", "-u", "nobody", "--", "env", "PATH="+os.Getenv("PATH"), "HOME=/tmp", beautifier, "--file", "-", "--indent-size", "2", "--wrap-line-length", "80", "--end-with-newline")
 	cmd.Dir = os.TempDir()
 	cmd.Stdin = bytes.NewReader(body)
@@ -1122,7 +1131,7 @@ func writeReport(results []result) error {
 	// 分别列出原始文件与处理文件的新增、更新和删除记录。
 	hasUpdate := false
 	for _, dir := range dirs {
-		parsedDir := strings.Replace(dir, "res/source/", "res/parsed/", 1)
+		parsedDir := parsedDirOf(dir)
 		for _, r := range results {
 			if r.Target != dir {
 				continue
