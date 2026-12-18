@@ -347,7 +347,7 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 		texts: make([]geoIPInput, 0, len(config.Input)),
 	}
 	seen := make(map[string]struct{}, len(config.Input))
-	for _, entry := range config.Input {
+	for i, entry := range config.Input {
 		if entry.Target != "cn" {
 			continue
 		}
