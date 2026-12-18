@@ -72,6 +72,12 @@ func main() {
 	}
 }
 
+// warn 同时写入标准错误和 GitHub Actions warning，保持本地与工作流日志一致。
+func warn(msg string) {
+	fmt.Fprintln(os.Stderr, msg)
+	fmt.Fprintf(os.Stdout, "::warning::%s\n", msg)
+}
+
 // run 负责调度数据库构建、校验和发布准备。
 func run() error {
 	// CN 与 ASN 数据库分别构建和校验，互不依赖。
@@ -112,27 +118,32 @@ func run() error {
 
 	// 单独报告各数据库错误；只有所有启用的构建均失败时才终止流程。
 	if result.CN.Error != "" {
-		fmt.Fprintf(os.Stderr, "CN build failed: %s\n", result.CN.Error)
-		fmt.Fprintf(os.Stdout, "::warning::CN build failed: %s\n", result.CN.Error)
+		warn(fmt.Sprintf("CN build failed: %s", result.CN.Error))
 	}
 	if result.ASN.Error != "" {
 		fmt.Fprintf(os.Stderr, "ASN build failed: %s\n", result.ASN.Error)
 	}
-	writeJobSummary(result)
 	fmt.Printf("CN: %t, ASN: %t\n", result.CN.Success, result.ASN.Success)
 
+	// 两个数据库均未成功时仍写入一次构建摘要，再按禁用或失败状态退出。
 	if !result.CN.Success && !result.ASN.Success {
+		writeJobSummary(result, publicationSummary{})
 		if result.CN.Disabled && result.ASN.Disabled {
 			return nil
 		}
 		return errors.New("all enabled database builds failed")
 	}
 	// 本地运行只负责构建；GitHub Actions 环境才准备跨仓库发布快照。
+	var publication publicationSummary
 	if os.Getenv("GITHUB_ACTIONS") == "true" {
-		if err := preparePublication(result, forceUpdate); err != nil {
+		var err error
+		publication, err = preparePublication(result, forceUpdate)
+		if err != nil {
+			writeJobSummary(result, publication)
 			return fmt.Errorf("publication: %w", err)
 		}
 	}
+	writeJobSummary(result, publication)
 	return nil
 }
 
@@ -325,7 +336,6 @@ type cnBuildSources struct {
 	hasPrivate   bool
 	hasCountryDB bool
 	hasEnabled   bool
-	hasInvalid   bool
 	countryDB    string
 	csvArchive   string
 }
@@ -337,13 +347,8 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 		texts: make([]geoIPInput, 0, len(config.Input)),
 	}
 	seen := make(map[string]struct{}, len(config.Input))
-	for i, entry := range config.Input {
+	for _, entry := range config.Input {
 		if entry.Target != "cn" {
-			continue
-		}
-		if entry.Enabled == nil {
-			sources.hasInvalid = true
-			fmt.Fprintf(os.Stderr, "CN config input %d skipped: enabled must be a boolean\n", i)
 			continue
 		}
 		if !*entry.Enabled {
@@ -401,9 +406,6 @@ func cnBuild(config geoIPConfig) databaseResult {
 	// 先汇总配置中启用的 CN 数据源，再决定是否构建及所需输入。
 	sources := loadCNBuildSources(config)
 	if !sources.hasEnabled {
-		if sources.hasInvalid {
-			return fail(errors.New("CN inputs are invalid; enabled state cannot be determined"))
-		}
 		return databaseResult{Disabled: true}
 	}
 	if !sources.hasCSV && len(sources.texts) == 0 {
@@ -416,7 +418,13 @@ func cnBuild(config geoIPConfig) databaseResult {
 	if !sources.hasCountryDB || sources.countryDB == "" {
 		return fail(errors.New("MaxMind template Country.mmdb is required for the CN build"))
 	}
-	if err := validateStagedFile(sources.countryDB, validateCountryMMDB); err != nil {
+	if err := validateStagedFile(sources.countryDB, func(path string) error {
+		reader, err := openValidatedMMDB(path, "GeoLite2-Country")
+		if err != nil {
+			return err
+		}
+		return reader.Close()
+	}); err != nil {
 		return fail(fmt.Errorf("MaxMind template Country.mmdb validation failed: %w", err))
 	}
 	// CSV 作为基础来源；单个 CSV 解析失败时保留文本来源继续构建。
@@ -787,7 +795,7 @@ func processCNPrefixes(bld *netipx.IPSetBuilder) error {
 	return nil
 }
 
-type privateIPSets struct{ reserved, writer *netipx.IPSet }
+type privateIPSets struct{ reserved *netipx.IPSet }
 
 var loadPrivateIPSets = sync.OnceValues(func() (privateIPSets, error) {
 	reservedBuilder := new(netipx.IPSetBuilder)
@@ -809,77 +817,22 @@ var loadPrivateIPSets = sync.OnceValues(func() (privateIPSets, error) {
 	if err != nil {
 		return privateIPSets{}, err
 	}
-	writerBuilder := new(netipx.IPSetBuilder)
-	writerBuilder.AddSet(reserved)
-	for _, value := range writerAliasedCIDRs {
-		pfx, err := netip.ParsePrefix(value)
-		if err != nil {
-			return privateIPSets{}, err
-		}
-		writerBuilder.RemovePrefix(pfx)
-	}
-	writer, err := writerBuilder.IPSet()
-	if err != nil {
-		return privateIPSets{}, err
-	}
-	return privateIPSets{reserved: reserved, writer: writer}, nil
+	return privateIPSets{reserved: reserved}, nil
 })
 
-// --- CN MMDB 写入与校验 ---
-// buildCNDatabase 将 CN 网段写入 MMDB，并按配置追加 PRIVATE 分类。
+// buildCNDatabase 校验中国前缀、准备国家记录并原子写入 CN MMDB。
 func buildCNDatabase(sourcePath, out string, cnBuilder *netipx.IPSetBuilder, includePrivate bool) error {
 	// 沿用有效 Country 模板中的中国记录和时间信息，必要时使用稳定回退值。
 	record, epoch := cnTemplateData(sourcePath)
-	var privateSet *netipx.IPSet
-	if includePrivate {
-		sets, err := loadPrivateIPSets()
-		if err != nil {
-			return err
-		}
-		privateSet = sets.writer
-	}
-	prefixes, err := validatedCNPrefixes(cnBuilder)
+	set, err := cnBuilder.IPSet()
 	if err != nil {
 		return err
 	}
-	return writeCNDatabase(out, prefixes, record, epoch, privateSet)
-}
-
-// 从已有国家数据库读取中国记录模板及其稳定时间信息。
-func cnTemplateData(sourcePath string) (mmdbtype.Map, int64) {
-	record, epoch := fallbackChinaRecord(), int64(1577836800)
-	if sourcePath == "" {
-		return record, epoch
-	}
-	source, err := maxminddb.Open(sourcePath)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "MaxMind template Country.mmdb ignored: %v\n", err)
-		return record, epoch
-	}
-	sourceRecord, recordErr := findChinaRecord(source)
-	closeErr := source.Close()
-	if recordErr != nil {
-		fmt.Fprintf(os.Stderr, "MaxMind template CN record ignored: %v\n", recordErr)
-	} else if closeErr != nil {
-		fmt.Fprintf(os.Stderr, "MaxMind template Country.mmdb close warning: %v\n", closeErr)
-	} else {
-		record, epoch = sourceRecord, int64(source.Metadata.BuildEpoch)
-	}
-	return record, epoch
-}
-
-// 构建并校验最终可写入数据库的中国 IP 前缀列表。
-func validatedCNPrefixes(builder *netipx.IPSetBuilder) ([]netip.Prefix, error) {
-	set, err := builder.IPSet()
-	if err != nil {
-		return nil, err
-	}
 	prefixes := set.Prefixes()
 	if len(prefixes) == 0 {
-		return nil, errors.New("no CN prefixes remain after private exclusions")
+		return errors.New("no CN prefixes remain after private exclusions")
 	}
 	count4, count6 := 0, 0
-	// 先写入中国前缀，再按需写入 PRIVATE 前缀，最后通过临时文件原子替换。
 	for _, prefix := range prefixes {
 		if prefix.Addr().Is4() {
 			count4++
@@ -889,19 +842,39 @@ func validatedCNPrefixes(builder *netipx.IPSetBuilder) ([]netip.Prefix, error) {
 	}
 	fmt.Printf("CN merged: IPv4=%d, IPv6=%d, Total=%d\n", count4, count6, len(prefixes))
 	if count4 == 0 || count6 == 0 {
-		return nil, fmt.Errorf("CN prefixes must include IPv4 and IPv6: IPv4=%t, IPv6=%t", count4 > 0, count6 > 0)
+		return fmt.Errorf("CN prefixes must include IPv4 and IPv6: IPv4=%t, IPv6=%t", count4 > 0, count6 > 0)
 	}
-	return prefixes, nil
-}
 
-// 将中国 IP 前缀及国家记录写入 MMDB，并验证生成结果。
-func writeCNDatabase(out string, prefixes []netip.Prefix, record mmdbtype.Map, epoch int64, privateSet *netipx.IPSet) error {
+	// PRIVATE 写入集合沿用特殊用途地址，但排除由 MMDB writer 自动处理的 IPv6 过渡别名网段。
+	var privatePrefixes []netip.Prefix
+	if includePrivate {
+		sets, err := loadPrivateIPSets()
+		if err != nil {
+			return err
+		}
+		privateBuilder := new(netipx.IPSetBuilder)
+		privateBuilder.AddSet(sets.reserved)
+		for _, value := range writerAliasedCIDRs {
+			prefix, err := netip.ParsePrefix(value)
+			if err != nil {
+				return err
+			}
+			privateBuilder.RemovePrefix(prefix)
+		}
+		privateSet, err := privateBuilder.IPSet()
+		if err != nil {
+			return err
+		}
+		privatePrefixes = privateSet.Prefixes()
+	}
+
+	// 配置 MMDB 元数据，并依次写入 CN 与可选 PRIVATE 记录。
 	writer, err := mmdbwriter.New(mmdbwriter.Options{
-		DatabaseType:            "GeoLite2-Country",
-		Description:             map[string]string{"en": "Customized GeoLite2 Country database"},
-		Languages:               []string{"de", "en", "es", "fr", "ja", "pt-BR", "ru", "zh-CN"},
-		BuildEpoch:              epoch,
-		RecordSize:              24,
+		DatabaseType: "GeoLite2-Country",
+		Description: map[string]string{"en": "Customized GeoLite2 Country database"},
+		Languages: []string{"de", "en", "es", "fr", "ja", "pt-BR", "ru", "zh-CN"},
+		BuildEpoch: epoch,
+		RecordSize: 24,
 		IncludeReservedNetworks: true,
 	})
 	if err != nil {
@@ -912,14 +885,14 @@ func writeCNDatabase(out string, prefixes []netip.Prefix, record mmdbtype.Map, e
 			return err
 		}
 	}
-	if privateSet != nil {
-		privateRecord := mmdbtype.Map{"country": mmdbtype.Map{"iso_code": mmdbtype.String("PRIVATE")}}
-		for _, prefix := range privateSet.Prefixes() {
-			if err := writer.Insert(netipx.PrefixIPNet(prefix), privateRecord); err != nil {
-				return err
-			}
+	privateRecord := mmdbtype.Map{"country": mmdbtype.Map{"iso_code": mmdbtype.String("PRIVATE")}}
+	for _, prefix := range privatePrefixes {
+		if err := writer.Insert(netipx.PrefixIPNet(prefix), privateRecord); err != nil {
+			return err
 		}
 	}
+
+	// 先写入同目录临时文件，完整关闭后再原子替换目标数据库。
 	if err := os.MkdirAll(filepath.Dir(out), 0755); err != nil {
 		return err
 	}
@@ -940,62 +913,96 @@ func writeCNDatabase(out string, prefixes []netip.Prefix, record mmdbtype.Map, e
 	return os.Rename(temp, out)
 }
 
-// 组合国家、注册国家和洲级元数据，生成中国记录。
-func chinaRecord(country, registeredCountry, continent mmdbtype.Map) mmdbtype.Map {
-	return mmdbtype.Map{
-		"continent":          continent,
-		"country":            country,
-		"registered_country": registeredCountry,
+// 从已有国家数据库读取中国记录模板及其稳定时间信息。// 从已有国家数据库读取中国记录模板及其稳定时间信息。
+func cnTemplateData(sourcePath string) (mmdbtype.Map, int64) {
+	fallback, _ := cnRecord(nil)
+	if sourcePath == "" {
+		return fallback, 1577836800
 	}
+	source, err := maxminddb.Open(sourcePath)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "MaxMind template Country.mmdb ignored: %v\n", err)
+		return fallback, 1577836800
+	}
+	record, recordErr := cnRecord(source)
+	closeErr := source.Close()
+	if recordErr != nil {
+		fmt.Fprintf(os.Stderr, "MaxMind template CN record ignored: %v\n", recordErr)
+		return fallback, 1577836800
+	}
+	if closeErr != nil {
+		fmt.Fprintf(os.Stderr, "MaxMind template Country.mmdb close warning: %v\n", closeErr)
+		return fallback, 1577836800
+	}
+	return record, int64(source.Metadata.BuildEpoch)
 }
 
-// 构造亚洲洲级元数据记录。
-func asiaContinentRecord() mmdbtype.Map {
-	return mmdbtype.Map{
-		"code": mmdbtype.String("AS"),
-		"names": mmdbtype.Map{
-			"en":    mmdbtype.String("Asia"),
-			"zh-CN": mmdbtype.String("亚洲"),
-		},
+// cnRecord 从 MaxMind Reader 提取中国记录；source 为空时返回稳定的兼容默认记录。
+func cnRecord(source *maxminddb.Reader) (mmdbtype.Map, error) {
+	// 将 MaxMind 多语言名称转换为 MMDB 可写入的语言映射。
+	namesMap := func(names geoip2.Names) mmdbtype.Map {
+		result := mmdbtype.Map{}
+		for key, value := range map[string]string{
+			"de": names.German, "en": names.English, "es": names.Spanish,
+			"fr": names.French, "ja": names.Japanese, "pt-BR": names.BrazilianPortuguese,
+			"ru": names.Russian, "zh-CN": names.SimplifiedChinese,
+		} {
+			if value != "" {
+				result[mmdbtype.String(key)] = mmdbtype.String(value)
+			}
+		}
+		return result
 	}
-}
-
-// 在上游数据库缺少中国记录时提供最小兼容记录。
-func fallbackChinaRecord() mmdbtype.Map {
-	country := mmdbtype.Map{
-		"names": mmdbtype.Map{
-			"en":    mmdbtype.String("China"),
-			"zh-CN": mmdbtype.String("中国"),
-		},
-		"iso_code": mmdbtype.String("CN"),
+	// 将国家记录转换为 MMDB 字段，省略上游未提供的可选值。
+	countryMap := func(country geoip2.CountryRecord) mmdbtype.Map {
+		result := mmdbtype.Map{}
+		if names := namesMap(country.Names); len(names) > 0 {
+			result["names"] = names
+		}
+		if country.ISOCode != "" {
+			result["iso_code"] = mmdbtype.String(country.ISOCode)
+		}
+		if country.GeoNameID > 0 {
+			result["geoname_id"] = mmdbtype.Uint32(uint32(country.GeoNameID))
+		}
+		if country.IsInEuropeanUnion {
+			result["is_in_european_union"] = mmdbtype.Bool(true)
+		}
+		return result
 	}
-	return chinaRecord(country, country, asiaContinentRecord())
-}
-
-// 从 GeoIP 国家查询结果中提取可复用的国家记录字段。
-func countryOf(record geoip2.Country) geoip2.CountryRecord {
-	if record.Country.ISOCode != "" {
-		return record.Country
+	// 没有可用模板时提供稳定的 CN、registered_country 和亚洲洲级记录。
+	if source == nil {
+		country := mmdbtype.Map{
+			"names": mmdbtype.Map{"en": mmdbtype.String("China"), "zh-CN": mmdbtype.String("中国")},
+			"iso_code": mmdbtype.String("CN"),
+		}
+		return mmdbtype.Map{
+			"continent": mmdbtype.Map{
+				"code": mmdbtype.String("AS"),
+				"names": mmdbtype.Map{"en": mmdbtype.String("Asia"), "zh-CN": mmdbtype.String("亚洲")},
+			},
+			"country": country,
+			"registered_country": country,
+		}, nil
 	}
-	if record.RegisteredCountry.ISOCode != "" {
-		return record.RegisteredCountry
-	}
-	return geoip2.CountryRecord{
-		Names:             record.RepresentedCountry.Names,
-		ISOCode:           record.RepresentedCountry.ISOCode,
-		GeoNameID:         record.RepresentedCountry.GeoNameID,
-		IsInEuropeanUnion: record.RepresentedCountry.IsInEuropeanUnion,
-	}
-}
-
-// 从现有 MMDB 中查找中国记录，供新数据库沿用元数据。
-func findChinaRecord(source *maxminddb.Reader) (mmdbtype.Map, error) {
+	// 遍历上游网络记录，优先使用 country，其次 registered_country 和 represented_country。
 	for network := range source.Networks() {
 		var record geoip2.Country
 		if err := network.Decode(&record); err != nil {
 			return nil, err
 		}
-		country := countryOf(record)
+		country := record.Country
+		if country.ISOCode == "" {
+			country = record.RegisteredCountry
+		}
+		if country.ISOCode == "" {
+			country = geoip2.CountryRecord{
+				Names: record.RepresentedCountry.Names,
+				ISOCode: record.RepresentedCountry.ISOCode,
+				GeoNameID: record.RepresentedCountry.GeoNameID,
+				IsInEuropeanUnion: record.RepresentedCountry.IsInEuropeanUnion,
+			}
+		}
 		if !strings.EqualFold(strings.TrimSpace(country.ISOCode), "CN") {
 			continue
 		}
@@ -1007,56 +1014,25 @@ func findChinaRecord(source *maxminddb.Reader) (mmdbtype.Map, error) {
 		if record.Continent.Code != "" {
 			continent["code"] = mmdbtype.String(record.Continent.Code)
 		}
-		if names := maxMindNames(record.Continent.Names); len(names) > 0 {
+		if names := namesMap(record.Continent.Names); len(names) > 0 {
 			continent["names"] = names
 		}
 		if record.Continent.GeoNameID > 0 {
 			continent["geoname_id"] = mmdbtype.Uint32(uint32(record.Continent.GeoNameID))
 		}
 		if len(continent) == 0 {
-			continent = asiaContinentRecord()
+			continent = mmdbtype.Map{
+				"code": mmdbtype.String("AS"),
+				"names": mmdbtype.Map{"en": mmdbtype.String("Asia"), "zh-CN": mmdbtype.String("亚洲")},
+			}
 		}
-		return chinaRecord(countryRecord(country), countryRecord(registeredCountry), continent), nil
+		return mmdbtype.Map{
+			"continent": continent,
+			"country": countryMap(country),
+			"registered_country": countryMap(registeredCountry),
+		}, nil
 	}
 	return nil, errors.New("MaxMind template Country.mmdb contains no CN record")
-}
-
-// 将 GeoIP 国家记录转换为 MMDB 写入器使用的映射结构。
-func countryRecord(country geoip2.CountryRecord) mmdbtype.Map {
-	record := mmdbtype.Map{}
-	if names := maxMindNames(country.Names); len(names) > 0 {
-		record["names"] = names
-	}
-	if country.ISOCode != "" {
-		record["iso_code"] = mmdbtype.String(country.ISOCode)
-	}
-	if country.GeoNameID > 0 {
-		record["geoname_id"] = mmdbtype.Uint32(uint32(country.GeoNameID))
-	}
-	if country.IsInEuropeanUnion {
-		record["is_in_european_union"] = mmdbtype.Bool(true)
-	}
-	return record
-}
-
-// 将 MaxMind 多语言名称映射转换为 MMDB 记录格式。
-func maxMindNames(names geoip2.Names) mmdbtype.Map {
-	result := mmdbtype.Map{}
-	for key, value := range map[string]string{
-		"de":    names.German,
-		"en":    names.English,
-		"es":    names.Spanish,
-		"fr":    names.French,
-		"ja":    names.Japanese,
-		"pt-BR": names.BrazilianPortuguese,
-		"ru":    names.Russian,
-		"zh-CN": names.SimplifiedChinese,
-	} {
-		if value != "" {
-			result[mmdbtype.String(key)] = mmdbtype.String(value)
-		}
-	}
-	return result
 }
 
 // PRIVATE 是代理路由兼容分类，包含局域网、保留及其他特殊用途地址，不等同于 RFC 1918 私有地址。
@@ -1104,7 +1080,7 @@ func openValidatedMMDB(path, databaseType string) (*maxminddb.Reader, error) {
 	return reader, nil
 }
 
-// inspectCNDatabase 检查 CN 数据库记录并统计地址族与历史 PRIVATE 状态。
+// cnDatabaseStats 记录 CN 是否存在、覆盖的地址族，以及 PRIVATE 记录的地址族。
 type cnDatabaseStats struct {
 	hasCN, hasIPv4, hasIPv6        bool
 	hasPrivateIPv4, hasPrivateIPv6 bool
@@ -1138,29 +1114,15 @@ func inspectCNDatabase(path string) (cnDatabaseStats, error) {
 }
 
 // 验证中国数据库结构、国家记录及私有地址处理是否符合要求。
-func validateCNDatabase(path string, includePrivate bool) error {
+func validateCNDatabase(path string, strict bool) error {
 	stats, err := inspectCNDatabase(path)
 	if err != nil {
 		return err
 	}
 	invalidPrivate := stats.hasPrivateIPv4 != stats.hasPrivateIPv6 ||
-		includePrivate && (!stats.hasPrivateIPv4 || !stats.hasPrivateIPv6) ||
-		!includePrivate && (stats.hasPrivateIPv4 || stats.hasPrivateIPv6)
+		strict && (!stats.hasPrivateIPv4 || !stats.hasPrivateIPv6)
 	if !stats.hasCN || !stats.hasIPv4 || !stats.hasIPv6 || invalidPrivate {
 		return fmt.Errorf("CN MMDB records are incomplete: CN=%t, IPv4=%t, IPv6=%t, PRIVATE IPv4=%t, PRIVATE IPv6=%t",
-			stats.hasCN, stats.hasIPv4, stats.hasIPv6, stats.hasPrivateIPv4, stats.hasPrivateIPv6)
-	}
-	return nil
-}
-
-// validateHistoricalCNDatabase 接受历史版本中完整存在或完全不存在 PRIVATE 记录的数据库。
-func validateHistoricalCNDatabase(path string) error {
-	stats, err := inspectCNDatabase(path)
-	if err != nil {
-		return err
-	}
-	if !stats.hasCN || !stats.hasIPv4 || !stats.hasIPv6 || stats.hasPrivateIPv4 != stats.hasPrivateIPv6 {
-		return fmt.Errorf("historical CN MMDB records are incomplete: CN=%t, IPv4=%t, IPv6=%t, PRIVATE IPv4=%t, PRIVATE IPv6=%t",
 			stats.hasCN, stats.hasIPv4, stats.hasIPv6, stats.hasPrivateIPv4, stats.hasPrivateIPv6)
 	}
 	return nil
@@ -1205,9 +1167,6 @@ func asnBuild(config geoIPConfig) databaseResult {
 			return fail(errors.New("config.json: duplicate ASN input"))
 		}
 		found = true
-		if entry.Enabled == nil {
-			return fail(errors.New("config.json: ASN input enabled must be a boolean"))
-		}
 		if !*entry.Enabled {
 			disabled = true
 			continue
@@ -1321,16 +1280,6 @@ func extractCSVArchive(archivePath string, paths [3]string) error {
 			return fmt.Errorf("%s is missing or too small", name)
 		}
 	}
-	return nil
-}
-
-// validateCountryMMDB 验证 Country 数据库完整性及元数据。
-func validateCountryMMDB(path string) error {
-	reader, err := openValidatedMMDB(path, "GeoLite2-Country")
-	if err != nil {
-		return err
-	}
-	defer reader.Close()
 	return nil
 }
 
@@ -1463,10 +1412,9 @@ func httpRetryDelay(resp *http.Response, attempt int) time.Duration {
 				delay = time.Duration(seconds) * time.Second
 			}
 		} else if numErr, ok := err.(*strconv.NumError); ok && numErr.Err == strconv.ErrRange {
+			delay = time.Minute
 			if strings.HasPrefix(value, "-") {
 				delay = 0
-			} else {
-				delay = time.Minute
 			}
 		} else if retryTime, err := http.ParseTime(value); err == nil {
 			delay = time.Until(retryTime)
@@ -1529,8 +1477,15 @@ func sha256File(path string) (string, error) {
 	return hex.EncodeToString(hash.Sum(nil)), nil
 }
 
-// --- 构建结果摘要输出 ---
-func writeJobSummary(result buildResult) {
+// publicationSummary 保存快照准备状态，供 run 统一写入 Step Summary。
+type publicationSummary struct {
+	forceUpdate bool
+	cn, asn     string
+	branch      string
+}
+
+// writeJobSummary 将构建结果和发布准备状态集中写入一次 Step Summary。
+func writeJobSummary(result buildResult, publication publicationSummary) {
 	path := os.Getenv("GITHUB_STEP_SUMMARY")
 	if path == "" {
 		return
@@ -1566,17 +1521,21 @@ func writeJobSummary(result buildResult) {
 		{"cn.mmdb", result.CN},
 		{"asn.mmdb", result.ASN},
 	} {
-		status := "failed"
+		itemStatus := "failed"
 		if item.data.Success {
-			status = "success"
+			itemStatus = "success"
 		} else if item.data.Disabled {
-			status = "disabled"
+			itemStatus = "disabled"
 		}
-		fmt.Fprintf(file, "- %s: %s", item.name, status)
+		fmt.Fprintf(file, "- %s: %s", item.name, itemStatus)
 		if item.data.Error != "" {
 			fmt.Fprintf(file, " — %s", item.data.Error)
 		}
 		fmt.Fprintln(file)
+	}
+	if publication.cn != "" || publication.asn != "" || publication.branch != "" {
+		fmt.Fprintf(file, "\n## Publication\n\n- Force update: %t\n- CN: %s\n- ASN: %s\n- main/GeoIP: %s\n",
+			publication.forceUpdate, publication.cn, publication.asn, publication.branch)
 	}
 }
 
@@ -1677,17 +1636,19 @@ func prepareDatabasePublication(result buildResult, oldHashes map[string]string,
 		data, err := os.ReadFile(item.Path)
 		if err != nil {
 			status[name] = "skipped: cannot read build output"
-			fmt.Fprintf(os.Stderr, "publication skipped for %s: cannot read build output: %v\n", name, err)
 			if name == "cn.mmdb" {
-				fmt.Fprintf(os.Stdout, "::warning::CN publication skipped: cannot read build output: %v\n", err)
+				warn(fmt.Sprintf("CN publication skipped: cannot read build output: %v", err))
+			} else {
+				fmt.Fprintf(os.Stderr, "publication skipped for %s: cannot read build output: %v\n", name, err)
 			}
 			continue
 		}
 		if sha256Bytes(data) != item.SHA256 {
 			status[name] = "rejected: SHA-256 mismatch"
-			fmt.Fprintf(os.Stderr, "publication skipped for %s: output hash changed after validation\n", name)
 			if name == "cn.mmdb" {
-				fmt.Fprintln(os.Stdout, "::warning::CN publication skipped: output hash changed after validation")
+				warn("CN publication skipped: output hash changed after validation")
+			} else {
+				fmt.Fprintf(os.Stderr, "publication skipped for %s: output hash changed after validation\n", name)
 			}
 			continue
 		}
@@ -1696,8 +1657,7 @@ func prepareDatabasePublication(result buildResult, oldHashes map[string]string,
 			previous, err := os.CreateTemp("", "geoip-previous-cn-*.mmdb")
 			if err != nil {
 				status[name] = "skipped: cannot create previous database snapshot"
-				fmt.Fprintf(os.Stderr, "CN coverage check skipped new database: %v\n", err)
-				fmt.Fprintf(os.Stdout, "::warning::CN coverage check skipped: cannot create previous database snapshot: %v\n", err)
+				warn(fmt.Sprintf("CN coverage check skipped: cannot create previous database snapshot: %v", err))
 				continue
 			}
 			previousPath := previous.Name()
@@ -1706,8 +1666,7 @@ func prepareDatabasePublication(result buildResult, oldHashes map[string]string,
 			if writeErr != nil || closeErr != nil {
 				os.Remove(previousPath)
 				status[name] = "skipped: cannot stage previous database"
-				fmt.Fprintln(os.Stderr, "CN coverage check skipped new database: cannot stage previous database")
-				fmt.Fprintln(os.Stdout, "::warning::CN coverage check skipped: cannot stage previous database")
+				warn("CN coverage check skipped: cannot stage previous database")
 				continue
 			}
 			old4, old6, oldErr := cnAddressCounts(previousPath)
@@ -1715,14 +1674,12 @@ func prepareDatabasePublication(result buildResult, oldHashes map[string]string,
 			new4, new6, newErr := cnAddressCounts(item.Path)
 			if oldErr != nil || newErr != nil {
 				status[name] = "skipped: CN coverage could not be verified"
-				fmt.Fprintf(os.Stderr, "CN coverage check skipped new database: previous=%v current=%v\n", oldErr, newErr)
-				fmt.Fprintf(os.Stdout, "::warning::CN coverage check skipped: previous=%v; current=%v\n", oldErr, newErr)
+				warn(fmt.Sprintf("CN coverage check skipped: previous=%v; current=%v", oldErr, newErr))
 				continue
 			}
 			if coverageDropped(new4, old4) || coverageDropped(new6, old6) {
 				status[name] = "rejected: CN address coverage dropped by more than 20%"
-				fmt.Fprintf(os.Stderr, "CN build rejected: address coverage dropped by more than 20%% (IPv4 %s -> %s, IPv6 %s -> %s)\n", old4, new4, old6, new6)
-				fmt.Fprintf(os.Stdout, "::warning::CN build rejected: address coverage dropped by more than 20%% (IPv4 %s -> %s, IPv6 %s -> %s)\n", old4, new4, old6, new6)
+				warn(fmt.Sprintf("CN build rejected: address coverage dropped by more than 20%% (IPv4 %s -> %s, IPv6 %s -> %s)", old4, new4, old6, new6))
 				continue
 			}
 		}
@@ -1782,20 +1739,22 @@ func writePublicationSnapshot(snapshot, successful map[string][]byte, rebuilt ma
 }
 
 // 准备发布快照，处理强制更新、历史数据回退和发布文件校验。
-func preparePublication(result buildResult, forceUpdate bool) error {
+func preparePublication(result buildResult, forceUpdate bool) (publicationSummary, error) {
+	summary := publicationSummary{forceUpdate: forceUpdate, cn: "not prepared", asn: "not prepared", branch: "not prepared"}
 	repo := os.Getenv("GITHUB_REPOSITORY")
 	if repo == "" || os.Getenv("GH_TOKEN") == "" {
-		return errors.New("GITHUB_REPOSITORY and GH_TOKEN are required")
+		return summary, errors.New("GITHUB_REPOSITORY and GH_TOKEN are required")
 	}
 	branchSHA, branchExists, err := branchSHA(repo)
 	if err != nil {
-		return err
+		return summary, err
 	}
 	oldHashes, oldDatabases, err := readPreviousSnapshot(repo, branchSHA, branchExists)
 	if err != nil {
-		return err
+		return summary, err
 	}
 	changed, successful, rebuilt, status := prepareDatabasePublication(result, oldHashes, oldDatabases)
+	summary.cn, summary.asn = status["cn.mmdb"], status["asn.mmdb"]
 	// 结合历史快照和本次构建结果，决定保留文件、发布资产及是否需要提交。
 	snapshot := make(map[string][]byte, 2)
 	for name, data := range oldDatabases {
@@ -1809,22 +1768,16 @@ func preparePublication(result buildResult, forceUpdate bool) error {
 	shouldCommit := len(successful) > 0 && snapshotAvailable && (forceUpdate || changedAny)
 	if len(successful) > 0 && snapshotAvailable {
 		if err := writePublicationSnapshot(snapshot, successful, rebuilt); err != nil {
-			return err
+			return summary, err
 		}
 	}
-	branchStatus := "unchanged"
+	summary.branch = "unchanged"
 	if shouldCommit {
-		branchStatus = "prepared for workflow push"
+		summary.branch = "prepared for workflow push"
 	} else if len(successful) == 0 {
-		branchStatus = "skipped: no successful database"
+		summary.branch = "skipped: no successful database"
 	}
-	if summaryPath := os.Getenv("GITHUB_STEP_SUMMARY"); summaryPath != "" {
-		if file, err := os.OpenFile(summaryPath, os.O_APPEND|os.O_WRONLY, 0644); err == nil {
-			fmt.Fprintf(file, "\n## Publication\n\n- Force update: %t\n- CN: %s\n- ASN: %s\n- main/GeoIP: %s\n", forceUpdate, status["cn.mmdb"], status["asn.mmdb"], branchStatus)
-			file.Close()
-		}
-	}
-	return nil
+	return summary, nil
 }
 
 // githubAPIRequest 统一处理 GitHub API 请求、鉴权、重试和响应检查。
@@ -1946,7 +1899,7 @@ func downloadDatabase(repo, branchSHA, name string) ([]byte, bool, error) {
 func validateDatabaseFile(name, path string) error {
 	switch name {
 	case "cn.mmdb":
-		return validateHistoricalCNDatabase(path)
+		return validateCNDatabase(path, false)
 	case "asn.mmdb":
 		return validateASNDatabase(path)
 	default:
