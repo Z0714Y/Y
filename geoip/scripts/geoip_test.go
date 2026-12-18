@@ -266,7 +266,7 @@ func TestValidateHistoricalCNDatabaseAcceptsNoPrivateRecords(t *testing.T) {
 	if err := buildCNDatabase("", path, builder, false); err != nil {
 		t.Fatal(err)
 	}
-	if err := validateCNDatabase(path, false); err != nil {
+	if err := validateCNDatabase(path, false, false); err != nil {
 		t.Fatalf("historical CN database without PRIVATE records was rejected: %v", err)
 	}
 }
@@ -311,7 +311,7 @@ func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	if err := file.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if err := validateCNDatabase(path, false); err != nil {
+	if err := validateCNDatabase(path, false, false); err != nil {
 		t.Fatalf("legacy historical database was rejected: %v", err)
 	}
 	for _, name := range []string{"Country.mmdb"} {
@@ -322,7 +322,7 @@ func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	if err := validateDatabaseFile("cn.mmdb", path); err != nil {
 		t.Fatalf("new filename was rejected: %v", err)
 	}
-	if err := validateCNDatabase(path, false); err == nil {
+	if err := validateCNDatabase(path, false, true); err == nil {
 		t.Fatal("strict validation accepted legacy PRIVATE records")
 	}
 
@@ -360,7 +360,7 @@ func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	if err := file.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if err := validateCNDatabase(path, false); err == nil {
+	if err := validateCNDatabase(path, false, false); err == nil {
 		t.Fatal("historical validation accepted PRIVATE records in only one address family")
 	}
 }
