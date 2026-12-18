@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-17 21:14:03（北京时间）
+> 更新时间：2026-12-18 18:31:51（北京时间）
 
 ## 数据源
 
@@ -8,8 +8,8 @@
 |:---:|:---:|:---:|:---:|:---:|
 | <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>119</small> | <small>0</small> |
 | <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>81</small> | <small>0</small> |
-| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35666</small> | <small>0</small> |
-| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1374</small> | <small>279</small> |
+| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35675</small> | <small>0</small> |
+| <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1373</small> | <small>279</small> |
 | <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
 | <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6311</small> | <small>43</small> |
 | <small>ACL4SSR</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>173</small> | <small>0</small> |
@@ -358,18 +358,18 @@
 
 ## 规则冲突
 
-共 **6783 项**
+共 **6785 项**
 
 ### proxy
 
 | 类型 | 数量 |
 |---|---:|
 | 远程规则覆盖 | 290 |
-| 远程规则重复 | 2618 |
+| 远程规则重复 | 2620 |
 | 白名单过滤 | 1 |
 | 白名单未生效 | 31 |
 
-**proxy · 明细（2940 项）**
+**proxy · 明细（2942 项）**
 
 **远程规则覆盖 · 290 项**
 
@@ -669,7 +669,7 @@
 </details></li>
 </ul>
 
-**远程规则重复 · 2618 项**
+**远程规则重复 · 2620 项**
 
 <ul>
 <li style="list-style:none"><details>
@@ -2150,6 +2150,7 @@
 <p>DOMAIN-SUFFIX,mercatox.com → DOMAIN-SUFFIX,mercatox.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,miraheze.org → DOMAIN-SUFFIX,miraheze.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mobile01.com → DOMAIN-SUFFIX,mobile01.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
+<p>DOMAIN-SUFFIX,mobilism.org → DOMAIN-SUFFIX,mobilism.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,moviefap.com → DOMAIN-SUFFIX,moviefap.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,myiphide.com → DOMAIN-SUFFIX,myiphide.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mykomica.org → DOMAIN-SUFFIX,mykomica.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2849,6 +2850,7 @@
 <p>DOMAIN-SUFFIX,taiwanhot.net → DOMAIN-SUFFIX,taiwanhot.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,talkatone.com → DOMAIN-SUFFIX,talkatone.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tellapart.com → DOMAIN-SUFFIX,tellapart.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
+<p>DOMAIN-SUFFIX,thirdmill.org → DOMAIN-SUFFIX,thirdmill.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tibetfund.org → DOMAIN-SUFFIX,tibetfund.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tiktokcdn.com → DOMAIN-SUFFIX,tiktokcdn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,tiltbrush.com → DOMAIN-SUFFIX,tiltbrush.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
