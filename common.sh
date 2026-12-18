@@ -166,8 +166,7 @@ snapshot() {
   git_auth "$GH_TOKEN" clone --no-checkout "https://github.com/$repo.git" "$dir"
   git_auth "$GH_TOKEN" -C "$dir" fetch origin "refs/heads/$branch"
   git -C "$dir" checkout -B "$branch" FETCH_HEAD
-  remote="$(git -C "$dir" rev-parse HEAD)"
-  base="$remote"
+  base="$(git -C "$dir" rev-parse HEAD)"
   git_identity "$dir"
   git -C "$dir" add -A
 
@@ -223,6 +222,11 @@ snapshot() {
   rm -rf "$temp"
 }
 
+# 读取指定仓库的全部 Release，供筛选和清理前后复核共用。
+list_releases() {
+  gh api --paginate "repos/$1/releases?per_page=100" | jq -s 'add'
+}
+
 # 按项目标签格式筛选正式 Release，排除草稿和预发布版本。
 release_filter() {
   # 仅识别项目约定格式的正式 Release，忽略草稿、预发布及其他标签。
@@ -248,7 +252,7 @@ releases() {
   local repo="$1" project="$2" data filtered count latest entries tag remaining verify
   : "${GH_TOKEN:?GH_TOKEN is required}"
 
-  data="$(gh api --paginate "repos/$repo/releases?per_page=100" | jq -s 'add')" ||
+  data="$(list_releases "$repo")" ||
     fail "Unable to list Releases in $repo."
   filtered="$(release_filter "$project" <<< "$data")" ||
     fail "Unable to identify $project Releases in $repo."
@@ -271,7 +275,7 @@ releases() {
       fail "Failed to delete $repo/$tag."
   done <<< "$entries"
 
-  data="$(gh api --paginate "repos/$repo/releases?per_page=100" | jq -s 'add')" ||
+  data="$(list_releases "$repo")" ||
     fail "Unable to recheck Releases in $repo."
   filtered="$(release_filter "$project" <<< "$data")" ||
     fail "Unable to re-identify $project Releases in $repo."
