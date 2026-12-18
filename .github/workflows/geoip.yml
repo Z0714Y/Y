@@ -100,7 +100,6 @@ jobs:
         run: go run .
 
   # MaxMind 工作流失败时不启动 GeoIP；HTTP 429 被 MaxMind 工作流作为成功的跳过处理，仍使用现有数据重建。
-  # 正式构建：校验数据库、准备发布快照，并同步 Y/R 两个仓库。
   build:
     if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
