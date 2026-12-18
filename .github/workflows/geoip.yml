@@ -55,7 +55,7 @@ jobs:
       - name: Check formatting and shell syntax
         run: |
           set -euo pipefail
-          gofmt -d geoip/scripts
+          test -z "$(gofmt -l geoip/scripts)"
           bash -n common.sh
           bash -n geoip/scripts/publish.sh
 

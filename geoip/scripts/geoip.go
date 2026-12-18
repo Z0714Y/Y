@@ -442,7 +442,7 @@ func cnBuild(config geoIPConfig) databaseResult {
 	if err := buildCNDatabase(sources.countryDB, out, bld, sources.hasPrivate); err != nil {
 		return fail(fmt.Errorf("CN conversion: %w", err))
 	}
-	if err := validateCNDatabase(out, sources.hasPrivate); err != nil {
+	if err := validateCNDatabase(out, sources.hasPrivate, true); err != nil {
 		return fail(fmt.Errorf("cn.mmdb validation: %w", err))
 	}
 	hash, err := sha256File(out)
@@ -870,11 +870,11 @@ func buildCNDatabase(sourcePath, out string, cnBuilder *netipx.IPSetBuilder, inc
 
 	// 配置 MMDB 元数据，并依次写入 CN 与可选 PRIVATE 记录。
 	writer, err := mmdbwriter.New(mmdbwriter.Options{
-		DatabaseType: "GeoLite2-Country",
-		Description: map[string]string{"en": "Customized GeoLite2 Country database"},
-		Languages: []string{"de", "en", "es", "fr", "ja", "pt-BR", "ru", "zh-CN"},
-		BuildEpoch: epoch,
-		RecordSize: 24,
+		DatabaseType:            "GeoLite2-Country",
+		Description:             map[string]string{"en": "Customized GeoLite2 Country database"},
+		Languages:               []string{"de", "en", "es", "fr", "ja", "pt-BR", "ru", "zh-CN"},
+		BuildEpoch:              epoch,
+		RecordSize:              24,
 		IncludeReservedNetworks: true,
 	})
 	if err != nil {
@@ -973,15 +973,15 @@ func cnRecord(source *maxminddb.Reader) (mmdbtype.Map, error) {
 	// 没有可用模板时提供稳定的 CN、registered_country 和亚洲洲级记录。
 	if source == nil {
 		country := mmdbtype.Map{
-			"names": mmdbtype.Map{"en": mmdbtype.String("China"), "zh-CN": mmdbtype.String("中国")},
+			"names":    mmdbtype.Map{"en": mmdbtype.String("China"), "zh-CN": mmdbtype.String("中国")},
 			"iso_code": mmdbtype.String("CN"),
 		}
 		return mmdbtype.Map{
 			"continent": mmdbtype.Map{
-				"code": mmdbtype.String("AS"),
+				"code":  mmdbtype.String("AS"),
 				"names": mmdbtype.Map{"en": mmdbtype.String("Asia"), "zh-CN": mmdbtype.String("亚洲")},
 			},
-			"country": country,
+			"country":            country,
 			"registered_country": country,
 		}, nil
 	}
@@ -997,9 +997,9 @@ func cnRecord(source *maxminddb.Reader) (mmdbtype.Map, error) {
 		}
 		if country.ISOCode == "" {
 			country = geoip2.CountryRecord{
-				Names: record.RepresentedCountry.Names,
-				ISOCode: record.RepresentedCountry.ISOCode,
-				GeoNameID: record.RepresentedCountry.GeoNameID,
+				Names:             record.RepresentedCountry.Names,
+				ISOCode:           record.RepresentedCountry.ISOCode,
+				GeoNameID:         record.RepresentedCountry.GeoNameID,
 				IsInEuropeanUnion: record.RepresentedCountry.IsInEuropeanUnion,
 			}
 		}
@@ -1022,13 +1022,13 @@ func cnRecord(source *maxminddb.Reader) (mmdbtype.Map, error) {
 		}
 		if len(continent) == 0 {
 			continent = mmdbtype.Map{
-				"code": mmdbtype.String("AS"),
+				"code":  mmdbtype.String("AS"),
 				"names": mmdbtype.Map{"en": mmdbtype.String("Asia"), "zh-CN": mmdbtype.String("亚洲")},
 			}
 		}
 		return mmdbtype.Map{
-			"continent": continent,
-			"country": countryMap(country),
+			"continent":          continent,
+			"country":            countryMap(country),
 			"registered_country": countryMap(registeredCountry),
 		}, nil
 	}
@@ -1114,13 +1114,15 @@ func inspectCNDatabase(path string) (cnDatabaseStats, error) {
 }
 
 // 验证中国数据库结构、国家记录及私有地址处理是否符合要求。
-func validateCNDatabase(path string, strict bool) error {
+func validateCNDatabase(path string, includePrivate, strict bool) error {
 	stats, err := inspectCNDatabase(path)
 	if err != nil {
 		return err
 	}
-	invalidPrivate := stats.hasPrivateIPv4 != stats.hasPrivateIPv6 ||
-		strict && (!stats.hasPrivateIPv4 || !stats.hasPrivateIPv6)
+	invalidPrivate := stats.hasPrivateIPv4 != stats.hasPrivateIPv6
+	if strict {
+		invalidPrivate = invalidPrivate || includePrivate != stats.hasPrivateIPv4
+	}
 	if !stats.hasCN || !stats.hasIPv4 || !stats.hasIPv6 || invalidPrivate {
 		return fmt.Errorf("CN MMDB records are incomplete: CN=%t, IPv4=%t, IPv6=%t, PRIVATE IPv4=%t, PRIVATE IPv6=%t",
 			stats.hasCN, stats.hasIPv4, stats.hasIPv6, stats.hasPrivateIPv4, stats.hasPrivateIPv6)
@@ -1899,7 +1901,7 @@ func downloadDatabase(repo, branchSHA, name string) ([]byte, bool, error) {
 func validateDatabaseFile(name, path string) error {
 	switch name {
 	case "cn.mmdb":
-		return validateCNDatabase(path, false)
+		return validateCNDatabase(path, false, false)
 	case "asn.mmdb":
 		return validateASNDatabase(path)
 	default:
