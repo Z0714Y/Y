@@ -140,7 +140,7 @@ func main() {
 // run 读取配置、构建任务、并发同步资源并生成报告。
 func run() error {
 	// 读取并校验统一配置，后续所有下载任务均由 input 配置生成。
-	data, err := os.ReadFile("res/vendor/config.json")
+	data, err := os.ReadFile("res/scripts/config.json")
 	if err != nil {
 		return err
 	}
@@ -382,8 +382,8 @@ func validateSource(src source) error {
 		return errors.New("来源名称、类型、enabled 或两位 key 无效")
 	}
 	target := filepath.Clean(src.Target)
-	if target != src.Target || !strings.HasPrefix(target, "res/vendor/source/") {
-		return errors.New("target 必须位于 res/vendor/source/ 下")
+	if target != src.Target || !strings.HasPrefix(target, "res/source/") {
+		return errors.New("target 必须位于 res/source/ 下")
 	}
 	if len(src.Files) == 0 {
 		return errors.New("files 为空")
@@ -721,7 +721,7 @@ func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool 
 	}
 
 	// 原始文件成功后再写处理目录；两个目录分别记录状态和差异。
-	parsedDir := strings.Replace(src.Target, "res/vendor/source/", "res/vendor/parsed/", 1)
+	parsedDir := strings.Replace(src.Target, "res/source/", "res/parsed/", 1)
 	parsedTarget := filepath.Join(parsedDir, filepath.FromSlash(name))
 	parsedStatus, parsedDiff, err := syncOne(parsedTarget, parsedBody)
 	if err != nil {
@@ -770,7 +770,7 @@ func syncOne(file string, body []byte) (string, string, error) {
 
 // removeOldVersions 删除同一前缀下不再使用的旧版本文件。
 func (s *syncer) removeOldVersions(src source, groupID int, prefix, current string) {
-	parsedRoot := strings.Replace(src.Target, "res/vendor/source/", "res/vendor/parsed/", 1)
+	parsedRoot := strings.Replace(src.Target, "res/source/", "res/parsed/", 1)
 	dir := path.Dir(current)
 	base := path.Base(current)
 	rawDir := filepath.Join(src.Target, filepath.FromSlash(dir))
@@ -1122,7 +1122,7 @@ func writeReport(results []result) error {
 	// 分别列出原始文件与处理文件的新增、更新和删除记录。
 	hasUpdate := false
 	for _, dir := range dirs {
-		parsedDir := strings.Replace(dir, "res/vendor/source/", "res/vendor/parsed/", 1)
+		parsedDir := strings.Replace(dir, "res/source/", "res/parsed/", 1)
 		for _, r := range results {
 			if r.Target != dir {
 				continue
@@ -1144,14 +1144,14 @@ func writeReport(results []result) error {
 	}
 	report := []byte(b.String())
 	// 若报告正文未变，仅更新时间变化时复用旧正文，减少无意义的 diff。
-	if old, err := os.ReadFile("res/vendor/report.md"); err == nil {
+	if old, err := os.ReadFile("res/scripts/report.md"); err == nil {
 		oldParts := strings.SplitN(string(old), "\n\n", 2)
 		newParts := strings.SplitN(string(report), "\n\n", 2)
 		if len(oldParts) == 2 && len(newParts) == 2 && oldParts[1] == newParts[1] {
 			report = []byte(oldParts[0] + "\n\n" + newParts[1])
 		}
 	}
-	return atomicWrite("res/vendor/report.md", report)
+	return atomicWrite("res/scripts/report.md", report)
 }
 
 // writeDiff 将差异文件嵌入 Markdown 报告。
@@ -1207,6 +1207,6 @@ func printSummary(results []result) {
 	fmt.Println("========== Resource Sync ==========")
 	fmt.Printf("资源：%d | 新增：%d | 更新：%d | 删除：%d | 无变化：%d | 下载失败：%d | 写入失败：%d | 上游空文件：%d\n",
 		len(results), added, updated, deleted, unchanged, failed, writeFailed, empty)
-	fmt.Println("报告：res/vendor/report.md")
+	fmt.Println("报告：res/scripts/report.md")
 	fmt.Println("=====================================")
 }

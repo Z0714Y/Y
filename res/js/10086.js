@@ -1,4 +1,4 @@
-// Loon / Quantumult X 通用版：由 Res/vendor/source/ddgksf2013/js/chinamobile.ads.js 适配
+// Loon / Quantumult X 通用版：由 Res/source/ddgksf2013/js/chinamobile.ads.js 适配
 // 运行时自动识别：Loon 使用 response.status / Request Script response；Quantumult X 使用 response.statusCode / script-echo-response。
 (function () {
   'use strict';

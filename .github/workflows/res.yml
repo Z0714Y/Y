@@ -1,4 +1,4 @@
-# 功能：读取 res/vendor/config.json，同步外部资源并发布匿名更新记录。
+# 功能：读取 res/scripts/config.json，同步外部资源并发布匿名更新记录。
 # 新增、删除来源或资源只需修改 config.json；同步逻辑由 Go 程序统一处理。
 
 name: res.yml
@@ -54,7 +54,7 @@ jobs:
 
       # 在执行网络同步前运行同步程序单元测试。
       - name: Test sync program
-        run: GO111MODULE=off go test res/vendor/sync.go res/vendor/sync_test.go
+        run: GO111MODULE=off go test res/scripts/sync.go res/scripts/sync_test.go
 
       # 执行资源下载、差异识别、分组提交，并将待发布记录推送到 Y/main。
       - name: Sync files
@@ -79,11 +79,11 @@ jobs:
           BASE_SHA="$(git rev-parse HEAD)"
 
           # Go 程序读取配置、下载资源、校验内容并生成报告及变更清单。
-          GO111MODULE=off TOKEN="$SYNC_TOKEN" go run res/vendor/sync.go
+          GO111MODULE=off TOKEN="$SYNC_TOKEN" go run res/scripts/sync.go
           unset SYNC_TOKEN
 
           # 仅累计允许公开的来源记录；发布成功前保留这些记录以便失败后重试。
-          PENDING_DIR="res/vendor/pending-logs"
+          PENDING_DIR="res/scripts/pending-logs"
           mkdir -p "$PENDING_DIR"
           if [ -s "$CHANGELOG_FILE" ]; then
             while IFS=$'\t' read -r KEY SOURCE STATUS NAME DIFF_PATH RELATIVE_PATH; do
@@ -127,7 +127,7 @@ jobs:
           done
 
           # 总报告和待发布记录只有内容变化时才提交。
-          git add -- res/vendor/report.md
+          git add -- res/scripts/report.md
           if [ -s "$PENDING_DIR/changelog.tsv" ]; then
             git add -- "$PENDING_DIR"
           fi
@@ -135,7 +135,7 @@ jobs:
             bash common.sh commit "Update resource sync"
           fi
 
-          git add -A -- res/vendor
+          git add -A -- res/scripts
           if ! git diff --cached --quiet; then
             bash common.sh commit "Update resource sync state"
           fi
@@ -182,7 +182,7 @@ jobs:
         shell: bash
         env:
           TOKEN: ${{ secrets.TOKEN }}
-          PENDING_CHANGELOG: ${{ github.workspace }}/res/vendor/pending-logs/changelog.tsv
+          PENDING_CHANGELOG: ${{ github.workspace }}/res/scripts/pending-logs/changelog.tsv
         run: |
           set -euo pipefail
           source "$GITHUB_WORKSPACE/common.sh"
@@ -251,7 +251,7 @@ jobs:
 
               NAME_COUNT="$(printf '%s\n' "${ENTRIES[@]}" | awk -F '\t' -v name="$NAME" '$3 == name {count++} END {print count+0}')"
               if [ "$NAME_COUNT" -gt 1 ]; then
-                SOURCE_PATH="${RELATIVE_PATH#res/vendor/parsed/}"
+                SOURCE_PATH="${RELATIVE_PATH#res/parsed/}"
                 if [[ "$SOURCE_PATH" == "$SOURCE_NAME/"* ]]; then
                   SOURCE_PATH="${SOURCE_PATH#"$SOURCE_NAME"/}"
                 else
@@ -341,8 +341,8 @@ jobs:
         run: |
           set -euo pipefail
           source common.sh
-          rm -rf res/vendor/pending-logs
-          git add -A -- res/vendor/pending-logs
+          rm -rf res/scripts/pending-logs
+          git add -A -- res/scripts/pending-logs
           if ! git diff --cached --quiet; then
             git_identity
             bash common.sh commit "Clear published resource logs"
@@ -374,7 +374,7 @@ jobs:
           set -euo pipefail
           source common.sh
           MESSAGE="- R 来源更新记录推送失败，请检查 TOKEN 权限及 R 仓库状态。"
-          REPORT="res/vendor/report.md"
+          REPORT="res/scripts/report.md"
           if grep -Fqx -- "$MESSAGE" "$REPORT" 2>/dev/null; then
             echo "该失败信息已经记录，无需重复写入。"
             exit 0
