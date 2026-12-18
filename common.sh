@@ -27,7 +27,7 @@ git_identity() {
 
 # 按 GeoIP 配置暂存启用的 MaxMind 数据源，并检查文件完整性。
 stage_maxmind() {
-  local source_dir="$1"
+  local source_dir="${1:?Source directory is required}"
   local cn_enabled csv_enabled asn_enabled
 
   cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
@@ -48,6 +48,7 @@ stage_maxmind() {
     test -s geoip/scripts/private/maxmind/ASN.mmdb
   fi
 }
+
 # 通过临时 Git 配置注入令牌认证，不将令牌写入远程 URL。
 git_auth() {
   local token="$1"
