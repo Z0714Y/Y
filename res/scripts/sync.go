@@ -280,7 +280,7 @@ func run() error {
 	seenFiles := make(map[string]string, len(tasks))
 	filteredTasks := tasks[:0]
 	for _, task := range tasks {
-		if task.name == "" || task.name == "." || task.name == ".." || path.IsAbs(task.name) || path.Clean(task.name) != task.name || strings.HasPrefix(task.name, "../") || strings.Contains(task.name, "\\") {
+		if !validRelativePath(task.name) {
 			s.addFailure(task.src, task.name, fileType(task.name), "无效输出路径")
 			continue
 		}
@@ -376,6 +376,13 @@ func recordConfigFailure(s *syncer, m *manifest, src source, err error) {
 	m.Groups = append(m.Groups, group{Name: src.Name})
 }
 
+// validRelativePath 检查相对路径是否规范且不会越出工作目录。
+func validRelativePath(value string) bool {
+	return value != "" && value != "." && value != ".." &&
+		!path.IsAbs(value) && path.Clean(value) == value &&
+		!strings.HasPrefix(value, "../") && !strings.Contains(value, "\\")
+}
+
 // validateSource 检查资源来源配置是否合法。
 func validateSource(src source) error {
 	if strings.TrimSpace(src.Name) == "" ||
@@ -383,8 +390,7 @@ func validateSource(src source) error {
 		!sourceKeyRE.MatchString(src.Key) {
 		return errors.New("来源名称、类型、enabled 或两位 key 无效")
 	}
-	target := filepath.Clean(src.Target)
-	if target != src.Target || !strings.HasPrefix(target, "res/source/") {
+	if !validRelativePath(src.Target) || !strings.HasPrefix(src.Target, "res/source/") {
 		return errors.New("target 必须位于 res/source/ 下")
 	}
 	if len(src.Files) == 0 {
@@ -668,7 +674,7 @@ func rawTreeURL(dirURL, remotePath string) (string, error) {
 
 // syncFile 下载资源、格式化 JavaScript，并分别写入原始目录和处理目录。
 func (s *syncer) syncFile(src source, groupID int, remoteURL, name string) bool {
-	if name == "" || name == "." || name == ".." || path.IsAbs(name) || path.Clean(name) != name || strings.HasPrefix(name, "../") || strings.Contains(name, "\\") {
+	if !validRelativePath(name) {
 		s.addFailure(src, name, fileType(name), "本地相对路径无效")
 		return false
 	}
