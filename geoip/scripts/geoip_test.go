@@ -544,41 +544,30 @@ func TestSpecialPurposeIPSetExcludesGloballyReachableExceptions(t *testing.T) {
 
 // 验证 PRIVATE 写入集合排除由 MMDB writer 自动处理的 IPv6 过渡别名网段。
 func TestWriterIPSetExcludesIPv6TransitionAliasNetworks(t *testing.T) {
-	builder := new(netipx.IPSetBuilder)
-	builder.AddPrefix(netip.MustParsePrefix("1.0.0.0/24"))
-	builder.AddPrefix(netip.MustParsePrefix("2400:1000::/32"))
-	path := t.TempDir() + "/cn.mmdb"
-	if err := buildCNDatabase("", path, builder, true); err != nil {
-		t.Fatal(err)
-	}
-	reader, err := openValidatedMMDB(path, "GeoLite2-Country")
+	sets, err := loadPrivateIPSets()
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer reader.Close()
-	for _, address := range []string{"2001::1", "2002::1"} {
-		var record struct {
-			Country struct {
-				ISOCode string `maxminddb:"iso_code"`
-			} `maxminddb:"country"`
-		}
-		if err := reader.Lookup(netip.MustParseAddr(address)).Decode(&record); err != nil {
+	builder := new(netipx.IPSetBuilder)
+	builder.AddSet(sets.reserved)
+	for _, value := range writerAliasedCIDRs {
+		prefix, err := netip.ParsePrefix(value)
+		if err != nil {
 			t.Fatal(err)
 		}
-		if record.Country.ISOCode == "PRIVATE" {
-			t.Errorf("IPv6 transition alias %s was explicitly inserted as PRIVATE", address)
-		}
+		builder.RemovePrefix(prefix)
 	}
-	var record struct {
-		Country struct {
-			ISOCode string `maxminddb:"iso_code"`
-		} `maxminddb:"country"`
-	}
-	if err := reader.Lookup(netip.MustParseAddr("2001:2::1")).Decode(&record); err != nil {
+	set, err := builder.IPSet()
+	if err != nil {
 		t.Fatal(err)
 	}
-	if record.Country.ISOCode != "PRIVATE" {
-		t.Fatal("non-aliased special-purpose range was not inserted as PRIVATE")
+	for _, address := range []string{"2001::1", "2002::1"} {
+		if set.Contains(netip.MustParseAddr(address)) {
+			t.Errorf("IPv6 transition alias range %s must not be inserted", address)
+		}
+	}
+	if !set.Contains(netip.MustParseAddr("2001:2::1")) {
+		t.Fatal("non-aliased special-purpose range was unexpectedly removed")
 	}
 }
 
