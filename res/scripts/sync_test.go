@@ -357,3 +357,21 @@ func TestClassifyResult(t *testing.T) {
 		}
 	}
 }
+
+// 验证 TSV 更新记录拒绝空字段，避免 Bash 按制表符读取时发生列错位。
+func TestWriteChangelogRejectsEmptyFields(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "log.tsv")
+	item := change{Key: "te", Source: "test", Status: "新增成功", Name: "test.js", Path: "res/parsed/test/test.js", Parsed: true}
+	if err := writeChangelog(file, []change{item}); err != nil {
+		t.Fatalf("有效更新记录被拒绝: %v", err)
+	}
+	item.Name = ""
+	if err := writeChangelog(file, []change{item}); err == nil {
+		t.Fatal("不应接受空字段")
+	}
+	item.Name = "test.js"
+	item.Path = "res/parsed/test/test.js\tother"
+	if err := writeChangelog(file, []change{item}); err == nil {
+		t.Fatal("不应接受包含制表符的字段")
+	}
+}
