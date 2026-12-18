@@ -82,7 +82,7 @@ jobs:
           GO111MODULE=off TOKEN="$SYNC_TOKEN" go run res/scripts/sync.go
           unset SYNC_TOKEN
 
-          # 仅累计允许公开的来源记录；发布成功前保留这些记录以便失败后重试。
+          # 将允许公开的记录暂存并提交到 Y/main；R/Logs 发布成功前保留，失败后可重试。
           PENDING_DIR="res/scripts/pending-logs"
           mkdir -p "$PENDING_DIR"
           if [ -s "$CHANGELOG_FILE" ]; then
