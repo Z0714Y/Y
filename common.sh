@@ -24,6 +24,30 @@ git_identity() {
   git -C "$repo_dir" config user.name "github-actions[bot]"
   git -C "$repo_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 }
+
+# 按 GeoIP 配置暂存启用的 MaxMind 数据源，并检查文件完整性。
+stage_maxmind() {
+  local source_dir="$1"
+  local cn_enabled csv_enabled asn_enabled
+
+  cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
+  csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
+  asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
+
+  mkdir -p geoip/scripts/private/maxmind
+  if (( cn_enabled > 0 )); then
+    cp "$source_dir/Country.mmdb" geoip/scripts/private/maxmind/Country.mmdb
+    test -s geoip/scripts/private/maxmind/Country.mmdb
+  fi
+  if (( csv_enabled > 0 )); then
+    cp "$source_dir/GeoLite2-Country-CSV.zip" geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
+    test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
+  fi
+  if (( asn_enabled > 0 )); then
+    cp "$source_dir/ASN.mmdb" geoip/scripts/private/maxmind/ASN.mmdb
+    test -s geoip/scripts/private/maxmind/ASN.mmdb
+  fi
+}
 # 通过临时 Git 配置注入令牌认证，不将令牌写入远程 URL。
 git_auth() {
   local token="$1"
