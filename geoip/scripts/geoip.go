@@ -1795,6 +1795,7 @@ func preparePublication(result buildResult, forceUpdate bool) error {
 	if err != nil {
 		return err
 	}
+	changed, successful, rebuilt, status := prepareDatabasePublication(result, oldHashes, oldDatabases)
 	// 结合历史快照和本次构建结果，决定保留文件、发布资产及是否需要提交。
 	snapshot := make(map[string][]byte, 2)
 	for name, data := range oldDatabases {
