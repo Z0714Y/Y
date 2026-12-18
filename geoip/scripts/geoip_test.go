@@ -175,7 +175,6 @@ func TestCNBuildRequiresValidCountryMMDBForCrossCheck(t *testing.T) {
 		})
 	}
 }
-
 // 验证特殊用途地址在生成的中国数据库中不会被错误标记为 CN。
 func TestCNDatabaseKeepsSpecialPurposeRangesPrivate(t *testing.T) {
 	builder := new(netipx.IPSetBuilder)
