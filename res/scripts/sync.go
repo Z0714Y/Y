@@ -1034,7 +1034,13 @@ func writeChangelog(file string, changes []change) error {
 		if diff == "" {
 			diff = "-"
 		}
-		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", c.Key, c.Source, c.Status, c.Name, diff, c.Path)
+		fields := []string{c.Key, c.Source, c.Status, c.Name, diff, c.Path}
+		for _, field := range fields {
+			if field == "" || strings.ContainsAny(field, "\t\r\n") {
+				return fmt.Errorf("更新记录包含空字段或非法分隔符")
+			}
+		}
+		fmt.Fprintf(&b, "%s\t%s\t%s\t%s\t%s\t%s\n", fields[0], fields[1], fields[2], fields[3], fields[4], fields[5])
 	}
 	return os.WriteFile(file, []byte(b.String()), 0600)
 }
