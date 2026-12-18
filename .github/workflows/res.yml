@@ -43,13 +43,13 @@ jobs:
       - name: Install js-beautify
         run: npm install -g js-beautify@2.0.3 --silent --no-audit --no-fund --ignore-scripts
 
-      # 以低权限用户和独立工作目录运行格式化工具，验证其隔离性。
+      # 验证低权限用户可执行格式化工具。
       - name: Verify js-beautify isolation
         shell: bash
         run: |
           set -euo pipefail
           BEAUTIFIER_BIN="$(command -v js-beautify)"
-          OUTPUT="$(printf 'const value=1;\n' | sudo -u nobody -- bash -c 'cd /tmp && env PATH="$1" HOME=/tmp "$2" --file - --indent-size 2 --end-with-newline' _ "$PATH" "$BEAUTIFIER_BIN")"
+          OUTPUT="$(printf 'const value=1;\n' | sudo -u nobody -- bash -c 'cd /tmp && env PATH="$1" HOME=/tmp "$2" --file - --indent-size 2 --wrap-line-length 80 --end-with-newline' _ "$PATH" "$BEAUTIFIER_BIN")"
           [ "$OUTPUT" = 'const value = 1;' ]
 
       # 在执行网络同步前运行同步程序单元测试。
