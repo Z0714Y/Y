@@ -1,5 +1,4 @@
 # 其他规则
-DOMAIN,msft-ssp.adnxs.com
 DOMAIN-SUFFIX,51y5.net
 DOMAIN-SUFFIX,akadns.net
 DOMAIN-SUFFIX,akamai.net
@@ -23,7 +22,6 @@ DOMAIN-SUFFIX,esmchina.com
 DOMAIN-SUFFIX,eet-china.com
 DOMAIN-SUFFIX,gizmochina.com
 DOMAIN-SUFFIX,hsforms.com
-DOMAIN-SUFFIX,huaweicentral.com
 DOMAIN-SUFFIX,iconfinder.com
 DOMAIN-SUFFIX,immersivetranslate.com
 DOMAIN-SUFFIX,maxmind.com
@@ -44,6 +42,7 @@ DOMAIN-KEYWORD,dplayersvideostatic
 DOMAIN-KEYWORD,ffzy-online
 DOMAIN-KEYWORD,flightradar24
 DOMAIN-KEYWORD,go2yd
+DOMAIN-KEYWORD,huawei
 DOMAIN-KEYWORD,iios
 DOMAIN-KEYWORD,imgtp
 DOMAIN-KEYWORD,ifconfig
