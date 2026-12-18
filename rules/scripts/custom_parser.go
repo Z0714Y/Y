@@ -130,7 +130,7 @@ func cleanCustomDomainInvisible(value string) (string, []string) {
 	return value, found
 }
 
-// ParseRuleListAuto 逐行识别规则类型并解析混合规则列表。
+// parseRuleListAutoRules 逐行识别规则类型并解析混合规则列表。
 // 按统一规则支持的换行符拆分文本。
 func splitRuleLines(content string) []string {
 	if content == "" {
@@ -165,7 +165,7 @@ type parsedRuleList struct {
 }
 
 // 解析规则文本并自动识别支持的规则格式，返回标准化规则列表。
-func ParseRuleListAuto(content string) ([]string, error) {
+func parseRuleListAutoRules(content string) ([]string, error) {
 	result, err := parseRuleListAuto(content)
 	return result.Rules, err
 }
