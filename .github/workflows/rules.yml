@@ -305,7 +305,7 @@ jobs:
 
           verify_release_assets "$Y_REPO" "$GH_TOKEN" "$TAG" "${RULE_ASSETS[@]}"
           verify_release_assets "$R_REPO" "$R_TOKEN" "$TAG" "${R_ASSETS[@]}"
-          echo "Both Releases and all eight assets verified."
+          echo "Both Releases and all ${#RULE_FILES[@]} assets verified."
 
       # 仅在双仓库 Release 资产验证成功后清理旧版本。
       - name: Keep only the latest Rules Release
