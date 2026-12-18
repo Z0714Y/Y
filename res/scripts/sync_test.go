@@ -375,3 +375,17 @@ func TestWriteChangelogRejectsEmptyFields(t *testing.T) {
 		t.Fatal("不应接受包含制表符的字段")
 	}
 }
+
+// 验证相对路径校验拒绝绝对路径、路径回退和非规范分隔符。
+func TestValidRelativePath(t *testing.T) {
+	for _, value := range []string{"file.js", "js/file.js", "config/settings.yaml"} {
+		if !validRelativePath(value) {
+			t.Errorf("validRelativePath(%q) = false", value)
+		}
+	}
+	for _, value := range []string{"", ".", "..", "../file.js", "js/../file.js", "/tmp/file.js", "js\\\\file.js"} {
+		if validRelativePath(value) {
+			t.Errorf("validRelativePath(%q) = true", value)
+		}
+	}
+}
