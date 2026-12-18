@@ -26,7 +26,7 @@ func TestGreatFireRules(t *testing.T) {
 }
 
 // 验证 GreatFire 规则内容解析。
-func TestparseGreatFireRules(t *testing.T) {
+func TestParseGreatFireRules(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Query().Get("status") != "blocked" || r.URL.Query().Get("limit") != "200" || r.URL.Query().Get("offset") != "0" {
 			t.Errorf("unexpected query: %s", r.URL.RawQuery)
