@@ -381,8 +381,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 		data.SourceTypes[source.Config.Name] = sourceType
 		if source.Error != "" {
 			kind := "远程"
-			// 本地来源保留分组和注释结构，并逐条标准化规则；无有效规则时跳过该来源。
-		if source.Config.Args.Path != "" {
+			if source.Config.Args.Path != "" {
 				kind = "本地"
 			}
 			sourceReport := newSourceReport(sourceType, kind)
@@ -392,6 +391,7 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 			writeGitHubWarning("数据源读取失败", fmt.Sprintf("%s 读取失败，已跳过该来源并继续处理其他来源：%s", sourceType, source.Error))
 			continue
 		}
+		// 本地来源保留分组和注释结构，并逐条标准化规则；无有效规则时跳过该来源。
 		if source.Config.Args.Path != "" {
 			sections := parseSections(source.Lines)
 			warnings := []string{}
