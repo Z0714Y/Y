@@ -136,6 +136,7 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
 		q.Set("offset", strconv.Itoa(offset))
 		u.RawQuery = q.Encode()
 		var lastErr error
+		// 对临时网络错误、HTTP 429 和服务端错误重试；无效请求及超限响应立即失败。
 		for attempt := 0; attempt <= 3; attempt++ {
 			delay := time.Second << attempt
 			req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
@@ -154,6 +155,7 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
 						resp.Body.Close()
 						return 0, nil, fmt.Errorf("GreatFire API page exceeds 16 MiB limit")
 					}
+					// 使用受限读取器防止异常响应耗尽内存，并可选地保存原始分页快照。
 					limited := &io.LimitedReader{R: resp.Body, N: greatFireMaxPageBytes + 1}
 					var reader io.Reader = limited
 					var snapshot io.WriteCloser
@@ -230,6 +232,7 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
 		}
 		return 0, nil, fmt.Errorf("greatFire request failed at offset %d: %w", offset, lastErr)
 	}
+	// 校验 API 地址后建立受限客户端，所有分页请求共享超时和重定向策略。
 	apiURL = strings.TrimSpace(apiURL)
 	parsed, err := url.Parse(apiURL)
 	if err != nil || validSourceURL == nil || !validSourceURL(apiURL) {
@@ -250,6 +253,7 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
 	defer cancel()
+	// 先获取第一页确定总记录数；只有存在后续页时才启动并发请求。
 	total, first, err := fetchGreatFirePage(ctx, apiURL, 0, client)
 	if err != nil {
 		return nil, err
@@ -266,6 +270,7 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
 		domains []string
 		err     error
 	}
+	// 限制并发 worker 数量，避免大量分页请求同时占用连接和内存。
 	pageCount := (total - 1) / greatFirePageSize
 	workerCount := min(10, pageCount)
 	offsets := make(chan int)
@@ -304,6 +309,7 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
 		close(results)
 	}()
 	var firstErr error
+	// 任一分页失败或总数发生变化即取消剩余请求，避免生成不完整数据集。
 	for item := range results {
 		if item.err != nil {
 			if firstErr == nil {
@@ -323,6 +329,7 @@ func parseGreatFire(apiURL string, validSourceURL func(string) bool, capture fun
 			domains[domain] = struct{}{}
 		}
 	}
+	// 只有全部分页成功且总数一致时才返回汇总域名集合。
 	if firstErr != nil {
 		return nil, firstErr
 	}

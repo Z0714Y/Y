@@ -172,6 +172,7 @@ func ParseRuleListAuto(content string) ([]string, error) {
 
 // 执行规则格式识别、逐行解析、字段校验和规则标准化。
 func parseRuleListAuto(content string) (parsedRuleList, error) {
+	// 清理记录与规则结果一并返回，供报告追踪被自动修正的域名。
 	cleanups := []domainCleanup{}
 	// 判断字符是否为 ASCII 数字。
 	isASCIIDigit := func(r rune) bool { return r >= '0' && r <= '9' }
@@ -307,7 +308,8 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
 					return "", false
 				}
 			}
-			rangeEndpoints := make(map[int]bool)
+			// 字符范围必须同为字母或数字、大小写一致且端点递增；同时禁止范围重叠。
+		rangeEndpoints := make(map[int]bool)
 			for pos := 0; pos < len(expression); pos++ {
 				if expression[pos] != '-' {
 					continue
@@ -390,6 +392,7 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
 		return domain, true
 	}
 	// 按规则类型校验字段，并生成统一格式的规则。
+	// 所有规则类型在此统一完成字段校验和标准化，避免不同输入格式产生不同输出。
 	normalizeRule := func(ruleType, value string, line int) (string, error) {
 		if value == "" {
 			return "", fmt.Errorf("missing rule value at line %d", line)
@@ -463,6 +466,7 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
 		}
 		isUserAgent := strings.EqualFold(ruleType, "USER-AGENT")
 		value := strings.TrimLeftFunc(line[comma+1:], isPythonSpace)
+		// 支持双引号包裹字段及双引号转义，并拒绝不完整引号或额外字段。
 		if strings.HasPrefix(value, "\"") {
 			var field strings.Builder
 			runes := []rune(value)
@@ -515,6 +519,7 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
 		if !knownTypes[sourceType] && !quantumultXRuleTypes[sourceType] {
 			return "", fmt.Errorf("unsupported rule type at line %d: %s", lineNumber, sourceType)
 		}
+		// 将 Quantumult X 别名映射为内部规则类型，再复用统一校验逻辑。
 		mapped := sourceType
 		switch sourceType {
 		case "HOST":
@@ -561,6 +566,7 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
 		}
 		return "", fmt.Errorf("unrecognized standalone domain or IP at line %d: %s", lineNumber, line)
 	}
+	// 先验证 UTF-8 并移除 BOM，再逐行解析；空行和注释不参与规则计数。
 	if !utf8.ValidString(content) {
 		return parsedRuleList{}, fmt.Errorf("source is not valid UTF-8")
 	}
@@ -577,6 +583,7 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
 		hasRules = true
 		var rule string
 		var err error
+		// 含逗号的行按显式规则格式解析，其余行按独立域名、IP 或网段识别。
 		if strings.Contains(line, ",") {
 			parts, parseErr := splitRuleFields(line, lineNumber+1)
 			if parseErr == nil {
@@ -590,6 +597,7 @@ func parseRuleListAuto(content string) (parsedRuleList, error) {
 		if err != nil {
 			return parsedRuleList{}, err
 		}
+		// 域名规则使用大小写折叠键去重，其他规则按标准化后的完整内容去重。
 		kind, value, _ := strings.Cut(rule, ",")
 		key := rule
 		if domainRuleTypes[kind] {
