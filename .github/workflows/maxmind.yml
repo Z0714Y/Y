@@ -158,11 +158,6 @@ jobs:
           unzip -tq "$DOWNLOAD_DIR/GeoLite2-ASN-CSV.zip" > /dev/null
           unzip -tq "$DOWNLOAD_DIR/GeoLite2-Country-CSV.zip" > /dev/null
 
-      # 遇到 HTTP 429 时明确报告跳过，保留仓库中的现有数据。
-      - name: Report skipped MaxMind update
-        if: steps.download.outputs.skipped == 'true'
-        run: echo "MaxMind quota limit reached; existing repository files were preserved."
-
       # 安装固定版本 Go，供 MMDB 校验工具使用。
       - name: Set up Go
         if: steps.download.outputs.skipped != 'true'
