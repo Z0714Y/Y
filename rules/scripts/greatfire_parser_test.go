@@ -26,7 +26,7 @@ func TestGreatFireRules(t *testing.T) {
 }
 
 // 验证 GreatFire 规则内容解析。
-func TestParseGreatFireRules(t *testing.T) {
+func TestparseGreatFireRules(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Query().Get("status") != "blocked" || r.URL.Query().Get("limit") != "200" || r.URL.Query().Get("offset") != "0" {
 			t.Errorf("unexpected query: %s", r.URL.RawQuery)
@@ -58,7 +58,7 @@ func TestParseGreatFireRejectsOversizedResponse(t *testing.T) {
 	}))
 	defer server.Close()
 
-	if _, err := ParseGreatFire(server.URL, func(string) bool { return true }); err == nil || !strings.Contains(err.Error(), "16 MiB") {
+	if _, err := parseGreatFireDomains(server.URL, func(string) bool { return true }); err == nil || !strings.Contains(err.Error(), "16 MiB") {
 		t.Fatalf("expected oversized response error, got %v", err)
 	}
 }
