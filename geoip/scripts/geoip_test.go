@@ -135,7 +135,7 @@ func TestBuildCNDatabaseWithoutCountryMMDB(t *testing.T) {
 	if err := buildCNDatabase("", output, builder, false); err != nil {
 		t.Fatalf("buildCNDatabase without Country.mmdb: %v", err)
 	}
-	if err := validateCNDatabase(output, false, true); err != nil {
+	if err := validateCNDatabase(output, false); err != nil {
 		t.Fatalf("validateCNDatabase without Country.mmdb: %v", err)
 	}
 }
@@ -175,7 +175,6 @@ func TestCNBuildRequiresValidCountryMMDBForCrossCheck(t *testing.T) {
 		})
 	}
 }
-
 // 验证特殊用途地址在生成的中国数据库中不会被错误标记为 CN。
 func TestCNDatabaseKeepsSpecialPurposeRangesPrivate(t *testing.T) {
 	builder := new(netipx.IPSetBuilder)
@@ -185,10 +184,10 @@ func TestCNDatabaseKeepsSpecialPurposeRangesPrivate(t *testing.T) {
 	if err := buildCNDatabase("", path, builder, true); err != nil {
 		t.Fatal(err)
 	}
-	if err := validateCNDatabase(path, true, true); err != nil {
+	if err := validateCNDatabase(path, true); err != nil {
 		t.Fatalf("strict CN database validation failed: %v", err)
 	}
-	if err := validateCNDatabase(path, false, false); err != nil {
+	if err := validateHistoricalCNDatabase(path); err != nil {
 		t.Fatalf("historical CN database validation failed: %v", err)
 	}
 
@@ -266,7 +265,7 @@ func TestValidateHistoricalCNDatabaseAcceptsNoPrivateRecords(t *testing.T) {
 	if err := buildCNDatabase("", path, builder, false); err != nil {
 		t.Fatal(err)
 	}
-	if err := validateCNDatabase(path, false, false); err != nil {
+	if err := validateHistoricalCNDatabase(path); err != nil {
 		t.Fatalf("historical CN database without PRIVATE records was rejected: %v", err)
 	}
 }
@@ -311,7 +310,7 @@ func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	if err := file.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if err := validateCNDatabase(path, false, false); err != nil {
+	if err := validateHistoricalCNDatabase(path); err != nil {
 		t.Fatalf("legacy historical database was rejected: %v", err)
 	}
 	for _, name := range []string{"Country.mmdb"} {
@@ -322,7 +321,7 @@ func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	if err := validateDatabaseFile("cn.mmdb", path); err != nil {
 		t.Fatalf("new filename was rejected: %v", err)
 	}
-	if err := validateCNDatabase(path, false, true); err == nil {
+	if err := validateCNDatabase(path, false); err == nil {
 		t.Fatal("strict validation accepted legacy PRIVATE records")
 	}
 
@@ -360,7 +359,7 @@ func TestValidateHistoricalCNDatabaseAcceptsLegacyPrivateRecords(t *testing.T) {
 	if err := file.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if err := validateCNDatabase(path, false, false); err == nil {
+	if err := validateHistoricalCNDatabase(path); err == nil {
 		t.Fatal("historical validation accepted PRIVATE records in only one address family")
 	}
 }
@@ -542,25 +541,13 @@ func TestSpecialPurposeIPSetExcludesGloballyReachableExceptions(t *testing.T) {
 	}
 }
 
-// 验证 PRIVATE 写入集合排除由 MMDB writer 自动处理的 IPv6 过渡别名网段。
+// 验证写入地址集合时排除 IPv6 过渡别名网段。
 func TestWriterIPSetExcludesIPv6TransitionAliasNetworks(t *testing.T) {
 	sets, err := loadPrivateIPSets()
 	if err != nil {
 		t.Fatal(err)
 	}
-	builder := new(netipx.IPSetBuilder)
-	builder.AddSet(sets.reserved)
-	for _, value := range writerAliasedCIDRs {
-		prefix, err := netip.ParsePrefix(value)
-		if err != nil {
-			t.Fatal(err)
-		}
-		builder.RemovePrefix(prefix)
-	}
-	set, err := builder.IPSet()
-	if err != nil {
-		t.Fatal(err)
-	}
+	set := sets.writer
 	for _, address := range []string{"2001::1", "2002::1"} {
 		if set.Contains(netip.MustParseAddr(address)) {
 			t.Errorf("IPv6 transition alias range %s must not be inserted", address)
@@ -880,7 +867,7 @@ func TestFindChinaRecordIncludesRegisteredCountry(t *testing.T) {
 	}
 	defer source.Close()
 
-	got, err := cnRecord(source)
+	got, err := findChinaRecord(source)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -893,12 +880,8 @@ func TestFindChinaRecordIncludesRegisteredCountry(t *testing.T) {
 	if !ok || registeredCountry[mmdbtype.String("iso_code")] != mmdbtype.String("US") {
 		t.Fatalf("registered_country = %#v, want US", got[mmdbtype.String("registered_country")])
 	}
-	fallbackRecord, err := cnRecord(nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(fallbackRecord) != len(got) {
-		t.Fatalf("template record has %d fields, fallback has %d", len(got), len(fallbackRecord))
+	if len(fallbackChinaRecord()) != len(got) {
+		t.Fatalf("template record has %d fields, fallback has %d", len(got), len(fallbackChinaRecord()))
 	}
 }
 
@@ -968,7 +951,6 @@ func TestFilterNonChinaPrefixes(t *testing.T) {
 
 type roundTripFunc func(*http.Request) (*http.Response, error)
 
-// RoundTrip 将测试函数适配为可注入的 HTTP RoundTripper。
 func (f roundTripFunc) RoundTrip(request *http.Request) (*http.Response, error) {
 	return f(request)
 }

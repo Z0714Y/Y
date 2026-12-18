@@ -4,6 +4,7 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
   set -Eeuo pipefail
 fi
 # 输出命令用法并以参数错误状态退出。
+
 usage() {
   echo "Usage:"
   echo "  common.sh commit MESSAGE [DIRECTORY]"
@@ -24,32 +25,8 @@ git_identity() {
   git -C "$repo_dir" config user.name "github-actions[bot]"
   git -C "$repo_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 }
-
-# 按 GeoIP 配置暂存启用的 MaxMind 数据源，并检查文件完整性。
-stage_maxmind() {
-  local source_dir="${1:?Source directory is required}"
-  local cn_enabled csv_enabled asn_enabled
-
-  cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
-  csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
-  asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
-
-  mkdir -p geoip/scripts/private/maxmind
-  if (( cn_enabled > 0 )); then
-    cp "$source_dir/Country.mmdb" geoip/scripts/private/maxmind/Country.mmdb
-    test -s geoip/scripts/private/maxmind/Country.mmdb
-  fi
-  if (( csv_enabled > 0 )); then
-    cp "$source_dir/GeoLite2-Country-CSV.zip" geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
-    test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
-  fi
-  if (( asn_enabled > 0 )); then
-    cp "$source_dir/ASN.mmdb" geoip/scripts/private/maxmind/ASN.mmdb
-    test -s geoip/scripts/private/maxmind/ASN.mmdb
-  fi
-}
-
 # 通过临时 Git 配置注入令牌认证，不将令牌写入远程 URL。
+
 git_auth() {
   local token="$1"
   # 认证信息仅作用于当前 Git 命令，不写入仓库配置或远程地址。
@@ -66,7 +43,6 @@ release_tag() {
   local prefix="$1" version="$2" repo token count max=0
   shift 2
 
-  # 限定支持的 Release 项目及参数数量，避免错误标签进入序号计算。
   [[ "$prefix" == Rules || "$prefix" == GeoIP ]] || fail "Unknown Release prefix: $prefix"
   [[ $# -eq 4 ]] || fail "release_tag requires two repositories and tokens."
 
@@ -100,7 +76,6 @@ verify_release_assets() {
   local -a paths=("$@")
 
   (( ${#paths[@]} > 0 )) || fail "No Release assets supplied for $repo/$tag."
-  # 读取目标 Release 元数据，先确认其已正式发布且资产状态完整。
   metadata="$(GH_TOKEN="$token" gh api "repos/$repo/releases/tags/$tag")" ||
     fail "Unable to read Release metadata: $repo/$tag."
   [[ "$(jq -r '.draft' <<< "$metadata")" == false ]] ||
@@ -201,7 +176,7 @@ snapshot() {
   fi
 
   # 将当前文件树重建为每个文件各自独立提交的快照历史。
-  snapshot_branch="snapshot-${BASHPID}"
+  snapshot_branch="snapshot-$"
   git -C "$dir" checkout --orphan "$snapshot_branch"
   git -C "$dir" rm -r --cached --ignore-unmatch . >/dev/null
   git -C "$dir" add -A
@@ -259,7 +234,6 @@ releases() {
     return 0
   fi
 
-  # 以发布时间而非标签字符串确定最新版本，避免序号格式影响版本选择。
   latest="$(jq -r 'sort_by(.published_at) | reverse | .[0].tag_name' <<< "$filtered")"
   entries="$(jq -r 'sort_by(.published_at) | reverse | .[1:][] | .tag_name' <<< "$filtered")"
 

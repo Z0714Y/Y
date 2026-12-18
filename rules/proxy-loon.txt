@@ -1,5 +1,5 @@
 # NAME: proxy-loon.txt
-# UPDATED: 2026-12-18 11:40:18
+# UPDATED: 2026-12-17 21:14:03
 # REPO: https://github.com/y20z/y
 # DOMAIN-SUFFIX: 37081
 # DOMAIN-KEYWORD: 65

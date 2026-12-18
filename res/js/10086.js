@@ -1,4 +1,4 @@
-// Loon / Quantumult X 通用版：由 Res/source/ddgksf2013/js/chinamobile.ads.js 适配
+// Loon / Quantumult X 通用版：由 Res/vendor/source/ddgksf2013/js/chinamobile.ads.js 适配
 // 运行时自动识别：Loon 使用 response.status / Request Script response；Quantumult X 使用 response.statusCode / script-echo-response。
 (function () {
   'use strict';
@@ -19,7 +19,6 @@
   }
   // Filled locally from the supplied IPA's static response codec, never from an account.
   const MATERIAL = {"key":[82,89,86,48,104,67,86,49,108,86,50,53,75,89,86,74],"iv":[86,106,70,83,81,49,90,116,86,107,81,120,82,84,108,81]};
-  // 仅处理指定业务域名和 biz-orange 接口；ROUTES 将接口路径映射到清理分支。
   const HOSTS = ['client.app.coc.10086.cn', 'apm.app.coc.10086.cn'];
   const BASE = '/biz-orange/';
   const ROUTES = {
@@ -39,7 +38,6 @@
   const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
   // 判断对象是否拥有指定的自有属性。
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-  // 以下集合集中维护保留项和移除项，避免在响应遍历中散落业务 ID。
   const keepNav = new Set(['CT00033', 'ZF10001']);
   const keepTabs = new Set(['1081277021', '1319224075', '1473045001']);
   const screenshotIcons = ['1455263005', '1490032001', '1456605011', '1513986001', '1455126002', '1574010003', '1456175005', '1455362003', '1390478183', '1515306003'];
@@ -72,7 +70,6 @@
     if (!Array.isArray(list)) return list;
     // Native 12.5.9 fills missing middle slots with built-in commerce/entertainment pages.
     // User authorized replacing those destinations with empty pages while retaining slots.
-    // 仅保留指定导航；缺失的中间槽位用本地空白页面补齐，保持原生导航布局。
     const retained=list.filter(x => isObject(x) && keepNav.has(String(x.navigationId)));
     const home=retained.find(x=>String(x.navigationId)==='CT00033');
     const my=retained.find(x=>String(x.navigationId)==='ZF10001');
@@ -114,10 +111,8 @@
   }
   // 按接口路由对响应数据执行对应的广告清理和结构调整。
   function transform(data, route) {
-    // 仅处理成功响应；未知路由或不符合预期的数据结构保持原响应不变。
     if (!isObject(data) || data.retCode !== '000000') return false;
     const r = data.rspBody;
-    // 少数接口的成功空响应具有独立结构，先处理后再进入通用 rspBody 分支。
     if (route === 'drops') {
       // Four successful empty samples omit rspBody altogether; keep their exact convention.
       if (isObject(r) && has(r, 'iconUrl') && has(r, 'showNum')) delete data.rspBody;
@@ -129,7 +124,6 @@
       return false;
     }
     if (!isObject(r)) return false;
-    // 按接口路由分别裁剪导航、首页、个人页、弹窗和聚合数据，不改动未列出的字段。
     if (route === 'navigation') {
       if (Array.isArray(r.configProvinceList)) for (const g of r.configProvinceList) array(g, 'navigationList', nav);
     } else if (route === 'initialNavigation') {
@@ -213,16 +207,12 @@
   }
 
   // Self-contained AES-CBC / PKCS#7; no remote libraries or QX-specific binary APIs.
-  // 在 AES 的 GF(2^8) 有限域中执行乘法，模多项式为 0x11b。
   function mul(a,b) { let r=0; for(let i=0;i<8;i++){ if(b&1)r^=a; a=((a<<1)^((a&128)?283:0))&255; b>>>=1; } return r; }
   // 通过平方乘法计算 AES 有限域幂。
   function power(a,n) { let r=1; while(n){if(n&1)r=mul(r,a);a=mul(a,a);n>>>=1;}return r; }
-  // 根据有限域乘法逆元生成 AES 正向与逆向 S-box。
   const SB=[], ISB=[];
   for(let i=0;i<256;i++) { const a=i?power(i,254):0; let b=a; for(let n=1;n<=4;n++)b^=((a<<n)|(a>>>(8-n)))&255; b^=99; SB[i]=b; ISB[b]=i; }
-  // 预计算 MixColumns 与逆 MixColumns 所需的有限域乘法表。
   const GM={};for(const n of [2,3,9,11,13,14]){GM[n]=[];for(let i=0;i<256;i++)GM[n][i]=mul(i,n);}
-  // 构建 AES 加解密轮变换查表，减少每轮重复的字节运算。
   const TE=[[],[],[],[]],TD=[[],[],[],[]];
   for(let i=0;i<256;i++){
     const a=SB[i],b=ISB[i];
@@ -236,7 +226,6 @@
   function invKey(v){const a=v>>>24,b=v>>>16&255,c=v>>>8&255,d=v&255;return word(GM[14][a]^GM[11][b]^GM[13][c]^GM[9][d],GM[9][a]^GM[14][b]^GM[11][c]^GM[13][d],GM[13][a]^GM[9][b]^GM[14][c]^GM[11][d],GM[11][a]^GM[13][b]^GM[9][c]^GM[14][d]);}
   // 根据原始密钥生成 AES 加解密轮密钥。
   function expand(key) {
-    // 根据密钥长度确定轮数，并按 AES 密钥扩展规则生成正向和逆向轮密钥。
     const nk=key.length/4,nr=nk+6,w=key.slice();let rc=1;
     if (![4,6,8].includes(nk)) throw Error('key-size');
     for(let i=nk;i<4*(nr+1);i++) {
@@ -254,7 +243,6 @@
   function block(input,ctx,dec) {
     const k=dec?ctx.dk:ctx.ek,t=dec?TD:TE,nr=ctx.nr;
     let a=word(input[0],input[1],input[2],input[3])^k[0],b=word(input[4],input[5],input[6],input[7])^k[1],c=word(input[8],input[9],input[10],input[11])^k[2],d=word(input[12],input[13],input[14],input[15])^k[3];
-    // 中间轮使用查表执行 SubBytes、ShiftRows、MixColumns 和轮密钥异或。
     for(let r=1;r<nr;r++){
       let aa,bb,cc,dd;const o=r*4;
       if(!dec){aa=t[0][a>>>24]^t[1][b>>>16&255]^t[2][c>>>8&255]^t[3][d&255]^k[o];bb=t[0][b>>>24]^t[1][c>>>16&255]^t[2][d>>>8&255]^t[3][a&255]^k[o+1];cc=t[0][c>>>24]^t[1][d>>>16&255]^t[2][a>>>8&255]^t[3][b&255]^k[o+2];dd=t[0][d>>>24]^t[1][a>>>16&255]^t[2][b>>>8&255]^t[3][c&255]^k[o+3];}
@@ -284,7 +272,6 @@
   function utf8decode(a){const chunks=[],units=[];for(let i=0;i<a.length;){const lead=a[i++];let c=lead,n=0,min=0;if(lead>=0xc2&&lead<=0xdf){c=lead&31;n=1;min=128;}else if(lead>=0xe0&&lead<=0xef){c=lead&15;n=2;min=2048;}else if(lead>=0xf0&&lead<=0xf4){c=lead&7;n=3;min=65536;}else if(lead>=128)throw Error('utf8');for(let j=0;j<n;j++){const b=a[i++];if(b===undefined||(b&192)!==128)throw Error('utf8');c=(c<<6)|(b&63);}if(c<min||c>0x10ffff||(c>=0xd800&&c<=0xdfff))throw Error('utf8');if(c>0xffff){c-=0x10000;units.push(0xd800|(c>>>10),0xdc00|(c&1023));}else units.push(c);if(units.length>=8192){chunks.push(String.fromCharCode.apply(null,units));units.length=0;}}if(units.length)chunks.push(String.fromCharCode.apply(null,units));return chunks.join('');}
   // 使用 AES-CBC 和 PKCS#7 填充处理完整数据。
   function cbc(bytes,dec) {
-    // CBC 每个分组与前一密文块异或；解密时先解密再异或，最后校验 PKCS#7 填充。
     const ctx=expand(MATERIAL.key);let prev=MATERIAL.iv.slice(),out=[];bytes=bytes.slice();
     if(!dec){const n=16-bytes.length%16;for(let i=0;i<n;i++)bytes.push(n);}
     else if(!bytes.length || bytes.length%16)throw Error('cipher-size');
@@ -296,24 +283,20 @@
   function header(headers,name){for(const k of Object.keys(headers||{}))if(k.toLowerCase()===name)return String(headers[k]);return '';}
   // 根据请求域名、路径和路由映射解密并改写目标响应。
   function rewrite(request,response) {
-    // 先限定主机、接口路径、请求方法和响应状态，避免触碰无关请求。
     const match=/^https:\/\/([^/:?#]+)(?::\d+)?([^?#]*)/.exec(request.url||'');
     if(!match || !HOSTS.includes(match[1]) || match[2].indexOf(BASE)!==0 || request.method!=='POST')return null;
     const route=ROUTES[match[2].slice(BASE.length)];if(!route || typeof response.body!=='string')return null;
     const status=response.status ?? response.statusCode;if(status && status!==200)return null;
-    // x-pen=14 表示 AES-CBC + Base64 响应；无标记时仅接受明文 JSON。
     const enc=header(response.headers,'x-pen');let plain;
     if(enc==='14')plain=utf8decode(cbc(b64decode(response.body),true));
     else if(!enc && /^\s*\{/.test(response.body))plain=response.body;
     else return null;
-    // 只在目标数据确实发生变化时生成新响应，其他情况交还原始响应。
     const obj=JSON.parse(plain),before=JSON.stringify(obj);
     if(!transform(obj,route))return null;
     const after=JSON.stringify(obj);if(before===after)return null;
     return enc==='14'?b64encode(cbc(utf8encode(after),false)):after;
   }
 
-  // Node 环境导出纯函数供测试；代理脚本环境则执行当前请求并返回改写结果。
   if (typeof module!=='undefined' && module.exports) {
     module.exports={rewrite,transform,cbc,b64encode,b64decode,utf8encode,utf8decode,block,expand,screenshotIcons,screenshotNames,ROUTES,blankResponse};
   } else {

@@ -1,6 +1,6 @@
 # 规则处理报告
 
-> 更新时间：2026-12-18 11:40:18（北京时间）
+> 更新时间：2026-12-17 21:14:03（北京时间）
 
 ## 数据源
 
@@ -358,18 +358,18 @@
 
 ## 规则冲突
 
-共 **6784 项**
+共 **6783 项**
 
 ### proxy
 
 | 类型 | 数量 |
 |---|---:|
 | 远程规则覆盖 | 290 |
-| 远程规则重复 | 2619 |
+| 远程规则重复 | 2618 |
 | 白名单过滤 | 1 |
 | 白名单未生效 | 31 |
 
-**proxy · 明细（2941 项）**
+**proxy · 明细（2940 项）**
 
 **远程规则覆盖 · 290 项**
 
@@ -669,7 +669,7 @@
 </details></li>
 </ul>
 
-**远程规则重复 · 2619 项**
+**远程规则重复 · 2618 项**
 
 <ul>
 <li style="list-style:none"><details>
@@ -2150,7 +2150,6 @@
 <p>DOMAIN-SUFFIX,mercatox.com → DOMAIN-SUFFIX,mercatox.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,miraheze.org → DOMAIN-SUFFIX,miraheze.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mobile01.com → DOMAIN-SUFFIX,mobile01.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
-<p>DOMAIN-SUFFIX,mobilism.org → DOMAIN-SUFFIX,mobilism.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,moviefap.com → DOMAIN-SUFFIX,moviefap.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,myiphide.com → DOMAIN-SUFFIX,myiphide.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,mykomica.org → DOMAIN-SUFFIX,mykomica.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>

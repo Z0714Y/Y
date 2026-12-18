@@ -38,18 +38,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      # 检出源码并运行独立测试，避免测试过程污染正式构建工作区。
+      # 检出源码，供独立测试任务使用。
+      # 测试通过后重新检出干净源码，开始生成规则。
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
 
-      # 为独立测试任务安装项目指定的 Go 版本。
+      # 安装项目指定的 Go 版本。
+      # 为构建和规则生成准备 Go 环境。
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: rules/scripts/go.mod
+          go-version: '1.27.4'
           cache-dependency-path: rules/scripts/go.sum
 
       # 运行各 Go 模块的测试；测试失败会阻止正式更新。
@@ -69,18 +71,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      # 测试通过后重新检出干净源码，开始正式构建和规则生成。
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
 
-      # 为正式构建和规则生成准备 Go 环境。
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: rules/scripts/go.mod
+          go-version: '1.27.4'
           cache-dependency-path: rules/scripts/go.sum
 
       # 检查模块依赖及构建环境是否可用。

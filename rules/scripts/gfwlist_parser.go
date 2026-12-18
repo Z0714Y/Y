@@ -74,13 +74,11 @@ func gfwHasUnsupportedScope(value string) bool {
 
 // parseGFWList 解码 GFWList，并跳过无法用域名规则准确表达的 URL 级过滤器。
 func parseGFWList(content string) ([]string, []string, []string) {
-	// GFWList 通常以 Base64 发布；解码失败时继续按原始文本解析。
 	decoded, err := base64.StdEncoding.DecodeString(strings.TrimSpace(content))
 	if err == nil {
 		content = string(decoded)
 	}
 	var domainBlack, domainWhite, warnings []string
-	// 仅保留可准确表达为域名规则的条目，URL 级匹配条件不做扩大转换。
 	for _, raw := range strings.Split(content, "\n") {
 		line := strings.TrimSpace(raw)
 		if line == "" || strings.HasPrefix(line, "!") || strings.HasPrefix(line, "[") {
@@ -90,7 +88,6 @@ func parseGFWList(content string) ([]string, []string, []string) {
 			line == "||addons.mozilla.org/firefox/downloads/file/*/ublock_origin-*.xpi" {
 			continue
 		}
-		// 根据规则前缀区分黑名单、白名单和完整 URL 锚定规则。
 		var value string
 		var white, exactURL bool
 		switch {
@@ -105,7 +102,6 @@ func parseGFWList(content string) ([]string, []string, []string) {
 		default:
 			continue
 		}
-		// 完整 URL 锚定无法等价转换为域名匹配，因此记录警告并跳过。
 		if exactURL {
 			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 使用精确匹配，域名规则无法准确表达，已跳过", line))
 			continue
@@ -117,7 +113,6 @@ func parseGFWList(content string) ([]string, []string, []string) {
 		if _, err := netip.ParseAddr(domain); err == nil {
 			continue
 		}
-		// 协议、端口、路径和查询参数会缩小原始匹配范围，不能丢弃这些条件。
 		if gfwHasUnsupportedScope(value) {
 			warnings = append(warnings, fmt.Sprintf("URL 规则 %q 包含协议、端口、路径、查询、片段或过滤选项，域名规则无法准确表达，已跳过", line))
 			continue
@@ -176,7 +171,6 @@ func ParseGFWListRules(content string) RuleResult {
 // 在 GFWList 解析器内部标准化白名单并过滤本来源规则。
 func gfwFilterWhitelist(rules, whitelist []string, warnings []string) ([]string, []pair, []pair, []string) {
 	_, domainOf, _, ancestors := buildRuleHelpers()
-	// 白名单只接受完整域名或单个前缀通配符，其他通配形式视为无效。
 	domains := map[string]bool{}
 	for _, raw := range whitelist {
 		raw = strings.TrimSpace(raw)
@@ -193,7 +187,6 @@ func gfwFilterWhitelist(rules, whitelist []string, warnings []string) ([]string,
 		}
 		domains[domain] = true
 	}
-	// 先移除被白名单域名及其父域覆盖的规则，再检查白名单是否被上游父规则反向覆盖。
 	kept := make([]string, 0, len(rules))
 	removed := []pair{}
 	for _, rule := range rules {
@@ -227,7 +220,6 @@ func gfwFilterWhitelist(rules, whitelist []string, warnings []string) ([]string,
 		}
 		kept = append(kept, rule)
 	}
-	// 记录剩余上游后缀规则，用于识别无法被白名单排除的父域冲突。
 	suffixRules := map[string]string{}
 	for _, rule := range kept {
 		if kind, _, ok := strings.Cut(rule, ","); ok && kind == "DOMAIN-SUFFIX" {

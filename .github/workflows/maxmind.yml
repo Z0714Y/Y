@@ -16,7 +16,6 @@ name: maxmind.yml
 
 on:
   push:
-    branches: [main]
     paths:
       - ".github/workflows/maxmind.yml"
   schedule:
@@ -134,22 +133,14 @@ jobs:
             return 1
           }
 
-          DOWNLOAD_NAMES=(
-            GeoLite2-ASN.tar.gz
-            GeoLite2-ASN-CSV.zip
-            GeoLite2-Country.tar.gz
-            GeoLite2-Country-CSV.zip
-          )
-          DOWNLOAD_URLS=(
-            "${BASE_URL}/GeoLite2-ASN/download?suffix=tar.gz"
-            "${BASE_URL}/GeoLite2-ASN-CSV/download?suffix=zip"
-            "${BASE_URL}/GeoLite2-Country/download?suffix=tar.gz"
-            "${BASE_URL}/GeoLite2-Country-CSV/download?suffix=zip"
-          )
-          for i in "${!DOWNLOAD_NAMES[@]}"; do
-            download_file "${DOWNLOAD_URLS[$i]}" "${DOWNLOAD_NAMES[$i]}"
-            if [ "$SKIP_MAXMIND" = true ]; then exit 0; fi
-          done
+          download_file "${BASE_URL}/GeoLite2-ASN/download?suffix=tar.gz" GeoLite2-ASN.tar.gz
+          if [ "$SKIP_MAXMIND" = true ]; then exit 0; fi
+          download_file "${BASE_URL}/GeoLite2-ASN-CSV/download?suffix=zip" GeoLite2-ASN-CSV.zip
+          if [ "$SKIP_MAXMIND" = true ]; then exit 0; fi
+          download_file "${BASE_URL}/GeoLite2-Country/download?suffix=tar.gz" GeoLite2-Country.tar.gz
+          if [ "$SKIP_MAXMIND" = true ]; then exit 0; fi
+          download_file "${BASE_URL}/GeoLite2-Country-CSV/download?suffix=zip" GeoLite2-Country-CSV.zip
+          if [ "$SKIP_MAXMIND" = true ]; then exit 0; fi
 
           # 四个归档全部通过完整性测试后，才允许进入后续提取和替换阶段。
           echo "Validating all downloaded archives before replacing repository files..."
@@ -157,6 +148,11 @@ jobs:
           tar -tzf "$DOWNLOAD_DIR/GeoLite2-Country.tar.gz" > /dev/null
           unzip -tq "$DOWNLOAD_DIR/GeoLite2-ASN-CSV.zip" > /dev/null
           unzip -tq "$DOWNLOAD_DIR/GeoLite2-Country-CSV.zip" > /dev/null
+
+      # 遇到 HTTP 429 时明确报告跳过，保留仓库中的现有数据。
+      - name: Report skipped MaxMind update
+        if: steps.download.outputs.skipped == 'true'
+        run: echo "MaxMind quota limit reached; existing repository files were preserved."
 
       # 安装固定版本 Go，供 MMDB 校验工具使用。
       - name: Set up Go

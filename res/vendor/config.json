@@ -3,7 +3,7 @@
     {
       "name": "kelee",
       "type": "http",
-      "target": "res/source/kelee",
+      "target": "res/vendor/source/kelee",
       "enabled": true,
       "key": "ke",
       "ua": "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0",
@@ -29,7 +29,7 @@
     {
       "name": "RuCu6",
       "type": "http",
-      "target": "res/source/RuCu6",
+      "target": "res/vendor/source/RuCu6",
       "enabled": true,
       "key": "ru",
       "ua": "Loon/855 CFNetwork/3826.500.131 Darwin/24.5.0",
@@ -62,7 +62,7 @@
     {
       "name": "ddgksf2013",
       "type": "github",
-      "target": "res/source/ddgksf2013",
+      "target": "res/vendor/source/ddgksf2013",
       "enabled": true,
       "key": "dd",
       "ua": "Quantumult%20X/1.5.6 (iPhone13,4; iOS 26.5)",
@@ -225,7 +225,7 @@
     {
       "name": "KOP-XIAO",
       "type": "github",
-      "target": "res/source/KOP-XIAO",
+      "target": "res/vendor/source/KOP-XIAO",
       "enabled": true,
       "key": "ko",
       "ua": "",
@@ -238,7 +238,7 @@
     {
       "name": "zmqcherish",
       "type": "github",
-      "target": "res/source/zmqcherish",
+      "target": "res/vendor/source/zmqcherish",
       "enabled": true,
       "key": "zm",
       "ua": "",
@@ -257,7 +257,7 @@
     {
       "name": "fmz200",
       "type": "github",
-      "target": "res/source/fmz200",
+      "target": "res/vendor/source/fmz200",
       "enabled": true,
       "key": "fm",
       "ua": "",
@@ -281,7 +281,7 @@
     {
       "name": "app2smile",
       "type": "github",
-      "target": "res/source/app2smile",
+      "target": "res/vendor/source/app2smile",
       "enabled": true,
       "key": "ap",
       "ua": "",
@@ -336,7 +336,7 @@
     {
       "name": "kokoryh",
       "type": "github",
-      "target": "res/source/kokoryh",
+      "target": "res/vendor/source/kokoryh",
       "enabled": true,
       "key": "ry",
       "ua": "",
@@ -360,7 +360,7 @@
     {
       "name": "dcpengx",
       "type": "github",
-      "target": "res/source/dcpengx",
+      "target": "res/vendor/source/dcpengx",
       "enabled": true,
       "key": "dc",
       "ua": "",
@@ -375,7 +375,7 @@
     {
       "name": "Peng-YM",
       "type": "github",
-      "target": "res/source/Peng-YM",
+      "target": "res/vendor/source/Peng-YM",
       "enabled": true,
       "key": "pe",
       "ua": "",
@@ -390,7 +390,7 @@
     {
       "name": "VirgilClyne",
       "type": "github",
-      "target": "res/source/VirgilClyne",
+      "target": "res/vendor/source/VirgilClyne",
       "enabled": true,
       "key": "vi",
       "ua": "",
@@ -479,7 +479,7 @@
     {
       "name": "Maasea",
       "type": "github",
-      "target": "res/source/Maasea",
+      "target": "res/vendor/source/Maasea",
       "enabled": true,
       "key": "ma",
       "ua": "",
@@ -507,7 +507,7 @@
     {
       "name": "ZenmoFeiShi",
       "type": "github",
-      "target": "res/source/ZenmoFeiShi",
+      "target": "res/vendor/source/ZenmoFeiShi",
       "enabled": true,
       "key": "ze",
       "ua": "",
@@ -576,7 +576,7 @@
     {
       "name": "Hey-sayiwanna",
       "type": "github",
-      "target": "res/source/Hey-sayiwanna",
+      "target": "res/vendor/source/Hey-sayiwanna",
       "enabled": true,
       "key": "he",
       "ua": "",
@@ -621,7 +621,7 @@
     {
       "name": "IBL3ND",
       "type": "github",
-      "target": "res/source/IBL3ND",
+      "target": "res/vendor/source/IBL3ND",
       "enabled": true,
       "key": "ib",
       "ua": "",
@@ -703,7 +703,7 @@
     {
       "name": "MaYIHEI",
       "type": "github",
-      "target": "res/source/MaYIHEI",
+      "target": "res/vendor/source/MaYIHEI",
       "enabled": true,
       "key": "my",
       "ua": "",
@@ -785,7 +785,7 @@
     {
       "name": "Roddy-D",
       "type": "github",
-      "target": "res/source/Roddy-D",
+      "target": "res/vendor/source/Roddy-D",
       "enabled": true,
       "key": "rd",
       "ua": "",
@@ -805,7 +805,7 @@
     {
       "name": "blackmatrix7",
       "type": "github",
-      "target": "res/source/blackmatrix7",
+      "target": "res/vendor/source/blackmatrix7",
       "enabled": true,
       "key": "bm",
       "ua": "",
@@ -883,7 +883,7 @@
     {
       "name": "chavyleung",
       "type": "github",
-      "target": "res/source/chavyleung",
+      "target": "res/vendor/source/chavyleung",
       "enabled": true,
       "key": "ch",
       "ua": "",
@@ -1054,7 +1054,7 @@
     {
       "name": "gholts",
       "type": "github",
-      "target": "res/source/gholts",
+      "target": "res/vendor/source/gholts",
       "enabled": true,
       "key": "gh",
       "ua": "",
@@ -1092,7 +1092,7 @@
     {
       "name": "Script-Hub",
       "type": "github",
-      "target": "res/source/Script-Hub",
+      "target": "res/vendor/source/Script-Hub",
       "enabled": true,
       "key": "sh",
       "ua": "",
@@ -1114,7 +1114,7 @@
     {
       "name": "Biliverse",
       "type": "github",
-      "target": "res/source/Biliverse",
+      "target": "res/vendor/source/Biliverse",
       "enabled": true,
       "key": "bu",
       "ua": "",

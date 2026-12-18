@@ -65,7 +65,6 @@ func TestParseGreatFireRejectsOversizedResponse(t *testing.T) {
 
 type testWriteCloser struct{ io.Writer }
 
-// Close 满足 io.WriteCloser 接口，供响应捕获测试使用。
 func (testWriteCloser) Close() error { return nil }
 
 // 验证拒绝读取后超过大小限制的响应内容。

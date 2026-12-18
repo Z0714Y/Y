@@ -286,7 +286,6 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 		SourceTypes:    map[string]string{},
 	}
 	// 模块一：处理本地规则分组
-	// 将注释、分组标题和规则行还原为本地规则区段，保留原有分组顺序。
 	parseSections := func(lines []string) []section {
 		out := []section{}
 		idx := -1
@@ -318,7 +317,6 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 	// 专用解析器的统一调用签名。
 	type sourceParser func(sourceData, string) (parsedSource, error)
 	// 模块二：注册并调度来源解析器
-	// 按配置中的解析器类型分派；内置 GeoIP 来源直接生成固定规则。
 	parserRegistry := map[string]sourceParser{
 		"custom_parser.go": func(source sourceData, root string) (parsedSource, error) {
 			return parseCustomSource(source, http.fetchSource)
@@ -342,7 +340,6 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 		return parser(source, root)
 	}
 	// 模块三：校验解析器输出
-	// 对解析器输出进行二次校验，并统计当前解析器不支持的规则类型。
 	validateRules := func(source sourceData, rules []string) ([]string, map[string]int, []string) {
 		filtered := make([]string, 0, len(rules))
 		skipped := map[string]int{}
@@ -374,18 +371,15 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 			sourceNames = append(sourceNames, name)
 		}
 	}
-	// 按配置顺序处理来源，确保规则优先级和报告顺序稳定。
 	sort.Slice(sourceNames, func(i, j int) bool {
 		return loaded[sourceNames[i]].Order < loaded[sourceNames[j]].Order
 	})
-	// 来源逐个处理；任何单一来源失败都记录报告并继续处理其他来源。
 	for _, sourceType := range sourceNames {
 		source := loaded[sourceType]
 		data.SourceTypes[source.Config.Name] = sourceType
 		if source.Error != "" {
 			kind := "远程"
-			// 本地来源保留分组和注释结构，并逐条标准化规则；无有效规则时跳过该来源。
-		if source.Config.Args.Path != "" {
+			if source.Config.Args.Path != "" {
 				kind = "本地"
 			}
 			sourceReport := newSourceReport(sourceType, kind)
@@ -464,13 +458,11 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 			kind = "内置"
 		}
 		sourceReport := newSourceReport(sourceType, kind)
-		// 远程来源使用对应专用解析器，随后统一校验规则及白名单处理结果。
 		result, err := parseSource(source)
 		sourceReport.Summary = result.Summary
 		sourceReport.Warnings = append(sourceReport.Warnings, result.Warnings...)
 		sourceReport.Cleanups = append(sourceReport.Cleanups, result.Cleanups...)
 		warnings := sourceReport.Warnings
-		// 解析成功后过滤无效或不支持的规则类型，避免异常数据进入去重阶段。
 		if err == nil {
 			rules, skipped, ruleWarnings := validateRules(source, result.Rules)
 			result.Rules = rules
@@ -486,7 +478,6 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 			err = fmt.Errorf("parser returned no supported rules")
 		}
 		setSourceReportResult(&sourceReport, len(result.Rules), err)
-		// 失败来源标记为不完整，主流程据此保留受影响的旧输出文件。
 		if err != nil {
 			data.Incomplete = true
 			appendSourceReport(data, sourceReport)
@@ -514,7 +505,6 @@ func buildDataWithHTTP(root string, output outputConfig, loaded map[string]sourc
 		}
 		nextSection++
 	}
-	// 汇总本地分组规则，生成后续去重所需的统一条目索引。
 	for sectionIndex, section := range data.Sections {
 		name := "(未分组)"
 		if section.HasHeader {
@@ -587,7 +577,6 @@ func deduplicate(d *dataSet) {
 		writeLog(fmt.Sprintf("[%s] custom %s: %s -> %s: %s; custom rule removed.", reason, source, rule, coverSource, cover))
 	}
 	// 移除上游规则中的重复项和被覆盖项，并记录处理事件。
-	// 先稳定排序并移除同源重复，再分别处理域名后缀和 IP 网段覆盖。
 	reduceUpstream := func(rules []string, events *[]event) []string {
 		sortRules(rules)
 		seen := map[string]string{}
@@ -672,7 +661,6 @@ func deduplicate(d *dataSet) {
 	remoteSources := make(map[string]string, len(d.OrderedEntries))
 	remoteSuffixes := make(map[string]string)
 	remoteNetworks := make(map[string]string)
-	// 先按来源顺序消除同源重复，再让较早来源优先于后续来源。
 	for _, group := range groups {
 		groupEvents := []event{}
 		rules := reduceUpstream(group.rules, &groupEvents)
@@ -719,7 +707,7 @@ func deduplicate(d *dataSet) {
 		}
 	}
 
-	// 跨来源再次检查覆盖关系，避免后出现的宽规则留下前面的窄规则。
+	// 跨来源统一处理覆盖关系，避免后出现的宽规则留下前面的窄规则。
 	allSuffixes := make(map[string]string)
 	allNetworks := make(map[string]string)
 	for _, item := range remoteEntries {
@@ -755,7 +743,7 @@ func deduplicate(d *dataSet) {
 	}
 	remoteEntries = keptRemote
 
-	// 远程规则覆盖关系确定后重建索引，供本地规则过滤时查询。
+	// 重建索引，确保后续本地规则只引用最终保留的远程规则。
 	remoteKeys = make(map[string]entry, len(remoteEntries))
 	remoteSources = make(map[string]string, len(remoteEntries))
 	remoteSuffixes = make(map[string]string)
@@ -783,7 +771,6 @@ func deduplicate(d *dataSet) {
 			d.Upstream = append(d.Upstream, item.Rule)
 		}
 	}
-	// 先用最终远程规则过滤本地重复项和被覆盖项，远程规则优先保留。
 	// 模块三：远程规则优先过滤本地规则
 	rm := map[int]bool{}
 	for i, item := range d.Entries {
@@ -813,7 +800,6 @@ func deduplicate(d *dataSet) {
 			}
 		}
 	}
-	// 对剩余本地规则检查域名父后缀和 IP 父网段覆盖关系。
 	// 模块四：处理本地规则之间的域名和 IP 覆盖
 	suffixEntries := make(map[string]entry)
 	netEntries := make(map[string]entry)
@@ -875,7 +861,6 @@ func deduplicate(d *dataSet) {
 			}
 		}
 	}
-	// 最后按规范化键分组，仅保留每组首次出现的本地规则。
 	// 模块五：移除本地规则之间的所有完全重复项
 	duplicates := map[string][]int{}
 	for i, item := range d.Entries {
@@ -902,7 +887,6 @@ func deduplicate(d *dataSet) {
 		}
 	}
 	d.Removed = rm
-	// 使用最终删除索引回算来源计数，确保报告与实际输出一致。
 	// 模块六：统计各来源最终保留的规则数量
 	updateSourceReportCounts(d, remoteEntries, rm)
 }
@@ -1978,7 +1962,6 @@ func writeSourceReports(root string, ds []*dataSet) error {
 		return err
 	}
 	previous := strings.Join(previousLines, "\n")
-	// 更新来源报告时保留已有的规则冲突区段，避免两个报告模块互相覆盖。
 	conflictSection := ""
 	for index, line := range previousLines {
 		if line == "## 规则冲突" || line == "## 规则冲突与白名单问题" {
@@ -1999,7 +1982,6 @@ func writeSourceReports(root string, ds []*dataSet) error {
 		"|:---:|:---:|:---:|:---:|:---:|",
 	}
 	detailSections := []string{}
-	// 按稳定后的来源顺序生成统计行和逐来源异常详情。
 	for _, name := range names {
 		report := reports[name]
 		kind := report.Kind
@@ -2065,7 +2047,6 @@ func writeReport(root string, ds []*dataSet) error {
 		e    event
 	}
 	all := []item{}
-	// 汇总各输出的数据源冲突事件，并补充白名单过滤及未生效记录。
 	for _, d := range ds {
 		name := d.Output.Target
 		for _, e := range d.Events {
@@ -2103,7 +2084,6 @@ func writeReport(root string, ds []*dataSet) error {
 	for _, x := range all {
 		byOutput[x.name] = append(byOutput[x.name], x)
 	}
-	// 按输出目标分别统计冲突类型，并生成可折叠的详细列表。
 	for _, d := range ds {
 		name := d.Output.Target
 		selected := byOutput[name]
@@ -2176,7 +2156,6 @@ func writeReport(root string, ds []*dataSet) error {
 		return err
 	}
 	previous := strings.Join(previousLines, "\n")
-	// 保留报告中冲突章节之前的数据源报告，仅替换冲突章节本身。
 	sourceSection := previous
 	for index, line := range previousLines {
 		if line == "## 规则冲突" || line == "## 规则冲突与白名单问题" {
@@ -2194,7 +2173,6 @@ func writeReport(root string, ds []*dataSet) error {
 			return err
 		}
 	}
-	// 仅将需要人工复核的白名单问题追加到 Actions 摘要。
 	summary := os.Getenv("GITHUB_STEP_SUMMARY")
 	if summary != "" {
 		rows := []string{}
