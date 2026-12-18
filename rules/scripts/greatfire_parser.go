@@ -34,8 +34,8 @@ import (
 const greatFireMaxPageBytes int64 = 16 << 20
 
 // ------ GreatFire 解析模块 ------
-// ParseGreatFire 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
-func ParseGreatFire(apiURL string, validSourceURL func(string) bool) (map[string]struct{}, error) {
+// parseGreatFireDomains 遍历 GreatFire 全部分页，检查分页总数一致性并汇总域名。
+func parseGreatFireDomains(apiURL string, validSourceURL func(string) bool) (map[string]struct{}, error) {
 	return parseGreatFire(apiURL, validSourceURL, nil)
 }
 // 分页请求 GreatFire API，校验响应并收集标准化域名。
@@ -350,9 +350,9 @@ func greatFireRules(domains map[string]struct{}) []string {
 	return rules
 }
 
-// ParseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
-func ParseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]string, error) {
-	domains, err := ParseGreatFire(apiURL, validSourceURL)
+// parseGreatFireRules 获取 GreatFire 数据并转换为统一规则格式。
+func parseGreatFireRules(apiURL string, validSourceURL func(string) bool) ([]string, error) {
+	domains, err := parseGreatFireDomains(apiURL, validSourceURL)
 	if err != nil {
 		return nil, err
 	}
