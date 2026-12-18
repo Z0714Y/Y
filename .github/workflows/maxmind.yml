@@ -19,6 +19,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/maxmind.yml"
+      - "common.sh"
   schedule:
     - cron: "0 21 * * *"
   workflow_dispatch:
@@ -233,12 +234,26 @@ jobs:
             echo "Updated: $target"
           }
 
-          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-ASN.tar.gz" maxmind/GeoLite2-ASN.tar.gz
-          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-ASN-CSV.zip" maxmind/GeoLite2-ASN-CSV.zip
-          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-Country.tar.gz" maxmind/GeoLite2-Country.tar.gz
-          replace_if_changed "$DOWNLOAD_DIR/GeoLite2-Country-CSV.zip" maxmind/GeoLite2-Country-CSV.zip
-          replace_if_changed "${ASN_FILES[0]}" maxmind/ASN.mmdb
-          replace_if_changed "${COUNTRY_FILES[0]}" maxmind/Country.mmdb
+          # 统一处理四份归档和两份数据库，避免重复维护替换逻辑。
+          SOURCES=(
+            "$DOWNLOAD_DIR/GeoLite2-ASN.tar.gz"
+            "$DOWNLOAD_DIR/GeoLite2-ASN-CSV.zip"
+            "$DOWNLOAD_DIR/GeoLite2-Country.tar.gz"
+            "$DOWNLOAD_DIR/GeoLite2-Country-CSV.zip"
+            "${ASN_FILES[0]}"
+            "${COUNTRY_FILES[0]}"
+          )
+          TARGETS=(
+            maxmind/GeoLite2-ASN.tar.gz
+            maxmind/GeoLite2-ASN-CSV.zip
+            maxmind/GeoLite2-Country.tar.gz
+            maxmind/GeoLite2-Country-CSV.zip
+            maxmind/ASN.mmdb
+            maxmind/Country.mmdb
+          )
+          for index in "${!TARGETS[@]}"; do
+            replace_if_changed "${SOURCES[$index]}" "${TARGETS[$index]}"
+          done
 
       # 仅在下载与校验成功后提交；定时任务无变化时跳过，手动运行允许空提交。
       - name: Commit and push MaxMind sources to Y/main
