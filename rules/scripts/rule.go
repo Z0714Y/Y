@@ -1805,43 +1805,49 @@ func writeLoonOutput(root string, d *dataSet, updated string) error {
 	return writeOutputFile(path, convertLoonRules(d.Body), old, calculateOutputStatistics(d), updated)
 }
 
+// findRoot 从当前目录向上查找包含 Rules 配置的仓库根目录。
+func findRoot() (string, error) {
+	dir, err := os.Getwd()
+	if err != nil {
+		return "", err
+	}
+	for {
+		if _, err := os.Stat(filepath.Join(dir, "rules", "scripts", "config.json")); err == nil {
+			return dir, nil
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			break
+		}
+		dir = parent
+	}
+	return "", fmt.Errorf("cannot find repository root")
+}
+
+// selectCompleteDataSets 过滤存在整源失败的输出，并标记本轮是否不完整。
+func selectCompleteDataSets(dataSets []*dataSet) ([]*dataSet, bool) {
+	successful := []*dataSet{}
+	incomplete := false
+	for _, data := range dataSets {
+		if data.Incomplete {
+			incomplete = true
+		} else if len(data.Active) > 0 {
+			successful = append(successful, data)
+		}
+	}
+	return successful, incomplete
+}
+
+// fatal 输出错误信息并以失败状态终止程序。
+func fatal(err error) {
+	writeLog(err.Error())
+	os.Exit(1)
+}
+
 // ------ 主流程模块 ------
 // main 调度配置加载、规则处理、报告生成和文件输出。
 func main() {
-	// 从当前目录向上查找仓库根目录。
-	rootDir := func() (string, error) {
-		d, err := os.Getwd()
-		if err != nil {
-			return "", err
-		}
-		for {
-			if _, e := os.Stat(filepath.Join(d, "rules", "scripts", "config.json")); e == nil {
-				return d, nil
-			}
-			p := filepath.Dir(d)
-			if p == d {
-				break
-			}
-			d = p
-		}
-		return "", fmt.Errorf("cannot find repository root")
-	}
-	// 选择没有整源失败的输出；存在整源失败时保留已有文件。
-	selectCompleteDataSets := func(dataSets []*dataSet) ([]*dataSet, bool) {
-		successful := []*dataSet{}
-		incomplete := false
-		for _, data := range dataSets {
-			if data.Incomplete {
-				incomplete = true
-			} else if len(data.Active) > 0 {
-				successful = append(successful, data)
-			}
-		}
-		return successful, incomplete
-	}
-	// 输出错误信息并以失败状态终止程序。
-	fatal := func(e error) { writeLog(e.Error()); os.Exit(1) }
-	root, e := rootDir()
+	root, e := findRoot()
 	if e != nil {
 		fatal(e)
 	}
