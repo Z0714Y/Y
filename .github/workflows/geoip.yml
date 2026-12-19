@@ -338,10 +338,12 @@ jobs:
             fi
           done
 
-          # 发布 Y Release；R 仅在其分支发生变化或手动强制时发布。
-          gh_y release create "$TAG" "${RELEASE_ASSETS[@]}" \
-            --repo "$Y_REPO" --target "$Y_NEW_SHA" --title "$TAG" --notes "$NOTES"
-          verify_release_assets "$Y_REPO" "$GH_TOKEN" "$TAG" "${RELEASE_ASSETS[@]}"
+          # Y 与 R 均仅在各自分支发生变化或手动强制时发布 Release。
+          if [[ "$Y_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
+            gh_y release create "$TAG" "${RELEASE_ASSETS[@]}" \
+              --repo "$Y_REPO" --target "$Y_NEW_SHA" --title "$TAG" --notes "$NOTES"
+            verify_release_assets "$Y_REPO" "$GH_TOKEN" "$TAG" "${RELEASE_ASSETS[@]}"
+          fi
 
           if [[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
             gh_r release create "$TAG" "${RELEASE_ASSETS[@]}" \
