@@ -39,11 +39,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      # 检出 GeoIP 源码，供 PR 验证任务使用。
       - name: Checkout GeoIP
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # 安装固定版本 Go，供 PR 验证任务使用。
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -51,7 +49,6 @@ jobs:
           cache-dependency-path: geoip/scripts/go.sum
           cache: true
 
-      # 检查 Go 格式及工作流调用的 Shell 脚本语法。
       - name: Check formatting and shell syntax
         run: |
           set -euo pipefail
@@ -60,20 +57,19 @@ jobs:
           ruby -ryaml -e 'w = YAML.load_file(ARGV[0]); s = w.dig("jobs", "build", "steps").find { |x| x["id"] == "publish" }; abort "publish step missing" unless s; print s.fetch("run")' .github/workflows/geoip.yml > "$RUNNER_TEMP/geoip-publish.sh"
           bash -n "$RUNNER_TEMP/geoip-publish.sh"
 
-      # 运行 Go 测试和静态分析，验证构建前置条件。
       - name: Run Go tests and static analysis
         working-directory: geoip/scripts
         run: |
           go test ./...
           go vet ./...
 
-      # 从 main 分支读取 MaxMind 数据，避免 PR 改动影响构建输入。
       - name: Checkout private MaxMind sources
         if: github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ env.Y_REPO }}
           ref: main
+          token: ${{ github.token }}
           path: .private-source
           sparse-checkout: |
             maxmind/Country.mmdb
@@ -82,15 +78,27 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      # 准备 PR 构建所需的私有 MaxMind 输入文件。
       - name: Stage private MaxMind sources
         if: github.event.pull_request.head.repo.full_name == github.repository
         run: |
           set -euo pipefail
-          source common.sh
-          stage_maxmind .private-source/maxmind
+          cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
+          csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
+          asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
+          mkdir -p geoip/scripts/private/maxmind
+          if (( cn_enabled > 0 )); then
+            cp .private-source/maxmind/Country.mmdb geoip/scripts/private/maxmind/Country.mmdb
+            test -s geoip/scripts/private/maxmind/Country.mmdb
+          fi
+          if (( csv_enabled > 0 )); then
+            cp .private-source/maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
+            test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
+          fi
+          if (( asn_enabled > 0 )); then
+            cp .private-source/maxmind/ASN.mmdb geoip/scripts/private/maxmind/ASN.mmdb
+            test -s geoip/scripts/private/maxmind/ASN.mmdb
+          fi
 
-      # 构建并验证数据库，生成快照数据；此阶段不直接发布 Release。
       - name: Build and prepare snapshot without publishing
         if: github.event.pull_request.head.repo.full_name == github.repository
         env:
@@ -100,21 +108,19 @@ jobs:
         working-directory: geoip/scripts
         run: go run .
 
-# MaxMind 工作流失败时不启动 GeoIP；HTTP 429 被 MaxMind 工作流作为成功的跳过处理，仍使用现有数据重建。
   # 正式构建：校验数据库、准备发布快照，并同步 Y/R 两个仓库。
+  # MaxMind 工作流失败时不启动 GeoIP；HTTP 429 被 MaxMind 工作流作为成功的跳过处理，仍使用现有数据重建。
   build:
     if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      # 重新检出干净 GeoIP 工作区，避免前置任务产物影响正式构建。
       - name: Checkout GeoIP
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
 
-      # 为正式构建任务安装固定版本 Go。
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -122,7 +128,6 @@ jobs:
           cache-dependency-path: geoip/scripts/go.sum
           cache: true
 
-      # 格式化 GeoIP Go 源码并检查是否存在未提交的格式变化。
       - name: Format GeoIP Go sources
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,22 +142,33 @@ jobs:
             git_auth "$GH_TOKEN" push origin HEAD:refs/heads/main
           fi
 
-      # 再次执行 GeoIP 测试和静态检查，确保正式构建使用通过验证的代码。
       - name: Run Go tests and static analysis
         working-directory: geoip/scripts
         run: |
           go test ./...
           go vet ./...
 
-      # 从 main 分支准备正式构建所需的 MaxMind 数据，并检查文件完整性。
       - name: Stage private MaxMind sources
         run: |
           set -euo pipefail
-          source common.sh
-          stage_maxmind maxmind
+          cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
+          csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
+          asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
+          mkdir -p geoip/scripts/private/maxmind
+          if (( cn_enabled > 0 )); then
+            cp maxmind/Country.mmdb geoip/scripts/private/maxmind/Country.mmdb
+            test -s geoip/scripts/private/maxmind/Country.mmdb
+          fi
+          if (( csv_enabled > 0 )); then
+            cp maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
+            test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
+          fi
+          if (( asn_enabled > 0 )); then
+            cp maxmind/ASN.mmdb geoip/scripts/private/maxmind/ASN.mmdb
+            test -s geoip/scripts/private/maxmind/ASN.mmdb
+          fi
 
-      # 构建 CN/ASN 数据库，校验结构、覆盖率和摘要，并准备发布快照。
-      - name: Build and validate databases
+      - name: Build, validate, and publish databases
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' }}
@@ -160,7 +176,6 @@ jobs:
         working-directory: geoip/scripts
         run: go run .
 
-      # 将验证通过的数据库快照提交到 GeoIP 分支并创建发布资产。
       - name: Publish databases
         id: publish
         if: ${{ success() && env.MMDB_PUBLISH == 'true' }}
@@ -355,7 +370,6 @@ jobs:
             echo "- Release assets: ${#RELEASE_ASSETS[@]}"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # 发布资产验证成功后，清理旧版 GeoIP Release。
       - name: Keep only the latest GeoIP Release
         if: success()
         env:
