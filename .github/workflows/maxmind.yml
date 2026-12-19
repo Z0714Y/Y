@@ -60,6 +60,13 @@ jobs:
           DOWNLOAD_DIR="$RUNNER_TEMP/maxmind-downloads"
           mkdir -p "$DOWNLOAD_DIR"
           BASE_URL="https://download.maxmind.com/geoip/databases"
+
+          # 凭据写入仅当前用户可读的 curl 配置文件，避免出现在进程参数中。
+          escape() { local v="${1//\\/\\\\}"; printf '%s' "${v//\"/\\\"}"; }
+          CURL_CONFIG="$RUNNER_TEMP/maxmind-curl.conf"
+          (umask 077; printf 'user = "%s:%s"\n' "$(escape "$ACCOUNT_ID")" "$(escape "$LICENSE_KEY")" > "$CURL_CONFIG")
+          trap 'rm -f "$CURL_CONFIG"' EXIT
+
           CURL_ARGS=(
             --location
             --silent
@@ -69,6 +76,7 @@ jobs:
             --max-filesize 268435456
             --proto '=https'
             --proto-redir '=https'
+            --config "$CURL_CONFIG"
           )
 
           SKIP_MAXMIND=false
@@ -84,8 +92,7 @@ jobs:
             for attempt in 1 2 3 4; do
               temp=$(mktemp "$DOWNLOAD_DIR/.download.XXXXXX")
               if http_status=$(curl "${CURL_ARGS[@]}" \
-                --write-out '%{http_code}' \
-                -u "${ACCOUNT_ID}:${LICENSE_KEY}" "$url" -o "$temp"); then
+                --write-out '%{http_code}' "$url" -o "$temp"); then
                 if [ "$http_status" = "429" ]; then
                   rm -f "$temp"
                   echo "MaxMind rate limit reached (HTTP 429); skipping all MaxMind updates."
