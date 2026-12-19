@@ -2,7 +2,6 @@
 DOMAIN-SUFFIX,1password.com
 DOMAIN-SUFFIX,adguard.org
 DOMAIN-SUFFIX,anti-ad.net
-DOMAIN-SUFFIX,avjiali.com
 DOMAIN-SUFFIX,alpinelinux.org
 DOMAIN-SUFFIX,assetsconfigcdn.org
 DOMAIN-SUFFIX,bit.no.com
@@ -42,7 +41,7 @@ DOMAIN-SUFFIX,usnews.com
 DOMAIN-SUFFIX,unsplash.com
 DOMAIN-SUFFIX,wallstreetcn.com
 DOMAIN-KEYWORD,1e100
-DOMAIN-KEYWORD,avtb
+DOMAIN-KEYWORD,av
 DOMAIN-KEYWORD,abema
 DOMAIN-KEYWORD,adapty
 DOMAIN-KEYWORD,appledaily
@@ -67,7 +66,6 @@ DOMAIN-KEYWORD,getspring
 DOMAIN-KEYWORD,hardwarezone
 DOMAIN-KEYWORD,ipinfo
 DOMAIN-KEYWORD,instagram
-DOMAIN-KEYWORD,javhd
 DOMAIN-KEYWORD,kelee
 DOMAIN-KEYWORD,mod
 DOMAIN-KEYWORD,madbots
