@@ -1,17 +1,17 @@
 # 规则处理报告
 
-> 更新时间：2026-12-18 19:01:50（北京时间）
+> 更新时间：2026-12-19 19:01:53（北京时间）
 
 ## 数据源
 
 | <small>来源</small> | <small>类&#8288;型</small> | <small>状态</small> | <small>保留<br>规则</small> | <small>关注<br>项</small> |
 |:---:|:---:|:---:|:---:|:---:|
 | <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>119</small> | <small>0</small> |
-| <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>81</small> | <small>0</small> |
-| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35675</small> | <small>0</small> |
+| <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>86</small> | <small>0</small> |
+| <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35697</small> | <small>0</small> |
 | <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1373</small> | <small>279</small> |
 | <small>TELEGRAM</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>14</small> | <small>0</small> |
-| <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6311</small> | <small>43</small> |
+| <small>V2FLY</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>6313</small> | <small>43</small> |
 | <small>ACL4SSR</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>173</small> | <small>0</small> |
 | <small>BLACKMATRIX7</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>400</small> | <small>0</small> |
 
@@ -309,7 +309,7 @@
 <ul>
 <li style="list-style:none"><details>
 <summary>展开更多</summary>
-<div>全量分类处理：状态：完成；成功 1561 个，失败 0 个；官方分类：1561 个</div>
+<div>全量分类处理：状态：完成；成功 1562 个，失败 0 个；官方分类：1562 个</div>
 <p>异常：CN 跳过 3 条无法安全转换的正则表达式规则。</p>
 <p>异常：ALPHABET 跳过 2 条无法安全转换的正则表达式规则。</p>
 <p>异常：AMAZON 跳过 3 条无法安全转换的正则表达式规则。</p>
@@ -358,18 +358,17 @@
 
 ## 规则冲突
 
-共 **6785 项**
+共 **6788 项**
 
 ### proxy
 
 | 类型 | 数量 |
 |---|---:|
 | 远程规则覆盖 | 290 |
-| 远程规则重复 | 2620 |
-| 白名单过滤 | 1 |
+| 远程规则重复 | 2624 |
 | 白名单未生效 | 31 |
 
-**proxy · 明细（2942 项）**
+**proxy · 明细（2945 项）**
 
 **远程规则覆盖 · 290 项**
 
@@ -669,7 +668,7 @@
 </details></li>
 </ul>
 
-**远程规则重复 · 2620 项**
+**远程规则重复 · 2624 项**
 
 <ul>
 <li style="list-style:none"><details>
@@ -1267,6 +1266,7 @@
 <p>DOMAIN-SUFFIX,dropboxusercontent.com → DOMAIN-SUFFIX,dropboxusercontent.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,e123.hk → DOMAIN-SUFFIX,e123.hk（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,e621.net → DOMAIN-SUFFIX,e621.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
+<p>DOMAIN-SUFFIX,ehgt.org → DOMAIN-SUFFIX,ehgt.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,etsy.com → DOMAIN-SUFFIX,etsy.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,exmo.com → DOMAIN-SUFFIX,exmo.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,eyny.com → DOMAIN-SUFFIX,eyny.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1695,6 +1695,7 @@
 <p>DOMAIN-SUFFIX,ghostpath.com → DOMAIN-SUFFIX,ghostpath.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,globalvpn.net → DOMAIN-SUFFIX,globalvpn.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,goodreads.com → DOMAIN-SUFFIX,goodreads.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
+<p>DOMAIN-SUFFIX,googlebot.com → DOMAIN-SUFFIX,googlebot.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,googlezip.net → DOMAIN-SUFFIX,googlezip.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,goreforum.com → DOMAIN-SUFFIX,goreforum.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,goregrish.com → DOMAIN-SUFFIX,goregrish.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -1887,6 +1888,7 @@
 <p>DOMAIN-SUFFIX,ipfire.org → DOMAIN-SUFFIX,ipfire.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,ippotv.com → DOMAIN-SUFFIX,ippotv.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,itiger.com → DOMAIN-SUFFIX,itiger.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
+<p>DOMAIN-SUFFIX,itsacg.com → DOMAIN-SUFFIX,itsacg.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,iuhrdf.org → DOMAIN-SUFFIX,iuhrdf.org（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,invidio.us → DOMAIN-SUFFIX,invidio.us（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,icdf.org.tw → DOMAIN-SUFFIX,icdf.org.tw（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -2244,6 +2246,7 @@
 <p>DOMAIN-SUFFIX,netlify.app → DOMAIN-SUFFIX,netlify.app（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,newchen.com → DOMAIN-SUFFIX,newchen.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,newsmax.com → DOMAIN-SUFFIX,newsmax.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
+<p>DOMAIN-SUFFIX,nhentai.com → DOMAIN-SUFFIX,nhentai.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nhentai.net → DOMAIN-SUFFIX,nhentai.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nirsoft.net → DOMAIN-SUFFIX,nirsoft.net（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 <p>DOMAIN-SUFFIX,nordvpn.com → DOMAIN-SUFFIX,nordvpn.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
@@ -3296,10 +3299,6 @@
 <p>DOMAIN-SUFFIX,zhangtianliang.com → DOMAIN-SUFFIX,zhangtianliang.com（gfwlist ↔ greatfire）；与较早远程来源重复，已移除</p>
 </details></li>
 </ul>
-
-**白名单过滤 · 1 项**
-
-<p>DOMAIN-SUFFIX,tokenplus.app → tokenplus.app（上游 ↔ GFWList 白名单）；被白名单覆盖，已从上游规则中排除</p>
 
 **白名单未生效 · 31 项**
 
