@@ -29,6 +29,7 @@ DOMAIN-SUFFIX,mmapiws.com
 DOMAIN-SUFFIX,pages.dev
 DOMAIN-SUFFIX,phonearena.com
 DOMAIN-SUFFIX,quad9.net
+DOMAIN-SUFFIX,resolver.arpa
 DOMAIN-SUFFIX,revenuecat.com
 DOMAIN-SUFFIX,static.microsoft
 DOMAIN-SUFFIX,semianalysis.com
