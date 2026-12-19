@@ -12,6 +12,7 @@ DOMAIN-SUFFIX,blazingcdn.net
 DOMAIN-SUFFIX,beyondwickedmapping.org
 DOMAIN-SUFFIX,browser-intake-datadoghq.com
 DOMAIN-SUFFIX,cccat.io
+DOMAIN-SUFFIX,cdnjhd.com
 DOMAIN-SUFFIX,dler.io
 DOMAIN-SUFFIX,defensenews.com
 DOMAIN-SUFFIX,fifthdomain.com
