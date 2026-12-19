@@ -321,6 +321,7 @@ type cnBuildSources struct {
 	hasPrivate   bool
 	hasCountryDB bool
 	hasEnabled   bool
+	// run() 会先通过 validateConfig 拒绝缺失 enabled；此标记保护直接调用 cnBuild 的场景。
 	hasInvalid   bool
 	countryDB    string
 	csvArchive   string
@@ -338,6 +339,7 @@ func loadCNBuildSources(config geoIPConfig) cnBuildSources {
 			continue
 		}
 		if entry.Enabled == nil {
+			// 正常 run() 路径不可达；保留此检查以防其他调用方绕过 validateConfig。
 			sources.hasInvalid = true
 			fmt.Fprintf(os.Stderr, "CN config input %d skipped: enabled must be a boolean\n", i)
 			continue
@@ -1371,6 +1373,7 @@ func requestHTTP(method, uri string, body []byte, headers http.Header, maxBytes 
 	if maxBytes > maxSourceBytes {
 		requestClient.Timeout = largeDownloadTimeout
 	}
+	// 默认客户端当前未设置自定义 CheckRedirect；保留转发逻辑，兼容未来客户端策略扩展。
 	checkRedirect := requestClient.CheckRedirect
 	requestClient.CheckRedirect = func(next *http.Request, via []*http.Request) error {
 		if next.URL.Scheme != "https" {
@@ -1547,13 +1550,13 @@ func writeJobSummary(result buildResult) {
 		{"cn.mmdb", result.CN},
 		{"asn.mmdb", result.ASN},
 	} {
-		status := "failed"
+		itemStatus := "failed"
 		if item.data.Success {
-			status = "success"
+			itemStatus = "success"
 		} else if item.data.Disabled {
-			status = "disabled"
+			itemStatus = "disabled"
 		}
-		fmt.Fprintf(file, "- %s: %s", item.name, status)
+		fmt.Fprintf(file, "- %s: %s", item.name, itemStatus)
 		if item.data.Error != "" {
 			fmt.Fprintf(file, " — %s", item.data.Error)
 		}
@@ -1783,14 +1786,14 @@ func preparePublication(result buildResult, forceUpdate bool) error {
 	}
 	snapshotAvailable := hasSnapshot(snapshot)
 	changedAny := changed["cn.mmdb"] || changed["asn.mmdb"]
-	shouldCommit := len(successful) > 0 && snapshotAvailable && (forceUpdate || changedAny)
+	branchPrepared := len(successful) > 0 && snapshotAvailable && (forceUpdate || changedAny)
 	if len(successful) > 0 && snapshotAvailable {
 		if err := writePublicationSnapshot(snapshot, successful, rebuilt); err != nil {
 			return err
 		}
 	}
 	branchStatus := "unchanged"
-	if shouldCommit {
+	if branchPrepared {
 		branchStatus = "prepared for workflow push"
 	} else if len(successful) == 0 {
 		branchStatus = "skipped: no successful database"
