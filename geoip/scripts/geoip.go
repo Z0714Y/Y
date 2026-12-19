@@ -322,9 +322,9 @@ type cnBuildSources struct {
 	hasCountryDB bool
 	hasEnabled   bool
 	// run() 会先通过 validateConfig 拒绝缺失 enabled；此标记保护直接调用 cnBuild 的场景。
-	hasInvalid   bool
-	countryDB    string
-	csvArchive   string
+	hasInvalid bool
+	countryDB  string
+	csvArchive string
 }
 
 // 根据启用的输入源整理中国 IP 数据库构建所需的文件路径。
