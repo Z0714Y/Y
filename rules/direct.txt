@@ -1,12 +1,14 @@
 # NAME: direct.txt
-# UPDATED: 2026-12-18 19:01:50
+# UPDATED: 2026-12-19 19:01:53
 # REPO: https://github.com/y20z/y
 # DOMAIN: 32
-# DOMAIN-SUFFIX: 6873
-# DOMAIN-KEYWORD: 38
+# DOMAIN-SUFFIX: 6879
+# DOMAIN-KEYWORD: 39
 # IP-CIDR: 16
 # IP-CIDR6: 6
-# TOTAL: 6965 (自定义:81条 + v2fly:6311条 + acl4ssr:173条 + blackmatrix7:400条)
+# ADDED: 8
+# REMOVED: 1
+# TOTAL: 6972 (自定义:86条 + v2fly:6313条 + acl4ssr:173条 + blackmatrix7:400条)
 
 DOMAIN,api.blipsandchitz.me
 DOMAIN,analytics.strava.com
@@ -1060,6 +1062,7 @@ DOMAIN-SUFFIX,bilicomic.com
 DOMAIN-SUFFIX,bilivideo.com
 DOMAIN-SUFFIX,bilivideo.net
 DOMAIN-SUFFIX,bio-equip.com
+DOMAIN-SUFFIX,bitwarden.com
 DOMAIN-SUFFIX,biubiu001.com
 DOMAIN-SUFFIX,bkeconomy.com
 DOMAIN-SUFFIX,bktencent.com
@@ -1591,6 +1594,7 @@ DOMAIN-SUFFIX,cozebuild.com
 DOMAIN-SUFFIX,cpicfunds.com
 DOMAIN-SUFFIX,csfounder.com
 DOMAIN-SUFFIX,csslcloud.net
+DOMAIN-SUFFIX,ctfassets.net
 DOMAIN-SUFFIX,ctripgslb.com
 DOMAIN-SUFFIX,ctripgslb.net
 DOMAIN-SUFFIX,ctripteam.com
@@ -1817,6 +1821,7 @@ DOMAIN-SUFFIX,cm.steampowered.com
 DOMAIN-SUFFIX,chunithm.wahlap.com
 DOMAIN-SUFFIX,chinaexpressair.com
 DOMAIN-SUFFIX,cmbwinglungbank.com
+DOMAIN-SUFFIX,captcha-delivery.com
 DOMAIN-SUFFIX,chinabooktrading.com
 DOMAIN-SUFFIX,chinatranslation.net
 DOMAIN-SUFFIX,cloudflareglobal.net
@@ -2013,6 +2018,7 @@ DOMAIN-SUFFIX,dxmjinr.com
 DOMAIN-SUFFIX,dycloud.run
 DOMAIN-SUFFIX,daocloud.io
 DOMAIN-SUFFIX,daovoice.io
+DOMAIN-SUFFIX,datadome.co
 DOMAIN-SUFFIX,dongjiao.cc
 DOMAIN-SUFFIX,devui.design
 DOMAIN-SUFFIX,dajiabao.com
@@ -2455,6 +2461,7 @@ DOMAIN-SUFFIX,feishuimg.com
 DOMAIN-SUFFIX,feishupkg.com
 DOMAIN-SUFFIX,fetionpic.com
 DOMAIN-SUFFIX,findskill.com
+DOMAIN-SUFFIX,flashduty.com
 DOMAIN-SUFFIX,flymeauto.com
 DOMAIN-SUFFIX,forface3d.com
 DOMAIN-SUFFIX,founderff.com
@@ -2471,6 +2478,7 @@ DOMAIN-SUFFIX,fymallqa3.com
 DOMAIN-SUFFIX,fymallqa4.com
 DOMAIN-SUFFIX,fymallqa7.com
 DOMAIN-SUFFIX,fymallqa9.com
+DOMAIN-SUFFIX,flashcat.cloud
 DOMAIN-SUFFIX,fangxiaoer.com
 DOMAIN-SUFFIX,fanqieopen.com
 DOMAIN-SUFFIX,fedlearner.net
@@ -2992,7 +3000,6 @@ DOMAIN-SUFFIX,hwclouds-dns.net
 DOMAIN-SUFFIX,hanqiuming888.com
 DOMAIN-SUFFIX,happyelements.com
 DOMAIN-SUFFIX,huashengdaili.com
-DOMAIN-SUFFIX,huaweicentral.com
 DOMAIN-SUFFIX,huaweisafedns.com
 DOMAIN-SUFFIX,huoshanstatic.com
 DOMAIN-SUFFIX,hypercachenet.com
@@ -5249,6 +5256,7 @@ DOMAIN-SUFFIX,statickksmg.com
 DOMAIN-SUFFIX,sto-express.com
 DOMAIN-SUFFIX,stosolution.com
 DOMAIN-SUFFIX,suningcloud.com
+DOMAIN-SUFFIX,static.microsoft
 DOMAIN-SUFFIX,saicmobility.com
 DOMAIN-SUFFIX,searchpstatp.com
 DOMAIN-SUFFIX,searchstatic.com
@@ -6931,6 +6939,7 @@ DOMAIN-KEYWORD,dplayersvideostatic
 DOMAIN-KEYWORD,ffzy-online
 DOMAIN-KEYWORD,flightradar24
 DOMAIN-KEYWORD,go2yd
+DOMAIN-KEYWORD,huawei
 DOMAIN-KEYWORD,iios
 DOMAIN-KEYWORD,imgtp
 DOMAIN-KEYWORD,ifconfig
