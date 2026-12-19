@@ -37,6 +37,31 @@ git_auth() {
   git "$@"
 }
 
+# 按 config.json 中启用的输入源，将 MaxMind 私有数据暂存到 Go 构建目录。
+stage_maxmind() {
+  local source_dir="${1:?MaxMind source directory is required}"
+  local target_dir=geoip/scripts/private/maxmind
+  local cn_enabled csv_enabled asn_enabled
+
+  cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
+  csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
+  asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
+
+  mkdir -p "$target_dir"
+  if (( cn_enabled > 0 )); then
+    cp "$source_dir/Country.mmdb" "$target_dir/Country.mmdb"
+    test -s "$target_dir/Country.mmdb"
+  fi
+  if (( csv_enabled > 0 )); then
+    cp "$source_dir/GeoLite2-Country-CSV.zip" "$target_dir/GeoLite2-Country-CSV.zip"
+    test -s "$target_dir/GeoLite2-Country-CSV.zip"
+  fi
+  if (( asn_enabled > 0 )); then
+    cp "$source_dir/ASN.mmdb" "$target_dir/ASN.mmdb"
+    test -s "$target_dir/ASN.mmdb"
+  fi
+}
+
 # 根据两个仓库现有标签生成统一的下一个 Release 序号。
 release_tag() {
   local prefix="$1" version="$2" repo token count max=0
