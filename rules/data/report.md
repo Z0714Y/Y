@@ -1,12 +1,12 @@
 # 规则处理报告
 
-> 更新时间：2026-12-19 19:01:53（北京时间）
+> 更新时间：2026-12-19 23:44:02（北京时间）
 
 ## 数据源
 
 | <small>来源</small> | <small>类&#8288;型</small> | <small>状态</small> | <small>保留<br>规则</small> | <small>关注<br>项</small> |
 |:---:|:---:|:---:|:---:|:---:|
-| <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>119</small> | <small>0</small> |
+| <small>CUSTOM<br>PROXY</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>120</small> | <small>0</small> |
 | <small>CUSTOM<br>DIRECT</small> | <small>本&#8288;地</small> | <small>成功</small> | <small>86</small> | <small>0</small> |
 | <small>GREATFIRE</small> | <small>远&#8288;程</small> | <small>成功</small> | <small>35697</small> | <small>0</small> |
 | <small>GFWLIST</small> | <small>远&#8288;程</small> | <small>部&#8288;分<br>成&#8288;功</small> | <small>1373</small> | <small>279</small> |
