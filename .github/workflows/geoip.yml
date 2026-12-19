@@ -82,22 +82,8 @@ jobs:
         if: github.event.pull_request.head.repo.full_name == github.repository
         run: |
           set -euo pipefail
-          cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
-          csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
-          asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
-          mkdir -p geoip/scripts/private/maxmind
-          if (( cn_enabled > 0 )); then
-            cp .private-source/maxmind/Country.mmdb geoip/scripts/private/maxmind/Country.mmdb
-            test -s geoip/scripts/private/maxmind/Country.mmdb
-          fi
-          if (( csv_enabled > 0 )); then
-            cp .private-source/maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
-            test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
-          fi
-          if (( asn_enabled > 0 )); then
-            cp .private-source/maxmind/ASN.mmdb geoip/scripts/private/maxmind/ASN.mmdb
-            test -s geoip/scripts/private/maxmind/ASN.mmdb
-          fi
+          source common.sh
+          stage_maxmind .private-source/maxmind
 
       - name: Build and prepare snapshot without publishing
         if: github.event.pull_request.head.repo.full_name == github.repository
@@ -139,7 +125,27 @@ jobs:
             git_identity
             git add -- geoip/scripts
             git commit -m "Format GeoIP Go sources"
-            git_auth "$GH_TOKEN" push origin HEAD:refs/heads/main
+            for attempt in 1 2 3 4 5; do
+              if git_auth "$GH_TOKEN" push origin HEAD:refs/heads/main; then
+                break
+              fi
+              if [[ "$attempt" -eq 5 ]]; then
+                echo "::error::多次尝试后仍无法推送格式化提交到 main。"
+                exit 1
+              fi
+              git_auth "$GH_TOKEN" fetch origin refs/heads/main
+              if ! git rebase FETCH_HEAD; then
+                git rebase --abort || true
+                echo "::error::main 更新期间发生冲突，拒绝覆盖其他提交。"
+                exit 1
+              fi
+              sleep "$attempt"
+            done
+            remote_sha="$(git_auth "$GH_TOKEN" ls-remote origin refs/heads/main | awk 'NR == 1 { print $1 }')"
+            [[ "$remote_sha" == "$(git rev-parse HEAD)" ]] || {
+              echo "::error::格式化提交推送后校验失败。"
+              exit 1
+            }
           fi
 
       - name: Run Go tests and static analysis
@@ -151,22 +157,8 @@ jobs:
       - name: Stage private MaxMind sources
         run: |
           set -euo pipefail
-          cn_enabled="$(jq '[.input[] | select(.target == "cn" and .enabled == true)] | length' geoip/scripts/config.json)"
-          csv_enabled="$(jq '[.input[] | select(.target == "cn" and .type == "maxmindGeoLite2CountryCSV" and .enabled == true)] | length' geoip/scripts/config.json)"
-          asn_enabled="$(jq '[.input[] | select(.target == "asn" and .enabled == true)] | length' geoip/scripts/config.json)"
-          mkdir -p geoip/scripts/private/maxmind
-          if (( cn_enabled > 0 )); then
-            cp maxmind/Country.mmdb geoip/scripts/private/maxmind/Country.mmdb
-            test -s geoip/scripts/private/maxmind/Country.mmdb
-          fi
-          if (( csv_enabled > 0 )); then
-            cp maxmind/GeoLite2-Country-CSV.zip geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
-            test -s geoip/scripts/private/maxmind/GeoLite2-Country-CSV.zip
-          fi
-          if (( asn_enabled > 0 )); then
-            cp maxmind/ASN.mmdb geoip/scripts/private/maxmind/ASN.mmdb
-            test -s geoip/scripts/private/maxmind/ASN.mmdb
-          fi
+          source common.sh
+          stage_maxmind maxmind
 
       - name: Build, validate, and publish databases
         env:
@@ -351,9 +343,11 @@ jobs:
             --repo "$Y_REPO" --target "$Y_NEW_SHA" --title "$TAG" --notes "$NOTES"
           verify_release_assets "$Y_REPO" "$GH_TOKEN" "$TAG" "${RELEASE_ASSETS[@]}"
 
-          gh_r release create "$TAG" "${RELEASE_ASSETS[@]}" \
-            --repo "$R_REPO" --target "$R_NEW_SHA" --title "$TAG" --notes "$NOTES"
-          verify_release_assets "$R_REPO" "$R_TOKEN" "$TAG" "${RELEASE_ASSETS[@]}"
+          if [[ "$R_UPDATED" == true || "$FORCE_UPDATE" == true ]]; then
+            gh_r release create "$TAG" "${RELEASE_ASSETS[@]}" \
+              --repo "$R_REPO" --target "$R_NEW_SHA" --title "$TAG" --notes "$NOTES"
+            verify_release_assets "$R_REPO" "$R_TOKEN" "$TAG" "${RELEASE_ASSETS[@]}"
+          fi
 
           for path in "${RELEASE_ASSETS[@]}"; do
             name="$(basename "$path")"
@@ -370,8 +364,9 @@ jobs:
             echo "- Release assets: ${#RELEASE_ASSETS[@]}"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Keep only the latest GeoIP Release
-        if: success()
+      # 即使 Publish 因仓库无变化而跳过，也清理历史 Release；不会创建新版本。
+      - name: Keep only the latest GeoIP Release after successful job
+        if: ${{ success() }}
         env:
           GH_TOKEN: ${{ github.token }}
           R_TOKEN: ${{ secrets.TOKEN }}
