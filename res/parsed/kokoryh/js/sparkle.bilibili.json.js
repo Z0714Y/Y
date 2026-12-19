@@ -1,26 +1,26 @@
-// Built at: 2026/12/6 20:24:25
-var xe = Object.defineProperty;
-var S = (t, e, r) => () => {
-  if (r) throw r[0];
+// Built at: 2026/12/18 22:12:03
+var we = Object.defineProperty;
+var O = (t, e, i) => () => {
+  if (i) throw i[0];
   try {
     return t && (e = t(t = 0)), e
-  } catch (i) {
-    throw r = [i], i
+  } catch (r) {
+    throw i = [r], r
   }
 };
-var O = (t, e) => {
-  for (var r in e) xe(t, r, {
-    get: e[r],
+var I = (t, e) => {
+  for (var i in e) we(t, i, {
+    get: e[i],
     enumerable: !0
   })
 };
-var X = {};
-O(X, {
-  default: () => Ae
+var K = {};
+I(K, {
+  default: () => Oe
 });
-var Ae, K = S(() => {
+var Oe, G = O(() => {
   "use strict";
-  Ae = {
+  Oe = {
     live: "\u76F4\u64AD",
     for_you: "\u63A8\u8350",
     trending: "\u70ED\u95E8",
@@ -49,13 +49,13 @@ var Ae, K = S(() => {
     settings: "\u8BBE\u7F6E"
   }
 });
-var G = {};
-O(G, {
-  default: () => Me
+var Q = {};
+I(Q, {
+  default: () => Ie
 });
-var Me, Q = S(() => {
+var Ie, Y = O(() => {
   "use strict";
-  Me = {
+  Ie = {
     live: "\u76F4\u64AD",
     for_you: "\u63A8\u85A6",
     trending: "\u71B1\u9580",
@@ -84,11 +84,11 @@ var Me, Q = S(() => {
     settings: "\u8A2D\u5B9A"
   }
 });
-var Y = {};
-O(Y, {
+var Z = {};
+I(Z, {
   default: () => Se
 });
-var Se, Z = S(() => {
+var Se, ee = O(() => {
   "use strict";
   Se = {
     live: "Live",
@@ -119,13 +119,13 @@ var Se, Z = S(() => {
     settings: "Settings"
   }
 });
-var ee = {};
-O(ee, {
-  default: () => Oe
+var te = {};
+I(te, {
+  default: () => Ce
 });
-var Oe, te = S(() => {
+var Ce, ie = O(() => {
   "use strict";
-  Oe = {
+  Ce = {
     live: "\u30E9\u30A4\u30D6",
     for_you: "\u304A\u3059\u3059\u3081",
     trending: "\u6025\u4E0A\u6607",
@@ -154,12 +154,12 @@ var Oe, te = S(() => {
     settings: "\u8A2D\u5B9A"
   }
 });
-var C = t => async (e, r) => {
-  let i = o => async () => {
-    let s = o === t.length ? r : t[o];
-    if (s) return await s(e, i(o + 1))
+var S = t => async (e, i) => {
+  let r = o => async () => {
+    let s = o === t.length ? i : t[o];
+    if (s) return await s(e, r(o + 1))
   };
-  return i(0)()
+  return r(0)()
 };
 
 function k(t) {
@@ -172,15 +172,21 @@ function z(t) {
     JSON.stringify(t) : typeof t.toString == "function" && t.toString !== Object
     .prototype.toString ? t.toString() : JSON.stringify(t)
 }
-var j = (s => (s[s.DEBUG = 1] = "DEBUG", s[s.INFO = 2] = "INFO", s[s.WARN = 3] =
-    "WARN", s[s.ERROR = 4] = "ERROR", s[s.OFF = 5] = "OFF", s))(j || {}),
+
+function j() {
+  let t = "";
+  return typeof $environment < "u" && $environment["device-model"] ? t =
+    $environment["device-model"] : typeof $loon < "u" && (t = $loon), t
+}
+var q = (s => (s[s.DEBUG = 1] = "DEBUG", s[s.INFO = 2] = "INFO", s[s.WARN = 3] =
+    "WARN", s[s.ERROR = 4] = "ERROR", s[s.OFF = 5] = "OFF", s))(q || {}),
   d = class {
     static level = 4;
     static setLevel(e) {
-      this.level = Number(e) || j[e.toUpperCase()] || 4
+      this.level = Number(e) || q[e.toUpperCase()] || 4
     }
     static log(...e) {
-      console.log(e.map(r => z(r)).join(" "))
+      console.log(e.map(i => z(i)).join(" "))
     }
     static debug(...e) {
       this.level > 1 || this.log("[DEBUG]", ...e)
@@ -196,9 +202,9 @@ var j = (s => (s[s.DEBUG = 1] = "DEBUG", s[s.INFO = 2] = "INFO", s[s.WARN = 3] =
     }
   };
 var w = class extends Error {
-    constructor(r, i = `Process exited with code ${r}`) {
-      super(i);
-      this.code = r
+    constructor(i, r = `Process exited with code ${i}`) {
+      super(r);
+      this.code = i
     }
     code;
     name = "Exit";
@@ -206,18 +212,18 @@ var w = class extends Error {
       return `[${this.name}] ${this.message}`
     }
   },
-  P = class extends Error {
+  C = class extends Error {
     name = "Abort"
   };
 
-function q(t = 0) {
+function V(t = 0) {
   throw new w(t)
 }
 var A = class {
     static createInstance() {
       if (typeof $loon < "u") return new E;
       if (typeof $task < "u") throw new Error("QuantumultX is not supported");
-      return new I
+      return new P
     }
     request;
     response;
@@ -239,17 +245,17 @@ var A = class {
         $response : null)
     }
     getJSON(e) {
-      let r = this.getVal(e);
-      return r ? JSON.parse(r) : null
+      let i = this.getVal(e);
+      return i ? JSON.parse(i) : null
     }
-    setJSON(e, r) {
-      this.setVal(e, JSON.stringify(r))
+    setJSON(e, i) {
+      this.setVal(e, JSON.stringify(i))
     }
     exit() {
       $done({})
     }
     onerror(e) {
-      if (e instanceof P) {
+      if (e instanceof C) {
         this.state.type = "abort";
         return
       }
@@ -270,28 +276,28 @@ var A = class {
     toString() {
       let {
         method: e,
-        url: r
+        url: i
       } = this.request, {
-        status: i,
+        status: r,
         body: o
       } = this.response;
       return JSON.stringify({
         method: e,
-        url: r,
-        status: i,
+        url: i,
+        status: r,
         body: o
       })
     }
   },
-  I = class extends A {
+  P = class extends A {
     createRequest(e) {
       return Object.create(e, {
         bodyBytes: {
           get() {
             return this.body
           },
-          set(r) {
-            this.body = r
+          set(i) {
+            this.body = i
           }
         }
       })
@@ -302,8 +308,8 @@ var A = class {
           get() {
             return this.body
           },
-          set(r) {
-            this.body = r
+          set(i) {
+            this.body = i
           }
         }
       })
@@ -311,54 +317,54 @@ var A = class {
     setupArgument(e) {
       if (Object.assign(this.argument, e), typeof $argument == "string") try {
         Object.assign(this.argument, JSON.parse($argument))
-      } catch (r) {
-        d.log(r)
+      } catch (i) {
+        d.log(i)
       }
     }
     getVal(e) {
       return $persistentStore.read(e)
     }
-    setVal(e, r) {
-      $persistentStore.write(r, e)
+    setVal(e, i) {
+      $persistentStore.write(i, e)
     }
     fetch(e) {
       let {
-        method: r,
-        body: i,
+        method: i,
+        body: r,
         timeout: o = 5,
         ...s
       } = e;
       return new Promise((a, g) => {
-        $httpClient[r.toLowerCase()]({
+        $httpClient[i.toLowerCase()]({
           ...s,
-          body: i,
-          "binary-mode": k(i),
+          body: r,
+          "binary-mode": k(r),
           timeout: o
-        }, (m, y, _) => {
+        }, (m, _, y) => {
           if (m) return g(m);
           a(this.createResponse({
-            ...y,
-            body: _
+            ..._,
+            body: y
           }))
         })
       })
     }
-    notify(e = "", r = "", i = "", o = {}) {
+    notify(e = "", i = "", r = "", o = {}) {
       let {
         openUrl: s,
         clipboard: a,
         mediaUrl: g,
         dismiss: m,
-        sound: y = !0
-      } = o, _ = {
+        sound: _ = !0
+      } = o, y = {
         url: s,
         text: a,
         "media-url": g,
         "auto-dismiss": m,
-        sound: y
+        sound: _
       };
-      s ? _.action = "open-url" : a && (_.action = "clipboard"), $notification
-        .post(e, r, i, _)
+      s ? y.action = "open-url" : a && (y.action = "clipboard"), $notification
+        .post(e, i, r, y)
     }
     done(e) {
       $done({
@@ -371,23 +377,23 @@ var A = class {
       })
     }
   },
-  E = class extends I {
+  E = class extends P {
     createResponse(e) {
       return Object.create(e, {
         bodyBytes: {
           get() {
             return this.body
           },
-          set(r) {
-            this.body = r
+          set(i) {
+            this.body = i
           }
         },
         trailers: {
           get() {
             return this.h2_trailers
           },
-          set(r) {
-            this.h2_trailers = r
+          set(i) {
+            this.h2_trailers = i
           }
         }
       })
@@ -400,18 +406,18 @@ var A = class {
       return e.timeout = (e.timeout ?? 5) * 1e3, e.alpn = "h2", e.policy && (e
         .node = e.policy), super.fetch(e)
     }
-    notify(e = "", r = "", i = "", o = {}) {
+    notify(e = "", i = "", r = "", o = {}) {
       let {
         openUrl: s,
         mediaUrl: a,
         clipboard: g,
         delay: m
-      } = o, y = {
+      } = o, _ = {
         openUrl: s,
         mediaUrl: a,
         clipboard: g
       };
-      $notification.post(e, r, i, y, m)
+      $notification.post(e, i, r, _, m)
     }
     abort() {
       $done()
@@ -424,32 +430,32 @@ var U = class {
   }
   run() {
     let e = A.createInstance();
-    C(this.middleware)(e).catch(r => e.onerror(r)).finally(() => e.end())
+    S(this.middleware)(e).catch(i => e.onerror(i)).finally(() => e.end())
   }
 };
-var V = (t, e) => e().then(() => {
+var J = (t, e) => e().then(() => {
   t.state.type = "response"
 });
-var J = async (t, e) => {
+var W = async (t, e) => {
   t.state.message = JSON.parse(t.response.body), await e(), t.response
     .body = JSON.stringify(t.state.message)
 };
-var W = (t, e) => (r, i) => (r.setupArgument(t), e?.switchKeys && e.switchKeys
+var X = (t, e) => (i, r) => (i.setupArgument(t), e?.switchKeys && e.switchKeys
   .forEach(o => {
-    r.argument[o] = !!(r.argument[o] && r.argument[o] !== "#")
-  }), d.setLevel(String(r.argument.logLevel)), d.debug("[Argument]", r
-    .argument), i());
+    i.argument[o] = !!(i.argument[o] && i.argument[o] !== "#")
+  }), d.setLevel(String(i.argument.logLevel)), d.debug("[Argument]", i
+    .argument), r());
 
 function re(t) {
   let e = {
-    "zh-Hans_CN": () => Promise.resolve().then(() => (K(), X)),
-    "zh-Hant_HK": () => Promise.resolve().then(() => (Q(), G)),
-    en: () => Promise.resolve().then(() => (Z(), Y)),
-    ja: () => Promise.resolve().then(() => (te(), ee))
+    "zh-Hans_CN": () => Promise.resolve().then(() => (G(), K)),
+    "zh-Hant_HK": () => Promise.resolve().then(() => (Y(), Q)),
+    en: () => Promise.resolve().then(() => (ee(), Z)),
+    ja: () => Promise.resolve().then(() => (ie(), te))
   };
-  return (e[t] || e["zh-Hans_CN"])().then(r => r.default)
+  return (e[t] || e["zh-Hans_CN"])().then(i => i.default)
 }
-var N = W({
+var D = X({
     showCreatorHub: !1,
     optimizeCdn: !1,
     cdnHost: ""
@@ -457,80 +463,80 @@ var N = W({
     switchKeys: ["optimizeCdn"]
   }),
   F = async (t, e) => {
-    let r = t.url.searchParams.get("s_locale") || "";
-    return t.state.i18n = await re(r), e()
-  }, ie = (t, e) => (t.response.headers["bili-status-code"] !== "0" && q(),
+    let i = t.url.searchParams.get("s_locale") || "";
+    return t.state.i18n = await re(i), e()
+  }, oe = (t, e) => (t.response.headers["bili-status-code"] !== "0" && V(),
   e());
 var M = class {
   path;
   methods;
   stack;
-  constructor(e, r, i) {
-    this.path = e, this.methods = r, this.stack = i
+  constructor(e, i, r) {
+    this.path = e, this.methods = i, this.stack = r
   }
 };
-var Ce = (t, e) => e.path === t.path;
-var oe = (t, e) => e.path.endsWith(t.path),
-  T = class {
+var Pe = (t, e) => e.path === t.path;
+var ne = (t, e) => e.path.endsWith(t.path),
+  N = class {
     stack = [];
     matchPath;
     constructor(e = {}) {
-      this.matchPath = e.matchPath || Ce
+      this.matchPath = e.matchPath || Pe
     }
     use(...e) {
       return this.register("", [], e)
     }
-    get(e, ...r) {
-      return this.register(e, ["GET"], r)
+    get(e, ...i) {
+      return this.register(e, ["GET"], i)
     }
-    post(e, ...r) {
-      return this.register(e, ["POST"], r)
+    post(e, ...i) {
+      return this.register(e, ["POST"], i)
     }
     routes() {
-      return (e, r) => {
-        let i = this.match(e);
-        if (!i.route) return r();
+      return (e, i) => {
+        let r = this.match(e);
+        if (!r.route) return i();
         e.state.route = !0;
-        let o = i.pathAndMethod.flatMap(s => s.stack);
-        return C(o)(e, r)
+        let o = r.pathAndMethod.flatMap(s => s.stack);
+        return S(o)(e, i)
       }
     }
     notFound() {
-      return (e, r) => r().then(() => {
+      return (e, i) => i().then(() => {
         if (!e.state.route) throw new Error("Unexpected request")
       })
     }
     match(e) {
-      let r = {
+      let i = {
         path: [],
         pathAndMethod: [],
         route: !1
       };
-      for (let i of this.stack)(i.path === "" || this.matchPath(i, e)) && (r
-        .path.push(i), (i.methods.length === 0 || i.methods.includes(e
-          .method)) && (r.pathAndMethod.push(i), i.methods.length > 0 && (r
+      for (let r of this.stack)(r.path === "" || this.matchPath(r, e)) && (i
+        .path.push(r), (r.methods.length === 0 || r.methods.includes(e
+          .method)) && (i.pathAndMethod.push(r), r.methods.length > 0 && (i
           .route = !0)));
-      return r
+      return i
     }
-    register(e, r, i) {
+    register(e, i, r) {
       if (Array.isArray(e))
-        for (let o of e) this.stack.push(new M(o, r, i));
-      else this.stack.push(new M(e, r, i));
+        for (let o of e) this.stack.push(new M(o, i, r));
+      else this.stack.push(new M(e, i, r));
       return this
     }
   };
-var ne;
+var se;
 
-function H(t, e) {
-  return ne ??= Pe(), ne.optimizeMediaUri(t, e ||
+function L(t, e) {
+  return se ??= Ue(), se.optimizeMediaUri(t, e ||
     "upos-sz-mirrorcos.bilivideo.com")
 }
 
-function Pe() {
+function Ue() {
   let t = ["upos-sz-mirror14b.bilivideo.com"],
     e = [".mountaintoys.cn"],
-    r = ["mcdn", "302ppio", "bcache"],
-    i =
+    i = ["mcdn", "302ppio", "bcache"],
+    r =
     /^https?:\/\/(?:upos-\w+-(?!302)[^/]+|(?:upos|proxy)-tf-[^/]+)\.(?:bilivideo|akamaized)\.(?:com|net)\/upgcxcode/,
     o =
     /^https?:\/\/(?:(?:\d{1,3}\.){3}\d{1,3}|[^/]+\.mcdn\.bilivideo\.(?:cn|com|net))(?::\d{1,5})?\/v\d\/resource/,
@@ -549,7 +555,7 @@ function Pe() {
       h = n.href;
     if (u.startsWith("/upgcxcode/")) {
       let f = n.searchParams.get("os") || "";
-      return t.includes(c) || r.includes(f) ? "PCDN" : i.test(h) ? c.includes(
+      return t.includes(c) || i.includes(f) ? "PCDN" : r.test(h) ? c.includes(
         "mirror") ? "MIRROR" : "OS" : "PCDN"
     }
     return o.test(h) ? "MCDN" : e.some(f => c.endsWith(f)) && u.startsWith(
@@ -562,14 +568,14 @@ function Pe() {
     return n.protocol = "http:", n.port = "", n.host = c, n.href
   }
 
-  function y(n) {
+  function _(n) {
     let c = new URL("http://proxy-tf-all-ws.bilivideo.com/");
     return c.searchParams.set("url", n.href), c.href
   }
 
-  function _(n, c, u) {
+  function y(n, c, u) {
     return c === "PCDN" || c === "MIRROR" && s.test(n.hostname) ? m(n, u) :
-      c === "MCDN" ? y(n) : n.href
+      c === "MCDN" ? _(n) : n.href
   }
 
   function x(n, c) {
@@ -579,7 +585,7 @@ function Pe() {
         let v = new URL(b),
           p = g(v);
         return {
-          url: _(v, p, c),
+          url: y(v, p, c),
           priority: a[p]
         }
       }).sort((b, v) => b.priority - v.priority).map(({
@@ -588,7 +594,7 @@ function Pe() {
     u ? (n.base_url = f, n.backup_url = R) : (n.baseUrl = f, n.backupUrl = R)
   }
 
-  function ye(n) {
+  function ve(n) {
     let c = n.searchParams.get("player_preload");
     if (!c) return null;
     try {
@@ -598,10 +604,10 @@ function Pe() {
     }
   }
 
-  function _e(n, c) {
+  function xe(n, c) {
     if (!n?.startsWith("bilibili:")) return n;
     let u = new URL(n),
-      h = ye(u);
+      h = ve(u);
     if (!h?.dash) return n;
     let {
       video: f,
@@ -612,15 +618,15 @@ function Pe() {
     return Array.isArray(f) && f.forEach(p => x(p, c)), Array.isArray(R) && R
       .forEach(p => x(p, c)), Array.isArray(b?.audio) && b.audio.forEach(p => x(
         p, c)), v && Object.values(v).forEach(p => {
-        Array.isArray(p?.video) && p.video.forEach(ve => x(ve, c))
+        Array.isArray(p?.video) && p.video.forEach(Re => x(Re, c))
       }), u.searchParams.set("player_preload", JSON.stringify(h)), u.href
   }
   return {
-    optimizeMediaUri: _e,
+    optimizeMediaUri: xe,
     optimizeMediaResource: x
   }
 }
-var se = t => ({
+var ae = t => ({
     tab: [{
       pos: 1,
       id: 731,
@@ -687,7 +693,74 @@ var se = t => ({
       icon_selected: "http://i0.hdslb.com/bfs/archive/a54a8009116cb896e64ef14dcf50e5cade401e00.png"
     }]
   }),
-  ae = t => ({
+  ce = t => ({
+    tab: [{
+      pos: 1,
+      id: 4175,
+      name: t.live,
+      tab_id: "\u76F4\u64ADtab",
+      uri: "bilibili://live/home"
+    }, {
+      pos: 2,
+      id: 4176,
+      name: t.for_you,
+      tab_id: "\u63A8\u8350tab",
+      uri: "bilibili://pegasus/promo",
+      default_selected: 1
+    }, {
+      pos: 3,
+      id: 4177,
+      name: t.trending,
+      tab_id: "hottopic",
+      uri: "bilibili://pegasus/hottopic"
+    }, {
+      pos: 4,
+      id: 4178,
+      name: "\u756A\u5267",
+      tab_id: "bangumi",
+      uri: "bilibili://pgc/home"
+    }, {
+      pos: 5,
+      id: 4179,
+      name: t.film,
+      tab_id: "bilibili://pgc/cinema-tab",
+      uri: "bilibili://pgc/cinema"
+    }],
+    bottom: [{
+      pos: 1,
+      id: 4180,
+      name: t.home,
+      tab_id: "home",
+      uri: "bilibili://main/home/",
+      icon: "http://i0.hdslb.com/bfs/archive/1ab5459ccb18c7a996315327257375be3da19886.png",
+      icon_selected: "http://i0.hdslb.com/bfs/archive/d6a45f06684562dd9cb6914007658c0cdb17bbff.png"
+    }, {
+      pos: 2,
+      id: 4181,
+      name: "\u5206\u533A",
+      tab_id: "region",
+      uri: "bilibili://pegasus/channel/",
+      icon: "http://i0.hdslb.com/bfs/archive/b4f621f268c1f9eda501805135f132aa9498b0ba.png",
+      icon_selected: "http://i0.hdslb.com/bfs/archive/94539249e59621214f7dc1226cf38a2b8fe4c64f.png"
+    }, {
+      pos: 3,
+      id: 4182,
+      name: t.following,
+      tab_id: "dynamic",
+      uri: "bilibili://following/home/",
+      icon: "http://i0.hdslb.com/bfs/archive/0f15d5f5be25af29eec6f002561d5000a77cc914.png",
+      icon_selected: "http://i0.hdslb.com/bfs/archive/1d37925562cd3e7d2e5f0868f966b5b9a8b86cde.png"
+    }, {
+      pos: 4,
+      id: 4183,
+      name: t.me,
+      tab_id: "\u6211\u7684Bottom",
+      uri: "bilibili://ipad_user_center/",
+      icon: "http://i0.hdslb.com/bfs/archive/4b0b2c49ffeb4f0c2e6a4cceebeef0aab1c53fe1.png",
+      icon_selected: "http://i0.hdslb.com/bfs/archive/a54a8009116cb896e64ef14dcf50e5cade401e00.png"
+    }]
+  }),
+  de = t => ({
     sections_v2: [{
       items: [{
         id: 396,
@@ -850,7 +923,7 @@ var se = t => ({
       }
     }]
   }),
-  ce = t => ({
+  le = t => ({
     title: t.creator_hub,
     items: [{
       id: 171,
@@ -894,8 +967,8 @@ var se = t => ({
     up_title: t.creator_hub
   });
 
-function L() {
-  let t = Ie();
+function B() {
+  let t = De();
   return {
     status: 1,
     type: 2,
@@ -930,25 +1003,25 @@ function L() {
   }
 }
 
-function Ie() {
+function De() {
   let t = new Date,
     e = t.getMonth() + 1,
-    r = t.getDate();
-  return `${e}/${r}` === "6/1" ?
+    i = t.getDate();
+  return `${e}/${i}` === "6/1" ?
     "https://i0.hdslb.com/bfs/bangumi/kt/d2d09af98bd5aaead93493df9a20a73b474672f7.png" :
     "https://i0.hdslb.com/bfs/vip/52f60c8bdae8d4440edbb96dad72916022adf126.png"
 }
-var de = (t, e) => {
+var ue = (t, e) => {
     let {
-      data: r
-    } = t.state.message;
-    return D(r, se(t.state.i18n)), e()
+      data: i
+    } = t.state.message, r = j().startsWith("iPad");
+    return T(i, r ? ce(t.state.i18n) : ae(t.state.i18n)), e()
   },
-  le = (t, e) => {
+  pe = (t, e) => {
     let {
-      data: r
+      data: i
     } = t.state.message;
-    return D(r, {
+    return T(i, {
       account: void 0,
       event_list: void 0,
       preload: void 0,
@@ -956,127 +1029,127 @@ var de = (t, e) => {
       max_time: 0,
       min_interval: 31536e3,
       pull_interval: 31536e3
-    }), Array.isArray(r.list) && D(r.list, {
+    }), Array.isArray(i.list) && T(i.list, {
       duration: 0,
       begin_time: 2524579200,
       end_time: 2524665599,
       enable_pre_download: !1
     }), e()
   },
-  ue = (t, e) => {
+  fe = (t, e) => {
     let {
-      optimizeCdn: r,
-      cdnHost: i
+      optimizeCdn: i,
+      cdnHost: r
     } = t.argument, {
       data: o
     } = t.state.message;
     if (Array.isArray(o.items)) {
       let s = ["small_cover_v2", "large_cover_single_v9", "large_cover_v1"];
       o.items = o.items.filter(a => a.banner_item || a.ad_info || a
-        .card_goto !== "av" || !s.includes(a.card_type) ? !1 : (r && (a.uri =
-          H(a.uri, i)), !0))
+        .card_goto !== "av" || !s.includes(a.card_type) ? !1 : (i && (a.uri =
+          L(a.uri, r)), !0))
     }
     return e()
   },
-  pe = (t, e) => {
+  me = (t, e) => {
     let {
-      optimizeCdn: r,
-      cdnHost: i
+      optimizeCdn: i,
+      cdnHost: r
     } = t.argument, {
       data: o
     } = t.state.message;
     if (Array.isArray(o.items)) {
       let s = ["vertical_ad_av", "vertical_ad_live", "vertical_ad_picture"];
       o.items = o.items.filter(a => a.ad_info || !a.card_goto || s.includes(a
-        .card_goto) ? !1 : (r && (a.uri = H(a.uri, i)), a.story_cart_icon =
+        .card_goto) ? !1 : (i && (a.uri = L(a.uri, r)), a.story_cart_icon =
         void 0, a.free_flow_toast = void 0, a.image_infos = void 0, a
         .course_info = void 0, a.game_info = void 0, !0), [])
     }
     return e()
   },
-  fe = (t, e) => {
+  he = (t, e) => {
     let {
-      showCreatorHub: r
+      showCreatorHub: i
     } = t.argument, {
-      data: i
+      data: r
     } = t.state.message, {
       i18n: o
     } = t.state;
-    return D(i, ae(o)), r && i.sections_v2 && i.sections_v2.splice(1, 0, ce(o)),
-      i.vip = L(), i.vip_type = 2, i.answer = void 0, i.live_tip = void 0, i
-      .vip_section = void 0, i.vip_section_v2 = void 0, i.modular_vip_section =
+    return T(r, de(o)), i && r.sections_v2 && r.sections_v2.splice(1, 0, le(o)),
+      r.vip = B(), r.vip_type = 2, r.answer = void 0, r.live_tip = void 0, r
+      .vip_section = void 0, r.vip_section_v2 = void 0, r.modular_vip_section =
       void 0, e()
-  },
-  me = (t, e) => {
-    let {
-      data: r
-    } = t.state.message;
-    return r.vip = L(), e()
-  },
-  he = (t, e) => {
-    let {
-      data: r
-    } = t.state.message;
-    if (Array.isArray(r.card_list)) {
-      let i = ["banner_v2", "activity_card_v1"];
-      r.card_list = r.card_list.filter(o => !i.includes(o.card_type))
-    }
-    return e()
   },
   be = (t, e) => {
     let {
-      data: r
+      data: i
     } = t.state.message;
-    if (r.big_card_info = null, r.show_reserve_status = !1, r.reserve_info && (r
-        .reserve_info.show_reserve_status = !1), r.shopping_info && (r
-        .shopping_info.is_show = 0), r.activity_banner_info && $(r
-        .activity_banner_info), r.function_card && $(r.function_card), r
+    return i.vip = B(), e()
+  },
+  ge = (t, e) => {
+    let {
+      data: i
+    } = t.state.message;
+    if (Array.isArray(i.card_list)) {
+      let r = ["banner_v2", "activity_card_v1"];
+      i.card_list = i.card_list.filter(o => !r.includes(o.card_type))
+    }
+    return e()
+  },
+  _e = (t, e) => {
+    let {
+      data: i
+    } = t.state.message;
+    if (i.big_card_info = null, i.show_reserve_status = !1, i.reserve_info && (i
+        .reserve_info.show_reserve_status = !1), i.shopping_info && (i
+        .shopping_info.is_show = 0), i.activity_banner_info && H(i
+        .activity_banner_info), i.function_card && H(i.function_card), i
       .new_tab_info) {
-      let i = r.new_tab_info;
-      if (Array.isArray(i.outer_list) && (i.outer_list = i.outer_list.filter(
-          o => o.biz_id !== 33)), Array.isArray(i.candidate_list) && Array
-        .isArray(i.v2_outer_list)) {
+      let r = i.new_tab_info;
+      if (Array.isArray(r.outer_list) && (r.outer_list = r.outer_list.filter(
+          o => o.biz_id !== 33)), Array.isArray(r.candidate_list) && Array
+        .isArray(r.v2_outer_list)) {
         let o = [33, 36, 162, 186];
-        i.candidate_list = i.candidate_list.filter(s => !o.includes(s.biz_id)),
-          i.v2_outer_list.forEach(s => {
+        r.candidate_list = r.candidate_list.filter(s => !o.includes(s.biz_id)),
+          r.v2_outer_list.forEach(s => {
             s.indices = s.indices.filter(a => !o.includes(a))
           })
       }
     }
-    return r.room_info.short_id === 255 && (r.room_info.background_render_type =
-      0, r.room_info.app_background =
+    return i.room_info.short_id === 255 && (i.room_info.background_render_type =
+      0, i.room_info.app_background =
       "https://i0.hdslb.com/bfs/new_dyn/2dd8a4aa9fde3587b1a716957a07337013999324.png"
       ), e()
   },
-  ge = (t, e) => {
+  ye = (t, e) => {
     let {
-      data: r
+      data: i
     } = t.state.message;
-    return r.play_together_info = void 0, r.play_together_info_v2 = void 0, r
-      .function_card && $(r.function_card), e()
+    return i.play_together_info = void 0, i.play_together_info_v2 = void 0, i
+      .function_card && H(i.function_card), e()
   };
 
-function D(t, e) {
-  let r = Object.keys(e);
-  for (let i of Array.isArray(t) ? t : [t])
-    for (let o of r) Object.hasOwn(i, o) && (i[o] = e[o])
+function T(t, e) {
+  let i = Object.keys(e);
+  for (let r of Array.isArray(t) ? t : [t])
+    for (let o of i) Object.hasOwn(r, o) && (r[o] = e[o])
 }
 
-function $(t) {
+function H(t) {
   Object.keys(t).forEach(e => t[e] = null)
 }
-var l = new T({
-  matchPath: oe
+var l = new N({
+  matchPath: ne
 });
-l.get("/show/tab/v2", F, de);
-l.get(["/splash/list", "/splash/show", "/splash/event/list2"], le);
-l.get("/feed/index", N, ue);
-l.get("/feed/index/story", N, pe);
-l.get(["/account/mine", "/account/mine/ipad"], N, F, fe);
-l.get("/account/myinfo", me);
-l.get("/index/feed", he);
-l.get("/index/getInfoByRoom", be);
-l.get("/index/getInfoByUser", ge);
-var B = new U;
-B.use(V).use(ie).use(J).use(l.routes()).use(l.notFound());
-B.run();
+l.get("/show/tab/v2", F, ue);
+l.get(["/splash/list", "/splash/show", "/splash/event/list2"], pe);
+l.get("/feed/index", D, fe);
+l.get("/feed/index/story", D, me);
+l.get(["/account/mine", "/account/mine/ipad"], D, F, he);
+l.get("/account/myinfo", be);
+l.get("/index/feed", ge);
+l.get("/index/getInfoByRoom", _e);
+l.get("/index/getInfoByUser", ye);
+var $ = new U;
+$.use(J).use(oe).use(W).use(l.routes()).use(l.notFound());
+$.run();
